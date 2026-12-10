@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 316" role="img" aria-labelledby="title desc">
+  <title id="title">一条预约轨迹与一个可复位环境</title>
+  <desc id="desc">相同初态下，改原单得到 14 点原预约；另开新单则留下 9 点和 14 点两条。实线为一次示范走过的路径，虚线为需要环境才能试的分支。</desc>
+  <style>
+    text{font-family:system-ui,"PingFang SC","Microsoft YaHei",sans-serif;text-anchor:middle;fill:#172d40}.label{font-size:16px}.strong{font-size:18px;font-weight:650}.small{font-size:14px}.node{fill:#f2f6f9;stroke:#677e8e;stroke-width:1.5}.logged{fill:none;stroke:#166950;stroke-width:3}.other{fill:none;stroke:#956120;stroke-width:3;stroke-dasharray:6 5}.good{fill:#e5f5ee;stroke:#166950;stroke-width:1.6}.alt{fill:#fff3da;stroke:#956120;stroke-width:1.6}
+    @media(prefers-color-scheme:dark){text{fill:#e8f1f7}.node{fill:#20303c;stroke:#92a9b7}.good{fill:#173d33;stroke:#85d4b6}.alt{fill:#3e301d;stroke:#e9bf77}.logged{stroke:#85d4b6}.other{stroke:#e9bf77}}
+  </style>
+  <rect class="node" x="112" y="10" width="216" height="57" rx="8"/>
+  <text class="strong" x="220" y="34">相同初态</text><text class="label" x="220" y="55">R17 · 周五青棚 9 点</text>
+  <path class="logged" d="M208 68 L110 111 V143 M104 136 L110 143 L116 136"/>
+  <path class="other" d="M232 68 L330 111 V143"/><path fill="none" class="other" d="M324 136 L330 143 L336 136" style="stroke-dasharray:none"/>
+  <text class="label" x="88" y="91">改原单</text><text class="label" x="355" y="91">另开新单</text>
+  <rect class="good" x="12" y="151" width="196" height="74" rx="8"/>
+  <text class="strong" x="110" y="179">原单已改到 14 点</text><text class="small" x="110" y="205">只有一条该日预约</text>
+  <rect class="alt" x="232" y="151" width="196" height="74" rx="8"/>
+  <text class="strong" x="330" y="179">新单在 14 点</text><text class="small" x="330" y="205">原单 9 点仍有效</text>
+  <path class="logged" d="M22 259 h31"/><text class="label" x="162" y="265">这一次示范留下的轨迹</text>
+  <path class="other" d="M22 292 h31"/><text class="label" x="194" y="298">要回到初态才试得到的另一条路</text>
+</svg>

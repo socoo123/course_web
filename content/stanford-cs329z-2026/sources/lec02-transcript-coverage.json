@@ -1,0 +1,947 @@
+{
+  "courseId": "stanford-cs329z-2026",
+  "batch": "P2 / 首批五讲",
+  "verifiedOn": "2026-12-09",
+  "videoId": "Vr1NzH8bT44",
+  "video_url": "https://youtu.be/Vr1NzH8bT44",
+  "durationSeconds": 4673,
+  "primaryKey": {
+    "id": "lec02",
+    "video_url": "https://youtu.be/Vr1NzH8bT44",
+    "slides_url": "https://web.stanford.edu/class/cs329z/slides/lecture02.pdf"
+  },
+  "collection": {
+    "actualMethod": "复用主负责人采得的原站公开英文转写面板。本讲编写全程离线阅读面板，未访问视频或请求音视频；未核音画。",
+    "publicTextInterface": "/youtubei/v1/get_panel",
+    "trackKind": "英语；面板未标明轨道身份，不能认定人工或 ASR。",
+    "raw": "raw/p2-lec02/Vr1NzH8bT44.en.panel.jsonl",
+    "bytes": 132849,
+    "sha256": "c685f6c6d0ab50b1550a5a62003ed886829b7632f3241b040ad5cf9cc59ec3c6",
+    "chaptersRaw": "raw/p2-lec02/chapters.json",
+    "chaptersSha256": "5541ccd22528081fbfef5823b3719c5b5d0e44d13ffa6109167b58c05a3b8425",
+    "verifiedVideoId": "Vr1NzH8bT44",
+    "primaryKey": {
+      "id": "lec02",
+      "video_url": "https://youtu.be/Vr1NzH8bT44",
+      "slides_url": "https://web.stanford.edu/class/cs329z/slides/lecture02.pdf"
+    },
+    "playedOrListened": false,
+    "visibleVideoTabsOpened": 0,
+    "mediaFetched": false,
+    "screenshotsTaken": false,
+    "rawFormat": "JSONL；用原 cue 从 1 起编号与实际起点（秒），不估算逐句结束。"
+  },
+  "timeBasis": "章头以发布者章节起点，最后一章止于空标记；分段取该段首条 cue 的真实起点。章名只是导航，跨章的论述保持原先后，最末掌声非发言。",
+  "chapters": [
+    {
+      "chapter": 1,
+      "title": "Chapter 1: Introduction: the LLM stack",
+      "startSeconds": 0,
+      "firstCue": 1,
+      "lastCue": 38,
+      "endExclusive": 237,
+      "topic": "从模型栈划出本课的位置"
+    },
+    {
+      "chapter": 2,
+      "title": "Chapter 2: What is a language model?",
+      "startSeconds": 237,
+      "firstCue": 39,
+      "lastCue": 72,
+      "endExclusive": 466,
+      "topic": "一串 token 的概率"
+    },
+    {
+      "chapter": 3,
+      "title": "Chapter 3: Sampling: greedy, top-p, top-k & temperature",
+      "startSeconds": 466,
+      "firstCue": 73,
+      "lastCue": 155,
+      "endExclusive": 963,
+      "topic": "逐步生成、解码策略与课堂提问"
+    },
+    {
+      "chapter": 4,
+      "title": "Chapter 4: Transformer architecture & self-attention",
+      "startSeconds": 963,
+      "firstCue": 156,
+      "lastCue": 270,
+      "endExclusive": 1707,
+      "topic": "用四个位置搭一遍 Transformer"
+    },
+    {
+      "chapter": 5,
+      "title": "Chapter 5: Attention vs. recurrence & linear attention",
+      "startSeconds": 1707,
+      "firstCue": 271,
+      "lastCue": 337,
+      "endExclusive": 2161,
+      "topic": "全局注意力、递归状态和混合层"
+    },
+    {
+      "chapter": 6,
+      "title": "Chapter 6: Pretraining & mid-training",
+      "startSeconds": 2161,
+      "firstCue": 338,
+      "lastCue": 416,
+      "endExclusive": 2661,
+      "topic": "从一个训练标签到预训练与中段混合"
+    },
+    {
+      "chapter": 7,
+      "title": "Chapter 7: Post-training: SFT, RLHF & RLVR",
+      "startSeconds": 2661,
+      "firstCue": 417,
+      "lastCue": 448,
+      "endExclusive": 2853,
+      "topic": "后训练：示范、偏好与可验证的奖励"
+    },
+    {
+      "chapter": 8,
+      "title": "Chapter 8: Training LLMs for coding agents",
+      "startSeconds": 2853,
+      "firstCue": 449,
+      "lastCue": 460,
+      "endExclusive": 2951,
+      "topic": "代码 agent 的训练环境"
+    },
+    {
+      "chapter": 9,
+      "title": "Chapter 9: Q&A: long-horizon data",
+      "startSeconds": 2951,
+      "firstCue": 461,
+      "lastCue": 494,
+      "endExclusive": 3150,
+      "topic": "长程数据、数据质量和训练阶段答疑"
+    },
+    {
+      "chapter": 10,
+      "title": "Chapter 10: Inference: prefill, decode & KV cache",
+      "startSeconds": 3150,
+      "firstCue": 495,
+      "lastCue": 561,
+      "endExclusive": 3596,
+      "topic": "prefill、逐步 decode 和 KV cache"
+    },
+    {
+      "chapter": 11,
+      "title": "Chapter 11: Reasoning models & test-time scaling",
+      "startSeconds": 3596,
+      "firstCue": 562,
+      "lastCue": 603,
+      "endExclusive": 3898,
+      "topic": "测试时多算：多想、验证与投票"
+    },
+    {
+      "chapter": 12,
+      "title": "Chapter 12: Structured outputs & constrained decoding",
+      "startSeconds": 3898,
+      "firstCue": 604,
+      "lastCue": 656,
+      "endExclusive": 4212,
+      "topic": "让模型输出能被程序接住的东西"
+    },
+    {
+      "chapter": 13,
+      "title": "Chapter 13: Context engineering & context rot",
+      "startSeconds": 4212,
+      "firstCue": 657,
+      "lastCue": 711,
+      "endExclusive": 4563,
+      "topic": "上下文：选材料、排位置、做压缩"
+    },
+    {
+      "chapter": 14,
+      "title": "Chapter 14: Recursive language models",
+      "startSeconds": 4563,
+      "firstCue": 712,
+      "lastCue": 729,
+      "endExclusive": 4669,
+      "topic": "递归读取长提示与课程收尾"
+    }
+  ],
+  "paragraphCoverage": [
+    {
+      "chapter": 1,
+      "firstCue": 1,
+      "lastCue": 7,
+      "startSeconds": 0,
+      "topic": "今天从应用层往下看"
+    },
+    {
+      "chapter": 1,
+      "firstCue": 8,
+      "lastCue": 18,
+      "startSeconds": 43,
+      "topic": "同一个模型，三种工作"
+    },
+    {
+      "chapter": 1,
+      "firstCue": 19,
+      "lastCue": 28,
+      "startSeconds": 104,
+      "topic": "为什么应用课还要讲架构"
+    },
+    {
+      "chapter": 1,
+      "firstCue": 29,
+      "lastCue": 38,
+      "startSeconds": 179,
+      "topic": "先给一个选型问题"
+    },
+    {
+      "chapter": 2,
+      "firstCue": 39,
+      "lastCue": 52,
+      "startSeconds": 238,
+      "topic": "先给已有的一句话打分"
+    },
+    {
+      "chapter": 2,
+      "firstCue": 53,
+      "lastCue": 62,
+      "startSeconds": 326,
+      "topic": "猫狗例子区分两类建模目标"
+    },
+    {
+      "chapter": 2,
+      "firstCue": 63,
+      "lastCue": 72,
+      "startSeconds": 392,
+      "topic": "在词表里选择，为什么仍叫生成"
+    },
+    {
+      "chapter": 3,
+      "firstCue": 73,
+      "lastCue": 83,
+      "startSeconds": 467,
+      "topic": "把选中的 token 喂回去"
+    },
+    {
+      "chapter": 3,
+      "firstCue": 84,
+      "lastCue": 89,
+      "startSeconds": 539,
+      "topic": "限制候选的两种不同刻度"
+    },
+    {
+      "chapter": 3,
+      "firstCue": 90,
+      "lastCue": 99,
+      "startSeconds": 576,
+      "topic": "给同一个前缀调温度"
+    },
+    {
+      "chapter": 3,
+      "firstCue": 100,
+      "lastCue": 112,
+      "startSeconds": 629,
+      "topic": "不急着决定下一条路径"
+    },
+    {
+      "chapter": 3,
+      "firstCue": 113,
+      "lastCue": 119,
+      "startSeconds": 707,
+      "topic": "问：温度有图上那样的上下界吗"
+    },
+    {
+      "chapter": 3,
+      "firstCue": 120,
+      "lastCue": 130,
+      "startSeconds": 753,
+      "topic": "两次听不全的问题：究竟在多少项上分概率"
+    },
+    {
+      "chapter": 3,
+      "firstCue": 131,
+      "lastCue": 141,
+      "startSeconds": 806,
+      "topic": "问：生成到一半能换温度吗；几条束如何比较"
+    },
+    {
+      "chapter": 3,
+      "firstCue": 142,
+      "lastCue": 151,
+      "startSeconds": 867,
+      "topic": "问：温度是学出来的？采样用在哪一阶段"
+    },
+    {
+      "chapter": 3,
+      "firstCue": 152,
+      "lastCue": 155,
+      "startSeconds": 932,
+      "topic": "问：先推理再给答案，温度还影响它吗"
+    },
+    {
+      "chapter": 4,
+      "firstCue": 156,
+      "lastCue": 165,
+      "startSeconds": 964,
+      "topic": "架构简史只为提出同一个预测问题"
+    },
+    {
+      "chapter": 4,
+      "firstCue": 166,
+      "lastCue": 172,
+      "startSeconds": 1025,
+      "topic": "为什么先从图里拿掉左半边"
+    },
+    {
+      "chapter": 4,
+      "firstCue": 173,
+      "lastCue": 184,
+      "startSeconds": 1074,
+      "topic": "四个位置先排成四行"
+    },
+    {
+      "chapter": 4,
+      "firstCue": 185,
+      "lastCue": 196,
+      "startSeconds": 1156,
+      "topic": "方块是参数，圆点是这一次算出来的激活"
+    },
+    {
+      "chapter": 4,
+      "firstCue": 197,
+      "lastCue": 208,
+      "startSeconds": 1240,
+      "topic": "打分矩阵不是输出分布"
+    },
+    {
+      "chapter": 4,
+      "firstCue": 209,
+      "lastCue": 218,
+      "startSeconds": 1313,
+      "topic": "把匹配结果变成可以继续传的表示"
+    },
+    {
+      "chapter": 4,
+      "firstCue": 219,
+      "lastCue": 224,
+      "startSeconds": 1370,
+      "topic": "问：query 矩阵怎么来的？刚才这些量固定吗"
+    },
+    {
+      "chapter": 4,
+      "firstCue": 225,
+      "lastCue": 233,
+      "startSeconds": 1407,
+      "topic": "问：为什么非要这张三角遮罩"
+    },
+    {
+      "chapter": 4,
+      "firstCue": 234,
+      "lastCue": 245,
+      "startSeconds": 1458,
+      "topic": "问：遮罩已经依顺序而变，何必再加位置"
+    },
+    {
+      "chapter": 4,
+      "firstCue": 246,
+      "lastCue": 253,
+      "startSeconds": 1540,
+      "topic": "能从可见区域倒推出位置，不等于容易学"
+    },
+    {
+      "chapter": 4,
+      "firstCue": 254,
+      "lastCue": 259,
+      "startSeconds": 1593,
+      "topic": "多头不是多复制几份相同答案"
+    },
+    {
+      "chapter": 4,
+      "firstCue": 260,
+      "lastCue": 270,
+      "startSeconds": 1635,
+      "topic": "从一个块到词表"
+    },
+    {
+      "chapter": 5,
+      "firstCue": 271,
+      "lastCue": 286,
+      "startSeconds": 1709,
+      "topic": "一层能并行多少，与一层总共算多少"
+    },
+    {
+      "chapter": 5,
+      "firstCue": 287,
+      "lastCue": 295,
+      "startSeconds": 1812,
+      "topic": "换一种注意力，才可以调换乘法括号"
+    },
+    {
+      "chapter": 5,
+      "firstCue": 296,
+      "lastCue": 303,
+      "startSeconds": 1879,
+      "topic": "下一步只传一个三乘三状态"
+    },
+    {
+      "chapter": 5,
+      "firstCue": 304,
+      "lastCue": 310,
+      "startSeconds": 1940,
+      "topic": "大海捞针：省下的存储原本能做什么"
+    },
+    {
+      "chapter": 5,
+      "firstCue": 311,
+      "lastCue": 318,
+      "startSeconds": 1992,
+      "topic": "能构造长序列，不等于学会利用它"
+    },
+    {
+      "chapter": 5,
+      "firstCue": 319,
+      "lastCue": 326,
+      "startSeconds": 2049,
+      "topic": "并非只能二选一"
+    },
+    {
+      "chapter": 5,
+      "firstCue": 327,
+      "lastCue": 337,
+      "startSeconds": 2093,
+      "topic": "选模型时要知道它把历史放在哪里"
+    },
+    {
+      "chapter": 6,
+      "firstCue": 338,
+      "lastCue": 346,
+      "startSeconds": 2165,
+      "topic": "同一句话怎样给出学习信号"
+    },
+    {
+      "chapter": 6,
+      "firstCue": 347,
+      "lastCue": 355,
+      "startSeconds": 2228,
+      "topic": "词表很大，一步损失只取中正确标签"
+    },
+    {
+      "chapter": 6,
+      "firstCue": 356,
+      "lastCue": 367,
+      "startSeconds": 2286,
+      "topic": "网页不会原样变成训练样本"
+    },
+    {
+      "chapter": 6,
+      "firstCue": 368,
+      "lastCue": 378,
+      "startSeconds": 2366,
+      "topic": "开放数据管线最后留下多少"
+    },
+    {
+      "chapter": 6,
+      "firstCue": 379,
+      "lastCue": 390,
+      "startSeconds": 2426,
+      "topic": "高质量不等于每页都像教材"
+    },
+    {
+      "chapter": 6,
+      "firstCue": 391,
+      "lastCue": 400,
+      "startSeconds": 2503,
+      "topic": "不同来源不是简单拼进一个文件"
+    },
+    {
+      "chapter": 6,
+      "firstCue": 401,
+      "lastCue": 410,
+      "startSeconds": 2552,
+      "topic": "中段训练：先把目标域引进来"
+    },
+    {
+      "chapter": 6,
+      "firstCue": 411,
+      "lastCue": 416,
+      "startSeconds": 2625,
+      "topic": "把训练的终点想清楚"
+    },
+    {
+      "chapter": 7,
+      "firstCue": 417,
+      "lastCue": 421,
+      "startSeconds": 2663,
+      "topic": "示范一个助手应该怎样答"
+    },
+    {
+      "chapter": 7,
+      "firstCue": 422,
+      "lastCue": 427,
+      "startSeconds": 2695,
+      "topic": "从人写答案到人给答案排次序"
+    },
+    {
+      "chapter": 7,
+      "firstCue": 428,
+      "lastCue": 440,
+      "startSeconds": 2733,
+      "topic": "同一个人隔几周可能改选"
+    },
+    {
+      "chapter": 7,
+      "firstCue": 441,
+      "lastCue": 448,
+      "startSeconds": 2809,
+      "topic": "能检查结果时，不必请模型猜人喜不喜欢"
+    },
+    {
+      "chapter": 8,
+      "firstCue": 449,
+      "lastCue": 454,
+      "startSeconds": 2856,
+      "topic": "把代码任务变成可重复判分的环境"
+    },
+    {
+      "chapter": 8,
+      "firstCue": 455,
+      "lastCue": 460,
+      "startSeconds": 2907,
+      "topic": "读一个结果，别把口头印象当精确基线"
+    },
+    {
+      "chapter": 9,
+      "firstCue": 461,
+      "lastCue": 467,
+      "startSeconds": 2954,
+      "topic": "问：任务跨天甚至跨周，用什么数据训练"
+    },
+    {
+      "chapter": 9,
+      "firstCue": 468,
+      "lastCue": 476,
+      "startSeconds": 2994,
+      "topic": "把长程任务放回可检查的环境"
+    },
+    {
+      "chapter": 9,
+      "firstCue": 477,
+      "lastCue": 487,
+      "startSeconds": 3045,
+      "topic": "问：高质量数据是不是已经见顶"
+    },
+    {
+      "chapter": 9,
+      "firstCue": 488,
+      "lastCue": 494,
+      "startSeconds": 3112,
+      "topic": "追问：预训练和中段训练有清楚分界吗"
+    },
+    {
+      "chapter": 10,
+      "firstCue": 495,
+      "lastCue": 499,
+      "startSeconds": 3150,
+      "topic": "只有到后训练才很清楚每类示范要教什么"
+    },
+    {
+      "chapter": 10,
+      "firstCue": 500,
+      "lastCue": 517,
+      "startSeconds": 3178,
+      "topic": "GPU 算得很快，也可能在等数据"
+    },
+    {
+      "chapter": 10,
+      "firstCue": 518,
+      "lastCue": 524,
+      "startSeconds": 3298,
+      "topic": "长文章已在手，先做 prefill"
+    },
+    {
+      "chapter": 10,
+      "firstCue": 525,
+      "lastCue": 533,
+      "startSeconds": 3344,
+      "topic": "生成时为什么留下 K、V，而清掉其他行"
+    },
+    {
+      "chapter": 10,
+      "firstCue": 534,
+      "lastCue": 540,
+      "startSeconds": 3412,
+      "topic": "先慢还是每个字都慢"
+    },
+    {
+      "chapter": 10,
+      "firstCue": 541,
+      "lastCue": 548,
+      "startSeconds": 3453,
+      "topic": "投机解码：让大模型一次看到多项候选"
+    },
+    {
+      "chapter": 10,
+      "firstCue": 549,
+      "lastCue": 556,
+      "startSeconds": 3509,
+      "topic": "问：大模型是在批改小模型吗"
+    },
+    {
+      "chapter": 10,
+      "firstCue": 557,
+      "lastCue": 561,
+      "startSeconds": 3557,
+      "topic": "草稿长度与任务一起影响收益"
+    },
+    {
+      "chapter": 11,
+      "firstCue": 562,
+      "lastCue": 567,
+      "startSeconds": 3600,
+      "topic": "从要求直接报答案，到容许中间步骤"
+    },
+    {
+      "chapter": 11,
+      "firstCue": 568,
+      "lastCue": 575,
+      "startSeconds": 3647,
+      "topic": "被训练去多想一步，不仅是改提示"
+    },
+    {
+      "chapter": 11,
+      "firstCue": 576,
+      "lastCue": 582,
+      "startSeconds": 3701,
+      "topic": "推理预算是用户可以拨动的旋钮"
+    },
+    {
+      "chapter": 11,
+      "firstCue": 583,
+      "lastCue": 587,
+      "startSeconds": 3755,
+      "topic": "怎样让「低预算」成为模型学过的行为"
+    },
+    {
+      "chapter": 11,
+      "firstCue": 588,
+      "lastCue": 593,
+      "startSeconds": 3791,
+      "topic": "另一种预算奖惩，然后蒸馏"
+    },
+    {
+      "chapter": 11,
+      "firstCue": 594,
+      "lastCue": 603,
+      "startSeconds": 3840,
+      "topic": "可以并行多试几次，不一定把单个解写得更长"
+    },
+    {
+      "chapter": 12,
+      "firstCue": 604,
+      "lastCue": 612,
+      "startSeconds": 3899,
+      "topic": "从模型内核转回系统间的接口"
+    },
+    {
+      "chapter": 12,
+      "firstCue": 613,
+      "lastCue": 623,
+      "startSeconds": 3943,
+      "topic": "能确定的 JSON 骨架，不必一次次让模型猜"
+    },
+    {
+      "chapter": 12,
+      "firstCue": 624,
+      "lastCue": 633,
+      "startSeconds": 4022,
+      "topic": "把输入和几个输出字段写成签名"
+    },
+    {
+      "chapter": 12,
+      "firstCue": 634,
+      "lastCue": 642,
+      "startSeconds": 4079,
+      "topic": "只关心两个类别，未必要生成一串文本"
+    },
+    {
+      "chapter": 12,
+      "firstCue": 643,
+      "lastCue": 650,
+      "startSeconds": 4124,
+      "topic": "把状态和允许的动作分别编码"
+    },
+    {
+      "chapter": 12,
+      "firstCue": 651,
+      "lastCue": 656,
+      "startSeconds": 4175,
+      "topic": "不能解析的工具名并没有执行任何工具"
+    },
+    {
+      "chapter": 13,
+      "firstCue": 657,
+      "lastCue": 669,
+      "startSeconds": 4212,
+      "topic": "从琢磨一句提示，到决定整回合带什么材料"
+    },
+    {
+      "chapter": 13,
+      "firstCue": 670,
+      "lastCue": 680,
+      "startSeconds": 4290,
+      "topic": "把所有材料都塞进去，算得起也未必算得对"
+    },
+    {
+      "chapter": 13,
+      "firstCue": 681,
+      "lastCue": 689,
+      "startSeconds": 4364,
+      "topic": "工具少也可能赢，但先问在哪个评测上"
+    },
+    {
+      "chapter": 13,
+      "firstCue": 690,
+      "lastCue": 696,
+      "startSeconds": 4420,
+      "topic": "先找有关的资料，再考虑放在哪里"
+    },
+    {
+      "chapter": 13,
+      "firstCue": 697,
+      "lastCue": 703,
+      "startSeconds": 4460,
+      "topic": "插到开头为什么会伤到缓存"
+    },
+    {
+      "chapter": 13,
+      "firstCue": 704,
+      "lastCue": 711,
+      "startSeconds": 4515,
+      "topic": "压缩的风险是留下了数据，丢了约束"
+    },
+    {
+      "chapter": 14,
+      "firstCue": 712,
+      "lastCue": 716,
+      "startSeconds": 4568,
+      "topic": "不把整个提示一次塞进模型：让它成为可查询的对象"
+    },
+    {
+      "chapter": 14,
+      "firstCue": 717,
+      "lastCue": 723,
+      "startSeconds": 4598,
+      "topic": "递归是什么意思，返回什么"
+    },
+    {
+      "chapter": 14,
+      "firstCue": 724,
+      "lastCue": 727,
+      "startSeconds": 4645,
+      "topic": "收束：下一讲不再从模型内部讲起"
+    },
+    {
+      "chapter": 14,
+      "firstCue": 728,
+      "lastCue": 728,
+      "startSeconds": 4667,
+      "topic": "掌声"
+    },
+    {
+      "chapter": 14,
+      "firstCue": 729,
+      "lastCue": 729,
+      "startSeconds": 4669,
+      "kind": "empty_terminal_marker",
+      "topic": "面板末项为空；不作课堂发言"
+    }
+  ],
+  "coverage": {
+    "orderedMarkers": 729,
+    "nonemptyCues": 728,
+    "emptyCues": 1,
+    "emptyEndMarker": 4669,
+    "lastNonemptyCue": {
+      "cue": 728,
+      "startSeconds": 4667,
+      "kind": "applause_only"
+    },
+    "lastSpeechCue": {
+      "cue": 727,
+      "startSeconds": 4662,
+      "topic": "道谢"
+    },
+    "lastSpeechCueStart": 4662,
+    "untranscribedTail": [
+      4669,
+      4673
+    ],
+    "untranscribedTailSeconds": 4,
+    "spanSeconds": 4669,
+    "auditedAudioIntervals": [],
+    "audioChecked": false,
+    "videoFramesChecked": false,
+    "inaudibleAtSeconds": [
+      707,
+      753,
+      791,
+      867,
+      899,
+      938,
+      1370,
+      1394,
+      1523,
+      1563,
+      1571
+    ],
+    "inaudibleCues": [
+      113,
+      121,
+      128,
+      142,
+      148,
+      153,
+      219,
+      223,
+      243,
+      249,
+      250
+    ],
+    "inaudibleBasis": "面板 [INAUDIBLE] 并非本次听校的判断；已按可辨回答整理，不补录缺问。",
+    "unverifiedIntervals": [
+      {
+        "startSeconds": 4669,
+        "endSeconds": 4673,
+        "reason": "空标记起至元数据片长无面板文字；未听看，不能推断静音。"
+      }
+    ],
+    "unverifiedAudioVideoRange": [
+      0,
+      4673
+    ],
+    "otherUnclear": [
+      {
+        "cues": [
+          59,
+          64
+        ],
+        "reason": "举手征答无可辨认的学生回答，不倒推发言。"
+      },
+      {
+        "cues": [
+          134,
+          135
+        ],
+        "reason": "beam 的问句用词重复或不全；由问题及答话只辨出如何比较路径。"
+      },
+      {
+        "cues": [
+          223,
+          224
+        ],
+        "reason": "追问的所指缺字；答称数值共用，不能据此把输入激活当固定参数。"
+      },
+      {
+        "cues": [
+          243,
+          251
+        ],
+        "reason": "位置推断补充含局部缺词，发言者身份未标。"
+      },
+      {
+        "cues": [
+          474,
+          475
+        ],
+        "reason": "追问只见一个 Code，不补问题原句。"
+      },
+      {
+        "cues": [
+          488,
+          491
+        ],
+        "reason": "提问字面不完整；按回答保留阶段划分的不确定性。"
+      }
+    ],
+    "timedTeachingBlocks": 82,
+    "applauseOnlyBlocks": 1,
+    "timedNonemptyBlocks": 83,
+    "emptyEndMarkerIsNotSpeech": true
+  },
+  "readings": {
+    "requiredListed": 3,
+    "additionalListed": 0,
+    "editorialSupplement": 0,
+    "requiredReadInPart": 1,
+    "requiredUnread": 2,
+    "additionalRead": 0,
+    "items": [
+      {
+        "sourceId": "reading-lec02-main01",
+        "tier": "required_listed",
+        "title": "Attention Is All You Need",
+        "originalHref": "https://arxiv.org/abs/1706.03762",
+        "fixedVersion": "arXiv:1706.03762v7",
+        "fixedVersionUrl": "https://arxiv.org/abs/1706.03762v7",
+        "versionBasis": "CS329Z 只链接作品，本站复用 CS336 固定 v7。同一份原件未重下。",
+        "raw": "../../stanford-cs336-2026/sources/p1-papers-01-08/paper01-1706.03762v7.pdf",
+        "bytes": 2215244,
+        "sha256": "bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697",
+        "paperPages": 15,
+        "priorCloseReading": "content/stanford-cs336-2026/lectures/lec03/materials.zh.md",
+        "priorReadingPage": "#/c/stanford-cs336-2026/lec/lec03?v=materials",
+        "readScope": "本次核读 PDF pp.3–5 §3.1、§3.2.1–3.2.3（式 1、掩码、多个头、三类注意力）；pp.6–7 §3.5、§4 表 1 和紧邻的复杂度、串行步数与感受野解释。复核 CS336 同版主解 §2–3、§9 和页底范围；不据此宣称全文实读。",
+        "license": "arXiv 非独占分发许可；本站原创导读。"
+      },
+      {
+        "sourceId": "reading-lec02-main02",
+        "tier": "required_listed",
+        "title": "Transformers are RNNs: Fast Autoregressive Transformers with Linear Attention",
+        "originalHref": "https://arxiv.org/abs/2006.16236",
+        "fixedVersion": null,
+        "raw": null,
+        "readScope": "仅核课表主栏书目，未读原作摘要或正文。"
+      },
+      {
+        "sourceId": "reading-lec02-main03",
+        "tier": "required_listed",
+        "title": "Effective Context Engineering for AI Agents",
+        "originalHref": "https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents",
+        "fixedVersion": null,
+        "raw": null,
+        "readScope": "仅核课表主栏书目，未读原作摘要或正文。"
+      }
+    ]
+  },
+  "sourceId": "lec02-captions",
+  "title": "LLMs for Agent Builders: Context Engineering | Stanford CS329Z Lecture 2 with Michael Ryan",
+  "uploader": "Stanford Online",
+  "speakers": [
+    "Michael Ryan"
+  ],
+  "uploadDate": "2026-11-10",
+  "license_mode": "paraphrase_or_close_read_only",
+  "publicationScope": "整讲可用面板的原创中文译述；未听校。最后非空标记为掌声，空标记以后不补写。",
+  "documents": [
+    "lectures/lec02/draft.zh.md",
+    "lectures/lec02/notes.zh.md",
+    "lectures/lec02/materials.zh.md",
+    "lectures/lec02/assets/prefix-choice.svg"
+  ],
+  "slides": {
+    "officialUrl": "https://web.stanford.edu/class/cs329z/slides/lecture02.pdf",
+    "sourceId": "lec02-slides",
+    "acquisition": "fetched",
+    "raw": "raw/p2-lec02/lecture02.pdf",
+    "bytes": 17283240,
+    "pages": 176,
+    "sha256": "2c0a2253011428b32fcb3663fd0a1a8259be1205ad52f62cd811457be01871c4",
+    "pageNumberBasis": "PDF 阅读器页序，从 1 开始；原课件拆为多页连续演示。",
+    "pagesRead": [1, 8, 16, 18, 20, 34, 37, 38, 69, 73, 78, 83, 84, 85, 87, 88, 89, 90, 98, 99, 103, 105, 109, 113, 117, 118, 121, 122, 123, 133, 134, 135, 136, 137, 140, 142, 143, 144, 147, 153, 154, 155, 156, 158, 159, 163, 164, 166, 168, 169, 170, 171, 172, 173, 175, 176],
+    "readScope": "通览 176 页抽取标题；逐页核读 pagesRead 所列页可提取文字。另对第 103、118、142、163、164、166、173 页原 PDF 内嵌图做本地文字识别，按原图中文字行列核对重要数字，不保存图片、外网日志或视频帧；未逐图核读全部 176 页。",
+    "crossChecks": [
+      "p.8、16、18、20：条件概率、to/two、top-p 示例与温度。p.20 的概率同除后归一化不改变分布；采用 cue 97 对 logits 的更正。",
+      "p.69、73、78、87、90：线性注意力的固定状态由键值写入再由 query 读取；cue 298–299 口头次序与较早说明不一致。Kimi K3 示意为 Multi-Head (Latent) Attention，不采用面板 latency 的词义。",
+      "p.98–99：how 的概率 0.0124；所列损失 1.907 与负常用对数一致，不是自然对数。p.103 的 1.4% 分母是初始文档数。p.105 的 EOSHIFT 是数组移位函数说明。",
+      "p.117–118：SWE-smith；SWE-agent-LM-32B 这一行 Lite 30.7、Verified 40.2，不能据此确认 cue 456 的估计基线约 9%。",
+      "p.133–136：缓存 K、V 而非旧注意力权重；草稿模型逐步提议，目标模型批量检查。p.140 的两种回答都得 75；p.142 核对 Agents' Last Exam、GPT-6 Astra、横轴每题费用。p.144 区分 Inkling 长度惩罚与 Kimi K3 离散奖惩和九位教师。",
+      "p.156：可空邮箱与受限意图字段。p.163：经济新闻示例，9 月 2 篇、8 月 1 篇；p.164 的口头准确率是粗读图，不当作精确数据。",
+      "p.166：Terminal-Bench 2，Opus 4.8 上 Pi 和 Codex 同为 72.2%，不是独胜。p.169：前插使旧 K/V 不再匹配；p.173：限定 263k token 的 OOLONG trec_coarse，RLM(GPT-5-mini) 51.1%、GPT-5 34.2%、GPT-5-mini 23.2%。"
+    ]
+  }
+}

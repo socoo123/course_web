@@ -1,0 +1,585 @@
+{
+  "courseId": "stanford-cs329z-2026",
+  "lectureKey": {
+    "id": "lec19",
+    "video_url": "https://youtu.be/qGPH0rxoBwE",
+    "slides_url": "https://web.stanford.edu/class/cs329z/slides/lecture19.pdf"
+  },
+  "videoId": "qGPH0rxoBwE",
+  "verifiedOn": "2026-12-10",
+  "durationSeconds": 3729,
+  "state": "已验收：本讲公开学习内容与已列来源范围；未听校音画。",
+  "collection": {
+    "method": "匿名无窗口 Chromium；初始视频元数据核对 ID 与时长，阻断播放器、媒体与外部导航后读取原站英语 get_panel。未播放、听校、截图或下载音视频。",
+    "track": "英语；本次面板未注明制作者",
+    "transcript": {
+      "raw": "raw/p4-lec19/qGPH0rxoBwE.en.panel.jsonl",
+      "bytes": 91470,
+      "sha256": "a135c2658b823994f1dba3155e6429aac5f278288b0ea8eaff6cda30bc14958e"
+    },
+    "chapters": {
+      "raw": "raw/p4-lec19/chapters.json",
+      "bytes": 1738,
+      "sha256": "4bf3364461d475b98cf9c644b1a2766f13352c856b57133e73937ab4a677a13d"
+    }
+  },
+  "coverage": {
+    "nonempty": 526,
+    "empty": [
+      {
+        "cue": 527,
+        "seconds": 3723
+      }
+    ],
+    "firstNonemptyStart": 0,
+    "lastNonemptyStart": 3718,
+    "lastMarker": 3723,
+    "untranscribedTail": [
+      3723,
+      3729
+    ],
+    "inaudibleMarkers": [
+      {
+        "cue": 237,
+        "start": 1705
+      },
+      {
+        "cue": 238,
+        "start": 1714
+      },
+      {
+        "cue": 313,
+        "start": 2226
+      },
+      {
+        "cue": 314,
+        "start": 2232
+      }
+    ],
+    "endTimes": "面板只有起点；片尾有无发言未知。"
+  },
+  "chapters": [
+    {
+      "chapter": 1,
+      "title": "Chapter 1: Introduction to agents",
+      "startSeconds": 0,
+      "firstCue": 1,
+      "lastCue": 13
+    },
+    {
+      "chapter": 2,
+      "title": "Chapter 2: Proactive agent benefits",
+      "startSeconds": 98,
+      "firstCue": 14,
+      "lastCue": 44
+    },
+    {
+      "chapter": 3,
+      "title": "Chapter 3: Historical context of agents",
+      "startSeconds": 326,
+      "firstCue": 45,
+      "lastCue": 76
+    },
+    {
+      "chapter": 4,
+      "title": "Chapter 4: Designing proactive agents",
+      "startSeconds": 561,
+      "firstCue": 77,
+      "lastCue": 107
+    },
+    {
+      "chapter": 5,
+      "title": "Chapter 5: Always-on agent architectures",
+      "startSeconds": 777,
+      "firstCue": 108,
+      "lastCue": 150
+    },
+    {
+      "chapter": 6,
+      "title": "Chapter 6: General user modeling",
+      "startSeconds": 1082,
+      "firstCue": 151,
+      "lastCue": 251
+    },
+    {
+      "chapter": 7,
+      "title": "Chapter 7: Predicting user actions",
+      "startSeconds": 1812,
+      "firstCue": 252,
+      "lastCue": 328
+    },
+    {
+      "chapter": 8,
+      "title": "Chapter 8: Evaluation of proactive agents",
+      "startSeconds": 2347,
+      "firstCue": 329,
+      "lastCue": 371
+    },
+    {
+      "chapter": 9,
+      "title": "Chapter 9: Scoring and metrics",
+      "startSeconds": 2653,
+      "firstCue": 372,
+      "lastCue": 430
+    },
+    {
+      "chapter": 10,
+      "title": "Chapter 10: Case study: Coco agent",
+      "startSeconds": 3052,
+      "firstCue": 431,
+      "lastCue": 455
+    },
+    {
+      "chapter": 11,
+      "title": "Chapter 11: Privacy and ethics",
+      "startSeconds": 3239,
+      "firstCue": 456,
+      "lastCue": 499
+    },
+    {
+      "chapter": 12,
+      "title": "Chapter 12: System optimization and closure",
+      "startSeconds": 3529,
+      "firstCue": 500,
+      "lastCue": 527
+    }
+  ],
+  "source": "课表行 21（第 19 次讲座）；Stanford Online 视频标题为 Proactive AI Agents: When Should AI Act on Its Own? | Stanford CS329Z Lecture 16 with Diyi Yang，标题的常规课号不是课表主键。视频信息取自本课既有 video-metadata.json。",
+  "timeBasis": "chapters 保留发布者章界（有时早于首条 cue），译述及笔记导航取非空 cue 实际起点。段落按语义归组，跨章的两段保留 first/lastCue 及两端章号。段落覆盖不含独立的无文字终标，不推断逐句结束时刻。",
+  "textReview": {
+    "cueCount": 527,
+    "nonemptyRead": 526,
+    "emptyCount": 1,
+    "lastText": {
+      "cue": 526,
+      "startSeconds": 3718
+    },
+    "lastEmpty": {
+      "cue": 527,
+      "startSeconds": 3723
+    },
+    "gaps": [
+      "cue 237、238：提问中缺声；只保留可辨的记忆过时与冲突问题，以及随后的回答。",
+      "cue 313、314：托管以外的条件、基线比较末尾有不可辨文字；未补缩写。",
+      "面板含其他不确定转写，如 cue 175 的称呼、226 的修饰词、336 的词组；不以猜词还原发言。示范仅依据文字描述，未核画面。",
+      "1:02:03–1:02:09 只有空标记和元数据边界，不知有无声音。"
+    ],
+    "license_mode": "paraphrase_or_close_read_only",
+    "media": "工作端仅离线读主负责人准备的英文面板和章索引；未访问视频、听校、播放、下载音画或截图。",
+    "riskScope": "未访问任何学生提交或校内材料；注入、越权、外发和第三方隐私仅讨论风险、权限与防护。"
+  },
+  "paragraphCoverage": [
+    {
+      "firstCue": 1,
+      "lastCue": 8,
+      "startSeconds": 0,
+      "chapter": 1,
+      "topic": "报告将至，怎样先于请求提供帮助"
+    },
+    {
+      "firstCue": 9,
+      "lastCue": 13,
+      "startSeconds": 54,
+      "chapter": 1,
+      "topic": "产品实例与主动性判别"
+    },
+    {
+      "firstCue": 14,
+      "lastCue": 20,
+      "startSeconds": 102,
+      "chapter": 2,
+      "topic": "模型、成本、工具和跨会话记忆"
+    },
+    {
+      "firstCue": 21,
+      "lastCue": 34,
+      "startSeconds": 147,
+      "chapter": 2,
+      "topic": "两种约会邮件处理及最后决定权"
+    },
+    {
+      "firstCue": 35,
+      "lastCue": 44,
+      "startSeconds": 247,
+      "chapter": 2,
+      "topic": "后台生产力和提示负担"
+    },
+    {
+      "firstCue": 45,
+      "lastCue": 54,
+      "startSeconds": 326,
+      "chapter": 3,
+      "topic": "用户已有知识、保存文档的不同方法"
+    },
+    {
+      "firstCue": 55,
+      "lastCue": 59,
+      "startSeconds": 401,
+      "chapter": 3,
+      "topic": "界面智能体从重复行为学习"
+    },
+    {
+      "firstCue": 60,
+      "lastCue": 69,
+      "startSeconds": 444,
+      "chapter": 3,
+      "topic": "目标与行动的四种交叉结果"
+    },
+    {
+      "firstCue": 70,
+      "lastCue": 82,
+      "startSeconds": 502,
+      "chapter": 3,
+      "endChapter": 4,
+      "topic": "不确定性、社会行为、推荐背景"
+    },
+    {
+      "firstCue": 83,
+      "lastCue": 94,
+      "startSeconds": 605,
+      "chapter": 4,
+      "topic": "观察、建模、可选预测和行动"
+    },
+    {
+      "firstCue": 95,
+      "lastCue": 107,
+      "startSeconds": 680,
+      "chapter": 4,
+      "topic": "新增的触发、中断门与反馈"
+    },
+    {
+      "firstCue": 108,
+      "lastCue": 118,
+      "startSeconds": 779,
+      "chapter": 5,
+      "topic": "手机、本地网关和云推理"
+    },
+    {
+      "firstCue": 119,
+      "lastCue": 132,
+      "startSeconds": 848,
+      "chapter": 5,
+      "topic": "任务配置、日程和唤醒代理"
+    },
+    {
+      "firstCue": 133,
+      "lastCue": 143,
+      "startSeconds": 944,
+      "chapter": 5,
+      "topic": "短运行、长等待、权限与发件箱"
+    },
+    {
+      "firstCue": 144,
+      "lastCue": 150,
+      "startSeconds": 1020,
+      "chapter": 5,
+      "topic": "跟踪一个事件和用户回信"
+    },
+    {
+      "firstCue": 151,
+      "lastCue": 159,
+      "startSeconds": 1082,
+      "chapter": 6,
+      "topic": "三种常驻设计与带置信度的命题"
+    },
+    {
+      "firstCue": 160,
+      "lastCue": 172,
+      "startSeconds": 1142,
+      "chapter": 6,
+      "topic": "食谱与关于授课者的推断"
+    },
+    {
+      "firstCue": 173,
+      "lastCue": 180,
+      "startSeconds": 1233,
+      "chapter": 6,
+      "topic": "幻灯片停滞与给学生的消息草稿"
+    },
+    {
+      "firstCue": 181,
+      "lastCue": 189,
+      "startSeconds": 1300,
+      "chapter": 6,
+      "topic": "观察、审计、提议、检索与修订"
+    },
+    {
+      "firstCue": 190,
+      "lastCue": 205,
+      "startSeconds": 1362,
+      "chapter": 6,
+      "topic": "从 Clippy 到干预的两种期望效用"
+    },
+    {
+      "firstCue": 206,
+      "lastCue": 213,
+      "startSeconds": 1477,
+      "chapter": 6,
+      "topic": "以用户模型代替逐一构造参数模型"
+    },
+    {
+      "firstCue": 214,
+      "lastCue": 225,
+      "startSeconds": 1543,
+      "chapter": 6,
+      "topic": "邮件命题评测与主动助手形成性试用"
+    },
+    {
+      "firstCue": 226,
+      "lastCue": 236,
+      "startSeconds": 1628,
+      "chapter": 6,
+      "topic": "搬家计划与主动发现任务"
+    },
+    {
+      "firstCue": 237,
+      "lastCue": 249,
+      "startSeconds": 1705,
+      "chapter": 6,
+      "topic": "问答：过时、冲突与语境"
+    },
+    {
+      "firstCue": 250,
+      "lastCue": 263,
+      "startSeconds": 1798,
+      "chapter": 6,
+      "endChapter": 7,
+      "topic": "预测是否必需、收到导师消息的例子"
+    },
+    {
+      "firstCue": 264,
+      "lastCue": 279,
+      "startSeconds": 1896,
+      "chapter": 7,
+      "topic": "白做的纠错与时间窗口"
+    },
+    {
+      "firstCue": 280,
+      "lastCue": 286,
+      "startSeconds": 2009,
+      "chapter": 7,
+      "topic": "屏幕、点击、滚动与数据规模"
+    },
+    {
+      "firstCue": 287,
+      "lastCue": 297,
+      "startSeconds": 2063,
+      "chapter": 7,
+      "topic": "LongNAP 的上下文学习动机"
+    },
+    {
+      "firstCue": 298,
+      "lastCue": 310,
+      "startSeconds": 2135,
+      "chapter": 7,
+      "topic": "用实际未来打分与检索过程"
+    },
+    {
+      "firstCue": 311,
+      "lastCue": 316,
+      "startSeconds": 2218,
+      "chapter": 7,
+      "topic": "模型部署限制与用户间差异"
+    },
+    {
+      "firstCue": 317,
+      "lastCue": 328,
+      "startSeconds": 2264,
+      "chapter": 7,
+      "topic": "跨日检索、问卷和房源的预测"
+    },
+    {
+      "firstCue": 329,
+      "lastCue": 335,
+      "startSeconds": 2351,
+      "chapter": 8,
+      "topic": "问答：Screenomics 与 20 名受试者"
+    },
+    {
+      "firstCue": 336,
+      "lastCue": 348,
+      "startSeconds": 2391,
+      "chapter": 8,
+      "topic": "问答：客观的描述也可能令人不适"
+    },
+    {
+      "firstCue": 349,
+      "lastCue": 366,
+      "startSeconds": 2496,
+      "chapter": 8,
+      "topic": "问答：与社交推荐的范围差异"
+    },
+    {
+      "firstCue": 367,
+      "lastCue": 371,
+      "startSeconds": 2612,
+      "chapter": 8,
+      "topic": "问答：用户模拟与数字孪生的可能性"
+    },
+    {
+      "firstCue": 372,
+      "lastCue": 389,
+      "startSeconds": 2653,
+      "chapter": 9,
+      "topic": "时机、内容、专心写作与急事"
+    },
+    {
+      "firstCue": 390,
+      "lastCue": 397,
+      "startSeconds": 2765,
+      "chapter": 9,
+      "topic": "接受或拒绝作为奖励"
+    },
+    {
+      "firstCue": 398,
+      "lastCue": 406,
+      "startSeconds": 2822,
+      "chapter": 9,
+      "topic": "合成环境的事件循环"
+    },
+    {
+      "firstCue": 407,
+      "lastCue": 416,
+      "startSeconds": 2886,
+      "chapter": 9,
+      "topic": "奖励裁判与受测助手、误报"
+    },
+    {
+      "firstCue": 417,
+      "lastCue": 430,
+      "startSeconds": 2956,
+      "chapter": 9,
+      "topic": "时机和内容分项、代理标签局限"
+    },
+    {
+      "firstCue": 431,
+      "lastCue": 441,
+      "startSeconds": 3055,
+      "chapter": 10,
+      "topic": "Coco 的本地观察者和按需执行者"
+    },
+    {
+      "firstCue": 442,
+      "lastCue": 447,
+      "startSeconds": 3135,
+      "chapter": 10,
+      "topic": "用户反应、改写与工作流反馈"
+    },
+    {
+      "firstCue": 448,
+      "lastCue": 455,
+      "startSeconds": 3181,
+      "chapter": 10,
+      "topic": "一周十人的时机代理指标"
+    },
+    {
+      "firstCue": 456,
+      "lastCue": 465,
+      "startSeconds": 3246,
+      "chapter": 11,
+      "topic": "安装的信任门槛、情境完整性"
+    },
+    {
+      "firstCue": 466,
+      "lastCue": 479,
+      "startSeconds": 3314,
+      "chapter": 11,
+      "topic": "Muse 争议、受众、旁观者与敏感推断"
+    },
+    {
+      "firstCue": 480,
+      "lastCue": 499,
+      "startSeconds": 3400,
+      "chapter": 11,
+      "topic": "错误披露、注入风险与具体防护"
+    },
+    {
+      "firstCue": 500,
+      "lastCue": 509,
+      "startSeconds": 3530,
+      "chapter": 12,
+      "topic": "DGX Spark 上的观察者与训练/推理切换"
+    },
+    {
+      "firstCue": 510,
+      "lastCue": 519,
+      "startSeconds": 3609,
+      "chapter": 12,
+      "topic": "何时打断、记忆边界与负担能力"
+    },
+    {
+      "firstCue": 520,
+      "lastCue": 526,
+      "startSeconds": 3676,
+      "chapter": 12,
+      "topic": "平台激励、旁观者及结课致谢"
+    }
+  ],
+  "slides": {
+    "url": "https://web.stanford.edu/class/cs329z/slides/lecture19.pdf",
+    "raw": "raw/p4-lec19/lecture19.pdf",
+    "pages": 59,
+    "bytes": 5389003,
+    "headContentLength": 5389003,
+    "sha256": "b0777ad378190f389b23c5a6fba1595fa3f4114e7b437dd2f2152f810191de6f",
+    "acquisition": "fetched",
+    "readPages": "pdfinfo 核页数及字节；pdftotext 的页题定位全讲。另读文字层第 4、8–20、22、25–27、29、32–38、40–50、52–56、58 页（部分只有标题），未作课件图片或视频核图。",
+    "use": "第 10、16、19、27、42、50、56 页用于 GOMS/KLM、中断门/发件箱、期望效用、奖励模型 F1、Coco 代理 F1、端侧训练/推理术语校订；不作补造字幕或时间的依据。",
+    "license_mode": "paraphrase_or_close_read_only"
+  },
+  "readings": {
+    "requiredListed": 1,
+    "additionalListed": 2,
+    "requiredReadInPart": 1,
+    "additionalReadInPart": 1,
+    "unreadRequired": 0,
+    "unreadAdditional": 1,
+    "items": [
+      {
+        "sourceId": "reading-lec19-main01",
+        "tier": "required_listed",
+        "originalHref": "https://arxiv.org/abs/2505.10831",
+        "pinned": "https://arxiv.org/abs/2505.10831v1",
+        "title": "Creating General User Models from Computer Use",
+        "raw": "raw/p4-lec19/2505.10831v1.pdf",
+        "pages": 22,
+        "bytes": 17349185,
+        "sha256": "1f7aa0ce976eba3732b6aa91fa5f379fb397b3015b9d8fb834856e118345c0a4",
+        "read_scope": "v1 §4.3.1–2（PDF 7–8 页）；§5.1–5.5、图 4（9–11 页）；§6、表 1、图 5–6（11–13 页）；§8.1–8.3（14–15 页）。邮件准确率/校准、五人试用分别说明，v1 所载 1+4 天与课堂口述分列。",
+        "license_mode": "paraphrase_or_close_read_only",
+        "licenseBasis": "v1 条目标示 arXiv 非独占分发许可；不翻印原文或图表。"
+      },
+      {
+        "sourceId": "reading-lec19-additional01",
+        "tier": "additional_listed",
+        "originalHref": "https://arxiv.org/abs/2603.05923",
+        "pinned": "https://arxiv.org/abs/2603.05923v1",
+        "title": "Learning Next Action Predictors from Human-Computer Interaction",
+        "raw": "raw/p4-lec19/2603.05923v1.pdf",
+        "pages": 32,
+        "bytes": 4126891,
+        "sha256": "6dd5e555b8293ba6ed7e804bf526c8022558a10f30a91002d734853a640ad33b",
+        "read_scope": "v1 §5.1–5.3、§6 单用户时间外推与表 3–4（PDF 10–12 页）：16/8 事件、两种样本拆分、相似度、人工比较、相对增幅。不是整篇评述或重跑。",
+        "license_mode": "paraphrase_or_close_read_only"
+      },
+      {
+        "sourceId": "reading-lec19-additional02",
+        "tier": "additional_listed",
+        "originalHref": "https://github.com/openclaw/openclaw",
+        "pinned": null,
+        "read_scope": "仅核课表书目，未访问或运行源码，未按提交精读。"
+      }
+    ]
+  },
+  "execution": "not_run",
+  "readingTiers": {
+    "required_listed": [
+      "https://arxiv.org/abs/2505.10831"
+    ],
+    "additional_listed": [
+      "https://arxiv.org/abs/2603.05923",
+      "https://github.com/openclaw/openclaw"
+    ]
+  },
+  "batchAcceptance": "p4-acceptance.json"
+}

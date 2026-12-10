@@ -1,0 +1,419 @@
+{
+  "phase": "P1",
+  "courseId": "stanford-cs329z-2026",
+  "officialTerm": "Stanford CS329Z Fall 2026",
+  "verifiedOn": "2026-12-09",
+  "reviewers": {
+    "rag": {
+      "model": "openai-codex/gpt-6.2-astra",
+      "effort": "xhigh"
+    },
+    "timeline": {
+      "model": "openai-codex/gpt-6.2-astra",
+      "effort": "xhigh"
+    },
+    "hw1": {
+      "model": "openai-codex/gpt-6.2-astra",
+      "effort": "xhigh"
+    }
+  },
+  "predecessor": "p0-acceptance.json",
+  "lecture14SpotCheck": {
+    "id": "lec14",
+    "sourceTitle": "📺 Fireside Chat with Andrew Ng",
+    "date": "2026-11-09",
+    "video": "https://youtu.be/aDHf1r6ZZRA",
+    "durationSeconds": 4250,
+    "slides_url": null,
+    "listedReadings": 0,
+    "negativeControlHttpStatus": 404,
+    "check": "课表与 P0 播放器字段对照。课表列吴恩达，录像标题列 Diyi Yang 为对谈者；不将本条编为常规课号，不创建正文。"
+  },
+  "homework": {
+    "sourceId": "hw1-harness",
+    "releaseScope": "partial_sample",
+    "commit": "95f4cb7bfe28a27a7cf5bcb1eccb1aaaf1385eb3",
+    "documentVersion": "Fall 2026 · v26.1.0",
+    "scope": [
+      "17 个题框定位到手册、计分 118：第 1–15 题自动评测 88 分（确定性 48，live 40），第 16–17 题 30 分。",
+      "已交付第 3 题 bm25，§4.3 p.8–9 评分式和第 9 页题框的接口、索引限制与验收判据；其他 16 题只有地图，不是完整译文。",
+      "指导为原创五封微型邮件，仅推演词频、文档频率、词长、候选、并列与两种 ID 的交接；非课程 fixture 与运行结果。"
+    ],
+    "sources": [
+      {
+        "sourceId": "hw1-handout",
+        "url": "https://raw.githubusercontent.com/cs329z/assignment1-harness/95f4cb7bfe28a27a7cf5bcb1eccb1aaaf1385eb3/cs329z_assignment1_harness.pdf",
+        "raw": "raw/p0-c/hw1/cs329z_assignment1_harness.pdf",
+        "sha256": "304eb36ef7bedbb88e288ffd2acf68e96e665872da0a61f4a3c20c1b9eb23888",
+        "bytes": 432209,
+        "contentLength": 432209,
+        "pages": 26,
+        "read_scope": "p.1–5 作业总则与两类测试；§3 两种档案的区别；p.6–24 核对 17 个题框的原编号、ID、节号、所在页、分值与交付；p.8–9 §4.3 原公式、第 3 题要求；p.9–10 §4.4 接口交接；p.25 §7 总分与致谢。文本核对，不声称逐页视觉审校。"
+      },
+      {
+        "sourceId": "hw1-license",
+        "url": "https://raw.githubusercontent.com/cs329z/assignment1-harness/95f4cb7bfe28a27a7cf5bcb1eccb1aaaf1385eb3/LICENSE",
+        "raw": "raw/p0-c/hw1/LICENSE.txt",
+        "sha256": "f028adc749f5d0951569365ebbf13b595c7b3129a2a2a68ed32bfe4410092ed5",
+        "bytes": 1063,
+        "read_scope": "全部 21 行：版权、许可条件、免责；结合手册 p.25 对第一方文档署名。"
+      },
+      {
+        "sourceId": "hw1-adapters",
+        "url": "https://raw.githubusercontent.com/cs329z/assignment1-harness/95f4cb7bfe28a27a7cf5bcb1eccb1aaaf1385eb3/cs329z_hw1/adapters.py",
+        "raw": "raw/p0-c/hw1/cs329z_hw1/adapters.py.txt",
+        "sha256": "a0c50e10990658130cdf2f0b809f3ee74b6169fb5b8ad53c7572c6278ce40727",
+        "bytes": 17464,
+        "read_scope": "模块开头的评分入口约定；L85–141 的 BM25 建索引、排序、空输入与 run_email_qa 的搜索次数和 support 合同。"
+      },
+      {
+        "sourceId": "hw1-types",
+        "url": "https://raw.githubusercontent.com/cs329z/assignment1-harness/95f4cb7bfe28a27a7cf5bcb1eccb1aaaf1385eb3/cs329z_hw1/types.py",
+        "raw": "raw/p0-c/hw1/cs329z_hw1/types.py.txt",
+        "sha256": "7bd14c9a4c099efa0a1ed15e3e9f5e84946b6e8f5a12b351a432638017b16ffb",
+        "bytes": 5429,
+        "read_scope": "模块开头与 L20–39：消息、LMCallable、Email 是字典及字符串 ID。"
+      },
+      {
+        "sourceId": "hw1-test-bm25",
+        "url": "https://raw.githubusercontent.com/cs329z/assignment1-harness/95f4cb7bfe28a27a7cf5bcb1eccb1aaaf1385eb3/tests/test_bm25.py",
+        "raw": "raw/p0-c/hw1/tests/test_bm25.py.txt",
+        "sha256": "fe109e033c59ccfa31f384e24c7d5a6831c5bcfd93275511909da543f17c62a9",
+        "bytes": 10101,
+        "read_scope": "L1–262 全文静读：玩具语料精度、类型、并列与边界，稀有词五次取最快、档案召回和时间门槛；未运行。"
+      },
+      {
+        "sourceId": "hw1-test-thresholds",
+        "url": "https://raw.githubusercontent.com/cs329z/assignment1-harness/95f4cb7bfe28a27a7cf5bcb1eccb1aaaf1385eb3/tests/thresholds.py",
+        "raw": "raw/p0-c/hw1/tests/thresholds.py.txt",
+        "sha256": "4f9e0a5ed87347be373c745b2377f057f3fb4af018cf4d46355e33f461a17005",
+        "bytes": 875,
+        "read_scope": "15 行中的 EMAIL_QA_MIN_ACCURACY，结合手册 §4.4 的题量和依据邮件条件。"
+      },
+      {
+        "sourceId": "hw1-readme",
+        "url": "https://raw.githubusercontent.com/cs329z/assignment1-harness/95f4cb7bfe28a27a7cf5bcb1eccb1aaaf1385eb3/README.md",
+        "raw": "raw/p0-c/hw1/README.md.txt",
+        "sha256": "73ca22a1806e1e96dc1d587f83ed69e5b8584cc6d9856cfe5eb4a3721290626a",
+        "bytes": 11747,
+        "read_scope": "Tests 节 L52–83：不调模型的默认检查、真实模型计费与切片；预算说明另据手册 p.4。"
+      }
+    ],
+    "execution": "not_run"
+  },
+  "transcript": {
+    "lectureKey": {
+      "id": "lec03",
+      "video_url": "https://youtu.be/psLc-46GqY0",
+      "slides_url": "https://web.stanford.edu/class/cs329z/slides/lecture03.pdf"
+    },
+    "evidence": {
+      "method": "在课表所指视频的已冻结 watch URL 上做不跟随跳转的 HEAD（200，无重定向）。新建无登录的 Orca 隔离配置及单个标签，在同一观看页展开说明，点“内容转文字”，直接读取所显示英文转写条目的时间与语义。未重复 P0 的 timedtext 请求。",
+      "p0Probe": "P0 的非 ASR 英文轨 timedtext 返回 200、正文 0 字节；此处不更改那次结果。P1 的证据来自正常公开视频页面的转写控件，不是从该端点下载。",
+      "readScope": "仅 34:19–38:38 用于课堂译述。以面板条目起点作半开区间的分界，读了区间内 35 条英文条目，38:38 的下一条只用于界定终点。未取得或验证逐条结束时间。",
+      "checkedIntervalsSeconds": [
+        [
+          2059,
+          2318
+        ]
+      ],
+      "uncheckedIntervalsSeconds": [
+        [
+          0,
+          2059
+        ],
+        [
+          2318,
+          4591
+        ]
+      ],
+      "coveredSeconds": 259,
+      "facts": [
+        {
+          "startSec": 2059,
+          "endSecExclusive": 2184,
+          "meaning": "晚切块先利用整篇上下文做编码，再按片段取表示。课堂所示比较中，小块的相对改善更明显。"
+        },
+        {
+          "startSec": 2184,
+          "endSecExclusive": 2274,
+          "meaning": "RAPTOR 把片段编码、聚类、摘要，再对摘要重复该过程；查询可跨层检索，让细节和主题匹配不同层。"
+        },
+        {
+          "startSec": 2274,
+          "endSecExclusive": 2318,
+          "meaning": "《灰姑娘》的主题与结局问题用于比较叶节点和上层摘要能提供的证据；知道最后发生了什么不等于解释整个过程。"
+        }
+      ],
+      "gaps": "未独立听校讲话、核对实拍画面或判定面板英文对应人工还是 ASR 轨；区间外不作时间轴或授课内容断言。P0 冻结时长为 4591 秒，播放器可见时间上限为 1:16:30，保留 1 秒显示差异。",
+      "avCheckedIntervalsSeconds": [],
+      "newRaw": null
+    },
+    "license": {
+      "mode": "paraphrase_or_close_read_only",
+      "basis": "P0 未见该录像明示的开放许可；面板提供字幕不等于授予 Creative Commons 许可。仅发布限时原创中文译述，不发布字幕、截图或媒体。"
+    }
+  },
+  "exclusions": [
+    "未采集学生提交、校内平台、其他讲课件或第三方邮件库；未运行模型或作业。"
+  ],
+  "nextPhase": {
+    "P2": "not_started",
+    "requiresUserConfirmation": true
+  },
+  "reading": {
+    "sourceId": "reading-lec03-main02",
+    "title": "Dense Passage Retrieval for Open-Domain Question Answering",
+    "originalUrl": "https://arxiv.org/abs/2004.04906",
+    "editionUrl": "https://arxiv.org/abs/2004.04906v3",
+    "finalUrl": "https://arxiv.org/pdf/2004.04906",
+    "availability": "listed",
+    "acquisition": "fetched",
+    "version": "arXiv:2004.04906v3 [cs.CL], 30 Sep 2020；版本由摘要页提交史及本地 PDF 首页同时核对，非按 EMNLP 排印页码。",
+    "landing": {
+      "raw": "raw/p1-rag/dpr-abs.html",
+      "sha256": "769c22fd7b352a6d61add95a3116af5d85f4e1f540f9d52a6faa392999ed5aab",
+      "httpStatus": 200,
+      "contentLength": 41975,
+      "bytes": 41975
+    },
+    "raw": "raw/p1-rag/dpr-2004.04906v3.pdf",
+    "sha256": "3e67fc1a9977715acf722d85f0b7d124b03715e975f6310a4d6c12094190912f",
+    "httpStatus": 200,
+    "contentLength": 383508,
+    "bytes": 383508,
+    "pages": 13,
+    "read_scope": "主读 §3.1–3.2，pp.2–4，式 1/2；§5.2，pp.5–6，选读批内负例分析及表 3。核对 §2 p.2 的问题级检索命中口径、§4.1 p.4 的英文维基与 100 词切块设置；不是全文精读。",
+    "verifiedFacts": [
+      "问题与段落用独立编码器，内积排序；基础批内设置每行 B−1 个其他正例作负例。",
+      "表 3：Natural Questions dev，31、31+32、31+64 三行 Top-20 分别为 70.8%、77.3%、76.4%，不是端到端生成结果。"
+    ],
+    "license_mode": "paraphrase_or_close_read_only",
+    "license_basis": "arXiv 作者条目链接 http://arxiv.org/licenses/nonexclusive-distrib/1.0/；该分发许可不等于第三方全文翻译权。仅原创解读与选定实验证据，不重印论文图表。"
+  },
+  "readingCoverage": {
+    "requiredListed": 3,
+    "readInPart": 1,
+    "others": [
+      {
+        "sourceId": "reading-lec03-main01",
+        "title": "RAG",
+        "originalUrl": "https://arxiv.org/abs/2005.11401",
+        "acquisition": null,
+        "read_scope": "仅课表书目，未请求、未读原作。"
+      },
+      {
+        "sourceId": "reading-lec03-main03",
+        "title": "ColBERT",
+        "originalUrl": "https://arxiv.org/abs/2004.12832",
+        "acquisition": null,
+        "read_scope": "仅课表书目，未请求、未读原作。"
+      }
+    ]
+  },
+  "slides": {
+    "sourceId": "lec03-slides",
+    "originalUrl": "https://web.stanford.edu/class/cs329z/slides/lecture03.pdf",
+    "finalUrl": "https://web.stanford.edu/class/cs329z/slides/lecture03.pdf",
+    "availability": "listed",
+    "acquisition": "fetched",
+    "version": "2026 秋季课表 L03，课件封面 RAG + Agents / Diyi Yang；以本文件 SHA-256 固定。",
+    "lastModified": "Fri, 02 Oct 2026 17:21:02 GMT",
+    "raw": "raw/p1-rag/lecture03.pdf",
+    "sha256": "7122e4166f03337c4ff9763646506fd25b30979c076b7649fa7fb07117bf5fab",
+    "bytes": 3742107,
+    "pages": 63,
+    "pdfinfoVersion": "1.7",
+    "lengthCheck": {
+      "p0HeadContentLength": 3742107,
+      "retainedPrefixBytes": 1671168,
+      "resumeStatus": 206,
+      "resumeContentLength": 2070939,
+      "resumeBytes": 2070939,
+      "contentRange": "bytes 1671168-3742106/3742107",
+      "result": "无跳转 GET；首个 Python 请求中断且未留文件；完整流重取中断后保留前缀，以 P0 Last-Modified 作 If-Range 续传。末段实收等于该 206 响应的 Content-Length；合并长度同时等于 Content-Range 总长和 P0 HEAD Content-Length；未取得首次完整 GET 的长度响应头记录。"
+    },
+    "read_scope": "扫描 63 页文本标题用于定位；实读可提取文字 p.1 封面、p.13 检索和阅读、pp.24–25 切块、pp.45–46 检索指标、p.50 编码与重排；另看 pp.43、54 文字，不以图像或延迟数字作证。页码为 PDF 物理页，不沿用页脚。",
+    "license_mode": "paraphrase_or_close_read_only",
+    "license_basis": "课表链接及所读段落未提供本站开放复用依据；不复制图或大段原文，不由页码推课堂时间。"
+  },
+  "notesBasis": "四份借阅通知及 ID、候选排序、反事实及 SVG 均自拟；非课堂记录、模型评测或 HW1 答案。",
+  "partialOrNotRun": [
+    "仅 L03 有讲座正文：其余 18 讲只建导航。",
+    "L03 有限译述依据 259 秒公开英语转写，未核音画；P0 空正文的观察不被覆盖。",
+    "HW1 仅第 3 题节译与指导；HW2 与课程项目只有目录。",
+    "未执行课程实验、未使用学生提交物，未发布站点或提交 Git。"
+  ],
+  "result": "P1 样章通过；仅本地交付，未推进 P2。",
+  "pageFiles": [
+    "resources.zh.md",
+    "lectures/lec03/draft.zh.md",
+    "lectures/lec03/materials.zh.md",
+    "lectures/lec03/notes.zh.md",
+    "labs/hw1-harness/guide.zh.md",
+    "labs/hw1-harness/lab.zh.md"
+  ],
+  "artifacts": {
+    "resources": "公共资料与学习导航",
+    "lecture03": "原创笔记 + 有限字幕译述 + DPR 定节精读",
+    "hw1": "partial_sample：17 题地图，第 3 题节译与指导"
+  },
+  "validation": {
+    "static": {
+      "videoHeadersMetadata": 19,
+      "lectureBodies": 3,
+      "labBodies": 2,
+      "pageFiles": [
+        "resources.zh.md",
+        "lectures/lec03/draft.zh.md",
+        "lectures/lec03/materials.zh.md",
+        "lectures/lec03/notes.zh.md",
+        "labs/hw1-harness/guide.zh.md",
+        "labs/hw1-harness/lab.zh.md"
+      ],
+      "localFigures": [
+        "lectures/lec03/assets/rule-boundary.svg"
+      ],
+      "internalDocumentLinks": 4,
+      "projectNum": 0,
+      "rawInputsPubliclyGlobbed": 0
+    },
+    "sourceToPage": {
+      "cueSegments": 3,
+      "checkedSeconds": 259,
+      "uncheckedSeconds": 4332,
+      "homeworkProblems": 17,
+      "homeworkPoints": 118,
+      "hw1SourceHashes": 7,
+      "lec03RawHashes": 3
+    },
+    "build": {
+      "command": "npm run build",
+      "result": "pass",
+      "warning": "Vite 提示部分全站 chunk 超过 1500 kB；构建成功。"
+    },
+    "browser": {
+      "renderedVideoHeaders": [
+        "lec01",
+        "lec02",
+        "lec03",
+        "lec04",
+        "lec05",
+        "lec06",
+        "lec07",
+        "lec08",
+        "lec09",
+        "lec10",
+        "lec11",
+        "lec12",
+        "lec13",
+        "lec14",
+        "lec15",
+        "lec16",
+        "lec17",
+        "lec18",
+        "lec19"
+      ],
+      "layouts": [
+        {
+          "width": 1440,
+          "path": "course",
+          "heading": "AI 智能体工程",
+          "firstSection": "先试一讲：答案错了，先改哪一步？",
+          "documentWidth": 1440
+        },
+        {
+          "width": 1440,
+          "path": "/lec/lec03?v=notes",
+          "heading": "检索增强生成：从分块到重排",
+          "firstSection": "先定义什么才算答对",
+          "documentWidth": 1440
+        },
+        {
+          "width": 1440,
+          "path": "/lec/lec03?v=draft",
+          "heading": "检索增强生成：从分块到重排",
+          "firstSection": "34:19–36:24　晚切块：检索的还是片段，改变的是编码顺序",
+          "documentWidth": 1440
+        },
+        {
+          "width": 1440,
+          "path": "/lec/lec03?v=materials",
+          "heading": "检索增强生成：从分块到重排",
+          "firstSection": "只在查询到来后算一侧",
+          "documentWidth": 1440
+        },
+        {
+          "width": 1440,
+          "path": "/lab/hw1-harness?v=zh",
+          "heading": "搭建智能体运行框架",
+          "firstSection": "17 道题分别交付什么",
+          "documentWidth": 1440
+        },
+        {
+          "width": 1440,
+          "path": "/lab/hw1-harness?v=guide",
+          "heading": "搭建智能体运行框架",
+          "firstSection": "先把邮件编号和列表位置分开",
+          "documentWidth": 1440
+        },
+        {
+          "width": 390,
+          "path": "course",
+          "heading": "AI 智能体工程",
+          "firstSection": "先试一讲：答案错了，先改哪一步？",
+          "documentWidth": 390
+        },
+        {
+          "width": 390,
+          "path": "/lec/lec03?v=notes",
+          "heading": "检索增强生成：从分块到重排",
+          "firstSection": "先定义什么才算答对",
+          "documentWidth": 390
+        },
+        {
+          "width": 390,
+          "path": "/lec/lec03?v=draft",
+          "heading": "检索增强生成：从分块到重排",
+          "firstSection": "34:19–36:24　晚切块：检索的还是片段，改变的是编码顺序",
+          "documentWidth": 390
+        },
+        {
+          "width": 390,
+          "path": "/lec/lec03?v=materials",
+          "heading": "检索增强生成：从分块到重排",
+          "firstSection": "只在查询到来后算一侧",
+          "documentWidth": 390
+        },
+        {
+          "width": 390,
+          "path": "/lab/hw1-harness?v=zh",
+          "heading": "搭建智能体运行框架",
+          "firstSection": "17 道题分别交付什么",
+          "documentWidth": 390
+        },
+        {
+          "width": 390,
+          "path": "/lab/hw1-harness?v=guide",
+          "heading": "搭建智能体运行框架",
+          "firstSection": "先把邮件编号和列表位置分开",
+          "documentWidth": 390
+        }
+      ],
+      "externalVideoLoads": 0,
+      "videoClick": {
+        "newTab": true,
+        "noteRemained": true,
+        "targetHref": "https://youtu.be/psLc-46GqY0",
+        "destination": "external navigation blocked before transmission; no remote page or playback"
+      }
+    },
+    "procedure": [
+      "从目录实际点击 CS329Z 卡片，逐讲核对 19 个页头 href、_blank、核实过的时长，元数据语言 en。",
+      "使用真实 Chromium 无头上下文验证 1440×900 与 390×844 的 6 个文档、横向宽度、图片、公式及项目 LAB 0。人工查看两张 L03 课程页面截图。",
+      "代表性视频按钮的点击在仅允许 localhost 的无头上下文执行：观察新标签与原笔记保留，外部请求在发送前拦截，未访问/播放视频。",
+      "逐项核对 17 个 HW1 任务 ID 与总分、3 个半开字幕片段、7 个 HW1 及 3 个 L03 原件哈希；核对所有新增文档的相对图和站内材料链接。",
+      "仅按单文件纳入 sources/p1-acceptance.json；raw/ 不追踪，未把截图、原件或去版权转码纳入。"
+    ]
+  }
+}

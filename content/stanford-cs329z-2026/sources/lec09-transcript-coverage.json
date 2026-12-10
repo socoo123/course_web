@@ -1,0 +1,781 @@
+{
+  "courseId": "stanford-cs329z-2026",
+  "lectureKey": {
+    "id": "lec09",
+    "video_url": "https://youtu.be/e_m99aR7_3Q",
+    "slides_url": "https://web.stanford.edu/class/cs329z/slides/lecture09.pdf"
+  },
+  "videoId": "e_m99aR7_3Q",
+  "verifiedOn": "2026-12-10",
+  "durationSeconds": 4834,
+  "state": "已验收：本讲公开学习内容与已列来源范围；未听校音画。",
+  "collection": {
+    "method": "匿名无窗口 Chromium；初始视频元数据核对 ID 与时长，阻断播放器、媒体与外部导航后读取原站英语 get_panel。未播放、听校、截图或下载音视频。",
+    "track": "英语；本次面板未注明制作者",
+    "transcript": {
+      "raw": "raw/p2-lec09/e_m99aR7_3Q.en.panel.jsonl",
+      "bytes": 140275,
+      "sha256": "d9f3829ba5b3110c7fb850b3c4e391d02d44b7b7b5dc0e6989d1f0bdb320ecd9"
+    },
+    "chapters": {
+      "raw": "raw/p2-lec09/chapters.json",
+      "bytes": 2705,
+      "sha256": "915e3e0f0729ed7f8ece988a03aa5c75d288ef8e4ac342787b6250f73413fe5c"
+    }
+  },
+  "coverage": {
+    "nonempty": 741,
+    "empty": [
+      {
+        "cue": 742,
+        "seconds": 4829
+      }
+    ],
+    "firstNonemptyStart": 0,
+    "lastNonemptyStart": 4824,
+    "lastMarker": 4829,
+    "untranscribedTail": [
+      4829,
+      4834
+    ],
+    "inaudibleMarkers": [],
+    "endTimes": "面板只有起点；片尾有无发言未知。"
+  },
+  "chapters": [
+    {
+      "chapter": 1,
+      "title": "Chapter 1: Introduction to optimization",
+      "startSeconds": 0,
+      "firstCue": 1,
+      "lastCue": 42
+    },
+    {
+      "chapter": 2,
+      "title": "Chapter 2: Conditions for optimization",
+      "startSeconds": 272,
+      "firstCue": 43,
+      "lastCue": 68
+    },
+    {
+      "chapter": 3,
+      "title": "Chapter 3: When to optimize AI systems",
+      "startSeconds": 447,
+      "firstCue": 69,
+      "lastCue": 92
+    },
+    {
+      "chapter": 4,
+      "title": "Chapter 4: Few-shot prompt optimization",
+      "startSeconds": 622,
+      "firstCue": 93,
+      "lastCue": 125
+    },
+    {
+      "chapter": 5,
+      "title": "Chapter 5: Metrics for prompt optimization",
+      "startSeconds": 840,
+      "firstCue": 126,
+      "lastCue": 155
+    },
+    {
+      "chapter": 6,
+      "title": "Chapter 6: Bootstrap reasoning techniques",
+      "startSeconds": 1028,
+      "firstCue": 156,
+      "lastCue": 191
+    },
+    {
+      "chapter": 7,
+      "title": "Chapter 7: Reflective optimization methods",
+      "startSeconds": 1263,
+      "firstCue": 192,
+      "lastCue": 238
+    },
+    {
+      "chapter": 8,
+      "title": "Chapter 8: MIPROv2 and Bayesian search",
+      "startSeconds": 1550,
+      "firstCue": 239,
+      "lastCue": 328
+    },
+    {
+      "chapter": 9,
+      "title": "Chapter 9: Feedback gradients and TextGrad",
+      "startSeconds": 2144,
+      "firstCue": 329,
+      "lastCue": 349
+    },
+    {
+      "chapter": 10,
+      "title": "Chapter 10: Genetic Pareto optimization",
+      "startSeconds": 2282,
+      "firstCue": 350,
+      "lastCue": 371
+    },
+    {
+      "chapter": 11,
+      "title": "Chapter 11: Genetic prompt evolution details",
+      "startSeconds": 2420,
+      "firstCue": 372,
+      "lastCue": 427
+    },
+    {
+      "chapter": 12,
+      "title": "Chapter 12: Privacy and GEPA results",
+      "startSeconds": 2781,
+      "firstCue": 428,
+      "lastCue": 468
+    },
+    {
+      "chapter": 13,
+      "title": "Chapter 13: Supervised fine-tuning for agents",
+      "startSeconds": 3033,
+      "firstCue": 469,
+      "lastCue": 521
+    },
+    {
+      "chapter": 14,
+      "title": "Chapter 14: FireAct and agent fine-tuning",
+      "startSeconds": 3375,
+      "firstCue": 522,
+      "lastCue": 538
+    },
+    {
+      "chapter": 15,
+      "title": "Chapter 15: Reinforcement learning for agents",
+      "startSeconds": 3495,
+      "firstCue": 539,
+      "lastCue": 566
+    },
+    {
+      "chapter": 16,
+      "title": "Chapter 16: DeepSeek and GRPO mechanics",
+      "startSeconds": 3670,
+      "firstCue": 567,
+      "lastCue": 640
+    },
+    {
+      "chapter": 17,
+      "title": "Chapter 17: On-policy distillation",
+      "startSeconds": 4176,
+      "firstCue": 641,
+      "lastCue": 697
+    },
+    {
+      "chapter": 18,
+      "title": "Chapter 18: Agent self-improvement and wrap-up",
+      "startSeconds": 4543,
+      "firstCue": 698,
+      "lastCue": 742
+    }
+  ],
+  "readingTiers": {
+    "required_listed": [
+      "https://arxiv.org/abs/2507.19457",
+      "https://arxiv.org/abs/2406.11695",
+      "https://arxiv.org/abs/2402.03300"
+    ],
+    "additional_listed": []
+  },
+  "sourceIdentity": {
+    "scheduleRow": 9,
+    "scheduleDate": "2026-10-21",
+    "scheduleTitle": "Optimization",
+    "videoMetadataSource": "video-metadata.json · lec09",
+    "title": "Optimizing AI Agents: Prompts vs. Weights (GEPA, GRPO) | Stanford CS329Z Lecture 9 with Michael Ryan",
+    "uploader": "Stanford Online",
+    "speaker": "Michael Ryan（录像元数据，不用来推定各条听众问答的身份）",
+    "uploadDate": "2026-11-17",
+    "license_mode": "paraphrase_or_close_read_only",
+    "textBasis": "本讲作者只读主负责人提供的本地英语面板。未访问录像或音画，未听校、截图，不推断人工或自动轨。"
+  },
+  "timeBasis": "paragraphCoverage 为实际段首 cue 起点。闭区间 firstCue..lastCue 各计一次，末项空时间标记不计入讲解；chapter 按首条，若持续到下一发布者章则列 lastChapter。章节标签与课堂实际转题不总同步。",
+  "uncertainties": [
+    {
+      "firstCue": 229,
+      "lastCue": 237,
+      "note": "关于 API 的提问开头转写不整；用后续复述定位为评测非确定性，不补原句。"
+    },
+    {
+      "firstCue": 252,
+      "lastCue": 253,
+      "note": "日期格式的编号在面板拼写不可靠，只写需要可解析格式。"
+    },
+    {
+      "firstCue": 315,
+      "lastCue": 318,
+      "note": "口述先称 devset，再称训练数据小批；不从口述补造精确的采样划分。"
+    },
+    {
+      "firstCue": 408,
+      "lastCue": 426,
+      "note": "提问被重述，未根据指示词猜测屏幕箭头、物理删除历史或听众身份。"
+    },
+    {
+      "firstCue": 450,
+      "lastCue": 454,
+      "note": "分支约 8% 的口述未给分母，不当作泄露率或百分点。"
+    },
+    {
+      "firstCue": 510,
+      "lastCue": 512,
+      "note": "学生型号/规模文字不清，只保留师生能力差距论点。"
+    },
+    {
+      "firstCue": 614,
+      "lastCue": 618,
+      "note": "正文标出原讲简说与 DeepSeekMath 固定版中裁剪概率比的差异。"
+    },
+    {
+      "firstCue": 742,
+      "lastCue": 742,
+      "note": "空标记 1:20:29；前一句始于 1:20:24，结束未知。无文字尾至总长 1:20:34，不能推断静音。"
+    }
+  ],
+  "paragraphCoverage": [
+    {
+      "firstCue": 1,
+      "lastCue": 13,
+      "startSeconds": 0,
+      "chapter": 1,
+      "topic": "今天为什么由我讲优化。"
+    },
+    {
+      "firstCue": 14,
+      "lastCue": 26,
+      "startSeconds": 87,
+      "chapter": 1,
+      "topic": "先投票，不靠资历。"
+    },
+    {
+      "firstCue": 27,
+      "lastCue": 42,
+      "startSeconds": 173,
+      "chapter": 1,
+      "topic": "先定义你愿意据以作选择的证据。"
+    },
+    {
+      "firstCue": 43,
+      "lastCue": 48,
+      "startSeconds": 274,
+      "chapter": 2,
+      "topic": "数据、系统、尺子。"
+    },
+    {
+      "firstCue": 49,
+      "lastCue": 68,
+      "startSeconds": 318,
+      "chapter": 2,
+      "topic": "更强的模型是否让这件事过时？"
+    },
+    {
+      "firstCue": 69,
+      "lastCue": 79,
+      "startSeconds": 450,
+      "chapter": 3,
+      "topic": "从邮件到日历，短指令藏着长合同。"
+    },
+    {
+      "firstCue": 80,
+      "lastCue": 92,
+      "startSeconds": 535,
+      "chapter": 3,
+      "topic": "可靠、便宜，也便于重新适配。"
+    },
+    {
+      "firstCue": 93,
+      "lastCue": 106,
+      "startSeconds": 627,
+      "chapter": 4,
+      "topic": "示范是输入，不是权重更新。"
+    },
+    {
+      "firstCue": 107,
+      "lastCue": 125,
+      "startSeconds": 731,
+      "chapter": 4,
+      "topic": "两批影评各有什么用？"
+    },
+    {
+      "firstCue": 126,
+      "lastCue": 142,
+      "startSeconds": 846,
+      "chapter": 5,
+      "topic": "全局熵看一组题，局部熵看一道题。"
+    },
+    {
+      "firstCue": 143,
+      "lastCue": 155,
+      "startSeconds": 956,
+      "chapter": 5,
+      "topic": "Oracle 是可供对照的上界，不是无标签算法。"
+    },
+    {
+      "firstCue": 156,
+      "lastCue": 172,
+      "startSeconds": 1034,
+      "chapter": 6,
+      "topic": "有答案，不等于有人写过理由。"
+    },
+    {
+      "firstCue": 173,
+      "lastCue": 185,
+      "startSeconds": 1140,
+      "chapter": 6,
+      "topic": "同样的自举，也可以完全不训练。"
+    },
+    {
+      "firstCue": 186,
+      "lastCue": 191,
+      "startSeconds": 1223,
+      "chapter": 6,
+      "topic": "比的是哪种示范？"
+    },
+    {
+      "firstCue": 192,
+      "lastCue": 200,
+      "startSeconds": 1263,
+      "chapter": 7,
+      "topic": "问：换组合到底换什么？"
+    },
+    {
+      "firstCue": 201,
+      "lastCue": 212,
+      "startSeconds": 1306,
+      "chapter": 7,
+      "topic": "从挑示例转到反思。"
+    },
+    {
+      "firstCue": 213,
+      "lastCue": 227,
+      "startSeconds": 1391,
+      "chapter": 7,
+      "topic": "元提示是在要求一个新候选。"
+    },
+    {
+      "firstCue": 228,
+      "lastCue": 238,
+      "startSeconds": 1488,
+      "chapter": 7,
+      "topic": "问：用 API 测这些小差距，随机性怎么办？"
+    },
+    {
+      "firstCue": 239,
+      "lastCue": 254,
+      "startSeconds": 1553,
+      "chapter": 8,
+      "topic": "问：除了试出来，为什么会有效？"
+    },
+    {
+      "firstCue": 255,
+      "lastCue": 261,
+      "startSeconds": 1668,
+      "chapter": 8,
+      "topic": "把可选部件分开准备。"
+    },
+    {
+      "firstCue": 262,
+      "lastCue": 280,
+      "startSeconds": 1719,
+      "chapter": 8,
+      "topic": "第一阶段：鸢尾花的整次执行。"
+    },
+    {
+      "firstCue": 281,
+      "lastCue": 294,
+      "startSeconds": 1831,
+      "chapter": 8,
+      "topic": "第二阶段：指令提议者看什么？"
+    },
+    {
+      "firstCue": 295,
+      "lastCue": 305,
+      "startSeconds": 1929,
+      "chapter": 8,
+      "topic": "以前会建议让提示更有戏剧性。"
+    },
+    {
+      "firstCue": 306,
+      "lastCue": 318,
+      "startSeconds": 1992,
+      "chapter": 8,
+      "topic": "第三阶段：花一次评测预算能买到什么信息？"
+    },
+    {
+      "firstCue": 319,
+      "lastCue": 328,
+      "startSeconds": 2077,
+      "chapter": 8,
+      "topic": "搜索时保留不确定性，交付时仍要选一个。"
+    },
+    {
+      "firstCue": 329,
+      "lastCue": 338,
+      "startSeconds": 2148,
+      "chapter": 9,
+      "topic": "问：猜对了，但理由是错的呢？"
+    },
+    {
+      "firstCue": 339,
+      "lastCue": 349,
+      "startSeconds": 2206,
+      "chapter": 9,
+      "topic": "问：新模型还用得上吗？会部署一个分布吗？"
+    },
+    {
+      "firstCue": 350,
+      "lastCue": 364,
+      "startSeconds": 2282,
+      "chapter": 10,
+      "topic": "把错误说明送回相关调用。"
+    },
+    {
+      "firstCue": 365,
+      "lastCue": 371,
+      "startSeconds": 2377,
+      "chapter": 10,
+      "topic": "问：对一个 response 求导，导数是什么值？"
+    },
+    {
+      "firstCue": 372,
+      "lastCue": 389,
+      "startSeconds": 2420,
+      "chapter": 11,
+      "topic": "三道题保住两种本领。"
+    },
+    {
+      "firstCue": 390,
+      "lastCue": 403,
+      "startSeconds": 2542,
+      "chapter": 11,
+      "topic": "两种产生新候选的操作。"
+    },
+    {
+      "firstCue": 404,
+      "lastCue": 417,
+      "startSeconds": 2637,
+      "chapter": 11,
+      "topic": "问：既然在池里选过，为什么还要往里放？"
+    },
+    {
+      "firstCue": 418,
+      "lastCue": 426,
+      "startSeconds": 2725,
+      "chapter": 11,
+      "topic": "问：箭头和被淘汰的候选代表什么？"
+    },
+    {
+      "firstCue": 427,
+      "lastCue": 433,
+      "startSeconds": 2779,
+      "chapter": 11,
+      "lastChapter": 12,
+      "topic": "问：只给一颗种子是不是会困在局部最优？"
+    },
+    {
+      "firstCue": 434,
+      "lastCue": 449,
+      "startSeconds": 2822,
+      "chapter": 12,
+      "topic": "隐私委托：可以改的是哪两段？"
+    },
+    {
+      "firstCue": 450,
+      "lastCue": 463,
+      "startSeconds": 2917,
+      "chapter": 12,
+      "topic": "一条很短的隐私指令怎样分叉。"
+    },
+    {
+      "firstCue": 464,
+      "lastCue": 468,
+      "startSeconds": 2996,
+      "chapter": 12,
+      "topic": "这一半讲的两种经验怎么留下来。"
+    },
+    {
+      "firstCue": 469,
+      "lastCue": 477,
+      "startSeconds": 3033,
+      "chapter": 13,
+      "topic": "问：遗传算法常有很大种群，这里要留多少？"
+    },
+    {
+      "firstCue": 478,
+      "lastCue": 489,
+      "startSeconds": 3086,
+      "chapter": 13,
+      "topic": "正确 token 的概率高不高？"
+    },
+    {
+      "firstCue": 490,
+      "lastCue": 502,
+      "startSeconds": 3167,
+      "chapter": 13,
+      "topic": "把一条答案换成教师完成任务的整条轨迹。"
+    },
+    {
+      "firstCue": 503,
+      "lastCue": 516,
+      "startSeconds": 3256,
+      "chapter": 13,
+      "topic": "选教师，不一定要挑最强的那个。"
+    },
+    {
+      "firstCue": 517,
+      "lastCue": 521,
+      "startSeconds": 3344,
+      "chapter": 13,
+      "topic": "图上扩大的是训练数据量。"
+    },
+    {
+      "firstCue": 522,
+      "lastCue": 532,
+      "startSeconds": 3375,
+      "chapter": 14,
+      "topic": "FireAct：不同解题路线能教给同一个学生。"
+    },
+    {
+      "firstCue": 533,
+      "lastCue": 538,
+      "startSeconds": 3458,
+      "chapter": 14,
+      "topic": "问：这算不算蒸馏？"
+    },
+    {
+      "firstCue": 539,
+      "lastCue": 548,
+      "startSeconds": 3498,
+      "chapter": 15,
+      "topic": "谁走的轨迹变了。"
+    },
+    {
+      "firstCue": 549,
+      "lastCue": 560,
+      "startSeconds": 3563,
+      "chapter": 15,
+      "topic": "PPO：一次作答后为什么还有几个模型？"
+    },
+    {
+      "firstCue": 561,
+      "lastCue": 566,
+      "startSeconds": 3642,
+      "chapter": 15,
+      "topic": "怎样把终点的评价传回来？"
+    },
+    {
+      "firstCue": 567,
+      "lastCue": 571,
+      "startSeconds": 3676,
+      "chapter": 16,
+      "topic": "每步比预计好多少。"
+    },
+    {
+      "firstCue": 572,
+      "lastCue": 581,
+      "startSeconds": 3713,
+      "chapter": 16,
+      "topic": "代价不止一份策略权重。"
+    },
+    {
+      "firstCue": 582,
+      "lastCue": 589,
+      "startSeconds": 3774,
+      "chapter": 16,
+      "topic": "同一道题多做几次，可以代替什么？"
+    },
+    {
+      "firstCue": 590,
+      "lastCue": 602,
+      "startSeconds": 3827,
+      "chapter": 16,
+      "topic": "七个单测通过，相对于谁才算好？"
+    },
+    {
+      "firstCue": 603,
+      "lastCue": 613,
+      "startSeconds": 3897,
+      "chapter": 16,
+      "topic": "拆开 GRPO 那个长公式。"
+    },
+    {
+      "firstCue": 614,
+      "lastCue": 618,
+      "startSeconds": 3970,
+      "chapter": 16,
+      "topic": "两道稳定措施作用不同。"
+    },
+    {
+      "firstCue": 619,
+      "lastCue": 625,
+      "startSeconds": 4013,
+      "chapter": 16,
+      "topic": "R1 说明两种训练并不互斥。"
+    },
+    {
+      "firstCue": 626,
+      "lastCue": 640,
+      "startSeconds": 4071,
+      "chapter": 16,
+      "topic": "问：SFT 和 RL 各应该花力气在哪？"
+    },
+    {
+      "firstCue": 641,
+      "lastCue": 652,
+      "startSeconds": 4178,
+      "chapter": 17,
+      "topic": "名局里的局面不一定是初学者会遇到的局面。"
+    },
+    {
+      "firstCue": 653,
+      "lastCue": 663,
+      "startSeconds": 4251,
+      "chapter": 17,
+      "topic": "一道有括号的算术题，三种教师信号。"
+    },
+    {
+      "firstCue": 664,
+      "lastCue": 671,
+      "startSeconds": 4332,
+      "chapter": 17,
+      "topic": "两个维度，而非三种神秘损失。"
+    },
+    {
+      "firstCue": 672,
+      "lastCue": 679,
+      "startSeconds": 4375,
+      "chapter": 17,
+      "topic": "冰块题在考物理，不是算术。"
+    },
+    {
+      "firstCue": 680,
+      "lastCue": 690,
+      "startSeconds": 4426,
+      "chapter": 17,
+      "topic": "先有大教师，再适配小模型。"
+    },
+    {
+      "firstCue": 691,
+      "lastCue": 697,
+      "startSeconds": 4499,
+      "chapter": 17,
+      "topic": "问：给足算力最后会不会学到同一个模型？"
+    },
+    {
+      "firstCue": 698,
+      "lastCue": 707,
+      "startSeconds": 4543,
+      "chapter": 18,
+      "topic": "被改的可以是智能体运行框架本身。"
+    },
+    {
+      "firstCue": 708,
+      "lastCue": 714,
+      "startSeconds": 4605,
+      "chapter": 18,
+      "topic": "自我修改和开放探索是两件事。"
+    },
+    {
+      "firstCue": 715,
+      "lastCue": 725,
+      "startSeconds": 4656,
+      "chapter": 18,
+      "topic": "自动研究也会「优化」随机种子。"
+    },
+    {
+      "firstCue": 726,
+      "lastCue": 732,
+      "startSeconds": 4729,
+      "chapter": 18,
+      "topic": "最后一页：不是非此即彼。"
+    },
+    {
+      "firstCue": 733,
+      "lastCue": 740,
+      "startSeconds": 4775,
+      "chapter": 18,
+      "topic": "选哪种，取决于接口、预算和部署约束。"
+    },
+    {
+      "firstCue": 741,
+      "lastCue": 741,
+      "startSeconds": 4824,
+      "chapter": 18,
+      "topic": "下课。"
+    }
+  ],
+  "slides": {
+    "raw": "raw/p2-lec09/lecture09.pdf",
+    "bytes": 22801606,
+    "sha256": "f2e56f94091f79d314f1e1650a30fc1c15f55059777fafdfa80bb5ba7f4b8606",
+    "pages": 125,
+    "frozenHeadBytes": 22801606,
+    "url": "https://web.stanford.edu/class/cs329z/slides/lecture09.pdf",
+    "acquisition": "fetched",
+    "license_mode": "paraphrase_or_close_read_only",
+    "readScope": "PDF 封面与教学选页：MIPROv2、GEPA、GRPO 术语和优化对象分别核读；面板里的发言时间未用课件补猜。校读页见 sourcePageMatches。",
+    "sourcePageMatches": {
+      "GEPA": [
+        65,
+        66,
+        67
+      ],
+      "MIPRO": [
+        26,
+        35,
+        36
+      ],
+      "GRPO": [
+        95
+      ],
+      "instruction": [
+        49,
+        50,
+        51
+      ]
+    }
+  },
+  "readings": {
+    "required_listed": [
+      {
+        "sourceId": "reading-lec09-main01",
+        "title": "GEPA: Reflective Prompt Evolution Can Outperform Reinforcement Learning",
+        "fixedVersion": "arXiv:2507.19457v1",
+        "versionUrl": "https://arxiv.org/abs/2507.19457v1",
+        "versionBasis": "课程主栏链接未锁修订；本讲选择 v1 对照，不将 v1 数字外推到之后版本。",
+        "raw": "raw/p2-lec09/gepa-2507.19457v1.pdf",
+        "bytes": 2869460,
+        "pages": 82,
+        "sha256": "e2dce648feae2e340fa2da47c86fa11d2c50f34e17dfb2697744de9ba4e36f77",
+        "read_scope": "§3.1–3.3 图3–4、算法1–2（物理页4–6）；§4.1（页7–8）、§4.2–4.3 模型与预算（页8–9）；§5 表1及对应结果（页9），合并讨论（页11）。未声称整篇或整节实验分析全部精读。",
+        "license_mode": "paraphrase_or_close_read_only"
+      },
+      {
+        "sourceId": "reading-lec09-main02",
+        "originalHref": "https://arxiv.org/abs/2406.11695",
+        "fixedVersion": null,
+        "read_scope": "MIPRO 原作仅核书目，未读摘要或正文；课堂例来自面板，作为比较对象的实验设置来自 GEPA v1。",
+        "license_mode": "paraphrase_or_close_read_only"
+      },
+      {
+        "sourceId": "reading-lec09-main03",
+        "title": "DeepSeekMath: Pushing the Limits of Mathematical Reasoning in Open Language Models",
+        "fixedVersion": "arXiv:2402.03300v3",
+        "versionDate": "2024-04-27",
+        "versionUrl": "https://arxiv.org/abs/2402.03300v3",
+        "reuseRoute": "#/c/stanford-cs336-2026/lec/lec16?v=materials",
+        "read_scope": "本次实读既有 CS336 同版精读及 paper13 索引，针对原作 §§4.1.1–4.1.4、4.2（物理页11–15，图4、式3、算法1、表5）复用，新增同题奖励与环境成本的判断。不重抓、不重读原 PDF，不声称本课程锁定 v3。",
+        "license_mode": "paraphrase_or_close_read_only"
+      }
+    ],
+    "additional_listed": []
+  },
+  "documents": [
+    "lectures/lec09/notes.zh.md",
+    "lectures/lec09/draft.zh.md",
+    "lectures/lec09/materials.zh.md",
+    "lectures/lec09/assets/trajectory-feedback.svg"
+  ],
+  "execution": "not_run",
+  "batchAcceptance": "p2-remaining-acceptance.json"
+}

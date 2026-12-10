@@ -1,0 +1,483 @@
+{
+  "courseId": "stanford-cs329z-2026",
+  "lectureKey": {
+    "id": "lec17",
+    "video_url": "https://youtu.be/svGRZtwuUs4",
+    "slides_url": "https://web.stanford.edu/class/cs329z/slides/lecture17.pdf"
+  },
+  "videoId": "svGRZtwuUs4",
+  "verifiedOn": "2026-12-10",
+  "durationSeconds": 4630,
+  "state": "已验收：本讲公开学习内容与已列来源范围；未听校音画。",
+  "collection": {
+    "method": "匿名无窗口 Chromium；初始视频元数据核对 ID 与时长，阻断播放器、媒体与外部导航后读取原站英语 get_panel。未播放、听校、截图或下载音视频。",
+    "track": "英语；本次面板未注明制作者",
+    "transcript": {
+      "raw": "raw/p4-lec17/svGRZtwuUs4.en.panel.safe.jsonl",
+      "bytes": 107742,
+      "sha256": "7f5c1e682129595281607656572a358bffea37957682ea1d5aec89782d416860"
+    },
+    "chapters": {
+      "raw": "raw/p4-lec17/chapters.json",
+      "bytes": 2250,
+      "sha256": "d4c89158276d055d3b70d690d87ca3264a56fec9e486ff5468088284b0cc069e"
+    },
+    "sourceMemoryOnly": {
+      "bytes": 112834,
+      "sha256": "177380293c99f55800635d091fbf6566768c452767039afe9698d9571a3d3964",
+      "format": "规范化英语面板 JSONL（与安全副本相同字段顺序；原始文本仅在内存取摘要）",
+      "reason": "部分真实事件与示例含可复现操作，工作区不提供其原文与复现细节。"
+    },
+    "redactedCueRanges": [
+      [
+        14,
+        72
+      ],
+      [
+        111,
+        115
+      ],
+      [
+        123,
+        125
+      ],
+      [
+        129,
+        144
+      ],
+      [
+        159,
+        187
+      ],
+      [
+        204,
+        218
+      ],
+      [
+        229,
+        238
+      ],
+      [
+        249,
+        259
+      ],
+      [
+        317,
+        317
+      ],
+      [
+        343,
+        428
+      ],
+      [
+        439,
+        474
+      ],
+      [
+        514,
+        524
+      ],
+      [
+        539,
+        551
+      ],
+      [
+        569,
+        574
+      ],
+      [
+        628,
+        631
+      ]
+    ],
+    "localFile": "本地文件为节略本，不冒充完整英文原件。区间内按条保留 cue、章节与时间，以 redacted 标识；coverage 的非空/空条数按实际面板。"
+  },
+  "coverage": {
+    "nonempty": 650,
+    "empty": [
+      {
+        "cue": 651,
+        "seconds": 4625
+      }
+    ],
+    "firstNonemptyStart": 0,
+    "lastNonemptyStart": 4619,
+    "lastMarker": 4625,
+    "untranscribedTail": [
+      4625,
+      4630
+    ],
+    "inaudibleMarkers": [
+      {
+        "cue": 123,
+        "start": 869
+      },
+      {
+        "cue": 318,
+        "start": 2231
+      },
+      {
+        "cue": 429,
+        "start": 3020
+      },
+      {
+        "cue": 462,
+        "start": 3274
+      },
+      {
+        "cue": 641,
+        "start": 4550
+      }
+    ],
+    "endTimes": "面板只有起点；片尾有无发言未知。"
+  },
+  "chapters": [
+    {
+      "chapter": 1,
+      "title": "Chapter 1: Introduction: Safety Risks for AI Agents",
+      "startSeconds": 0,
+      "firstCue": 1,
+      "lastCue": 13
+    },
+    {
+      "chapter": 2,
+      "title": "Chapter 2: Case Studies: Agent Accidents vs. Attacks",
+      "startSeconds": 87,
+      "firstCue": 14,
+      "lastCue": 72
+    },
+    {
+      "chapter": 3,
+      "title": "Chapter 3: Why Agents Change the Risk Picture",
+      "startSeconds": 493,
+      "firstCue": 73,
+      "lastCue": 95
+    },
+    {
+      "chapter": 4,
+      "title": "Chapter 4: Threat Modeling and the STRIDE Checklist",
+      "startSeconds": 666,
+      "firstCue": 96,
+      "lastCue": 122
+    },
+    {
+      "chapter": 5,
+      "title": "Chapter 5: Q&A: Sandboxes, Reward Hacking, Message Boards",
+      "startSeconds": 868,
+      "firstCue": 123,
+      "lastCue": 144
+    },
+    {
+      "chapter": 6,
+      "title": "Chapter 6: Agent Accidents: Reward Hacking",
+      "startSeconds": 1029,
+      "firstCue": 145,
+      "lastCue": 200
+    },
+    {
+      "chapter": 7,
+      "title": "Chapter 7: Wrong Actions: Overeager Agents, Privacy Leaks",
+      "startSeconds": 1431,
+      "firstCue": 201,
+      "lastCue": 259
+    },
+    {
+      "chapter": 8,
+      "title": "Chapter 8: Wrong Context and Wrong Reports",
+      "startSeconds": 1848,
+      "firstCue": 260,
+      "lastCue": 342
+    },
+    {
+      "chapter": 9,
+      "title": "Chapter 9: Prompt Injection and Indirect Injection",
+      "startSeconds": 2398,
+      "firstCue": 343,
+      "lastCue": 438
+    },
+    {
+      "chapter": 10,
+      "title": "Chapter 10: Misuse and Misalignment in AI Agents",
+      "startSeconds": 3090,
+      "firstCue": 439,
+      "lastCue": 481
+    },
+    {
+      "chapter": 11,
+      "title": "Chapter 11: Emergent Collusion Among Multiple Agents",
+      "startSeconds": 3432,
+      "firstCue": 482,
+      "lastCue": 551
+    },
+    {
+      "chapter": 12,
+      "title": "Chapter 12: Defenses, Guard Models, and Adaptive Attacks",
+      "startSeconds": 3922,
+      "firstCue": 552,
+      "lastCue": 579
+    },
+    {
+      "chapter": 13,
+      "title": "Chapter 13: Secure Design Patterns: Plan-Execute, Dual LLM",
+      "startSeconds": 4108,
+      "firstCue": 580,
+      "lastCue": 627
+    },
+    {
+      "chapter": 14,
+      "title": "Chapter 14: Risk Discovery, Monitoring, and Open Problems",
+      "startSeconds": 4440,
+      "firstCue": 628,
+      "lastCue": 651
+    }
+  ],
+  "readingTiers": {
+    "required_listed": [
+      "https://arxiv.org/abs/2409.00138",
+      "https://arxiv.org/abs/2508.10880",
+      "https://arxiv.org/abs/2601.05918"
+    ],
+    "additional_listed": [
+      "https://arxiv.org/abs/2603.02983",
+      "https://openai.com/index/prompt-injections/",
+      "https://www.anthropic.com/news/anthropics-responsible-scaling-policy"
+    ]
+  },
+  "blocks": [
+    {
+      "firstCue": 1,
+      "lastCue": 13,
+      "startSeconds": 0,
+      "lastStartSeconds": 76,
+      "chapter": 1
+    },
+    {
+      "firstCue": 14,
+      "lastCue": 34,
+      "startSeconds": 87,
+      "lastStartSeconds": 222,
+      "chapter": 2
+    },
+    {
+      "firstCue": 35,
+      "lastCue": 72,
+      "startSeconds": 231,
+      "lastStartSeconds": 489,
+      "chapter": 2
+    },
+    {
+      "firstCue": 73,
+      "lastCue": 95,
+      "startSeconds": 494,
+      "lastStartSeconds": 656,
+      "chapter": 3
+    },
+    {
+      "firstCue": 96,
+      "lastCue": 122,
+      "startSeconds": 666,
+      "lastStartSeconds": 864,
+      "chapter": 4
+    },
+    {
+      "firstCue": 123,
+      "lastCue": 144,
+      "startSeconds": 869,
+      "lastStartSeconds": 1026,
+      "chapter": 5
+    },
+    {
+      "firstCue": 145,
+      "lastCue": 188,
+      "startSeconds": 1031,
+      "lastStartSeconds": 1328,
+      "chapter": 6
+    },
+    {
+      "firstCue": 189,
+      "lastCue": 200,
+      "startSeconds": 1332,
+      "lastStartSeconds": 1424,
+      "chapter": 6
+    },
+    {
+      "firstCue": 201,
+      "lastCue": 227,
+      "startSeconds": 1433,
+      "lastStartSeconds": 1617,
+      "chapter": 7
+    },
+    {
+      "firstCue": 228,
+      "lastCue": 259,
+      "startSeconds": 1624,
+      "lastStartSeconds": 1839,
+      "chapter": 7
+    },
+    {
+      "firstCue": 260,
+      "lastCue": 288,
+      "startSeconds": 1848,
+      "lastStartSeconds": 2045,
+      "chapter": 8
+    },
+    {
+      "firstCue": 289,
+      "lastCue": 317,
+      "startSeconds": 2052,
+      "lastStartSeconds": 2221,
+      "chapter": 8
+    },
+    {
+      "firstCue": 318,
+      "lastCue": 342,
+      "startSeconds": 2231,
+      "lastStartSeconds": 2391,
+      "chapter": 8
+    },
+    {
+      "firstCue": 343,
+      "lastCue": 377,
+      "startSeconds": 2399,
+      "lastStartSeconds": 2645,
+      "chapter": 9
+    },
+    {
+      "firstCue": 378,
+      "lastCue": 438,
+      "startSeconds": 2653,
+      "lastStartSeconds": 3084,
+      "chapter": 9
+    },
+    {
+      "firstCue": 439,
+      "lastCue": 463,
+      "startSeconds": 3093,
+      "lastStartSeconds": 3278,
+      "chapter": 10
+    },
+    {
+      "firstCue": 464,
+      "lastCue": 481,
+      "startSeconds": 3290,
+      "lastStartSeconds": 3425,
+      "chapter": 10
+    },
+    {
+      "firstCue": 482,
+      "lastCue": 507,
+      "startSeconds": 3432,
+      "lastStartSeconds": 3614,
+      "chapter": 11
+    },
+    {
+      "firstCue": 508,
+      "lastCue": 551,
+      "startSeconds": 3620,
+      "lastStartSeconds": 3918,
+      "chapter": 11
+    },
+    {
+      "firstCue": 552,
+      "lastCue": 579,
+      "startSeconds": 3923,
+      "lastStartSeconds": 4105,
+      "chapter": 12
+    },
+    {
+      "firstCue": 580,
+      "lastCue": 599,
+      "startSeconds": 4112,
+      "lastStartSeconds": 4245,
+      "chapter": 13
+    },
+    {
+      "firstCue": 600,
+      "lastCue": 627,
+      "startSeconds": 4251,
+      "lastStartSeconds": 4439,
+      "chapter": 13
+    },
+    {
+      "firstCue": 628,
+      "lastCue": 650,
+      "startSeconds": 4449,
+      "lastStartSeconds": 4619,
+      "chapter": 14
+    }
+  ],
+  "reading": {
+    "requiredListed": 3,
+    "additionalListed": 3,
+    "selected": [
+      {
+        "url": "https://arxiv.org/html/2409.00138v1",
+        "version": "2409.00138v1",
+        "scope": "§3.1、§3.3 式1、§5.1–5.2 表2",
+        "raw": "raw/p4-lec17/privacylens-2409.00138v1-selected.txt",
+        "bytes": 11941,
+        "sha256": "043e3c43b6ee58ec7a29c66a2a25f31f096f8edcdd0595666bdf111314aa88d9"
+      }
+    ],
+    "notRead": "其余主栏 2、折叠栏 3 未作精读。"
+  },
+  "editorial": "课堂公开文字未听校。安全段落按原位置留风险来源、影响、判分与防护；不提供真实入侵链、注入文本、规避或胁迫操作。原始英文案例不完整落盘；不声称核对了被省略操作的复现性。",
+  "slides": {
+    "url": "https://web.stanford.edu/class/cs329z/slides/lecture17.pdf",
+    "availability": "listed",
+    "acquisition": "fetched_in_memory",
+    "raw": null,
+    "pages": 64,
+    "bytes": 6196614,
+    "sha256": "ac04e7032abd2ba9b0393eb179e83154545dffaa3106bdd21667f74c1be974ad",
+    "conceptPages": {
+      "PrivacyLens": [
+        24
+      ],
+      "Threat Model": [
+        12,
+        13
+      ],
+      "STRIDE": [
+        14
+      ],
+      "CaMeL": [
+        56,
+        57
+      ],
+      "Action-Selector": [
+        53
+      ],
+      "Plan-Then-Execute": [
+        54,
+        56
+      ],
+      "Overclaim": [
+        29
+      ],
+      "monitoring": [
+        61,
+        62
+      ],
+      "collusion": [
+        2,
+        15,
+        30,
+        38,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        63,
+        64
+      ]
+    },
+    "frozenHeadBytes": 6196614,
+    "license_mode": "paraphrase_or_close_read_only",
+    "readScope": "公开原 PDF 在内存中用 pdfinfo 核页、计长、取 SHA-256，pdftotext 对防御术语作页序匹配。未保存含可复现案例的 PDF，未截图。正文依据英语面板和安全阅读；页序命中不声称读过每页图。"
+  },
+  "batchAcceptance": "p4-acceptance.json",
+  "execution": "not_run"
+}

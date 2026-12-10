@@ -1,0 +1,1711 @@
+{
+  "courseId": "stanford-cs329z-2026",
+  "phase": "P0",
+  "asOf": "2026-12-09",
+  "primaryKey": [
+    "id",
+    "video_url",
+    "slides_url"
+  ],
+  "scheduleSnapshot": {
+    "url": "https://cs329z.stanford.edu/",
+    "finalUrl": "https://cs329z.stanford.edu/",
+    "raw": "raw/p0-main/S.html",
+    "sha256": "ad8f3d94012ef9803588ab7efc1dfb157b220d47c2477e95774783e53b482d4c",
+    "bytes": 42820,
+    "verified": "2026-12-09"
+  },
+  "method": {
+    "schedule": "离线解析 [S] 的 19 个含 Video 的课表行，按出现顺序分配 lec01–lec19；视频、课件链接只取对应行，未列的课件保留 null。三元组匹配冻结清单后，逐行、逐层、逐个按序比较 href。",
+    "tiers": "主栏只取 td.material 的直接子列表（不进入 details）；折叠栏只取 details.more-readings 的列表。required_listed 表示官网主栏，不判定逐篇必考。未加编者补充。",
+    "scope": "acquisition、finalUrl、read_scope.originalWork 均为本课 P0 对阅读原作的状态；metadataAcquisition 仅指从已取得的 S 快照核对的书目。未向原作发请求，无 HTTP 阻塞结论；没有下载、复制或复读 CS336 原作。",
+    "versions": "bibliographicReference 保留 [S] 的书目描述，不把会议年份、URL 日期、未带 vN 的 arXiv 链接或仓库名当作不可变修订。已有 CS336 固定本只代表复用版本。",
+    "reuse": "CS336 的 priorReadScope 为既有精读记录，并非 CS329Z 本次阅读、指定节号或翻译授权；mainExplanation 只指已存在并核对的讲解，plannedExplanation 均未发布。",
+    "requests": "本分片零外网请求。未访问学生提交、镜像、聚合站或提交页面；未使用浏览器。"
+  },
+  "counts": {
+    "lectureRows": 19,
+    "required_listed": 43,
+    "additional_listed": 14,
+    "editorial_supplement": 0,
+    "uniqueOriginalHrefs": 57,
+    "uniqueNormalizedTitles": 57,
+    "additionalLectures": [
+      "lec06",
+      "lec11",
+      "lec12",
+      "lec13",
+      "lec15",
+      "lec17",
+      "lec18",
+      "lec19"
+    ],
+    "noReadingLectures": [
+      "lec14"
+    ],
+    "cs336Reuses": 2,
+    "originalWorksFetchedInP0": 0,
+    "originalWorksReadInP0": 0
+  },
+  "lectureCoverage": [
+    {
+      "lectureKey": {
+        "id": "lec01",
+        "video_url": "https://youtu.be/DGI4vucR71w",
+        "slides_url": "https://web.stanford.edu/class/cs329z/slides/lecture01.pdf"
+      },
+      "availability": "listed",
+      "required_listed": 3,
+      "additional_listed": 0
+    },
+    {
+      "lectureKey": {
+        "id": "lec02",
+        "video_url": "https://youtu.be/Vr1NzH8bT44",
+        "slides_url": "https://web.stanford.edu/class/cs329z/slides/lecture02.pdf"
+      },
+      "availability": "listed",
+      "required_listed": 3,
+      "additional_listed": 0
+    },
+    {
+      "lectureKey": {
+        "id": "lec03",
+        "video_url": "https://youtu.be/psLc-46GqY0",
+        "slides_url": "https://web.stanford.edu/class/cs329z/slides/lecture03.pdf"
+      },
+      "availability": "listed",
+      "required_listed": 3,
+      "additional_listed": 0
+    },
+    {
+      "lectureKey": {
+        "id": "lec04",
+        "video_url": "https://youtu.be/s0S38lz6O7M",
+        "slides_url": "https://web.stanford.edu/class/cs329z/slides/lecture04.pdf"
+      },
+      "availability": "listed",
+      "required_listed": 3,
+      "additional_listed": 0
+    },
+    {
+      "lectureKey": {
+        "id": "lec05",
+        "video_url": "https://youtu.be/q0Q-Hy8TTps",
+        "slides_url": "https://web.stanford.edu/class/cs329z/slides/lecture05.pdf"
+      },
+      "availability": "listed",
+      "required_listed": 3,
+      "additional_listed": 0
+    },
+    {
+      "lectureKey": {
+        "id": "lec06",
+        "video_url": "https://youtu.be/JC_pLC5EX_w",
+        "slides_url": "https://web.stanford.edu/class/cs329z/slides/lecture06.pdf"
+      },
+      "availability": "listed",
+      "required_listed": 3,
+      "additional_listed": 2
+    },
+    {
+      "lectureKey": {
+        "id": "lec07",
+        "video_url": "https://youtu.be/qh5tP6PBZ6U",
+        "slides_url": "https://web.stanford.edu/class/cs329z/slides/lecture07.pdf"
+      },
+      "availability": "listed",
+      "required_listed": 3,
+      "additional_listed": 0
+    },
+    {
+      "lectureKey": {
+        "id": "lec08",
+        "video_url": "https://youtu.be/TlX_ft_PQIM",
+        "slides_url": "https://web.stanford.edu/class/cs329z/slides/lecture08.pdf"
+      },
+      "availability": "listed",
+      "required_listed": 3,
+      "additional_listed": 0
+    },
+    {
+      "lectureKey": {
+        "id": "lec09",
+        "video_url": "https://youtu.be/e_m99aR7_3Q",
+        "slides_url": "https://web.stanford.edu/class/cs329z/slides/lecture09.pdf"
+      },
+      "availability": "listed",
+      "required_listed": 3,
+      "additional_listed": 0
+    },
+    {
+      "lectureKey": {
+        "id": "lec10",
+        "video_url": "https://youtu.be/7GW-9ug2nvw",
+        "slides_url": "https://web.stanford.edu/class/cs329z/slides/lecture10.pdf"
+      },
+      "availability": "listed",
+      "required_listed": 2,
+      "additional_listed": 0
+    },
+    {
+      "lectureKey": {
+        "id": "lec11",
+        "video_url": "https://youtu.be/HbgZFwWj4vY",
+        "slides_url": "https://web.stanford.edu/class/cs329z/slides/lecture11.pdf"
+      },
+      "availability": "listed",
+      "required_listed": 1,
+      "additional_listed": 1
+    },
+    {
+      "lectureKey": {
+        "id": "lec12",
+        "video_url": "https://youtu.be/y2cwbmOy12U",
+        "slides_url": "https://web.stanford.edu/class/cs329z/slides/lecture12.pdf"
+      },
+      "availability": "listed",
+      "required_listed": 2,
+      "additional_listed": 1
+    },
+    {
+      "lectureKey": {
+        "id": "lec13",
+        "video_url": "https://youtu.be/_iVIugwpiUI",
+        "slides_url": "https://web.stanford.edu/class/cs329z/slides/lecture13.pdf"
+      },
+      "availability": "listed",
+      "required_listed": 1,
+      "additional_listed": 2
+    },
+    {
+      "lectureKey": {
+        "id": "lec14",
+        "video_url": "https://youtu.be/aDHf1r6ZZRA",
+        "slides_url": null
+      },
+      "availability": "not_applicable",
+      "required_listed": 0,
+      "additional_listed": 0
+    },
+    {
+      "lectureKey": {
+        "id": "lec15",
+        "video_url": "https://youtu.be/J61-q-mk9y0",
+        "slides_url": "https://web.stanford.edu/class/cs329z/slides/lecture15.pdf"
+      },
+      "availability": "listed",
+      "required_listed": 3,
+      "additional_listed": 1
+    },
+    {
+      "lectureKey": {
+        "id": "lec16",
+        "video_url": "https://youtu.be/heiGKFgvJvk",
+        "slides_url": null
+      },
+      "availability": "listed",
+      "required_listed": 1,
+      "additional_listed": 0
+    },
+    {
+      "lectureKey": {
+        "id": "lec17",
+        "video_url": "https://youtu.be/svGRZtwuUs4",
+        "slides_url": "https://web.stanford.edu/class/cs329z/slides/lecture17.pdf"
+      },
+      "availability": "listed",
+      "required_listed": 3,
+      "additional_listed": 3
+    },
+    {
+      "lectureKey": {
+        "id": "lec18",
+        "video_url": "https://youtu.be/kx6314HoVPI",
+        "slides_url": "https://web.stanford.edu/class/cs329z/slides/lecture18.pdf"
+      },
+      "availability": "listed",
+      "required_listed": 2,
+      "additional_listed": 2
+    },
+    {
+      "lectureKey": {
+        "id": "lec19",
+        "video_url": "https://youtu.be/qGPH0rxoBwE",
+        "slides_url": "https://web.stanford.edu/class/cs329z/slides/lecture19.pdf"
+      },
+      "availability": "listed",
+      "required_listed": 1,
+      "additional_listed": 2
+    }
+  ],
+  "objectDefaults": {
+    "availability": "listed",
+    "acquisition": null,
+    "finalUrl": null,
+    "metadataSourceId": "S",
+    "metadataAcquisition": "fetched",
+    "verifiedOn": "2026-12-09"
+  },
+  "readings": [
+    {
+      "sourceId": "reading-lec01-main01",
+      "lec": "lec01",
+      "tier": "required_listed",
+      "originalHref": "https://bair.berkeley.edu/blog/2024/02/18/compound-ai-systems/",
+      "title": "The Shift from Models to Compound AI Systems",
+      "version": {
+        "bibliographicReference": "Zaharia et al. \"The Shift from Models to Compound AI Systems.\" BAIR Blog (2024).",
+        "listedRevision": null,
+        "immutableRevision": null,
+        "revisionBasis": "课表只给书目信息或入口，未核实不可变修订。"
+      },
+      "kind": "blog_article",
+      "read_scope": {
+        "originalWork": "未读：未查看原作正文或摘要。",
+        "metadata": "已核对课表本行、本栏的书目锚点。"
+      },
+      "license_mode": "paraphrase_or_close_read_only",
+      "license_basis": "仅有 [S] 书目；未核验该作品版本的翻译授权。",
+      "mainExplanation": null,
+      "plannedExplanation": {
+        "route": "#/c/stanford-cs329z-2026/lec/lec01?v=materials",
+        "status": "候选讲解位置；P0 未建页，不代表已选定精读。"
+      }
+    },
+    {
+      "sourceId": "reading-lec01-main02",
+      "lec": "lec01",
+      "tier": "required_listed",
+      "originalHref": "https://lilianweng.github.io/posts/2023-06-23-agent/",
+      "title": "LLM Powered Autonomous Agents",
+      "version": {
+        "bibliographicReference": "Weng. \"LLM Powered Autonomous Agents.\" Lil'Log (2023).",
+        "listedRevision": null,
+        "immutableRevision": null,
+        "revisionBasis": "课表只给书目信息或入口，未核实不可变修订。"
+      },
+      "kind": "blog_article",
+      "read_scope": {
+        "originalWork": "未读：未查看原作正文或摘要。",
+        "metadata": "已核对课表本行、本栏的书目锚点。"
+      },
+      "license_mode": "paraphrase_or_close_read_only",
+      "license_basis": "仅有 [S] 书目；未核验该作品版本的翻译授权。",
+      "mainExplanation": null,
+      "plannedExplanation": {
+        "route": "#/c/stanford-cs329z-2026/lec/lec01?v=materials",
+        "status": "候选讲解位置；P0 未建页，不代表已选定精读。"
+      }
+    },
+    {
+      "sourceId": "reading-lec01-main03",
+      "lec": "lec01",
+      "tier": "required_listed",
+      "originalHref": "https://arxiv.org/abs/2407.01502",
+      "title": "AI Agents That Matter",
+      "version": {
+        "bibliographicReference": "Kapoor et al. \"AI Agents That Matter.\" TMLR (2025).",
+        "listedRevision": null,
+        "immutableRevision": null,
+        "revisionBasis": "课表只给书目信息或入口，未核实不可变修订。"
+      },
+      "kind": "research_paper",
+      "read_scope": {
+        "originalWork": "未读：未查看原作正文或摘要。",
+        "metadata": "已核对课表本行、本栏的书目锚点。"
+      },
+      "license_mode": "paraphrase_or_close_read_only",
+      "license_basis": "仅有 [S] 书目；未核验该作品版本的翻译授权。",
+      "mainExplanation": null,
+      "plannedExplanation": {
+        "route": "#/c/stanford-cs329z-2026/lec/lec01?v=materials",
+        "status": "候选讲解位置；P0 未建页，不代表已选定精读。"
+      }
+    },
+    {
+      "sourceId": "reading-lec02-main01",
+      "lec": "lec02",
+      "tier": "required_listed",
+      "originalHref": "https://arxiv.org/abs/1706.03762",
+      "title": "Attention Is All You Need",
+      "version": {
+        "bibliographicReference": "Vaswani et al. \"Attention Is All You Need.\" NeurIPS (2017).",
+        "listedRevision": null,
+        "immutableRevision": "arXiv:1706.03762v7",
+        "revisionBasis": "本地 CS336 精读固定本；[S] 是相同 arXiv 作品的无版本链接，不据此声称 CS329Z 指定该修订。",
+        "revisionDate": "2023-08-02",
+        "revisionUrl": "https://arxiv.org/abs/1706.03762v7"
+      },
+      "kind": "research_paper",
+      "read_scope": {
+        "originalWork": "未读：未查看原作正文或摘要。",
+        "metadata": "已核对课表本行、本栏的书目锚点。另查 CS336 阅读索引、材料页和课程笔记；本次未重读原作。"
+      },
+      "license_mode": "paraphrase_or_close_read_only",
+      "license_basis": "CS336 paper01 的 licenseEvidence：arXiv:1706.03762v7 为 arXiv 非独占分发许可，未见向公众授予全文翻译权。",
+      "mainExplanation": {
+        "route": "#/c/stanford-cs336-2026/lec/lec03?v=materials",
+        "section": "§§2–5，尤其是 §3 注意力的轴、缩放和掩码，§4 多头与 FFN。",
+        "status": "既有 CS336 定节精读，P0 已核对。"
+      },
+      "plannedExplanation": {
+        "route": "#/c/stanford-cs329z-2026/lec/lec02?v=materials",
+        "status": "仅计划补写本课切面并互链；不作为第二份论文精读。",
+        "focus": "仅补智能体构建者怎样区分可访问上下文、因果掩码与推理预算；不重译注意力推导。"
+      },
+      "reuse": {
+        "courseId": "stanford-cs336-2026",
+        "readingId": "paper01",
+        "readingIndex": "../../stanford-cs336-2026/sources/reading-map.json",
+        "priorReadAt": "2026-11-14T15:52:33Z",
+        "priorReadScope": "论文 §3.1–3.5（含 §3.2.1–3.2.3）、§4、§5.3；对应物理页 2–7/15。另有局部选读，非全篇。",
+        "priorFullPaperRead": false,
+        "notesRoute": "#/c/stanford-cs336-2026/lec/lec03?v=notes",
+        "notesSection": "§2 形状契约；§6–7 是现代上下文/KV 的课程笔记，不是原论文节号。"
+      }
+    },
+    {
+      "sourceId": "reading-lec02-main02",
+      "lec": "lec02",
+      "tier": "required_listed",
+      "originalHref": "https://arxiv.org/abs/2006.16236",
+      "title": "Transformers are RNNs: Fast Autoregressive Transformers with Linear Attention",
+      "version": {
+        "bibliographicReference": "Katharopoulos et al. \"Transformers are RNNs: Fast Autoregressive Transformers with Linear Attention.\" ICML (2020).",
+        "listedRevision": null,
+        "immutableRevision": null,
+        "revisionBasis": "课表只给书目信息或入口，未核实不可变修订。"
+      },
+      "kind": "research_paper",
+      "read_scope": {
+        "originalWork": "未读：未查看原作正文或摘要。",
+        "metadata": "已核对课表本行、本栏的书目锚点。"
+      },
+      "license_mode": "paraphrase_or_close_read_only",
+      "license_basis": "仅有 [S] 书目；未核验该作品版本的翻译授权。",
+      "mainExplanation": null,
+      "plannedExplanation": {
+        "route": "#/c/stanford-cs329z-2026/lec/lec02?v=materials",
+        "status": "候选讲解位置；P0 未建页，不代表已选定精读。"
+      }
+    },
+    {
+      "sourceId": "reading-lec02-main03",
+      "lec": "lec02",
+      "tier": "required_listed",
+      "originalHref": "https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents",
+      "title": "Effective Context Engineering for AI Agents",
+      "version": {
+        "bibliographicReference": "Rajasekaran et al. \"Effective Context Engineering for AI Agents.\" Anthropic (2025).",
+        "listedRevision": null,
+        "immutableRevision": null,
+        "revisionBasis": "课表只给书目信息或入口，未核实不可变修订。"
+      },
+      "kind": "engineering_article",
+      "read_scope": {
+        "originalWork": "未读：未查看原作正文或摘要。",
+        "metadata": "已核对课表本行、本栏的书目锚点。"
+      },
+      "license_mode": "paraphrase_or_close_read_only",
+      "license_basis": "仅有 [S] 书目；未核验该作品版本的翻译授权。",
+      "mainExplanation": null,
+      "plannedExplanation": {
+        "route": "#/c/stanford-cs329z-2026/lec/lec02?v=materials",
+        "status": "候选讲解位置；P0 未建页，不代表已选定精读。"
+      }
+    },
+    {
+      "sourceId": "reading-lec03-main01",
+      "lec": "lec03",
+      "tier": "required_listed",
+      "originalHref": "https://arxiv.org/abs/2005.11401",
+      "title": "Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks",
+      "version": {
+        "bibliographicReference": "Lewis et al. \"Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks.\" NeurIPS (2020).",
+        "listedRevision": null,
+        "immutableRevision": null,
+        "revisionBasis": "课表只给书目信息或入口，未核实不可变修订。"
+      },
+      "kind": "research_paper",
+      "read_scope": {
+        "originalWork": "未读：未查看原作正文或摘要。",
+        "metadata": "已核对课表本行、本栏的书目锚点。"
+      },
+      "license_mode": "paraphrase_or_close_read_only",
+      "license_basis": "仅有 [S] 书目；未核验该作品版本的翻译授权。",
+      "mainExplanation": null,
+      "plannedExplanation": {
+        "route": "#/c/stanford-cs329z-2026/lec/lec03?v=materials",
+        "status": "候选讲解位置；P0 未建页，不代表已选定精读。"
+      }
+    },
+    {
+      "sourceId": "reading-lec03-main02",
+      "lec": "lec03",
+      "tier": "required_listed",
+      "originalHref": "https://arxiv.org/abs/2004.04906",
+      "title": "Dense Passage Retrieval for Open-Domain Question Answering",
+      "version": {
+        "bibliographicReference": "Karpukhin et al. \"Dense Passage Retrieval for Open-Domain Question Answering.\" EMNLP (2020).",
+        "listedRevision": null,
+        "immutableRevision": null,
+        "revisionBasis": "课表只给书目信息或入口，未核实不可变修订。"
+      },
+      "kind": "research_paper",
+      "read_scope": {
+        "originalWork": "未读：未查看原作正文或摘要。",
+        "metadata": "已核对课表本行、本栏的书目锚点。"
+      },
+      "license_mode": "paraphrase_or_close_read_only",
+      "license_basis": "仅有 [S] 书目；未核验该作品版本的翻译授权。",
+      "mainExplanation": null,
+      "plannedExplanation": {
+        "route": "#/c/stanford-cs329z-2026/lec/lec03?v=materials",
+        "status": "候选讲解位置；P0 未建页，不代表已选定精读。"
+      }
+    },
+    {
+      "sourceId": "reading-lec03-main03",
+      "lec": "lec03",
+      "tier": "required_listed",
+      "originalHref": "https://arxiv.org/abs/2004.12832",
+      "title": "ColBERT: Efficient and Effective Passage Search via Contextualized Late Interaction over BERT",
+      "version": {
+        "bibliographicReference": "Khattab & Zaharia. \"ColBERT: Efficient and Effective Passage Search via Contextualized Late Interaction over BERT.\" SIGIR (2020).",
+        "listedRevision": null,
+        "immutableRevision": null,
+        "revisionBasis": "课表只给书目信息或入口，未核实不可变修订。"
+      },
+      "kind": "research_paper",
+      "read_scope": {
+        "originalWork": "未读：未查看原作正文或摘要。",
+        "metadata": "已核对课表本行、本栏的书目锚点。"
+      },
+      "license_mode": "paraphrase_or_close_read_only",
+      "license_basis": "仅有 [S] 书目；未核验该作品版本的翻译授权。",
+      "mainExplanation": null,
+      "plannedExplanation": {
+        "route": "#/c/stanford-cs329z-2026/lec/lec03?v=materials",
+        "status": "候选讲解位置；P0 未建页，不代表已选定精读。"
+      }
+    },
+    {
+      "sourceId": "reading-lec04-main01",
+      "lec": "lec04",
+      "tier": "required_listed",
+      "originalHref": "https://arxiv.org/abs/2302.04761",
+      "title": "Toolformer: Language Models Can Teach Themselves to Use Tools",
+      "version": {
+        "bibliographicReference": "Schick et al. \"Toolformer: Language Models Can Teach Themselves to Use Tools.\" NeurIPS (2023).",
+        "listedRevision": null,
+        "immutableRevision": null,
+        "revisionBasis": "课表只给书目信息或入口，未核实不可变修订。"
+      },
+      "kind": "research_paper",
+      "read_scope": {
+        "originalWork": "未读：未查看原作正文或摘要。",
+        "metadata": "已核对课表本行、本栏的书目锚点。"
+      },
+      "license_mode": "paraphrase_or_close_read_only",
+      "license_basis": "仅有 [S] 书目；未核验该作品版本的翻译授权。",
+      "mainExplanation": null,
+      "plannedExplanation": {
+        "route": "#/c/stanford-cs329z-2026/lec/lec04?v=materials",
+        "status": "候选讲解位置；P0 未建页，不代表已选定精读。"
+      }
+    },
+    {
+      "sourceId": "reading-lec04-main02",
+      "lec": "lec04",
+      "tier": "required_listed",
+      "originalHref": "https://arxiv.org/abs/2305.15334",
+      "title": "Gorilla: Large Language Model Connected with Massive APIs",
+      "version": {
+        "bibliographicReference": "Patil et al. \"Gorilla: Large Language Model Connected with Massive APIs.\" NeurIPS (2024).",
+        "listedRevision": null,
+        "immutableRevision": null,
+        "revisionBasis": "课表只给书目信息或入口，未核实不可变修订。"
+      },
+      "kind": "research_paper",
+      "read_scope": {
+        "originalWork": "未读：未查看原作正文或摘要。",
+        "metadata": "已核对课表本行、本栏的书目锚点。"
+      },
+      "license_mode": "paraphrase_or_close_read_only",
+      "license_basis": "仅有 [S] 书目；未核验该作品版本的翻译授权。",
+      "mainExplanation": null,
+      "plannedExplanation": {
+        "route": "#/c/stanford-cs329z-2026/lec/lec04?v=materials",
+        "status": "候选讲解位置；P0 未建页，不代表已选定精读。"
+      }
+    },
+    {
+      "sourceId": "reading-lec04-main03",
+      "lec": "lec04",
+      "tier": "required_listed",
+      "originalHref": "https://modelcontextprotocol.io/specification/2025-06-18",
+      "title": "Model Context Protocol Specification",
+      "version": {
+        "bibliographicReference": "Model Context Protocol Specification, revision 2025-06-18. modelcontextprotocol.io (2025).",
+        "listedRevision": "2025-06-18",
+        "immutableRevision": null,
+        "revisionBasis": "[S] 明列规范日期；未校验内容快照或提交。"
+      },
+      "kind": "specification",
+      "read_scope": {
+        "originalWork": "未读：未查看原作正文或摘要。",
+        "metadata": "已核对课表本行、本栏的书目锚点。"
+      },
+      "license_mode": "paraphrase_or_close_read_only",
+      "license_basis": "仅有 [S] 书目；未核验该作品版本的翻译授权。",
+      "mainExplanation": null,
+      "plannedExplanation": {
+        "route": "#/c/stanford-cs329z-2026/lec/lec04?v=materials",
+        "status": "候选讲解位置；P0 未建页，不代表已选定精读。"
+      }
+    },
+    {
+      "sourceId": "reading-lec05-main01",
+      "lec": "lec05",
+      "tier": "required_listed",
+      "originalHref": "https://arxiv.org/abs/2310.03714",
+      "title": "DSPy: Compiling Declarative Language Model Calls into Self-Improving Pipelines",
+      "version": {
+        "bibliographicReference": "Khattab et al. \"DSPy: Compiling Declarative Language Model Calls into Self-Improving Pipelines.\" ICLR (2024).",
+        "listedRevision": null,
+        "immutableRevision": null,
+        "revisionBasis": "课表只给书目信息或入口，未核实不可变修订。"
+      },
+      "kind": "research_paper",
+      "read_scope": {
+        "originalWork": "未读：未查看原作正文或摘要。",
+        "metadata": "已核对课表本行、本栏的书目锚点。"
+      },
+      "license_mode": "paraphrase_or_close_read_only",
+      "license_basis": "仅有 [S] 书目；未核验该作品版本的翻译授权。",
+      "mainExplanation": null,
+      "plannedExplanation": {
+        "route": "#/c/stanford-cs329z-2026/lec/lec05?v=materials",
+        "status": "候选讲解位置；P0 未建页，不代表已选定精读。"
+      }
+    },
+    {
+      "sourceId": "reading-lec05-main02",
+      "lec": "lec05",
+      "tier": "required_listed",
+      "originalHref": "https://docs.langchain.com/oss/python/langgraph/overview",
+      "title": "LangGraph Overview",
+      "version": {
+        "bibliographicReference": "LangChain. \"LangGraph Overview.\" LangChain Docs.",
+        "listedRevision": null,
+        "immutableRevision": null,
+        "revisionBasis": "课表只给书目信息或入口，未核实不可变修订。"
+      },
+      "kind": "documentation",
+      "read_scope": {
+        "originalWork": "未读：未查看原作正文或摘要。",
+        "metadata": "已核对课表本行、本栏的书目锚点。"
+      },
+      "license_mode": "paraphrase_or_close_read_only",
+      "license_basis": "仅有 [S] 书目；未核验该作品版本的翻译授权。",
+      "mainExplanation": null,
+      "plannedExplanation": {
+        "route": "#/c/stanford-cs329z-2026/lec/lec05?v=materials",
+        "status": "候选讲解位置；P0 未建页，不代表已选定精读。"
+      }
+    },
+    {
+      "sourceId": "reading-lec05-main03",
+      "lec": "lec05",
+      "tier": "required_listed",
+      "originalHref": "https://arena.ai/blog/coding-agents-harness-tax",
+      "title": "HarnessTax: How Much Does the Harness Matter for Coding Agents?",
+      "version": {
+        "bibliographicReference": "Arena.ai. \"HarnessTax: How Much Does the Harness Matter for Coding Agents?\" Arena Blog (2026).",
+        "listedRevision": null,
+        "immutableRevision": null,
+        "revisionBasis": "课表只给书目信息或入口，未核实不可变修订。"
+      },
+      "kind": "blog_article",
+      "read_scope": {
+        "originalWork": "未读：未查看原作正文或摘要。",
+        "metadata": "已核对课表本行、本栏的书目锚点。"
+      },
+      "license_mode": "paraphrase_or_close_read_only",
+      "license_basis": "仅有 [S] 书目；未核验该作品版本的翻译授权。",
+      "mainExplanation": null,
+      "plannedExplanation": {
+        "route": "#/c/stanford-cs329z-2026/lec/lec05?v=materials",
+        "status": "候选讲解位置；P0 未建页，不代表已选定精读。"
+      }
+    },
+    {
+      "sourceId": "reading-lec06-main01",
+      "lec": "lec06",
+      "tier": "required_listed",
+      "originalHref": "https://arxiv.org/abs/2210.03629",
+      "title": "ReAct: Synergizing Reasoning and Acting in Language Models",
+      "version": {
+        "bibliographicReference": "Yao et al. \"ReAct: Synergizing Reasoning and Acting in Language Models.\" ICLR (2023).",
+        "listedRevision": null,
+        "immutableRevision": null,
+        "revisionBasis": "课表只给书目信息或入口，未核实不可变修订。"
+      },
+      "kind": "research_paper",
+      "read_scope": {
+        "originalWork": "未读：未查看原作正文或摘要。",
+        "metadata": "已核对课表本行、本栏的书目锚点。"
+      },
+      "license_mode": "paraphrase_or_close_read_only",
+      "license_basis": "仅有 [S] 书目；未核验该作品版本的翻译授权。",
+      "mainExplanation": null,
+      "plannedExplanation": {
+        "route": "#/c/stanford-cs329z-2026/lec/lec06?v=materials",
+        "status": "候选讲解位置；P0 未建页，不代表已选定精读。"
+      }
+    },
+    {
+      "sourceId": "reading-lec06-main02",
+      "lec": "lec06",
+      "tier": "required_listed",
+      "originalHref": "https://www.anthropic.com/engineering/building-effective-agents",
+      "title": "Building Effective AI Agents",
+      "version": {
+        "bibliographicReference": "Schluntz & Zhang. \"Building Effective AI Agents.\" Anthropic (2024).",
+        "listedRevision": null,
+        "immutableRevision": null,
+        "revisionBasis": "课表只给书目信息或入口，未核实不可变修订。"
+      },
+      "kind": "engineering_article",
+      "read_scope": {
+        "originalWork": "未读：未查看原作正文或摘要。",
+        "metadata": "已核对课表本行、本栏的书目锚点。"
+      },
+      "license_mode": "paraphrase_or_close_read_only",
+      "license_basis": "仅有 [S] 书目；未核验该作品版本的翻译授权。",
+      "mainExplanation": null,
+      "plannedExplanation": {
+        "route": "#/c/stanford-cs329z-2026/lec/lec06?v=materials",
+        "status": "候选讲解位置；P0 未建页，不代表已选定精读。"
+      }
+    },
+    {
+      "sourceId": "reading-lec06-main03",
+      "lec": "lec06",
+      "tier": "required_listed",
+      "originalHref": "https://www.langchain.com/blog/context-engineering-for-agents",
+      "title": "Context Engineering",
+      "version": {
+        "bibliographicReference": "LangChain. \"Context Engineering.\" LangChain Blog (2025).",
+        "listedRevision": null,
+        "immutableRevision": null,
+        "revisionBasis": "课表只给书目信息或入口，未核实不可变修订。"
+      },
+      "kind": "blog_article",
+      "read_scope": {
+        "originalWork": "未读：未查看原作正文或摘要。",
+        "metadata": "已核对课表本行、本栏的书目锚点。"
+      },
+      "license_mode": "paraphrase_or_close_read_only",
+      "license_basis": "仅有 [S] 书目；未核验该作品版本的翻译授权。",
+      "mainExplanation": null,
+      "plannedExplanation": {
+        "route": "#/c/stanford-cs329z-2026/lec/lec06?v=materials",
+        "status": "候选讲解位置；P0 未建页，不代表已选定精读。"
+      }
+    },
+    {
+      "sourceId": "reading-lec06-additional01",
+      "lec": "lec06",
+      "tier": "additional_listed",
+      "originalHref": "https://arxiv.org/abs/2303.11366",
+      "title": "Reflexion: Language Agents with Verbal Reinforcement Learning",
+      "version": {
+        "bibliographicReference": "Shinn et al. \"Reflexion: Language Agents with Verbal Reinforcement Learning.\" NeurIPS (2023).",
+        "listedRevision": null,
+        "immutableRevision": null,
+        "revisionBasis": "课表只给书目信息或入口，未核实不可变修订。"
+      },
+      "kind": "research_paper",
+      "read_scope": {
+        "originalWork": "未读：未查看原作正文或摘要。",
+        "metadata": "已核对课表本行、本栏的书目锚点。"
+      },
+      "license_mode": "paraphrase_or_close_read_only",
+      "license_basis": "仅有 [S] 书目；未核验该作品版本的翻译授权。",
+      "mainExplanation": null,
+      "plannedExplanation": {
+        "route": "#/c/stanford-cs329z-2026/lec/lec06?v=materials",
+        "status": "候选讲解位置；P0 未建页，不代表已选定精读。"
+      }
+    },
+    {
+      "sourceId": "reading-lec06-additional02",
+      "lec": "lec06",
+      "tier": "additional_listed",
+      "originalHref": "https://arxiv.org/abs/2402.01030",
+      "title": "Executable Code Actions Elicit Better LLM Agents",
+      "version": {
+        "bibliographicReference": "Wang et al. \"Executable Code Actions Elicit Better LLM Agents.\" ICML (2024).",
+        "listedRevision": null,
+        "immutableRevision": null,
+        "revisionBasis": "课表只给书目信息或入口，未核实不可变修订。"
+      },
+      "kind": "research_paper",
+      "read_scope": {
+        "originalWork": "未读：未查看原作正文或摘要。",
+        "metadata": "已核对课表本行、本栏的书目锚点。"
+      },
+      "license_mode": "paraphrase_or_close_read_only",
+      "license_basis": "仅有 [S] 书目；未核验该作品版本的翻译授权。",
+      "mainExplanation": null,
+      "plannedExplanation": {
+        "route": "#/c/stanford-cs329z-2026/lec/lec06?v=materials",
+        "status": "候选讲解位置；P0 未建页，不代表已选定精读。"
+      }
+    },
+    {
+      "sourceId": "reading-lec07-main01",
+      "lec": "lec07",
+      "tier": "required_listed",
+      "originalHref": "https://arxiv.org/abs/2309.02427",
+      "title": "Cognitive Architectures for Language Agents",
+      "version": {
+        "bibliographicReference": "Sumers et al. \"Cognitive Architectures for Language Agents.\" TMLR (2024).",
+        "listedRevision": null,
+        "immutableRevision": null,
+        "revisionBasis": "课表只给书目信息或入口，未核实不可变修订。"
+      },
+      "kind": "research_paper",
+      "read_scope": {
+        "originalWork": "未读：未查看原作正文或摘要。",
+        "metadata": "已核对课表本行、本栏的书目锚点。"
+      },
+      "license_mode": "paraphrase_or_close_read_only",
+      "license_basis": "仅有 [S] 书目；未核验该作品版本的翻译授权。",
+      "mainExplanation": null,
+      "plannedExplanation": {
+        "route": "#/c/stanford-cs329z-2026/lec/lec07?v=materials",
+        "status": "候选讲解位置；P0 未建页，不代表已选定精读。"
+      }
+    },
+    {
+      "sourceId": "reading-lec07-main02",
+      "lec": "lec07",
+      "tier": "required_listed",
+      "originalHref": "https://arxiv.org/abs/2310.08560",
+      "title": "MemGPT: Towards LLMs as Operating Systems",
+      "version": {
+        "bibliographicReference": "Packer et al. \"MemGPT: Towards LLMs as Operating Systems.\" arXiv (2023).",
+        "listedRevision": null,
+        "immutableRevision": null,
+        "revisionBasis": "课表只给书目信息或入口，未核实不可变修订。"
+      },
+      "kind": "research_paper",
+      "read_scope": {
+        "originalWork": "未读：未查看原作正文或摘要。",
+        "metadata": "已核对课表本行、本栏的书目锚点。"
+      },
+      "license_mode": "paraphrase_or_close_read_only",
+      "license_basis": "仅有 [S] 书目；未核验该作品版本的翻译授权。",
+      "mainExplanation": null,
+      "plannedExplanation": {
+        "route": "#/c/stanford-cs329z-2026/lec/lec07?v=materials",
+        "status": "候选讲解位置；P0 未建页，不代表已选定精读。"
+      }
+    },
+    {
+      "sourceId": "reading-lec07-main03",
+      "lec": "lec07",
+      "tier": "required_listed",
+      "originalHref": "https://arxiv.org/abs/2304.03442",
+      "title": "Generative Agents: Interactive Simulacra of Human Behavior",
+      "version": {
+        "bibliographicReference": "Park et al. \"Generative Agents: Interactive Simulacra of Human Behavior.\" UIST (2023).",
+        "listedRevision": null,
+        "immutableRevision": null,
+        "revisionBasis": "课表只给书目信息或入口，未核实不可变修订。"
+      },
+      "kind": "research_paper",
+      "read_scope": {
+        "originalWork": "未读：未查看原作正文或摘要。",
+        "metadata": "已核对课表本行、本栏的书目锚点。"
+      },
+      "license_mode": "paraphrase_or_close_read_only",
+      "license_basis": "仅有 [S] 书目；未核验该作品版本的翻译授权。",
+      "mainExplanation": null,
+      "plannedExplanation": {
+        "route": "#/c/stanford-cs329z-2026/lec/lec07?v=materials",
+        "status": "候选讲解位置；P0 未建页，不代表已选定精读。"
+      }
+    },
+    {
+      "sourceId": "reading-lec08-main01",
+      "lec": "lec08",
+      "tier": "required_listed",
+      "originalHref": "https://arxiv.org/abs/2308.08155",
+      "title": "AutoGen: Enabling Next-Gen LLM Applications via Multi-Agent Conversation",
+      "version": {
+        "bibliographicReference": "Wu et al. \"AutoGen: Enabling Next-Gen LLM Applications via Multi-Agent Conversation.\" COLM (2024).",
+        "listedRevision": null,
+        "immutableRevision": null,
+        "revisionBasis": "课表只给书目信息或入口，未核实不可变修订。"
+      },
+      "kind": "research_paper",
+      "read_scope": {
+        "originalWork": "未读：未查看原作正文或摘要。",
+        "metadata": "已核对课表本行、本栏的书目锚点。"
+      },
+      "license_mode": "paraphrase_or_close_read_only",
+      "license_basis": "仅有 [S] 书目；未核验该作品版本的翻译授权。",
+      "mainExplanation": null,
+      "plannedExplanation": {
+        "route": "#/c/stanford-cs329z-2026/lec/lec08?v=materials",
+        "status": "候选讲解位置；P0 未建页，不代表已选定精读。"
+      }
+    },
+    {
+      "sourceId": "reading-lec08-main02",
+      "lec": "lec08",
+      "tier": "required_listed",
+      "originalHref": "https://arxiv.org/abs/2503.13657",
+      "title": "Why Do Multi-Agent LLM Systems Fail?",
+      "version": {
+        "bibliographicReference": "Cemri et al. \"Why Do Multi-Agent LLM Systems Fail?\" NeurIPS Datasets & Benchmarks (2025).",
+        "listedRevision": null,
+        "immutableRevision": null,
+        "revisionBasis": "课表只给书目信息或入口，未核实不可变修订。"
+      },
+      "kind": "research_paper",
+      "read_scope": {
+        "originalWork": "未读：未查看原作正文或摘要。",
+        "metadata": "已核对课表本行、本栏的书目锚点。"
+      },
+      "license_mode": "paraphrase_or_close_read_only",
+      "license_basis": "仅有 [S] 书目；未核验该作品版本的翻译授权。",
+      "mainExplanation": null,
+      "plannedExplanation": {
+        "route": "#/c/stanford-cs329z-2026/lec/lec08?v=materials",
+        "status": "候选讲解位置；P0 未建页，不代表已选定精读。"
+      }
+    },
+    {
+      "sourceId": "reading-lec08-main03",
+      "lec": "lec08",
+      "tier": "required_listed",
+      "originalHref": "https://arxiv.org/abs/2512.08296",
+      "title": "Towards a Science of Scaling Agent Systems",
+      "version": {
+        "bibliographicReference": "Kim et al. \"Towards a Science of Scaling Agent Systems.\" arXiv (2025).",
+        "listedRevision": null,
+        "immutableRevision": null,
+        "revisionBasis": "课表只给书目信息或入口，未核实不可变修订。"
+      },
+      "kind": "research_paper",
+      "read_scope": {
+        "originalWork": "未读：未查看原作正文或摘要。",
+        "metadata": "已核对课表本行、本栏的书目锚点。"
+      },
+      "license_mode": "paraphrase_or_close_read_only",
+      "license_basis": "仅有 [S] 书目；未核验该作品版本的翻译授权。",
+      "mainExplanation": null,
+      "plannedExplanation": {
+        "route": "#/c/stanford-cs329z-2026/lec/lec08?v=materials",
+        "status": "候选讲解位置；P0 未建页，不代表已选定精读。"
+      }
+    },
+    {
+      "sourceId": "reading-lec09-main01",
+      "lec": "lec09",
+      "tier": "required_listed",
+      "originalHref": "https://arxiv.org/abs/2507.19457",
+      "title": "GEPA: Reflective Prompt Evolution Can Outperform Reinforcement Learning",
+      "version": {
+        "bibliographicReference": "Agrawal et al. \"GEPA: Reflective Prompt Evolution Can Outperform Reinforcement Learning.\" ICLR (2026).",
+        "listedRevision": null,
+        "immutableRevision": null,
+        "revisionBasis": "课表只给书目信息或入口，未核实不可变修订。"
+      },
+      "kind": "research_paper",
+      "read_scope": {
+        "originalWork": "未读：未查看原作正文或摘要。",
+        "metadata": "已核对课表本行、本栏的书目锚点。"
+      },
+      "license_mode": "paraphrase_or_close_read_only",
+      "license_basis": "仅有 [S] 书目；未核验该作品版本的翻译授权。",
+      "mainExplanation": null,
+      "plannedExplanation": {
+        "route": "#/c/stanford-cs329z-2026/lec/lec09?v=materials",
+        "status": "候选讲解位置；P0 未建页，不代表已选定精读。"
+      }
+    },
+    {
+      "sourceId": "reading-lec09-main02",
+      "lec": "lec09",
+      "tier": "required_listed",
+      "originalHref": "https://arxiv.org/abs/2406.11695",
+      "title": "Optimizing Instructions and Demonstrations for Multi-Stage Language Model Programs",
+      "version": {
+        "bibliographicReference": "Opsahl-Ong et al. \"Optimizing Instructions and Demonstrations for Multi-Stage Language Model Programs.\" EMNLP (2024).",
+        "listedRevision": null,
+        "immutableRevision": null,
+        "revisionBasis": "课表只给书目信息或入口，未核实不可变修订。"
+      },
+      "kind": "research_paper",
+      "read_scope": {
+        "originalWork": "未读：未查看原作正文或摘要。",
+        "metadata": "已核对课表本行、本栏的书目锚点。"
+      },
+      "license_mode": "paraphrase_or_close_read_only",
+      "license_basis": "仅有 [S] 书目；未核验该作品版本的翻译授权。",
+      "mainExplanation": null,
+      "plannedExplanation": {
+        "route": "#/c/stanford-cs329z-2026/lec/lec09?v=materials",
+        "status": "候选讲解位置；P0 未建页，不代表已选定精读。"
+      }
+    },
+    {
+      "sourceId": "reading-lec09-main03",
+      "lec": "lec09",
+      "tier": "required_listed",
+      "originalHref": "https://arxiv.org/abs/2402.03300",
+      "title": "DeepSeekMath: Pushing the Limits of Mathematical Reasoning in Open Language Models",
+      "version": {
+        "bibliographicReference": "Shao et al. \"DeepSeekMath: Pushing the Limits of Mathematical Reasoning in Open Language Models.\" arXiv (2024).",
+        "listedRevision": null,
+        "immutableRevision": "arXiv:2402.03300v3",
+        "revisionBasis": "本地 CS336 精读固定本；[S] 是相同 arXiv 作品的无版本链接，不据此声称 CS329Z 指定该修订。",
+        "revisionDate": "2024-04-27",
+        "revisionUrl": "https://arxiv.org/abs/2402.03300v3"
+      },
+      "kind": "research_paper",
+      "read_scope": {
+        "originalWork": "未读：未查看原作正文或摘要。",
+        "metadata": "已核对课表本行、本栏的书目锚点。另查 CS336 阅读索引、材料页和课程笔记；本次未重读原作。"
+      },
+      "license_mode": "paraphrase_or_close_read_only",
+      "license_basis": "CS336 paper13 的 licenseEvidence：arXiv:2402.03300v3 为 arXiv 非独占分发许可，未见向公众授予全文翻译权。",
+      "mainExplanation": {
+        "route": "#/c/stanford-cs336-2026/lec/lec16?v=materials",
+        "section": "第一篇 DeepSeekMath，尤其是第 1–6 小节（GRPO 目标、监督方式、迭代和评测）。",
+        "status": "既有 CS336 定节精读，P0 已核对。"
+      },
+      "plannedExplanation": {
+        "route": "#/c/stanford-cs329z-2026/lec/lec09?v=materials",
+        "status": "仅计划补写本课切面并互链；不作为第二份论文精读。",
+        "focus": "仅补优化智能体时，何时调整提示或示例、何时用奖励更新模型权重；不重写 GRPO 推导。"
+      },
+      "reuse": {
+        "courseId": "stanford-cs336-2026",
+        "readingId": "paper13",
+        "readingIndex": "../../stanford-cs336-2026/sources/reading-map.json",
+        "priorReadAt": "2026-11-15T08:26:26.454518+00:00",
+        "priorReadScope": "论文 §§4.1.1–4.1.4、4.2（物理页 11–15，图 4、算法 1、式 1–4、表 5）；另读 §§5.2.1–5.2.3、6、附录 A.1.4–A.1.6。非全篇。",
+        "priorFullPaperRead": false,
+        "notesRoute": "#/c/stanford-cs336-2026/lec/lec16?v=notes",
+        "notesSection": "§3.2 用同题响应替代价值网络；§4 区分 old、current、ref。"
+      }
+    },
+    {
+      "sourceId": "reading-lec10-main01",
+      "lec": "lec10",
+      "tier": "required_listed",
+      "originalHref": "https://www.tbench.ai/",
+      "title": "Terminal-Bench project site",
+      "version": {
+        "bibliographicReference": "Terminal-Bench project site (leaderboard, tasks, and harness).",
+        "listedRevision": null,
+        "immutableRevision": null,
+        "revisionBasis": "课表只给书目信息或入口，未核实不可变修订。"
+      },
+      "kind": "benchmark_project_site",
+      "read_scope": {
+        "originalWork": "未读：未查看原作正文或摘要。",
+        "metadata": "已核对课表本行、本栏的书目锚点。"
+      },
+      "license_mode": "paraphrase_or_close_read_only",
+      "license_basis": "仅有 [S] 书目；未核验该作品版本的翻译授权。",
+      "mainExplanation": null,
+      "plannedExplanation": {
+        "route": "#/c/stanford-cs329z-2026/lec/lec10?v=materials",
+        "status": "候选讲解位置；P0 未建页，不代表已选定精读。"
+      }
+    },
+    {
+      "sourceId": "reading-lec10-main02",
+      "lec": "lec10",
+      "tier": "required_listed",
+      "originalHref": "https://arxiv.org/abs/2601.11868",
+      "title": "Terminal-Bench: Benchmarking Agents on Hard, Realistic Tasks in Command Line Interfaces",
+      "version": {
+        "bibliographicReference": "Merrill et al. \"Terminal-Bench: Benchmarking Agents on Hard, Realistic Tasks in Command Line Interfaces.\" ICLR (2026).",
+        "listedRevision": null,
+        "immutableRevision": null,
+        "revisionBasis": "课表只给书目信息或入口，未核实不可变修订。"
+      },
+      "kind": "research_paper",
+      "read_scope": {
+        "originalWork": "未读：未查看原作正文或摘要。",
+        "metadata": "已核对课表本行、本栏的书目锚点。"
+      },
+      "license_mode": "paraphrase_or_close_read_only",
+      "license_basis": "仅有 [S] 书目；未核验该作品版本的翻译授权。",
+      "mainExplanation": null,
+      "plannedExplanation": {
+        "route": "#/c/stanford-cs329z-2026/lec/lec10?v=materials",
+        "status": "候选讲解位置；P0 未建页，不代表已选定精读。"
+      }
+    },
+    {
+      "sourceId": "reading-lec11-main01",
+      "lec": "lec11",
+      "tier": "required_listed",
+      "originalHref": "https://www.sh-reya.com/blog/ai-engineering-flywheel/",
+      "title": "Data Flywheels for LLM Applications",
+      "version": {
+        "bibliographicReference": "Shankar. \"Data Flywheels for LLM Applications.\" (2024).",
+        "listedRevision": null,
+        "immutableRevision": null,
+        "revisionBasis": "课表只给书目信息或入口，未核实不可变修订。"
+      },
+      "kind": "blog_article",
+      "read_scope": {
+        "originalWork": "未读：未查看原作正文或摘要。",
+        "metadata": "已核对课表本行、本栏的书目锚点。"
+      },
+      "license_mode": "paraphrase_or_close_read_only",
+      "license_basis": "仅有 [S] 书目；未核验该作品版本的翻译授权。",
+      "mainExplanation": null,
+      "plannedExplanation": {
+        "route": "#/c/stanford-cs329z-2026/lec/lec11?v=materials",
+        "status": "候选讲解位置；P0 未建页，不代表已选定精读。"
+      }
+    },
+    {
+      "sourceId": "reading-lec11-additional01",
+      "lec": "lec11",
+      "tier": "additional_listed",
+      "originalHref": "https://aclanthology.org/2024.emnlp-main.54/",
+      "title": "Large Language Models for Data Annotation and Synthesis: A Survey",
+      "version": {
+        "bibliographicReference": "Tan et al. \"Large Language Models for Data Annotation and Synthesis: A Survey.\" EMNLP (2024).",
+        "listedRevision": null,
+        "immutableRevision": null,
+        "revisionBasis": "课表只给书目信息或入口，未核实不可变修订。"
+      },
+      "kind": "research_paper",
+      "read_scope": {
+        "originalWork": "未读：未查看原作正文或摘要。",
+        "metadata": "已核对课表本行、本栏的书目锚点。"
+      },
+      "license_mode": "paraphrase_or_close_read_only",
+      "license_basis": "仅有 [S] 书目；未核验该作品版本的翻译授权。",
+      "mainExplanation": null,
+      "plannedExplanation": {
+        "route": "#/c/stanford-cs329z-2026/lec/lec11?v=materials",
+        "status": "候选讲解位置；P0 未建页，不代表已选定精读。"
+      }
+    },
+    {
+      "sourceId": "reading-lec12-main01",
+      "lec": "lec12",
+      "tier": "required_listed",
+      "originalHref": "https://arxiv.org/abs/2504.21798",
+      "title": "SWE-smith: Scaling Data for Software Engineering Agents",
+      "version": {
+        "bibliographicReference": "Yang et al. \"SWE-smith: Scaling Data for Software Engineering Agents.\" NeurIPS D&B (2025).",
+        "listedRevision": null,
+        "immutableRevision": null,
+        "revisionBasis": "课表只给书目信息或入口，未核实不可变修订。"
+      },
+      "kind": "research_paper",
+      "read_scope": {
+        "originalWork": "未读：未查看原作正文或摘要。",
+        "metadata": "已核对课表本行、本栏的书目锚点。"
+      },
+      "license_mode": "paraphrase_or_close_read_only",
+      "license_basis": "仅有 [S] 书目；未核验该作品版本的翻译授权。",
+      "mainExplanation": null,
+      "plannedExplanation": {
+        "route": "#/c/stanford-cs329z-2026/lec/lec12?v=materials",
+        "status": "候选讲解位置；P0 未建页，不代表已选定精读。"
+      }
+    },
+    {
+      "sourceId": "reading-lec12-main02",
+      "lec": "lec12",
+      "tier": "required_listed",
+      "originalHref": "https://arxiv.org/abs/2404.12272",
+      "title": "Who Validates the Validators? Aligning LLM-Assisted Evaluation with Human Preferences",
+      "version": {
+        "bibliographicReference": "Shankar et al. \"Who Validates the Validators? Aligning LLM-Assisted Evaluation with Human Preferences.\" UIST (2024).",
+        "listedRevision": null,
+        "immutableRevision": null,
+        "revisionBasis": "课表只给书目信息或入口，未核实不可变修订。"
+      },
+      "kind": "research_paper",
+      "read_scope": {
+        "originalWork": "未读：未查看原作正文或摘要。",
+        "metadata": "已核对课表本行、本栏的书目锚点。"
+      },
+      "license_mode": "paraphrase_or_close_read_only",
+      "license_basis": "仅有 [S] 书目；未核验该作品版本的翻译授权。",
+      "mainExplanation": null,
+      "plannedExplanation": {
+        "route": "#/c/stanford-cs329z-2026/lec/lec12?v=materials",
+        "status": "候选讲解位置；P0 未建页，不代表已选定精读。"
+      }
+    },
+    {
+      "sourceId": "reading-lec12-additional01",
+      "lec": "lec12",
+      "tier": "additional_listed",
+      "originalHref": "https://arxiv.org/abs/2305.11206",
+      "title": "LIMA: Less Is More for Alignment",
+      "version": {
+        "bibliographicReference": "Zhou et al. \"LIMA: Less Is More for Alignment.\" NeurIPS (2023).",
+        "listedRevision": null,
+        "immutableRevision": null,
+        "revisionBasis": "课表只给书目信息或入口，未核实不可变修订。"
+      },
+      "kind": "research_paper",
+      "read_scope": {
+        "originalWork": "未读：未查看原作正文或摘要。",
+        "metadata": "已核对课表本行、本栏的书目锚点。"
+      },
+      "license_mode": "paraphrase_or_close_read_only",
+      "license_basis": "仅有 [S] 书目；未核验该作品版本的翻译授权。",
+      "mainExplanation": null,
+      "plannedExplanation": {
+        "route": "#/c/stanford-cs329z-2026/lec/lec12?v=materials",
+        "status": "候选讲解位置；P0 未建页，不代表已选定精读。"
+      }
+    },
+    {
+      "sourceId": "reading-lec13-main01",
+      "lec": "lec13",
+      "tier": "required_listed",
+      "originalHref": "https://arxiv.org/abs/2507.02825",
+      "title": "Establishing Best Practices for Building Rigorous Agentic Benchmarks",
+      "version": {
+        "bibliographicReference": "Zhu et al. \"Establishing Best Practices for Building Rigorous Agentic Benchmarks.\" (2025).",
+        "listedRevision": null,
+        "immutableRevision": null,
+        "revisionBasis": "课表只给书目信息或入口，未核实不可变修订。"
+      },
+      "kind": "research_paper",
+      "read_scope": {
+        "originalWork": "未读：未查看原作正文或摘要。",
+        "metadata": "已核对课表本行、本栏的书目锚点。"
+      },
+      "license_mode": "paraphrase_or_close_read_only",
+      "license_basis": "仅有 [S] 书目；未核验该作品版本的翻译授权。",
+      "mainExplanation": null,
+      "plannedExplanation": {
+        "route": "#/c/stanford-cs329z-2026/lec/lec13?v=materials",
+        "status": "候选讲解位置；P0 未建页，不代表已选定精读。"
+      }
+    },
+    {
+      "sourceId": "reading-lec13-additional01",
+      "lec": "lec13",
+      "tier": "additional_listed",
+      "originalHref": "https://ofir.io/How-to-Build-Good-Language-Modeling-Benchmarks/",
+      "title": "How to Build Good Language Modeling Benchmarks",
+      "version": {
+        "bibliographicReference": "Press. \"How to Build Good Language Modeling Benchmarks.\" (2024).",
+        "listedRevision": null,
+        "immutableRevision": null,
+        "revisionBasis": "课表只给书目信息或入口，未核实不可变修订。"
+      },
+      "kind": "blog_article",
+      "read_scope": {
+        "originalWork": "未读：未查看原作正文或摘要。",
+        "metadata": "已核对课表本行、本栏的书目锚点。"
+      },
+      "license_mode": "paraphrase_or_close_read_only",
+      "license_basis": "仅有 [S] 书目；未核验该作品版本的翻译授权。",
+      "mainExplanation": null,
+      "plannedExplanation": {
+        "route": "#/c/stanford-cs329z-2026/lec/lec13?v=materials",
+        "status": "候选讲解位置；P0 未建页，不代表已选定精读。"
+      }
+    },
+    {
+      "sourceId": "reading-lec13-additional02",
+      "lec": "lec13",
+      "tier": "additional_listed",
+      "originalHref": "https://arxiv.org/abs/2402.14992",
+      "title": "tinyBenchmarks: Evaluating LLMs with Fewer Examples",
+      "version": {
+        "bibliographicReference": "Polo et al. \"tinyBenchmarks: Evaluating LLMs with Fewer Examples.\" ICML (2024).",
+        "listedRevision": null,
+        "immutableRevision": null,
+        "revisionBasis": "课表只给书目信息或入口，未核实不可变修订。"
+      },
+      "kind": "research_paper",
+      "read_scope": {
+        "originalWork": "未读：未查看原作正文或摘要。",
+        "metadata": "已核对课表本行、本栏的书目锚点。"
+      },
+      "license_mode": "paraphrase_or_close_read_only",
+      "license_basis": "仅有 [S] 书目；未核验该作品版本的翻译授权。",
+      "mainExplanation": null,
+      "plannedExplanation": {
+        "route": "#/c/stanford-cs329z-2026/lec/lec13?v=materials",
+        "status": "候选讲解位置；P0 未建页，不代表已选定精读。"
+      }
+    },
+    {
+      "sourceId": "reading-lec15-main01",
+      "lec": "lec15",
+      "tier": "required_listed",
+      "originalHref": "https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents",
+      "title": "Demystifying Evals for AI Agents",
+      "version": {
+        "bibliographicReference": "Grace et al. \"Demystifying Evals for AI Agents.\" Anthropic (2026).",
+        "listedRevision": null,
+        "immutableRevision": null,
+        "revisionBasis": "课表只给书目信息或入口，未核实不可变修订。"
+      },
+      "kind": "engineering_article",
+      "read_scope": {
+        "originalWork": "未读：未查看原作正文或摘要。",
+        "metadata": "已核对课表本行、本栏的书目锚点。"
+      },
+      "license_mode": "paraphrase_or_close_read_only",
+      "license_basis": "仅有 [S] 书目；未核验该作品版本的翻译授权。",
+      "mainExplanation": null,
+      "plannedExplanation": {
+        "route": "#/c/stanford-cs329z-2026/lec/lec15?v=materials",
+        "status": "候选讲解位置；P0 未建页，不代表已选定精读。"
+      }
+    },
+    {
+      "sourceId": "reading-lec15-main02",
+      "lec": "lec15",
+      "tier": "required_listed",
+      "originalHref": "https://arxiv.org/abs/2306.05685",
+      "title": "Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena",
+      "version": {
+        "bibliographicReference": "Zheng et al. \"Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena.\" NeurIPS (2023).",
+        "listedRevision": null,
+        "immutableRevision": null,
+        "revisionBasis": "课表只给书目信息或入口，未核实不可变修订。"
+      },
+      "kind": "research_paper",
+      "read_scope": {
+        "originalWork": "未读：未查看原作正文或摘要。",
+        "metadata": "已核对课表本行、本栏的书目锚点。"
+      },
+      "license_mode": "paraphrase_or_close_read_only",
+      "license_basis": "仅有 [S] 书目；未核验该作品版本的翻译授权。",
+      "mainExplanation": null,
+      "plannedExplanation": {
+        "route": "#/c/stanford-cs329z-2026/lec/lec15?v=materials",
+        "status": "候选讲解位置；P0 未建页，不代表已选定精读。"
+      }
+    },
+    {
+      "sourceId": "reading-lec15-main03",
+      "lec": "lec15",
+      "tier": "required_listed",
+      "originalHref": "https://arxiv.org/abs/2512.17267",
+      "title": "AutoMetrics: Approximate Human Judgements with Automatically Generated Evaluators",
+      "version": {
+        "bibliographicReference": "Ryan et al. \"AutoMetrics: Approximate Human Judgements with Automatically Generated Evaluators.\" ICLR (2026).",
+        "listedRevision": null,
+        "immutableRevision": null,
+        "revisionBasis": "课表只给书目信息或入口，未核实不可变修订。"
+      },
+      "kind": "research_paper",
+      "read_scope": {
+        "originalWork": "未读：未查看原作正文或摘要。",
+        "metadata": "已核对课表本行、本栏的书目锚点。"
+      },
+      "license_mode": "paraphrase_or_close_read_only",
+      "license_basis": "仅有 [S] 书目；未核验该作品版本的翻译授权。",
+      "mainExplanation": null,
+      "plannedExplanation": {
+        "route": "#/c/stanford-cs329z-2026/lec/lec15?v=materials",
+        "status": "候选讲解位置；P0 未建页，不代表已选定精读。"
+      }
+    },
+    {
+      "sourceId": "reading-lec15-additional01",
+      "lec": "lec15",
+      "tier": "additional_listed",
+      "originalHref": "https://openreview.net/forum?id=4BjGVZ7Bxn",
+      "title": "AutoLibra: Agent Metric Induction from Open-Ended Human Feedback",
+      "version": {
+        "bibliographicReference": "Zhu et al. \"AutoLibra: Agent Metric Induction from Open-Ended Human Feedback.\" ICLR (2026).",
+        "listedRevision": null,
+        "immutableRevision": null,
+        "revisionBasis": "课表只给书目信息或入口，未核实不可变修订。"
+      },
+      "kind": "research_paper",
+      "read_scope": {
+        "originalWork": "未读：未查看原作正文或摘要。",
+        "metadata": "已核对课表本行、本栏的书目锚点。"
+      },
+      "license_mode": "paraphrase_or_close_read_only",
+      "license_basis": "仅有 [S] 书目；未核验该作品版本的翻译授权。",
+      "mainExplanation": null,
+      "plannedExplanation": {
+        "route": "#/c/stanford-cs329z-2026/lec/lec15?v=materials",
+        "status": "候选讲解位置；P0 未建页，不代表已选定精读。"
+      }
+    },
+    {
+      "sourceId": "reading-lec16-main01",
+      "lec": "lec16",
+      "tier": "required_listed",
+      "originalHref": "https://arxiv.org/abs/2310.06770",
+      "title": "SWE-bench: Can Language Models Resolve Real-World GitHub Issues?",
+      "version": {
+        "bibliographicReference": "Jimenez et al. \"SWE-bench: Can Language Models Resolve Real-World GitHub Issues?\" ICLR (2024).",
+        "listedRevision": null,
+        "immutableRevision": null,
+        "revisionBasis": "课表只给书目信息或入口，未核实不可变修订。"
+      },
+      "kind": "research_paper",
+      "read_scope": {
+        "originalWork": "未读：未查看原作正文或摘要。",
+        "metadata": "已核对课表本行、本栏的书目锚点。"
+      },
+      "license_mode": "paraphrase_or_close_read_only",
+      "license_basis": "仅有 [S] 书目；未核验该作品版本的翻译授权。",
+      "mainExplanation": null,
+      "plannedExplanation": {
+        "route": "#/c/stanford-cs329z-2026/lec/lec16?v=materials",
+        "status": "候选讲解位置；P0 未建页，不代表已选定精读。"
+      }
+    },
+    {
+      "sourceId": "reading-lec17-main01",
+      "lec": "lec17",
+      "tier": "required_listed",
+      "originalHref": "https://arxiv.org/abs/2409.00138",
+      "title": "PrivacyLens: Evaluating Privacy Norm Awareness of LMs in Action",
+      "version": {
+        "bibliographicReference": "Shao et al. \"PrivacyLens: Evaluating Privacy Norm Awareness of LMs in Action.\" NeurIPS D&B (2024).",
+        "listedRevision": null,
+        "immutableRevision": null,
+        "revisionBasis": "课表只给书目信息或入口，未核实不可变修订。"
+      },
+      "kind": "research_paper",
+      "read_scope": {
+        "originalWork": "未读：未查看原作正文或摘要。",
+        "metadata": "已核对课表本行、本栏的书目锚点。"
+      },
+      "license_mode": "paraphrase_or_close_read_only",
+      "license_basis": "仅有 [S] 书目；未核验该作品版本的翻译授权。",
+      "mainExplanation": null,
+      "plannedExplanation": {
+        "route": "#/c/stanford-cs329z-2026/lec/lec17?v=materials",
+        "status": "候选讲解位置；P0 未建页，不代表已选定精读。"
+      }
+    },
+    {
+      "sourceId": "reading-lec17-main02",
+      "lec": "lec17",
+      "tier": "required_listed",
+      "originalHref": "https://arxiv.org/abs/2508.10880",
+      "title": "Searching for Privacy Risks in LLM Agents via Simulation",
+      "version": {
+        "bibliographicReference": "Zhang & Yang. \"Searching for Privacy Risks in LLM Agents via Simulation.\" arXiv (2025).",
+        "listedRevision": null,
+        "immutableRevision": null,
+        "revisionBasis": "课表只给书目信息或入口，未核实不可变修订。"
+      },
+      "kind": "research_paper",
+      "read_scope": {
+        "originalWork": "未读：未查看原作正文或摘要。",
+        "metadata": "已核对课表本行、本栏的书目锚点。"
+      },
+      "license_mode": "paraphrase_or_close_read_only",
+      "license_basis": "仅有 [S] 书目；未核验该作品版本的翻译授权。",
+      "mainExplanation": null,
+      "plannedExplanation": {
+        "route": "#/c/stanford-cs329z-2026/lec/lec17?v=materials",
+        "status": "候选讲解位置；P0 未建页，不代表已选定精读。"
+      }
+    },
+    {
+      "sourceId": "reading-lec17-main03",
+      "lec": "lec17",
+      "tier": "required_listed",
+      "originalHref": "https://arxiv.org/abs/2601.05918",
+      "title": "Agentic LLMs as Powerful Deanonymizers",
+      "version": {
+        "bibliographicReference": "Li. \"Agentic LLMs as Powerful Deanonymizers.\" arXiv (2026).",
+        "listedRevision": null,
+        "immutableRevision": null,
+        "revisionBasis": "课表只给书目信息或入口，未核实不可变修订。"
+      },
+      "kind": "research_paper",
+      "read_scope": {
+        "originalWork": "未读：未查看原作正文或摘要。",
+        "metadata": "已核对课表本行、本栏的书目锚点。"
+      },
+      "license_mode": "paraphrase_or_close_read_only",
+      "license_basis": "仅有 [S] 书目；未核验该作品版本的翻译授权。",
+      "mainExplanation": null,
+      "plannedExplanation": {
+        "route": "#/c/stanford-cs329z-2026/lec/lec17?v=materials",
+        "status": "候选讲解位置；P0 未建页，不代表已选定精读。"
+      }
+    },
+    {
+      "sourceId": "reading-lec17-additional01",
+      "lec": "lec17",
+      "tier": "additional_listed",
+      "originalHref": "https://arxiv.org/abs/2603.02983",
+      "title": "Contextualized Privacy Defense for LLM Agents",
+      "version": {
+        "bibliographicReference": "Wen et al. \"Contextualized Privacy Defense for LLM Agents.\" arXiv (2026).",
+        "listedRevision": null,
+        "immutableRevision": null,
+        "revisionBasis": "课表只给书目信息或入口，未核实不可变修订。"
+      },
+      "kind": "research_paper",
+      "read_scope": {
+        "originalWork": "未读：未查看原作正文或摘要。",
+        "metadata": "已核对课表本行、本栏的书目锚点。"
+      },
+      "license_mode": "paraphrase_or_close_read_only",
+      "license_basis": "仅有 [S] 书目；未核验该作品版本的翻译授权。",
+      "mainExplanation": null,
+      "plannedExplanation": {
+        "route": "#/c/stanford-cs329z-2026/lec/lec17?v=materials",
+        "status": "候选讲解位置；P0 未建页，不代表已选定精读。"
+      }
+    },
+    {
+      "sourceId": "reading-lec17-additional02",
+      "lec": "lec17",
+      "tier": "additional_listed",
+      "originalHref": "https://openai.com/index/prompt-injections/",
+      "title": "Understanding Prompt Injections: A Frontier Security Challenge",
+      "version": {
+        "bibliographicReference": "OpenAI. \"Understanding Prompt Injections: A Frontier Security Challenge.\" (2025).",
+        "listedRevision": null,
+        "immutableRevision": null,
+        "revisionBasis": "课表只给书目信息或入口，未核实不可变修订。"
+      },
+      "kind": "publisher_article",
+      "read_scope": {
+        "originalWork": "未读：未查看原作正文或摘要。",
+        "metadata": "已核对课表本行、本栏的书目锚点。"
+      },
+      "license_mode": "paraphrase_or_close_read_only",
+      "license_basis": "仅有 [S] 书目；未核验该作品版本的翻译授权。",
+      "mainExplanation": null,
+      "plannedExplanation": {
+        "route": "#/c/stanford-cs329z-2026/lec/lec17?v=materials",
+        "status": "候选讲解位置；P0 未建页，不代表已选定精读。"
+      }
+    },
+    {
+      "sourceId": "reading-lec17-additional03",
+      "lec": "lec17",
+      "tier": "additional_listed",
+      "originalHref": "https://www.anthropic.com/news/anthropics-responsible-scaling-policy",
+      "title": "Anthropic's Responsible Scaling Policy",
+      "version": {
+        "bibliographicReference": "Anthropic. \"Anthropic's Responsible Scaling Policy.\" (2023).",
+        "listedRevision": null,
+        "immutableRevision": null,
+        "revisionBasis": "课表只给书目信息或入口，未核实不可变修订。"
+      },
+      "kind": "policy_announcement",
+      "read_scope": {
+        "originalWork": "未读：未查看原作正文或摘要。",
+        "metadata": "已核对课表本行、本栏的书目锚点。"
+      },
+      "license_mode": "paraphrase_or_close_read_only",
+      "license_basis": "仅有 [S] 书目；未核验该作品版本的翻译授权。",
+      "mainExplanation": null,
+      "plannedExplanation": {
+        "route": "#/c/stanford-cs329z-2026/lec/lec17?v=materials",
+        "status": "候选讲解位置；P0 未建页，不代表已选定精读。"
+      }
+    },
+    {
+      "sourceId": "reading-lec18-main01",
+      "lec": "lec18",
+      "tier": "required_listed",
+      "originalHref": "https://arxiv.org/abs/2405.15793",
+      "title": "SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering",
+      "version": {
+        "bibliographicReference": "Yang et al. \"SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering.\" NeurIPS (2024).",
+        "listedRevision": null,
+        "immutableRevision": null,
+        "revisionBasis": "课表只给书目信息或入口，未核实不可变修订。"
+      },
+      "kind": "research_paper",
+      "read_scope": {
+        "originalWork": "未读：未查看原作正文或摘要。",
+        "metadata": "已核对课表本行、本栏的书目锚点。"
+      },
+      "license_mode": "paraphrase_or_close_read_only",
+      "license_basis": "仅有 [S] 书目；未核验该作品版本的翻译授权。",
+      "mainExplanation": null,
+      "plannedExplanation": {
+        "route": "#/c/stanford-cs329z-2026/lec/lec18?v=materials",
+        "status": "候选讲解位置；P0 未建页，不代表已选定精读。"
+      }
+    },
+    {
+      "sourceId": "reading-lec18-main02",
+      "lec": "lec18",
+      "tier": "required_listed",
+      "originalHref": "https://arxiv.org/abs/2407.16741",
+      "title": "OpenHands: An Open Platform for AI Software Developers",
+      "version": {
+        "bibliographicReference": "Wang et al. \"OpenHands: An Open Platform for AI Software Developers.\" ICLR (2025).",
+        "listedRevision": null,
+        "immutableRevision": null,
+        "revisionBasis": "课表只给书目信息或入口，未核实不可变修订。"
+      },
+      "kind": "research_paper",
+      "read_scope": {
+        "originalWork": "未读：未查看原作正文或摘要。",
+        "metadata": "已核对课表本行、本栏的书目锚点。"
+      },
+      "license_mode": "paraphrase_or_close_read_only",
+      "license_basis": "仅有 [S] 书目；未核验该作品版本的翻译授权。",
+      "mainExplanation": null,
+      "plannedExplanation": {
+        "route": "#/c/stanford-cs329z-2026/lec/lec18?v=materials",
+        "status": "候选讲解位置；P0 未建页，不代表已选定精读。"
+      }
+    },
+    {
+      "sourceId": "reading-lec18-additional01",
+      "lec": "lec18",
+      "tier": "additional_listed",
+      "originalHref": "https://www.anthropic.com/engineering/claude-code-best-practices",
+      "title": "Claude Code: Best Practices for Agentic Coding",
+      "version": {
+        "bibliographicReference": "Anthropic. \"Claude Code: Best Practices for Agentic Coding.\" (2025).",
+        "listedRevision": null,
+        "immutableRevision": null,
+        "revisionBasis": "课表只给书目信息或入口，未核实不可变修订。"
+      },
+      "kind": "engineering_article",
+      "read_scope": {
+        "originalWork": "未读：未查看原作正文或摘要。",
+        "metadata": "已核对课表本行、本栏的书目锚点。"
+      },
+      "license_mode": "paraphrase_or_close_read_only",
+      "license_basis": "仅有 [S] 书目；未核验该作品版本的翻译授权。",
+      "mainExplanation": null,
+      "plannedExplanation": {
+        "route": "#/c/stanford-cs329z-2026/lec/lec18?v=materials",
+        "status": "候选讲解位置；P0 未建页，不代表已选定精读。"
+      }
+    },
+    {
+      "sourceId": "reading-lec18-additional02",
+      "lec": "lec18",
+      "tier": "additional_listed",
+      "originalHref": "https://www.anthropic.com/engineering/effective-harnesses-for-long-running-agents",
+      "title": "Effective Harnesses for Long-Running Agents",
+      "version": {
+        "bibliographicReference": "Young. \"Effective Harnesses for Long-Running Agents.\" Anthropic (2025).",
+        "listedRevision": null,
+        "immutableRevision": null,
+        "revisionBasis": "课表只给书目信息或入口，未核实不可变修订。"
+      },
+      "kind": "engineering_article",
+      "read_scope": {
+        "originalWork": "未读：未查看原作正文或摘要。",
+        "metadata": "已核对课表本行、本栏的书目锚点。"
+      },
+      "license_mode": "paraphrase_or_close_read_only",
+      "license_basis": "仅有 [S] 书目；未核验该作品版本的翻译授权。",
+      "mainExplanation": null,
+      "plannedExplanation": {
+        "route": "#/c/stanford-cs329z-2026/lec/lec18?v=materials",
+        "status": "候选讲解位置；P0 未建页，不代表已选定精读。"
+      }
+    },
+    {
+      "sourceId": "reading-lec19-main01",
+      "lec": "lec19",
+      "tier": "required_listed",
+      "originalHref": "https://arxiv.org/abs/2505.10831",
+      "title": "Creating General User Models from Computer Use",
+      "version": {
+        "bibliographicReference": "Shaikh et al. \"Creating General User Models from Computer Use.\" UIST (2025).",
+        "listedRevision": null,
+        "immutableRevision": null,
+        "revisionBasis": "课表只给书目信息或入口，未核实不可变修订。"
+      },
+      "kind": "research_paper",
+      "read_scope": {
+        "originalWork": "未读：未查看原作正文或摘要。",
+        "metadata": "已核对课表本行、本栏的书目锚点。"
+      },
+      "license_mode": "paraphrase_or_close_read_only",
+      "license_basis": "仅有 [S] 书目；未核验该作品版本的翻译授权。",
+      "mainExplanation": null,
+      "plannedExplanation": {
+        "route": "#/c/stanford-cs329z-2026/lec/lec19?v=materials",
+        "status": "候选讲解位置；P0 未建页，不代表已选定精读。"
+      }
+    },
+    {
+      "sourceId": "reading-lec19-additional01",
+      "lec": "lec19",
+      "tier": "additional_listed",
+      "originalHref": "https://arxiv.org/abs/2603.05923",
+      "title": "Learning Next Action Predictors from Human-Computer Interaction",
+      "version": {
+        "bibliographicReference": "Shaikh et al. \"Learning Next Action Predictors from Human-Computer Interaction.\" arXiv (2026).",
+        "listedRevision": null,
+        "immutableRevision": null,
+        "revisionBasis": "课表只给书目信息或入口，未核实不可变修订。"
+      },
+      "kind": "research_paper",
+      "read_scope": {
+        "originalWork": "未读：未查看原作正文或摘要。",
+        "metadata": "已核对课表本行、本栏的书目锚点。"
+      },
+      "license_mode": "paraphrase_or_close_read_only",
+      "license_basis": "仅有 [S] 书目；未核验该作品版本的翻译授权。",
+      "mainExplanation": null,
+      "plannedExplanation": {
+        "route": "#/c/stanford-cs329z-2026/lec/lec19?v=materials",
+        "status": "候选讲解位置；P0 未建页，不代表已选定精读。"
+      }
+    },
+    {
+      "sourceId": "reading-lec19-additional02",
+      "lec": "lec19",
+      "tier": "additional_listed",
+      "originalHref": "https://github.com/openclaw/openclaw",
+      "title": "OpenClaw: Open-source proactive AI agent",
+      "version": {
+        "bibliographicReference": "Steinberger. \"OpenClaw: Open-source proactive AI agent.\" (2025).",
+        "listedRevision": null,
+        "immutableRevision": null,
+        "revisionBasis": "课表只给书目信息或入口，未核实不可变修订。"
+      },
+      "kind": "software_repository",
+      "read_scope": {
+        "originalWork": "未读：未查看原作正文或摘要。",
+        "metadata": "已核对课表本行、本栏的书目锚点。"
+      },
+      "license_mode": "paraphrase_or_close_read_only",
+      "license_basis": "仅有 [S] 书目；未核验该作品版本的翻译授权。",
+      "mainExplanation": null,
+      "plannedExplanation": {
+        "route": "#/c/stanford-cs329z-2026/lec/lec19?v=materials",
+        "status": "候选讲解位置；P0 未建页，不代表已选定精读。"
+      }
+    }
+  ]
+}

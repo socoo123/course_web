@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 365" role="img" aria-labelledby="title desc">
+  <title id="title">一次编辑留下两条证据链</title>
+  <desc id="desc">编辑影响工作副本，独立测试检查其行为；同一次编辑的工具回执进入模型上下文，影响下一步。回执不是最终裁判。</desc>
+  <style>
+    svg { color: #26384a; font-family: system-ui, 'PingFang SC', 'Noto Sans CJK SC', sans-serif; }
+    .card { fill: #f8fafb; stroke: #58697c; stroke-width: 1.6; }
+    .state { fill: #e2f5ee; stroke: #377b69; }
+    .obs { fill: #edf1fc; stroke: #556ca6; }
+    .path { fill: none; stroke: currentColor; stroke-width: 1.75; }
+    text { fill: currentColor; text-anchor: middle; }
+    .label { font-size: 17px; font-weight: 650; }
+    .small { font-size: 14px; }
+    @media (prefers-color-scheme: dark) { svg {color: #e2e9ee;} .card {fill:#243241; stroke:#9caebd;} .state {fill:#193b34; stroke:#82c2ab;} .obs {fill:#283451; stroke:#9faed7;} }
+  </style>
+  <defs><marker id="arr" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L8 4 L0 8z" fill="currentColor"/></marker></defs>
+  <rect class="card" x="126" y="12" width="208" height="58" rx="9"/>
+  <text x="230" y="38" class="label">一次编辑动作</text><text x="230" y="58" class="small">模型请求改动工作副本</text>
+  <path class="path" d="M230 70 V92 H116 V119" marker-end="url(#arr)"/><path class="path" d="M230 92 H344 V119" marker-end="url(#arr)"/>
+  <rect class="card state" x="12" y="124" width="208" height="64" rx="8"/><rect class="card obs" x="240" y="124" width="208" height="64" rx="8"/>
+  <text class="label" x="116" y="151">环境里实际的文件</text><text class="small" x="116" y="174">写入了吗？改对位置了吗？</text>
+  <text class="label" x="344" y="151">模型收到的回执</text><text class="small" x="344" y="174">退出状态？有没有打印？</text>
+  <path class="path" d="M116 188 V228" marker-end="url(#arr)"/><path class="path" d="M344 188 V228" marker-end="url(#arr)"/>
+  <rect class="card state" x="12" y="233" width="208" height="65" rx="8"/><rect class="card obs" x="240" y="233" width="208" height="65" rx="8"/>
+  <text class="label" x="116" y="261">独立验收</text><text class="small" x="116" y="283">读导出结果：零与缺测可分？</text>
+  <text class="label" x="344" y="261">下一步决策</text><text class="small" x="344" y="283">读回、修改，还是提交？</text>
+  <text class="small" x="230" y="338">左侧判断交付物，右侧解释模型为何这样行动。</text>
+</svg>

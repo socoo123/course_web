@@ -1,0 +1,333 @@
+{
+  "term": "Stanford CS329Z · Fall 2026",
+  "asOf": "2026-12-09",
+  "phase": "P0",
+  "sourceSnapshot": "ad8f3d94012ef9803588ab7efc1dfb157b220d47c2477e95774783e53b482d4c",
+  "decision": "P0 核心来源冻结通过，保留证据缺口；不启动 P1。",
+  "scope": {
+    "scheduleJoin": "原始 HTML 的 Class Schedule 行序、原 href。先锁三元主键，再分派 A/B/C；不以视频号或 PDF 文件名推断。",
+    "comparison": "PLAN.txt 是比对基线，不是本轮网络证据。无前一版冻结索引；SHA/HTTP/元数据标本轮实际日期。",
+    "workers": {
+      "A": {
+        "dispatchId": "ctx_7ab82db24739",
+        "taskId": "task_6b91a4d50deb",
+        "model": "openai-codex/gpt-6.2-astra",
+        "effort": "xhigh"
+      },
+      "B": {
+        "dispatchId": "ctx_4703ab794900",
+        "taskId": "task_bc5af89b0ae9",
+        "model": "openai-codex/gpt-6.2-astra",
+        "effort": "xhigh"
+      },
+      "C": {
+        "dispatchId": "ctx_47bd1be87e9f",
+        "taskId": "task_37cf1599aecd",
+        "model": "openai-codex/gpt-6.2-astra",
+        "effort": "xhigh"
+      }
+    },
+    "method": "主负责人统一合并；不引用已取消轮次的产物。仅获授权的轻量索引和验收记录进入 Git 索引。"
+  },
+  "deliverables": [
+    "schedule-inventory.json",
+    "manifest.json",
+    "video-metadata.json",
+    "reading-map.json"
+  ],
+  "summary": {
+    "lectureTuples": 19,
+    "regular": 16,
+    "guestLectures": 2,
+    "firesideChats": 1,
+    "readings": {
+      "lectureRows": 19,
+      "required_listed": 43,
+      "additional_listed": 14,
+      "editorial_supplement": 0,
+      "uniqueOriginalHrefs": 57,
+      "uniqueNormalizedTitles": 57,
+      "additionalLectures": [
+        "lec06",
+        "lec11",
+        "lec12",
+        "lec13",
+        "lec15",
+        "lec17",
+        "lec18",
+        "lec19"
+      ],
+      "noReadingLectures": [
+        "lec14"
+      ],
+      "cs336Reuses": 2,
+      "originalWorksFetchedInP0": 0,
+      "originalWorksReadInP0": 0
+    },
+    "videoMetadata": {
+      "verifiedDurations": 19,
+      "explicitVideoLicenses": 0,
+      "englishTrackPairs": 19,
+      "cueRangesChecked": 0,
+      "lec03EmptySubtitleResponses": 2
+    },
+    "slides": {
+      "listedHeads": 17,
+      "listedHttp200": 17,
+      "negativeHttp404": 2,
+      "listedContentLengthBytes": 203968033,
+      "pdfBodyGets": 0
+    },
+    "coursework": {
+      "starters": 2,
+      "projects": 1,
+      "execution": "not_run",
+      "fourCommitSHAs": [
+        {
+          "sourceId": "hw1-harness",
+          "scheduleReleaseDatePacific": "2026-10-05",
+          "releaseCommit": "c6cab03d161e4e8db8a9e2c12caf8e353b079beb",
+          "releaseCommitDateUTC": "2026-10-06T12:00:25Z",
+          "pinnedCommit": "95f4cb7bfe28a27a7cf5bcb1eccb1aaaf1385eb3",
+          "pinnedCommitDateUTC": "2026-11-10T01:50:52Z"
+        },
+        {
+          "sourceId": "hw2-evals",
+          "scheduleReleaseDatePacific": "2026-11-01",
+          "releaseCommit": "be78339f6e74d58cd426f272f61885d619f6edd1",
+          "releaseCommitDateUTC": "2026-11-02T02:30:59Z",
+          "pinnedCommit": "3a649d8da0dc6cb0422e6ce7ce7068c3b98be1db",
+          "pinnedCommitDateUTC": "2026-11-10T02:05:14Z"
+        }
+      ]
+    },
+    "studentSubmissionRequests": {
+      "main": 0,
+      "A": 0,
+      "B": 0,
+      "C": 0
+    }
+  },
+  "differencesAndGaps": [
+    {
+      "id": "hw1-release-day",
+      "expected": "PLAN 指定发放版应能追溯到发布期。",
+      "observed": "[S] 为 10/05 PT；指定 c6cab03d16… 的 commit 是 10/06 PT。两端均已固定，但没有把该 SHA 冒称为 10/05 当天实际分发字节。",
+      "sourceIds": [
+        "S",
+        "hw1-harness",
+        "hw1-release-handout"
+      ]
+    },
+    {
+      "id": "video-license",
+      "expected": "PLAN 基线为 19 条 Standard YouTube License。",
+      "observed": "逐条播放器证据仅能确定 0/19 显示明确许可；未知不等于 CC，也不能报 19 条 Standard 已实证。仅限原创译述，不转载字幕或截图。",
+      "source": "video-metadata.json"
+    },
+    {
+      "id": "transcript-timing",
+      "expected": "有可靠字幕或音画证据才写时间轴译述。",
+      "observed": "19 条视频皆列英文非 ASR CC 与英文 ASR。L03 两次独立正常请求均 HTTP 200、0 字节；0–4591 秒未核。其余 18 讲未请求字幕；全课未核音画。",
+      "source": "video-metadata.json"
+    },
+    {
+      "id": "reading-pins",
+      "expected": "区分课表书目、指定版本、实读页节。",
+      "observed": "57/57 归属和书目已核；CS336 两项复用固定修订及既有精读节号，其余未核不可变修订。P0 未取得或通读 57 篇原作。",
+      "source": "reading-map.json"
+    },
+    {
+      "id": "policy",
+      "expected": "不抹平官方口径。",
+      "observed": "HW2 互评 2/3 份、总评 5% / HW2 的 15%、12/02 / 12/05；Paper Video 10 / 10–15 分钟。另：Bulletin 称三次作业，本期实际发布两次。实施口径不裁定。",
+      "source": "manifest.json"
+    },
+    {
+      "id": "scope",
+      "expected": "采集范围限公开课源。",
+      "observed": "Slides 只做 HEAD，未知开放许可。其余三种互评表、quiz/口试实施、Demo Day 场地/录播未核。未运行作业、未取第三方数据。",
+      "source": "manifest.json"
+    }
+  ],
+  "p1": {
+    "recommendation": "暂不建议按原验收目标启动完整 P1。L03 可定位视频但无法核定任何时间段，不足以撰写规定的样章译述；其余索引与 HW1 固定 handout 可支持后续样章。",
+    "prerequisite": "须先有可正常公开访问的 L03 字幕，或人工观看并核实有限音画片段；不必取得开放转载许可即可作有限原创译述，但不能搬运字幕或截图。",
+    "authorized": false,
+    "batch": "P1",
+    "condition": "本报告的建议不是授权；等待用户明确确认后才创建页面、注册 catalog 或下载样章 Slides。"
+  },
+  "verification": {
+    "workingDirectory": "content/stanford-cs329z-2026/sources",
+    "requirements": "本地冻结 raw/、Git、python3（含 beautifulsoup4，系统时区库）；这些断言只读、不联网，不启动构建或实验。",
+    "checks": [
+      {
+        "id": "keys",
+        "check": "按原始课表重算每个三元主键、标题、日期、嘉宾与代码链接",
+        "expected": "19/19；16 常规、2 嘉宾、1 访谈；仅 L05 有代码。",
+        "command": "python3 -c 'import json; from pathlib import Path; load=lambda n:json.loads(Path(n+'\"'\"'.json'\"'\"').read_text()); S=load('\"'\"'schedule-inventory'\"'\"'); L=S['\"'\"'lectures'\"'\"']; from bs4 import BeautifulSoup as BS\nfrom datetime import datetime\nfrom collections import Counter\nb=BS(Path(S['\"'\"'snapshot'\"'\"']['\"'\"'raw'\"'\"']).read_bytes(),'\"'\"'html.parser'\"'\"'); t=lambda e:e.get_text('\"'\"' '\"'\"',strip=True); assert b.find(string=lambda s:s and s.strip()=='\"'\"'Stanford / Fall 2026'\"'\"'); rows=b.select('\"'\"'table'\"'\"')[0].select('\"'\"'tr'\"'\"')[1:]; teaching=[(i,r) for i,r in enumerate(rows,1) if r.select_one('\"'\"'a.video-link'\"'\"')]; assert len(teaching)==len(L)==19\nfor n,((i,r),x) in enumerate(zip(teaching,L),1):\n a={t(k):k['\"'\"'href'\"'\"'] for k in r.select('\"'\"'.slides-link a'\"'\"')}; assert (x['\"'\"'id'\"'\"'],x['\"'\"'video_url'\"'\"'],x['\"'\"'slides_url'\"'\"'],x['\"'\"'code_url'\"'\"'])==(f'\"'\"'lec{n:02}'\"'\"',a['\"'\"'Video'\"'\"'],a.get('\"'\"'Slides'\"'\"'),a.get('\"'\"'Code'\"'\"')); assert (x['\"'\"'row'\"'\"'],x['\"'\"'title'\"'\"'],x['\"'\"'speakers'\"'\"'])==(i,t(r.select_one('\"'\"'.lec-title'\"'\"')),[t(k) for k in r.select('\"'\"'.lec-speakers a'\"'\"')] or None); assert x['\"'\"'date'\"'\"']==datetime.strptime(t(r.select('\"'\"'td'\"'\"')[1])+'\"'\"' 2026'\"'\"','\"'\"'%a %b %d %Y'\"'\"').date().isoformat()\nassert Counter(x['\"'\"'type'\"'\"'] for x in L)=={'\"'\"'regular'\"'\"':16,'\"'\"'guest'\"'\"':2,'\"'\"'fireside_chat'\"'\"':1}; assert [x['\"'\"'id'\"'\"'] for x in L if x['\"'\"'code_url'\"'\"']]==['\"'\"'lec05'\"'\"']; assert [x['\"'\"'id'\"'\"'] for x in L if x['\"'\"'speakers'\"'\"']]==['\"'\"'lec10'\"'\"','\"'\"'lec14'\"'\"','\"'\"'lec16'\"'\"']; assert len({x['\"'\"'video_url'\"'\"'] for x in L})==19\nprint('\"'\"'19/19; regular=16, guest=2, chat=1; code=lec05'\"'\"')'",
+        "status": "pass",
+        "exitCode": 0,
+        "observed": "19/19; regular=16, guest=2, chat=1; code=lec05"
+      },
+      {
+        "id": "events",
+        "check": "区分停课、展示、作业与最终截止日",
+        "expected": "两次停课、一个 Demo Day、12/11 报告截止；仅两次 HW 发放。",
+        "command": "python3 -c 'import json; from pathlib import Path; load=lambda n:json.loads(Path(n+'\"'\"'.json'\"'\"').read_text()); S=load('\"'\"'schedule-inventory'\"'\"'); L=S['\"'\"'lectures'\"'\"']; E=S['\"'\"'nonLectureRows'\"'\"']; D=S['\"'\"'assignmentsAndDeadlines'\"'\"']; assert [e['\"'\"'date'\"'\"'] for e in E]==['\"'\"'2026-11-23'\"'\"','\"'\"'2026-11-25'\"'\"','\"'\"'2026-12-09'\"'\"'] and all('\"'\"'Thanksgiving'\"'\"' in e['\"'\"'title'\"'\"'] for e in E[:2]) and '\"'\"'Demo Day'\"'\"' in E[-1]['\"'\"'title'\"'\"']; assert L[-1]['\"'\"'date'\"'\"']=='\"'\"'2026-12-02'\"'\"'; assert len(D)==12 and D[-1]['\"'\"'date'\"'\"']=='\"'\"'2026-12-11'\"'\"' and D[-1]['\"'\"'title'\"'\"']=='\"'\"'Final Report Due'\"'\"'; assert [d['\"'\"'title'\"'\"'] for d in D if '\"'\"'Released'\"'\"' in d['\"'\"'title'\"'\"']]==['\"'\"'HW1 Released'\"'\"','\"'\"'HW2 Released'\"'\"']; print('\"'\"'recess=2; Demo Day=12-09; report=12-11; releases=2'\"'\"')'",
+        "status": "pass",
+        "exitCode": 0,
+        "observed": "recess=2; Demo Day=12-09; report=12-11; releases=2"
+      },
+      {
+        "id": "readings",
+        "check": "从冻结 HTML 独立重算两层阅读、次序、唯一数和合法空栏",
+        "expected": "43 + 14 = 57；原 href 与题名均无跨行重复；8 讲有折叠栏，L14 无阅读。",
+        "command": "python3 -c 'import json; from pathlib import Path; load=lambda n:json.loads(Path(n+'\"'\"'.json'\"'\"').read_text()); S=load('\"'\"'schedule-inventory'\"'\"'); L=S['\"'\"'lectures'\"'\"']; from bs4 import BeautifulSoup as BS\nfrom collections import Counter\nR=load('\"'\"'reading-map'\"'\"')['\"'\"'readings'\"'\"']; b=BS(Path(S['\"'\"'snapshot'\"'\"']['\"'\"'raw'\"'\"']).read_bytes(),'\"'\"'html.parser'\"'\"'); rows=[r for r in b.select('\"'\"'table'\"'\"')[0].select('\"'\"'tr'\"'\"') if r.select_one('\"'\"'a.video-link'\"'\"')]; expected=[]\nfor r,x in zip(rows,L):\n a=r.select_one('\"'\"'td.material'\"'\"'); subs=a.select('\"'\"'details.more-readings'\"'\"'); add=[k['\"'\"'href'\"'\"'] for sub in subs for k in sub.select('\"'\"'li a[href]'\"'\"')]; [sub.extract() for sub in subs]; main=[k['\"'\"'href'\"'\"'] for k in a.select('\"'\"'li a[href]'\"'\"')]; assert main==x['\"'\"'required_listed'\"'\"'] and add==x['\"'\"'additional_listed'\"'\"']; expected.extend((x['\"'\"'id'\"'\"'],tier,u) for tier,bucket in [('\"'\"'required_listed'\"'\"',main),('\"'\"'additional_listed'\"'\"',add)] for u in bucket)\nactual=[(r['\"'\"'lec'\"'\"'],r['\"'\"'tier'\"'\"'],r['\"'\"'originalHref'\"'\"']) for r in R if r['\"'\"'tier'\"'\"']!='\"'\"'editorial_supplement'\"'\"']; assert Counter(actual)==Counter(expected); cnt=Counter(t for _,t,_ in actual); assert cnt=={'\"'\"'required_listed'\"'\"':43,'\"'\"'additional_listed'\"'\"':14}; assert len({u for _,_,u in actual})==57; assert len({r['\"'\"'title'\"'\"'].strip().casefold() for r in R if r['\"'\"'tier'\"'\"']!='\"'\"'editorial_supplement'\"'\"'})==57; assert [x['\"'\"'id'\"'\"'] for x in L if x['\"'\"'additional_listed'\"'\"']]==['\"'\"'lec06'\"'\"','\"'\"'lec11'\"'\"','\"'\"'lec12'\"'\"','\"'\"'lec13'\"'\"','\"'\"'lec15'\"'\"','\"'\"'lec17'\"'\"','\"'\"'lec18'\"'\"','\"'\"'lec19'\"'\"']; assert [x['\"'\"'id'\"'\"'] for x in L if not x['\"'\"'required_listed'\"'\"'] and not x['\"'\"'additional_listed'\"'\"']]==['\"'\"'lec14'\"'\"']; print('\"'\"'43 required_listed + 14 additional_listed = 57 unique; 8 folded; lec14 empty'\"'\"')'",
+        "status": "pass",
+        "exitCode": 0,
+        "observed": "43 required_listed + 14 additional_listed = 57 unique; 8 folded; lec14 empty"
+      },
+      {
+        "id": "plan-urls",
+        "check": "冻结结果与 PLAN 的 19 个视频逐讲对照",
+        "expected": "原始 URL、日期与计划逐行相同。",
+        "command": "python3 -c 'import json; from pathlib import Path; load=lambda n:json.loads(Path(n+'\"'\"'.json'\"'\"').read_text()); S=load('\"'\"'schedule-inventory'\"'\"'); L=S['\"'\"'lectures'\"'\"']; import re; rows=re.findall(r'\"'\"'(?m)^(\\d{2}) (\\d{2}/\\d{2}) .*?｜ (https://youtu\\.be/[\\w-]+) ｜'\"'\"',Path('\"'\"'PLAN.txt'\"'\"').read_text()); actual=[(x['\"'\"'id'\"'\"'][3:],x['\"'\"'date'\"'\"'][5:].replace('\"'\"'-'\"'\"','\"'\"'/'\"'\"'),x['\"'\"'video_url'\"'\"']) for x in L]; assert len(rows)==19 and rows==actual; print('\"'\"'19 schedule IDs, dates and video URLs match PLAN'\"'\"')'",
+        "status": "pass",
+        "exitCode": 0,
+        "observed": "19 schedule IDs, dates and video URLs match PLAN"
+      },
+      {
+        "id": "evidence",
+        "check": "逐件复算所有已登记原件的 SHA-256；禁止将 HEAD 记作 PDF 已抓取",
+        "expected": "每条 raw 均在本地 raw/ 且字节摘要吻合；raw/ 内不含可上线的 Markdown、Slides 或媒体文件。",
+        "command": "python3 -c 'import json; from pathlib import Path; load=lambda n:json.loads(Path(n+'\"'\"'.json'\"'\"').read_text()); S=load('\"'\"'schedule-inventory'\"'\"'); L=S['\"'\"'lectures'\"'\"']; from hashlib import sha256\nimport re; M=load('\"'\"'manifest'\"'\"'); root=Path('\"'\"'raw'\"'\"').resolve(); seen=set()\ndef walk(obj):\n if isinstance(obj,dict):\n  if obj.get('\"'\"'raw'\"'\"') and isinstance(obj['\"'\"'raw'\"'\"'],str):\n   p=Path(obj['\"'\"'raw'\"'\"']).resolve(); assert p.is_relative_to(root) and p.is_file(),obj['\"'\"'raw'\"'\"']; assert obj['\"'\"'sha256'\"'\"']==sha256(p.read_bytes()).hexdigest(),obj['\"'\"'raw'\"'\"']; seen.add(p)\n  for v in obj.values():walk(v)\n elif isinstance(obj,list):\n  for v in obj:walk(v)\nwalk(M['\"'\"'sources'\"'\"']); walk(S); assert {p.resolve() for p in root.rglob('\"'\"'*'\"'\"') if p.is_file() and p.name!='\"'\"'.DS_Store'\"'\"'}==seen; assert all(p.suffix.lower() not in {'\"'\"'.md'\"'\"','\"'\"'.mdx'\"'\"','\"'\"'.mp4'\"'\"','\"'\"'.webm'\"'\"','\"'\"'.mkv'\"'\"','\"'\"'.mp3'\"'\"','\"'\"'.wav'\"'\"','\"'\"'.zip'\"'\"','\"'\"'.tar'\"'\"','\"'\"'.gz'\"'\"'} and not re.match(r'\"'\"'lecture\\d+\\.pdf$'\"'\"',p.name,re.I) for p in root.rglob('\"'\"'*'\"'\"') if p.is_file()); print(f'\"'\"'{len(seen)} distinct raw file hashes recomputed; raw isolation OK'\"'\"')'",
+        "status": "pass",
+        "exitCode": 0,
+        "observed": "42 distinct raw file hashes recomputed; raw isolation OK"
+      },
+      {
+        "id": "no-pages",
+        "check": "不建课程注册、讲次、实验或公共资料页",
+        "expected": "课程目录除 sources/ 外无交付物；不在 catalog 注册。",
+        "command": "python3 -c 'import json; from pathlib import Path; load=lambda n:json.loads(Path(n+'\"'\"'.json'\"'\"').read_text()); S=load('\"'\"'schedule-inventory'\"'\"'); L=S['\"'\"'lectures'\"'\"']; course=Path('\"'\"'..'\"'\"').resolve(); assert {p.name for p in course.iterdir() if p.name!='\"'\"'.DS_Store'\"'\"'}=={'\"'\"'sources'\"'\"'}; catalog=json.loads((course.parent/'\"'\"'catalog.json'\"'\"').read_text()); assert course.name not in json.dumps(catalog); print('\"'\"'no course pages or registration'\"'\"')'",
+        "status": "pass",
+        "exitCode": 0,
+        "observed": "no course pages or registration"
+      },
+      {
+        "id": "manifest-coverage",
+        "check": "每讲与两份作业、项目均能从 sourceId 追到入口、版本、许可与实读状态",
+        "expected": "唯一 sourceId；19 视频、17 份已列课件、57 条阅读、2 份 starter、1 个 project brief；状态按对象记。",
+        "command": "python3 -c 'import json; from pathlib import Path; load=lambda n:json.loads(Path(n+'\"'\"'.json'\"'\"').read_text()); S=load('\"'\"'schedule-inventory'\"'\"'); L=S['\"'\"'lectures'\"'\"']; from collections import Counter\nM=load('\"'\"'manifest'\"'\"')['\"'\"'sources'\"'\"']; assert len({x['\"'\"'sourceId'\"'\"'] for x in M})==len(M); fields={'\"'\"'sourceId'\"'\"','\"'\"'owner'\"'\"','\"'\"'kind'\"'\"','\"'\"'originalUrl'\"'\"','\"'\"'finalUrl'\"'\"','\"'\"'verifiedOn'\"'\"','\"'\"'version'\"'\"','\"'\"'availability'\"'\"','\"'\"'acquisition'\"'\"','\"'\"'read_scope'\"'\"','\"'\"'license_mode'\"'\"','\"'\"'license_basis'\"'\"','\"'\"'execution'\"'\"'}\nfor x in M:\n assert fields<=set(x),x['\"'\"'sourceId'\"'\"']; assert x['\"'\"'license_mode'\"'\"'] in {'\"'\"'open_translatable'\"'\"','\"'\"'paraphrase_or_close_read_only'\"'\"','\"'\"'excluded'\"'\"'} and x['\"'\"'acquisition'\"'\"'] in {None,'\"'\"'fetched'\"'\"','\"'\"'blocked'\"'\"'} and x['\"'\"'execution'\"'\"']=='\"'\"'not_run'\"'\"',x['\"'\"'sourceId'\"'\"']; assert x['\"'\"'verifiedOn'\"'\"'] and x['\"'\"'read_scope'\"'\"'] and x['\"'\"'license_basis'\"'\"'],x['\"'\"'sourceId'\"'\"']\ncount=Counter(x['\"'\"'kind'\"'\"'] for x in M); assert all(count[k]==n for k,n in [('\"'\"'video'\"'\"',19),('\"'\"'slides'\"'\"',17),('\"'\"'reading'\"'\"',57),('\"'\"'starter'\"'\"',2),('\"'\"'project_brief'\"'\"',1)]),count\nfor lec in L:\n items=[i for i in M if i['\"'\"'owner'\"'\"']==lec['\"'\"'id'\"'\"']]; assert [x['\"'\"'originalUrl'\"'\"'] for x in items if x['\"'\"'kind'\"'\"']=='\"'\"'video'\"'\"']==[lec['\"'\"'video_url'\"'\"']]; assert [x['\"'\"'originalUrl'\"'\"'] for x in items if x['\"'\"'kind'\"'\"']=='\"'\"'slides'\"'\"']==([lec['\"'\"'slides_url'\"'\"']] if lec['\"'\"'slides_url'\"'\"'] else []); assert Counter(x['\"'\"'originalUrl'\"'\"'] for x in items if x['\"'\"'kind'\"'\"']=='\"'\"'reading'\"'\"')==Counter(lec['\"'\"'required_listed'\"'\"']+lec['\"'\"'additional_listed'\"'\"'])\nprint('\"'\"'traceable: 19 videos, 17 listed slides, 57 readings, 2 starters, 1 project'\"'\"')'",
+        "status": "pass",
+        "exitCode": 0,
+        "observed": "traceable: 19 videos, 17 listed slides, 57 readings, 2 starters, 1 project"
+      },
+      {
+        "id": "starter-pins",
+        "check": "两次发布的双端版本和固定 handout",
+        "expected": "两端为互异完整 SHA、与 PLAN 短 SHA 一致，发放日按 [S]、勘误提交在 11/10。",
+        "command": "python3 -c 'import json; from pathlib import Path; load=lambda n:json.loads(Path(n+'\"'\"'.json'\"'\"').read_text()); S=load('\"'\"'schedule-inventory'\"'\"'); L=S['\"'\"'lectures'\"'\"']; import re\nM=load('\"'\"'manifest'\"'\"')['\"'\"'sources'\"'\"']; pair=[('\"'\"'hw1-harness'\"'\"','\"'\"'c6cab03d16'\"'\"','\"'\"'95f4cb7bfe'\"'\"','\"'\"'2026-10-05'\"'\"','\"'\"'cs329z_assignment1_harness.pdf'\"'\"'),('\"'\"'hw2-evals'\"'\"','\"'\"'be78339f6e'\"'\"','\"'\"'3a649d8da0'\"'\"','\"'\"'2026-11-01'\"'\"','\"'\"'cs329z_assignment2_evaluation.pdf'\"'\"')]\nfor owner,a,b,rel,pdf in pair:\n x,=[x for x in M if x['\"'\"'owner'\"'\"']==owner and x['\"'\"'kind'\"'\"']=='\"'\"'starter'\"'\"']; assert all(re.fullmatch('\"'\"'[0-9a-f]{40}'\"'\"',x[k]) and x[k].startswith(v) for k,v in [('\"'\"'releaseCommit'\"'\"',a),('\"'\"'pinnedCommit'\"'\"',b)]); assert x['\"'\"'scheduleReleaseDatePacific'\"'\"']==rel and x['\"'\"'pinnedCommitDateUTC'\"'\"'][:10]=='\"'\"'2026-11-10'\"'\"'; hand,=[y for y in M if y['\"'\"'sourceId'\"'\"']==x['\"'\"'handoutSource'\"'\"']]; assert x['\"'\"'pinnedCommit'\"'\"'] in hand['\"'\"'finalUrl'\"'\"'] and hand['\"'\"'finalUrl'\"'\"'].endswith('\"'\"'/'\"'\"'+pdf); assert x['\"'\"'license_mode'\"'\"']=='\"'\"'open_translatable'\"'\"' and x['\"'\"'commitComparison'\"'\"']['\"'\"'status'\"'\"']=='\"'\"'ahead'\"'\"' and x['\"'\"'commitComparison'\"'\"']['\"'\"'behindBy'\"'\"']==0;\nprint('\"'\"'both assignment release and errata SHAs, dates, immutable handouts resolved'\"'\"')'",
+        "status": "pass",
+        "exitCode": 0,
+        "observed": "both assignment release and errata SHAs, dates, immutable handouts resolved"
+      },
+      {
+        "id": "video-numbering",
+        "check": "按课表主键连接视频；单独检查 Stanford Online 标题号与 SWE-bench 嘉宾",
+        "expected": "16 个常规号、三条无常规号；L16 标题另含 John Yang。",
+        "command": "python3 -c 'import json; from pathlib import Path; load=lambda n:json.loads(Path(n+'\"'\"'.json'\"'\"').read_text()); S=load('\"'\"'schedule-inventory'\"'\"'); L=S['\"'\"'lectures'\"'\"']; import re\nV=load('\"'\"'video-metadata'\"'\"')['\"'\"'videos'\"'\"']; key=lambda x:(x['\"'\"'id'\"'\"'],x['\"'\"'video_url'\"'\"'],x['\"'\"'slides_url'\"'\"']); assert list(map(key,V))==list(map(key,L)) and len(V)==19; n=0\nfor x,y in zip(L,V):\n assert y['\"'\"'videoId'\"'\"']==x['\"'\"'video_url'\"'\"'].rsplit('\"'\"'/'\"'\"',1)[-1]; title=y['\"'\"'title'\"'\"'] or '\"'\"''\"'\"'; found=re.search(r'\"'\"'(?i)\\bLecture\\s+(\\d+)\\b'\"'\"',title); actual=int(found[1]) if found else None; assert y['\"'\"'youtubeTitleLectureNum'\"'\"']==actual; n+=int(x['\"'\"'type'\"'\"']=='\"'\"'regular'\"'\"'); assert title and actual==(n if x['\"'\"'type'\"'\"']=='\"'\"'regular'\"'\"' else None),x['\"'\"'id'\"'\"']\nassert n==16 and '\"'\"'John Yang'\"'\"' in V[15]['\"'\"'title'\"'\"']; print('\"'\"'19 original tuples/IDs; 16 title numbers; 3 specials; John Yang in lec16 title'\"'\"')'",
+        "status": "pass",
+        "exitCode": 0,
+        "observed": "19 original tuples/IDs; 16 title numbers; 3 specials; John Yang in lec16 title"
+      },
+      {
+        "id": "slide-head",
+        "check": "列出项与负例均限 HEAD；课表缺项保持 null",
+        "expected": "列出项 17 个 200，负例 2 个 404；有响应头才报长度或日期。",
+        "command": "python3 -c 'import json; from pathlib import Path; load=lambda n:json.loads(Path(n+'\"'\"'.json'\"'\"').read_text()); S=load('\"'\"'schedule-inventory'\"'\"'); L=S['\"'\"'lectures'\"'\"']; D=load('\"'\"'video-metadata'\"'\"'); H=D['\"'\"'slideHeads'\"'\"']; C=D['\"'\"'negativeControls'\"'\"']; wanted=[(x['\"'\"'id'\"'\"'],x['\"'\"'slides_url'\"'\"']) for x in L if x['\"'\"'slides_url'\"'\"']]; assert [(x['\"'\"'id'\"'\"'],x['\"'\"'url'\"'\"']) for x in H]==wanted and len(wanted)==17; assert [(x['\"'\"'id'\"'\"'],x['\"'\"'url'\"'\"'].rsplit('\"'\"'/'\"'\"',1)[-1]) for x in C]==[('\"'\"'lec14'\"'\"','\"'\"'lecture14.pdf'\"'\"'),('\"'\"'lec16'\"'\"','\"'\"'lecture16.pdf'\"'\"')]; assert all(x['\"'\"'method'\"'\"']=='\"'\"'HEAD'\"'\"' and '\"'\"'contentLength'\"'\"' in x and '\"'\"'lastModified'\"'\"' in x and x['\"'\"'checkedOn'\"'\"'] for x in H+C); assert all(x['\"'\"'httpStatus'\"'\"']==200 for x in H) and all(x['\"'\"'httpStatus'\"'\"']==404 for x in C); print(f'\"'\"'17 x 200, 2 x 404; length header: {sum(x[\"contentLength\"] is not None for x in H)}/17; Last-Modified: {sum(x[\"lastModified\"] is not None for x in H)}/17'\"'\"')'",
+        "status": "pass",
+        "exitCode": 0,
+        "observed": "17 x 200, 2 x 404; length header: 17/17; Last-Modified: 17/17"
+      },
+      {
+        "id": "student-exclusions",
+        "check": "逐个排除已知学生提交入口；核对各分片的访问边界",
+        "expected": "两入口只记排除，不解析/请求；本轮主负责人、A、B、C 各报告学生请求 0。",
+        "command": "python3 -c 'import json; from pathlib import Path; load=lambda n:json.loads(Path(n+'\"'\"'.json'\"'\"').read_text()); S=load('\"'\"'schedule-inventory'\"'\"'); L=S['\"'\"'lectures'\"'\"']; M=load('\"'\"'manifest'\"'\"'); ex=[x for x in M['\"'\"'sources'\"'\"'] if x['\"'\"'kind'\"'\"']=='\"'\"'excluded_student_submissions'\"'\"']; assert len(ex)==2 and all(x['\"'\"'license_mode'\"'\"']=='\"'\"'excluded'\"'\"' and x['\"'\"'acquisition'\"'\"'] is None and x['\"'\"'finalUrl'\"'\"'] is None and not x.get('\"'\"'raw'\"'\"') for x in ex); assert {x['\"'\"'originalUrl'\"'\"'] for x in ex}=={'\"'\"'https://github.com/cs329z/hw2-submissions'\"'\"','\"'\"'https://cs329z.stanford.edu/hw2-submissions/'\"'\"'}; assert M['\"'\"'accessBoundary'\"'\"']['\"'\"'studentRequests'\"'\"']=={'\"'\"'main'\"'\"':0,'\"'\"'A'\"'\"':0,'\"'\"'B'\"'\"':0,'\"'\"'C'\"'\"':0}; print('\"'\"'2 exclusions, 0 student requests reported in the four scoped work logs'\"'\"')'",
+        "status": "pass",
+        "exitCode": 0,
+        "observed": "2 exclusions, 0 student requests reported in the four scoped work logs"
+      },
+      {
+        "id": "git-isolation",
+        "check": "检查整个暂存区路径、文件头、正文与课程 raw 忽略规则",
+        "expected": "整个 Git 暂存区无原件或改后缀原件；raw 忽略且零追踪，课程仅逐文件纳入轻量交付。",
+        "command": "python3 -c 'import hashlib, json, re, subprocess\nfrom pathlib import Path\nrun=lambda *args:subprocess.check_output(args)\ndecode=lambda b:[p.decode() for p in b.split(b'\"'\"'\\0'\"'\"') if p]\nroot=Path(run('\"'\"'git'\"'\"','\"'\"'rev-parse'\"'\"','\"'\"'--show-toplevel'\"'\"').decode().strip()); prefix=Path.cwd().relative_to(root).as_posix()+'\"'\"'/'\"'\"'; allowed={'\"'\"'schedule-inventory.json'\"'\"','\"'\"'manifest.json'\"'\"','\"'\"'video-metadata.json'\"'\"','\"'\"'reading-map.json'\"'\"','\"'\"'p0-acceptance.json'\"'\"'}; staged=decode(run('\"'\"'git'\"'\"','\"'\"'-C'\"'\"',str(root),'\"'\"'diff'\"'\"','\"'\"'--cached'\"'\"','\"'\"'--name-only'\"'\"','\"'\"'--diff-filter=ACMRT'\"'\"','\"'\"'-z'\"'\"')); tracked=decode(run('\"'\"'git'\"'\"','\"'\"'-C'\"'\"',str(root),'\"'\"'ls-files'\"'\"','\"'\"'-z'\"'\"','\"'\"'--'\"'\"',prefix)); assert not any(p.startswith(prefix+'\"'\"'raw/'\"'\"') for p in tracked); assert all(p[len(prefix):] in allowed or p==prefix+'\"'\"'PLAN.txt'\"'\"' for p in tracked); assert not any('\"'\"'/sources/raw/'\"'\"' in p for p in staged)\nassert subprocess.run(['\"'\"'git'\"'\"','\"'\"'check-ignore'\"'\"','\"'\"'-q'\"'\"','\"'\"'--no-index'\"'\"','\"'\"'raw/p0-main/S.html'\"'\"']).returncode==0\nfor p in staged:\n data=run('\"'\"'git'\"'\"','\"'\"'-C'\"'\"',str(root),'\"'\"'show'\"'\"','\"'\"':'\"'\"'+p); assert not p.lower().endswith(('\"'\"'.pdf'\"'\"','\"'\"'.html'\"'\"','\"'\"'.vtt'\"'\"','\"'\"'.json3'\"'\"','\"'\"'.zip'\"'\"','\"'\"'.tgz'\"'\"','\"'\"'.gz'\"'\"','\"'\"'.env'\"'\"')) and b'\"'\"'\\x00'\"'\"' not in data[:8192] and not data.startswith((b'\"'\"'%PDF-'\"'\"',b'\"'\"'PK\\x03\\x04'\"'\"',b'\"'\"'WEBVTT'\"'\"',b'\"'\"'\\x1f\\x8b'\"'\"')); assert not re.search(rb'\"'\"'(?im)^\\s*(?:<!DOCTYPE html|<html[ >]|[0-9:.,]+ --> [0-9:.,]+)'\"'\"',data)\n if p.startswith(prefix) and p[len(prefix):] in allowed:\n  j=json.loads(data); assert not re.search(rb'\"'\"'(?<![a-zA-Z0-9+/])[a-zA-Z0-9+/]{300,}={0,2}'\"'\"',data); assert not re.search(rb'\"'\"'(?i)googlevideo\\.com|[?&](?:x-amz-signature|signature|expire|access_token)=|BEGIN (?:RSA |OPENSSH |EC )?PRIVATE KEY|data:application/p[d]f;base64'\"'\"',data)\nprint('\"'\"'0 tracked raw files; raw ignored; whole staging area content screened'\"'\"')'",
+        "status": "pass",
+        "exitCode": 0,
+        "observed": "0 tracked raw files; raw ignored; whole staging area content screened"
+      },
+      {
+        "id": "reuse",
+        "check": "两项跨课阅读：课表成员不去重，固定版本不能倒推成 CS329Z 指定版",
+        "expected": "Attention v7 / DeepSeekMath v3 各占本课一条，复用既有材料页。",
+        "command": "python3 -c 'import json; from pathlib import Path; load=lambda n:json.loads(Path(n+'\"'\"'.json'\"'\"').read_text()); S=load('\"'\"'schedule-inventory'\"'\"'); L=S['\"'\"'lectures'\"'\"']; R=load('\"'\"'reading-map'\"'\"')['\"'\"'readings'\"'\"']; reuse=[x for x in R if x.get('\"'\"'reuse'\"'\"')]; assert [(x['\"'\"'lec'\"'\"'],x['\"'\"'version'\"'\"']['\"'\"'immutableRevision'\"'\"']) for x in reuse]==[('\"'\"'lec02'\"'\"','\"'\"'arXiv:1706.03762v7'\"'\"'),('\"'\"'lec09'\"'\"','\"'\"'arXiv:2402.03300v3'\"'\"')]; assert all(x['\"'\"'version'\"'\"']['\"'\"'listedRevision'\"'\"'] is None and x['\"'\"'reuse'\"'\"']['\"'\"'priorReadScope'\"'\"'] and x['\"'\"'mainExplanation'\"'\"']['\"'\"'route'\"'\"'].startswith('\"'\"'#/c/stanford-cs336-2026/'\"'\"') for x in reuse); print('\"'\"'2 reused fixed versions/section locators; both remain CS329Z list members'\"'\"')'",
+        "status": "pass",
+        "exitCode": 0,
+        "observed": "2 reused fixed versions/section locators; both remain CS329Z list members"
+      },
+      {
+        "id": "player-evidence",
+        "check": "用各播放器的脱敏字段重核可证字段，明确许可与字幕边界",
+        "expected": "19 份已核公开元数据；逐条核对时长、发布者、发布日期及英语轨；不把字幕 CC 当作许可。",
+        "command": "python3 -c 'import json; from pathlib import Path; load=lambda n:json.loads(Path(n+'\"'\"'.json'\"'\"').read_text()); S=load('\"'\"'schedule-inventory'\"'\"'); L=S['\"'\"'lectures'\"'\"']; from hashlib import sha256\nD=load('\"'\"'video-metadata'\"'\"'); V=D['\"'\"'videos'\"'\"']; num=0\nfor v in V:\n e=v['\"'\"'metadataEvidence'\"'\"']; b=Path(e['\"'\"'path'\"'\"']).read_bytes(); assert sha256(b).hexdigest()==e['\"'\"'sha256'\"'\"']; p=json.loads(b); a=p['\"'\"'videoDetails'\"'\"']; assert (v['\"'\"'videoId'\"'\"'],v['\"'\"'title'\"'\"'],v['\"'\"'uploader'\"'\"'],v['\"'\"'durationSeconds'\"'\"'])==(a['\"'\"'videoId'\"'\"'],a['\"'\"'title'\"'\"'],a['\"'\"'author'\"'\"'],int(a['\"'\"'lengthSeconds'\"'\"'])); assert v['\"'\"'uploader'\"'\"']=='\"'\"'Stanford Online'\"'\"' and v['\"'\"'durationSeconds'\"'\"']>0 and v['\"'\"'uploadDate'\"'\"']==p['\"'\"'microformat'\"'\"']['\"'\"'uploadDate'\"'\"'][:10] and v['\"'\"'speakers'\"'\"']; types={t['\"'\"'type'\"'\"'] for t in v['\"'\"'captions'\"'\"']['\"'\"'originalLanguageTracks'\"'\"'] if t['\"'\"'language'\"'\"']=='\"'\"'en'\"'\"'}; assert types>={'\"'\"'asr'\"'\"','\"'\"'non_asr_cc'\"'\"'}; num+=int(v['\"'\"'license'\"'\"'] is not None)\nprint(f'\"'\"'19 field projections match; 19 original-language CC+ASR track sets; explicit per-video license labels {num}/19'\"'\"')'",
+        "status": "pass",
+        "exitCode": 0,
+        "observed": "19 field projections match; 19 original-language CC+ASR track sets; explicit per-video license labels 0/19"
+      },
+      {
+        "id": "cue-boundary",
+        "check": "L03 的目录轨、正文和时轴分别记账",
+        "expected": "两次独立 L03 抽核均为空响应；不把 HTTP 200 当作已取得字幕；0–4591 秒未核。",
+        "command": "python3 -c 'import json; from pathlib import Path; load=lambda n:json.loads(Path(n+'\"'\"'.json'\"'\"').read_text()); S=load('\"'\"'schedule-inventory'\"'\"'); L=S['\"'\"'lectures'\"'\"']; D=load('\"'\"'video-metadata'\"'\"'); v=D['\"'\"'videos'\"'\"'][2]; c=v['\"'\"'captions'\"'\"']; b=c['\"'\"'timedTextProbe'\"'\"']; m=D['\"'\"'coordinatorSample'\"'\"']; assert b['\"'\"'httpStatus'\"'\"']==m['\"'\"'httpStatus'\"'\"']==200 and b['\"'\"'responseBodyBytes'\"'\"']==m['\"'\"'responseBytes'\"'\"']==0; assert c['\"'\"'subtitleAcquisition'\"'\"']=='\"'\"'blocked'\"'\"' and m['\"'\"'status'\"'\"']=='\"'\"'blocked'\"'\"' and not c['\"'\"'checkedCueIntervalsSeconds'\"'\"'] and c['\"'\"'uncheckedIntervalSeconds'\"'\"']==[0,v['\"'\"'durationSeconds'\"'\"']] and v['\"'\"'durationSeconds'\"'\"']==4591; assert all(x['\"'\"'acquisition'\"'\"'] is None for x in D['\"'\"'videos'\"'\"']); assert D['\"'\"'workerSummary'\"'\"']['\"'\"'pdfGets'\"'\"']==D['\"'\"'workerSummary'\"'\"']['\"'\"'mediaGets'\"'\"']==0; print('\"'\"'L03: 2 independent 200/0-byte probes, 0 verified cue intervals, 4591 seconds unchecked; 0 slide/media GETs'\"'\"')'",
+        "status": "pass",
+        "exitCode": 0,
+        "observed": "L03: 2 independent 200/0-byte probes, 0 verified cue intervals, 4591 seconds unchecked; 0 slide/media GETs"
+      },
+      {
+        "id": "release-difference",
+        "check": "区分课表发放日与版本提交日、核对 HW2 原入口改名",
+        "expected": "HW1 指定提交晚于课表发放一天；HW2 发放提交按 PT 与课表同日，原入口经 301 到 evals。",
+        "command": "python3 -c 'import json; from pathlib import Path; load=lambda n:json.loads(Path(n+'\"'\"'.json'\"'\"').read_text()); S=load('\"'\"'schedule-inventory'\"'\"'); L=S['\"'\"'lectures'\"'\"']; from datetime import datetime; from zoneinfo import ZoneInfo\nM=load('\"'\"'manifest'\"'\"')['\"'\"'sources'\"'\"']; hw=[x for x in M if x['\"'\"'kind'\"'\"']=='\"'\"'starter'\"'\"']; local=lambda x:datetime.fromisoformat(x['\"'\"'releaseCommitDateUTC'\"'\"'].replace('\"'\"'Z'\"'\"','\"'\"'+00:00'\"'\"')).astimezone(ZoneInfo('\"'\"'America/Los_Angeles'\"'\"')).date().isoformat(); assert [local(x) for x in hw]==['\"'\"'2026-10-06'\"'\"','\"'\"'2026-11-01'\"'\"']; assert [x['\"'\"'scheduleReleaseDatePacific'\"'\"'] for x in hw]==['\"'\"'2026-10-05'\"'\"','\"'\"'2026-11-01'\"'\"']; h=hw[1]; red,=h['\"'\"'landingVerification'\"'\"']['\"'\"'redirects'\"'\"']; assert red['\"'\"'status'\"'\"']==301 and h['\"'\"'originalUrl'\"'\"']==red['\"'\"'from'\"'\"'] and h['\"'\"'finalUrl'\"'\"']==red['\"'\"'to'\"'\"']; print('\"'\"'HW1 10/05 listed vs 10/06 commit (PT); HW2 11/01 PT and 301 harness → evals'\"'\"')'",
+        "status": "pass",
+        "exitCode": 0,
+        "observed": "HW1 10/05 listed vs 10/06 commit (PT); HW2 11/01 PT and 301 harness → evals"
+      },
+      {
+        "id": "license-conflicts",
+        "check": "固定 MIT LICENSE、handout 致谢，以及并列的官方政策证据",
+        "expected": "两份 LICENSE 实读，致谢分别在物理页 25/17；4 项冲突与另 1 项 Bulletin 差异都有可追溯的双方证据。",
+        "command": "python3 -c 'import json; from pathlib import Path; load=lambda n:json.loads(Path(n+'\"'\"'.json'\"'\"').read_text()); S=load('\"'\"'schedule-inventory'\"'\"'); L=S['\"'\"'lectures'\"'\"']; M=load('\"'\"'manifest'\"'\"'); tab={x['\"'\"'sourceId'\"'\"']:x for x in M['\"'\"'sources'\"'\"']};\nfor sid,tag,page in [('\"'\"'hw1-harness'\"'\"','\"'\"'hw1'\"'\"',25),('\"'\"'hw2-evals'\"'\"','\"'\"'hw2'\"'\"',17)]:\n h=tab[sid]; li=tab[tag+'\"'\"'-license'\"'\"']; pdf=tab[tag+'\"'\"'-handout'\"'\"']; assert li['\"'\"'version'\"'\"']==pdf['\"'\"'version'\"'\"']==h['\"'\"'pinnedCommit'\"'\"']; assert set(h['\"'\"'licenseSources'\"'\"'])=={pdf['\"'\"'sourceId'\"'\"'],li['\"'\"'sourceId'\"'\"']}; body=Path(li['\"'\"'raw'\"'\"']).read_text().lower(); assert '\"'\"'permission is hereby granted'\"'\"' in body and '\"'\"'without warranty'\"'\"' in body and '\"'\"'copyright'\"'\"' in body; assert str(page) in pdf['\"'\"'credit'\"'\"'] and pdf['\"'\"'validPdfPages'\"'\"']>=page and '\"'\"'MIT'\"'\"' in h['\"'\"'license_basis'\"'\"']; assert pdf['\"'\"'acquisition'\"'\"']==li['\"'\"'acquisition'\"'\"']=='\"'\"'fetched'\"'\"'\nC=M['\"'\"'officialConflicts'\"'\"']; assert {x['\"'\"'id'\"'\"'] for x in C}=={'\"'\"'hw2-peer-count'\"'\"','\"'\"'hw2-peer-weight'\"'\"','\"'\"'hw2-peer-due'\"'\"','\"'\"'paper-video-length'\"'\"'}; assert M['\"'\"'bulletinDiscrepancy'\"'\"']['\"'\"'id'\"'\"']=='\"'\"'bulletin-coursework-count'\"'\"'\nfor c in C+[M['\"'\"'bulletinDiscrepancy'\"'\"']]:\n assert len(c['\"'\"'evidence'\"'\"'])>=2\n for e in c['\"'\"'evidence'\"'\"']:assert e['\"'\"'sourceId'\"'\"'] in tab and e['\"'\"'locator'\"'\"'] and e['\"'\"'version'\"'\"'] and e['\"'\"'verifiedOn'\"'\"'] and e['\"'\"'shortQuote'\"'\"']\nprint('\"'\"'2 MIT texts + 2 credited handouts; 4 conflicting policies and 1 separate Bulletin count discrepancy located'\"'\"')'",
+        "status": "pass",
+        "exitCode": 0,
+        "observed": "2 MIT texts + 2 credited handouts; 4 conflicting policies and 1 separate Bulletin count discrepancy located"
+      }
+    ],
+    "passed": 17,
+    "coverageNote": "通过是指冻结记录与证据、保守状态一致，并不等于 19 条许可、字幕时轴或实际实施口径均已取证。"
+  },
+  "gitDelivery": {
+    "allowlist": [
+      "schedule-inventory.json",
+      "manifest.json",
+      "video-metadata.json",
+      "reading-map.json",
+      "p0-acceptance.json"
+    ],
+    "rawTracked": 0,
+    "commitCreated": false,
+    "mode": "按 PLAN 逐文件暂存，不改忽略规则；raw 和 worker 分片仅留本地。"
+  }
+}

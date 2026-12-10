@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 570 416" role="img" aria-labelledby="title desc">
+  <title id="title">重试时，不能把没收到回执当成没写入</title>
+  <desc id="desc">左为工作流，右为预留服务。一号尝试以工单 M12 成功登记一卷橙丝，但回执丢失。二号尝试沿用相同业务键，服务找到原记录，返回同一回执。库存总预留仍为一卷。</desc>
+  <defs><marker id="arr" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1L7 4L1 7" fill="none" stroke="#38657c" stroke-width="1.5"/></marker></defs>
+  <g fill="none" stroke="#8299a0" stroke-width="1.5"><rect x="22" y="18" width="176" height="44" rx="8" fill="#e8f0ed"/><rect x="368" y="18" width="180" height="44" rx="8" fill="#e8f0ed"/><path d="M109 66V370 M457 66V370" stroke-dasharray="3 6"/></g>
+  <g fill="none" stroke="#38657c" stroke-width="2" marker-end="url(#arr)"><path d="M109 116H457"/><path d="M457 197H276" stroke-dasharray="6 5"/><path d="M109 266H457"/><path d="M457 344H109"/></g>
+  <g stroke="#ad5441" stroke-width="3" fill="none"><path d="M245 188l16 16m0-16l-16 16"/></g>
+  <g font-family="system-ui,'PingFang SC','Noto Sans CJK SC',sans-serif" text-anchor="middle" fill="#1f3742">
+    <g font-weight="700" font-size="20"><text x="110" y="47">工作流</text><text x="457" y="47">预留服务</text></g>
+    <g font-size="18"><text x="284" y="103">尝试 1 · M12 / 橙 / 1</text><text x="438" y="150">登记成功：R36</text><text x="153" y="193">未收到回执</text><text x="284" y="251">尝试 2 · 仍是 M12 / 橙 / 1</text><text x="444" y="303">命中原登记</text><text x="282" y="333">同一回执 R36</text></g>
+    <text x="285" y="395" font-size="20" font-weight="700">两次请求，一条预留记录</text>
+  </g>
+</svg>

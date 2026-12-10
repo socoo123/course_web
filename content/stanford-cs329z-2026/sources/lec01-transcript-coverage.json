@@ -1,0 +1,620 @@
+{
+  "courseId": "stanford-cs329z-2026",
+  "lecture": "lec01",
+  "verifiedOn": "2026-12-09",
+  "primaryKey": {
+    "id": "lec01",
+    "video_url": "https://youtu.be/DGI4vucR71w",
+    "slides_url": "https://web.stanford.edu/class/cs329z/slides/lecture01.pdf"
+  },
+  "videoId": "DGI4vucR71w",
+  "durationSeconds": 4176,
+  "collection": {
+    "source": "Stanford Online 官方英语 Show transcript 面板",
+    "interface": "/youtubei/v1/get_panel",
+    "raw": "raw/p2-lec01/DGI4vucR71w.en.panel.jsonl",
+    "sha256": "73ddc9f3d29857d6e31f068241923ae35d7fecafcdd97245f08e94758bd14e4c",
+    "bytes": 101689,
+    "trackKind": "面板未声明当前轨道的制作方式，不能断言人工或 ASR。",
+    "chapterRaw": "raw/p2-lec01/chapters.json",
+    "chapterSha256": "ac0d648d6e8e0e31443d6b0f9722a24cfac611a48cc7f541159bcbd1e62b72aa",
+    "mediaFetched": false,
+    "audioChecked": false,
+    "videoFramesChecked": false,
+    "visibleVideoTabsOpened": 0
+  },
+  "coverage": {
+    "orderedMarkers": 588,
+    "nonemptyCues": 587,
+    "emptyCues": [
+      {
+        "cue": 588,
+        "startSeconds": 4171
+      }
+    ],
+    "spanSeconds": [
+      0,
+      4171
+    ],
+    "lastNonemptyStart": 4161,
+    "untranscribedTail": [
+      4171,
+      4176
+    ],
+    "explicitlyUnintelligible": [
+      {
+        "cue": 328,
+        "startSeconds": 2319
+      },
+      {
+        "cue": 335,
+        "startSeconds": 2361
+      },
+      {
+        "cue": 369,
+        "startSeconds": 2609
+      },
+      {
+        "cue": 564,
+        "startSeconds": 4001
+      }
+    ],
+    "caveats": "时间只到秒且无逐句结束时刻，不能据文字推断静音；课堂数字与案例和编者校订分开；38:39、39:21 问句残缺，不补全发言。"
+  },
+  "chapters": [
+    {
+      "chapter": 1,
+      "title": "Chapter 1: Welcome & instructor introductions",
+      "startSeconds": 0,
+      "firstCue": 1,
+      "lastCue": 10,
+      "endExclusive": 78,
+      "topic": "三位老师分别带来什么问题"
+    },
+    {
+      "chapter": 2,
+      "title": "Chapter 2: Course overview & logistics",
+      "startSeconds": 78,
+      "firstCue": 11,
+      "lastCue": 64,
+      "endExclusive": 460,
+      "topic": "课程怎么学，做完和学会差在哪里"
+    },
+    {
+      "chapter": 3,
+      "title": "Chapter 3: A short history of AI agents",
+      "startSeconds": 460,
+      "firstCue": 65,
+      "lastCue": 119,
+      "endExclusive": 840,
+      "topic": "从行动者到能用外部专家的语言模型"
+    },
+    {
+      "chapter": 4,
+      "title": "Chapter 4: ReAct, BabyAGI & AutoGPT: the agent boom",
+      "startSeconds": 840,
+      "firstCue": 120,
+      "lastCue": 165,
+      "endExclusive": 1146,
+      "topic": "早期智能体原型与底座的进步"
+    },
+    {
+      "chapter": 5,
+      "title": "Chapter 5: Q&A: Will model capabilities saturate?",
+      "startSeconds": 1146,
+      "firstCue": 166,
+      "lastCue": 191,
+      "endExclusive": 1325,
+      "topic": "课堂问答：性能、价格和能力平台期"
+    },
+    {
+      "chapter": 6,
+      "title": "Chapter 6: Anatomy of an LLM agent",
+      "startSeconds": 1325,
+      "firstCue": 192,
+      "lastCue": 243,
+      "endExclusive": 1699,
+      "topic": "拆开找胡椒瓶的循环"
+    },
+    {
+      "chapter": 7,
+      "title": "Chapter 7: Planning & reasoning: CoT, ReAct, Reflexion",
+      "startSeconds": 1699,
+      "firstCue": 244,
+      "lastCue": 313,
+      "endExclusive": 2212,
+      "topic": "为什么要让推理、行动和反馈交错"
+    },
+    {
+      "chapter": 8,
+      "title": "Chapter 8: Q&A: ReAct vs. chain of thought",
+      "startSeconds": 2212,
+      "firstCue": 314,
+      "lastCue": 345,
+      "endExclusive": 2439,
+      "topic": "课堂问答：反思、幻觉和蒸馏"
+    },
+    {
+      "chapter": 9,
+      "title": "Chapter 9: Multi-agent debate & orchestration",
+      "startSeconds": 2439,
+      "firstCue": 346,
+      "lastCue": 366,
+      "endExclusive": 2592,
+      "topic": "多智能体：同题辩论还是任务分工"
+    },
+    {
+      "chapter": 10,
+      "title": "Chapter 10: Agent memory: episodic, semantic, procedural",
+      "startSeconds": 2592,
+      "firstCue": 367,
+      "lastCue": 392,
+      "endExclusive": 2790,
+      "topic": "记事件、记事实，还是记做法"
+    },
+    {
+      "chapter": 11,
+      "title": "Chapter 11: Tool use: Toolformer & Gorilla",
+      "startSeconds": 2790,
+      "firstCue": 393,
+      "lastCue": 449,
+      "endExclusive": 3211,
+      "topic": "工具让模型能做什么，记忆又会丢什么"
+    },
+    {
+      "chapter": 12,
+      "title": "Chapter 12: Compound AI systems: workflows vs. agents",
+      "startSeconds": 3211,
+      "firstCue": 450,
+      "lastCue": 494,
+      "endExclusive": 3521,
+      "topic": "复合系统：下一步由谁选"
+    },
+    {
+      "chapter": 13,
+      "title": "Chapter 13: Tool calls & Model Context Protocol (MCP)",
+      "startSeconds": 3521,
+      "firstCue": 495,
+      "lastCue": 514,
+      "endExclusive": 3665,
+      "topic": "一次调用的生命周期与 MCP"
+    },
+    {
+      "chapter": 14,
+      "title": "Chapter 14: Key challenges: reliability, safety & privacy",
+      "startSeconds": 3665,
+      "firstCue": 515,
+      "lastCue": 588,
+      "endExclusive": 4171,
+      "topic": "可靠性、协作、隐私和奖励偏离"
+    }
+  ],
+  "paragraphCoverage": [
+    {
+      "chapter": 1,
+      "firstCue": 1,
+      "lastCue": 4,
+      "startSeconds": 0,
+      "topic": "这门课由谁来讲？"
+    },
+    {
+      "chapter": 1,
+      "firstCue": 5,
+      "lastCue": 10,
+      "startSeconds": 34,
+      "topic": "两位共同授课者各带来什么问题？"
+    },
+    {
+      "chapter": 2,
+      "firstCue": 11,
+      "lastCue": 20,
+      "startSeconds": 78,
+      "topic": "课件和消息到哪里找？"
+    },
+    {
+      "chapter": 2,
+      "firstCue": 21,
+      "lastCue": 28,
+      "startSeconds": 146,
+      "topic": "为什么不是另一门模型课？"
+    },
+    {
+      "chapter": 2,
+      "firstCue": 29,
+      "lastCue": 39,
+      "startSeconds": 203,
+      "topic": "一学期怎样从部件走向评测？"
+    },
+    {
+      "chapter": 2,
+      "firstCue": 40,
+      "lastCue": 48,
+      "startSeconds": 296,
+      "topic": "先修、算力与使用 AI 的边界"
+    },
+    {
+      "chapter": 2,
+      "firstCue": 49,
+      "lastCue": 64,
+      "startSeconds": 355,
+      "topic": "交得快和学会了，可能是两个结果"
+    },
+    {
+      "chapter": 3,
+      "firstCue": 65,
+      "lastCue": 72,
+      "startSeconds": 461,
+      "topic": "先认出循环，再看新在何处"
+    },
+    {
+      "chapter": 3,
+      "firstCue": 73,
+      "lastCue": 80,
+      "startSeconds": 515,
+      "topic": "从收消息的 actor 到能协商的实体"
+    },
+    {
+      "chapter": 3,
+      "firstCue": 81,
+      "lastCue": 97,
+      "startSeconds": 578,
+      "topic": "感知和行动，未必需要语言模型"
+    },
+    {
+      "chapter": 3,
+      "firstCue": 98,
+      "lastCue": 108,
+      "startSeconds": 694,
+      "topic": "示例写在输入里，而不是更新权重"
+    },
+    {
+      "chapter": 3,
+      "firstCue": 109,
+      "lastCue": 119,
+      "startSeconds": 770,
+      "topic": "把模型不掌握的事交给外部专家"
+    },
+    {
+      "chapter": 4,
+      "firstCue": 120,
+      "lastCue": 131,
+      "startSeconds": 841,
+      "topic": "ReAct 把中间结果重新变成输入"
+    },
+    {
+      "chapter": 4,
+      "firstCue": 132,
+      "lastCue": 141,
+      "startSeconds": 918,
+      "topic": "两个原型演给大家看的，其实是不同的自由度"
+    },
+    {
+      "chapter": 4,
+      "firstCue": 142,
+      "lastCue": 152,
+      "startSeconds": 985,
+      "topic": "底座和完整系统，不能只看一条曲线"
+    },
+    {
+      "chapter": 4,
+      "firstCue": 153,
+      "lastCue": 165,
+      "startSeconds": 1067,
+      "topic": "基准换成真正要交付的动作"
+    },
+    {
+      "chapter": 5,
+      "firstCue": 166,
+      "lastCue": 171,
+      "startSeconds": 1150,
+      "topic": "问：能力几年后会停住吗？"
+    },
+    {
+      "chapter": 5,
+      "firstCue": 172,
+      "lastCue": 186,
+      "startSeconds": 1200,
+      "topic": "问：为什么 API 花得多，曲线也更高？"
+    },
+    {
+      "chapter": 5,
+      "firstCue": 187,
+      "lastCue": 191,
+      "startSeconds": 1304,
+      "topic": "接下来把一个智能体拆开来看"
+    },
+    {
+      "chapter": 6,
+      "firstCue": 192,
+      "lastCue": 202,
+      "startSeconds": 1327,
+      "topic": "一条找胡椒瓶的轨迹有五种角色"
+    },
+    {
+      "chapter": 6,
+      "firstCue": 203,
+      "lastCue": 212,
+      "startSeconds": 1400,
+      "topic": "大任务为什么要有计划和记忆？"
+    },
+    {
+      "chapter": 6,
+      "firstCue": 213,
+      "lastCue": 222,
+      "startSeconds": 1474,
+      "topic": "知道数学和知道今天在哪间教室不是同一种能力"
+    },
+    {
+      "chapter": 6,
+      "firstCue": 223,
+      "lastCue": 231,
+      "startSeconds": 1546,
+      "topic": "动作要能改变下一次看见的东西"
+    },
+    {
+      "chapter": 6,
+      "firstCue": 232,
+      "lastCue": 243,
+      "startSeconds": 1609,
+      "topic": "图的名字可以不同，接口可以对照"
+    },
+    {
+      "chapter": 7,
+      "firstCue": 244,
+      "lastCue": 253,
+      "startSeconds": 1705,
+      "topic": "这里说的「推理」有三种用法"
+    },
+    {
+      "chapter": 7,
+      "firstCue": 254,
+      "lastCue": 265,
+      "startSeconds": 1777,
+      "topic": "做菜缺盐，为什么下一步是向右转？"
+    },
+    {
+      "chapter": 7,
+      "firstCue": 266,
+      "lastCue": 282,
+      "startSeconds": 1864,
+      "topic": "Apple Remote：流畅的解释也可能把人带错地方"
+    },
+    {
+      "chapter": 7,
+      "firstCue": 283,
+      "lastCue": 291,
+      "startSeconds": 1981,
+      "topic": "总分之外，把错因分开计"
+    },
+    {
+      "chapter": 7,
+      "firstCue": 292,
+      "lastCue": 298,
+      "startSeconds": 2056,
+      "topic": "self-consistency 投票的对象是答案"
+    },
+    {
+      "chapter": 7,
+      "firstCue": 299,
+      "lastCue": 313,
+      "startSeconds": 2105,
+      "topic": "Reflexion 把失败变成下次能读的提示"
+    },
+    {
+      "chapter": 8,
+      "firstCue": 314,
+      "lastCue": 319,
+      "startSeconds": 2217,
+      "topic": "问：反思习惯是写进权重，还是写在提示里？"
+    },
+    {
+      "chapter": 8,
+      "firstCue": 320,
+      "lastCue": 325,
+      "startSeconds": 2257,
+      "topic": "问：幻觉为零，为什么推理错误还很多？"
+    },
+    {
+      "chapter": 8,
+      "firstCue": 326,
+      "lastCue": 336,
+      "startSeconds": 2306,
+      "topic": "问：ReAct 是不是思维链加了「做」和「看」？"
+    },
+    {
+      "chapter": 8,
+      "firstCue": 337,
+      "lastCue": 345,
+      "startSeconds": 2373,
+      "topic": "问：把经验「蒸馏」出来，会不会过拟合自己的行动？"
+    },
+    {
+      "chapter": 9,
+      "firstCue": 346,
+      "lastCue": 357,
+      "startSeconds": 2441,
+      "topic": "同题辩论和分工办事是两种多智能体设计"
+    },
+    {
+      "chapter": 9,
+      "firstCue": 358,
+      "lastCue": 366,
+      "startSeconds": 2536,
+      "topic": "编排者不是辩论裁判"
+    },
+    {
+      "chapter": 10,
+      "firstCue": 367,
+      "lastCue": 378,
+      "startSeconds": 2596,
+      "topic": "能装进窗口，不代表能在需要时找到"
+    },
+    {
+      "chapter": 10,
+      "firstCue": 379,
+      "lastCue": 392,
+      "startSeconds": 2686,
+      "topic": "同一段经历，三种不同的存法"
+    },
+    {
+      "chapter": 11,
+      "firstCue": 393,
+      "lastCue": 405,
+      "startSeconds": 2796,
+      "topic": "工具调用可以发生在一句话生成到一半时"
+    },
+    {
+      "chapter": 11,
+      "firstCue": 406,
+      "lastCue": 419,
+      "startSeconds": 2885,
+      "topic": "从五种工具到上千个接口"
+    },
+    {
+      "chapter": 11,
+      "firstCue": 420,
+      "lastCue": 430,
+      "startSeconds": 2996,
+      "topic": "工具带来的改变最后要看实际轨迹"
+    },
+    {
+      "chapter": 11,
+      "firstCue": 431,
+      "lastCue": 438,
+      "startSeconds": 3080,
+      "topic": "问：系统怎么知道该记什么？"
+    },
+    {
+      "chapter": 11,
+      "firstCue": 439,
+      "lastCue": 449,
+      "startSeconds": 3136,
+      "topic": "邮件删错的教训，是约束也会在摘要里消失"
+    },
+    {
+      "chapter": 12,
+      "firstCue": 450,
+      "lastCue": 469,
+      "startSeconds": 3214,
+      "topic": "系统、数据、评测：不要只改提示"
+    },
+    {
+      "chapter": 12,
+      "firstCue": 470,
+      "lastCue": 482,
+      "startSeconds": 3360,
+      "topic": "区分工作流和智能体，只问下一步由谁选"
+    },
+    {
+      "chapter": 12,
+      "firstCue": 483,
+      "lastCue": 494,
+      "startSeconds": 3442,
+      "topic": "固定流程强不强？看 AlphaCode 2，再看 RAG"
+    },
+    {
+      "chapter": 13,
+      "firstCue": 495,
+      "lastCue": 506,
+      "startSeconds": 3524,
+      "topic": "读一个文件，实际跨了几道边界？"
+    },
+    {
+      "chapter": 13,
+      "firstCue": 507,
+      "lastCue": 514,
+      "startSeconds": 3603,
+      "topic": "MCP 解决的是接线复用"
+    },
+    {
+      "chapter": 14,
+      "firstCue": 515,
+      "lastCue": 523,
+      "startSeconds": 3668,
+      "topic": "长任务把哪些小缺点放大？"
+    },
+    {
+      "chapter": 14,
+      "firstCue": 524,
+      "lastCue": 538,
+      "startSeconds": 3726,
+      "topic": "能力排名不等于可靠性排名"
+    },
+    {
+      "chapter": 14,
+      "firstCue": 539,
+      "lastCue": 548,
+      "startSeconds": 3828,
+      "topic": "买菜的第一步或许应该是问人"
+    },
+    {
+      "chapter": 14,
+      "firstCue": 549,
+      "lastCue": 562,
+      "startSeconds": 3895,
+      "topic": "空弹窗和一顿午餐，各自揭示了什么？"
+    },
+    {
+      "chapter": 14,
+      "firstCue": 563,
+      "lastCue": 572,
+      "startSeconds": 3994,
+      "topic": "好听的反馈和好看的测试都可能骗人"
+    },
+    {
+      "chapter": 14,
+      "firstCue": 573,
+      "lastCue": 584,
+      "startSeconds": 4055,
+      "topic": "多个智能体都追同一个错误信号，会怎样？"
+    },
+    {
+      "chapter": 14,
+      "firstCue": 585,
+      "lastCue": 587,
+      "startSeconds": 4148,
+      "topic": "收束"
+    }
+  ],
+  "readings": {
+    "requiredListed": 3,
+    "additionalListed": 0,
+    "readInPart": 1,
+    "items": [
+      {
+        "tier": "required_listed",
+        "title": "AI Agents That Matter",
+        "originalUrl": "https://arxiv.org/abs/2407.01502",
+        "fixedEdition": "arXiv:2407.01502v1",
+        "url": "https://arxiv.org/abs/2407.01502v1",
+        "raw": "raw/p2-lec01/ai-agents-that-matter-2407.01502v1.pdf",
+        "bytes": 1235369,
+        "pages": 33,
+        "sha256": "1681013e0421f9d193ca5bb556b566f50d1e5eaa43d7a9700a31ca3dd0e2ff7a",
+        "readScope": "§1.1（p.2），§2.1–2.3 和图 1（pp.2–4），表 A1 与附录 A.1（pp.20–21），具体核对 HumanEval、5 次独立运行、可见例测、温度与单轮试验预算。",
+        "license": "arXiv nonexclusive-distrib/1.0；仅原创解读。"
+      },
+      {
+        "tier": "required_listed",
+        "url": "https://bair.berkeley.edu/blog/2024/02/18/compound-ai-systems/",
+        "readScope": "仅当季课表书目；未读原文。"
+      },
+      {
+        "tier": "required_listed",
+        "url": "https://lilianweng.github.io/posts/2023-06-23-agent/",
+        "readScope": "仅当季课表书目；未读原文。"
+      }
+    ]
+  },
+  "proofStatus": "已完成正文校订；统一构建与双尺寸页面记录见 p2-first-five-acceptance.json。",
+  "slides": {
+    "raw": "raw/p2-lec01/lecture01.pdf",
+    "bytes": 7832350,
+    "sha256": "c0640befa48fcf8cd7c7a52e25f09849c80ffee70dbaf2a8869f5087265a1125",
+    "pages": 71,
+    "frozenHeadBytes": 7832350,
+    "url": "https://web.stanford.edu/class/cs329z/slides/lecture01.pdf",
+    "readScope": "扫描页标题；实读 PDF 第 12、15、19–21、24、26–27、29–30、32、34–37、39–40、43、45–49、52、55–56、58、62、66、68–70 页中有关额度、词源、型号、行动对象、问答轨迹、分类分母与风险图示的文字。图内文字在本地从 PDF 辨认，无截图、媒体或原图再分发。",
+    "license": "未确认开放复用授权，仅原创译述与定位。"
+  }
+}

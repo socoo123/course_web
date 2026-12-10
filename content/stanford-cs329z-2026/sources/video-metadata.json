@@ -1,0 +1,2275 @@
+{
+  "asOf": "2026-12-09",
+  "scope": "Stanford CS329Z Fall 2026; P0 video watch metadata and slide HEAD checks only",
+  "primaryKey": [
+    "id",
+    "video_url",
+    "slides_url"
+  ],
+  "method": {
+    "network": "Exact method/URL allowlist: 19 public YouTube watch URLs, 17 locked slide URLs, two authorized slide controls and one ephemeral player-advertised English non-ASR timedtext URL checked for exact host, path, locked lec03 video ID and language. No redirects, credentials, browser, subresources, bypasses or crawling. Official oEmbed fallback not needed.",
+    "videoFields": "Exact title/ID/uploader/length: ytInitialPlayerResponse.videoDetails. Upload timestamp: microformat.playerMicroformatRenderer.uploadDate. No title-number joins. Speakers are publisher credits, not attendance, voice identification or a complete roster of incidental turns.",
+    "captionFields": "playerCaptionsTracklistRenderer.captionTracks vs translationLanguages. Non-ASR English CC is preferred as listed; uploader workflow, human authorship, completeness and actual delivery are unverified. Other listed ASR tracks are distinct from on-demand translation targets. No cues, media or signed URLs were retained.",
+    "timeline": "Unchecked interval is a scope statement, not a measured subtitle gap. Null endpoints and null gaps mean unknown.",
+    "license": "Examined per-video public player fields, watch-page metadata rows and explicit license declarations in descriptions. No authenticated Data API. Unknown is not an open grant.",
+    "slideHeaders": "Only HEAD to 17 schedule-listed URLs and two named controls. Content-Length is the response header, not downloaded PDF bytes. Controls never become slides_url.",
+    "resourceStates": "acquisition on a video/slide is the media/PDF body, intentionally null. Metadata evidence files are reduced local projections from real responses; their digests identify the projections only. No original HTML, full API response, subtitle or media retained."
+  },
+  "videos": [
+    {
+      "id": "lec01",
+      "video_url": "https://youtu.be/DGI4vucR71w",
+      "slides_url": "https://web.stanford.edu/class/cs329z/slides/lecture01.pdf",
+      "checkedAt": "2026-12-09T13:50:13+00:00",
+      "watchUrl": "https://www.youtube.com/watch?v=DGI4vucR71w",
+      "watchHttpStatus": 200,
+      "requestCount": 1,
+      "availability": "listed",
+      "acquisition": null,
+      "metadataAcquisition": "fetched",
+      "metadataEvidence": {
+        "path": "raw/p0-b/lec01.watch-fields.json",
+        "sha256": "c129168e63b0577c3e0d09cba3aa2d49114027704be72d48050f4e04e0bb1ec3",
+        "format": "selected watch metadata, not a copy/hash of the watch page or video"
+      },
+      "videoId": "DGI4vucR71w",
+      "title": "What Are AI Agents? Agentic Systems Explained | Stanford CS329Z Lecture 1 with Diyi Yang",
+      "youtubeTitleLectureNum": 1,
+      "uploader": "Stanford Online",
+      "speakers": [
+        "Diyi Yang"
+      ],
+      "speakerEvidence": {
+        "basis": [
+          "videoDetails.title: with-clause",
+          "videoDetails.shortDescription: Speaker/Speakers field"
+        ],
+        "note": null
+      },
+      "durationSeconds": 4176,
+      "uploadDate": "2026-11-09",
+      "uploadTimestamp": "2026-11-09T13:00:05-08:00",
+      "license": null,
+      "licenseEvidence": "No explicit license value in inspected videoDetails/microformat, matched description declarations or public watch metadata rows; baseline Standard YouTube License not verified. Closed captions (CC) are not a Creative Commons grant.",
+      "license_mode": "paraphrase_or_close_read_only",
+      "captions": {
+        "availability": "listed",
+        "metadataAcquisition": "fetched",
+        "subtitleAcquisition": null,
+        "originalAudioLabel": "English (US) original",
+        "listedTrackCount": 22,
+        "originalLanguageTracks": [
+          {
+            "language": "en",
+            "label": "English (auto-generated)",
+            "type": "asr",
+            "defaultForDefaultAudio": false
+          },
+          {
+            "language": "en",
+            "label": "English - CC (English)",
+            "type": "non_asr_cc",
+            "defaultForDefaultAudio": true
+          }
+        ],
+        "otherListedAsrLanguages": [
+          "ar",
+          "bn",
+          "nl",
+          "fr",
+          "de",
+          "iw",
+          "hi",
+          "id",
+          "it",
+          "ja",
+          "ko",
+          "ml",
+          "pl",
+          "pt",
+          "pa",
+          "ru",
+          "es",
+          "ta",
+          "te",
+          "uk"
+        ],
+        "autoTranslateTargetCount": 156,
+        "autoTranslateTargetCodesLocation": "translationTargetCodes in metadataEvidence file; options, not actual tracks",
+        "checkedCueIntervalsSeconds": [],
+        "uncheckedIntervalSeconds": [
+          0,
+          4176
+        ],
+        "firstCueSeconds": null,
+        "lastCueEndSeconds": null,
+        "gapsChecked": false,
+        "gapIntervalsSeconds": null
+      },
+      "read_scope": "Publisher credits, selected watch/player fields and advertised tracks only; no audio/video, transcript, cue timing or gap verification.",
+      "execution": "not_run"
+    },
+    {
+      "id": "lec02",
+      "video_url": "https://youtu.be/Vr1NzH8bT44",
+      "slides_url": "https://web.stanford.edu/class/cs329z/slides/lecture02.pdf",
+      "checkedAt": "2026-12-09T13:52:24+00:00",
+      "watchUrl": "https://www.youtube.com/watch?v=Vr1NzH8bT44",
+      "watchHttpStatus": 200,
+      "requestCount": 1,
+      "availability": "listed",
+      "acquisition": null,
+      "metadataAcquisition": "fetched",
+      "metadataEvidence": {
+        "path": "raw/p0-b/lec02.watch-fields.json",
+        "sha256": "f2826a327a547b85501a6bd8e914ff2369a60029f002da57b3004bd99bc384cb",
+        "format": "selected watch metadata, not a copy/hash of the watch page or video"
+      },
+      "videoId": "Vr1NzH8bT44",
+      "title": "LLMs for Agent Builders: Context Engineering | Stanford CS329Z Lecture 2 with Michael Ryan",
+      "youtubeTitleLectureNum": 2,
+      "uploader": "Stanford Online",
+      "speakers": [
+        "Michael Ryan"
+      ],
+      "speakerEvidence": {
+        "basis": [
+          "videoDetails.title: with-clause",
+          "videoDetails.shortDescription: Speaker/Speakers field"
+        ],
+        "note": null
+      },
+      "durationSeconds": 4673,
+      "uploadDate": "2026-11-10",
+      "uploadTimestamp": "2026-11-10T13:00:11-08:00",
+      "license": null,
+      "licenseEvidence": "No explicit license value in inspected videoDetails/microformat, matched description declarations or public watch metadata rows; baseline Standard YouTube License not verified. Closed captions (CC) are not a Creative Commons grant.",
+      "license_mode": "paraphrase_or_close_read_only",
+      "captions": {
+        "availability": "listed",
+        "metadataAcquisition": "fetched",
+        "subtitleAcquisition": null,
+        "originalAudioLabel": "English (US) original",
+        "listedTrackCount": 21,
+        "originalLanguageTracks": [
+          {
+            "language": "en",
+            "label": "English (auto-generated)",
+            "type": "asr",
+            "defaultForDefaultAudio": false
+          },
+          {
+            "language": "en",
+            "label": "English - CC (English)",
+            "type": "non_asr_cc",
+            "defaultForDefaultAudio": true
+          }
+        ],
+        "otherListedAsrLanguages": [
+          "ar",
+          "bn",
+          "nl",
+          "fr",
+          "de",
+          "iw",
+          "hi",
+          "id",
+          "ja",
+          "ko",
+          "ml",
+          "pl",
+          "pt",
+          "pa",
+          "ru",
+          "es",
+          "ta",
+          "te",
+          "uk"
+        ],
+        "autoTranslateTargetCount": 156,
+        "autoTranslateTargetCodesLocation": "translationTargetCodes in metadataEvidence file; options, not actual tracks",
+        "checkedCueIntervalsSeconds": [],
+        "uncheckedIntervalSeconds": [
+          0,
+          4673
+        ],
+        "firstCueSeconds": null,
+        "lastCueEndSeconds": null,
+        "gapsChecked": false,
+        "gapIntervalsSeconds": null
+      },
+      "read_scope": "Publisher credits, selected watch/player fields and advertised tracks only; no audio/video, transcript, cue timing or gap verification.",
+      "execution": "not_run"
+    },
+    {
+      "id": "lec03",
+      "video_url": "https://youtu.be/psLc-46GqY0",
+      "slides_url": "https://web.stanford.edu/class/cs329z/slides/lecture03.pdf",
+      "checkedAt": "2026-12-09T13:52:24+00:00",
+      "watchUrl": "https://www.youtube.com/watch?v=psLc-46GqY0",
+      "watchHttpStatus": 200,
+      "requestCount": 2,
+      "availability": "listed",
+      "acquisition": null,
+      "metadataAcquisition": "fetched",
+      "metadataEvidence": {
+        "path": "raw/p0-b/lec03.watch-fields.json",
+        "sha256": "a6203155a1127e73ff5b98a0d4b0ecf63830a6ce7d3062790d1f6791d21e21e8",
+        "format": "selected watch metadata, not a copy/hash of the watch page or video"
+      },
+      "videoId": "psLc-46GqY0",
+      "title": "RAG Explained: From BM25 to Agentic RAG | Stanford CS329Z Lecture 3 with Diyi Yang",
+      "youtubeTitleLectureNum": 3,
+      "uploader": "Stanford Online",
+      "speakers": [
+        "Diyi Yang"
+      ],
+      "speakerEvidence": {
+        "basis": [
+          "videoDetails.title: with-clause",
+          "videoDetails.shortDescription: Speaker/Speakers field"
+        ],
+        "note": null
+      },
+      "durationSeconds": 4591,
+      "uploadDate": "2026-11-11",
+      "uploadTimestamp": "2026-11-11T13:00:17-08:00",
+      "license": null,
+      "licenseEvidence": "No explicit license value in inspected videoDetails/microformat, matched description declarations or public watch metadata rows; baseline Standard YouTube License not verified. Closed captions (CC) are not a Creative Commons grant.",
+      "license_mode": "paraphrase_or_close_read_only",
+      "captions": {
+        "availability": "listed",
+        "metadataAcquisition": "fetched",
+        "subtitleAcquisition": "blocked",
+        "timedTextProbe": {
+          "checkedAt": "2026-12-09T13:57:16+00:00",
+          "track": "English - CC (English), non-ASR",
+          "method": "GET",
+          "requestCount": 1,
+          "httpStatus": 200,
+          "responseBodyBytes": 0,
+          "reason": "A fresh public watch GET returned the track. Its exact player-provided timedtext URL returned an empty body, so no cues, endpoints or gaps could be verified. No retry or workaround."
+        },
+        "originalAudioLabel": "English (US) original",
+        "listedTrackCount": 22,
+        "originalLanguageTracks": [
+          {
+            "language": "en",
+            "label": "English (auto-generated)",
+            "type": "asr",
+            "defaultForDefaultAudio": false
+          },
+          {
+            "language": "en",
+            "label": "English - CC (English)",
+            "type": "non_asr_cc",
+            "defaultForDefaultAudio": true
+          }
+        ],
+        "otherListedAsrLanguages": [
+          "ar",
+          "bn",
+          "nl",
+          "fr",
+          "de",
+          "iw",
+          "hi",
+          "id",
+          "it",
+          "ja",
+          "ko",
+          "ml",
+          "pl",
+          "pt",
+          "pa",
+          "ru",
+          "es",
+          "ta",
+          "te",
+          "uk"
+        ],
+        "autoTranslateTargetCount": 156,
+        "autoTranslateTargetCodesLocation": "translationTargetCodes in metadataEvidence file; options, not actual tracks",
+        "checkedCueIntervalsSeconds": [],
+        "uncheckedIntervalSeconds": [
+          0,
+          4591
+        ],
+        "firstCueSeconds": null,
+        "lastCueEndSeconds": null,
+        "gapsChecked": false,
+        "gapIntervalsSeconds": null
+      },
+      "read_scope": "Publisher credits, selected watch/player fields and advertised tracks; one normal public English CC request returned no cue data. Full lecture interval unverified; no audio/video checked.",
+      "execution": "not_run"
+    },
+    {
+      "id": "lec04",
+      "video_url": "https://youtu.be/s0S38lz6O7M",
+      "slides_url": "https://web.stanford.edu/class/cs329z/slides/lecture04.pdf",
+      "checkedAt": "2026-12-09T13:52:26+00:00",
+      "watchUrl": "https://www.youtube.com/watch?v=s0S38lz6O7M",
+      "watchHttpStatus": 200,
+      "requestCount": 1,
+      "availability": "listed",
+      "acquisition": null,
+      "metadataAcquisition": "fetched",
+      "metadataEvidence": {
+        "path": "raw/p0-b/lec04.watch-fields.json",
+        "sha256": "233af0741ca16c6aeb5e759cfc1e0c045d1d1f007548a631c94237fa69a78eb0",
+        "format": "selected watch metadata, not a copy/hash of the watch page or video"
+      },
+      "videoId": "s0S38lz6O7M",
+      "title": "How AI Agents Use Tools: Function Calling & MCP | Stanford CS329Z Lecture 4 with Diyi Yang",
+      "youtubeTitleLectureNum": 4,
+      "uploader": "Stanford Online",
+      "speakers": [
+        "Diyi Yang"
+      ],
+      "speakerEvidence": {
+        "basis": [
+          "videoDetails.title: with-clause",
+          "videoDetails.shortDescription: Speaker/Speakers field"
+        ],
+        "note": null
+      },
+      "durationSeconds": 4755,
+      "uploadDate": "2026-11-12",
+      "uploadTimestamp": "2026-11-12T13:00:35-08:00",
+      "license": null,
+      "licenseEvidence": "No explicit license value in inspected videoDetails/microformat, matched description declarations or public watch metadata rows; baseline Standard YouTube License not verified. Closed captions (CC) are not a Creative Commons grant.",
+      "license_mode": "paraphrase_or_close_read_only",
+      "captions": {
+        "availability": "listed",
+        "metadataAcquisition": "fetched",
+        "subtitleAcquisition": null,
+        "originalAudioLabel": "English (US) original",
+        "listedTrackCount": 22,
+        "originalLanguageTracks": [
+          {
+            "language": "en",
+            "label": "English (auto-generated)",
+            "type": "asr",
+            "defaultForDefaultAudio": false
+          },
+          {
+            "language": "en",
+            "label": "English - CC (English)",
+            "type": "non_asr_cc",
+            "defaultForDefaultAudio": true
+          }
+        ],
+        "otherListedAsrLanguages": [
+          "ar",
+          "bn",
+          "nl",
+          "fr",
+          "de",
+          "iw",
+          "hi",
+          "id",
+          "it",
+          "ja",
+          "ko",
+          "ml",
+          "pl",
+          "pt",
+          "pa",
+          "ru",
+          "es",
+          "ta",
+          "te",
+          "uk"
+        ],
+        "autoTranslateTargetCount": 156,
+        "autoTranslateTargetCodesLocation": "translationTargetCodes in metadataEvidence file; options, not actual tracks",
+        "checkedCueIntervalsSeconds": [],
+        "uncheckedIntervalSeconds": [
+          0,
+          4755
+        ],
+        "firstCueSeconds": null,
+        "lastCueEndSeconds": null,
+        "gapsChecked": false,
+        "gapIntervalsSeconds": null
+      },
+      "read_scope": "Publisher credits, selected watch/player fields and advertised tracks only; no audio/video, transcript, cue timing or gap verification.",
+      "execution": "not_run"
+    },
+    {
+      "id": "lec05",
+      "video_url": "https://youtu.be/q0Q-Hy8TTps",
+      "slides_url": "https://web.stanford.edu/class/cs329z/slides/lecture05.pdf",
+      "checkedAt": "2026-12-09T13:52:27+00:00",
+      "watchUrl": "https://www.youtube.com/watch?v=q0Q-Hy8TTps",
+      "watchHttpStatus": 200,
+      "requestCount": 1,
+      "availability": "listed",
+      "acquisition": null,
+      "metadataAcquisition": "fetched",
+      "metadataEvidence": {
+        "path": "raw/p0-b/lec05.watch-fields.json",
+        "sha256": "5e0e2bffd5693dbaac80bae269cabd32fb31b829c927ad11ff0e8eb29dc11666",
+        "format": "selected watch metadata, not a copy/hash of the watch page or video"
+      },
+      "videoId": "q0Q-Hy8TTps",
+      "title": "DSPy vs. LangGraph: AI Agent Frameworks Explained | Stanford CS329Z Lecture 5 with Michael Ryan",
+      "youtubeTitleLectureNum": 5,
+      "uploader": "Stanford Online",
+      "speakers": [
+        "Michael Ryan"
+      ],
+      "speakerEvidence": {
+        "basis": [
+          "videoDetails.title: with-clause",
+          "videoDetails.shortDescription: Speaker/Speakers field"
+        ],
+        "note": null
+      },
+      "durationSeconds": 4634,
+      "uploadDate": "2026-11-13",
+      "uploadTimestamp": "2026-11-13T13:00:26-08:00",
+      "license": null,
+      "licenseEvidence": "No explicit license value in inspected videoDetails/microformat, matched description declarations or public watch metadata rows; baseline Standard YouTube License not verified. Closed captions (CC) are not a Creative Commons grant.",
+      "license_mode": "paraphrase_or_close_read_only",
+      "captions": {
+        "availability": "listed",
+        "metadataAcquisition": "fetched",
+        "subtitleAcquisition": null,
+        "originalAudioLabel": "English (US) original",
+        "listedTrackCount": 22,
+        "originalLanguageTracks": [
+          {
+            "language": "en",
+            "label": "English (auto-generated)",
+            "type": "asr",
+            "defaultForDefaultAudio": false
+          },
+          {
+            "language": "en",
+            "label": "English - CC (English)",
+            "type": "non_asr_cc",
+            "defaultForDefaultAudio": true
+          }
+        ],
+        "otherListedAsrLanguages": [
+          "ar",
+          "bn",
+          "nl",
+          "fr",
+          "de",
+          "iw",
+          "hi",
+          "id",
+          "it",
+          "ja",
+          "ko",
+          "ml",
+          "pl",
+          "pt",
+          "pa",
+          "ru",
+          "es",
+          "ta",
+          "te",
+          "uk"
+        ],
+        "autoTranslateTargetCount": 156,
+        "autoTranslateTargetCodesLocation": "translationTargetCodes in metadataEvidence file; options, not actual tracks",
+        "checkedCueIntervalsSeconds": [],
+        "uncheckedIntervalSeconds": [
+          0,
+          4634
+        ],
+        "firstCueSeconds": null,
+        "lastCueEndSeconds": null,
+        "gapsChecked": false,
+        "gapIntervalsSeconds": null
+      },
+      "read_scope": "Publisher credits, selected watch/player fields and advertised tracks only; no audio/video, transcript, cue timing or gap verification.",
+      "execution": "not_run"
+    },
+    {
+      "id": "lec06",
+      "video_url": "https://youtu.be/JC_pLC5EX_w",
+      "slides_url": "https://web.stanford.edu/class/cs329z/slides/lecture06.pdf",
+      "checkedAt": "2026-12-09T13:52:29+00:00",
+      "watchUrl": "https://www.youtube.com/watch?v=JC_pLC5EX_w",
+      "watchHttpStatus": 200,
+      "requestCount": 1,
+      "availability": "listed",
+      "acquisition": null,
+      "metadataAcquisition": "fetched",
+      "metadataEvidence": {
+        "path": "raw/p0-b/lec06.watch-fields.json",
+        "sha256": "e8608a82f0e3fad6bbc308d86cd0add33f2789d107d2a4977c94aa1eff08b2df",
+        "format": "selected watch metadata, not a copy/hash of the watch page or video"
+      },
+      "videoId": "JC_pLC5EX_w",
+      "title": "AI Agent Design Patterns: ReAct, CodeAct & More | Stanford CS329Z Lecture 6 with Michael Ryan",
+      "youtubeTitleLectureNum": 6,
+      "uploader": "Stanford Online",
+      "speakers": [
+        "Michael Ryan"
+      ],
+      "speakerEvidence": {
+        "basis": [
+          "videoDetails.title: with-clause"
+        ],
+        "note": null
+      },
+      "durationSeconds": 4611,
+      "uploadDate": "2026-11-14",
+      "uploadTimestamp": "2026-11-14T13:00:05-08:00",
+      "license": null,
+      "licenseEvidence": "No explicit license value in inspected videoDetails/microformat, matched description declarations or public watch metadata rows; baseline Standard YouTube License not verified. Closed captions (CC) are not a Creative Commons grant.",
+      "license_mode": "paraphrase_or_close_read_only",
+      "captions": {
+        "availability": "listed",
+        "metadataAcquisition": "fetched",
+        "subtitleAcquisition": null,
+        "originalAudioLabel": "English (US) original",
+        "listedTrackCount": 8,
+        "originalLanguageTracks": [
+          {
+            "language": "en",
+            "label": "English (auto-generated)",
+            "type": "asr",
+            "defaultForDefaultAudio": false
+          },
+          {
+            "language": "en",
+            "label": "English - CC (English)",
+            "type": "non_asr_cc",
+            "defaultForDefaultAudio": true
+          }
+        ],
+        "otherListedAsrLanguages": [
+          "ar",
+          "bn",
+          "ja",
+          "ko",
+          "ml",
+          "ru"
+        ],
+        "autoTranslateTargetCount": 156,
+        "autoTranslateTargetCodesLocation": "translationTargetCodes in metadataEvidence file; options, not actual tracks",
+        "checkedCueIntervalsSeconds": [],
+        "uncheckedIntervalSeconds": [
+          0,
+          4611
+        ],
+        "firstCueSeconds": null,
+        "lastCueEndSeconds": null,
+        "gapsChecked": false,
+        "gapIntervalsSeconds": null
+      },
+      "read_scope": "Publisher credits, selected watch/player fields and advertised tracks only; no audio/video, transcript, cue timing or gap verification.",
+      "execution": "not_run"
+    },
+    {
+      "id": "lec07",
+      "video_url": "https://youtu.be/qh5tP6PBZ6U",
+      "slides_url": "https://web.stanford.edu/class/cs329z/slides/lecture07.pdf",
+      "checkedAt": "2026-12-09T13:52:29+00:00",
+      "watchUrl": "https://www.youtube.com/watch?v=qh5tP6PBZ6U",
+      "watchHttpStatus": 200,
+      "requestCount": 1,
+      "availability": "listed",
+      "acquisition": null,
+      "metadataAcquisition": "fetched",
+      "metadataEvidence": {
+        "path": "raw/p0-b/lec07.watch-fields.json",
+        "sha256": "1b931608780f86a8c813efe8942b8c7e89a2d7a3c5d60a9e245fb4f95d1b1e49",
+        "format": "selected watch metadata, not a copy/hash of the watch page or video"
+      },
+      "videoId": "qh5tP6PBZ6U",
+      "title": "How AI Agent Memory Works: MemGPT & Memory Types | Stanford CS329Z Lecture 7 with Michael Ryan",
+      "youtubeTitleLectureNum": 7,
+      "uploader": "Stanford Online",
+      "speakers": [
+        "Michael Ryan"
+      ],
+      "speakerEvidence": {
+        "basis": [
+          "videoDetails.title: with-clause"
+        ],
+        "note": null
+      },
+      "durationSeconds": 4734,
+      "uploadDate": "2026-11-15",
+      "uploadTimestamp": "2026-11-15T13:00:28-08:00",
+      "license": null,
+      "licenseEvidence": "No explicit license value in inspected videoDetails/microformat, matched description declarations or public watch metadata rows; baseline Standard YouTube License not verified. Closed captions (CC) are not a Creative Commons grant.",
+      "license_mode": "paraphrase_or_close_read_only",
+      "captions": {
+        "availability": "listed",
+        "metadataAcquisition": "fetched",
+        "subtitleAcquisition": null,
+        "originalAudioLabel": "English (US) original",
+        "listedTrackCount": 22,
+        "originalLanguageTracks": [
+          {
+            "language": "en",
+            "label": "English (auto-generated)",
+            "type": "asr",
+            "defaultForDefaultAudio": false
+          },
+          {
+            "language": "en",
+            "label": "English - CC (English)",
+            "type": "non_asr_cc",
+            "defaultForDefaultAudio": true
+          }
+        ],
+        "otherListedAsrLanguages": [
+          "ar",
+          "bn",
+          "nl",
+          "fr",
+          "de",
+          "iw",
+          "hi",
+          "id",
+          "it",
+          "ja",
+          "ko",
+          "ml",
+          "pl",
+          "pt",
+          "pa",
+          "ru",
+          "es",
+          "ta",
+          "te",
+          "uk"
+        ],
+        "autoTranslateTargetCount": 156,
+        "autoTranslateTargetCodesLocation": "translationTargetCodes in metadataEvidence file; options, not actual tracks",
+        "checkedCueIntervalsSeconds": [],
+        "uncheckedIntervalSeconds": [
+          0,
+          4734
+        ],
+        "firstCueSeconds": null,
+        "lastCueEndSeconds": null,
+        "gapsChecked": false,
+        "gapIntervalsSeconds": null
+      },
+      "read_scope": "Publisher credits, selected watch/player fields and advertised tracks only; no audio/video, transcript, cue timing or gap verification.",
+      "execution": "not_run"
+    },
+    {
+      "id": "lec08",
+      "video_url": "https://youtu.be/TlX_ft_PQIM",
+      "slides_url": "https://web.stanford.edu/class/cs329z/slides/lecture08.pdf",
+      "checkedAt": "2026-12-09T13:52:31+00:00",
+      "watchUrl": "https://www.youtube.com/watch?v=TlX_ft_PQIM",
+      "watchHttpStatus": 200,
+      "requestCount": 1,
+      "availability": "listed",
+      "acquisition": null,
+      "metadataAcquisition": "fetched",
+      "metadataEvidence": {
+        "path": "raw/p0-b/lec08.watch-fields.json",
+        "sha256": "32f1b29a6c17fa0b1c9f923bc6d3111dd9bcf066afcc59cc85e6e7bc25e68321",
+        "format": "selected watch metadata, not a copy/hash of the watch page or video"
+      },
+      "videoId": "TlX_ft_PQIM",
+      "title": "Multi-Agent Systems: When More Agents Help or Hurt | Stanford CS329Z Lecture 8 with Michael Ryan",
+      "youtubeTitleLectureNum": 8,
+      "uploader": "Stanford Online",
+      "speakers": [
+        "Michael Ryan"
+      ],
+      "speakerEvidence": {
+        "basis": [
+          "videoDetails.title: with-clause",
+          "videoDetails.shortDescription: Speaker/Speakers field"
+        ],
+        "note": null
+      },
+      "durationSeconds": 4735,
+      "uploadDate": "2026-11-16",
+      "uploadTimestamp": "2026-11-16T13:00:05-08:00",
+      "license": null,
+      "licenseEvidence": "No explicit license value in inspected videoDetails/microformat, matched description declarations or public watch metadata rows; baseline Standard YouTube License not verified. Closed captions (CC) are not a Creative Commons grant.",
+      "license_mode": "paraphrase_or_close_read_only",
+      "captions": {
+        "availability": "listed",
+        "metadataAcquisition": "fetched",
+        "subtitleAcquisition": null,
+        "originalAudioLabel": "English (US) original",
+        "listedTrackCount": 22,
+        "originalLanguageTracks": [
+          {
+            "language": "en",
+            "label": "English (auto-generated)",
+            "type": "asr",
+            "defaultForDefaultAudio": false
+          },
+          {
+            "language": "en",
+            "label": "English - CC (English)",
+            "type": "non_asr_cc",
+            "defaultForDefaultAudio": true
+          }
+        ],
+        "otherListedAsrLanguages": [
+          "ar",
+          "bn",
+          "nl",
+          "fr",
+          "de",
+          "iw",
+          "hi",
+          "id",
+          "it",
+          "ja",
+          "ko",
+          "ml",
+          "pl",
+          "pt",
+          "pa",
+          "ru",
+          "es",
+          "ta",
+          "te",
+          "uk"
+        ],
+        "autoTranslateTargetCount": 156,
+        "autoTranslateTargetCodesLocation": "translationTargetCodes in metadataEvidence file; options, not actual tracks",
+        "checkedCueIntervalsSeconds": [],
+        "uncheckedIntervalSeconds": [
+          0,
+          4735
+        ],
+        "firstCueSeconds": null,
+        "lastCueEndSeconds": null,
+        "gapsChecked": false,
+        "gapIntervalsSeconds": null
+      },
+      "read_scope": "Publisher credits, selected watch/player fields and advertised tracks only; no audio/video, transcript, cue timing or gap verification.",
+      "execution": "not_run"
+    },
+    {
+      "id": "lec09",
+      "video_url": "https://youtu.be/e_m99aR7_3Q",
+      "slides_url": "https://web.stanford.edu/class/cs329z/slides/lecture09.pdf",
+      "checkedAt": "2026-12-09T13:52:31+00:00",
+      "watchUrl": "https://www.youtube.com/watch?v=e_m99aR7_3Q",
+      "watchHttpStatus": 200,
+      "requestCount": 1,
+      "availability": "listed",
+      "acquisition": null,
+      "metadataAcquisition": "fetched",
+      "metadataEvidence": {
+        "path": "raw/p0-b/lec09.watch-fields.json",
+        "sha256": "16ed8b7001f3a05bf6040a03ecd352ca93fa9a9fbee5523b68962a1bf8bfd0ac",
+        "format": "selected watch metadata, not a copy/hash of the watch page or video"
+      },
+      "videoId": "e_m99aR7_3Q",
+      "title": "Optimizing AI Agents: Prompts vs. Weights (GEPA, GRPO) | Stanford CS329Z Lecture 9 with Michael Ryan",
+      "youtubeTitleLectureNum": 9,
+      "uploader": "Stanford Online",
+      "speakers": [
+        "Michael Ryan"
+      ],
+      "speakerEvidence": {
+        "basis": [
+          "videoDetails.title: with-clause",
+          "videoDetails.shortDescription: Speaker/Speakers field"
+        ],
+        "note": null
+      },
+      "durationSeconds": 4834,
+      "uploadDate": "2026-11-17",
+      "uploadTimestamp": "2026-11-17T13:00:35-08:00",
+      "license": null,
+      "licenseEvidence": "No explicit license value in inspected videoDetails/microformat, matched description declarations or public watch metadata rows; baseline Standard YouTube License not verified. Closed captions (CC) are not a Creative Commons grant.",
+      "license_mode": "paraphrase_or_close_read_only",
+      "captions": {
+        "availability": "listed",
+        "metadataAcquisition": "fetched",
+        "subtitleAcquisition": null,
+        "originalAudioLabel": "English (US) original",
+        "listedTrackCount": 19,
+        "originalLanguageTracks": [
+          {
+            "language": "en",
+            "label": "English (auto-generated)",
+            "type": "asr",
+            "defaultForDefaultAudio": false
+          },
+          {
+            "language": "en",
+            "label": "English - CC (English)",
+            "type": "non_asr_cc",
+            "defaultForDefaultAudio": true
+          }
+        ],
+        "otherListedAsrLanguages": [
+          "bn",
+          "nl",
+          "fr",
+          "de",
+          "iw",
+          "hi",
+          "id",
+          "it",
+          "ja",
+          "ko",
+          "pl",
+          "pt",
+          "pa",
+          "ru",
+          "es",
+          "ta",
+          "uk"
+        ],
+        "autoTranslateTargetCount": 156,
+        "autoTranslateTargetCodesLocation": "translationTargetCodes in metadataEvidence file; options, not actual tracks",
+        "checkedCueIntervalsSeconds": [],
+        "uncheckedIntervalSeconds": [
+          0,
+          4834
+        ],
+        "firstCueSeconds": null,
+        "lastCueEndSeconds": null,
+        "gapsChecked": false,
+        "gapIntervalsSeconds": null
+      },
+      "read_scope": "Publisher credits, selected watch/player fields and advertised tracks only; no audio/video, transcript, cue timing or gap verification.",
+      "execution": "not_run"
+    },
+    {
+      "id": "lec10",
+      "video_url": "https://youtu.be/7GW-9ug2nvw",
+      "slides_url": "https://web.stanford.edu/class/cs329z/slides/lecture10.pdf",
+      "checkedAt": "2026-12-09T13:52:32+00:00",
+      "watchUrl": "https://www.youtube.com/watch?v=7GW-9ug2nvw",
+      "watchHttpStatus": 200,
+      "requestCount": 1,
+      "availability": "listed",
+      "acquisition": null,
+      "metadataAcquisition": "fetched",
+      "metadataEvidence": {
+        "path": "raw/p0-b/lec10.watch-fields.json",
+        "sha256": "d6158d651bc099bf067e5a26d5a4c7b26f654d2422b573e58bd46400ebbcdf2a",
+        "format": "selected watch metadata, not a copy/hash of the watch page or video"
+      },
+      "videoId": "7GW-9ug2nvw",
+      "title": "Terminal-Bench: Evaluating AI Agents | Stanford CS329Z Guest Lecture with Alex Shaw & Ryan Marten",
+      "youtubeTitleLectureNum": null,
+      "uploader": "Stanford Online",
+      "speakers": [
+        "Alex Shaw",
+        "Ryan Marten"
+      ],
+      "speakerEvidence": {
+        "basis": [
+          "videoDetails.title: with-clause",
+          "videoDetails.shortDescription: Speaker/Speakers field"
+        ],
+        "note": null
+      },
+      "durationSeconds": 4403,
+      "uploadDate": "2026-11-18",
+      "uploadTimestamp": "2026-11-18T13:00:35-08:00",
+      "license": null,
+      "licenseEvidence": "No explicit license value in inspected videoDetails/microformat, matched description declarations or public watch metadata rows; baseline Standard YouTube License not verified. Closed captions (CC) are not a Creative Commons grant.",
+      "license_mode": "paraphrase_or_close_read_only",
+      "captions": {
+        "availability": "listed",
+        "metadataAcquisition": "fetched",
+        "subtitleAcquisition": null,
+        "originalAudioLabel": "English (US) original",
+        "listedTrackCount": 22,
+        "originalLanguageTracks": [
+          {
+            "language": "en",
+            "label": "English (auto-generated)",
+            "type": "asr",
+            "defaultForDefaultAudio": false
+          },
+          {
+            "language": "en",
+            "label": "English - CC (English)",
+            "type": "non_asr_cc",
+            "defaultForDefaultAudio": true
+          }
+        ],
+        "otherListedAsrLanguages": [
+          "ar",
+          "bn",
+          "nl",
+          "fr",
+          "de",
+          "iw",
+          "hi",
+          "id",
+          "it",
+          "ja",
+          "ko",
+          "ml",
+          "pl",
+          "pt",
+          "pa",
+          "ru",
+          "es",
+          "ta",
+          "te",
+          "uk"
+        ],
+        "autoTranslateTargetCount": 156,
+        "autoTranslateTargetCodesLocation": "translationTargetCodes in metadataEvidence file; options, not actual tracks",
+        "checkedCueIntervalsSeconds": [],
+        "uncheckedIntervalSeconds": [
+          0,
+          4403
+        ],
+        "firstCueSeconds": null,
+        "lastCueEndSeconds": null,
+        "gapsChecked": false,
+        "gapIntervalsSeconds": null
+      },
+      "read_scope": "Publisher credits, selected watch/player fields and advertised tracks only; no audio/video, transcript, cue timing or gap verification.",
+      "execution": "not_run"
+    },
+    {
+      "id": "lec11",
+      "video_url": "https://youtu.be/HbgZFwWj4vY",
+      "slides_url": "https://web.stanford.edu/class/cs329z/slides/lecture11.pdf",
+      "checkedAt": "2026-12-09T13:52:33+00:00",
+      "watchUrl": "https://www.youtube.com/watch?v=HbgZFwWj4vY",
+      "watchHttpStatus": 200,
+      "requestCount": 1,
+      "availability": "listed",
+      "acquisition": null,
+      "metadataAcquisition": "fetched",
+      "metadataEvidence": {
+        "path": "raw/p0-b/lec11.watch-fields.json",
+        "sha256": "6f33cd6b2e2ecfe4e8bd6058c783407ba0042ad31d85e8946973630baf2eacd1",
+        "format": "selected watch metadata, not a copy/hash of the watch page or video"
+      },
+      "videoId": "HbgZFwWj4vY",
+      "title": "What Data Do AI Agents Need? | Stanford CS329Z Lecture 10 with John Yang",
+      "youtubeTitleLectureNum": 10,
+      "uploader": "Stanford Online",
+      "speakers": [
+        "John Yang"
+      ],
+      "speakerEvidence": {
+        "basis": [
+          "videoDetails.title: with-clause"
+        ],
+        "note": null
+      },
+      "durationSeconds": 5077,
+      "uploadDate": "2026-11-24",
+      "uploadTimestamp": "2026-11-24T11:13:46-08:00",
+      "license": null,
+      "licenseEvidence": "No explicit license value in inspected videoDetails/microformat, matched description declarations or public watch metadata rows; baseline Standard YouTube License not verified. Closed captions (CC) are not a Creative Commons grant.",
+      "license_mode": "paraphrase_or_close_read_only",
+      "captions": {
+        "availability": "listed",
+        "metadataAcquisition": "fetched",
+        "subtitleAcquisition": null,
+        "originalAudioLabel": "English (US) original",
+        "listedTrackCount": 22,
+        "originalLanguageTracks": [
+          {
+            "language": "en",
+            "label": "English (auto-generated)",
+            "type": "asr",
+            "defaultForDefaultAudio": false
+          },
+          {
+            "language": "en",
+            "label": "English - CC (English)",
+            "type": "non_asr_cc",
+            "defaultForDefaultAudio": true
+          }
+        ],
+        "otherListedAsrLanguages": [
+          "ar",
+          "bn",
+          "nl",
+          "fr",
+          "de",
+          "iw",
+          "hi",
+          "id",
+          "it",
+          "ja",
+          "ko",
+          "ml",
+          "pl",
+          "pt",
+          "pa",
+          "ru",
+          "es",
+          "ta",
+          "te",
+          "uk"
+        ],
+        "autoTranslateTargetCount": 156,
+        "autoTranslateTargetCodesLocation": "translationTargetCodes in metadataEvidence file; options, not actual tracks",
+        "checkedCueIntervalsSeconds": [],
+        "uncheckedIntervalSeconds": [
+          0,
+          5077
+        ],
+        "firstCueSeconds": null,
+        "lastCueEndSeconds": null,
+        "gapsChecked": false,
+        "gapIntervalsSeconds": null
+      },
+      "read_scope": "Publisher credits, selected watch/player fields and advertised tracks only; no audio/video, transcript, cue timing or gap verification.",
+      "execution": "not_run"
+    },
+    {
+      "id": "lec12",
+      "video_url": "https://youtu.be/y2cwbmOy12U",
+      "slides_url": "https://web.stanford.edu/class/cs329z/slides/lecture12.pdf",
+      "checkedAt": "2026-12-09T13:52:35+00:00",
+      "watchUrl": "https://www.youtube.com/watch?v=y2cwbmOy12U",
+      "watchHttpStatus": 200,
+      "requestCount": 1,
+      "availability": "listed",
+      "acquisition": null,
+      "metadataAcquisition": "fetched",
+      "metadataEvidence": {
+        "path": "raw/p0-b/lec12.watch-fields.json",
+        "sha256": "ada9acf7c63caee27413a022ea869133b6d750ac96581f98adf60455334d3f5d",
+        "format": "selected watch metadata, not a copy/hash of the watch page or video"
+      },
+      "videoId": "y2cwbmOy12U",
+      "title": "Better Data for AI Agents: Data Selection & Quality | Stanford CS329Z Lecture 11 with John Yang",
+      "youtubeTitleLectureNum": 11,
+      "uploader": "Stanford Online",
+      "speakers": [
+        "John Yang"
+      ],
+      "speakerEvidence": {
+        "basis": [
+          "videoDetails.title: with-clause"
+        ],
+        "note": null
+      },
+      "durationSeconds": 4497,
+      "uploadDate": "2026-11-25",
+      "uploadTimestamp": "2026-11-25T08:00:13-08:00",
+      "license": null,
+      "licenseEvidence": "No explicit license value in inspected videoDetails/microformat, matched description declarations or public watch metadata rows; baseline Standard YouTube License not verified. Closed captions (CC) are not a Creative Commons grant.",
+      "license_mode": "paraphrase_or_close_read_only",
+      "captions": {
+        "availability": "listed",
+        "metadataAcquisition": "fetched",
+        "subtitleAcquisition": null,
+        "originalAudioLabel": "English (US) original",
+        "listedTrackCount": 22,
+        "originalLanguageTracks": [
+          {
+            "language": "en",
+            "label": "English (auto-generated)",
+            "type": "asr",
+            "defaultForDefaultAudio": false
+          },
+          {
+            "language": "en",
+            "label": "English - CC (English)",
+            "type": "non_asr_cc",
+            "defaultForDefaultAudio": true
+          }
+        ],
+        "otherListedAsrLanguages": [
+          "ar",
+          "bn",
+          "nl",
+          "fr",
+          "de",
+          "iw",
+          "hi",
+          "id",
+          "it",
+          "ja",
+          "ko",
+          "ml",
+          "pl",
+          "pt",
+          "pa",
+          "ru",
+          "es",
+          "ta",
+          "te",
+          "uk"
+        ],
+        "autoTranslateTargetCount": 156,
+        "autoTranslateTargetCodesLocation": "translationTargetCodes in metadataEvidence file; options, not actual tracks",
+        "checkedCueIntervalsSeconds": [],
+        "uncheckedIntervalSeconds": [
+          0,
+          4497
+        ],
+        "firstCueSeconds": null,
+        "lastCueEndSeconds": null,
+        "gapsChecked": false,
+        "gapIntervalsSeconds": null
+      },
+      "read_scope": "Publisher credits, selected watch/player fields and advertised tracks only; no audio/video, transcript, cue timing or gap verification.",
+      "execution": "not_run"
+    },
+    {
+      "id": "lec13",
+      "video_url": "https://youtu.be/_iVIugwpiUI",
+      "slides_url": "https://web.stanford.edu/class/cs329z/slides/lecture13.pdf",
+      "checkedAt": "2026-12-09T13:52:35+00:00",
+      "watchUrl": "https://www.youtube.com/watch?v=_iVIugwpiUI",
+      "watchHttpStatus": 200,
+      "requestCount": 1,
+      "availability": "listed",
+      "acquisition": null,
+      "metadataAcquisition": "fetched",
+      "metadataEvidence": {
+        "path": "raw/p0-b/lec13.watch-fields.json",
+        "sha256": "458e817bb5dd7eb3c2628a903a55a929a3f0f0b05e5a4fff8fcdb18c83f0d694",
+        "format": "selected watch metadata, not a copy/hash of the watch page or video"
+      },
+      "videoId": "_iVIugwpiUI",
+      "title": "How to Evaluate AI Agents: Benchmark Design | Stanford CS329Z Lecture 12 with John Yang",
+      "youtubeTitleLectureNum": 12,
+      "uploader": "Stanford Online",
+      "speakers": [
+        "John Yang"
+      ],
+      "speakerEvidence": {
+        "basis": [
+          "videoDetails.title: with-clause"
+        ],
+        "note": null
+      },
+      "durationSeconds": 4871,
+      "uploadDate": "2026-11-26",
+      "uploadTimestamp": "2026-11-26T08:00:09-08:00",
+      "license": null,
+      "licenseEvidence": "No explicit license value in inspected videoDetails/microformat, matched description declarations or public watch metadata rows; baseline Standard YouTube License not verified. Closed captions (CC) are not a Creative Commons grant.",
+      "license_mode": "paraphrase_or_close_read_only",
+      "captions": {
+        "availability": "listed",
+        "metadataAcquisition": "fetched",
+        "subtitleAcquisition": null,
+        "originalAudioLabel": "English (US) original",
+        "listedTrackCount": 19,
+        "originalLanguageTracks": [
+          {
+            "language": "en",
+            "label": "English (auto-generated)",
+            "type": "asr",
+            "defaultForDefaultAudio": false
+          },
+          {
+            "language": "en",
+            "label": "English - CC (English)",
+            "type": "non_asr_cc",
+            "defaultForDefaultAudio": true
+          }
+        ],
+        "otherListedAsrLanguages": [
+          "ar",
+          "bn",
+          "nl",
+          "fr",
+          "de",
+          "iw",
+          "hi",
+          "id",
+          "it",
+          "ja",
+          "ko",
+          "ml",
+          "pl",
+          "pt",
+          "ru",
+          "es",
+          "uk"
+        ],
+        "autoTranslateTargetCount": 156,
+        "autoTranslateTargetCodesLocation": "translationTargetCodes in metadataEvidence file; options, not actual tracks",
+        "checkedCueIntervalsSeconds": [],
+        "uncheckedIntervalSeconds": [
+          0,
+          4871
+        ],
+        "firstCueSeconds": null,
+        "lastCueEndSeconds": null,
+        "gapsChecked": false,
+        "gapIntervalsSeconds": null
+      },
+      "read_scope": "Publisher credits, selected watch/player fields and advertised tracks only; no audio/video, transcript, cue timing or gap verification.",
+      "execution": "not_run"
+    },
+    {
+      "id": "lec14",
+      "video_url": "https://youtu.be/aDHf1r6ZZRA",
+      "slides_url": null,
+      "checkedAt": "2026-12-09T13:52:37+00:00",
+      "watchUrl": "https://www.youtube.com/watch?v=aDHf1r6ZZRA",
+      "watchHttpStatus": 200,
+      "requestCount": 1,
+      "availability": "listed",
+      "acquisition": null,
+      "metadataAcquisition": "fetched",
+      "metadataEvidence": {
+        "path": "raw/p0-b/lec14.watch-fields.json",
+        "sha256": "42b3ac540809acfe8139999fa301497b74856202a7760021edfffe678151b90d",
+        "format": "selected watch metadata, not a copy/hash of the watch page or video"
+      },
+      "videoId": "aDHf1r6ZZRA",
+      "title": "Andrew Ng on Building AI Agents | Stanford CS329Z Fireside Chat with Andrew Ng & Diyi Yang",
+      "youtubeTitleLectureNum": null,
+      "uploader": "Stanford Online",
+      "speakers": [
+        "Andrew Ng",
+        "Diyi Yang"
+      ],
+      "speakerEvidence": {
+        "basis": [
+          "videoDetails.title: with-clause",
+          "videoDetails.shortDescription: fireside-chat overview"
+        ],
+        "note": "Description overview identifies the fireside-chat pair."
+      },
+      "durationSeconds": 4250,
+      "uploadDate": "2026-11-27",
+      "uploadTimestamp": "2026-11-27T08:00:26-08:00",
+      "license": null,
+      "licenseEvidence": "No explicit license value in inspected videoDetails/microformat, matched description declarations or public watch metadata rows; baseline Standard YouTube License not verified. Closed captions (CC) are not a Creative Commons grant.",
+      "license_mode": "paraphrase_or_close_read_only",
+      "captions": {
+        "availability": "listed",
+        "metadataAcquisition": "fetched",
+        "subtitleAcquisition": null,
+        "originalAudioLabel": "English (US) original",
+        "listedTrackCount": 19,
+        "originalLanguageTracks": [
+          {
+            "language": "en",
+            "label": "English (auto-generated)",
+            "type": "asr",
+            "defaultForDefaultAudio": false
+          },
+          {
+            "language": "en",
+            "label": "English - CC (English)",
+            "type": "non_asr_cc",
+            "defaultForDefaultAudio": true
+          }
+        ],
+        "otherListedAsrLanguages": [
+          "ar",
+          "bn",
+          "nl",
+          "fr",
+          "de",
+          "iw",
+          "hi",
+          "id",
+          "it",
+          "ja",
+          "ko",
+          "ml",
+          "pl",
+          "pt",
+          "ru",
+          "es",
+          "uk"
+        ],
+        "autoTranslateTargetCount": 156,
+        "autoTranslateTargetCodesLocation": "translationTargetCodes in metadataEvidence file; options, not actual tracks",
+        "checkedCueIntervalsSeconds": [],
+        "uncheckedIntervalSeconds": [
+          0,
+          4250
+        ],
+        "firstCueSeconds": null,
+        "lastCueEndSeconds": null,
+        "gapsChecked": false,
+        "gapIntervalsSeconds": null
+      },
+      "read_scope": "Publisher credits, selected watch/player fields and advertised tracks only; no audio/video, transcript, cue timing or gap verification.",
+      "execution": "not_run"
+    },
+    {
+      "id": "lec15",
+      "video_url": "https://youtu.be/J61-q-mk9y0",
+      "slides_url": "https://web.stanford.edu/class/cs329z/slides/lecture15.pdf",
+      "checkedAt": "2026-12-09T13:52:38+00:00",
+      "watchUrl": "https://www.youtube.com/watch?v=J61-q-mk9y0",
+      "watchHttpStatus": 200,
+      "requestCount": 1,
+      "availability": "listed",
+      "acquisition": null,
+      "metadataAcquisition": "fetched",
+      "metadataEvidence": {
+        "path": "raw/p0-b/lec15.watch-fields.json",
+        "sha256": "be9d41590cd4751b182670254f4f66541083262225a02da3e5b87f5064493815",
+        "format": "selected watch metadata, not a copy/hash of the watch page or video"
+      },
+      "videoId": "J61-q-mk9y0",
+      "title": "LLM-as-a-Judge: How to Grade AI Agents | Stanford CS329Z Lecture 13 with John Yang",
+      "youtubeTitleLectureNum": 13,
+      "uploader": "Stanford Online",
+      "speakers": [
+        "John Yang"
+      ],
+      "speakerEvidence": {
+        "basis": [
+          "videoDetails.title: with-clause"
+        ],
+        "note": null
+      },
+      "durationSeconds": 4802,
+      "uploadDate": "2026-11-28",
+      "uploadTimestamp": "2026-11-28T08:00:24-08:00",
+      "license": null,
+      "licenseEvidence": "No explicit license value in inspected videoDetails/microformat, matched description declarations or public watch metadata rows; baseline Standard YouTube License not verified. Closed captions (CC) are not a Creative Commons grant.",
+      "license_mode": "paraphrase_or_close_read_only",
+      "captions": {
+        "availability": "listed",
+        "metadataAcquisition": "fetched",
+        "subtitleAcquisition": null,
+        "originalAudioLabel": "English (US) original",
+        "listedTrackCount": 22,
+        "originalLanguageTracks": [
+          {
+            "language": "en",
+            "label": "English (auto-generated)",
+            "type": "asr",
+            "defaultForDefaultAudio": false
+          },
+          {
+            "language": "en",
+            "label": "English - CC (English)",
+            "type": "non_asr_cc",
+            "defaultForDefaultAudio": true
+          }
+        ],
+        "otherListedAsrLanguages": [
+          "ar",
+          "bn",
+          "nl",
+          "fr",
+          "de",
+          "iw",
+          "hi",
+          "id",
+          "it",
+          "ja",
+          "ko",
+          "ml",
+          "pl",
+          "pt",
+          "pa",
+          "ru",
+          "es",
+          "ta",
+          "te",
+          "uk"
+        ],
+        "autoTranslateTargetCount": 156,
+        "autoTranslateTargetCodesLocation": "translationTargetCodes in metadataEvidence file; options, not actual tracks",
+        "checkedCueIntervalsSeconds": [],
+        "uncheckedIntervalSeconds": [
+          0,
+          4802
+        ],
+        "firstCueSeconds": null,
+        "lastCueEndSeconds": null,
+        "gapsChecked": false,
+        "gapIntervalsSeconds": null
+      },
+      "read_scope": "Publisher credits, selected watch/player fields and advertised tracks only; no audio/video, transcript, cue timing or gap verification.",
+      "execution": "not_run"
+    },
+    {
+      "id": "lec16",
+      "video_url": "https://youtu.be/heiGKFgvJvk",
+      "slides_url": null,
+      "checkedAt": "2026-12-09T13:52:40+00:00",
+      "watchUrl": "https://www.youtube.com/watch?v=heiGKFgvJvk",
+      "watchHttpStatus": 200,
+      "requestCount": 1,
+      "availability": "listed",
+      "acquisition": null,
+      "metadataAcquisition": "fetched",
+      "metadataEvidence": {
+        "path": "raw/p0-b/lec16.watch-fields.json",
+        "sha256": "ecf053f53b8c35e93abac5238bcc7a54eb1bdde7732f1b78cf7a119473c0affc",
+        "format": "selected watch metadata, not a copy/hash of the watch page or video"
+      },
+      "videoId": "heiGKFgvJvk",
+      "title": "How SWE-bench Was Built | Stanford CS329Z Guest Lecture with Carlos Jimenez, Alex Wettig & John Yang",
+      "youtubeTitleLectureNum": null,
+      "uploader": "Stanford Online",
+      "speakers": [
+        "Carlos Jimenez",
+        "Alexander Wettig",
+        "John Yang"
+      ],
+      "speakerEvidence": {
+        "basis": [
+          "videoDetails.title: with-clause",
+          "videoDetails.shortDescription: guest-lecture overview"
+        ],
+        "note": "Description overview credits Carlos Jimenez and Alexander Wettig with John Yang. Title shortens Alexander to Alex."
+      },
+      "durationSeconds": 4940,
+      "uploadDate": "2026-11-30",
+      "uploadTimestamp": "2026-11-30T09:51:10-08:00",
+      "license": null,
+      "licenseEvidence": "No explicit license value in inspected videoDetails/microformat, matched description declarations or public watch metadata rows; baseline Standard YouTube License not verified. Closed captions (CC) are not a Creative Commons grant.",
+      "license_mode": "paraphrase_or_close_read_only",
+      "captions": {
+        "availability": "listed",
+        "metadataAcquisition": "fetched",
+        "subtitleAcquisition": null,
+        "originalAudioLabel": "English (US) original",
+        "listedTrackCount": 22,
+        "originalLanguageTracks": [
+          {
+            "language": "en",
+            "label": "English (auto-generated)",
+            "type": "asr",
+            "defaultForDefaultAudio": false
+          },
+          {
+            "language": "en",
+            "label": "English - CC (English)",
+            "type": "non_asr_cc",
+            "defaultForDefaultAudio": true
+          }
+        ],
+        "otherListedAsrLanguages": [
+          "ar",
+          "bn",
+          "nl",
+          "fr",
+          "de",
+          "iw",
+          "hi",
+          "id",
+          "it",
+          "ja",
+          "ko",
+          "ml",
+          "pl",
+          "pt",
+          "pa",
+          "ru",
+          "es",
+          "ta",
+          "te",
+          "uk"
+        ],
+        "autoTranslateTargetCount": 156,
+        "autoTranslateTargetCodesLocation": "translationTargetCodes in metadataEvidence file; options, not actual tracks",
+        "checkedCueIntervalsSeconds": [],
+        "uncheckedIntervalSeconds": [
+          0,
+          4940
+        ],
+        "firstCueSeconds": null,
+        "lastCueEndSeconds": null,
+        "gapsChecked": false,
+        "gapIntervalsSeconds": null
+      },
+      "read_scope": "Publisher credits, selected watch/player fields and advertised tracks only; no audio/video, transcript, cue timing or gap verification.",
+      "execution": "not_run"
+    },
+    {
+      "id": "lec17",
+      "video_url": "https://youtu.be/svGRZtwuUs4",
+      "slides_url": "https://web.stanford.edu/class/cs329z/slides/lecture17.pdf",
+      "checkedAt": "2026-12-09T13:52:42+00:00",
+      "watchUrl": "https://www.youtube.com/watch?v=svGRZtwuUs4",
+      "watchHttpStatus": 200,
+      "requestCount": 1,
+      "availability": "listed",
+      "acquisition": null,
+      "metadataAcquisition": "fetched",
+      "metadataEvidence": {
+        "path": "raw/p0-b/lec17.watch-fields.json",
+        "sha256": "ccba801f1a65041b4a69bad758f26521bf24acbe3c011d12626be27e43a8cb5a",
+        "format": "selected watch metadata, not a copy/hash of the watch page or video"
+      },
+      "videoId": "svGRZtwuUs4",
+      "title": "AI Agent Safety: Prompt Injection & Guardrails | Stanford CS329Z Lecture 14 with Diyi Yang",
+      "youtubeTitleLectureNum": 14,
+      "uploader": "Stanford Online",
+      "speakers": [
+        "Diyi Yang"
+      ],
+      "speakerEvidence": {
+        "basis": [
+          "videoDetails.title: with-clause"
+        ],
+        "note": null
+      },
+      "durationSeconds": 4630,
+      "uploadDate": "2026-12-01",
+      "uploadTimestamp": "2026-12-01T08:00:33-08:00",
+      "license": null,
+      "licenseEvidence": "No explicit license value in inspected videoDetails/microformat, matched description declarations or public watch metadata rows; baseline Standard YouTube License not verified. Closed captions (CC) are not a Creative Commons grant.",
+      "license_mode": "paraphrase_or_close_read_only",
+      "captions": {
+        "availability": "listed",
+        "metadataAcquisition": "fetched",
+        "subtitleAcquisition": null,
+        "originalAudioLabel": "English (US) original",
+        "listedTrackCount": 22,
+        "originalLanguageTracks": [
+          {
+            "language": "en",
+            "label": "English (auto-generated)",
+            "type": "asr",
+            "defaultForDefaultAudio": false
+          },
+          {
+            "language": "en",
+            "label": "English - CC (English)",
+            "type": "non_asr_cc",
+            "defaultForDefaultAudio": true
+          }
+        ],
+        "otherListedAsrLanguages": [
+          "ar",
+          "bn",
+          "nl",
+          "fr",
+          "de",
+          "iw",
+          "hi",
+          "id",
+          "it",
+          "ja",
+          "ko",
+          "ml",
+          "pl",
+          "pt",
+          "pa",
+          "ru",
+          "es",
+          "ta",
+          "te",
+          "uk"
+        ],
+        "autoTranslateTargetCount": 156,
+        "autoTranslateTargetCodesLocation": "translationTargetCodes in metadataEvidence file; options, not actual tracks",
+        "checkedCueIntervalsSeconds": [],
+        "uncheckedIntervalSeconds": [
+          0,
+          4630
+        ],
+        "firstCueSeconds": null,
+        "lastCueEndSeconds": null,
+        "gapsChecked": false,
+        "gapIntervalsSeconds": null
+      },
+      "read_scope": "Publisher credits, selected watch/player fields and advertised tracks only; no audio/video, transcript, cue timing or gap verification.",
+      "execution": "not_run"
+    },
+    {
+      "id": "lec18",
+      "video_url": "https://youtu.be/kx6314HoVPI",
+      "slides_url": "https://web.stanford.edu/class/cs329z/slides/lecture18.pdf",
+      "checkedAt": "2026-12-09T13:52:43+00:00",
+      "watchUrl": "https://www.youtube.com/watch?v=kx6314HoVPI",
+      "watchHttpStatus": 200,
+      "requestCount": 1,
+      "availability": "listed",
+      "acquisition": null,
+      "metadataAcquisition": "fetched",
+      "metadataEvidence": {
+        "path": "raw/p0-b/lec18.watch-fields.json",
+        "sha256": "af73e50d6c3a69161d2bb9badcb4f122306a92c3385bf88f321fe65e62c4288a",
+        "format": "selected watch metadata, not a copy/hash of the watch page or video"
+      },
+      "videoId": "kx6314HoVPI",
+      "title": "How Coding Agents Work: SWE-agent & Claude Code | Stanford CS329Z Lecture 15 with John Yang",
+      "youtubeTitleLectureNum": 15,
+      "uploader": "Stanford Online",
+      "speakers": [
+        "John Yang"
+      ],
+      "speakerEvidence": {
+        "basis": [
+          "videoDetails.title: with-clause"
+        ],
+        "note": null
+      },
+      "durationSeconds": 4951,
+      "uploadDate": "2026-12-03",
+      "uploadTimestamp": "2026-12-03T09:55:23-08:00",
+      "license": null,
+      "licenseEvidence": "No explicit license value in inspected videoDetails/microformat, matched description declarations or public watch metadata rows; baseline Standard YouTube License not verified. Closed captions (CC) are not a Creative Commons grant.",
+      "license_mode": "paraphrase_or_close_read_only",
+      "captions": {
+        "availability": "listed",
+        "metadataAcquisition": "fetched",
+        "subtitleAcquisition": null,
+        "originalAudioLabel": "English (US) original",
+        "listedTrackCount": 22,
+        "originalLanguageTracks": [
+          {
+            "language": "en",
+            "label": "English (auto-generated)",
+            "type": "asr",
+            "defaultForDefaultAudio": false
+          },
+          {
+            "language": "en",
+            "label": "English - CC (English)",
+            "type": "non_asr_cc",
+            "defaultForDefaultAudio": true
+          }
+        ],
+        "otherListedAsrLanguages": [
+          "ar",
+          "bn",
+          "nl",
+          "fr",
+          "de",
+          "iw",
+          "hi",
+          "id",
+          "it",
+          "ja",
+          "ko",
+          "ml",
+          "pl",
+          "pt",
+          "pa",
+          "ru",
+          "es",
+          "ta",
+          "te",
+          "uk"
+        ],
+        "autoTranslateTargetCount": 156,
+        "autoTranslateTargetCodesLocation": "translationTargetCodes in metadataEvidence file; options, not actual tracks",
+        "checkedCueIntervalsSeconds": [],
+        "uncheckedIntervalSeconds": [
+          0,
+          4951
+        ],
+        "firstCueSeconds": null,
+        "lastCueEndSeconds": null,
+        "gapsChecked": false,
+        "gapIntervalsSeconds": null
+      },
+      "read_scope": "Publisher credits, selected watch/player fields and advertised tracks only; no audio/video, transcript, cue timing or gap verification.",
+      "execution": "not_run"
+    },
+    {
+      "id": "lec19",
+      "video_url": "https://youtu.be/qGPH0rxoBwE",
+      "slides_url": "https://web.stanford.edu/class/cs329z/slides/lecture19.pdf",
+      "checkedAt": "2026-12-09T13:52:44+00:00",
+      "watchUrl": "https://www.youtube.com/watch?v=qGPH0rxoBwE",
+      "watchHttpStatus": 200,
+      "requestCount": 1,
+      "availability": "listed",
+      "acquisition": null,
+      "metadataAcquisition": "fetched",
+      "metadataEvidence": {
+        "path": "raw/p0-b/lec19.watch-fields.json",
+        "sha256": "0bec536bcb04a0947a8a29a87fca0967132aee5324e39a1bbe993c40f14aeb86",
+        "format": "selected watch metadata, not a copy/hash of the watch page or video"
+      },
+      "videoId": "qGPH0rxoBwE",
+      "title": "Proactive AI Agents: When Should AI Act on Its Own? | Stanford CS329Z Lecture 16 with Diyi Yang",
+      "youtubeTitleLectureNum": 16,
+      "uploader": "Stanford Online",
+      "speakers": [
+        "Diyi Yang"
+      ],
+      "speakerEvidence": {
+        "basis": [
+          "videoDetails.title: with-clause"
+        ],
+        "note": null
+      },
+      "durationSeconds": 3729,
+      "uploadDate": "2026-12-04",
+      "uploadTimestamp": "2026-12-04T09:44:21-08:00",
+      "license": null,
+      "licenseEvidence": "No explicit license value in inspected videoDetails/microformat, matched description declarations or public watch metadata rows; baseline Standard YouTube License not verified. Closed captions (CC) are not a Creative Commons grant.",
+      "license_mode": "paraphrase_or_close_read_only",
+      "captions": {
+        "availability": "listed",
+        "metadataAcquisition": "fetched",
+        "subtitleAcquisition": null,
+        "originalAudioLabel": "English (US) original",
+        "listedTrackCount": 22,
+        "originalLanguageTracks": [
+          {
+            "language": "en",
+            "label": "English (auto-generated)",
+            "type": "asr",
+            "defaultForDefaultAudio": false
+          },
+          {
+            "language": "en",
+            "label": "English - CC (English)",
+            "type": "non_asr_cc",
+            "defaultForDefaultAudio": true
+          }
+        ],
+        "otherListedAsrLanguages": [
+          "ar",
+          "bn",
+          "nl",
+          "fr",
+          "de",
+          "iw",
+          "hi",
+          "id",
+          "it",
+          "ja",
+          "ko",
+          "ml",
+          "pl",
+          "pt",
+          "pa",
+          "ru",
+          "es",
+          "ta",
+          "te",
+          "uk"
+        ],
+        "autoTranslateTargetCount": 156,
+        "autoTranslateTargetCodesLocation": "translationTargetCodes in metadataEvidence file; options, not actual tracks",
+        "checkedCueIntervalsSeconds": [],
+        "uncheckedIntervalSeconds": [
+          0,
+          3729
+        ],
+        "firstCueSeconds": null,
+        "lastCueEndSeconds": null,
+        "gapsChecked": false,
+        "gapIntervalsSeconds": null
+      },
+      "read_scope": "Publisher credits, selected watch/player fields and advertised tracks only; no audio/video, transcript, cue timing or gap verification.",
+      "execution": "not_run"
+    }
+  ],
+  "slideHeads": [
+    {
+      "id": "lec01",
+      "video_url": "https://youtu.be/DGI4vucR71w",
+      "slides_url": "https://web.stanford.edu/class/cs329z/slides/lecture01.pdf",
+      "method": "HEAD",
+      "httpStatus": 200,
+      "contentLength": 7832350,
+      "lastModified": "Fri, 02 Oct 2026 17:21:02 GMT",
+      "requestCount": 1,
+      "baselineHttpStatus": 200,
+      "matchesBaseline": true,
+      "availability": "listed",
+      "acquisition": null,
+      "headMetadataAcquisition": "fetched",
+      "raw": null,
+      "sha256": null,
+      "read_scope": "HEAD status and selected headers only; 0 PDF pages, no GET.",
+      "license_mode": "paraphrase_or_close_read_only",
+      "execution": "not_run",
+      "url": "https://web.stanford.edu/class/cs329z/slides/lecture01.pdf",
+      "checkedOn": "2026-12-09T13:50:42+00:00"
+    },
+    {
+      "id": "lec02",
+      "video_url": "https://youtu.be/Vr1NzH8bT44",
+      "slides_url": "https://web.stanford.edu/class/cs329z/slides/lecture02.pdf",
+      "method": "HEAD",
+      "httpStatus": 200,
+      "contentLength": 17283240,
+      "lastModified": "Fri, 02 Oct 2026 17:21:02 GMT",
+      "requestCount": 1,
+      "baselineHttpStatus": 200,
+      "matchesBaseline": true,
+      "availability": "listed",
+      "acquisition": null,
+      "headMetadataAcquisition": "fetched",
+      "raw": null,
+      "sha256": null,
+      "read_scope": "HEAD status and selected headers only; 0 PDF pages, no GET.",
+      "license_mode": "paraphrase_or_close_read_only",
+      "execution": "not_run",
+      "url": "https://web.stanford.edu/class/cs329z/slides/lecture02.pdf",
+      "checkedOn": "2026-12-09T13:50:42+00:00"
+    },
+    {
+      "id": "lec03",
+      "video_url": "https://youtu.be/psLc-46GqY0",
+      "slides_url": "https://web.stanford.edu/class/cs329z/slides/lecture03.pdf",
+      "method": "HEAD",
+      "httpStatus": 200,
+      "contentLength": 3742107,
+      "lastModified": "Fri, 02 Oct 2026 17:21:02 GMT",
+      "requestCount": 1,
+      "baselineHttpStatus": 200,
+      "matchesBaseline": true,
+      "availability": "listed",
+      "acquisition": null,
+      "headMetadataAcquisition": "fetched",
+      "raw": null,
+      "sha256": null,
+      "read_scope": "HEAD status and selected headers only; 0 PDF pages, no GET.",
+      "license_mode": "paraphrase_or_close_read_only",
+      "execution": "not_run",
+      "url": "https://web.stanford.edu/class/cs329z/slides/lecture03.pdf",
+      "checkedOn": "2026-12-09T13:50:42+00:00"
+    },
+    {
+      "id": "lec04",
+      "video_url": "https://youtu.be/s0S38lz6O7M",
+      "slides_url": "https://web.stanford.edu/class/cs329z/slides/lecture04.pdf",
+      "method": "HEAD",
+      "httpStatus": 200,
+      "contentLength": 5996989,
+      "lastModified": "Mon, 05 Oct 2026 23:34:54 GMT",
+      "requestCount": 1,
+      "baselineHttpStatus": 200,
+      "matchesBaseline": true,
+      "availability": "listed",
+      "acquisition": null,
+      "headMetadataAcquisition": "fetched",
+      "raw": null,
+      "sha256": null,
+      "read_scope": "HEAD status and selected headers only; 0 PDF pages, no GET.",
+      "license_mode": "paraphrase_or_close_read_only",
+      "execution": "not_run",
+      "url": "https://web.stanford.edu/class/cs329z/slides/lecture04.pdf",
+      "checkedOn": "2026-12-09T13:50:44+00:00"
+    },
+    {
+      "id": "lec05",
+      "video_url": "https://youtu.be/q0Q-Hy8TTps",
+      "slides_url": "https://web.stanford.edu/class/cs329z/slides/lecture05.pdf",
+      "method": "HEAD",
+      "httpStatus": 200,
+      "contentLength": 14413415,
+      "lastModified": "Wed, 07 Oct 2026 20:21:11 GMT",
+      "requestCount": 1,
+      "baselineHttpStatus": 200,
+      "matchesBaseline": true,
+      "availability": "listed",
+      "acquisition": null,
+      "headMetadataAcquisition": "fetched",
+      "raw": null,
+      "sha256": null,
+      "read_scope": "HEAD status and selected headers only; 0 PDF pages, no GET.",
+      "license_mode": "paraphrase_or_close_read_only",
+      "execution": "not_run",
+      "url": "https://web.stanford.edu/class/cs329z/slides/lecture05.pdf",
+      "checkedOn": "2026-12-09T13:50:44+00:00"
+    },
+    {
+      "id": "lec06",
+      "video_url": "https://youtu.be/JC_pLC5EX_w",
+      "slides_url": "https://web.stanford.edu/class/cs329z/slides/lecture06.pdf",
+      "method": "HEAD",
+      "httpStatus": 200,
+      "contentLength": 10861442,
+      "lastModified": "Mon, 12 Oct 2026 20:26:51 GMT",
+      "requestCount": 1,
+      "baselineHttpStatus": 200,
+      "matchesBaseline": true,
+      "availability": "listed",
+      "acquisition": null,
+      "headMetadataAcquisition": "fetched",
+      "raw": null,
+      "sha256": null,
+      "read_scope": "HEAD status and selected headers only; 0 PDF pages, no GET.",
+      "license_mode": "paraphrase_or_close_read_only",
+      "execution": "not_run",
+      "url": "https://web.stanford.edu/class/cs329z/slides/lecture06.pdf",
+      "checkedOn": "2026-12-09T13:50:45+00:00"
+    },
+    {
+      "id": "lec07",
+      "video_url": "https://youtu.be/qh5tP6PBZ6U",
+      "slides_url": "https://web.stanford.edu/class/cs329z/slides/lecture07.pdf",
+      "method": "HEAD",
+      "httpStatus": 200,
+      "contentLength": 21846259,
+      "lastModified": "Wed, 14 Oct 2026 19:45:09 GMT",
+      "requestCount": 1,
+      "baselineHttpStatus": 200,
+      "matchesBaseline": true,
+      "availability": "listed",
+      "acquisition": null,
+      "headMetadataAcquisition": "fetched",
+      "raw": null,
+      "sha256": null,
+      "read_scope": "HEAD status and selected headers only; 0 PDF pages, no GET.",
+      "license_mode": "paraphrase_or_close_read_only",
+      "execution": "not_run",
+      "url": "https://web.stanford.edu/class/cs329z/slides/lecture07.pdf",
+      "checkedOn": "2026-12-09T13:50:45+00:00"
+    },
+    {
+      "id": "lec08",
+      "video_url": "https://youtu.be/TlX_ft_PQIM",
+      "slides_url": "https://web.stanford.edu/class/cs329z/slides/lecture08.pdf",
+      "method": "HEAD",
+      "httpStatus": 200,
+      "contentLength": 25841933,
+      "lastModified": "Mon, 19 Oct 2026 20:25:04 GMT",
+      "requestCount": 1,
+      "baselineHttpStatus": 200,
+      "matchesBaseline": true,
+      "availability": "listed",
+      "acquisition": null,
+      "headMetadataAcquisition": "fetched",
+      "raw": null,
+      "sha256": null,
+      "read_scope": "HEAD status and selected headers only; 0 PDF pages, no GET.",
+      "license_mode": "paraphrase_or_close_read_only",
+      "execution": "not_run",
+      "url": "https://web.stanford.edu/class/cs329z/slides/lecture08.pdf",
+      "checkedOn": "2026-12-09T13:50:47+00:00"
+    },
+    {
+      "id": "lec09",
+      "video_url": "https://youtu.be/e_m99aR7_3Q",
+      "slides_url": "https://web.stanford.edu/class/cs329z/slides/lecture09.pdf",
+      "method": "HEAD",
+      "httpStatus": 200,
+      "contentLength": 22801606,
+      "lastModified": "Wed, 21 Oct 2026 20:27:40 GMT",
+      "requestCount": 1,
+      "baselineHttpStatus": 200,
+      "matchesBaseline": true,
+      "availability": "listed",
+      "acquisition": null,
+      "headMetadataAcquisition": "fetched",
+      "raw": null,
+      "sha256": null,
+      "read_scope": "HEAD status and selected headers only; 0 PDF pages, no GET.",
+      "license_mode": "paraphrase_or_close_read_only",
+      "execution": "not_run",
+      "url": "https://web.stanford.edu/class/cs329z/slides/lecture09.pdf",
+      "checkedOn": "2026-12-09T13:50:47+00:00"
+    },
+    {
+      "id": "lec10",
+      "video_url": "https://youtu.be/7GW-9ug2nvw",
+      "slides_url": "https://web.stanford.edu/class/cs329z/slides/lecture10.pdf",
+      "method": "HEAD",
+      "httpStatus": 200,
+      "contentLength": 5088171,
+      "lastModified": "Mon, 26 Oct 2026 20:27:24 GMT",
+      "requestCount": 1,
+      "baselineHttpStatus": 200,
+      "matchesBaseline": true,
+      "availability": "listed",
+      "acquisition": null,
+      "headMetadataAcquisition": "fetched",
+      "raw": null,
+      "sha256": null,
+      "read_scope": "HEAD status and selected headers only; 0 PDF pages, no GET.",
+      "license_mode": "paraphrase_or_close_read_only",
+      "execution": "not_run",
+      "url": "https://web.stanford.edu/class/cs329z/slides/lecture10.pdf",
+      "checkedOn": "2026-12-09T13:50:49+00:00"
+    },
+    {
+      "id": "lec11",
+      "video_url": "https://youtu.be/HbgZFwWj4vY",
+      "slides_url": "https://web.stanford.edu/class/cs329z/slides/lecture11.pdf",
+      "method": "HEAD",
+      "httpStatus": 200,
+      "contentLength": 10564179,
+      "lastModified": "Wed, 28 Oct 2026 21:47:50 GMT",
+      "requestCount": 1,
+      "baselineHttpStatus": 200,
+      "matchesBaseline": true,
+      "availability": "listed",
+      "acquisition": null,
+      "headMetadataAcquisition": "fetched",
+      "raw": null,
+      "sha256": null,
+      "read_scope": "HEAD status and selected headers only; 0 PDF pages, no GET.",
+      "license_mode": "paraphrase_or_close_read_only",
+      "execution": "not_run",
+      "url": "https://web.stanford.edu/class/cs329z/slides/lecture11.pdf",
+      "checkedOn": "2026-12-09T13:50:49+00:00"
+    },
+    {
+      "id": "lec12",
+      "video_url": "https://youtu.be/y2cwbmOy12U",
+      "slides_url": "https://web.stanford.edu/class/cs329z/slides/lecture12.pdf",
+      "method": "HEAD",
+      "httpStatus": 200,
+      "contentLength": 5718520,
+      "lastModified": "Wed, 04 Nov 2026 21:22:58 GMT",
+      "requestCount": 1,
+      "baselineHttpStatus": 200,
+      "matchesBaseline": true,
+      "availability": "listed",
+      "acquisition": null,
+      "headMetadataAcquisition": "fetched",
+      "raw": null,
+      "sha256": null,
+      "read_scope": "HEAD status and selected headers only; 0 PDF pages, no GET.",
+      "license_mode": "paraphrase_or_close_read_only",
+      "execution": "not_run",
+      "url": "https://web.stanford.edu/class/cs329z/slides/lecture12.pdf",
+      "checkedOn": "2026-12-09T13:50:49+00:00"
+    },
+    {
+      "id": "lec13",
+      "video_url": "https://youtu.be/_iVIugwpiUI",
+      "slides_url": "https://web.stanford.edu/class/cs329z/slides/lecture13.pdf",
+      "method": "HEAD",
+      "httpStatus": 200,
+      "contentLength": 13232118,
+      "lastModified": "Wed, 04 Nov 2026 21:22:58 GMT",
+      "requestCount": 1,
+      "baselineHttpStatus": 200,
+      "matchesBaseline": true,
+      "availability": "listed",
+      "acquisition": null,
+      "headMetadataAcquisition": "fetched",
+      "raw": null,
+      "sha256": null,
+      "read_scope": "HEAD status and selected headers only; 0 PDF pages, no GET.",
+      "license_mode": "paraphrase_or_close_read_only",
+      "execution": "not_run",
+      "url": "https://web.stanford.edu/class/cs329z/slides/lecture13.pdf",
+      "checkedOn": "2026-12-09T13:50:50+00:00"
+    },
+    {
+      "id": "lec15",
+      "video_url": "https://youtu.be/J61-q-mk9y0",
+      "slides_url": "https://web.stanford.edu/class/cs329z/slides/lecture15.pdf",
+      "method": "HEAD",
+      "httpStatus": 200,
+      "contentLength": 14070478,
+      "lastModified": "Wed, 11 Nov 2026 22:28:33 GMT",
+      "requestCount": 1,
+      "baselineHttpStatus": 200,
+      "matchesBaseline": true,
+      "availability": "listed",
+      "acquisition": null,
+      "headMetadataAcquisition": "fetched",
+      "raw": null,
+      "sha256": null,
+      "read_scope": "HEAD status and selected headers only; 0 PDF pages, no GET.",
+      "license_mode": "paraphrase_or_close_read_only",
+      "execution": "not_run",
+      "url": "https://web.stanford.edu/class/cs329z/slides/lecture15.pdf",
+      "checkedOn": "2026-12-09T13:50:51+00:00"
+    },
+    {
+      "id": "lec17",
+      "video_url": "https://youtu.be/svGRZtwuUs4",
+      "slides_url": "https://web.stanford.edu/class/cs329z/slides/lecture17.pdf",
+      "method": "HEAD",
+      "httpStatus": 200,
+      "contentLength": 6196614,
+      "lastModified": "Fri, 20 Nov 2026 05:45:10 GMT",
+      "requestCount": 1,
+      "baselineHttpStatus": 200,
+      "matchesBaseline": true,
+      "availability": "listed",
+      "acquisition": null,
+      "headMetadataAcquisition": "fetched",
+      "raw": null,
+      "sha256": null,
+      "read_scope": "HEAD status and selected headers only; 0 PDF pages, no GET.",
+      "license_mode": "paraphrase_or_close_read_only",
+      "execution": "not_run",
+      "url": "https://web.stanford.edu/class/cs329z/slides/lecture17.pdf",
+      "checkedOn": "2026-12-09T13:50:52+00:00"
+    },
+    {
+      "id": "lec18",
+      "video_url": "https://youtu.be/kx6314HoVPI",
+      "slides_url": "https://web.stanford.edu/class/cs329z/slides/lecture18.pdf",
+      "method": "HEAD",
+      "httpStatus": 200,
+      "contentLength": 13089609,
+      "lastModified": "Wed, 02 Dec 2026 07:48:08 GMT",
+      "requestCount": 1,
+      "baselineHttpStatus": 200,
+      "matchesBaseline": true,
+      "availability": "listed",
+      "acquisition": null,
+      "headMetadataAcquisition": "fetched",
+      "raw": null,
+      "sha256": null,
+      "read_scope": "HEAD status and selected headers only; 0 PDF pages, no GET.",
+      "license_mode": "paraphrase_or_close_read_only",
+      "execution": "not_run",
+      "url": "https://web.stanford.edu/class/cs329z/slides/lecture18.pdf",
+      "checkedOn": "2026-12-09T13:50:54+00:00"
+    },
+    {
+      "id": "lec19",
+      "video_url": "https://youtu.be/qGPH0rxoBwE",
+      "slides_url": "https://web.stanford.edu/class/cs329z/slides/lecture19.pdf",
+      "method": "HEAD",
+      "httpStatus": 200,
+      "contentLength": 5389003,
+      "lastModified": "Thu, 03 Dec 2026 00:44:44 GMT",
+      "requestCount": 1,
+      "baselineHttpStatus": 200,
+      "matchesBaseline": true,
+      "availability": "listed",
+      "acquisition": null,
+      "headMetadataAcquisition": "fetched",
+      "raw": null,
+      "sha256": null,
+      "read_scope": "HEAD status and selected headers only; 0 PDF pages, no GET.",
+      "license_mode": "paraphrase_or_close_read_only",
+      "execution": "not_run",
+      "url": "https://web.stanford.edu/class/cs329z/slides/lecture19.pdf",
+      "checkedOn": "2026-12-09T13:50:54+00:00"
+    }
+  ],
+  "scheduleSnapshotSha256": "ad8f3d94012ef9803588ab7efc1dfb157b220d47c2477e95774783e53b482d4c",
+  "workerSummary": {
+    "watchRequests": 20,
+    "watchHttp200": 20,
+    "oEmbedRequests": 0,
+    "verifiedVideoIds": 19,
+    "publisherCreditedSpeakerRows": 19,
+    "verifiedUploadDatesAndDurations": 19,
+    "regularTitleNumbersActual": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      null,
+      10,
+      11,
+      12,
+      null,
+      13,
+      null,
+      14,
+      15,
+      16
+    ],
+    "regularTitleNumbersExpected": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      null,
+      10,
+      11,
+      12,
+      null,
+      13,
+      null,
+      14,
+      15,
+      16
+    ],
+    "titleNumbersAgree": true,
+    "lec16TitleIncludesJohnYang": true,
+    "expectedLicense": "Standard YouTube License for all 19 (PLAN comparison baseline, not evidence)",
+    "explicitPerVideoLicenseVerified": 0,
+    "advertisedOriginalEnglishNonAsrCcPlusAsr": 19,
+    "cueRangesOrGapsChecked": 0,
+    "listedSlideHeads": 17,
+    "listedHttp200": 17,
+    "listedContentLengthSumBytes": 203968033,
+    "negativeControlHeads": 2,
+    "negativeHttp404": 2,
+    "expectedSlideHeadStatusCounts": {
+      "listed200": 17,
+      "control404": 2
+    },
+    "pdfGets": 0,
+    "subtitleGets": 1,
+    "subtitleBodiesWithCues": 0,
+    "mediaGets": 0,
+    "subresourceRequests": 0,
+    "redirectsFollowed": 0
+  },
+  "coordinatorSample": {
+    "sourceId": "lec03-cue-sample",
+    "purpose": "仅抽核 L03 英文首选轨能否取得 cue；不登录、不绕过或补造时间轴。",
+    "watchRequests": 1,
+    "timedtextRequests": 1,
+    "mediaGets": 0,
+    "studentRequests": 0,
+    "status": "blocked",
+    "raw": null,
+    "httpStatus": 200,
+    "responseBytes": 0,
+    "reason": "公开视频所列原始非 ASR 英文字幕地址返回空正文；未重试、未改写 URL、未能核定任何 cue。",
+    "note": "与 B 分片独立，非同一次请求。两次公开字幕抽核均为 HTTP 200、0 字节；未取得字幕正文。"
+  },
+  "negativeControls": [
+    {
+      "id": "lec14",
+      "video_url": "https://youtu.be/aDHf1r6ZZRA",
+      "slides_url": null,
+      "method": "HEAD",
+      "httpStatus": 404,
+      "contentLength": null,
+      "lastModified": null,
+      "requestCount": 1,
+      "baselineHttpStatus": 404,
+      "matchesBaseline": true,
+      "availability": "not_applicable",
+      "acquisition": null,
+      "headMetadataAcquisition": "fetched",
+      "raw": null,
+      "sha256": null,
+      "read_scope": "HEAD status and selected headers only; 0 PDF pages, no GET.",
+      "license_mode": null,
+      "execution": "not_run",
+      "url": "https://web.stanford.edu/class/cs329z/slides/lecture14.pdf",
+      "checkedOn": "2026-12-09T13:50:50+00:00"
+    },
+    {
+      "id": "lec16",
+      "video_url": "https://youtu.be/heiGKFgvJvk",
+      "slides_url": null,
+      "method": "HEAD",
+      "httpStatus": 404,
+      "contentLength": null,
+      "lastModified": null,
+      "requestCount": 1,
+      "baselineHttpStatus": 404,
+      "matchesBaseline": true,
+      "availability": "not_applicable",
+      "acquisition": null,
+      "headMetadataAcquisition": "fetched",
+      "raw": null,
+      "sha256": null,
+      "read_scope": "HEAD status and selected headers only; 0 PDF pages, no GET.",
+      "license_mode": null,
+      "execution": "not_run",
+      "url": "https://web.stanford.edu/class/cs329z/slides/lecture16.pdf",
+      "checkedOn": "2026-12-09T13:50:51+00:00"
+    }
+  ]
+}

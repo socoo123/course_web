@@ -1,0 +1,76 @@
+{
+  "owner": "project",
+  "phase": "P4",
+  "status": "full_documentation",
+  "execution": "not_run",
+  "verifiedOn": "2026-12-10",
+  "sources": [
+    {
+      "raw": "raw/p0-main/P.html",
+      "bytes": 13897,
+      "sha256": "a35d1fe22c85d3aac79a02400e1d63f687254de48d553c3ad754b1d817f26999",
+      "url": "https://cs329z.stanford.edu/project.html",
+      "scope": "Teams & Mentors, Submission Format, AI-Use Disclosure, Code Submission, Milestones 1–3, Reproducibility：逐项实读"
+    },
+    {
+      "raw": "raw/p0-main/L.html",
+      "bytes": 11955,
+      "sha256": "12e76d81db89bece21fc05205f5dda05cdf3d4cbacc9ef7882a353e552686c71",
+      "url": "https://cs329z.stanford.edu/logistics.html",
+      "scope": "Grading、Honor Code & AI Tools"
+    },
+    {
+      "raw": "raw/p0-main/S.html",
+      "bytes": 42820,
+      "sha256": "ad8f3d94012ef9803588ab7efc1dfb157b220d47c2477e95774783e53b482d4c",
+      "url": "https://cs329z.stanford.edu/",
+      "scope": "Project Proposal、Midpoint Demo、Midway Report、Final Demo、Final Report 的 Deadlines 行及地点 TBA"
+    }
+  ],
+  "license_mode": "paraphrase_or_close_read_only",
+  "stages": [
+    {
+      "name": "proposal",
+      "due": "2026-10-09 23:59",
+      "pages": "1–2",
+      "coursePercent": 5
+    },
+    {
+      "name": "midpoint",
+      "due": "2026-11-06 23:59",
+      "pages": "3–4",
+      "demo": "recorded",
+      "coursePercent": {
+        "report": 5,
+        "demo": 5
+      }
+    },
+    {
+      "name": "final",
+      "due": "2026-12-11 23:59",
+      "demo": "live · 2026-12-09 15:30–18:30；地点未确认",
+      "pages": 8,
+      "coursePercent": {
+        "submission": 15,
+        "demo": 10
+      },
+      "submissionPoints": {
+        "report": [
+          2,
+          1,
+          1,
+          5,
+          10,
+          1
+        ],
+        "reproducibility": 5,
+        "total": 25
+      }
+    }
+  ],
+  "limits": "不含学生提交、演示、校内评分表或报告，未运行任何实验。",
+  "routes": [
+    "#/c/stanford-cs329z-2026/lab/project?v=zh",
+    "#/c/stanford-cs329z-2026/lab/project?v=guide"
+  ]
+}

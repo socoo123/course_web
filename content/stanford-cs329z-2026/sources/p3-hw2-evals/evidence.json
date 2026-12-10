@@ -1,0 +1,71 @@
+{
+  "courseId": "stanford-cs329z-2026",
+  "labId": "hw2-evals",
+  "phase": "P3",
+  "reviewedOn": "2026-12-10",
+  "availability": "listed",
+  "execution": "not_run",
+  "documents": ["labs/hw2-evals/lab.zh.md", "labs/hw2-evals/guide.zh.md"],
+  "entry": "#/c/stanford-cs329z-2026/lab/hw2-evals?v=zh",
+  "guideEntry": "#/c/stanford-cs329z-2026/lab/hw2-evals?v=guide",
+  "sourceIndex": "manifest.json",
+  "sourceId": "hw2-evals",
+  "originalUrl": "https://github.com/cs329z/assignment2-harness",
+  "finalUrl": "https://github.com/cs329z/assignment2-evals",
+  "releaseCommit": "be78339f6e74d58cd426f272f61885d619f6edd1",
+  "pinnedCommit": "3a649d8da0dc6cb0422e6ce7ce7068c3b98be1db",
+  "pinnedBaseUrl": "https://github.com/cs329z/assignment2-evals/blob/3a649d8da0dc6cb0422e6ce7ce7068c3b98be1db/",
+  "versionDecision": "P0 manifest 已核 301；2026-11-10 UTC 固定提交只改 README banner、增加图片；PDF §2.1 与包名的旧称不构成第二份作业。复用 P0 归档，未重新请求旧仓名或重抓讲义。",
+  "handout": {
+    "sourceId": "hw2-handout",
+    "path": "cs329z_assignment2_evaluation.pdf",
+    "version": "26.1.0",
+    "raw": "raw/p0-c/hw2/cs329z_assignment2_evaluation.pdf",
+    "bytes": 1740882,
+    "sha256": "294491b79a0f8b76f3db7293dcc2ae147a0573a6368693799b7f162552b743b5",
+    "pages": 17,
+    "read_scope": "pp.1–2 §1 基准概念、四部分、提交、AI；pp.3–4 §2；pp.5–11 §3 含全部题框；pp.12–14 §4 含完整评分及两个五次口径；p.15 §5；p.16 附录仅作选题灵感，非交付；p.17 致谢及书目。用 pdftotext -layout 复核 pp.13–14 评分表、5/15 分及细则。"
+  },
+  "reusedSourceReads": [
+    {"sourceId":"hw2-license","locator":"LICENSE 全文，行 1–22；handout p.17 Acknowledgements","scope":"MIT 权利人、复用条件、许可和免责；不用 GitHub 许可标签。"},
+    {"sourceId":"hw2-readme","locator":"README.md Layout / Setup / Before you submit / Acknowledgements","scope":"固定依赖、Docker、私有提交、Apple Silicon 和署名。"},
+    {"sourceId":"hw2-pyproject","locator":"pyproject.toml 行 1–32","scope":"旧包名、Python 范围、Harbor 与 matplotlib 约束、代理入口、litellm 与 filelock。"},
+    {"sourceId":"hw2-lock","locator":"uv.lock 行 1–8、123–144、505–508、642–645、919–922、1010–1013","scope":"定点对照 Python >=3.12,<3.14、包名、Harbor 0.18.0、matplotlib 3.11.2、litellm 1.105.7、filelock 4.2.6；未通读全锁表。"},
+    {"sourceId":"hw2-pinned-agent","locator":"pinned_agent.py 全文：MINI_SWE_AGENT_VERSION、PYTHON_VERSION、PINS、MiniSweAgent.install","scope":"容器内代理 2.4.6、Python 3.12，覆盖传递依赖，与宿主 uv.lock 分层。"},
+    {"sourceId":"hw2-submission-check","locator":"check_submission.py 行 1–312，FIGURES、SECTION3_JOBS、trial_reward、check_job、check_section2/3/4、main","scope":"七个规定图名、四个各一次的示例 job、原创任务恰一项、oracle 1+模型 5、结构/日志要求、警告与返回码、§5 不在检查内；未执行。"},
+    {"sourceId":"hw2-peer-template","locator":"writeup/5_peer_review/peer_review.tex，全篇，三个 Review 标题（行 14、46、78）","scope":"每份摘要、五维各评 1–5 并解释、证据、最强项及一项改进。仅课程组空白表。"},
+    {"sourceId":"S","snapshot":"2026-12-09","raw":"raw/p0-main/S.html","locator":"Deadlines，行 1010–1012、1028、1036、1040","scope":"11/01 发布、11/23 23:59 交任务、12/05 23:59 交三份互评，均为太平洋时间。"},
+    {"sourceId":"L","snapshot":"2026-12-09","raw":"raw/p0-main/L.html","locator":"Coursework 行 113–123；Grading 行 140–165","scope":"课程层面的广义套件描述、HW2 项及单列互评的份数、分母；不据此额外强制 LLM 裁判。"}
+  ],
+  "newRaw": [
+    {"repositoryPath":"writeup/2_basics/responses.md","raw":"raw/p3-hw2-evals/writeup/2_basics/responses.md.txt","bytes":708,"sha256":"61328031f415810e6f1dea00aca6ca7a4049541d18d795f9ea599f4539ccdafc","acquisition":"fetched","read_scope":"完整空表；Problem 1、2 的输出与 CLI 问题。"},
+    {"repositoryPath":"writeup/3_run_example_tasks/responses.md","raw":"raw/p3-hw2-evals/writeup/3_run_example_tasks/responses.md.txt","bytes":4517,"sha256":"0ebb8fc0287c7127115998453826af6f3e8358ac3914fd02b7175ff205d6d79e","acquisition":"fetched","read_scope":"完整空表；Problem 3–7 各小问，§3.4 删去未选四项，三个 PNG 使用所选文件名。"},
+    {"repositoryPath":"writeup/4_create_tasks/report.tex","raw":"raw/p3-hw2-evals/writeup/4_create_tasks/report.tex.txt","bytes":1345,"sha256":"f5ddc7155441fec8bda4fd790701e45fb195cca0fc2d3080d17d25857551da5b","acquisition":"fetched","read_scope":"完整空表；Description、Construction、Outcomes（五列：reward、耗时、tokens 或费用）、四维 Self-assessment。"}
+  ],
+  "newRawUrlRule": "仅 GET https://raw.githubusercontent.com/cs329z/assignment2-evals/ 加 pinnedCommit、斜线及上述三项 repositoryPath，固定 HTTPS 主机/仓库/提交，路径在发出请求前逐一白名单匹配；不允许自动重定向，仅接受 200。",
+  "numberedProblems": [
+    {"n":1,"id":"docker-setup","title":"Set up Docker","handout":"§2.2.1 p.4","deliverable":"writeup/2_basics/responses.md：镜像、启动命令、容器内 OS 证据。"},
+    {"n":2,"id":"harbor-setup","title":"Set up Harbor","handout":"§2.2.2 p.4","deliverable":"同表：Harbor 版本、Docker 服务端可用、启动/浏览命令。"},
+    {"n":3,"id":"run-example-task","title":"Run the example task","handout":"§3.1 pp.5–6","deliverable":"humaneval-oracle，一次参考解满分；三个问题各 3–5 句。"},
+    {"n":4,"id":"run-example-agent","title":"Run a real agent","handout":"§3.1 pp.6–7","deliverable":"humaneval-agent，一次模型尝试；三个问题各 3–5 句。"},
+    {"n":5,"id":"run-swebench-agent","title":"Run an agent on SWE-bench Verified","handout":"§3.2 pp.7–9","deliverable":"swebench-django-11099，一次模型尝试；四个问题各 3–5 句；p.8 仅此镜像的 Apple Silicon 平台说明。"},
+    {"n":6,"id":"run-terminal-bench-agent","title":"Run an agent on Terminal-Bench","handout":"§3.3 pp.9–10","deliverable":"一次模型尝试的归档；四个问题各 3–5 句，安全省略见下。"},
+    {"n":7,"id":"analyze-trajectories","title":"Analyze agent trajectories","handout":"§3.4 pp.10–11","deliverable":"三条模型轨迹，七项选三；每项一张规定名 PNG 加 2–3 句定义、计算与解释。"}
+  ],
+  "milestones": [
+    {"section":"§2 Basics","points":5,"references":["§1.3 p.2","§2 pp.3–4"],"scoreScope":"第 1–2 题合计，未公布各题分。"},
+    {"section":"§3 Run Example Tasks","points":10,"references":["§1.3 p.2","§3 pp.5–11"],"scoreScope":"第 3–7 题合计，未公布各题分。"},
+    {"section":"§4 Create Your Own Task","points":70,"references":["§§4.1–4.2 p.12","§§4.3–4.4 p.13","§4.5 pp.13–14","writeup/4_create_tasks/report.tex"],"deliverables":["一项完整原创任务","满分 oracle 一次和定稿后同一 job 中五次独立模型尝试的完整产物","tasks/<task-id>/report.pdf 一页报告"],"criteria":{"reproducibility":10,"capability":15,"taskVerifierFidelity":15,"difficulty":20,"report":10},"difficultyDetail":{"atMostTwoSuccessesOutOfFive":5,"evidenceOfTargetCapabilityLimitation":15}},
+    {"section":"§5 Peer Review","points":15,"references":["§§5.1–5.3 p.15","hw2-peer-template"],"deliverables":["按 handout，三份评语合一份 peer_review.pdf，Gradescope 独立提交；不在提交检查器范围内。"],"perReview":{"accurateSummary":1,"evidenceBasedAssessment":2,"actionableImprovement":1,"completenessAndClarity":1}}
+  ],
+  "conflicts": [
+    {"id":"hw2-peer-count","locators":["L 行 164–165：2 份","hw2-handout §1.3、§5：3 份","S 行 1040：3 项","hw2-peer-template：Review 1–3"]},
+    {"id":"hw2-peer-weight","locators":["L Grading 行 155、164–165：课程总评 5%","hw2-handout §1.3、§5.3：HW2 的 15%"],"decision":"不折算不同分母。"},
+    {"id":"hw2-peer-due","locators":["hw2-handout §1.4 p.2：12/02，无时刻","S Deadlines 行 1012、1040：12/05 23:59 PT"]},
+    {"id":"hw2-difficulty-five","locators":["hw2-handout §4.3 p.13：课程组新五次决定经验难度，学生五次作为报告证据","§4.5 p.14 Difficulty：5 分阈值写作提交者五次中成功至多两次"],"decision":"两条都保留，不代定最终判例。"}
+  ],
+  "license_mode": "open_translatable",
+  "licenseScope": "hw2-license 与 handout p.17 允许注明作者后复用课程组自有作业及代码；lab 页底保留完整 MIT、版权人与署名。官网仅原创摘要，外部 Harbor 任务/基准、镜像、模型和学生作品未转授。",
+  "safetyOmissions": ["第 6 题仅记官方题号、归档身份、评测证据/边界；省略外部任务取得或执行命令以及任何提取方法、轨迹操作。", "附录 A 仅列选题灵感，非交付；不复述涉安全等外部实例的操作，不访问其链接或数据。"],
+  "limitations": ["未访问学生仓库、作品站、镜像、学生互评及校内材料；只读公开一手官方快照及空白模板。", "无 Docker/Harbor/模型/付费服务、提交检查器、数据下载或实验执行；无实测 reward、成绩、报告及轨迹。", "未裁定官方互评差异、实务评分或口试安排；站点整合构建与页面核验由总负责人统一执行。"]
+}

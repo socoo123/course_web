@@ -1,0 +1,585 @@
+{
+  "id": "stanford-cs329z-2026",
+  "year": 2026,
+  "instructors": [
+    "Diyi Yang",
+    "Michael Ryan",
+    "John Yang"
+  ],
+  "versions": [
+    {
+      "label": "课程与录像",
+      "value": "Stanford · Fall 2026"
+    },
+    {
+      "label": "实践",
+      "value": "两份官方作业 · 一个自选项目"
+    }
+  ],
+  "intro": "如果一个助理答错了，你怎样区分它没有找到证据、选错了工具，还是拿着正确证据做错了决定？这门课从检索与工具调用出发，逐步加入记忆和多步决策，再用有基线、能复现的任务比较系统。",
+  "lectures": [
+    {
+      "id": "lec01",
+      "num": "1",
+      "title": "什么是智能体系统？",
+      "titleEn": "Introduction — What Are Agentic Systems?",
+      "video": {
+        "label": "Stanford Online · Diyi Yang",
+        "youtube": "https://youtu.be/DGI4vucR71w",
+        "duration": "1:09:36",
+        "language": "en"
+      },
+      "readings": [
+        "The Shift from Models to Compound AI Systems",
+        "LLM Powered Autonomous Agents",
+        "AI Agents That Matter"
+      ]
+    },
+    {
+      "id": "lec02",
+      "num": "2",
+      "title": "构建者需要知道的大语言模型",
+      "titleEn": "LLMs for Builders",
+      "video": {
+        "label": "Stanford Online · Michael Ryan",
+        "youtube": "https://youtu.be/Vr1NzH8bT44",
+        "duration": "1:17:53",
+        "language": "en"
+      },
+      "readings": [
+        "Attention Is All You Need",
+        "Transformers are RNNs: Fast Autoregressive Transformers with Linear Attention",
+        "Effective Context Engineering for AI Agents"
+      ]
+    },
+    {
+      "id": "lec03",
+      "num": "3",
+      "title": "检索增强生成：从分块到重排",
+      "titleEn": "Retrieval-Augmented Generation (RAG)",
+      "video": {
+        "label": "Stanford Online · Diyi Yang",
+        "youtube": "https://youtu.be/psLc-46GqY0",
+        "duration": "1:16:31",
+        "language": "en"
+      },
+      "readings": [
+        "Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks",
+        "Dense Passage Retrieval for Open-Domain Question Answering",
+        "ColBERT: Efficient and Effective Passage Search via Contextualized Late Interaction over BERT"
+      ],
+      "note": "练习衔接：HW1 的邮件检索。课程资料选读本讲论文，区分候选召回和最终答案。",
+      "lab": "hw1-harness"
+    },
+    {
+      "id": "lec04",
+      "num": "4",
+      "title": "工具使用与函数调用",
+      "titleEn": "Tool Use & Function Calling",
+      "video": {
+        "label": "Stanford Online · Diyi Yang",
+        "youtube": "https://youtu.be/s0S38lz6O7M",
+        "duration": "1:19:15",
+        "language": "en"
+      },
+      "readings": [
+        "Toolformer: Language Models Can Teach Themselves to Use Tools",
+        "Gorilla: Large Language Model Connected with Massive APIs",
+        "Model Context Protocol Specification"
+      ]
+    },
+    {
+      "id": "lec05",
+      "num": "5",
+      "title": "框架与工作流编排",
+      "titleEn": "Frameworks & Orchestration",
+      "video": {
+        "label": "Stanford Online · Michael Ryan",
+        "youtube": "https://youtu.be/q0Q-Hy8TTps",
+        "duration": "1:17:14",
+        "language": "en"
+      },
+      "readings": [
+        "DSPy: Compiling Declarative Language Model Calls into Self-Improving Pipelines",
+        "LangGraph Overview",
+        "HarnessTax: How Much Does the Harness Matter for Coding Agents?"
+      ]
+    },
+    {
+      "id": "lec06",
+      "num": "6",
+      "title": "智能体设计模式与运行框架",
+      "titleEn": "Agent Design Patterns & Scaffolds",
+      "video": {
+        "label": "Stanford Online · Michael Ryan",
+        "youtube": "https://youtu.be/JC_pLC5EX_w",
+        "duration": "1:16:51",
+        "language": "en"
+      },
+      "readings": [
+        "ReAct: Synergizing Reasoning and Acting in Language Models",
+        "Building Effective AI Agents",
+        "Context Engineering",
+        "补充：Reflexion: Language Agents with Verbal Reinforcement Learning",
+        "补充：Executable Code Actions Elicit Better LLM Agents"
+      ]
+    },
+    {
+      "id": "lec07",
+      "num": "7",
+      "title": "智能体的记忆架构",
+      "titleEn": "Agent Memory Architectures",
+      "video": {
+        "label": "Stanford Online · Michael Ryan",
+        "youtube": "https://youtu.be/qh5tP6PBZ6U",
+        "duration": "1:18:54",
+        "language": "en"
+      },
+      "readings": [
+        "Cognitive Architectures for Language Agents",
+        "MemGPT: Towards LLMs as Operating Systems",
+        "Generative Agents: Interactive Simulacra of Human Behavior"
+      ]
+    },
+    {
+      "id": "lec08",
+      "num": "8",
+      "title": "多智能体系统",
+      "titleEn": "Multi-Agent Systems",
+      "video": {
+        "label": "Stanford Online · Michael Ryan",
+        "youtube": "https://youtu.be/TlX_ft_PQIM",
+        "duration": "1:18:55",
+        "language": "en"
+      },
+      "readings": [
+        "AutoGen: Enabling Next-Gen LLM Applications via Multi-Agent Conversation",
+        "Why Do Multi-Agent LLM Systems Fail?",
+        "Towards a Science of Scaling Agent Systems"
+      ]
+    },
+    {
+      "id": "lec09",
+      "num": "9",
+      "title": "如何优化智能体系统",
+      "titleEn": "Optimization",
+      "video": {
+        "label": "Stanford Online · Michael Ryan",
+        "youtube": "https://youtu.be/e_m99aR7_3Q",
+        "duration": "1:20:34",
+        "language": "en"
+      },
+      "readings": [
+        "GEPA: Reflective Prompt Evolution Can Outperform Reinforcement Learning",
+        "Optimizing Instructions and Demonstrations for Multi-Stage Language Model Programs",
+        "DeepSeekMath: Pushing the Limits of Mathematical Reasoning in Open Language Models"
+      ]
+    },
+    {
+      "id": "lec10",
+      "num": "10",
+      "title": "嘉宾讲座：Terminal-Bench",
+      "titleEn": "Guest Lecture: Terminal-Bench",
+      "video": {
+        "label": "Stanford Online · Alex Shaw, Ryan Marten",
+        "youtube": "https://youtu.be/7GW-9ug2nvw",
+        "duration": "1:13:23",
+        "language": "en"
+      },
+      "readings": [
+        "Terminal-Bench project site",
+        "Terminal-Bench: Benchmarking Agents on Hard, Realistic Tasks in Command Line Interfaces"
+      ]
+    },
+    {
+      "id": "lec11",
+      "num": "11",
+      "title": "智能体需要什么数据？",
+      "titleEn": "What Data Do Agents Need?",
+      "video": {
+        "label": "Stanford Online · John Yang",
+        "youtube": "https://youtu.be/HbgZFwWj4vY",
+        "duration": "1:24:37",
+        "language": "en"
+      },
+      "readings": [
+        "Data Flywheels for LLM Applications",
+        "补充：Large Language Models for Data Annotation and Synthesis: A Survey"
+      ]
+    },
+    {
+      "id": "lec12",
+      "num": "12",
+      "title": "数据选择与标注质量",
+      "titleEn": "Data Selection & Quality",
+      "video": {
+        "label": "Stanford Online · John Yang",
+        "youtube": "https://youtu.be/y2cwbmOy12U",
+        "duration": "1:14:57",
+        "language": "en"
+      },
+      "readings": [
+        "SWE-smith: Scaling Data for Software Engineering Agents",
+        "Who Validates the Validators? Aligning LLM-Assisted Evaluation with Human Preferences",
+        "补充：LIMA: Less Is More for Alignment"
+      ]
+    },
+    {
+      "id": "lec13",
+      "num": "13",
+      "title": "评测基础与基准设计",
+      "titleEn": "Evaluation Fundamentals & Benchmark Design",
+      "video": {
+        "label": "Stanford Online · John Yang",
+        "youtube": "https://youtu.be/_iVIugwpiUI",
+        "duration": "1:21:11",
+        "language": "en"
+      },
+      "readings": [
+        "Establishing Best Practices for Building Rigorous Agentic Benchmarks",
+        "补充：How to Build Good Language Modeling Benchmarks",
+        "补充：tinyBenchmarks: Evaluating LLMs with Fewer Examples"
+      ]
+    },
+    {
+      "id": "lec14",
+      "num": "14",
+      "title": "炉边访谈：吴恩达",
+      "titleEn": "Fireside Chat with Andrew Ng",
+      "video": {
+        "label": "Stanford Online · Andrew Ng, Diyi Yang",
+        "youtube": "https://youtu.be/aDHf1r6ZZRA",
+        "duration": "1:10:50",
+        "language": "en"
+      },
+      "note": "Diyi Yang 主持、Andrew Ng 对谈。官网只列录像，未列讲义或指定阅读。"
+    },
+    {
+      "id": "lec15",
+      "num": "15",
+      "title": "模型当裁判与评测设施",
+      "titleEn": "LLM-as-Judge & Evaluation Infrastructure",
+      "video": {
+        "label": "Stanford Online · John Yang",
+        "youtube": "https://youtu.be/J61-q-mk9y0",
+        "duration": "1:20:02",
+        "language": "en"
+      },
+      "readings": [
+        "Demystifying Evals for AI Agents",
+        "Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena",
+        "AutoMetrics: Approximate Human Judgements with Automatically Generated Evaluators",
+        "补充：AutoLibra: Agent Metric Induction from Open-Ended Human Feedback"
+      ]
+    },
+    {
+      "id": "lec16",
+      "num": "16",
+      "title": "嘉宾讲座：SWE-bench",
+      "titleEn": "Guest Lecture: SWE-bench",
+      "video": {
+        "label": "Stanford Online · Carlos Jimenez, Alexander Wettig, John Yang",
+        "youtube": "https://youtu.be/heiGKFgvJvk",
+        "duration": "1:22:20",
+        "language": "en"
+      },
+      "readings": [
+        "SWE-bench: Can Language Models Resolve Real-World GitHub Issues?"
+      ],
+      "note": "课表列 Carlos Jimenez、Alexander Wettig；录像标题另列 John Yang。课表有 SWE-bench 阅读，未列 Slides。"
+    },
+    {
+      "id": "lec17",
+      "num": "17",
+      "title": "智能体安全与护栏",
+      "titleEn": "Agent Safety & Guardrails",
+      "video": {
+        "label": "Stanford Online · Diyi Yang",
+        "youtube": "https://youtu.be/svGRZtwuUs4",
+        "duration": "1:17:10",
+        "language": "en"
+      },
+      "readings": [
+        "PrivacyLens: Evaluating Privacy Norm Awareness of LMs in Action",
+        "Searching for Privacy Risks in LLM Agents via Simulation",
+        "Agentic LLMs as Powerful Deanonymizers",
+        "补充：Contextualized Privacy Defense for LLM Agents",
+        "补充：Understanding Prompt Injections: A Frontier Security Challenge",
+        "补充：Anthropic's Responsible Scaling Policy"
+      ]
+    },
+    {
+      "id": "lec18",
+      "num": "18",
+      "title": "编码与软件智能体",
+      "titleEn": "Coding & Software Agents",
+      "video": {
+        "label": "Stanford Online · John Yang",
+        "youtube": "https://youtu.be/kx6314HoVPI",
+        "duration": "1:22:31",
+        "language": "en"
+      },
+      "readings": [
+        "SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering",
+        "OpenHands: An Open Platform for AI Software Developers",
+        "补充：Claude Code: Best Practices for Agentic Coding",
+        "补充：Effective Harnesses for Long-Running Agents"
+      ]
+    },
+    {
+      "id": "lec19",
+      "num": "19",
+      "title": "主动式智能体",
+      "titleEn": "Proactive Agents",
+      "video": {
+        "label": "Stanford Online · Diyi Yang",
+        "youtube": "https://youtu.be/qGPH0rxoBwE",
+        "duration": "1:02:09",
+        "language": "en"
+      },
+      "readings": [
+        "Creating General User Models from Computer Use",
+        "补充：Learning Next Action Predictors from Human-Computer Interaction",
+        "补充：OpenClaw: Open-source proactive AI agent"
+      ]
+    }
+  ],
+  "labs": [
+    {
+      "id": "hw1-harness",
+      "num": 1,
+      "title": "搭建智能体运行框架",
+      "titleEn": "Building an Agent Harness",
+      "stars": 4,
+      "hours": "按模块练习",
+      "url": "https://github.com/cs329z/assignment1-harness/tree/95f4cb7bfe28a27a7cf5bcb1eccb1aaaf1385eb3",
+      "goal": "先用可重复的局部检查验证邮件检索管线，再将工具、状态与人工介入接入由模型选择下一步的助理。",
+      "tasks": [
+        {
+          "id": "priority",
+          "title": "1. 邮件优先级",
+          "titleEn": "priority"
+        },
+        {
+          "id": "daily_digest",
+          "title": "2. 每日摘要",
+          "titleEn": "daily_digest"
+        },
+        {
+          "id": "bm25",
+          "title": "3. BM25 邮件检索",
+          "titleEn": "bm25"
+        },
+        {
+          "id": "email_qa",
+          "title": "4. 邮件问答与依据",
+          "titleEn": "email_qa"
+        },
+        {
+          "id": "tool_registry",
+          "title": "5. 工具注册表",
+          "titleEn": "tool_registry"
+        },
+        {
+          "id": "tool_protocol",
+          "title": "6. 工具调用协议",
+          "titleEn": "tool_protocol"
+        },
+        {
+          "id": "agent_loop",
+          "title": "7. 智能体循环",
+          "titleEn": "agent_loop"
+        },
+        {
+          "id": "cardinal",
+          "title": "8. 接入 Cardinal 助理",
+          "titleEn": "cardinal"
+        },
+        {
+          "id": "search_docs",
+          "title": "9. 公司文档搜索",
+          "titleEn": "search_docs"
+        },
+        {
+          "id": "terminal",
+          "title": "10. 沙箱终端",
+          "titleEn": "terminal"
+        },
+        {
+          "id": "compaction",
+          "title": "11. 上下文压缩",
+          "titleEn": "compaction"
+        },
+        {
+          "id": "memory",
+          "title": "12. 跨会话记忆",
+          "titleEn": "memory"
+        },
+        {
+          "id": "interactive",
+          "title": "13. 人工介入",
+          "titleEn": "interactive"
+        },
+        {
+          "id": "guardrails",
+          "title": "14. 执行护栏",
+          "titleEn": "guardrails"
+        },
+        {
+          "id": "sim_eval",
+          "title": "15. 模拟用户评测",
+          "titleEn": "sim_eval"
+        },
+        {
+          "id": "field_notes",
+          "title": "16. 现场观察记录",
+          "titleEn": "field_notes"
+        },
+        {
+          "id": "design_memo",
+          "title": "17. 设计备忘录",
+          "titleEn": "design_memo"
+        }
+      ]
+    },
+    {
+      "id": "hw2-evals",
+      "num": 2,
+      "title": "构建一个可验证的评测任务",
+      "titleEn": "Building an Evaluation Task",
+      "stars": 4,
+      "hours": "按任务设计迭代",
+      "url": "https://github.com/cs329z/assignment2-evals/tree/3a649d8da0dc6cb0422e6ce7ce7068c3b98be1db",
+      "goal": "把要测的能力落实为 Harbor 任务：构造环境、独立验证判分，分析多次尝试的成功与失败。",
+      "tasks": [
+        {
+          "id": "design",
+          "title": "定义能力、任务和判分标准"
+        },
+        {
+          "id": "verify",
+          "title": "验证任务与参考解"
+        },
+        {
+          "id": "evaluate",
+          "title": "运行独立尝试并分析误差"
+        }
+      ]
+    },
+    {
+      "id": "project",
+      "num": 0,
+      "title": "课程项目：设计并评测一个智能体",
+      "titleEn": "Course Project",
+      "stars": 5,
+      "hours": "贯穿学期",
+      "url": "https://cs329z.stanford.edu/project.html",
+      "goal": "以 1–3 人团队选定一个具体任务，比较基线，用成组评测、失败分析和可复现代码支撑项目结论。",
+      "tasks": [
+        {
+          "id": "proposal",
+          "title": "写清问题、基线和成功标准"
+        },
+        {
+          "id": "midpoint",
+          "title": "展示可运行原型与中期结果"
+        },
+        {
+          "id": "final",
+          "title": "现场演示、最终报告与可复现仓库"
+        }
+      ]
+    }
+  ],
+  "weeks": [
+    {
+      "n": 1,
+      "date": "2026-09-23",
+      "lectures": [
+        "lec01"
+      ],
+      "events": []
+    },
+    {
+      "n": 2,
+      "date": "2026-09-28",
+      "lectures": [
+        "lec02",
+        "lec03"
+      ],
+      "events": []
+    },
+    {
+      "n": 3,
+      "date": "2026-10-05",
+      "lectures": [
+        "lec04",
+        "lec05"
+      ],
+      "events": []
+    },
+    {
+      "n": 4,
+      "date": "2026-10-12",
+      "lectures": [
+        "lec06",
+        "lec07"
+      ],
+      "events": []
+    },
+    {
+      "n": 5,
+      "date": "2026-10-19",
+      "lectures": [
+        "lec08",
+        "lec09"
+      ],
+      "events": []
+    },
+    {
+      "n": 6,
+      "date": "2026-10-26",
+      "lectures": [
+        "lec10",
+        "lec11"
+      ],
+      "events": []
+    },
+    {
+      "n": 7,
+      "date": "2026-11-02",
+      "lectures": [
+        "lec12",
+        "lec13"
+      ],
+      "events": []
+    },
+    {
+      "n": 8,
+      "date": "2026-11-09",
+      "lectures": [
+        "lec14",
+        "lec15"
+      ],
+      "events": []
+    },
+    {
+      "n": 9,
+      "date": "2026-11-16",
+      "lectures": [
+        "lec16",
+        "lec17"
+      ],
+      "events": []
+    },
+    {
+      "n": 11,
+      "date": "2026-11-30",
+      "lectures": [
+        "lec18",
+        "lec19"
+      ],
+      "events": []
+    }
+  ]
+}

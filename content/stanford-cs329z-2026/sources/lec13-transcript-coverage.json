@@ -1,0 +1,392 @@
+{
+  "courseId": "stanford-cs329z-2026",
+  "lectureKey": {
+    "id": "lec13",
+    "video_url": "https://youtu.be/_iVIugwpiUI",
+    "slides_url": "https://web.stanford.edu/class/cs329z/slides/lecture13.pdf"
+  },
+  "videoId": "_iVIugwpiUI",
+  "verifiedOn": "2026-12-10",
+  "durationSeconds": 4871,
+  "state": "已验收（公开学习正文与可核来源；英文面板未听校）",
+  "collection": {
+    "method": "匿名无窗口 Chromium；初始视频元数据核对 ID 与时长，阻断播放器、媒体与外部导航后读取原站英语 get_panel。未播放、听校、截图或下载音视频。",
+    "track": "英语；本次面板未注明制作者",
+    "transcript": {
+      "raw": "raw/p3-lec13/_iVIugwpiUI.en.panel.jsonl",
+      "bytes": 127949,
+      "sha256": "efa8c67b8a45d6d3764cf636ddb0d5e7172ee1bfa597f3168165582b1a07cbc4"
+    },
+    "chapters": {
+      "raw": "raw/p3-lec13/chapters.json",
+      "bytes": 2306,
+      "sha256": "d61808d8b27fec6371a243626fe87a66eda72d7d81ea0bf283f87556e472635b"
+    }
+  },
+  "coverage": {
+    "nonempty": 699,
+    "empty": [
+      {
+        "cue": 700,
+        "seconds": 4866
+      }
+    ],
+    "firstNonemptyStart": 0,
+    "lastNonemptyStart": 4862,
+    "lastMarker": 4866,
+    "untranscribedTail": [
+      4866,
+      4871
+    ],
+    "inaudibleMarkers": [
+      {
+        "cue": 98,
+        "start": 723
+      },
+      {
+        "cue": 218,
+        "start": 1558
+      },
+      {
+        "cue": 264,
+        "start": 1877
+      },
+      {
+        "cue": 408,
+        "start": 2886
+      }
+    ],
+    "endTimes": "面板只有起点；片尾有无发言未知。"
+  },
+  "chapters": [
+    {
+      "chapter": 1,
+      "title": "Chapter 1: Introduction: Measuring Agent Progress",
+      "startSeconds": 0,
+      "firstCue": 1,
+      "lastCue": 24
+    },
+    {
+      "chapter": 2,
+      "title": "Chapter 2: From Next-Token Prediction to NLP Benchmarks",
+      "startSeconds": 159,
+      "firstCue": 25,
+      "lastCue": 89
+    },
+    {
+      "chapter": 3,
+      "title": "Chapter 3: Exam Benchmarks: MMLU to Humanity's Last Exam",
+      "startSeconds": 657,
+      "firstCue": 90,
+      "lastCue": 141
+    },
+    {
+      "chapter": 4,
+      "title": "Chapter 4: Chat and Safety Benchmarks: Chatbot Arena",
+      "startSeconds": 1012,
+      "firstCue": 142,
+      "lastCue": 216
+    },
+    {
+      "chapter": 5,
+      "title": "Chapter 5: Q&A: Responding to Poor Benchmark Results",
+      "startSeconds": 1553,
+      "firstCue": 217,
+      "lastCue": 229
+    },
+    {
+      "chapter": 6,
+      "title": "Chapter 6: Why Benchmarks Matter and Benchmark Overfitting",
+      "startSeconds": 1645,
+      "firstCue": 230,
+      "lastCue": 263
+    },
+    {
+      "chapter": 7,
+      "title": "Chapter 7: Q&A: How Models Overfit to Benchmarks",
+      "startSeconds": 1875,
+      "firstCue": 264,
+      "lastCue": 282
+    },
+    {
+      "chapter": 8,
+      "title": "Chapter 8: Agent Benchmarks: Task Formulation and Protocol",
+      "startSeconds": 2021,
+      "firstCue": 283,
+      "lastCue": 331
+    },
+    {
+      "chapter": 9,
+      "title": "Chapter 9: Designing Tasks, Environments, and Verification",
+      "startSeconds": 2373,
+      "firstCue": 332,
+      "lastCue": 385
+    },
+    {
+      "chapter": 10,
+      "title": "Chapter 10: Q&A: Harnesses, Scaffolds, and Reward Hacking",
+      "startSeconds": 2733,
+      "firstCue": 386,
+      "lastCue": 422
+    },
+    {
+      "chapter": 11,
+      "title": "Chapter 11: Evaluation Protocol: Attempts, Stopping, Budgets",
+      "startSeconds": 2969,
+      "firstCue": 423,
+      "lastCue": 444
+    },
+    {
+      "chapter": 12,
+      "title": "Chapter 12: Case Studies: Text Games, Web Agents, τ-bench",
+      "startSeconds": 3110,
+      "firstCue": 445,
+      "lastCue": 537
+    },
+    {
+      "chapter": 13,
+      "title": "Chapter 13: Case Studies: Terminal-Bench, OSWorld, CodeClash",
+      "startSeconds": 3754,
+      "firstCue": 538,
+      "lastCue": 606
+    },
+    {
+      "chapter": 14,
+      "title": "Chapter 14: Properties of a Good Agent Benchmark",
+      "startSeconds": 4242,
+      "firstCue": 607,
+      "lastCue": 700
+    }
+  ],
+  "readingTiers": {
+    "required_listed": [
+      "https://arxiv.org/abs/2507.02825"
+    ],
+    "additional_listed": [
+      "https://ofir.io/How-to-Build-Good-Language-Modeling-Benchmarks/",
+      "https://arxiv.org/abs/2402.14992"
+    ]
+  },
+  "blocks": [
+    {
+      "firstCue": 1,
+      "lastCue": 24,
+      "startSeconds": 0,
+      "lastStartSeconds": 150,
+      "chapter": 1
+    },
+    {
+      "firstCue": 25,
+      "lastCue": 54,
+      "startSeconds": 160,
+      "lastStartSeconds": 377,
+      "chapter": 2
+    },
+    {
+      "firstCue": 55,
+      "lastCue": 89,
+      "startSeconds": 385,
+      "lastStartSeconds": 650,
+      "chapter": 2
+    },
+    {
+      "firstCue": 90,
+      "lastCue": 128,
+      "startSeconds": 658,
+      "lastStartSeconds": 932,
+      "chapter": 3
+    },
+    {
+      "firstCue": 129,
+      "lastCue": 141,
+      "startSeconds": 936,
+      "lastStartSeconds": 1009,
+      "chapter": 3
+    },
+    {
+      "firstCue": 142,
+      "lastCue": 173,
+      "startSeconds": 1017,
+      "lastStartSeconds": 1235,
+      "chapter": 4
+    },
+    {
+      "firstCue": 174,
+      "lastCue": 216,
+      "startSeconds": 1248,
+      "lastStartSeconds": 1549,
+      "chapter": 4
+    },
+    {
+      "firstCue": 217,
+      "lastCue": 229,
+      "startSeconds": 1554,
+      "lastStartSeconds": 1639,
+      "chapter": 5
+    },
+    {
+      "firstCue": 230,
+      "lastCue": 263,
+      "startSeconds": 1647,
+      "lastStartSeconds": 1870,
+      "chapter": 6
+    },
+    {
+      "firstCue": 264,
+      "lastCue": 282,
+      "startSeconds": 1877,
+      "lastStartSeconds": 2018,
+      "chapter": 7
+    },
+    {
+      "firstCue": 283,
+      "lastCue": 308,
+      "startSeconds": 2024,
+      "lastStartSeconds": 2211,
+      "chapter": 8
+    },
+    {
+      "firstCue": 309,
+      "lastCue": 331,
+      "startSeconds": 2219,
+      "lastStartSeconds": 2368,
+      "chapter": 8
+    },
+    {
+      "firstCue": 332,
+      "lastCue": 361,
+      "startSeconds": 2373,
+      "lastStartSeconds": 2566,
+      "chapter": 9
+    },
+    {
+      "firstCue": 362,
+      "lastCue": 385,
+      "startSeconds": 2573,
+      "lastStartSeconds": 2723,
+      "chapter": 9
+    },
+    {
+      "firstCue": 386,
+      "lastCue": 422,
+      "startSeconds": 2734,
+      "lastStartSeconds": 2966,
+      "chapter": 10
+    },
+    {
+      "firstCue": 423,
+      "lastCue": 444,
+      "startSeconds": 2973,
+      "lastStartSeconds": 3109,
+      "chapter": 11
+    },
+    {
+      "firstCue": 445,
+      "lastCue": 493,
+      "startSeconds": 3117,
+      "lastStartSeconds": 3435,
+      "chapter": 12
+    },
+    {
+      "firstCue": 494,
+      "lastCue": 537,
+      "startSeconds": 3437,
+      "lastStartSeconds": 3750,
+      "chapter": 12
+    },
+    {
+      "firstCue": 538,
+      "lastCue": 558,
+      "startSeconds": 3758,
+      "lastStartSeconds": 3884,
+      "chapter": 13
+    },
+    {
+      "firstCue": 559,
+      "lastCue": 591,
+      "startSeconds": 3892,
+      "lastStartSeconds": 4115,
+      "chapter": 13
+    },
+    {
+      "firstCue": 592,
+      "lastCue": 606,
+      "startSeconds": 4122,
+      "lastStartSeconds": 4233,
+      "chapter": 13
+    },
+    {
+      "firstCue": 607,
+      "lastCue": 647,
+      "startSeconds": 4242,
+      "lastStartSeconds": 4521,
+      "chapter": 14
+    },
+    {
+      "firstCue": 648,
+      "lastCue": 673,
+      "startSeconds": 4532,
+      "lastStartSeconds": 4682,
+      "chapter": 14
+    },
+    {
+      "firstCue": 674,
+      "lastCue": 699,
+      "startSeconds": 4686,
+      "lastStartSeconds": 4862,
+      "chapter": 14
+    }
+  ],
+  "reading": {
+    "requiredListed": 1,
+    "additionalListed": 2,
+    "selected": [
+      {
+        "url": "https://arxiv.org/html/2507.02825v1",
+        "version": "2507.02825v1",
+        "scope": "§4.1–4.3、图 2–4 的分类、§5.1 图 5 的统计口径",
+        "raw": "raw/p3-lec13/abc-2507.02825v1-selected.txt",
+        "bytes": 7984,
+        "sha256": "3f917d04ac58e97d767db189c5c3a6fa0aab5109fde3e0f1407ff987ba010768"
+      }
+    ],
+    "originalResponseDigest": {
+      "bytes": 570368,
+      "sha256": "9f9f3ac9c9357df2069e7589893a38eec4e0478eb935feee9830c2eafb532a5e"
+    },
+    "notes": "本地只保留实读范围的安全节选，完整论文与附录运行日志不归档；折叠两篇未作精读。"
+  },
+  "slides": {
+    "raw": "raw/p3-lec13/lecture13.pdf",
+    "bytes": 13232118,
+    "sha256": "d5c3b6da37e0651c2467d886fae68435d9f59b285e07ac6ae868c43f969fe114",
+    "pages": 71,
+    "frozenHeadBytes": 13232118,
+    "url": "https://web.stanford.edu/class/cs329z/slides/lecture13.pdf",
+    "acquisition": "fetched",
+    "license_mode": "paraphrase_or_close_read_only",
+    "readScope": "PDF 封面与第33–34页（任务与协议）、第47页（CodeClash）、第60页（耐用性）的文字层。SWE-fficiency 拼写未在文字层检出，其课堂内容按转写整理。",
+    "sourcePageMatches": {
+      "Task Formulation": [
+        32,
+        33,
+        34
+      ],
+      "Evaluation Protocol": [
+        29,
+        32,
+        33
+      ],
+      "SWE-fficiency": [],
+      "CodeClash": [
+        47
+      ],
+      "Durable": [
+        52,
+        53,
+        60
+      ]
+    }
+  },
+  "batchAcceptance": "p3-acceptance.json"
+}

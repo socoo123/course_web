@@ -1,0 +1,862 @@
+{
+  "courseId": "stanford-cs329z-2026",
+  "verifiedOn": "2026-12-09",
+  "scope": [
+    "lec01",
+    "lec02",
+    "lec04",
+    "lec05",
+    "lec06"
+  ],
+  "predecessor": "lec03-transcript-coverage.json",
+  "state": "已验收",
+  "sources": {
+    "method": "五个当季课表三元组与视频元数据逐项匹配，当前公开页面 videoDetails 确认 ID 和实际时长；使用无窗 Chromium、空白匿名上下文读取官方 Show transcript 控件的 get_panel。文本页初始 HTML 在内存中复用，仅允许站点脚本、样式和转写 API；阻断媒体、播放 API、播放器脚本、其他页面导航；未打开用户可见视频页，无音画、截图、签名地址或完整日志归档。",
+    "track": "P0 列出英语轨，实际面板未注明轨道作者或制作方式，不认作已确认人工轨。",
+    "timestamps": "面板只列起点；末项均为空，最后一句结束和无文字片尾声音未知。"
+  },
+  "lectures": {
+    "lec01": {
+      "lectureKey": {
+        "id": "lec01",
+        "video_url": "https://youtu.be/DGI4vucR71w",
+        "slides_url": "https://web.stanford.edu/class/cs329z/slides/lecture01.pdf"
+      },
+      "videoId": "DGI4vucR71w",
+      "presentedBy": "Stanford Online",
+      "verifiedDurationSeconds": 4176,
+      "raw": "raw/p2-lec01/DGI4vucR71w.en.panel.jsonl",
+      "sha256": "73ddc9f3d29857d6e31f068241923ae35d7fecafcdd97245f08e94758bd14e4c",
+      "bytes": 101689,
+      "publisherChapters": 14,
+      "nonemptyCues": 587,
+      "emptyMarkerSeconds": 4171,
+      "lastNonemptyStartSeconds": 4161,
+      "untranscribedTailSeconds": 5,
+      "state": "已验收",
+      "coverageRecord": "lec01-transcript-coverage.json",
+      "editorialReview": "逐条审阅 587 个非空 cue，校订词源年代冲突、胡椒瓶的目标容器、型号和幻觉统计口径；HumanEval 表 A1 回查运行分母及温度，未核音画。",
+      "contentChecks": {
+        "nonempty": 587,
+        "empty": 1,
+        "chapters": 14,
+        "checks": {
+          "notes": 14,
+          "draft": 14
+        },
+        "images": [
+          "assets/decision-owner.svg"
+        ],
+        "internalLinks": 4,
+        "slides": {
+          "raw": "raw/p2-lec01/lecture01.pdf",
+          "bytes": 7832350,
+          "sha256": "c0640befa48fcf8cd7c7a52e25f09849c80ffee70dbaf2a8869f5087265a1125",
+          "pages": 71
+        },
+        "coverageIndex": "lec01-transcript-coverage.json",
+        "rawCueDigest": "73ddc9f3d29857d6e31f068241923ae35d7fecafcdd97245f08e94758bd14e4c",
+        "lastText": 4161,
+        "emptyMarker": 4171,
+        "tailSeconds": 5,
+        "indexedRawDigestsRechecked": [
+          "raw/p2-lec01/DGI4vucR71w.en.panel.jsonl",
+          "raw/p2-lec01/ai-agents-that-matter-2407.01502v1.pdf",
+          "raw/p2-lec01/lecture01.pdf"
+        ],
+        "nonemptyBlocks": 55,
+        "applauseOnlyBlocks": 0
+      },
+      "reading": {
+        "requiredListed": 3,
+        "additionalListed": 0,
+        "requiredReadInPart": 1,
+        "additionalReadInPart": 0,
+        "selectedScope": "AI Agents That Matter v1 §1.1 / §2.1–2.3，图1、表A1、附录A.1"
+      },
+      "readerRoute": "#/c/stanford-cs329z-2026/lec/lec01?v=notes",
+      "sourceLimits": "文字面板，仅给起点；轨道作者未知、未听校或核视频画面；未读项目见单讲索引。"
+    },
+    "lec02": {
+      "lectureKey": {
+        "id": "lec02",
+        "video_url": "https://youtu.be/Vr1NzH8bT44",
+        "slides_url": "https://web.stanford.edu/class/cs329z/slides/lecture02.pdf"
+      },
+      "videoId": "Vr1NzH8bT44",
+      "presentedBy": "Stanford Online",
+      "verifiedDurationSeconds": 4673,
+      "raw": "raw/p2-lec02/Vr1NzH8bT44.en.panel.jsonl",
+      "sha256": "c685f6c6d0ab50b1550a5a62003ed886829b7632f3241b040ad5cf9cc59ec3c6",
+      "bytes": 132849,
+      "publisherChapters": 14,
+      "nonemptyCues": 728,
+      "emptyMarkerSeconds": 4669,
+      "lastNonemptyStartSeconds": 4667,
+      "untranscribedTailSeconds": 4,
+      "state": "已验收",
+      "coverageRecord": "lec02-transcript-coverage.json",
+      "editorialReview": "核对 4 行的因果 mask 与真实 KV 复用条件、首 token/逐 token 两种瓶颈、RLM 的最终实验口径和片尾掌声，回查 CS336 同版材料与链接。已澄清笔记中的同位置前缀条件。",
+      "contentChecks": {
+        "nonempty": 728,
+        "empty": 1,
+        "chapters": 14,
+        "checks": {
+          "notes": 14,
+          "draft": 14
+        },
+        "images": [
+          "assets/prefix-choice.svg"
+        ],
+        "internalLinks": 7,
+        "slides": {
+          "raw": "raw/p2-lec02/lecture02.pdf",
+          "bytes": 17283240,
+          "sha256": "2c0a2253011428b32fcb3663fd0a1a8259be1205ad52f62cd811457be01871c4",
+          "pages": 176
+        },
+        "coverageIndex": "lec02-transcript-coverage.json",
+        "rawCueDigest": "c685f6c6d0ab50b1550a5a62003ed886829b7632f3241b040ad5cf9cc59ec3c6",
+        "lastText": 4667,
+        "emptyMarker": 4669,
+        "tailSeconds": 4,
+        "indexedRawDigestsRechecked": [
+          "raw/p2-lec02/Vr1NzH8bT44.en.panel.jsonl",
+          "../../stanford-cs336-2026/sources/p1-papers-01-08/paper01-1706.03762v7.pdf",
+          "raw/p2-lec02/lecture02.pdf"
+        ],
+        "nonemptyBlocks": 83,
+        "applauseOnlyBlocks": 1
+      },
+      "reading": {
+        "requiredListed": 3,
+        "additionalListed": 0,
+        "requiredReadInPart": 1,
+        "additionalReadInPart": 0,
+        "selectedScope": "Attention Is All You Need v7 §3.1、§3.2、§3.5、§4 表1；复用 CS336 同版原件和精读"
+      },
+      "readerRoute": "#/c/stanford-cs329z-2026/lec/lec02?v=notes",
+      "sourceLimits": "文字面板，仅给起点；轨道作者未知、未听校或核视频画面；未读项目见单讲索引。"
+    },
+    "lec04": {
+      "lectureKey": {
+        "id": "lec04",
+        "video_url": "https://youtu.be/s0S38lz6O7M",
+        "slides_url": "https://web.stanford.edu/class/cs329z/slides/lecture04.pdf"
+      },
+      "videoId": "s0S38lz6O7M",
+      "presentedBy": "Stanford Online",
+      "verifiedDurationSeconds": 4755,
+      "raw": "raw/p2-lec04/s0S38lz6O7M.en.panel.jsonl",
+      "sha256": "62db2c9fcecebfec0d53bb54fea7df3bc5c25b01253db4096757907d2a040556",
+      "bytes": 114423,
+      "publisherChapters": 8,
+      "nonemptyCues": 665,
+      "emptyMarkerSeconds": 4750,
+      "lastNonemptyStartSeconds": 4744,
+      "untranscribedTailSeconds": 5,
+      "state": "已验收",
+      "coverageRecord": "lec04-transcript-coverage.json",
+      "editorialReview": "逐章对照：第一章确是 RAG 的后续而非工具引言；核对 39:49 两个基线和 1.3 的改进量、49:02 多跳问题、工具接口和校验职能、末章 BFCL 与 τ-bench 两种成功判据。选读 Toolformer v1 的 §2 对照和 §4.2.2 表 4。",
+      "contentChecks": {
+        "nonempty": 665,
+        "empty": 1,
+        "chapters": 8,
+        "checks": {
+          "notes": 8,
+          "draft": 8
+        },
+        "images": [
+          "assets/reservation-checkpoints.svg"
+        ],
+        "internalLinks": 6,
+        "slides": {
+          "raw": "raw/p2-lec04/lecture04.pdf",
+          "bytes": 5996989,
+          "sha256": "96ddc3339edb615ff7a8623a88b89db10de1a0acdf0c9a5d3919d9f78a2e4716",
+          "pages": 68
+        },
+        "coverageIndex": "lec04-transcript-coverage.json",
+        "rawCueDigest": "62db2c9fcecebfec0d53bb54fea7df3bc5c25b01253db4096757907d2a040556",
+        "lastText": 4744,
+        "emptyMarker": 4750,
+        "tailSeconds": 5,
+        "indexedRawDigestsRechecked": [
+          "raw/p2-lec04/s0S38lz6O7M.en.panel.jsonl",
+          "raw/p2-lec04/chapters.json",
+          "raw/p2-lec04/lecture04.pdf",
+          "raw/p2-lec04/toolformer-2302.04761v1.pdf"
+        ],
+        "nonemptyBlocks": 60,
+        "applauseOnlyBlocks": 0
+      },
+      "reading": {
+        "requiredListed": 3,
+        "additionalListed": 0,
+        "requiredReadInPart": 1,
+        "additionalReadInPart": 0,
+        "selectedScope": "Toolformer v1 §2–4，图1–3、表4"
+      },
+      "readerRoute": "#/c/stanford-cs329z-2026/lec/lec04?v=notes",
+      "sourceLimits": "文字面板，仅给起点；轨道作者未知、未听校或核视频画面；未读项目见单讲索引。"
+    },
+    "lec05": {
+      "lectureKey": {
+        "id": "lec05",
+        "video_url": "https://youtu.be/q0Q-Hy8TTps",
+        "slides_url": "https://web.stanford.edu/class/cs329z/slides/lecture05.pdf"
+      },
+      "videoId": "q0Q-Hy8TTps",
+      "presentedBy": "Stanford Online",
+      "verifiedDurationSeconds": 4634,
+      "raw": "raw/p2-lec05/q0Q-Hy8TTps.en.panel.jsonl",
+      "sha256": "3526ba5219d0841a059660149b26c7440757c922d9c2ea7609910bdfd502f582",
+      "bytes": 135640,
+      "publisherChapters": 7,
+      "nonemptyCues": 731,
+      "emptyMarkerSeconds": 4629,
+      "lastNonemptyStartSeconds": 4624,
+      "untranscribedTailSeconds": 5,
+      "state": "已验收",
+      "coverageRecord": "lec05-transcript-coverage.json",
+      "editorialReview": "对照课堂 cue 314–335 和 646 起：20 封测试与训练隔离，100 次指标调用不等于 token 实耗；Temporal 现场代码演示跳过，备用页写的三次尝试不是三次重试。论文原文是 2023 初稿，课表终稿与当前 API 未混同。",
+      "contentChecks": {
+        "nonempty": 731,
+        "empty": 1,
+        "chapters": 7,
+        "checks": {
+          "notes": 7,
+          "draft": 7
+        },
+        "images": [
+          "assets/receipt-gap.svg"
+        ],
+        "internalLinks": 6,
+        "slides": {
+          "raw": "raw/p2-lec05/lecture05.pdf",
+          "bytes": 14413415,
+          "sha256": "51c0176f7956e88339e083c5a404d45fea56af66a5c320aff6e1affd1a454055",
+          "pages": 132
+        },
+        "coverageIndex": "lec05-transcript-coverage.json",
+        "rawCueDigest": "3526ba5219d0841a059660149b26c7440757c922d9c2ea7609910bdfd502f582",
+        "lastText": 4624,
+        "emptyMarker": 4629,
+        "tailSeconds": 5,
+        "indexedRawDigestsRechecked": [
+          "raw/p2-lec05/q0Q-Hy8TTps.en.panel.jsonl",
+          "raw/p2-lec05/chapters.json",
+          "raw/p2-lec05/dspy-2310.03714v1.pdf",
+          "raw/p2-lec05/lecture05.pdf"
+        ],
+        "nonemptyBlocks": 71,
+        "applauseOnlyBlocks": 0
+      },
+      "reading": {
+        "requiredListed": 3,
+        "additionalListed": 0,
+        "requiredReadInPart": 1,
+        "additionalReadInPart": 0,
+        "selectedScope": "DSPy v1 §3.1–3.3、§4–6、表1"
+      },
+      "readerRoute": "#/c/stanford-cs329z-2026/lec/lec05?v=notes",
+      "sourceLimits": "文字面板，仅给起点；轨道作者未知、未听校或核视频画面；未读项目见单讲索引。"
+    },
+    "lec06": {
+      "lectureKey": {
+        "id": "lec06",
+        "video_url": "https://youtu.be/JC_pLC5EX_w",
+        "slides_url": "https://web.stanford.edu/class/cs329z/slides/lecture06.pdf"
+      },
+      "videoId": "JC_pLC5EX_w",
+      "presentedBy": "Stanford Online",
+      "verifiedDurationSeconds": 4611,
+      "raw": "raw/p2-lec06/JC_pLC5EX_w.en.panel.jsonl",
+      "sha256": "524e5771bbcaabeb64724928bf2b0d093594f936640593c467b2fe85af2871b2",
+      "bytes": 131357,
+      "publisherChapters": 14,
+      "nonemptyCues": 700,
+      "emptyMarkerSeconds": 4606,
+      "lastNonemptyStartSeconds": 4602,
+      "untranscribedTailSeconds": 5,
+      "state": "已验收",
+      "coverageRecord": "lec06-transcript-coverage.json",
+      "editorialReview": "核对真实章界前转题、STORM 学生追问、ReWOO 的预设依赖、遮蔽旧观察对缓存的代价、Pi 默认四工具与进程权限的区别；主栏 ReAct 的表 1、表 2、图 3 与两个折叠书目分开。",
+      "contentChecks": {
+        "nonempty": 700,
+        "empty": 1,
+        "chapters": 14,
+        "checks": {
+          "notes": 14,
+          "draft": 14
+        },
+        "images": [
+          "assets/exhibit-decision.svg"
+        ],
+        "internalLinks": 6,
+        "slides": {
+          "raw": "raw/p2-lec06/lecture06.pdf",
+          "bytes": 10861442,
+          "sha256": "a2eea4d443d8667bbfdbb972af52ff00f41d9769b8f3e41ab08c61016aa85133",
+          "pages": 86
+        },
+        "coverageIndex": "lec06-transcript-coverage.json",
+        "rawCueDigest": "524e5771bbcaabeb64724928bf2b0d093594f936640593c467b2fe85af2871b2",
+        "lastText": 4602,
+        "emptyMarker": 4606,
+        "tailSeconds": 5,
+        "indexedRawDigestsRechecked": [
+          "raw/p2-lec06/JC_pLC5EX_w.en.panel.jsonl",
+          "raw/p2-lec06/chapters.json",
+          "raw/p2-lec06/react-2210.03629v3.pdf",
+          "raw/p2-lec06/lecture06.pdf"
+        ],
+        "nonemptyBlocks": 84,
+        "applauseOnlyBlocks": 0
+      },
+      "reading": {
+        "requiredListed": 3,
+        "additionalListed": 2,
+        "requiredReadInPart": 1,
+        "additionalReadInPart": 0,
+        "selectedScope": "ReAct v3 §2–3、表1–2、图3"
+      },
+      "readerRoute": "#/c/stanford-cs329z-2026/lec/lec06?v=notes",
+      "sourceLimits": "文字面板，仅给起点；轨道作者未知、未听校或核视频画面；未读项目见单讲索引。"
+    }
+  },
+  "nextAction": "本批停止；下一批从 lec07 开始，等待用户明确指令。未扩讲、未扩写实验或项目、未推送或部署。",
+  "authors": {
+    "lec01": "主负责人",
+    "workers": {
+      "lec02": {
+        "dispatchId": "ctx_c57a8881304b",
+        "taskId": "task_d08e19e03258",
+        "model": "openai-codex/gpt-6.2-astra",
+        "effort": "xhigh"
+      },
+      "lec04": {
+        "dispatchId": "ctx_ed9c9aa01de0",
+        "taskId": "task_95f01d408115",
+        "model": "openai-codex/gpt-6.2-astra",
+        "effort": "xhigh"
+      },
+      "lec05": {
+        "dispatchId": "ctx_09d44b7195c0",
+        "taskId": "task_f1b22caf714c",
+        "model": "openai-codex/gpt-6.2-astra",
+        "effort": "xhigh"
+      },
+      "lec06": {
+        "dispatchId": "ctx_c92cc16a7987",
+        "taskId": "task_d754ab3ef2e6",
+        "model": "openai-codex/gpt-6.2-astra",
+        "effort": "xhigh"
+      }
+    }
+  },
+  "commands": [
+    "npm run build（tsc --noEmit && vite build）",
+    "本地脚本逐讲比较 schedule-inventory/video-metadata/course.json、面板每个 cue、章节和正文起点；SHA-256、pdfinfo、相对图和站内链接核对。",
+    "Playwright Chromium 空白上下文打开最终 dist：每个讲次三页、1440/390 两尺寸；导航外网在请求发出前拦截。",
+    "git ls-files -- content/stanford-cs329z-2026/sources/raw · 输出应为空。"
+  ],
+  "correctiveChecks": [
+    "L04 课件读取时一条并行传输初次检查未通过，最终使用完整的 5996989 字节原件；已与单讲 SHA-256、P0 字节数和 pdfinfo 独立复核。",
+    "L04 精读首版长公式在 390px 页面产生 10px 溢出；改用已定义的短下标，最终 30 个布局文档宽均等于视口宽。"
+  ],
+  "accepted": 5,
+  "nonemptyCues": 3411,
+  "emptyMarkers": 5,
+  "rendered": {
+    "layouts": [
+      {
+        "id": "lec01",
+        "kind": "notes",
+        "width": 1440,
+        "documentWidth": 1440,
+        "videoId": "DGI4vucR71w",
+        "href": "https://youtu.be/DGI4vucR71w",
+        "headerDuration": "1:09:36",
+        "sections": 5,
+        "firstHeading": "对同一次成功作两种解释",
+        "lastHeading": "到译稿定位课堂问题",
+        "images": [
+          [
+            300,
+            735.984375
+          ]
+        ]
+      },
+      {
+        "id": "lec01",
+        "kind": "draft",
+        "width": 1440,
+        "documentWidth": 1440,
+        "videoId": "DGI4vucR71w",
+        "href": "https://youtu.be/DGI4vucR71w",
+        "headerDuration": "1:09:36",
+        "sections": 14,
+        "firstHeading": "00:00–01:18　三位老师分别带来什么问题",
+        "lastHeading": "1:01:05–1:09:31　可靠性、协作、隐私和奖励偏离",
+        "images": []
+      },
+      {
+        "id": "lec01",
+        "kind": "materials",
+        "width": 1440,
+        "documentWidth": 1440,
+        "videoId": "DGI4vucR71w",
+        "href": "https://youtu.be/DGI4vucR71w",
+        "headerDuration": "1:09:36",
+        "sections": 4,
+        "firstHeading": "先看被比较的到底是什么",
+        "lastHeading": "结论的边界",
+        "images": []
+      },
+      {
+        "id": "lec02",
+        "kind": "notes",
+        "width": 1440,
+        "documentWidth": 1440,
+        "videoId": "Vr1NzH8bT44",
+        "href": "https://youtu.be/Vr1NzH8bT44",
+        "headerDuration": "1:17:53",
+        "sections": 5,
+        "firstHeading": "一张清单，三条互不等价的验收线",
+        "lastHeading": "回到课堂：按问题查时间",
+        "images": [
+          [
+            610,
+            612
+          ]
+        ]
+      },
+      {
+        "id": "lec02",
+        "kind": "draft",
+        "width": 1440,
+        "documentWidth": 1440,
+        "videoId": "Vr1NzH8bT44",
+        "href": "https://youtu.be/Vr1NzH8bT44",
+        "headerDuration": "1:17:53",
+        "sections": 14,
+        "firstHeading": "00:00–03:57　从模型栈划出本课的位置",
+        "lastHeading": "1:16:03–1:17:49　递归读取长提示与课程收尾",
+        "images": []
+      },
+      {
+        "id": "lec02",
+        "kind": "materials",
+        "width": 1440,
+        "documentWidth": 1440,
+        "videoId": "Vr1NzH8bT44",
+        "href": "https://youtu.be/Vr1NzH8bT44",
+        "headerDuration": "1:17:53",
+        "sections": 3,
+        "firstHeading": "从论文中找出「哪些行已知」",
+        "lastHeading": "表 1 里的常数不是固定延迟",
+        "images": []
+      },
+      {
+        "id": "lec04",
+        "kind": "notes",
+        "width": 1440,
+        "documentWidth": 1440,
+        "videoId": "s0S38lz6O7M",
+        "href": "https://youtu.be/s0S38lz6O7M",
+        "headerDuration": "1:19:15",
+        "sections": 6,
+        "firstHeading": "先写下什么算成功",
+        "lastHeading": "回到课堂：八个章节从哪里读？",
+        "images": [
+          [
+            192,
+            735.984375
+          ]
+        ]
+      },
+      {
+        "id": "lec04",
+        "kind": "draft",
+        "width": 1440,
+        "documentWidth": 1440,
+        "videoId": "s0S38lz6O7M",
+        "href": "https://youtu.be/s0S38lz6O7M",
+        "headerDuration": "1:19:15",
+        "sections": 8,
+        "firstHeading": "00:00–14:35　RAG 收尾：检索、阅读与引文各会错在哪里？",
+        "lastHeading": "1:15:24–1:19:10　评测：一次调用、一次交互与反复成功",
+        "images": []
+      },
+      {
+        "id": "lec04",
+        "kind": "materials",
+        "width": 1440,
+        "documentWidth": 1440,
+        "videoId": "s0S38lz6O7M",
+        "href": "https://youtu.be/s0S38lz6O7M",
+        "headerDuration": "1:19:15",
+        "sections": 4,
+        "firstHeading": "离线选示范，和在线用示范，是两件事",
+        "lastHeading": "这项证据不能承诺什么？",
+        "images": []
+      },
+      {
+        "id": "lec05",
+        "kind": "notes",
+        "width": 1440,
+        "documentWidth": 1440,
+        "videoId": "q0Q-Hy8TTps",
+        "href": "https://youtu.be/q0Q-Hy8TTps",
+        "headerDuration": "1:17:14",
+        "sections": 5,
+        "firstHeading": "先决定不让模型做什么",
+        "lastHeading": "按问题回到课堂",
+        "images": [
+          [
+            206,
+            735.984375
+          ]
+        ]
+      },
+      {
+        "id": "lec05",
+        "kind": "draft",
+        "width": 1440,
+        "documentWidth": 1440,
+        "videoId": "q0Q-Hy8TTps",
+        "href": "https://youtu.be/q0Q-Hy8TTps",
+        "headerDuration": "1:17:14",
+        "sections": 7,
+        "firstHeading": "00:00–02:50　从手写求导说起：框架抽掉了什么",
+        "lastHeading": "1:07:47–1:17:09　实践取舍：先有评测，再为复杂性辩护",
+        "images": []
+      },
+      {
+        "id": "lec05",
+        "kind": "materials",
+        "width": 1440,
+        "documentWidth": 1440,
+        "videoId": "q0Q-Hy8TTps",
+        "href": "https://youtu.be/q0Q-Hy8TTps",
+        "headerDuration": "1:17:14",
+        "sections": 3,
+        "firstHeading": "固定接口，不固定示例",
+        "lastHeading": "表 1：只改编译方式，哪一列变了？",
+        "images": []
+      },
+      {
+        "id": "lec06",
+        "kind": "notes",
+        "width": 1440,
+        "documentWidth": 1440,
+        "videoId": "JC_pLC5EX_w",
+        "href": "https://youtu.be/JC_pLC5EX_w",
+        "headerDuration": "1:16:51",
+        "sections": 5,
+        "firstHeading": "先画数据依赖，而不是先选模式名",
+        "lastHeading": "回到课堂：整讲时间导航",
+        "images": [
+          [
+            259,
+            736
+          ]
+        ]
+      },
+      {
+        "id": "lec06",
+        "kind": "draft",
+        "width": 1440,
+        "documentWidth": 1440,
+        "videoId": "JC_pLC5EX_w",
+        "href": "https://youtu.be/JC_pLC5EX_w",
+        "headerDuration": "1:16:51",
+        "sections": 13,
+        "firstHeading": "00:00–03:29　模式不是装上就能用的部件",
+        "lastHeading": "1:12:05–1:16:46　Pi：从四个默认工具看一个运行框架",
+        "images": []
+      },
+      {
+        "id": "lec06",
+        "kind": "materials",
+        "width": 1440,
+        "documentWidth": 1440,
+        "videoId": "JC_pLC5EX_w",
+        "href": "https://youtu.be/JC_pLC5EX_w",
+        "headerDuration": "1:16:51",
+        "sections": 6,
+        "firstHeading": "§2：环境可以反驳一次查询，却不能反驳一句自述",
+        "lastHeading": "带回本讲：评测里别只记最终答案",
+        "images": []
+      },
+      {
+        "id": "lec01",
+        "kind": "notes",
+        "width": 390,
+        "documentWidth": 390,
+        "videoId": "DGI4vucR71w",
+        "href": "https://youtu.be/DGI4vucR71w",
+        "headerDuration": "1:09:36",
+        "sections": 5,
+        "firstHeading": "对同一次成功作两种解释",
+        "lastHeading": "到译稿定位课堂问题",
+        "images": [
+          [
+            300,
+            357.96875
+          ]
+        ]
+      },
+      {
+        "id": "lec01",
+        "kind": "draft",
+        "width": 390,
+        "documentWidth": 390,
+        "videoId": "DGI4vucR71w",
+        "href": "https://youtu.be/DGI4vucR71w",
+        "headerDuration": "1:09:36",
+        "sections": 14,
+        "firstHeading": "00:00–01:18　三位老师分别带来什么问题",
+        "lastHeading": "1:01:05–1:09:31　可靠性、协作、隐私和奖励偏离",
+        "images": []
+      },
+      {
+        "id": "lec01",
+        "kind": "materials",
+        "width": 390,
+        "documentWidth": 390,
+        "videoId": "DGI4vucR71w",
+        "href": "https://youtu.be/DGI4vucR71w",
+        "headerDuration": "1:09:36",
+        "sections": 4,
+        "firstHeading": "先看被比较的到底是什么",
+        "lastHeading": "结论的边界",
+        "images": []
+      },
+      {
+        "id": "lec02",
+        "kind": "notes",
+        "width": 390,
+        "documentWidth": 390,
+        "videoId": "Vr1NzH8bT44",
+        "href": "https://youtu.be/Vr1NzH8bT44",
+        "headerDuration": "1:17:53",
+        "sections": 5,
+        "firstHeading": "一张清单，三条互不等价的验收线",
+        "lastHeading": "回到课堂：按问题查时间",
+        "images": [
+          [
+            610,
+            357.984375
+          ]
+        ]
+      },
+      {
+        "id": "lec02",
+        "kind": "draft",
+        "width": 390,
+        "documentWidth": 390,
+        "videoId": "Vr1NzH8bT44",
+        "href": "https://youtu.be/Vr1NzH8bT44",
+        "headerDuration": "1:17:53",
+        "sections": 14,
+        "firstHeading": "00:00–03:57　从模型栈划出本课的位置",
+        "lastHeading": "1:16:03–1:17:49　递归读取长提示与课程收尾",
+        "images": []
+      },
+      {
+        "id": "lec02",
+        "kind": "materials",
+        "width": 390,
+        "documentWidth": 390,
+        "videoId": "Vr1NzH8bT44",
+        "href": "https://youtu.be/Vr1NzH8bT44",
+        "headerDuration": "1:17:53",
+        "sections": 3,
+        "firstHeading": "从论文中找出「哪些行已知」",
+        "lastHeading": "表 1 里的常数不是固定延迟",
+        "images": []
+      },
+      {
+        "id": "lec04",
+        "kind": "notes",
+        "width": 390,
+        "documentWidth": 390,
+        "videoId": "s0S38lz6O7M",
+        "href": "https://youtu.be/s0S38lz6O7M",
+        "headerDuration": "1:19:15",
+        "sections": 6,
+        "firstHeading": "先写下什么算成功",
+        "lastHeading": "回到课堂：八个章节从哪里读？",
+        "images": [
+          [
+            192,
+            357.984375
+          ]
+        ]
+      },
+      {
+        "id": "lec04",
+        "kind": "draft",
+        "width": 390,
+        "documentWidth": 390,
+        "videoId": "s0S38lz6O7M",
+        "href": "https://youtu.be/s0S38lz6O7M",
+        "headerDuration": "1:19:15",
+        "sections": 8,
+        "firstHeading": "00:00–14:35　RAG 收尾：检索、阅读与引文各会错在哪里？",
+        "lastHeading": "1:15:24–1:19:10　评测：一次调用、一次交互与反复成功",
+        "images": []
+      },
+      {
+        "id": "lec04",
+        "kind": "materials",
+        "width": 390,
+        "documentWidth": 390,
+        "videoId": "s0S38lz6O7M",
+        "href": "https://youtu.be/s0S38lz6O7M",
+        "headerDuration": "1:19:15",
+        "sections": 4,
+        "firstHeading": "离线选示范，和在线用示范，是两件事",
+        "lastHeading": "这项证据不能承诺什么？",
+        "images": []
+      },
+      {
+        "id": "lec05",
+        "kind": "notes",
+        "width": 390,
+        "documentWidth": 390,
+        "videoId": "q0Q-Hy8TTps",
+        "href": "https://youtu.be/q0Q-Hy8TTps",
+        "headerDuration": "1:17:14",
+        "sections": 5,
+        "firstHeading": "先决定不让模型做什么",
+        "lastHeading": "按问题回到课堂",
+        "images": [
+          [
+            206,
+            357.984375
+          ]
+        ]
+      },
+      {
+        "id": "lec05",
+        "kind": "draft",
+        "width": 390,
+        "documentWidth": 390,
+        "videoId": "q0Q-Hy8TTps",
+        "href": "https://youtu.be/q0Q-Hy8TTps",
+        "headerDuration": "1:17:14",
+        "sections": 7,
+        "firstHeading": "00:00–02:50　从手写求导说起：框架抽掉了什么",
+        "lastHeading": "1:07:47–1:17:09　实践取舍：先有评测，再为复杂性辩护",
+        "images": []
+      },
+      {
+        "id": "lec05",
+        "kind": "materials",
+        "width": 390,
+        "documentWidth": 390,
+        "videoId": "q0Q-Hy8TTps",
+        "href": "https://youtu.be/q0Q-Hy8TTps",
+        "headerDuration": "1:17:14",
+        "sections": 3,
+        "firstHeading": "固定接口，不固定示例",
+        "lastHeading": "表 1：只改编译方式，哪一列变了？",
+        "images": []
+      },
+      {
+        "id": "lec06",
+        "kind": "notes",
+        "width": 390,
+        "documentWidth": 390,
+        "videoId": "JC_pLC5EX_w",
+        "href": "https://youtu.be/JC_pLC5EX_w",
+        "headerDuration": "1:16:51",
+        "sections": 5,
+        "firstHeading": "先画数据依赖，而不是先选模式名",
+        "lastHeading": "回到课堂：整讲时间导航",
+        "images": [
+          [
+            259,
+            358
+          ]
+        ]
+      },
+      {
+        "id": "lec06",
+        "kind": "draft",
+        "width": 390,
+        "documentWidth": 390,
+        "videoId": "JC_pLC5EX_w",
+        "href": "https://youtu.be/JC_pLC5EX_w",
+        "headerDuration": "1:16:51",
+        "sections": 13,
+        "firstHeading": "00:00–03:29　模式不是装上就能用的部件",
+        "lastHeading": "1:12:05–1:16:46　Pi：从四个默认工具看一个运行框架",
+        "images": []
+      },
+      {
+        "id": "lec06",
+        "kind": "materials",
+        "width": 390,
+        "documentWidth": 390,
+        "videoId": "JC_pLC5EX_w",
+        "href": "https://youtu.be/JC_pLC5EX_w",
+        "headerDuration": "1:16:51",
+        "sections": 6,
+        "firstHeading": "§2：环境可以反驳一次查询，却不能反驳一句自述",
+        "lastHeading": "带回本讲：评测里别只记最终答案",
+        "images": []
+      }
+    ],
+    "clicks": [
+      {
+        "width": 1440,
+        "id": "lec01",
+        "newTab": true,
+        "noteRemained": true,
+        "href": "https://youtu.be/DGI4vucR71w",
+        "externalNavigation": "blocked before transmission"
+      },
+      {
+        "width": 390,
+        "id": "lec01",
+        "newTab": true,
+        "noteRemained": true,
+        "href": "https://youtu.be/DGI4vucR71w",
+        "externalNavigation": "blocked before transmission"
+      }
+    ],
+    "externalRequestsAllowed": 0,
+    "blockedRequests": [
+      [
+        1440,
+        "youtu.be",
+        "document"
+      ],
+      [
+        390,
+        "youtu.be",
+        "document"
+      ]
+    ],
+    "scriptErrors": []
+  },
+  "build": {
+    "command": "npm run build",
+    "result": "pass",
+    "modulesTransformed": 7022,
+    "viteBuildSeconds": 7.5,
+    "warning": "部分压缩后分块超过项目 1500 kB 提示阈值；不是构建失败。"
+  },
+  "isolation": {
+    "rawTracked": false,
+    "checked": "本课程 sources/raw 下没有已跟踪文件；原字幕、下载件、提取物及媒体均不纳入本批 Git 索引。CS336 同版原件就地复用。",
+    "visibleVideoTabs": 0,
+    "audioVideoDownloads": 0,
+    "videoPlayback": false,
+    "mediaScreenshots": false
+  }
+}

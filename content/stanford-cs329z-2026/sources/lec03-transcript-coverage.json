@@ -1,0 +1,898 @@
+{
+  "courseId": "stanford-cs329z-2026",
+  "batch": "P1 / L03 译稿扩展",
+  "verifiedOn": "2026-12-09",
+  "videoId": "psLc-46GqY0",
+  "video_url": "https://youtu.be/psLc-46GqY0",
+  "durationSeconds": 4591,
+  "source": "原站公开视频的英文交互转写面板，实际返回 get_panel。历史 P0 的 timedtext 空响应、P1 的 259 秒样章均保留原日期和语境。",
+  "collection": {
+    "actualMethod": "获取公开视频的 HTML 元数据；在无窗口、无用户账户的文本渲染环境中展开官方转写控件，初始 HTML 从内存复用。仅取结构化英文文字和时间标记；媒体流、播放器 API 和非许可来源均在网络发出前阻断。未下载任何音视频。",
+    "publicTextInterface": "/youtubei/v1/get_panel",
+    "verifiedVideoId": "psLc-46GqY0",
+    "visibleVideoTabsOpened": 0,
+    "mediaFetched": false,
+    "playedOrListened": false,
+    "screenshotsTaken": false,
+    "trackKind": "英语；P0 看到非 ASR 和 ASR 两轨，本次面板未明示选中轨的制作者，不凭拼写判断。",
+    "raw": "raw/lec03-transcript/psLc-46GqY0.en.panel.jsonl",
+    "rawFormat": "JSONL：仅保留面板原文和显示起点、章节、顺序；不是 JSON3，未伪造毫秒精度或逐条结束时刻。",
+    "bytes": 110172,
+    "sha256": "55bfe87284b4ba5a0cdd3b7b05eab6a6d3b827c522d6c7a5ac047374cfa6fd8a",
+    "publicWatchEntry": "https://www.youtube.com/watch?v=psLc-46GqY0",
+    "primaryKey": {
+      "id": "lec03",
+      "video_url": "https://youtu.be/psLc-46GqY0",
+      "slides_url": "https://web.stanford.edu/class/cs329z/slides/lecture03.pdf"
+    }
+  },
+  "timeBasis": "标题使用发布者章节起点；章内段落取真实 cue 起点。最后一项非空文字只知起点，无声画证实的终止时刻。",
+  "coverage": {
+    "orderedMarkers": 654,
+    "nonemptyCues": 653,
+    "emptyEndMarker": 4586,
+    "lastSpeechCueStart": 4579,
+    "untranscribedTail": [
+      4586,
+      4591
+    ],
+    "spanSeconds": 4586,
+    "auditedAudioIntervals": [],
+    "inaudibleAtSeconds": [
+      618,
+      1298,
+      1325,
+      1360,
+      1455,
+      2039,
+      2541,
+      2589,
+      2661,
+      3863,
+      3870,
+      3877,
+      3883
+    ],
+    "timedTeachingBlocks": 91,
+    "emptyEndMarkerIsNotSpeech": true
+  },
+  "chapters": [
+    {
+      "chapter": 1,
+      "title": "Chapter 1: Introduction & course project guidelines",
+      "startSeconds": 0,
+      "firstCue": 1,
+      "lastCue": 50,
+      "endExclusive": 353,
+      "topic": "课程项目与可检验的研究问题"
+    },
+    {
+      "chapter": 2,
+      "title": "Chapter 2: Why RAG? Grounding answers in evidence",
+      "startSeconds": 353,
+      "firstCue": 51,
+      "lastCue": 75,
+      "endExclusive": 535,
+      "topic": "排队日志：用证据支撑回答"
+    },
+    {
+      "chapter": 3,
+      "title": "Chapter 3: From retriever-reader QA to RAG",
+      "startSeconds": 535,
+      "firstCue": 76,
+      "lastCue": 173,
+      "endExclusive": 1222,
+      "topic": "从开放域问答到 RAG 的设计"
+    },
+    {
+      "chapter": 4,
+      "title": "Chapter 4: Q&A: do frontier models still need RAG?",
+      "startSeconds": 1222,
+      "firstCue": 174,
+      "lastCue": 202,
+      "endExclusive": 1408,
+      "topic": "课堂问答：强模型与外部检索"
+    },
+    {
+      "chapter": 5,
+      "title": "Chapter 5: Indexing: embeddings & chunking strategies",
+      "startSeconds": 1408,
+      "firstCue": 203,
+      "lastCue": 253,
+      "endExclusive": 1765,
+      "topic": "索引、嵌入与切块"
+    },
+    {
+      "chapter": 6,
+      "title": "Chapter 6: Contextual retrieval & late chunking",
+      "startSeconds": 1765,
+      "firstCue": 254,
+      "lastCue": 310,
+      "endExclusive": 2187,
+      "topic": "上下文检索与晚切块"
+    },
+    {
+      "chapter": 7,
+      "title": "Chapter 7: Hierarchical & graph RAG: RAPTOR, GraphRAG",
+      "startSeconds": 2187,
+      "firstCue": 311,
+      "lastCue": 343,
+      "endExclusive": 2425,
+      "topic": "RAPTOR 与 GraphRAG"
+    },
+    {
+      "chapter": 8,
+      "title": "Chapter 8: Q&A: GraphRAG & compounding errors",
+      "startSeconds": 2425,
+      "firstCue": 344,
+      "lastCue": 386,
+      "endExclusive": 2714,
+      "topic": "课堂问答：图检索和累积错误"
+    },
+    {
+      "chapter": 9,
+      "title": "Chapter 9: Vector search: ANN & HNSW",
+      "startSeconds": 2714,
+      "firstCue": 387,
+      "lastCue": 418,
+      "endExclusive": 2922,
+      "topic": "近似近邻与 HNSW"
+    },
+    {
+      "chapter": 10,
+      "title": "Chapter 10: BM25 vs. dense retrieval (DPR)",
+      "startSeconds": 2922,
+      "firstCue": 419,
+      "lastCue": 479,
+      "endExclusive": 3342,
+      "topic": "BM25 与 DPR"
+    },
+    {
+      "chapter": 11,
+      "title": "Chapter 11: Retrieval metrics & hybrid search",
+      "startSeconds": 3342,
+      "firstCue": 480,
+      "lastCue": 537,
+      "endExclusive": 3754,
+      "topic": "检索评测和混合检索"
+    },
+    {
+      "chapter": 12,
+      "title": "Chapter 12: Bi-encoders, cross-encoders & ColBERT",
+      "startSeconds": 3754,
+      "firstCue": 538,
+      "lastCue": 584,
+      "endExclusive": 4098,
+      "topic": "两种编码器与 ColBERT"
+    },
+    {
+      "chapter": 13,
+      "title": "Chapter 13: Agentic RAG: Self-RAG, CRAG, Search-R1",
+      "startSeconds": 4098,
+      "firstCue": 585,
+      "lastCue": 636,
+      "endExclusive": 4469,
+      "topic": "Self-RAG、CRAG 与 Search-R1"
+    },
+    {
+      "chapter": 14,
+      "title": "Chapter 14: RAG failure modes",
+      "startSeconds": 4469,
+      "firstCue": 637,
+      "lastCue": 654,
+      "endExclusive": 4586,
+      "topic": "检索、阅读、循环三类故障"
+    }
+  ],
+  "license_mode": "paraphrase_or_close_read_only",
+  "publicationScope": "全讲有文字的实质内容按序原创中文整理，不转载英文字幕、公开视频画面或课件；原文限本地 raw/ 核对。",
+  "documents": [
+    "lectures/lec03/draft.zh.md",
+    "lectures/lec03/notes.zh.md"
+  ],
+  "historicalEvidence": [
+    "p0-acceptance.json",
+    "p1-acceptance.json"
+  ],
+  "title": "RAG Explained: From BM25 to Agentic RAG | Stanford CS329Z Lecture 3 with Diyi Yang",
+  "uploader": "Stanford Online",
+  "speakers": [
+    "Diyi Yang"
+  ],
+  "uploadDate": "2026-11-11",
+  "sourceId": "lec03-captions",
+  "rawScope": "仅保存公开面板所示英语文本与可见时间；无登录状态、API 日志或签名 URL。",
+  "resolvedCorrections": [
+    {
+      "at": "16:28",
+      "subject": "DPR 的 BERT 编码器与 RAG 的 BART 生成器",
+      "slidePage": 19
+    },
+    {
+      "at": "17:24",
+      "subject": "自动问答准确率与人工评价出题的事实性/具体性不可混读",
+      "slidePage": 20
+    }
+  ],
+  "paragraphCoverage": [
+    {
+      "chapter": 1,
+      "startSeconds": 0,
+      "firstCue": 1,
+      "lastCue": 8,
+      "topic": "先把选题说成一个问题。"
+    },
+    {
+      "chapter": 1,
+      "startSeconds": 63,
+      "firstCue": 9,
+      "lastCue": 21,
+      "topic": "把「有效」变成别人也能检验的判断。"
+    },
+    {
+      "chapter": 1,
+      "startSeconds": 153,
+      "firstCue": 22,
+      "lastCue": 30,
+      "topic": "可以研究智能体，而不只是用它做一个应用。"
+    },
+    {
+      "chapter": 1,
+      "startSeconds": 219,
+      "firstCue": 31,
+      "lastCue": 37,
+      "topic": "从校园里的一件具体小事起步。"
+    },
+    {
+      "chapter": 1,
+      "startSeconds": 269,
+      "firstCue": 38,
+      "lastCue": 50,
+      "topic": "选题前检查四样东西。"
+    },
+    {
+      "chapter": 2,
+      "startSeconds": 359,
+      "firstCue": 51,
+      "lastCue": 57,
+      "topic": "本讲要追的是一条证据的去向。"
+    },
+    {
+      "chapter": 2,
+      "startSeconds": 400,
+      "firstCue": 58,
+      "lastCue": 67,
+      "topic": "同一个模型，两种回答。"
+    },
+    {
+      "chapter": 2,
+      "startSeconds": 472,
+      "firstCue": 68,
+      "lastCue": 75,
+      "topic": "把会变的事实留在模型外面。"
+    },
+    {
+      "chapter": 3,
+      "startSeconds": 536,
+      "firstCue": 76,
+      "lastCue": 82,
+      "topic": "谁去找文章，谁去找数字？"
+    },
+    {
+      "chapter": 3,
+      "startSeconds": 584,
+      "firstCue": 83,
+      "lastCue": 88,
+      "topic": "用两个规模描述这项分工"
+    },
+    {
+      "chapter": 3,
+      "startSeconds": 631,
+      "firstCue": 89,
+      "lastCue": 95,
+      "topic": "检索器可以固定，阅读器可以学习"
+    },
+    {
+      "chapter": 3,
+      "startSeconds": 674,
+      "firstCue": 96,
+      "lastCue": 103,
+      "topic": "顺着原始 RAG 图走一遍"
+    },
+    {
+      "chapter": 3,
+      "startSeconds": 727,
+      "firstCue": 104,
+      "lastCue": 110,
+      "topic": "端到端训练，不等于每一步都重建索引"
+    },
+    {
+      "chapter": 3,
+      "startSeconds": 775,
+      "firstCue": 111,
+      "lastCue": 119,
+      "topic": "把「给问题写答案」拆成两个条件概率"
+    },
+    {
+      "chapter": 3,
+      "startSeconds": 842,
+      "firstCue": 120,
+      "lastCue": 124,
+      "topic": "一整段答案共用证据，还是逐个 token 调整？"
+    },
+    {
+      "chapter": 3,
+      "startSeconds": 872,
+      "firstCue": 125,
+      "lastCue": 129,
+      "topic": "两个模块怎样用答案一起训练？"
+    },
+    {
+      "chapter": 3,
+      "startSeconds": 902,
+      "firstCue": 130,
+      "lastCue": 139,
+      "topic": "DPR 为什么能把读全库的工作移到线下？"
+    },
+    {
+      "chapter": 3,
+      "startSeconds": 988,
+      "firstCue": 140,
+      "lastCue": 147,
+      "topic": "生成器不需要专为检索发明一个解码器"
+    },
+    {
+      "chapter": 3,
+      "startSeconds": 1044,
+      "firstCue": 148,
+      "lastCue": 157,
+      "topic": "两张结果表，回答的是不同问题"
+    },
+    {
+      "chapter": 3,
+      "startSeconds": 1117,
+      "firstCue": 158,
+      "lastCue": 167,
+      "topic": "在检索前后分别可以改什么？"
+    },
+    {
+      "chapter": 3,
+      "startSeconds": 1184,
+      "firstCue": 168,
+      "lastCue": 173,
+      "topic": "模块化以后，检索和阅读可以不止一轮"
+    },
+    {
+      "chapter": 4,
+      "startSeconds": 1223,
+      "firstCue": 174,
+      "lastCue": 182,
+      "topic": "同学问：结果变好了，拿到结果需要多长时间？"
+    },
+    {
+      "chapter": 4,
+      "startSeconds": 1287,
+      "firstCue": 183,
+      "lastCue": 194,
+      "topic": "同学问：直接调用 ChatGPT 一类 API，还得自己加检索吗？"
+    },
+    {
+      "chapter": 4,
+      "startSeconds": 1352,
+      "firstCue": 195,
+      "lastCue": 196,
+      "topic": "追答：联网查天气和访问公司私库不是一回事"
+    },
+    {
+      "chapter": 4,
+      "startSeconds": 1373,
+      "firstCue": 197,
+      "lastCue": 202,
+      "topic": "最后一个问题：检索器底下现在还是 BERT 吗？"
+    },
+    {
+      "chapter": 5,
+      "startSeconds": 1411,
+      "firstCue": 203,
+      "lastCue": 210,
+      "topic": "先确定一个向量代表什么"
+    },
+    {
+      "chapter": 5,
+      "startSeconds": 1481,
+      "firstCue": 211,
+      "lastCue": 217,
+      "topic": "检索单位可以是一段话，也可以跨模态"
+    },
+    {
+      "chapter": 5,
+      "startSeconds": 1521,
+      "firstCue": 218,
+      "lastCue": 223,
+      "topic": "图里的一个节点或一种关系也能作为对象"
+    },
+    {
+      "chapter": 5,
+      "startSeconds": 1561,
+      "firstCue": 224,
+      "lastCue": 225,
+      "topic": "向量之外，还得说明怎样算「近」"
+    },
+    {
+      "chapter": 5,
+      "startSeconds": 1583,
+      "firstCue": 226,
+      "lastCue": 232,
+      "topic": "定长切块：为什么既不能太短，也不能太长？"
+    },
+    {
+      "chapter": 5,
+      "startSeconds": 1628,
+      "firstCue": 233,
+      "lastCue": 238,
+      "topic": "切点两边的文字怎样才能一起留下来？"
+    },
+    {
+      "chapter": 5,
+      "startSeconds": 1670,
+      "firstCue": 239,
+      "lastCue": 243,
+      "topic": "给现有块补背景，和重新找边界是两件事"
+    },
+    {
+      "chapter": 5,
+      "startSeconds": 1704,
+      "firstCue": 244,
+      "lastCue": 253,
+      "topic": "同一条评分说明，三种切法留下什么？"
+    },
+    {
+      "chapter": 6,
+      "startSeconds": 1775,
+      "firstCue": 254,
+      "lastCue": 258,
+      "topic": "财报里的“这家公司”是哪一家？"
+    },
+    {
+      "chapter": 6,
+      "startSeconds": 1815,
+      "firstCue": 259,
+      "lastCue": 262,
+      "topic": "把归属信息接回原句前面"
+    },
+    {
+      "chapter": 6,
+      "startSeconds": 1847,
+      "firstCue": 263,
+      "lastCue": 268,
+      "topic": "由整篇文档给每个片段配一小段说明"
+    },
+    {
+      "chapter": 6,
+      "startSeconds": 1890,
+      "firstCue": 269,
+      "lastCue": 276,
+      "topic": "为什么要索引两次，成本又在哪里？"
+    },
+    {
+      "chapter": 6,
+      "startSeconds": 1947,
+      "firstCue": 277,
+      "lastCue": 282,
+      "topic": "提示词具体让模型做什么"
+    },
+    {
+      "chapter": 6,
+      "startSeconds": 1991,
+      "firstCue": 283,
+      "lastCue": 291,
+      "topic": "读对失败率图：比较的是前 20 个检索结果"
+    },
+    {
+      "chapter": 6,
+      "startSeconds": 2059,
+      "firstCue": 292,
+      "lastCue": 303,
+      "topic": "延迟切块：先让每个位置看到全文，再形成片段向量"
+    },
+    {
+      "chapter": 6,
+      "startSeconds": 2138,
+      "firstCue": 304,
+      "lastCue": 310,
+      "topic": "哪种块长从延迟切块中获益最多？"
+    },
+    {
+      "chapter": 7,
+      "startSeconds": 2192,
+      "firstCue": 311,
+      "lastCue": 315,
+      "topic": "当答案散落在几处，索引不必是一排片段"
+    },
+    {
+      "chapter": 7,
+      "startSeconds": 2234,
+      "firstCue": 316,
+      "lastCue": 320,
+      "topic": "自底向上建树，查询时跨层找"
+    },
+    {
+      "chapter": 7,
+      "startSeconds": 2274,
+      "firstCue": 321,
+      "lastCue": 326,
+      "topic": "《灰姑娘》图里的箭头和高亮各指什么？"
+    },
+    {
+      "chapter": 7,
+      "startSeconds": 2318,
+      "firstCue": 327,
+      "lastCue": 335,
+      "topic": "从一篇文档里的树走到跨文档的图"
+    },
+    {
+      "chapter": 7,
+      "startSeconds": 2373,
+      "firstCue": 336,
+      "lastCue": 338,
+      "topic": "用社区摘要各答一部分，再合成全局回答"
+    },
+    {
+      "chapter": 7,
+      "startSeconds": 2396,
+      "firstCue": 339,
+      "lastCue": 343,
+      "topic": "为什么图不只适用于文本"
+    },
+    {
+      "chapter": 8,
+      "startSeconds": 2427,
+      "firstCue": 344,
+      "lastCue": 346,
+      "topic": "学生追问：不逐块比较，还能找到很具体的事实吗？"
+    },
+    {
+      "chapter": 8,
+      "startSeconds": 2443,
+      "firstCue": 347,
+      "lastCue": 356,
+      "topic": "老师解释复杂结构要解决哪一类问题"
+    },
+    {
+      "chapter": 8,
+      "startSeconds": 2516,
+      "firstCue": 357,
+      "lastCue": 360,
+      "topic": "为什么大型问答系统还会用较简单的办法"
+    },
+    {
+      "chapter": 8,
+      "startSeconds": 2541,
+      "firstCue": 361,
+      "lastCue": 368,
+      "topic": "学生问：查询时要让哪些社区参与，是全部吗？"
+    },
+    {
+      "chapter": 8,
+      "startSeconds": 2589,
+      "firstCue": 369,
+      "lastCue": 376,
+      "topic": "学生问：让便宜的小模型补上下文，质量会掉很多吗？"
+    },
+    {
+      "chapter": 8,
+      "startSeconds": 2642,
+      "firstCue": 377,
+      "lastCue": 386,
+      "topic": "学生问：中间结果层层加工，最后能回到原始证据核实吗？"
+    },
+    {
+      "chapter": 9,
+      "startSeconds": 2718,
+      "firstCue": 387,
+      "lastCue": 391,
+      "topic": "精确找前 K 个片段要扫多少向量？"
+    },
+    {
+      "chapter": 9,
+      "startSeconds": 2755,
+      "firstCue": 392,
+      "lastCue": 397,
+      "topic": "近似搜索的两条路：少探一些区域，或者用更短的编码"
+    },
+    {
+      "chapter": 9,
+      "startSeconds": 2793,
+      "firstCue": 398,
+      "lastCue": 404,
+      "topic": "HNSW：同一批向量可以组织成疏密不同的层"
+    },
+    {
+      "chapter": 9,
+      "startSeconds": 2834,
+      "firstCue": 405,
+      "lastCue": 409,
+      "topic": "从高层选方向，到低层细找"
+    },
+    {
+      "chapter": 9,
+      "startSeconds": 2866,
+      "firstCue": 410,
+      "lastCue": 418,
+      "topic": "分层图怎么长出来，搜索为什么不容易困在一个簇里？"
+    },
+    {
+      "chapter": 10,
+      "startSeconds": 2925,
+      "firstCue": 419,
+      "lastCue": 424,
+      "topic": "还需要 BERT 吗？先看有哪些检索器"
+    },
+    {
+      "chapter": 10,
+      "startSeconds": 2966,
+      "firstCue": 425,
+      "lastCue": 437,
+      "topic": "同一个查询词，要看两种频率"
+    },
+    {
+      "chapter": 10,
+      "startSeconds": 3055,
+      "firstCue": 438,
+      "lastCue": 446,
+      "topic": "左图：出现在哪些文档里，决定一个词值多少钱"
+    },
+    {
+      "chapter": 10,
+      "startSeconds": 3125,
+      "firstCue": 447,
+      "lastCue": 457,
+      "topic": "右图：同一个词多写几遍，分数还能涨多少"
+    },
+    {
+      "chapter": 10,
+      "startSeconds": 3197,
+      "firstCue": 458,
+      "lastCue": 466,
+      "topic": "DPR 的两套编码器，分别在什么时候运行"
+    },
+    {
+      "chapter": 10,
+      "startSeconds": 3251,
+      "firstCue": 467,
+      "lastCue": 473,
+      "topic": "用正负段落训练点积"
+    },
+    {
+      "chapter": 10,
+      "startSeconds": 3305,
+      "firstCue": 474,
+      "lastCue": 479,
+      "topic": "教模型超越词面重合的，是那些难分的负例"
+    },
+    {
+      "chapter": 11,
+      "startSeconds": 3346,
+      "firstCue": 480,
+      "lastCue": 487,
+      "topic": "Hit@k 和 Failed@k：前 k 名里有没有证据"
+    },
+    {
+      "chapter": 11,
+      "startSeconds": 3406,
+      "firstCue": 488,
+      "lastCue": 497,
+      "topic": "nDCG@k：把最有用的结果排在前面"
+    },
+    {
+      "chapter": 11,
+      "startSeconds": 3472,
+      "firstCue": 498,
+      "lastCue": 503,
+      "topic": "MRR 看第一个相关结果，Recall 看找全了多少"
+    },
+    {
+      "chapter": 11,
+      "startSeconds": 3516,
+      "firstCue": 504,
+      "lastCue": 510,
+      "topic": "读 DPR 的表，先分清检索器和训练集"
+    },
+    {
+      "chapter": 11,
+      "startSeconds": 3573,
+      "firstCue": 511,
+      "lastCue": 516,
+      "topic": "一千对标注能学到什么，不能混读哪两项比较"
+    },
+    {
+      "chapter": 11,
+      "startSeconds": 3618,
+      "firstCue": 517,
+      "lastCue": 527,
+      "topic": "互补的两份榜单，为什么不直接把分数相加"
+    },
+    {
+      "chapter": 11,
+      "startSeconds": 3694,
+      "firstCue": 528,
+      "lastCue": 533,
+      "topic": "课堂提问：取 top-k 返回的是段落索引吗"
+    },
+    {
+      "chapter": 11,
+      "startSeconds": 3730,
+      "firstCue": 534,
+      "lastCue": 537,
+      "topic": "指标是用来读懂结果的"
+    },
+    {
+      "chapter": 12,
+      "startSeconds": 3758,
+      "firstCue": 538,
+      "lastCue": 544,
+      "topic": "双编码器各算各的，交叉编码器把两段话一起读"
+    },
+    {
+      "chapter": 12,
+      "startSeconds": 3806,
+      "firstCue": 545,
+      "lastCue": 551,
+      "topic": "四种打分结构，差别在两侧何时接触"
+    },
+    {
+      "chapter": 12,
+      "startSeconds": 3863,
+      "firstCue": 552,
+      "lastCue": 565,
+      "topic": "课堂讨论：哪些计算必须为每一个新查询重做"
+    },
+    {
+      "chapter": 12,
+      "startSeconds": 3952,
+      "firstCue": 566,
+      "lastCue": 573,
+      "topic": "ColBERT 的 MaxSim：每个查询词元各自找一次最佳匹配"
+    },
+    {
+      "chapter": 12,
+      "startSeconds": 4016,
+      "firstCue": 574,
+      "lastCue": 577,
+      "topic": "成绩表不光报告一个准确率"
+    },
+    {
+      "chapter": 12,
+      "startSeconds": 4046,
+      "firstCue": 578,
+      "lastCue": 584,
+      "topic": "选检索器要问：离线能算什么，在线愿意等多久"
+    },
+    {
+      "chapter": 13,
+      "startSeconds": 4098,
+      "firstCue": 585,
+      "lastCue": 592,
+      "topic": "固定检索流程缺少哪三个决定"
+    },
+    {
+      "chapter": 13,
+      "startSeconds": 4161,
+      "firstCue": 593,
+      "lastCue": 598,
+      "topic": "Self-RAG：写到需要证据的地方才发出检索信号"
+    },
+    {
+      "chapter": 13,
+      "startSeconds": 4201,
+      "firstCue": 599,
+      "lastCue": 604,
+      "topic": "同一问题，给每份证据写一个候选续段"
+    },
+    {
+      "chapter": 13,
+      "startSeconds": 4249,
+      "firstCue": 605,
+      "lastCue": 613,
+      "topic": "CRAG：不重训生成器，给证据另设一道判断"
+    },
+    {
+      "chapter": 13,
+      "startSeconds": 4316,
+      "firstCue": 614,
+      "lastCue": 616,
+      "topic": "Search-R1：搜索循环能不能不由人来写"
+    },
+    {
+      "chapter": 13,
+      "startSeconds": 4337,
+      "firstCue": 617,
+      "lastCue": 623,
+      "topic": "比谁年长：同一道题实际搜索了三次"
+    },
+    {
+      "chapter": 13,
+      "startSeconds": 4385,
+      "firstCue": 624,
+      "lastCue": 632,
+      "topic": "训练时，搜索结果怎样回到正在生成的上下文"
+    },
+    {
+      "chapter": 13,
+      "startSeconds": 4443,
+      "firstCue": 633,
+      "lastCue": 636,
+      "topic": "比较的是整套搜索策略的问答表现"
+    },
+    {
+      "chapter": 14,
+      "startSeconds": 4473,
+      "firstCue": 637,
+      "lastCue": 640,
+      "topic": "多了一层决策，原来的排障问题并没有消失。"
+    },
+    {
+      "chapter": 14,
+      "startSeconds": 4503,
+      "firstCue": 641,
+      "lastCue": 643,
+      "topic": "第一处，取回来的是什么。"
+    },
+    {
+      "chapter": 14,
+      "startSeconds": 4522,
+      "firstCue": 644,
+      "lastCue": 647,
+      "topic": "第二处，有了材料，模型读对了吗？"
+    },
+    {
+      "chapter": 14,
+      "startSeconds": 4546,
+      "firstCue": 648,
+      "lastCue": 653,
+      "topic": "第三处，一步错误会怎样传到下一步？"
+    }
+  ],
+  "crossChecks": [
+    "按原站各章真实标题时间分组，再由正文 91 个小节的真实 cue 起点独立还原所用条目；逐项对照分片区间，653 条有字记录顺序覆盖且无重复。",
+    "逐组核对课堂提问与讲者回应；BERT/BART、原论文的图表任务、DPR 的训练数据量与端到端比较，以及难辨学生发言，均与可核材料区分。",
+    "课堂文本已覆盖并不代表每秒音视频已审阅；不据空字幕推断静音。"
+  ],
+  "productionSkill": "technical-video-notes",
+  "coursePagePreview": "#/c/stanford-cs329z-2026/lec/lec03?v=draft",
+  "validation": {
+    "content": {
+      "markers": 654,
+      "nonempty": 653,
+      "chapterHeadings": 14,
+      "noteTimeRanges": 14,
+      "lastNonemptyStart": 4579,
+      "emptyMarker": 4586,
+      "untranscribedTailSeconds": 5,
+      "rawTracked": false
+    },
+    "cueAssignment": "653/653 非空条目已按序分配到 91 个教学小段；首尾对接，无重复。",
+    "build": {
+      "command": "npm run build",
+      "result": "pass"
+    },
+    "rendered": [
+      {
+        "width": 390,
+        "documentWidth": 390,
+        "displayedChapters": 14,
+        "first": "00:00–05:53　课程项目：演示成功一次，能说明什么？",
+        "last": "1:14:29–1:16:26　出了错，回到检索器、阅读器和循环里找原因",
+        "externalPlayback": false
+      },
+      {
+        "width": 1440,
+        "documentWidth": 1440,
+        "displayedChapters": 14,
+        "first": "00:00–05:53　课程项目：演示成功一次，能说明什么？",
+        "last": "1:14:29–1:16:26　出了错，回到检索器、阅读器和循环里找原因",
+        "externalPlayback": false
+      }
+    ]
+  }
+}

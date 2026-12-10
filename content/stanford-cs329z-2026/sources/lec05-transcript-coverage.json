@@ -1,0 +1,865 @@
+{
+  "courseId": "stanford-cs329z-2026",
+  "batch": "P2 / L05",
+  "verifiedOn": "2026-12-09",
+  "primaryKey": {
+    "id": "lec05",
+    "video_url": "https://youtu.be/q0Q-Hy8TTps",
+    "slides_url": "https://web.stanford.edu/class/cs329z/slides/lecture05.pdf"
+  },
+  "videoId": "q0Q-Hy8TTps",
+  "video_url": "https://youtu.be/q0Q-Hy8TTps",
+  "durationSeconds": 4634,
+  "title": "DSPy vs. LangGraph: AI Agent Frameworks Explained | Stanford CS329Z Lecture 5 with Michael Ryan",
+  "speakers": [
+    "Michael Ryan"
+  ],
+  "uploader": "Stanford Online",
+  "collection": {
+    "raw": "raw/p2-lec05/q0Q-Hy8TTps.en.panel.jsonl",
+    "bytes": 135640,
+    "sha256": "3526ba5219d0841a059660149b26c7440757c922d9c2ea7609910bdfd502f582",
+    "actualMethod": "本讲据主负责人已收的原站公开 get_panel 英文转写面板，在本地逐条阅读；没有另抓转录或打开视频。",
+    "publicTextInterface": "/youtubei/v1/get_panel",
+    "trackKind": "英语；本次面板未标明所选轨为人工或 ASR，身份未知。",
+    "verifiedVideoId": "q0Q-Hy8TTps",
+    "primaryKey": {
+      "id": "lec05",
+      "video_url": "https://youtu.be/q0Q-Hy8TTps",
+      "slides_url": "https://web.stanford.edu/class/cs329z/slides/lecture05.pdf"
+    },
+    "rawFormat": "JSONL；保留原始 cue 号码、发布者章节、显示起始秒和文字；无逐条结束时刻。",
+    "chapterIndex": {
+      "raw": "raw/p2-lec05/chapters.json",
+      "bytes": 1024,
+      "sha256": "e289cfc9ed5209a73a1326e1aea082c80e6f5119ce9ac4653bad6926db7d35bc"
+    },
+    "visibleVideoTabsOpened": 0,
+    "playedOrListened": false,
+    "mediaFetched": false,
+    "screenshotsTaken": false
+  },
+  "timeBasis": "章采用发布者章节起点至下一章或末尾空标记；小段按实际 cue 起点。发布者分组保留原编号（例 #535 已在 55:36 说到下章，仍属第 4 章；#646 是对上章 Temporal 的回指）。不按标题反推发言开始时刻。",
+  "chapters": [
+    {
+      "chapter": 1,
+      "title": "Chapter 1: Introduction to agent engineering",
+      "startSeconds": 0,
+      "firstCue": 1,
+      "lastCue": 29,
+      "endExclusive": 170,
+      "topic": "从手写求导说起：框架抽掉了什么",
+      "lastNonemptyCue": 29
+    },
+    {
+      "chapter": 2,
+      "title": "Chapter 2: Framework landscape and pillars",
+      "startSeconds": 170,
+      "firstCue": 30,
+      "lastCue": 79,
+      "endExclusive": 482,
+      "topic": "工程的三个支点，控制权的一条谱系",
+      "lastNonemptyCue": 79
+    },
+    {
+      "chapter": 3,
+      "title": "Chapter 3: Deep dive into DSPy",
+      "startSeconds": 482,
+      "firstCue": 80,
+      "lastCue": 408,
+      "endExclusive": 2540,
+      "topic": "DSPy：谁规定输出，谁决定下一步",
+      "lastNonemptyCue": 408
+    },
+    {
+      "chapter": 4,
+      "title": "Chapter 4: LangGraph workflows",
+      "startSeconds": 2540,
+      "firstCue": 409,
+      "lastCue": 535,
+      "endExclusive": 3336,
+      "topic": "LangGraph：把同一条路径变成一张图",
+      "lastNonemptyCue": 535
+    },
+    {
+      "chapter": 5,
+      "title": "Chapter 5: Open source agent harnesses",
+      "startSeconds": 3336,
+      "firstCue": 536,
+      "lastCue": 596,
+      "endExclusive": 3741,
+      "topic": "现成的智能体运行框架：工具、历史与执行环境",
+      "lastNonemptyCue": 596
+    },
+    {
+      "chapter": 6,
+      "title": "Chapter 6: Orchestration and telemetry",
+      "startSeconds": 3741,
+      "firstCue": 597,
+      "lastCue": 645,
+      "endExclusive": 4067,
+      "topic": "Temporal 与遥测：出了错，谁知道，谁恢复",
+      "lastNonemptyCue": 645
+    },
+    {
+      "chapter": 7,
+      "title": "Chapter 7: Best practices and challenges",
+      "startSeconds": 4067,
+      "firstCue": 646,
+      "lastCue": 732,
+      "endExclusive": 4629,
+      "topic": "实践取舍：先有评测，再为复杂性辩护",
+      "lastNonemptyCue": 731
+    }
+  ],
+  "paragraphCoverage": [
+    {
+      "chapter": 1,
+      "startSeconds": 0,
+      "firstCue": 1,
+      "lastCue": 5,
+      "topic": "先问谁用过 PyTorch"
+    },
+    {
+      "chapter": 1,
+      "startSeconds": 32,
+      "firstCue": 6,
+      "lastCue": 15,
+      "topic": "一行反传没有省掉求导"
+    },
+    {
+      "chapter": 1,
+      "startSeconds": 91,
+      "firstCue": 16,
+      "lastCue": 23,
+      "topic": "要学会判断，不只是记库名"
+    },
+    {
+      "chapter": 1,
+      "startSeconds": 142,
+      "firstCue": 24,
+      "lastCue": 29,
+      "topic": "跟做不是前提"
+    },
+    {
+      "chapter": 2,
+      "startSeconds": 178,
+      "firstCue": 30,
+      "lastCue": 43,
+      "topic": "把系统做出来，和证明它在变好，是两种工作"
+    },
+    {
+      "chapter": 2,
+      "startSeconds": 263,
+      "firstCue": 44,
+      "lastCue": 54,
+      "topic": "分界不在模型调了几次，而在谁决定下一次"
+    },
+    {
+      "chapter": 2,
+      "startSeconds": 334,
+      "firstCue": 55,
+      "lastCue": 65,
+      "topic": "执行哪一步，能否活下去，能否看见经过"
+    },
+    {
+      "chapter": 2,
+      "startSeconds": 406,
+      "firstCue": 66,
+      "lastCue": 79,
+      "topic": "为什么选这几个项目？"
+    },
+    {
+      "chapter": 3,
+      "startSeconds": 488,
+      "firstCue": 80,
+      "lastCue": 89,
+      "topic": "问：可观测性和可靠性到底怎么分？"
+    },
+    {
+      "chapter": 3,
+      "startSeconds": 545,
+      "firstCue": 90,
+      "lastCue": 100,
+      "topic": "DSPy 抽象掉的是哪三件事？"
+    },
+    {
+      "chapter": 3,
+      "startSeconds": 610,
+      "firstCue": 101,
+      "lastCue": 119,
+      "topic": "演示的外部世界是一个小日历"
+    },
+    {
+      "chapter": 3,
+      "startSeconds": 721,
+      "firstCue": 120,
+      "lastCue": 125,
+      "topic": "输出有个名字，还不等于有合法值集合"
+    },
+    {
+      "chapter": 3,
+      "startSeconds": 763,
+      "firstCue": 126,
+      "lastCue": 137,
+      "topic": "问：究竟是谁强制模型遵守签名？又是谁定义情绪？"
+    },
+    {
+      "chapter": 3,
+      "startSeconds": 835,
+      "firstCue": 138,
+      "lastCue": 150,
+      "topic": "把值域写出来，再观察模型实际收到什么"
+    },
+    {
+      "chapter": 3,
+      "startSeconds": 912,
+      "firstCue": 151,
+      "lastCue": 156,
+      "topic": "问：格式错了会一直重试，直到正确吗？"
+    },
+    {
+      "chapter": 3,
+      "startSeconds": 956,
+      "firstCue": 157,
+      "lastCue": 168,
+      "topic": "邮件里缺一项，也应该是可表示的结果"
+    },
+    {
+      "chapter": 3,
+      "startSeconds": 1023,
+      "firstCue": 169,
+      "lastCue": 182,
+      "topic": "问：信里有两个日期，模型从哪里知道要哪个？"
+    },
+    {
+      "chapter": 3,
+      "startSeconds": 1117,
+      "firstCue": 183,
+      "lastCue": 192,
+      "topic": "问：docstring 应该尽量短，还是把细节全写上？"
+    },
+    {
+      "chapter": 3,
+      "startSeconds": 1179,
+      "firstCue": 193,
+      "lastCue": 198,
+      "topic": "问：从签名变成提示，还要再问一次模型吗？"
+    },
+    {
+      "chapter": 3,
+      "startSeconds": 1215,
+      "firstCue": 199,
+      "lastCue": 209,
+      "topic": "同一接口，也可以换一种推理方式"
+    },
+    {
+      "chapter": 3,
+      "startSeconds": 1290,
+      "firstCue": 210,
+      "lastCue": 233,
+      "topic": "问：为什么把系统指令放进说明文字，而不是普通变量？"
+    },
+    {
+      "chapter": 3,
+      "startSeconds": 1417,
+      "firstCue": 234,
+      "lastCue": 248,
+      "topic": "把两次模型调用和一次日历写入装进同一个模块"
+    },
+    {
+      "chapter": 3,
+      "startSeconds": 1511,
+      "firstCue": 249,
+      "lastCue": 261,
+      "topic": "同一段代码跑两封信，核对外部变化"
+    },
+    {
+      "chapter": 3,
+      "startSeconds": 1590,
+      "firstCue": 262,
+      "lastCue": 272,
+      "topic": "换到能在普通硬件上运行的模型，表现会怎样？"
+    },
+    {
+      "chapter": 3,
+      "startSeconds": 1675,
+      "firstCue": 273,
+      "lastCue": 287,
+      "topic": "告诉评测器，哪格给模型看，哪格留着打分"
+    },
+    {
+      "chapter": 3,
+      "startSeconds": 1775,
+      "firstCue": 288,
+      "lastCue": 296,
+      "topic": "一个分数就能排序，一句具体的反馈才便于改"
+    },
+    {
+      "chapter": 3,
+      "startSeconds": 1827,
+      "firstCue": 297,
+      "lastCue": 304,
+      "topic": "先给较小模型记下改动前的分数"
+    },
+    {
+      "chapter": 3,
+      "startSeconds": 1882,
+      "firstCue": 305,
+      "lastCue": 314,
+      "topic": "GEPA 改的是指令，不是写入权重"
+    },
+    {
+      "chapter": 3,
+      "startSeconds": 1948,
+      "firstCue": 315,
+      "lastCue": 326,
+      "topic": "问：这要花多少 token？会不会把评测集背下来了？"
+    },
+    {
+      "chapter": 3,
+      "startSeconds": 2030,
+      "firstCue": 327,
+      "lastCue": 331,
+      "topic": "问：优化好的提示怎么留住，重跑会得到完全一样的结果吗？"
+    },
+    {
+      "chapter": 3,
+      "startSeconds": 2061,
+      "firstCue": 332,
+      "lastCue": 343,
+      "topic": "问：优化会不会产出人看来莫名其妙的一串词？"
+    },
+    {
+      "chapter": 3,
+      "startSeconds": 2140,
+      "firstCue": 344,
+      "lastCue": 358,
+      "topic": "同一库里，让模型自己选择工具"
+    },
+    {
+      "chapter": 3,
+      "startSeconds": 2239,
+      "firstCue": 359,
+      "lastCue": 364,
+      "topic": "咖啡约在课后，还要给已有课程换图标"
+    },
+    {
+      "chapter": 3,
+      "startSeconds": 2280,
+      "firstCue": 365,
+      "lastCue": 374,
+      "topic": "把收件箱交给 RLM，和一次把所有邮件给模型读，不是一回事"
+    },
+    {
+      "chapter": 3,
+      "startSeconds": 2341,
+      "firstCue": 375,
+      "lastCue": 382,
+      "topic": "问：刚才所有邮件究竟进没进上下文？"
+    },
+    {
+      "chapter": 3,
+      "startSeconds": 2391,
+      "firstCue": 383,
+      "lastCue": 393,
+      "topic": "问：模型在哪选？手写提示和优化提示能否同时用？"
+    },
+    {
+      "chapter": 3,
+      "startSeconds": 2451,
+      "firstCue": 394,
+      "lastCue": 405,
+      "topic": "回到投影片下看两次短调用背后的机制"
+    },
+    {
+      "chapter": 3,
+      "startSeconds": 2520,
+      "firstCue": 406,
+      "lastCue": 408,
+      "topic": "问：优化时用的又是哪一个模型？"
+    },
+    {
+      "chapter": 4,
+      "startSeconds": 2542,
+      "firstCue": 409,
+      "lastCue": 422,
+      "topic": "先画执行图，不是先写提示"
+    },
+    {
+      "chapter": 4,
+      "startSeconds": 2629,
+      "firstCue": 423,
+      "lastCue": 431,
+      "topic": "再做同一道邮件题：字段定义不等于执行图"
+    },
+    {
+      "chapter": 4,
+      "startSeconds": 2698,
+      "firstCue": 432,
+      "lastCue": 444,
+      "topic": "只更新 `details`，原来的邮件去哪了？"
+    },
+    {
+      "chapter": 4,
+      "startSeconds": 2780,
+      "firstCue": 445,
+      "lastCue": 452,
+      "topic": "问：边怎么带条件？多画一张图的价值在哪？"
+    },
+    {
+      "chapter": 4,
+      "startSeconds": 2827,
+      "firstCue": 453,
+      "lastCue": 460,
+      "topic": "问：图是框架生成的，还是用户得自己提供？"
+    },
+    {
+      "chapter": 4,
+      "startSeconds": 2871,
+      "firstCue": 461,
+      "lastCue": 473,
+      "topic": "条件边的返回值是下一站，不是日历数据"
+    },
+    {
+      "chapter": 4,
+      "startSeconds": 2949,
+      "firstCue": 474,
+      "lastCue": 482,
+      "topic": "编译后对着实物核对“写了”这一步"
+    },
+    {
+      "chapter": 4,
+      "startSeconds": 3005,
+      "firstCue": 483,
+      "lastCue": 492,
+      "topic": "问：图是不是天生更会管上下文？两个框架差在哪？"
+    },
+    {
+      "chapter": 4,
+      "startSeconds": 3071,
+      "firstCue": 493,
+      "lastCue": 494,
+      "topic": "有标题，不等于真有活动"
+    },
+    {
+      "chapter": 4,
+      "startSeconds": 3085,
+      "firstCue": 495,
+      "lastCue": 504,
+      "topic": "用同一日历来回验证智能体能否改约"
+    },
+    {
+      "chapter": 4,
+      "startSeconds": 3152,
+      "firstCue": 505,
+      "lastCue": 516,
+      "topic": "问：大量数据都要同一输出格式，选哪个？"
+    },
+    {
+      "chapter": 4,
+      "startSeconds": 3213,
+      "firstCue": 517,
+      "lastCue": 520,
+      "topic": "问：能要求先推理吗？不同节点可否用不同模型？"
+    },
+    {
+      "chapter": 4,
+      "startSeconds": 3244,
+      "firstCue": 521,
+      "lastCue": 535,
+      "topic": "问：预置智能体只能是模型和工具的双节点循环吗？"
+    },
+    {
+      "chapter": 5,
+      "startSeconds": 3343,
+      "firstCue": 536,
+      "lastCue": 547,
+      "topic": "把模型包起来的运行框架，有哪些选择？"
+    },
+    {
+      "chapter": 5,
+      "startSeconds": 3421,
+      "firstCue": 548,
+      "lastCue": 555,
+      "topic": "mini-SWE-agent：累加历史，不保留同一个 shell"
+    },
+    {
+      "chapter": 5,
+      "startSeconds": 3480,
+      "firstCue": 556,
+      "lastCue": 568,
+      "topic": "OpenHands、Pi 和 OpenClaw 把“连续性”放在不同地方"
+    },
+    {
+      "chapter": 5,
+      "startSeconds": 3559,
+      "firstCue": 569,
+      "lastCue": 573,
+      "topic": "同一个基座，换个外壳，排行榜也会变"
+    },
+    {
+      "chapter": 5,
+      "startSeconds": 3597,
+      "firstCue": 574,
+      "lastCue": 586,
+      "topic": "Meta-Harness：若连运行框架本身也变成优化对象"
+    },
+    {
+      "chapter": 5,
+      "startSeconds": 3685,
+      "firstCue": 587,
+      "lastCue": 596,
+      "topic": "问：能不能用已有订阅，而不是每个 API 调用另付钱？"
+    },
+    {
+      "chapter": 6,
+      "startSeconds": 3746,
+      "firstCue": 597,
+      "lastCue": 604,
+      "topic": "图中“工作时长”是谁的时钟？"
+    },
+    {
+      "chapter": 6,
+      "startSeconds": 3792,
+      "firstCue": 605,
+      "lastCue": 611,
+      "topic": "Temporal 把执行工作和记住进度分开"
+    },
+    {
+      "chapter": 6,
+      "startSeconds": 3840,
+      "firstCue": 612,
+      "lastCue": 620,
+      "topic": "没有逐行跑 Temporal 教程，直接看执行记录"
+    },
+    {
+      "chapter": 6,
+      "startSeconds": 3908,
+      "firstCue": 621,
+      "lastCue": 632,
+      "topic": "挑图标的 worker 不稳定，能定位到哪一步？"
+    },
+    {
+      "chapter": 6,
+      "startSeconds": 3981,
+      "firstCue": 633,
+      "lastCue": 645,
+      "topic": "不同观测界面分别能答哪类问题？"
+    },
+    {
+      "chapter": 7,
+      "startSeconds": 4073,
+      "firstCue": 646,
+      "lastCue": 660,
+      "topic": "从一个能够调试的窄任务开始"
+    },
+    {
+      "chapter": 7,
+      "startSeconds": 4169,
+      "firstCue": 661,
+      "lastCue": 668,
+      "topic": "失败先能看见，再谈能不能恢复"
+    },
+    {
+      "chapter": 7,
+      "startSeconds": 4215,
+      "firstCue": 669,
+      "lastCue": 678,
+      "topic": "Shepherd：观察者也可以是一个智能体"
+    },
+    {
+      "chapter": 7,
+      "startSeconds": 4286,
+      "firstCue": 679,
+      "lastCue": 691,
+      "topic": "先建评测，才知道重设计是不是改进"
+    },
+    {
+      "chapter": 7,
+      "startSeconds": 4378,
+      "firstCue": 692,
+      "lastCue": 698,
+      "topic": "别拿写代码的榜，证明日历助手好用"
+    },
+    {
+      "chapter": 7,
+      "startSeconds": 4427,
+      "firstCue": 699,
+      "lastCue": 709,
+      "topic": "抽象可以帮人入门，也会挡住错误的来源"
+    },
+    {
+      "chapter": 7,
+      "startSeconds": 4497,
+      "firstCue": 710,
+      "lastCue": 717,
+      "topic": "今天好用的接口，五年后谁维护？"
+    },
+    {
+      "chapter": 7,
+      "startSeconds": 4540,
+      "firstCue": 718,
+      "lastCue": 726,
+      "topic": "从一次搭建，到可以反复做的循环"
+    },
+    {
+      "chapter": 7,
+      "startSeconds": 4596,
+      "firstCue": 727,
+      "lastCue": 731,
+      "topic": "结束时没有再录到课后答疑"
+    },
+    {
+      "chapter": 7,
+      "startSeconds": 4629,
+      "firstCue": 732,
+      "lastCue": 732,
+      "topic": "末项空标记，独立于全部教学段",
+      "kind": "emptyTerminalMarker"
+    }
+  ],
+  "coverage": {
+    "orderedMarkers": 732,
+    "nonemptyCues": 731,
+    "emptyCues": 1,
+    "timedTeachingBlocks": 71,
+    "emptyEndMarker": 4629,
+    "emptyEndMarkerIsNotSpeech": true,
+    "lastSpeechCueStart": 4624,
+    "lastNonemptyCue": 731,
+    "untranscribedTail": [
+      4629,
+      4634
+    ],
+    "untranscribedTailSeconds": 5,
+    "spanSeconds": 4629,
+    "audioChecked": false,
+    "videoFramesChecked": false,
+    "auditedAudioIntervals": [],
+    "unauditedAudioIntervals": [
+      [
+        0,
+        4634
+      ]
+    ],
+    "uncheckedNonemptyCueRanges": [],
+    "inaudibleAtSeconds": [
+      763,
+      2061,
+      2115,
+      2410,
+      2436,
+      3153,
+      3175,
+      3687
+    ],
+    "inaudibleCues": [
+      126,
+      332,
+      340,
+      387,
+      392,
+      506,
+      510,
+      588
+    ],
+    "nonlexicalCues": [
+      337,
+      396
+    ],
+    "scope": "731 条非空记录均已归入教学小段，其中 #337 笑声、#396 非词语发声不是单独的教学论点；原标缺声的局部问题依同段可辨复述处理。首个 cue 标 0 秒，最后一句从 4624 秒起，结束时刻不可知；4629 秒空项后的 5 秒无文字，不推断静音。",
+    "unconfirmedDetails": [
+      "#119 口头对当下型号略有迟疑；#263、#295、#408 分别明确提及 GPT-5.4 Nano 的用途。",
+      "#340 追问片段、#387/#392 插话和 #506/#510 大规模处理问题有缺声，不补写缺词。",
+      "#381 对搜索 Gates 的具体实现是举例，不是逐次执行轨迹；#384 设置函数名为口头近似，不补 API。",
+      "#492 对 LangGraph 优化器、#517 对推理方式的具体接口、#522–524 对 Deep Agents 细节，讲者有保留；#625 口述两秒没有逐项耗时。"
+    ]
+  },
+  "readings": {
+    "requiredListed": 3,
+    "additionalListed": 0,
+    "readInPart": 1,
+    "unreadRequired": 2,
+    "unreadAdditional": 0,
+    "editorialSupplements": 0,
+    "items": [
+      {
+        "sourceId": "reading-lec05-main01",
+        "title": "DSPy: Compiling Declarative Language Model Calls into Self-Improving Pipelines",
+        "tier": "required_listed",
+        "originalHref": "https://arxiv.org/abs/2310.03714",
+        "fixedVersion": "arXiv:2310.03714v1 (2023-10-05)",
+        "raw": "raw/p2-lec05/dspy-2310.03714v1.pdf",
+        "read_scope": "PDF 第 4–6 页 §3.1–3.3（含脚注 4、Predict、模块组合、RAG 筛选），第 6–7 页 §4 三阶段编译，第 7 页 §5，第 8–9 页 §6 与表 1。不是全文精读或 ICLR 终稿对校。",
+        "bytes": 460814,
+        "sha256": "5309836325c3a580b6c176242f49f21ca40e413b0acd514e74b67e16bb1b56bc",
+        "fixedUrl": "https://arxiv.org/pdf/2310.03714v1",
+        "pages": 32,
+        "license": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/"
+      },
+      {
+        "sourceId": "reading-lec05-main02",
+        "title": "LangGraph Overview",
+        "tier": "required_listed",
+        "originalHref": "https://docs.langchain.com/oss/python/langgraph/overview",
+        "fixedVersion": null,
+        "raw": null,
+        "read_scope": "仅核当季课表书目；未读正文或摘要。"
+      },
+      {
+        "sourceId": "reading-lec05-main03",
+        "title": "HarnessTax: How Much Does the Harness Matter for Coding Agents?",
+        "tier": "required_listed",
+        "originalHref": "https://arena.ai/blog/coding-agents-harness-tax",
+        "fixedVersion": null,
+        "raw": null,
+        "read_scope": "仅核当季课表书目；未读正文或摘要。"
+      }
+    ]
+  },
+  "license_mode": "paraphrase_or_close_read_only",
+  "documents": [
+    "lectures/lec05/draft.zh.md",
+    "lectures/lec05/notes.zh.md",
+    "lectures/lec05/materials.zh.md",
+    "lectures/lec05/assets/receipt-gap.svg"
+  ],
+  "execution": "not_run",
+  "productionSkill": "technical-video-notes",
+  "slides": {
+    "raw": "raw/p2-lec05/lecture05.pdf",
+    "bytes": 14413415,
+    "sha256": "51c0176f7956e88339e083c5a404d45fea56af66a5c320aff6e1affd1a454055",
+    "url": "https://web.stanford.edu/class/cs329z/slides/lecture05.pdf",
+    "pages": 132,
+    "bytesAtScheduleHead": 14413415,
+    "readPages": [
+      4,
+      8,
+      12,
+      14,
+      22,
+      27,
+      28,
+      37,
+      38,
+      39,
+      40,
+      41,
+      42,
+      43,
+      44,
+      48,
+      51,
+      57,
+      58,
+      69,
+      72,
+      75,
+      76,
+      77,
+      81,
+      82,
+      83,
+      84,
+      85,
+      89,
+      93,
+      98,
+      108,
+      110,
+      111,
+      122,
+      125,
+      127,
+      128,
+      129,
+      130
+    ],
+    "read_scope": "按 PDF 自 1 起页序，先据标题定位，再读选页；4、8、12、14、22、51 为开场与框架；57–58、76–77 为共享状态与控制流；81–85、89 为运行框架比较；93、98、122、125、127–130 为人类任务时长、执行历史与评测。就地对照 27–28、37–44、48、69、72、75、108、110–111 页的内嵌示例图，不生成或发布截图。其余页仅定位，非逐页精读。",
+    "acquisition": "fetched",
+    "audioVideo": false,
+    "license_mode": "paraphrase_or_close_read_only"
+  },
+  "crossChecks": [
+    {
+      "cueRange": [
+        266,
+        276
+      ],
+      "slidePages": [
+        37,
+        38
+      ],
+      "finding": "课堂合成例为论文委员会会议，备用页示例为剪发；拆分均为 30 训练 / 20 测试，不混用两个事件的日期。"
+    },
+    {
+      "cueRange": [
+        277,
+        325
+      ],
+      "slidePages": [
+        39,
+        40,
+        41,
+        42,
+        43,
+        44
+      ],
+      "finding": "日期、开始时间、时长同时匹配；Gemma 11/20→20/20；100 是第 42 页指标调用预算，不是 token 计数。讲者没报本次实耗。"
+    },
+    {
+      "cueRange": [
+        365,
+        381
+      ],
+      "slidePages": [
+        48
+      ],
+      "finding": "RLM 输入变量与模型实见上下文不同。Gates 答辩的日期只在备用页可定位，不当作口头陈述。"
+    },
+    {
+      "cueRange": [
+        467,
+        503
+      ],
+      "slidePages": [
+        69,
+        72,
+        75
+      ],
+      "finding": "路径条件是事件名、日期、开始时刻齐；改约后课堂与备用页都给下午 3:30–4:00。"
+    },
+    {
+      "cueRange": [
+        597,
+        611
+      ],
+      "slidePages": [
+        93,
+        98
+      ],
+      "finding": "任务时长纵轴按人类用时，不是模型延迟；执行 activity/workflow 的代码与派工、保存历史的服务端区分。"
+    },
+    {
+      "cueRange": [
+        621,
+        628
+      ],
+      "slidePages": [
+        108,
+        111
+      ],
+      "finding": "讲者口述“三次重试”；备用示例前两次失败、第三次成功，共三次尝试、两次重试。无法证明现场执行就是该备用页的运行。"
+    },
+    {
+      "cueRange": [
+        727,
+        732
+      ],
+      "slidePages": [],
+      "finding": "#731 的讲话从 4624 秒起，表示留下答疑；#732 是 4629 秒空标记，之后没有可核问答。"
+    }
+  ]
+}

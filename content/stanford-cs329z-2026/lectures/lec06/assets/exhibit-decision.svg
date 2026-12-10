@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 370" role="img" aria-labelledby="title desc">
+  <title id="title">同一次核对，三个合法出口</title><desc id="desc">两条互不依赖的只读查询先汇合。青鸟有唯一记录，石舟有新线索需只读复核，白塔缺尺寸需人工确认。所有结果只进待审表，不发布。</desc>
+  <style>text{font:18px system-ui,"PingFang SC","Microsoft YaHei",sans-serif;fill:#172e44;text-anchor:middle}.box{fill:#e8f3fa;stroke:#4c6a83;stroke-width:2}.q{fill:#fff4d9}.line{fill:none;stroke:#536d79;stroke-width:2.4}.small{font-size:16px}</style>
+  <defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 10 5 0 10z" fill="#536d79"/></marker></defs>
+  <rect class="box" x="65" y="15" width="200" height="48" rx="6"/><rect class="box" x="375" y="15" width="200" height="48" rx="6"/>
+  <text x="165" y="46">查馆藏目录</text><text x="475" y="46">查借展登记</text>
+  <path class="line" d="M165 63v23h155m155-23v23H320v26" marker-end="url(#arr)"/>
+  <rect class="box q" x="160" y="114" width="320" height="52" rx="6"/><text x="320" y="147">已取得唯一、有效的对应依据？</text>
+  <path class="line" d="M320 166v32H112v25" marker-end="url(#arr)"/><path class="line" d="M320 197v26" marker-end="url(#arr)"/><path class="line" d="M320 198h208v25" marker-end="url(#arr)"/>
+  <rect class="box" x="18" y="225" width="188" height="68" rx="6"/><rect class="box" x="226" y="225" width="188" height="68" rx="6"/><rect class="box" x="434" y="225" width="188" height="68" rx="6"/>
+  <text x="112" y="252">青鸟：已有依据</text><text class="small" x="112" y="279">转入待审表</text><text x="320" y="252">石舟：有新线索</text><text class="small" x="320" y="279">查迁移单再判断</text><text x="528" y="252">白塔：缺少尺寸</text><text class="small" x="528" y="279">停止，标待确认</text>
+  <rect class="box q" x="88" y="317" width="464" height="39" rx="6"/><text class="small" x="320" y="342">权限不随分支变化：只读来源，只写待审表，不发布</text>
+</svg>

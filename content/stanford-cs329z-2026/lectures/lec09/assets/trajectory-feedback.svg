@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 285" width="400" height="285" role="img" aria-labelledby="t d">
+  <title id="t">在同一次录入决策上区分三种训练信号</title>
+  <desc id="d">每行从左到右。监督微调由教师走路径，学生预测教师的动作；结果强化学习和在策略蒸馏都让学生先走，前者按整单判分，后者由教师评估学生访问的每个前缀。</desc>
+  <defs><marker id="arr" viewBox="0 0 10 8" refX="9" refY="4" markerWidth="8" markerHeight="6" orient="auto"><path d="M1 1L8 4 1 7" fill="none" stroke="#486075" stroke-width="1.5"/></marker></defs>
+  <g font-family="system-ui,'PingFang SC','Microsoft YaHei',sans-serif" fill="#203748">
+    <g fill="#eaf2f6" stroke="#abbdc7"><rect x="2" y="2" width="396" height="86" rx="7"/><rect x="2" y="99" width="396" height="86" rx="7"/><rect x="2" y="196" width="396" height="86" rx="7"/></g>
+    <g font-size="18" font-weight="650"><text x="17" y="31">监督微调</text><text x="17" y="128">结果奖励 RL</text><text x="17" y="225">在策略蒸馏</text></g>
+    <g font-size="17"><text x="17" y="66">教师填写登记单</text><text x="17" y="163">学生填写登记单</text><text x="17" y="260">学生填写登记单</text><text x="195" y="66">每步模仿教师的填写</text><text x="195" y="163">交单后对整体打一次分</text><text x="195" y="260">教师逐步评学生的选择</text></g>
+    <g stroke="#486075" stroke-width="2" marker-end="url(#arr)" fill="none"><path d="M145 60h36"/><path d="M145 157h36"/><path d="M145 254h36"/></g>
+  </g>
+</svg>

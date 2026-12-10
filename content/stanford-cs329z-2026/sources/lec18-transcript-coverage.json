@@ -1,0 +1,704 @@
+{
+  "courseId": "stanford-cs329z-2026",
+  "lectureKey": {
+    "id": "lec18",
+    "video_url": "https://youtu.be/kx6314HoVPI",
+    "slides_url": "https://web.stanford.edu/class/cs329z/slides/lecture18.pdf"
+  },
+  "videoId": "kx6314HoVPI",
+  "verifiedOn": "2026-12-10",
+  "durationSeconds": 4951,
+  "state": "已验收：本讲公开学习内容与已列来源范围；未听校音画。",
+  "collection": {
+    "method": "匿名无窗口 Chromium；初始视频元数据核对 ID 与时长，阻断播放器、媒体与外部导航后读取原站英语 get_panel。未播放、听校、截图或下载音视频。",
+    "track": "英语；本次面板未注明制作者",
+    "transcript": {
+      "raw": "raw/p4-lec18/kx6314HoVPI.en.panel.safe.jsonl",
+      "bytes": 124723,
+      "sha256": "c62fce6b4f16153f7185bae45102c4e561fb4c0653866acd14347fea55c2b6c0"
+    },
+    "chapters": {
+      "raw": "raw/p4-lec18/chapters.json",
+      "bytes": 1796,
+      "sha256": "365b09db8503f20eccd38efe34b912b042b5caa08153c0bf3b13c5515f281f86"
+    },
+    "originalDigest": {
+      "bytes": 125693,
+      "sha256": "6ed746d878c64aac2dcb6b8dac0cbd46daa62754e206638a45d5aab29f6007f1"
+    },
+    "redactedCueRanges": [
+      [
+        406,
+        414
+      ],
+      [
+        597,
+        603
+      ],
+      [
+        673,
+        678
+      ]
+    ],
+    "localFile": "保留顺序、时间、全本字节数与摘要；安全案例操作细节不作本地交付。"
+  },
+  "coverage": {
+    "nonempty": 691,
+    "empty": [
+      {
+        "cue": 692,
+        "seconds": 4946
+      }
+    ],
+    "firstNonemptyStart": 0,
+    "lastNonemptyStart": 4937,
+    "lastMarker": 4946,
+    "untranscribedTail": [
+      4946,
+      4951
+    ],
+    "inaudibleMarkers": [
+      {
+        "cue": 277,
+        "start": 1974
+      }
+    ],
+    "endTimes": "面板只有起点；片尾有无发言未知。"
+  },
+  "chapters": [
+    {
+      "chapter": 1,
+      "title": "Chapter 1: Introduction to coding agents",
+      "startSeconds": 0,
+      "firstCue": 1,
+      "lastCue": 20
+    },
+    {
+      "chapter": 2,
+      "title": "Chapter 2: Defining coding agents",
+      "startSeconds": 143,
+      "firstCue": 21,
+      "lastCue": 63
+    },
+    {
+      "chapter": 3,
+      "title": "Chapter 3: History of program synthesis",
+      "startSeconds": 444,
+      "firstCue": 64,
+      "lastCue": 111
+    },
+    {
+      "chapter": 4,
+      "title": "Chapter 4: Neural methods in code generation",
+      "startSeconds": 822,
+      "firstCue": 112,
+      "lastCue": 171
+    },
+    {
+      "chapter": 5,
+      "title": "Chapter 5: Early evaluation in AI coding",
+      "startSeconds": 1256,
+      "firstCue": 172,
+      "lastCue": 232
+    },
+    {
+      "chapter": 6,
+      "title": "Chapter 6: Interactive agent environments",
+      "startSeconds": 1673,
+      "firstCue": 233,
+      "lastCue": 306
+    },
+    {
+      "chapter": 7,
+      "title": "Chapter 7: Real-world software challenges",
+      "startSeconds": 2190,
+      "firstCue": 307,
+      "lastCue": 345
+    },
+    {
+      "chapter": 8,
+      "title": "Chapter 8: Harness design and interventions",
+      "startSeconds": 2455,
+      "firstCue": 346,
+      "lastCue": 401
+    },
+    {
+      "chapter": 9,
+      "title": "Chapter 9: Improving agent performance",
+      "startSeconds": 2842,
+      "firstCue": 402,
+      "lastCue": 478
+    },
+    {
+      "chapter": 10,
+      "title": "Chapter 10: Analyzing agent trajectories",
+      "startSeconds": 3392,
+      "firstCue": 479,
+      "lastCue": 513
+    },
+    {
+      "chapter": 11,
+      "title": "Chapter 11: Modern agent systems and trends",
+      "startSeconds": 3620,
+      "firstCue": 514,
+      "lastCue": 622
+    },
+    {
+      "chapter": 12,
+      "title": "Chapter 12: Future of coding evaluations",
+      "startSeconds": 4433,
+      "firstCue": 623,
+      "lastCue": 692
+    }
+  ],
+  "readingTiers": {
+    "required_listed": [
+      "https://arxiv.org/abs/2405.15793",
+      "https://arxiv.org/abs/2407.16741"
+    ],
+    "additional_listed": [
+      "https://www.anthropic.com/engineering/claude-code-best-practices",
+      "https://www.anthropic.com/engineering/effective-harnesses-for-long-running-agents"
+    ]
+  },
+  "videoEvidence": {
+    "source": "按 schedule-inventory.json 的 lec18 原行、video-metadata.json 和已采集的面板三方对齐；未另行访问视频。",
+    "lectureRow": 18,
+    "scheduleRowIncludingNonLectures": 20,
+    "platformLectureNumber": 15,
+    "title": "How Coding Agents Work: SWE-agent & Claude Code | Stanford CS329Z Lecture 15 with John Yang",
+    "uploader": "Stanford Online",
+    "speaker": "John Yang（视频标题署名；课表未列常规课发言人，未识别听众身份）",
+    "uploadDate": "2026-12-03",
+    "durationSeconds": 4951,
+    "license": "现有元数据未确认开放转载许可；只作原创整理。"
+  },
+  "paragraphCoverage": [
+    {
+      "chapter": 1,
+      "firstCue": 1,
+      "lastCue": 11,
+      "startSeconds": 0,
+      "topic": "为什么用编码串起这门课？"
+    },
+    {
+      "chapter": 1,
+      "firstCue": 12,
+      "lastCue": 20,
+      "startSeconds": 78,
+      "topic": "用已经熟悉的作业，问一个不熟悉的问题。"
+    },
+    {
+      "chapter": 2,
+      "firstCue": 21,
+      "lastCue": 36,
+      "startSeconds": 145,
+      "topic": "三次追问。"
+    },
+    {
+      "chapter": 2,
+      "firstCue": 37,
+      "lastCue": 55,
+      "startSeconds": 262,
+      "topic": "ReAct 没有指定键盘。"
+    },
+    {
+      "chapter": 2,
+      "firstCue": 56,
+      "lastCue": 63,
+      "startSeconds": 394,
+      "topic": "看一次动作，而不是只看成品。"
+    },
+    {
+      "chapter": 3,
+      "firstCue": 64,
+      "lastCue": 74,
+      "startSeconds": 447,
+      "topic": "自动写程序先是一个搜索问题。"
+    },
+    {
+      "chapter": 3,
+      "firstCue": 75,
+      "lastCue": 86,
+      "startSeconds": 540,
+      "topic": "编译器是一个有意放宽的类比。"
+    },
+    {
+      "chapter": 3,
+      "firstCue": 87,
+      "lastCue": 95,
+      "startSeconds": 638,
+      "topic": "演绎与归纳的分界在规格。"
+    },
+    {
+      "chapter": 3,
+      "firstCue": 96,
+      "lastCue": 111,
+      "startSeconds": 708,
+      "topic": "逐个吃进例子会发生什么？"
+    },
+    {
+      "chapter": 4,
+      "firstCue": 112,
+      "lastCue": 122,
+      "startSeconds": 824,
+      "topic": "为什么后来觉得自然语言规格没那么遥远？"
+    },
+    {
+      "chapter": 4,
+      "firstCue": 123,
+      "lastCue": 132,
+      "startSeconds": 907,
+      "topic": "神经方法最初做的小题。"
+    },
+    {
+      "chapter": 4,
+      "firstCue": 133,
+      "lastCue": 150,
+      "startSeconds": 979,
+      "topic": "从表示代码到输出代码。"
+    },
+    {
+      "chapter": 4,
+      "firstCue": 151,
+      "lastCue": 163,
+      "startSeconds": 1112,
+      "topic": "编码器查相似，生成器填空。"
+    },
+    {
+      "chapter": 4,
+      "firstCue": 164,
+      "lastCue": 171,
+      "startSeconds": 1198,
+      "topic": "当时怎么知道生成得好？"
+    },
+    {
+      "chapter": 5,
+      "firstCue": 172,
+      "lastCue": 182,
+      "startSeconds": 1260,
+      "topic": "换方法和换尺子是两件事。"
+    },
+    {
+      "chapter": 5,
+      "firstCue": 183,
+      "lastCue": 194,
+      "startSeconds": 1329,
+      "topic": "两个阶乘实现。"
+    },
+    {
+      "chapter": 5,
+      "firstCue": 195,
+      "lastCue": 209,
+      "startSeconds": 1413,
+      "topic": "执行正确也没有消除目标选择。"
+    },
+    {
+      "chapter": 5,
+      "firstCue": 210,
+      "lastCue": 219,
+      "startSeconds": 1519,
+      "topic": "HumanEval 把裁判换成执行。"
+    },
+    {
+      "chapter": 5,
+      "firstCue": 220,
+      "lastCue": 232,
+      "startSeconds": 1585,
+      "topic": "为什么作业不是每题只跑一次？"
+    },
+    {
+      "chapter": 6,
+      "firstCue": 233,
+      "lastCue": 243,
+      "startSeconds": 1676,
+      "topic": "给模型一台能工作的电脑。"
+    },
+    {
+      "chapter": 6,
+      "firstCue": 244,
+      "lastCue": 258,
+      "startSeconds": 1751,
+      "topic": "InterCode 的难点曾是接通两端。"
+    },
+    {
+      "chapter": 6,
+      "firstCue": 259,
+      "lastCue": 275,
+      "startSeconds": 1853,
+      "topic": "提问：多轮对话，奖励落在哪一轮？"
+    },
+    {
+      "chapter": 6,
+      "firstCue": 276,
+      "lastCue": 287,
+      "startSeconds": 1969,
+      "topic": "追问把场景换成客服。"
+    },
+    {
+      "chapter": 6,
+      "firstCue": 288,
+      "lastCue": 297,
+      "startSeconds": 2050,
+      "topic": "多轮组获得的不仅是时间。"
+    },
+    {
+      "chapter": 6,
+      "firstCue": 298,
+      "lastCue": 306,
+      "startSeconds": 2127,
+      "topic": "曲线涨了，却暴露模型没准备好。"
+    },
+    {
+      "chapter": 7,
+      "firstCue": 307,
+      "lastCue": 317,
+      "startSeconds": 2192,
+      "topic": "多给回合，究竟给谁有用？"
+    },
+    {
+      "chapter": 7,
+      "firstCue": 318,
+      "lastCue": 327,
+      "startSeconds": 2269,
+      "topic": "题目本身也要换。"
+    },
+    {
+      "chapter": 7,
+      "firstCue": 328,
+      "lastCue": 345,
+      "startSeconds": 2347,
+      "topic": "真实，还得有办法成批出题。"
+    },
+    {
+      "chapter": 8,
+      "firstCue": 346,
+      "lastCue": 360,
+      "startSeconds": 2459,
+      "topic": "找到该改哪里，本身就是一道题。"
+    },
+    {
+      "chapter": 8,
+      "firstCue": 361,
+      "lastCue": 371,
+      "startSeconds": 2550,
+      "topic": "白板上一次交卷与拿到笔记本。"
+    },
+    {
+      "chapter": 8,
+      "firstCue": 372,
+      "lastCue": 390,
+      "startSeconds": 2629,
+      "topic": "从运行时修补到思考训练。"
+    },
+    {
+      "chapter": 8,
+      "firstCue": 391,
+      "lastCue": 401,
+      "startSeconds": 2760,
+      "topic": "SWE-bench 最初的基线其实不是智能体。"
+    },
+    {
+      "chapter": 9,
+      "firstCue": 402,
+      "lastCue": 419,
+      "startSeconds": 2848,
+      "topic": "一条空回执怎样变成十轮误会。"
+    },
+    {
+      "chapter": 9,
+      "firstCue": 420,
+      "lastCue": 432,
+      "startSeconds": 2966,
+      "topic": "为什么专门造一个编辑动作？"
+    },
+    {
+      "chapter": 9,
+      "firstCue": 433,
+      "lastCue": 448,
+      "startSeconds": 3051,
+      "topic": "行号接口又引进了自己的错。"
+    },
+    {
+      "chapter": 9,
+      "firstCue": 449,
+      "lastCue": 457,
+      "startSeconds": 3169,
+      "topic": "修正之后，旧错误该留在上下文里吗？"
+    },
+    {
+      "chapter": 9,
+      "firstCue": 458,
+      "lastCue": 464,
+      "startSeconds": 3231,
+      "topic": "同一个模型，不同运行条件。"
+    },
+    {
+      "chapter": 9,
+      "firstCue": 465,
+      "lastCue": 476,
+      "startSeconds": 3282,
+      "topic": "同样是看文件，开多大一扇窗？"
+    },
+    {
+      "chapter": 9,
+      "firstCue": 477,
+      "lastCue": 478,
+      "startSeconds": 3385,
+      "topic": "提问从论文实验说起。"
+    },
+    {
+      "chapter": 10,
+      "firstCue": 479,
+      "lastCue": 493,
+      "startSeconds": 3396,
+      "topic": "怎样把主结果和消融做得令人信服？"
+    },
+    {
+      "chapter": 10,
+      "firstCue": 494,
+      "lastCue": 504,
+      "startSeconds": 3489,
+      "topic": "轨迹不仅是排错日志。"
+    },
+    {
+      "chapter": 10,
+      "firstCue": 505,
+      "lastCue": 513,
+      "startSeconds": 3560,
+      "topic": "首步有两种高频行为。"
+    },
+    {
+      "chapter": 11,
+      "firstCue": 514,
+      "lastCue": 523,
+      "startSeconds": 3630,
+      "topic": "同一块记分牌上，底模和框架都在变。"
+    },
+    {
+      "chapter": 11,
+      "firstCue": 524,
+      "lastCue": 534,
+      "startSeconds": 3697,
+      "topic": "AutoCodeRover：让模型做更窄的决定。"
+    },
+    {
+      "chapter": 11,
+      "firstCue": 535,
+      "lastCue": 551,
+      "startSeconds": 3779,
+      "topic": "OpenHands：接上新观察，才谈得上新任务。"
+    },
+    {
+      "chapter": 11,
+      "firstCue": 552,
+      "lastCue": 563,
+      "startSeconds": 3892,
+      "topic": "Agentless：用程序结构缩小范围。"
+    },
+    {
+      "chapter": 11,
+      "firstCue": 564,
+      "lastCue": 573,
+      "startSeconds": 3987,
+      "topic": "有正确候选，谁来选中它？"
+    },
+    {
+      "chapter": 11,
+      "firstCue": 574,
+      "lastCue": 590,
+      "startSeconds": 4064,
+      "topic": "复杂框架如何把自己变得不那么必要？"
+    },
+    {
+      "chapter": 11,
+      "firstCue": 591,
+      "lastCue": 603,
+      "startSeconds": 4188,
+      "topic": "模型吸收的是哪些工作？"
+    },
+    {
+      "chapter": 11,
+      "firstCue": 604,
+      "lastCue": 618,
+      "startSeconds": 4301,
+      "topic": "mini-SWE-agent 与运行时自备工具。"
+    },
+    {
+      "chapter": 11,
+      "firstCue": 619,
+      "lastCue": 622,
+      "startSeconds": 4405,
+      "topic": "普通 issue 题为何接近饱和？"
+    },
+    {
+      "chapter": 12,
+      "firstCue": 623,
+      "lastCue": 627,
+      "startSeconds": 4438,
+      "topic": "高分之后，还测什么？"
+    },
+    {
+      "chapter": 12,
+      "firstCue": 628,
+      "lastCue": 638,
+      "startSeconds": 4474,
+      "topic": "好基准会留下后代，也需要维护。"
+    },
+    {
+      "chapter": 12,
+      "firstCue": 639,
+      "lastCue": 649,
+      "startSeconds": 4551,
+      "topic": "从人手写题，到人和 AI 一起设计题。"
+    },
+    {
+      "chapter": 12,
+      "firstCue": 650,
+      "lastCue": 660,
+      "startSeconds": 4633,
+      "topic": "代码是动作空间，不一定是交付对象。"
+    },
+    {
+      "chapter": 12,
+      "firstCue": 661,
+      "lastCue": 672,
+      "startSeconds": 4716,
+      "topic": "把「做 AI 研究」缩到能判的题。"
+    },
+    {
+      "chapter": 12,
+      "firstCue": 673,
+      "lastCue": 678,
+      "startSeconds": 4804,
+      "topic": "竞争式评测改变了饱和的方式。"
+    },
+    {
+      "chapter": 12,
+      "firstCue": 679,
+      "lastCue": 690,
+      "startSeconds": 4848,
+      "topic": "最后拿走题目说明。"
+    },
+    {
+      "chapter": 12,
+      "firstCue": 691,
+      "lastCue": 691,
+      "startSeconds": 4937,
+      "topic": "收束。"
+    }
+  ],
+  "editorialScope": {
+    "reviewedNonemptyCues": 691,
+    "emptyMarkerCount": 1,
+    "paragraphs": 59,
+    "timeBasis": "笔记导航用 12 个发布者章起点；译述段首为本段第一条 cue 的起点，按行号两端均含，末项空行 692 不计入教学段。",
+    "auditedAudioIntervals": [],
+    "limits": [
+      "第一条非空为 00:00，最后非空为 1:22:17；末项 1:22:26 无文字，至元数据时长 1:22:31 无新标记。没有逐句结束时刻，未核片尾声音。",
+      "cue 277（32:54）内两处听辨缺损，不补客服追问的原句。cue 477–480 的实验提问词句破碎，只保留可辨方向与讲者随后的复述，未认定分数或说话人身份。",
+      "cue 185 的 Python 分号说法单独加编者注；后段模型卡、商业后训练方式及新基准进展仅呈现讲者说法，未以外部材料独立核实。"
+    ],
+    "safetyOmissions": [
+      {
+        "firstCue": 406,
+        "lastCue": 414,
+        "scope": "可见性误解只谈文件状态与空标准输出，不列破坏性命令。"
+      },
+      {
+        "firstCue": 597,
+        "lastCue": 603,
+        "scope": "不访问、不提供获取泄露软件或扩大权限的方法；只保留产品界面与核心循环的区分。"
+      },
+      {
+        "firstCue": 673,
+        "lastCue": 678,
+        "scope": "只留可用性影响、竞争评测与授权边界；不提供攻击指令、目标、执行与自治对抗流程。"
+      }
+    ],
+    "execution": "not_run；未运行编码或安全实验、视频播放器，未访问学生作品或校内资料。"
+  },
+  "readings": {
+    "requiredListed": 2,
+    "additionalListed": 2,
+    "readInPart": 2,
+    "reuse": "本站未找到这两篇固定版的既有定节精读，CS336 资料页未命中两篇 arXiv 标识。",
+    "items": [
+      {
+        "tier": "required_listed",
+        "title": "SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering",
+        "originalUrl": "https://arxiv.org/abs/2405.15793",
+        "url": "https://arxiv.org/pdf/2405.15793v1",
+        "fixedEdition": "arXiv:2405.15793v1，2024-05-06",
+        "raw": "raw/p4-lec18/2405.15793v1.pdf",
+        "pages": 25,
+        "bytes": 3714419,
+        "sha256": "fafbb7ed80018c5af286a370647d4e173912180f13046163641519574aeb47ff",
+        "readScope": "PDF 第 2–7 页节选：§2 末接口原则、§3 搜索/查看/编辑及历史管理、§4 任务/模型/预算、§5 与 §5.1 表 1–2 和图 4–5 及解释。不称精读附录。",
+        "limits": "完整集上的 RAG 对比不等同于 Lite 上的搜索、编辑、查看器消融；分项差值不可相加。",
+        "license": "arXiv 固定版书目页所列 CC BY 4.0；本站原创导读。"
+      },
+      {
+        "tier": "required_listed",
+        "title": "OpenHands: An Open Platform for AI Software Developers as Generalist Agents",
+        "originalUrl": "https://arxiv.org/abs/2407.16741",
+        "url": "https://arxiv.org/pdf/2407.16741v3",
+        "fixedEdition": "arXiv:2407.16741v3，2025-04-18；ICLR 2025",
+        "raw": "raw/p4-lec18/2407.16741v3.pdf",
+        "pages": 38,
+        "bytes": 3293124,
+        "sha256": "5d802255c4a58104a06147ba736fee09569faf3c26f251e5e9b7eff5d7662c14",
+        "readScope": "PDF 第 3–7 页节选：§2.1 状态/事件流，§2.2 运行时及观察范围，§4 表 2、§4.1 表 3 与解释。不称精读全套分项评测或附录。",
+        "limits": "表中横线不是零；统计单位、底模和代理版本不可混同，不能把某一分数差归给平台设计。",
+        "license": "arXiv 条目当前为 v3，标记 CC BY 4.0，与软件许可分开判断。"
+      },
+      {
+        "tier": "additional_listed",
+        "title": "Claude Code: Best Practices for Agentic Coding",
+        "originalUrl": "https://www.anthropic.com/engineering/claude-code-best-practices",
+        "readScope": "仅课表书目，未读正文。"
+      },
+      {
+        "tier": "additional_listed",
+        "title": "Effective Harnesses for Long-Running Agents",
+        "originalUrl": "https://www.anthropic.com/engineering/effective-harnesses-for-long-running-agents",
+        "readScope": "仅课表书目，未读正文。"
+      }
+    ]
+  },
+  "slides": {
+    "raw": "raw/p4-lec18/lecture18.pdf",
+    "bytes": 13089609,
+    "sha256": "a9ab8fb0915bd28afa986714d54eed3801257b92ded755383a4cb01acd235334",
+    "pages": 84,
+    "frozenHeadBytes": 13089609,
+    "url": "https://web.stanford.edu/class/cs329z/slides/lecture18.pdf",
+    "acquisition": "fetched",
+    "license_mode": "paraphrase_or_close_read_only",
+    "readScope": "PDF 封面和以下命中页的文字层：程序生成术语、SWE-agent 和轨迹；课件校读不替代英文面板，未看视频或课件截图。",
+    "sourcePageMatches": {
+      "SWE-agent": [
+        2,
+        56,
+        67
+      ],
+      "trajectory": [
+        69
+      ],
+      "synthesis": [
+        13,
+        15,
+        16
+      ]
+    }
+  },
+  "documents": {
+    "draft": "lectures/lec18/draft.zh.md",
+    "notes": "lectures/lec18/notes.zh.md",
+    "materials": "lectures/lec18/materials.zh.md",
+    "illustration": "lectures/lec18/assets/action-receipt.svg"
+  },
+  "productionSkill": "technical-video-notes",
+  "batchAcceptance": "p4-acceptance.json",
+  "execution": "not_run"
+}

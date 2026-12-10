@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="360" viewBox="0 0 680 360" role="img" aria-labelledby="t d">
+  <title id="t">两方各自认领一份登记簿，整合者按设备编号去重</title>
+  <desc id="d">甲乙可并行查不同窗口，虽然记录不相交，设备却有重叠。交付编号能查出重复的 K8，交付两份总数不能。</desc>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 10 5 0 10Z" fill="#42596e"/></marker></defs>
+  <g font-family="system-ui, 'PingFang SC', 'Microsoft YaHei', sans-serif" text-anchor="middle" fill="#192f40">
+    <g stroke="#648392" stroke-width="2" fill="#edf5f6"><rect x="25" y="60" width="278" height="98" rx="10"/><rect x="377" y="60" width="278" height="98" rx="10"/></g>
+    <text x="340" y="32" font-size="23" font-weight="700">可以分头查记录，不能分头决定总数</text>
+    <g font-size="21" font-weight="600"><text x="164" y="98">甲 · 东窗口登记簿</text><text x="516" y="98">乙 · 西窗口登记簿</text></g>
+    <g font-size="20"><text x="164" y="135">交付 K3、K8</text><text x="516" y="135">交付 K8、K9</text></g>
+    <g fill="none" stroke="#42596e" stroke-width="3" marker-end="url(#a)"><path d="M164 159v30h90v28"/><path d="M516 159v30h-90v28"/></g>
+    <rect x="127" y="223" width="426" height="104" rx="10" fill="#fff3db" stroke="#9c742a" stroke-width="2"/>
+    <text x="340" y="266" font-size="23" font-weight="700">整合者 · 按设备编号合并</text><text x="340" y="304" font-size="20">K3、K8、K9 → 3 台，而不是 4 台</text>
+  </g>
+</svg>

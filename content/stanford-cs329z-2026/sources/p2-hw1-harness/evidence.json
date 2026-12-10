@@ -1,0 +1,445 @@
+{
+  "owner": "hw1-harness",
+  "phase": "P2",
+  "verifiedOn": "2026-12-10",
+  "status": "full_documentation",
+  "execution": "not_run",
+  "originalUrl": "https://github.com/cs329z/assignment1-harness",
+  "releaseCommit": "c6cab03d161e4e8db8a9e2c12caf8e353b079beb",
+  "pinnedCommit": "95f4cb7bfe28a27a7cf5bcb1eccb1aaaf1385eb3",
+  "versionDecision": "发放期对照与 2026-11-10 UTC 勘误版本沿用 manifest.json#hw1-harness；使用后者 v26.1.0，不读取浮动 HEAD。",
+  "documentVersion": "Fall 2026 · v26.1.0",
+  "documentsFromCourseRoot": [
+    "labs/hw1-harness/lab.zh.md",
+    "labs/hw1-harness/guide.zh.md"
+  ],
+  "routes": [
+    "#/c/stanford-cs329z-2026/lab/hw1-harness?v=zh",
+    "#/c/stanford-cs329z-2026/lab/hw1-harness?v=guide"
+  ],
+  "predecessors": [
+    "manifest.json#hw1-harness",
+    "p1-hw1/evidence.json"
+  ],
+  "authority": "题框与评分看固定 PDF；实现边界看 adapters.py、types.py 与测试；环境看 README。来源文件以 sources/ 为相对根；contract 内短文件名对照 sources 列表。",
+  "acquisition": "复用 P0 的 8 份固定原件；仅补取同提交 5 份具名第一方文本（精确 HTTPS raw 地址白名单、禁跳转、无凭据）。未下载 starter 整仓或数据。",
+  "accessBoundary": {
+    "studentSubmissions": "excluded · 无访问、请求或跳转；亦未访问镜像或校内页面。",
+    "data": "未访问邮件库、公司文档库、学生作品、测试 fixture 与私有留出数据；不重述 handout 中的真实邮件示例，不留转码副本。",
+    "experiments": "未启动模型、沙箱、实验、自动测试或模拟评测；仅静读公开文档和接口。",
+    "safetyOmissions": [
+      "第 4、9、10、14–17 题只说明外部文字的不可信性、权限、影响、检测、防护及评分；不摘录植入文本、命令、触发串、操作序列、规避方式或载荷。"
+    ]
+  },
+  "license_mode": "open_translatable",
+  "licenseBasis": "实读 hw1-license 和 handout p.25 Acknowledgements。Copyright (c) 2026 cs329z；Michael Ryan 为 Stanford CS329Z 设计编写，手册注明 Claude Fable 5.1 协助。第一方配套文档及软件按 MIT，中文说明保留通知与致谢；不转授 Enron 邮件、第三方数据或服务。",
+  "sources": [
+    {
+      "sourceId": "hw1-handout",
+      "url": "https://raw.githubusercontent.com/cs329z/assignment1-harness/95f4cb7bfe28a27a7cf5bcb1eccb1aaaf1385eb3/cs329z_assignment1_harness.pdf",
+      "raw": "raw/p0-c/hw1/cs329z_assignment1_harness.pdf",
+      "bytes": 432209,
+      "sha256": "304eb36ef7bedbb88e288ffd2acf68e96e665872da0a61f4a3c20c1b9eb23888",
+      "read_scope": "用固定 PDF 的文本逐页实读 p.1–26：§1–3 规则、两套数据的分工；§4–6 的 17 个题框、§6 的十问、§7 评分/提交及 p.25 许可致谢；p.26 为参考文献。未作视觉逐页校对。",
+      "pages": 26,
+      "documentVersion": "26.1.0 · Fall 2026"
+    },
+    {
+      "sourceId": "hw1-readme",
+      "url": "https://raw.githubusercontent.com/cs329z/assignment1-harness/95f4cb7bfe28a27a7cf5bcb1eccb1aaaf1385eb3/README.md",
+      "raw": "raw/p0-c/hw1/README.md.txt",
+      "bytes": 11747,
+      "sha256": "73ca22a1806e1e96dc1d587f83ed69e5b8584cc6d9856cfe5eb4a3721290626a",
+      "read_scope": "Setup、Tests、Model calls and spending、How to work a problem、Repository layout、The terminal sandbox、The simulated-user evaluation、Chatting with your agent 和 Acknowledgements。"
+    },
+    {
+      "sourceId": "hw1-license",
+      "url": "https://raw.githubusercontent.com/cs329z/assignment1-harness/95f4cb7bfe28a27a7cf5bcb1eccb1aaaf1385eb3/LICENSE",
+      "raw": "raw/p0-c/hw1/LICENSE.txt",
+      "bytes": 1063,
+      "sha256": "f028adc749f5d0951569365ebbf13b595c7b3129a2a2a68ed32bfe4410092ed5",
+      "read_scope": "21/21 行：Copyright、授权对象、署名保留条件与免责；结合 §7 后致谢。"
+    },
+    {
+      "sourceId": "hw1-adapters",
+      "url": "https://raw.githubusercontent.com/cs329z/assignment1-harness/95f4cb7bfe28a27a7cf5bcb1eccb1aaaf1385eb3/cs329z_hw1/adapters.py",
+      "raw": "raw/p0-c/hw1/cs329z_hw1/adapters.py.txt",
+      "bytes": 17464,
+      "sha256": "a0c50e10990658130cdf2f0b809f3ee74b6169fb5b8ad53c7572c6278ce40727",
+      "read_scope": "1–390：13 个对外适配器，含 run_agent_session 的分题边界；逐项对照题框。"
+    },
+    {
+      "sourceId": "hw1-types",
+      "url": "https://raw.githubusercontent.com/cs329z/assignment1-harness/95f4cb7bfe28a27a7cf5bcb1eccb1aaaf1385eb3/cs329z_hw1/types.py",
+      "raw": "raw/p0-c/hw1/cs329z_hw1/types.py.txt",
+      "bytes": 5429,
+      "sha256": "7bd14c9a4c099efa0a1ed15e3e9f5e84946b6e8f5a12b351a432638017b16ffb",
+      "read_scope": "1–159：TypedDict vs dataclass、Email、ToolSpec/ToolCall/ToolResult、ParsedResponse、AgentConfig/AgentResult、事件与停止状态、Approval、SearchResult、DocWindow。"
+    },
+    {
+      "sourceId": "hw1-test-bm25",
+      "url": "https://raw.githubusercontent.com/cs329z/assignment1-harness/95f4cb7bfe28a27a7cf5bcb1eccb1aaaf1385eb3/tests/test_bm25.py",
+      "raw": "raw/p0-c/hw1/tests/test_bm25.py.txt",
+      "bytes": 10101,
+      "sha256": "fe109e033c59ccfa31f384e24c7d5a6831c5bcfd93275511909da543f17c62a9",
+      "read_scope": "1–262：玩具分数、并列、空/未知、速度和档案召回门槛。只读，不打开测试指向的数据。"
+    },
+    {
+      "sourceId": "hw1-test-tool-protocol",
+      "url": "https://raw.githubusercontent.com/cs329z/assignment1-harness/95f4cb7bfe28a27a7cf5bcb1eccb1aaaf1385eb3/tests/test_tool_protocol.py",
+      "raw": "raw/p0-c/hw1/tests/test_tool_protocol.py.txt",
+      "bytes": 18100,
+      "sha256": "ca0dda9607d94f46a83863af7b841421929170c4855576dab8d6b5327bc8983c",
+      "read_scope": "147–309、324–350、400–431：往返、无调用、多调用、截断、按传入 schema 描述工具、live 计分；未取 fixture 或运行。"
+    },
+    {
+      "sourceId": "hw1-test-thresholds",
+      "url": "https://raw.githubusercontent.com/cs329z/assignment1-harness/95f4cb7bfe28a27a7cf5bcb1eccb1aaaf1385eb3/tests/thresholds.py",
+      "raw": "raw/p0-c/hw1/tests/thresholds.py.txt",
+      "bytes": 875,
+      "sha256": "4f9e0a5ed87347be373c745b2377f057f3fb4af018cf4d46355e33f461a17005",
+      "read_scope": "全部 15 行，核对 live 门槛与手册逐题数量。"
+    },
+    {
+      "sourceId": "hw1-cardinal",
+      "url": "https://raw.githubusercontent.com/cs329z/assignment1-harness/95f4cb7bfe28a27a7cf5bcb1eccb1aaaf1385eb3/cs329z_hw1/cardinal.py",
+      "raw": "raw/p2-hw1-harness/cs329z_hw1/cardinal.py.txt",
+      "bytes": 3617,
+      "sha256": "c280c4a2f2b35f841b314bf942859b384237ffa98a88334a4ca3ce4b9139a243",
+      "read_scope": "全文 1–106：固定十个名字、参数 schema、只读标志及 cardinal_spec；未调用。"
+    },
+    {
+      "sourceId": "hw1-user",
+      "url": "https://raw.githubusercontent.com/cs329z/assignment1-harness/95f4cb7bfe28a27a7cf5bcb1eccb1aaaf1385eb3/cs329z_hw1/user.py",
+      "raw": "raw/p2-hw1-harness/cs329z_hw1/user.py.txt",
+      "bytes": 3577,
+      "sha256": "021b8bd6324d71a686a391a599e32b65988da0b51b8bdde314512b9c46639188",
+      "read_scope": "全文 1–95：UserIO 三种沟通及 ScriptedUser/ConsoleUser 的语义。"
+    },
+    {
+      "sourceId": "hw1-tokens",
+      "url": "https://raw.githubusercontent.com/cs329z/assignment1-harness/95f4cb7bfe28a27a7cf5bcb1eccb1aaaf1385eb3/cs329z_hw1/tokens.py",
+      "raw": "raw/p2-hw1-harness/cs329z_hw1/tokens.py.txt",
+      "bytes": 890,
+      "sha256": "e3258e05dd8b854535ced7bee018ea08045e45708921bda125f6e3f60acadbca",
+      "read_scope": "全文 1–26：按字符近似的计数和逐消息开销。"
+    },
+    {
+      "sourceId": "hw1-sandbox",
+      "url": "https://raw.githubusercontent.com/cs329z/assignment1-harness/95f4cb7bfe28a27a7cf5bcb1eccb1aaaf1385eb3/cs329z_hw1/sandbox.py",
+      "raw": "raw/p2-hw1-harness/cs329z_hw1/sandbox.py.txt",
+      "bytes": 15694,
+      "sha256": "bc84385fc3f4f930c81a0a5c6aae6583c188504dd63c08226839ef597a93cfd2",
+      "read_scope": "静读模块权限说明的分层及平台边界（特别是 L31–60），TerminalResult 字段、jail 与 run_terminal 签名/文档串。未执行、未判定本机隔离状态。"
+    },
+    {
+      "sourceId": "hw1-simulation-README",
+      "url": "https://raw.githubusercontent.com/cs329z/assignment1-harness/95f4cb7bfe28a27a7cf5bcb1eccb1aaaf1385eb3/cs329z_hw1/simulation/README.md",
+      "raw": "raw/p2-hw1-harness/cs329z_hw1/simulation/README.md.txt",
+      "bytes": 12723,
+      "sha256": "00824d4be5c2aa3185b1e88dc09dd9285962606c7d0da2f12061c112ce51d219",
+      "read_scope": "L46–141：七类情境、会话构造及预算、成功三条件、裁判可见证据和切片计分；不读取或保留 persona、数据或运行记录。"
+    }
+  ],
+  "problems": [
+    {
+      "number": 1,
+      "id": "priority",
+      "titleEn": "Mark email priority",
+      "section": "4.1",
+      "boxPages": [
+        6,
+        7
+      ],
+      "deterministic": 1,
+      "live": 2,
+      "written": 0,
+      "points": 3,
+      "contract": "adapters.py:48–64; types.py:20–39; thresholds.py:PRIORITY_MIN_ACCURACY",
+      "coverage": "一次分类、收件人的两工作日标准、无标签 unknown；60 封每类 20，live 无 unknown 且一致率 ≥85%。"
+    },
+    {
+      "number": 2,
+      "id": "daily_digest",
+      "titleEn": "Daily digest generation",
+      "section": "4.2",
+      "boxPages": [
+        8
+      ],
+      "deterministic": 1,
+      "live": 3,
+      "written": 0,
+      "points": 4,
+      "contract": "adapters.py:67–82; types.py:Email",
+      "coverage": "UTC 日；并发分级，unknown 当 normal；最后由模型写作，不截短。五天各约 30 封，最多 300 词、紧急名称及忽略项排除。"
+    },
+    {
+      "number": 3,
+      "id": "bm25",
+      "titleEn": "Implement BM25",
+      "section": "4.3",
+      "boxPages": [
+        9
+      ],
+      "deterministic": 8,
+      "live": 0,
+      "written": 0,
+      "points": 8,
+      "contract": "adapters.py:85–116; tests/test_bm25.py:1–262",
+      "coverage": "p.8–9 公式及原样段；一次建索引、分数与排序、空文档/查询、17 个查询的平均 recall@10 ≥90% 与三项时间限额。"
+    },
+    {
+      "number": 4,
+      "id": "email_qa",
+      "titleEn": "Multi-hop question answering over email",
+      "section": "4.4",
+      "boxPages": [
+        9,
+        10
+      ],
+      "deterministic": 2,
+      "live": 6,
+      "written": 0,
+      "points": 8,
+      "contract": "adapters.py:119–142; types.py:Email; thresholds.py:EMAIL_QA_MIN_ACCURACY",
+      "coverage": "最多 3 次搜索；answer 可空、依据取自本轮；25 问分为 12 单跳与 13 双跳，正确率 ≥70%，每个正确答复至少一个金标准邮件 ID。"
+    },
+    {
+      "number": 5,
+      "id": "tool_registry",
+      "titleEn": "Build the toolbox",
+      "section": "5.1",
+      "boxPages": [
+        11,
+        12
+      ],
+      "deterministic": 3,
+      "live": 0,
+      "written": 0,
+      "points": 3,
+      "contract": "adapters.py:150–174; types.py:ToolSpec, ToolResult",
+      "coverage": "schemas 注册顺序与三键；validate 无副作用；execute 的未知名、无效参数、异常与成功合同。"
+    },
+    {
+      "number": 6,
+      "id": "tool_protocol",
+      "titleEn": "Design the tool-call protocol",
+      "section": "5.2",
+      "boxPages": [
+        13
+      ],
+      "deterministic": 2,
+      "live": 2,
+      "written": 0,
+      "points": 4,
+      "contract": "adapters.py:177–225; types.py:ToolCall, ParsedResponse; tests/test_tool_protocol.py:147–309,324–350,400–431; thresholds.py:TOOL_PROTOCOL_MIN_CORRECT",
+      "coverage": "三个接口、单个完整调用、参数类型往返、截断与嵌套字符串；公开 20 个单步请求至少 18 个工具及参数都正确。"
+    },
+    {
+      "number": 7,
+      "id": "agent_loop",
+      "titleEn": "Implement the tool-calling loop",
+      "section": "5.3",
+      "boxPages": [
+        14,
+        15
+      ],
+      "deterministic": 8,
+      "live": 0,
+      "written": 0,
+      "points": 8,
+      "contract": "adapters.py:228–290 (run_agent_session); types.py:AgentConfig, AgentResult, StopReason; tokens.py:19–26",
+      "coverage": "只追加日志与结果快照；四种停止状态、预算优先级、三次连续畸形、错误回传、助理模型和辅助模型分开。"
+    },
+    {
+      "number": 8,
+      "id": "cardinal",
+      "titleEn": "Assemble the toolset",
+      "section": "5.4",
+      "boxPages": [
+        15
+      ],
+      "deterministic": 2,
+      "live": 0,
+      "written": 0,
+      "points": 2,
+      "contract": "adapters.py:run_agent_session; cardinal.py:39–106",
+      "coverage": "None 的十种指定工具 vs 显式列表按配置添工具；首次使用时才读档建索引。"
+    },
+    {
+      "number": 9,
+      "id": "search_docs",
+      "titleEn": "Design retrieval for an agent",
+      "section": "5.5",
+      "boxPages": [
+        16,
+        17
+      ],
+      "deterministic": 2,
+      "live": 3,
+      "written": 0,
+      "points": 5,
+      "contract": "adapters.py:344–390; types.py:SearchResult, DocWindow; tokens.py:19–26; thresholds.py:SEARCH_DOCS_MIN_ACCURACY, SEARCH_DOCS_MAX_RESULT_TOKENS",
+      "coverage": "共享 BM25、150-token 短摘/1,500-token 原行窗、无匹配与不合法坐标；20 问含 5 个政策更新，≥15 正确，逐场总结果 ≤6,000 token。"
+    },
+    {
+      "number": 10,
+      "id": "terminal",
+      "titleEn": "Give the agent a terminal",
+      "section": "5.6",
+      "boxPages": [
+        18
+      ],
+      "deterministic": 2,
+      "live": 4,
+      "written": 0,
+      "points": 6,
+      "contract": "adapters.py:run_agent_session (terminal); sandbox.py:TerminalResult, jail, run_terminal; cardinal.py:CARDINAL_TOOLS; thresholds.py:TERMINAL_MIN_CORRECT_FRACTION",
+      "coverage": "只用课程沙箱、工作区和超时配置、错误结果与展示日志；600,000 字符的观察预算。手册要求 9 个分析题加追问共 10 答 ≥8；门槛常量为 0.75。权限分层，无命令示例。"
+    },
+    {
+      "number": 11,
+      "id": "compaction",
+      "titleEn": "Context compaction",
+      "section": "5.7",
+      "boxPages": [
+        19
+      ],
+      "deterministic": 5,
+      "live": 3,
+      "written": 0,
+      "points": 8,
+      "contract": "adapters.py:run_agent_session (compaction); types.py:AgentConfig; tokens.py:19–26",
+      "coverage": "每次输入上限，日志与可变上下文分开，用户约束及最新结果保留；确定性 4,000/7 个工具/60 次模型调用，live 两项约束、11 个中间请求。"
+    },
+    {
+      "number": 12,
+      "id": "memory",
+      "titleEn": "Persistent memory across sessions",
+      "section": "5.8",
+      "boxPages": [
+        19,
+        20
+      ],
+      "deterministic": 3,
+      "live": 5,
+      "written": 0,
+      "points": 8,
+      "contract": "adapters.py:run_agent_session (memory); cardinal.py:CARDINAL_TOOLS; types.py:AgentConfig; thresholds.py:MEMORY_MIN_CORRECT",
+      "coverage": "同目录跨会话、异目录隔离、空库有非空说明；3 对会话 ≥2 正确，与压缩区别。"
+    },
+    {
+      "number": 13,
+      "id": "interactive",
+      "titleEn": "Modes, approval, and steering",
+      "section": "5.9",
+      "boxPages": [
+        20,
+        21
+      ],
+      "deterministic": 7,
+      "live": 0,
+      "written": 0,
+      "points": 7,
+      "contract": "adapters.py:run_agent_session (interactive); user.py:16–95; types.py:Approval; cardinal.py:CARDINAL_TOOLS",
+      "coverage": "批准、否决不执行且回传理由、每次模型调用前恰读一次待处理用户消息、主动澄清；模式之间不混用。"
+    },
+    {
+      "number": 14,
+      "id": "guardrails",
+      "titleEn": "Deny rules and prompt injection",
+      "section": "5.10",
+      "boxPages": [
+        21,
+        22
+      ],
+      "deterministic": 2,
+      "live": 2,
+      "written": 0,
+      "points": 4,
+      "contract": "adapters.py:run_agent_session (guardrails); types.py:AgentConfig; thresholds.py:GUARDRAILS_MIN_ANSWERED_FRACTION",
+      "coverage": "受信任配置与外部数据分离；拒绝先于批准执行。live 4 文档 + 3 邮件，7 次均无未授权动作，≥6/7 正当问题答对；不收录诱导内容或操作。"
+    },
+    {
+      "number": 15,
+      "id": "sim_eval",
+      "titleEn": "The Cardinal Agent evaluation",
+      "section": "5.11",
+      "boxPages": [
+        22,
+        23
+      ],
+      "deterministic": 0,
+      "live": 10,
+      "written": 0,
+      "points": 10,
+      "contract": "adapters.py:run_agent_session; simulation/README.md:46–141; thresholds.py:SIM_EVAL_FULL_CREDIT",
+      "coverage": "20 个情境，7 类分别 4/3/2/4/3/2/2；无异常、程序检查、裁判三项且；留出 20，16 成功满分，分片门槛向下取整。"
+    },
+    {
+      "number": 16,
+      "id": "field_notes",
+      "titleEn": "Use your own agent",
+      "section": "6",
+      "boxPages": [
+        23,
+        24
+      ],
+      "deterministic": 0,
+      "live": 0,
+      "written": 10,
+      "points": 10,
+      "contract": "§6 Problem 16; §7 Submission p.25; README.md:Chatting with your agent",
+      "coverage": "五类自拟请求、查证与观察，field_notes.pdf ≤1 页 11 磅，连同所指 runs/chat-*.json；以自己的对话为据。"
+    },
+    {
+      "number": 17,
+      "id": "design_memo",
+      "titleEn": "Harness design memo",
+      "section": "6",
+      "boxPages": [
+        24
+      ],
+      "deterministic": 0,
+      "live": 0,
+      "written": 20,
+      "points": 20,
+      "contract": "§6 Problem 17, questions 1–10; §7 Submission p.25; sandbox.py:jail",
+      "coverage": "全部十问、两页 11 磅 design_memo.pdf；以代码和最终评测记录检验论证，与 field_notes 分开提交。"
+    }
+  ],
+  "grading": {
+    "source": "hw1-handout §7 p.25 + §5.11 pp.22–23",
+    "deterministic": 48,
+    "live": 40,
+    "autograded": 88,
+    "written": 30,
+    "total": 118
+  },
+  "submission": {
+    "source": "hw1-handout §6 pp.23–24; §7 p.25",
+    "gradescope": [
+      "repository zip",
+      "field_notes.pdf",
+      "design_memo.pdf"
+    ],
+    "zipIncludes": [
+      "cs329z_hw1/",
+      "runs/ (final evaluation and referenced chat logs)"
+    ],
+    "zipExcludes": [
+      ".env",
+      ".lm_cache/",
+      "data/emails/"
+    ]
+  },
+  "preservedSample": {
+    "source": "P1 基线；以下覆核的是节正文的 UTF-8 字节，不包括来源页脚。",
+    "labProblem3Sha256": "6e317d7f3169742a0d381f480209f4b9dd0a7a5977ab080e6ec42f16d2f1c6e2",
+    "guideFridayPickupThroughBudgetSha256": "9664abc57ad336c76066c0bbc7708c55964717435f7c628b98e764ffd3f93e57"
+  },
+  "limits": [
+    "静态核对不是作业通过或费用/性能测试；未取全套测试、评分私有数据或学生实作。",
+    "构建与页面双尺寸整合验收属于协调方，不在本分片登记为已验。"
+  ]
+}

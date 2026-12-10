@@ -1,0 +1,988 @@
+{
+  "courseId": "stanford-cs329z-2026",
+  "batch": "P2 / L06",
+  "verifiedOn": "2026-12-09",
+  "videoId": "JC_pLC5EX_w",
+  "durationSeconds": 4611,
+  "primaryKey": {
+    "id": "lec06",
+    "video_url": "https://youtu.be/JC_pLC5EX_w",
+    "slides_url": "https://web.stanford.edu/class/cs329z/slides/lecture06.pdf"
+  },
+  "video_url": "https://youtu.be/JC_pLC5EX_w",
+  "source": "课程表三元组 → Stanford Online 英语 get_panel 转写；本讲作者仅离线读取原件。",
+  "collection": {
+    "actualMethod": "主负责人取得原站英语转写面板；本讲基于离线结构化原件核读。",
+    "publicTextInterface": "/youtubei/v1/get_panel",
+    "verifiedVideoId": "JC_pLC5EX_w",
+    "rawFormat": "每行保留原 cue、chapter、startSeconds、显示时间和文字；未补造逐条结束时刻。",
+    "trackKind": "英语，面板未标明本次选中的制作者/轨身份；不推定人工或自动。",
+    "visibleVideoTabsOpened": 0,
+    "mediaFetched": false,
+    "playedOrListened": false,
+    "screenshotsTaken": false,
+    "primaryKey": {
+      "id": "lec06",
+      "video_url": "https://youtu.be/JC_pLC5EX_w",
+      "slides_url": "https://web.stanford.edu/class/cs329z/slides/lecture06.pdf"
+    },
+    "raw": "raw/p2-lec06/JC_pLC5EX_w.en.panel.jsonl",
+    "bytes": 131357,
+    "sha256": "524e5771bbcaabeb64724928bf2b0d093594f936640593c467b2fe85af2871b2",
+    "publisherChapterMetadata": {
+      "raw": "raw/p2-lec06/chapters.json",
+      "bytes": 2149,
+      "sha256": "165444a72479c5611a74b825db8c607b4d6a78c08cdb4459d16f9624f8f67a6a"
+    }
+  },
+  "timeBasis": "发布者章界；章内段落定位至原始 cue 起点；按面板顺序归属，提前转题不挪章，空标记不算讲解。",
+  "chapters": [
+    {
+      "chapter": 1,
+      "title": "Chapter 1: Introduction: design patterns for agents",
+      "startSeconds": 0,
+      "firstCue": 1,
+      "lastCue": 34,
+      "endExclusive": 209,
+      "topic": "模式不是装上就能用的部件"
+    },
+    {
+      "chapter": 2,
+      "title": "Chapter 2: Review: workflows vs. agents",
+      "startSeconds": 209,
+      "firstCue": 35,
+      "lastCue": 62,
+      "endExclusive": 405,
+      "topic": "控制下一步的是程序还是模型？"
+    },
+    {
+      "chapter": 3,
+      "title": "Chapter 3: Anthropic's 5 workflow patterns",
+      "startSeconds": 405,
+      "firstCue": 63,
+      "lastCue": 139,
+      "endExclusive": 894,
+      "topic": "五种工作流：谁决定分支、何时给反馈？"
+    },
+    {
+      "chapter": 4,
+      "title": "Chapter 4: Composing patterns: STORM case study",
+      "startSeconds": 894,
+      "firstCue": 140,
+      "lastCue": 235,
+      "endExclusive": 1537,
+      "topic": "STORM：为花莲地震写一篇带出处的长文"
+    },
+    {
+      "chapter": 5,
+      "title": "Chapter 5: Archon: automated workflow search",
+      "startSeconds": 1537,
+      "firstCue": 236,
+      "lastCue": 307,
+      "endExclusive": 2020,
+      "topic": "Archon：在预算内搜索工作流"
+    },
+    {
+      "chapter": 6,
+      "title": "Chapter 6: Agent patterns: ReAct",
+      "startSeconds": 2020,
+      "firstCue": 308,
+      "lastCue": 341,
+      "endExclusive": 2261,
+      "topic": "ReAct：一次查错怎样改变下次查询？"
+    },
+    {
+      "chapter": 7,
+      "title": "Chapter 7: Reflexion, CRITIC & limits of self-correction",
+      "startSeconds": 2261,
+      "firstCue": 342,
+      "lastCue": 410,
+      "endExclusive": 2725,
+      "topic": "Reflexion 与 CRITIC：回头看，凭什么知道错了？"
+    },
+    {
+      "chapter": 8,
+      "title": "Chapter 8: CodeAct: code as actions",
+      "startSeconds": 2725,
+      "firstCue": 411,
+      "lastCue": 445,
+      "endExclusive": 2949,
+      "topic": "CodeAct：动作可以是一段程序"
+    },
+    {
+      "chapter": 9,
+      "title": "Chapter 9: Plan-then-execute: ReWOO & LLMCompiler",
+      "startSeconds": 2949,
+      "firstCue": 446,
+      "lastCue": 505,
+      "endExclusive": 3343,
+      "topic": "先计划再执行：依赖明确以后，谁还需要作决定？"
+    },
+    {
+      "chapter": 10,
+      "title": "Chapter 10: Context engineering principles",
+      "startSeconds": 3343,
+      "firstCue": 506,
+      "lastCue": 536,
+      "endExclusive": 3549,
+      "topic": "上下文工程：让这一轮看见该看的东西"
+    },
+    {
+      "chapter": 11,
+      "title": "Chapter 11: Event logs & memory offloading",
+      "startSeconds": 3549,
+      "firstCue": 537,
+      "lastCue": 575,
+      "endExclusive": 3800,
+      "topic": "事件日志和记忆外置：存过，不等于每次都要发"
+    },
+    {
+      "chapter": 12,
+      "title": "Chapter 12: Compaction vs. observation masking",
+      "startSeconds": 3800,
+      "firstCue": 576,
+      "lastCue": 615,
+      "endExclusive": 4050,
+      "topic": "摘要与观察遮蔽：省的是哪种开销？"
+    },
+    {
+      "chapter": 13,
+      "title": "Chapter 13: Context isolation: subagents & skills",
+      "startSeconds": 4050,
+      "firstCue": 616,
+      "lastCue": 658,
+      "endExclusive": 4325,
+      "topic": "上下文隔离：委派调查和按需展开技能"
+    },
+    {
+      "chapter": 14,
+      "title": "Chapter 14: Pi harness case study & Q&A",
+      "startSeconds": 4325,
+      "firstCue": 659,
+      "lastCue": 701,
+      "endExclusive": 4606,
+      "topic": "Pi：从四个默认工具看一个运行框架"
+    }
+  ],
+  "coverage": {
+    "orderedMarkers": 701,
+    "nonemptyCues": 700,
+    "emptyCues": 1,
+    "firstSpeechCue": 1,
+    "lastSpeechCue": 700,
+    "lastSpeechCueStart": 4602,
+    "emptyEndMarkerCue": 701,
+    "emptyEndMarker": 4606,
+    "emptyEndMarkerIsNotSpeech": true,
+    "untranscribedTail": [
+      4606,
+      4611
+    ],
+    "untranscribedTailSeconds": 5,
+    "spanSeconds": 4606,
+    "auditedAudioIntervals": [],
+    "auditedVideoIntervals": [],
+    "uncheckedAudioVideoInterval": [
+      0,
+      4611
+    ],
+    "uncheckedNonemptyCueRanges": [],
+    "unknownSpeechEnd": "只给显示起点；末条实词没有经音画确认的结束时刻，空标记及其后不能推定为静音。",
+    "inaudibleAtSeconds": [
+      157
+    ],
+    "transcriptionLimits": [
+      {
+        "firstCue": 26,
+        "lastCue": 26,
+        "startSeconds": 157,
+        "note": "显式 [INAUDIBLE] 与疑词；依教师复述定位为定制是否有例外。"
+      },
+      {
+        "firstCue": 190,
+        "lastCue": 193,
+        "startSeconds": 1223,
+        "note": "学生原话断裂，教师确认问题为多智能体比较。"
+      },
+      {
+        "firstCue": 199,
+        "lastCue": 201,
+        "startSeconds": 1282,
+        "note": "export 疑为对 expert 或图中部件的转写，按复述保留循环次数的提问。"
+      },
+      {
+        "firstCue": 206,
+        "lastCue": 213,
+        "startSeconds": 1324,
+        "note": "3.0 walkers 等多处失真；只归纳学生可辨片段及教师确认的问题，不补全发言。"
+      },
+      {
+        "firstCue": 221,
+        "lastCue": 222,
+        "startSeconds": 1440,
+        "note": "学生对不同视角深度的短插话不完整，以教师回应确定语义。"
+      },
+      {
+        "firstCue": 261,
+        "lastCue": 262,
+        "startSeconds": 1704,
+        "note": "学生问排序的原句不流畅，按讲者复述。"
+      },
+      {
+        "firstCue": 280,
+        "lastCue": 283,
+        "startSeconds": 1839,
+        "note": "提问末句不清，按讲者确认是生成器回答的差异。"
+      },
+      {
+        "firstCue": 341,
+        "lastCue": 341,
+        "startSeconds": 2258,
+        "note": "此前讲者姓名的转写不确定，不据此署名。"
+      },
+      {
+        "firstCue": 438,
+        "lastCue": 439,
+        "startSeconds": 2901,
+        "note": "讲者自我修正轮数结论，不把个别模型回忆表述为全体必然。"
+      },
+      {
+        "firstCue": 448,
+        "lastCue": 457,
+        "startSeconds": 2965,
+        "note": "方法名以课件 ReWOO 为准；饮品专名从原面板不能独立定拼，第 48 页图中文字印作 The Hennchata，正文区分课件补正与发言。"
+      },
+      {
+        "firstCue": 642,
+        "lastCue": 645,
+        "startSeconds": 4224,
+        "note": "技能清单提问部分失真，以教师复述回应。"
+      }
+    ],
+    "timedTeachingBlocks": 84,
+    "boundaryNotes": [
+      "第 4 章内部 cue 232 (25:13) 已开始 Archon；不把发言后移到第 5 章起点 25:37。",
+      "cue 340 与 341 均为 37:38，后者已开始 Reflexion；不把重复起点当重复或空 cue。",
+      "最后一项 701 空标记与最后一句提醒（cue 700）分别登记。"
+    ]
+  },
+  "readings": {
+    "requiredListed": 3,
+    "additionalListed": 2,
+    "requiredReadInPart": 1,
+    "additionalReadInPart": 0,
+    "unreadRequired": 2,
+    "unreadAdditional": 2,
+    "editorialSupplement": 0,
+    "items": [
+      {
+        "sourceId": "reading-lec06-main01",
+        "title": "ReAct: Synergizing Reasoning and Acting in Language Models",
+        "tier": "required_listed",
+        "originalHref": "https://arxiv.org/abs/2210.03629",
+        "edition": "arXiv:2210.03629v3 (2023-03-10); ICLR 2023",
+        "fixedUrl": "https://arxiv.org/pdf/2210.03629v3",
+        "raw": "raw/p2-lec06/react-2210.03629v3.pdf",
+        "readScope": "实读 PDF 第 1–6 页（含 §2、§3.1–3.3、表 1–2 与示意图周围正文），第 7 页图 3 与 §4 开头。图 1 示意不据抽取乱码反推细节；第 8–33 页未精读。公开导读限 §2–3、图 3。",
+        "license_mode": "paraphrase_or_close_read_only",
+        "bytes": 633805,
+        "sha256": "f285b0971ae4a790e402fb93966bed3adde2cf0a04977d08b2b40d6ab0cace69",
+        "pages": 33
+      },
+      {
+        "sourceId": "reading-lec06-main02",
+        "title": "Building Effective AI Agents",
+        "tier": "required_listed",
+        "originalHref": "https://www.anthropic.com/engineering/building-effective-agents",
+        "edition": null,
+        "fixedUrl": null,
+        "raw": null,
+        "readScope": "只核 reading-map 当季书目和栏别，未读摘要、正文；未核固定版本。",
+        "license_mode": "paraphrase_or_close_read_only"
+      },
+      {
+        "sourceId": "reading-lec06-main03",
+        "title": "Context Engineering",
+        "tier": "required_listed",
+        "originalHref": "https://www.langchain.com/blog/context-engineering-for-agents",
+        "edition": null,
+        "fixedUrl": null,
+        "raw": null,
+        "readScope": "只核 reading-map 当季书目和栏别，未读摘要、正文；未核固定版本。",
+        "license_mode": "paraphrase_or_close_read_only"
+      },
+      {
+        "sourceId": "reading-lec06-additional01",
+        "title": "Reflexion: Language Agents with Verbal Reinforcement Learning",
+        "tier": "additional_listed",
+        "originalHref": "https://arxiv.org/abs/2303.11366",
+        "edition": null,
+        "fixedUrl": null,
+        "raw": null,
+        "readScope": "只核 reading-map 当季书目和栏别，未读摘要、正文；未核固定版本。",
+        "license_mode": "paraphrase_or_close_read_only"
+      },
+      {
+        "sourceId": "reading-lec06-additional02",
+        "title": "Executable Code Actions Elicit Better LLM Agents",
+        "tier": "additional_listed",
+        "originalHref": "https://arxiv.org/abs/2402.01030",
+        "edition": null,
+        "fixedUrl": null,
+        "raw": null,
+        "readScope": "只核 reading-map 当季书目和栏别，未读摘要、正文；未核固定版本。",
+        "license_mode": "paraphrase_or_close_read_only"
+      }
+    ]
+  },
+  "paragraphCoverage": [
+    {
+      "chapter": 1,
+      "firstCue": 1,
+      "lastCue": 11,
+      "startSeconds": 0,
+      "topic": "从单例说起"
+    },
+    {
+      "chapter": 1,
+      "firstCue": 12,
+      "lastCue": 24,
+      "startSeconds": 70,
+      "topic": "本讲要做三次判断"
+    },
+    {
+      "chapter": 1,
+      "firstCue": 25,
+      "lastCue": 34,
+      "startSeconds": 150,
+      "topic": "提问：难道什么都得重新定制？"
+    },
+    {
+      "chapter": 2,
+      "firstCue": 35,
+      "lastCue": 49,
+      "startSeconds": 209,
+      "topic": "画一条控制权的谱"
+    },
+    {
+      "chapter": 2,
+      "firstCue": 50,
+      "lastCue": 57,
+      "startSeconds": 304,
+      "topic": "有循环也可能是工作流"
+    },
+    {
+      "chapter": 2,
+      "firstCue": 58,
+      "lastCue": 62,
+      "startSeconds": 368,
+      "topic": "同是 IT 工单，两种委托"
+    },
+    {
+      "chapter": 3,
+      "firstCue": 63,
+      "lastCue": 72,
+      "startSeconds": 407,
+      "topic": "先看五个名字之间的关系"
+    },
+    {
+      "chapter": 3,
+      "firstCue": 73,
+      "lastCue": 85,
+      "startSeconds": 475,
+      "topic": "串链是在用时延买可分解性"
+    },
+    {
+      "chapter": 3,
+      "firstCue": 86,
+      "lastCue": 98,
+      "startSeconds": 552,
+      "topic": "路由不是让所有分支开工"
+    },
+    {
+      "chapter": 3,
+      "firstCue": 99,
+      "lastCue": 107,
+      "startSeconds": 631,
+      "topic": "并行的第一种：任务早就切好了"
+    },
+    {
+      "chapter": 3,
+      "firstCue": 108,
+      "lastCue": 113,
+      "startSeconds": 688,
+      "topic": "并行的第二种：同题多答再表决"
+    },
+    {
+      "chapter": 3,
+      "firstCue": 114,
+      "lastCue": 123,
+      "startSeconds": 727,
+      "topic": "调度者决定这次到底要几个人"
+    },
+    {
+      "chapter": 3,
+      "firstCue": 124,
+      "lastCue": 139,
+      "startSeconds": 803,
+      "topic": "评价者的意见要能改变下一稿"
+    },
+    {
+      "chapter": 4,
+      "firstCue": 140,
+      "lastCue": 149,
+      "startSeconds": 897,
+      "topic": "真实工作流：为一个主题研究并写作"
+    },
+    {
+      "chapter": 4,
+      "firstCue": 150,
+      "lastCue": 158,
+      "startSeconds": 972,
+      "topic": "先不急着写段落：还有谁会问不一样的问题？"
+    },
+    {
+      "chapter": 4,
+      "firstCue": 159,
+      "lastCue": 162,
+      "startSeconds": 1039,
+      "topic": "直接起草提纲的路并没有取消"
+    },
+    {
+      "chapter": 4,
+      "firstCue": 163,
+      "lastCue": 170,
+      "startSeconds": 1064,
+      "topic": "为什么选视角属于派工，不只是并行"
+    },
+    {
+      "chapter": 4,
+      "firstCue": 171,
+      "lastCue": 179,
+      "startSeconds": 1109,
+      "topic": "换一个观察尺度，还有三种模式"
+    },
+    {
+      "chapter": 4,
+      "firstCue": 180,
+      "lastCue": 181,
+      "startSeconds": 1163,
+      "topic": "提问：这是纯离线写作吗？"
+    },
+    {
+      "chapter": 4,
+      "firstCue": 182,
+      "lastCue": 188,
+      "startSeconds": 1177,
+      "topic": "提问：左边已经有提纲，右边还在忙什么？"
+    },
+    {
+      "chapter": 4,
+      "firstCue": 189,
+      "lastCue": 198,
+      "startSeconds": 1218,
+      "topic": "提问：多个智能体的系统怎么比？"
+    },
+    {
+      "chapter": 4,
+      "firstCue": 199,
+      "lastCue": 205,
+      "startSeconds": 1282,
+      "topic": "提问：一段采访到底循环几次？"
+    },
+    {
+      "chapter": 4,
+      "firstCue": 206,
+      "lastCue": 212,
+      "startSeconds": 1324,
+      "topic": "追问：谁来宣布专家已经答得够好？"
+    },
+    {
+      "chapter": 4,
+      "firstCue": 213,
+      "lastCue": 222,
+      "startSeconds": 1380,
+      "topic": "回答：可以加主管，不等于 STORM 加了"
+    },
+    {
+      "chapter": 4,
+      "firstCue": 223,
+      "lastCue": 231,
+      "startSeconds": 1456,
+      "topic": "看结果时分清比较对象"
+    },
+    {
+      "chapter": 4,
+      "firstCue": 232,
+      "lastCue": 235,
+      "startSeconds": 1513,
+      "topic": "话题已经转到 Archon"
+    },
+    {
+      "chapter": 5,
+      "firstCue": 236,
+      "lastCue": 241,
+      "startSeconds": 1542,
+      "topic": "用基准上的实际表现改选结构"
+    },
+    {
+      "chapter": 5,
+      "firstCue": 242,
+      "lastCue": 249,
+      "startSeconds": 1584,
+      "topic": "生成、融合、批评和排序不是同一动作"
+    },
+    {
+      "chapter": 5,
+      "firstCue": 250,
+      "lastCue": 257,
+      "startSeconds": 1639,
+      "topic": "验证器先给理由，再决定怎样修"
+    },
+    {
+      "chapter": 5,
+      "firstCue": 258,
+      "lastCue": 260,
+      "startSeconds": 1684,
+      "topic": "提问：这些角色各自如何训练？"
+    },
+    {
+      "chapter": 5,
+      "firstCue": 261,
+      "lastCue": 266,
+      "startSeconds": 1704,
+      "topic": "提问：模型真的会排序吗？"
+    },
+    {
+      "chapter": 5,
+      "firstCue": 267,
+      "lastCue": 278,
+      "startSeconds": 1742,
+      "topic": "数学例：从二十个答案到一个答案"
+    },
+    {
+      "chapter": 5,
+      "firstCue": 279,
+      "lastCue": 283,
+      "startSeconds": 1837,
+      "topic": "提问：不同生成器真会给出不一样的解吗？"
+    },
+    {
+      "chapter": 5,
+      "firstCue": 284,
+      "lastCue": 292,
+      "startSeconds": 1867,
+      "topic": "提问：模型总觉得还有一点要想，不收敛怎么办？"
+    },
+    {
+      "chapter": 5,
+      "firstCue": 293,
+      "lastCue": 298,
+      "startSeconds": 1920,
+      "topic": "提问：融合器是不是只负责同种模型的输出？"
+    },
+    {
+      "chapter": 5,
+      "firstCue": 299,
+      "lastCue": 307,
+      "startSeconds": 1957,
+      "topic": "预算是结论的一部分"
+    },
+    {
+      "chapter": 6,
+      "firstCue": 308,
+      "lastCue": 313,
+      "startSeconds": 2022,
+      "topic": "把观察送回来以后，谁决定做什么？"
+    },
+    {
+      "chapter": 6,
+      "firstCue": 314,
+      "lastCue": 319,
+      "startSeconds": 2070,
+      "topic": "Apple Remote 题：三个貌似合理的办法都错了"
+    },
+    {
+      "chapter": 6,
+      "firstCue": 320,
+      "lastCue": 325,
+      "startSeconds": 2118,
+      "topic": "同名条目怎样触发一次有效改查"
+    },
+    {
+      "chapter": 6,
+      "firstCue": 326,
+      "lastCue": 334,
+      "startSeconds": 2162,
+      "topic": "提示学会与训练学会不是同一条曲线"
+    },
+    {
+      "chapter": 6,
+      "firstCue": 335,
+      "lastCue": 341,
+      "startSeconds": 2229,
+      "topic": "比较有无推理，要选同一个对手"
+    },
+    {
+      "chapter": 7,
+      "firstCue": 342,
+      "lastCue": 353,
+      "startSeconds": 2267,
+      "topic": "Reflexion：别只把失败再做一遍"
+    },
+    {
+      "chapter": 7,
+      "firstCue": 354,
+      "lastCue": 362,
+      "startSeconds": 2344,
+      "topic": "括号题：数目对得上，还不够"
+    },
+    {
+      "chapter": 7,
+      "firstCue": 363,
+      "lastCue": 369,
+      "startSeconds": 2402,
+      "topic": "把旧记录给它，和把教训也给它，有差别吗？"
+    },
+    {
+      "chapter": 7,
+      "firstCue": 370,
+      "lastCue": 379,
+      "startSeconds": 2453,
+      "topic": "没有新证据的自纠，可能把对的改错"
+    },
+    {
+      "chapter": 7,
+      "firstCue": 380,
+      "lastCue": 387,
+      "startSeconds": 2531,
+      "topic": "提问：记忆容量和模型表现有对照吗？"
+    },
+    {
+      "chapter": 7,
+      "firstCue": 388,
+      "lastCue": 391,
+      "startSeconds": 2571,
+      "topic": "提问：框架怎样触发反思？"
+    },
+    {
+      "chapter": 7,
+      "firstCue": 392,
+      "lastCue": 404,
+      "startSeconds": 2599,
+      "topic": "提问：如果模型内部已在做，项目还怎么研究？"
+    },
+    {
+      "chapter": 7,
+      "firstCue": 405,
+      "lastCue": 410,
+      "startSeconds": 2677,
+      "topic": "CRITIC 的变化发生在检查者身上"
+    },
+    {
+      "chapter": 8,
+      "firstCue": 411,
+      "lastCue": 420,
+      "startSeconds": 2729,
+      "topic": "CodeAct 改的是动作的表示"
+    },
+    {
+      "chapter": 8,
+      "firstCue": 421,
+      "lastCue": 431,
+      "startSeconds": 2806,
+      "topic": "把四次重复比较交给程序"
+    },
+    {
+      "chapter": 8,
+      "firstCue": 432,
+      "lastCue": 439,
+      "startSeconds": 2874,
+      "topic": "成功率和轮数分开读"
+    },
+    {
+      "chapter": 8,
+      "firstCue": 440,
+      "lastCue": 445,
+      "startSeconds": 2916,
+      "topic": "提问：工具会不会无意间暴露过多？"
+    },
+    {
+      "chapter": 9,
+      "firstCue": 446,
+      "lastCue": 458,
+      "startSeconds": 2952,
+      "topic": "ReWOO：先写带空位的计划"
+    },
+    {
+      "chapter": 9,
+      "firstCue": 459,
+      "lastCue": 472,
+      "startSeconds": 3043,
+      "topic": "worker 不再逐步询问“接下来该查什么”"
+    },
+    {
+      "chapter": 9,
+      "firstCue": 473,
+      "lastCue": 484,
+      "startSeconds": 3134,
+      "topic": "LLMCompiler：让独立的查询先走"
+    },
+    {
+      "chapter": 9,
+      "firstCue": 485,
+      "lastCue": 487,
+      "startSeconds": 3206,
+      "topic": "计划并非一定要画成图"
+    },
+    {
+      "chapter": 9,
+      "firstCue": 488,
+      "lastCue": 493,
+      "startSeconds": 3232,
+      "topic": "提问：说工作流是动态的，怎样改计划？"
+    },
+    {
+      "chapter": 9,
+      "firstCue": 494,
+      "lastCue": 505,
+      "startSeconds": 3274,
+      "topic": "回看推理与行动这一组模式"
+    },
+    {
+      "chapter": 10,
+      "firstCue": 506,
+      "lastCue": 516,
+      "startSeconds": 3348,
+      "topic": "调用模型之前，输入是在哪里拼起来的？"
+    },
+    {
+      "chapter": 10,
+      "firstCue": 517,
+      "lastCue": 526,
+      "startSeconds": 3414,
+      "topic": "放得下，和能用它推理，是两件事"
+    },
+    {
+      "chapter": 10,
+      "firstCue": 527,
+      "lastCue": 536,
+      "startSeconds": 3483,
+      "topic": "压短以后，还是在做同一个任务吗？"
+    },
+    {
+      "chapter": 11,
+      "firstCue": 537,
+      "lastCue": 546,
+      "startSeconds": 3551,
+      "topic": "OpenHands：把一次交互记成事件而不是一条巨大提示"
+    },
+    {
+      "chapter": 11,
+      "firstCue": 547,
+      "lastCue": 556,
+      "startSeconds": 3619,
+      "topic": "日志不裁，裁的是本轮给模型看的视图"
+    },
+    {
+      "chapter": 11,
+      "firstCue": 557,
+      "lastCue": 560,
+      "startSeconds": 3681,
+      "topic": "把观察者接在事件上"
+    },
+    {
+      "chapter": 11,
+      "firstCue": 561,
+      "lastCue": 575,
+      "startSeconds": 3707,
+      "topic": "记忆外置：把今天的对话变成以后可取的事实"
+    },
+    {
+      "chapter": 12,
+      "firstCue": 576,
+      "lastCue": 587,
+      "startSeconds": 3805,
+      "topic": "压缩：不要等到连摘要提示都放不下"
+    },
+    {
+      "chapter": 12,
+      "firstCue": 588,
+      "lastCue": 599,
+      "startSeconds": 3879,
+      "topic": "观察遮蔽：为什么偏挑工具结果下手？"
+    },
+    {
+      "chapter": 12,
+      "firstCue": 600,
+      "lastCue": 607,
+      "startSeconds": 3956,
+      "topic": "改变视图不免费，策略也不互斥"
+    },
+    {
+      "chapter": 12,
+      "firstCue": 608,
+      "lastCue": 615,
+      "startSeconds": 4003,
+      "topic": "图上的纵横轴，比“谁赢了”重要"
+    },
+    {
+      "chapter": 13,
+      "firstCue": 616,
+      "lastCue": 623,
+      "startSeconds": 4050,
+      "topic": "隔离第一种：让阅读现场留在子任务里"
+    },
+    {
+      "chapter": 13,
+      "firstCue": 624,
+      "lastCue": 630,
+      "startSeconds": 4101,
+      "topic": "隔离第二种：先给目录，到用的时候再展开"
+    },
+    {
+      "chapter": 13,
+      "firstCue": 631,
+      "lastCue": 634,
+      "startSeconds": 4162,
+      "topic": "可以先外置再摘要，也可以先记录再遮蔽"
+    },
+    {
+      "chapter": 13,
+      "firstCue": 635,
+      "lastCue": 640,
+      "startSeconds": 4187,
+      "topic": "提问：技能（skill）和工具（tool）差在哪？"
+    },
+    {
+      "chapter": 13,
+      "firstCue": 641,
+      "lastCue": 649,
+      "startSeconds": 4220,
+      "topic": "追问：那每次还是得把所有内容送进去吗？"
+    },
+    {
+      "chapter": 13,
+      "firstCue": 650,
+      "lastCue": 658,
+      "startSeconds": 4272,
+      "topic": "用四个动词重排前面这些手段"
+    },
+    {
+      "chapter": 14,
+      "firstCue": 659,
+      "lastCue": 663,
+      "startSeconds": 4327,
+      "topic": "Pi 核心故意少做什么？"
+    },
+    {
+      "chapter": 14,
+      "firstCue": 664,
+      "lastCue": 670,
+      "startSeconds": 4361,
+      "topic": "看似矛盾：JSON 动作也能带上一段程序"
+    },
+    {
+      "chapter": 14,
+      "firstCue": 671,
+      "lastCue": 675,
+      "startSeconds": 4416,
+      "topic": "会话树保留的是选择对话分支的机会"
+    },
+    {
+      "chapter": 14,
+      "firstCue": 676,
+      "lastCue": 679,
+      "startSeconds": 4444,
+      "topic": "切点告诉你哪一条起不再改写"
+    },
+    {
+      "chapter": 14,
+      "firstCue": 680,
+      "lastCue": 685,
+      "startSeconds": 4475,
+      "topic": "没有权限弹窗，不等于不需要权限边界"
+    },
+    {
+      "chapter": 14,
+      "firstCue": 686,
+      "lastCue": 692,
+      "startSeconds": 4517,
+      "topic": "提问：这么简单还这么危险，为什么效果好？"
+    },
+    {
+      "chapter": 14,
+      "firstCue": 693,
+      "lastCue": 696,
+      "startSeconds": 4562,
+      "topic": "追问：换便宜模型，把钱省在别处，行不行？"
+    },
+    {
+      "chapter": 14,
+      "firstCue": 697,
+      "lastCue": 700,
+      "startSeconds": 4586,
+      "topic": "收场"
+    },
+    {
+      "chapter": 14,
+      "firstCue": 701,
+      "lastCue": 701,
+      "startSeconds": 4606,
+      "topic": "末项空标记，非讲解；标记以后的 5 秒无文字。",
+      "emptyTerminalMarker": true
+    }
+  ],
+  "slides": {
+    "url": "https://web.stanford.edu/class/cs329z/slides/lecture06.pdf",
+    "raw": "raw/p2-lec06/lecture06.pdf",
+    "bytes": 10861442,
+    "sha256": "a2eea4d443d8667bbfdbb972af52ff00f41d9769b8f3e41ab08c61016aa85133",
+    "pages": 86,
+    "headContentLength": 10861442,
+    "pageBasis": "PDF 从 1 起的页序，不按页脚编号。",
+    "readPages": "1–86：逐页阅读可抽取标题、正文、图注和出处；不把图像页只有标题/图注当成已逐格核图。",
+    "selectedEmbeddedFiguresRead": [
+      25,
+      28,
+      39,
+      46,
+      48,
+      68,
+      81
+    ],
+    "notes": "重点页的原 PDF 内嵌图以本地文字识别辅助核读，仅在内存中读取图中文字，无截图、无视频帧，不外发或保存提取图片。",
+    "readScope": [
+      {
+        "pages": "1–7",
+        "focus": "课程主题与目标；第 2 页为课件通知，不从课件推定讲者口头叙述。"
+      },
+      {
+        "pages": "8–21",
+        "focus": "12 控制流；16–20 串链、路由、并行、动态派工与可表达反馈。"
+      },
+      {
+        "pages": "22–30",
+        "focus": "24 组合标签，25 STORM 各对照分开；28 四种生成器各五份，排序后分组，最后融合。"
+      },
+      {
+        "pages": "31–42",
+        "focus": "35–36 推理/微调对照另核 ReAct 原作；39 括号总数不等于有序配对；41–42 区分自纠和外部反馈。"
+      },
+      {
+        "pages": "43–54",
+        "focus": "45 日本 904.0；46 轮数与成功率不同轴，不以抽取标签读出未经核对的点值；48 The Hennchata、#E2 与实际得到的酒庄名；50 并行与动态重计划。"
+      },
+      {
+        "pages": "55–75",
+        "focus": "59 聚焦与连续性/KV；63 事件流和渲染；65–68 摘要与遮蔽；69–75 子代理、渐进披露、方法可组合。"
+      },
+      {
+        "pages": "76–86",
+        "focus": "78–82 核心缺省项、四工具、树、压缩切点、进程权限；86 周三继续讲记忆。"
+      }
+    ],
+    "license_mode": "paraphrase_or_close_read_only"
+  },
+  "execution": "not_run；课程系统、课堂项目及学生提交未访问或运行。"
+}

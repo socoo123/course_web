@@ -11,8 +11,8 @@
       "id": "ml-systems",
       "name": "大模型方向",
       "nameEn": "LLM Systems",
-      "desc": "从深度学习与 PyTorch 基础，到语言模型架构、GPU 性能与分布式训练，理解模型原理和工程取舍。",
-      "courses": ["d2l-pytorch-2021", "stanford-cs336-2026"]
+      "desc": "从深度学习与 PyTorch 基础出发，学习语言模型架构、GPU 与分布式训练，再把模型接入工具，构建并评测智能体系统。",
+      "courses": ["d2l-pytorch-2021", "stanford-cs336-2026", "stanford-cs329z-2026"]
     }
   ],
   "courses": [
@@ -93,6 +93,19 @@
       "tags": ["Python", "PyTorch", "Transformer", "GPU"],
       "counts": { "lectures": 43, "labs": 7 },
       "blurb": "沿 2026 年 CS336 从分词器走到训练系统、数据与后训练；19 个官方讲次配合 8 个先修桥接、16 个深挖专题，串起五份作业。"
+    },
+    {
+      "id": "stanford-cs329z-2026",
+      "school": "Stanford",
+      "code": "CS329Z",
+      "altCode": "Fall 2026",
+      "title": "AI 智能体工程",
+      "titleEn": "Engineering AI Agents",
+      "status": "active",
+      "accent": { "light": "157 57 37", "dark": "251 146 111" },
+      "tags": ["RAG", "工具调用", "智能体", "评测"],
+      "counts": { "lectures": 19, "labs": 3 },
+      "blurb": "从一次检索失败入手，学会定位智能体在哪一步丢失了证据。沿 19 讲、两份作业和一个课程项目，练习搭建、观察与评测系统。"
     }
   ]
 }

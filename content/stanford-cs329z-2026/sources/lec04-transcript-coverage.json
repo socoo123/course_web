@@ -1,0 +1,815 @@
+{
+  "courseId": "stanford-cs329z-2026",
+  "batch": "P2 / 首批五讲",
+  "verifiedOn": "2026-12-09",
+  "primaryKey": {
+    "id": "lec04",
+    "video_url": "https://youtu.be/s0S38lz6O7M",
+    "slides_url": "https://web.stanford.edu/class/cs329z/slides/lecture04.pdf"
+  },
+  "videoId": "s0S38lz6O7M",
+  "video_url": "https://youtu.be/s0S38lz6O7M",
+  "durationSeconds": 4755,
+  "title": "How AI Agents Use Tools: Function Calling & MCP | Stanford CS329Z Lecture 4 with Diyi Yang",
+  "uploader": "Stanford Online",
+  "speakers": [
+    "Diyi Yang（当季课件封面及视频题名；不是课表 speakers 字段）"
+  ],
+  "source": "原站公开英语转写面板；本 worker 仅离线阅读已采原件。",
+  "collection": {
+    "raw": "raw/p2-lec04/s0S38lz6O7M.en.panel.jsonl",
+    "bytes": 114423,
+    "sha256": "62db2c9fcecebfec0d53bb54fea7df3bc5c25b01253db4096757907d2a040556",
+    "publicTextInterface": "/youtubei/v1/get_panel",
+    "method": "主负责人从原站文字面板取得；本讲内容处理全程只读离线面板，不打开视频页。",
+    "verifiedVideoId": "s0S38lz6O7M",
+    "primaryKey": {
+      "id": "lec04",
+      "video_url": "https://youtu.be/s0S38lz6O7M",
+      "slides_url": "https://web.stanford.edu/class/cs329z/slides/lecture04.pdf"
+    },
+    "mediaFetched": false,
+    "playedOrListened": false,
+    "screenshotsTaken": false,
+    "visibleVideoTabsOpened": 0,
+    "trackKind": "英语，面板未指明轨道制作者，人工与 ASR 身份未知。",
+    "rawFormat": "JSONL 原序：cue、chapter、显示起点（整数秒和原时标）、文字，无逐条结束时刻。",
+    "chapterIndex": {
+      "raw": "raw/p2-lec04/chapters.json",
+      "bytes": 1169,
+      "sha256": "ddcdcdd56f123243283d5049f93a6078da0962f111034f845dc69b5bbfed65e3"
+    }
+  },
+  "timeBasis": "章范围取发布者起点，末尾用空标记；段取第一条实际 cue 起点；面板分章可能把起于导航时刻的过渡句放在前一章，未重新分配 cue。",
+  "chapters": [
+    {
+      "chapter": 1,
+      "title": "Chapter 1: Reviewing RAG and its issues",
+      "startSeconds": 0,
+      "firstCue": 1,
+      "lastCue": 118,
+      "endExclusive": 875,
+      "topic": "RAG 收尾：检索、阅读与引文各会错在哪里？"
+    },
+    {
+      "chapter": 2,
+      "title": "Chapter 2: The necessity of tools",
+      "startSeconds": 875,
+      "firstCue": 119,
+      "lastCue": 170,
+      "endExclusive": 1254,
+      "topic": "为什么需要工具？先答两个关于外部知识的问题"
+    },
+    {
+      "chapter": 3,
+      "title": "Chapter 3: What are tools and tool usage",
+      "startSeconds": 1254,
+      "firstCue": 171,
+      "lastCue": 251,
+      "endExclusive": 1852,
+      "topic": "怎样把外部计算、数据或动作暴露给模型？"
+    },
+    {
+      "chapter": 4,
+      "title": "Chapter 4: Training LLMs to use tools",
+      "startSeconds": 1852,
+      "firstCue": 252,
+      "lastCue": 402,
+      "endExclusive": 2942,
+      "topic": "怎样从普通文本学会调用工具？"
+    },
+    {
+      "chapter": 5,
+      "title": "Chapter 5: Scaling to many tools",
+      "startSeconds": 2942,
+      "firstCue": 403,
+      "lastCue": 466,
+      "endExclusive": 3368,
+      "topic": "多跳为什么难？怎样扩展到上万个 API？"
+    },
+    {
+      "chapter": 6,
+      "title": "Chapter 6: Tool hallucination and Gorilla",
+      "startSeconds": 3368,
+      "firstCue": 467,
+      "lastCue": 536,
+      "endExclusive": 3864,
+      "topic": "Gorilla：编造调用与选错调用如何分辨？"
+    },
+    {
+      "chapter": 7,
+      "title": "Chapter 7: Standardizing tool interfaces",
+      "startSeconds": 3864,
+      "firstCue": 537,
+      "lastCue": 631,
+      "endExclusive": 4524,
+      "topic": "REST、函数调用和 MCP 各自约定了什么？"
+    },
+    {
+      "chapter": 8,
+      "title": "Chapter 8: Tool use evaluation",
+      "startSeconds": 4524,
+      "firstCue": 632,
+      "lastCue": 666,
+      "endExclusive": 4750,
+      "topic": "评测：一次调用、一次交互与反复成功"
+    }
+  ],
+  "paragraphCoverage": [
+    {
+      "chapter": 1,
+      "startSeconds": 0,
+      "firstCue": 1,
+      "lastCue": 11,
+      "topic": "模型要学什么，系统又要负责什么？"
+    },
+    {
+      "chapter": 1,
+      "startSeconds": 77,
+      "firstCue": 12,
+      "lastCue": 29,
+      "topic": "检索错、读错，还是一步错带着后面都错？"
+    },
+    {
+      "chapter": 1,
+      "startSeconds": 207,
+      "firstCue": 30,
+      "lastCue": 40,
+      "topic": "把正确文档从第二份移到第十三份"
+    },
+    {
+      "chapter": 1,
+      "startSeconds": 292,
+      "firstCue": 41,
+      "lastCue": 52,
+      "topic": "装得下，不等于处处读得出"
+    },
+    {
+      "chapter": 1,
+      "startSeconds": 381,
+      "firstCue": 53,
+      "lastCue": 63,
+      "topic": "再换横轴：多取文档改变的是哪条线？"
+    },
+    {
+      "chapter": 1,
+      "startSeconds": 460,
+      "firstCue": 64,
+      "lastCue": 71,
+      "topic": "会编答案的模型，也会编支持答案的出处"
+    },
+    {
+      "chapter": 1,
+      "startSeconds": 522,
+      "firstCue": 72,
+      "lastCue": 82,
+      "topic": "读者觉得好，与引文真的对，是两次测量"
+    },
+    {
+      "chapter": 1,
+      "startSeconds": 606,
+      "firstCue": 83,
+      "lastCue": 94,
+      "topic": "核对引用是作者的责任"
+    },
+    {
+      "chapter": 1,
+      "startSeconds": 694,
+      "firstCue": 95,
+      "lastCue": 109,
+      "topic": "长上下文试验：改变长度，也改变事实埋得多深"
+    },
+    {
+      "chapter": 1,
+      "startSeconds": 808,
+      "firstCue": 110,
+      "lastCue": 118,
+      "topic": "换更强模型，仍有位置差"
+    },
+    {
+      "chapter": 2,
+      "startSeconds": 886,
+      "firstCue": 119,
+      "lastCue": 130,
+      "topic": "问：为什么会有这种位置效应？"
+    },
+    {
+      "chapter": 2,
+      "startSeconds": 973,
+      "firstCue": 131,
+      "lastCue": 143,
+      "topic": "问：需要外部知识，除了 RAG 有没有别的路？"
+    },
+    {
+      "chapter": 2,
+      "startSeconds": 1060,
+      "firstCue": 144,
+      "lastCue": 155,
+      "topic": "能解难题，却答不出今天是星期几"
+    },
+    {
+      "chapter": 2,
+      "startSeconds": 1141,
+      "firstCue": 156,
+      "lastCue": 170,
+      "topic": "如果多加几位，错误还会增长吗？"
+    },
+    {
+      "chapter": 3,
+      "startSeconds": 1259,
+      "firstCue": 171,
+      "lastCue": 179,
+      "topic": "把短板与外部能力一一配对"
+    },
+    {
+      "chapter": 3,
+      "startSeconds": 1334,
+      "firstCue": 180,
+      "lastCue": 191,
+      "topic": "每种缺口需要不同的工具"
+    },
+    {
+      "chapter": 3,
+      "startSeconds": 1420,
+      "firstCue": 192,
+      "lastCue": 208,
+      "topic": "两个关键词：外部、函数接口"
+    },
+    {
+      "chapter": 3,
+      "startSeconds": 1541,
+      "firstCue": 209,
+      "lastCue": 220,
+      "topic": "已有的模型也能当工具"
+    },
+    {
+      "chapter": 3,
+      "startSeconds": 1629,
+      "firstCue": 221,
+      "lastCue": 231,
+      "topic": "同样一段文字，哪里开始是动作？"
+    },
+    {
+      "chapter": 3,
+      "startSeconds": 1705,
+      "firstCue": 232,
+      "lastCue": 241,
+      "topic": "问：接口曾经有类型检查，现在语义改版怎么办？"
+    },
+    {
+      "chapter": 3,
+      "startSeconds": 1786,
+      "firstCue": 242,
+      "lastCue": 251,
+      "topic": "问：它能否自己写 Python，临时造出工具？"
+    },
+    {
+      "chapter": 4,
+      "startSeconds": 1858,
+      "firstCue": 252,
+      "lastCue": 261,
+      "topic": "何时打断生成、该打给谁，都是可以学习的决策"
+    },
+    {
+      "chapter": 4,
+      "startSeconds": 1933,
+      "firstCue": 262,
+      "lastCue": 274,
+      "topic": "看两处能从返回值中受益的位置"
+    },
+    {
+      "chapter": 4,
+      "startSeconds": 2027,
+      "firstCue": 275,
+      "lastCue": 288,
+      "topic": "不靠逐字标注，怎样造出带调用的训练文本？"
+    },
+    {
+      "chapter": 4,
+      "startSeconds": 2133,
+      "firstCue": 289,
+      "lastCue": 302,
+      "topic": "先决定往哪里插"
+    },
+    {
+      "chapter": 4,
+      "startSeconds": 2228,
+      "firstCue": 303,
+      "lastCue": 309,
+      "topic": "再提出调用，真的执行"
+    },
+    {
+      "chapter": 4,
+      "startSeconds": 2280,
+      "firstCue": 310,
+      "lastCue": 325,
+      "topic": "对比的是同一串后文的损失"
+    },
+    {
+      "chapter": 4,
+      "startSeconds": 2389,
+      "firstCue": 326,
+      "lastCue": 337,
+      "topic": "钢铁之城：这次回包值 1.3，不是 1.7"
+    },
+    {
+      "chapter": 4,
+      "startSeconds": 2472,
+      "firstCue": 338,
+      "lastCue": 349,
+      "topic": "问：外部服务器若只是回缓存，训练还可靠吗？"
+    },
+    {
+      "chapter": 4,
+      "startSeconds": 2546,
+      "firstCue": 350,
+      "lastCue": 359,
+      "topic": "日历的用处也要按位置看"
+    },
+    {
+      "chapter": 4,
+      "startSeconds": 2634,
+      "firstCue": 360,
+      "lastCue": 369,
+      "topic": "问：今天的智能体也是逐 token 切到工具吗？"
+    },
+    {
+      "chapter": 4,
+      "startSeconds": 2699,
+      "firstCue": 370,
+      "lastCue": 378,
+      "topic": "如果工具就是词表中的一个词呢？"
+    },
+    {
+      "chapter": 4,
+      "startSeconds": 2774,
+      "firstCue": 379,
+      "lastCue": 393,
+      "topic": "最大公约数：推理、工具、接回三个时刻"
+    },
+    {
+      "chapter": 4,
+      "startSeconds": 2883,
+      "firstCue": 394,
+      "lastCue": 402,
+      "topic": "会用一次，为什么不等于会连用？"
+    },
+    {
+      "chapter": 5,
+      "startSeconds": 2942,
+      "firstCue": 403,
+      "lastCue": 417,
+      "topic": "问：多跳差，是位置嵌入出了问题吗？"
+    },
+    {
+      "chapter": 5,
+      "startSeconds": 3031,
+      "firstCue": 418,
+      "lastCue": 435,
+      "topic": "从五个工具到一万六千多个 API，先造问题再造解法"
+    },
+    {
+      "chapter": 5,
+      "startSeconds": 3158,
+      "firstCue": 436,
+      "lastCue": 442,
+      "topic": "谁出题、谁学、谁在推理时找工具？"
+    },
+    {
+      "chapter": 5,
+      "startSeconds": 3204,
+      "firstCue": 443,
+      "lastCue": 453,
+      "topic": "问：拿不到大模型的内部思考，怎样教领域小模型？"
+    },
+    {
+      "chapter": 5,
+      "startSeconds": 3283,
+      "firstCue": 454,
+      "lastCue": 466,
+      "topic": "追问：不能只拿最后答案，还得要它怎么做？"
+    },
+    {
+      "chapter": 6,
+      "startSeconds": 3371,
+      "firstCue": 467,
+      "lastCue": 475,
+      "topic": "同样没转写成功，是编了接口还是选错工作？"
+    },
+    {
+      "chapter": 6,
+      "startSeconds": 3436,
+      "firstCue": 476,
+      "lastCue": 486,
+      "topic": "Gorilla 怎样构造学习材料？"
+    },
+    {
+      "chapter": 6,
+      "startSeconds": 3512,
+      "firstCue": 487,
+      "lastCue": 497,
+      "topic": "别教模型无条件照抄第一份说明"
+    },
+    {
+      "chapter": 6,
+      "startSeconds": 3597,
+      "firstCue": 498,
+      "lastCue": 510,
+      "topic": "不用逐字符比，那用什么比？"
+    },
+    {
+      "chapter": 6,
+      "startSeconds": 3684,
+      "firstCue": 511,
+      "lastCue": 520,
+      "topic": "横看两个指标，纵看四种学习思路"
+    },
+    {
+      "chapter": 6,
+      "startSeconds": 3755,
+      "firstCue": 521,
+      "lastCue": 530,
+      "topic": "新 API 天天来，还要每次重训吗？"
+    },
+    {
+      "chapter": 6,
+      "startSeconds": 3828,
+      "firstCue": 531,
+      "lastCue": 536,
+      "topic": "换接口，而不是换权重"
+    },
+    {
+      "chapter": 7,
+      "startSeconds": 3868,
+      "firstCue": 537,
+      "lastCue": 548,
+      "topic": "三种接口对谁友好？"
+    },
+    {
+      "chapter": 7,
+      "startSeconds": 3955,
+      "firstCue": 549,
+      "lastCue": 556,
+      "topic": "很多应用用同一项服务，谁重复写接头？"
+    },
+    {
+      "chapter": 7,
+      "startSeconds": 4015,
+      "firstCue": 557,
+      "lastCue": 564,
+      "topic": "REST：拿到 200 之前，要先知道应该问哪儿"
+    },
+    {
+      "chapter": 7,
+      "startSeconds": 4070,
+      "firstCue": 565,
+      "lastCue": 577,
+      "topic": "函数调用：提议由模型写，运行由代码做"
+    },
+    {
+      "chapter": 7,
+      "startSeconds": 4158,
+      "firstCue": 578,
+      "lastCue": 589,
+      "topic": "MCP 位于哪两边之间？"
+    },
+    {
+      "chapter": 7,
+      "startSeconds": 4244,
+      "firstCue": 590,
+      "lastCue": 595,
+      "topic": "四个 client 不等于四位用户"
+    },
+    {
+      "chapter": 7,
+      "startSeconds": 4288,
+      "firstCue": 596,
+      "lastCue": 605,
+      "topic": "问有什么，再要求做某件事"
+    },
+    {
+      "chapter": 7,
+      "startSeconds": 4354,
+      "firstCue": 606,
+      "lastCue": 617,
+      "topic": "课程 LMS：老师要手写每一层报文吗？"
+    },
+    {
+      "chapter": 7,
+      "startSeconds": 4442,
+      "firstCue": 618,
+      "lastCue": 631,
+      "topic": "看见「登记成绩」，不等于有改分权"
+    },
+    {
+      "chapter": 8,
+      "startSeconds": 4524,
+      "firstCue": 632,
+      "lastCue": 644,
+      "topic": "BFCL：该不该调，与调得像不像，要分开考"
+    },
+    {
+      "chapter": 8,
+      "startSeconds": 4615,
+      "firstCue": 645,
+      "lastCue": 651,
+      "topic": "ToolBench 和 τ-bench 把「成功」放在不同地方"
+    },
+    {
+      "chapter": 8,
+      "startSeconds": 4662,
+      "firstCue": 652,
+      "lastCue": 662,
+      "topic": "一次碰对和次次办成是两个问题"
+    },
+    {
+      "chapter": 8,
+      "startSeconds": 4733,
+      "firstCue": 663,
+      "lastCue": 664,
+      "topic": "从第一版到后续版本"
+    },
+    {
+      "chapter": 8,
+      "startSeconds": 4744,
+      "firstCue": 665,
+      "lastCue": 665,
+      "topic": "下课"
+    }
+  ],
+  "emptyTerminalMarker": {
+    "chapter": 8,
+    "firstCue": 666,
+    "lastCue": 666,
+    "startSeconds": 4750,
+    "topic": "面板空标记，没有发言，不计讲解段。"
+  },
+  "coverage": {
+    "orderedMarkers": 666,
+    "nonemptyCues": 665,
+    "emptyCues": 1,
+    "emptyEndMarker": 4750,
+    "lastSpeechCueStart": 4744,
+    "lastSpeechCue": 665,
+    "lastCue": 666,
+    "emptyEndMarkerIsNotSpeech": true,
+    "untranscribedTail": [
+      4750,
+      4755
+    ],
+    "untranscribedTailSeconds": 5,
+    "spanSeconds": 4750,
+    "timedTeachingBlocks": 60,
+    "unreadAvailableCueRanges": [],
+    "unverifiedSpeechIntervals": [
+      {
+        "startSeconds": 4750,
+        "endSeconds": 4755,
+        "why": "无文字；不能断定静音或仍有发言。"
+      }
+    ],
+    "auditedAudioIntervals": [],
+    "videoFramesChecked": false,
+    "audioChecked": false,
+    "explicitInaudibleMarkers": 0,
+    "unclearOrCorrectedCues": [
+      {
+        "cue": 87,
+        "startSeconds": 633,
+        "note": "论文集的识别词由前文及课件第 10 页核为 NeurIPS 2025；百项与百篇的统计单位按图注明。"
+      },
+      {
+        "cue": 114,
+        "startSeconds": 842,
+        "note": "学生面板口述深度有 10%–15%，课件第 12 页总结区间 10%–50%，保留两者。"
+      },
+      {
+        "cue": 142,
+        "startSeconds": 1042,
+        "note": "面板 precision bias，按前后文是证据的位置偏差。"
+      },
+      {
+        "cue": 155,
+        "startSeconds": 1135,
+        "note": "所比考试缩写写作 ME，未据此定名。"
+      },
+      {
+        "cue": 259,
+        "startSeconds": 1912,
+        "note": "机构听写为 Matlab，核固定论文第 1 页署名。"
+      },
+      {
+        "cue": 264,
+        "startSeconds": 1945,
+        "note": "口述/面板 14,000 与 cue 267 的 1,400 矛盾；论文图 1 是 1,400。"
+      },
+      {
+        "cue": 352,
+        "startSeconds": 2565,
+        "note": "WL 是课件第 29 页原有简称，未补地点名。"
+      },
+      {
+        "cue": 400,
+        "startSeconds": 2923,
+        "note": "不同方法的多跳数字不能与单跳随意配对；核课件第 35 页。"
+      },
+      {
+        "cue": 406,
+        "startSeconds": 2959,
+        "note": "提问中位置嵌入以外的第一个备选原因未辨明。"
+      },
+      {
+        "cue": 416,
+        "startSeconds": 3018,
+        "note": "问句中哪些新工具值得训练、哪个更好的细部措辞含混；讲者延至后文。"
+      },
+      {
+        "cue": 463,
+        "startSeconds": 3347,
+        "note": "追问中描述输出所在处的词不稳，保留可辨的「过程还是只要输出」。"
+      },
+      {
+        "cue": 602,
+        "startSeconds": 4326,
+        "note": "面板 tool/call；课件第 54 页写 tools/call。"
+      },
+      {
+        "cue": 625,
+        "startSeconds": 4485,
+        "note": "下游令牌面板写 MS，课件第 56 页明确 LMS_TOKEN。"
+      },
+      {
+        "cue": 643,
+        "startSeconds": 4599,
+        "note": "面板 multiplication，课件第 60 页类目实际是 Multiple Functions。"
+      },
+      {
+        "cue": 657,
+        "startSeconds": 4690,
+        "note": "面板 pass hat k，课件第 64 页写 pass^k。"
+      }
+    ],
+    "questionEvidence": "14:56 位置效应、16:13 外部知识、28:36 版本与语义、29:46 即造工具、41:12 缓存、43:54 逐 token 或逐轮、49:11 多跳、50:11 新工具、53:26 蒸馏、55:47 外显过程追问，均按讲者实际回答。",
+    "unknown": "全讲未听校，不能将无文字视为静音，也不能从显示起点推定逐句终点或漏录多少场外发言。"
+  },
+  "slides": {
+    "raw": "raw/p2-lec04/lecture04.pdf",
+    "bytes": 5996989,
+    "sha256": "96ddc3339edb615ff7a8623a88b89db10de1a0acdf0c9a5d3919d9f78a2e4716",
+    "url": "https://web.stanford.edu/class/cs329z/slides/lecture04.pdf",
+    "pages": 68,
+    "expectedContentLength": 5996989,
+    "readScope": "按 PDF 阅读器从 1 开始，通读 1–68 页可抽取文字；嵌入图另在本地核读以下页的文字与数据，不将图片转发或发布。",
+    "readPages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38,
+      39,
+      40,
+      41,
+      42,
+      43,
+      44,
+      45,
+      46,
+      47,
+      48,
+      49,
+      50,
+      51,
+      52,
+      53,
+      54,
+      55,
+      56,
+      57,
+      58,
+      59,
+      60,
+      61,
+      62,
+      63,
+      64,
+      65,
+      66,
+      67,
+      68
+    ],
+    "embeddedFigurePagesRead": [
+      5,
+      9,
+      10,
+      11,
+      12,
+      15,
+      28,
+      29,
+      35,
+      39,
+      43,
+      44,
+      65,
+      66
+    ],
+    "keyPages": {
+      "6–9": "文档位置、召回与读者准确率、引用精确率和召回率",
+      "15、20": "乘法错答、模型名、工具回包",
+      "22–30": "Toolformer 候选、损失与回包例",
+      "32–45": "工具嵌入、多跳、ToolLLM、语音转写和 AST",
+      "48–56": "REST、schema、MCP 发现与鉴权边界",
+      "58–68": "BFCL、τ-bench、pass^k 的一致性；67–68 未作为课上逐句讲解补入。"
+    }
+  },
+  "readings": {
+    "requiredListed": 3,
+    "additionalListed": 0,
+    "editorialSupplement": 0,
+    "readInPart": 1,
+    "unread": 2,
+    "items": [
+      {
+        "sourceId": "reading-lec04-main01",
+        "tier": "required_listed",
+        "listedHref": "https://arxiv.org/abs/2302.04761",
+        "fixedEdition": "arXiv:2302.04761v1 (2023-02-09)",
+        "url": "https://arxiv.org/pdf/2302.04761v1",
+        "pages": 17,
+        "raw": "raw/p2-lec04/toolformer-2302.04761v1.pdf",
+        "bytes": 657966,
+        "sha256": "6d7483d94653008e40c2058a1c22441c92e3713dae278b6361e8efc447c99522",
+        "readPages": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "readScope": "第 1–6 页；图 1 校分母，重点为 §2 图 2–3、筛选式与脚注 3、§3 五类接口、§4.1–4.2 设置与 §4.2.2 表 4；未读全文。",
+        "license": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/",
+        "mode": "原创精读，不转译图表全文。"
+      },
+      {
+        "sourceId": "reading-lec04-main02",
+        "tier": "required_listed",
+        "title": "Gorilla",
+        "listedHref": "https://arxiv.org/abs/2305.15334",
+        "fixedEdition": null,
+        "raw": null,
+        "readScope": "只核课表书目；未读论文正文或摘要。译稿中有关介绍据本讲，不冒充阅读。"
+      },
+      {
+        "sourceId": "reading-lec04-main03",
+        "tier": "required_listed",
+        "title": "MCP Specification",
+        "listedHref": "https://modelcontextprotocol.io/specification/2025-06-18",
+        "fixedEdition": "课表列 2025-06-18；未核读该版正文。",
+        "raw": null,
+        "readScope": "只核课表书目；协议讲解据课堂和课件，不是规范精读。"
+      }
+    ]
+  },
+  "license_mode": "paraphrase_or_close_read_only",
+  "documents": [
+    "lectures/lec04/draft.zh.md",
+    "lectures/lec04/notes.zh.md",
+    "lectures/lec04/materials.zh.md",
+    "lectures/lec04/assets/reservation-checkpoints.svg"
+  ],
+  "execution": "not_run；笔记为自拟纸面预约记录，不运行 API、作业、学生代码或评测。"
+}

@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 352" role="img" aria-labelledby="title desc">
+  <title id="title">验收需要两条独立证据</title>
+  <desc id="desc">起始原表的独立快照定义待取清单和原表的正确值；智能体拿工作副本，留下清单及原表终态。验收者分别核对两项，缺一项不能判全对。</desc>
+  <defs><marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M1 1 L9 5 L1 9z" fill="#536977"/></marker></defs>
+  <g font-family="system-ui, 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="17" text-anchor="middle">
+    <rect x="145" y="9" width="250" height="49" rx="9" fill="#e9eff3" stroke="#607586"/>
+    <text x="270" y="40" fill="#192d3a" font-weight="bold">开工前：同一张原始记录表</text>
+    <g fill="none" stroke="#536977" stroke-width="2" marker-end="url(#arrow)"><path d="M225 58 V75 H132 V94"/><path d="M315 58 V75 H408 V94"/></g>
+    <rect x="12" y="98" width="240" height="68" rx="8" fill="#e3f1ec" stroke="#54826f"/>
+    <text x="132" y="125" fill="#193c31" font-weight="bold">验收方留存</text><text x="132" y="150" fill="#193c31">独立、只读的起始快照</text>
+    <rect x="288" y="98" width="240" height="68" rx="8" fill="#e4edf7" stroke="#537a9f"/>
+    <text x="408" y="125" fill="#19334d" font-weight="bold">智能体获得</text><text x="408" y="150" fill="#19334d">可以操作的工作副本</text>
+    <path d="M132 167 V206 M408 167 V206" stroke="#536977" stroke-width="2" marker-end="url(#arrow)" fill="none"/>
+    <rect x="12" y="210" width="240" height="55" rx="8" fill="#e3f1ec" stroke="#54826f"/><text x="132" y="244" fill="#193c31">正确清单、原表基准</text>
+    <rect x="288" y="210" width="240" height="55" rx="8" fill="#e4edf7" stroke="#537a9f"/><text x="408" y="244" fill="#19334d">交付清单、原表终态</text>
+    <g fill="none" stroke="#536977" stroke-width="2" marker-end="url(#arrow)"><path d="M132 265 V279 H238 V294"/><path d="M408 265 V279 H302 V294"/></g>
+    <rect x="81" y="298" width="378" height="45" rx="8" fill="#fcf2da" stroke="#99762c"/>
+    <text x="270" y="327" fill="#473819" font-weight="bold">两次比较都成立，才判交接合格</text>
+  </g>
+</svg>

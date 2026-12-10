@@ -1,0 +1,245 @@
+{
+  "courseId": "stanford-cs329z-2026",
+  "phase": "P4 · 全课公开学习内容验收收尾",
+  "plan": "sources/PLAN.txt",
+  "p0Acceptance": "sources/p0-acceptance.json",
+  "p1Acceptance": "sources/p1-acceptance.json",
+  "batch": {
+    "scope": [
+      "lec17",
+      "lec18",
+      "lec19",
+      "project"
+    ],
+    "acceptedThisBatch": [
+      "lec17",
+      "lec18",
+      "lec19",
+      "project"
+    ],
+    "partial": [],
+    "blocked": [],
+    "lastAccepted": "lec19",
+    "resumeAt": null,
+    "nextAction": "本轮公开内容已按范围验收；无待制作讲次。未听校、未运行实验与安全节略不计为已核实。",
+    "acceptanceIndex": "sources/p4-acceptance.json"
+  },
+  "remainingBatches": {
+    "P2": {
+      "accepted": [
+        "lec07",
+        "lec08",
+        "lec09",
+        "hw1-harness"
+      ],
+      "partial": [],
+      "blocked": [],
+      "acceptanceIndex": "sources/p2-remaining-acceptance.json",
+      "limits": "面板只有起点，未听校。L08 本地英语节略本保留原件摘要与裁剪区间，不提供实际攻击操作。HW1 文档验收 17/17，实验 not_run。"
+    },
+    "P3": {
+      "accepted": [
+        "lec10",
+        "lec11",
+        "lec12",
+        "lec13",
+        "lec14",
+        "lec15",
+        "lec16",
+        "hw2-evals"
+      ],
+      "partial": [],
+      "blocked": [],
+      "acceptanceIndex": "sources/p3-acceptance.json",
+      "limits": "L14 原课表无课件、无指定阅读；L16 无课件但有指定论文。只按英语文字核对，听辨缺口见逐段索引；HW2 文档验收不代表运行。L10、11、12、15 本地案例节略范围见原件字段。"
+    },
+    "P4": {
+      "accepted": [
+        "lec17",
+        "lec18",
+        "lec19",
+        "project"
+      ],
+      "partial": [],
+      "blocked": [],
+      "acceptanceIndex": "sources/p4-acceptance.json",
+      "limits": "L17 只留防护教学与不可复用操作的归档；公开原 PDF 做过完整字节/页数/摘要核验但未落盘。L18 部分案例本地英语留档也作节略。未核音画；未代写或运行项目。"
+    }
+  },
+  "p2FirstFiveHistory": {
+    "scope": [
+      "lec01",
+      "lec02",
+      "lec04",
+      "lec05",
+      "lec06"
+    ],
+    "acceptedThisBatch": [
+      "lec01",
+      "lec02",
+      "lec04",
+      "lec05",
+      "lec06"
+    ],
+    "lectureStatus": {
+      "lec01": "已验收",
+      "lec02": "已验收",
+      "lec04": "已验收",
+      "lec05": "已验收",
+      "lec06": "已验收"
+    },
+    "lastAccepted": "lec06",
+    "lastPreviouslyAccepted": "lec03",
+    "acceptanceIndex": "sources/p2-first-five-acceptance.json",
+    "nextAction": "本批五讲全部验收，停止。不自动启动下一批。",
+    "resumeAt": null,
+    "followingBatch": "lec07 · 等用户明确指令"
+  },
+  "coverage": {
+    "navigation": {
+      "lectures": 19,
+      "homework": 2,
+      "courseProjects": 1
+    },
+    "lectureScope": [
+      "lec01",
+      "lec02",
+      "lec03",
+      "lec04",
+      "lec05",
+      "lec06",
+      "lec07",
+      "lec08",
+      "lec09",
+      "lec10",
+      "lec11",
+      "lec12",
+      "lec13",
+      "lec14",
+      "lec15",
+      "lec16",
+      "lec17",
+      "lec18",
+      "lec19"
+    ],
+    "labs": {
+      "hw1-harness": "accepted_documentation_not_run",
+      "hw2-evals": "accepted_documentation_not_run",
+      "project": "accepted_documentation_not_run"
+    },
+    "noBodyFor": [],
+    "lec14": "访谈与笔记已验收，官网不列课件和指定阅读。",
+    "lec03Draft": {
+      "source": "原站公开英文转写面板（全讲文字，按章节整理）",
+      "span": "00:00–1:16:26",
+      "timelineSpanSeconds": 4586,
+      "chapters": 14,
+      "nonemptyCues": 653,
+      "emptyTerminalMarkerSeconds": 4586,
+      "untranscribedTailSeconds": 5,
+      "sourceProof": "sources/lec03-transcript-coverage.json",
+      "durationSeconds": 4591,
+      "audioChecked": false,
+      "videoFramesChecked": false,
+      "scope": "full_available_transcript_paraphrase"
+    },
+    "lec03Reading": {
+      "fixedEdition": "arXiv:2004.04906v3",
+      "requiredListed": 3,
+      "readInPart": 1,
+      "readScope": "§3、§5.2 表 3；§2、§4.1 核对指标和语料。RAG、ColBERT 未读。"
+    },
+    "publicDocuments": [
+      "resources.zh.md",
+      "lectures/lec01/draft.zh.md",
+      "lectures/lec01/materials.zh.md",
+      "lectures/lec01/notes.zh.md",
+      "lectures/lec02/draft.zh.md",
+      "lectures/lec02/materials.zh.md",
+      "lectures/lec02/notes.zh.md",
+      "lectures/lec03/draft.zh.md",
+      "lectures/lec03/materials.zh.md",
+      "lectures/lec03/notes.zh.md",
+      "lectures/lec04/draft.zh.md",
+      "lectures/lec04/materials.zh.md",
+      "lectures/lec04/notes.zh.md",
+      "lectures/lec05/draft.zh.md",
+      "lectures/lec05/materials.zh.md",
+      "lectures/lec05/notes.zh.md",
+      "lectures/lec06/draft.zh.md",
+      "lectures/lec06/materials.zh.md",
+      "lectures/lec06/notes.zh.md",
+      "lectures/lec07/draft.zh.md",
+      "lectures/lec07/materials.zh.md",
+      "lectures/lec07/notes.zh.md",
+      "lectures/lec08/draft.zh.md",
+      "lectures/lec08/materials.zh.md",
+      "lectures/lec08/notes.zh.md",
+      "lectures/lec09/draft.zh.md",
+      "lectures/lec09/materials.zh.md",
+      "lectures/lec09/notes.zh.md",
+      "lectures/lec10/draft.zh.md",
+      "lectures/lec10/materials.zh.md",
+      "lectures/lec10/notes.zh.md",
+      "lectures/lec11/draft.zh.md",
+      "lectures/lec11/materials.zh.md",
+      "lectures/lec11/notes.zh.md",
+      "lectures/lec12/draft.zh.md",
+      "lectures/lec12/materials.zh.md",
+      "lectures/lec12/notes.zh.md",
+      "lectures/lec13/draft.zh.md",
+      "lectures/lec13/materials.zh.md",
+      "lectures/lec13/notes.zh.md",
+      "lectures/lec14/draft.zh.md",
+      "lectures/lec14/notes.zh.md",
+      "lectures/lec15/draft.zh.md",
+      "lectures/lec15/materials.zh.md",
+      "lectures/lec15/notes.zh.md",
+      "lectures/lec16/draft.zh.md",
+      "lectures/lec16/materials.zh.md",
+      "lectures/lec16/notes.zh.md",
+      "lectures/lec17/draft.zh.md",
+      "lectures/lec17/materials.zh.md",
+      "lectures/lec17/notes.zh.md",
+      "lectures/lec18/draft.zh.md",
+      "lectures/lec18/materials.zh.md",
+      "lectures/lec18/notes.zh.md",
+      "lectures/lec19/draft.zh.md",
+      "lectures/lec19/materials.zh.md",
+      "lectures/lec19/notes.zh.md",
+      "labs/hw1-harness/guide.zh.md",
+      "labs/hw1-harness/lab.zh.md",
+      "labs/hw2-evals/guide.zh.md",
+      "labs/hw2-evals/lab.zh.md",
+      "labs/project/guide.zh.md",
+      "labs/project/lab.zh.md"
+    ],
+    "noLectureMaterialsByDesign": [
+      "lec14"
+    ],
+    "noOfficialSlidesByDesign": [
+      "lec14",
+      "lec16"
+    ],
+    "p1Hw1SampleHistory": {
+      "mappedProblems": 17,
+      "handoutTotalPoints": 118,
+      "translatedProblems": [
+        "3 · bm25 (§4.3)"
+      ],
+      "otherProblemsFullyTranslated": 0,
+      "pinnedCommit": "95f4cb7bfe28a27a7cf5bcb1eccb1aaaf1385eb3"
+    }
+  },
+  "execution": "not_run",
+  "releaseGate": "仅本地交付。内容验收不等于实验跑通或学习者已修完；未提交、推送或部署。",
+  "sourceState": {
+    "frozen": "sources/manifest.json",
+    "actualP1Updates": "sources/p1-acceptance.json",
+    "lec03TranscriptUpdate": "sources/lec03-transcript-coverage.json",
+    "p2FirstBatch": "sources/p2-first-five-acceptance.json",
+    "policy": "P0 保留冻结时的记录；后续实取、实读、文字证据与页面验收按讲次三元主键另存，不回改 P0。",
+    "remainingFinal": "sources/remaining-final-acceptance.json"
+  },
+  "finalReconciliation": "sources/remaining-final-acceptance.json"
+}

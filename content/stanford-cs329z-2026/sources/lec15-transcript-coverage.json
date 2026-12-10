@@ -1,0 +1,678 @@
+{
+  "courseId": "stanford-cs329z-2026",
+  "lectureKey": {
+    "id": "lec15",
+    "video_url": "https://youtu.be/J61-q-mk9y0",
+    "slides_url": "https://web.stanford.edu/class/cs329z/slides/lecture15.pdf"
+  },
+  "videoId": "J61-q-mk9y0",
+  "verifiedOn": "2026-12-10",
+  "durationSeconds": 4802,
+  "state": "已验收（公开学习正文与可核来源；英文面板未听校）",
+  "collection": {
+    "method": "匿名无窗口 Chromium；初始视频元数据核对 ID 与时长，阻断播放器、媒体与外部导航后读取原站英语 get_panel。未播放、听校、截图或下载音视频。",
+    "track": "英语；本次面板未注明制作者",
+    "transcript": {
+      "raw": "raw/p3-lec15/J61-q-mk9y0.en.panel.safe.jsonl",
+      "bytes": 121805,
+      "sha256": "96e9fac9faae3e3b4911e249101f76442d03c5753c986917c73d077cb149a28b"
+    },
+    "chapters": {
+      "raw": "raw/p3-lec15/chapters.json",
+      "bytes": 2235,
+      "sha256": "9a2d8a4ba6258768ab7e35215ca7e34b576898262763be2e817f85426f6c2a37"
+    },
+    "originalDigest": {
+      "bytes": 122478,
+      "sha256": "e46cc5a94634c18f448b74839f731304a0f7963dbb2351503177fa466e869562"
+    },
+    "redactedCueRanges": [
+      [
+        135,
+        143
+      ],
+      [
+        365,
+        380
+      ]
+    ],
+    "localFile": "保留顺序、时间、全本字节数与摘要；安全案例操作细节不作本地交付。"
+  },
+  "coverage": {
+    "nonempty": 677,
+    "empty": [
+      {
+        "cue": 678,
+        "seconds": 4797
+      }
+    ],
+    "firstNonemptyStart": 0,
+    "lastNonemptyStart": 4789,
+    "lastMarker": 4797,
+    "untranscribedTail": [
+      4797,
+      4802
+    ],
+    "inaudibleMarkers": [
+      {
+        "cue": 365,
+        "start": 2608
+      },
+      {
+        "cue": 376,
+        "start": 2673
+      }
+    ],
+    "endTimes": "面板只有起点；片尾有无发言未知。"
+  },
+  "chapters": [
+    {
+      "chapter": 1,
+      "title": "Chapter 1: Introduction and lecture overview",
+      "startSeconds": 0,
+      "firstCue": 1,
+      "lastCue": 32
+    },
+    {
+      "chapter": 2,
+      "title": "Chapter 2: Why verification quality matters",
+      "startSeconds": 250,
+      "firstCue": 33,
+      "lastCue": 90
+    },
+    {
+      "chapter": 3,
+      "title": "Chapter 3: Run-to-run variance and choosing a metric",
+      "startSeconds": 664,
+      "firstCue": 91,
+      "lastCue": 123
+    },
+    {
+      "chapter": 4,
+      "title": "Chapter 4: Three grader types and unit-test graders",
+      "startSeconds": 902,
+      "firstCue": 124,
+      "lastCue": 202
+    },
+    {
+      "chapter": 5,
+      "title": "Chapter 5: Human graders: flexibility vs. cost",
+      "startSeconds": 1435,
+      "firstCue": 203,
+      "lastCue": 234
+    },
+    {
+      "chapter": 6,
+      "title": "Chapter 6: LLM-as-a-judge: rubric vs. pairwise setups",
+      "startSeconds": 1669,
+      "firstCue": 235,
+      "lastCue": 259
+    },
+    {
+      "chapter": 7,
+      "title": "Chapter 7: LLM judges replacing BLEU and ROUGE (G-Eval)",
+      "startSeconds": 1847,
+      "firstCue": 260,
+      "lastCue": 353
+    },
+    {
+      "chapter": 8,
+      "title": "Chapter 8: Learning judges from human preferences",
+      "startSeconds": 2526,
+      "firstCue": 354,
+      "lastCue": 364
+    },
+    {
+      "chapter": 9,
+      "title": "Chapter 9: Q&A: What counts as \"unnatural\" text?",
+      "startSeconds": 2606,
+      "firstCue": 365,
+      "lastCue": 382
+    },
+    {
+      "chapter": 10,
+      "title": "Chapter 10: Reward models, RLHF, and InstructGPT",
+      "startSeconds": 2716,
+      "firstCue": 383,
+      "lastCue": 449
+    },
+    {
+      "chapter": 11,
+      "title": "Chapter 11: MT-Bench, Chatbot Arena, and Prometheus",
+      "startSeconds": 3178,
+      "firstCue": 450,
+      "lastCue": 508
+    },
+    {
+      "chapter": 12,
+      "title": "Chapter 12: Agent-as-a-judge for agent trajectories",
+      "startSeconds": 3616,
+      "firstCue": 509,
+      "lastCue": 600
+    },
+    {
+      "chapter": 13,
+      "title": "Chapter 13: Validating judges: position and length bias",
+      "startSeconds": 4250,
+      "firstCue": 601,
+      "lastCue": 642
+    },
+    {
+      "chapter": 14,
+      "title": "Chapter 14: pass@k vs. pass^k for multiple rollouts",
+      "startSeconds": 4539,
+      "firstCue": 643,
+      "lastCue": 678
+    }
+  ],
+  "readingTiers": {
+    "required_listed": [
+      "https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents",
+      "https://arxiv.org/abs/2306.05685",
+      "https://arxiv.org/abs/2512.17267"
+    ],
+    "additional_listed": [
+      "https://openreview.net/forum?id=4BjGVZ7Bxn"
+    ]
+  },
+  "videoEvidence": {
+    "source": "schedule-inventory.json 原行、video-metadata.json 与原站英语面板。",
+    "lectureRow": 15,
+    "platformLectureNumber": 13,
+    "title": "LLM-as-a-Judge: How to Grade AI Agents | Stanford CS329Z Lecture 13 with John Yang",
+    "uploader": "Stanford Online",
+    "speaker": "John Yang（平台署名；不据此指认听众）",
+    "uploadDate": "2026-11-28",
+    "license": "未核实开放转载许可；仅原创译述。"
+  },
+  "paragraphCoverage": [
+    {
+      "chapter": 1,
+      "firstCue": 1,
+      "lastCue": 13,
+      "startSeconds": 0,
+      "topic": "从基准的三块里单挑验证"
+    },
+    {
+      "chapter": 1,
+      "firstCue": 14,
+      "lastCue": 32,
+      "startSeconds": 106,
+      "topic": "判文字、判偏好，再到亲自试作品"
+    },
+    {
+      "chapter": 2,
+      "firstCue": 33,
+      "lastCue": 46,
+      "startSeconds": 252,
+      "topic": "便宜的判定为什么常从代码起步"
+    },
+    {
+      "chapter": 2,
+      "firstCue": 47,
+      "lastCue": 53,
+      "startSeconds": 351,
+      "topic": "测的不是写代码，也可以用代码验收"
+    },
+    {
+      "chapter": 2,
+      "firstCue": 54,
+      "lastCue": 69,
+      "startSeconds": 404,
+      "topic": "没有唯一答案，或者答案不再是昨天那个"
+    },
+    {
+      "chapter": 2,
+      "firstCue": 70,
+      "lastCue": 90,
+      "startSeconds": 523,
+      "topic": "把错解判对，与把对解判错"
+    },
+    {
+      "chapter": 3,
+      "firstCue": 91,
+      "lastCue": 104,
+      "startSeconds": 665,
+      "topic": "温度调到零，也别承诺每次一样"
+    },
+    {
+      "chapter": 3,
+      "firstCue": 105,
+      "lastCue": 123,
+      "startSeconds": 772,
+      "topic": "难题问「做不做得出」，客服问「能不能信」"
+    },
+    {
+      "chapter": 4,
+      "firstCue": 124,
+      "lastCue": 132,
+      "startSeconds": 906,
+      "topic": "三种判卷人"
+    },
+    {
+      "chapter": 4,
+      "firstCue": 133,
+      "lastCue": 143,
+      "startSeconds": 959,
+      "topic": "精确相等只是可执行规则的一种"
+    },
+    {
+      "chapter": 4,
+      "firstCue": 144,
+      "lastCue": 159,
+      "startSeconds": 1044,
+      "topic": "生成一次和每次重判的账不同"
+    },
+    {
+      "chapter": 4,
+      "firstCue": 160,
+      "lastCue": 183,
+      "startSeconds": 1159,
+      "topic": "把检查往用户能观察到的一层移"
+    },
+    {
+      "chapter": 4,
+      "firstCue": 184,
+      "lastCue": 202,
+      "startSeconds": 1297,
+      "topic": "从函数移到接口，不等于完全开放"
+    },
+    {
+      "chapter": 5,
+      "firstCue": 203,
+      "lastCue": 215,
+      "startSeconds": 1439,
+      "topic": "人能看懂不同版式的同一份工作"
+    },
+    {
+      "chapter": 5,
+      "firstCue": 216,
+      "lastCue": 224,
+      "startSeconds": 1532,
+      "topic": "为了方便判分改题，可能改掉了能力要求"
+    },
+    {
+      "chapter": 5,
+      "firstCue": 225,
+      "lastCue": 234,
+      "startSeconds": 1600,
+      "topic": "人也不是一把永不变动的尺"
+    },
+    {
+      "chapter": 6,
+      "firstCue": 235,
+      "lastCue": 247,
+      "startSeconds": 1671,
+      "topic": "把单项量表和二选一分清"
+    },
+    {
+      "chapter": 6,
+      "firstCue": 248,
+      "lastCue": 259,
+      "startSeconds": 1758,
+      "topic": "同一个模型可以接到硬条件，也可以接到开放条件"
+    },
+    {
+      "chapter": 7,
+      "firstCue": 260,
+      "lastCue": 270,
+      "startSeconds": 1849,
+      "topic": "这一段不是人工评测的起源史"
+    },
+    {
+      "chapter": 7,
+      "firstCue": 271,
+      "lastCue": 283,
+      "startSeconds": 1930,
+      "topic": "参考摘要用词不同，会被扣几次分？"
+    },
+    {
+      "chapter": 7,
+      "firstCue": 284,
+      "lastCue": 294,
+      "startSeconds": 2032,
+      "topic": "同一份摘要，裁判也会给不同的分"
+    },
+    {
+      "chapter": 7,
+      "firstCue": 295,
+      "lastCue": 306,
+      "startSeconds": 2104,
+      "topic": "替代旧指标，需要外部标尺"
+    },
+    {
+      "chapter": 7,
+      "firstCue": 307,
+      "lastCue": 319,
+      "startSeconds": 2189,
+      "topic": "从一个指标扩展成「任务 × 维度」"
+    },
+    {
+      "chapter": 7,
+      "firstCue": 320,
+      "lastCue": 331,
+      "startSeconds": 2285,
+      "topic": "统一形式不等于只有一种偏好"
+    },
+    {
+      "chapter": 7,
+      "firstCue": 332,
+      "lastCue": 346,
+      "startSeconds": 2366,
+      "topic": "人和模型做同一道开放题，有多稳定？"
+    },
+    {
+      "chapter": 7,
+      "firstCue": 347,
+      "lastCue": 353,
+      "startSeconds": 2469,
+      "topic": "裁判和作者同源会怎样？"
+    },
+    {
+      "chapter": 8,
+      "firstCue": 354,
+      "lastCue": 364,
+      "startSeconds": 2528,
+      "topic": "把「与人相关」换成三个可追问的问题"
+    },
+    {
+      "chapter": 9,
+      "firstCue": 365,
+      "lastCue": 374,
+      "startSeconds": 2608,
+      "topic": "问答：所谓「不自然」到底指什么？"
+    },
+    {
+      "chapter": 9,
+      "firstCue": 375,
+      "lastCue": 382,
+      "startSeconds": 2669,
+      "topic": "哪些判断是共识，哪些是个人口味？"
+    },
+    {
+      "chapter": 10,
+      "firstCue": 383,
+      "lastCue": 398,
+      "startSeconds": 2719,
+      "topic": "从「比较指标」到「预测一个人会选谁」"
+    },
+    {
+      "chapter": 10,
+      "firstCue": 399,
+      "lastCue": 412,
+      "startSeconds": 2836,
+      "topic": "一条偏好标签长什么样"
+    },
+    {
+      "chapter": 10,
+      "firstCue": 413,
+      "lastCue": 426,
+      "startSeconds": 2924,
+      "topic": "不在线等一万人给每条生成打分"
+    },
+    {
+      "chapter": 10,
+      "firstCue": 427,
+      "lastCue": 439,
+      "startSeconds": 3025,
+      "topic": "验证的对象从分数换成训练方法"
+    },
+    {
+      "chapter": 10,
+      "firstCue": 440,
+      "lastCue": 449,
+      "startSeconds": 3115,
+      "topic": "标注形式可以变，反馈对象不变"
+    },
+    {
+      "chapter": 11,
+      "firstCue": 450,
+      "lastCue": 456,
+      "startSeconds": 3182,
+      "topic": "MT-Bench 不只展示了一个排行榜"
+    },
+    {
+      "chapter": 11,
+      "firstCue": 457,
+      "lastCue": 471,
+      "startSeconds": 3240,
+      "topic": "换个座位，赢家还能认出来吗？"
+    },
+    {
+      "chapter": 11,
+      "firstCue": 472,
+      "lastCue": 479,
+      "startSeconds": 3348,
+      "topic": "让人自带题目进场，还要分题型看"
+    },
+    {
+      "chapter": 11,
+      "firstCue": 480,
+      "lastCue": 489,
+      "startSeconds": 3415,
+      "topic": "Prometheus：能否让可取得的模型学会用量表？"
+    },
+    {
+      "chapter": 11,
+      "firstCue": 490,
+      "lastCue": 496,
+      "startSeconds": 3487,
+      "topic": "相关性热图要按格读"
+    },
+    {
+      "chapter": 11,
+      "firstCue": 497,
+      "lastCue": 508,
+      "startSeconds": 3536,
+      "topic": "先分别评分再比较，还是直接成对选？"
+    },
+    {
+      "chapter": 12,
+      "firstCue": 509,
+      "lastCue": 524,
+      "startSeconds": 3617,
+      "topic": "从读一段答案到试用一个作品"
+    },
+    {
+      "chapter": 12,
+      "firstCue": 525,
+      "lastCue": 534,
+      "startSeconds": 3720,
+      "topic": "先区分读轨迹和自己行动"
+    },
+    {
+      "chapter": 12,
+      "firstCue": 535,
+      "lastCue": 549,
+      "startSeconds": 3792,
+      "topic": "没有参考网站的源码，拿什么比？"
+    },
+    {
+      "chapter": 12,
+      "firstCue": 550,
+      "lastCue": 556,
+      "startSeconds": 3905,
+      "topic": "网页轨迹怎样变成可判材料"
+    },
+    {
+      "chapter": 12,
+      "firstCue": 557,
+      "lastCue": 565,
+      "startSeconds": 3960,
+      "topic": "通过消融找出裁判真正需要的证据"
+    },
+    {
+      "chapter": 12,
+      "firstCue": 566,
+      "lastCue": 576,
+      "startSeconds": 4018,
+      "topic": "把问题从网站移向电脑操作"
+    },
+    {
+      "chapter": 12,
+      "firstCue": 577,
+      "lastCue": 588,
+      "startSeconds": 4100,
+      "topic": "两条视觉评估路径，和一次误导性的异常结束"
+    },
+    {
+      "chapter": 12,
+      "firstCue": 589,
+      "lastCue": 600,
+      "startSeconds": 4176,
+      "topic": "一个判对的例子不是通用轨迹裁判"
+    },
+    {
+      "chapter": 13,
+      "firstCue": 601,
+      "lastCue": 612,
+      "startSeconds": 4255,
+      "topic": "分数是否出于正确的理由"
+    },
+    {
+      "chapter": 13,
+      "firstCue": 613,
+      "lastCue": 625,
+      "startSeconds": 4331,
+      "topic": "控制长度，是为了别把字数算成能力"
+    },
+    {
+      "chapter": 13,
+      "firstCue": 626,
+      "lastCue": 642,
+      "startSeconds": 4421,
+      "topic": "AutoMetrics：人少时，别假装每个任务共用一把尺"
+    },
+    {
+      "chapter": 14,
+      "firstCue": 643,
+      "lastCue": 651,
+      "startSeconds": 4541,
+      "topic": "回到已经判好的多次运行"
+    },
+    {
+      "chapter": 14,
+      "firstCue": 652,
+      "lastCue": 658,
+      "startSeconds": 4600,
+      "topic": "跑五次，为什么还能报告三次机会？"
+    },
+    {
+      "chapter": 14,
+      "firstCue": 659,
+      "lastCue": 663,
+      "startSeconds": 4662,
+      "topic": "把「至少一次」换成「每一次」"
+    },
+    {
+      "chapter": 14,
+      "firstCue": 664,
+      "lastCue": 674,
+      "startSeconds": 4697,
+      "topic": "均分相同，可以有完全不同的失败分布"
+    },
+    {
+      "chapter": 14,
+      "firstCue": 675,
+      "lastCue": 677,
+      "startSeconds": 4770,
+      "topic": "课程安排与面板终点"
+    }
+  ],
+  "editorialScope": {
+    "reviewedNonemptyCues": 677,
+    "emptyMarkerCount": 1,
+    "paragraphs": 56,
+    "headingTimes": "章节标题与笔记导航使用发布者的 14 个章起点，不是每一章首条 cue 起点；译述粗体段首均采用本段首个真实 cue 起点。段号范围两端均含。末空标记 678 不放入教学段。",
+    "limits": "英语面板条目由 0 秒至 4789 秒；4797 秒空标记至 4802 秒没有新文字。面板不给句尾，不推断静音、谁发言或未录内容。",
+    "auditedAudioIntervals": [],
+    "explicitPartialAudio": [
+      {
+        "cue": 375,
+        "seconds": 2669,
+        "note": "条内含音讯缺损标记；与 365、376 的整条不可辨标记分别记录。"
+      }
+    ],
+    "coincidentStarts": "376（整条不可辨）与 377（可辨接话）同为 2673 秒，两条均保留。",
+    "safetyOmissions": [
+      {
+        "firstCue": 135,
+        "lastCue": 143,
+        "scope": "科学任务保留检查唯一字符产物与检查性质的区别，不提供生物操作细节。"
+      },
+      {
+        "firstCue": 365,
+        "lastCue": 380,
+        "scope": "摘要冗余造成奖励偏差只讲概念、影响与量表；不提供可复现的诱导方法或输入。"
+      }
+    ],
+    "execution": "not_run"
+  },
+  "readings": {
+    "requiredListed": 3,
+    "additionalListed": 1,
+    "readInPart": 2,
+    "reuse": "未发现本站已刊相同固定版的材料页。",
+    "items": [
+      {
+        "tier": "required_listed",
+        "title": "Demystifying Evals for AI Agents",
+        "originalUrl": "https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents",
+        "readScope": "仅课表书目，未读正文或摘要。"
+      },
+      {
+        "tier": "required_listed",
+        "title": "Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena",
+        "originalUrl": "https://arxiv.org/abs/2306.05685",
+        "url": "https://arxiv.org/pdf/2306.05685v4",
+        "fixedEdition": "arXiv:2306.05685v4，2023-12-24。",
+        "pages": 29,
+        "raw": "raw/p3-lec15/mt-bench-2306.05685v4.pdf",
+        "bytes": 1580141,
+        "sha256": "1574982845157569b85c1214bfa9987000384d7a5e3b5fbdcc5a29afec59cb81",
+        "readScope": "定节精读 §2.2–2.3、§3.1、§3.3–3.4、§4.1–4.2，PDF 第 3–8 页的相关段落及表 2、4、5(a)。",
+        "limits": "不把近似回答的顺序诊断或移除平局后的相符率解释为开放域正确率；不复现干扰裁判的操作。",
+        "license": "arXiv 非独占分发许可；只作原创讲解。"
+      },
+      {
+        "tier": "required_listed",
+        "title": "AutoMetrics: Approximate Human Judgements with Automatically Generated Evaluators",
+        "originalUrl": "https://arxiv.org/abs/2512.17267",
+        "readScope": "仅课表书目；课堂讲者的介绍不算阅读了原作。"
+      },
+      {
+        "tier": "additional_listed",
+        "title": "AutoLibra: Agent Metric Induction from Open-Ended Human Feedback",
+        "originalUrl": "https://openreview.net/forum?id=4BjGVZ7Bxn",
+        "url": "https://arxiv.org/pdf/2505.02820v3",
+        "fixedEdition": "同题 Zhu 等作者预印本 arXiv:2505.02820v3，2025-10-29；课表的 OpenReview 入口显示浏览器验证，未通过验证、登录或比对会议终稿。",
+        "pages": 67,
+        "raw": "raw/p3-lec15/autolibra-2505.02820v3.pdf",
+        "bytes": 8381946,
+        "sha256": "584079f8651492bceb2bb86fdf8ae9f3cb36633833eb7b3551761ac099a620cc",
+        "readScope": "图 1（PDF 第 3 页），§2.1–2.3（PDF 第 4–6 页）：反馈来源、行为定位与聚类、评分、同方向匹配、覆盖和冗余。",
+        "limits": "人未述及的特征不等于错误；不将观察者反馈当作所有用户的偏好。其余实验与附录不称精读。",
+        "license": "该预印本标记 CC BY 4.0；本站作原创定节导读。"
+      }
+    ]
+  },
+  "documents": {
+    "notes": "lectures/lec15/notes.zh.md",
+    "draft": "lectures/lec15/draft.zh.md",
+    "materials": "lectures/lec15/materials.zh.md",
+    "illustration": "lectures/lec15/assets/verification-evidence.svg"
+  },
+  "productionSkill": "technical-video-notes",
+  "slides": {
+    "raw": "raw/p3-lec15/lecture15.pdf",
+    "bytes": 14070478,
+    "sha256": "545ac41688dbea919ca471c93ba3dbf89ee71f85fcfd19d0a4ad65fc073f950e",
+    "pages": 88,
+    "frozenHeadBytes": 14070478,
+    "url": "https://web.stanford.edu/class/cs329z/slides/lecture15.pdf",
+    "acquisition": "fetched",
+    "license_mode": "paraphrase_or_close_read_only",
+    "readScope": "PDF 页序：第1页题名；第8页判分偏差的四格，第19页人工投票分歧，第85页 pass@k 释义。未以课件还原任何说话人或缺词。"
+  },
+  "batchAcceptance": "p3-acceptance.json"
+}

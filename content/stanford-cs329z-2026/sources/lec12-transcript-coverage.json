@@ -1,0 +1,873 @@
+{
+  "batch": "P3 / lec12",
+  "productionSkill": "technical-video-notes",
+  "title": "Better Data for AI Agents: Data Selection & Quality | Stanford CS329Z Lecture 11 with John Yang",
+  "uploader": "Stanford Online",
+  "speakers": [
+    "John Yang"
+  ],
+  "speakerEvidence": "公开标题 with John Yang；不据英语面板辨认提问者身份。",
+  "license_mode": "paraphrase_or_close_read_only",
+  "execution": "not_run",
+  "timeBasis": "章节沿发布者的 14 个起点导航至下一章或片长；paragraphCoverage 中每项的起点是面板实际 cue 起点，首尾号均含本条。问答局部缺字据可辨提问或随后复述处理，未听校。",
+  "paragraphCoverage": [
+    {
+      "chapter": 1,
+      "startSeconds": 0,
+      "firstCue": 1,
+      "lastCue": 7,
+      "topic": "本讲改的是模型本身"
+    },
+    {
+      "chapter": 1,
+      "startSeconds": 48,
+      "firstCue": 8,
+      "lastCue": 18,
+      "topic": "一条示范和一个练习场不是一回事"
+    },
+    {
+      "chapter": 1,
+      "startSeconds": 126,
+      "firstCue": 19,
+      "lastCue": 25,
+      "topic": "仓里有数据，不等于该全部投喂"
+    },
+    {
+      "chapter": 1,
+      "startSeconds": 182,
+      "firstCue": 26,
+      "lastCue": 33,
+      "topic": "所谓「最好的题」先要有宾语"
+    },
+    {
+      "chapter": 1,
+      "startSeconds": 246,
+      "firstCue": 34,
+      "lastCue": 40,
+      "topic": "读每个实验先认清训练对象"
+    },
+    {
+      "chapter": 1,
+      "startSeconds": 291,
+      "firstCue": 41,
+      "lastCue": 46,
+      "topic": "数量未必是敌人"
+    },
+    {
+      "chapter": 2,
+      "startSeconds": 336,
+      "firstCue": 47,
+      "lastCue": 53,
+      "topic": "从一个端到端的编码项目看规模"
+    },
+    {
+      "chapter": 2,
+      "startSeconds": 388,
+      "firstCue": 54,
+      "lastCue": 58,
+      "topic": "仓库、镜像、轨迹是三个分母"
+    },
+    {
+      "chapter": 2,
+      "startSeconds": 428,
+      "firstCue": 59,
+      "lastCue": 67,
+      "topic": "成功筛选也在筛教师"
+    },
+    {
+      "chapter": 3,
+      "startSeconds": 493,
+      "firstCue": 68,
+      "lastCue": 74,
+      "topic": "第一关不是难度，是题能不能成立"
+    },
+    {
+      "chapter": 3,
+      "startSeconds": 543,
+      "firstCue": 75,
+      "lastCue": 82,
+      "topic": "题成立，也可能给不了这个模型信号"
+    },
+    {
+      "chapter": 3,
+      "startSeconds": 597,
+      "firstCue": 83,
+      "lastCue": 90,
+      "topic": "为什么先讲环境后讲轨迹？"
+    },
+    {
+      "chapter": 3,
+      "startSeconds": 650,
+      "firstCue": 91,
+      "lastCue": 99,
+      "topic": "信号可能是错的，也可能根本没有区别"
+    },
+    {
+      "chapter": 3,
+      "startSeconds": 717,
+      "firstCue": 100,
+      "lastCue": 107,
+      "topic": "第三种问题是信号冗余"
+    },
+    {
+      "chapter": 3,
+      "startSeconds": 773,
+      "firstCue": 108,
+      "lastCue": 121,
+      "topic": "用旧的指令微调问题作对照"
+    },
+    {
+      "chapter": 4,
+      "startSeconds": 876,
+      "firstCue": 122,
+      "lastCue": 134,
+      "topic": "一次基准得分到底是谁的属性？"
+    },
+    {
+      "chapter": 4,
+      "startSeconds": 968,
+      "firstCue": 135,
+      "lastCue": 145,
+      "topic": "实现行为正确，却输给了标点"
+    },
+    {
+      "chapter": 4,
+      "startSeconds": 1042,
+      "firstCue": 146,
+      "lastCue": 157,
+      "topic": "人来标什么？"
+    },
+    {
+      "chapter": 4,
+      "startSeconds": 1120,
+      "firstCue": 158,
+      "lastCue": 166,
+      "topic": "别从图上估算一个比例就当精确统计"
+    },
+    {
+      "chapter": 4,
+      "startSeconds": 1191,
+      "firstCue": 167,
+      "lastCue": 177,
+      "topic": "怎样把三个意见变成一道题的标签？"
+    },
+    {
+      "chapter": 4,
+      "startSeconds": 1277,
+      "firstCue": 178,
+      "lastCue": 183,
+      "topic": "换了题，分母也换了"
+    },
+    {
+      "chapter": 5,
+      "startSeconds": 1314,
+      "firstCue": 184,
+      "lastCue": 192,
+      "topic": "人审贵，有哪些事能自动检查？"
+    },
+    {
+      "chapter": 5,
+      "startSeconds": 1364,
+      "firstCue": 193,
+      "lastCue": 196,
+      "topic": "先有题，再有过程"
+    },
+    {
+      "chapter": 5,
+      "startSeconds": 1393,
+      "firstCue": 197,
+      "lastCue": 204,
+      "topic": "读得进，不等于跑得通"
+    },
+    {
+      "chapter": 5,
+      "startSeconds": 1448,
+      "firstCue": 205,
+      "lastCue": 212,
+      "topic": "跑得通，也不等于办成了用户要的事"
+    },
+    {
+      "chapter": 6,
+      "startSeconds": 1509,
+      "firstCue": 213,
+      "lastCue": 219,
+      "topic": "规模改变了审查方式"
+    },
+    {
+      "chapter": 6,
+      "startSeconds": 1552,
+      "firstCue": 220,
+      "lastCue": 224,
+      "topic": "把隐藏要求变成明面上的选择"
+    },
+    {
+      "chapter": 6,
+      "startSeconds": 1582,
+      "firstCue": 225,
+      "lastCue": 233,
+      "topic": "相同解、相同测试，为什么分数会跳？"
+    },
+    {
+      "chapter": 6,
+      "startSeconds": 1646,
+      "firstCue": 234,
+      "lastCue": 240,
+      "topic": "已知正确的应通过，什么也没改的不应通过"
+    },
+    {
+      "chapter": 6,
+      "startSeconds": 1689,
+      "firstCue": 241,
+      "lastCue": 251,
+      "topic": "最后还要检查过程"
+    },
+    {
+      "chapter": 6,
+      "startSeconds": 1757,
+      "firstCue": 252,
+      "lastCue": 263,
+      "topic": "曲线横轴是训练量，不是清洗次数"
+    },
+    {
+      "chapter": 7,
+      "startSeconds": 1842,
+      "firstCue": 264,
+      "lastCue": 277,
+      "topic": "八次尝试的奖惩里有什么可比？"
+    },
+    {
+      "chapter": 7,
+      "startSeconds": 1946,
+      "firstCue": 278,
+      "lastCue": 290,
+      "topic": "成功率不会停在选题那天"
+    },
+    {
+      "chapter": 7,
+      "startSeconds": 2037,
+      "firstCue": 291,
+      "lastCue": 301,
+      "topic": "被暂缓的题要有回来的机会"
+    },
+    {
+      "chapter": 7,
+      "startSeconds": 2108,
+      "firstCue": 302,
+      "lastCue": 308,
+      "topic": "变难可以只动提示，也可以换任务"
+    },
+    {
+      "chapter": 7,
+      "startSeconds": 2158,
+      "firstCue": 309,
+      "lastCue": 314,
+      "topic": "换一种真正的新任务是什么样？"
+    },
+    {
+      "chapter": 7,
+      "startSeconds": 2201,
+      "firstCue": 315,
+      "lastCue": 321,
+      "topic": "LEGO-RL 在编码任务上把“勉强能做”操作化"
+    },
+    {
+      "chapter": 7,
+      "startSeconds": 2248,
+      "firstCue": 322,
+      "lastCue": 330,
+      "topic": "在中间地带，是难一点好还是易一点好？"
+    },
+    {
+      "chapter": 7,
+      "startSeconds": 2319,
+      "firstCue": 331,
+      "lastCue": 337,
+      "topic": "重新测比永久贴标签更合适"
+    },
+    {
+      "chapter": 8,
+      "startSeconds": 2358,
+      "firstCue": 338,
+      "lastCue": 346,
+      "topic": "同是课程学习，网页任务调难度的单位不同"
+    },
+    {
+      "chapter": 8,
+      "startSeconds": 2428,
+      "firstCue": 347,
+      "lastCue": 350,
+      "topic": "重排库存和生产新题不同"
+    },
+    {
+      "chapter": 8,
+      "startSeconds": 2461,
+      "firstCue": 351,
+      "lastCue": 359,
+      "topic": "看收益，先看测的究竟是哪张卷"
+    },
+    {
+      "chapter": 9,
+      "startSeconds": 2525,
+      "firstCue": 360,
+      "lastCue": 367,
+      "topic": "问：怎么知道筛这一次值得？"
+    },
+    {
+      "chapter": 9,
+      "startSeconds": 2578,
+      "firstCue": 368,
+      "lastCue": 378,
+      "topic": "答：这个比较只在它给定的候选池里成立"
+    },
+    {
+      "chapter": 9,
+      "startSeconds": 2647,
+      "firstCue": 379,
+      "lastCue": 390,
+      "topic": "答：是否合算要看下游目的"
+    },
+    {
+      "chapter": 9,
+      "startSeconds": 2735,
+      "firstCue": 391,
+      "lastCue": 399,
+      "topic": "问：WebRL 的新题是谁出的？"
+    },
+    {
+      "chapter": 9,
+      "startSeconds": 2791,
+      "firstCue": 400,
+      "lastCue": 409,
+      "topic": "追问：如果新题和要考的题太像呢？"
+    },
+    {
+      "chapter": 9,
+      "startSeconds": 2869,
+      "firstCue": 410,
+      "lastCue": 421,
+      "topic": "答：同分布不等于同一道题的改写"
+    },
+    {
+      "chapter": 10,
+      "startSeconds": 2959,
+      "firstCue": 422,
+      "lastCue": 428,
+      "topic": "SFT 为什么能给 RL 一个起点？"
+    },
+    {
+      "chapter": 10,
+      "startSeconds": 3020,
+      "firstCue": 429,
+      "lastCue": 435,
+      "topic": "坏环境会生成看似不错的坏示范"
+    },
+    {
+      "chapter": 10,
+      "startSeconds": 3067,
+      "firstCue": 436,
+      "lastCue": 442,
+      "topic": "从整条、到单步、再到失败记录"
+    },
+    {
+      "chapter": 10,
+      "startSeconds": 3120,
+      "firstCue": 443,
+      "lastCue": 451,
+      "topic": "Qwen 团队把瓶颈指向验证"
+    },
+    {
+      "chapter": 10,
+      "startSeconds": 3180,
+      "firstCue": 452,
+      "lastCue": 466,
+      "topic": "审查对象从答案扩展到权限边界"
+    },
+    {
+      "chapter": 10,
+      "startSeconds": 3292,
+      "firstCue": 467,
+      "lastCue": 476,
+      "topic": "去掉不合规的成功，为什么分数可能下降？"
+    },
+    {
+      "chapter": 10,
+      "startSeconds": 3366,
+      "firstCue": 477,
+      "lastCue": 484,
+      "topic": "分清两件相反方向的事"
+    },
+    {
+      "chapter": 10,
+      "startSeconds": 3418,
+      "firstCue": 485,
+      "lastCue": 488,
+      "topic": "趋势图讲的是训练中持续监测"
+    },
+    {
+      "chapter": 11,
+      "startSeconds": 3452,
+      "firstCue": 489,
+      "lastCue": 491,
+      "topic": "不监测时的对照"
+    },
+    {
+      "chapter": 11,
+      "startSeconds": 3471,
+      "firstCue": 492,
+      "lastCue": 500,
+      "topic": "一条编码记录前半好、后半坏"
+    },
+    {
+      "chapter": 11,
+      "startSeconds": 3534,
+      "firstCue": 501,
+      "lastCue": 510,
+      "topic": "别把选择单位锁死在整条轨迹"
+    },
+    {
+      "chapter": 11,
+      "startSeconds": 3602,
+      "firstCue": 511,
+      "lastCue": 516,
+      "topic": "最终成功遮不住反复的格式错误"
+    },
+    {
+      "chapter": 11,
+      "startSeconds": 3639,
+      "firstCue": 517,
+      "lastCue": 523,
+      "topic": "预算应分清轨迹数和监督位置数"
+    },
+    {
+      "chapter": 12,
+      "startSeconds": 3688,
+      "firstCue": 524,
+      "lastCue": 528,
+      "topic": "同一个请求，可以跑出一成一败的两条路"
+    },
+    {
+      "chapter": 12,
+      "startSeconds": 3720,
+      "firstCue": 529,
+      "lastCue": 536,
+      "topic": "把示范预算也算进去"
+    },
+    {
+      "chapter": 12,
+      "startSeconds": 3775,
+      "firstCue": 537,
+      "lastCue": 545,
+      "topic": "第一种办法是告诉学生这是什么性质的例子"
+    },
+    {
+      "chapter": 12,
+      "startSeconds": 3830,
+      "firstCue": 546,
+      "lastCue": 550,
+      "topic": "对照组只收成功，不利用失败"
+    },
+    {
+      "chapter": 12,
+      "startSeconds": 3877,
+      "firstCue": 551,
+      "lastCue": 557,
+      "topic": "看到提高，先把参照物说清"
+    },
+    {
+      "chapter": 12,
+      "startSeconds": 3922,
+      "firstCue": 558,
+      "lastCue": 565,
+      "topic": "另一种解释关乎覆盖，而非对比学习本身"
+    },
+    {
+      "chapter": 13,
+      "startSeconds": 3983,
+      "firstCue": 566,
+      "lastCue": 571,
+      "topic": "预算先于口号"
+    },
+    {
+      "chapter": 13,
+      "startSeconds": 4030,
+      "firstCue": 572,
+      "lastCue": 579,
+      "topic": "小模型各有所长，是另一种问题设定"
+    },
+    {
+      "chapter": 13,
+      "startSeconds": 4100,
+      "firstCue": 580,
+      "lastCue": 585,
+      "topic": "把同一底座复制成两个专家"
+    },
+    {
+      "chapter": 13,
+      "startSeconds": 4145,
+      "firstCue": 586,
+      "lastCue": 590,
+      "topic": "在小而近的考场胜出，不等于通用"
+    },
+    {
+      "chapter": 13,
+      "startSeconds": 4185,
+      "firstCue": 591,
+      "lastCue": 602,
+      "topic": "Orchard 一带的详细图表略讲"
+    },
+    {
+      "chapter": 13,
+      "startSeconds": 4275,
+      "firstCue": 603,
+      "lastCue": 607,
+      "topic": "规模与针对性可以分别做对照"
+    },
+    {
+      "chapter": 13,
+      "startSeconds": 4315,
+      "firstCue": 608,
+      "lastCue": 615,
+      "topic": "结束前跳过 AgentRefine，回到 SWE-smith"
+    },
+    {
+      "chapter": 14,
+      "startSeconds": 4374,
+      "firstCue": 616,
+      "lastCue": 623,
+      "topic": "先做相对独立于模型的检查"
+    },
+    {
+      "chapter": 14,
+      "startSeconds": 4418,
+      "firstCue": 624,
+      "lastCue": 628,
+      "topic": "再做与模型和部署有关的选择"
+    },
+    {
+      "chapter": 14,
+      "startSeconds": 4455,
+      "firstCue": 629,
+      "lastCue": 633,
+      "topic": "下一讲的评测会反过来决定数据"
+    },
+    {
+      "chapter": 14,
+      "startSeconds": 4492,
+      "firstCue": 634,
+      "lastCue": 634,
+      "topic": "空标记",
+      "kind": "emptyTerminalMarker"
+    }
+  ],
+  "review": {
+    "orderedMarkers": 634,
+    "nonemptyCues": 633,
+    "emptyCues": 1,
+    "timedTeachingBlocks": 77,
+    "readNonemptyCueRanges": [
+      [
+        1,
+        633
+      ]
+    ],
+    "auditedAudioIntervals": [],
+    "unauditedAudioIntervals": [
+      [
+        0,
+        4497
+      ]
+    ],
+    "emptyTerminalMarkerCue": 634,
+    "untranscribedTailSeconds": 5,
+    "endTimeOfLastUtterance": null,
+    "status": "已完成教学内容与逐段归档；页面验收由主负责人统一执行。",
+    "safetyOmissions": [
+      {
+        "firstCue": 95,
+        "lastCue": 99,
+        "scope": "环境泄露只谈有效性与可见信息。"
+      },
+      {
+        "firstCue": 452,
+        "lastCue": 466,
+        "scope": "取巧与判分篡改只谈类别、影响和权限边界，不刊操作示例。"
+      }
+    ],
+    "editorialDistinctions": [
+      "#158–171 每题 3 人、取最高严重度据课件 pp.16–17；比例不据口头估图。",
+      "#293–301 例中五次和八次并非一致试验设置；1 万任务只是口算。",
+      "#302–308 将课堂改写题面设想与课件 p.27 的动态采样区别开。",
+      "#351–354 中 WebArena 简称与 p.34 的 WebArena-Lite 分开。",
+      "#515–517 的 mask 口述方向与相邻解释对照；只在值得学习的动作上施加模仿监督。",
+      "#553 关于 20% 的口头近似不转成未给分母的精确数；LIMA 与 LIMI 不混同。"
+    ]
+  },
+  "slides": {
+    "url": "https://web.stanford.edu/class/cs329z/slides/lecture12.pdf",
+    "raw": "raw/p3-lec12/lecture12.pdf",
+    "pages": 70,
+    "bytes": 5718520,
+    "bytesAtScheduleHead": 5718520,
+    "sha256": "53e43ffd6d51e0350910f6c09ba5158ca6898e57f8b857b40d2b8dddeab75ee3",
+    "acquisition": "fetched",
+    "readPages": [
+      1,
+      7,
+      15,
+      16,
+      17,
+      18,
+      22,
+      24,
+      27,
+      29,
+      34,
+      40,
+      41,
+      43,
+      44,
+      46,
+      48,
+      49,
+      50,
+      53,
+      54,
+      57
+    ],
+    "read_scope": "pdfinfo 70 页；提取文本定位各页标题，选页校核两个 LIMA/I 名称、故障判分、标注人数与率、容器复查、DAPO、LEGO-RL、WebArena-Lite、有效动作与失败轨迹、LIMI 的证据范围；不声称逐页读图。",
+    "license_mode": "paraphrase_or_close_read_only"
+  },
+  "readings": {
+    "requiredListed": 2,
+    "additionalListed": 1,
+    "readInPart": 2,
+    "unreadRequired": 0,
+    "unreadAdditional": 1,
+    "editorialSupplements": 0,
+    "items": [
+      {
+        "sourceId": "reading-lec12-main01",
+        "tier": "required_listed",
+        "title": "SWE-smith: Scaling Data for Software Engineering Agents",
+        "originalHref": "https://arxiv.org/abs/2504.21798",
+        "fixedVersion": "arXiv:2504.21798v1 (2025-04-30)",
+        "fixedUrl": "https://arxiv.org/pdf/2504.21798v1",
+        "raw": "raw/p3-lec12/2504.21798v1.pdf",
+        "pages": 42,
+        "bytes": 3529666,
+        "sha256": "15321ed2d58b1ae263a1b0ddad8a5a20f7062a776be850a3acf9dd7323833afd",
+        "read_scope": "§3 p.5，§4.1 pp.7–8（表 4–5、任务难度、图 5–6），§6 p.10 局限；正文重点为表 5 与图 5–6。",
+        "license_mode": "paraphrase_or_close_read_only"
+      },
+      {
+        "sourceId": "reading-lec12-main02",
+        "tier": "required_listed",
+        "title": "Who Validates the Validators? Aligning LLM-Assisted Evaluation of LLM Outputs with Human Preferences",
+        "originalHref": "https://arxiv.org/abs/2404.12272",
+        "fixedVersion": "arXiv:2404.12272v1 (2024-04-18)",
+        "fixedUrl": "https://arxiv.org/pdf/2404.12272v1",
+        "raw": "raw/p3-lec12/2404.12272v1.pdf",
+        "pages": 16,
+        "bytes": 2613163,
+        "sha256": "878149396d6ff3e025295192dda661d09894284d6790a4775de70eddad963f05",
+        "read_scope": "§4.2、§5 pp.6–7 表 1；§6 p.7 参与者与任务设置；§7.3 pp.9–10 的标准漂移和解释差异；附录 A.3 p.15 指标。",
+        "license_mode": "paraphrase_or_close_read_only"
+      },
+      {
+        "sourceId": "reading-lec12-additional01",
+        "tier": "additional_listed",
+        "title": "LIMA: Less Is More for Alignment",
+        "originalHref": "https://arxiv.org/abs/2305.11206",
+        "fixedVersion": null,
+        "raw": null,
+        "read_scope": "仅核当季课表折叠栏书目，未读原作；不将课堂提及计为原文精读。"
+      }
+    ]
+  },
+  "documents": [
+    "lectures/lec12/draft.zh.md",
+    "lectures/lec12/notes.zh.md",
+    "lectures/lec12/materials.zh.md",
+    "lectures/lec12/assets/reward-evidence.svg"
+  ],
+  "courseId": "stanford-cs329z-2026",
+  "lectureKey": {
+    "id": "lec12",
+    "video_url": "https://youtu.be/y2cwbmOy12U",
+    "slides_url": "https://web.stanford.edu/class/cs329z/slides/lecture12.pdf"
+  },
+  "videoId": "y2cwbmOy12U",
+  "verifiedOn": "2026-12-10",
+  "durationSeconds": 4497,
+  "state": "已验收（公开学习正文与可核来源；英文面板未听校）",
+  "collection": {
+    "method": "匿名无窗口 Chromium；初始视频元数据核对 ID 与时长，阻断播放器、媒体与外部导航后读取原站英语 get_panel。未播放、听校、截图或下载音视频。",
+    "track": "英语；本次面板未注明制作者",
+    "transcript": {
+      "raw": "raw/p3-lec12/y2cwbmOy12U.en.panel.safe.jsonl",
+      "bytes": 114815,
+      "sha256": "303eafab8077fa376e75bc0caced3c1bbaf639fb101aa4c9aa005d841dc8db3a"
+    },
+    "chapters": {
+      "raw": "raw/p3-lec12/chapters.json",
+      "bytes": 2145,
+      "sha256": "f5554d5af17177425297677774c02d92821f4a33de86e120e0e3e831432046d2"
+    },
+    "originalDigest": {
+      "bytes": 115507,
+      "sha256": "98d9b1a83ef7035053b789a6b3f9effbe6e9679622b8fe30d14ad4efeda63528"
+    },
+    "redactedCueRanges": [
+      [
+        95,
+        99
+      ],
+      [
+        452,
+        466
+      ]
+    ],
+    "localFile": "保留顺序、时间、全本字节数与摘要；安全案例操作细节不作本地交付。"
+  },
+  "coverage": {
+    "nonempty": 633,
+    "empty": [
+      {
+        "cue": 634,
+        "seconds": 4492
+      }
+    ],
+    "firstNonemptyStart": 0,
+    "lastNonemptyStart": 4488,
+    "lastMarker": 4492,
+    "untranscribedTail": [
+      4492,
+      4497
+    ],
+    "inaudibleMarkers": [
+      {
+        "cue": 360,
+        "start": 2525
+      },
+      {
+        "cue": 364,
+        "start": 2549
+      },
+      {
+        "cue": 401,
+        "start": 2799
+      }
+    ],
+    "endTimes": "面板只有起点；片尾有无发言未知。"
+  },
+  "chapters": [
+    {
+      "chapter": 1,
+      "title": "Chapter 1: Introduction & recap",
+      "startSeconds": 0,
+      "firstCue": 1,
+      "lastCue": 46
+    },
+    {
+      "chapter": 2,
+      "title": "Chapter 2: Millions of trajectories: which to keep?",
+      "startSeconds": 330,
+      "firstCue": 47,
+      "lastCue": 67
+    },
+    {
+      "chapter": 3,
+      "title": "Chapter 3: The funnel: valid, learnable, selected",
+      "startSeconds": 493,
+      "firstCue": 68,
+      "lastCue": 121
+    },
+    {
+      "chapter": 4,
+      "title": "Chapter 4: How SWE-bench Verified was built",
+      "startSeconds": 873,
+      "firstCue": 122,
+      "lastCue": 183
+    },
+    {
+      "chapter": 5,
+      "title": "Chapter 5: Automating quality checks: APIGen",
+      "startSeconds": 1313,
+      "firstCue": 184,
+      "lastCue": 212
+    },
+    {
+      "chapter": 6,
+      "title": "Chapter 6: Filtering coding tasks: flaky tests & leakage",
+      "startSeconds": 1507,
+      "firstCue": 213,
+      "lastCue": 263
+    },
+    {
+      "chapter": 7,
+      "title": "Chapter 7: Learnable tasks: RL signal & curricula",
+      "startSeconds": 1840,
+      "firstCue": 264,
+      "lastCue": 337
+    },
+    {
+      "chapter": 8,
+      "title": "Chapter 8: Self-evolving curricula: WebRL",
+      "startSeconds": 2357,
+      "firstCue": 338,
+      "lastCue": 359
+    },
+    {
+      "chapter": 9,
+      "title": "Chapter 9: Q&A: filtering & contamination",
+      "startSeconds": 2522,
+      "firstCue": 360,
+      "lastCue": 421
+    },
+    {
+      "chapter": 10,
+      "title": "Chapter 10: Selecting SFT trajectories",
+      "startSeconds": 2959,
+      "firstCue": 422,
+      "lastCue": 488
+    },
+    {
+      "chapter": 11,
+      "title": "Chapter 11: Masking low-quality actions",
+      "startSeconds": 3449,
+      "firstCue": 489,
+      "lastCue": 523
+    },
+    {
+      "chapter": 12,
+      "title": "Chapter 12: Learning from failed trajectories",
+      "startSeconds": 3688,
+      "firstCue": 524,
+      "lastCue": 565
+    },
+    {
+      "chapter": 13,
+      "title": "Chapter 13: More data vs. better data",
+      "startSeconds": 3979,
+      "firstCue": 566,
+      "lastCue": 615
+    },
+    {
+      "chapter": 14,
+      "title": "Chapter 14: Summary & what's next: evaluation",
+      "startSeconds": 4374,
+      "firstCue": 616,
+      "lastCue": 634
+    }
+  ],
+  "readingTiers": {
+    "required_listed": [
+      "https://arxiv.org/abs/2504.21798",
+      "https://arxiv.org/abs/2404.12272"
+    ],
+    "additional_listed": [
+      "https://arxiv.org/abs/2305.11206"
+    ]
+  },
+  "batchAcceptance": "p3-acceptance.json"
+}

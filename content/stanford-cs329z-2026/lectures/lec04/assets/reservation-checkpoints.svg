@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 450 351" role="img" aria-labelledby="title desc">
+<title id="title">预约改期：空位减少，不一定是原预约移动了</title>
+<desc id="desc">初始预约 R7 在星期二，星期四有一个空位。正确改期后，只有一个预约 R7 在星期四。错误地新建后，星期四也没有空位，但 R7 没动，另外多了 R9。</desc>
+<style>text{font-family:system-ui,'PingFang SC','Microsoft YaHei',sans-serif;fill:#192c44}.t{font-size:20px;font-weight:650}.s{font-size:17px}.k{font-size:17px;font-weight:650}.box{stroke:#506a83;stroke-width:1.5;fill:#edf4fa}</style>
+<rect class="box" x="6" y="7" width="438" height="83" rx="10"/><text class="t" x="22" y="36">起点 · 星期四尚有 1 个空位</text><text class="s" x="22" y="67">周二　R7（乔）</text><text class="s" x="242" y="67">周四　空</text>
+<path d="M225 91V112H116V131M225 112H334V131" stroke="#526c85" stroke-width="2" fill="none"/><path d="m111 126 5 6 5-6m208 0 5 6 5-6" stroke="#526c85" stroke-width="2" fill="none"/>
+<rect x="6" y="138" width="213" height="142" rx="10" fill="#eff8f3" stroke="#52826b"/><rect x="231" y="138" width="213" height="142" rx="10" fill="#fff5e6" stroke="#a77f45"/>
+<text class="t" x="20" y="169">改期</text><text class="s" x="20" y="202">周二　空</text><text class="s" x="20" y="230">周四　R7（乔）</text><text class="k" x="20" y="263">原记录改变</text>
+<text class="t" x="245" y="169">新建</text><text class="s" x="245" y="202">周二　R7（乔）</text><text class="s" x="245" y="230">周四　R9（乔）</text><text class="k" x="245" y="263">原记录没动</text>
+<path d="M113 284v12h222v-12" fill="none" stroke="#526c85" stroke-width="2"/><text class="s" x="225" y="329" text-anchor="middle">只查「周四空位 = 0」，两边都会通过。</text>
+</svg>
