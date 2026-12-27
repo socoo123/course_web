@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 380" width="480" height="380" role="img" aria-labelledby="t d">
+  <title id="t">把一条统分规则翻译到两个执行环境</title>
+  <desc id="d">先用字段名描述五题齐全才求和。左路直接读取按题号组织的数据，在 Python 中算；右路按表头把题号映射到列，生成 Excel 公式并在表格中重算。两路输出都要与从原卷独立写下的预期比较。</desc>
+  <defs>
+    <marker id="arr" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#687d78"/></marker>
+  </defs>
+  <rect x="1" y="1" width="478" height="378" rx="14" fill="#f9faf8" stroke="#cdd6d2"/>
+  <g font-family="system-ui, 'PingFang SC', 'Microsoft YaHei', sans-serif" text-anchor="middle" fill="#1e3534">
+    <rect x="65" y="18" width="350" height="68" rx="9" fill="#173f3c"/>
+    <text x="240" y="44" fill="#b5e7da" font-size="15">中间表示 · 只认题号</text>
+    <text x="240" y="70" fill="#fff" font-size="18" font-weight="600">齐全才求和（题一，…，题五）</text>
+    <g fill="none" stroke="#687d78" stroke-width="1.7" marker-end="url(#arr)">
+      <path d="M240 86V104H122V125"/><path d="M240 86V104H358V125"/>
+      <path d="M122 244V274"/><path d="M358 244V274"/>
+    </g>
+    <rect x="16" y="129" width="212" height="115" rx="9" fill="#e4f2ec" stroke="#91b9ab"/>
+    <rect x="252" y="129" width="212" height="115" rx="9" fill="#e7eff8" stroke="#9fb4d0"/>
+    <g font-size="18" font-weight="700"><text x="122" y="158" fill="#075c50">直接求值</text><text x="358" y="158" fill="#285382">生成公式</text></g>
+    <g font-size="16"><text x="122" y="190">按题号取五个值</text><text x="122" y="218">在 Python 里计算</text><text x="358" y="190">按表头把题号变成列</text><text x="358" y="218">由表格程序重算</text></g>
+    <rect x="16" y="278" width="448" height="82" rx="9" fill="#fff3de" stroke="#d9b87a"/>
+    <text x="240" y="309" font-size="18" font-weight="700" fill="#714912">两边一样，还要和原卷比</text>
+    <text x="240" y="338" font-size="16">独立预期：末题空白要停，末题零分要算</text>
+  </g>
+</svg>
