@@ -1,0 +1,48 @@
+# 第二个 Agent 只复述第一个的结论时没有独立证据，对照相反样本才可能阻断共同错误。
+...@minimal-light
+
+grid-rows: 3
+grid-columns: 2
+horizontal-gap: 130
+vertical-gap: 79
+
+web: "网页记录\n账号甲没登录" {class: [panel; ink]; width: 204}
+api: "独立调用记录\n席位仍在用" {class: [panel; key]; width: 204}
+proposal: "拟转配名单\n包含甲" {class: [panel; warning]; width: 204}
+expected: "预期保留名单\n包含甲" {class: [panel; accent]; width: 204}
+echo: "只看成功报告\n错过矛盾" {class: [panel; failure]; width: 204}
+stop: "两份名单有交集\n拒签并查规则" {class: [panel; key]; width: 204}
+
+web -> proposal: 生成 {class: [arrow; reference]}
+proposal -> echo: 同源复读 {class: [arrow; check]}
+api -> expected: 核对归属 {class: [arrow; flow]}
+proposal -> expected: 求交集 {class: [arrow; flow]}
+expected -> stop: 发现甲 {class: [arrow; flow]}
+
+scenarios: {
+  same: {
+    *.class: [panel; muted]
+    (* -> *)[*].class: [arrow; muted_edge]
+    web.class: [panel; ink]
+    proposal.class: [panel; warning]
+    echo.class: [panel; failure]
+    (web -> proposal)[0].class: [arrow; reference]
+    (proposal -> echo)[0].class: [arrow; check]
+  }
+  source: {
+    *.class: [panel; muted]
+    (* -> *)[*].class: [arrow; muted_edge]
+    api.class: [panel; key]
+    expected.class: [panel; accent]
+    (api -> expected)[0].class: [arrow; flow]
+  }
+  compare: {
+    *.class: [panel; muted]
+    (* -> *)[*].class: [arrow; muted_edge]
+    proposal.class: [panel; warning]
+    expected.class: [panel; accent]
+    stop.class: [panel; key]
+    (proposal -> expected)[0].class: [arrow; flow]
+    (expected -> stop)[0].class: [arrow; flow]
+  }
+}

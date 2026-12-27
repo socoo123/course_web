@@ -1,0 +1,45 @@
+# 登记、重试、候补和递补由同一本名册决定；丢失回执不应多占一席。
+...@minimal-light
+
+grid-rows: 2
+grid-columns: 2
+horizontal-gap: 132
+vertical-gap: 114
+
+accepted: "正选：甲\n回执未到" {class: [panel; warning]; width: 184}
+retried: "正选：甲\n原回执补到" {class: [panel; ink]; width: 184}
+promoted: "正选：乙\n候补：丙" {class: [panel; key]; width: 184}
+queued: "正选：甲\n候补：乙、丙" {class: [panel; accent]; width: 184}
+
+accepted -> retried: 甲重试 {class: [arrow; flow]}
+retried -> queued: 乙、丙依次到 {class: [arrow; flow]}
+queued -> promoted: 甲退出 {class: [arrow; flow]}
+
+scenarios: {
+  saved: {
+    *.class: [panel; muted]
+    (* -> *)[*].class: [arrow; muted_edge]
+    accepted.class: [panel; warning]
+  }
+  retry: {
+    *.class: [panel; muted]
+    (* -> *)[*].class: [arrow; muted_edge]
+    accepted.class: [panel; accent]
+    retried.class: [panel; key]
+    (accepted -> retried)[0].class: [arrow; flow]
+  }
+  waitlist: {
+    *.class: [panel; muted]
+    (* -> *)[*].class: [arrow; muted_edge]
+    retried.class: [panel; accent]
+    queued.class: [panel; key]
+    (retried -> queued)[0].class: [arrow; flow]
+  }
+  promote: {
+    *.class: [panel; muted]
+    (* -> *)[*].class: [arrow; muted_edge]
+    queued.class: [panel; accent]
+    promoted.class: [panel; key]
+    (queued -> promoted)[0].class: [arrow; flow]
+  }
+}

@@ -1,0 +1,36 @@
+# 批准属于已审对象，不属于未来任意时刻的最新版。
+...@minimal-light
+direction: down
+yesterday: "昨晚看过 R7\n发起审批" {class: [panel; ink]; width: 200}
+today: "今晨改为 R8\n重做导入" {class: [panel; ink]; width: 200}
+permit: "中午点击同意\n批准对象 R7" {class: [panel; accent]; width: 200}
+release: "中午准备发布\n候选对象 R8" {class: [panel; warning]; width: 200}
+gate: "核对两份标识\nR7 ≠ R8" {class: [panel; key]; width: 216}
+stop: "暂不发布 R8\n重新测试和审批" {class: [panel; failure]; width: 234}
+yesterday -> permit: {class: [arrow; flow]}
+today -> release: {class: [arrow; check]}
+permit -> gate: {class: [arrow; flow]}
+release -> gate: {class: [arrow; check]}
+gate -> stop: {class: [arrow; check]}
+scenarios: {
+  old: {
+    *.class: [panel; muted]
+    (* -> *)[*].class: [arrow; muted_edge]
+    yesterday.class: [panel; ink]
+    permit.class: [panel; key]
+    (yesterday -> permit)[0].class: [arrow; flow]
+  }
+  candidate: {
+    *.class: [panel; muted]
+    (* -> *)[*].class: [arrow; muted_edge]
+    today.class: [panel; ink]
+    release.class: [panel; warning]
+    (today -> release)[0].class: [arrow; check]
+  }
+  compare: {
+    yesterday.class: [panel; muted]
+    today.class: [panel; muted]
+    (yesterday -> permit)[0].class: [arrow; muted_edge]
+    (today -> release)[0].class: [arrow; muted_edge]
+  }
+}

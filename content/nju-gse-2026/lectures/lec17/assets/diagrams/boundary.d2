@@ -1,0 +1,17 @@
+# 当两个团队按各自的交付物汇报，恰好没人核对两张表是否指向同一批人。
+...@minimal-light
+
+grid-rows: 2
+grid-columns: 2
+horizontal-gap: 180
+vertical-gap: 94
+
+portal: "门户组\n登录表按账号记" {class: [panel; ink]; width: 206}
+service: "接口组\n用量表按席位记" {class: [panel; ink]; width: 206}
+report: "给审批人\n未登录的账号" {shape: page; class: [panel; warning]; width: 206; height: 108}
+bill: "给财务\n产生用量的席位" {shape: page; class: [panel; ink]; width: 206; height: 108}
+
+portal -> report: 只查登录 {class: [arrow; reference]}
+service -> bill: 只算用量 {class: [arrow; reference]}
+service -> portal: 补全归属 {class: [arrow; flow]}
+bill -> report: 缺少核对 {class: [arrow; check]}

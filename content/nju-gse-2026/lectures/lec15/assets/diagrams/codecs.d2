@@ -1,0 +1,16 @@
+# 文件选择都对，交给同一个旧判断的却是两种值。
+...@minimal-light
+direction: down
+manual: "手工录入 B\n仍在外借" {class: [panel; ink]; width: 218}
+plugin: "新插件导入 B\n仍在外借" {class: [panel; ink]; width: 218}
+old: "codec 1.x\n布尔值 false" {class: [panel; accent]; width: 218}
+new: "codec 2.x\n字符串 “out”" {class: [panel; warning]; width: 218}
+manual -> old: {class: [arrow; reference]}
+plugin -> new: {class: [arrow; reference]}
+test: "旧界面按真假判断\n这支拍还了吗？" {class: [panel; key]; width: 254}
+old -> test: {class: [arrow; flow]}
+new -> test: {class: [arrow; check]}
+no: "手工记作未还\n符合单据" {class: [panel; accent]; width: 218}
+yes: "导入却成已还\n与单据矛盾" {class: [panel; failure]; width: 218}
+test -> no: "false 为假" {class: [arrow; flow]}
+test -> yes: "非空串为真" {class: [arrow; check]}

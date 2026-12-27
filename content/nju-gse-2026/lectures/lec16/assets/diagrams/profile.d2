@@ -1,0 +1,18 @@
+# 同样先看运行记录，编译器、系统生成器和产品团队有权改变的东西不同。
+...@minimal-light
+
+grid-rows: 3
+grid-columns: 2
+horizontal-gap: 146
+vertical-gap: 26
+
+hot: "方法频繁调用\n知道哪里热" {class: [panel; ink]; width: 214}
+machine: "改机器码\n保留程序语义" {class: [panel; key]; width: 222}
+load: "写入占比上升\n知道负载变了" {class: [panel; ink]; width: 214}
+system: "生成另一个实现\n仍须兑现写入承诺" {class: [panel; accent]; width: 222}
+usage: "用户绕去修图\n知道哪里不顺手" {class: [panel; ink]; width: 214}
+choice: "改产品方向？\n要另作取舍" {class: [panel; warning]; width: 222}
+
+hot -> machine: 编译器 {class: [arrow; flow]}
+load -> system: 生成器 {class: [arrow; flow]}
+usage -> choice: 团队 {class: [arrow; check]}

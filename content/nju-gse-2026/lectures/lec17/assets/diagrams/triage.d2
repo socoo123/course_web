@@ -1,0 +1,48 @@
+# 候选名单不是批准名单：先保留仍在使用者，再把未知从确认闲置里分出来。
+...@minimal-light
+
+grid-rows: 3
+grid-columns: 2
+horizontal-gap: 128
+vertical-gap: 78
+
+web: "半年没登录网页\n候选 20 人" {class: [panel; key]; width: 212}
+active: "有 API 活动\n保留 8 席" {class: [panel; accent]; width: 198}
+quiet: "未见调用\n还剩 12 人" {class: [panel; ink]; width: 212}
+unknown: "日志有缺口\n待核 3 人" {class: [panel; warning]; width: 198}
+complete: "记录完整且静默\n还剩 9 人" {class: [panel; ink]; width: 212}
+release: "本人确认不用\n可转配 9 席" {class: [panel; accent]; width: 198}
+
+web -> active: 有反证 {class: [arrow; flow]}
+web -> quiet: 其余 {class: [arrow; reference]}
+quiet -> unknown: 无法判断 {class: [arrow; check]}
+quiet -> complete: 其余 {class: [arrow; reference]}
+complete -> release: 逐人确认 {class: [arrow; flow]}
+
+scenarios: {
+  activity: {
+    *.class: [panel; muted]
+    (* -> *)[*].class: [arrow; muted_edge]
+    web.class: [panel; key]
+    active.class: [panel; accent]
+    quiet.class: [panel; ink]
+    (web -> active)[0].class: [arrow; flow]
+    (web -> quiet)[0].class: [arrow; reference]
+  }
+  gaps: {
+    *.class: [panel; muted]
+    (* -> *)[*].class: [arrow; muted_edge]
+    quiet.class: [panel; key]
+    unknown.class: [panel; warning]
+    complete.class: [panel; ink]
+    (quiet -> unknown)[0].class: [arrow; check]
+    (quiet -> complete)[0].class: [arrow; reference]
+  }
+  consent: {
+    *.class: [panel; muted]
+    (* -> *)[*].class: [arrow; muted_edge]
+    complete.class: [panel; key]
+    release.class: [panel; accent]
+    (complete -> release)[0].class: [arrow; flow]
+  }
+}

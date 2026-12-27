@@ -1,0 +1,94 @@
+# 课堂插图共用 minimal-light 配色：白纸、深墨、青色主线；红色为出错，琥珀色为待核对。
+vars: {
+  d2-config: {
+    layout-engine: elk
+    theme-id: 0
+    center: true
+    pad: 18
+  }
+}
+
+style.fill: "#ffffff"
+
+classes: {
+  # 统一几何参数。中文标签固定居中，不依赖渲染器估算的拉丁字宽。
+  panel: {
+    width: 176
+    height: 92
+    label.near: center-center
+    style: {
+      border-radius: 12
+      stroke-width: 2
+      font-size: 22
+      bold: true
+    }
+  }
+  term.style.font-size: 24
+  ink.style: {
+    fill: "#f4f7fa"
+    stroke: "#688091"
+    font-color: "#172e3e"
+  }
+  key.style: {
+    fill: "#10585f"
+    stroke: "#10585f"
+    font-color: "#ffffff"
+  }
+  accent.style: {
+    fill: "#e4f6f3"
+    stroke: "#167473"
+    font-color: "#0d4749"
+  }
+  failure.style: {
+    fill: "#fff4f0"
+    stroke: "#ac4837"
+    font-color: "#7b281c"
+    double-border: true
+  }
+  warning.style: {
+    fill: "#fff6e5"
+    stroke: "#9d5a13"
+    font-color: "#71400b"
+    stroke-dash: 4
+  }
+  gate: {
+    shape: diamond
+    style: {
+      fill: "#fff6e5"
+      stroke: "#9d5a13"
+      font-color: "#71400b"
+    }
+  }
+
+  arrow.style: {
+    stroke-width: 3
+    font-size: 20
+    italic: false
+    bold: true
+  }
+  flow.style: {
+    stroke: "#126d71"
+    font-color: "#144f56"
+  }
+  reference.style: {
+    stroke: "#637c8d"
+    font-color: "#354d5f"
+    stroke-width: 2
+  }
+  check.style: {
+    stroke: "#9d5a13"
+    font-color: "#76410c"
+    stroke-dash: 4
+  }
+
+  # 分步图只改变明暗，不移动节点；次要文字在白纸上仍可读。
+  muted.style: {
+    fill: "#f8fafb"
+    stroke: "#b9c5cd"
+    font-color: "#586b7a"
+  }
+  muted_edge.style: {
+    stroke: "#98adb8"
+    font-color: "#596c7a"
+  }
+}

@@ -1,0 +1,48 @@
+# 若回收量算给本组而误收只记在客服，奖惩回路里就缺少纠错信号。
+...@minimal-light
+
+grid-rows: 2
+grid-columns: 2
+horizontal-gap: 126
+vertical-gap: 114
+
+score: "考核管理员\n按收回数排名" {class: [panel; key]; width: 202}
+shortcut: "优先用快规则\n只查网页登录" {class: [panel; ink]; width: 202}
+helpdesk: "申诉记在客服\n本组仍达标" {class: [panel; warning]; width: 202}
+harm: "活跃用户受阻\n任务中断" {class: [panel; failure]; width: 202}
+
+score -> shortcut: 多收有奖 {class: [arrow; flow]}
+shortcut -> harm: 漏看调用 {class: [arrow; check]}
+harm -> helpdesk: 用户求助 {class: [arrow; reference]}
+helpdesk -> score: 误收没扣分 {class: [arrow; check]}
+
+scenarios: {
+  incentive: {
+    *.class: [panel; muted]
+    (* -> *)[*].class: [arrow; muted_edge]
+    score.class: [panel; key]
+    shortcut.class: [panel; accent]
+    (score -> shortcut)[0].class: [arrow; flow]
+  }
+  harm: {
+    *.class: [panel; muted]
+    (* -> *)[*].class: [arrow; muted_edge]
+    shortcut.class: [panel; key]
+    harm.class: [panel; failure]
+    (shortcut -> harm)[0].class: [arrow; check]
+  }
+  transfer: {
+    *.class: [panel; muted]
+    (* -> *)[*].class: [arrow; muted_edge]
+    harm.class: [panel; failure]
+    helpdesk.class: [panel; warning]
+    (harm -> helpdesk)[0].class: [arrow; flow]
+  }
+  repeat: {
+    *.class: [panel; muted]
+    (* -> *)[*].class: [arrow; muted_edge]
+    helpdesk.class: [panel; warning]
+    score.class: [panel; key]
+    (helpdesk -> score)[0].class: [arrow; check]
+  }
+}

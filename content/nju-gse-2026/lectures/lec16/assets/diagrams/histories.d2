@@ -1,0 +1,44 @@
+# 两条历史把余额投影到同一个数，日限额却要求晚餐时作出相反决定。
+...@minimal-light
+
+grid-rows: 3
+grid-columns: 2
+horizontal-gap: 34
+vertical-gap: 50
+
+a: "甲　午餐前 6 元\n自动充 20，付 16" {class: [panel; ink]; width: 224}
+b: "乙　午餐前 26 元\n没充值，直接付 16" {class: [panel; ink]; width: 224}
+after_a: "余额 10 元\n今天已自动充过" {class: [panel; key]; width: 224}
+after_b: "余额 10 元\n今天未自动充过" {class: [panel; key]; width: 224}
+ask: "晚餐 14 元\n先问，余额仍是 10" {class: [panel; warning]; width: 224}
+pay: "晚餐 14 元\n充后付款，剩 16" {class: [panel; accent]; width: 224}
+
+a -> after_a: {class: [arrow; flow]}
+b -> after_b: {class: [arrow; flow]}
+after_a -> ask: {class: [arrow; check]}
+after_b -> pay: {class: [arrow; flow]}
+
+scenarios: {
+  lunch: {
+    *.class: [panel; muted]
+    (* -> *)[*].class: [arrow; muted_edge]
+    a.class: [panel; key]
+    b.class: [panel; key]
+  }
+  balance: {
+    *.class: [panel; muted]
+    (* -> *)[*].class: [arrow; muted_edge]
+    a.class: [panel; ink]
+    b.class: [panel; ink]
+    (a -> after_a)[0].class: [arrow; flow]
+    (b -> after_b)[0].class: [arrow; flow]
+    after_a.class: [panel; key]
+    after_b.class: [panel; key]
+  }
+  dinner: {
+    a.class: [panel; muted]
+    b.class: [panel; muted]
+    (a -> after_a)[0].class: [arrow; muted_edge]
+    (b -> after_b)[0].class: [arrow; muted_edge]
+  }
+}

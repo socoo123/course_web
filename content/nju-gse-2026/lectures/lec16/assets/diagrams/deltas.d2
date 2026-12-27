@@ -1,0 +1,45 @@
+# 同一笔午餐的记录，只有同时启用局部查询和午后归档，晚餐才会二次自动充值。
+...@minimal-light
+vars: {
+  d2-config: {
+    layout-engine: dagre
+  }
+}
+
+direction: down
+all: "四项都改了\n甲又被自动充了 20 元" {class: [panel; failure]; width: 270}
+pair: "只留 A 和 B\n仍然误充 20 元" {class: [panel; failure]; width: 226}
+a: "只留 A：只查热表\n午餐还在，先问" {class: [panel; accent]; width: 238}
+b: "只留 B：归档旧账\n两表都查，先问" {class: [panel; accent]; width: 238}
+
+all -> pair: 去掉两项界面改动 {class: [arrow; flow]}
+pair -> a: 去掉 B {class: [arrow; reference]}
+pair -> b: 去掉 A {class: [arrow; reference]}
+
+scenarios: {
+  witness: {
+    *.class: [panel; muted]
+    (* -> *)[*].class: [arrow; muted_edge]
+    all.class: [panel; failure]
+  }
+  reduce: {
+    *.class: [panel; muted]
+    (* -> *)[*].class: [arrow; muted_edge]
+    all.class: [panel; failure]
+    pair.class: [panel; failure]
+    (all -> pair)[0].class: [arrow; flow]
+  }
+  test_a: {
+    *.class: [panel; muted]
+    (* -> *)[*].class: [arrow; muted_edge]
+    pair.class: [panel; failure]
+    a.class: [panel; key]
+    (pair -> a)[0].class: [arrow; flow]
+  }
+  test_b: {
+    all.class: [panel; muted]
+    (all -> pair)[0].class: [arrow; muted_edge]
+    b.class: [panel; key]
+    (pair -> b)[0].class: [arrow; flow]
+  }
+}

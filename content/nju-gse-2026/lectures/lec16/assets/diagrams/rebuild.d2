@@ -1,0 +1,17 @@
+# 规则能生成候选实现；旧账和独立预期必须另走一条路，在切换前汇合。
+...@minimal-light
+
+direction: down
+contract: "新约定\n每天只自动充一次" {class: [panel; key]; width: 222}
+plan: "生成候选程序\n可丢弃重做" {class: [panel; ink]; width: 208}
+ledger: "旧账的只读副本\n午餐充值已入账" {shape: page; class: [panel; accent]; width: 222; height: 110}
+trial: "模拟晚餐\n不触发真实扣款" {class: [panel; ink]; width: 216}
+expect: "持卡人确认的预期\n甲先问，乙可充" {class: [panel; accent]; width: 226}
+compare: "逐笔核对余额与动作\n不符就不切换" {class: [panel; key]; width: 252}
+
+contract -> plan: {class: [arrow; flow]}
+plan -> trial: {class: [arrow; flow]}
+ledger -> trial: {class: [arrow; reference]}
+contract -> expect: {class: [arrow; reference]}
+trial -> compare: {class: [arrow; flow]}
+expect -> compare: {class: [arrow; reference]}

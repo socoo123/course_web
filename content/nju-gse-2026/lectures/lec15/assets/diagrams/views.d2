@@ -1,0 +1,34 @@
+# 同一次归还只改一份事实；勾选、筛选和计数各读这份值。
+...@minimal-light
+direction: down
+scan: "扫描 B\n第 27 号借单" {class: [panel; ink]; width: 204}
+book: "同一笔置为已还\n已还：A、B" {class: [panel; key]; width: 232}
+mark: "全部列表\nB 打勾" {class: [panel; accent]}
+filter: "只看未还\n只列 C" {class: [panel; accent]}
+count: "未还总数\n剩 1 支" {class: [panel; accent]}
+scan -> book: {class: [arrow; flow]}
+book -> mark: {class: [arrow; flow]}
+book -> filter: {class: [arrow; flow]}
+book -> count: {class: [arrow; flow]}
+scenarios: {
+  event: {
+    *.class: [panel; muted]
+    (* -> *)[*].class: [arrow; muted_edge]
+    scan.class: [panel; key]
+  }
+  change: {
+    *.class: [panel; muted]
+    (* -> *)[*].class: [arrow; muted_edge]
+    scan.class: [panel; ink]
+    book.class: [panel; key]
+    (scan -> book)[0].class: [arrow; flow]
+  }
+  derive: {
+    scan.class: [panel; muted]
+    (scan -> book)[0].class: [arrow; muted_edge]
+    mark.class: [panel; key]
+    filter.class: [panel; key]
+    count.class: [panel; key]
+    book.class: [panel; accent]
+  }
+}

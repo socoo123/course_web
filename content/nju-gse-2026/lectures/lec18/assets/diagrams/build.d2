@@ -1,0 +1,15 @@
+# 构建器依据声明的依赖决定是否重编；没有 a.h 这条边，改头文件不一定触发重建。
+...@minimal-light
+
+grid-rows: 2
+grid-columns: 2
+horizontal-gap: 42
+vertical-gap: 132
+
+source: "a.c 没改\n读取名额上限" {class: [panel; ink]; width: 208}
+header: "a.h 已改\n上限从 2 改为 1" {class: [panel; key]; width: 208}
+old: "旧产物仍收 2 人\n漏掉头文件" {class: [panel; failure]; width: 208}
+fresh: "新产物只收 1 人\n重编后生效" {class: [panel; accent]; width: 208}
+
+source -> old: 只看源文件 {class: [arrow; check]}
+header -> fresh: 也看头文件 {class: [arrow; flow]}

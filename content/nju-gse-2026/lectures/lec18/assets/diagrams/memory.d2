@@ -1,0 +1,54 @@
+# 内存下降来自重放同一负载、撤销错误方向和追踪复制，而不是坚持第一次调缓存的建议。
+...@minimal-light
+
+grid-rows: 3
+grid-columns: 2
+horizontal-gap: 136
+vertical-gap: 98
+
+before: "同一份大文档\n约 3 GB" {class: [panel; ink]; width: 194}
+cache: "缩小服务缓存\n希望早点淘汰" {class: [panel; warning]; width: 194}
+copy: "继续跟踪分配\n每键复制多份" {class: [panel; accent]; width: 194}
+rollback: "占用在依赖库\n撤销第一次改动" {class: [panel; failure]; width: 194}
+share: "改用写时复制\n先共享再分开" {class: [panel; accent]; width: 194}
+after: "同一份大文档\n约 180 MB" {class: [panel; key]; width: 194}
+
+before -> cache: 先猜 {class: [arrow; reference]}
+cache -> rollback: 重跑不符 {class: [arrow; check]}
+rollback -> copy: 细查 {class: [arrow; flow]}
+copy -> share: 改结构 {class: [arrow; flow]}
+share -> after: 复测 {class: [arrow; flow]}
+
+scenarios: {
+  guess: {
+    *.class: [panel; muted]
+    (* -> *)[*].class: [arrow; muted_edge]
+    before.class: [panel; key]
+    cache.class: [panel; warning]
+    (before -> cache)[0].class: [arrow; flow]
+  }
+  disprove: {
+    *.class: [panel; muted]
+    (* -> *)[*].class: [arrow; muted_edge]
+    cache.class: [panel; warning]
+    rollback.class: [panel; failure]
+    (cache -> rollback)[0].class: [arrow; check]
+  }
+  locate: {
+    *.class: [panel; muted]
+    (* -> *)[*].class: [arrow; muted_edge]
+    rollback.class: [panel; ink]
+    copy.class: [panel; key]
+    share.class: [panel; accent]
+    (rollback -> copy)[0].class: [arrow; flow]
+    (copy -> share)[0].class: [arrow; flow]
+  }
+  measure: {
+    *.class: [panel; muted]
+    (* -> *)[*].class: [arrow; muted_edge]
+    before.class: [panel; ink]
+    share.class: [panel; accent]
+    after.class: [panel; key]
+    (share -> after)[0].class: [arrow; flow]
+  }
+}

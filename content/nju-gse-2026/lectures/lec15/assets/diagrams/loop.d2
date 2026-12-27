@@ -1,0 +1,10 @@
+# 一个团队既消费别人交付的代码，又向使用者交付可用的产品。
+...@minimal-light
+direction: down
+up: "上游维护者\n扫码插件" {class: [panel; ink]; width: 214}
+desk: "社团开发组\n借还台" {class: [panel; key]; width: 214}
+user: "值班同学\n现场收拍" {class: [panel; accent]; width: 214}
+up -> desk: "发布修正" {class: [arrow; flow]}
+desk -> up: "提交复现样例" {class: [arrow; check]}
+desk -> user: "交付新版" {class: [arrow; flow]}
+user -> desk: "反馈异常单号" {class: [arrow; check]}

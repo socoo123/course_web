@@ -1,0 +1,14 @@
+# 三条确认消息不能说明名额分配正确；分别查名册，才能分辨误报与超额。
+...@minimal-light
+
+direction: down
+notices: "三人都收到确认\n面谈只有一席" {class: [panel; key]; width: 234}
+only_one: "名册只有甲" {class: [panel; ink]; width: 198}
+all_three: "名册有甲乙丙" {class: [panel; ink]; width: 198}
+misled: "误报两人\n乙、丙会白跑" {class: [panel; failure]; width: 198}
+overbooked: "超出两席\n承诺无法兑现" {class: [panel; failure]; width: 198}
+
+notices -> only_one: {class: [arrow; flow]}
+notices -> all_three: {class: [arrow; flow]}
+only_one -> misled: {class: [arrow; check]}
+all_three -> overbooked: {class: [arrow; check]}

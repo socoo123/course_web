@@ -1,0 +1,15 @@
+# 先封存新题，再让同一模型带或不带旧指南解题；新题不能回流给指南作者。
+...@minimal-light
+
+direction: down
+case: "留出的新题\n带有候补的面谈" {shape: page; class: [panel; key]; width: 218}
+record: "旧题写成的指南\n只有固定名单" {shape: page; class: [panel; ink]; width: 218}
+plain: "不用指南\n独立做三次" {class: [panel; ink]; width: 182}
+with_skill: "带上指南\n独立做三次" {class: [panel; accent]; width: 182}
+score: "用事先写好的名册逐步判卷\n谁在正选，谁在候补？" {class: [panel; key]; width: 346}
+
+case -> plain: {class: [arrow; flow]}
+case -> with_skill: {class: [arrow; flow]}
+record -> with_skill: {class: [arrow; reference]}
+plain -> score: {class: [arrow; flow]}
+with_skill -> score: {class: [arrow; flow]}

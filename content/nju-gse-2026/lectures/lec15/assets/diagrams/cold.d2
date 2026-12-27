@@ -1,0 +1,45 @@
+# 运行、重新安装和从独立介质恢复对仓库的依赖不同。
+...@minimal-light
+direction: down
+outage: "外部仓库不可达\n账本均已恢复" {class: [panel; key]; width: 232}
+hot: "甲机\n程序已部署" {class: [panel; ink]}
+empty: "乙机换盘\n源码与锁文件" {class: [panel; ink]; width: 196}
+backup: "给乙机补上\n离线交付物" {class: [panel; ink]}
+run: "无需再取包\n继续收拍" {class: [panel; accent]}
+wait: "缺依赖文件\n安装停下" {class: [panel; failure]; width: 196}
+try: "本机恢复\n重验一笔借还" {class: [panel; accent]}
+outage -> hot: {class: [arrow; reference]}
+outage -> empty: {class: [arrow; reference]}
+outage -> backup: {class: [arrow; reference]}
+hot -> run: {class: [arrow; flow]}
+empty -> wait: {class: [arrow; check]}
+backup -> try: {class: [arrow; flow]}
+scenarios: {
+  local: {
+    *.class: [panel; muted]
+    (* -> *)[*].class: [arrow; muted_edge]
+    outage.class: [panel; key]
+    hot.class: [panel; ink]
+    run.class: [panel; accent]
+    (outage -> hot)[0].class: [arrow; flow]
+    (hot -> run)[0].class: [arrow; flow]
+  }
+  cold: {
+    *.class: [panel; muted]
+    (* -> *)[*].class: [arrow; muted_edge]
+    outage.class: [panel; key]
+    empty.class: [panel; warning]
+    wait.class: [panel; failure]
+    (outage -> empty)[0].class: [arrow; check]
+    (empty -> wait)[0].class: [arrow; check]
+  }
+  restore: {
+    *.class: [panel; muted]
+    (* -> *)[*].class: [arrow; muted_edge]
+    outage.class: [panel; key]
+    backup.class: [panel; ink]
+    try.class: [panel; accent]
+    (outage -> backup)[0].class: [arrow; flow]
+    (backup -> try)[0].class: [arrow; flow]
+  }
+}

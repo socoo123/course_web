@@ -1,0 +1,23 @@
+# 同一个站点容纳多个应用，允许退役其中一个应用绝不等于可改动整个站点。
+...@minimal-light
+
+direction: down
+
+place: "在哪个站点？\n位置清单" {class: [panel; ink]; width: 208}
+what: "退役哪个应用？\n变更授权" {class: [panel; key]; width: 208}
+site: "客户站点要保留" {
+  label.near: top-left
+  style: {
+    fill: "#f4f7fa"
+    stroke: "#688091"
+    stroke-width: 2
+    border-radius: 14
+    font-size: 23
+    bold: true
+    font-color: "#172e3e"
+  }
+  other: "其他应用与数据\n保持不变" {class: [panel; ink]; width: 212}
+  target: "旧应用实例\n唯一变更对象" {class: [panel; accent]; width: 212}
+}
+place -> site: 仅定位 {class: [arrow; reference]}
+what -> site.target: 授权范围 {class: [arrow; flow]}

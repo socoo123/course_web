@@ -1,0 +1,14 @@
+# 一次课堂交互只支持短期事实；把强状态服务交给 Agent 长期维护仍是另一道待验证的问题。
+...@minimal-light
+
+direction: down
+seen: "现场所见\n浏览器里的计算器能输入数字" {class: [panel; key]; width: 350}
+quick: "当天可以核对\n启动、打开窗口、响应按键" {class: [panel; accent]; width: 336}
+question: "教师对未来的判断\n无人兜底的维护仍在路上" {class: [panel; warning]; width: 350}
+change: "多轮需求变更后\n旧承诺仍兑现吗？" {class: [panel; ink]; width: 228}
+incident: "真实故障过后\n谁能对账、恢复？" {class: [panel; ink]; width: 228}
+
+seen -> quick: {class: [arrow; flow]}
+quick -> question: 另一个时间尺度 {class: [arrow; check]}
+question -> change: {class: [arrow; reference]}
+question -> incident: {class: [arrow; reference]}
