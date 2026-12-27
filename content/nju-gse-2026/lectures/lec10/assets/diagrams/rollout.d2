@@ -1,0 +1,47 @@
+# 先升级所有读者，再允许新写入；一旦出现新版记录，安全退路只到双读版本。
+...@minimal-light
+
+grid-rows: 2
+grid-columns: 2
+horizontal-gap: 128
+vertical-gap: 120
+
+start: "原状\n读旧 · 写旧" {class: [panel; ink]; width: 196}
+bridge: "先换读者\n双读 · 写旧" {class: [panel; key]; width: 196}
+retire: "旧格式退役\n读新 · 写新" {class: [panel; ink]; width: 196}
+switch: "再换写者\n双读 · 写新" {class: [panel; accent]; width: 196}
+
+start -> bridge: 先发布 {class: [arrow; flow]}
+bridge <-> switch: 可停新写 {class: [arrow; flow]}
+switch -> retire: 旧源退场 {class: [arrow; check]}
+
+scenarios: {
+  start: {
+    *.class: [panel; muted]
+    (* -> *)[*].class: [arrow; muted_edge]
+    (* <-> *)[*].class: [arrow; muted_edge]
+    start.class: [panel; key]
+  }
+  read: {
+    *.class: [panel; muted]
+    (* -> *)[*].class: [arrow; muted_edge]
+    (* <-> *)[*].class: [arrow; muted_edge]
+    start.class: [panel; accent]
+    bridge.class: [panel; key]
+    (start -> bridge)[0].class: [arrow; flow]
+  }
+  write: {
+    *.class: [panel; muted]
+    (* -> *)[*].class: [arrow; muted_edge]
+    bridge.class: [panel; accent]
+    switch.class: [panel; key]
+  }
+  retire: {
+    *.class: [panel; muted]
+    (* -> *)[*].class: [arrow; muted_edge]
+    (* <-> *)[*].class: [arrow; muted_edge]
+    switch.class: [panel; accent]
+    retire.class: [panel; key]
+    (switch -> retire)[0].class: [arrow; check]
+  }
+}

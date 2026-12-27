@@ -1,0 +1,47 @@
+# 把提示词纳入同一条有序记录，才能用相同材料核对当时的请求和稍后的回放。
+...@minimal-light
+
+direction: down
+prompt: "系统提示\n本轮用哪一版" {class: [panel; ink]; width: 192}
+messages: "后续消息\n用户与工具" {class: [panel; ink]; width: 192}
+log: "同一条有序记录\n先提示，再读消息" {class: [panel; key]; width: 242}
+now: "当时\n组装模型请求" {class: [panel; accent]; width: 192}
+replay: "重开\n从记录重建" {class: [panel; accent]; width: 192}
+compare: "核对内容、版本与先后" {class: [panel; warning]; width: 286; height: 66}
+
+prompt -> log: {class: [arrow; flow]}
+messages -> log: {class: [arrow; flow]}
+log -> now: {class: [arrow; flow]}
+log -> replay: {class: [arrow; flow]}
+now -> compare: {class: [arrow; check]}
+replay -> compare: {class: [arrow; check]}
+
+scenarios: {
+  ordered: {
+    *.class: [panel; muted]
+    (* -> *)[*].class: [arrow; muted_edge]
+    prompt.class: [panel; accent]
+    messages.class: [panel; accent]
+    log.class: [panel; key]
+    (prompt -> log)[0].class: [arrow; flow]
+    (messages -> log)[0].class: [arrow; flow]
+  }
+  views: {
+    *.class: [panel; muted]
+    (* -> *)[*].class: [arrow; muted_edge]
+    log.class: [panel; accent]
+    now.class: [panel; key]
+    replay.class: [panel; key]
+    (log -> now)[0].class: [arrow; flow]
+    (log -> replay)[0].class: [arrow; flow]
+  }
+  check: {
+    *.class: [panel; muted]
+    (* -> *)[*].class: [arrow; muted_edge]
+    now.class: [panel; accent]
+    replay.class: [panel; accent]
+    compare.class: [panel; key]
+    (now -> compare)[0].class: [arrow; flow]
+    (replay -> compare)[0].class: [arrow; flow]
+  }
+}

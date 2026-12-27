@@ -1,0 +1,41 @@
+# 两个分支各自满足自己的边界条件，合并后，向上取整却让迟到一秒的申请得到批准。
+...@minimal-light
+
+direction: down
+base: "旧规则：超过 24 小时\n剩余 23 时 59 分 59 秒" {class: [panel; ink]; width: 298}
+policy: "甲：改成至少\n用准确时间，拒绝" {class: [panel; accent]; width: 230}
+unit: "乙：向上取整\n24 不大于 24，拒绝" {class: [panel; accent]; width: 238}
+both: "合并：取整后再判断至少\n24 ≥ 24，错误放行" {class: [panel; failure]; width: 316}
+base -> policy: {class: [arrow; reference]}
+base -> unit: {class: [arrow; reference]}
+policy -> both: {class: [arrow; check]}
+unit -> both: {class: [arrow; check]}
+
+scenarios: {
+  base: {
+    *.class: [panel; muted]
+    (* -> *)[*].class: [arrow; muted_edge]
+    base.class: [panel; key]
+  }
+  policy: {
+    *.class: [panel; muted]
+    (* -> *)[*].class: [arrow; muted_edge]
+    base.class: [panel; accent]
+    policy.class: [panel; key]
+    (base -> policy)[0].class: [arrow; flow]
+  }
+  unit: {
+    *.class: [panel; muted]
+    (* -> *)[*].class: [arrow; muted_edge]
+    base.class: [panel; accent]
+    unit.class: [panel; key]
+    (base -> unit)[0].class: [arrow; flow]
+  }
+  both: {
+    policy.class: [panel; accent]
+    unit.class: [panel; accent]
+    both.class: [panel; failure]
+    (policy -> both)[0].class: [arrow; flow]
+    (unit -> both)[0].class: [arrow; flow]
+  }
+}

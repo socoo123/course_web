@@ -1,0 +1,12 @@
+# 两种语言可以分别留下完整的更新记录，却仍然在同一时刻给出相反承诺。
+...@minimal-light
+
+direction: down
+current: "同一节的中英文\n两边记录都已更新" {class: [panel; key]; width: 244}
+zh: "中文：至少 24 小时\n到点还可以退" {class: [panel; accent]; width: 250}
+en: "英文：more than 24 h\n到点已经不能退" {class: [panel; ink]; width: 258}
+instant: "同问：恰好 24 小时呢？\n两个答案冲突" {class: [panel; failure]; width: 288}
+current -> zh: {class: [arrow; reference]}
+current -> en: {class: [arrow; reference]}
+zh -> instant: 可以 {class: [arrow; flow]}
+en -> instant: 不可以 {class: [arrow; check]}

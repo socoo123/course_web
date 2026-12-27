@@ -1,7 +1,7 @@
 {
   "courseId": "nju-gse-2026",
   "scope": { "lectures": 18, "supplements": 1, "labs": 4 },
-  "publishedLectures": ["lec01", "lec02", "lec03", "lec04", "lec05", "lec06"],
+  "publishedLectures": ["lec01", "lec02", "lec03", "lec04", "lec05", "lec06", "lec07", "lec08", "lec09", "lec10"],
   "sources": {
     "schedule": "https://jyywiki.cn/GSE/2026/",
     "season": "https://space.bilibili.com/202224425/lists/8942017?type=season"
@@ -176,6 +176,122 @@
         ]
       },
       "notes": "从满员必修课区分选课和资格认定，追踪合抵规则影响的数据、模块和验收，再用双时间和最后一个名额区分历史、查询与一致性。"
+    },
+    "lec07": {
+      "checkedOn": "2026-12-27",
+      "recording": {
+        "bvid": "BV1JGap6LE74",
+        "cid": 42305585529,
+        "durationSeconds": 5982,
+        "audioSeconds": 5981.12,
+        "videoSeconds": 5981.1
+      },
+      "draft": {
+        "coverage": "00:00–1:39:42",
+        "method": "公开录像音轨本地两次错位分段识别，用 SenseVoice 和原片静帧复核，按 44 个时段译述，非逐字稿。",
+        "limits": [
+          "06:00 附近的 Skill 和约 17:45 的云端工具专名不确定。涉及凭证的反例只保留否定与合规边界。",
+          "播放器时长向上取整；末帧仍是第 39 页，音轨至 1:39:41.120，余下不足一秒没有补写口述。"
+        ]
+      },
+      "materials": {
+        "url": "https://jyywiki.cn/GSE/2026/lect7.md",
+        "slides": "https://jyywiki.cn/GSE/2026/slides7.html",
+        "license": "https://creativecommons.org/licenses/by-nc/4.0/",
+        "format": "官网课件 39 页、原图 10 张；讲义 74 个正文块分放在 40 处折叠附录中。课堂局部画面 46 处，不适用官网讲义许可。",
+        "alignment": "39 页均有原片画面；第 11 页短闪，第 12 页仅停留数秒，第 39 页在片尾出现。回翻、板书与原文阅读依实际先后编排。",
+        "limits": [
+          "原页两份内嵌附件与官网独立的 MVC 原稿、分录表逐字节相同，改用官网链接。模型关于 Java 泛型版本的说法和讲者的管道年份另作校订。"
+        ]
+      },
+      "notes": "用两席选课解释界面、业务规则和历史重建的分工；从 Unix 的组合约定走到事件溯源，再用错分一笔手续费验证账平不等于账对。"
+    },
+    "lec08": {
+      "checkedOn": "2026-12-27",
+      "recording": {
+        "bvid": "BV11LWw6VEHW",
+        "cid": 42706536830,
+        "durationSeconds": 5830,
+        "audioSeconds": 5829.675,
+        "videoSeconds": 5829.667
+      },
+      "draft": {
+        "coverage": "00:00–1:37:10",
+        "method": "公开录像音轨本地两次错位分段识别，用 SenseVoice 和原片静帧复核，按 44 个时段译述，非逐字稿。",
+        "limits": [
+          "唯一分 P 沿用了第 7 讲的题名；课表、投稿标题、片头和播放器章节均为第 8 讲。课堂误开的春季 README 也不是本课学期。",
+          "提醒声仅据讲者报告；未公开的门控配置属于推测，不确定的人名、版本和口头额度不作定论。"
+        ]
+      },
+      "materials": {
+        "url": "https://jyywiki.cn/GSE/2026/lect8.md",
+        "slides": "https://jyywiki.cn/GSE/2026/slides8.html",
+        "license": "https://creativecommons.org/licenses/by-nc/4.0/",
+        "format": "官网课件 24 页、原图 4 张；讲义 59 个正文块分放在 23 处折叠附录中。课堂局部画面 46 处，不适用官网讲义许可。",
+        "alignment": "24 页均有原片画面；第 11、16、18 页很快翻过，第 13 页原无标题，标明按图补题。片尾回到 agent.py，保留对 Ralph Loop 的改口。",
+        "limits": [
+          "第 9 页节选，省去绕过本地检查的命令。第 22 页所引两份 SEC 文件及 Quibi 告别信无法直接核读，只保留引文名称。"
+        ]
+      },
+      "notes": "用退课截止前后一秒推演两份改动各自通过、合在一起却出错的原因；再用名片、双语说明和完整副本练习判断该加检查还是换设计。"
+    },
+    "lec09": {
+      "checkedOn": "2026-12-27",
+      "recording": {
+        "bvid": "BV144nc6KEA4",
+        "cid": 42898033106,
+        "durationSeconds": 5364,
+        "audioSeconds": 5363.541,
+        "videoSeconds": 5363.533
+      },
+      "draft": {
+        "coverage": "00:00–1:29:24",
+        "method": "公开录像音轨本地两次错位分段识别，用 SenseVoice 和原片静帧复核，按 72 个时段译述，非逐字稿。",
+        "limits": [
+          "投稿名不含 (1)，合集和唯一分 P 带 (1)。个别 Skill 英文名和 26:53 前后的发言人未能辨清；等待棋局回复处没有补造发言。",
+          "区分 session/event 观察事实与 agent/pre-step 参与决策。短棋盘的字符串下标是模型诊断，未验证修复。"
+        ]
+      },
+      "materials": {
+        "url": "https://jyywiki.cn/GSE/2026/lect9.md",
+        "slides": "https://jyywiki.cn/GSE/2026/slides9.html",
+        "license": "https://creativecommons.org/licenses/by-nc/4.0/",
+        "format": "官网课件 30 页、原图 5 张；讲义 82 个正文块分放在 29 处折叠附录中。另有 1 处课件附件节选。课堂局部画面 55 处，不适用官网讲义许可。",
+        "alignment": "30 页均有原片画面。第 3 页原无标题，按照片补题。第 14–17 页快速翻过，第 15、16 页在同一秒内出现，未把扩写内容当成现场详讲。",
+        "limits": [
+          "第 6 页另附的 14 节产品规格书选录 FR10、FR11 和 AC08；与讲义分开计。三处未能核读的原课件外链只保留文字。宿主授权等仅节述工程边界。"
+        ]
+      },
+      "notes": "拿周报归档回执区分会话投影和外部写入；从两块用量面板、画布选区和短棋盘，判断哪些决定交给插件、哪些必须由程序核验。"
+    },
+    "lec10": {
+      "checkedOn": "2026-12-27",
+      "recording": {
+        "bvid": "BV1Guxu6EERa",
+        "cid": 43104666017,
+        "durationSeconds": 5994,
+        "audioSeconds": 5993.6,
+        "videoSeconds": 5993.6
+      },
+      "draft": {
+        "coverage": "00:00–1:39:54",
+        "method": "公开录像音轨本地两次错位分段识别，用 SenseVoice 和原片静帧复核，按 48 个时段译述，非逐字稿。",
+        "limits": [
+          "课头源稿写 Deepseek Harness (2)，课表和录像对应第 10 讲。个别应用、追问型 Skill 及 USB 重构版本未核清。",
+          "保留板书 f(4)=6 与 1:34:50 左右说反的口述，另列推算。模型划分的项目阶段不是独立核实的版本史，邮件实验未收敛。"
+        ]
+      },
+      "materials": {
+        "url": "https://jyywiki.cn/GSE/2026/lect10.md",
+        "slides": "https://jyywiki.cn/GSE/2026/slides10.html",
+        "license": "https://creativecommons.org/licenses/by-nc/4.0/",
+        "format": "官网课件 23 页、原图 5 张；讲义 42 个正文块分放在 22 处折叠附录中。课堂局部画面 50 处，不适用官网讲义许可。",
+        "alignment": "23 页均有原片画面；第 4、13、22 页很快翻过，没有按页补写讲授。第 22 页片尾再次出现。",
+        "limits": [
+          "第 8 页所引 Langley 原链接返回 404，只保留文字。舰史年份据博物馆年表校订，论文表格按原检索条件阅读。"
+        ]
+      },
+      "notes": "从同一个整数代表秒或毫秒的书签入手，推演先换读者、再换写者的迁移和回退；对照航母改装、dsh 提交历史与反例，判断何时该换一种表示。"
     }
   }
 }

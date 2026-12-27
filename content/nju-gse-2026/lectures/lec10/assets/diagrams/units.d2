@@ -1,0 +1,14 @@
+# 一旦丢了格式标记，同一个数就要求两个答案；多补一条阈值也无法恢复信息。
+...@minimal-light
+
+direction: down
+old: "旧书签：90 秒\n应跳到 01:30" {class: [panel; ink]; width: 202}
+new: "新书签：90 毫秒\n应跳到 00:00.090" {class: [panel; ink]; width: 216}
+raw: "只留下 at = 90" {class: [panel; key]; width: 218}
+short: "按毫秒读\n旧书签跳早了" {class: [panel; failure]; width: 202}
+long: "按秒读\n新书签跳晚了" {class: [panel; failure]; width: 216}
+
+old -> raw: {class: [arrow; reference]}
+new -> raw: {class: [arrow; reference]}
+raw -> short: {class: [arrow; check]}
+raw -> long: {class: [arrow; check]}

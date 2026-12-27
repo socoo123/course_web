@@ -1,0 +1,12 @@
+# 没有回执时，零次和一次成功可以留下完全相同的本地历史。
+...@minimal-light
+direction: down
+
+request: "已记录请求 R42\n把周报 v7 归档" {class: [panel; key]; width: 220}
+miss: "请求未送达\n档案库新增 0 份" {class: [panel; ink]; width: 210}
+hit: "入库后回执丢失\n档案库新增 1 份" {class: [panel; ink]; width: 210}
+seen: "重启时只见请求\n结果未知" {class: [panel; warning]; width: 220}
+request -> miss: 甲 {class: [arrow; flow]}
+request -> hit: 乙 {class: [arrow; flow]}
+miss -> seen: {class: [arrow; check]}
+hit -> seen: {class: [arrow; check]}

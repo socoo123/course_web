@@ -1,0 +1,43 @@
+# 同一次输入里旧变量不变，下一次渲染才按新筛选词从原课程表重算。
+...@minimal-light
+
+grid-rows: 2
+grid-columns: 2
+horizontal-gap: 74
+vertical-gap: 98
+
+courses: "课程数据\n操作系统、编译原理" {class: [panel; ink]; width: 246}
+first: "第一轮：筛选词为空\n显示两门" {class: [panel; accent]; width: 246}
+next: "第二轮：筛选「操作」\n只显示操作系统" {class: [panel; key]; width: 246}
+event: "输入了「操作」\n本轮变量仍为空" {class: [panel; ink]; width: 246}
+
+courses -> first: {class: [arrow; reference]}
+first -> event: "输入事件" {class: [arrow; flow]}
+event -> next: {class: [arrow; flow]}
+courses -> next: "同一份数据" {class: [arrow; reference]}
+
+scenarios: {
+  initial: {
+    *.class: [panel; muted]
+    (* -> *)[*].class: [arrow; muted_edge]
+    courses.class: [panel; accent]
+    first.class: [panel; key]
+    (courses -> first)[0].class: [arrow; flow]
+  }
+  input: {
+    *.class: [panel; muted]
+    (* -> *)[*].class: [arrow; muted_edge]
+    first.class: [panel; accent]
+    event.class: [panel; key]
+    (first -> event)[0].class: [arrow; flow]
+  }
+  render: {
+    *.class: [panel; muted]
+    (* -> *)[*].class: [arrow; muted_edge]
+    courses.class: [panel; accent]
+    event.class: [panel; accent]
+    next.class: [panel; key]
+    (event -> next)[0].class: [arrow; flow]
+    (courses -> next)[0].class: [arrow; flow]
+  }
+}

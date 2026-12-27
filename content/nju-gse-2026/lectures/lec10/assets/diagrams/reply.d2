@@ -1,0 +1,17 @@
+# 同一句批评允许两种解释；使两个候选做出相反选择的新情境，才有区分力。
+...@minimal-light
+
+direction: down
+critique: "上次只问时间\n批评：写太长了" {class: [panel; ink]; width: 242}
+short: "猜想甲\n只报最近的时间" {class: [panel; ink]; width: 205}
+need: "猜想乙\n只答对方要办的事" {class: [panel; ink]; width: 235}
+probe: "新来信：时间冲突\n请给两个备选和截止日" {class: [panel; key]; width: 304}
+miss: "只报一个时间\n遗漏条件" {class: [panel; failure]; width: 205}
+cover: "列两档和期限\n能直接选择" {class: [panel; accent]; width: 235}
+
+critique -> short: {class: [arrow; reference]}
+critique -> need: {class: [arrow; reference]}
+short -> probe: {class: [arrow; flow]}
+need -> probe: {class: [arrow; flow]}
+probe -> miss: 按甲作答 {class: [arrow; check]}
+probe -> cover: 按乙作答 {class: [arrow; flow]}

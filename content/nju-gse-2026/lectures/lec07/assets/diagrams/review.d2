@@ -1,0 +1,18 @@
+# 成绩更正只改变依赖它的课程结论，不能替代毕业设计和资产归还的独立记录。
+...@minimal-light
+direction: down
+
+mark: "成绩复核\n不及格改为及格" {class: [panel; accent]; width: 206}
+credit: "认定记录\n转入课抵同一门" {class: [panel; ink]; width: 206}
+passed: "去重后的通过集合\n同一门只算一次" {class: [panel; accent]; width: 234}
+rules: "当届培养方案\n必修与学分门槛" {class: [panel; ink]; width: 206}
+course: "课程条件\n必修、学分达标？" {class: [panel; key]; width: 206}
+other: "其他条件\n毕设、资产归还" {class: [panel; ink]; width: 206}
+result: "毕业审核\n逐项给出依据" {class: [panel; warning]; width: 206}
+
+mark -> passed: {class: [arrow; flow]}
+credit -> passed: {class: [arrow; reference]}
+passed -> course: {class: [arrow; flow]}
+rules -> course: {class: [arrow; reference]}
+course -> result: {class: [arrow; flow]}
+other -> result: {class: [arrow; reference]}

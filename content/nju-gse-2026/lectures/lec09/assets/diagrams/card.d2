@@ -1,0 +1,46 @@
+# 生成的卡片把选择写回会话；新回复才能投影成下一轮，错误可能早在反馈之前就发生。
+...@minimal-light
+grid-rows: 2
+grid-columns: 2
+horizontal-gap: 76
+vertical-gap: 123
+
+widget: "点击候选词\n如“惊弓之鸟”" {class: [panel; key]; width: 220}
+message: "新用户消息\n请从尾字接龙" {class: [panel; ink]; width: 220}
+next: "投影出新卡片\n给出候选词" {class: [panel; accent]; width: 220}
+reply: "模型接词并制卡\n如“鸟语花香”" {class: [panel; ink]; width: 220}
+widget -> message: {class: [arrow; flow]}
+message -> reply: 启动一轮 {class: [arrow; flow]}
+reply -> next: {class: [arrow; flow]}
+next -> widget: 再选一次 {class: [arrow; reference]}
+
+scenarios: {
+  input: {
+    *.class: [panel; muted]
+    (* -> *)[*].class: [arrow; muted_edge]
+    widget.class: [panel; key]
+    message.class: [panel; accent]
+    (widget -> message)[0].class: [arrow; flow]
+  }
+  answer: {
+    *.class: [panel; muted]
+    (* -> *)[*].class: [arrow; muted_edge]
+    message.class: [panel; key]
+    reply.class: [panel; accent]
+    (message -> reply)[0].class: [arrow; flow]
+  }
+  project: {
+    *.class: [panel; muted]
+    (* -> *)[*].class: [arrow; muted_edge]
+    reply.class: [panel; key]
+    next.class: [panel; accent]
+    (reply -> next)[0].class: [arrow; flow]
+  }
+  feedback: {
+    *.class: [panel; muted]
+    (* -> *)[*].class: [arrow; muted_edge]
+    next.class: [panel; key]
+    widget.class: [panel; accent]
+    (next -> widget)[0].class: [arrow; flow]
+  }
+}

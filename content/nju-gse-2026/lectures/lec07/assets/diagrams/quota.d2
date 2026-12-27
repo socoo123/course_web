@@ -1,0 +1,11 @@
+# 两个入口都在同一个地方核定名额；代办的权限不等于突破名额的权限。
+...@minimal-light
+direction: down
+
+student: "学生自选\n乙为自己申请" {class: [panel; ink]; width: 206}
+admin: "教务员代选\n替乙申请，无特批" {class: [panel; ink]; width: 218}
+rule: "同一条名额规则\n总量 2，预留 1，普通已占 1" {class: [panel; key]; width: 334}
+answer: "普通席剩余 0\n拒绝，名单不变" {class: [panel; accent]; width: 220}
+student -> rule: {class: [arrow; flow]}
+admin -> rule: {class: [arrow; flow]}
+rule -> answer: {class: [arrow; flow]}

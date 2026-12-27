@@ -1,0 +1,16 @@
+# 读请求可以平分，每个完整副本却仍须各自重放所有写入。
+...@minimal-light
+
+grid-rows: 2
+grid-columns: 2
+horizontal-gap: 118
+vertical-gap: 98
+
+primary: "主库\n每秒写入 90 次" {class: [panel; key]; width: 210}
+one: "副本甲\n读 60，重放 90" {class: [panel; accent]; width: 210}
+two: "副本乙\n读 60，重放 90" {class: [panel; accent]; width: 210}
+reads: "读请求\n每秒 120 次" {class: [panel; ink]; width: 210}
+primary -> one: 全部 {class: [arrow; flow]}
+primary -> two: 全部 {class: [arrow; flow]}
+reads -> one: 一半 {class: [arrow; reference]}
+reads -> two: 一半 {class: [arrow; reference]}

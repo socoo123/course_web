@@ -1,0 +1,14 @@
+# 订单用加工时间说话；只有仿真器才要把这个要求翻译成队列操作。
+...@minimal-light
+vars: {
+  d2-config: {
+    layout-engine: dagre
+  }
+}
+direction: down
+
+order: "车间中的订单\n申请机器，加工 3 小时，再释放" {class: [panel; key]; width: 368}
+scheduler: "MINISIM  仿真调度\n时刻 5 暂停，排到时刻 8 唤醒" {class: [panel; accent]; width: 368}
+queue: "TWLIST  双向链表\n移出节点，在指定位置插入" {class: [panel; ink]; width: 368}
+order -> scheduler: "hold(3)" {class: [arrow; flow]}
+scheduler -> queue: "队列需要重排时" {class: [arrow; reference]}

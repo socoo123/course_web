@@ -1,0 +1,42 @@
+# 跨会话延续工作，靠的是同一任务和可恢复的失败记录，而不是无限延长聊天。
+...@minimal-light
+
+grid-rows: 2
+grid-columns: 2
+horizontal-gap: 98
+vertical-gap: 105
+
+request: "任务不变\n到点仍能退课" {class: [panel; ink]; width: 194}
+try: "第一轮\n改成包含等号" {class: [panel; accent]; width: 194}
+next: "第二轮\n查取整的位置" {class: [panel; key]; width: 194}
+state: "留下反例\n晚一秒也通过" {class: [panel; failure]; width: 194; shape: page}
+request -> try: {class: [arrow; flow]}
+try -> state: 运行测试 {class: [arrow; check]}
+state -> next: {class: [arrow; flow]}
+request -> next: 重读任务 {class: [arrow; reference]}
+
+scenarios: {
+  goal: {
+    *.class: [panel; muted]
+    (* -> *)[*].class: [arrow; muted_edge]
+    request.class: [panel; key]
+    try.class: [panel; accent]
+    (request -> try)[0].class: [arrow; flow]
+  }
+  find: {
+    *.class: [panel; muted]
+    (* -> *)[*].class: [arrow; muted_edge]
+    try.class: [panel; key]
+    state.class: [panel; failure]
+    (try -> state)[0].class: [arrow; check]
+  }
+  continue: {
+    *.class: [panel; muted]
+    (* -> *)[*].class: [arrow; muted_edge]
+    request.class: [panel; accent]
+    state.class: [panel; accent]
+    next.class: [panel; key]
+    (request -> next)[0].class: [arrow; flow]
+    (state -> next)[0].class: [arrow; flow]
+  }
+}

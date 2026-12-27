@@ -1,0 +1,17 @@
+# 同一张手续费回单若错作偿还本金，资金变化和会计等式都查不出分类错误。
+...@minimal-light
+direction: down
+
+receipt: "回单：手续费 75 元\n当期扣款，未曾计提" {class: [panel; key]; width: 276}
+fee: "确认为财务费用\n利润减少 75 元" {class: [panel; accent]; width: 236}
+loan: "误作偿还本金\n利润不变" {class: [panel; failure]; width: 236}
+equity: "负债不变\n权益减少 75 元" {class: [panel; ink]; width: 236}
+liability: "负债减少 75 元\n权益不变" {class: [panel; ink]; width: 236}
+cash: "两种记录都能配平\n银行存款都减少 75 元" {class: [panel; warning]; width: 278}
+
+receipt -> fee: {class: [arrow; flow]}
+receipt -> loan: {class: [arrow; check]}
+fee -> equity: {class: [arrow; flow]}
+loan -> liability: {class: [arrow; check]}
+equity -> cash: {class: [arrow; flow]}
+liability -> cash: {class: [arrow; check]}

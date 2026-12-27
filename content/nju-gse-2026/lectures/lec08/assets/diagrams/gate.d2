@@ -1,0 +1,18 @@
+# 触发只保证启动检查；合并还要绑定本次候选，失败才能真正关住门。
+...@minimal-light
+
+vars: {
+  d2-config: {
+    layout-engine: dagre
+  }
+}
+direction: down
+update: "合并请求更新\n第 7 版换成第 8 版" {class: [panel; key]; width: 250}
+prior: "旧的绿灯\n只对第 7 版有效" {class: [panel; ink]; width: 216; shape: page}
+run: "触发检查\n第 8 版 ＋ 最新主干" {class: [panel; accent]; width: 238}
+block: "拒绝合并\n把反例交回去" {class: [panel; failure]; width: 198}
+allow: "允许合并\n再构建主干版本" {class: [panel; accent]; width: 206}
+update -> prior: 作废 {class: [arrow; reference]}
+update -> run: 事件 {class: [arrow; flow]}
+run -> block: 未通过 {class: [arrow; check]}
+run -> allow: 必需项全过 {class: [arrow; flow]}

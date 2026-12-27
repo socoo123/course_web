@@ -1,0 +1,51 @@
+# 已提交的结果只能观察；要影响下一步，插件必须在这个步骤执行前表态。
+...@minimal-light
+grid-rows: 3
+grid-columns: 2
+horizontal-gap: 88
+vertical-gap: 92
+
+start: "收到后续任务\n核对 R42" {class: [panel; ink]; width: 208}
+pre: "执行前 · Hook\n还要继续吗？" {class: [panel; key]; width: 208}
+tool: "工具核对权限\n只读查询档案库" {class: [panel; accent]; width: 208}
+stop: "暂停\n不发起新查询" {class: [panel; warning]; width: 208}
+log: "结果进入历史\nR42 回执 81" {class: [panel; key]; width: 208}
+post: "事后 · 监听器\n刷新归档状态" {class: [panel; accent]; width: 208}
+start -> pre: {class: [arrow; flow]}
+pre -> stop: 暂停 {class: [arrow; check]}
+pre -> tool: 放行 {class: [arrow; flow]}
+tool -> log: 返回 {class: [arrow; flow]}
+log -> post: {class: [arrow; flow]}
+
+scenarios: {
+  request: {
+    *.class: [panel; muted]
+    (* -> *)[*].class: [arrow; muted_edge]
+    start.class: [panel; key]
+    pre.class: [panel; accent]
+    (start -> pre)[0].class: [arrow; flow]
+  }
+  decision: {
+    *.class: [panel; muted]
+    (* -> *)[*].class: [arrow; muted_edge]
+    pre.class: [panel; key]
+    tool.class: [panel; accent]
+    stop.class: [panel; warning]
+    (pre -> tool)[0].class: [arrow; flow]
+    (pre -> stop)[0].class: [arrow; check]
+  }
+  record: {
+    *.class: [panel; muted]
+    (* -> *)[*].class: [arrow; muted_edge]
+    tool.class: [panel; key]
+    log.class: [panel; accent]
+    (tool -> log)[0].class: [arrow; flow]
+  }
+  observe: {
+    *.class: [panel; muted]
+    (* -> *)[*].class: [arrow; muted_edge]
+    log.class: [panel; key]
+    post.class: [panel; accent]
+    (log -> post)[0].class: [arrow; flow]
+  }
+}

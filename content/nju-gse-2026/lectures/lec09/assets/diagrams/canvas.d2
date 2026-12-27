@@ -1,0 +1,17 @@
+# 画布上的选择不是一张图片：原件留在应用中，暂存候选通过校验且本轮成功后才替换。
+...@minimal-light
+vars: {
+  d2-config: {
+    layout-engine: dagre
+  }
+}
+direction: down
+selection: "选定矩形和绑定文字\n锁定这组对象" {class: [panel; key]; width: 260}
+json: "序列化这组对象\n交给模型" {class: [panel; ink]; width: 218}
+proposal: "检查候选改动\n通过后暂存" {class: [panel; ink]; width: 218}
+commit: "替换选区\n解锁" {class: [panel; accent]; width: 186}
+keep: "保留原件\n解锁" {class: [panel; warning]; width: 186}
+selection -> json: {class: [arrow; flow]}
+json -> proposal: {class: [arrow; flow]}
+proposal -> commit: 成功结束 {class: [arrow; flow]}
+proposal -> keep: 失败或取消 {class: [arrow; check]}

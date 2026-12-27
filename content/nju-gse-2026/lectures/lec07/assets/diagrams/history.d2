@@ -1,0 +1,49 @@
+# 名单是事实序列在某个截止点的投影；拒绝留下原因，但不产生占座。
+...@minimal-light
+
+grid-rows: 3
+grid-columns: 2
+horizontal-gap: 82
+vertical-gap: 60
+mon: "周一  甲选入\n占用普通席" {class: [panel; ink]; width: 218}
+first: "周一晚\n名单：甲" {class: [panel; accent]; width: 196}
+tue: "周二  乙被拒\n普通席已满" {class: [panel; warning]; width: 218}
+cutoff: "周二晚\n名单：甲" {class: [panel; key]; width: 196}
+fri: "周五  甲退课\n释放普通席" {class: [panel; ink]; width: 218}
+now: "周五晚\n名单：空" {class: [panel; accent]; width: 196}
+
+mon -> tue: {class: [arrow; reference]}
+tue -> fri: {class: [arrow; reference]}
+mon -> first: {class: [arrow; flow]}
+tue -> cutoff: {class: [arrow; flow]}
+fri -> now: {class: [arrow; flow]}
+
+scenarios: {
+  join: {
+    *.class: [panel; muted]
+    (* -> *)[*].class: [arrow; muted_edge]
+    mon.class: [panel; accent]
+    first.class: [panel; key]
+    (mon -> first)[0].class: [arrow; flow]
+  }
+  deny: {
+    *.class: [panel; muted]
+    (* -> *)[*].class: [arrow; muted_edge]
+    mon.class: [panel; ink]
+    tue.class: [panel; warning]
+    cutoff.class: [panel; key]
+    (mon -> tue)[0].class: [arrow; reference]
+    (tue -> cutoff)[0].class: [arrow; flow]
+  }
+  drop: {
+    *.class: [panel; muted]
+    (* -> *)[*].class: [arrow; muted_edge]
+    mon.class: [panel; ink]
+    tue.class: [panel; ink]
+    fri.class: [panel; accent]
+    now.class: [panel; key]
+    (mon -> tue)[0].class: [arrow; reference]
+    (tue -> fri)[0].class: [arrow; reference]
+    (fri -> now)[0].class: [arrow; flow]
+  }
+}

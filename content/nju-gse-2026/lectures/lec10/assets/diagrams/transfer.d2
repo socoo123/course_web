@@ -1,0 +1,19 @@
+# 原有甲板和升降机之间少一段路，和旧格式到新读者之间少一次解释，是同类的衔接问题。
+...@minimal-light
+
+grid-rows: 3
+grid-columns: 2
+horizontal-gap: 46
+vertical-gap: 66
+
+store: "主甲板\n飞机在这里" {class: [panel; ink]; width: 202}
+archive: "旧档案\n按秒记位置" {class: [panel; ink]; width: 202}
+ramp: "临时滑道\n接上高度差" {class: [panel; key]; width: 202}
+reader: "旧格式读入器\n秒换成毫秒" {class: [panel; key]; width: 202}
+lift: "升降机\n送往飞行甲板" {class: [panel; accent]; width: 202}
+player: "播放器\n只接收毫秒" {class: [panel; accent]; width: 202}
+
+store -> ramp: {class: [arrow; flow]}
+ramp -> lift: {class: [arrow; flow]}
+archive -> reader: {class: [arrow; flow]}
+reader -> player: {class: [arrow; flow]}

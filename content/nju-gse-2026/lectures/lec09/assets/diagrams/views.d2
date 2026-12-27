@@ -1,0 +1,13 @@
+# 同一条核实结果可从会话派生出三种视图，不需要再次提交文件。
+...@minimal-light
+direction: down
+
+proof: "档案库查到 R42\n回执 81 · 周报 v7" {shape: page; class: [panel; ink]; width: 235}
+log: "Session 追加一条事实\nR42 已核实入库" {class: [panel; key]; width: 268}
+model: "模型消息\n已有回执 81" {class: [panel; accent]; width: 158}
+task: "任务状态\n待核变已归档" {class: [panel; accent]; width: 175}
+ui: "界面卡片\n打开第 81 号" {class: [panel; accent]; width: 172}
+proof -> log: 记录观察 {class: [arrow; flow]}
+log -> model: {class: [arrow; flow]}
+log -> task: {class: [arrow; flow]}
+log -> ui: {class: [arrow; flow]}

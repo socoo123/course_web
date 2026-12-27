@@ -1,0 +1,17 @@
+# 两个插件的输入输出不交换：先验再改会放过十一页，先改再验才能看到最终版。
+...@minimal-light
+grid-rows: 3
+grid-columns: 2
+horizontal-gap: 72
+vertical-gap: 66
+
+check_first: "先验 10 页\n符合上限" {class: [panel; ink]; width: 206}
+edit_first: "先加 1 页封面\n10 变 11 页" {class: [panel; ink]; width: 206}
+edit_last: "再加 1 页封面\n10 变 11 页" {class: [panel; ink]; width: 206}
+check_last: "再验 11 页\n超过上限" {class: [panel; key]; width: 206}
+bad: "沿用旧结论\n误放行" {class: [panel; failure]; width: 206}
+good: "按最终版判断\n退回修改" {class: [panel; accent]; width: 206}
+check_first -> edit_last: {class: [arrow; reference]}
+edit_last -> bad: {class: [arrow; check]}
+edit_first -> check_last: {class: [arrow; flow]}
+check_last -> good: {class: [arrow; flow]}
