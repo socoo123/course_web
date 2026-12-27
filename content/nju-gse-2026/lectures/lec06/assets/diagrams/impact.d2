@@ -1,0 +1,51 @@
+# 两门课合抵一次，认定结果同时约束必修和选修，两个分项一起进入毕业审核。
+...@minimal-light
+
+direction: down
+records: "交换成绩\n甲 2 分、乙 2 分" {shape: page; class: [panel; ink]; width: 224}
+policy: "方案第 2 版\n获批可合抵" {shape: page; class: [panel; ink]; width: 182}
+recognition: "认定单 17\n甲、乙合抵算法 4 分" {class: [panel; key]; width: 262}
+required: "必修入账一次\n68 ＋ 4 ＝ 72" {class: [panel; accent]; width: 202}
+elective: "选修排除甲、乙\n仍是 28" {class: [panel; accent]; width: 214}
+audit: "毕业审核\n四类达标，共 160 分" {class: [panel; key]; width: 276}
+records -> recognition: {class: [arrow; reference]}
+policy -> recognition: {class: [arrow; reference]}
+recognition -> required: {class: [arrow; flow]}
+recognition -> elective: {class: [arrow; flow]}
+required -> audit: {class: [arrow; flow]}
+elective -> audit: {class: [arrow; flow]}
+
+scenarios: {
+  match: {
+    *.class: [panel; muted]
+    (* -> *)[*].class: [arrow; muted_edge]
+    records.class: [panel; key]
+    policy.class: [panel; key]
+    (records -> recognition)[0].class: [arrow; flow]
+    (policy -> recognition)[0].class: [arrow; flow]
+    recognition.class: [panel; accent]
+  }
+  count: {
+    *.class: [panel; muted]
+    (* -> *)[*].class: [arrow; muted_edge]
+    recognition.class: [panel; key]
+    (recognition -> required)[0].class: [arrow; flow]
+    required.class: [panel; accent]
+  }
+  reserve: {
+    *.class: [panel; muted]
+    (* -> *)[*].class: [arrow; muted_edge]
+    recognition.class: [panel; key]
+    (recognition -> elective)[0].class: [arrow; flow]
+    elective.class: [panel; accent]
+  }
+  review: {
+    *.class: [panel; muted]
+    (* -> *)[*].class: [arrow; muted_edge]
+    required.class: [panel; accent]
+    elective.class: [panel; accent]
+    (required -> audit)[0].class: [arrow; flow]
+    (elective -> audit)[0].class: [arrow; flow]
+    audit.class: [panel; key]
+  }
+}

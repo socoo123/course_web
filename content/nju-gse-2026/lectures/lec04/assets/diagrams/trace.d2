@@ -1,0 +1,46 @@
+# 改一项提醒规则时，新建和改期都是它的实现；同一组从用户要求推得的例子要能检查两条路。
+...@minimal-light
+
+direction: down
+need: "意图 · 准时到场\n路上要 30 分钟" {class: [panel; ink]; width: 232}
+spec: "规格 · 提醒时刻\n开始时间减 30 分钟" {class: [panel; key]; width: 264}
+create: "新建入口\n调用统一规则" {class: [panel; accent]; width: 194}
+move: "改期入口\n仍减 10 分钟" {class: [panel; failure]; width: 194}
+fresh: "新建到 18:00\n实得 17:30" {class: [panel; ink]; width: 194}
+rescheduled: "改期到 18:00\n实得 17:50" {class: [panel; failure]; width: 194}
+check: "验收 · 两次都只剩一条\n且都应在 17:30 提醒" {class: [panel; warning]; width: 302}
+
+need -> spec: {class: [arrow; flow]}
+spec -> create: {class: [arrow; flow]}
+spec -> move: {class: [arrow; check]}
+create -> fresh: {class: [arrow; flow]}
+move -> rescheduled: {class: [arrow; check]}
+fresh -> check: {class: [arrow; reference]}
+rescheduled -> check: {class: [arrow; reference]}
+
+scenarios: {
+  need: {
+    *.class: [panel; muted]
+    (* -> *)[*].class: [arrow; muted_edge]
+    need.class: [panel; accent]
+    spec.class: [panel; key]
+    (need -> spec)[0].class: [arrow; flow]
+  }
+  call_sites: {
+    *.class: [panel; muted]
+    (* -> *)[*].class: [arrow; muted_edge]
+    spec.class: [panel; key]
+    create.class: [panel; accent]
+    move.class: [panel; failure]
+    (spec -> create)[0].class: [arrow; flow]
+    (spec -> move)[0].class: [arrow; check]
+  }
+  test: {
+    need.class: [panel; muted]
+    (need -> spec)[0].class: [arrow; muted_edge]
+    check.class: [panel; key]
+    fresh.class: [panel; accent]
+    (fresh -> check)[0].class: [arrow; flow]
+    (rescheduled -> check)[0].class: [arrow; check]
+  }
+}

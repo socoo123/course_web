@@ -1,0 +1,96 @@
+# 顺行往下读：只有 add 更新下一版，普通 commit 只把当时的暂存快照变成新提交。
+...@minimal-light
+
+grid-rows: 7
+grid-columns: 4
+horizontal-gap: 8
+vertical-gap: 10
+classes.cell: {
+  width: 148
+  height: 62
+  label.near: center-center
+  style: {
+    border-radius: 8
+    stroke-width: 2
+    font-size: 19
+    bold: true
+  }
+}
+
+what: 动作 {class: [cell; key]}
+work: 工作区 {class: [cell; key]}
+index: 暂存区 {class: [cell; key]}
+current: main 指向 {class: [cell; key]}
+
+s0: 0 · 起点 {class: [cell; ink]}
+w0: 541 · 旧卡 {class: [cell; ink]}
+i0: 541 · 旧卡 {class: [cell; ink]}
+h0: "C0\n541 · 旧卡" {class: [cell; ink]}
+
+s1: 1 · 改卡片 {class: [cell; ink]}
+w1: 541 · 半成品 {class: [cell; accent]}
+i1: 541 · 旧卡 {class: [cell; ink]}
+h1: "C0\n541 · 旧卡" {class: [cell; ink]}
+
+s2: 2 · 修时间 {class: [cell; ink]}
+w2: 540 · 半成品 {class: [cell; accent]}
+i2: 541 · 旧卡 {class: [cell; ink]}
+h2: "C0\n541 · 旧卡" {class: [cell; ink]}
+
+s3: 3 · add 时间 {class: [cell; ink]}
+w3: 540 · 半成品 {class: [cell; ink]}
+i3: 540 · 旧卡 {class: [cell; accent]}
+h3: "C0\n541 · 旧卡" {class: [cell; ink]}
+
+s4: 4 · 试提前 {class: [cell; ink]}
+w4: 535 · 半成品 {class: [cell; warning]}
+i4: 540 · 旧卡 {class: [cell; ink]}
+h4: "C0\n541 · 旧卡" {class: [cell; ink]}
+
+s5: 5 · commit {class: [cell; ink]}
+w5: 535 · 半成品 {class: [cell; ink]}
+i5: 540 · 旧卡 {class: [cell; ink]}
+h5: "C1\n540 · 旧卡" {class: [cell; key]}
+
+scenarios: {
+  edit: {
+    *.class: [cell; muted]
+    s1.class: [cell; key]
+    w1.class: [cell; accent]
+    work.class: [cell; ink]
+    i1.class: [cell; ink]
+    h1.class: [cell; ink]
+  }
+  fix: {
+    *.class: [cell; muted]
+    s2.class: [cell; key]
+    w2.class: [cell; accent]
+    work.class: [cell; ink]
+    i2.class: [cell; ink]
+    h2.class: [cell; ink]
+  }
+  add: {
+    *.class: [cell; muted]
+    s3.class: [cell; key]
+    w3.class: [cell; ink]
+    index.class: [cell; ink]
+    i3.class: [cell; accent]
+    h3.class: [cell; ink]
+  }
+  trial: {
+    *.class: [cell; muted]
+    s4.class: [cell; key]
+    work.class: [cell; ink]
+    w4.class: [cell; warning]
+    i4.class: [cell; accent]
+    h4.class: [cell; ink]
+  }
+  commit: {
+    *.class: [cell; muted]
+    s5.class: [cell; key]
+    current.class: [cell; ink]
+    w5.class: [cell; ink]
+    i5.class: [cell; accent]
+    h5.class: [cell; key]
+  }
+}

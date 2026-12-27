@@ -1,0 +1,50 @@
+# 交接时只说“已生成两份”会丢掉收件人身份；保存判据和确切反例才能在续做时检出回归。
+...@minimal-light
+
+direction: down
+history: "任务切换\n压缩上百行日志" {class: [panel; key]; width: 226}
+lossy: "仅存进度\n生成了两份" {class: [panel; ink]; width: 202}
+proof: "保存判据和样例\n18:00 通过算交" {class: [panel; ink]; width: 202}
+count: "接手只查数量\n两份，过关" {class: [panel; ink]; width: 202}
+name: "接手重跑样例\n小东不应入选" {class: [panel; accent]; width: 202}
+miss: "漏掉错误\n错把小北换成小东" {class: [panel; failure]; width: 202}
+stop: "停止交付\n回查时间和状态" {class: [panel; warning]; width: 202}
+
+history -> lossy: {class: [arrow; reference]}
+history -> proof: {class: [arrow; flow]}
+lossy -> count: {class: [arrow; reference]}
+proof -> name: {class: [arrow; flow]}
+count -> miss: {class: [arrow; check]}
+name -> stop: {class: [arrow; check]}
+
+scenarios: {
+  compress: {
+    *.class: [panel; muted]
+    (* -> *)[*].class: [arrow; muted_edge]
+    history.class: [panel; key]
+    lossy.class: [panel; ink]
+    proof.class: [panel; accent]
+    (history -> lossy)[0].class: [arrow; reference]
+    (history -> proof)[0].class: [arrow; flow]
+  }
+  resume: {
+    *.class: [panel; muted]
+    (* -> *)[*].class: [arrow; muted_edge]
+    lossy.class: [panel; ink]
+    proof.class: [panel; ink]
+    count.class: [panel; ink]
+    name.class: [panel; key]
+    (lossy -> count)[0].class: [arrow; reference]
+    (proof -> name)[0].class: [arrow; flow]
+  }
+  verdict: {
+    *.class: [panel; muted]
+    (* -> *)[*].class: [arrow; muted_edge]
+    count.class: [panel; ink]
+    name.class: [panel; key]
+    miss.class: [panel; failure]
+    stop.class: [panel; warning]
+    (count -> miss)[0].class: [arrow; check]
+    (name -> stop)[0].class: [arrow; check]
+  }
+}

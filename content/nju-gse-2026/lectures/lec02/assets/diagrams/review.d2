@@ -1,0 +1,16 @@
+# 先问三个不同的问题，再汇合证据；改三遍措辞不等于做了三次评审。
+...@minimal-light
+
+direction: down
+claim: "主张：名单正确\n理由：正好两人" {class: [panel; key]; width: 218}
+criterion: "看判据\n什么叫已交？" {class: [panel; ink]}
+evidence: "查证据\n两人分别是谁？" {class: [panel; ink]}
+counter: "找反例\n换一人还过吗？" {class: [panel; ink]}
+verdict: "仅人数相等\n不足以支持主张" {class: [panel; warning]; width: 218}
+
+claim -> criterion: {class: [arrow; reference]}
+claim -> evidence: {class: [arrow; reference]}
+claim -> counter: {class: [arrow; reference]}
+criterion -> verdict: {class: [arrow; flow]}
+evidence -> verdict: {class: [arrow; flow]}
+counter -> verdict: {class: [arrow; flow]}

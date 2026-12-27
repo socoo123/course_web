@@ -1,0 +1,47 @@
+# 两人同见一个空位；抢占要检查同一份名额记录的版本，不能用课表当回执。
+...@minimal-light
+
+grid-rows: 3
+grid-columns: 2
+horizontal-gap: 116
+vertical-gap: 100
+first: "小李读第 8 版\n已选 29 / 30" {class: [panel; ink]; width: 206}
+second: "小吴读第 8 版\n已选 29 / 30" {class: [panel; ink]; width: 206}
+commit: "小李占位成功\n第 9 版，30 / 30" {class: [panel; key]; width: 206}
+conflict: "小吴写入冲突\n重读第 9 版" {class: [panel; warning]; width: 206}
+view: "课表稍后更新\n不影响确认" {class: [panel; accent]; width: 206}
+reject: "已经满员\n小吴未占位" {class: [panel; failure]; width: 206}
+first -> commit: 先写 {class: [arrow; flow]}
+second -> conflict: 后写 {class: [arrow; check]}
+commit -> conflict: 版本变了 {class: [arrow; reference]}
+commit -> view: 投影 {class: [arrow; reference]}
+conflict -> reject: 重新判断 {class: [arrow; check]}
+
+scenarios: {
+  start: {
+    *.class: [panel; muted]
+    (* -> *)[*].class: [arrow; muted_edge]
+    first.class: [panel; key]
+    second.class: [panel; key]
+  }
+  claim: {
+    *.class: [panel; muted]
+    (* -> *)[*].class: [arrow; muted_edge]
+    first.class: [panel; accent]
+    (first -> commit)[0].class: [arrow; flow]
+    commit.class: [panel; key]
+    (commit -> view)[0].class: [arrow; reference]
+    view.class: [panel; ink]
+  }
+  check: {
+    *.class: [panel; muted]
+    (* -> *)[*].class: [arrow; muted_edge]
+    commit.class: [panel; key]
+    second.class: [panel; ink]
+    (commit -> conflict)[0].class: [arrow; flow]
+    (second -> conflict)[0].class: [arrow; check]
+    conflict.class: [panel; warning]
+    (conflict -> reject)[0].class: [arrow; check]
+    reject.class: [panel; failure]
+  }
+}

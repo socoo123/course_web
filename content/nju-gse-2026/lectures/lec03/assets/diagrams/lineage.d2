@@ -1,0 +1,20 @@
+# 分支名指向一次提交；新提交只推动当前分支，不替另一条线作决定。
+...@minimal-light
+
+grid-rows: 3
+grid-columns: 2
+horizontal-gap: 80
+vertical-gap: 74
+
+main: "当前分支\nmain" {class: [panel; key]}
+redesign: "另一分支\ncard" {class: [panel; ink]}
+fix: "C1\n修正时间" {class: [panel; accent]}
+ui: "K1\n做完卡片" {class: [panel; ink]}
+base: "C0\n共同起点" {class: [panel; ink]}
+anchor: "标签 v1\n还是 C0" {class: [panel; ink]}
+
+main -> fix: 指向 {class: [arrow; flow]}
+redesign -> ui: 指向 {class: [arrow; reference]}
+fix -> base: 父提交 {class: [arrow; flow]}
+ui -> base: 父提交 {class: [arrow; reference]}
+anchor -> base: {class: [arrow; reference]}

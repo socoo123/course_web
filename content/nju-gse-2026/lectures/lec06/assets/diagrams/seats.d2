@@ -1,0 +1,15 @@
+# 三个正当诉求不等于一条可执行规则；先问缺的是座位，还是必修认定。
+...@minimal-light
+
+direction: down
+student: "学生\n想修算法课" {class: [panel; ink]; width: 160}
+teacher: "任课教师\n只有 30 个机位" {class: [panel; ink]; width: 184}
+registrar: "教务员\n要核对毕业缺项" {class: [panel; ink]; width: 192}
+conflict: "30 人已选，第 31 人\n缺这门必修" {class: [panel; key]; width: 274}
+seat: "选课管理\n满员不再占位" {class: [panel; warning]; width: 202}
+credit: "学分认定\n交换课能否合抵？" {class: [panel; accent]; width: 230}
+student -> conflict: {class: [arrow; reference]}
+teacher -> conflict: {class: [arrow; reference]}
+registrar -> conflict: {class: [arrow; reference]}
+conflict -> seat: 要听课 {class: [arrow; flow]}
+conflict -> credit: 要满足要求 {class: [arrow; flow]}

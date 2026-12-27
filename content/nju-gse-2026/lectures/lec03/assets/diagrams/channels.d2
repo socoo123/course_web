@@ -1,0 +1,51 @@
+# 两项修改分别都能通知用户，合在一起却会把最后一个提醒通道也关掉。
+...@minimal-light
+
+direction: down
+classes.case: {
+  width: 216
+  height: 86
+  style.font-size: 21
+}
+start: "共同快照\n声音开 · 弹窗开" {class: [panel; case; key]}
+quiet: "甲关声音\n还有弹窗" {class: [panel; case; accent]}
+focus: "乙关弹窗\n还有声音" {class: [panel; case; accent]}
+candidate: "合并后的候选\n声音关 · 弹窗关" {class: [panel; case; warning]}
+reject: "不能发布\n没有通道可用" {class: [panel; case; failure]}
+
+start -> quiet: {class: [arrow; flow]}
+start -> focus: {class: [arrow; flow]}
+quiet -> candidate: {class: [arrow; reference]}
+focus -> candidate: {class: [arrow; reference]}
+candidate -> reject: 两者至少开一个 {class: [arrow; check]}
+
+scenarios: {
+  fork: {
+    *.class: [panel; case; muted]
+    (* -> *)[*].class: [arrow; muted_edge]
+    start.class: [panel; case; key]
+    (start -> *)[*].class: [arrow; flow]
+  }
+  local: {
+    *.class: [panel; case; muted]
+    (* -> *)[*].class: [arrow; muted_edge]
+    quiet.class: [panel; case; accent]
+    focus.class: [panel; case; accent]
+    (start -> *)[*].class: [arrow; flow]
+  }
+  together: {
+    *.class: [panel; case; muted]
+    (* -> *)[*].class: [arrow; muted_edge]
+    quiet.class: [panel; case; accent]
+    focus.class: [panel; case; accent]
+    candidate.class: [panel; case; warning]
+    (* -> candidate)[*].class: [arrow; flow]
+  }
+  verify: {
+    *.class: [panel; case; muted]
+    (* -> *)[*].class: [arrow; muted_edge]
+    candidate.class: [panel; case; warning]
+    reject.class: [panel; case; failure]
+    (candidate -> reject)[0].class: [arrow; check]
+  }
+}

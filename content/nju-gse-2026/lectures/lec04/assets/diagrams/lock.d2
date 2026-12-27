@@ -1,0 +1,45 @@
+# 先拿锁再写仍可写入旧数据；要让读、改、验证一起遵守同一条互斥协议。
+...@minimal-light
+
+direction: down
+old: "乙先读到旧值\n提前 10 分钟" {class: [panel; ink]; width: 204}
+write: "甲持锁更新\n改成 30，再解锁" {class: [panel; accent]; width: 234}
+turn: "乙拿到锁\n给同一场会改期" {class: [panel; key]; width: 234}
+reuse: "沿用先前读数\n减 10 分钟" {class: [panel; warning]; width: 192}
+read: "锁内重新读数\n减 30 分钟" {class: [panel; accent]; width: 192}
+late: "错排在 17:50\n两次写未重叠" {class: [panel; failure]; width: 206}
+correct: "核对 17:30\n保存后解锁" {class: [panel; key]; width: 192}
+
+old -> write: {class: [arrow; reference]}
+write -> turn: {class: [arrow; flow]}
+turn -> reuse: {class: [arrow; check]}
+turn -> read: {class: [arrow; flow]}
+reuse -> late: {class: [arrow; check]}
+read -> correct: {class: [arrow; flow]}
+
+scenarios: {
+  waiting: {
+    *.class: [panel; muted]
+    (* -> *)[*].class: [arrow; muted_edge]
+    old.class: [panel; warning]
+    write.class: [panel; key]
+    turn.class: [panel; accent]
+    (old -> write)[0].class: [arrow; reference]
+    (write -> turn)[0].class: [arrow; flow]
+  }
+  stale: {
+    read.class: [panel; muted]
+    correct.class: [panel; muted]
+    (turn -> read)[0].class: [arrow; muted_edge]
+    (read -> correct)[0].class: [arrow; muted_edge]
+    old.class: [panel; warning]
+  }
+  reload: {
+    old.class: [panel; muted]
+    reuse.class: [panel; muted]
+    late.class: [panel; muted]
+    (old -> write)[0].class: [arrow; muted_edge]
+    (turn -> reuse)[0].class: [arrow; muted_edge]
+    (reuse -> late)[0].class: [arrow; muted_edge]
+  }
+}

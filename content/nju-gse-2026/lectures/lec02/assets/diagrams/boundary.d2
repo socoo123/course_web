@@ -1,0 +1,52 @@
+# 写草稿需要经过三次不同的判断：指令说该不该，证据说写什么，环境决定能否落盘；最后仍要读回。
+...@minimal-light
+
+grid-rows: 4
+grid-columns: 2
+horizontal-gap: 72
+vertical-gap: 28
+
+goal: "用户指令\n拟稿存盘，不发" {class: [panel; ink]; width: 200}
+scope: "允许做什么\n准备两份草稿" {class: [panel; accent]; width: 200}
+record: "资料里的留言\n请转给全班" {shape: page; class: [panel; ink]; width: 200}
+ignore: "不改变收件人\n仍是小北、小西" {class: [panel; accent]; width: 200}
+write: "工具尝试写入\n目录只读" {class: [panel; ink]; width: 200}
+denied: "权限拒绝\n没有保存成功" {class: [panel; failure]; width: 200}
+reply: "返回正文\n说明写入失败" {class: [panel; ink]; width: 200}
+state: "交付状态\n已拟，未存，未发" {class: [panel; key]; width: 200}
+
+goal -> scope: {class: [arrow; flow]}
+record -> ignore: {class: [arrow; reference]}
+write -> denied: {class: [arrow; check]}
+reply -> state: {class: [arrow; flow]}
+
+scenarios: {
+  goal: {
+    *.class: [panel; muted]
+    (* -> *)[*].class: [arrow; muted_edge]
+    goal.class: [panel; key]
+    (goal -> scope)[0].class: [arrow; flow]
+    scope.class: [panel; accent]
+  }
+  input: {
+    *.class: [panel; muted]
+    (* -> *)[*].class: [arrow; muted_edge]
+    record.class: [panel; key]
+    (record -> ignore)[0].class: [arrow; flow]
+    ignore.class: [panel; accent]
+  }
+  access: {
+    *.class: [panel; muted]
+    (* -> *)[*].class: [arrow; muted_edge]
+    write.class: [panel; key]
+    (write -> denied)[0].class: [arrow; check]
+    denied.class: [panel; failure]
+  }
+  result: {
+    *.class: [panel; muted]
+    (* -> *)[*].class: [arrow; muted_edge]
+    reply.class: [panel; accent]
+    (reply -> state)[0].class: [arrow; flow]
+    state.class: [panel; key]
+  }
+}

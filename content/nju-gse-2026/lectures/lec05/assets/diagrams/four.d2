@@ -1,0 +1,24 @@
+# 自拟：两行同为四页，第三格却是重报的甲反；计数不能替原件作证。
+...@minimal-light
+
+classes.card: {
+  width: 105
+  height: 87
+  shape: page
+  style.font-size: 22
+}
+grid-rows: 2
+grid-columns: 5
+horizontal-gap: 13
+vertical-gap: 15
+
+want: "原件\n四面" {class: [panel; key]; width: 93; height: 87}
+front_a: "甲正\n封面" {class: [panel; card; ink]}
+back_a: "甲反\n条款" {class: [panel; card; ink]}
+front_b: "乙正\n签章" {class: [panel; card; accent]}
+back_b: "乙反\n空白" {class: [panel; card; ink]}
+actual: "交付\n四页" {class: [panel; key]; width: 93; height: 87}
+first: "甲正\n封面" {class: [panel; card; ink]}
+second: "甲反\n条款" {class: [panel; card; ink]}
+third: "甲反\n重复" {class: [panel; card; failure]}
+fourth: "乙反\n空白" {class: [panel; card; ink]}

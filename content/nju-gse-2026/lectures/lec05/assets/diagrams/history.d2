@@ -1,0 +1,30 @@
+# 不同年代的工具都在让代价高的误解提前露面；今天用扫描助手重问这些问题。
+...@minimal-light
+
+grid-rows: 5
+grid-columns: 3
+horizontal-gap: 45
+vertical-gap: 17
+classes.head: {height: 52; style.font-size: 23}
+classes.item: {height: 79}
+
+problem: 旧问题 {class: [panel; head; key]}
+method: 当时的办法 {class: [panel; head; key]}
+check: 今天仍要查 {class: [panel; head; key]}
+interpret: "同一个词\n各人各解" {class: [panel; item; ink]}
+prototype: "用例与原型\n让用户试" {class: [panel; item; ink]}
+blank: "背面空白\n要保留吗？" {class: [panel; item; accent]}
+late: "等到联调\n才发现太慢" {class: [panel; item; ink]}
+pilot: "缩小规模\n先试危险处" {class: [panel; item; ink]}
+delay: "真机扫完\n多久能预览？" {class: [panel; item; accent]}
+blame: "调用失败\n双方都说没错" {class: [panel; item; ink]}
+contract: "接口契约\n分清责任" {class: [panel; item; ink]}
+again: "重复回报\n能多出一页吗？" {class: [panel; item; accent]}
+drift: "换一幅图\n就换了含义" {class: [panel; item; ink]}
+model: "共享模型\n显式约束" {class: [panel; item; ink]}
+identity: "两面都空白\n算同一面吗？" {class: [panel; item; accent]}
+
+interpret -> prototype -> blank: {class: [arrow; flow]}
+late -> pilot -> delay: {class: [arrow; flow]}
+blame -> contract -> again: {class: [arrow; flow]}
+drift -> model -> identity: {class: [arrow; flow]}

@@ -1,0 +1,52 @@
+# 四次回报不保证四个不同槽位；同一纸面重报不占新槽，乱序到达也不得改变交付顺序。
+...@minimal-light
+
+grid-rows: 4
+grid-columns: 2
+horizontal-gap: 65
+vertical-gap: 21
+
+start: "① 收到甲正\n再收到甲反" {class: [panel; ink]; width: 193}
+two: "甲正　甲反　＿　＿\n已有两面" {class: [panel; ink]; width: 277}
+repeat: "② 甲反重报\n回报累计三次" {class: [panel; ink]; width: 193}
+same: "甲正　甲反　＿　＿\n仍是两面" {class: [panel; accent]; width: 277}
+reverse: "③ 乙反先到\n回报累计四次" {class: [panel; ink]; width: 193}
+wait: "甲正　甲反　＿　乙反\n缺乙正，不能交付" {class: [panel; warning]; width: 277}
+last: "④ 收到乙正\n回报累计五次" {class: [panel; ink]; width: 193}
+ready: "甲正　甲反　乙正　乙反\n四面齐，按槽位组页" {class: [panel; key]; width: 277}
+
+start -> two: {class: [arrow; flow]}
+repeat -> same: {class: [arrow; flow]}
+reverse -> wait: {class: [arrow; check]}
+last -> ready: {class: [arrow; flow]}
+
+scenarios: {
+  open: {
+    *.class: [panel; muted]
+    (* -> *)[*].class: [arrow; muted_edge]
+    start.class: [panel; accent]
+    (start -> two)[0].class: [arrow; flow]
+    two.class: [panel; key]
+  }
+  duplicate: {
+    *.class: [panel; muted]
+    (* -> *)[*].class: [arrow; muted_edge]
+    repeat.class: [panel; accent]
+    (repeat -> same)[0].class: [arrow; flow]
+    same.class: [panel; key]
+  }
+  gap: {
+    *.class: [panel; muted]
+    (* -> *)[*].class: [arrow; muted_edge]
+    reverse.class: [panel; key]
+    (reverse -> wait)[0].class: [arrow; check]
+    wait.class: [panel; warning]
+  }
+  complete: {
+    *.class: [panel; muted]
+    (* -> *)[*].class: [arrow; muted_edge]
+    last.class: [panel; accent]
+    (last -> ready)[0].class: [arrow; flow]
+    ready.class: [panel; key]
+  }
+}

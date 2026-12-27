@@ -1,0 +1,16 @@
+# 两个工作目录分开保存未提交的编辑，提交可在本地共享；集成测试必须跑在真正合流后的版本上。
+...@minimal-light
+
+direction: down
+rule: "甲 · 规则分支\n自己的文件" {class: [panel; ink]; width: 198}
+move: "乙 · 改期分支\n自己的文件" {class: [panel; ink]; width: 198}
+head_a: "甲的 HEAD\n甲的暂存区" {class: [panel; accent]; width: 198}
+head_b: "乙的 HEAD\n乙的暂存区" {class: [panel; accent]; width: 198}
+objects: "共享仓库\n能找到提交 B 和 C" {shape: cylinder; class: [panel; key]; width: 268; height: 120}
+integrate: "合流后再测\n改期时按哪条规则？" {class: [panel; warning]; width: 266}
+
+rule -> head_a: {class: [arrow; reference]}
+move -> head_b: {class: [arrow; reference]}
+head_a -> objects: 提交 B {class: [arrow; flow]}
+head_b -> objects: 提交 C {class: [arrow; flow]}
+objects -> integrate: {class: [arrow; check]}

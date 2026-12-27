@@ -1,0 +1,46 @@
+# 显式任务栈按执行的逆序压入；分解时先保存最后做的事，栈顶才会是下一步。
+...@minimal-light
+vars: {
+  d2-config: {
+    layout-engine: dagre
+  }
+}
+
+direction: down
+root: "两盘：A 到 C\n借 B 中转" {class: [panel; key]; width: 198}
+last: "先压入\n小盘 B → C" {class: [panel; ink]; width: 174}
+middle: "再压入\n大盘 A → C" {class: [panel; ink]; width: 174}
+first: "最后压入\n小盘 A → B" {class: [panel; ink]; width: 174}
+step3: "第 3 步\n两盘在 C" {class: [panel; accent]; width: 174}
+step2: "第 2 步\n大盘到 C" {class: [panel; accent]; width: 174}
+step1: "第 1 步\n小盘到 B" {class: [panel; accent]; width: 174}
+root -> last: {class: [arrow; reference]}
+root -> middle: {class: [arrow; reference]}
+root -> first: {class: [arrow; reference]}
+first -> step1: 栈顶先出 {class: [arrow; flow]}
+middle -> step2: {class: [arrow; reference]}
+last -> step3: {class: [arrow; reference]}
+
+scenarios: {
+  top: {
+    *.class: [panel; muted]
+    (* -> *)[*].class: [arrow; muted_edge]
+    first.class: [panel; key]
+    step1.class: [panel; accent]
+    (first -> step1)[0].class: [arrow; flow]
+  }
+  largest: {
+    *.class: [panel; muted]
+    (* -> *)[*].class: [arrow; muted_edge]
+    middle.class: [panel; key]
+    step2.class: [panel; accent]
+    (middle -> step2)[0].class: [arrow; flow]
+  }
+  done: {
+    *.class: [panel; muted]
+    (* -> *)[*].class: [arrow; muted_edge]
+    last.class: [panel; key]
+    step3.class: [panel; accent]
+    (last -> step3)[0].class: [arrow; flow]
+  }
+}

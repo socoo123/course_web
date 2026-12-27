@@ -1,0 +1,31 @@
+# 文件名写在 tree 里，两个快照里没有改的卡片可共用一份内容。
+...@minimal-light
+vars: {
+  d2-config: {
+    layout-engine: tala
+  }
+}
+
+direction: down
+classes.item: {
+  width: 170
+  height: 78
+  style.font-size: 20
+}
+ref: "当前分支\nmain" {class: [panel; item; key]}
+c1: "新提交 C1\n修正提醒" {class: [panel; item; accent]}
+c0: "旧提交 C0\n初始版本" {class: [panel; item; ink]}
+t1: "目录树 T1" {class: [panel; item; accent]}
+t0: "目录树 T0" {class: [panel; item; ink]}
+correct: "内容\n阈值 540" {class: [panel; item; accent]}
+card: "共用内容\n旧卡片" {class: [panel; item; key]}
+late: "内容\n阈值 541" {class: [panel; item; ink]}
+
+ref -> c1: {class: [arrow; flow]}
+c1 -> c0: 父提交 {class: [arrow; reference]}
+c1 -> t1: {class: [arrow; flow]}
+c0 -> t0: {class: [arrow; reference]}
+t1 -> correct: due.py {class: [arrow; flow]}
+t1 -> card: card.py {class: [arrow; flow]}
+t0 -> card: card.py {class: [arrow; reference]}
+t0 -> late: due.py {class: [arrow; reference]}

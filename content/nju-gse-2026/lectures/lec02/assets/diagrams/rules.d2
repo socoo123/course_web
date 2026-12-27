@@ -1,0 +1,14 @@
+# 同一条“给没交的人拟提醒”，只换项目采用的提交判据，就会改变小北是否入选。
+...@minimal-light
+
+direction: down
+request: "给没交的人拟提醒\n小北上传了，未通过" {class: [panel; key]; width: 258}
+practice: "练习目录\n有上传就算交" {class: [panel; ink]; width: 192}
+exam: "考核目录\n有通过才算交" {class: [panel; ink]; width: 192}
+exclude: "小北算已交\n只提醒小西" {class: [panel; accent]; width: 192}
+include: "小北算未交\n提醒小北、小西" {class: [panel; accent]; width: 192}
+
+request -> practice: {class: [arrow; reference]}
+request -> exam: {class: [arrow; reference]}
+practice -> exclude: {class: [arrow; flow]}
+exam -> include: {class: [arrow; flow]}

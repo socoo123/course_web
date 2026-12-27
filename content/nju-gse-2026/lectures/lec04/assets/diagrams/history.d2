@@ -1,0 +1,39 @@
+# 一个起点分成两条线。合并保留两个父提交；变基重放 C，新提交只接在 B 后。箭头从旧指向新。
+...@minimal-light
+
+direction: down
+base: "A · 原版\n提前 10 分钟" {class: [panel; ink]; width: 188}
+lead: "B · 改规则\n提前 30 分钟" {class: [panel; accent]; width: 188}
+move: "C · 加改期\n按旧规则重排" {class: [panel; accent]; width: 188}
+replay: "C′ · 变基\n在 B 上重放 C" {class: [panel; key]; width: 198}
+merge: "M · 合并\n接上 B 和 C" {class: [panel; key]; width: 188}
+
+base -> lead: {class: [arrow; reference]}
+base -> move: {class: [arrow; reference]}
+lead -> replay: {class: [arrow; flow]}
+lead -> merge: {class: [arrow; flow]}
+move -> merge: {class: [arrow; flow]}
+
+scenarios: {
+  fork: {
+    *.class: [panel; muted]
+    (* -> *)[*].class: [arrow; muted_edge]
+    base.class: [panel; key]
+    lead.class: [panel; accent]
+    move.class: [panel; accent]
+    (base -> lead)[0].class: [arrow; flow]
+    (base -> move)[0].class: [arrow; flow]
+  }
+  merge: {
+    replay.class: [panel; muted]
+    (lead -> replay)[0].class: [arrow; muted_edge]
+  }
+  rebase: {
+    move.class: [panel; muted]
+    merge.class: [panel; muted]
+    (base -> move)[0].class: [arrow; muted_edge]
+    (lead -> merge)[0].class: [arrow; muted_edge]
+    (move -> merge)[0].class: [arrow; muted_edge]
+    (base -> lead)[0].class: [arrow; flow]
+  }
+}

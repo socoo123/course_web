@@ -1,0 +1,13 @@
+# 迟到的审批可以解释昨天的拒绝，却不能改写昨天已经发生的决定。
+...@minimal-light
+
+direction: down
+record: "同一张豁免单\n1 日生效，3 日录入" {shape: page; class: [panel; key]; width: 274}
+then: "回到 2 日的系统\n当时未见豁免单" {class: [panel; ink]; width: 228}
+now: "今天复核 2 日\n当日已在有效期" {class: [panel; ink]; width: 228}
+old: "原审核拒绝\n历史不动" {class: [panel; warning]; width: 188}
+proposal: "新试算满足此项\n交人复核" {class: [panel; accent]; width: 224}
+record -> then: 按录入时间 {class: [arrow; flow]}
+record -> now: 按生效时间 {class: [arrow; flow]}
+then -> old: {class: [arrow; reference]}
+now -> proposal: {class: [arrow; reference]}

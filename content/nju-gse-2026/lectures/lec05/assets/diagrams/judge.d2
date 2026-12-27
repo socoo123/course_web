@@ -1,0 +1,48 @@
+# 先写期望不需要实现；执行检查需要独立的期望和实现产生的实际文件。
+...@minimal-light
+
+direction: down
+
+agreement: "约定\n连空白也要保留" {class: [panel; key]; width: 207}
+sheets: "独立输入\n两张有标记的纸" {class: [panel; ink]; width: 207}
+expected: "手写预期\n第三页是乙正" {shape: page; class: [panel; accent]; width: 207}
+scanner: "设备与程序\n实扫、组页" {class: [panel; ink]; width: 207}
+actual: "重开交付文件\n第三页是甲反" {shape: page; class: [panel; ink]; width: 207}
+compare: "按位置逐页核对\n第三页不符，拒收" {class: [panel; failure]; width: 255}
+
+agreement -> expected: {class: [arrow; flow]}
+sheets -> expected: {class: [arrow; reference]}
+sheets -> scanner: {class: [arrow; flow]}
+scanner -> actual: {class: [arrow; flow]}
+expected -> compare: {class: [arrow; flow]}
+actual -> compare: {class: [arrow; flow]}
+
+scenarios: {
+  predict: {
+    *.class: [panel; muted]
+    (* -> *)[*].class: [arrow; muted_edge]
+    agreement.class: [panel; accent]
+    sheets.class: [panel; accent]
+    expected.class: [panel; key]
+    (agreement -> expected)[0].class: [arrow; flow]
+    (sheets -> expected)[0].class: [arrow; flow]
+  }
+  run: {
+    *.class: [panel; muted]
+    (* -> *)[*].class: [arrow; muted_edge]
+    sheets.class: [panel; accent]
+    scanner.class: [panel; key]
+    actual.class: [panel; accent]
+    (sheets -> scanner)[0].class: [arrow; flow]
+    (scanner -> actual)[0].class: [arrow; flow]
+  }
+  contrast: {
+    *.class: [panel; muted]
+    (* -> *)[*].class: [arrow; muted_edge]
+    expected.class: [panel; accent]
+    actual.class: [panel; accent]
+    compare.class: [panel; failure]
+    (expected -> compare)[0].class: [arrow; flow]
+    (actual -> compare)[0].class: [arrow; flow]
+  }
+}

@@ -1,0 +1,16 @@
+# 两次尝试终局相同，只有保留动作与重试起点，才知道一次多走了哪两步。
+...@minimal-light
+
+direction: down
+start: "两盘都在左柱\n目标是右柱" {class: [panel; ink]; width: 218}
+first: "先挪小盘\n左柱到中柱" {class: [panel; key]; width: 208}
+detour: "走了个来回\n中到左，再回中" {class: [panel; warning]; width: 218}
+direct: "从第一步重试\n没有来回" {class: [panel; accent]; width: 202}
+long: "同样再走两步\n共 5 步到右柱" {class: [panel; ink]; width: 218}
+short: "大、小依次到右\n共 3 步到右柱" {class: [panel; ink]; width: 202}
+
+start -> first: {class: [arrow; flow]}
+first -> detour: {class: [arrow; check]}
+first -> direct: {class: [arrow; flow]}
+detour -> long: {class: [arrow; reference]}
+direct -> short: {class: [arrow; reference]}
