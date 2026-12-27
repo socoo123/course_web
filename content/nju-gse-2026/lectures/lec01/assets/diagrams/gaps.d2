@@ -1,0 +1,19 @@
+# 只写自动求和，规格就漏掉了缺分风险；若已写明空白要停，缺一题仍出分就是实现出了错。
+...@minimal-light
+
+grid-rows: 3
+grid-columns: 2
+horizontal-gap: 26
+vertical-gap: 138
+
+intent: "意图\nIntent" {class: [panel; key; term]; width: 112}
+aim: 不漏算任何一题 {class: [panel; accent]; width: 268}
+spec: "规格\nSpec" {class: [panel; key; term]; width: 112}
+rule: 空白暂缓，零分有效 {class: [panel; ink]}
+impl: "实现\nImpl" {class: [panel; key; term]; width: 112}
+code: COUNT 为 5 才求和 {class: [panel; ink]}
+
+intent -> spec: 缺口一 {class: [arrow; flow]}
+spec -> impl: 缺口二 {class: [arrow; flow]}
+aim -> rule: "若只写「自动求和」\n漏一题也可能合规" {class: [arrow; check]}
+rule -> code: "若清空末题仍得 50 分\n说明程序违反规格" {class: [arrow; check]}

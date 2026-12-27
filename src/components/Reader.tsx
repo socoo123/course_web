@@ -1,10 +1,10 @@
-import { useEffect, useRef, useState, type ReactNode } from "react";
-import { Link, useSearchParams } from "react-router-dom";
+import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
+import { Link, useLocation, useSearchParams } from "react-router-dom";
 import { Icon, type IconName } from "./Icon";
 import { Markdown } from "./Markdown";
 import { Footer, TopBar } from "./TopBar";
 import { courseStyle } from "./bits";
-import { loadFile } from "../lib/content";
+import { loadFile, type Projections } from "../lib/content";
 import { orderedLectures } from "../lib/courseStats";
 import { parseFrontmatter, splitReferences } from "../lib/markdown";
 import { useCourseProgress } from "../lib/progress";
@@ -12,7 +12,7 @@ import type { CourseDetail, CourseSummary } from "../lib/types";
 
 /* ---------- 加载 ---------- */
 
-type FileState = { status: "loading" } | { status: "ready"; text: string } | { status: "missing" };
+type FileState = { status: "loading" } | { status: "ready"; text: string; slides?: Projections } | { status: "missing" };
 
 export function useFile(path: string | undefined): FileState {
   const [state, setState] = useState<FileState>({ status: "loading" });
@@ -24,7 +24,7 @@ export function useFile(path: string | undefined): FileState {
     let alive = true;
     setState({ status: "loading" });
     loadFile(path).then(
-      (text) => alive && setState({ status: "ready", text }),
+      (doc) => alive && setState({ status: "ready", ...doc }),
       () => alive && setState({ status: "missing" }),
     );
     return () => {
@@ -314,13 +314,43 @@ function Loading() {
 }
 
 /** 渲染一份材料：正文在上，头信息 / 来源段落 / 引用节 统一放到页底 */
-export function DocView({ path, what, onToc, extraRefs = [], missing }: { path: string; what: string; onToc: (t: TocItem[]) => void; extraRefs?: RefExtra[]; missing?: ReactNode }) {
+export function DocView({ path, what, onToc, extraRefs = [], missing, videoUrl, places }: {
+  path: string;
+  what: string;
+  onToc: (t: TocItem[]) => void;
+  extraRefs?: RefExtra[];
+  missing?: ReactNode;
+  videoUrl?: string;
+  places?: Map<string, number>;
+}) {
   const file = useFile(path);
   const ref = useRef<HTMLDivElement>(null);
+  const { key, search } = useLocation();
+  const section = new URLSearchParams(search).get("section");
+  const inDraft = path.endsWith("/draft.zh.md");
   const baseDir = path.slice(0, path.lastIndexOf("/") + 1);
   const parsed = file.status === "ready" ? parseFrontmatter(file.text) : undefined;
   const split = parsed ? splitReferences(parsed.body) : undefined;
   const hasRefs = !!split && (split.refs.length > 0 || split.notes.length > 0 || extraRefs.length > 0 || Object.keys(parsed!.meta).some((k) => k in META_LABEL));
+
+  // HashRouter 占用了片段。等异步正文挂载并为图片留好位置，再定位小节。
+  useLayoutEffect(() => {
+    if (!ref.current || file.status !== "ready" || (!section && !places)) return;
+    const place = `${path}:${key}`;
+    const saved = places?.get(place);
+    if (saved !== undefined) {
+      window.scrollTo(0, saved);
+    } else if (section) {
+      const target = document.getElementById(section);
+      if (target && ref.current.contains(target)) {
+        // 课堂稿先讲再配图。跳转时把这一段也带进视野，避免只看到下一页的解说。
+        const explanation = inDraft && file.slides?.[section] ? target.previousElementSibling : null;
+        target.focus({ preventScroll: true });
+        (explanation ?? target).scrollIntoView({ block: "start" });
+      }
+    }
+    return () => { places?.set(place, window.scrollY); };
+  }, [file, key, path, section, places, inDraft]);
 
   useEffect(() => {
     if (file.status !== "ready" || !ref.current) {
@@ -344,7 +374,7 @@ export function DocView({ path, what, onToc, extraRefs = [], missing }: { path: 
   return (
     <div ref={ref} className="pt-8">
       <div className="doc-main">
-        <Markdown source={split!.main} baseDir={baseDir} />
+        <Markdown source={split!.main} baseDir={baseDir} slides={file.slides} videoUrl={videoUrl} inDraft={inDraft} />
       </div>
       <References meta={parsed!.meta} notes={split!.notes} refs={split!.refs} extra={extraRefs} baseDir={baseDir} />
     </div>

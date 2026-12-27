@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 220" width="520" height="220" role="img" aria-labelledby="title desc">
+  <title id="title">考场号插入 E 列，按列取数导致少算 7 分</title>
+  <desc id="desc">旧公式取 B 到 F 列，把考场号 8 当成了分数，却漏掉第五题 15。按题号选取 B、C、D、F、G 列，才会得到 65。</desc>
+  <rect width="520" height="220" fill="#fff"/>
+  <g font-family="system-ui, 'PingFang SC', 'Microsoft YaHei', sans-serif" fill="#172e3e" text-anchor="middle">
+    <rect x="268" y="12" width="56" height="153" rx="6" fill="#fff6e5"/>
+    <path d="M15 68h490M15 116h490M15 165h490" stroke="#cad6dc"/>
+    <g font-size="16" fill="#536678">
+      <text x="122" y="32">B</text><text x="180" y="32">C</text><text x="238" y="32">D</text><text x="296" y="32">E</text><text x="354" y="32">F</text><text x="412" y="32">G</text><text x="480" y="32">H</text>
+      <text x="122" y="56">题一</text><text x="180" y="56">题二</text><text x="238" y="56">题三</text><text x="296" y="56" fill="#71400b" font-weight="bold">考场</text><text x="354" y="56">题四</text><text x="412" y="56">题五</text><text x="480" y="56">总分</text>
+    </g>
+    <rect x="94" y="74" width="288" height="36" rx="6" stroke="#ac4837" stroke-width="2" stroke-dasharray="6 3" fill="#fff4f0"/>
+    <g fill="#e4f6f3" stroke="#167473" stroke-width="2">
+      <rect x="94" y="122" width="172" height="36" rx="6"/><rect x="326" y="122" width="114" height="36" rx="6"/>
+    </g>
+    <g font-size="17" font-weight="600"><text x="51" y="98" fill="#7b281c">按列取</text><text x="51" y="146" fill="#0d4749">按题取</text></g>
+    <g font-size="21" font-family="ui-monospace, Menlo, monospace">
+      <text x="122" y="99">11</text><text x="180" y="99">12</text><text x="238" y="99">13</text><text x="296" y="99" fill="#7b281c" font-weight="bold">8</text><text x="354" y="99">14</text><text x="412" y="99" fill="#677783">15</text><text x="480" y="99" fill="#7b281c" font-weight="bold">58</text>
+      <text x="122" y="147">11</text><text x="180" y="147">12</text><text x="238" y="147">13</text><text x="296" y="147" fill="#677783">8</text><text x="354" y="147">14</text><text x="412" y="147">15</text><text x="480" y="147" fill="#0d4749" font-weight="bold">65</text>
+    </g>
+    <text x="260" y="199" font-size="17" font-weight="600">两行都取了五个数，只有第二行取了五道题。</text>
+  </g>
+</svg>

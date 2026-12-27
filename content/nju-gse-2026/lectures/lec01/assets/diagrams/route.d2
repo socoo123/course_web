@@ -1,0 +1,42 @@
+# 周历演示里，写错目标要由人纠正，入口报错要换路，字数到了 112 还得读回才能确认保存。
+...@minimal-light
+
+grid-rows: 3
+grid-columns: 2
+horizontal-gap: 62
+vertical-gap: 24
+
+wrong: "01   改错地方\n写 README" {class: [panel; failure]; width: 188}
+redirect: "老师叫停\n改用办事大厅" {class: [panel; accent]}
+missing: "02   路径不通\n旧路径报 404" {class: [panel; failure]; width: 188}
+ui: "回到大厅首页\n点击进入周历" {class: [panel; accent]}
+count: "03   字数 112\n不能证明已保存" {class: [panel; ink]; width: 188}
+readback: "还需重开周历\n逐周读回核对" {class: [panel; warning]}
+
+wrong -> redirect: {class: [arrow; flow]}
+missing -> ui: {class: [arrow; flow]}
+count -> readback: {class: [arrow; check]}
+
+scenarios: {
+  target: {
+    *.class: [panel; muted]
+    (* -> *)[*].class: [arrow; muted_edge]
+    wrong.class: [panel; failure]
+    (wrong -> redirect)[0].class: [arrow; flow]
+    redirect.class: [panel; key]
+  }
+  path: {
+    *.class: [panel; muted]
+    (* -> *)[*].class: [arrow; muted_edge]
+    missing.class: [panel; failure]
+    (missing -> ui)[0].class: [arrow; flow]
+    ui.class: [panel; key]
+  }
+  proof: {
+    *.class: [panel; muted]
+    (* -> *)[*].class: [arrow; muted_edge]
+    count.class: [panel; key]
+    (count -> readback)[0].class: [arrow; check]
+    readback.class: [panel; warning]
+  }
+}

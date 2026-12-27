@@ -1,4 +1,5 @@
-import { isValidElement, type ReactNode } from "react";
+import { Children, isValidElement, memo, type ComponentProps, type ReactNode } from "react";
+import { Link } from "react-router-dom";
 import ReactMarkdown, { type Components } from "react-markdown";
 import remarkGfm from "remark-gfm";
 import remarkMath from "remark-math";
@@ -7,7 +8,8 @@ import rehypeSlug from "rehype-slug";
 import rehypeKatex from "rehype-katex";
 import rehypeHighlight from "rehype-highlight";
 import "katex/dist/katex.min.css";
-import { resolveAsset } from "../lib/content";
+import { resolveAsset, type Projections } from "../lib/content";
+import { RecordingTime, StudyFigure } from "./StudyFigure";
 import { Mermaid } from "./Mermaid";
 import { CopyButton } from "./bits";
 
@@ -38,13 +40,58 @@ function CodeBlock({ children }: { children?: ReactNode }) {
   );
 }
 
-export function Markdown({ source, baseDir = "/", className = "" }: { source: string; baseDir?: string; className?: string }) {
+interface MarkdownProps {
+  source: string;
+  baseDir?: string;
+  className?: string;
+  slides?: Projections;
+  videoUrl?: string;
+  inDraft?: boolean;
+}
+
+export const Markdown = memo(function Markdown({ source, baseDir = "/", className = "", slides, videoUrl, inDraft = false }: MarkdownProps) {
   const components: Components = {
     pre: ({ children }) => <CodeBlock>{children}</CodeBlock>,
+    h3: ({ node: _node, children, ...rest }) => {
+      const match = inDraft && slides && videoUrl && typeof children === "string" && /^((?:\d+:)?\d\d:\d\d)(–.*)$/.exec(children);
+      return (
+        <h3 {...rest}>
+          {match ? <><RecordingTime time={match[1]} url={videoUrl} />{match[2]}</> : children}
+        </h3>
+      );
+    },
+    figure: ({ node, children, ...rest }) => {
+      const id = node?.properties.dataSlide;
+      if (typeof id === "string" && slides?.[id]) {
+        const { time, src, ...frame } = slides[id];
+        return (
+          <StudyFigure id={id} kind="projection" time={time} image={{ ...frame, src: resolveAsset(baseDir, src)! }} inDraft={inDraft} videoUrl={videoUrl}>
+            {children}
+          </StudyFigure>
+        );
+      }
+      // 图源、尺寸和替代文字保留在标准 img 上，后续每一段对应一个同名的 -N.svg。
+      if (rest.className === "diagram" && rest.id && rest.title) {
+        const [img, ...captions] = Children.toArray(children).filter(isValidElement);
+        if (isValidElement<ComponentProps<"img">>(img) && img.props.src) {
+          const { src, alt, width, height } = img.props;
+          const image = { src: resolveAsset(baseDir, src)!, alt: alt ?? "", width: Number(width), height: Number(height) };
+          const steps = captions.map((caption, i) => ({
+            src: resolveAsset(baseDir, src.replace(/\.svg$/, `-${i + 1}.svg`))!,
+            caption: textOf(caption),
+          }));
+          return <StudyFigure id={rest.id} kind="diagram" title={rest.title} image={image} steps={steps} />;
+        }
+      }
+      return <figure {...rest}>{children}</figure>;
+    },
     img: ({ node: _node, src, alt, ...rest }) => (
       <img {...rest} src={resolveAsset(baseDir, src)} alt={alt ?? ""} loading="lazy" decoding="async" />
     ),
     a: ({ node: _node, href, children, ...rest }) => {
+      if (href?.startsWith("#/") && href.includes("&section=")) {
+        return <Link to={href.slice(1)} {...rest}>{children}</Link>;
+      }
       if (href?.startsWith("#") && !href.startsWith("#/")) {
         // HashRouter 下 "#xxx" 会被当成路由，改为页内滚动
         const id = decodeURIComponent(href.slice(1));
@@ -91,4 +138,4 @@ export function Markdown({ source, baseDir = "/", className = "" }: { source: st
       </ReactMarkdown>
     </div>
   );
-}
+});

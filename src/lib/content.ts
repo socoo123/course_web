@@ -33,6 +33,15 @@ const markdown = import.meta.glob<string>("/content/**/*.md", {
   import: "default",
 });
 
+export type Projections = Record<string, { time: string; src: string; width: number; height: number; alt: string }>;
+
+// 课件和课堂正文用同一个页号引用同一帧，其他页面不加载投屏清单。
+const projections = import.meta.glob<Projections>("/content/*/lectures/*/projections.json", { import: "default" });
+
+export function hasProjections(dir: string) {
+  return dir + "projections.json" in projections;
+}
+
 const assets = import.meta.glob<string>("/content/**/*.{png,jpg,jpeg,gif,svg,webp,avif}", {
   query: "?url",
   import: "default",
@@ -61,9 +70,12 @@ export function hasFile(path: string): boolean {
   return path in markdown;
 }
 
-export function loadFile(path: string): Promise<string> {
+export async function loadFile(path: string) {
   const loader = markdown[path];
-  return loader ? loader() : Promise.reject(new Error(`missing ${path}`));
+  if (!loader) throw new Error(`missing ${path}`);
+  const frames = projections[path.replace(/\/(draft|materials)\.zh\.md$/, "/projections.json")];
+  const [text, slides] = await Promise.all([loader(), frames?.()]);
+  return { text, slides };
 }
 
 export const courseResourcesPath = (courseId: string) => `/content/${courseId}/${COURSE_RESOURCES_FILE}`;

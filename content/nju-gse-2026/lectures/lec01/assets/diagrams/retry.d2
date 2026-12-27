@@ -1,0 +1,22 @@
+# 邮件发送超时不等于没发出：确认已发就停，只有确认未发且能安全重试才可重试，其余交人核对。
+...@minimal-light
+
+vars: {
+  d2-config: {
+    layout-engine: dagre
+  }
+}
+
+direction: down
+
+timeout: "邮件发送超时\n先查发送记录" {class: [panel; key]; width: 200}
+done: 不重发 {class: [panel; ink]; width: 94; height: 64}
+hold: "先暂停\n人工核对" {class: [panel; warning]; width: 112}
+safe: "能安全\n重试？" {class: [panel; gate]; width: 152; height: 134}
+retry: 才可重试 {class: [panel; accent]; width: 112; height: 64}
+
+timeout -> done: 确认已发 {class: [arrow; flow]}
+timeout -> hold: 状态不明 {class: [arrow; check]}
+timeout -> safe: 确认未发 {class: [arrow; flow]}
+safe -> retry: 是 {class: [arrow; flow]}
+safe -> hold: 否或不明 {class: [arrow; check]}

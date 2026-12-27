@@ -1,0 +1,51 @@
+# 同一条规则能直接求值，也能翻译成公式；只有后者需要题号到列的映射，两路都要和独立手算样例对照。
+...@minimal-light
+
+direction: down
+
+rule: "同一条符号规则\n五题齐全才求和" {class: [panel; key]; width: 206}
+python: "Python\n直接求值" {class: [panel; ink]; width: 148}
+excel: "生成 Excel 公式\n换输入能重算" {class: [panel; ink]; width: 198}
+columns: "题号到列的映射\n题一对应 B 列" {shape: page; class: [panel; accent]; width: 198}
+compare: "分别对照原卷的独立手算结果\n11 + 12 + 13 + 14 + 15 = 65" {class: [panel; accent]; width: 336}
+
+rule -> python: {class: [arrow; flow]}
+rule -> excel: {class: [arrow; flow]}
+columns -> excel: {class: [arrow; reference]}
+python -> compare: {class: [arrow; flow]}
+excel -> compare: {class: [arrow; flow]}
+
+scenarios: {
+  rule: {
+    *.class: [panel; muted]
+    (* -> *)[*].class: [arrow; muted_edge]
+    rule.class: [panel; key]
+    (rule -> python)[0].class: [arrow; flow]
+    (rule -> excel)[0].class: [arrow; flow]
+  }
+  python: {
+    *.class: [panel; muted]
+    (* -> *)[*].class: [arrow; muted_edge]
+    rule.class: [panel; accent]
+    (rule -> python)[0].class: [arrow; flow]
+    python.class: [panel; key]
+  }
+  excel: {
+    *.class: [panel; muted]
+    (* -> *)[*].class: [arrow; muted_edge]
+    rule.class: [panel; accent]
+    columns.class: [panel; accent]
+    (rule -> excel)[0].class: [arrow; flow]
+    (columns -> excel)[0].class: [arrow; flow]
+    excel.class: [panel; key]
+  }
+  compare: {
+    *.class: [panel; muted]
+    (* -> *)[*].class: [arrow; muted_edge]
+    python.class: [panel; accent]
+    excel.class: [panel; accent]
+    (python -> compare)[0].class: [arrow; flow]
+    (excel -> compare)[0].class: [arrow; flow]
+    compare.class: [panel; key]
+  }
+}

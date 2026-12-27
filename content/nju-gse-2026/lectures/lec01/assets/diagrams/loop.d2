@@ -1,0 +1,49 @@
+# 模型提出动作，运行器调用工具，环境返回的观察进入上下文，成为下一轮判断的依据。
+...@minimal-light
+
+# 从左上角顺时针读一轮。
+grid-rows: 2
+grid-columns: 2
+horizontal-gap: 68
+vertical-gap: 116
+
+context: "上下文\n任务与观察" {shape: stored_data; class: [panel; key]}
+model: "模型\n提出动作" {class: [panel; ink]}
+environment: "环境\n页面或报错" {shape: page; class: [panel; ink]}
+runner: "运行器\n调用工具" {class: [panel; accent]}
+
+context -> model: {class: [arrow; flow]}
+model -> runner: 工具请求 {class: [arrow; flow]}
+runner -> environment: {class: [arrow; flow]}
+environment -> context: 写回观察 {class: [arrow; flow]}
+
+scenarios: {
+  context: {
+    *.class: [panel; muted]
+    (* -> *)[*].class: [arrow; muted_edge]
+    context.class: [panel; key]
+    (context -> model)[0].class: [arrow; flow]
+    model.class: [panel; accent]
+  }
+  propose: {
+    *.class: [panel; muted]
+    (* -> *)[*].class: [arrow; muted_edge]
+    model.class: [panel; key]
+    (model -> runner)[0].class: [arrow; flow]
+    runner.class: [panel; accent]
+  }
+  execute: {
+    *.class: [panel; muted]
+    (* -> *)[*].class: [arrow; muted_edge]
+    runner.class: [panel; key]
+    (runner -> environment)[0].class: [arrow; flow]
+    environment.class: [panel; accent]
+  }
+  observe: {
+    *.class: [panel; muted]
+    (* -> *)[*].class: [arrow; muted_edge]
+    environment.class: [panel; key]
+    (environment -> context)[0].class: [arrow; flow]
+    context.class: [panel; accent]
+  }
+}

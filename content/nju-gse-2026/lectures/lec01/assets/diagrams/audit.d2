@@ -1,0 +1,21 @@
+# 同一张卷面既供模型识别，也给老师独立核对，只有播报的身份和小分都能与原卷对上才登记。
+...@minimal-light
+
+grid-rows: 3
+grid-columns: 2
+horizontal-gap: 96
+vertical-gap: 106
+
+paper: "同一张原卷\n11   12   13   14   15" {shape: page; class: [panel; accent]; width: 184}
+model: "模型读图\n识别身份与小分" {class: [panel; ink]; width: 192}
+teacher: "老师反序取卷\n逐项核对" {class: [panel; key]}
+program: "程序求和\n朗读身份与算式" {class: [panel; ink]}
+record: "登记总分 65" {class: [panel; accent]; height: 64}
+hold: "暂停并核查" {class: [panel; warning]; height: 64}
+
+paper -> model: 拍照 {class: [arrow; reference]}
+model -> program: {class: [arrow; reference]}
+program -> teacher: 耳听 {class: [arrow; flow]}
+paper -> teacher: 眼看原卷 {class: [arrow; flow]}
+teacher -> record: 相符 {class: [arrow; flow]}
+teacher -> hold: 不符 {class: [arrow; check]}

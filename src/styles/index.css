@@ -233,6 +233,121 @@ body {
   border-radius: 10px;
   border: 1px solid rgb(var(--line));
 }
+/* 投屏与讲解共用页号；图解的演示帧只在独立画布内出现。 */
+.reading .study-figure {
+  margin: 1.65em 0;
+  scroll-margin-top: 1rem;
+}
+@media (min-width: 720px) {
+  .study-figure.spread {
+    display: grid;
+    grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr);
+    grid-template-rows: auto 1fr;
+    column-gap: 1.5rem;
+  }
+  .study-figure.spread figcaption {
+    grid-area: 1 / 2 / 3 / 3;
+  }
+  .study-figure.spread figcaption strong {
+    display: block;
+    margin-bottom: 0.3em;
+  }
+}
+.study-figure .figure-open {
+  display: block;
+  width: 100%;
+  cursor: zoom-in;
+}
+.study-figure .figure-open img {
+  margin: 0 auto;
+  max-height: 27rem;
+  object-fit: contain;
+}
+.study-figure.diagram .figure-open img {
+  width: 100%;
+  height: auto;
+  background: white;
+}
+.study-figure .figure-open:hover img {
+  border-color: rgb(var(--course) / 0.65);
+}
+.reading .study-figure figcaption {
+  margin: 0;
+  font-size: 1em;
+  line-height: 1.8;
+  color: rgb(var(--ink-2));
+}
+.reading .recording-time {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  min-height: 2.25rem;
+  font-family: theme("fontFamily.mono");
+  color: rgb(var(--course));
+  font-variant-numeric: tabular-nums;
+  text-decoration: none;
+}
+.reading .recording-time:hover,
+.study-figure a:hover {
+  text-decoration: underline;
+}
+body:has(.figure-canvas[open]) {
+  overflow: hidden;
+}
+.figure-canvas {
+  width: min(68rem, 96vw);
+  max-width: 100%;
+  max-height: 100%;
+  margin: auto;
+  padding: 0;
+  border: none;
+  border-radius: 14px;
+  color: rgb(var(--ink));
+  background: rgb(var(--surface));
+}
+.figure-canvas::backdrop {
+  background: rgb(0 0 0 / 0.58);
+}
+.figure-canvas button {
+  @apply inline-flex min-h-11 min-w-11 items-center justify-center gap-1 rounded-lg px-2 text-ink disabled:cursor-default disabled:text-ink-3;
+}
+.figure-canvas button:not(.play-steps):enabled:hover {
+  @apply bg-surface-2;
+}
+.figure-canvas .play-steps {
+  @apply bg-ink px-4 text-bg hover:opacity-90;
+}
+.canvas-frames {
+  position: relative;
+}
+.reading .canvas-frames img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  border: 0;
+  border-radius: 0;
+  margin: 0;
+  visibility: hidden;
+}
+.canvas-frames img[data-current="true"] {
+  visibility: visible;
+  z-index: 1;
+}
+@media (prefers-reduced-motion: no-preference) {
+  /* 同坐标的两帧只换强调区域。混合深浅两套字色会让标签在过渡中消失。 */
+  .canvas-frames img[data-current="false"] {
+    transition: visibility 0s 200ms;
+  }
+  .canvas-frames img:not(:first-child)[data-current="true"] {
+    animation: explain-step 200ms ease-out;
+  }
+  @keyframes explain-step {
+    from { clip-path: inset(0 100% 0 0); }
+    to { clip-path: inset(0); }
+  }
+}
 .reading details {
   border: 1px solid rgb(var(--line));
   border-radius: 10px;

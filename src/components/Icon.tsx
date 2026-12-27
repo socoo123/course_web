@@ -23,6 +23,10 @@ const paths: Record<string, ReactNode> = {
     </>
   ),
   play: <path d="M7 4.5v15l12-7.5-12-7.5Z" />,
+  pause: <path d="M8 5v14M16 5v14" />,
+  expand: <path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5" />,
+  plus: <path d="M5 12h14M12 5v14" />,
+  minus: <path d="M5 12h14" />,
   book: <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20" />,
   flask: <path d="M9 3h6M10 3v6.5L4.6 19a2 2 0 0 0 1.75 3h11.3a2 2 0 0 0 1.75-3L14 9.5V3M7.5 15h9" />,
   clock: (

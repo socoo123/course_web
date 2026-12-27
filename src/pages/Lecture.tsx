@@ -3,7 +3,7 @@ import { Link, useParams } from "react-router-dom";
 import { Icon } from "../components/Icon";
 import { LectureBadges } from "../components/bits";
 import { DocView, MaterialTabs, PrevNext, ReaderShell, Toc, useView, type MaterialTab, type RefExtra, type TocItem } from "../components/Reader";
-import { findLab, getCourse, lectureDir, lectureMaterials, weekOfLecture } from "../lib/content";
+import { findLab, getCourse, hasProjections, lectureDir, lectureMaterials, weekOfLecture } from "../lib/content";
 import { orderedLectures } from "../lib/courseStats";
 import { recordVisit, toggleLecture, useCourseProgress } from "../lib/progress";
 import { LECTURE_MATERIALS, type Lecture as Lec, type LectureMaterial } from "../lib/types";
@@ -18,6 +18,7 @@ export default function Lecture() {
   const lec = detail?.lectures.find((l) => l.id === lecId);
   const p = useCourseProgress(courseId);
   const [toc, setToc] = useState<TocItem[]>([]);
+  const [places] = useState(() => new Map<string, number>());
   const onToc = useCallback((t: TocItem[]) => setToc(t), []);
 
   useEffect(() => {
@@ -115,8 +116,10 @@ export default function Lecture() {
       <MaterialTabs tabs={tabs} view={view} onChange={setView} right={markButton} />
       <div className="max-w-prose">
         <DocView
-          key={view}
+          key={dir + view}
           path={dir + LECTURE_MATERIALS[current].file}
+          videoUrl={videoUrl}
+          places={hasProjections(dir) ? places : undefined}
           what={current === "draft" ? draftLabel : LECTURE_MATERIALS[current].label}
           onToc={onToc}
           extraRefs={extraRefs}
