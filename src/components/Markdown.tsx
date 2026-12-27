@@ -8,7 +8,7 @@ import rehypeSlug from "rehype-slug";
 import rehypeKatex from "rehype-katex";
 import rehypeHighlight from "rehype-highlight";
 import "katex/dist/katex.min.css";
-import { resolveAsset, type Projections } from "../lib/content";
+import { resolveAsset } from "../lib/content";
 import { RecordingTime, StudyFigure } from "./StudyFigure";
 import { Mermaid } from "./Mermaid";
 import { CopyButton } from "./bits";
@@ -44,43 +44,44 @@ interface MarkdownProps {
   source: string;
   baseDir?: string;
   className?: string;
-  slides?: Projections;
   videoUrl?: string;
-  inDraft?: boolean;
 }
 
-export const Markdown = memo(function Markdown({ source, baseDir = "/", className = "", slides, videoUrl, inDraft = false }: MarkdownProps) {
+export const Markdown = memo(function Markdown({ source, baseDir = "/", className = "", videoUrl }: MarkdownProps) {
   const components: Components = {
     pre: ({ children }) => <CodeBlock>{children}</CodeBlock>,
     h3: ({ node: _node, children, ...rest }) => {
-      const match = inDraft && slides && videoUrl && typeof children === "string" && /^((?:\d+:)?\d\d:\d\d)(–.*)$/.exec(children);
+      const match = videoUrl && typeof children === "string" && /^((?:\d+:)?\d\d:\d\d)(–.*)$/.exec(children);
       return (
         <h3 {...rest}>
           {match ? <><RecordingTime time={match[1]} url={videoUrl} />{match[2]}</> : children}
         </h3>
       );
     },
+    time: ({ node: _node, children, ...rest }) =>
+      rest.className === "recording" && videoUrl
+        ? <RecordingTime time={textOf(children)} url={videoUrl} />
+        : <time {...rest}>{children}</time>,
     figure: ({ node, children, ...rest }) => {
-      const id = node?.properties.dataSlide;
-      if (typeof id === "string" && slides?.[id]) {
-        const { time, src, ...frame } = slides[id];
-        return (
-          <StudyFigure id={id} kind="projection" time={time} image={{ ...frame, src: resolveAsset(baseDir, src)! }} inDraft={inDraft} videoUrl={videoUrl}>
-            {children}
-          </StudyFigure>
-        );
-      }
-      // 图源、尺寸和替代文字保留在标准 img 上，后续每一段对应一个同名的 -N.svg。
-      if (rest.className === "diagram" && rest.id && rest.title) {
+      const { className: kind, id, title } = rest;
+      if (id && title && (kind === "diagram" || (videoUrl && (kind === "art" || kind === "demo")))) {
         const [img, ...captions] = Children.toArray(children).filter(isValidElement);
         if (isValidElement<ComponentProps<"img">>(img) && img.props.src) {
           const { src, alt, width, height } = img.props;
           const image = { src: resolveAsset(baseDir, src)!, alt: alt ?? "", width: Number(width), height: Number(height) };
-          const steps = captions.map((caption, i) => ({
-            src: resolveAsset(baseDir, src.replace(/\.svg$/, `-${i + 1}.svg`))!,
-            caption: textOf(caption),
-          }));
-          return <StudyFigure id={rest.id} kind="diagram" title={rest.title} image={image} steps={steps} />;
+          const props = { id, title, image };
+          if (kind === "art") return <StudyFigure {...props} kind={kind} />;
+          const time = node?.properties.dataTime;
+          if (kind === "demo" && typeof time === "string") {
+            return <StudyFigure {...props} kind={kind} time={time} videoUrl={videoUrl} excerpt={captions[0]} />;
+          }
+          if (kind === "diagram") {
+            const steps = captions.map((caption, i) => ({
+              src: resolveAsset(baseDir, src.replace(/\.svg$/, `-${i + 1}.svg`))!,
+              caption: textOf(caption),
+            }));
+            return <StudyFigure {...props} kind={kind} steps={steps} />;
+          }
         }
       }
       return <figure {...rest}>{children}</figure>;

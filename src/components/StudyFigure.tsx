@@ -1,5 +1,4 @@
 import { useRef, useState, type ReactNode } from "react";
-import { Link } from "react-router-dom";
 import { FigureCanvas, type Illustration, type Scene } from "./FigureCanvas";
 import { Icon } from "./Icon";
 
@@ -18,47 +17,47 @@ export function RecordingTime({ url, time }: { url: string; time: string }) {
 type Props = {
   id: string;
   image: Illustration;
-  children?: ReactNode;
+  title: string;
 } & (
-  | { kind: "diagram"; title: string; steps: Scene[] }
-  | { kind: "projection"; time: string; videoUrl?: string; inDraft: boolean }
+  | { kind: "diagram"; steps: Scene[] }
+  | { kind: "art" }
+  | { kind: "demo"; time: string; videoUrl?: string; excerpt?: ReactNode }
 );
 
 export function StudyFigure(props: Props) {
   const [open, setOpen] = useState(false);
   const trigger = useRef<HTMLButtonElement>(null);
-  const { id, image } = props;
-  const diagram = props.kind === "diagram";
-  const spread = !diagram && !props.inDraft && image.width <= 440;
-  const label = id.startsWith("p") ? `PPT ${id.slice(1)}` : "现场演示";
-  const title = diagram ? props.title : `${label} · ${props.time}`;
-  const steps = diagram ? props.steps : undefined;
-  return (
-    <figure id={id} className={`study-figure ${props.kind}${spread ? " spread" : ""}`} tabIndex={-1} aria-label={title}>
-      <button
-        type="button" className="figure-open" aria-label={`打开画布：${title}`} aria-haspopup="dialog"
-        ref={trigger} onClick={() => setOpen(true)}
-      >
-        <img {...image} loading="lazy" decoding="async" />
-        {diagram && (
-          <span className="flex items-center justify-between gap-3 pt-2 text-sm leading-relaxed">
-            <span className="text-left text-ink-2">{title}</span>
-            <span className="inline-flex shrink-0 items-center gap-1 font-medium text-course">
-              <Icon name="expand" />{steps?.length ? `画布演示 · ${steps.length} 步` : "展开画布"}
-            </span>
+  const { id, image, title } = props;
+  const steps = props.kind === "diagram" ? props.steps : undefined;
+  const excerpt = props.kind === "demo" && props.excerpt;
+  const opener = (
+    <button
+      type="button" ref={trigger} onClick={() => setOpen(true)} aria-haspopup="dialog"
+      aria-label={`${excerpt ? "查看原画面" : "打开画布"}：${title}`}
+      className={excerpt ? "inline-flex min-h-9 items-center gap-1 text-course hover:underline" : "figure-open"}
+    >
+      {excerpt ? <><Icon name="expand" />查看原画面</> : <img {...image} loading="lazy" decoding="async" />}
+      {steps && (
+        <span className="flex items-center justify-between gap-3 pt-2 text-sm leading-relaxed">
+          <span className="text-left text-ink-2">{title}</span>
+          <span className="inline-flex shrink-0 items-center gap-1 font-medium text-course">
+            <Icon name="expand" />{steps.length ? `画布演示 · ${steps.length} 步` : "展开画布"}
           </span>
-        )}
-      </button>
-      {!diagram && (
-        <div className="not-prose mx-auto flex w-full flex-wrap items-center gap-x-3 pt-1 text-sm text-ink-2" style={{ maxWidth: Math.max(image.width, 320) }}>
-          <span className="font-medium tabular-nums">{label}</span>
-          {props.videoUrl ? <RecordingTime url={props.videoUrl} time={props.time} /> : props.time}
-          <Link className="ml-auto inline-flex min-h-9 items-center gap-1 font-medium text-course" to={`?v=${props.inDraft ? "materials" : "draft"}&section=${id}`}>
-            {props.inDraft ? "看课件解读" : "看课堂整理"}<Icon name="arrowRight" className="h-3.5 w-3.5" />
-          </Link>
-        </div>
+        </span>
       )}
-      {props.children}
+    </button>
+  );
+
+  return (
+    <figure id={id} className={`study-figure ${props.kind}`} tabIndex={-1} aria-label={title}>
+      {excerpt || opener}
+      {props.kind === "demo" && (
+        <figcaption className="flex flex-wrap items-center justify-center gap-x-3">
+          <span>{excerpt ? "现场摘录" : "现场"} · {title}</span>
+          {props.videoUrl ? <RecordingTime url={props.videoUrl} time={props.time} /> : props.time}
+          {excerpt && opener}
+        </figcaption>
+      )}
       {open && <FigureCanvas image={image} title={title} steps={steps} onClose={() => {
         setOpen(false);
         trigger.current?.focus({ preventScroll: true });

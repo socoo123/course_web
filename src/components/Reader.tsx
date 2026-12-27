@@ -4,7 +4,7 @@ import { Icon, type IconName } from "./Icon";
 import { Markdown } from "./Markdown";
 import { Footer, TopBar } from "./TopBar";
 import { courseStyle } from "./bits";
-import { loadFile, type Projections } from "../lib/content";
+import { loadFile } from "../lib/content";
 import { orderedLectures } from "../lib/courseStats";
 import { parseFrontmatter, splitReferences } from "../lib/markdown";
 import { useCourseProgress } from "../lib/progress";
@@ -12,7 +12,7 @@ import type { CourseDetail, CourseSummary } from "../lib/types";
 
 /* ---------- 加载 ---------- */
 
-type FileState = { status: "loading" } | { status: "ready"; text: string; slides?: Projections } | { status: "missing" };
+type FileState = { status: "loading" } | { status: "ready"; text: string } | { status: "missing" };
 
 export function useFile(path: string | undefined): FileState {
   const [state, setState] = useState<FileState>({ status: "loading" });
@@ -24,7 +24,7 @@ export function useFile(path: string | undefined): FileState {
     let alive = true;
     setState({ status: "loading" });
     loadFile(path).then(
-      (doc) => alive && setState({ status: "ready", ...doc }),
+      (text) => alive && setState({ status: "ready", text }),
       () => alive && setState({ status: "missing" }),
     );
     return () => {
@@ -48,8 +48,9 @@ export interface TocItem {
 
 export const REFERENCES_ID = "references";
 
-export function Toc({ items }: { items: TocItem[] }) {
+export function Toc({ items, follow = false }: { items: TocItem[]; follow?: boolean }) {
   const [active, setActive] = useState<string>();
+  const current = useRef<HTMLButtonElement>(null);
   useEffect(() => {
     let raf = 0;
     const onScroll = () => {
@@ -71,6 +72,18 @@ export function Toc({ items }: { items: TocItem[] }) {
     };
   }, [items]);
 
+  // 从笔记直达后半讲时只滚动右栏，不能把正文从课件位置拉走。
+  useEffect(() => {
+    const item = current.current;
+    const rail = item?.closest("aside");
+    if (!follow || !item || !rail) return;
+    const row = item.getBoundingClientRect();
+    const bounds = rail.getBoundingClientRect();
+    if (row.top < bounds.top || row.bottom > bounds.bottom) {
+      rail.scrollTop += row.top - bounds.top - (bounds.height - row.height) / 2;
+    }
+  }, [active, follow]);
+
   if (!items.length) return null;
   return (
     <nav aria-label="本页目录">
@@ -80,6 +93,8 @@ export function Toc({ items }: { items: TocItem[] }) {
           <li key={it.id}>
             <button
               type="button"
+              ref={follow && active === it.id ? current : undefined}
+              aria-current={follow && active === it.id ? "location" : undefined}
               onClick={() => scrollToId(it.id)}
               className={
                 "-ml-px block w-full border-l-2 py-1 pr-2 text-left text-[13px] leading-snug transition " +
@@ -327,7 +342,6 @@ export function DocView({ path, what, onToc, extraRefs = [], missing, videoUrl, 
   const ref = useRef<HTMLDivElement>(null);
   const { key, search } = useLocation();
   const section = new URLSearchParams(search).get("section");
-  const inDraft = path.endsWith("/draft.zh.md");
   const baseDir = path.slice(0, path.lastIndexOf("/") + 1);
   const parsed = file.status === "ready" ? parseFrontmatter(file.text) : undefined;
   const split = parsed ? splitReferences(parsed.body) : undefined;
@@ -336,22 +350,22 @@ export function DocView({ path, what, onToc, extraRefs = [], missing, videoUrl, 
   // HashRouter 占用了片段。等异步正文挂载并为图片留好位置，再定位小节。
   useLayoutEffect(() => {
     if (!ref.current || file.status !== "ready" || (!section && !places)) return;
-    // 地址栏直接切换哈希时，不同小节可能共用同一个 history key。
-    const place = `${path}:${key}:${section ?? ""}`;
+    // 标签切换回到上次阅读位置；新点开的课件链接总是定位到对应页。
+    const place = section ? `${path}:${key}:${section}` : path;
     const saved = places?.get(place);
     if (saved !== undefined) {
       window.scrollTo(0, saved);
     } else if (section) {
       const target = document.getElementById(section);
       if (target && ref.current.contains(target)) {
-        // 课堂稿先讲再配图。跳转时把这一段也带进视野，避免只看到下一页的解说。
-        const explanation = inDraft && file.slides?.[section] ? target.previousElementSibling : null;
+        const previous = target.previousElementSibling;
+        const explanation = target.matches(".lecture-slide, .study-figure.demo") && previous?.matches("p, ol, ul") ? previous : null;
         target.focus({ preventScroll: true });
         (explanation ?? target).scrollIntoView({ block: "start" });
       }
     }
     return () => { places?.set(place, window.scrollY); };
-  }, [file, key, path, section, places, inDraft]);
+  }, [file, key, path, section, places]);
 
   useEffect(() => {
     if (file.status !== "ready" || !ref.current) {
@@ -375,7 +389,7 @@ export function DocView({ path, what, onToc, extraRefs = [], missing, videoUrl, 
   return (
     <div ref={ref} className="pt-8">
       <div className="doc-main">
-        <Markdown source={split!.main} baseDir={baseDir} slides={file.slides} videoUrl={videoUrl} inDraft={inDraft} />
+        <Markdown source={split!.main} baseDir={baseDir} videoUrl={videoUrl} />
       </div>
       <References meta={parsed!.meta} notes={split!.notes} refs={split!.refs} extra={extraRefs} baseDir={baseDir} />
     </div>

@@ -233,25 +233,127 @@ body {
   border-radius: 10px;
   border: 1px solid rgb(var(--line));
 }
-/* 投屏与讲解共用页号；图解的演示帧只在独立画布内出现。 */
+/* 课件保留可选取的正文和公式，配图与现场画面才进入画布。 */
+.reading .lecture-slide,
 .reading .study-figure {
   margin: 1.65em 0;
   scroll-margin-top: 1rem;
 }
-@media (min-width: 720px) {
-  .study-figure.spread {
-    display: grid;
-    grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr);
-    grid-template-rows: auto 1fr;
-    column-gap: 1.5rem;
-  }
-  .study-figure.spread figcaption {
-    grid-area: 1 / 2 / 3 / 3;
-  }
-  .study-figure.spread figcaption strong {
-    display: block;
-    margin-bottom: 0.3em;
-  }
+.lecture-slide {
+  --slide-ink: 101 55 144;
+  border: 1px solid rgb(var(--line));
+  border-radius: 12px;
+  background: rgb(var(--surface));
+  color: rgb(var(--ink));
+  line-height: 1.7;
+}
+.dark .lecture-slide {
+  --slide-ink: 205 177 248;
+}
+.lecture-slide > header {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.6rem 1.35rem;
+  border-radius: 11px 11px 0 0;
+  background: #51316d;
+  color: white;
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+}
+.lecture-slide > header > span {
+  flex: none;
+  color: #ece0f7;
+}
+.reading .lecture-slide h4 {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  font: 650 19px/1.45 theme("fontFamily.sans");
+  text-wrap: balance;
+}
+.reading .lecture-slide > header :is(h4, a, strong) {
+  color: inherit;
+  text-decoration-color: currentColor;
+}
+.slide-copy {
+  padding: 1.15em 1.45em;
+  overflow-wrap: anywhere;
+}
+.reading .slide-copy h5 {
+  font-size: 1.08em;
+  line-height: 1.5;
+  font-weight: 650;
+  margin: 1.1em 0 0.4em;
+}
+.reading .slide-copy :is(p, ul, blockquote) {
+  margin-block: 0.65em;
+}
+.reading .slide-copy ul {
+  padding-left: 1.25em;
+}
+.reading .slide-copy li {
+  margin-block: 0.3em;
+  padding-left: 0.1em;
+  text-wrap: pretty;
+}
+.slide-copy .katex {
+  display: inline-block;
+  white-space: nowrap;
+}
+.reading .slide-copy li::marker {
+  color: rgb(var(--ink-2));
+}
+.reading .slide-copy blockquote {
+  margin-inline: 0;
+  border: 0;
+  border-radius: 6px;
+  background: rgb(var(--slide-ink) / 0.055);
+}
+.reading .slide-copy > :first-child,
+.reading .slide-copy blockquote > :first-child {
+  margin-top: 0;
+}
+.reading .slide-copy > :last-child,
+.reading .slide-copy blockquote > :last-child {
+  margin-bottom: 0;
+}
+.reading .slide-copy .aigc,
+.reading .slide-copy .aigc :is(strong, a, code) {
+  color: rgb(var(--slide-ink));
+}
+.slide-copy .aigc::before {
+  content: "AI";
+  margin-right: 0.44em;
+  font-size: 0.69em;
+  font-weight: 700;
+  vertical-align: 0.12em;
+}
+.reading .slide-copy .class-note {
+  padding-bottom: 0.8em;
+  margin-bottom: 1em;
+  border-bottom: 1px solid rgb(var(--line));
+  color: rgb(var(--ink-2));
+  font-size: 0.94em;
+}
+.reading .lecture-slide > details {
+  border: 0;
+  border-top: 1px solid rgb(var(--line));
+  border-radius: 0 0 11px 11px;
+  margin: 0;
+  padding: 0.7em 1.55em;
+  background: rgb(var(--surface-2) / 0.62);
+  font-size: 0.94em;
+  line-height: 1.85;
+}
+.lecture-slide > details summary::marker {
+  color: rgb(var(--slide-ink));
+}
+.lecture-slide > details summary:hover {
+  color: rgb(var(--slide-ink));
+}
+.reading .study-figure.art {
+  margin: 1em 0;
 }
 .study-figure .figure-open {
   display: block;
@@ -263,6 +365,13 @@ body {
   max-height: 27rem;
   object-fit: contain;
 }
+.study-figure.art .figure-open img {
+  /* 保留原图的 width 属性，让未加载的上文插图也占好位置。 */
+  height: auto;
+  max-height: 24rem;
+  border: none;
+  border-radius: 4px;
+}
 .study-figure.diagram .figure-open img {
   width: 100%;
   height: auto;
@@ -271,10 +380,23 @@ body {
 .study-figure .figure-open:hover img {
   border-color: rgb(var(--course) / 0.65);
 }
-.reading .study-figure figcaption {
-  margin: 0;
-  font-size: 1em;
+.reading .study-figure.demo samp {
+  display: block;
+  padding: 1em 1.35em;
+  font-family: theme("fontFamily.mono");
+  font-size: 15px;
   line-height: 1.8;
+  overflow-wrap: anywhere;
+  color: rgb(var(--ink));
+  background: rgb(var(--code-bg));
+  border-radius: 10px;
+}
+.reading .study-figure.demo samp strong {
+  color: rgb(var(--course));
+}
+.reading .study-figure figcaption {
+  margin: 0.25rem 0 0;
+  font-size: 14px;
   color: rgb(var(--ink-2));
 }
 .reading .recording-time {
@@ -287,8 +409,7 @@ body {
   font-variant-numeric: tabular-nums;
   text-decoration: none;
 }
-.reading .recording-time:hover,
-.study-figure a:hover {
+.reading .recording-time:hover {
   text-decoration: underline;
 }
 body:has(.figure-canvas[open]) {

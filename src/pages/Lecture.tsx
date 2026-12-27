@@ -1,9 +1,9 @@
 import { useCallback, useEffect, useState } from "react";
-import { Link, useParams } from "react-router-dom";
+import { Link, Navigate, useParams, useSearchParams } from "react-router-dom";
 import { Icon } from "../components/Icon";
 import { LectureBadges } from "../components/bits";
 import { DocView, MaterialTabs, PrevNext, ReaderShell, Toc, useView, type MaterialTab, type RefExtra, type TocItem } from "../components/Reader";
-import { findLab, getCourse, hasProjections, lectureDir, lectureMaterials, weekOfLecture } from "../lib/content";
+import { findLab, getCourse, lectureDir, lectureMaterials, weekOfLecture } from "../lib/content";
 import { orderedLectures } from "../lib/courseStats";
 import { recordVisit, toggleLecture, useCourseProgress } from "../lib/progress";
 import { LECTURE_MATERIALS, type Lecture as Lec, type LectureMaterial } from "../lib/types";
@@ -26,15 +26,23 @@ export default function Lecture() {
   }, [courseId, lec]);
 
   const m = lectureMaterials(courseId, lecId);
+  const integrated = lec?.materialsInDraft;
   const draftLabel = lec?.video?.language === "zh" ? "课堂整理" : LECTURE_MATERIALS.draft.label;
   const tabs: MaterialTab[] = [
     { id: "notes", label: LECTURE_MATERIALS.notes.label, icon: "pen", ready: m.notes },
     ...(detail?.lectureDrafts !== false ? [{ id: "draft", label: draftLabel, icon: "lang" as const, ready: m.draft }] : []),
-    { id: "materials", label: LECTURE_MATERIALS.materials.label, icon: "book", ready: m.materials },
   ];
+  if (!integrated) tabs.push({ id: "materials", label: LECTURE_MATERIALS.materials.label, icon: "book", ready: m.materials });
   const [view, setView] = useView(tabs);
+  const [params] = useSearchParams();
 
   if (!bundle || !detail || !lec) return <NotFound />;
+  // 已收藏的课件页仍落到同一张幻灯片，保留 section。
+  if (integrated && params.get("v") === "materials") {
+    const next = new URLSearchParams(params);
+    next.set("v", "draft");
+    return <Navigate replace to={{ search: next.toString() }} />;
+  }
   const course = bundle.summary;
   const dir = lectureDir(courseId, lecId);
   const week = weekOfLecture(detail, lec.id);
@@ -112,14 +120,14 @@ export default function Lecture() {
   const current = view as LectureMaterial;
 
   return (
-    <ReaderShell course={course} detail={detail} active={{ kind: "lecture", id: lec.id }} crumb={tag(lec)} header={header} rail={<Toc items={toc} />}>
+    <ReaderShell course={course} detail={detail} active={{ kind: "lecture", id: lec.id }} crumb={tag(lec)} header={header} rail={<Toc items={toc} follow={integrated && current === "draft"} />}>
       <MaterialTabs tabs={tabs} view={view} onChange={setView} right={markButton} />
       <div className="max-w-prose">
         <DocView
           key={dir + view}
           path={dir + LECTURE_MATERIALS[current].file}
-          videoUrl={videoUrl}
-          places={hasProjections(dir) ? places : undefined}
+          videoUrl={integrated && current === "draft" ? videoUrl : undefined}
+          places={integrated ? places : undefined}
           what={current === "draft" ? draftLabel : LECTURE_MATERIALS[current].label}
           onToc={onToc}
           extraRefs={extraRefs}

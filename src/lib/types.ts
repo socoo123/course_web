@@ -40,6 +40,7 @@ export interface Lecture {
     duration?: string;
     language?: "zh" | "en";
   };
+  materialsInDraft?: boolean;
   readings?: string[];
   lab?: string;
   note?: string;

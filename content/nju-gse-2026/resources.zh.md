@@ -12,8 +12,7 @@ license: 本页为本站学习导航；讲义及实验要求依各原页许可�
 带着这个问题读第一讲。案例里的工具换成了 Excel，判断方法却可以带回来：换一个输入，观察旧状态去了哪里，再决定能不能把下一次操作交出去。
 
 - **复习**：先看[第一讲图解笔记](#/c/nju-gse-2026/lec/lec01?v=notes)。两个读数都错，总分怎么还会对？先在图里找错，再看人和程序各自该核对什么。
-- **看原课件**：[课程资料](#/c/nju-gse-2026/lec/lec01?v=materials)把投屏局部和当时的讲解放在一起。各节可展开官网讲义原文，和现场说法对读。
-- **追一段现场**：比如[教学周历为什么写进了 README](#/c/nju-gse-2026/lec/lec01?v=draft&section=d13)。点图下的时间可在 B 站打开相应片段。
+- **追一段讲解**：[课堂整理](#/c/nju-gse-2026/lec/lec01?v=draft)把官网幻灯片插在讲到它的地方。想知道[为什么要倒着取试卷](#/c/nju-gse-2026/lec/lec01?v=draft&section=p25)，可以连着看课件、现场做法和页下的讲义附录。想看[周历怎么写进了 README](#/c/nju-gse-2026/lec/lec01?v=draft&section=d13)，可以直接跳到那次操作。只有点击时间才会另开原片。
 
 ## 拿同一个项目贯穿全课
 
@@ -30,4 +29,5 @@ license: 本页为本站学习导航；讲义及实验要求依各原页许可�
 ## 课程来源与实验原页
 
 - 蒋炎岩：[2026 秋课程主页](https://jyywiki.cn/GSE/2026/) · [B 站官方合集](https://space.bilibili.com/202224425/lists/8942017?type=season)。合集中的《古法编程死了以后》是单独的 AI 总结，正式第 18 讲是《课程总结（人类版）》。
+- 第一讲《欢迎来到未来》：[官网幻灯片](https://jyywiki.cn/GSE/2026/slides1.html) · [官网讲义](https://jyywiki.cn/GSE/2026/lect1.md)。
 - 实验：[个人助手](https://jyywiki.cn/GSE/2026/lab1.md) · [Deeper Research](https://jyywiki.cn/GSE/2026/lab2.md) · [蒸馏你自己](https://jyywiki.cn/GSE/2026/lab3.md) · [递归自改进](https://jyywiki.cn/GSE/2026/lab4.md)。
