@@ -1,0 +1,43 @@
+# 列可空时有两条独立的检查线：读者决定能否开放新值，写者和存量决定能否禁止空值。
+...@minimal-light
+
+direction: down
+expand: "新增校区列\n暂时允许空值" {class: [panel; key]}
+read: "所有读者\n能识别苏州" {class: [panel; ink]}
+write: "所有写者\n都提供校区" {class: [panel; ink]}
+open: "可开放\n苏州场次" {class: [panel; accent]}
+require: "可收紧\nNOT NULL" {class: [panel; accent]}
+expand -> read: 查旧客户端 {class: [arrow; reference]}
+expand -> write: 查后台任务 {class: [arrow; reference]}
+read -> open: 验证显示 {class: [arrow; flow]}
+write -> require: 补齐并核验 {class: [arrow; flow]}
+
+scenarios: {
+  expand: {
+    *.class: [panel; muted]
+    (* -> *)[*].class: [arrow; muted_edge]
+    expand.class: [panel; key]
+  }
+  read: {
+    *.class: [panel; muted]
+    (* -> *)[*].class: [arrow; muted_edge]
+    read.class: [panel; key]
+    open.class: [panel; accent]
+    (expand -> read)[0].class: [arrow; reference]
+    (read -> open)[0].class: [arrow; flow]
+  }
+  write: {
+    *.class: [panel; muted]
+    (* -> *)[*].class: [arrow; muted_edge]
+    write.class: [panel; key]
+    (expand -> write)[0].class: [arrow; flow]
+    require.class: [panel; warning]
+  }
+  require: {
+    *.class: [panel; muted]
+    (* -> *)[*].class: [arrow; muted_edge]
+    write.class: [panel; accent]
+    require.class: [panel; key]
+    (write -> require)[0].class: [arrow; flow]
+  }
+}

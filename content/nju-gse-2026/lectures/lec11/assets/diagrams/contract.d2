@@ -1,0 +1,47 @@
+# 替身和真实接口都返回数字，单位错了，两路仍然都免运费。
+...@minimal-light
+
+grid-rows: 3
+grid-columns: 2
+horizontal-gap: 44
+vertical-gap: 106
+
+stub: "替身直接给分\n优惠 1 000 分" {class: [panel; key]; width: 224}
+real: "真实接口给元\n优惠 10 元" {class: [panel; key]; width: 224}
+stub_net: "净额 10 000 分\n运费 0 分" {class: [panel; accent]; width: 224}
+real_net: "净额 10 990 分\n运费也为 0 分" {class: [panel; warning]; width: 224}
+correct: "实付 100.00 元\n与订单相符" {class: [panel; accent]; width: 224}
+wrong: "实付 109.90 元\n多收 9.90 元" {class: [panel; failure]; width: 224}
+
+stub -> stub_net: 11 000 − 1 000 {class: [arrow; flow]}
+real -> real_net: 错减 10 分 {class: [arrow; check]}
+stub_net -> correct: 核对账单 {class: [arrow; flow]}
+real_net -> wrong: 核对账单 {class: [arrow; flow]}
+
+scenarios: {
+  stub: {
+    *.class: [panel; muted]
+    (* -> *)[*].class: [arrow; muted_edge]
+    stub.class: [panel; key]
+    (stub -> stub_net)[0].class: [arrow; flow]
+    stub_net.class: [panel; accent]
+  }
+  actual: {
+    *.class: [panel; muted]
+    (* -> *)[*].class: [arrow; muted_edge]
+    real.class: [panel; key]
+    (real -> real_net)[0].class: [arrow; check]
+    real_net.class: [panel; warning]
+    stub_net.class: [panel; accent]
+  }
+  bill: {
+    *.class: [panel; muted]
+    (* -> *)[*].class: [arrow; muted_edge]
+    stub_net.class: [panel; accent]
+    real_net.class: [panel; warning]
+    (stub_net -> correct)[0].class: [arrow; flow]
+    (real_net -> wrong)[0].class: [arrow; flow]
+    correct.class: [panel; accent]
+    wrong.class: [panel; failure]
+  }
+}

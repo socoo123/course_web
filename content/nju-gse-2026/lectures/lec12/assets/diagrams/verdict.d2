@@ -1,0 +1,10 @@
+# 把第一张 A 换成 C，就改变了是否过半；单看末态连这个差异也读不出来。
+...@minimal-light
+
+direction: down
+before: "A A B C B A A\nA 得 4 票，过半" {class: [panel; accent]; width: 220}
+after: "C A B C B A A\nA 得 3 票，未过半" {class: [panel; warning]; width: 220}
+summary: "相同末态\n候选 A，余量 1" {class: [panel; key]; width: 220}
+
+before -> summary: {class: [arrow; flow]}
+after -> summary: {class: [arrow; check]}

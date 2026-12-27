@@ -1,0 +1,16 @@
+# 同一条售票记录，既能证明本次余票非负，也能推翻整单出票。
+...@minimal-light
+vars: {
+  d2-config: {
+    layout-engine: dagre
+  }
+}
+
+direction: down
+request: "余 1 张，订 2 张" {class: [panel; ink]; width: 208; height: 66}
+trace: "实际出票 1 张\n余票变成 0" {class: [panel; key]; width: 208}
+stock: "检查余票\n0 不小于 0" {class: [panel; accent]; width: 212}
+pair: "检查双人订单\n1 既不是 0 也不是 2" {class: [panel; failure]; width: 238}
+request -> trace: {class: [arrow; flow]}
+trace -> stock: 通过 {class: [arrow; flow]}
+trace -> pair: 反例 {class: [arrow; check]}

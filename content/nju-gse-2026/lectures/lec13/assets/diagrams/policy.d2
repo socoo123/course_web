@@ -1,0 +1,15 @@
+# 把能否拆单收进同一处决策，只缩小规则修改范围，不免除两条入口的回归检查。
+...@minimal-light
+
+direction: down
+web: "在线购票\n录入数量" {class: [panel; ink]; width: 150}
+inputs: "规则输入\n票种、数量、余票" {class: [panel; ink]; width: 206}
+queue: "候补转正\n读取申请" {class: [panel; ink]; width: 150}
+policy: "一处决策\n可否拆单" {class: [panel; key]}
+commit: "原子提交\n校验余量并出票" {class: [panel; accent]; width: 202}
+check: "核对两条入口\n出票数与余票" {class: [panel; warning]}
+web -> policy: {class: [arrow; flow]}
+queue -> policy: {class: [arrow; flow]}
+inputs -> policy: {class: [arrow; reference]}
+policy -> commit: {class: [arrow; flow]}
+commit -> check: {class: [arrow; check]}

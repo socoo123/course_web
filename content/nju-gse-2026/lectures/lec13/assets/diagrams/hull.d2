@@ -1,0 +1,50 @@
+# 分开记余票和出票的区间，会把四个真实组合补成九格，凭空多出三个负数。
+...@minimal-light
+
+grid-rows: 4
+grid-columns: 4
+horizontal-gap: 12
+vertical-gap: 12
+classes.cell: {
+  width: 124
+  height: 78
+  label.near: center-center
+  style: {border-radius: 9; stroke-width: 2; font-size: 21; bold: true}
+}
+
+axes: "格内数字\n余票减出票" {class: [cell; ink]}
+take0: "出 0 张" {class: [cell; ink]}
+take1: "出 1 张" {class: [cell; ink]}
+take2: "出 2 张" {class: [cell; ink]}
+free0: "余 0 张" {class: [cell; ink]}
+real00: "0\n可达" {class: [cell; key]}
+neg01: "−1\n误报" {class: [cell; warning]}
+neg02: "−2\n误报" {class: [cell; warning]}
+free1: "余 1 张" {class: [cell; ink]}
+extra10: "1\n补入" {class: [cell; muted]}
+real11: "0\n可达" {class: [cell; key]}
+neg12: "−1\n误报" {class: [cell; warning]}
+free2: "余 2 张" {class: [cell; ink]}
+extra20: "2\n补入" {class: [cell; muted]}
+real21: "1\n可达" {class: [cell; key]}
+real22: "0\n可达" {class: [cell; key]}
+
+scenarios: {
+  concrete: {
+    neg*.class: [cell; muted]
+    neg*.label: "—"
+    extra*.label: "—"
+  }
+  product: {
+    real*.class: [cell; accent]
+    extra*.class: [cell; key]
+    neg*.class: [cell; key]
+    neg01.label: "−1\n补入"
+    neg02.label: "−2\n补入"
+    neg12.label: "−1\n补入"
+  }
+  alarm: {
+    real*.class: [cell; muted]
+    neg*.class: [cell; warning]
+  }
+}

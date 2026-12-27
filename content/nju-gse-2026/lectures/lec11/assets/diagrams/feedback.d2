@@ -1,0 +1,36 @@
+# 没有新增覆盖的普通订单，仍可能正好给出推翻实现的反例。
+...@minimal-light
+vars: {d2-config: {layout-engine: dagre}}
+
+direction: down
+sample: "试一张新订单\n券后 10 000 分" {class: [panel; key]; width: 226}
+trace: "看经过的分支\n仍走收运费一边" {class: [panel; ink]; width: 222}
+oracle: "看运费的数值\n预期 0，实际 600" {class: [panel; failure]; width: 222}
+select: "没有新增覆盖\n不必优先扩展" {class: [panel; warning]; width: 222}
+save: "已有反例\n留下回归用例" {class: [panel; accent]; width: 222}
+
+sample -> trace: 搜索反馈 {class: [arrow; reference]}
+sample -> oracle: 正确性检查 {class: [arrow; flow]}
+trace -> select: 见过了 {class: [arrow; check]}
+oracle -> save: 不符合规格 {class: [arrow; flow]}
+
+scenarios: {
+  choose: {
+    *.class: [panel; muted]
+    (* -> *)[*].class: [arrow; muted_edge]
+    sample.class: [panel; key]
+    (sample -> trace)[0].class: [arrow; reference]
+    trace.class: [panel; ink]
+    (trace -> select)[0].class: [arrow; check]
+    select.class: [panel; warning]
+  }
+  judge: {
+    *.class: [panel; muted]
+    (* -> *)[*].class: [arrow; muted_edge]
+    sample.class: [panel; key]
+    (sample -> oracle)[0].class: [arrow; flow]
+    oracle.class: [panel; failure]
+    (oracle -> save)[0].class: [arrow; flow]
+    save.class: [panel; accent]
+  }
+}

@@ -1,0 +1,41 @@
+# 同一处误写，在门槛上才改变基础运费；后续免邮能遮住这次错误。
+...@minimal-light
+
+direction: down
+fault: "Fault · 代码缺陷\n满额却写成严格大于" {class: [panel; key]; width: 264}
+error: "Error · 运费算错\n应为 0 分，算成 600 分" {class: [panel; failure]; width: 284}
+normal: "普通订单 · 多收\n账单 10 600 分" {class: [panel; failure]; width: 212}
+member: "会员订单 · 遮住\n账单 10 000 分" {class: [panel; warning]; width: 212}
+
+fault -> error: 券后正好 10 000 分 {class: [arrow; flow]}
+error -> normal: 原样计入 {class: [arrow; flow]}
+error -> member: 运费归零 {class: [arrow; check]}
+
+scenarios: {
+  static: {
+    *.class: [panel; muted]
+    (* -> *)[*].class: [arrow; muted_edge]
+    fault.class: [panel; key]
+  }
+  activate: {
+    *.class: [panel; muted]
+    (* -> *)[*].class: [arrow; muted_edge]
+    fault.class: [panel; key]
+    (fault -> error)[0].class: [arrow; flow]
+    error.class: [panel; failure]
+  }
+  propagate: {
+    *.class: [panel; muted]
+    (* -> *)[*].class: [arrow; muted_edge]
+    error.class: [panel; failure]
+    (error -> normal)[0].class: [arrow; flow]
+    normal.class: [panel; failure]
+  }
+  mask: {
+    *.class: [panel; muted]
+    (* -> *)[*].class: [arrow; muted_edge]
+    error.class: [panel; failure]
+    (error -> member)[0].class: [arrow; check]
+    member.class: [panel; warning]
+  }
+}

@@ -1,0 +1,11 @@
+# 设备各自翻译输入，只有一处规则判定，才能用同一个局面检验多个版本。
+...@minimal-light
+
+direction: down
+keyboard: "电脑端\n按空格" {class: [panel; ink]}
+touch: "手机端\n点按钮" {class: [panel; ink]}
+intent: "同一局面\n同一开火动作" {class: [panel; key]}
+rule: "共用规则\n命中与计分" {class: [panel; accent]}
+keyboard -> intent: 映射 {class: [arrow; flow]}
+touch -> intent: 映射 {class: [arrow; flow]}
+intent -> rule: 只提交一次 {class: [arrow; flow]}

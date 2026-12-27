@@ -1,0 +1,16 @@
+# 两套惯导同时执行同一份软件；同一轨迹越出旧假设，备机先停而非启动时才坏。
+...@minimal-light
+vars: {d2-config: {layout-engine: dagre}}
+
+direction: down
+trajectory: "同一条新轨迹\n对准计算越出旧范围" {class: [panel; key]; width: 260}
+backup: "热备惯导\n同一转换，先停机" {class: [panel; failure]; width: 222}
+active: "主用惯导\n同一转换，后停机" {class: [panel; failure]; width: 222}
+computer: "飞行计算机\n失去有效姿态信息" {class: [panel; warning]; width: 248}
+command: "诊断信息被当作飞行数据\n发出错误的控制指令" {class: [panel; failure]; width: 298}
+
+trajectory -> backup: {class: [arrow; flow]}
+trajectory -> active: {class: [arrow; flow]}
+backup -> computer: 无法接替 {class: [arrow; check]}
+active -> computer: 只剩诊断信息 {class: [arrow; flow]}
+computer -> command: {class: [arrow; flow]}

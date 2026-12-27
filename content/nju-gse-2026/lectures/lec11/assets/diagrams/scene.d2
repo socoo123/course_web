@@ -1,0 +1,14 @@
+# 同一段护栏要能看见也要能挡人；两种检查缺一不可。
+...@minimal-light
+
+direction: down
+rail: "场景规则\n这段护栏不可穿越" {class: [panel; key]; width: 240}
+mesh: "绘制表面\n有可见网格" {class: [panel; ink]; width: 200}
+volume: "计算碰撞\n缺少阻挡区域" {class: [panel; failure]; width: 200}
+photo: "检查画面\n栏杆在场" {class: [panel; accent]; width: 200}
+step: "检查移动后位置\n人到了另一侧" {class: [panel; failure]; width: 200}
+
+rail -> mesh: 外观 {class: [arrow; flow]}
+rail -> volume: 约束 {class: [arrow; check]}
+mesh -> photo: 截一帧 {class: [arrow; reference]}
+volume -> step: 往前走 {class: [arrow; check]}

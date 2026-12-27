@@ -1,0 +1,40 @@
+# 两路都由 A 先读 0，B 读取的时点决定它会写回新值还是旧值加一。
+...@minimal-light
+
+direction: down
+first: "共享值为 0\nA 读到 0" {class: [panel; key]; width: 194}
+serial: "A 写回 1\nB 才读到 1" {class: [panel; ink]; width: 194}
+stale: "B 也读到 0\nA 再写回 1" {class: [panel; warning]; width: 194}
+two: "B 写回 2\n计入两张票" {class: [panel; accent]; width: 194}
+one: "B 写回 1\n漏计一张票" {class: [panel; failure]; width: 194}
+
+first -> serial: {class: [arrow; flow]}
+first -> stale: {class: [arrow; check]}
+serial -> two: {class: [arrow; flow]}
+stale -> one: {class: [arrow; check]}
+
+scenarios: {
+  first: {
+    *.class: [panel; muted]
+    (* -> *)[*].class: [arrow; muted_edge]
+    first.class: [panel; key]
+  }
+  serial: {
+    *.class: [panel; muted]
+    (* -> *)[*].class: [arrow; muted_edge]
+    first.class: [panel; accent]
+    (first -> serial)[0].class: [arrow; flow]
+    serial.class: [panel; key]
+    (serial -> two)[0].class: [arrow; flow]
+    two.class: [panel; accent]
+  }
+  stale: {
+    *.class: [panel; muted]
+    (* -> *)[*].class: [arrow; muted_edge]
+    first.class: [panel; accent]
+    (first -> stale)[0].class: [arrow; check]
+    stale.class: [panel; warning]
+    (stale -> one)[0].class: [arrow; check]
+    one.class: [panel; failure]
+  }
+}

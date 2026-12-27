@@ -1,0 +1,45 @@
+# 顺时针走完七张票，留下一个 A；每次配对只从余票中取一张。
+...@minimal-light
+
+grid-rows: 2
+grid-columns: 2
+horizontal-gap: 82
+vertical-gap: 92
+
+gather: "01  读 A、A\n余票 A、A" {class: [panel; key]; width: 194}
+pair: "02  读 B、C\n抵消后余 0" {class: [panel; ink]; width: 194}
+last: "04  读 A\n最终只余 A" {class: [panel; accent]; width: 194}
+renew: "03  读 B、A\n又回到 0" {class: [panel; ink]; width: 194}
+
+gather -> pair: {class: [arrow; flow]}
+pair -> renew: 重新选人 {class: [arrow; flow]}
+renew -> last: {class: [arrow; flow]}
+
+scenarios: {
+  gather: {
+    *.class: [panel; muted]
+    (* -> *)[*].class: [arrow; muted_edge]
+    gather.class: [panel; key]
+  }
+  pair: {
+    *.class: [panel; muted]
+    (* -> *)[*].class: [arrow; muted_edge]
+    gather.class: [panel; accent]
+    (gather -> pair)[0].class: [arrow; flow]
+    pair.class: [panel; key]
+  }
+  renew: {
+    *.class: [panel; muted]
+    (* -> *)[*].class: [arrow; muted_edge]
+    pair.class: [panel; accent]
+    (pair -> renew)[0].class: [arrow; flow]
+    renew.class: [panel; key]
+  }
+  last: {
+    *.class: [panel; muted]
+    (* -> *)[*].class: [arrow; muted_edge]
+    renew.class: [panel; accent]
+    (renew -> last)[0].class: [arrow; flow]
+    last.class: [panel; key]
+  }
+}

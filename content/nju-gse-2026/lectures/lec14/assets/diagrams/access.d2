@@ -1,0 +1,13 @@
+# 请求到了同一个入口，来源不同，能走到的最后一步也不同。
+...@minimal-light
+
+direction: down
+local: "服务机自测\n本机来源" {class: [panel; ink]}
+peer: "校内同学\n另一来源" {class: [panel; ink]}
+policy: "同一入口\n检查访问规则" {class: [panel; key]}
+page: "200\n看见状态页" {class: [panel; accent]}
+blocked: "403\n请求被拒绝" {class: [panel; failure]}
+local -> policy: HTTP {class: [arrow; flow]}
+peer -> policy: HTTP {class: [arrow; flow]}
+policy -> page: 本机获准 {class: [arrow; flow]}
+policy -> blocked: 同学未获准 {class: [arrow; check]}

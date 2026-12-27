@@ -1,0 +1,14 @@
+# 同问 y 是否可能为零，答案取决于到达断言前走了哪一条边。
+...@minimal-light
+
+direction: down
+formula: "x = 1，y 为整数\nz = x + y" {class: [panel; key]; width: 244}
+positive: "z > 5\n所以 y > 4" {class: [panel; ink]; width: 210}
+other: "z ≤ 5\n所以 y ≤ 4" {class: [panel; ink]; width: 210}
+impossible: "加入 y = 0\n矛盾，无解" {class: [panel; accent]; width: 210}
+witness: "加入 y = 0\nz = 1，反例成立" {class: [panel; failure]; width: 210}
+
+formula -> positive: {class: [arrow; flow]}
+formula -> other: {class: [arrow; flow]}
+positive -> impossible: {class: [arrow; flow]}
+other -> witness: {class: [arrow; check]}

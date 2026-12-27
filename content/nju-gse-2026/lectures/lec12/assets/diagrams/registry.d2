@@ -1,0 +1,12 @@
+# 从清单里生成计划，必须从清单之外发现漏项。
+...@minimal-light
+
+direction: down
+registry: "登记表\n计票、导入" {shape: page; class: [panel; key]; width: 204}
+repo: "独立扫描仓库\n计票、导入、撤票" {class: [panel; ink]; width: 228}
+run: "只执行登记项\n两项通过" {class: [panel; accent]; width: 204}
+diff: "实有却未登记\n漏了撤票" {class: [panel; failure]; width: 228}
+
+registry -> run: {class: [arrow; flow]}
+registry -> diff: {class: [arrow; reference]}
+repo -> diff: {class: [arrow; check]}

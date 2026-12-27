@@ -1,0 +1,18 @@
+# 检查证明要同时拿到待运行的代码、那份证明和接收方独立认可的规格。
+...@minimal-light
+
+direction: down
+maker: "提供方\n构造证明" {class: [panel; ink]; width: 195}
+owner: "接收方\n制定要求" {class: [panel; ink]; width: 215}
+artifact: "这版程序\n和它的证明" {shape: page; class: [panel; accent]; width: 195}
+policy: "验收策略\n哪些行为合规" {shape: page; class: [panel; warning]; width: 215}
+checker: "检查器\n证的是这份策略吗" {class: [panel; key]; width: 240}
+accept: "证明成立\n按策略接纳" {class: [panel; accent]; width: 195}
+reject: "缺失或不符\n不能据此接纳" {class: [panel; failure]; width: 215}
+
+maker -> artifact: {class: [arrow; flow]}
+owner -> policy: {class: [arrow; reference]}
+artifact -> checker: {class: [arrow; flow]}
+policy -> checker: {class: [arrow; check]}
+checker -> accept: {class: [arrow; flow]}
+checker -> reject: {class: [arrow; check]}

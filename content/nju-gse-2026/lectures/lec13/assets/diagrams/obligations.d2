@@ -1,0 +1,35 @@
+# 只证成余票充足的分支时，整个函数仍未证完；不够时要区分反例与缺证明。
+...@minimal-light
+
+direction: down
+request: "前提：余票非负\n订票数为正整数" {class: [panel; ink]; width: 224}
+enough: "余票够\n全出，扣掉所订数" {class: [panel; accent]; width: 218}
+short: "余票不足\n不出，余票不变" {class: [panel; accent]; width: 218}
+result: "两支合起来\n全单正确且余票非负" {class: [panel; key]; width: 254}
+request -> enough: {class: [arrow; flow]}
+request -> short: {class: [arrow; flow]}
+enough -> result: {class: [arrow; flow]}
+short -> result: {class: [arrow; flow]}
+
+scenarios: {
+  partial: {
+    short.class: [panel; warning]
+    short.label: "余票不足\n此支尚未证明"
+    (request -> short)[0].class: [arrow; check]
+    (short -> result)[0].class: [arrow; check]
+    result.class: [panel; warning]
+    result.label: "无结论\n不能用一支代替全部"
+  }
+  witness: {
+    short.class: [panel; failure]
+    short.label: "旧代码：余 1 订 2\n竟然出 1 张"
+    (request -> short)[0].class: [arrow; check]
+    (short -> result)[0].class: [arrow; check]
+    result.class: [panel; failure]
+    result.label: "一支有反例\n已推翻整单保证"
+  }
+  corrected: {
+    short.class: [panel; key]
+    short.label: "新代码：余票不足\n出 0 张，余票不变"
+  }
+}

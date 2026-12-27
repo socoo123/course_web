@@ -1,0 +1,46 @@
+# 两条物理轨迹投到相同的退款状态，下一笔订单却可能有截然不同的结果。
+...@minimal-light
+
+grid-rows: 3
+grid-columns: 2
+horizontal-gap: 66
+vertical-gap: 84
+
+clear: "通道空\n货没送出来" {class: [panel; ink]; width: 207}
+blocked: "通道有货\n上一件卡住了" {class: [panel; warning]; width: 207}
+refund_one: "已退款\n余额为 0" {class: [panel; key]; width: 207}
+refund_two: "已退款\n余额为 0" {class: [panel; key]; width: 207}
+normal: "再买一次\n掉下一件" {class: [panel; accent]; width: 207}
+extra: "再买一次\n可能掉两件" {class: [panel; failure]; width: 207}
+
+clear -> refund_one: 没检测到货 {class: [arrow; reference]}
+blocked -> refund_two: 没检测到货 {class: [arrow; reference]}
+refund_one -> normal: {class: [arrow; flow]}
+refund_two -> extra: {class: [arrow; check]}
+
+scenarios: {
+  channel: {
+    *.class: [panel; muted]
+    (* -> *)[*].class: [arrow; muted_edge]
+    clear.class: [panel; ink]
+    blocked.class: [panel; warning]
+  }
+  refund: {
+    *.class: [panel; muted]
+    (* -> *)[*].class: [arrow; muted_edge]
+    (clear -> refund_one)[0].class: [arrow; reference]
+    (blocked -> refund_two)[0].class: [arrow; reference]
+    refund_one.class: [panel; key]
+    refund_two.class: [panel; key]
+  }
+  buy: {
+    *.class: [panel; muted]
+    (* -> *)[*].class: [arrow; muted_edge]
+    refund_one.class: [panel; accent]
+    refund_two.class: [panel; accent]
+    (refund_one -> normal)[0].class: [arrow; flow]
+    (refund_two -> extra)[0].class: [arrow; check]
+    normal.class: [panel; key]
+    extra.class: [panel; failure]
+  }
+}

@@ -1,0 +1,17 @@
+# 同一个工作进程被慢读阻塞时，后一份命中缓存的请求也得排队。
+...@minimal-light
+
+grid-rows: 3
+grid-columns: 2
+horizontal-gap: 58
+vertical-gap: 80
+sync: "工作进程\n自己读盘" {class: [panel; ink]}
+async: "工作进程\n交给线程池" {class: [panel; key]}
+wait: "仍在等磁盘\n不能接着办" {class: [panel; warning]}
+free: "线程等磁盘\n主循环已空闲" {class: [panel; accent]}
+late: "热门请求\n排在后面" {class: [panel; failure]}
+ready: "热门请求\n可直接处理" {class: [panel; accent]}
+sync -> wait: 冷文件 {class: [arrow; check]}
+async -> free: 冷文件 {class: [arrow; flow]}
+wait -> late: 即使命中 {class: [arrow; check]}
+free -> ready: 命中缓存 {class: [arrow; flow]}

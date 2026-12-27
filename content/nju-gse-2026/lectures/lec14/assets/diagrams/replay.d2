@@ -1,0 +1,47 @@
+# 旧表继续服务，新表重放同一串事件，只有在相同进度核对后才能切读流量。
+...@minimal-light
+
+direction: down
+events: "事件流\n持续追加" {class: [panel; key]}
+old: "旧表\n仍在服务" {class: [panel; ink]}
+next_view: "新表\n暂不接查询" {class: [panel; ink]}
+match: "同一事件号\n比报名名单" {class: [panel; warning]}
+route: "切换查询\n新表接手" {class: [panel; accent]}
+events -> old: 增量更新 {class: [arrow; flow]}
+events -> next_view: 重放追赶 {class: [arrow; flow]}
+old -> match: {class: [arrow; reference]}
+next_view -> match: {class: [arrow; reference]}
+match -> route: 追平且一致 {class: [arrow; flow]}
+
+scenarios: {
+  live: {
+    *.class: [panel; muted]
+    (* -> *)[*].class: [arrow; muted_edge]
+    events.class: [panel; key]
+    old.class: [panel; accent]
+    (events -> old)[0].class: [arrow; flow]
+  }
+  replay: {
+    *.class: [panel; muted]
+    (* -> *)[*].class: [arrow; muted_edge]
+    events.class: [panel; accent]
+    next_view.class: [panel; key]
+    (events -> next_view)[0].class: [arrow; flow]
+  }
+  compare: {
+    *.class: [panel; muted]
+    (* -> *)[*].class: [arrow; muted_edge]
+    old.class: [panel; accent]
+    next_view.class: [panel; accent]
+    match.class: [panel; key]
+    (old -> match)[0].class: [arrow; flow]
+    (next_view -> match)[0].class: [arrow; flow]
+  }
+  route: {
+    *.class: [panel; muted]
+    (* -> *)[*].class: [arrow; muted_edge]
+    match.class: [panel; accent]
+    route.class: [panel; key]
+    (match -> route)[0].class: [arrow; flow]
+  }
+}

@@ -1,0 +1,20 @@
+# 看到两次出票要先分清是两张不同的票还是一条记录重复上报，最后还要核账。
+...@minimal-light
+vars: {
+  d2-config: {
+    layout-engine: dagre
+  }
+}
+
+direction: down
+logs: "同一订单\n两条出票日志" {class: [panel; ink]; width: 208}
+join: "按订单号、票号\n查实际票册" {class: [panel; key]; width: 208}
+repeat: "只查到票 A\n日志重复？" {class: [panel; warning]; width: 186}
+both: "查到票 A 和 B\n确有两张票" {class: [panel; accent]; width: 186}
+verify: "查事件标识\n复核是否重送" {class: [panel; ink]; width: 186}
+rule: "原单要几张？\n核对有效票数" {class: [panel; ink]; width: 186}
+logs -> join: {class: [arrow; flow]}
+join -> repeat: 同号 {class: [arrow; check]}
+join -> both: 异号 {class: [arrow; flow]}
+repeat -> verify: {class: [arrow; reference]}
+both -> rule: {class: [arrow; reference]}

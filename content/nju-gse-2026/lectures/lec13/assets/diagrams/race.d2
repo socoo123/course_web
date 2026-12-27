@@ -1,0 +1,59 @@
+# 两笔单人订单共用最后一张票的旧快照，余票始终非负，出票总量却失守。
+...@minimal-light
+
+grid-rows: 4
+grid-columns: 2
+horizontal-gap: 80
+vertical-gap: 44
+
+read_a: "甲读到 1\n算好要写 0" {class: [panel; ink]}
+s1: "余 1 · 已出 0\n合计 1" {class: [panel; accent]}
+read_b: "乙也读到 1\n同样要写 0" {class: [panel; ink]}
+s2: "余 1 · 已出 0\n合计 1" {class: [panel; accent]}
+write_a: "甲写 0\n给甲 1 张" {class: [panel; ink]}
+s3: "余 0 · 已出 1\n合计 1" {class: [panel; accent]}
+write_b: "乙照旧写 0\n给乙 1 张" {class: [panel; warning]}
+s4: "余 0 · 已出 2\n合计 2" {class: [panel; failure]}
+
+read_a -> read_b: {class: [arrow; flow]}
+read_b -> write_a: {class: [arrow; flow]}
+write_a -> write_b: {class: [arrow; flow]}
+read_a -> s1: {class: [arrow; reference]}
+read_b -> s2: {class: [arrow; reference]}
+write_a -> s3: {class: [arrow; reference]}
+write_b -> s4: 超卖 {class: [arrow; check]}
+
+scenarios: {
+  first: {
+    *.class: [panel; muted]
+    (* -> *)[*].class: [arrow; muted_edge]
+    read_a.class: [panel; key]
+    (read_a -> s1)[0].class: [arrow; flow]
+    s1.class: [panel; accent]
+  }
+  stale: {
+    *.class: [panel; muted]
+    (* -> *)[*].class: [arrow; muted_edge]
+    (read_a -> read_b)[0].class: [arrow; flow]
+    read_b.class: [panel; key]
+    (read_b -> s2)[0].class: [arrow; flow]
+    s2.class: [panel; accent]
+  }
+  commit: {
+    *.class: [panel; muted]
+    (* -> *)[*].class: [arrow; muted_edge]
+    (read_b -> write_a)[0].class: [arrow; flow]
+    write_a.class: [panel; key]
+    (write_a -> s3)[0].class: [arrow; flow]
+    s3.class: [panel; accent]
+  }
+  conflict: {
+    *.class: [panel; muted]
+    (* -> *)[*].class: [arrow; muted_edge]
+    read_b.class: [panel; accent]
+    (write_a -> write_b)[0].class: [arrow; flow]
+    write_b.class: [panel; warning]
+    (write_b -> s4)[0].class: [arrow; check]
+    s4.class: [panel; failure]
+  }
+}
