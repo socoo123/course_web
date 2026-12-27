@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 508 416" width="508" height="416" role="img" aria-labelledby="t d">
+<title id="t">原料名被读取两次</title><desc id="d">第二步提取的原料名既用来查第三步条目，也保留到第四步，与第三步资料一同确定生产商。</desc>
+<defs><marker id="arr-blue" viewBox="0 0 10 10" refX="9.2" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 10 5 0 10z" fill="#2259a0"/></marker><marker id="arr-grey" viewBox="0 0 10 10" refX="9.2" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 10 5 0 10z" fill="#506377"/></marker></defs>
+<g font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif">
+<rect x="0" y="0" width="508" height="416" rx="14" fill="#fbfcfe" stroke="#d8e1e8" stroke-width="1.5"/>
+<text x="254" y="34" text-anchor="middle" font-size="22" font-weight="700" fill="#152e46">E2 只求一次，后面用两次</text>
+<text x="254" y="61" text-anchor="middle" font-size="16" font-weight="500" fill="#485e70">箭头从产生结果的一步，指向读它的一步</text>
+<rect x="20" y="82" width="397" height="59" rx="10" fill="#eef4f8" stroke="#506377" stroke-width="1.5"/>
+<text x="34" y="118" text-anchor="start" font-size="17" font-weight="650" fill="#506377">E1　查饮品条目</text>
+<text x="404" y="118" text-anchor="end" font-size="16" font-weight="500" fill="#152e46">资料写明酒的成分</text>
+<path d="M190 141v23" stroke="#506377" stroke-width="2.3" fill="none" stroke-linejoin="round" marker-end="url(#arr-grey)"/>
+<rect x="20" y="165" width="397" height="59" rx="10" fill="#e7f0fc" stroke="#2259a0" stroke-width="1.5"/>
+<text x="34" y="201" text-anchor="start" font-size="17" font-weight="650" fill="#2259a0">E2　从 E1 提取原料</text>
+<text x="404" y="201" text-anchor="end" font-size="16" font-weight="500" fill="#152e46">Hennessy cognac</text>
+<path d="M190 224v23" stroke="#2259a0" stroke-width="2.3" fill="none" stroke-linejoin="round" marker-end="url(#arr-blue)"/>
+<rect x="20" y="248" width="397" height="59" rx="10" fill="#eef4f8" stroke="#506377" stroke-width="1.5"/>
+<text x="34" y="284" text-anchor="start" font-size="17" font-weight="650" fill="#506377">E3　用 E2 查酒的条目</text>
+<text x="404" y="284" text-anchor="end" font-size="16" font-weight="500" fill="#152e46">找到生产商资料</text>
+<path d="M190 307v23" stroke="#506377" stroke-width="2.3" fill="none" stroke-linejoin="round" marker-end="url(#arr-grey)"/>
+<rect x="20" y="331" width="397" height="59" rx="10" fill="#d9f3eb" stroke="#086559" stroke-width="1.5"/>
+<text x="34" y="367" text-anchor="start" font-size="17" font-weight="650" fill="#086559">E4　合看 E2 和 E3</text>
+<text x="404" y="367" text-anchor="end" font-size="16" font-weight="500" fill="#152e46">Jas Hennessy &amp; Co.</text>
+<path d="M417 195 H465 V361 H418" stroke="#2259a0" stroke-width="2.3" fill="none" stroke-linejoin="round" stroke-dasharray="5 3" marker-end="url(#arr-blue)"/>
+<rect x="434" y="263" width="62" height="29" rx="7" fill="#e7f0fc" stroke="none" stroke-width="1.5"/>
+<text x="465" y="284" text-anchor="middle" font-size="16" font-weight="700" fill="#2259a0">读 E2</text>
+</g>
+</svg>

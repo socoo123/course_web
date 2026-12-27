@@ -68,7 +68,10 @@ export const Markdown = memo(function Markdown({ source, baseDir = "/", classNam
         const [img, ...captions] = Children.toArray(children).filter(isValidElement);
         if (isValidElement<ComponentProps<"img">>(img) && img.props.src) {
           const { src, alt, width, height } = img.props;
-          const image = { src: resolveAsset(baseDir, src)!, alt: alt ?? "", width: Number(width), height: Number(height) };
+          const resolved = resolveAsset(baseDir, src)!;
+          // CSS 隐藏仍可能在切换标签时请求原文件。未打包的本机课件不挂载画布。
+          if (kind === "art" && src.startsWith("../../sources/") && resolved === src) return null;
+          const image = { src: resolved, alt: alt ?? "", width: Number(width), height: Number(height) };
           const props = { id, title, image };
           if (kind === "art") return <StudyFigure {...props} kind={kind} />;
           const time = node?.properties.dataTime;

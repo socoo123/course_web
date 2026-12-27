@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 432 324" width="432" height="324" role="img" aria-labelledby="name detail">
+<title id="name">向量排名不变，图搜索漏掉 A</title>
+<desc id="detail">上层 E 到 C，底层依次连接 E、C、D、B、A。要从 D 到 A，必须先接受只有 2 分的 B。</desc>
+<rect x="1" y="1" width="430" height="322" rx="15" fill="#f5f8fc" stroke="#d6e1ea" stroke-width="1.4"/>
+<g font-family="Arial, PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif">
+<rect x="12" y="12" width="408" height="48" rx="10" fill="#152e49"/>
+<text x="26" y="44" text-anchor="start" fill="#ffffff" font-size="22" font-weight="700">同一组向量，两条路径</text>
+<text x="405" y="43" text-anchor="end" fill="#b2efe1" font-size="18" font-weight="650">目标：前 2</text>
+<path d="M49 103L132 103" fill="none" stroke="#285478" stroke-width="3" stroke-linecap="round"/>
+<path d="M132 103L132 187" fill="none" stroke="#285478" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="4 5"/>
+<text x="178" y="96" text-anchor="start" fill="#152e49" font-size="19" font-weight="700">上层从 E 到 C</text>
+<text x="178" y="122" text-anchor="start" fill="#49617b" font-size="18" font-weight="550">再从 C 进入底层</text>
+<circle cx="49" cy="103" r="24" fill="#285478"/>
+<text x="49" y="111" text-anchor="middle" fill="#ffffff" font-size="23" font-weight="700">E</text>
+<circle cx="132" cy="103" r="24" fill="#285478"/>
+<text x="132" y="111" text-anchor="middle" fill="#ffffff" font-size="23" font-weight="700">C</text>
+<path d="M49 181L132 181" fill="none" stroke="#285478" stroke-width="3" stroke-linecap="round"/>
+<path d="M132 181L215 181" fill="none" stroke="#285478" stroke-width="3" stroke-linecap="round"/>
+<path d="M215 181L298 181" fill="none" stroke="#08745f" stroke-width="3" stroke-linecap="round" stroke-dasharray="4 5"/>
+<path d="M298 181L381 181" fill="none" stroke="#08745f" stroke-width="3" stroke-linecap="round" stroke-dasharray="4 5"/>
+<circle cx="49" cy="181" r="26" fill="#152e49"/>
+<text x="49" y="189" text-anchor="middle" fill="#ffffff" font-size="24" font-weight="750">E</text>
+<text x="49" y="233" text-anchor="middle" fill="#152e49" font-size="18" font-weight="650">1 分</text>
+<circle cx="132" cy="181" r="26" fill="#152e49"/>
+<text x="132" y="189" text-anchor="middle" fill="#ffffff" font-size="24" font-weight="750">C</text>
+<text x="132" y="233" text-anchor="middle" fill="#152e49" font-size="18" font-weight="650">3 分</text>
+<circle cx="215" cy="181" r="26" fill="#152e49"/>
+<text x="215" y="189" text-anchor="middle" fill="#ffffff" font-size="24" font-weight="750">D</text>
+<text x="215" y="233" text-anchor="middle" fill="#152e49" font-size="18" font-weight="650">5 分</text>
+<circle cx="298" cy="181" r="26" fill="#a53620"/>
+<text x="298" y="189" text-anchor="middle" fill="#ffffff" font-size="24" font-weight="750">B</text>
+<text x="298" y="233" text-anchor="middle" fill="#a53620" font-size="18" font-weight="650">2 分</text>
+<circle cx="381" cy="181" r="26" fill="#08745f"/>
+<text x="381" y="189" text-anchor="middle" fill="#ffffff" font-size="24" font-weight="750">A</text>
+<text x="381" y="233" text-anchor="middle" fill="#066651" font-size="18" font-weight="650">4 分</text>
+<rect x="12" y="247" width="408" height="64" rx="9" fill="#ffffff" stroke="#d6e1ea" stroke-width="1.4"/>
+<text x="26" y="273" text-anchor="start" fill="#a53620" font-size="18" font-weight="700">ef = 2</text>
+<text x="105" y="273" text-anchor="start" fill="#152e49" font-size="18" font-weight="600">B 进不来，只返回 D、C</text>
+<text x="26" y="299" text-anchor="start" fill="#066651" font-size="18" font-weight="700">ef = 3</text>
+<text x="105" y="299" text-anchor="start" fill="#152e49" font-size="18" font-weight="600">经 B 发现 A，返回 D、A</text>
+</g>
+</svg>

@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="544" height="354" viewBox="0 0 544 354" role="img" aria-labelledby="title desc">
+<title id="title">同一组边界，改变编码次序（据第 26、30 页重绘）</title>
+<desc id="desc">同样将原文分为甲、乙。左侧乙独立编码，右侧甲乙共享一次长上下文编码，再按各自词元范围池化。</desc>
+<rect width="544" height="354" rx="12" fill="#fbfdff"/>
+<g font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" text-anchor="middle" fill="#172f46">
+<rect x="16" y="14" width="512" height="44" rx="9" fill="#edf2f7"/><text x="272.0" y="42.65" font-size="19" fill="#172f46" font-weight="650" text-anchor="middle">甲：ACME 的季报　乙：该公司营收增 3%</text>
+<path d="M272 76 V296" stroke="#c0ceda" stroke-width="1.5" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="5 5"/>
+<text x="136" y="94" font-size="21" fill="#154d88" font-weight="700" text-anchor="middle">常规：先分块</text>
+<rect x="16" y="114" width="112" height="44" rx="9" fill="#e2effc"/><text x="72.0" y="143.0" font-size="20" fill="#154d88" font-weight="650" text-anchor="middle">甲</text>
+<rect x="144" y="114" width="112" height="44" rx="9" fill="#e2effc"/><text x="200.0" y="143.0" font-size="20" fill="#154d88" font-weight="650" text-anchor="middle">乙</text>
+<rect x="16" y="183" width="112" height="44" rx="9" fill="#e2effc"/><text x="72.0" y="212.0" font-size="20" fill="#154d88" font-weight="650" text-anchor="middle">编码</text>
+<rect x="144" y="183" width="112" height="44" rx="9" fill="#e2effc"/><text x="200.0" y="212.0" font-size="20" fill="#154d88" font-weight="650" text-anchor="middle">编码</text>
+<path d="M72 159 L72.0 173.0" stroke="#154d88" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M72 181 L76.00 173.00 L68.00 173.00 Z" fill="#154d88"/>
+<path d="M72 228 L72.0 242.0" stroke="#154d88" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M72 250 L76.00 242.00 L68.00 242.00 Z" fill="#154d88"/>
+<rect x="16" y="252" width="112" height="44" rx="9" fill="#edf2f7"/><text x="72.0" y="280.65" font-size="19" fill="#172f46" font-weight="650" text-anchor="middle">甲向量</text>
+<path d="M200 159 L200.0 173.0" stroke="#154d88" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M200 181 L204.00 173.00 L196.00 173.00 Z" fill="#154d88"/>
+<path d="M200 228 L200.0 242.0" stroke="#154d88" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M200 250 L204.00 242.00 L196.00 242.00 Z" fill="#154d88"/>
+<rect x="144" y="252" width="112" height="44" rx="9" fill="#ffeddc"/><text x="200.0" y="280.65" font-size="19" fill="#963e0e" font-weight="650" text-anchor="middle">乙向量</text>
+<text x="408" y="94" font-size="21" fill="#086654" font-weight="700" text-anchor="middle">延迟：先编码</text>
+<rect x="288" y="114" width="240" height="44" rx="9" fill="#d6f4eb"/><text x="408.0" y="143.0" font-size="20" fill="#086654" font-weight="650" text-anchor="middle">甲乙一起编码</text>
+<rect x="288" y="183" width="112" height="44" rx="9" fill="#d6f4eb"/><text x="344.0" y="211.3" font-size="18" fill="#086654" font-weight="650" text-anchor="middle">甲的词元</text>
+<rect x="416" y="183" width="112" height="44" rx="9" fill="#d6f4eb"/><text x="472.0" y="211.3" font-size="18" fill="#086654" font-weight="650" text-anchor="middle">乙的词元</text>
+<path d="M344 159 L344.0 173.0" stroke="#086654" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M344 181 L348.00 173.00 L340.00 173.00 Z" fill="#086654"/>
+<path d="M344 228 L344.0 242.0" stroke="#086654" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M344 250 L348.00 242.00 L340.00 242.00 Z" fill="#086654"/>
+<rect x="288" y="252" width="112" height="44" rx="9" fill="#edf2f7"/><text x="344.0" y="280.65" font-size="19" fill="#172f46" font-weight="650" text-anchor="middle">甲向量</text>
+<path d="M472 159 L472.0 173.0" stroke="#086654" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M472 181 L476.00 173.00 L468.00 173.00 Z" fill="#086654"/>
+<path d="M472 228 L472.0 242.0" stroke="#086654" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M472 250 L476.00 242.00 L468.00 242.00 Z" fill="#086654"/>
+<rect x="416" y="252" width="112" height="44" rx="9" fill="#ffeddc"/><text x="472.0" y="280.65" font-size="19" fill="#963e0e" font-weight="650" text-anchor="middle">乙向量</text>
+<text x="136" y="331" font-size="19" fill="#154d88" font-weight="600" text-anchor="middle">乙编码时看不到甲</text>
+<text x="408" y="331" font-size="19" fill="#086654" font-weight="600" text-anchor="middle">乙编码时已读过甲</text>
+</g>
+</svg>

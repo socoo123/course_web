@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="432" height="474" viewBox="0 0 432 474" role="img" aria-labelledby="title desc">
+<title id="title">两份日志</title>
+<desc id="desc">两份文件各三条记录，右边的支付 A、B 都比左边早。</desc>
+<g font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, system-ui, sans-serif">
+<rect x="0" y="0" width="432" height="474" rx="15" fill="#f8fafc" stroke="none"/>
+<text x="19" y="30" text-anchor="start" fill="#455d70" font-size="15" font-weight="600">日志去重   /   读入 → 交付</text>
+<text x="412" y="30" text-anchor="end" fill="#185791" font-size="15" font-weight="600">1 / 5</text>
+<text x="18" y="63" text-anchor="start" fill="#172f44" font-size="23" font-weight="600">按读入次序走一遍</text>
+<rect x="18" y="79" width="396" height="1" rx="0" fill="#d6dfe6" stroke="none"/>
+<rect x="16" y="92" width="196" height="124" rx="10" fill="#ffffff" stroke="#cad9e3"/>
+<text x="30" y="116" text-anchor="start" fill="#455d70" font-size="16" font-weight="600">文件 1   ·   先读</text>
+<text x="30" y="142" text-anchor="start" fill="#172f44" font-size="17" font-weight="400">支付 A</text>
+<text x="195" y="142" text-anchor="end" fill="#172f44" font-size="17" font-weight="400">10:02</text>
+<text x="30" y="170" text-anchor="start" fill="#172f44" font-size="17" font-weight="400">搜索 A</text>
+<text x="195" y="170" text-anchor="end" fill="#172f44" font-size="17" font-weight="400">10:03</text>
+<text x="30" y="198" text-anchor="start" fill="#172f44" font-size="17" font-weight="400">支付 B</text>
+<text x="195" y="198" text-anchor="end" fill="#172f44" font-size="17" font-weight="400">10:05</text>
+<rect x="220" y="92" width="196" height="124" rx="10" fill="#ffffff" stroke="#cad9e3"/>
+<text x="234" y="116" text-anchor="start" fill="#455d70" font-size="16" font-weight="600">文件 2   ·   后读</text>
+<text x="234" y="142" text-anchor="start" fill="#172f44" font-size="17" font-weight="400">支付 A</text>
+<text x="399" y="142" text-anchor="end" fill="#172f44" font-size="17" font-weight="400">10:01</text>
+<text x="234" y="170" text-anchor="start" fill="#172f44" font-size="17" font-weight="400">支付 B</text>
+<text x="399" y="170" text-anchor="end" fill="#172f44" font-size="17" font-weight="400">10:04</text>
+<text x="234" y="198" text-anchor="start" fill="#172f44" font-size="17" font-weight="400">搜索 C</text>
+<text x="399" y="198" text-anchor="end" fill="#172f44" font-size="17" font-weight="400">10:08</text>
+<text x="19" y="248" text-anchor="start" fill="#455d70" font-size="17" font-weight="600">试着先做一次口头验收</text>
+<rect x="20" y="264" width="27" height="27" rx="6" fill="#dfedfb" stroke="none"/>
+<text x="33" y="284" text-anchor="middle" fill="#185791" font-size="16" font-weight="600">1</text>
+<text x="58" y="284" text-anchor="start" fill="#172f44" font-size="17" font-weight="400">两份文件一共六行。</text>
+<rect x="20" y="303" width="27" height="27" rx="6" fill="#dfedfb" stroke="none"/>
+<text x="33" y="323" text-anchor="middle" fill="#185791" font-size="16" font-weight="600">2</text>
+<text x="58" y="323" text-anchor="start" fill="#172f44" font-size="17" font-weight="400">同编号的行，可以直接删掉吗？</text>
+<rect x="20" y="342" width="27" height="27" rx="6" fill="#dfedfb" stroke="none"/>
+<text x="33" y="362" text-anchor="middle" fill="#185791" font-size="16" font-weight="600">3</text>
+<text x="58" y="362" text-anchor="start" fill="#172f44" font-size="17" font-weight="600">先看见的那一行，时间一定更早吗？</text>
+<rect x="16" y="390" width="400" height="68" rx="10" fill="#dfedfb" stroke="none"/>
+<text x="31" y="417" text-anchor="start" fill="#185791" font-size="18" font-weight="600">先看每一行的两个身份字段</text>
+<text x="31" y="442" text-anchor="start" fill="#185791" font-size="16" font-weight="400">左边两条支付记录，等一等右边的新证据。</text>
+</g>
+</svg>

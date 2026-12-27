@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="522" height="306" viewBox="0 0 522 306" role="img" aria-labelledby="title desc">
+<title id="title">ColBERT 的 MaxSim 矩阵（据第 52 页机制自拟分数）</title>
+<desc id="desc">两行分别对应两个查询词元，均与段落的第 2 个词元最匹配。最大值 0.8 和 0.7 相加得 1.5。</desc>
+<rect width="522" height="306" rx="12" fill="#fbfdff"/>
+<g font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" text-anchor="middle" fill="#172f46">
+<text x="20" y="34" font-size="21" fill="#172f46" font-weight="700" text-anchor="start">一个候选段落，三个词元向量</text>
+<text x="506" y="34" font-size="18" fill="#086654" font-weight="700" text-anchor="end">逐行取最大</text>
+<text x="161" y="83" font-size="20" fill="#172f46" font-weight="650" text-anchor="middle">d₁</text>
+<text x="248" y="83" font-size="20" fill="#172f46" font-weight="650" text-anchor="middle">d₂</text>
+<text x="335" y="83" font-size="20" fill="#172f46" font-weight="650" text-anchor="middle">d₃</text>
+<text x="458" y="83" font-size="20" fill="#086654" font-weight="650" text-anchor="middle">最大值</text>
+<text x="57" y="131" font-size="19" fill="#154d88" font-weight="650" text-anchor="middle">查询 q₁</text>
+<rect x="122" y="97" width="78" height="52" rx="9" fill="#edf2f7"/><text x="161.0" y="130.7" font-size="22" fill="#405a71" font-weight="650" text-anchor="middle">0.2</text>
+<rect x="209" y="97" width="78" height="52" rx="9" fill="#d6f4eb"/><text x="248.0" y="130.7" font-size="22" fill="#086654" font-weight="650" text-anchor="middle">0.8</text>
+<rect x="296" y="97" width="78" height="52" rx="9" fill="#edf2f7"/><text x="335.0" y="130.7" font-size="22" fill="#405a71" font-weight="650" text-anchor="middle">0.1</text>
+<path d="M380 123 L404.0 123.0" stroke="#086654" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M412 123 L404.00 119.00 L404.00 127.00 Z" fill="#086654"/>
+<rect x="418" y="97" width="80" height="52" rx="9" fill="#d6f4eb"/><text x="458.0" y="130.7" font-size="22" fill="#086654" font-weight="650" text-anchor="middle">0.8</text>
+<text x="57" y="198" font-size="19" fill="#154d88" font-weight="650" text-anchor="middle">查询 q₂</text>
+<rect x="122" y="164" width="78" height="52" rx="9" fill="#edf2f7"/><text x="161.0" y="197.7" font-size="22" fill="#405a71" font-weight="650" text-anchor="middle">0.3</text>
+<rect x="209" y="164" width="78" height="52" rx="9" fill="#d6f4eb"/><text x="248.0" y="197.7" font-size="22" fill="#086654" font-weight="650" text-anchor="middle">0.7</text>
+<rect x="296" y="164" width="78" height="52" rx="9" fill="#edf2f7"/><text x="335.0" y="197.7" font-size="22" fill="#405a71" font-weight="650" text-anchor="middle">0.6</text>
+<path d="M380 190 L404.0 190.0" stroke="#086654" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M412 190 L404.00 186.00 L404.00 194.00 Z" fill="#086654"/>
+<rect x="418" y="164" width="80" height="52" rx="9" fill="#d6f4eb"/><text x="458.0" y="197.7" font-size="22" fill="#086654" font-weight="650" text-anchor="middle">0.7</text>
+<path d="M22 238 H500" stroke="#c0ceda" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="261" y="278" font-size="22" fill="#172f46" font-weight="700" text-anchor="middle">同一列可多次胜出：0.8 + 0.7 = 1.5</text>
+</g>
+</svg>

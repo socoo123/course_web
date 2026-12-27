@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="432" height="498" viewBox="0 0 432 498" role="img" aria-labelledby="title desc">
+<title id="title">先跑串行单体</title>
+<desc id="desc">日历 8 秒，房态 6 秒，整合 2 秒，合计 16 秒。</desc>
+<g font-family="system-ui, PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif">
+<rect x="0" y="0" width="432" height="498" rx="14" fill="#fbfcfc" stroke="#c5d3dc" stroke-width="1"/>
+<text x="20" y="32" font-size="21" fill="#172e41" font-weight="700" text-anchor="start">关键路径　/　墙钟秒数</text>
+<text x="412" y="32" font-size="16" fill="#226499" font-weight="650" text-anchor="end">1 / 5</text>
+<rect x="20" y="49" width="13" height="13" rx="3" fill="#226499" stroke="none" stroke-width="1"/>
+<text x="39" y="62" font-size="15" fill="#445e72" font-weight="600" text-anchor="start">日历</text>
+<rect x="110" y="49" width="13" height="13" rx="3" fill="#13846e" stroke="none" stroke-width="1"/>
+<text x="129" y="62" font-size="15" fill="#445e72" font-weight="600" text-anchor="start">房态</text>
+<rect x="194" y="49" width="13" height="13" rx="3" fill="#8a5418" stroke="none" stroke-width="1"/>
+<text x="213" y="62" font-size="15" fill="#445e72" font-weight="600" text-anchor="start">交接 / 分派</text>
+<rect x="336" y="49" width="13" height="13" rx="3" fill="#6651a2" stroke="none" stroke-width="1"/>
+<text x="355" y="62" font-size="15" fill="#445e72" font-weight="600" text-anchor="start">整合</text>
+<path d="M25 98V415" stroke="#c5d3dc" stroke-width="1" stroke-dasharray="3 3" fill="none"/>
+<text x="25" y="88" font-size="14" fill="#445e72" font-weight="500" text-anchor="middle">0</text>
+<path d="M67 98V415" stroke="#c5d3dc" stroke-width="1" stroke-dasharray="3 3" fill="none"/>
+<text x="67" y="88" font-size="14" fill="#445e72" font-weight="500" text-anchor="middle">2</text>
+<path d="M109 98V415" stroke="#c5d3dc" stroke-width="1" stroke-dasharray="3 3" fill="none"/>
+<text x="109" y="88" font-size="14" fill="#445e72" font-weight="500" text-anchor="middle">4</text>
+<path d="M151 98V415" stroke="#c5d3dc" stroke-width="1" stroke-dasharray="3 3" fill="none"/>
+<text x="151" y="88" font-size="14" fill="#445e72" font-weight="500" text-anchor="middle">6</text>
+<path d="M193 98V415" stroke="#c5d3dc" stroke-width="1" stroke-dasharray="3 3" fill="none"/>
+<text x="193" y="88" font-size="14" fill="#445e72" font-weight="500" text-anchor="middle">8</text>
+<path d="M235 98V415" stroke="#c5d3dc" stroke-width="1" stroke-dasharray="3 3" fill="none"/>
+<text x="235" y="88" font-size="14" fill="#445e72" font-weight="500" text-anchor="middle">10</text>
+<path d="M277 98V415" stroke="#c5d3dc" stroke-width="1" stroke-dasharray="3 3" fill="none"/>
+<text x="277" y="88" font-size="14" fill="#445e72" font-weight="500" text-anchor="middle">12</text>
+<path d="M319 98V415" stroke="#c5d3dc" stroke-width="1" stroke-dasharray="3 3" fill="none"/>
+<text x="319" y="88" font-size="14" fill="#445e72" font-weight="500" text-anchor="middle">14</text>
+<path d="M361 98V415" stroke="#c5d3dc" stroke-width="1" stroke-dasharray="3 3" fill="none"/>
+<text x="361" y="88" font-size="14" fill="#445e72" font-weight="500" text-anchor="middle">16</text>
+<path d="M403 98V415" stroke="#c5d3dc" stroke-width="1" stroke-dasharray="3 3" fill="none"/>
+<text x="403" y="88" font-size="14" fill="#445e72" font-weight="500" text-anchor="middle">18</text>
+<text x="23" y="117" font-size="16" fill="#172e41" font-weight="650" text-anchor="start">单体 · 串行</text>
+<text x="403" y="117" font-size="17" fill="#172e41" font-weight="700" text-anchor="end">16 秒</text>
+<rect x="25" y="125" width="167" height="23" rx="4" fill="#226499" stroke="none" stroke-width="1"/>
+<text x="109.0" y="142" font-size="15" fill="white" font-weight="650" text-anchor="middle">8</text>
+<rect x="193" y="125" width="125" height="23" rx="4" fill="#13846e" stroke="none" stroke-width="1"/>
+<text x="256.0" y="142" font-size="15" fill="white" font-weight="650" text-anchor="middle">6</text>
+<rect x="319" y="125" width="41" height="23" rx="4" fill="#6651a2" stroke="none" stroke-width="1"/>
+<text x="340.0" y="142" font-size="15" fill="white" font-weight="650" text-anchor="middle">2</text>
+<rect x="20" y="434" width="392" height="44" rx="8" fill="#eaf2fd" stroke="none" stroke-width="1"/>
+<text x="216" y="462" font-size="18" fill="#226499" font-weight="700" text-anchor="middle">依次等待：8 + 6 + 2 = 16</text>
+</g>
+</svg>

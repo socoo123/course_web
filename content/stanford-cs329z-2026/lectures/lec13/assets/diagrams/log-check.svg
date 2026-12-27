@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="432" height="474" viewBox="0 0 432 474" role="img" aria-labelledby="title desc">
+<title id="title">去重报告 · 从原件到交付</title>
+<desc id="desc">六行日志按服务和编号分成四组。最早时间与原件都要核验。</desc>
+<g font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, system-ui, sans-serif">
+<rect x="0" y="0" width="432" height="474" rx="15" fill="#f8fafc" stroke="none"/>
+<text x="19" y="30" text-anchor="start" fill="#455d70" font-size="15" font-weight="600">日志去重   /   读入 → 交付</text>
+<text x="412" y="30" text-anchor="end" fill="#185791" font-size="15" font-weight="600">全图</text>
+<text x="18" y="63" text-anchor="start" fill="#172f44" font-size="23" font-weight="600">六行，四个事件，两道验收</text>
+<rect x="18" y="79" width="396" height="1" rx="0" fill="#d6dfe6" stroke="none"/>
+<rect x="16" y="92" width="196" height="124" rx="10" fill="#ffffff" stroke="#cad9e3"/>
+<text x="30" y="116" text-anchor="start" fill="#455d70" font-size="16" font-weight="600">文件 1   ·   先读</text>
+<text x="30" y="142" text-anchor="start" fill="#172f44" font-size="17" font-weight="400">支付 A</text>
+<text x="195" y="142" text-anchor="end" fill="#172f44" font-size="17" font-weight="400">10:02</text>
+<text x="30" y="170" text-anchor="start" fill="#172f44" font-size="17" font-weight="400">搜索 A</text>
+<text x="195" y="170" text-anchor="end" fill="#172f44" font-size="17" font-weight="400">10:03</text>
+<text x="30" y="198" text-anchor="start" fill="#172f44" font-size="17" font-weight="400">支付 B</text>
+<text x="195" y="198" text-anchor="end" fill="#172f44" font-size="17" font-weight="400">10:05</text>
+<rect x="220" y="92" width="196" height="124" rx="10" fill="#ffffff" stroke="#cad9e3"/>
+<text x="234" y="116" text-anchor="start" fill="#455d70" font-size="16" font-weight="600">文件 2   ·   后读</text>
+<text x="234" y="142" text-anchor="start" fill="#172f44" font-size="17" font-weight="400">支付 A</text>
+<text x="399" y="142" text-anchor="end" fill="#172f44" font-size="17" font-weight="400">10:01</text>
+<text x="234" y="170" text-anchor="start" fill="#172f44" font-size="17" font-weight="400">支付 B</text>
+<text x="399" y="170" text-anchor="end" fill="#172f44" font-size="17" font-weight="400">10:04</text>
+<text x="234" y="198" text-anchor="start" fill="#172f44" font-size="17" font-weight="400">搜索 C</text>
+<text x="399" y="198" text-anchor="end" fill="#172f44" font-size="17" font-weight="400">10:08</text>
+<text x="19" y="246" text-anchor="start" fill="#455d70" font-size="16" font-weight="600">组合键</text>
+<text x="220" y="246" text-anchor="middle" fill="#455d70" font-size="16" font-weight="600">应交时间</text>
+<text x="347" y="246" text-anchor="middle" fill="#455d70" font-size="16" font-weight="600">取自</text>
+<rect x="16" y="252" width="400" height="27" rx="5" fill="#d6eee5" stroke="none"/>
+<text x="32" y="273" text-anchor="start" fill="#172f44" font-size="17" font-weight="600">支付 A</text>
+<text x="220" y="273" text-anchor="middle" fill="#066752" font-size="17" font-weight="600">10:01</text>
+<text x="347" y="273" text-anchor="middle" fill="#455d70" font-size="17" font-weight="400">文件 2</text>
+<rect x="16" y="282" width="400" height="27" rx="5" fill="#d6eee5" stroke="none"/>
+<text x="32" y="303" text-anchor="start" fill="#172f44" font-size="17" font-weight="600">支付 B</text>
+<text x="220" y="303" text-anchor="middle" fill="#066752" font-size="17" font-weight="600">10:04</text>
+<text x="347" y="303" text-anchor="middle" fill="#455d70" font-size="17" font-weight="400">文件 2</text>
+<rect x="16" y="312" width="400" height="27" rx="5" fill="#e9eef3" stroke="none"/>
+<text x="32" y="333" text-anchor="start" fill="#172f44" font-size="17" font-weight="600">搜索 A</text>
+<text x="220" y="333" text-anchor="middle" fill="#066752" font-size="17" font-weight="600">10:03</text>
+<text x="347" y="333" text-anchor="middle" fill="#455d70" font-size="17" font-weight="400">文件 1</text>
+<rect x="16" y="342" width="400" height="27" rx="5" fill="#e9eef3" stroke="none"/>
+<text x="32" y="363" text-anchor="start" fill="#172f44" font-size="17" font-weight="600">搜索 C</text>
+<text x="220" y="363" text-anchor="middle" fill="#066752" font-size="17" font-weight="600">10:08</text>
+<text x="347" y="363" text-anchor="middle" fill="#455d70" font-size="17" font-weight="400">文件 2</text>
+<rect x="16" y="390" width="400" height="68" rx="10" fill="#d6eee5" stroke="none"/>
+<text x="31" y="417" text-anchor="start" fill="#066752" font-size="18" font-weight="600">验收：四组时间相符，原件没有被动过</text>
+<text x="31" y="442" text-anchor="start" fill="#066752" font-size="16" font-weight="400">只验行数会放过错时间；只验结果会漏副作用。</text>
+</g>
+</svg>

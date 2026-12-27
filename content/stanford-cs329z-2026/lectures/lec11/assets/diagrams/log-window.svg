@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="432" height="530" viewBox="0 0 432 530" role="img" aria-labelledby="title desc">
+<title id="title">两张清单，同一个计数</title>
+<desc id="desc">UTC 日历给 R8、R9；本地日历给 R7、R8。</desc>
+<rect x="1" y="1" width="430" height="528" rx="14" fill="#f6f8fb" stroke="#cfdae4"/>
+<g font-family="Arial, PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif">
+<rect x="12" y="12" width="408" height="54" rx="10" fill="#14304b" stroke="none"/>
+<text x="26" y="47" text-anchor="start" font-size="21" font-weight="700" fill="#ffffff">正确答案 · 时间窗内去重</text>
+<text x="403" y="46" text-anchor="end" font-size="17" font-weight="700" fill="#bce8df">全图</text>
+<text x="41" y="98" text-anchor="middle" font-size="16" font-weight="660" fill="#435d73">请求</text>
+<text x="92" y="98" text-anchor="middle" font-size="16" font-weight="660" fill="#435d73">状态</text>
+<text x="169" y="98" text-anchor="middle" font-size="16" font-weight="660" fill="#435d73">UTC</text>
+<text x="272" y="98" text-anchor="middle" font-size="16" font-weight="660" fill="#435d73">UTC+8</text>
+<text x="376" y="98" text-anchor="middle" font-size="16" font-weight="660" fill="#435d73">判断</text>
+<rect x="11" y="112" width="410" height="42" rx="7" fill="#ffffff" stroke="none"/>
+<rect x="333" y="116" width="83" height="34" rx="7" fill="#edf2f7" stroke="none"/>
+<text x="40" y="140" text-anchor="middle" font-size="17" font-weight="700" fill="#14304b">R7</text>
+<text x="92" y="140" text-anchor="middle" font-size="17" font-weight="650" fill="#14304b">500</text>
+<text x="169" y="140" text-anchor="middle" font-size="16" font-weight="500" fill="#435d73">3/31 15:59</text>
+<text x="272" y="140" text-anchor="middle" font-size="16" font-weight="520" fill="#14304b">3/31 23:59</text>
+<text x="375" y="139" text-anchor="middle" font-size="16" font-weight="700" fill="#435d73">前一天</text>
+<rect x="11" y="159" width="410" height="42" rx="7" fill="#ffffff" stroke="none"/>
+<rect x="333" y="163" width="83" height="34" rx="7" fill="#d3f2e7" stroke="none"/>
+<text x="40" y="187" text-anchor="middle" font-size="17" font-weight="700" fill="#14304b">R7</text>
+<text x="92" y="187" text-anchor="middle" font-size="17" font-weight="650" fill="#14304b">500</text>
+<text x="169" y="187" text-anchor="middle" font-size="16" font-weight="500" fill="#435d73">3/31 16:02</text>
+<text x="272" y="187" text-anchor="middle" font-size="16" font-weight="520" fill="#14304b">4/01 00:02</text>
+<text x="375" y="186" text-anchor="middle" font-size="16" font-weight="700" fill="#086250">保留</text>
+<rect x="11" y="206" width="410" height="42" rx="7" fill="#ffffff" stroke="none"/>
+<rect x="333" y="210" width="83" height="34" rx="7" fill="#ffefd4" stroke="none"/>
+<text x="40" y="234" text-anchor="middle" font-size="17" font-weight="700" fill="#14304b">R7</text>
+<text x="92" y="234" text-anchor="middle" font-size="17" font-weight="650" fill="#14304b">500</text>
+<text x="169" y="234" text-anchor="middle" font-size="16" font-weight="500" fill="#435d73">3/31 16:03</text>
+<text x="272" y="234" text-anchor="middle" font-size="16" font-weight="520" fill="#14304b">4/01 00:03</text>
+<text x="375" y="233" text-anchor="middle" font-size="16" font-weight="700" fill="#895013">重复</text>
+<rect x="11" y="253" width="410" height="42" rx="7" fill="#ffffff" stroke="none"/>
+<rect x="333" y="257" width="83" height="34" rx="7" fill="#edf2f7" stroke="none"/>
+<text x="40" y="281" text-anchor="middle" font-size="17" font-weight="700" fill="#14304b">R10</text>
+<text x="92" y="281" text-anchor="middle" font-size="17" font-weight="650" fill="#14304b">200</text>
+<text x="169" y="281" text-anchor="middle" font-size="16" font-weight="500" fill="#435d73">4/01 07:00</text>
+<text x="272" y="281" text-anchor="middle" font-size="16" font-weight="520" fill="#14304b">4/01 15:00</text>
+<text x="375" y="280" text-anchor="middle" font-size="16" font-weight="700" fill="#435d73">非 5xx</text>
+<rect x="11" y="300" width="410" height="42" rx="7" fill="#ffffff" stroke="none"/>
+<rect x="333" y="304" width="83" height="34" rx="7" fill="#d3f2e7" stroke="none"/>
+<text x="40" y="328" text-anchor="middle" font-size="17" font-weight="700" fill="#14304b">R8</text>
+<text x="92" y="328" text-anchor="middle" font-size="17" font-weight="650" fill="#14304b">503</text>
+<text x="169" y="328" text-anchor="middle" font-size="16" font-weight="500" fill="#435d73">4/01 15:59</text>
+<text x="272" y="328" text-anchor="middle" font-size="16" font-weight="520" fill="#14304b">4/01 23:59</text>
+<text x="375" y="327" text-anchor="middle" font-size="16" font-weight="700" fill="#086250">保留</text>
+<rect x="11" y="347" width="410" height="42" rx="7" fill="#ffffff" stroke="none"/>
+<rect x="333" y="351" width="83" height="34" rx="7" fill="#edf2f7" stroke="none"/>
+<text x="40" y="375" text-anchor="middle" font-size="17" font-weight="700" fill="#14304b">R9</text>
+<text x="92" y="375" text-anchor="middle" font-size="17" font-weight="650" fill="#14304b">500</text>
+<text x="169" y="375" text-anchor="middle" font-size="16" font-weight="500" fill="#435d73">4/01 16:00</text>
+<text x="272" y="375" text-anchor="middle" font-size="16" font-weight="520" fill="#14304b">4/02 00:00</text>
+<text x="375" y="374" text-anchor="middle" font-size="16" font-weight="700" fill="#435d73">次日</text>
+<rect x="12" y="410" width="408" height="104" rx="10" fill="#edf2f7" stroke="none"/>
+<text x="216" y="449" text-anchor="middle" font-size="18" font-weight="650" fill="#983728">甲按 UTC 日历 → R8、R9</text>
+<text x="216" y="488" text-anchor="middle" font-size="21" font-weight="700" fill="#086250">按 UTC+8 日历 → R7、R8</text>
+</g>
+</svg>

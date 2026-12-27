@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="544" height="382" viewBox="0 0 544 382" role="img" aria-labelledby="title desc">
+<title id="title">GraphRAG 的全局问答路径（据第 34 页重绘，社群为示意）</title>
+<desc id="desc">离线得到社群和摘要。在线针对同一个问题从各摘要分别提取局部结论，再汇成全局回答。</desc>
+<rect width="544" height="382" rx="12" fill="#fbfdff"/>
+<g font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" text-anchor="middle" fill="#172f46">
+<text x="20" y="34" font-size="21" fill="#154d88" font-weight="700" text-anchor="start">建索引</text>
+<text x="524" y="34" font-size="19" fill="#405a71" font-weight="500" text-anchor="end">从实体和关系中找到两个社群</text>
+<rect x="20" y="54" width="240" height="100" rx="9" fill="#e2effc"/>
+<path d="M48 86 l46 -11 l-9 51 l-37 -40 M85 126 L117 102 L94 75" stroke="#154d88" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="48" cy="86" r="7" fill="#154d88"/>
+<circle cx="94" cy="75" r="7" fill="#154d88"/>
+<circle cx="85" cy="126" r="7" fill="#154d88"/>
+<circle cx="117" cy="102" r="7" fill="#154d88"/>
+<text x="191" y="110" font-size="20" fill="#154d88" font-weight="650" text-anchor="middle">甲的摘要</text>
+<path d="M140 155 L140.0 171.0" stroke="#154d88" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M140 179 L144.00 171.00 L136.00 171.00 Z" fill="#154d88"/>
+<rect x="20" y="181" width="240" height="46" rx="9" fill="#e2effc"/><text x="140.0" y="211.0" font-size="20" fill="#154d88" font-weight="650" text-anchor="middle">就同一问题问甲</text>
+<path d="M140 228 L140.0 241.0" stroke="#154d88" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M140 249 L144.00 241.00 L136.00 241.00 Z" fill="#154d88"/>
+<rect x="20" y="251" width="240" height="44" rx="9" fill="#edf2f7"/><text x="140.0" y="280.0" font-size="20" fill="#172f46" font-weight="650" text-anchor="middle">甲的局部结论</text>
+<path d="M140 296 L140.0 309.0" stroke="#405a71" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M140 317 L144.00 309.00 L136.00 309.00 Z" fill="#405a71"/>
+<rect x="284" y="54" width="240" height="100" rx="9" fill="#d6f4eb"/>
+<path d="M312 86 l46 -11 l-9 51 l-37 -40 M349 126 L381 102 L358 75" stroke="#086654" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="312" cy="86" r="7" fill="#086654"/>
+<circle cx="358" cy="75" r="7" fill="#086654"/>
+<circle cx="349" cy="126" r="7" fill="#086654"/>
+<circle cx="381" cy="102" r="7" fill="#086654"/>
+<text x="455" y="110" font-size="20" fill="#086654" font-weight="650" text-anchor="middle">乙的摘要</text>
+<path d="M404 155 L404.0 171.0" stroke="#086654" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M404 179 L408.00 171.00 L400.00 171.00 Z" fill="#086654"/>
+<rect x="284" y="181" width="240" height="46" rx="9" fill="#d6f4eb"/><text x="404.0" y="211.0" font-size="20" fill="#086654" font-weight="650" text-anchor="middle">就同一问题问乙</text>
+<path d="M404 228 L404.0 241.0" stroke="#086654" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M404 249 L408.00 241.00 L400.00 241.00 Z" fill="#086654"/>
+<rect x="284" y="251" width="240" height="44" rx="9" fill="#edf2f7"/><text x="404.0" y="280.0" font-size="20" fill="#172f46" font-weight="650" text-anchor="middle">乙的局部结论</text>
+<path d="M404 296 L404.0 309.0" stroke="#405a71" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M404 317 L408.00 309.00 L400.00 309.00 Z" fill="#405a71"/>
+<rect x="20" y="319" width="504" height="46" rx="9" fill="#ffeddc"/><text x="272.0" y="349.35" font-size="21" fill="#963e0e" font-weight="650" text-anchor="middle">结合问题，汇总各社群的结论</text>
+</g>
+</svg>

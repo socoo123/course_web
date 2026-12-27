@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="304" viewBox="0 0 560 304" role="img" aria-labelledby="title desc">
+<title id="title">原始 RAG 的两条证据分支（据第 14、16 页重绘）</title>
+<desc id="desc">同一个问题分别和甲、乙两段配对，对答案 y 的条件概率各乘检索权重，再把两个乘积相加。</desc>
+<rect width="560" height="304" rx="12" fill="#fbfdff"/>
+<g font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" text-anchor="middle" fill="#172f46">
+<rect x="18" y="16" width="524" height="46" rx="9" fill="#e2effc"/><text x="280.0" y="46.35" font-size="21" fill="#154d88" font-weight="650" text-anchor="middle">提问 x　→　查索引，选出候选段落</text>
+<path d="M143 63 L143.0 76.0" stroke="#405a71" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M143 84 L147.00 76.00 L139.00 76.00 Z" fill="#405a71"/>
+<rect x="18" y="86" width="250" height="96" rx="9" fill="#d6f4eb"/>
+<text x="143" y="115" font-size="20" fill="#086654" font-weight="650" text-anchor="middle">用 x 和段落甲生成</text>
+<text x="143" y="143" font-size="19" fill="#172f46" font-weight="500" text-anchor="middle">答案 y 的条件概率</text>
+<text x="143" y="170" font-size="19" fill="#172f46" font-weight="500" text-anchor="middle">× 检索器给甲的权重</text>
+<path d="M143 183 L143.0 196.0" stroke="#405a71" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M143 204 L147.00 196.00 L139.00 196.00 Z" fill="#405a71"/>
+<path d="M417 63 L417.0 76.0" stroke="#405a71" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M417 84 L421.00 76.00 L413.00 76.00 Z" fill="#405a71"/>
+<rect x="292" y="86" width="250" height="96" rx="9" fill="#d6f4eb"/>
+<text x="417" y="115" font-size="20" fill="#086654" font-weight="650" text-anchor="middle">用 x 和段落乙生成</text>
+<text x="417" y="143" font-size="19" fill="#172f46" font-weight="500" text-anchor="middle">答案 y 的条件概率</text>
+<text x="417" y="170" font-size="19" fill="#172f46" font-weight="500" text-anchor="middle">× 检索器给乙的权重</text>
+<path d="M417 183 L417.0 196.0" stroke="#405a71" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M417 204 L421.00 196.00 L413.00 196.00 Z" fill="#405a71"/>
+<rect x="18" y="206" width="524" height="48" rx="9" fill="#ffeddc"/><text x="280.0" y="237.35" font-size="21" fill="#963e0e" font-weight="650" text-anchor="middle">两路贡献相加，估计同一答案 y 的概率</text>
+<text x="280" y="285" font-size="19" fill="#405a71" font-weight="500" text-anchor="middle">换一个候选答案，再按同样方法打分</text>
+</g>
+</svg>
