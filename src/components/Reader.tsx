@@ -336,7 +336,8 @@ export function DocView({ path, what, onToc, extraRefs = [], missing, videoUrl, 
   // HashRouter 占用了片段。等异步正文挂载并为图片留好位置，再定位小节。
   useLayoutEffect(() => {
     if (!ref.current || file.status !== "ready" || (!section && !places)) return;
-    const place = `${path}:${key}`;
+    // 地址栏直接切换哈希时，不同小节可能共用同一个 history key。
+    const place = `${path}:${key}:${section ?? ""}`;
     const saved = places?.get(place);
     if (saved !== undefined) {
       window.scrollTo(0, saved);
