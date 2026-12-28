@@ -1,7 +1,7 @@
 ---
 source: John Yang · Stanford CS329Z · Fall 2026 · 10 月 28 日 · What Data Do Agents Need?
 video: Stanford Online · HbgZFwWj4vY · Lecture 10 · 1:24:37
-license: 课程、课件及所引作品归原作者。课堂逐段独立译述；英文原页仅供本机个人对照，未获整套公开转载许可。
+license: 课程、课件及所引作品归原作者。课堂逐段独立译述；在线原页由浏览器从斯坦福官网载入，未获整套公开转载许可。
 status: 节标题按英文转写面板定位讲述；课件时间取原片能辨认的整秒画面，优先全屏。第 19、21、46 页见教室投影，第 64 页只见投影局部。快翻另注实见时刻；未辨清的问话不补写成原话。
 ---
 

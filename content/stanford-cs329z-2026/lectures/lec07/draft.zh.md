@@ -1,7 +1,7 @@
 ---
 source: Michael Ryan · Stanford CS329Z · Fall 2026 · 第 7 讲 Agent Memory Architectures · 10 月 14 日
 video: Stanford Online · qh5tP6PBZ6U · 1:18:54
-license: 课堂与课件归原作者。中文为逐段整理译稿与独立读图说明；本机英文原页仅供个人对照，不公开分发。MemGPT v2 的署名、许可与改写范围见页底。
+license: 课堂与课件归原作者。中文为逐段整理译稿与独立读图说明；在线原页由浏览器从斯坦福官网载入，不公开分发。MemGPT v2 的署名、许可与改写范围见页底。
 status: 小节按原讲发言定位，课件时间取可辨认的画面样本，通常取全屏整秒；快翻可从所在秒开头回看。第 2 页画面未核，第 23 页仅见投影局部。听不清的提问不补写成原话。
 ---
 

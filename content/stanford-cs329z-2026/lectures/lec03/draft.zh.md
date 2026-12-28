@@ -1,6 +1,6 @@
 ---
 source: Diyi Yang · Stanford CS329Z · Fall 2026 · 第 3 讲 RAG + Agents · 9 月 30 日
-license: 课程与英文课件归原作者。课堂按发言顺序译述，中文注解与重绘图为本站整理。英文原页供本机个人学习对照，未获整套公开转载许可。
+license: 课程与英文课件归原作者。课堂按发言顺序译述，中文注解与重绘图为本站整理。在线原页由浏览器从斯坦福官网载入，未获整套公开转载许可。
 status: 小节时间对应讲述，课件块的时间取原讲可辨认的整秒画面，通常为首次全屏；第 7 页仅见投影局部。第 2 页是否出现未核。原站字幕不清处不补作逐字引语。
 ---
 
@@ -1738,7 +1738,7 @@ CRAG 换了个做法。如果我不想改生成器，能不能在检索器和生
 - Diyi Yang，Stanford CS329Z，Fall 2026，9 月 30 日。[课程表](https://cs329z.stanford.edu/)所列第 3 讲 [RAG + Agents 原课件](https://web.stanford.edu/class/cs329z/slides/lecture03.pdf)。编号按 PDF 的 **63 个物理页**；第 20 页之后印刷页脚跳到了 22，末页印作 64，不是又少看了一页。章节内的问答按实际讲述顺序编排，课件标出的几分钟是备课安排。
 - **录像与时间**：以页头 Stanford Online 原讲为准。原站英文人工字幕标出发言起点，区间右端用于衔接下一段，不是逐字音频边界。00:00 是片头定位，最后一个非空标记从 1:16:19 开始，1:16:26 是空标记。播放器实长约 1:16:30.54，页头按平台整秒时长显示 1:16:31。
 - **对照版本**：常青藤名校课的[英文原声、中英硬字幕版第 3 P](https://www.bilibili.com/video/BV19oWg67EKK/?p=3)仅供校读，不是官方入口。两站按整秒画面和部分转场对照，音轨只做了若干窗口的比对，不是逐字听校。点击课件块里的时间可回看相应画面；记录圈画时取画面中已经能看到它的时刻，不当作精确下笔时刻。
-- **图与原页**：左栏的 PPT 页码链接到官网原件。使用本机原页时可点图放大；无原图时显示英文关键词或例句。右栏是中文译注。块外是课堂译述，问答、现场说明和编者注另有标识。第 14、30、32、34、37、42、52 页的示意图依概念重绘，字母、示例矩阵和图中数字的取舍见各图说明。第 12 页的 DrQA 例子署 Chen 等（2017）；第 21 页的三种流程署 Gao 等；第 35 页的图数据示例署 Han 等；第 50 页的编码器原图署 Humeau 等。
+- **图与原页**：左栏的 PPT 页码链接到官网原件。点图可放大。没有本机原图时，浏览器直接显示官网 PDF 的对应页；不支持内嵌 PDF 时保留英文关键词或例句。右栏是中文译注。块外是课堂译述，问答、现场说明和编者注另有标识。第 14、30、32、34、37、42、52 页的示意图依概念重绘，字母、示例矩阵和图中数字的取舍见各图说明。第 12 页的 DrQA 例子署 Chen 等（2017）；第 21 页的三种流程署 Gao 等；第 35 页的图数据示例署 Han 等；第 50 页的编码器原图署 Humeau 等。
 - **第 14–20 页**：Lewis 等，[Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks](https://arxiv.org/abs/2005.11401)，NeurIPS 2020，§2.1–2.5、§3.1、§4.1、§4.3。区分按序列或按词元求和、训练时固定的文档侧、问答精确匹配与出题的人评。第 14 页括注年份与课表不同，这里按会议年份。
 - **第 26–31 页**：Anthropic，[Introducing Contextual Retrieval](https://www.anthropic.com/research/contextual-retrieval)，2024，Implementing、Methodology、Performance improvements；Günther 等，[Late Chunking](https://arxiv.org/abs/2409.04701)，§3、§4.1–4.3，图区分普通切块与长文方案。
 - **第 32–38 页**：Sarthi 等，[RAPTOR](https://proceedings.iclr.cc/paper_files/paper/2024/file/8a2acd174940dbca361a6398a4f9df91-Paper-Conference.pdf)，ICLR 2024，树的构建与两种查询策略（第 32 页括注为 2025，链接是 2024 年会议版）；Edge 等，[From Local to Global](https://arxiv.org/abs/2404.16130)，§3.1.5–3.1.6，社区报告与全局问答；Malkov 与 Yashunin，[HNSW](https://arxiv.org/abs/1603.09320)，算法 1、2、4 的插入、分层搜索和选边。

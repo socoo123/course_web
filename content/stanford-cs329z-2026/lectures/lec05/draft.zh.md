@@ -1,7 +1,7 @@
 ---
 source: Michael Ryan · Stanford CS329Z · Fall 2026 · 10 月 7 日 · Frameworks & Orchestration
 video: Stanford Online · q0Q-Hy8TTps · 1:17:14
-license: 课堂独立译述，中文注解为本站整理。课件仅作本机个人对照，不公开分发英文原页、课堂截图或字幕。
+license: 课堂独立译述，中文注解为本站整理。在线原页由浏览器从斯坦福官网载入，不公开分发英文原页、课堂截图或字幕。
 status: 小节依原片讲述计时；备用页就近配读，投影只闪过局部时另标，未核页不填切换时间。课外阅读和编者核算与现场分开。
 ---
 
@@ -2402,7 +2402,7 @@ Langfuse 也能把时间拉长：最近是不是稳定，什么时候变贵了�
 ## 引用与来源
 
 - [Stanford CS329Z · Fall 2026 · 10 月 7 日课表](https://cs329z.stanford.edu/)，Michael Ryan 主讲。Stanford Online，*DSPy vs. LangGraph: AI Agent Frameworks Explained*，视频 ID `q0Q-Hy8TTps`，1:17:14。讲述按官方英文人工字幕和画面逐段整理，问句不清处以可辨内容和教师复述为限。常青藤名校课的中英字幕版 BV19oWg67EKK 第 5 P 只用于交叉校读。
-- Diyi Yang、Michael Ryan、John Yang，[Frameworks & Orchestration，官方课件](https://web.stanford.edu/class/cs329z/slides/lecture05.pdf)，132 个物理页。标时取可辨画面，通常为清晰整页；备用页的“局部快翻”取讲台投影的一次可辨取样，不是当时讲完该页。“跳转”从取样所在的整秒开始播放，“实见”保留画面取样的十分位。分隔页只有页脚可见时不凭前后顺序断定页码。英文原件仅供本机对照；视频、课件、第三方图片与字幕各归原权利人，未获公开整套转载许可。
+- Diyi Yang、Michael Ryan、John Yang，[Frameworks & Orchestration，官方课件](https://web.stanford.edu/class/cs329z/slides/lecture05.pdf)，132 个物理页。标时取可辨画面，通常为清晰整页；备用页的“局部快翻”取讲台投影的一次可辨取样，不是当时讲完该页。“跳转”从取样所在的整秒开始播放，“实见”保留画面取样的十分位。分隔页只有页脚可见时不凭前后顺序断定页码。在线原页由浏览器从斯坦福官网载入；视频、课件、第三方图片与字幕各归原权利人，未获公开整套转载许可。
 - [cs329z · lecture5-frameworks · 4e41828](https://github.com/cs329z/lecture5-frameworks/tree/4e418289b3032cb960984250395525eb91ae25c2)，2026-10-07 版本，`lecture5.ipynb` 三部分和 `tinycal/sdk.py`。仓库 [MIT 许可](https://github.com/cs329z/lecture5-frameworks/blob/4e418289b3032cb960984250395525eb91ae25c2/LICENSE) 仅针对该仓库。代码细节按此版本补读；没有把缓存速度当新运行时间。
 - **指定阅读**：Omar Khattab 等，[DSPy: Compiling Declarative Language Model Calls into Self-Improving Pipelines](https://arxiv.org/pdf/2310.03714v1)，2023-10-05 的 v1 初稿，第 4–9 页 §3.1–6、脚注 4 与表 1。课表列 ICLR 2024，文中实验数值用上述固定初稿。[条目许可](http://arxiv.org/licenses/nonexclusive-distrib/1.0/) 不等于公开翻译授权。北、南馆反例是编者自拟。
 - **指定阅读**：LangChain，[LangGraph overview](https://docs.langchain.com/oss/python/langgraph/overview)，产品层次与最小图；Melissa Z. Pan 等，[HarnessTax: How Much Does the Harness Matter for Coding Agents?](https://arena.ai/blog/coding-agents-harness-tax)，2026，费用与正确率、极简框架和结尾限制。文中比较表据课件第 86 页所截四组数据，不把文章另一基准的平均数混入本图。

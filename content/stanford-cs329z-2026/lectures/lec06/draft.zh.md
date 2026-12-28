@@ -1,7 +1,7 @@
 ---
 source: Michael Ryan · Stanford CS329Z · Fall 2026 · 第 6 讲 Agent Design Patterns and Scaffolds · 10 月 12 日
 video: Stanford Online · JC_pLC5EX_w · 1:16:51
-license: 独立中文译述、注解和自绘示意。英文课件仅供本机个人学习，未获整套公开转载许可。
+license: 独立中文译述、注解和自绘示意。在线原页由浏览器从斯坦福官网载入，未获整套公开转载许可。
 status: 小节按讲述定位，卡片以原讲实见画面为准，通常取全屏整秒。第 2、53、72 页仅见投影局部；第 84 页只见分段线，标题画面未核。快翻回放从所在整秒起。提问有缺词处据讲师复述整理。
 ---
 
@@ -1764,4 +1764,4 @@ MemGPT 的例子里，聊着聊着用户提到男友 James 给自己烤了生日
 - **课件案例，编者交叉校读。** Yijia Shao 等，[Assisting in Writing Wikipedia-like Articles From Scratch with Large Language Models](https://arxiv.org/pdf/2402.14207v2)（2024），§3、§§4.3–4.4、表 2、附录 B；Jon Saad-Falcon 等，[An Architecture Search Framework for Inference-Time Techniques](https://arxiv.org/pdf/2409.15254v6)（2025 版），图 1、2、15。
 - **自查与验证。** Jie Huang 等，[Large Language Models Cannot Self-Correct Reasoning Yet](https://arxiv.org/pdf/2310.01798v2)（2024 版），表 5；Zhibin Gou 等，[CRITIC: Large Language Models Can Self-Correct with Tool-Interactive Critiquing](https://arxiv.org/pdf/2305.11738v4)（ICLR 2024），表 1、图 3。课件第 42 页页脚仍指向前篇，图与结果按后篇核对。
 - **计划与上下文。** Binfeng Xu 等，[ReWOO: Decoupling Reasoning from Observations for Efficient Augmented Language Models](https://arxiv.org/pdf/2305.18323v1)（2023），图 1、3 和表 2；Sehoon Kim 等，[An LLM Compiler for Parallel Function Calling](https://arxiv.org/pdf/2312.04511v3)（2024 版），表 1 及表注；Tobias Lindenbauer 等，[The Complexity Trap: Simple Observation Masking Is as Efficient as LLM Summarization for Agent Context Management](https://arxiv.org/pdf/2508.21433v3)（2025），图 1–3、表 1。Pi 的默认行为按课堂第 77–83 页当时所示，不视为其他发行版的保证。
-- 视频、字幕、课件和论文分别归各权利人。这里是按讲授顺序独立整理的中文译述，删除口头重复，不作逐字引文。原页仅限本机个人对照，公开版不转载原页、视频画面、字幕或论文整表。
+- 视频、字幕、课件和论文分别归各权利人。这里是按讲授顺序独立整理的中文译述，删除口头重复，不作逐字引文。在线原页由浏览器从斯坦福官网载入，公开版不转载原页、视频画面、字幕或论文整表。

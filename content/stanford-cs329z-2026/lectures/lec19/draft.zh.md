@@ -1,7 +1,7 @@
 ---
 source: Diyi Yang · Stanford CS329Z · Fall 2026 · 12 月 2 日 · Proactive Agents
 video: Stanford Online · qGPH0rxoBwE · 1:02:09
-license: 原课与图表归原作者，中文为独立逐段译述和注解。英文原页仅供个人本机对照。
+license: 原课与图表归原作者，中文为独立逐段译述和注解。在线原页由浏览器从斯坦福官网载入。
 status: 标题时间按原讲发言，卡片取全屏可辨的整秒，局部与渐显另注。第 2 页画面未核。末段投影页脚与官方 PDF 不同，下文统一按 PDF 物理页。部分提问按可辨内容及老师复述整理。
 ---
 
@@ -1340,4 +1340,4 @@ Qwen 从 56% 降到约 50%，听上去很好。可这也意味着，模型提供
 - 指定阅读：Omar Shaikh 等，[Creating General User Models from Computer Use](https://arxiv.org/abs/2505.10831v1)，2025，§4.3 式 1–4、§5 图 4 与修订机制、§6 表 1 和图 5–6、§7–8 审计局限与试用。引用固定预印本，页码不与会议版混用。
 - 课表选读：Omar Shaikh 等，[Learning Next Action Predictors from Human-Computer Interaction](https://arxiv.org/abs/2603.05923v1)，2026，§3.3 手机子样本、§4.1–4.2 检索与奖励、§5–6 实验切分和表 3–5。[OpenClaw](https://github.com/openclaw/openclaw) 是另一个选读入口；网关与按需推理部分按课堂场景说明，不是对当前仓库的实现审计。
 - 图表补充：第 8 页链接指向 Valerie Chen 等，[Need Help? Designing Proactive AI Assistants for Programming](https://arxiv.org/abs/2410.04596)，编程助手实验，柱高按课件读图。第 46–50、55–56 页对照 Yijia Shao 等，[Deep Personalization 项目页](https://nvlabs.github.io/deep-personalization/)，2026，图 1、2、4 以及 A week with Coco，区分回放测量、现场部署均值和一周用户研究。
-- 原视频、字幕、英文课件与论文插图各归权利人。未见整套公开转载授权；本页不转载视频、字幕、课堂截图或论文图，英文原页只供本机学习对照。
+- 原视频、字幕、英文课件与论文插图各归权利人。未见整套公开转载授权；本页不转载视频、字幕、课堂截图或论文图，在线原页由浏览器从斯坦福官网载入。

@@ -1,7 +1,7 @@
 ---
 source: John Yang · Stanford CS329Z · Fall 2026 · 11 月 4 日 · Evaluation Fundamentals & Benchmark Design
 video: Stanford Online · _iVIugwpiUI · 1:21:11
-license: 课堂和英文课件归原作者。中文按原讲逐段译述；英文原页仅供本机学习对照，未获整套公开再发布许可。
+license: 课堂和英文课件归原作者。中文按原讲逐段译述；在线原页由浏览器从斯坦福官网载入，未获整套公开再发布许可。
 status: 小节按英文面板定位发言，卡片标原片可辨认的整秒画面，优先全屏。第 21、38、51、55 页只见现场投影。第 63–71 页为课件续读。48:06 的问句无法辨清，保留回答。
 ---
 
@@ -1515,4 +1515,4 @@ SWE-rebench、SWE-bench Live、LiveCodeBench 一类工作还会不断刷新索�
 - [Stanford CS329Z · Fall 2026 课表](https://cs329z.stanford.edu/)，11 月 4 日，Evaluation Fundamentals & Benchmark Design。按课表顺序为本站第 13 讲；Stanford Online 录像题名中的 Lecture 12 与 [lecture13.pdf](https://web.stanford.edu/class/cs329z/slides/lecture13.pdf) 封面标题相符，不能用视频标题里的编号另找课件。课件署名 Diyi Yang、Michael Ryan、John Yang。
 - 课堂按 John Yang 讲授顺序独立译述。对照官方英文字幕面板、播放器画面及[常青藤名校课的双语转载 P13](https://www.bilibili.com/video/BV19oWg67EKK/?p=13)的画面和硬字幕。后者不是官方入口。术语按本课写法整理为 ReAct、GEPA、DSPy、mini-SWE-agent、AIR-Bench、ALFWorld 等。英文面板未辨出的词不当作逐字引语。老师所说的“下次”是内容预告，课表在模型裁判课之前还排有访谈。
 - **课表指定**：Yuxuan Zhu 等，[Establishing Best Practices for Building Rigorous Agentic Benchmarks](https://arxiv.org/html/2507.02825v1)，2025，v1。[§4.1、图 2](https://arxiv.org/html/2507.02825v1#S4.SS1)、[§4.2、图 3](https://arxiv.org/html/2507.02825v1#S4.SS2)、[§4.3、图 4](https://arxiv.org/html/2507.02825v1#S4.SS3)、[§5.1、图 5](https://arxiv.org/html/2507.02825v1#S5.SS1)。末节为独立解读。课表把 Press 的基准设计文章、Polo 等的 tinyBenchmarks 另列为选读，不当作本讲发言。
-- 未见允许整套公开再发布的授权。原课件仅作本机学习对照；正文是中文译述、读图与补充说明。图表所列模型和成绩属于课件实例或当时的榜单截面，不代表当前排名。
+- 未见允许整套公开再发布的授权。在线原页由浏览器从斯坦福官网载入；正文是中文译述、读图与补充说明。图表所列模型和成绩属于课件实例或当时的榜单截面，不代表当前排名。

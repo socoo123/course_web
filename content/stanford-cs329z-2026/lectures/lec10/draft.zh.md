@@ -1,7 +1,7 @@
 ---
 source: Alex Shaw、Ryan Marten · Stanford CS329Z · Fall 2026 · Guest Lecture: Terminal-Bench · 10 月 26 日
 video: Stanford Online · 7GW-9ug2nvw · 1:13:23
-license: 讲授、原片和课件归各权利人。以下为逐段整理译稿和独立注解，不是逐字字幕。英文原页仅供本机对照。
+license: 讲授、原片和课件归各权利人。以下为逐段整理译稿和独立注解，不是逐字字幕。在线原页由浏览器从斯坦福官网载入。
 status: 小节时间按发言划分；卡片取原站能辨认整页的整秒，含短暂回翻，非帧级切点。第 30 页画面未核，第 55、58 页同图。39:24–41:54 仅述风险和防守；问答不清处随文标出。
 ---
 
