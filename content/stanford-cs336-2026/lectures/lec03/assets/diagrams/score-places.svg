@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 622 260" width="622" height="260" role="img" aria-labelledby="name detail">
+<title id="name">两次把分数变成比例，分的对象不同</title><desc id="detail">左边是注意力头在两个可见位置之间分配权重，右边是输出层在两个候选词之间分配概率。两组比例分别自拟，不能直接换算。</desc>
+<defs></defs>
+<rect width="100%" height="100%" fill="#ffffff" rx="12"/>
+<g font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',sans-serif" style="font-variant-numeric:tabular-nums">
+<text x="20" y="34" font-size="22" font-weight="600" fill="#08786e" text-anchor="start">注意力层</text>
+<text x="20" y="70" font-size="19" font-weight="600" fill="#192e46" text-anchor="start">问：刚才读了哪些位置？</text>
+<text x="20" y="121" font-size="17" font-weight="600" fill="#192e46" text-anchor="start">第 3 格</text>
+<rect x="91" y="103" width="146" height="25" rx="4" fill="#dcf4ee" stroke="none" stroke-width="1.5"/>
+<rect x="91" y="103" width="109.5" height="25" rx="4" fill="#08786e" stroke="none" stroke-width="1.5"/>
+<text x="286" y="122" font-size="17" font-weight="650" fill="#08786e" text-anchor="end">75%</text>
+<text x="20" y="165" font-size="17" font-weight="600" fill="#192e46" text-anchor="start">第 6 格</text>
+<rect x="91" y="147" width="146" height="25" rx="4" fill="#dcf4ee" stroke="none" stroke-width="1.5"/>
+<rect x="91" y="147" width="36.5" height="25" rx="4" fill="#08786e" stroke="none" stroke-width="1.5"/>
+<text x="286" y="166" font-size="17" font-weight="650" fill="#08786e" text-anchor="end">25%</text>
+<path d="M20 199L289 199" stroke="#c7d5e2" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<text x="20" y="232" font-size="18" font-weight="600" fill="#08786e" text-anchor="start">QK 归一化管打分前的尺度</text>
+<text x="327" y="34" font-size="22" font-weight="600" fill="#5146ad" text-anchor="start">输出层</text>
+<text x="327" y="70" font-size="19" font-weight="600" fill="#192e46" text-anchor="start">问：接下来写哪个词？</text>
+<text x="327" y="121" font-size="17" font-weight="600" fill="#192e46" text-anchor="start">热茶</text>
+<rect x="398" y="103" width="146" height="25" rx="4" fill="#ece9ff" stroke="none" stroke-width="1.5"/>
+<rect x="398" y="103" width="102.2" height="25" rx="4" fill="#5146ad" stroke="none" stroke-width="1.5"/>
+<text x="593" y="122" font-size="17" font-weight="650" fill="#5146ad" text-anchor="end">70%</text>
+<text x="327" y="165" font-size="17" font-weight="600" fill="#192e46" text-anchor="start">冰水</text>
+<rect x="398" y="147" width="146" height="25" rx="4" fill="#ece9ff" stroke="none" stroke-width="1.5"/>
+<rect x="398" y="147" width="43.8" height="25" rx="4" fill="#5146ad" stroke="none" stroke-width="1.5"/>
+<text x="593" y="166" font-size="17" font-weight="650" fill="#5146ad" text-anchor="end">30%</text>
+<path d="M327 199L596 199" stroke="#c7d5e2" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<text x="327" y="232" font-size="18" font-weight="600" fill="#5146ad" text-anchor="start">z-loss 管输出分数的整体偏移</text>
+<path d="M306 22L306 240" stroke="#c7d5e2" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 6"/>
+</g>
+</svg>

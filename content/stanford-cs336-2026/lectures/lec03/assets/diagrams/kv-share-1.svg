@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 454 448" width="454" height="448" role="img" aria-labelledby="name detail">
+<title id="name">1 / 4　MHA：每头一组</title><desc id="detail">六个查询头分别读取自己的键和值，共需 12 KiB。</desc>
+<defs></defs>
+<rect width="100%" height="100%" fill="#ffffff" rx="12"/>
+<g font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',sans-serif" style="font-variant-numeric:tabular-nums">
+<text x="22" y="32" font-size="22" font-weight="600" fill="#5146ad" text-anchor="start">6 个查询头</text>
+<text x="431" y="31" font-size="17" font-weight="600" fill="#50667a" text-anchor="end">一条订单 · 8 格 · 4 层</text>
+<path d="M47 95 C47 131 47 129 47 164" stroke="#08786e" stroke-width="2.8" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<rect x="21" y="56" width="52" height="39" rx="6" fill="#ece9ff" stroke="none" stroke-width="1.5"/>
+<text x="47" y="81.96000000000001" font-size="19" font-weight="650" fill="#5146ad" text-anchor="middle">Q1</text>
+<path d="M119 95 C119 131 119 129 119 164" stroke="#08786e" stroke-width="2.8" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<rect x="93" y="56" width="52" height="39" rx="6" fill="#ece9ff" stroke="none" stroke-width="1.5"/>
+<text x="119" y="81.96000000000001" font-size="19" font-weight="650" fill="#5146ad" text-anchor="middle">Q2</text>
+<path d="M191 95 C191 131 191 129 191 164" stroke="#08786e" stroke-width="2.8" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<rect x="165" y="56" width="52" height="39" rx="6" fill="#ece9ff" stroke="none" stroke-width="1.5"/>
+<text x="191" y="81.96000000000001" font-size="19" font-weight="650" fill="#5146ad" text-anchor="middle">Q3</text>
+<path d="M263 95 C263 131 263 129 263 164" stroke="#08786e" stroke-width="2.8" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<rect x="237" y="56" width="52" height="39" rx="6" fill="#ece9ff" stroke="none" stroke-width="1.5"/>
+<text x="263" y="81.96000000000001" font-size="19" font-weight="650" fill="#5146ad" text-anchor="middle">Q4</text>
+<path d="M335 95 C335 131 335 129 335 164" stroke="#08786e" stroke-width="2.8" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<rect x="309" y="56" width="52" height="39" rx="6" fill="#ece9ff" stroke="none" stroke-width="1.5"/>
+<text x="335" y="81.96000000000001" font-size="19" font-weight="650" fill="#5146ad" text-anchor="middle">Q5</text>
+<path d="M407 95 C407 131 407 129 407 164" stroke="#08786e" stroke-width="2.8" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<rect x="381" y="56" width="52" height="39" rx="6" fill="#ece9ff" stroke="none" stroke-width="1.5"/>
+<text x="407" y="81.96000000000001" font-size="19" font-weight="650" fill="#5146ad" text-anchor="middle">Q6</text>
+<circle cx="47" cy="164" r="4" fill="#08786e" stroke="none" stroke-width="2"/>
+<rect x="19" y="166" width="56" height="50" rx="6" fill="#08786e" stroke="none" stroke-width="1.5"/>
+<text x="47" y="197" font-size="19" font-weight="650" fill="#fff" text-anchor="middle">KV</text>
+<circle cx="119" cy="164" r="4" fill="#08786e" stroke="none" stroke-width="2"/>
+<rect x="91" y="166" width="56" height="50" rx="6" fill="#08786e" stroke="none" stroke-width="1.5"/>
+<text x="119" y="197" font-size="19" font-weight="650" fill="#fff" text-anchor="middle">KV</text>
+<circle cx="191" cy="164" r="4" fill="#08786e" stroke="none" stroke-width="2"/>
+<rect x="163" y="166" width="56" height="50" rx="6" fill="#08786e" stroke="none" stroke-width="1.5"/>
+<text x="191" y="197" font-size="19" font-weight="650" fill="#fff" text-anchor="middle">KV</text>
+<circle cx="263" cy="164" r="4" fill="#08786e" stroke="none" stroke-width="2"/>
+<rect x="235" y="166" width="56" height="50" rx="6" fill="#08786e" stroke="none" stroke-width="1.5"/>
+<text x="263" y="197" font-size="19" font-weight="650" fill="#fff" text-anchor="middle">KV</text>
+<circle cx="335" cy="164" r="4" fill="#08786e" stroke="none" stroke-width="2"/>
+<rect x="307" y="166" width="56" height="50" rx="6" fill="#08786e" stroke="none" stroke-width="1.5"/>
+<text x="335" y="197" font-size="19" font-weight="650" fill="#fff" text-anchor="middle">KV</text>
+<circle cx="407" cy="164" r="4" fill="#08786e" stroke="none" stroke-width="2"/>
+<rect x="379" y="166" width="56" height="50" rx="6" fill="#08786e" stroke="none" stroke-width="1.5"/>
+<text x="407" y="197" font-size="19" font-weight="650" fill="#fff" text-anchor="middle">KV</text>
+<text x="227" y="250" font-size="19" font-weight="650" fill="#192e46" text-anchor="middle">每个查询头单独一组，共 6 组</text>
+<path d="M21 266L431 266" stroke="#c7d5e2" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<text x="22" y="301" font-size="18" font-weight="650" fill="#192e46" text-anchor="start">MHA</text>
+<rect x="86" y="282" width="39" height="25" rx="4" fill="#08786e" stroke="none" stroke-width="1.5"/>
+<rect x="129" y="282" width="39" height="25" rx="4" fill="#08786e" stroke="none" stroke-width="1.5"/>
+<rect x="172" y="282" width="39" height="25" rx="4" fill="#08786e" stroke="none" stroke-width="1.5"/>
+<rect x="215" y="282" width="39" height="25" rx="4" fill="#08786e" stroke="none" stroke-width="1.5"/>
+<rect x="258" y="282" width="39" height="25" rx="4" fill="#08786e" stroke="none" stroke-width="1.5"/>
+<rect x="301" y="282" width="39" height="25" rx="4" fill="#08786e" stroke="none" stroke-width="1.5"/>
+<text x="430" y="302" font-size="20" font-weight="700" fill="#192e46" text-anchor="end">12 KiB</text>
+<text x="22" y="344" font-size="18" font-weight="500" fill="#50667a" text-anchor="start">GQA</text>
+<rect x="86" y="325" width="39" height="25" rx="4" fill="#aabdc8" stroke="none" stroke-width="1.5"/>
+<rect x="129" y="325" width="39" height="25" rx="4" fill="#aabdc8" stroke="none" stroke-width="1.5"/>
+<rect x="172" y="325" width="39" height="25" rx="4" fill="#f3f6fa" stroke="none" stroke-width="1.5"/>
+<rect x="215" y="325" width="39" height="25" rx="4" fill="#f3f6fa" stroke="none" stroke-width="1.5"/>
+<rect x="258" y="325" width="39" height="25" rx="4" fill="#f3f6fa" stroke="none" stroke-width="1.5"/>
+<rect x="301" y="325" width="39" height="25" rx="4" fill="#f3f6fa" stroke="none" stroke-width="1.5"/>
+<text x="430" y="345" font-size="20" font-weight="500" fill="#50667a" text-anchor="end">4 KiB</text>
+<text x="22" y="387" font-size="18" font-weight="500" fill="#50667a" text-anchor="start">MQA</text>
+<rect x="86" y="368" width="39" height="25" rx="4" fill="#aabdc8" stroke="none" stroke-width="1.5"/>
+<rect x="129" y="368" width="39" height="25" rx="4" fill="#f3f6fa" stroke="none" stroke-width="1.5"/>
+<rect x="172" y="368" width="39" height="25" rx="4" fill="#f3f6fa" stroke="none" stroke-width="1.5"/>
+<rect x="215" y="368" width="39" height="25" rx="4" fill="#f3f6fa" stroke="none" stroke-width="1.5"/>
+<rect x="258" y="368" width="39" height="25" rx="4" fill="#f3f6fa" stroke="none" stroke-width="1.5"/>
+<rect x="301" y="368" width="39" height="25" rx="4" fill="#f3f6fa" stroke="none" stroke-width="1.5"/>
+<text x="430" y="388" font-size="20" font-weight="500" fill="#50667a" text-anchor="end">2 KiB</text>
+<text x="227" y="426" font-size="18" font-weight="600" fill="#50667a" text-anchor="middle">每个实心格代表一组，各占 2 KiB</text>
+</g>
+</svg>

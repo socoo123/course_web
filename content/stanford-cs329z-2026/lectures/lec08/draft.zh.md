@@ -9,23 +9,21 @@ status: 小节按讲述时间，卡片按原片可辨画面，优先清晰全屏
 
 <style>
 main > .max-w-prose:has(.rag-ppt) {max-width:54rem}
-.reading .rag-ppt {border:0; border-radius:0; background:rgb(var(--surface-2) / .75); color:rgb(var(--ink-2))}
-.rag-ppt .slide-copy {padding:1.1em 1.25em}
-.rag-pair {display:grid; grid-template-columns:55% minmax(0,1fr); gap:1.5rem; align-items:center}
-.rag-pair header {line-height:1.45; color:rgb(var(--ink)); overflow-wrap:normal}
-.rag-pair header > div {display:flex; align-items:center; flex-wrap:wrap; gap:0 .9rem; font-size:14px; color:rgb(var(--ink-2)); margin-top:.25rem}
-.reading .rag-pair .study-figure.art {margin:0}
-.rag-pair .figure-open img {width:100%}
+.reading .rag-ppt {border:0; border-radius:0; background:none; color:rgb(var(--ink-2))}
+.rag-ppt .slide-copy {padding:0; font-size:.9em; line-height:1.75}
+.rag-pair header {line-height:1.45; color:rgb(var(--ink)); overflow-wrap:anywhere}
+.rag-pair header > div {display:flex; align-items:center; flex-wrap:wrap; gap:0 .9rem; min-height:2.5rem; font-size:14px; color:rgb(var(--ink-2))}
+.reading .rag-pair .study-figure {margin:0}
+.reading .rag-pair .figure-open img {width:100%; height:auto; max-height:none; border:1px solid rgb(var(--line)); border-radius:6px}
+.rag-pair .figure-open:focus-visible {outline:2px solid rgb(var(--course)); outline-offset:3px}
 .rag-pair header:has(.art) > span {display:none}
-.rag-pair:not(:has(.art)) {grid-template-columns:28% minmax(0,1fr); align-items:start}
+.rag-pair header:has(.art) > div::after {content:"点图放大"; margin-left:auto; color:rgb(var(--course))}
+.reading .rag-pair > div,
+.reading .rag-ppt .slide-copy > :not(.rag-pair) {margin-block:0; padding:.45em 1em; border-inline-start:3px solid rgb(var(--course) / .6); background:rgb(var(--course) / .05)}
+.reading .rag-pair > div {padding-top:.75em}
 .reading .rag-pair h4 {color:rgb(var(--ink)); font-size:1.04em; text-wrap:pretty}
 .reading .rag-pair :is(p,ul):last-child {margin-bottom:0}
 .reading .rag-ppt .text-sm {line-height:1.7}
-@media (max-width:640px) {
-.rag-ppt .slide-copy {padding:1em}
-.rag-ppt .rag-pair {grid-template-columns:minmax(0,1fr); gap:.75rem}
-.rag-pair header {overflow-wrap:anywhere}
-}
 </style>
 
 ## 一万个智能体离我们有多远？

@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 321" width="620" height="321" role="img" aria-labelledby="name detail">
+<title id="name">同一层里，MLP 读的是哪一版？</title><desc id="detail">串行先把注意力结果加回输入，再交给 MLP；并行时输入分别送往两支，最后与原输入汇合。此图省略归一化。</desc>
+<defs><marker id="a08786e" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#08786e"/></marker><marker id="a5146ad" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#5146ad"/></marker><marker id="a50667a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#50667a"/></marker></defs>
+<rect width="100%" height="100%" fill="#ffffff" rx="12"/>
+<g font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',sans-serif" style="font-variant-numeric:tabular-nums">
+<text x="24" y="37" font-size="23" font-weight="600" fill="#5146ad" text-anchor="start">串行</text>
+<text x="110" y="37" font-size="21" font-weight="550" fill="#192e46" text-anchor="start">加工刚读到的信息</text>
+<rect x="22" y="59" width="80" height="48" rx="6" fill="#f3f6fa" stroke="none" stroke-width="1.5"/>
+<text x="62" y="89.8" font-size="20" font-weight="650" fill="#192e46" text-anchor="middle">输入</text>
+<path d="M103 83H136" stroke="#50667a" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a50667a)"/>
+<rect x="141" y="59" width="136" height="48" rx="6" fill="#ece9ff" stroke="none" stroke-width="1.5"/>
+<text x="209" y="89.8" font-size="20" font-weight="650" fill="#5146ad" text-anchor="middle">注意力回加</text>
+<path d="M279 83H336" stroke="#5146ad" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a5146ad)"/>
+<rect x="341" y="59" width="131" height="48" rx="6" fill="#dcf4ee" stroke="none" stroke-width="1.5"/>
+<text x="406.5" y="89.8" font-size="20" font-weight="650" fill="#08786e" text-anchor="middle">MLP 回加</text>
+<path d="M474 83H511" stroke="#50667a" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a50667a)"/>
+<rect x="516" y="59" width="79" height="48" rx="6" fill="#f3f6fa" stroke="none" stroke-width="1.5"/>
+<text x="555.5" y="89.8" font-size="20" font-weight="650" fill="#192e46" text-anchor="middle">输出</text>
+<text x="25" y="158" font-size="23" font-weight="600" fill="#08786e" text-anchor="start">并行</text>
+<text x="110" y="158" font-size="21" font-weight="550" fill="#192e46" text-anchor="start">两边只能读到同一份输入</text>
+<rect x="22" y="215" width="80" height="48" rx="6" fill="#f3f6fa" stroke="none" stroke-width="1.5"/>
+<text x="62" y="245.8" font-size="20" font-weight="650" fill="#192e46" text-anchor="middle">输入</text>
+<path d="M103 239H145" stroke="#50667a" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<circle cx="145" cy="239" r="4" fill="#192e46" stroke="none" stroke-width="2"/>
+<path d="M145 239V200H218" stroke="#50667a" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a50667a)"/>
+<path d="M145 239V278H218" stroke="#50667a" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a50667a)"/>
+<rect x="223" y="178" width="127" height="44" rx="6" fill="#ece9ff" stroke="none" stroke-width="1.5"/>
+<text x="286.5" y="206.8" font-size="20" font-weight="650" fill="#5146ad" text-anchor="middle">注意力</text>
+<rect x="223" y="256" width="127" height="44" rx="6" fill="#dcf4ee" stroke="none" stroke-width="1.5"/>
+<text x="286.5" y="284.8" font-size="20" font-weight="650" fill="#08786e" text-anchor="middle">MLP</text>
+<path d="M352 200H445V217" stroke="#5146ad" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a5146ad)"/>
+<path d="M352 278H445V261" stroke="#08786e" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a08786e)"/>
+<path d="M146 239H424" stroke="#50667a" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a50667a)"/>
+<circle cx="445" cy="239" r="18" fill="#fff" stroke="#192e46" stroke-width="2"/>
+<text x="445" y="246" font-size="26" font-weight="600" fill="#192e46" text-anchor="middle">+</text>
+<path d="M464 239H511" stroke="#50667a" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a50667a)"/>
+<rect x="516" y="215" width="79" height="48" rx="6" fill="#f3f6fa" stroke="none" stroke-width="1.5"/>
+<text x="555.5" y="245.8" font-size="20" font-weight="650" fill="#192e46" text-anchor="middle">输出</text>
+</g>
+</svg>

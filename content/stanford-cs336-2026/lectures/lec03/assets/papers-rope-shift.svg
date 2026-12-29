@@ -1,44 +1,61 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="680" height="620" viewBox="0 0 680 620" role="img" aria-labelledby="title desc">
-  <title id="title">共同平移保持相对旋转和内积</title>
-  <desc id="desc">编者自拟二维例子：内容向量q为一零，k为零一，每步逆时针旋转九十度。位置m为零、n为一时，旋转后的q指向右、k指向左，内积负一。两位置共同增加二后，q指向左、k指向右，内积仍为负一。两行都保持n减m为一。示例频率不是论文默认频率。</desc>
-  <style>
-    :root { color-scheme: light dark; }
-    text { font-family: system-ui, -apple-system, "PingFang SC", "Noto Sans CJK SC", sans-serif; fill: var(--fg, currentColor); }
-    .title { font-size: 26px; font-weight: 700; }
-    .label { font-size: 23px; font-weight: 600; }
-    .body { font-size: 22px; }
-    .small { font-size: 19px; }
-    .panel { fill: none; stroke: var(--border, currentColor); stroke-width: 2; }
-    .axis { stroke: var(--muted, currentColor); stroke-width: 2; fill: none; }
-    .query { stroke: var(--accent, currentColor); stroke-width: 5; fill: none; }
-    .key { stroke: var(--c2, currentColor); stroke-width: 5; stroke-dasharray: 10 5; fill: none; }
-    .qfill { fill: var(--accent, currentColor); }
-    .kfill { fill: var(--c2, currentColor); }
-  </style>
-  <text x="26" y="42" class="title">位置一起平移，打分为什么不变？</text>
-  <text x="26" y="79" class="body">q = (1, 0)，k = (0, 1)，每步逆时针转 90°</text>
-  <rect x="24" y="106" width="632" height="196" rx="12" class="panel"/>
-  <text x="44" y="142" class="label">m = 0，n = 1</text>
-  <text x="406" y="142" class="body">n − m = 1</text>
-  <path d="M135 222 H527 M331 172 V270" class="axis"/>
-  <path d="M331 222 H465" class="query"/>
-  <path d="M480 222 L461 212 L461 232 Z" class="qfill"/>
-  <path d="M331 222 H197" class="key"/>
-  <path d="M182 222 L201 212 L201 232 Z" class="kfill"/>
-  <text x="170" y="195" class="body">k′ = (−1, 0)</text>
-  <text x="370" y="259" class="body">q′ = (1, 0)</text>
-  <text x="44" y="283" class="body">q′ · k′ = −1</text>
-  <text x="44" y="341" class="label">两个位置都加 2：共同再转 180°</text>
-  <rect x="24" y="364" width="632" height="196" rx="12" class="panel"/>
-  <text x="44" y="400" class="label">m = 2，n = 3</text>
-  <text x="406" y="400" class="body">n − m = 1</text>
-  <path d="M135 480 H527 M331 430 V528" class="axis"/>
-  <path d="M331 480 H197" class="query"/>
-  <path d="M182 480 L201 470 L201 490 Z" class="qfill"/>
-  <path d="M331 480 H465" class="key"/>
-  <path d="M480 480 L461 470 L461 490 Z" class="kfill"/>
-  <text x="170" y="453" class="body">q′ = (−1, 0)</text>
-  <text x="370" y="517" class="body">k′ = (1, 0)</text>
-  <text x="44" y="541" class="body">q′ · k′ = −1</text>
-  <text x="26" y="596" class="small">原创辨号例子；固定内容向量，不代表任意上下文中的模型输出不变。</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="432" height="474" viewBox="0 0 432 474" role="img" aria-labelledby="title desc">
+<title id="title">同移和单移的区别</title>
+<desc id="desc">自拟教学图。按每格逆时针九十度旋转，位置从零、一一起移到二、三时内积仍为负一。只把键继续移至四时内积变成零。</desc>
+<style>text{font-family:"PingFang SC","Noto Sans CJK SC","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}</style>
+<rect x="0" y="0" width="432" height="474" rx="0" fill="#ffffff"/>
+<text x="20" y="38" text-anchor="start" font-size="24" font-weight="700" fill="#192e46">同移和单移的区别</text>
+<text x="412" y="37" text-anchor="end" font-size="19" font-weight="600" fill="#476078">全图</text>
+<circle cx="84" cy="119" r="41" fill="#f1f6fb" stroke="#c5d5e3" stroke-width="1.6"/>
+<path d="M43 119 L125 119" stroke="#c5d5e3" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M84 78 L84 160" stroke="#c5d5e3" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<circle cx="125" cy="119" r="2.2" fill="#c5d5e3"/>
+<circle cx="84" cy="78" r="2.2" fill="#c5d5e3"/>
+<circle cx="43" cy="119" r="2.2" fill="#c5d5e3"/>
+<circle cx="84" cy="160" r="2.2" fill="#c5d5e3"/>
+<path d="M84 119 L119.2 119" stroke="#5146ad" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M125 119 L115 114 L115 124 Z" stroke="#5146ad" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="#5146ad"/>
+<text x="142.0" y="125.0" text-anchor="middle" font-size="18" font-weight="700" fill="#5146ad">Q</text>
+<path d="M84 119 L48.8 119" stroke="#08786e" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="8 6"/>
+<path d="M43 119 L53 124 L53 114 Z" stroke="#08786e" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="#08786e"/>
+<text x="26.0" y="125.0" text-anchor="middle" font-size="18" font-weight="700" fill="#08786e">K</text>
+<circle cx="84" cy="119" r="3" fill="#192e46"/>
+<text x="167" y="88" text-anchor="start" font-size="20" font-weight="550" fill="#476078">起点</text>
+<text x="167" y="122" text-anchor="start" font-size="23" font-weight="650" fill="#192e46">Q 在 0　K 在 1</text>
+<text x="167" y="161" text-anchor="start" font-size="22" font-weight="650" fill="#08786e">相反　内积 −1</text>
+<path d="M19 186 L413 186" stroke="#c5d5e3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<circle cx="84" cy="253" r="41" fill="#f1f6fb" stroke="#c5d5e3" stroke-width="1.6"/>
+<path d="M43 253 L125 253" stroke="#c5d5e3" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M84 212 L84 294" stroke="#c5d5e3" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<circle cx="125" cy="253" r="2.2" fill="#c5d5e3"/>
+<circle cx="84" cy="212" r="2.2" fill="#c5d5e3"/>
+<circle cx="43" cy="253" r="2.2" fill="#c5d5e3"/>
+<circle cx="84" cy="294" r="2.2" fill="#c5d5e3"/>
+<path d="M84 253 L48.8 253" stroke="#5146ad" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M43 253 L53 258 L53 248 Z" stroke="#5146ad" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="#5146ad"/>
+<text x="26.0" y="259.0" text-anchor="middle" font-size="18" font-weight="700" fill="#5146ad">Q</text>
+<path d="M84 253 L119.2 253" stroke="#08786e" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="8 6"/>
+<path d="M125 253 L115 248 L115 258 Z" stroke="#08786e" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="#08786e"/>
+<text x="142.0" y="259.0" text-anchor="middle" font-size="18" font-weight="700" fill="#08786e">K</text>
+<circle cx="84" cy="253" r="3" fill="#192e46"/>
+<text x="167" y="222" text-anchor="start" font-size="20" font-weight="550" fill="#476078">同时加 2</text>
+<text x="167" y="256" text-anchor="start" font-size="23" font-weight="650" fill="#192e46">Q 在 2　K 在 3</text>
+<text x="167" y="295" text-anchor="start" font-size="22" font-weight="650" fill="#08786e">相反　内积 −1</text>
+<path d="M19 320 L413 320" stroke="#c5d5e3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<circle cx="84" cy="387" r="41" fill="#f1f6fb" stroke="#c5d5e3" stroke-width="1.6"/>
+<path d="M43 387 L125 387" stroke="#c5d5e3" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M84 346 L84 428" stroke="#c5d5e3" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<circle cx="125" cy="387" r="2.2" fill="#c5d5e3"/>
+<circle cx="84" cy="346" r="2.2" fill="#c5d5e3"/>
+<circle cx="43" cy="387" r="2.2" fill="#c5d5e3"/>
+<circle cx="84" cy="428" r="2.2" fill="#c5d5e3"/>
+<path d="M84 387 L48.8 387" stroke="#5146ad" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M43 387 L53 392 L53 382 Z" stroke="#5146ad" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="#5146ad"/>
+<text x="26.0" y="393.0" text-anchor="middle" font-size="18" font-weight="700" fill="#5146ad">Q</text>
+<path d="M84 387 L84 351.8" stroke="#08786e" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="8 6"/>
+<path d="M84 346 L79 356 L89 356 Z" stroke="#08786e" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="#08786e"/>
+<text x="84.0" y="335.0" text-anchor="middle" font-size="18" font-weight="700" fill="#08786e">K</text>
+<circle cx="84" cy="387" r="3" fill="#192e46"/>
+<text x="167" y="356" text-anchor="start" font-size="20" font-weight="550" fill="#476078">再只移 K</text>
+<text x="167" y="390" text-anchor="start" font-size="23" font-weight="650" fill="#192e46">Q 在 2　K 在 4</text>
+<text x="167" y="429" text-anchor="start" font-size="22" font-weight="650" fill="#ab481d">垂直　内积 0</text>
 </svg>

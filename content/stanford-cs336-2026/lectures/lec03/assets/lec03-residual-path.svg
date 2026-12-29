@@ -1,52 +1,60 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 680" role="img" aria-labelledby="lec03-title lec03-desc">
-  <title id="lec03-title">归一化的位置改变残差主路径</title>
-  <desc id="lec03-desc">上半图为pre-norm：输入x经恒等主路径直接到加号，分支先归一化N再计算F。下半图为residual post-norm：输入与分支F相加后，所有路径都经过N。图只表示前向依赖，不表示梯度稳定性的保证。</desc>
-  <defs>
-    <style>
-      :root { color-scheme: light dark; }
-      text { font-family: system-ui, "Noto Sans CJK SC", "PingFang SC", sans-serif; fill: var(--fg, currentColor); font-size: 21px; }
-      .heading { font-size: 24px; font-weight: 650; }
-      .muted { fill: var(--muted, currentColor); font-size: 19px; }
-      .panel { fill: none; stroke: var(--border, currentColor); stroke-width: 1.5; stroke-dasharray: 5 4; }
-      .box { fill: none; stroke: var(--accent, currentColor); stroke-width: 2; }
-      .path { fill: none; stroke: var(--accent, currentColor); stroke-width: 3; marker-end: url(#lec03-arrow); }
-    </style>
-    <marker id="lec03-arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L8,4 L0,8 Z" fill="var(--accent, currentColor)"/></marker>
-  </defs>
-  <text x="24" y="34" class="heading">比较“路径”，不要只背标签</text>
-  <rect x="16" y="54" width="448" height="290" rx="14" class="panel"/>
-  <text x="34" y="90" class="heading">Pre-norm</text>
-  <text x="34" y="121" class="muted">归一化只在分支上</text>
-  <text x="33" y="253">x</text>
-  <path d="M58 246 H388" class="path"/>
-  <path d="M82 246 V174 H126" class="path"/>
-  <rect x="128" y="149" width="78" height="50" rx="8" class="box"/>
-  <text x="158" y="181">N</text>
-  <path d="M207 174 H246" class="path"/>
-  <rect x="248" y="149" width="78" height="50" rx="8" class="box"/>
-  <text x="279" y="181">F</text>
-  <path d="M327 174 H402 V231" class="path"/>
-  <circle cx="402" cy="246" r="14" class="box"/>
-  <text x="395" y="253">+</text>
-  <path d="M416 246 H435" class="path"/>
-  <text x="439" y="253">y</text>
-  <text x="100" y="278" class="muted">恒等主路径不经过 N</text>
-  <text x="34" y="317">y = x + F(N(x))</text>
-  <rect x="16" y="366" width="448" height="290" rx="14" class="panel"/>
-  <text x="34" y="402" class="heading">Residual post-norm</text>
-  <text x="34" y="433" class="muted">相加后，整条路径经过 N</text>
-  <text x="33" y="562">x</text>
-  <path d="M58 555 H277" class="path"/>
-  <path d="M82 555 V486 H158" class="path"/>
-  <rect x="160" y="461" width="78" height="50" rx="8" class="box"/>
-  <text x="191" y="493">F</text>
-  <path d="M239 486 H291 V540" class="path"/>
-  <circle cx="291" cy="555" r="14" class="box"/>
-  <text x="284" y="562">+</text>
-  <path d="M305 555 H329" class="path"/>
-  <rect x="331" y="530" width="68" height="50" rx="8" class="box"/>
-  <text x="356" y="562">N</text>
-  <path d="M400 555 H435" class="path"/>
-  <text x="439" y="562">y</text>
-  <text x="34" y="629">y = N(x + F(x))</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 454 435" width="454" height="435" role="img" aria-labelledby="name detail">
+<title id="name">把归一化 N 移过加号</title><desc id="detail">F 恒为零，归一化无偏置；三种结构中只有相加后再归一化会改变主路的输出。</desc>
+<defs><marker id="a08786e" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#08786e"/></marker><marker id="aab481d" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#ab481d"/></marker><marker id="a50667a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#50667a"/></marker></defs>
+<rect width="100%" height="100%" fill="#ffffff" rx="12"/>
+<g font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',sans-serif" style="font-variant-numeric:tabular-nums">
+<text x="20" y="33" font-size="22" font-weight="600" fill="#192e46" text-anchor="start">让分支 F 输出 0</text>
+<text x="433" y="33" font-size="20" font-weight="600" fill="#5146ad" text-anchor="end">输入 [1, 7]</text>
+<rect x="12" y="51" width="430" height="118" rx="7" fill="#eff9f6" stroke="none" stroke-width="1.5"/>
+<text x="25" y="78" font-size="19" font-weight="650" fill="#08786e" text-anchor="start">分支前归一化</text>
+<text x="427" y="78" font-size="16" font-weight="600" fill="#50667a" text-anchor="end">Pre</text>
+<text x="26" y="147" font-size="20" font-weight="600" fill="#192e46" text-anchor="start">x</text>
+<circle cx="60" cy="141" r="4" fill="#08786e" stroke="none" stroke-width="2"/>
+<path d="M45 141H267" stroke="#08786e" stroke-width="3.6" fill="none" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a08786e)"/>
+<path d="M60 141V104H86" stroke="#50667a" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a50667a)"/>
+<rect x="91" y="87" width="48" height="34" rx="6" fill="#ece9ff" stroke="#c7d5e2" stroke-width="1.5"/>
+<text x="115" y="110.46000000000001" font-size="19" font-weight="650" fill="#5146ad" text-anchor="middle">N</text>
+<path d="M140 104H171" stroke="#50667a" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a50667a)"/>
+<rect x="175" y="87" width="48" height="34" rx="6" fill="#fff" stroke="#c7d5e2" stroke-width="1.5"/>
+<text x="199" y="110.46000000000001" font-size="19" font-weight="650" fill="#50667a" text-anchor="middle">F</text>
+<path d="M225 104H283V125" stroke="#50667a" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a50667a)"/>
+<circle cx="283" cy="141" r="14" fill="#fff" stroke="#08786e" stroke-width="2"/>
+<text x="283" y="147" font-size="22" font-weight="650" fill="#08786e" text-anchor="middle">+</text>
+<path d="M299 141H329" stroke="#08786e" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a08786e)"/>
+<text x="384" y="147" font-size="18" font-weight="650" fill="#08786e" text-anchor="middle">[1, 7]</text>
+<rect x="12" y="177" width="430" height="118" rx="7" fill="#fff5ed" stroke="none" stroke-width="1.5"/>
+<text x="25" y="204" font-size="19" font-weight="650" fill="#ab481d" text-anchor="start">相加后归一化</text>
+<text x="427" y="204" font-size="16" font-weight="600" fill="#50667a" text-anchor="end">Post</text>
+<text x="26" y="273" font-size="20" font-weight="600" fill="#192e46" text-anchor="start">x</text>
+<circle cx="60" cy="267" r="4" fill="#ab481d" stroke="none" stroke-width="2"/>
+<path d="M45 267H203" stroke="#ab481d" stroke-width="3.6" fill="none" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#aab481d)"/>
+<path d="M60 267V230H105" stroke="#50667a" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a50667a)"/>
+<rect x="110" y="213" width="53" height="34" rx="6" fill="#fff" stroke="#c7d5e2" stroke-width="1.5"/>
+<text x="136.5" y="236.46" font-size="19" font-weight="650" fill="#50667a" text-anchor="middle">F</text>
+<path d="M165 230H219V251" stroke="#50667a" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a50667a)"/>
+<circle cx="219" cy="267" r="14" fill="#fff" stroke="#ab481d" stroke-width="2"/>
+<text x="219" y="273" font-size="22" font-weight="650" fill="#ab481d" text-anchor="middle">+</text>
+<path d="M235 267H259" stroke="#ab481d" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#aab481d)"/>
+<rect x="263" y="251" width="41" height="32" rx="6" fill="#ece9ff" stroke="#c7d5e2" stroke-width="1.5"/>
+<text x="283.5" y="273.12" font-size="18" font-weight="650" fill="#5146ad" text-anchor="middle">N</text>
+<path d="M305 267H329" stroke="#ab481d" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#aab481d)"/>
+<text x="384" y="273" font-size="18" font-weight="650" fill="#ab481d" text-anchor="middle">[0.2, 1.4]</text>
+<rect x="12" y="303" width="430" height="118" rx="7" fill="#eff9f6" stroke="none" stroke-width="1.5"/>
+<text x="25" y="330" font-size="19" font-weight="650" fill="#08786e" text-anchor="start">分支后归一化</text>
+<text x="427" y="330" font-size="16" font-weight="600" fill="#50667a" text-anchor="end">分支内</text>
+<text x="26" y="399" font-size="20" font-weight="600" fill="#192e46" text-anchor="start">x</text>
+<circle cx="60" cy="393" r="4" fill="#08786e" stroke="none" stroke-width="2"/>
+<path d="M45 393H267" stroke="#08786e" stroke-width="3.6" fill="none" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a08786e)"/>
+<path d="M60 393V356H86" stroke="#50667a" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a50667a)"/>
+<rect x="91" y="339" width="48" height="34" rx="6" fill="#fff" stroke="#c7d5e2" stroke-width="1.5"/>
+<text x="115" y="362.46" font-size="19" font-weight="650" fill="#50667a" text-anchor="middle">F</text>
+<path d="M140 356H171" stroke="#50667a" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a50667a)"/>
+<rect x="175" y="339" width="48" height="34" rx="6" fill="#ece9ff" stroke="#c7d5e2" stroke-width="1.5"/>
+<text x="199" y="362.46" font-size="19" font-weight="650" fill="#5146ad" text-anchor="middle">N</text>
+<path d="M225 356H283V377" stroke="#50667a" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a50667a)"/>
+<circle cx="283" cy="393" r="14" fill="#fff" stroke="#08786e" stroke-width="2"/>
+<text x="283" y="399" font-size="22" font-weight="650" fill="#08786e" text-anchor="middle">+</text>
+<path d="M299 393H329" stroke="#08786e" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a08786e)"/>
+<text x="384" y="399" font-size="18" font-weight="650" fill="#08786e" text-anchor="middle">[1, 7]</text>
+</g>
 </svg>

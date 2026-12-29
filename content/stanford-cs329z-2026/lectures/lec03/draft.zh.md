@@ -8,23 +8,21 @@ status: 小节时间对应讲述，课件块的时间取原讲可辨认的整秒
 
 <style>
 main > .max-w-prose:has(.rag-ppt) {max-width:54rem}
-.reading .rag-ppt {border:0; border-radius:0; background:rgb(var(--surface-2) / .75); color:rgb(var(--ink-2))}
-.rag-ppt .slide-copy {padding:1.1em 1.25em}
-.rag-pair {display:grid; grid-template-columns:55% minmax(0,1fr); gap:1.5rem; align-items:center}
-.rag-pair header {line-height:1.45; color:rgb(var(--ink)); overflow-wrap:normal}
-.rag-pair header > div {display:flex; align-items:center; flex-wrap:wrap; gap:0 .9rem; font-size:14px; color:rgb(var(--ink-2)); margin-top:.25rem}
-.reading .rag-pair .study-figure.art {margin:0}
-.rag-pair .figure-open img {width:100%}
+.reading .rag-ppt {border:0; border-radius:0; background:none; color:rgb(var(--ink-2))}
+.rag-ppt .slide-copy {padding:0; font-size:.9em; line-height:1.75}
+.rag-pair header {line-height:1.45; color:rgb(var(--ink)); overflow-wrap:anywhere}
+.rag-pair header > div {display:flex; align-items:center; flex-wrap:wrap; gap:0 .9rem; min-height:2.5rem; font-size:14px; color:rgb(var(--ink-2))}
+.reading .rag-pair .study-figure {margin:0}
+.reading .rag-pair .figure-open img {width:100%; height:auto; max-height:none; border:1px solid rgb(var(--line)); border-radius:6px}
+.rag-pair .figure-open:focus-visible {outline:2px solid rgb(var(--course)); outline-offset:3px}
 .rag-pair header:has(.art) > span {display:none}
-.rag-pair:not(:has(.art)) {grid-template-columns:28% minmax(0,1fr); align-items:start}
+.rag-pair header:has(.art) > div::after {content:"点图放大"; margin-left:auto; color:rgb(var(--course))}
+.reading .rag-pair > div,
+.reading .rag-ppt .slide-copy > :not(.rag-pair) {margin-block:0; padding:.45em 1em; border-inline-start:3px solid rgb(var(--course) / .6); background:rgb(var(--course) / .05)}
+.reading .rag-pair > div {padding-top:.75em}
 .reading .rag-pair h4 {color:rgb(var(--ink)); font-size:1.04em; text-wrap:pretty}
 .reading .rag-pair :is(p,ul):last-child {margin-bottom:0}
 .reading .rag-ppt .text-sm {line-height:1.7}
-@media (max-width:640px) {
-.rag-ppt .slide-copy {padding:1em}
-.rag-ppt .rag-pair {grid-template-columns:minmax(0,1fr); gap:.75rem}
-.rag-pair header {overflow-wrap:anywhere}
-}
 </style>
 
 ## 一个会演示的智能体，还缺什么？
@@ -1738,7 +1736,7 @@ CRAG 换了个做法。如果我不想改生成器，能不能在检索器和生
 - Diyi Yang，Stanford CS329Z，Fall 2026，9 月 30 日。[课程表](https://cs329z.stanford.edu/)所列第 3 讲 [RAG + Agents 原课件](https://web.stanford.edu/class/cs329z/slides/lecture03.pdf)。编号按 PDF 的 **63 个物理页**；第 20 页之后印刷页脚跳到了 22，末页印作 64，不是又少看了一页。章节内的问答按实际讲述顺序编排，课件标出的几分钟是备课安排。
 - **录像与时间**：以页头 Stanford Online 原讲为准。原站英文人工字幕标出发言起点，区间右端用于衔接下一段，不是逐字音频边界。00:00 是片头定位，最后一个非空标记从 1:16:19 开始，1:16:26 是空标记。播放器实长约 1:16:30.54，页头按平台整秒时长显示 1:16:31。
 - **对照版本**：常青藤名校课的[英文原声、中英硬字幕版第 3 P](https://www.bilibili.com/video/BV19oWg67EKK/?p=3)仅供校读，不是官方入口。两站按整秒画面和部分转场对照，音轨只做了若干窗口的比对，不是逐字听校。点击课件块里的时间可回看相应画面；记录圈画时取画面中已经能看到它的时刻，不当作精确下笔时刻。
-- **图与原页**：左栏按页展示英文课件，点图放大，点 PPT 页码打开官网原件。右栏是中文译注。块外是课堂译述，问答、现场说明和编者注另有标识。第 14、30、32、34、37、42、52 页的示意图依概念重绘，字母、示例矩阵和图中数字的取舍见各图说明。第 12 页的 DrQA 例子署 Chen 等（2017）；第 21 页的三种流程署 Gao 等；第 35 页的图数据示例署 Han 等；第 50 页的编码器原图署 Humeau 等。
+- **图与原页**：英文课件按页展示，点图放大，点 PPT 页码打开官网原件。图下小字是中文译注。正文是课堂译述，问答、现场说明和编者注另有标识。第 14、30、32、34、37、42、52 页的示意图依概念重绘，字母、示例矩阵和图中数字的取舍见各图说明。第 12 页的 DrQA 例子署 Chen 等（2017）；第 21 页的三种流程署 Gao 等；第 35 页的图数据示例署 Han 等；第 50 页的编码器原图署 Humeau 等。
 - **第 14–20 页**：Lewis 等，[Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks](https://arxiv.org/abs/2005.11401)，NeurIPS 2020，§2.1–2.5、§3.1、§4.1、§4.3。区分按序列或按词元求和、训练时固定的文档侧、问答精确匹配与出题的人评。第 14 页括注年份与课表不同，这里按会议年份。
 - **第 26–31 页**：Anthropic，[Introducing Contextual Retrieval](https://www.anthropic.com/research/contextual-retrieval)，2024，Implementing、Methodology、Performance improvements；Günther 等，[Late Chunking](https://arxiv.org/abs/2409.04701)，§3、§4.1–4.3，图区分普通切块与长文方案。
 - **第 32–38 页**：Sarthi 等，[RAPTOR](https://proceedings.iclr.cc/paper_files/paper/2024/file/8a2acd174940dbca361a6398a4f9df91-Paper-Conference.pdf)，ICLR 2024，树的构建与两种查询策略（第 32 页括注为 2025，链接是 2024 年会议版）；Edge 等，[From Local to Global](https://arxiv.org/abs/2404.16130)，§3.1.5–3.1.6，社区报告与全局问答；Malkov 与 Yashunin，[HNSW](https://arxiv.org/abs/1603.09320)，算法 1、2、4 的插入、分层搜索和选边。

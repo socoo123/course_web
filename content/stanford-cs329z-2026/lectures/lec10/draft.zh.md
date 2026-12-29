@@ -9,23 +9,21 @@ status: 小节时间按发言划分；卡片取原站能辨认整页的整秒，
 
 <style>
 main > .max-w-prose:has(.rag-ppt) {max-width:54rem}
-.reading .rag-ppt {border:0; border-radius:0; background:rgb(var(--surface-2) / .75); color:rgb(var(--ink-2))}
-.rag-ppt .slide-copy {padding:1.1em 1.25em}
-.rag-pair {display:grid; grid-template-columns:55% minmax(0,1fr); gap:1.5rem; align-items:center}
-.rag-pair header {line-height:1.45; color:rgb(var(--ink)); overflow-wrap:normal}
-.rag-pair header > div {display:flex; align-items:center; flex-wrap:wrap; gap:0 .9rem; font-size:14px; color:rgb(var(--ink-2)); margin-top:.25rem}
-.reading .rag-pair .study-figure.art {margin:0}
-.rag-pair .figure-open img {width:100%}
+.reading .rag-ppt {border:0; border-radius:0; background:none; color:rgb(var(--ink-2))}
+.rag-ppt .slide-copy {padding:0; font-size:.9em; line-height:1.75}
+.rag-pair header {line-height:1.45; color:rgb(var(--ink)); overflow-wrap:anywhere}
+.rag-pair header > div {display:flex; align-items:center; flex-wrap:wrap; gap:0 .9rem; min-height:2.5rem; font-size:14px; color:rgb(var(--ink-2))}
+.reading .rag-pair .study-figure {margin:0}
+.reading .rag-pair .figure-open img {width:100%; height:auto; max-height:none; border:1px solid rgb(var(--line)); border-radius:6px}
+.rag-pair .figure-open:focus-visible {outline:2px solid rgb(var(--course)); outline-offset:3px}
 .rag-pair header:has(.art) > span {display:none}
-.rag-pair:not(:has(.art)) {grid-template-columns:28% minmax(0,1fr); align-items:start}
+.rag-pair header:has(.art) > div::after {content:"点图放大"; margin-left:auto; color:rgb(var(--course))}
+.reading .rag-pair > div,
+.reading .rag-ppt .slide-copy > :not(.rag-pair) {margin-block:0; padding:.45em 1em; border-inline-start:3px solid rgb(var(--course) / .6); background:rgb(var(--course) / .05)}
+.reading .rag-pair > div {padding-top:.75em}
 .reading .rag-pair h4 {color:rgb(var(--ink)); font-size:1.04em; text-wrap:pretty}
 .reading .rag-pair :is(p,ul):last-child {margin-bottom:0}
 .reading .rag-ppt .text-sm {line-height:1.7}
-@media (max-width:640px) {
-.rag-ppt .slide-copy {padding:1em}
-.rag-ppt .rag-pair {grid-template-columns:minmax(0,1fr); gap:.75rem}
-.rag-pair header {overflow-wrap:anywhere}
-}
 </style>
 
 ## 从加五到拨动一个真实系统
@@ -1456,7 +1454,7 @@ Harbor 和 Terminal-Bench 专门想把自动离线评测做好，因为它能把
 
 ## 引用与来源
 
-- [Stanford CS329Z · Fall 2026 课表](https://cs329z.stanford.edu/)第 6 周周一，Laude Institute 的 Ryan Marten、Alex Shaw。[官方课件](https://web.stanford.edu/class/cs329z/slides/lecture10.pdf)共 64 个物理页。卡片页码按文件顺序，非录像章节号；原件未见逐页印刷编号。页面右栏为中文解读，块外为按发言整理的课堂与另标的编者说明。
+- [Stanford CS329Z · Fall 2026 课表](https://cs329z.stanford.edu/)第 6 周周一，Laude Institute 的 Ryan Marten、Alex Shaw。[官方课件](https://web.stanford.edu/class/cs329z/slides/lecture10.pdf)共 64 个物理页。卡片页码按文件顺序，非录像章节号；原件未见逐页印刷编号。课件下方的小字为中文解读，正文为按发言整理的课堂与另标的编者说明。
 - Stanford Online，*Terminal-Bench: Evaluating AI Agents | Stanford CS329Z Guest Lecture with Alex Shaw & Ryan Marten*，2026 年 10 月 26 日录制。时间按页头原片，核对英文转写与画面；另抽核常青藤名校课 BV19oWg67EKK 第 10 P 双语硬字幕，不采用转载的时间或许可。字幕把 Ryan 的姓写作 Martin，按课表与题页作 Marten；语意不清的模型名、人名不强补。不附原字幕或原片截图。
 - 课表阅读：[Terminal-Bench 项目站](https://www.tbench.ai/)；Mike A. Merrill、Alexander G. Shaw 等，[*Terminal-Bench: Benchmarking Agents on Hard, Realistic Tasks in Command Line Interfaces*](https://arxiv.org/abs/2601.11868v1)，2026，固定 v1，按 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) 归纳和解释，未复制论文原图。定位：[§2.1–2.3、图 2–3](https://arxiv.org/pdf/2601.11868v1#page=2)，[§3–4 以及第 3 页图 1](https://arxiv.org/pdf/2601.11868v1#page=6)，[§4.3 图 7](https://arxiv.org/pdf/2601.11868v1#page=8)，[§5](https://arxiv.org/pdf/2601.11868v1#page=10)。项目站会更新，不用现榜倒填课堂截图。
 - 课上推荐：Anthropic，[*Demystifying evals for AI agents*](https://www.anthropic.com/research/demystifying-evals-for-ai-agents)，2026 年 1 月 9 日，评测结构、判分、路线图和多方法对照见其第 2、4、5、6 节，对应课件第 41–42、50、55、58、63 页。历史引语和案例帖文按投影片说明，不当作另行验证过的一手实验。

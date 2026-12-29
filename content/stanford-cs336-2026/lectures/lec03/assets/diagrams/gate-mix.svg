@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 610 251" width="610" height="251" role="img" aria-labelledby="name detail">
+<title id="name">激活函数管一条路，门控把两条路逐项相乘</title><desc id="detail">ReLU 的负半轴为零，SiLU 保留小的负值。右边的三对示例值分别相乘，得到六、零和负一。</desc>
+<defs></defs>
+<rect width="100%" height="100%" fill="#ffffff" rx="12"/>
+<g font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',sans-serif" style="font-variant-numeric:tabular-nums">
+<text x="20" y="33" font-size="20" font-weight="600" fill="#192e46" text-anchor="start">把负数都抹掉吗？</text>
+<path d="M26 184L249 184" stroke="#50667a" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M135 209L135 49" stroke="#50667a" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M30 184H135L240 52" stroke="#ab481d" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 5"/>
+<path d="M30 190.3L32.2 190.5L34.4 190.8L36.6 191L38.8 191.3L40.9 191.5L43.1 191.8L45.3 192.1L47.5 192.3L49.7 192.6L51.9 192.9L54.1 193.2L56.3 193.4L58.4 193.7L60.6 194L62.8 194.2L65 194.5L67.2 194.7L69.4 195L71.6 195.2L73.8 195.4L75.9 195.6L78.1 195.8L80.3 195.9L82.5 196L84.7 196.1L86.9 196.2L89.1 196.2L91.3 196.2L93.4 196.2L95.6 196.1L97.8 196L100 195.8L102.2 195.6L104.4 195.3L106.6 195L108.8 194.6L110.9 194.1L113.1 193.6L115.3 193L117.5 192.3L119.7 191.6L121.9 190.7L124.1 189.8L126.3 188.8L128.4 187.7L130.6 186.6L132.8 185.3L135 184L137.2 182.6L139.4 181.1L141.6 179.5L143.8 177.8L145.9 176.1L148.1 174.2L150.3 172.3L152.5 170.3L154.7 168.2L156.9 166.1L159.1 163.9L161.3 161.6L163.4 159.2L165.6 156.8L167.8 154.4L170 151.8L172.2 149.3L174.4 146.6L176.6 144L178.8 141.2L180.9 138.5L183.1 135.7L185.3 132.9L187.5 130L189.7 127.2L191.9 124.3L194.1 121.3L196.3 118.4L198.4 115.4L200.6 112.5L202.8 109.5L205 106.5L207.2 103.5L209.4 100.5L211.6 97.5L213.8 94.4L215.9 91.4L218.1 88.4L220.3 85.4L222.5 82.3L224.7 79.3L226.9 76.3L229.1 73.3L231.3 70.3L233.4 67.3L235.6 64.3L237.8 61.3L240 58.3" stroke="#5146ad" stroke-width="3.4" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<text x="42" y="97" font-size="18" font-weight="600" fill="#ab481d" text-anchor="start">ReLU</text>
+<path d="M43 110L98 110" stroke="#ab481d" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 6"/>
+<text x="198" y="155" font-size="18" font-weight="600" fill="#5146ad" text-anchor="middle">SiLU</text>
+<path d="M193 134L181 126" stroke="#5146ad" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<circle cx="100" cy="196" r="4.8" fill="#5146ad" stroke="none" stroke-width="2"/>
+<text x="79" y="224" font-size="16" font-weight="500" fill="#50667a" text-anchor="middle">−1</text>
+<text x="136" y="223" font-size="16" font-weight="500" fill="#50667a" text-anchor="middle">0</text>
+<text x="240" y="205" font-size="16" font-weight="500" fill="#50667a" text-anchor="middle">3</text>
+<path d="M271 22L271 236" stroke="#c7d5e2" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<text x="294" y="33" font-size="20" font-weight="600" fill="#192e46" text-anchor="start">沿同一列相乘</text>
+<text x="294" y="84" font-size="18" font-weight="600" fill="#192e46" text-anchor="start">激活后</text>
+<rect x="366" y="58" width="69" height="40" rx="6" fill="#ece9ff" stroke="none" stroke-width="1.5"/>
+<text x="400.5" y="84.8" font-size="20" font-weight="650" fill="#5146ad" text-anchor="middle">2</text>
+<rect x="442" y="58" width="69" height="40" rx="6" fill="#ece9ff" stroke="none" stroke-width="1.5"/>
+<text x="476.5" y="84.8" font-size="20" font-weight="650" fill="#5146ad" text-anchor="middle">0</text>
+<rect x="518" y="58" width="69" height="40" rx="6" fill="#ece9ff" stroke="none" stroke-width="1.5"/>
+<text x="552.5" y="84.8" font-size="20" font-weight="650" fill="#5146ad" text-anchor="middle">−0.2</text>
+<text x="294" y="146" font-size="18" font-weight="600" fill="#192e46" text-anchor="start">另一路</text>
+<rect x="366" y="120" width="69" height="40" rx="6" fill="#f3f6fa" stroke="none" stroke-width="1.5"/>
+<text x="400.5" y="146.8" font-size="20" font-weight="650" fill="#50667a" text-anchor="middle">3</text>
+<rect x="442" y="120" width="69" height="40" rx="6" fill="#f3f6fa" stroke="none" stroke-width="1.5"/>
+<text x="476.5" y="146.8" font-size="20" font-weight="650" fill="#50667a" text-anchor="middle">−4</text>
+<rect x="518" y="120" width="69" height="40" rx="6" fill="#f3f6fa" stroke="none" stroke-width="1.5"/>
+<text x="552.5" y="146.8" font-size="20" font-weight="650" fill="#50667a" text-anchor="middle">5</text>
+<text x="294" y="208" font-size="18" font-weight="600" fill="#192e46" text-anchor="start">结果</text>
+<rect x="366" y="182" width="69" height="40" rx="6" fill="#dcf4ee" stroke="none" stroke-width="1.5"/>
+<text x="400.5" y="208.8" font-size="20" font-weight="650" fill="#08786e" text-anchor="middle">6</text>
+<rect x="442" y="182" width="69" height="40" rx="6" fill="#dcf4ee" stroke="none" stroke-width="1.5"/>
+<text x="476.5" y="208.8" font-size="20" font-weight="650" fill="#08786e" text-anchor="middle">0</text>
+<rect x="518" y="182" width="69" height="40" rx="6" fill="#dcf4ee" stroke="none" stroke-width="1.5"/>
+<text x="552.5" y="208.8" font-size="20" font-weight="650" fill="#08786e" text-anchor="middle">−1</text>
+<path d="M294 172L591 172" stroke="#c7d5e2" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<text x="467" y="111" font-size="17" font-weight="700" fill="#50667a" text-anchor="middle">×</text>
+</g>
+</svg>

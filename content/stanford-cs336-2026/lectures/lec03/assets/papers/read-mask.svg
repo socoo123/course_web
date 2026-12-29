@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="536" height="432" viewBox="0 0 536 432" role="img" aria-labelledby="title desc">
+<title id="title">同样叫注意力，允许读哪几列？</title>
+<desc id="desc">自拟教学图。编码器三行都能读三个源词；交叉注意力的两个译文查询也都能读三个源词。因果自注意力里，追这一行只能读猫和追，却要预测球。</desc>
+<style>text{font-family:"PingFang SC","Noto Sans CJK SC","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}</style>
+<rect x="0" y="0" width="536" height="432" rx="0" fill="#ffffff"/>
+<text x="22" y="36" text-anchor="start" font-size="23" font-weight="700" fill="#192e46">读源文</text>
+<text x="513" y="36" text-anchor="end" font-size="19" font-weight="500" fill="#476078">列是键，行是查询</text>
+<text x="134" y="79" text-anchor="middle" font-size="21" font-weight="650" fill="#08786e">编码器自注意力</text>
+<text x="400" y="79" text-anchor="middle" font-size="21" font-weight="650" fill="#08786e">交叉注意力</text>
+<text x="114" y="111" text-anchor="middle" font-size="18" font-weight="500" fill="#476078">猫</text>
+<text x="162" y="111" text-anchor="middle" font-size="18" font-weight="500" fill="#476078">追</text>
+<text x="210" y="111" text-anchor="middle" font-size="18" font-weight="500" fill="#476078">球</text>
+<text x="83" y="144" text-anchor="end" font-size="18" font-weight="550" fill="#192e46">猫</text>
+<rect x="93" y="122" width="42" height="27" rx="4" fill="#def5ee"/>
+<circle cx="114" cy="135.5" r="6" fill="#08786e"/>
+<rect x="141" y="122" width="42" height="27" rx="4" fill="#def5ee"/>
+<circle cx="162" cy="135.5" r="6" fill="#08786e"/>
+<rect x="189" y="122" width="42" height="27" rx="4" fill="#def5ee"/>
+<circle cx="210" cy="135.5" r="6" fill="#08786e"/>
+<text x="83" y="176" text-anchor="end" font-size="18" font-weight="550" fill="#192e46">追</text>
+<rect x="93" y="154" width="42" height="27" rx="4" fill="#def5ee"/>
+<circle cx="114" cy="167.5" r="6" fill="#08786e"/>
+<rect x="141" y="154" width="42" height="27" rx="4" fill="#def5ee"/>
+<circle cx="162" cy="167.5" r="6" fill="#08786e"/>
+<rect x="189" y="154" width="42" height="27" rx="4" fill="#def5ee"/>
+<circle cx="210" cy="167.5" r="6" fill="#08786e"/>
+<text x="83" y="208" text-anchor="end" font-size="18" font-weight="550" fill="#192e46">球</text>
+<rect x="93" y="186" width="42" height="27" rx="4" fill="#def5ee"/>
+<circle cx="114" cy="199.5" r="6" fill="#08786e"/>
+<rect x="141" y="186" width="42" height="27" rx="4" fill="#def5ee"/>
+<circle cx="162" cy="199.5" r="6" fill="#08786e"/>
+<rect x="189" y="186" width="42" height="27" rx="4" fill="#def5ee"/>
+<circle cx="210" cy="199.5" r="6" fill="#08786e"/>
+<text x="383" y="111" text-anchor="middle" font-size="18" font-weight="500" fill="#476078">猫</text>
+<text x="431" y="111" text-anchor="middle" font-size="18" font-weight="500" fill="#476078">追</text>
+<text x="479" y="111" text-anchor="middle" font-size="18" font-weight="500" fill="#476078">球</text>
+<text x="352" y="144" text-anchor="end" font-size="18" font-weight="550" fill="#192e46">Cat</text>
+<rect x="362" y="122" width="42" height="27" rx="4" fill="#def5ee"/>
+<circle cx="383" cy="135.5" r="6" fill="#08786e"/>
+<rect x="410" y="122" width="42" height="27" rx="4" fill="#def5ee"/>
+<circle cx="431" cy="135.5" r="6" fill="#08786e"/>
+<rect x="458" y="122" width="42" height="27" rx="4" fill="#def5ee"/>
+<circle cx="479" cy="135.5" r="6" fill="#08786e"/>
+<text x="352" y="176" text-anchor="end" font-size="18" font-weight="550" fill="#192e46">chases</text>
+<rect x="362" y="154" width="42" height="27" rx="4" fill="#def5ee"/>
+<circle cx="383" cy="167.5" r="6" fill="#08786e"/>
+<rect x="410" y="154" width="42" height="27" rx="4" fill="#def5ee"/>
+<circle cx="431" cy="167.5" r="6" fill="#08786e"/>
+<rect x="458" y="154" width="42" height="27" rx="4" fill="#def5ee"/>
+<circle cx="479" cy="167.5" r="6" fill="#08786e"/>
+<path d="M266 64 L266 214" stroke="#c5d5e3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M22 236 L513 236" stroke="#c5d5e3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="22" y="275" text-anchor="start" font-size="23" font-weight="700" fill="#192e46">读前缀</text>
+<text x="513" y="274" text-anchor="end" font-size="21" font-weight="650" fill="#5146ad">因果自注意力</text>
+<text x="150" y="310" text-anchor="middle" font-size="19" font-weight="500" fill="#476078">猫</text>
+<text x="210" y="310" text-anchor="middle" font-size="19" font-weight="500" fill="#476078">追</text>
+<text x="270" y="310" text-anchor="middle" font-size="19" font-weight="500" fill="#476078">球</text>
+<text x="64" y="310" text-anchor="middle" font-size="19" font-weight="500" fill="#476078">查询</text>
+<text x="441" y="310" text-anchor="middle" font-size="19" font-weight="500" fill="#476078">预测目标</text>
+<text x="64" y="341" text-anchor="middle" font-size="20" font-weight="650" fill="#192e46">猫</text>
+<circle cx="150" cy="334" r="8" fill="#08786e"/>
+<path d="M204 328 L216 340" stroke="#ab481d" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M204 340 L216 328" stroke="#ab481d" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M264 328 L276 340" stroke="#ab481d" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M264 340 L276 328" stroke="#ab481d" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M316 334 L377.2 334" stroke="#476078" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M383 334 L373 329 L373 339 Z" stroke="#476078" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="#476078"/>
+<text x="441" y="341" text-anchor="middle" font-size="20" font-weight="650" fill="#192e46">追</text>
+<rect x="21" y="352" width="493" height="32" rx="6" fill="#eeecff"/>
+<text x="64" y="375" text-anchor="middle" font-size="20" font-weight="650" fill="#5146ad">追</text>
+<circle cx="150" cy="368" r="8" fill="#5146ad"/>
+<circle cx="210" cy="368" r="8" fill="#5146ad"/>
+<path d="M264 362 L276 374" stroke="#ab481d" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M264 374 L276 362" stroke="#ab481d" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M316 368 L377.2 368" stroke="#5146ad" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M383 368 L373 363 L373 373 Z" stroke="#5146ad" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="#5146ad"/>
+<text x="441" y="375" text-anchor="middle" font-size="20" font-weight="650" fill="#5146ad">球</text>
+<text x="64" y="409" text-anchor="middle" font-size="20" font-weight="650" fill="#192e46">球</text>
+<circle cx="150" cy="402" r="8" fill="#08786e"/>
+<circle cx="210" cy="402" r="8" fill="#08786e"/>
+<circle cx="270" cy="402" r="8" fill="#08786e"/>
+<path d="M316 402 L377.2 402" stroke="#476078" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M383 402 L373 397 L373 407 Z" stroke="#476078" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="#476078"/>
+<text x="441" y="409" text-anchor="middle" font-size="20" font-weight="650" fill="#192e46">。</text>
+</svg>
