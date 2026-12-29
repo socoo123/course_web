@@ -1,7 +1,7 @@
 ---
 source: Diyi Yang · Stanford CS329Z · Fall 2026 · 12 月 2 日 · Proactive Agents
 video: Stanford Online · qGPH0rxoBwE · 1:02:09
-license: 原课与图表归原作者，中文为独立逐段译述和注解。在线原页由浏览器从斯坦福官网载入。
+license: 原课与图表归原作者，中文为独立逐段译述和注解。
 status: 标题时间按原讲发言，卡片取全屏可辨的整秒，局部与渐显另注。第 2 页画面未核。末段投影页脚与官方 PDF 不同，下文统一按 PDF 物理页。部分提问按可辨内容及老师复述整理。
 ---
 
@@ -38,7 +38,7 @@ main > .max-w-prose:has(.rag-ppt) {max-width:54rem}
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p01-original" title="英文课件第 1 页 · 还没开口，谁先想到要帮忙？"><img src="../../sources/rebuild/lec19/originals/cs329z-19-p01.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 01：Proactive Agents。还没开口，谁先想到要帮忙？" /></figure>
+<figure class="art" id="p01-original" title="英文课件第 1 页 · 还没开口，谁先想到要帮忙？"><img src="assets/slides/cs329z-19-p01.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 01：Proactive Agents。还没开口，谁先想到要帮忙？" /></figure>
 <span lang="en">Proactive Agents</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture19.pdf#page=1" title="查看英文课件第 1 页（PDF，新标签页）">PPT 01</a><time class="recording">00:06</time></div></header>
 <div>
 <h4 id="p01-title">还没开口，谁先想到要帮忙？</h4>
@@ -54,7 +54,7 @@ main > .max-w-prose:has(.rag-ppt) {max-width:54rem}
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p02-original" title="英文课件第 2 页 · 期末展示和当天的短讲"><img src="../../sources/rebuild/lec19/originals/cs329z-19-p02.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 02：Announcements。期末展示和当天的短讲" /></figure>
+<figure class="art" id="p02-original" title="英文课件第 2 页 · 期末展示和当天的短讲"><img src="assets/slides/cs329z-19-p02.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 02：Announcements。期末展示和当天的短讲" /></figure>
 <span lang="en">Announcements</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture19.pdf#page=2" title="查看英文课件第 2 页（PDF，新标签页）">PPT 02</a><span>画面未核</span></div></header>
 <div>
 <h4 id="p02-title">期末展示和当天的短讲</h4>
@@ -71,7 +71,7 @@ main > .max-w-prose:has(.rag-ppt) {max-width:54rem}
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p03-original" title="英文课件第 3 页 · 先把“帮得好”变成可以检验的判断"><img src="../../sources/rebuild/lec19/originals/cs329z-19-p03.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 03：Overview · Learning objective。先把“帮得好”变成可以检验的判断" /></figure>
+<figure class="art" id="p03-original" title="英文课件第 3 页 · 先把“帮得好”变成可以检验的判断"><img src="assets/slides/cs329z-19-p03.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 03：Overview · Learning objective。先把“帮得好”变成可以检验的判断" /></figure>
 <span lang="en">Overview · Learning objective</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture19.pdf#page=3" title="查看英文课件第 3 页（PDF，新标签页）">PPT 03</a><time class="recording">00:30</time></div></header>
 <div>
 <h4 id="p03-title">先把“帮得好”变成可以检验的判断</h4>
@@ -88,7 +88,7 @@ main > .max-w-prose:has(.rag-ppt) {max-width:54rem}
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p04-original" title="英文课件第 4 页 · 同称个人助手，能自己发起什么？"><img src="../../sources/rebuild/lec19/originals/cs329z-19-p04.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 04：Personal &amp; Proactive Agent。同称个人助手，能自己发起什么？" /></figure>
+<figure class="art" id="p04-original" title="英文课件第 4 页 · 同称个人助手，能自己发起什么？"><img src="assets/slides/cs329z-19-p04.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 04：Personal &amp; Proactive Agent。同称个人助手，能自己发起什么？" /></figure>
 <span lang="en">Personal &amp; Proactive Agent</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture19.pdf#page=4" title="查看英文课件第 4 页（PDF，新标签页）">PPT 04</a><time class="recording">00:54</time></div></header>
 <div>
 <h4 id="p04-title">同称个人助手，能自己发起什么？</h4>
@@ -105,7 +105,7 @@ main > .max-w-prose:has(.rag-ppt) {max-width:54rem}
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p05-original" title="英文课件第 5 页 · 读得懂、等得起，也接得到应用"><img src="../../sources/rebuild/lec19/originals/cs329z-19-p05.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 05：Why Proactive Agents Now。读得懂、等得起，也接得到应用" /></figure>
+<figure class="art" id="p05-original" title="英文课件第 5 页 · 读得懂、等得起，也接得到应用"><img src="assets/slides/cs329z-19-p05.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 05：Why Proactive Agents Now。读得懂、等得起，也接得到应用" /></figure>
 <span lang="en">Why Proactive Agents Now</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture19.pdf#page=5" title="查看英文课件第 5 页（PDF，新标签页）">PPT 05</a><time class="recording">01:38</time></div></header>
 <div>
 <h4 id="p05-title">读得懂、等得起，也接得到应用</h4>
@@ -124,7 +124,7 @@ main > .max-w-prose:has(.rag-ppt) {max-width:54rem}
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p06-original" title="英文课件第 6 页 · 等命令，还是先认出一个可能的目标？"><img src="../../sources/rebuild/lec19/originals/cs329z-19-p06.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 06：Reactive vs. Proactive Agent。等命令，还是先认出一个可能的目标？" /></figure>
+<figure class="art" id="p06-original" title="英文课件第 6 页 · 等命令，还是先认出一个可能的目标？"><img src="assets/slides/cs329z-19-p06.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 06：Reactive vs. Proactive Agent。等命令，还是先认出一个可能的目标？" /></figure>
 <span lang="en">Reactive vs. Proactive Agent</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture19.pdf#page=6" title="查看英文课件第 6 页（PDF，新标签页）">PPT 06</a><time class="recording">02:36</time></div></header>
 <div>
 <h4 id="p06-title">等命令，还是先认出一个可能的目标？</h4>
@@ -142,7 +142,7 @@ main > .max-w-prose:has(.rag-ppt) {max-width:54rem}
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p07-original" title="英文课件第 7 页 · 同一封约见邮件，第一句话谁说？"><img src="../../sources/rebuild/lec19/originals/cs329z-19-p07.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 07：Reactive vs. Proactive · meeting request。同一封约见邮件，第一句话谁说？" /></figure>
+<figure class="art" id="p07-original" title="英文课件第 7 页 · 同一封约见邮件，第一句话谁说？"><img src="assets/slides/cs329z-19-p07.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 07：Reactive vs. Proactive · meeting request。同一封约见邮件，第一句话谁说？" /></figure>
 <span lang="en">Reactive vs. Proactive · meeting request</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture19.pdf#page=7" title="查看英文课件第 7 页（PDF，新标签页）">PPT 07</a><time class="recording">03:31</time></div></header>
 <div>
 <h4 id="p07-title">同一封约见邮件，第一句话谁说？</h4>
@@ -161,7 +161,7 @@ main > .max-w-prose:has(.rag-ppt) {max-width:54rem}
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p08-original" title="英文课件第 8 页 · 多做了一些子任务，还是少写了几行提示？"><img src="../../sources/rebuild/lec19/originals/cs329z-19-p08.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 08：Benefits of Proactive Agents。多做了一些子任务，还是少写了几行提示？" /></figure>
+<figure class="art" id="p08-original" title="英文课件第 8 页 · 多做了一些子任务，还是少写了几行提示？"><img src="assets/slides/cs329z-19-p08.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 08：Benefits of Proactive Agents。多做了一些子任务，还是少写了几行提示？" /></figure>
 <span lang="en">Benefits of Proactive Agents</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture19.pdf#page=8" title="查看英文课件第 8 页（PDF，新标签页）">PPT 08</a><time class="recording">04:07</time></div></header>
 <div>
 <h4 id="p08-title">多做了一些子任务，还是少写了几行提示？</h4>
@@ -190,7 +190,7 @@ main > .max-w-prose:has(.rag-ppt) {max-width:54rem}
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p09-original" title="英文课件第 9 页 · 帮人解释之前，先估计他懂什么"><img src="../../sources/rebuild/lec19/originals/cs329z-19-p09.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 09：1970s · User Models。帮人解释之前，先估计他懂什么" /></figure>
+<figure class="art" id="p09-original" title="英文课件第 9 页 · 帮人解释之前，先估计他懂什么"><img src="assets/slides/cs329z-19-p09.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 09：1970s · User Models。帮人解释之前，先估计他懂什么" /></figure>
 <span lang="en">1970s · User Models</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture19.pdf#page=9" title="查看英文课件第 9 页（PDF，新标签页）">PPT 09</a><time class="recording">05:37</time></div></header>
 <div>
 <h4 id="p09-title">帮人解释之前，先估计他懂什么</h4>
@@ -208,7 +208,7 @@ main > .max-w-prose:has(.rag-ppt) {max-width:54rem}
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p10-original" title="英文课件第 10 页 · 同样保存文档，操作路径可以不同"><img src="../../sources/rebuild/lec19/originals/cs329z-19-p10.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 10：1980s · GOMS and KLM。同样保存文档，操作路径可以不同" /></figure>
+<figure class="art" id="p10-original" title="英文课件第 10 页 · 同样保存文档，操作路径可以不同"><img src="assets/slides/cs329z-19-p10.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 10：1980s · GOMS and KLM。同样保存文档，操作路径可以不同" /></figure>
 <span lang="en">1980s · GOMS and KLM</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture19.pdf#page=10" title="查看英文课件第 10 页（PDF，新标签页）">PPT 10</a><time class="recording">06:11</time></div></header>
 <div>
 <h4 id="p10-title">同样保存文档，操作路径可以不同</h4>
@@ -225,7 +225,7 @@ main > .max-w-prose:has(.rag-ppt) {max-width:54rem}
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p11-original" title="英文课件第 11 页 · 何时从旁观升级为建议？"><img src="../../sources/rebuild/lec19/originals/cs329z-19-p11.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 11：1990s · Interface Agents。何时从旁观升级为建议？" /></figure>
+<figure class="art" id="p11-original" title="英文课件第 11 页 · 何时从旁观升级为建议？"><img src="assets/slides/cs329z-19-p11.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 11：1990s · Interface Agents。何时从旁观升级为建议？" /></figure>
 <span lang="en">1990s · Interface Agents</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture19.pdf#page=11" title="查看英文课件第 11 页（PDF，新标签页）">PPT 11</a><time class="recording">06:46</time></div></header>
 <div>
 <h4 id="p11-title">何时从旁观升级为建议？</h4>
@@ -244,7 +244,7 @@ main > .max-w-prose:has(.rag-ppt) {max-width:54rem}
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p12-original" title="英文课件第 12 页 · 行动和不行动，都可能有代价"><img src="../../sources/rebuild/lec19/originals/cs329z-19-p12.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 12：Mixed Initiative · Utility of action。行动和不行动，都可能有代价" /></figure>
+<figure class="art" id="p12-original" title="英文课件第 12 页 · 行动和不行动，都可能有代价"><img src="assets/slides/cs329z-19-p12.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 12：Mixed Initiative · Utility of action。行动和不行动，都可能有代价" /></figure>
 <span lang="en">Mixed Initiative · Utility of action</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture19.pdf#page=12" title="查看英文课件第 12 页（PDF，新标签页）">PPT 12</a><time class="recording">07:24</time></div></header>
 <div>
 <h4 id="p12-title">行动和不行动，都可能有代价</h4>
@@ -261,7 +261,7 @@ Eric Horvitz 的混合主动式系统给出了一个核心做法，后面还会�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p13-original" title="英文课件第 13 页 · 把不确定性写进交互设计"><img src="../../sources/rebuild/lec19/originals/cs329z-19-p13.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 13：Mixed Initiative · Design principles。把不确定性写进交互设计" /></figure>
+<figure class="art" id="p13-original" title="英文课件第 13 页 · 把不确定性写进交互设计"><img src="assets/slides/cs329z-19-p13.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 13：Mixed Initiative · Design principles。把不确定性写进交互设计" /></figure>
 <span lang="en">Mixed Initiative · Design principles</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture19.pdf#page=13" title="查看英文课件第 13 页（PDF，新标签页）">PPT 13</a><time class="recording">08:28</time></div></header>
 <div>
 <h4 id="p13-title">把不确定性写进交互设计</h4>
@@ -285,7 +285,7 @@ Eric Horvitz 的混合主动式系统给出了一个核心做法，后面还会�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p14-original" title="英文课件第 14 页 · 从等待请求到持续感知"><img src="../../sources/rebuild/lec19/originals/cs329z-19-p14.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 14：Overview · Perceive。从等待请求到持续感知" /></figure>
+<figure class="art" id="p14-original" title="英文课件第 14 页 · 从等待请求到持续感知"><img src="assets/slides/cs329z-19-p14.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 14：Overview · Perceive。从等待请求到持续感知" /></figure>
 <span lang="en">Overview · Perceive</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture19.pdf#page=14" title="查看英文课件第 14 页（PDF，新标签页）">PPT 14</a><time class="recording">10:01</time></div></header>
 <div>
 <h4 id="p14-title">从等待请求到持续感知</h4>
@@ -301,7 +301,7 @@ Eric Horvitz 的混合主动式系统给出了一个核心做法，后面还会�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p15-original" title="英文课件第 15 页 · 看到的事，怎样变成一次行动？"><img src="../../sources/rebuild/lec19/originals/cs329z-19-p15.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 15：Perceive · Model · Predict · Act。看到的事，怎样变成一次行动？" /></figure>
+<figure class="art" id="p15-original" title="英文课件第 15 页 · 看到的事，怎样变成一次行动？"><img src="assets/slides/cs329z-19-p15.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 15：Perceive · Model · Predict · Act。看到的事，怎样变成一次行动？" /></figure>
 <span lang="en">Perceive · Model · Predict · Act</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture19.pdf#page=15" title="查看英文课件第 15 页（PDF，新标签页）">PPT 15</a><time class="recording">10:05</time></div></header>
 <div>
 <h4 id="p15-title">看到的事，怎样变成一次行动？</h4>
@@ -323,7 +323,7 @@ Eric Horvitz 的混合主动式系统给出了一个核心做法，后面还会�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p16-original" title="英文课件第 16 页 · 把“叫醒机器”和“打断人”拆开"><img src="../../sources/rebuild/lec19/originals/cs329z-19-p16.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 16：Trigger · Interrupt gate · Feedback。把“叫醒机器”和“打断人”拆开" /></figure>
+<figure class="art" id="p16-original" title="英文课件第 16 页 · 把“叫醒机器”和“打断人”拆开"><img src="assets/slides/cs329z-19-p16.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 16：Trigger · Interrupt gate · Feedback。把“叫醒机器”和“打断人”拆开" /></figure>
 <span lang="en">Trigger · Interrupt gate · Feedback</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture19.pdf#page=16" title="查看英文课件第 16 页（PDF，新标签页）">PPT 16</a><time class="recording">11:20</time></div></header>
 <div>
 <h4 id="p16-title">把“叫醒机器”和“打断人”拆开</h4>
@@ -347,7 +347,7 @@ Eric Horvitz 的混合主动式系统给出了一个核心做法，后面还会�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p17-original" title="英文课件第 17 页 · 家里那台电脑做的不是推理"><img src="../../sources/rebuild/lec19/originals/cs329z-19-p17.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 17：OpenClaw · Mac mini and Cloud API。家里那台电脑做的不是推理" /></figure>
+<figure class="art" id="p17-original" title="英文课件第 17 页 · 家里那台电脑做的不是推理"><img src="assets/slides/cs329z-19-p17.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 17：OpenClaw · Mac mini and Cloud API。家里那台电脑做的不是推理" /></figure>
 <span lang="en">OpenClaw · Mac mini and Cloud API</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture19.pdf#page=17" title="查看英文课件第 17 页（PDF，新标签页）">PPT 17</a><time class="recording">12:59</time></div></header>
 <div>
 <h4 id="p17-title">家里那台电脑做的不是推理</h4>
@@ -366,7 +366,7 @@ Eric Horvitz 的混合主动式系统给出了一个核心做法，后面还会�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p18-original" title="英文课件第 18 页 · 流程可以常驻，昂贵的推理按需唤醒"><img src="../../sources/rebuild/lec19/originals/cs329z-19-p18.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 18：OpenClaw · Agents and Templates。流程可以常驻，昂贵的推理按需唤醒" /></figure>
+<figure class="art" id="p18-original" title="英文课件第 18 页 · 流程可以常驻，昂贵的推理按需唤醒"><img src="assets/slides/cs329z-19-p18.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 18：OpenClaw · Agents and Templates。流程可以常驻，昂贵的推理按需唤醒" /></figure>
 <span lang="en">OpenClaw · Agents and Templates</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture19.pdf#page=18" title="查看英文课件第 18 页（PDF，新标签页）">PPT 18</a><time class="recording">14:10</time></div></header>
 <div>
 <h4 id="p18-title">流程可以常驻，昂贵的推理按需唤醒</h4>
@@ -388,7 +388,7 @@ Eric Horvitz 的混合主动式系统给出了一个核心做法，后面还会�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p19-original" title="英文课件第 19 页 · 一直可用，为什么多数时间都在睡？"><img src="../../sources/rebuild/lec19/originals/cs329z-19-p19.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 19：Always-On Agent · Anthropic。一直可用，为什么多数时间都在睡？" /></figure>
+<figure class="art" id="p19-original" title="英文课件第 19 页 · 一直可用，为什么多数时间都在睡？"><img src="assets/slides/cs329z-19-p19.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 19：Always-On Agent · Anthropic。一直可用，为什么多数时间都在睡？" /></figure>
 <span lang="en">Always-On Agent · Anthropic</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture19.pdf#page=19" title="查看英文课件第 19 页（PDF，新标签页）">PPT 19</a><time class="recording">15:44</time></div></header>
 <div>
 <h4 id="p19-title">一直可用，为什么多数时间都在睡？</h4>
@@ -408,7 +408,7 @@ Eric Horvitz 的混合主动式系统给出了一个核心做法，后面还会�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p20-original" title="英文课件第 20 页 · 沿一条事件走完回路"><img src="../../sources/rebuild/lec19/originals/cs329z-19-p20.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 20：How these Components Fit Together。沿一条事件走完回路" /></figure>
+<figure class="art" id="p20-original" title="英文课件第 20 页 · 沿一条事件走完回路"><img src="assets/slides/cs329z-19-p20.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 20：How these Components Fit Together。沿一条事件走完回路" /></figure>
 <span lang="en">How these Components Fit Together</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture19.pdf#page=20" title="查看英文课件第 20 页（PDF，新标签页）">PPT 20</a><time class="recording">17:03</time></div></header>
 <div>
 <h4 id="p20-title">沿一条事件走完回路</h4>
@@ -434,7 +434,7 @@ Eric Horvitz 的混合主动式系统给出了一个核心做法，后面还会�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p21-original" title="英文课件第 21 页 · 收件箱里没有写明的部分怎么办？"><img src="../../sources/rebuild/lec19/originals/cs329z-19-p21.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 21：Overview · Model。收件箱里没有写明的部分怎么办？" /></figure>
+<figure class="art" id="p21-original" title="英文课件第 21 页 · 收件箱里没有写明的部分怎么办？"><img src="assets/slides/cs329z-19-p21.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 21：Overview · Model。收件箱里没有写明的部分怎么办？" /></figure>
 <span lang="en">Overview · Model</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture19.pdf#page=21" title="查看英文课件第 21 页（PDF，新标签页）">PPT 21</a><time class="recording">18:03</time></div></header>
 <div>
 <h4 id="p21-title">收件箱里没有写明的部分怎么办？</h4>
@@ -450,7 +450,7 @@ Eric Horvitz 的混合主动式系统给出了一个核心做法，后面还会�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p22-original" title="英文课件第 22 页 · 三种常驻设计，用同样三个问题比较"><img src="../../sources/rebuild/lec19/originals/cs329z-19-p22.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 22：Always-On Agents · Three Designs。三种常驻设计，用同样三个问题比较" /></figure>
+<figure class="art" id="p22-original" title="英文课件第 22 页 · 三种常驻设计，用同样三个问题比较"><img src="assets/slides/cs329z-19-p22.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 22：Always-On Agents · Three Designs。三种常驻设计，用同样三个问题比较" /></figure>
 <span lang="en">Always-On Agents · Three Designs</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture19.pdf#page=22" title="查看英文课件第 22 页（PDF，新标签页）">PPT 22</a><time class="recording">18:12</time></div></header>
 <div>
 <h4 id="p22-title">三种常驻设计，用同样三个问题比较</h4>
@@ -472,7 +472,7 @@ Eric Horvitz 的混合主动式系统给出了一个核心做法，后面还会�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p23-original" title="英文课件第 23 页 · 看了一页食谱，能推出“爱吃”吗？"><img src="../../sources/rebuild/lec19/originals/cs329z-19-p23.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 23：Chocolate Ice Cream · screen observation。看了一页食谱，能推出“爱吃”吗？" /></figure>
+<figure class="art" id="p23-original" title="英文课件第 23 页 · 看了一页食谱，能推出“爱吃”吗？"><img src="assets/slides/cs329z-19-p23.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 23：Chocolate Ice Cream · screen observation。看了一页食谱，能推出“爱吃”吗？" /></figure>
 <span lang="en">Chocolate Ice Cream · screen observation</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture19.pdf#page=23" title="查看英文课件第 23 页（PDF，新标签页）">PPT 23</a><time class="recording">19:05</time></div></header>
 <div>
 <h4 id="p23-title">看了一页食谱，能推出“爱吃”吗？</h4>
@@ -494,7 +494,7 @@ Eric Horvitz 的混合主动式系统给出了一个核心做法，后面还会�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p24-original" title="英文课件第 24 页 · 有人催交幻灯片，为什么建议却是发消息？"><img src="../../sources/rebuild/lec19/originals/cs329z-19-p24.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 24：Observations → Propositions → Suggestions。有人催交幻灯片，为什么建议却是发消息？" /></figure>
+<figure class="art" id="p24-original" title="英文课件第 24 页 · 有人催交幻灯片，为什么建议却是发消息？"><img src="assets/slides/cs329z-19-p24.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 24：Observations → Propositions → Suggestions。有人催交幻灯片，为什么建议却是发消息？" /></figure>
 <span lang="en">Observations → Propositions → Suggestions</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture19.pdf#page=24" title="查看英文课件第 24 页（PDF，新标签页）">PPT 24</a><time class="recording">19:55</time></div></header>
 <div>
 <h4 id="p24-title">有人催交幻灯片，为什么建议却是发消息？</h4>
@@ -518,7 +518,7 @@ Eric Horvitz 的混合主动式系统给出了一个核心做法，后面还会�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p25-original" title="英文课件第 25 页 · 同屏出现的内容，不一定都该记住"><img src="../../sources/rebuild/lec19/originals/cs329z-19-p25.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 25：Observe and Audit · Propose · Retrieve · Revise。同屏出现的内容，不一定都该记住" /></figure>
+<figure class="art" id="p25-original" title="英文课件第 25 页 · 同屏出现的内容，不一定都该记住"><img src="assets/slides/cs329z-19-p25.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 25：Observe and Audit · Propose · Retrieve · Revise。同屏出现的内容，不一定都该记住" /></figure>
 <span lang="en">Observe and Audit · Propose · Retrieve · Revise</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture19.pdf#page=25" title="查看英文课件第 25 页（PDF，新标签页）">PPT 25</a><time class="recording">21:40</time></div></header>
 <div>
 <h4 id="p25-title">同屏出现的内容，不一定都该记住</h4>
@@ -539,7 +539,7 @@ Eric Horvitz 的混合主动式系统给出了一个核心做法，后面还会�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p26-original" title="英文课件第 26 页 · 谁负责记，谁负责出主意？"><img src="../../sources/rebuild/lec19/originals/cs329z-19-p26.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 26：GUMBO · Assistant on top of GUM。谁负责记，谁负责出主意？" /></figure>
+<figure class="art" id="p26-original" title="英文课件第 26 页 · 谁负责记，谁负责出主意？"><img src="assets/slides/cs329z-19-p26.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 26：GUMBO · Assistant on top of GUM。谁负责记，谁负责出主意？" /></figure>
 <span lang="en">GUMBO · Assistant on top of GUM</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture19.pdf#page=26" title="查看英文课件第 26 页（PDF，新标签页）">PPT 26</a><time class="recording">22:32</time></div></header>
 <div>
 <h4 id="p26-title">谁负责记，谁负责出主意？</h4>
@@ -561,7 +561,7 @@ Eric Horvitz 的混合主动式系统给出了一个核心做法，后面还会�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p27-original" title="英文课件第 27 页 · 把保持安静也当成一项有得失的选择"><img src="../../sources/rebuild/lec19/originals/cs329z-19-p27.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 27：GUMBO · When to Suggest。把保持安静也当成一项有得失的选择" /></figure>
+<figure class="art" id="p27-original" title="英文课件第 27 页 · 把保持安静也当成一项有得失的选择"><img src="assets/slides/cs329z-19-p27.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 27：GUMBO · When to Suggest。把保持安静也当成一项有得失的选择" /></figure>
 <span lang="en">GUMBO · When to Suggest</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture19.pdf#page=27" title="查看英文课件第 27 页（PDF，新标签页）">PPT 27</a><time class="recording">22:54</time></div></header>
 <div>
 <h4 id="p27-title">把保持安静也当成一项有得失的选择</h4>
@@ -589,7 +589,7 @@ Eric Horvitz 的混合主动式系统给出了一个核心做法，后面还会�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p28-original" title="英文课件第 28 页 · 判断说对了多少，报的把握又准不准？"><img src="../../sources/rebuild/lec19/originals/cs329z-19-p28.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 28：GUMs · Accuracy and Calibration。判断说对了多少，报的把握又准不准？" /></figure>
+<figure class="art" id="p28-original" title="英文课件第 28 页 · 判断说对了多少，报的把握又准不准？"><img src="assets/slides/cs329z-19-p28.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 28：GUMs · Accuracy and Calibration。判断说对了多少，报的把握又准不准？" /></figure>
 <span lang="en">GUMs · Accuracy and Calibration</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture19.pdf#page=28" title="查看英文课件第 28 页（PDF，新标签页）">PPT 28</a><time class="recording">25:43</time></div></header>
 <div>
 <h4 id="p28-title">判断说对了多少，报的把握又准不准？</h4>
@@ -611,7 +611,7 @@ Eric Horvitz 的混合主动式系统给出了一个核心做法，后面还会�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p29-original" title="英文课件第 29 页 · 推断属实，当事人也会喜欢吗？"><img src="../../sources/rebuild/lec19/originals/cs329z-19-p29.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 29：Evaluating GUMBO。推断属实，当事人也会喜欢吗？" /></figure>
+<figure class="art" id="p29-original" title="英文课件第 29 页 · 推断属实，当事人也会喜欢吗？"><img src="assets/slides/cs329z-19-p29.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 29：Evaluating GUMBO。推断属实，当事人也会喜欢吗？" /></figure>
 <span lang="en">Evaluating GUMBO</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture19.pdf#page=29" title="查看英文课件第 29 页（PDF，新标签页）">PPT 29</a><time class="recording">26:22</time></div></header>
 <div>
 <h4 id="p29-title">推断属实，当事人也会喜欢吗？</h4>
@@ -651,7 +651,7 @@ Eric Horvitz 的混合主动式系统给出了一个核心做法，后面还会�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p30-original" title="英文课件第 30 页 · 认识用户之后，能不能预报他下一步会做什么？"><img src="../../sources/rebuild/lec19/originals/cs329z-19-p30.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 30：Overview · Predict。认识用户之后，能不能预报他下一步会做什么？" /></figure>
+<figure class="art" id="p30-original" title="英文课件第 30 页 · 认识用户之后，能不能预报他下一步会做什么？"><img src="assets/slides/cs329z-19-p30.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 30：Overview · Predict。认识用户之后，能不能预报他下一步会做什么？" /></figure>
 <span lang="en">Overview · Predict</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture19.pdf#page=30" title="查看英文课件第 30 页（PDF，新标签页）">PPT 30</a><time class="recording">30:13</time></div></header>
 <div>
 <h4 id="p30-title">认识用户之后，能不能预报他下一步会做什么？</h4>
@@ -669,7 +669,7 @@ Eric Horvitz 的混合主动式系统给出了一个核心做法，后面还会�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p31-original" title="英文课件第 31 页 · 从看冰淇淋视频到催交研究进度"><img src="../../sources/rebuild/lec19/originals/cs329z-19-p31.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 31：Screen demo · Ice cream video。从看冰淇淋视频到催交研究进度" /></figure>
+<figure class="art" id="p31-original" title="英文课件第 31 页 · 从看冰淇淋视频到催交研究进度"><img src="assets/slides/cs329z-19-p31.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 31：Screen demo · Ice cream video。从看冰淇淋视频到催交研究进度" /></figure>
 <span lang="en">Screen demo · Ice cream video</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture19.pdf#page=31" title="查看英文课件第 31 页（PDF，新标签页）">PPT 31</a><time class="recording">31:03</time></div></header>
 <div>
 <h4 id="p31-title">从看冰淇淋视频到催交研究进度</h4>
@@ -695,7 +695,7 @@ Eric Horvitz 的混合主动式系统给出了一个核心做法，后面还会�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p32-original" title="英文课件第 32 页 · 按下第三次“稍后提醒”，第四步呢？"><img src="../../sources/rebuild/lec19/originals/cs329z-19-p32.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 32：Next Action Prediction · NAP。按下第三次“稍后提醒”，第四步呢？" /></figure>
+<figure class="art" id="p32-original" title="英文课件第 32 页 · 按下第三次“稍后提醒”，第四步呢？"><img src="assets/slides/cs329z-19-p32.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 32：Next Action Prediction · NAP。按下第三次“稍后提醒”，第四步呢？" /></figure>
 <span lang="en">Next Action Prediction · NAP</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture19.pdf#page=32" title="查看英文课件第 32 页（PDF，新标签页）">PPT 32</a><time class="recording">31:40</time></div></header>
 <div>
 <h4 id="p32-title">按下第三次“稍后提醒”，第四步呢？</h4>
@@ -713,7 +713,7 @@ Eric Horvitz 的混合主动式系统给出了一个核心做法，后面还会�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p33-original" title="英文课件第 33 页 · 窗口两端各有一个设计选择"><img src="../../sources/rebuild/lec19/originals/cs329z-19-p33.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 33：Future horizon h · Past context k。窗口两端各有一个设计选择" /></figure>
+<figure class="art" id="p33-original" title="英文课件第 33 页 · 窗口两端各有一个设计选择"><img src="assets/slides/cs329z-19-p33.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 33：Future horizon h · Past context k。窗口两端各有一个设计选择" /></figure>
 <span lang="en">Future horizon h · Past context k</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture19.pdf#page=33" title="查看英文课件第 33 页（PDF，新标签页）">PPT 33</a><time class="recording">32:34</time></div></header>
 <div>
 <h4 id="p33-title">窗口两端各有一个设计选择</h4>
@@ -733,7 +733,7 @@ Eric Horvitz 的混合主动式系统给出了一个核心做法，后面还会�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p34-original" title="英文课件第 34 页 · 把屏幕和输入流压成可以学习的事件"><img src="../../sources/rebuild/lec19/originals/cs329z-19-p34.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 34：NAPsack · Collect, compress, annotate。把屏幕和输入流压成可以学习的事件" /></figure>
+<figure class="art" id="p34-original" title="英文课件第 34 页 · 把屏幕和输入流压成可以学习的事件"><img src="assets/slides/cs329z-19-p34.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 34：NAPsack · Collect, compress, annotate。把屏幕和输入流压成可以学习的事件" /></figure>
 <span lang="en">NAPsack · Collect, compress, annotate</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture19.pdf#page=34" title="查看英文课件第 34 页（PDF，新标签页）">PPT 34</a><time class="recording">33:30</time></div></header>
 <div>
 <h4 id="p34-title">把屏幕和输入流压成可以学习的事件</h4>
@@ -755,7 +755,7 @@ Eric Horvitz 的混合主动式系统给出了一个核心做法，后面还会�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p35-original" title="英文课件第 35 页 · 猜了三条未来，为什么第一条得分最高？"><img src="../../sources/rebuild/lec19/originals/cs329z-19-p35.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 35：LongNAP · Long-context Next Action Prediction。猜了三条未来，为什么第一条得分最高？" /></figure>
+<figure class="art" id="p35-original" title="英文课件第 35 页 · 猜了三条未来，为什么第一条得分最高？"><img src="assets/slides/cs329z-19-p35.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 35：LongNAP · Long-context Next Action Prediction。猜了三条未来，为什么第一条得分最高？" /></figure>
 <span lang="en">LongNAP · Long-context Next Action Prediction</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture19.pdf#page=35" title="查看英文课件第 35 页（PDF，新标签页）">PPT 35</a><time class="recording">34:23</time></div></header>
 <div>
 <h4 id="p35-title">猜了三条未来，为什么第一条得分最高？</h4>
@@ -775,7 +775,7 @@ Eric Horvitz 的混合主动式系统给出了一个核心做法，后面还会�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p36-original" title="英文课件第 36 页 · 先决定回想什么，再决定怎样预测"><img src="../../sources/rebuild/lec19/originals/cs329z-19-p36.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 36：LongNAP · Reason to retrieve, then predict。先决定回想什么，再决定怎样预测" /></figure>
+<figure class="art" id="p36-original" title="英文课件第 36 页 · 先决定回想什么，再决定怎样预测"><img src="assets/slides/cs329z-19-p36.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 36：LongNAP · Reason to retrieve, then predict。先决定回想什么，再决定怎样预测" /></figure>
 <span lang="en">LongNAP · Reason to retrieve, then predict</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture19.pdf#page=36" title="查看英文课件第 36 页（PDF，新标签页）">PPT 36</a><time class="recording">36:03</time></div></header>
 <div>
 <h4 id="p36-title">先决定回想什么，再决定怎样预测</h4>
@@ -800,7 +800,7 @@ Eric Horvitz 的混合主动式系统给出了一个核心做法，后面还会�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p37-original" title="英文课件第 37 页 · 平均有提升，为什么还有人特别难猜？"><img src="../../sources/rebuild/lec19/originals/cs329z-19-p37.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 37：LongNAP · Judge score across users。平均有提升，为什么还有人特别难猜？" /></figure>
+<figure class="art" id="p37-original" title="英文课件第 37 页 · 平均有提升，为什么还有人特别难猜？"><img src="assets/slides/cs329z-19-p37.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 37：LongNAP · Judge score across users。平均有提升，为什么还有人特别难猜？" /></figure>
 <span lang="en">LongNAP · Judge score across users</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture19.pdf#page=37" title="查看英文课件第 37 页（PDF，新标签页）">PPT 37</a><time class="recording">36:58</time></div></header>
 <div>
 <h4 id="p37-title">平均有提升，为什么还有人特别难猜？</h4>
@@ -823,7 +823,7 @@ Eric Horvitz 的混合主动式系统给出了一个核心做法，后面还会�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p38-original" title="英文课件第 38 页 · 哪些旧事被用在今天的预测里？"><img src="../../sources/rebuild/lec19/originals/cs329z-19-p38.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 38：LongNAP · Current time vs. retrieved time。哪些旧事被用在今天的预测里？" /></figure>
+<figure class="art" id="p38-original" title="英文课件第 38 页 · 哪些旧事被用在今天的预测里？"><img src="assets/slides/cs329z-19-p38.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 38：LongNAP · Current time vs. retrieved time。哪些旧事被用在今天的预测里？" /></figure>
 <span lang="en">LongNAP · Current time vs. retrieved time</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture19.pdf#page=38" title="查看英文课件第 38 页（PDF，新标签页）">PPT 38</a><time class="recording">37:49</time></div></header>
 <div>
 <h4 id="p38-title">哪些旧事被用在今天的预测里？</h4>
@@ -885,7 +885,7 @@ Eric Horvitz 的混合主动式系统给出了一个核心做法，后面还会�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p39-original" title="英文课件第 39 页 · 决定要不要帮，怎样才算判断得好？"><img src="../../sources/rebuild/lec19/originals/cs329z-19-p39.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 39：Overview · Act。决定要不要帮，怎样才算判断得好？" /></figure>
+<figure class="art" id="p39-original" title="英文课件第 39 页 · 决定要不要帮，怎样才算判断得好？"><img src="assets/slides/cs329z-19-p39.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 39：Overview · Act。决定要不要帮，怎样才算判断得好？" /></figure>
 <span lang="en">Overview · Act</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture19.pdf#page=39" title="查看英文课件第 39 页（PDF，新标签页）">PPT 39</a><time class="recording">44:14</time></div></header>
 <div>
 <h4 id="p39-title">决定要不要帮，怎样才算判断得好？</h4>
@@ -899,7 +899,7 @@ Eric Horvitz 的混合主动式系统给出了一个核心做法，后面还会�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p40-original" title="英文课件第 40 页 · 四个问题，少评一个都会漏掉失败"><img src="../../sources/rebuild/lec19/originals/cs329z-19-p40.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 40：Timing · Boundaries · Relevance · Outcome。四个问题，少评一个都会漏掉失败" /></figure>
+<figure class="art" id="p40-original" title="英文课件第 40 页 · 四个问题，少评一个都会漏掉失败"><img src="assets/slides/cs329z-19-p40.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 40：Timing · Boundaries · Relevance · Outcome。四个问题，少评一个都会漏掉失败" /></figure>
 <span lang="en">Timing · Boundaries · Relevance · Outcome</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture19.pdf#page=40" title="查看英文课件第 40 页（PDF，新标签页）">PPT 40</a><time class="recording">44:17</time></div></header>
 <div>
 <h4 id="p40-title">四个问题，少评一个都会漏掉失败</h4>
@@ -925,7 +925,7 @@ Eric Horvitz 的混合主动式系统给出了一个核心做法，后面还会�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p41-original" title="英文课件第 41 页 · 这一步提什么任务？允许答“没有”"><img src="../../sources/rebuild/lec19/originals/cs329z-19-p41.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 41：Scoring · Expected acceptance。这一步提什么任务？允许答“没有”" /></figure>
+<figure class="art" id="p41-original" title="英文课件第 41 页 · 这一步提什么任务？允许答“没有”"><img src="assets/slides/cs329z-19-p41.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 41：Scoring · Expected acceptance。这一步提什么任务？允许答“没有”" /></figure>
 <span lang="en">Scoring · Expected acceptance</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture19.pdf#page=41" title="查看英文课件第 41 页（PDF，新标签页）">PPT 41</a><time class="recording">46:13</time></div></header>
 <div>
 <h4 id="p41-title">这一步提什么任务？允许答“没有”</h4>
@@ -945,7 +945,7 @@ Eric Horvitz 的混合主动式系统给出了一个核心做法，后面还会�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p42-original" title="英文课件第 42 页 · 模拟环境怎样接着产生下一条训练数据？"><img src="../../sources/rebuild/lec19/originals/cs329z-19-p42.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 42：Synthetic data · ProactiveBench。模拟环境怎样接着产生下一条训练数据？" /></figure>
+<figure class="art" id="p42-original" title="英文课件第 42 页 · 模拟环境怎样接着产生下一条训练数据？"><img src="assets/slides/cs329z-19-p42.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 42：Synthetic data · ProactiveBench。模拟环境怎样接着产生下一条训练数据？" /></figure>
 <span lang="en">Synthetic data · ProactiveBench</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture19.pdf#page=42" title="查看英文课件第 42 页（PDF，新标签页）">PPT 42</a><time class="recording">47:02</time></div></header>
 <div>
 <h4 id="p42-title">模拟环境怎样接着产生下一条训练数据？</h4>
@@ -968,7 +968,7 @@ Eric Horvitz 的混合主动式系统给出了一个核心做法，后面还会�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p43-original" title="英文课件第 43 页 · 召回率满分，怎么还有一半提议被拒？"><img src="../../sources/rebuild/lec19/originals/cs329z-19-p43.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 43：ProactiveBench · False-Alarm and F1。召回率满分，怎么还有一半提议被拒？" /></figure>
+<figure class="art" id="p43-original" title="英文课件第 43 页 · 召回率满分，怎么还有一半提议被拒？"><img src="assets/slides/cs329z-19-p43.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 43：ProactiveBench · False-Alarm and F1。召回率满分，怎么还有一半提议被拒？" /></figure>
 <span lang="en">ProactiveBench · False-Alarm and F1</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture19.pdf#page=43" title="查看英文课件第 43 页（PDF，新标签页）">PPT 43</a><time class="recording">48:25</time></div></header>
 <div>
 <h4 id="p43-title">召回率满分，怎么还有一半提议被拒？</h4>
@@ -999,7 +999,7 @@ Qwen 从 56% 降到约 50%，听上去很好。可这也意味着，模型提供
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p44-original" title="英文课件第 44 页 · 一条建议拆成两道题"><img src="../../sources/rebuild/lec19/originals/cs329z-19-p44.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 44：When to assist · How to assist。一条建议拆成两道题" /></figure>
+<figure class="art" id="p44-original" title="英文课件第 44 页 · 一条建议拆成两道题"><img src="assets/slides/cs329z-19-p44.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 44：When to assist · How to assist。一条建议拆成两道题" /></figure>
 <span lang="en">When to assist · How to assist</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture19.pdf#page=44" title="查看英文课件第 44 页（PDF，新标签页）">PPT 44</a><time class="recording">49:19</time></div></header>
 <div>
 <h4 id="p44-title">一条建议拆成两道题</h4>
@@ -1017,7 +1017,7 @@ Qwen 从 56% 降到约 50%，听上去很好。可这也意味着，模型提供
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p45-original" title="英文课件第 45 页 · 最高的两个分数来自同一行吗？"><img src="../../sources/rebuild/lec19/originals/cs329z-19-p45.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 45：Results on When / How to Assist。最高的两个分数来自同一行吗？" /></figure>
+<figure class="art" id="p45-original" title="英文课件第 45 页 · 最高的两个分数来自同一行吗？"><img src="assets/slides/cs329z-19-p45.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 45：Results on When / How to Assist。最高的两个分数来自同一行吗？" /></figure>
 <span lang="en">Results on When / How to Assist</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture19.pdf#page=45" title="查看英文课件第 45 页（PDF，新标签页）">PPT 45</a><time class="recording">50:01</time></div></header>
 <div>
 <h4 id="p45-title">最高的两个分数来自同一行吗？</h4>
@@ -1044,7 +1044,7 @@ Qwen 从 56% 降到约 50%，听上去很好。可这也意味着，模型提供
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p46-original" title="英文课件第 46 页 · 从一次查询到跨应用、跨天的上下文"><img src="../../sources/rebuild/lec19/originals/cs329z-19-p46.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 46：Case Study · Coco。从一次查询到跨应用、跨天的上下文" /></figure>
+<figure class="art" id="p46-original" title="英文课件第 46 页 · 从一次查询到跨应用、跨天的上下文"><img src="assets/slides/cs329z-19-p46.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 46：Case Study · Coco。从一次查询到跨应用、跨天的上下文" /></figure>
 <span lang="en">Case Study · Coco</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture19.pdf#page=46" title="查看英文课件第 46 页（PDF，新标签页）">PPT 46</a><time class="recording">50:53</time></div></header>
 <div>
 <h4 id="p46-title">从一次查询到跨应用、跨天的上下文</h4>
@@ -1061,7 +1061,7 @@ Qwen 从 56% 降到约 50%，听上去很好。可这也意味着，模型提供
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p47-original" title="英文课件第 47 页 · 观察者和执行者不是同一份工作"><img src="../../sources/rebuild/lec19/originals/cs329z-19-p47.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 47：Observer Agent · Execution Agent。观察者和执行者不是同一份工作" /></figure>
+<figure class="art" id="p47-original" title="英文课件第 47 页 · 观察者和执行者不是同一份工作"><img src="assets/slides/cs329z-19-p47.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 47：Observer Agent · Execution Agent。观察者和执行者不是同一份工作" /></figure>
 <span lang="en">Observer Agent · Execution Agent</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture19.pdf#page=47" title="查看英文课件第 47 页（PDF，新标签页）">PPT 47</a><time class="recording">51:19</time></div></header>
 <div>
 <h4 id="p47-title">观察者和执行者不是同一份工作</h4>
@@ -1080,7 +1080,7 @@ Qwen 从 56% 降到约 50%，听上去很好。可这也意味着，模型提供
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p48-original" title="英文课件第 48 页 · 什么时候需要把“没说话”记成一次错？"><img src="../../sources/rebuild/lec19/originals/cs329z-19-p48.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 48：Observer learning · User reactions。什么时候需要把“没说话”记成一次错？" /></figure>
+<figure class="art" id="p48-original" title="英文课件第 48 页 · 什么时候需要把“没说话”记成一次错？"><img src="assets/slides/cs329z-19-p48.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 48：Observer learning · User reactions。什么时候需要把“没说话”记成一次错？" /></figure>
 <span lang="en">Observer learning · User reactions</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture19.pdf#page=48" title="查看英文课件第 48 页（PDF，新标签页）">PPT 48</a><time class="recording">52:16</time></div></header>
 <div>
 <h4 id="p48-title">什么时候需要把“没说话”记成一次错？</h4>
@@ -1097,7 +1097,7 @@ Qwen 从 56% 降到约 50%，听上去很好。可这也意味着，模型提供
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p49-original" title="英文课件第 49 页 · 从长工作流里找短暂的可帮时机"><img src="../../sources/rebuild/lec19/originals/cs329z-19-p49.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 49：Observer learning · Workflow analysis。从长工作流里找短暂的可帮时机" /></figure>
+<figure class="art" id="p49-original" title="英文课件第 49 页 · 从长工作流里找短暂的可帮时机"><img src="assets/slides/cs329z-19-p49.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 49：Observer learning · Workflow analysis。从长工作流里找短暂的可帮时机" /></figure>
 <span lang="en">Observer learning · Workflow analysis</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture19.pdf#page=49" title="查看英文课件第 49 页（PDF，新标签页）">PPT 49</a><time class="recording">52:39</time></div></header>
 <div>
 <h4 id="p49-title">从长工作流里找短暂的可帮时机</h4>
@@ -1116,7 +1116,7 @@ Qwen 从 56% 降到约 50%，听上去很好。可这也意味着，模型提供
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p50-original" title="英文课件第 50 页 · 一周后，时机的代理指标怎样变了？"><img src="../../sources/rebuild/lec19/originals/cs329z-19-p50.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 50：Coco · Timing appropriateness。一周后，时机的代理指标怎样变了？" /></figure>
+<figure class="art" id="p50-original" title="英文课件第 50 页 · 一周后，时机的代理指标怎样变了？"><img src="assets/slides/cs329z-19-p50.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 50：Coco · Timing appropriateness。一周后，时机的代理指标怎样变了？" /></figure>
 <span lang="en">Coco · Timing appropriateness</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture19.pdf#page=50" title="查看英文课件第 50 页（PDF，新标签页）">PPT 50</a><time class="recording">53:01</time></div></header>
 <div>
 <h4 id="p50-title">一周后，时机的代理指标怎样变了？</h4>
@@ -1144,7 +1144,7 @@ Qwen 从 56% 降到约 50%，听上去很好。可这也意味着，模型提供
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p51-original" title="英文课件第 51 页 · 刚才那些输入，你到底肯让它看多少？"><img src="../../sources/rebuild/lec19/originals/cs329z-19-p51.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 51：Overview · Privacy and open questions。刚才那些输入，你到底肯让它看多少？" /></figure>
+<figure class="art" id="p51-original" title="英文课件第 51 页 · 刚才那些输入，你到底肯让它看多少？"><img src="assets/slides/cs329z-19-p51.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 51：Overview · Privacy and open questions。刚才那些输入，你到底肯让它看多少？" /></figure>
 <span lang="en">Overview · Privacy and open questions</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture19.pdf#page=51" title="查看英文课件第 51 页（PDF，新标签页）">PPT 51</a><time class="recording">53:43</time></div></header>
 <div>
 <h4 id="p51-title">刚才那些输入，你到底肯让它看多少？</h4>
@@ -1159,7 +1159,7 @@ Qwen 从 56% 降到约 50%，听上去很好。可这也意味着，模型提供
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p52-original" title="英文课件第 52 页 · 没这层信任，我就不会装"><img src="../../sources/rebuild/lec19/originals/cs329z-19-p52.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 52：Privacy as Contextual Integrity。没这层信任，我就不会装" /></figure>
+<figure class="art" id="p52-original" title="英文课件第 52 页 · 没这层信任，我就不会装"><img src="assets/slides/cs329z-19-p52.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 52：Privacy as Contextual Integrity。没这层信任，我就不会装" /></figure>
 <span lang="en">Privacy as Contextual Integrity</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture19.pdf#page=52" title="查看英文课件第 52 页（PDF，新标签页）">PPT 52</a><time class="recording">54:13</time></div></header>
 <div>
 <h4 id="p52-title">没这层信任，我就不会装</h4>
@@ -1181,7 +1181,7 @@ Qwen 从 56% 降到约 50%，听上去很好。可这也意味着，模型提供
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p53-original" title="英文课件第 53 页 · 出发点是关心，为什么仍可能失礼？"><img src="../../sources/rebuild/lec19/originals/cs329z-19-p53.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 53：Privacy · Issues。出发点是关心，为什么仍可能失礼？" /></figure>
+<figure class="art" id="p53-original" title="英文课件第 53 页 · 出发点是关心，为什么仍可能失礼？"><img src="assets/slides/cs329z-19-p53.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 53：Privacy · Issues。出发点是关心，为什么仍可能失礼？" /></figure>
 <span lang="en">Privacy · Issues</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture19.pdf#page=53" title="查看英文课件第 53 页（PDF，新标签页）">PPT 53</a><time class="recording">55:19</time></div></header>
 <div>
 <h4 id="p53-title">出发点是关心，为什么仍可能失礼？</h4>
@@ -1207,7 +1207,7 @@ Qwen 从 56% 降到约 50%，听上去很好。可这也意味着，模型提供
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p54-original" title="英文课件第 54 页 · 把防护放在相应的环节"><img src="../../sources/rebuild/lec19/originals/cs329z-19-p54.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 54：Privacy · Mitigations。把防护放在相应的环节" /></figure>
+<figure class="art" id="p54-original" title="英文课件第 54 页 · 把防护放在相应的环节"><img src="assets/slides/cs329z-19-p54.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 54：Privacy · Mitigations。把防护放在相应的环节" /></figure>
 <span lang="en">Privacy · Mitigations</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture19.pdf#page=54" title="查看英文课件第 54 页（PDF，新标签页）">PPT 54</a><time class="recording">57:20</time></div></header>
 <div>
 <h4 id="p54-title">把防护放在相应的环节</h4>
@@ -1231,7 +1231,7 @@ Qwen 从 56% 降到约 50%，听上去很好。可这也意味着，模型提供
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p55-original" title="英文课件第 55 页 · 两个首词时间，分别在测什么？"><img src="../../sources/rebuild/lec19/originals/cs329z-19-p55.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 55：On-device compute · Coco deployment。两个首词时间，分别在测什么？" /></figure>
+<figure class="art" id="p55-original" title="英文课件第 55 页 · 两个首词时间，分别在测什么？"><img src="assets/slides/cs329z-19-p55.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 55：On-device compute · Coco deployment。两个首词时间，分别在测什么？" /></figure>
 <span lang="en">On-device compute · Coco deployment</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture19.pdf#page=55" title="查看英文课件第 55 页（PDF，新标签页）">PPT 55</a><time class="recording">58:50</time></div></header>
 <div>
 <h4 id="p55-title">两个首词时间，分别在测什么？</h4>
@@ -1256,7 +1256,7 @@ Qwen 从 56% 降到约 50%，听上去很好。可这也意味着，模型提供
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p56-original" title="英文课件第 56 页 · 一张本地 GPU 如何兼顾观察与学习？"><img src="../../sources/rebuild/lec19/originals/cs329z-19-p56.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 56：Execution Manager · Memory Manager。一张本地 GPU 如何兼顾观察与学习？" /></figure>
+<figure class="art" id="p56-original" title="英文课件第 56 页 · 一张本地 GPU 如何兼顾观察与学习？"><img src="assets/slides/cs329z-19-p56.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 56：Execution Manager · Memory Manager。一张本地 GPU 如何兼顾观察与学习？" /></figure>
 <span lang="en">Execution Manager · Memory Manager</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture19.pdf#page=56" title="查看英文课件第 56 页（PDF，新标签页）">PPT 56</a><time class="recording">59:22</time></div></header>
 <div>
 <h4 id="p56-title">一张本地 GPU 如何兼顾观察与学习？</h4>
@@ -1277,7 +1277,7 @@ Qwen 从 56% 降到约 50%，听上去很好。可这也意味着，模型提供
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p57-original" title="英文课件第 57 页 · 再走一遍，从信号到打断"><img src="../../sources/rebuild/lec19/originals/cs329z-19-p57.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 57：Summary · Timing is the hard part。再走一遍，从信号到打断" /></figure>
+<figure class="art" id="p57-original" title="英文课件第 57 页 · 再走一遍，从信号到打断"><img src="assets/slides/cs329z-19-p57.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 57：Summary · Timing is the hard part。再走一遍，从信号到打断" /></figure>
 <span lang="en">Summary · Timing is the hard part</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture19.pdf#page=57" title="查看英文课件第 57 页（PDF，新标签页）">PPT 57</a><time class="recording">1:00:10</time></div></header>
 <div>
 <h4 id="p57-title">再走一遍，从信号到打断</h4>
@@ -1294,7 +1294,7 @@ Qwen 从 56% 降到约 50%，听上去很好。可这也意味着，模型提供
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p58-original" title="英文课件第 58 页 · 它替谁作决定？"><img src="../../sources/rebuild/lec19/originals/cs329z-19-p58.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 58：Open Questions · Whose agent is it?。它替谁作决定？" /></figure>
+<figure class="art" id="p58-original" title="英文课件第 58 页 · 它替谁作决定？"><img src="assets/slides/cs329z-19-p58.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 58：Open Questions · Whose agent is it?。它替谁作决定？" /></figure>
 <span lang="en">Open Questions · Whose agent is it?</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture19.pdf#page=58" title="查看英文课件第 58 页（PDF，新标签页）">PPT 58</a><time class="recording">1:00:36</time></div></header>
 <div>
 <h4 id="p58-title">它替谁作决定？</h4>
@@ -1318,7 +1318,7 @@ Qwen 从 56% 降到约 50%，听上去很好。可这也意味着，模型提供
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p59-original" title="英文课件第 59 页 · 课程结束，问题留给设计者"><img src="../../sources/rebuild/lec19/originals/cs329z-19-p59.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 59：Congrats on finishing CS329Z。课程结束，问题留给设计者" /></figure>
+<figure class="art" id="p59-original" title="英文课件第 59 页 · 课程结束，问题留给设计者"><img src="assets/slides/cs329z-19-p59.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 59：Congrats on finishing CS329Z。课程结束，问题留给设计者" /></figure>
 <span lang="en">Congrats on finishing CS329Z</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture19.pdf#page=59" title="查看英文课件第 59 页（PDF，新标签页）">PPT 59</a><time class="recording">1:01:51</time></div></header>
 <div>
 <h4 id="p59-title">课程结束，问题留给设计者</h4>
@@ -1340,4 +1340,4 @@ Qwen 从 56% 降到约 50%，听上去很好。可这也意味着，模型提供
 - 指定阅读：Omar Shaikh 等，[Creating General User Models from Computer Use](https://arxiv.org/abs/2505.10831v1)，2025，§4.3 式 1–4、§5 图 4 与修订机制、§6 表 1 和图 5–6、§7–8 审计局限与试用。引用固定预印本，页码不与会议版混用。
 - 课表选读：Omar Shaikh 等，[Learning Next Action Predictors from Human-Computer Interaction](https://arxiv.org/abs/2603.05923v1)，2026，§3.3 手机子样本、§4.1–4.2 检索与奖励、§5–6 实验切分和表 3–5。[OpenClaw](https://github.com/openclaw/openclaw) 是另一个选读入口；网关与按需推理部分按课堂场景说明，不是对当前仓库的实现审计。
 - 图表补充：第 8 页链接指向 Valerie Chen 等，[Need Help? Designing Proactive AI Assistants for Programming](https://arxiv.org/abs/2410.04596)，编程助手实验，柱高按课件读图。第 46–50、55–56 页对照 Yijia Shao 等，[Deep Personalization 项目页](https://nvlabs.github.io/deep-personalization/)，2026，图 1、2、4 以及 A week with Coco，区分回放测量、现场部署均值和一周用户研究。
-- 原视频、字幕、英文课件与论文插图各归权利人。未见整套公开转载授权；本页不转载视频、字幕、课堂截图或论文图，在线原页由浏览器从斯坦福官网载入。
+- 原视频、字幕、英文课件与论文插图各归权利人。不另行转载视频、字幕、课堂截图或论文图。

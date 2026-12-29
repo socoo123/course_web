@@ -36,7 +36,8 @@ export function StudyFigure(props: Props) {
       aria-label={`${excerpt ? "查看原画面" : "打开画布"}：${title}`}
       className={excerpt ? "inline-flex min-h-9 items-center gap-1 text-course hover:underline" : "figure-open"}
     >
-      {excerpt ? <><Icon name="expand" />查看原画面</> : <img {...image} loading="lazy" decoding="async" />}
+      {/* 先设置懒加载再赋 src，否则切回长译稿时浏览器可能提前请求整讲图片。 */}
+      {excerpt ? <><Icon name="expand" />查看原画面</> : <img loading="lazy" decoding="async" {...image} />}
       {steps && (
         <span className="flex items-center justify-between gap-3 pt-2 text-sm leading-relaxed">
           <span className="text-left text-ink-2">{title}</span>

@@ -1,7 +1,7 @@
 ---
 source: Stanford CS329Z · Fall 2026 · 11 月 11 日 · John Yang 主讲 · LLM-as-Judge & Evaluation Infrastructure
 video: Stanford Online · J61-q-mk9y0 · 1:20:02 · 平台标题为 Lecture 13
-license: 课程及课件归原作者。中文逐段译述和图表注解为本站整理；在线原页由浏览器从斯坦福官网载入。未获公开转载课件、录像、字幕或课堂截图的授权。
+license: 课程及课件归原作者。中文逐段译述和图表注解为本站整理。
 status: 小节按发言分段，课件时间为原片可辨整秒。部分为讲台投影，封面只见局部。快翻另记实见点，不作逐帧断言。43:28 与 44:33 附近的学生原话不可辨，按讲者复述交代。
 ---
 
@@ -38,7 +38,7 @@ main > .max-w-prose:has(.rag-ppt) {max-width:54rem}
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p01-original" title="英文课件第 1 页 · 验收工作也需要验收"><img src="../../sources/rebuild/lec15/originals/cs329z-15-p01.webp" width="1920" height="1080" alt="Stanford CS329Z · John Yang · PPT 1：LLM-as-Judge &amp; Evaluation Infrastructure。验收工作也需要验收" /></figure>
+<figure class="art" id="p01-original" title="英文课件第 1 页 · 验收工作也需要验收"><img src="assets/slides/cs329z-15-p01.webp" width="1920" height="1080" alt="Stanford CS329Z · John Yang · PPT 1：LLM-as-Judge &amp; Evaluation Infrastructure。验收工作也需要验收" /></figure>
 <span lang="en">LLM-as-Judge &amp; Evaluation Infrastructure</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture15.pdf#page=1" title="查看英文课件第 1 页（PDF，新标签页）">PPT 1</a><time class="recording">00:06</time></div></header>
 <div>
 <h4 id="p01-title">验收工作也需要验收</h4>
@@ -56,7 +56,7 @@ main > .max-w-prose:has(.rag-ppt) {max-width:54rem}
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p02-original" title="英文课件第 2 页 · 从“谁判”走到“报哪个数”"><img src="../../sources/rebuild/lec15/originals/cs329z-15-p02.webp" width="1920" height="1080" alt="Stanford CS329Z · John Yang · PPT 2：Roadmap。从“谁判”走到“报哪个数”" /></figure>
+<figure class="art" id="p02-original" title="英文课件第 2 页 · 从“谁判”走到“报哪个数”"><img src="assets/slides/cs329z-15-p02.webp" width="1920" height="1080" alt="Stanford CS329Z · John Yang · PPT 2：Roadmap。从“谁判”走到“报哪个数”" /></figure>
 <span lang="en">Roadmap</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture15.pdf#page=2" title="查看英文课件第 2 页（PDF，新标签页）">PPT 2</a><time class="recording">00:16</time></div></header>
 <div>
 <h4 id="p02-title">从“谁判”走到“报哪个数”</h4>
@@ -82,7 +82,7 @@ main > .max-w-prose:has(.rag-ppt) {max-width:54rem}
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p03-original" title="英文课件第 3 页 · 验证为什么值得单讲？"><img src="../../sources/rebuild/lec15/originals/cs329z-15-p03.webp" width="1920" height="1080" alt="Stanford CS329Z · John Yang · PPT 3：Motivation。验证为什么值得单讲？" /></figure>
+<figure class="art" id="p03-original" title="英文课件第 3 页 · 验证为什么值得单讲？"><img src="assets/slides/cs329z-15-p03.webp" width="1920" height="1080" alt="Stanford CS329Z · John Yang · PPT 3：Motivation。验证为什么值得单讲？" /></figure>
 <span lang="en">Motivation</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture15.pdf#page=3" title="查看英文课件第 3 页（PDF，新标签页）">PPT 3</a><time class="recording">04:08</time></div></header>
 <div>
 <h4 id="p03-title">验证为什么值得单讲？</h4>
@@ -97,7 +97,7 @@ main > .max-w-prose:has(.rag-ppt) {max-width:54rem}
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p04-original" title="英文课件第 4 页 · 任务的三块和中间的交互"><img src="../../sources/rebuild/lec15/originals/cs329z-15-p04.webp" width="1920" height="1080" alt="Stanford CS329Z · John Yang · PPT 4：Task formulation。任务的三块和中间的交互" /></figure>
+<figure class="art" id="p04-original" title="英文课件第 4 页 · 任务的三块和中间的交互"><img src="assets/slides/cs329z-15-p04.webp" width="1920" height="1080" alt="Stanford CS329Z · John Yang · PPT 4：Task formulation。任务的三块和中间的交互" /></figure>
 <span lang="en">Task formulation</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture15.pdf#page=4" title="查看英文课件第 4 页（PDF，新标签页）">PPT 4</a><time class="recording">04:12</time></div></header>
 <div>
 <h4 id="p04-title">任务的三块和中间的交互</h4>
@@ -115,7 +115,7 @@ main > .max-w-prose:has(.rag-ppt) {max-width:54rem}
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p05-original" title="英文课件第 5 页 · 绿色边框圈住了什么？"><img src="../../sources/rebuild/lec15/originals/cs329z-15-p05.webp" width="1920" height="1080" alt="Stanford CS329Z · John Yang · PPT 5：Verification。绿色边框圈住了什么？" /></figure>
+<figure class="art" id="p05-original" title="英文课件第 5 页 · 绿色边框圈住了什么？"><img src="assets/slides/cs329z-15-p05.webp" width="1920" height="1080" alt="Stanford CS329Z · John Yang · PPT 5：Verification。绿色边框圈住了什么？" /></figure>
 <span lang="en">Verification</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture15.pdf#page=5" title="查看英文课件第 5 页（PDF，新标签页）">PPT 5</a><time class="recording">04:35</time></div></header>
 <div>
 <h4 id="p05-title">绿色边框圈住了什么？</h4>
@@ -133,7 +133,7 @@ main > .max-w-prose:has(.rag-ppt) {max-width:54rem}
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p06-original" title="英文课件第 6 页 · 三件事都能写成检查"><img src="../../sources/rebuild/lec15/originals/cs329z-15-p06.webp" width="1920" height="1080" alt="Stanford CS329Z · John Yang · PPT 6：Check with code。三件事都能写成检查" /></figure>
+<figure class="art" id="p06-original" title="英文课件第 6 页 · 三件事都能写成检查"><img src="assets/slides/cs329z-15-p06.webp" width="1920" height="1080" alt="Stanford CS329Z · John Yang · PPT 6：Check with code。三件事都能写成检查" /></figure>
 <span lang="en">Check with code</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture15.pdf#page=6" title="查看英文课件第 6 页（PDF，新标签页）">PPT 6</a><time class="recording">04:37</time></div></header>
 <div>
 <h4 id="p06-title">三件事都能写成检查</h4>
@@ -156,7 +156,7 @@ main > .max-w-prose:has(.rag-ppt) {max-width:54rem}
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p07-original" title="英文课件第 7 页 · 答案不止一个，要求也不止一层"><img src="../../sources/rebuild/lec15/originals/cs329z-15-p07.webp" width="1920" height="1080" alt="Stanford CS329Z · John Yang · PPT 7：Deterministic checks → judgment。答案不止一个，要求也不止一层" /></figure>
+<figure class="art" id="p07-original" title="英文课件第 7 页 · 答案不止一个，要求也不止一层"><img src="assets/slides/cs329z-15-p07.webp" width="1920" height="1080" alt="Stanford CS329Z · John Yang · PPT 7：Deterministic checks → judgment。答案不止一个，要求也不止一层" /></figure>
 <span lang="en">Deterministic checks → judgment</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture15.pdf#page=7" title="查看英文课件第 7 页（PDF，新标签页）">PPT 7</a><time class="recording">06:48</time></div></header>
 <div>
 <h4 id="p07-title">答案不止一个，要求也不止一层</h4>
@@ -177,7 +177,7 @@ main > .max-w-prose:has(.rag-ppt) {max-width:54rem}
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p08-original" title="英文课件第 8 页 · 分数偏高和偏低是两种错"><img src="../../sources/rebuild/lec15/originals/cs329z-15-p08.webp" width="1920" height="1080" alt="Stanford CS329Z · John Yang · PPT 8：False positive / false negative。分数偏高和偏低是两种错" /></figure>
+<figure class="art" id="p08-original" title="英文课件第 8 页 · 分数偏高和偏低是两种错"><img src="assets/slides/cs329z-15-p08.webp" width="1920" height="1080" alt="Stanford CS329Z · John Yang · PPT 8：False positive / false negative。分数偏高和偏低是两种错" /></figure>
 <span lang="en">False positive / false negative</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture15.pdf#page=8" title="查看英文课件第 8 页（PDF，新标签页）">PPT 8</a><time class="recording">08:42</time></div></header>
 <div>
 <h4 id="p08-title">分数偏高和偏低是两种错</h4>
@@ -202,7 +202,7 @@ main > .max-w-prose:has(.rag-ppt) {max-width:54rem}
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p09-original" title="英文课件第 9 页 · 第二、第五次成功，该报什么？"><img src="../../sources/rebuild/lec15/originals/cs329z-15-p09.webp" width="1920" height="1080" alt="Stanford CS329Z · John Yang · PPT 9：Five trials。第二、第五次成功，该报什么？" /></figure>
+<figure class="art" id="p09-original" title="英文课件第 9 页 · 第二、第五次成功，该报什么？"><img src="assets/slides/cs329z-15-p09.webp" width="1920" height="1080" alt="Stanford CS329Z · John Yang · PPT 9：Five trials。第二、第五次成功，该报什么？" /></figure>
 <span lang="en">Five trials</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture15.pdf#page=9" title="查看英文课件第 9 页（PDF，新标签页）">PPT 9</a><time class="recording">11:06</time></div></header>
 <div>
 <h4 id="p09-title">第二、第五次成功，该报什么？</h4>
@@ -219,7 +219,7 @@ main > .max-w-prose:has(.rag-ppt) {max-width:54rem}
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p10-original" title="英文课件第 10 页 · 同一组结果，三个盲点"><img src="../../sources/rebuild/lec15/originals/cs329z-15-p10.webp" width="1920" height="1080" alt="Stanford CS329Z · John Yang · PPT 10：What each summary hides。同一组结果，三个盲点" /></figure>
+<figure class="art" id="p10-original" title="英文课件第 10 页 · 同一组结果，三个盲点"><img src="assets/slides/cs329z-15-p10.webp" width="1920" height="1080" alt="Stanford CS329Z · John Yang · PPT 10：What each summary hides。同一组结果，三个盲点" /></figure>
 <span lang="en">What each summary hides</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture15.pdf#page=10" title="查看英文课件第 10 页（PDF，新标签页）">PPT 10</a><time class="recording">12:20</time></div></header>
 <div>
 <h4 id="p10-title">同一组结果，三个盲点</h4>
@@ -242,7 +242,7 @@ main > .max-w-prose:has(.rag-ppt) {max-width:54rem}
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p11-original" title="英文课件第 11 页 · 把验证拆成四个设计问题"><img src="../../sources/rebuild/lec15/originals/cs329z-15-p11.webp" width="1920" height="1080" alt="Stanford CS329Z · John Yang · PPT 11：Reliable, fair verifiers。把验证拆成四个设计问题" /></figure>
+<figure class="art" id="p11-original" title="英文课件第 11 页 · 把验证拆成四个设计问题"><img src="assets/slides/cs329z-15-p11.webp" width="1920" height="1080" alt="Stanford CS329Z · John Yang · PPT 11：Reliable, fair verifiers。把验证拆成四个设计问题" /></figure>
 <span lang="en">Reliable, fair verifiers</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture15.pdf#page=11" title="查看英文课件第 11 页（PDF，新标签页）">PPT 11</a><time class="recording">14:57</time></div></header>
 <div>
 <h4 id="p11-title">把验证拆成四个设计问题</h4>
@@ -262,7 +262,7 @@ main > .max-w-prose:has(.rag-ppt) {max-width:54rem}
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p12-original" title="英文课件第 12 页 · 给同一份作业换三种阅卷人"><img src="../../sources/rebuild/lec15/originals/cs329z-15-p12.webp" width="1920" height="1080" alt="Stanford CS329Z · John Yang · PPT 12：Grader Types。给同一份作业换三种阅卷人" /></figure>
+<figure class="art" id="p12-original" title="英文课件第 12 页 · 给同一份作业换三种阅卷人"><img src="assets/slides/cs329z-15-p12.webp" width="1920" height="1080" alt="Stanford CS329Z · John Yang · PPT 12：Grader Types。给同一份作业换三种阅卷人" /></figure>
 <span lang="en">Grader Types</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture15.pdf#page=12" title="查看英文课件第 12 页（PDF，新标签页）">PPT 12</a><time class="recording">15:05</time></div></header>
 <div>
 <h4 id="p12-title">给同一份作业换三种阅卷人</h4>
@@ -277,7 +277,7 @@ main > .max-w-prose:has(.rag-ppt) {max-width:54rem}
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p13-original" title="英文课件第 13 页 · 六列代价，两个观察对象"><img src="../../sources/rebuild/lec15/originals/cs329z-15-p13.webp" width="1920" height="1080" alt="Stanford CS329Z · John Yang · PPT 13：Cost · speed · reliability · flexibility · scale · nuance。六列代价，两个观察对象" /></figure>
+<figure class="art" id="p13-original" title="英文课件第 13 页 · 六列代价，两个观察对象"><img src="assets/slides/cs329z-15-p13.webp" width="1920" height="1080" alt="Stanford CS329Z · John Yang · PPT 13：Cost · speed · reliability · flexibility · scale · nuance。六列代价，两个观察对象" /></figure>
 <span lang="en">Cost · speed · reliability · flexibility · scale · nuance</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture15.pdf#page=13" title="查看英文课件第 13 页（PDF，新标签页）">PPT 13</a><time class="recording">15:09</time></div></header>
 <div>
 <h4 id="p13-title">六列代价，两个观察对象</h4>
@@ -295,7 +295,7 @@ main > .max-w-prose:has(.rag-ppt) {max-width:54rem}
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p14-original" title="英文课件第 14 页 · 脚本能看终态，也能翻记录"><img src="../../sources/rebuild/lec15/originals/cs329z-15-p14.webp" width="1920" height="1080" alt="Stanford CS329Z · John Yang · PPT 14：Code Based Graders。脚本能看终态，也能翻记录" /></figure>
+<figure class="art" id="p14-original" title="英文课件第 14 页 · 脚本能看终态，也能翻记录"><img src="assets/slides/cs329z-15-p14.webp" width="1920" height="1080" alt="Stanford CS329Z · John Yang · PPT 14：Code Based Graders。脚本能看终态，也能翻记录" /></figure>
 <span lang="en">Code Based Graders</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture15.pdf#page=14" title="查看英文课件第 14 页（PDF，新标签页）">PPT 14</a><time class="recording">16:00</time></div></header>
 <div>
 <h4 id="p14-title">脚本能看终态，也能翻记录</h4>
@@ -326,7 +326,7 @@ main > .max-w-prose:has(.rag-ppt) {max-width:54rem}
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p15-original" title="英文课件第 15 页 · 该去哪里找证据？"><img src="../../sources/rebuild/lec15/originals/cs329z-15-p15.webp" width="1920" height="1080" alt="Stanford CS329Z · John Yang · PPT 15：Codebase vs. environment。该去哪里找证据？" /></figure>
+<figure class="art" id="p15-original" title="英文课件第 15 页 · 该去哪里找证据？"><img src="assets/slides/cs329z-15-p15.webp" width="1920" height="1080" alt="Stanford CS329Z · John Yang · PPT 15：Codebase vs. environment。该去哪里找证据？" /></figure>
 <span lang="en">Codebase vs. environment</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture15.pdf#page=15" title="查看英文课件第 15 页（PDF，新标签页）">PPT 15</a><time class="recording">19:14</time></div></header>
 <div>
 <h4 id="p15-title">该去哪里找证据？</h4>
@@ -347,7 +347,7 @@ main > .max-w-prose:has(.rag-ppt) {max-width:54rem}
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p16-original" title="英文课件第 16 页 · 约束过多，更新太慢，还可能漏测"><img src="../../sources/rebuild/lec15/originals/cs329z-15-p16.webp" width="1920" height="1080" alt="Stanford CS329Z · John Yang · PPT 16：Prescriptive · static · reductive。约束过多，更新太慢，还可能漏测" /></figure>
+<figure class="art" id="p16-original" title="英文课件第 16 页 · 约束过多，更新太慢，还可能漏测"><img src="assets/slides/cs329z-15-p16.webp" width="1920" height="1080" alt="Stanford CS329Z · John Yang · PPT 16：Prescriptive · static · reductive。约束过多，更新太慢，还可能漏测" /></figure>
 <span lang="en">Prescriptive · static · reductive</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture15.pdf#page=16" title="查看英文课件第 16 页（PDF，新标签页）">PPT 16</a><time class="recording">21:35</time></div></header>
 <div>
 <h4 id="p16-title">约束过多，更新太慢，还可能漏测</h4>
@@ -367,7 +367,7 @@ main > .max-w-prose:has(.rag-ppt) {max-width:54rem}
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p17-original" title="英文课件第 17 页 · 可以请谁，用哪种方式判？"><img src="../../sources/rebuild/lec15/originals/cs329z-15-p17.webp" width="1920" height="1080" alt="Stanford CS329Z · John Yang · PPT 17：Human Graders。可以请谁，用哪种方式判？" /></figure>
+<figure class="art" id="p17-original" title="英文课件第 17 页 · 可以请谁，用哪种方式判？"><img src="assets/slides/cs329z-15-p17.webp" width="1920" height="1080" alt="Stanford CS329Z · John Yang · PPT 17：Human Graders。可以请谁，用哪种方式判？" /></figure>
 <span lang="en">Human Graders</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture15.pdf#page=17" title="查看英文课件第 17 页（PDF，新标签页）">PPT 17</a><time class="recording">23:36</time></div></header>
 <div>
 <h4 id="p17-title">可以请谁，用哪种方式判？</h4>
@@ -383,7 +383,7 @@ main > .max-w-prose:has(.rag-ppt) {max-width:54rem}
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p18-original" title="英文课件第 18 页 · 换一群人，问题也换了"><img src="../../sources/rebuild/lec15/originals/cs329z-15-p18.webp" width="1920" height="1080" alt="Stanford CS329Z · John Yang · PPT 18：Chatbot Arena · GDPval · Co-Gym。换一群人，问题也换了" /></figure>
+<figure class="art" id="p18-original" title="英文课件第 18 页 · 换一群人，问题也换了"><img src="assets/slides/cs329z-15-p18.webp" width="1920" height="1080" alt="Stanford CS329Z · John Yang · PPT 18：Chatbot Arena · GDPval · Co-Gym。换一群人，问题也换了" /></figure>
 <span lang="en">Chatbot Arena · GDPval · Co-Gym</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture15.pdf#page=18" title="查看英文课件第 18 页（PDF，新标签页）">PPT 18</a><time class="recording">24:08</time></div></header>
 <div>
 <h4 id="p18-title">换一群人，问题也换了</h4>
@@ -404,7 +404,7 @@ Diyi 团队的 Co-Gym 又不同，参与者要跟智能体一起干活，最后�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p19-original" title="英文课件第 19 页 · 人判也有测量误差"><img src="../../sources/rebuild/lec15/originals/cs329z-15-p19.webp" width="1920" height="1080" alt="Stanford CS329Z · John Yang · PPT 19：Cost · disagreement · repeatability。人判也有测量误差" /></figure>
+<figure class="art" id="p19-original" title="英文课件第 19 页 · 人判也有测量误差"><img src="assets/slides/cs329z-15-p19.webp" width="1920" height="1080" alt="Stanford CS329Z · John Yang · PPT 19：Cost · disagreement · repeatability。人判也有测量误差" /></figure>
 <span lang="en">Cost · disagreement · repeatability</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture15.pdf#page=19" title="查看英文课件第 19 页（PDF，新标签页）">PPT 19</a><time class="recording">26:41</time></div></header>
 <div>
 <h4 id="p19-title">人判也有测量误差</h4>
@@ -425,7 +425,7 @@ Diyi 团队的 Co-Gym 又不同，参与者要跟智能体一起干活，最后�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p20-original" title="英文课件第 20 页 · 把标准和作品一起交给模型"><img src="../../sources/rebuild/lec15/originals/cs329z-15-p20.webp" width="1920" height="1080" alt="Stanford CS329Z · John Yang · PPT 20：LM-as-a-Judge Graders。把标准和作品一起交给模型" /></figure>
+<figure class="art" id="p20-original" title="英文课件第 20 页 · 把标准和作品一起交给模型"><img src="assets/slides/cs329z-15-p20.webp" width="1920" height="1080" alt="Stanford CS329Z · John Yang · PPT 20：LM-as-a-Judge Graders。把标准和作品一起交给模型" /></figure>
 <span lang="en">LM-as-a-Judge Graders</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture15.pdf#page=20" title="查看英文课件第 20 页（PDF，新标签页）">PPT 20</a><time class="recording">27:46</time></div></header>
 <div>
 <h4 id="p20-title">把标准和作品一起交给模型</h4>
@@ -442,7 +442,7 @@ Diyi 团队的 Co-Gym 又不同，参与者要跟智能体一起干活，最后�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p21-original" title="英文课件第 21 页 · 模型承担的判断量有多大？"><img src="../../sources/rebuild/lec15/originals/cs329z-15-p21.webp" width="1920" height="1080" alt="Stanford CS329Z · John Yang · PPT 21：Specific → open-ended。模型承担的判断量有多大？" /></figure>
+<figure class="art" id="p21-original" title="英文课件第 21 页 · 模型承担的判断量有多大？"><img src="assets/slides/cs329z-15-p21.webp" width="1920" height="1080" alt="Stanford CS329Z · John Yang · PPT 21：Specific → open-ended。模型承担的判断量有多大？" /></figure>
 <span lang="en">Specific → open-ended</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture15.pdf#page=21" title="查看英文课件第 21 页（PDF，新标签页）">PPT 21</a><time class="recording">29:13</time></div></header>
 <div>
 <h4 id="p21-title">模型承担的判断量有多大？</h4>
@@ -459,7 +459,7 @@ Diyi 团队的 Co-Gym 又不同，参与者要跟智能体一起干活，最后�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p22-original" title="英文课件第 22 页 · 重判、换位和校准各管一件事"><img src="../../sources/rebuild/lec15/originals/cs329z-15-p22.webp" width="1920" height="1080" alt="Stanford CS329Z · John Yang · PPT 22：Non-deterministic · biased · needs calibration。重判、换位和校准各管一件事" /></figure>
+<figure class="art" id="p22-original" title="英文课件第 22 页 · 重判、换位和校准各管一件事"><img src="assets/slides/cs329z-15-p22.webp" width="1920" height="1080" alt="Stanford CS329Z · John Yang · PPT 22：Non-deterministic · biased · needs calibration。重判、换位和校准各管一件事" /></figure>
 <span lang="en">Non-deterministic · biased · needs calibration</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture15.pdf#page=22" title="查看英文课件第 22 页（PDF，新标签页）">PPT 22</a><time class="recording">30:25</time></div></header>
 <div>
 <h4 id="p22-title">重判、换位和校准各管一件事</h4>
@@ -473,7 +473,7 @@ Diyi 团队的 Co-Gym 又不同，参与者要跟智能体一起干活，最后�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p23-original" title="英文课件第 23 页 · 什么能相加，什么必须全过？"><img src="../../sources/rebuild/lec15/originals/cs329z-15-p23.webp" width="1920" height="1080" alt="Stanford CS329Z · John Yang · PPT 23：Combining graders。什么能相加，什么必须全过？" /></figure>
+<figure class="art" id="p23-original" title="英文课件第 23 页 · 什么能相加，什么必须全过？"><img src="assets/slides/cs329z-15-p23.webp" width="1920" height="1080" alt="Stanford CS329Z · John Yang · PPT 23：Combining graders。什么能相加，什么必须全过？" /></figure>
 <span lang="en">Combining graders</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture15.pdf#page=23" title="查看英文课件第 23 页（PDF，新标签页）">PPT 23</a><time class="recording">30:32</time></div></header>
 <div>
 <h4 id="p23-title">什么能相加，什么必须全过？</h4>
@@ -494,7 +494,7 @@ Diyi 团队的 Co-Gym 又不同，参与者要跟智能体一起干活，最后�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p24-original" title="英文课件第 24 页 · 从评一段文字，到核查一项行动"><img src="../../sources/rebuild/lec15/originals/cs329z-15-p24.webp" width="1920" height="1080" alt="Stanford CS329Z · John Yang · PPT 24：LM-as-a-Judge。从评一段文字，到核查一项行动" /></figure>
+<figure class="art" id="p24-original" title="英文课件第 24 页 · 从评一段文字，到核查一项行动"><img src="assets/slides/cs329z-15-p24.webp" width="1920" height="1080" alt="Stanford CS329Z · John Yang · PPT 24：LM-as-a-Judge。从评一段文字，到核查一项行动" /></figure>
 <span lang="en">LM-as-a-Judge</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture15.pdf#page=24" title="查看英文课件第 24 页（PDF，新标签页）">PPT 24</a><time class="recording">30:56</time></div></header>
 <div>
 <h4 id="p24-title">从评一段文字，到核查一项行动</h4>
@@ -509,7 +509,7 @@ Diyi 团队的 Co-Gym 又不同，参与者要跟智能体一起干活，最后�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p25-original" title="英文课件第 25 页 · 三次改变评价对象"><img src="../../sources/rebuild/lec15/originals/cs329z-15-p25.webp" width="1920" height="1080" alt="Stanford CS329Z · John Yang · PPT 25：Metrics · preferences · actions。三次改变评价对象" /></figure>
+<figure class="art" id="p25-original" title="英文课件第 25 页 · 三次改变评价对象"><img src="assets/slides/cs329z-15-p25.webp" width="1920" height="1080" alt="Stanford CS329Z · John Yang · PPT 25：Metrics · preferences · actions。三次改变评价对象" /></figure>
 <span lang="en">Metrics · preferences · actions</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture15.pdf#page=25" title="查看英文课件第 25 页（PDF，新标签页）">PPT 25</a><time class="recording">30:57</time></div></header>
 <div>
 <h4 id="p25-title">三次改变评价对象</h4>
@@ -526,7 +526,7 @@ Diyi 团队的 Co-Gym 又不同，参与者要跟智能体一起干活，最后�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p26-original" title="英文课件第 26 页 · 第一阶段：文本如何计分？"><img src="../../sources/rebuild/lec15/originals/cs329z-15-p26.webp" width="1920" height="1080" alt="Stanford CS329Z · John Yang · PPT 26：Phase 1 · NLP Metrics。第一阶段：文本如何计分？" /></figure>
+<figure class="art" id="p26-original" title="英文课件第 26 页 · 第一阶段：文本如何计分？"><img src="assets/slides/cs329z-15-p26.webp" width="1920" height="1080" alt="Stanford CS329Z · John Yang · PPT 26：Phase 1 · NLP Metrics。第一阶段：文本如何计分？" /></figure>
 <span lang="en">Phase 1 · NLP Metrics</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture15.pdf#page=26" title="查看英文课件第 26 页（PDF，新标签页）">PPT 26</a><time class="recording">32:09</time></div></header>
 <div>
 <h4 id="p26-title">第一阶段：文本如何计分？</h4>
@@ -541,7 +541,7 @@ Diyi 团队的 Co-Gym 又不同，参与者要跟智能体一起干活，最后�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p27-original" title="英文课件第 27 页 · 摘要和对话都有多种好写法"><img src="../../sources/rebuild/lec15/originals/cs329z-15-p27.webp" width="1920" height="1080" alt="Stanford CS329Z · John Yang · PPT 27：G-Eval · n-gram overlap。摘要和对话都有多种好写法" /></figure>
+<figure class="art" id="p27-original" title="英文课件第 27 页 · 摘要和对话都有多种好写法"><img src="assets/slides/cs329z-15-p27.webp" width="1920" height="1080" alt="Stanford CS329Z · John Yang · PPT 27：G-Eval · n-gram overlap。摘要和对话都有多种好写法" /></figure>
 <span lang="en">G-Eval · n-gram overlap</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture15.pdf#page=27" title="查看英文课件第 27 页（PDF，新标签页）">PPT 27</a><time class="recording">32:10</time></div></header>
 <div>
 <h4 id="p27-title">摘要和对话都有多种好写法</h4>
@@ -559,7 +559,7 @@ Diyi 团队的 Co-Gym 又不同，参与者要跟智能体一起干活，最后�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p28-original" title="英文课件第 28 页 · 先说明怎样判，再合成一个分数"><img src="../../sources/rebuild/lec15/originals/cs329z-15-p28.webp" width="1920" height="1080" alt="Stanford CS329Z · John Yang · PPT 28：G-Eval · evaluation steps。先说明怎样判，再合成一个分数" /></figure>
+<figure class="art" id="p28-original" title="英文课件第 28 页 · 先说明怎样判，再合成一个分数"><img src="assets/slides/cs329z-15-p28.webp" width="1920" height="1080" alt="Stanford CS329Z · John Yang · PPT 28：G-Eval · evaluation steps。先说明怎样判，再合成一个分数" /></figure>
 <span lang="en">G-Eval · evaluation steps</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture15.pdf#page=28" title="查看英文课件第 28 页（PDF，新标签页）">PPT 28</a><time class="recording">33:52</time></div></header>
 <div>
 <h4 id="p28-title">先说明怎样判，再合成一个分数</h4>
@@ -580,7 +580,7 @@ Diyi 团队的 Co-Gym 又不同，参与者要跟智能体一起干活，最后�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p29-original" title="英文课件第 29 页 · 排名更接近人，仍可能偏爱机器文风"><img src="../../sources/rebuild/lec15/originals/cs329z-15-p29.webp" width="1920" height="1080" alt="Stanford CS329Z · John Yang · PPT 29：G-Eval · SummEval。排名更接近人，仍可能偏爱机器文风" /></figure>
+<figure class="art" id="p29-original" title="英文课件第 29 页 · 排名更接近人，仍可能偏爱机器文风"><img src="assets/slides/cs329z-15-p29.webp" width="1920" height="1080" alt="Stanford CS329Z · John Yang · PPT 29：G-Eval · SummEval。排名更接近人，仍可能偏爱机器文风" /></figure>
 <span lang="en">G-Eval · SummEval</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture15.pdf#page=29" title="查看英文课件第 29 页（PDF，新标签页）">PPT 29</a><time class="recording">35:01</time></div></header>
 <div>
 <h4 id="p29-title">排名更接近人，仍可能偏爱机器文风</h4>
@@ -602,7 +602,7 @@ Diyi 团队的 Co-Gym 又不同，参与者要跟智能体一起干活，最后�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p30-original" title="英文课件第 30 页 · 把想评的方面写进提示"><img src="../../sources/rebuild/lec15/originals/cs329z-15-p30.webp" width="1920" height="1080" alt="Stanford CS329Z · John Yang · PPT 30：GPTScore · aspect definition。把想评的方面写进提示" /></figure>
+<figure class="art" id="p30-original" title="英文课件第 30 页 · 把想评的方面写进提示"><img src="assets/slides/cs329z-15-p30.webp" width="1920" height="1080" alt="Stanford CS329Z · John Yang · PPT 30：GPTScore · aspect definition。把想评的方面写进提示" /></figure>
 <span lang="en">GPTScore · aspect definition</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture15.pdf#page=30" title="查看英文课件第 30 页（PDF，新标签页）">PPT 30</a><time class="recording">36:29</time></div></header>
 <div>
 <h4 id="p30-title">把想评的方面写进提示</h4>
@@ -619,7 +619,7 @@ GPTScore 走了相近的一步，但想把它做得更一般。想想 T5 当时�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p31-original" title="英文课件第 31 页 · “写一段怎样的文字”本身就是条件"><img src="../../sources/rebuild/lec15/originals/cs329z-15-p31.webp" width="1920" height="1080" alt="Stanford CS329Z · John Yang · PPT 31：GPTScore · conditional generation。“写一段怎样的文字”本身就是条件" /></figure>
+<figure class="art" id="p31-original" title="英文课件第 31 页 · “写一段怎样的文字”本身就是条件"><img src="assets/slides/cs329z-15-p31.webp" width="1920" height="1080" alt="Stanford CS329Z · John Yang · PPT 31：GPTScore · conditional generation。“写一段怎样的文字”本身就是条件" /></figure>
 <span lang="en">GPTScore · conditional generation</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture15.pdf#page=31" title="查看英文课件第 31 页（PDF，新标签页）">PPT 31</a><time class="recording">37:01</time></div></header>
 <div>
 <h4 id="p31-title">“写一段怎样的文字”本身就是条件</h4>
@@ -638,7 +638,7 @@ GPTScore 走了相近的一步，但想把它做得更一般。想想 T5 当时�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p32-original" title="英文课件第 32 页 · 换数据、换模型，再比相关性"><img src="../../sources/rebuild/lec15/originals/cs329z-15-p32.webp" width="1920" height="1080" alt="Stanford CS329Z · John Yang · PPT 32：GPTScore · transfer。换数据、换模型，再比相关性" /></figure>
+<figure class="art" id="p32-original" title="英文课件第 32 页 · 换数据、换模型，再比相关性"><img src="assets/slides/cs329z-15-p32.webp" width="1920" height="1080" alt="Stanford CS329Z · John Yang · PPT 32：GPTScore · transfer。换数据、换模型，再比相关性" /></figure>
 <span lang="en">GPTScore · transfer</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture15.pdf#page=32" title="查看英文课件第 32 页（PDF，新标签页）">PPT 32</a><time class="recording">38:37</time></div></header>
 <div>
 <h4 id="p32-title">换数据、换模型，再比相关性</h4>
@@ -660,7 +660,7 @@ GPTScore 走了相近的一步，但想把它做得更一般。想想 T5 当时�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p33-original" title="英文课件第 33 页 · 换评者，不换试卷"><img src="../../sources/rebuild/lec15/originals/cs329z-15-p33.webp" width="1920" height="1080" alt="Stanford CS329Z · John Yang · PPT 33：Can LLMs Replace Human Evaluation?。换评者，不换试卷" /></figure>
+<figure class="art" id="p33-original" title="英文课件第 33 页 · 换评者，不换试卷"><img src="assets/slides/cs329z-15-p33.webp" width="1920" height="1080" alt="Stanford CS329Z · John Yang · PPT 33：Can LLMs Replace Human Evaluation?。换评者，不换试卷" /></figure>
 <span lang="en">Can LLMs Replace Human Evaluation?</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture15.pdf#page=33" title="查看英文课件第 33 页（PDF，新标签页）">PPT 33</a><time class="recording">39:24</time></div></header>
 <div>
 <h4 id="p33-title">换评者，不换试卷</h4>
@@ -677,7 +677,7 @@ GPTScore 走了相近的一步，但想把它做得更一般。想想 T5 当时�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p34-original" title="英文课件第 34 页 · 故事写得好，至少有四种含义"><img src="../../sources/rebuild/lec15/originals/cs329z-15-p34.webp" width="1920" height="1080" alt="Stanford CS329Z · John Yang · PPT 34：Identical instructions, samples and questions。故事写得好，至少有四种含义" /></figure>
+<figure class="art" id="p34-original" title="英文课件第 34 页 · 故事写得好，至少有四种含义"><img src="assets/slides/cs329z-15-p34.webp" width="1920" height="1080" alt="Stanford CS329Z · John Yang · PPT 34：Identical instructions, samples and questions。故事写得好，至少有四种含义" /></figure>
 <span lang="en">Identical instructions, samples and questions</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture15.pdf#page=34" title="查看英文课件第 34 页（PDF，新标签页）">PPT 34</a><time class="recording">40:06</time></div></header>
 <div>
 <h4 id="p34-title">故事写得好，至少有四种含义</h4>
@@ -694,7 +694,7 @@ GPTScore 走了相近的一步，但想把它做得更一般。想想 T5 当时�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p35-original" title="英文课件第 35 页 · 排得一样，不等于打得一样"><img src="../../sources/rebuild/lec15/originals/cs329z-15-p35.webp" width="1920" height="1080" alt="Stanford CS329Z · John Yang · PPT 35：Expert ratings · story generation。排得一样，不等于打得一样" /></figure>
+<figure class="art" id="p35-original" title="英文课件第 35 页 · 排得一样，不等于打得一样"><img src="assets/slides/cs329z-15-p35.webp" width="1920" height="1080" alt="Stanford CS329Z · John Yang · PPT 35：Expert ratings · story generation。排得一样，不等于打得一样" /></figure>
 <span lang="en">Expert ratings · story generation</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture15.pdf#page=35" title="查看英文课件第 35 页（PDF，新标签页）">PPT 35</a><time class="recording">40:51</time></div></header>
 <div>
 <h4 id="p35-title">排得一样，不等于打得一样</h4>
@@ -719,7 +719,7 @@ GPTScore 走了相近的一步，但想把它做得更一般。想想 T5 当时�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p36-original" title="英文课件第 36 页 · 第二阶段：学会选择"><img src="../../sources/rebuild/lec15/originals/cs329z-15-p36.webp" width="1920" height="1080" alt="Stanford CS329Z · John Yang · PPT 36：Phase 2 · Human Preferences。第二阶段：学会选择" /></figure>
+<figure class="art" id="p36-original" title="英文课件第 36 页 · 第二阶段：学会选择"><img src="assets/slides/cs329z-15-p36.webp" width="1920" height="1080" alt="Stanford CS329Z · John Yang · PPT 36：Phase 2 · Human Preferences。第二阶段：学会选择" /></figure>
 <span lang="en">Phase 2 · Human Preferences</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture15.pdf#page=36" title="查看英文课件第 36 页（PDF，新标签页）">PPT 36</a><time class="recording">42:08</time></div></header>
 <div>
 <h4 id="p36-title">第二阶段：学会选择</h4>
@@ -735,7 +735,7 @@ GPTScore 走了相近的一步，但想把它做得更一般。想想 T5 当时�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p37-original" title="英文课件第 37 页 · 同一把尺，可以打分，也可以当奖励"><img src="../../sources/rebuild/lec15/originals/cs329z-15-p37.webp" width="1920" height="1080" alt="Stanford CS329Z · John Yang · PPT 37：Learn · prompt · validate。同一把尺，可以打分，也可以当奖励" /></figure>
+<figure class="art" id="p37-original" title="英文课件第 37 页 · 同一把尺，可以打分，也可以当奖励"><img src="assets/slides/cs329z-15-p37.webp" width="1920" height="1080" alt="Stanford CS329Z · John Yang · PPT 37：Learn · prompt · validate。同一把尺，可以打分，也可以当奖励" /></figure>
 <span lang="en">Learn · prompt · validate</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture15.pdf#page=37" title="查看英文课件第 37 页（PDF，新标签页）">PPT 37</a><time class="recording">42:17</time></div></header>
 <div>
 <h4 id="p37-title">同一把尺，可以打分，也可以当奖励</h4>
@@ -752,7 +752,7 @@ GPTScore 走了相近的一步，但想把它做得更一般。想想 T5 当时�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p38-original" title="英文课件第 38 页 · 偏好学习比聊天机器人更早"><img src="../../sources/rebuild/lec15/originals/cs329z-15-p38.webp" width="1920" height="1080" alt="Stanford CS329Z · John Yang · PPT 38：Deep reinforcement learning from human preferences。偏好学习比聊天机器人更早" /></figure>
+<figure class="art" id="p38-original" title="英文课件第 38 页 · 偏好学习比聊天机器人更早"><img src="assets/slides/cs329z-15-p38.webp" width="1920" height="1080" alt="Stanford CS329Z · John Yang · PPT 38：Deep reinforcement learning from human preferences。偏好学习比聊天机器人更早" /></figure>
 <span lang="en">Deep reinforcement learning from human preferences</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture15.pdf#page=38" title="查看英文课件第 38 页（PDF，新标签页）">PPT 38</a><time class="recording">43:18</time></div></header>
 <div>
 <h4 id="p38-title">偏好学习比聊天机器人更早</h4>
@@ -792,7 +792,7 @@ GPTScore 走了相近的一步，但想把它做得更一般。想想 T5 当时�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p39-original" title="英文课件第 39 页 · 从“像参考”换成“人选这个”"><img src="../../sources/rebuild/lec15/originals/cs329z-15-p39.webp" width="1920" height="1080" alt="Stanford CS329Z · John Yang · PPT 39：Learning to summarize from human feedback。从“像参考”换成“人选这个”" /></figure>
+<figure class="art" id="p39-original" title="英文课件第 39 页 · 从“像参考”换成“人选这个”"><img src="assets/slides/cs329z-15-p39.webp" width="1920" height="1080" alt="Stanford CS329Z · John Yang · PPT 39：Learning to summarize from human feedback。从“像参考”换成“人选这个”" /></figure>
 <span lang="en">Learning to summarize from human feedback</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture15.pdf#page=39" title="查看英文课件第 39 页（PDF，新标签页）">PPT 39</a><time class="recording">45:22</time></div></header>
 <div>
 <h4 id="p39-title">从“像参考”换成“人选这个”</h4>
@@ -810,7 +810,7 @@ GPTScore 走了相近的一步，但想把它做得更一般。想想 T5 当时�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p40-original" title="英文课件第 40 页 · 三列图里，有两个被训练的模型"><img src="../../sources/rebuild/lec15/originals/cs329z-15-p40.webp" width="1920" height="1080" alt="Stanford CS329Z · John Yang · PPT 40：Collect feedback → train reward → PPO。三列图里，有两个被训练的模型" /></figure>
+<figure class="art" id="p40-original" title="英文课件第 40 页 · 三列图里，有两个被训练的模型"><img src="assets/slides/cs329z-15-p40.webp" width="1920" height="1080" alt="Stanford CS329Z · John Yang · PPT 40：Collect feedback → train reward → PPO。三列图里，有两个被训练的模型" /></figure>
 <span lang="en">Collect feedback → train reward → PPO</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture15.pdf#page=40" title="查看英文课件第 40 页（PDF，新标签页）">PPT 40</a><time class="recording">47:02</time></div></header>
 <div>
 <h4 id="p40-title">三列图里，有两个被训练的模型</h4>
@@ -831,7 +831,7 @@ GPTScore 走了相近的一步，但想把它做得更一般。想想 T5 当时�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p41-original" title="英文课件第 41 页 · 分高的到底是裁判，还是摘要器？"><img src="../../sources/rebuild/lec15/originals/cs329z-15-p41.webp" width="1920" height="1080" alt="Stanford CS329Z · John Yang · PPT 41：Human preferences on TL;DR。分高的到底是裁判，还是摘要器？" /></figure>
+<figure class="art" id="p41-original" title="英文课件第 41 页 · 分高的到底是裁判，还是摘要器？"><img src="assets/slides/cs329z-15-p41.webp" width="1920" height="1080" alt="Stanford CS329Z · John Yang · PPT 41：Human preferences on TL;DR。分高的到底是裁判，还是摘要器？" /></figure>
 <span lang="en">Human preferences on TL;DR</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture15.pdf#page=41" title="查看英文课件第 41 页（PDF，新标签页）">PPT 41</a><time class="recording">50:27</time></div></header>
 <div>
 <h4 id="p41-title">分高的到底是裁判，还是摘要器？</h4>
@@ -850,7 +850,7 @@ GPTScore 走了相近的一步，但想把它做得更一般。想想 T5 当时�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p42-original" title="英文课件第 42 页 · 摘要只占请求的一小块"><img src="../../sources/rebuild/lec15/originals/cs329z-15-p42.webp" width="1920" height="1080" alt="Stanford CS329Z · John Yang · PPT 42：InstructGPT · beyond summarization。摘要只占请求的一小块" /></figure>
+<figure class="art" id="p42-original" title="英文课件第 42 页 · 摘要只占请求的一小块"><img src="assets/slides/cs329z-15-p42.webp" width="1920" height="1080" alt="Stanford CS329Z · John Yang · PPT 42：InstructGPT · beyond summarization。摘要只占请求的一小块" /></figure>
 <span lang="en">InstructGPT · beyond summarization</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture15.pdf#page=42" title="查看英文课件第 42 页（PDF，新标签页）">PPT 42</a><time class="recording">51:13</time></div></header>
 <div>
 <h4 id="p42-title">摘要只占请求的一小块</h4>
@@ -867,7 +867,7 @@ InstructGPT 是个里程碑。前面只做摘要，一种语言任务做通以�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p43-original" title="英文课件第 43 页 · 先示范，再比较，最后优化"><img src="../../sources/rebuild/lec15/originals/cs329z-15-p43.webp" width="1920" height="1080" alt="Stanford CS329Z · John Yang · PPT 43：Demonstrations · rankings · reinforcement learning。先示范，再比较，最后优化" /></figure>
+<figure class="art" id="p43-original" title="英文课件第 43 页 · 先示范，再比较，最后优化"><img src="assets/slides/cs329z-15-p43.webp" width="1920" height="1080" alt="Stanford CS329Z · John Yang · PPT 43：Demonstrations · rankings · reinforcement learning。先示范，再比较，最后优化" /></figure>
 <span lang="en">Demonstrations · rankings · reinforcement learning</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture15.pdf#page=43" title="查看英文课件第 43 页（PDF，新标签页）">PPT 43</a><time class="recording">51:53</time></div></header>
 <div>
 <h4 id="p43-title">先示范，再比较，最后优化</h4>
@@ -882,7 +882,7 @@ InstructGPT 是个里程碑。前面只做摘要，一种语言任务做通以�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p44-original" title="英文课件第 44 页 · 参数少，也可能更合评者心意"><img src="../../sources/rebuild/lec15/originals/cs329z-15-p44.webp" width="1920" height="1080" alt="Stanford CS329Z · John Yang · PPT 44：InstructGPT · model size and preference。参数少，也可能更合评者心意" /></figure>
+<figure class="art" id="p44-original" title="英文课件第 44 页 · 参数少，也可能更合评者心意"><img src="assets/slides/cs329z-15-p44.webp" width="1920" height="1080" alt="Stanford CS329Z · John Yang · PPT 44：InstructGPT · model size and preference。参数少，也可能更合评者心意" /></figure>
 <span lang="en">InstructGPT · model size and preference</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture15.pdf#page=44" title="查看英文课件第 44 页（PDF，新标签页）">PPT 44</a><time class="recording">51:57</time></div></header>
 <div>
 <h4 id="p44-title">参数少，也可能更合评者心意</h4>
@@ -908,7 +908,7 @@ InstructGPT 是个里程碑。前面只做摘要，一种语言任务做通以�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p45-original" title="英文课件第 45 页 · 照顾到第二轮，才算听懂对话"><img src="../../sources/rebuild/lec15/originals/cs329z-15-p45.webp" width="1920" height="1080" alt="Stanford CS329Z · John Yang · PPT 45：MT-Bench + Chatbot Arena。照顾到第二轮，才算听懂对话" /></figure>
+<figure class="art" id="p45-original" title="英文课件第 45 页 · 照顾到第二轮，才算听懂对话"><img src="assets/slides/cs329z-15-p45.webp" width="1920" height="1080" alt="Stanford CS329Z · John Yang · PPT 45：MT-Bench + Chatbot Arena。照顾到第二轮，才算听懂对话" /></figure>
 <span lang="en">MT-Bench + Chatbot Arena</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture15.pdf#page=45" title="查看英文课件第 45 页（PDF，新标签页）">PPT 45</a><time class="recording">52:51</time></div></header>
 <div>
 <h4 id="p45-title">照顾到第二轮，才算听懂对话</h4>
@@ -925,7 +925,7 @@ InstructGPT 是个里程碑。前面只做摘要，一种语言任务做通以�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p46-original" title="英文课件第 46 页 · 参考解是一种证据，不是第三种票数"><img src="../../sources/rebuild/lec15/originals/cs329z-15-p46.webp" width="1920" height="1080" alt="Stanford CS329Z · John Yang · PPT 46：Pairwise · single answer · reference-guided。参考解是一种证据，不是第三种票数" /></figure>
+<figure class="art" id="p46-original" title="英文课件第 46 页 · 参考解是一种证据，不是第三种票数"><img src="assets/slides/cs329z-15-p46.webp" width="1920" height="1080" alt="Stanford CS329Z · John Yang · PPT 46：Pairwise · single answer · reference-guided。参考解是一种证据，不是第三种票数" /></figure>
 <span lang="en">Pairwise · single answer · reference-guided</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture15.pdf#page=46" title="查看英文课件第 46 页（PDF，新标签页）">PPT 46</a><time class="recording">53:04</time></div></header>
 <div>
 <h4 id="p46-title">参考解是一种证据，不是第三种票数</h4>
@@ -942,7 +942,7 @@ InstructGPT 是个里程碑。前面只做摘要，一种语言任务做通以�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p47-original" title="英文课件第 47 页 · 同一份答卷换到后面，还能赢吗？"><img src="../../sources/rebuild/lec15/originals/cs329z-15-p47.webp" width="1920" height="1080" alt="Stanford CS329Z · John Yang · PPT 47：Position bias · consistency。同一份答卷换到后面，还能赢吗？" /></figure>
+<figure class="art" id="p47-original" title="英文课件第 47 页 · 同一份答卷换到后面，还能赢吗？"><img src="assets/slides/cs329z-15-p47.webp" width="1920" height="1080" alt="Stanford CS329Z · John Yang · PPT 47：Position bias · consistency。同一份答卷换到后面，还能赢吗？" /></figure>
 <span lang="en">Position bias · consistency</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture15.pdf#page=47" title="查看英文课件第 47 页（PDF，新标签页）">PPT 47</a><time class="recording">53:36</time></div></header>
 <div>
 <h4 id="p47-title">同一份答卷换到后面，还能赢吗？</h4>
@@ -959,7 +959,7 @@ InstructGPT 是个里程碑。前面只做摘要，一种语言任务做通以�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p48-original" title="英文课件第 48 页 · 表头是分类胜率，不是裁判一致率"><img src="../../sources/rebuild/lec15/originals/cs329z-15-p48.webp" width="1920" height="1080" alt="Stanford CS329Z · John Yang · PPT 48：Category-wise win rate。表头是分类胜率，不是裁判一致率" /></figure>
+<figure class="art" id="p48-original" title="英文课件第 48 页 · 表头是分类胜率，不是裁判一致率"><img src="assets/slides/cs329z-15-p48.webp" width="1920" height="1080" alt="Stanford CS329Z · John Yang · PPT 48：Category-wise win rate。表头是分类胜率，不是裁判一致率" /></figure>
 <span lang="en">Category-wise win rate</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture15.pdf#page=48" title="查看英文课件第 48 页（PDF，新标签页）">PPT 48</a><time class="recording">54:48</time></div></header>
 <div>
 <h4 id="p48-title">表头是分类胜率，不是裁判一致率</h4>
@@ -998,7 +998,7 @@ InstructGPT 是个里程碑。前面只做摘要，一种语言任务做通以�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p49-original" title="英文课件第 49 页 · 能否训练一个开放的专用裁判？"><img src="../../sources/rebuild/lec15/originals/cs329z-15-p49.webp" width="1920" height="1080" alt="Stanford CS329Z · John Yang · PPT 49：Prometheus · a rubric evaluator。能否训练一个开放的专用裁判？" /></figure>
+<figure class="art" id="p49-original" title="英文课件第 49 页 · 能否训练一个开放的专用裁判？"><img src="assets/slides/cs329z-15-p49.webp" width="1920" height="1080" alt="Stanford CS329Z · John Yang · PPT 49：Prometheus · a rubric evaluator。能否训练一个开放的专用裁判？" /></figure>
 <span lang="en">Prometheus · a rubric evaluator</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture15.pdf#page=49" title="查看英文课件第 49 页（PDF，新标签页）">PPT 49</a><time class="recording">56:55</time></div></header>
 <div>
 <h4 id="p49-title">能否训练一个开放的专用裁判？</h4>
@@ -1014,7 +1014,7 @@ InstructGPT 是个里程碑。前面只做摘要，一种语言任务做通以�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p50-original" title="英文课件第 50 页 · 评“合规”时，不能用“写得全面”代替"><img src="../../sources/rebuild/lec15/originals/cs329z-15-p50.webp" width="1920" height="1080" alt="Stanford CS329Z · John Yang · PPT 50：Feedback Collection。评“合规”时，不能用“写得全面”代替" /></figure>
+<figure class="art" id="p50-original" title="英文课件第 50 页 · 评“合规”时，不能用“写得全面”代替"><img src="assets/slides/cs329z-15-p50.webp" width="1920" height="1080" alt="Stanford CS329Z · John Yang · PPT 50：Feedback Collection。评“合规”时，不能用“写得全面”代替" /></figure>
 <span lang="en">Feedback Collection</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture15.pdf#page=50" title="查看英文课件第 50 页（PDF，新标签页）">PPT 50</a><time class="recording">57:54</time></div></header>
 <div>
 <h4 id="p50-title">评“合规”时，不能用“写得全面”代替</h4>
@@ -1031,7 +1031,7 @@ InstructGPT 是个里程碑。前面只做摘要，一种语言任务做通以�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p51-original" title="英文课件第 51 页 · 先看总列，再找不赢的那一列"><img src="../../sources/rebuild/lec15/originals/cs329z-15-p51.webp" width="1920" height="1080" alt="Stanford CS329Z · John Yang · PPT 51：Prometheus · Pearson correlation。先看总列，再找不赢的那一列" /></figure>
+<figure class="art" id="p51-original" title="英文课件第 51 页 · 先看总列，再找不赢的那一列"><img src="assets/slides/cs329z-15-p51.webp" width="1920" height="1080" alt="Stanford CS329Z · John Yang · PPT 51：Prometheus · Pearson correlation。先看总列，再找不赢的那一列" /></figure>
 <span lang="en">Prometheus · Pearson correlation</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture15.pdf#page=51" title="查看英文课件第 51 页（PDF，新标签页）">PPT 51</a><time class="recording">58:08</time></div></header>
 <div>
 <h4 id="p51-title">先看总列，再找不赢的那一列</h4>
@@ -1048,7 +1048,7 @@ InstructGPT 是个里程碑。前面只做摘要，一种语言任务做通以�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p52-original" title="英文课件第 52 页 · 都给四分，还能选出更好的？"><img src="../../sources/rebuild/lec15/originals/cs329z-15-p52.webp" width="1920" height="1080" alt="Stanford CS329Z · John Yang · PPT 52：Pointwise vs. pairwise。都给四分，还能选出更好的？" /></figure>
+<figure class="art" id="p52-original" title="英文课件第 52 页 · 都给四分，还能选出更好的？"><img src="assets/slides/cs329z-15-p52.webp" width="1920" height="1080" alt="Stanford CS329Z · John Yang · PPT 52：Pointwise vs. pairwise。都给四分，还能选出更好的？" /></figure>
 <span lang="en">Pointwise vs. pairwise</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture15.pdf#page=52" title="查看英文课件第 52 页（PDF，新标签页）">PPT 52</a><time class="recording">58:59</time></div></header>
 <div>
 <h4 id="p52-title">都给四分，还能选出更好的？</h4>
@@ -1065,7 +1065,7 @@ InstructGPT 是个里程碑。前面只做摘要，一种语言任务做通以�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p53-original" title="英文课件第 53 页 · 学裁判、用裁判、改裁判"><img src="../../sources/rebuild/lec15/originals/cs329z-15-p53.webp" width="1920" height="1080" alt="Stanford CS329Z · John Yang · PPT 53：Human preferences · recap。学裁判、用裁判、改裁判" /></figure>
+<figure class="art" id="p53-original" title="英文课件第 53 页 · 学裁判、用裁判、改裁判"><img src="assets/slides/cs329z-15-p53.webp" width="1920" height="1080" alt="Stanford CS329Z · John Yang · PPT 53：Human preferences · recap。学裁判、用裁判、改裁判" /></figure>
 <span lang="en">Human preferences · recap</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture15.pdf#page=53" title="查看英文课件第 53 页（PDF，新标签页）">PPT 53</a><time class="recording">59:59</time></div></header>
 <div>
 <h4 id="p53-title">学裁判、用裁判、改裁判</h4>
@@ -1085,7 +1085,7 @@ InstructGPT 是个里程碑。前面只做摘要，一种语言任务做通以�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p54-original" title="英文课件第 54 页 · 第三阶段：从文字转到行动"><img src="../../sources/rebuild/lec15/originals/cs329z-15-p54.webp" width="1920" height="1080" alt="Stanford CS329Z · John Yang · PPT 54：Phase 3 · Human Actions。第三阶段：从文字转到行动" /></figure>
+<figure class="art" id="p54-original" title="英文课件第 54 页 · 第三阶段：从文字转到行动"><img src="assets/slides/cs329z-15-p54.webp" width="1920" height="1080" alt="Stanford CS329Z · John Yang · PPT 54：Phase 3 · Human Actions。第三阶段：从文字转到行动" /></figure>
 <span lang="en">Phase 3 · Human Actions</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture15.pdf#page=54" title="查看英文课件第 54 页（PDF，新标签页）">PPT 54</a><time class="recording">1:00:10</time></div></header>
 <div>
 <h4 id="p54-title">第三阶段：从文字转到行动</h4>
@@ -1099,7 +1099,7 @@ InstructGPT 是个里程碑。前面只做摘要，一种语言任务做通以�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p55-original" title="英文课件第 55 页 · 裁判是看录像，还是自己上手？"><img src="../../sources/rebuild/lec15/originals/cs329z-15-p55.webp" width="1920" height="1080" alt="Stanford CS329Z · John Yang · PPT 55：Trajectories · interaction · experts。裁判是看录像，还是自己上手？" /></figure>
+<figure class="art" id="p55-original" title="英文课件第 55 页 · 裁判是看录像，还是自己上手？"><img src="assets/slides/cs329z-15-p55.webp" width="1920" height="1080" alt="Stanford CS329Z · John Yang · PPT 55：Trajectories · interaction · experts。裁判是看录像，还是自己上手？" /></figure>
 <span lang="en">Trajectories · interaction · experts</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture15.pdf#page=55" title="查看英文课件第 55 页（PDF，新标签页）">PPT 55</a><time class="recording">1:00:19</time></div></header>
 <div>
 <h4 id="p55-title">裁判是看录像，还是自己上手？</h4>
@@ -1122,7 +1122,7 @@ InstructGPT 是个里程碑。前面只做摘要，一种语言任务做通以�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p56-original" title="英文课件第 56 页 · 没有站点后台，能看到什么？"><img src="../../sources/rebuild/lec15/originals/cs329z-15-p56.webp" width="1920" height="1080" alt="Stanford CS329Z · John Yang · PPT 56：WebVoyager · live websites。没有站点后台，能看到什么？" /></figure>
+<figure class="art" id="p56-original" title="英文课件第 56 页 · 没有站点后台，能看到什么？"><img src="assets/slides/cs329z-15-p56.webp" width="1920" height="1080" alt="Stanford CS329Z · John Yang · PPT 56：WebVoyager · live websites。没有站点后台，能看到什么？" /></figure>
 <span lang="en">WebVoyager · live websites</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture15.pdf#page=56" title="查看英文课件第 56 页（PDF，新标签页）">PPT 56</a><time class="recording">1:03:11</time></div></header>
 <div>
 <h4 id="p56-title">没有站点后台，能看到什么？</h4>
@@ -1143,7 +1143,7 @@ InstructGPT 是个里程碑。前面只做摘要，一种语言任务做通以�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p57-original" title="英文课件第 57 页 · 一张终屏和一串截图有何差别？"><img src="../../sources/rebuild/lec15/originals/cs329z-15-p57.webp" width="1920" height="1080" alt="Stanford CS329Z · John Yang · PPT 57：WebVoyager · navigation history。一张终屏和一串截图有何差别？" /></figure>
+<figure class="art" id="p57-original" title="英文课件第 57 页 · 一张终屏和一串截图有何差别？"><img src="assets/slides/cs329z-15-p57.webp" width="1920" height="1080" alt="Stanford CS329Z · John Yang · PPT 57：WebVoyager · navigation history。一张终屏和一串截图有何差别？" /></figure>
 <span lang="en">WebVoyager · navigation history</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture15.pdf#page=57" title="查看英文课件第 57 页（PDF，新标签页）">PPT 57</a><time class="recording">1:05:01</time></div></header>
 <div>
 <h4 id="p57-title">一张终屏和一串截图有何差别？</h4>
@@ -1162,7 +1162,7 @@ InstructGPT 是个里程碑。前面只做摘要，一种语言任务做通以�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p58-original" title="英文课件第 58 页 · 先读成功率，再问是谁判的"><img src="../../sources/rebuild/lec15/originals/cs329z-15-p58.webp" width="1920" height="1080" alt="Stanford CS329Z · John Yang · PPT 58：WebVoyager · success by site。先读成功率，再问是谁判的" /></figure>
+<figure class="art" id="p58-original" title="英文课件第 58 页 · 先读成功率，再问是谁判的"><img src="assets/slides/cs329z-15-p58.webp" width="1920" height="1080" alt="Stanford CS329Z · John Yang · PPT 58：WebVoyager · success by site。先读成功率，再问是谁判的" /></figure>
 <span lang="en">WebVoyager · success by site</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture15.pdf#page=58" title="查看英文课件第 58 页（PDF，新标签页）">PPT 58</a><time class="recording">1:06:01</time></div></header>
 <div>
 <h4 id="p58-title">先读成功率，再问是谁判的</h4>
@@ -1179,7 +1179,7 @@ InstructGPT 是个里程碑。前面只做摘要，一种语言任务做通以�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p59-original" title="英文课件第 59 页 · 85.3% 是裁判一致率，不是过关率"><img src="../../sources/rebuild/lec15/originals/cs329z-15-p59.webp" width="1920" height="1080" alt="Stanford CS329Z · John Yang · PPT 59：Agreement ≠ success。85.3% 是裁判一致率，不是过关率" /></figure>
+<figure class="art" id="p59-original" title="英文课件第 59 页 · 85.3% 是裁判一致率，不是过关率"><img src="assets/slides/cs329z-15-p59.webp" width="1920" height="1080" alt="Stanford CS329Z · John Yang · PPT 59：Agreement ≠ success。85.3% 是裁判一致率，不是过关率" /></figure>
 <span lang="en">Agreement ≠ success</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture15.pdf#page=59" title="查看英文课件第 59 页（PDF，新标签页）">PPT 59</a><time class="recording">1:06:56</time></div></header>
 <div>
 <h4 id="p59-title">85.3% 是裁判一致率，不是过关率</h4>
@@ -1201,7 +1201,7 @@ InstructGPT 是个里程碑。前面只做摘要，一种语言任务做通以�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p60-original" title="英文课件第 60 页 · 把判决再送回做题者"><img src="../../sources/rebuild/lec15/originals/cs329z-15-p60.webp" width="1920" height="1080" alt="Stanford CS329Z · John Yang · PPT 60：Autonomous evaluation and refinement。把判决再送回做题者" /></figure>
+<figure class="art" id="p60-original" title="英文课件第 60 页 · 把判决再送回做题者"><img src="assets/slides/cs329z-15-p60.webp" width="1920" height="1080" alt="Stanford CS329Z · John Yang · PPT 60：Autonomous evaluation and refinement。把判决再送回做题者" /></figure>
 <span lang="en">Autonomous evaluation and refinement</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture15.pdf#page=60" title="查看英文课件第 60 页（PDF，新标签页）">PPT 60</a><time class="recording">1:06:58</time></div></header>
 <div>
 <h4 id="p60-title">把判决再送回做题者</h4>
@@ -1221,7 +1221,7 @@ InstructGPT 是个里程碑。前面只做摘要，一种语言任务做通以�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p61-original" title="英文课件第 61 页 · 异常退出不等于没做成"><img src="../../sources/rebuild/lec15/originals/cs329z-15-p61.webp" width="1920" height="1080" alt="Stanford CS329Z · John Yang · PPT 61：Early stop · captioning error。异常退出不等于没做成" /></figure>
+<figure class="art" id="p61-original" title="英文课件第 61 页 · 异常退出不等于没做成"><img src="assets/slides/cs329z-15-p61.webp" width="1920" height="1080" alt="Stanford CS329Z · John Yang · PPT 61：Early stop · captioning error。异常退出不等于没做成" /></figure>
 <span lang="en">Early stop · captioning error</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture15.pdf#page=61" title="查看英文课件第 61 页（PDF，新标签页）">PPT 61</a><time class="recording">1:09:08</time></div></header>
 <div>
 <h4 id="p61-title">异常退出不等于没做成</h4>
@@ -1238,7 +1238,7 @@ InstructGPT 是个里程碑。前面只做摘要，一种语言任务做通以�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p62-original" title="英文课件第 62 页 · 整条任务与单个动作问法不同"><img src="../../sources/rebuild/lec15/originals/cs329z-15-p62.webp" width="1920" height="1080" alt="Stanford CS329Z · John Yang · PPT 62：WebArena and iOS evaluation prompts。整条任务与单个动作问法不同" /></figure>
+<figure class="art" id="p62-original" title="英文课件第 62 页 · 整条任务与单个动作问法不同"><img src="assets/slides/cs329z-15-p62.webp" width="1920" height="1080" alt="Stanford CS329Z · John Yang · PPT 62：WebArena and iOS evaluation prompts。整条任务与单个动作问法不同" /></figure>
 <span lang="en">WebArena and iOS evaluation prompts</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture15.pdf#page=62" title="查看英文课件第 62 页（PDF，新标签页）">PPT 62</a><time class="recording">1:09:56</time></div></header>
 <div>
 <h4 id="p62-title">整条任务与单个动作问法不同</h4>
@@ -1254,7 +1254,7 @@ InstructGPT 是个里程碑。前面只做摘要，一种语言任务做通以�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p63-original" title="英文课件第 63 页 · 不要把“判得准”算成“做得成”"><img src="../../sources/rebuild/lec15/originals/cs329z-15-p63.webp" width="1920" height="1080" alt="Stanford CS329Z · John Yang · PPT 63：Oracle agreement and refinement。不要把“判得准”算成“做得成”" /></figure>
+<figure class="art" id="p63-original" title="英文课件第 63 页 · 不要把“判得准”算成“做得成”"><img src="assets/slides/cs329z-15-p63.webp" width="1920" height="1080" alt="Stanford CS329Z · John Yang · PPT 63：Oracle agreement and refinement。不要把“判得准”算成“做得成”" /></figure>
 <span lang="en">Oracle agreement and refinement</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture15.pdf#page=63" title="查看英文课件第 63 页（PDF，新标签页）">PPT 63</a><time class="recording">1:10:02</time></div></header>
 <div>
 <h4 id="p63-title">不要把“判得准”算成“做得成”</h4>
@@ -1276,7 +1276,7 @@ InstructGPT 是个里程碑。前面只做摘要，一种语言任务做通以�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p64-original" title="英文课件第 64 页 · 把主动取证也交给裁判"><img src="../../sources/rebuild/lec15/originals/cs329z-15-p64.webp" width="1920" height="1080" alt="Stanford CS329Z · John Yang · PPT 64：Agent-as-a-Judge。把主动取证也交给裁判" /></figure>
+<figure class="art" id="p64-original" title="英文课件第 64 页 · 把主动取证也交给裁判"><img src="assets/slides/cs329z-15-p64.webp" width="1920" height="1080" alt="Stanford CS329Z · John Yang · PPT 64：Agent-as-a-Judge。把主动取证也交给裁判" /></figure>
 <span lang="en">Agent-as-a-Judge</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture15.pdf#page=64" title="查看英文课件第 64 页（PDF，新标签页）">PPT 64</a><time class="recording">1:10:03</time></div></header>
 <div>
 <h4 id="p64-title">把主动取证也交给裁判</h4>
@@ -1292,7 +1292,7 @@ InstructGPT 是个里程碑。前面只做摘要，一种语言任务做通以�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p65-original" title="英文课件第 65 页 · 逐项做对与整题完成差多远？"><img src="../../sources/rebuild/lec15/originals/cs329z-15-p65.webp" width="1920" height="1080" alt="Stanford CS329Z · John Yang · PPT 65：DevAI · hierarchical requirements。逐项做对与整题完成差多远？" /></figure>
+<figure class="art" id="p65-original" title="英文课件第 65 页 · 逐项做对与整题完成差多远？"><img src="assets/slides/cs329z-15-p65.webp" width="1920" height="1080" alt="Stanford CS329Z · John Yang · PPT 65：DevAI · hierarchical requirements。逐项做对与整题完成差多远？" /></figure>
 <span lang="en">DevAI · hierarchical requirements</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture15.pdf#page=65" title="查看英文课件第 65 页（PDF，新标签页）">PPT 65</a><time class="recording">1:10:20</time></div></header>
 <div>
 <h4 id="p65-title">逐项做对与整题完成差多远？</h4>
@@ -1309,7 +1309,7 @@ InstructGPT 是个里程碑。前面只做摘要，一种语言任务做通以�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p66-original" title="英文课件第 66 页 · 工作区可查，哪些差距缩小？"><img src="../../sources/rebuild/lec15/originals/cs329z-15-p66.webp" width="1920" height="1080" alt="Stanford CS329Z · John Yang · PPT 66：Alignment with experts。工作区可查，哪些差距缩小？" /></figure>
+<figure class="art" id="p66-original" title="英文课件第 66 页 · 工作区可查，哪些差距缩小？"><img src="assets/slides/cs329z-15-p66.webp" width="1920" height="1080" alt="Stanford CS329Z · John Yang · PPT 66：Alignment with experts。工作区可查，哪些差距缩小？" /></figure>
 <span lang="en">Alignment with experts</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture15.pdf#page=66" title="查看英文课件第 66 页（PDF，新标签页）">PPT 66</a><time class="recording">1:10:30</time></div></header>
 <div>
 <h4 id="p66-title">工作区可查，哪些差距缩小？</h4>
@@ -1326,7 +1326,7 @@ InstructGPT 是个里程碑。前面只做摘要，一种语言任务做通以�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p67-original" title="英文课件第 67 页 · 两种证据，两种参照"><img src="../../sources/rebuild/lec15/originals/cs329z-15-p67.webp" width="1920" height="1080" alt="Stanford CS329Z · John Yang · PPT 67：Human actions · passive and active。两种证据，两种参照" /></figure>
+<figure class="art" id="p67-original" title="英文课件第 67 页 · 两种证据，两种参照"><img src="assets/slides/cs329z-15-p67.webp" width="1920" height="1080" alt="Stanford CS329Z · John Yang · PPT 67：Human actions · passive and active。两种证据，两种参照" /></figure>
 <span lang="en">Human actions · passive and active</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture15.pdf#page=67" title="查看英文课件第 67 页（PDF，新标签页）">PPT 67</a><time class="recording">1:10:48</time></div></header>
 <div>
 <h4 id="p67-title">两种证据，两种参照</h4>
@@ -1341,7 +1341,7 @@ InstructGPT 是个里程碑。前面只做摘要，一种语言任务做通以�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p68-original" title="英文课件第 68 页 · 平均可用，还需看薄弱环节"><img src="../../sources/rebuild/lec15/originals/cs329z-15-p68.webp" width="1920" height="1080" alt="Stanford CS329Z · John Yang · PPT 68：Human actions · reliability。平均可用，还需看薄弱环节" /></figure>
+<figure class="art" id="p68-original" title="英文课件第 68 页 · 平均可用，还需看薄弱环节"><img src="assets/slides/cs329z-15-p68.webp" width="1920" height="1080" alt="Stanford CS329Z · John Yang · PPT 68：Human actions · reliability。平均可用，还需看薄弱环节" /></figure>
 <span lang="en">Human actions · reliability</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture15.pdf#page=68" title="查看英文课件第 68 页（PDF，新标签页）">PPT 68</a><time class="recording">1:11:00</time></div></header>
 <div>
 <h4 id="p68-title">平均可用，还需看薄弱环节</h4>
@@ -1362,7 +1362,7 @@ InstructGPT 是个里程碑。前面只做摘要，一种语言任务做通以�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p69-original" title="英文课件第 69 页 · 裁判为什么给这张票？"><img src="../../sources/rebuild/lec15/originals/cs329z-15-p69.webp" width="1920" height="1080" alt="Stanford CS329Z · John Yang · PPT 69：Biases + Validating Judgment。裁判为什么给这张票？" /></figure>
+<figure class="art" id="p69-original" title="英文课件第 69 页 · 裁判为什么给这张票？"><img src="assets/slides/cs329z-15-p69.webp" width="1920" height="1080" alt="Stanford CS329Z · John Yang · PPT 69：Biases + Validating Judgment。裁判为什么给这张票？" /></figure>
 <span lang="en">Biases + Validating Judgment</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture15.pdf#page=69" title="查看英文课件第 69 页（PDF，新标签页）">PPT 69</a><time class="recording">1:11:01</time></div></header>
 <div>
 <h4 id="p69-title">裁判为什么给这张票？</h4>
@@ -1377,7 +1377,7 @@ InstructGPT 是个里程碑。前面只做摘要，一种语言任务做通以�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p70-original" title="英文课件第 70 页 · 偏向谁，怎样查？"><img src="../../sources/rebuild/lec15/originals/cs329z-15-p70.webp" width="1920" height="1080" alt="Stanford CS329Z · John Yang · PPT 70：Position · length · alignment。偏向谁，怎样查？" /></figure>
+<figure class="art" id="p70-original" title="英文课件第 70 页 · 偏向谁，怎样查？"><img src="assets/slides/cs329z-15-p70.webp" width="1920" height="1080" alt="Stanford CS329Z · John Yang · PPT 70：Position · length · alignment。偏向谁，怎样查？" /></figure>
 <span lang="en">Position · length · alignment</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture15.pdf#page=70" title="查看英文课件第 70 页（PDF，新标签页）">PPT 70</a><time class="recording">1:11:02</time></div></header>
 <div>
 <h4 id="p70-title">偏向谁，怎样查？</h4>
@@ -1394,7 +1394,7 @@ InstructGPT 是个里程碑。前面只做摘要，一种语言任务做通以�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p71-original" title="英文课件第 71 页 · 明说“忽略顺序”够吗？"><img src="../../sources/rebuild/lec15/originals/cs329z-15-p71.webp" width="1920" height="1080" alt="Stanford CS329Z · John Yang · PPT 71：LLMs Are Not Fair Evaluators。明说“忽略顺序”够吗？" /></figure>
+<figure class="art" id="p71-original" title="英文课件第 71 页 · 明说“忽略顺序”够吗？"><img src="assets/slides/cs329z-15-p71.webp" width="1920" height="1080" alt="Stanford CS329Z · John Yang · PPT 71：LLMs Are Not Fair Evaluators。明说“忽略顺序”够吗？" /></figure>
 <span lang="en">LLMs Are Not Fair Evaluators</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture15.pdf#page=71" title="查看英文课件第 71 页（PDF，新标签页）">PPT 71</a><time class="recording">1:11:28</time></div></header>
 <div>
 <h4 id="p71-title">明说“忽略顺序”够吗？</h4>
@@ -1409,7 +1409,7 @@ InstructGPT 是个里程碑。前面只做摘要，一种语言任务做通以�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p72-original" title="英文课件第 72 页 · 总胜率相同，逐题也可能翻票"><img src="../../sources/rebuild/lec15/originals/cs329z-15-p72.webp" width="1920" height="1080" alt="Stanford CS329Z · John Yang · PPT 72：Conflict rate。总胜率相同，逐题也可能翻票" /></figure>
+<figure class="art" id="p72-original" title="英文课件第 72 页 · 总胜率相同，逐题也可能翻票"><img src="assets/slides/cs329z-15-p72.webp" width="1920" height="1080" alt="Stanford CS329Z · John Yang · PPT 72：Conflict rate。总胜率相同，逐题也可能翻票" /></figure>
 <span lang="en">Conflict rate</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture15.pdf#page=72" title="查看英文课件第 72 页（PDF，新标签页）">PPT 72</a><time class="recording">1:11:33</time></div></header>
 <div>
 <h4 id="p72-title">总胜率相同，逐题也可能翻票</h4>
@@ -1431,7 +1431,7 @@ InstructGPT 是个里程碑。前面只做摘要，一种语言任务做通以�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p73-original" title="英文课件第 73 页 · 为什么要保留每一次判决？"><img src="../../sources/rebuild/lec15/originals/cs329z-15-p73.webp" width="1920" height="1080" alt="Stanford CS329Z · John Yang · PPT 73：Multiple evidence · balanced position · human calibration。为什么要保留每一次判决？" /></figure>
+<figure class="art" id="p73-original" title="英文课件第 73 页 · 为什么要保留每一次判决？"><img src="assets/slides/cs329z-15-p73.webp" width="1920" height="1080" alt="Stanford CS329Z · John Yang · PPT 73：Multiple evidence · balanced position · human calibration。为什么要保留每一次判决？" /></figure>
 <span lang="en">Multiple evidence · balanced position · human calibration</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture15.pdf#page=73" title="查看英文课件第 73 页（PDF，新标签页）">PPT 73</a><time class="recording">1:11:50</time></div></header>
 <div>
 <h4 id="p73-title">为什么要保留每一次判决？</h4>
@@ -1447,7 +1447,7 @@ InstructGPT 是个里程碑。前面只做摘要，一种语言任务做通以�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p74-original" title="英文课件第 74 页 · 多判几次，还是请人看难题？"><img src="../../sources/rebuild/lec15/originals/cs329z-15-p74.webp" width="1920" height="1080" alt="Stanford CS329Z · John Yang · PPT 74：Accuracy vs. human assistance。多判几次，还是请人看难题？" /></figure>
+<figure class="art" id="p74-original" title="英文课件第 74 页 · 多判几次，还是请人看难题？"><img src="assets/slides/cs329z-15-p74.webp" width="1920" height="1080" alt="Stanford CS329Z · John Yang · PPT 74：Accuracy vs. human assistance。多判几次，还是请人看难题？" /></figure>
 <span lang="en">Accuracy vs. human assistance</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture15.pdf#page=74" title="查看英文课件第 74 页（PDF，新标签页）">PPT 74</a><time class="recording">1:12:03</time></div></header>
 <div>
 <h4 id="p74-title">多判几次，还是请人看难题？</h4>
@@ -1470,7 +1470,7 @@ InstructGPT 是个里程碑。前面只做摘要，一种语言任务做通以�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p75-original" title="英文课件第 75 页 · 回答长了一倍，质量也变好了吗？"><img src="../../sources/rebuild/lec15/originals/cs329z-15-p75.webp" width="1920" height="1080" alt="Stanford CS329Z · John Yang · PPT 75：Length-Controlled AlpacaEval。回答长了一倍，质量也变好了吗？" /></figure>
+<figure class="art" id="p75-original" title="英文课件第 75 页 · 回答长了一倍，质量也变好了吗？"><img src="assets/slides/cs329z-15-p75.webp" width="1920" height="1080" alt="Stanford CS329Z · John Yang · PPT 75：Length-Controlled AlpacaEval。回答长了一倍，质量也变好了吗？" /></figure>
 <span lang="en">Length-Controlled AlpacaEval</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture15.pdf#page=75" title="查看英文课件第 75 页（PDF，新标签页）">PPT 75</a><time class="recording">1:12:06</time></div></header>
 <div>
 <h4 id="p75-title">回答长了一倍，质量也变好了吗？</h4>
@@ -1488,7 +1488,7 @@ InstructGPT 是个里程碑。前面只做摘要，一种语言任务做通以�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p76-original" title="英文课件第 76 页 · 把长度这一项设成零"><img src="../../sources/rebuild/lec15/originals/cs329z-15-p76.webp" width="1920" height="1080" alt="Stanford CS329Z · John Yang · PPT 76：Logistic regression。把长度这一项设成零" /></figure>
+<figure class="art" id="p76-original" title="英文课件第 76 页 · 把长度这一项设成零"><img src="assets/slides/cs329z-15-p76.webp" width="1920" height="1080" alt="Stanford CS329Z · John Yang · PPT 76：Logistic regression。把长度这一项设成零" /></figure>
 <span lang="en">Logistic regression</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture15.pdf#page=76" title="查看英文课件第 76 页（PDF，新标签页）">PPT 76</a><time class="recording">1:12:58</time></div></header>
 <div>
 <h4 id="p76-title">把长度这一项设成零</h4>
@@ -1507,7 +1507,7 @@ InstructGPT 是个里程碑。前面只做摘要，一种语言任务做通以�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p77-original" title="英文课件第 77 页 · 读一行，看从简写到详写的跨度"><img src="../../sources/rebuild/lec15/originals/cs329z-15-p77.webp" width="1920" height="1080" alt="Stanford CS329Z · John Yang · PPT 77：Concise · standard · verbose。读一行，看从简写到详写的跨度" /></figure>
+<figure class="art" id="p77-original" title="英文课件第 77 页 · 读一行，看从简写到详写的跨度"><img src="assets/slides/cs329z-15-p77.webp" width="1920" height="1080" alt="Stanford CS329Z · John Yang · PPT 77：Concise · standard · verbose。读一行，看从简写到详写的跨度" /></figure>
 <span lang="en">Concise · standard · verbose</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture15.pdf#page=77" title="查看英文课件第 77 页（PDF，新标签页）">PPT 77</a><time class="recording">1:13:17</time></div></header>
 <div>
 <h4 id="p77-title">读一行，看从简写到详写的跨度</h4>
@@ -1525,7 +1525,7 @@ InstructGPT 是个里程碑。前面只做摘要，一种语言任务做通以�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p78-original" title="英文课件第 78 页 · 相关性和抗干扰要分列读"><img src="../../sources/rebuild/lec15/originals/cs329z-15-p78.webp" width="1920" height="1080" alt="Stanford CS329Z · John Yang · PPT 78：Correlation · gameability · adversarial gain。相关性和抗干扰要分列读" /></figure>
+<figure class="art" id="p78-original" title="英文课件第 78 页 · 相关性和抗干扰要分列读"><img src="assets/slides/cs329z-15-p78.webp" width="1920" height="1080" alt="Stanford CS329Z · John Yang · PPT 78：Correlation · gameability · adversarial gain。相关性和抗干扰要分列读" /></figure>
 <span lang="en">Correlation · gameability · adversarial gain</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture15.pdf#page=78" title="查看英文课件第 78 页（PDF，新标签页）">PPT 78</a><time class="recording">1:13:40</time></div></header>
 <div>
 <h4 id="p78-title">相关性和抗干扰要分列读</h4>
@@ -1545,7 +1545,7 @@ InstructGPT 是个里程碑。前面只做摘要，一种语言任务做通以�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p79-original" title="英文课件第 79 页 · 只有少量反馈，如何定出好文案？"><img src="../../sources/rebuild/lec15/originals/cs329z-15-p79.webp" width="1920" height="1080" alt="Stanford CS329Z · John Yang · PPT 79：AutoMetrics · scarce labels。只有少量反馈，如何定出好文案？" /></figure>
+<figure class="art" id="p79-original" title="英文课件第 79 页 · 只有少量反馈，如何定出好文案？"><img src="assets/slides/cs329z-15-p79.webp" width="1920" height="1080" alt="Stanford CS329Z · John Yang · PPT 79：AutoMetrics · scarce labels。只有少量反馈，如何定出好文案？" /></figure>
 <span lang="en">AutoMetrics · scarce labels</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture15.pdf#page=79" title="查看英文课件第 79 页（PDF，新标签页）">PPT 79</a><time class="recording">1:13:42</time></div></header>
 <div>
 <h4 id="p79-title">只有少量反馈，如何定出好文案？</h4>
@@ -1563,7 +1563,7 @@ InstructGPT 是个里程碑。前面只做摘要，一种语言任务做通以�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p80-original" title="英文课件第 80 页 · 先提出多把尺，再用少量人评筛选"><img src="../../sources/rebuild/lec15/originals/cs329z-15-p80.webp" width="1920" height="1080" alt="Stanford CS329Z · John Yang · PPT 80：Generate · retrieve · regress · report。先提出多把尺，再用少量人评筛选" /></figure>
+<figure class="art" id="p80-original" title="英文课件第 80 页 · 先提出多把尺，再用少量人评筛选"><img src="assets/slides/cs329z-15-p80.webp" width="1920" height="1080" alt="Stanford CS329Z · John Yang · PPT 80：Generate · retrieve · regress · report。先提出多把尺，再用少量人评筛选" /></figure>
 <span lang="en">Generate · retrieve · regress · report</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture15.pdf#page=80" title="查看英文课件第 80 页（PDF，新标签页）">PPT 80</a><time class="recording">1:14:42</time></div></header>
 <div>
 <h4 id="p80-title">先提出多把尺，再用少量人评筛选</h4>
@@ -1580,7 +1580,7 @@ Michael 先准备了一大批可能用得上的指标，再做筛选。完整流
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p81-original" title="英文课件第 81 页 · 最多改善多少，在哪些任务会倒退？"><img src="../../sources/rebuild/lec15/originals/cs329z-15-p81.webp" width="1920" height="1080" alt="Stanford CS329Z · John Yang · PPT 81：AutoMetrics · Kendall correlation。最多改善多少，在哪些任务会倒退？" /></figure>
+<figure class="art" id="p81-original" title="英文课件第 81 页 · 最多改善多少，在哪些任务会倒退？"><img src="assets/slides/cs329z-15-p81.webp" width="1920" height="1080" alt="Stanford CS329Z · John Yang · PPT 81：AutoMetrics · Kendall correlation。最多改善多少，在哪些任务会倒退？" /></figure>
 <span lang="en">AutoMetrics · Kendall correlation</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture15.pdf#page=81" title="查看英文课件第 81 页（PDF，新标签页）">PPT 81</a><time class="recording">1:15:40</time></div></header>
 <div>
 <h4 id="p81-title">最多改善多少，在哪些任务会倒退？</h4>
@@ -1596,7 +1596,7 @@ Michael 先准备了一大批可能用得上的指标，再做筛选。完整流
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p82-original" title="英文课件第 82 页 · 偏差不会靠加题自动抵消"><img src="../../sources/rebuild/lec15/originals/cs329z-15-p82.webp" width="1920" height="1080" alt="Stanford CS329Z · John Yang · PPT 82：Validating judgment。偏差不会靠加题自动抵消" /></figure>
+<figure class="art" id="p82-original" title="英文课件第 82 页 · 偏差不会靠加题自动抵消"><img src="assets/slides/cs329z-15-p82.webp" width="1920" height="1080" alt="Stanford CS329Z · John Yang · PPT 82：Validating judgment。偏差不会靠加题自动抵消" /></figure>
 <span lang="en">Validating judgment</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture15.pdf#page=82" title="查看英文课件第 82 页（PDF，新标签页）">PPT 82</a><time class="recording">1:15:41</time></div></header>
 <div>
 <h4 id="p82-title">偏差不会靠加题自动抵消</h4>
@@ -1630,7 +1630,7 @@ Michael 先准备了一大批可能用得上的指标，再做筛选。完整流
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p83-original" title="英文课件第 83 页 · 现在换成被测者多跑几次"><img src="../../sources/rebuild/lec15/originals/cs329z-15-p83.webp" width="1920" height="1080" alt="Stanford CS329Z · John Yang · PPT 83：Handling Nondeterminism。现在换成被测者多跑几次" /></figure>
+<figure class="art" id="p83-original" title="英文课件第 83 页 · 现在换成被测者多跑几次"><img src="assets/slides/cs329z-15-p83.webp" width="1920" height="1080" alt="Stanford CS329Z · John Yang · PPT 83：Handling Nondeterminism。现在换成被测者多跑几次" /></figure>
 <span lang="en">Handling Nondeterminism</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture15.pdf#page=83" title="查看英文课件第 83 页（PDF，新标签页）">PPT 83</a><time class="recording">1:15:44</time></div></header>
 <div>
 <h4 id="p83-title">现在换成被测者多跑几次</h4>
@@ -1644,7 +1644,7 @@ Michael 先准备了一大批可能用得上的指标，再做筛选。完整流
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p84-original" title="英文课件第 84 页 · 五条记录能支撑哪种陈述？"><img src="../../sources/rebuild/lec15/originals/cs329z-15-p84.webp" width="1920" height="1080" alt="Stanford CS329Z · John Yang · PPT 84：Five trials revisited。五条记录能支撑哪种陈述？" /></figure>
+<figure class="art" id="p84-original" title="英文课件第 84 页 · 五条记录能支撑哪种陈述？"><img src="assets/slides/cs329z-15-p84.webp" width="1920" height="1080" alt="Stanford CS329Z · John Yang · PPT 84：Five trials revisited。五条记录能支撑哪种陈述？" /></figure>
 <span lang="en">Five trials revisited</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture15.pdf#page=84" title="查看英文课件第 84 页（PDF，新标签页）">PPT 84</a><time class="recording">1:15:49</time></div></header>
 <div>
 <h4 id="p84-title">五条记录能支撑哪种陈述？</h4>
@@ -1661,7 +1661,7 @@ Michael 先准备了一大批可能用得上的指标，再做筛选。完整流
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p85-original" title="英文课件第 85 页 · 五次里挑三次，有一次过就算"><img src="../../sources/rebuild/lec15/originals/cs329z-15-p85.webp" width="1920" height="1080" alt="Stanford CS329Z · John Yang · PPT 85：pass@k · at least one。五次里挑三次，有一次过就算" /></figure>
+<figure class="art" id="p85-original" title="英文课件第 85 页 · 五次里挑三次，有一次过就算"><img src="assets/slides/cs329z-15-p85.webp" width="1920" height="1080" alt="Stanford CS329Z · John Yang · PPT 85：pass@k · at least one。五次里挑三次，有一次过就算" /></figure>
 <span lang="en">pass@k · at least one</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture15.pdf#page=85" title="查看英文课件第 85 页（PDF，新标签页）">PPT 85</a><time class="recording">1:16:04</time></div></header>
 <div>
 <h4 id="p85-title">五次里挑三次，有一次过就算</h4>
@@ -1687,7 +1687,7 @@ Michael 先准备了一大批可能用得上的指标，再做筛选。完整流
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p86-original" title="英文课件第 86 页 · 这一页换了一批结果"><img src="../../sources/rebuild/lec15/originals/cs329z-15-p86.webp" width="1920" height="1080" alt="Stanford CS329Z · John Yang · PPT 86：pass^k · all attempts。这一页换了一批结果" /></figure>
+<figure class="art" id="p86-original" title="英文课件第 86 页 · 这一页换了一批结果"><img src="assets/slides/cs329z-15-p86.webp" width="1920" height="1080" alt="Stanford CS329Z · John Yang · PPT 86：pass^k · all attempts。这一页换了一批结果" /></figure>
 <span lang="en">pass^k · all attempts</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture15.pdf#page=86" title="查看英文课件第 86 页（PDF，新标签页）">PPT 86</a><time class="recording">1:17:46</time></div></header>
 <div>
 <h4 id="p86-title">这一页换了一批结果</h4>
@@ -1704,7 +1704,7 @@ Michael 先准备了一大批可能用得上的指标，再做筛选。完整流
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p87-original" title="英文课件第 87 页 · 两个 50%，哪个更值得重试？"><img src="../../sources/rebuild/lec15/originals/cs329z-15-p87.webp" width="1920" height="1080" alt="Stanford CS329Z · John Yang · PPT 87：Same average, different behavior。两个 50%，哪个更值得重试？" /></figure>
+<figure class="art" id="p87-original" title="英文课件第 87 页 · 两个 50%，哪个更值得重试？"><img src="assets/slides/cs329z-15-p87.webp" width="1920" height="1080" alt="Stanford CS329Z · John Yang · PPT 87：Same average, different behavior。两个 50%，哪个更值得重试？" /></figure>
 <span lang="en">Same average, different behavior</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture15.pdf#page=87" title="查看英文课件第 87 页（PDF，新标签页）">PPT 87</a><time class="recording">1:18:17</time></div></header>
 <div>
 <h4 id="p87-title">两个 50%，哪个更值得重试？</h4>
@@ -1721,7 +1721,7 @@ Michael 先准备了一大批可能用得上的指标，再做筛选。完整流
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p88-original" title="英文课件第 88 页 · 一次成功能否挑出来？一次失手有何后果？"><img src="../../sources/rebuild/lec15/originals/cs329z-15-p88.webp" width="1920" height="1080" alt="Stanford CS329Z · John Yang · PPT 88：Which metric fits the deployment?。一次成功能否挑出来？一次失手有何后果？" /></figure>
+<figure class="art" id="p88-original" title="英文课件第 88 页 · 一次成功能否挑出来？一次失手有何后果？"><img src="assets/slides/cs329z-15-p88.webp" width="1920" height="1080" alt="Stanford CS329Z · John Yang · PPT 88：Which metric fits the deployment?。一次成功能否挑出来？一次失手有何后果？" /></figure>
 <span lang="en">Which metric fits the deployment?</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture15.pdf#page=88" title="查看英文课件第 88 页（PDF，新标签页）">PPT 88</a><time class="recording">1:19:14</time></div></header>
 <div>
 <h4 id="p88-title">一次成功能否挑出来？一次失手有何后果？</h4>
@@ -1744,7 +1744,7 @@ Michael 先准备了一大批可能用得上的指标，再做筛选。完整流
 
 - 图表勘误核对：Yang Liu 等，[G-Eval: NLG Evaluation using GPT-4 with Better Human Alignment](https://aclanthology.org/2023.emnlp-main.153.pdf)（EMNLP 2023），摘要、表 1，对照课件第 29 页。
 
-- [Stanford CS329Z，Fall 2026 课表](https://cs329z.stanford.edu/#schedule) · 第 8 周周三；[Diyi Yang、Michael Ryan、John Yang 的英文课件](https://web.stanford.edu/class/cs329z/slides/lecture15.pdf)。课件块标 PDF 物理页，讲者口述在块外。英文图表和引文归各原作者，中文按图表独立解释。未将原页、原片截图或原字幕作为公开素材。
+- [Stanford CS329Z，Fall 2026 课表](https://cs329z.stanford.edu/#schedule) · 第 8 周周三；[Diyi Yang、Michael Ryan、John Yang 的英文课件](https://web.stanford.edu/class/cs329z/slides/lecture15.pdf)。课件块标 PDF 物理页，讲者口述在块外。英文图表和引文归各原作者，中文按图表独立解释。不转载原片截图或原字幕。
 - [Stanford Online 原讲](https://www.youtube.com/watch?v=J61-q-mk9y0) · John Yang，原站英文转写与实播画面；[常青藤名校课的中英字幕对照版，P15](https://www.bilibili.com/video/BV19oWg67EKK/?p=15) 仅辅助校读，并非官方版本。未获转载许可。板块以原讲为时间轴，镜头切换与发言交界可能相差几秒。
 - 指定阅读：Mikaela Grace 等，[Demystifying Evals for AI Agents](https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents)（2026），τ²-bench 机票判例、三类评分器、多次尝试和评测设施。课表预告的八步路线在文章中，课堂没有逐条讲；见[笔记中的客服验收方案](#/c/stanford-cs329z-2026/lec/lec15?v=notes&section=harness)。
 - 指定阅读：Lianmin Zheng 等，[Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena](https://arxiv.org/pdf/2306.05685v4#page=3)（2023），§2.2–4.2，表 2、4、5a、7。补充阅读：Hao Zhu 等，[AutoLibra: Agent Metric Induction from Open-Ended Human Feedback](https://arxiv.org/pdf/2505.02820v3#page=3)（2025 预印本，图 1、§2.1–2.3，[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)），按作者版本解读，另拟覆盖与冗余算例；[课表会议入口](https://openreview.net/forum?id=4BjGVZ7Bxn)。

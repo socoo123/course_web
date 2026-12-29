@@ -1,7 +1,7 @@
 ---
 source: Stanford CS329Z · Fall 2026 · Michael Ryan · LLMs for Builders · 2026-09-28
 video: Stanford Online · Vr1NzH8bT44 · 1:17:53
-license: 独立中文译述与教学注解；课件与录像归原权利人，不在公开版转载原图、原字幕或音视频。
+license: 独立中文译述与教学注解；课件与录像归原权利人，不转载原字幕或音视频。
 status: 时间以官方录像为准，卡片取可辨画面，不等同于发言起点；PPT 号为 PDF 物理页。问句不清、画面差异与算例订正就地说明。
 ---
 
@@ -40,7 +40,7 @@ main > .max-w-prose:has(.rag-ppt) {max-width:54rem}
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p01-original" title="英文课件第 1 页 · 从使用者的选择看模型"><img src="../../sources/rebuild/lec02/originals/cs329z-02-p01.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 1：LLMs for Builders。从使用者的选择看模型" /></figure>
+<figure class="art" id="p01-original" title="英文课件第 1 页 · 从使用者的选择看模型"><img src="assets/slides/cs329z-02-p01.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 1：LLMs for Builders。从使用者的选择看模型" /></figure>
 <span lang="en">LLMs for Builders</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture02.pdf#page=1" title="查看英文课件第 1 页（PDF，新标签页）">PPT 1</a><time class="recording">00:33</time></div></header>
 <div>
 <h4 id="p01-title">从使用者的选择看模型</h4>
@@ -56,7 +56,7 @@ main > .max-w-prose:has(.rag-ppt) {max-width:54rem}
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p02-original" title="英文课件第 2 页 · 同一座金字塔上的三门课"><img src="../../sources/rebuild/lec02/originals/cs329z-02-p02.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 2：The LLM Stack。同一座金字塔上的三门课" /></figure>
+<figure class="art" id="p02-original" title="英文课件第 2 页 · 同一座金字塔上的三门课"><img src="assets/slides/cs329z-02-p02.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 2：The LLM Stack。同一座金字塔上的三门课" /></figure>
 <span lang="en">The LLM Stack</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture02.pdf#page=2" title="查看英文课件第 2 页（PDF，新标签页）">PPT 2</a><time class="recording">00:41</time></div></header>
 <div>
 <h4 id="p02-title">同一座金字塔上的三门课</h4>
@@ -75,7 +75,7 @@ main > .max-w-prose:has(.rag-ppt) {max-width:54rem}
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p03-original" title="英文课件第 3 页 · 应用层也受底下的实现约束"><img src="../../sources/rebuild/lec02/originals/cs329z-02-p03.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 3：The highest level of the LLM stack。应用层也受底下的实现约束" /></figure>
+<figure class="art" id="p03-original" title="英文课件第 3 页 · 应用层也受底下的实现约束"><img src="assets/slides/cs329z-02-p03.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 3：The highest level of the LLM stack。应用层也受底下的实现约束" /></figure>
 <span lang="en">The highest level of the LLM stack</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture02.pdf#page=3" title="查看英文课件第 3 页（PDF，新标签页）">PPT 3</a><time class="recording">02:42</time></div></header>
 <div>
 <h4 id="p03-title">应用层也受底下的实现约束</h4>
@@ -91,7 +91,7 @@ main > .max-w-prose:has(.rag-ppt) {max-width:54rem}
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p04-original" title="英文课件第 4 页 · 从设计推到局限，再推到选型"><img src="../../sources/rebuild/lec02/originals/cs329z-02-p04.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 4：Learning Objectives。从设计推到局限，再推到选型" /></figure>
+<figure class="art" id="p04-original" title="英文课件第 4 页 · 从设计推到局限，再推到选型"><img src="assets/slides/cs329z-02-p04.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 4：Learning Objectives。从设计推到局限，再推到选型" /></figure>
 <span lang="en">Learning Objectives</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture02.pdf#page=4" title="查看英文课件第 4 页（PDF，新标签页）">PPT 4</a><time class="recording">03:00</time></div></header>
 <div>
 <h4 id="p04-title">从设计推到局限，再推到选型</h4>
@@ -107,7 +107,7 @@ main > .max-w-prose:has(.rag-ppt) {max-width:54rem}
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p05-original" title="英文课件第 5 页 · 跟着一次预测走过五个问题"><img src="../../sources/rebuild/lec02/originals/cs329z-02-p05.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 5：Lecture Overview。跟着一次预测走过五个问题" /></figure>
+<figure class="art" id="p05-original" title="英文课件第 5 页 · 跟着一次预测走过五个问题"><img src="assets/slides/cs329z-02-p05.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 5：Lecture Overview。跟着一次预测走过五个问题" /></figure>
 <span lang="en">Lecture Overview</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture02.pdf#page=5" title="查看英文课件第 5 页（PDF，新标签页）">PPT 5</a><time class="recording">03:38</time></div></header>
 <div>
 <h4 id="p05-title">跟着一次预测走过五个问题</h4>
@@ -127,7 +127,7 @@ main > .max-w-prose:has(.rag-ppt) {max-width:54rem}
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p06-original" title="英文课件第 6 页 · 先把模型当作黑箱"><img src="../../sources/rebuild/lec02/originals/cs329z-02-p06.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 6：What is a Language Model?。先把模型当作黑箱" /></figure>
+<figure class="art" id="p06-original" title="英文课件第 6 页 · 先把模型当作黑箱"><img src="assets/slides/cs329z-02-p06.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 6：What is a Language Model?。先把模型当作黑箱" /></figure>
 <span lang="en">What is a Language Model?</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture02.pdf#page=6" title="查看英文课件第 6 页（PDF，新标签页）">PPT 6</a><time class="recording">04:00</time></div></header>
 <div>
 <h4 id="p06-title">先把模型当作黑箱</h4>
@@ -143,7 +143,7 @@ main > .max-w-prose:has(.rag-ppt) {max-width:54rem}
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p07-original" title="英文课件第 7 页 · 从左往右，每一步都以已有前缀为条件"><img src="../../sources/rebuild/lec02/originals/cs329z-02-p07.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 7：Probability of a sequence of tokens。从左往右，每一步都以已有前缀为条件" /></figure>
+<figure class="art" id="p07-original" title="英文课件第 7 页 · 从左往右，每一步都以已有前缀为条件"><img src="assets/slides/cs329z-02-p07.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 7：Probability of a sequence of tokens。从左往右，每一步都以已有前缀为条件" /></figure>
 <span lang="en">Probability of a sequence of tokens</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture02.pdf#page=7" title="查看英文课件第 7 页（PDF，新标签页）">PPT 7</a><time class="recording">04:05</time></div></header>
 <div>
 <h4 id="p07-title">从左往右，每一步都以已有前缀为条件</h4>
@@ -164,7 +164,7 @@ $$
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p08-original" title="英文课件第 8 页 · 句号也占一个位置"><img src="../../sources/rebuild/lec02/originals/cs329z-02-p08.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 8：The class was about agents .。句号也占一个位置" /></figure>
+<figure class="art" id="p08-original" title="英文课件第 8 页 · 句号也占一个位置"><img src="assets/slides/cs329z-02-p08.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 8：The class was about agents .。句号也占一个位置" /></figure>
 <span lang="en">The class was about agents .</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture02.pdf#page=8" title="查看英文课件第 8 页（PDF，新标签页）">PPT 8</a><time class="recording">04:32</time></div></header>
 <div>
 <h4 id="p08-title">句号也占一个位置</h4>
@@ -181,7 +181,7 @@ $$
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p09-original" title="英文课件第 9 页 · 红圈圈住等号左边"><img src="../../sources/rebuild/lec02/originals/cs329z-02-p09.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 9：This is a Language Model。红圈圈住等号左边" /></figure>
+<figure class="art" id="p09-original" title="英文课件第 9 页 · 红圈圈住等号左边"><img src="assets/slides/cs329z-02-p09.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 9：This is a Language Model。红圈圈住等号左边" /></figure>
 <span lang="en">This is a Language Model</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture02.pdf#page=9" title="查看英文课件第 9 页（PDF，新标签页）">PPT 9</a><time class="recording">05:22</time></div></header>
 <div>
 <h4 id="p09-title">红圈圈住等号左边</h4>
@@ -197,7 +197,7 @@ $$
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p10-original" title="英文课件第 10 页 · 先问要学分界还是分布"><img src="../../sources/rebuild/lec02/originals/cs329z-02-p10.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 10：Generative vs. Discriminative Models。先问要学分界还是分布" /></figure>
+<figure class="art" id="p10-original" title="英文课件第 10 页 · 先问要学分界还是分布"><img src="assets/slides/cs329z-02-p10.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 10：Generative vs. Discriminative Models。先问要学分界还是分布" /></figure>
 <span lang="en">Generative vs. Discriminative Models</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture02.pdf#page=10" title="查看英文课件第 10 页（PDF，新标签页）">PPT 10</a><time class="recording">05:27</time></div></header>
 <div>
 <h4 id="p10-title">先问要学分界还是分布</h4>
@@ -213,7 +213,7 @@ $$
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p11-original" title="英文课件第 11 页 · 同一批红蓝点，两种学习目标"><img src="../../sources/rebuild/lec02/originals/cs329z-02-p11.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 11：Learn to Distinguish Classes · Learn Distribution of Data。同一批红蓝点，两种学习目标" /></figure>
+<figure class="art" id="p11-original" title="英文课件第 11 页 · 同一批红蓝点，两种学习目标"><img src="assets/slides/cs329z-02-p11.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 11：Learn to Distinguish Classes · Learn Distribution of Data。同一批红蓝点，两种学习目标" /></figure>
 <span lang="en">Learn to Distinguish Classes · Learn Distribution of Data</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture02.pdf#page=11" title="查看英文课件第 11 页（PDF，新标签页）">PPT 11</a><time class="recording">05:35</time></div></header>
 <div>
 <h4 id="p11-title">同一批红蓝点，两种学习目标</h4>
@@ -229,7 +229,7 @@ $$
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p12-original" title="英文课件第 12 页 · 只看乘号右边会产生什么错觉？"><img src="../../sources/rebuild/lec02/originals/cs329z-02-p12.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 12：Knowledge Check。只看乘号右边会产生什么错觉？" /></figure>
+<figure class="art" id="p12-original" title="英文课件第 12 页 · 只看乘号右边会产生什么错觉？"><img src="assets/slides/cs329z-02-p12.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 12：Knowledge Check。只看乘号右边会产生什么错觉？" /></figure>
 <span lang="en">Knowledge Check</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture02.pdf#page=12" title="查看英文课件第 12 页（PDF，新标签页）">PPT 12</a><time class="recording">06:11</time></div></header>
 <div>
 <h4 id="p12-title">只看乘号右边会产生什么错觉？</h4>
@@ -247,7 +247,7 @@ $$
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p13-original" title="英文课件第 13 页 · 从评分到生成"><img src="../../sources/rebuild/lec02/originals/cs329z-02-p13.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 13：LMs are generative。从评分到生成" /></figure>
+<figure class="art" id="p13-original" title="英文课件第 13 页 · 从评分到生成"><img src="assets/slides/cs329z-02-p13.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 13：LMs are generative。从评分到生成" /></figure>
 <span lang="en">LMs are generative</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture02.pdf#page=13" title="查看英文课件第 13 页（PDF，新标签页）">PPT 13</a><time class="recording">07:27</time></div></header>
 <div>
 <h4 id="p13-title">从评分到生成</h4>
@@ -263,7 +263,7 @@ $$
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p14-original" title="英文课件第 14 页 · 抽样和打分的方向相反"><img src="../../sources/rebuild/lec02/originals/cs329z-02-p14.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 14：Language Model Sampling。抽样和打分的方向相反" /></figure>
+<figure class="art" id="p14-original" title="英文课件第 14 页 · 抽样和打分的方向相反"><img src="assets/slides/cs329z-02-p14.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 14：Language Model Sampling。抽样和打分的方向相反" /></figure>
 <span lang="en">Language Model Sampling</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture02.pdf#page=14" title="查看英文课件第 14 页（PDF，新标签页）">PPT 14</a><time class="recording">07:39</time></div></header>
 <div>
 <h4 id="p14-title">抽样和打分的方向相反</h4>
@@ -277,7 +277,7 @@ $$
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p15-original" title="英文课件第 15 页 · 四个框之后分叉"><img src="../../sources/rebuild/lec02/originals/cs329z-02-p15.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 15：The class was about …。四个框之后分叉" /></figure>
+<figure class="art" id="p15-original" title="英文课件第 15 页 · 四个框之后分叉"><img src="assets/slides/cs329z-02-p15.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 15：The class was about …。四个框之后分叉" /></figure>
 <span lang="en">The class was about …</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture02.pdf#page=15" title="查看英文课件第 15 页（PDF，新标签页）">PPT 15</a><time class="recording">07:43</time></div></header>
 <div>
 <h4 id="p15-title">四个框之后分叉</h4>
@@ -293,7 +293,7 @@ $$
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p16-original" title="英文课件第 16 页 · 为什么每一行的条件都一样？"><img src="../../sources/rebuild/lec02/originals/cs329z-02-p16.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 16：Next-token probabilities。为什么每一行的条件都一样？" /></figure>
+<figure class="art" id="p16-original" title="英文课件第 16 页 · 为什么每一行的条件都一样？"><img src="assets/slides/cs329z-02-p16.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 16：Next-token probabilities。为什么每一行的条件都一样？" /></figure>
 <span lang="en">Next-token probabilities</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture02.pdf#page=16" title="查看英文课件第 16 页（PDF，新标签页）">PPT 16</a><time class="recording">08:16</time></div></header>
 <div>
 <h4 id="p16-title">为什么每一行的条件都一样？</h4>
@@ -310,7 +310,7 @@ $$
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p17-original" title="英文课件第 17 页 · 把橙框中的候选变成条件"><img src="../../sources/rebuild/lec02/originals/cs329z-02-p17.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 17：about → to。把橙框中的候选变成条件" /></figure>
+<figure class="art" id="p17-original" title="英文课件第 17 页 · 把橙框中的候选变成条件"><img src="assets/slides/cs329z-02-p17.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 17：about → to。把橙框中的候选变成条件" /></figure>
 <span lang="en">about → to</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture02.pdf#page=17" title="查看英文课件第 17 页（PDF，新标签页）">PPT 17</a><time class="recording">08:29</time></div></header>
 <div>
 <h4 id="p17-title">把橙框中的候选变成条件</h4>
@@ -324,7 +324,7 @@ $$
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p18-original" title="英文课件第 18 页 · 多了一个 to，下一项换了一整张表"><img src="../../sources/rebuild/lec02/originals/cs329z-02-p18.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 18：Greedy · Nucleus · Top k。多了一个 to，下一项换了一整张表" /></figure>
+<figure class="art" id="p18-original" title="英文课件第 18 页 · 多了一个 to，下一项换了一整张表"><img src="assets/slides/cs329z-02-p18.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 18：Greedy · Nucleus · Top k。多了一个 to，下一项换了一整张表" /></figure>
 <span lang="en">Greedy · Nucleus · Top k</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture02.pdf#page=18" title="查看英文课件第 18 页（PDF，新标签页）">PPT 18</a><time class="recording">08:45</time></div></header>
 <div>
 <h4 id="p18-title">多了一个 to，下一项换了一整张表</h4>
@@ -341,7 +341,7 @@ $$
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p19-original" title="英文课件第 19 页 · 分叉收回去，句子拼起来"><img src="../../sources/rebuild/lec02/originals/cs329z-02-p19.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 19：The class was about to begin.。分叉收回去，句子拼起来" /></figure>
+<figure class="art" id="p19-original" title="英文课件第 19 页 · 分叉收回去，句子拼起来"><img src="assets/slides/cs329z-02-p19.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 19：The class was about to begin.。分叉收回去，句子拼起来" /></figure>
 <span lang="en">The class was about to begin.</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture02.pdf#page=19" title="查看英文课件第 19 页（PDF，新标签页）">PPT 19</a><time class="recording">09:31</time></div></header>
 <div>
 <h4 id="p19-title">分叉收回去，句子拼起来</h4>
@@ -359,7 +359,7 @@ $$
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p20-original" title="英文课件第 20 页 · “小睡”那根蓝柱为什么会变矮？"><img src="../../sources/rebuild/lec02/originals/cs329z-02-p20.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 20：Temperature。“小睡”那根蓝柱为什么会变矮？" /></figure>
+<figure class="art" id="p20-original" title="英文课件第 20 页 · “小睡”那根蓝柱为什么会变矮？"><img src="assets/slides/cs329z-02-p20.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 20：Temperature。“小睡”那根蓝柱为什么会变矮？" /></figure>
 <span lang="en">Temperature</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture02.pdf#page=20" title="查看英文课件第 20 页（PDF，新标签页）">PPT 20</a><time class="recording">09:39</time></div></header>
 <div>
 <h4 id="p20-title">“小睡”那根蓝柱为什么会变矮？</h4>
@@ -380,7 +380,7 @@ $$
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p21-original" title="英文课件第 21 页 · 同时保留几个还没写完的前缀"><img src="../../sources/rebuild/lec02/originals/cs329z-02-p21.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 21：Beam Search。同时保留几个还没写完的前缀" /></figure>
+<figure class="art" id="p21-original" title="英文课件第 21 页 · 同时保留几个还没写完的前缀"><img src="assets/slides/cs329z-02-p21.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 21：Beam Search。同时保留几个还没写完的前缀" /></figure>
 <span lang="en">Beam Search</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture02.pdf#page=21" title="查看英文课件第 21 页（PDF，新标签页）">PPT 21</a><time class="recording">10:30</time></div></header>
 <div>
 <h4 id="p21-title">同时保留几个还没写完的前缀</h4>
@@ -397,7 +397,7 @@ $$
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p22-original" title="英文课件第 22 页 · 多样性和搜索成本是两件事"><img src="../../sources/rebuild/lec02/originals/cs329z-02-p22.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 22：Considerations for Sampling。多样性和搜索成本是两件事" /></figure>
+<figure class="art" id="p22-original" title="英文课件第 22 页 · 多样性和搜索成本是两件事"><img src="assets/slides/cs329z-02-p22.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 22：Considerations for Sampling。多样性和搜索成本是两件事" /></figure>
 <span lang="en">Considerations for Sampling</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture02.pdf#page=22" title="查看英文课件第 22 页（PDF，新标签页）">PPT 22</a><time class="recording">11:05</time></div></header>
 <div>
 <h4 id="p22-title">多样性和搜索成本是两件事</h4>
@@ -445,7 +445,7 @@ $$
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p23-original" title="英文课件第 23 页 · 三条延伸阅读各解决什么问题？"><img src="../../sources/rebuild/lec02/originals/cs329z-02-p23.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 23：Further Reading。三条延伸阅读各解决什么问题？" /></figure>
+<figure class="art" id="p23-original" title="英文课件第 23 页 · 三条延伸阅读各解决什么问题？"><img src="assets/slides/cs329z-02-p23.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 23：Further Reading。三条延伸阅读各解决什么问题？" /></figure>
 <span lang="en">Further Reading</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture02.pdf#page=23" title="查看英文课件第 23 页（PDF，新标签页）">PPT 23</a><time class="recording">16:06</time></div></header>
 <div>
 <h4 id="p23-title">三条延伸阅读各解决什么问题？</h4>
@@ -459,7 +459,7 @@ $$
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p24-original" title="英文课件第 24 页 · 第二段：把概率黑箱拆开"><img src="../../sources/rebuild/lec02/originals/cs329z-02-p24.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 24：Language Model Architecture。第二段：把概率黑箱拆开" /></figure>
+<figure class="art" id="p24-original" title="英文课件第 24 页 · 第二段：把概率黑箱拆开"><img src="assets/slides/cs329z-02-p24.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 24：Language Model Architecture。第二段：把概率黑箱拆开" /></figure>
 <span lang="en">Language Model Architecture</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture02.pdf#page=24" title="查看英文课件第 24 页（PDF，新标签页）">PPT 24</a><time class="recording">16:08</time></div></header>
 <div>
 <h4 id="p24-title">第二段：把概率黑箱拆开</h4>
@@ -475,7 +475,7 @@ $$
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p25-original" title="英文课件第 25 页 · 计数要找对分母"><img src="../../sources/rebuild/lec02/originals/cs329z-02-p25.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 25：A brief history of Language Model Architectures。计数要找对分母" /></figure>
+<figure class="art" id="p25-original" title="英文课件第 25 页 · 计数要找对分母"><img src="assets/slides/cs329z-02-p25.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 25：A brief history of Language Model Architectures。计数要找对分母" /></figure>
 <span lang="en">A brief history of Language Model Architectures</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture02.pdf#page=25" title="查看英文课件第 25 页（PDF，新标签页）">PPT 25</a><time class="recording">16:11</time></div></header>
 <div>
 <h4 id="p25-title">计数要找对分母</h4>
@@ -490,7 +490,7 @@ $$
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p26-original" title="英文课件第 26 页 · 今天集中讲哪一种架构？"><img src="../../sources/rebuild/lec02/originals/cs329z-02-p26.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 26：Transformers。今天集中讲哪一种架构？" /></figure>
+<figure class="art" id="p26-original" title="英文课件第 26 页 · 今天集中讲哪一种架构？"><img src="assets/slides/cs329z-02-p26.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 26：Transformers。今天集中讲哪一种架构？" /></figure>
 <span lang="en">Transformers</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture02.pdf#page=26" title="查看英文课件第 26 页（PDF，新标签页）">PPT 26</a><time class="recording">17:06</time></div></header>
 <div>
 <h4 id="p26-title">今天集中讲哪一种架构？</h4>
@@ -506,7 +506,7 @@ $$
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p27-original" title="英文课件第 27 页 · 为什么 PDF 上左半边是一整块红色？"><img src="../../sources/rebuild/lec02/originals/cs329z-02-p27.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 27：Transformers: Attention Is All You Need (2017)。为什么 PDF 上左半边是一整块红色？" /></figure>
+<figure class="art" id="p27-original" title="英文课件第 27 页 · 为什么 PDF 上左半边是一整块红色？"><img src="assets/slides/cs329z-02-p27.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 27：Transformers: Attention Is All You Need (2017)。为什么 PDF 上左半边是一整块红色？" /></figure>
 <span lang="en">Transformers: Attention Is All You Need (2017)</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture02.pdf#page=27" title="查看英文课件第 27 页（PDF，新标签页）">PPT 27</a><time class="recording">17:14</time></div></header>
 <div>
 <h4 id="p27-title">为什么 PDF 上左半边是一整块红色？</h4>
@@ -523,7 +523,7 @@ $$
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p28-original" title="英文课件第 28 页 · 底部四个框就是全部已知输入"><img src="../../sources/rebuild/lec02/originals/cs329z-02-p28.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 28：Decoder-only Transformer · input。底部四个框就是全部已知输入" /></figure>
+<figure class="art" id="p28-original" title="英文课件第 28 页 · 底部四个框就是全部已知输入"><img src="assets/slides/cs329z-02-p28.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 28：Decoder-only Transformer · input。底部四个框就是全部已知输入" /></figure>
 <span lang="en">Decoder-only Transformer · input</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture02.pdf#page=28" title="查看英文课件第 28 页（PDF，新标签页）">PPT 28</a><time class="recording">17:54</time></div></header>
 <div>
 <h4 id="p28-title">底部四个框就是全部已知输入</h4>
@@ -539,7 +539,7 @@ $$
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p29-original" title="英文课件第 29 页 · 先用 token 编号查表"><img src="../../sources/rebuild/lec02/originals/cs329z-02-p29.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 29：Embedding。先用 token 编号查表" /></figure>
+<figure class="art" id="p29-original" title="英文课件第 29 页 · 先用 token 编号查表"><img src="assets/slides/cs329z-02-p29.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 29：Embedding。先用 token 编号查表" /></figure>
 <span lang="en">Embedding</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture02.pdf#page=29" title="查看英文课件第 29 页（PDF，新标签页）">PPT 29</a><time class="recording">17:55</time></div></header>
 <div>
 <h4 id="p29-title">先用 token 编号查表</h4>
@@ -555,7 +555,7 @@ $$
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p30-original" title="英文课件第 30 页 · 位置也有一份向量"><img src="../../sources/rebuild/lec02/originals/cs329z-02-p30.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 30：Positional Embedding。位置也有一份向量" /></figure>
+<figure class="art" id="p30-original" title="英文课件第 30 页 · 位置也有一份向量"><img src="assets/slides/cs329z-02-p30.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 30：Positional Embedding。位置也有一份向量" /></figure>
 <span lang="en">Positional Embedding</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture02.pdf#page=30" title="查看英文课件第 30 页（PDF，新标签页）">PPT 30</a><time class="recording">18:29</time></div></header>
 <div>
 <h4 id="p30-title">位置也有一份向量</h4>
@@ -569,7 +569,7 @@ $$
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p31-original" title="英文课件第 31 页 · 把四条横向量叠成四行"><img src="../../sources/rebuild/lec02/originals/cs329z-02-p31.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 31：Decoder-only Transformer · sequence matrix。把四条横向量叠成四行" /></figure>
+<figure class="art" id="p31-original" title="英文课件第 31 页 · 把四条横向量叠成四行"><img src="assets/slides/cs329z-02-p31.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 31：Decoder-only Transformer · sequence matrix。把四条横向量叠成四行" /></figure>
 <span lang="en">Decoder-only Transformer · sequence matrix</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture02.pdf#page=31" title="查看英文课件第 31 页（PDF，新标签页）">PPT 31</a><time class="recording">18:49</time></div></header>
 <div>
 <h4 id="p31-title">把四条横向量叠成四行</h4>
@@ -585,7 +585,7 @@ $$
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p32-original" title="英文课件第 32 页 · 接下来反复用的是哪两条轴？"><img src="../../sources/rebuild/lec02/originals/cs329z-02-p32.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 32：Pay Close Attention Here!。接下来反复用的是哪两条轴？" /></figure>
+<figure class="art" id="p32-original" title="英文课件第 32 页 · 接下来反复用的是哪两条轴？"><img src="assets/slides/cs329z-02-p32.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 32：Pay Close Attention Here!。接下来反复用的是哪两条轴？" /></figure>
 <span lang="en">Pay Close Attention Here!</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture02.pdf#page=32" title="查看英文课件第 32 页（PDF，新标签页）">PPT 32</a><time class="recording">18:58</time></div></header>
 <div>
 <h4 id="p32-title">接下来反复用的是哪两条轴？</h4>
@@ -601,7 +601,7 @@ $$
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p33-original" title="英文课件第 33 页 · 从这一层的入口重新看"><img src="../../sources/rebuild/lec02/originals/cs329z-02-p33.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 33：Attention Layer · input。从这一层的入口重新看" /></figure>
+<figure class="art" id="p33-original" title="英文课件第 33 页 · 从这一层的入口重新看"><img src="assets/slides/cs329z-02-p33.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 33：Attention Layer · input。从这一层的入口重新看" /></figure>
 <span lang="en">Attention Layer · input</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture02.pdf#page=33" title="查看英文课件第 33 页（PDF，新标签页）">PPT 33</a><time class="recording">19:16</time></div></header>
 <div>
 <h4 id="p33-title">从这一层的入口重新看</h4>
@@ -617,7 +617,7 @@ $$
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p34-original" title="英文课件第 34 页 · 归一化不混合词的位置"><img src="../../sources/rebuild/lec02/originals/cs329z-02-p34.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 34：Layer Norm。归一化不混合词的位置" /></figure>
+<figure class="art" id="p34-original" title="英文课件第 34 页 · 归一化不混合词的位置"><img src="assets/slides/cs329z-02-p34.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 34：Layer Norm。归一化不混合词的位置" /></figure>
 <span lang="en">Layer Norm</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture02.pdf#page=34" title="查看英文课件第 34 页（PDF，新标签页）">PPT 34</a><time class="recording">19:20</time></div></header>
 <div>
 <h4 id="p34-title">归一化不混合词的位置</h4>
@@ -631,7 +631,7 @@ $$
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p35-original" title="英文课件第 35 页 · 把同一行投影出三种用途"><img src="../../sources/rebuild/lec02/originals/cs329z-02-p35.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 35：Q, K, V activations。把同一行投影出三种用途" /></figure>
+<figure class="art" id="p35-original" title="英文课件第 35 页 · 把同一行投影出三种用途"><img src="assets/slides/cs329z-02-p35.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 35：Q, K, V activations。把同一行投影出三种用途" /></figure>
 <span lang="en">Q, K, V activations</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture02.pdf#page=35" title="查看英文课件第 35 页（PDF，新标签页）">PPT 35</a><time class="recording">19:35</time></div></header>
 <div>
 <h4 id="p35-title">把同一行投影出三种用途</h4>
@@ -648,7 +648,7 @@ $$
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p36-original" title="英文课件第 36 页 · 四行查询逐一和四列键比较"><img src="../../sources/rebuild/lec02/originals/cs329z-02-p36.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 36：Attention scores · QKᵀ。四行查询逐一和四列键比较" /></figure>
+<figure class="art" id="p36-original" title="英文课件第 36 页 · 四行查询逐一和四列键比较"><img src="assets/slides/cs329z-02-p36.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 36：Attention scores · QKᵀ。四行查询逐一和四列键比较" /></figure>
 <span lang="en">Attention scores · QKᵀ</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture02.pdf#page=36" title="查看英文课件第 36 页（PDF，新标签页）">PPT 36</a><time class="recording">20:42</time></div></header>
 <div>
 <h4 id="p36-title">四行查询逐一和四列键比较</h4>
@@ -664,7 +664,7 @@ $$
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p37-original" title="英文课件第 37 页 · 黑色的六格为什么恰好在右上？"><img src="../../sources/rebuild/lec02/originals/cs329z-02-p37.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 37：Causal Attention Mask。黑色的六格为什么恰好在右上？" /></figure>
+<figure class="art" id="p37-original" title="英文课件第 37 页 · 黑色的六格为什么恰好在右上？"><img src="assets/slides/cs329z-02-p37.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 37：Causal Attention Mask。黑色的六格为什么恰好在右上？" /></figure>
 <span lang="en">Causal Attention Mask</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture02.pdf#page=37" title="查看英文课件第 37 页（PDF，新标签页）">PPT 37</a><time class="recording">21:01</time></div></header>
 <div>
 <h4 id="p37-title">黑色的六格为什么恰好在右上？</h4>
@@ -678,7 +678,7 @@ $$
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p38-original" title="英文课件第 38 页 · 点积要除以头宽的平方根"><img src="../../sources/rebuild/lec02/originals/cs329z-02-p38.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 38：Scaled dot product。点积要除以头宽的平方根" /></figure>
+<figure class="art" id="p38-original" title="英文课件第 38 页 · 点积要除以头宽的平方根"><img src="assets/slides/cs329z-02-p38.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 38：Scaled dot product。点积要除以头宽的平方根" /></figure>
 <span lang="en">Scaled dot product</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture02.pdf#page=38" title="查看英文课件第 38 页（PDF，新标签页）">PPT 38</a><time class="recording">21:38</time></div></header>
 <div>
 <h4 id="p38-title">点积要除以头宽的平方根</h4>
@@ -694,7 +694,7 @@ $$
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p39-original" title="英文课件第 39 页 · 黑三角右边出现一张权重表"><img src="../../sources/rebuild/lec02/originals/cs329z-02-p39.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 39：Row-wise softmax。黑三角右边出现一张权重表" /></figure>
+<figure class="art" id="p39-original" title="英文课件第 39 页 · 黑三角右边出现一张权重表"><img src="assets/slides/cs329z-02-p39.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 39：Row-wise softmax。黑三角右边出现一张权重表" /></figure>
 <span lang="en">Row-wise softmax</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture02.pdf#page=39" title="查看英文课件第 39 页（PDF，新标签页）">PPT 39</a><time class="recording">21:44</time></div></header>
 <div>
 <h4 id="p39-title">黑三角右边出现一张权重表</h4>
@@ -708,7 +708,7 @@ $$
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p40-original" title="英文课件第 40 页 · 决定看谁之后，才真正读取"><img src="../../sources/rebuild/lec02/originals/cs329z-02-p40.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 40：Weighted values · AV。决定看谁之后，才真正读取" /></figure>
+<figure class="art" id="p40-original" title="英文课件第 40 页 · 决定看谁之后，才真正读取"><img src="assets/slides/cs329z-02-p40.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 40：Weighted values · AV。决定看谁之后，才真正读取" /></figure>
 <span lang="en">Weighted values · AV</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture02.pdf#page=40" title="查看英文课件第 40 页（PDF，新标签页）">PPT 40</a><time class="recording">21:54</time></div></header>
 <div>
 <h4 id="p40-title">决定看谁之后，才真正读取</h4>
@@ -732,7 +732,7 @@ $$
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p41-original" title="英文课件第 41 页 · 把一头的宽度映回主干"><img src="../../sources/rebuild/lec02/originals/cs329z-02-p41.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 41：Output projection。把一头的宽度映回主干" /></figure>
+<figure class="art" id="p41-original" title="英文课件第 41 页 · 把一头的宽度映回主干"><img src="assets/slides/cs329z-02-p41.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 41：Output projection。把一头的宽度映回主干" /></figure>
 <span lang="en">Output projection</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture02.pdf#page=41" title="查看英文课件第 41 页（PDF，新标签页）">PPT 41</a><time class="recording">22:02</time></div></header>
 <div>
 <h4 id="p41-title">把一头的宽度映回主干</h4>
@@ -746,7 +746,7 @@ $$
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p42-original" title="英文课件第 42 页 · 绕过注意力的长弧线带回了什么？"><img src="../../sources/rebuild/lec02/originals/cs329z-02-p42.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 42：Residual Connection。绕过注意力的长弧线带回了什么？" /></figure>
+<figure class="art" id="p42-original" title="英文课件第 42 页 · 绕过注意力的长弧线带回了什么？"><img src="assets/slides/cs329z-02-p42.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 42：Residual Connection。绕过注意力的长弧线带回了什么？" /></figure>
 <span lang="en">Residual Connection</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture02.pdf#page=42" title="查看英文课件第 42 页（PDF，新标签页）">PPT 42</a><time class="recording">22:13</time></div></header>
 <div>
 <h4 id="p42-title">绕过注意力的长弧线带回了什么？</h4>
@@ -762,7 +762,7 @@ $$
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p43-original" title="英文课件第 43 页 · 要复制的是哪一部分？"><img src="../../sources/rebuild/lec02/originals/cs329z-02-p43.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 43：Attention Layer → Multi-Head Attention Layer。要复制的是哪一部分？" /></figure>
+<figure class="art" id="p43-original" title="英文课件第 43 页 · 要复制的是哪一部分？"><img src="assets/slides/cs329z-02-p43.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 43：Attention Layer → Multi-Head Attention Layer。要复制的是哪一部分？" /></figure>
 <span lang="en">Attention Layer → Multi-Head Attention Layer</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture02.pdf#page=43" title="查看英文课件第 43 页（PDF，新标签页）">PPT 43</a><time class="recording">22:19</time></div></header>
 <div>
 <h4 id="p43-title">要复制的是哪一部分？</h4>
@@ -810,7 +810,7 @@ $$
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p44-original" title="英文课件第 44 页 · 先撤掉最后的投影"><img src="../../sources/rebuild/lec02/originals/cs329z-02-p44.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 44：Multiple Weight Matrices。先撤掉最后的投影" /></figure>
+<figure class="art" id="p44-original" title="英文课件第 44 页 · 先撤掉最后的投影"><img src="assets/slides/cs329z-02-p44.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 44：Multiple Weight Matrices。先撤掉最后的投影" /></figure>
 <span lang="en">Multiple Weight Matrices</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture02.pdf#page=44" title="查看英文课件第 44 页（PDF，新标签页）">PPT 44</a><time class="recording">26:39</time></div></header>
 <div>
 <h4 id="p44-title">先撤掉最后的投影</h4>
@@ -824,7 +824,7 @@ $$
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p45-original" title="英文课件第 45 页 · 同一份输入，三套不同的投影"><img src="../../sources/rebuild/lec02/originals/cs329z-02-p45.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 45：Multi-Head Attention · parallel heads。同一份输入，三套不同的投影" /></figure>
+<figure class="art" id="p45-original" title="英文课件第 45 页 · 同一份输入，三套不同的投影"><img src="assets/slides/cs329z-02-p45.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 45：Multi-Head Attention · parallel heads。同一份输入，三套不同的投影" /></figure>
 <span lang="en">Multi-Head Attention · parallel heads</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture02.pdf#page=45" title="查看英文课件第 45 页（PDF，新标签页）">PPT 45</a><time class="recording">26:42</time></div></header>
 <div>
 <h4 id="p45-title">同一份输入，三套不同的投影</h4>
@@ -840,7 +840,7 @@ $$
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p46-original" title="英文课件第 46 页 · 拼的是列，不是词序"><img src="../../sources/rebuild/lec02/originals/cs329z-02-p46.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 46：Concatenate Attention Outputs。拼的是列，不是词序" /></figure>
+<figure class="art" id="p46-original" title="英文课件第 46 页 · 拼的是列，不是词序"><img src="assets/slides/cs329z-02-p46.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 46：Concatenate Attention Outputs。拼的是列，不是词序" /></figure>
 <span lang="en">Concatenate Attention Outputs</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture02.pdf#page=46" title="查看英文课件第 46 页（PDF，新标签页）">PPT 46</a><time class="recording">26:47</time></div></header>
 <div>
 <h4 id="p46-title">拼的是列，不是词序</h4>
@@ -854,7 +854,7 @@ $$
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p47-original" title="英文课件第 47 页 · 九列怎样回到 d 列？"><img src="../../sources/rebuild/lec02/originals/cs329z-02-p47.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 47：Bigger Projection Matrix。九列怎样回到 d 列？" /></figure>
+<figure class="art" id="p47-original" title="英文课件第 47 页 · 九列怎样回到 d 列？"><img src="assets/slides/cs329z-02-p47.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 47：Bigger Projection Matrix。九列怎样回到 d 列？" /></figure>
 <span lang="en">Bigger Projection Matrix</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture02.pdf#page=47" title="查看英文课件第 47 页（PDF，新标签页）">PPT 47</a><time class="recording">26:54</time></div></header>
 <div>
 <h4 id="p47-title">九列怎样回到 d 列？</h4>
@@ -868,7 +868,7 @@ $$
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p48-original" title="英文课件第 48 页 · 撤下注释，把整个子图当作一个部件"><img src="../../sources/rebuild/lec02/originals/cs329z-02-p48.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 48：Multi-Head Attention Layer。撤下注释，把整个子图当作一个部件" /></figure>
+<figure class="art" id="p48-original" title="英文课件第 48 页 · 撤下注释，把整个子图当作一个部件"><img src="assets/slides/cs329z-02-p48.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 48：Multi-Head Attention Layer。撤下注释，把整个子图当作一个部件" /></figure>
 <span lang="en">Multi-Head Attention Layer</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture02.pdf#page=48" title="查看英文课件第 48 页（PDF，新标签页）">PPT 48</a><time class="recording">27:14</time></div></header>
 <div>
 <h4 id="p48-title">撤下注释，把整个子图当作一个部件</h4>
@@ -884,7 +884,7 @@ $$
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p49-original" title="英文课件第 49 页 · 粉色幕布盖住的是计算细节"><img src="../../sources/rebuild/lec02/originals/cs329z-02-p49.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 49：Decoder-only Transformer · collapsing attention。粉色幕布盖住的是计算细节" /></figure>
+<figure class="art" id="p49-original" title="英文课件第 49 页 · 粉色幕布盖住的是计算细节"><img src="assets/slides/cs329z-02-p49.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 49：Decoder-only Transformer · collapsing attention。粉色幕布盖住的是计算细节" /></figure>
 <span lang="en">Decoder-only Transformer · collapsing attention</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture02.pdf#page=49" title="查看英文课件第 49 页（PDF，新标签页）">PPT 49</a><time class="recording">27:16</time></div></header>
 <div>
 <h4 id="p49-title">粉色幕布盖住的是计算细节</h4>
@@ -898,7 +898,7 @@ $$
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p50-original" title="英文课件第 50 页 · 大色块收成一个小模块"><img src="../../sources/rebuild/lec02/originals/cs329z-02-p50.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 50：Multi-head, Causal Self-Attention Layer。大色块收成一个小模块" /></figure>
+<figure class="art" id="p50-original" title="英文课件第 50 页 · 大色块收成一个小模块"><img src="assets/slides/cs329z-02-p50.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 50：Multi-head, Causal Self-Attention Layer。大色块收成一个小模块" /></figure>
 <span lang="en">Multi-head, Causal Self-Attention Layer</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture02.pdf#page=50" title="查看英文课件第 50 页（PDF，新标签页）">PPT 50</a><time class="recording">27:18</time></div></header>
 <div>
 <h4 id="p50-title">大色块收成一个小模块</h4>
@@ -912,7 +912,7 @@ $$
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p51-original" title="英文课件第 51 页 · 再归一化一次"><img src="../../sources/rebuild/lec02/originals/cs329z-02-p51.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 51：Layer Norm · second sublayer。再归一化一次" /></figure>
+<figure class="art" id="p51-original" title="英文课件第 51 页 · 再归一化一次"><img src="assets/slides/cs329z-02-p51.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 51：Layer Norm · second sublayer。再归一化一次" /></figure>
 <span lang="en">Layer Norm · second sublayer</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture02.pdf#page=51" title="查看英文课件第 51 页（PDF，新标签页）">PPT 51</a><time class="recording">27:23</time></div></header>
 <div>
 <h4 id="p51-title">再归一化一次</h4>
@@ -926,7 +926,7 @@ $$
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p52-original" title="英文课件第 52 页 · 第一条旁路接回来了"><img src="../../sources/rebuild/lec02/originals/cs329z-02-p52.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 52：First residual path。第一条旁路接回来了" /></figure>
+<figure class="art" id="p52-original" title="英文课件第 52 页 · 第一条旁路接回来了"><img src="assets/slides/cs329z-02-p52.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 52：First residual path。第一条旁路接回来了" /></figure>
 <span lang="en">First residual path</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture02.pdf#page=52" title="查看英文课件第 52 页（PDF，新标签页）">PPT 52</a><time class="recording">27:25</time></div></header>
 <div>
 <h4 id="p52-title">第一条旁路接回来了</h4>
@@ -942,7 +942,7 @@ $$
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p53-original" title="英文课件第 53 页 · 蓝色子层只在每行内部加工"><img src="../../sources/rebuild/lec02/originals/cs329z-02-p53.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 53：Feed Forward。蓝色子层只在每行内部加工" /></figure>
+<figure class="art" id="p53-original" title="英文课件第 53 页 · 蓝色子层只在每行内部加工"><img src="assets/slides/cs329z-02-p53.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 53：Feed Forward。蓝色子层只在每行内部加工" /></figure>
 <span lang="en">Feed Forward</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture02.pdf#page=53" title="查看英文课件第 53 页（PDF，新标签页）">PPT 53</a><time class="recording">27:27</time></div></header>
 <div>
 <h4 id="p53-title">蓝色子层只在每行内部加工</h4>
@@ -956,7 +956,7 @@ $$
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p54-original" title="英文课件第 54 页 · 为什么还要从右侧绕一次？"><img src="../../sources/rebuild/lec02/originals/cs329z-02-p54.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 54：Second residual path。为什么还要从右侧绕一次？" /></figure>
+<figure class="art" id="p54-original" title="英文课件第 54 页 · 为什么还要从右侧绕一次？"><img src="assets/slides/cs329z-02-p54.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 54：Second residual path。为什么还要从右侧绕一次？" /></figure>
 <span lang="en">Second residual path</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture02.pdf#page=54" title="查看英文课件第 54 页（PDF，新标签页）">PPT 54</a><time class="recording">27:34</time></div></header>
 <div>
 <h4 id="p54-title">为什么还要从右侧绕一次？</h4>
@@ -970,7 +970,7 @@ $$
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p55-original" title="英文课件第 55 页 · 红色遮住两个子层"><img src="../../sources/rebuild/lec02/originals/cs329z-02-p55.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 55：Decoder-only Transformer · collapsing the block。红色遮住两个子层" /></figure>
+<figure class="art" id="p55-original" title="英文课件第 55 页 · 红色遮住两个子层"><img src="assets/slides/cs329z-02-p55.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 55：Decoder-only Transformer · collapsing the block。红色遮住两个子层" /></figure>
 <span lang="en">Decoder-only Transformer · collapsing the block</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture02.pdf#page=55" title="查看英文课件第 55 页（PDF，新标签页）">PPT 55</a><time class="recording">27:35</time></div></header>
 <div>
 <h4 id="p55-title">红色遮住两个子层</h4>
@@ -984,7 +984,7 @@ $$
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p56-original" title="英文课件第 56 页 · 沿深度堆叠，位置数不变"><img src="../../sources/rebuild/lec02/originals/cs329z-02-p56.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 56：Transformer Block × N。沿深度堆叠，位置数不变" /></figure>
+<figure class="art" id="p56-original" title="英文课件第 56 页 · 沿深度堆叠，位置数不变"><img src="assets/slides/cs329z-02-p56.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 56：Transformer Block × N。沿深度堆叠，位置数不变" /></figure>
 <span lang="en">Transformer Block × N</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture02.pdf#page=56" title="查看英文课件第 56 页（PDF，新标签页）">PPT 56</a><time class="recording">27:37</time></div></header>
 <div>
 <h4 id="p56-title">沿深度堆叠，位置数不变</h4>
@@ -1000,7 +1000,7 @@ $$
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p57-original" title="英文课件第 57 页 · 最后才需要让列数等于词表大小"><img src="../../sources/rebuild/lec02/originals/cs329z-02-p57.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 57：Layer Norm · LM Head。最后才需要让列数等于词表大小" /></figure>
+<figure class="art" id="p57-original" title="英文课件第 57 页 · 最后才需要让列数等于词表大小"><img src="assets/slides/cs329z-02-p57.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 57：Layer Norm · LM Head。最后才需要让列数等于词表大小" /></figure>
 <span lang="en">Layer Norm · LM Head</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture02.pdf#page=57" title="查看英文课件第 57 页（PDF，新标签页）">PPT 57</a><time class="recording">27:45</time></div></header>
 <div>
 <h4 id="p57-title">最后才需要让列数等于词表大小</h4>
@@ -1014,7 +1014,7 @@ $$
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p58-original" title="英文课件第 58 页 · 顶部红点现在代表候选分数"><img src="../../sources/rebuild/lec02/originals/cs329z-02-p58.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 58：LM Head · logits。顶部红点现在代表候选分数" /></figure>
+<figure class="art" id="p58-original" title="英文课件第 58 页 · 顶部红点现在代表候选分数"><img src="assets/slides/cs329z-02-p58.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 58：LM Head · logits。顶部红点现在代表候选分数" /></figure>
 <span lang="en">LM Head · logits</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture02.pdf#page=58" title="查看英文课件第 58 页（PDF，新标签页）">PPT 58</a><time class="recording">27:56</time></div></header>
 <div>
 <h4 id="p58-title">顶部红点现在代表候选分数</h4>
@@ -1028,7 +1028,7 @@ $$
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p59-original" title="英文课件第 59 页 · 这一次是在哪条轴上归一化？"><img src="../../sources/rebuild/lec02/originals/cs329z-02-p59.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 59：Softmax。这一次是在哪条轴上归一化？" /></figure>
+<figure class="art" id="p59-original" title="英文课件第 59 页 · 这一次是在哪条轴上归一化？"><img src="assets/slides/cs329z-02-p59.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 59：Softmax。这一次是在哪条轴上归一化？" /></figure>
 <span lang="en">Softmax</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture02.pdf#page=59" title="查看英文课件第 59 页（PDF，新标签页）">PPT 59</a><time class="recording">27:57</time></div></header>
 <div>
 <h4 id="p59-title">这一次是在哪条轴上归一化？</h4>
@@ -1042,7 +1042,7 @@ $$
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p60-original" title="英文课件第 60 页 · 把四行摊开，取最右一份"><img src="../../sources/rebuild/lec02/originals/cs329z-02-p60.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 60：Next-token distributions。把四行摊开，取最右一份" /></figure>
+<figure class="art" id="p60-original" title="英文课件第 60 页 · 把四行摊开，取最右一份"><img src="assets/slides/cs329z-02-p60.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 60：Next-token distributions。把四行摊开，取最右一份" /></figure>
 <span lang="en">Next-token distributions</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture02.pdf#page=60" title="查看英文课件第 60 页（PDF，新标签页）">PPT 60</a><time class="recording">28:00</time></div></header>
 <div>
 <h4 id="p60-title">把四行摊开，取最右一份</h4>
@@ -1064,7 +1064,7 @@ $$
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p61-original" title="英文课件第 61 页 · 框起来的是工作量与顺序依赖两列"><img src="../../sources/rebuild/lec02/originals/cs329z-02-p61.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 61：Attention vs Recurrence。框起来的是工作量与顺序依赖两列" /></figure>
+<figure class="art" id="p61-original" title="英文课件第 61 页 · 框起来的是工作量与顺序依赖两列"><img src="assets/slides/cs329z-02-p61.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 61：Attention vs Recurrence。框起来的是工作量与顺序依赖两列" /></figure>
 <span lang="en">Attention vs Recurrence</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture02.pdf#page=61" title="查看英文课件第 61 页（PDF，新标签页）">PPT 61</a><time class="recording">28:22</time></div></header>
 <div>
 <h4 id="p61-title">框起来的是工作量与顺序依赖两列</h4>
@@ -1087,7 +1087,7 @@ $$
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p62-original" title="英文课件第 62 页 · 把方向、指标和代价放在同一行看"><img src="../../sources/rebuild/lec02/originals/cs329z-02-p62.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 62：Transformers were better and cheaper。把方向、指标和代价放在同一行看" /></figure>
+<figure class="art" id="p62-original" title="英文课件第 62 页 · 把方向、指标和代价放在同一行看"><img src="assets/slides/cs329z-02-p62.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 62：Transformers were better and cheaper。把方向、指标和代价放在同一行看" /></figure>
 <span lang="en">Transformers were better and cheaper</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture02.pdf#page=62" title="查看英文课件第 62 页（PDF，新标签页）">PPT 62</a><time class="recording">29:46</time></div></header>
 <div>
 <h4 id="p62-title">把方向、指标和代价放在同一行看</h4>
@@ -1106,7 +1106,7 @@ $$
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p63-original" title="英文课件第 63 页 · 换掉刚才最贵的那一步"><img src="../../sources/rebuild/lec02/originals/cs329z-02-p63.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 63：Linear Attention。换掉刚才最贵的那一步" /></figure>
+<figure class="art" id="p63-original" title="英文课件第 63 页 · 换掉刚才最贵的那一步"><img src="assets/slides/cs329z-02-p63.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 63：Linear Attention。换掉刚才最贵的那一步" /></figure>
 <span lang="en">Linear Attention</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture02.pdf#page=63" title="查看英文课件第 63 页（PDF，新标签页）">PPT 63</a><time class="recording">30:12</time></div></header>
 <div>
 <h4 id="p63-title">换掉刚才最贵的那一步</h4>
@@ -1122,7 +1122,7 @@ $$
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p64-original" title="英文课件第 64 页 · 让序列先只进来一个 The"><img src="../../sources/rebuild/lec02/originals/cs329z-02-p64.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 64：Attention Layer → Linear Attention。让序列先只进来一个 The" /></figure>
+<figure class="art" id="p64-original" title="英文课件第 64 页 · 让序列先只进来一个 The"><img src="assets/slides/cs329z-02-p64.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 64：Attention Layer → Linear Attention。让序列先只进来一个 The" /></figure>
 <span lang="en">Attention Layer → Linear Attention</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture02.pdf#page=64" title="查看英文课件第 64 页（PDF，新标签页）">PPT 64</a><time class="recording">30:15</time></div></header>
 <div>
 <h4 id="p64-title">让序列先只进来一个 The</h4>
@@ -1136,7 +1136,7 @@ $$
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p65-original" title="英文课件第 65 页 · 换标题，还没换运算"><img src="../../sources/rebuild/lec02/originals/cs329z-02-p65.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 65：Linear Attention · starting point。换标题，还没换运算" /></figure>
+<figure class="art" id="p65-original" title="英文课件第 65 页 · 换标题，还没换运算"><img src="assets/slides/cs329z-02-p65.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 65：Linear Attention · starting point。换标题，还没换运算" /></figure>
 <span lang="en">Linear Attention · starting point</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture02.pdf#page=65" title="查看英文课件第 65 页（PDF，新标签页）">PPT 65</a><time class="recording">30:28</time></div></header>
 <div>
 <h4 id="p65-title">换标题，还没换运算</h4>
@@ -1150,7 +1150,7 @@ $$
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p66-original" title="英文课件第 66 页 · 先说明这一步改变了模型"><img src="../../sources/rebuild/lec02/originals/cs329z-02-p66.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 66：Drop Softmax。先说明这一步改变了模型" /></figure>
+<figure class="art" id="p66-original" title="英文课件第 66 页 · 先说明这一步改变了模型"><img src="assets/slides/cs329z-02-p66.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 66：Drop Softmax。先说明这一步改变了模型" /></figure>
 <span lang="en">Drop Softmax</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture02.pdf#page=66" title="查看英文课件第 66 页（PDF，新标签页）">PPT 66</a><time class="recording">30:29</time></div></header>
 <div>
 <h4 id="p66-title">先说明这一步改变了模型</h4>
@@ -1164,7 +1164,7 @@ $$
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p67-original" title="英文课件第 67 页 · 红框里哪两种乘法才可以互换？"><img src="../../sources/rebuild/lec02/originals/cs329z-02-p67.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 67：Change the associativity。红框里哪两种乘法才可以互换？" /></figure>
+<figure class="art" id="p67-original" title="英文课件第 67 页 · 红框里哪两种乘法才可以互换？"><img src="assets/slides/cs329z-02-p67.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 67：Change the associativity。红框里哪两种乘法才可以互换？" /></figure>
 <span lang="en">Change the associativity</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture02.pdf#page=67" title="查看英文课件第 67 页（PDF，新标签页）">PPT 67</a><time class="recording">30:33</time></div></header>
 <div>
 <h4 id="p67-title">红框里哪两种乘法才可以互换？</h4>
@@ -1179,7 +1179,7 @@ $$
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p68-original" title="英文课件第 68 页 · 暂时拿开上半张图"><img src="../../sources/rebuild/lec02/originals/cs329z-02-p68.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 68：Kᵀ and V first。暂时拿开上半张图" /></figure>
+<figure class="art" id="p68-original" title="英文课件第 68 页 · 暂时拿开上半张图"><img src="assets/slides/cs329z-02-p68.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 68：Kᵀ and V first。暂时拿开上半张图" /></figure>
 <span lang="en">Kᵀ and V first</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture02.pdf#page=68" title="查看英文课件第 68 页（PDF，新标签页）">PPT 68</a><time class="recording">30:50</time></div></header>
 <div>
 <h4 id="p68-title">暂时拿开上半张图</h4>
@@ -1195,7 +1195,7 @@ $$
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p69-original" title="英文课件第 69 页 · 第一项写入九个格子"><img src="../../sources/rebuild/lec02/originals/cs329z-02-p69.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 69：State S₁。第一项写入九个格子" /></figure>
+<figure class="art" id="p69-original" title="英文课件第 69 页 · 第一项写入九个格子"><img src="assets/slides/cs329z-02-p69.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 69：State S₁。第一项写入九个格子" /></figure>
 <span lang="en">State S₁</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture02.pdf#page=69" title="查看英文课件第 69 页（PDF，新标签页）">PPT 69</a><time class="recording">30:52</time></div></header>
 <div>
 <h4 id="p69-title">第一项写入九个格子</h4>
@@ -1209,7 +1209,7 @@ $$
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p70-original" title="英文课件第 70 页 · 查询现在才登场"><img src="../../sources/rebuild/lec02/originals/cs329z-02-p70.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 70：Query × state。查询现在才登场" /></figure>
+<figure class="art" id="p70-original" title="英文课件第 70 页 · 查询现在才登场"><img src="assets/slides/cs329z-02-p70.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 70：Query × state。查询现在才登场" /></figure>
 <span lang="en">Query × state</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture02.pdf#page=70" title="查看英文课件第 70 页（PDF，新标签页）">PPT 70</a><time class="recording">31:11</time></div></header>
 <div>
 <h4 id="p70-title">查询现在才登场</h4>
@@ -1223,7 +1223,7 @@ $$
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p71-original" title="英文课件第 71 页 · 读出来还要交还主干"><img src="../../sources/rebuild/lec02/originals/cs329z-02-p71.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 71：Output projection and residual。读出来还要交还主干" /></figure>
+<figure class="art" id="p71-original" title="英文课件第 71 页 · 读出来还要交还主干"><img src="assets/slides/cs329z-02-p71.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 71：Output projection and residual。读出来还要交还主干" /></figure>
 <span lang="en">Output projection and residual</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture02.pdf#page=71" title="查看英文课件第 71 页（PDF，新标签页）">PPT 71</a><time class="recording">31:14</time></div></header>
 <div>
 <h4 id="p71-title">读出来还要交还主干</h4>
@@ -1239,7 +1239,7 @@ $$
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p72-original" title="英文课件第 72 页 · 先分清当前输出和跨步状态"><img src="../../sources/rebuild/lec02/originals/cs329z-02-p72.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 72：Linear Attention Update Rule。先分清当前输出和跨步状态" /></figure>
+<figure class="art" id="p72-original" title="英文课件第 72 页 · 先分清当前输出和跨步状态"><img src="assets/slides/cs329z-02-p72.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 72：Linear Attention Update Rule。先分清当前输出和跨步状态" /></figure>
 <span lang="en">Linear Attention Update Rule</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture02.pdf#page=72" title="查看英文课件第 72 页（PDF，新标签页）">PPT 72</a><time class="recording">31:19</time></div></header>
 <div>
 <h4 id="p72-title">先分清当前输出和跨步状态</h4>
@@ -1253,7 +1253,7 @@ $$
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p73-original" title="英文课件第 73 页 · 擦掉临时量，不是抹掉已学权重"><img src="../../sources/rebuild/lec02/originals/cs329z-02-p73.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 73：Clear Unimportant Memory。擦掉临时量，不是抹掉已学权重" /></figure>
+<figure class="art" id="p73-original" title="英文课件第 73 页 · 擦掉临时量，不是抹掉已学权重"><img src="assets/slides/cs329z-02-p73.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 73：Clear Unimportant Memory。擦掉临时量，不是抹掉已学权重" /></figure>
 <span lang="en">Clear Unimportant Memory</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture02.pdf#page=73" title="查看英文课件第 73 页（PDF，新标签页）">PPT 73</a><time class="recording">31:22</time></div></header>
 <div>
 <h4 id="p73-title">擦掉临时量，不是抹掉已学权重</h4>
@@ -1267,7 +1267,7 @@ $$
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p74-original" title="英文课件第 74 页 · 把 S₁ 移到一旁"><img src="../../sources/rebuild/lec02/originals/cs329z-02-p74.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 74：Save the state。把 S₁ 移到一旁" /></figure>
+<figure class="art" id="p74-original" title="英文课件第 74 页 · 把 S₁ 移到一旁"><img src="assets/slides/cs329z-02-p74.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 74：Save the state。把 S₁ 移到一旁" /></figure>
 <span lang="en">Save the state</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture02.pdf#page=74" title="查看英文课件第 74 页（PDF，新标签页）">PPT 74</a><time class="recording">31:25</time></div></header>
 <div>
 <h4 id="p74-title">把 S₁ 移到一旁</h4>
@@ -1281,7 +1281,7 @@ $$
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p75-original" title="英文课件第 75 页 · 第二项进来，旧状态等在右边"><img src="../../sources/rebuild/lec02/originals/cs329z-02-p75.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 75：The → class。第二项进来，旧状态等在右边" /></figure>
+<figure class="art" id="p75-original" title="英文课件第 75 页 · 第二项进来，旧状态等在右边"><img src="assets/slides/cs329z-02-p75.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 75：The → class。第二项进来，旧状态等在右边" /></figure>
 <span lang="en">The → class</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture02.pdf#page=75" title="查看英文课件第 75 页（PDF，新标签页）">PPT 75</a><time class="recording">31:29</time></div></header>
 <div>
 <h4 id="p75-title">第二项进来，旧状态等在右边</h4>
@@ -1295,7 +1295,7 @@ $$
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p76-original" title="英文课件第 76 页 · 同一套参数读出新的一组向量"><img src="../../sources/rebuild/lec02/originals/cs329z-02-p76.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 76：Second query, key and value。同一套参数读出新的一组向量" /></figure>
+<figure class="art" id="p76-original" title="英文课件第 76 页 · 同一套参数读出新的一组向量"><img src="assets/slides/cs329z-02-p76.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 76：Second query, key and value。同一套参数读出新的一组向量" /></figure>
 <span lang="en">Second query, key and value</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture02.pdf#page=76" title="查看英文课件第 76 页（PDF，新标签页）">PPT 76</a><time class="recording">31:32</time></div></header>
 <div>
 <h4 id="p76-title">同一套参数读出新的一组向量</h4>
@@ -1309,7 +1309,7 @@ $$
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p77-original" title="英文课件第 77 页 · 新来的九格先单独放"><img src="../../sources/rebuild/lec02/originals/cs329z-02-p77.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 77：New outer product。新来的九格先单独放" /></figure>
+<figure class="art" id="p77-original" title="英文课件第 77 页 · 新来的九格先单独放"><img src="assets/slides/cs329z-02-p77.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 77：New outer product。新来的九格先单独放" /></figure>
 <span lang="en">New outer product</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture02.pdf#page=77" title="查看英文课件第 77 页（PDF，新标签页）">PPT 77</a><time class="recording">31:33</time></div></header>
 <div>
 <h4 id="p77-title">新来的九格先单独放</h4>
@@ -1323,7 +1323,7 @@ $$
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p78-original" title="英文课件第 78 页 · 逐格相加，历史就进来了"><img src="../../sources/rebuild/lec02/originals/cs329z-02-p78.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 78：S₂ = S₁ + K₂ᵀV₂。逐格相加，历史就进来了" /></figure>
+<figure class="art" id="p78-original" title="英文课件第 78 页 · 逐格相加，历史就进来了"><img src="assets/slides/cs329z-02-p78.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 78：S₂ = S₁ + K₂ᵀV₂。逐格相加，历史就进来了" /></figure>
 <span lang="en">S₂ = S₁ + K₂ᵀV₂</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture02.pdf#page=78" title="查看英文课件第 78 页（PDF，新标签页）">PPT 78</a><time class="recording">31:38</time></div></header>
 <div>
 <h4 id="p78-title">逐格相加，历史就进来了</h4>
@@ -1337,7 +1337,7 @@ $$
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p79-original" title="英文课件第 79 页 · 别把“写”和“读”说反"><img src="../../sources/rebuild/lec02/originals/cs329z-02-p79.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 79：Read S₂ with Q₂。别把“写”和“读”说反" /></figure>
+<figure class="art" id="p79-original" title="英文课件第 79 页 · 别把“写”和“读”说反"><img src="assets/slides/cs329z-02-p79.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 79：Read S₂ with Q₂。别把“写”和“读”说反" /></figure>
 <span lang="en">Read S₂ with Q₂</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture02.pdf#page=79" title="查看英文课件第 79 页（PDF，新标签页）">PPT 79</a><time class="recording">31:42</time></div></header>
 <div>
 <h4 id="p79-title">别把“写”和“读”说反</h4>
@@ -1352,7 +1352,7 @@ $$
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p80-original" title="英文课件第 80 页 · 清理之后只传递更新过的状态"><img src="../../sources/rebuild/lec02/originals/cs329z-02-p80.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 80：Clear Unimportant Memory · S₂。清理之后只传递更新过的状态" /></figure>
+<figure class="art" id="p80-original" title="英文课件第 80 页 · 清理之后只传递更新过的状态"><img src="assets/slides/cs329z-02-p80.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 80：Clear Unimportant Memory · S₂。清理之后只传递更新过的状态" /></figure>
 <span lang="en">Clear Unimportant Memory · S₂</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture02.pdf#page=80" title="查看英文课件第 80 页（PDF，新标签页）">PPT 80</a><time class="recording">31:43</time></div></header>
 <div>
 <h4 id="p80-title">清理之后只传递更新过的状态</h4>
@@ -1368,7 +1368,7 @@ $$
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p81-original" title="英文课件第 81 页 · 第三项沿用同一条递推"><img src="../../sources/rebuild/lec02/originals/cs329z-02-p81.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 81：State S₃ · was。第三项沿用同一条递推" /></figure>
+<figure class="art" id="p81-original" title="英文课件第 81 页 · 第三项沿用同一条递推"><img src="assets/slides/cs329z-02-p81.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 81：State S₃ · was。第三项沿用同一条递推" /></figure>
 <span lang="en">State S₃ · was</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture02.pdf#page=81" title="查看英文课件第 81 页（PDF，新标签页）">PPT 81</a><time class="recording">31:48</time></div></header>
 <div>
 <h4 id="p81-title">第三项沿用同一条递推</h4>
@@ -1382,7 +1382,7 @@ $$
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p82-original" title="英文课件第 82 页 · 四个词以后仍然只有九格"><img src="../../sources/rebuild/lec02/originals/cs329z-02-p82.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 82：State S₄ · about。四个词以后仍然只有九格" /></figure>
+<figure class="art" id="p82-original" title="英文课件第 82 页 · 四个词以后仍然只有九格"><img src="assets/slides/cs329z-02-p82.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 82：State S₄ · about。四个词以后仍然只有九格" /></figure>
 <span lang="en">State S₄ · about</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture02.pdf#page=82" title="查看英文课件第 82 页（PDF，新标签页）">PPT 82</a><time class="recording">31:51</time></div></header>
 <div>
 <h4 id="p82-title">四个词以后仍然只有九格</h4>
@@ -1414,7 +1414,7 @@ $$
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p83-original" title="英文课件第 83 页 · 两幅双对数图各在量什么？"><img src="../../sources/rebuild/lec02/originals/cs329z-02-p83.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 83：Linear Attention · time and memory。两幅双对数图各在量什么？" /></figure>
+<figure class="art" id="p83-original" title="英文课件第 83 页 · 两幅双对数图各在量什么？"><img src="assets/slides/cs329z-02-p83.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 83：Linear Attention · time and memory。两幅双对数图各在量什么？" /></figure>
 <span lang="en">Linear Attention · time and memory</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture02.pdf#page=83" title="查看英文课件第 83 页（PDF，新标签页）">PPT 83</a><time class="recording">32:08</time></div></header>
 <div>
 <h4 id="p83-title">两幅双对数图各在量什么？</h4>
@@ -1431,7 +1431,7 @@ $$
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p84-original" title="英文课件第 84 页 · 找单个数字，还是找全所有数字？"><img src="../../sources/rebuild/lec02/originals/cs329z-02-p84.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 84：RULER · Needle in a Haystack。找单个数字，还是找全所有数字？" /></figure>
+<figure class="art" id="p84-original" title="英文课件第 84 页 · 找单个数字，还是找全所有数字？"><img src="assets/slides/cs329z-02-p84.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 84：RULER · Needle in a Haystack。找单个数字，还是找全所有数字？" /></figure>
 <span lang="en">RULER · Needle in a Haystack</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture02.pdf#page=84" title="查看英文课件第 84 页（PDF，新标签页）">PPT 84</a><time class="recording">32:27</time></div></header>
 <div>
 <h4 id="p84-title">找单个数字，还是找全所有数字？</h4>
@@ -1448,7 +1448,7 @@ $$
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p85-original" title="英文课件第 85 页 · 能算、见过、用得好是不同的界限"><img src="../../sources/rebuild/lec02/originals/cs329z-02-p85.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 85：A Note about Context Length。能算、见过、用得好是不同的界限" /></figure>
+<figure class="art" id="p85-original" title="英文课件第 85 页 · 能算、见过、用得好是不同的界限"><img src="assets/slides/cs329z-02-p85.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 85：A Note about Context Length。能算、见过、用得好是不同的界限" /></figure>
 <span lang="en">A Note about Context Length</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture02.pdf#page=85" title="查看英文课件第 85 页（PDF，新标签页）">PPT 85</a><time class="recording">33:12</time></div></header>
 <div>
 <h4 id="p85-title">能算、见过、用得好是不同的界限</h4>
@@ -1462,7 +1462,7 @@ $$
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p86-original" title="英文课件第 86 页 · 把读历史的能力和成本摆在一起"><img src="../../sources/rebuild/lec02/originals/cs329z-02-p86.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 86：Bringing it together。把读历史的能力和成本摆在一起" /></figure>
+<figure class="art" id="p86-original" title="英文课件第 86 页 · 把读历史的能力和成本摆在一起"><img src="assets/slides/cs329z-02-p86.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 86：Bringing it together。把读历史的能力和成本摆在一起" /></figure>
 <span lang="en">Bringing it together</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture02.pdf#page=86" title="查看英文课件第 86 页（PDF，新标签页）">PPT 86</a><time class="recording">33:35</time></div></header>
 <div>
 <h4 id="p86-title">把读历史的能力和成本摆在一起</h4>
@@ -1476,7 +1476,7 @@ $$
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p87-original" title="英文课件第 87 页 · 线性时间与常数状态并不矛盾"><img src="../../sources/rebuild/lec02/originals/cs329z-02-p87.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 87：Full Softmax Attention vs Linear Attention。线性时间与常数状态并不矛盾" /></figure>
+<figure class="art" id="p87-original" title="英文课件第 87 页 · 线性时间与常数状态并不矛盾"><img src="assets/slides/cs329z-02-p87.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 87：Full Softmax Attention vs Linear Attention。线性时间与常数状态并不矛盾" /></figure>
 <span lang="en">Full Softmax Attention vs Linear Attention</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture02.pdf#page=87" title="查看英文课件第 87 页（PDF，新标签页）">PPT 87</a><time class="recording">33:42</time></div></header>
 <div>
 <h4 id="p87-title">线性时间与常数状态并不矛盾</h4>
@@ -1492,7 +1492,7 @@ $$
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p88-original" title="英文课件第 88 页 · 同样以 DeltaNet 为底，有两种插层法"><img src="../../sources/rebuild/lec02/originals/cs329z-02-p88.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 88：Mix global and linear attention。同样以 DeltaNet 为底，有两种插层法" /></figure>
+<figure class="art" id="p88-original" title="英文课件第 88 页 · 同样以 DeltaNet 为底，有两种插层法"><img src="assets/slides/cs329z-02-p88.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 88：Mix global and linear attention。同样以 DeltaNet 为底，有两种插层法" /></figure>
 <span lang="en">Mix global and linear attention</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture02.pdf#page=88" title="查看英文课件第 88 页（PDF，新标签页）">PPT 88</a><time class="recording">34:14</time></div></header>
 <div>
 <h4 id="p88-title">同样以 DeltaNet 为底，有两种插层法</h4>
@@ -1506,7 +1506,7 @@ $$
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p89-original" title="英文课件第 89 页 · 哪一列真的变好了？"><img src="../../sources/rebuild/lec02/originals/cs329z-02-p89.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 89：DeltaNet · + Sliding Attn · + Global Attn。哪一列真的变好了？" /></figure>
+<figure class="art" id="p89-original" title="英文课件第 89 页 · 哪一列真的变好了？"><img src="assets/slides/cs329z-02-p89.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 89：DeltaNet · + Sliding Attn · + Global Attn。哪一列真的变好了？" /></figure>
 <span lang="en">DeltaNet · + Sliding Attn · + Global Attn</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture02.pdf#page=89" title="查看英文课件第 89 页（PDF，新标签页）">PPT 89</a><time class="recording">34:28</time></div></header>
 <div>
 <h4 id="p89-title">哪一列真的变好了？</h4>
@@ -1523,7 +1523,7 @@ $$
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p90-original" title="英文课件第 90 页 · 从下向上认出两种注意力"><img src="../../sources/rebuild/lec02/originals/cs329z-02-p90.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 90：Kimi K3。从下向上认出两种注意力" /></figure>
+<figure class="art" id="p90-original" title="英文课件第 90 页 · 从下向上认出两种注意力"><img src="assets/slides/cs329z-02-p90.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 90：Kimi K3。从下向上认出两种注意力" /></figure>
 <span lang="en">Kimi K3</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture02.pdf#page=90" title="查看英文课件第 90 页（PDF，新标签页）">PPT 90</a><time class="recording">34:54</time></div></header>
 <div>
 <h4 id="p90-title">从下向上认出两种注意力</h4>
@@ -1538,7 +1538,7 @@ $$
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p91-original" title="英文课件第 91 页 · 模型选型会改变外围程序"><img src="../../sources/rebuild/lec02/originals/cs329z-02-p91.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 91：Why does all of this matter for agents?。模型选型会改变外围程序" /></figure>
+<figure class="art" id="p91-original" title="英文课件第 91 页 · 模型选型会改变外围程序"><img src="assets/slides/cs329z-02-p91.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 91：Why does all of this matter for agents?。模型选型会改变外围程序" /></figure>
 <span lang="en">Why does all of this matter for agents?</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture02.pdf#page=91" title="查看英文课件第 91 页（PDF，新标签页）">PPT 91</a><time class="recording">35:26</time></div></header>
 <div>
 <h4 id="p91-title">模型选型会改变外围程序</h4>
@@ -1558,7 +1558,7 @@ $$
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p92-original" title="英文课件第 92 页 · 第三段：让模型给真实后继更高概率"><img src="../../sources/rebuild/lec02/originals/cs329z-02-p92.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 92：LLM Training。第三段：让模型给真实后继更高概率" /></figure>
+<figure class="art" id="p92-original" title="英文课件第 92 页 · 第三段：让模型给真实后继更高概率"><img src="assets/slides/cs329z-02-p92.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 92：LLM Training。第三段：让模型给真实后继更高概率" /></figure>
 <span lang="en">LLM Training</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture02.pdf#page=92" title="查看英文课件第 92 页（PDF，新标签页）">PPT 92</a><time class="recording">36:03</time></div></header>
 <div>
 <h4 id="p92-title">第三段：让模型给真实后继更高概率</h4>
@@ -1572,7 +1572,7 @@ $$
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p93-original" title="英文课件第 93 页 · 先定义损失，再谈更新"><img src="../../sources/rebuild/lec02/originals/cs329z-02-p93.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 93：Defining the Loss。先定义损失，再谈更新" /></figure>
+<figure class="art" id="p93-original" title="英文课件第 93 页 · 先定义损失，再谈更新"><img src="assets/slides/cs329z-02-p93.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 93：Defining the Loss。先定义损失，再谈更新" /></figure>
 <span lang="en">Defining the Loss</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture02.pdf#page=93" title="查看英文课件第 93 页（PDF，新标签页）">PPT 93</a><time class="recording">36:11</time></div></header>
 <div>
 <h4 id="p93-title">先定义损失，再谈更新</h4>
@@ -1588,7 +1588,7 @@ $$
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p94-original" title="英文课件第 94 页 · 把训练句子从 about 后切开"><img src="../../sources/rebuild/lec02/originals/cs329z-02-p94.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 94：Training Data (Example)。把训练句子从 about 后切开" /></figure>
+<figure class="art" id="p94-original" title="英文课件第 94 页 · 把训练句子从 about 后切开"><img src="assets/slides/cs329z-02-p94.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 94：Training Data (Example)。把训练句子从 about 后切开" /></figure>
 <span lang="en">Training Data (Example)</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture02.pdf#page=94" title="查看英文课件第 94 页（PDF，新标签页）">PPT 94</a><time class="recording">36:25</time></div></header>
 <div>
 <h4 id="p94-title">把训练句子从 about 后切开</h4>
@@ -1602,7 +1602,7 @@ $$
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p95-original" title="英文课件第 95 页 · 同样的十根分支，这次不能随便抽"><img src="../../sources/rebuild/lec02/originals/cs329z-02-p95.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 95：The class was about … · training。同样的十根分支，这次不能随便抽" /></figure>
+<figure class="art" id="p95-original" title="英文课件第 95 页 · 同样的十根分支，这次不能随便抽"><img src="assets/slides/cs329z-02-p95.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 95：The class was about … · training。同样的十根分支，这次不能随便抽" /></figure>
 <span lang="en">The class was about … · training</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture02.pdf#page=95" title="查看英文课件第 95 页（PDF，新标签页）">PPT 95</a><time class="recording">36:43</time></div></header>
 <div>
 <h4 id="p95-title">同样的十根分支，这次不能随便抽</h4>
@@ -1616,7 +1616,7 @@ $$
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p96-original" title="英文课件第 96 页 · 右下角为什么要再放一遍原句？"><img src="../../sources/rebuild/lec02/originals/cs329z-02-p96.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 96：Predictions and data。右下角为什么要再放一遍原句？" /></figure>
+<figure class="art" id="p96-original" title="英文课件第 96 页 · 右下角为什么要再放一遍原句？"><img src="assets/slides/cs329z-02-p96.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 96：Predictions and data。右下角为什么要再放一遍原句？" /></figure>
 <span lang="en">Predictions and data</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture02.pdf#page=96" title="查看英文课件第 96 页（PDF，新标签页）">PPT 96</a><time class="recording">36:47</time></div></header>
 <div>
 <h4 id="p96-title">右下角为什么要再放一遍原句？</h4>
@@ -1632,7 +1632,7 @@ $$
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p97-original" title="英文课件第 97 页 · 红字和红框指向同一项"><img src="../../sources/rebuild/lec02/originals/cs329z-02-p97.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 97：Ground truth · how。红字和红框指向同一项" /></figure>
+<figure class="art" id="p97-original" title="英文课件第 97 页 · 红字和红框指向同一项"><img src="assets/slides/cs329z-02-p97.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 97：Ground truth · how。红字和红框指向同一项" /></figure>
 <span lang="en">Ground truth · how</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture02.pdf#page=97" title="查看英文课件第 97 页（PDF，新标签页）">PPT 97</a><time class="recording">36:57</time></div></header>
 <div>
 <h4 id="p97-title">红字和红框指向同一项</h4>
@@ -1646,7 +1646,7 @@ $$
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p98-original" title="英文课件第 98 页 · 只留下真实词的那一行"><img src="../../sources/rebuild/lec02/originals/cs329z-02-p98.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 98：P(how) = 0.0124。只留下真实词的那一行" /></figure>
+<figure class="art" id="p98-original" title="英文课件第 98 页 · 只留下真实词的那一行"><img src="assets/slides/cs329z-02-p98.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 98：P(how) = 0.0124。只留下真实词的那一行" /></figure>
 <span lang="en">P(how) = 0.0124</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture02.pdf#page=98" title="查看英文课件第 98 页（PDF，新标签页）">PPT 98</a><time class="recording">37:12</time></div></header>
 <div>
 <h4 id="p98-title">只留下真实词的那一行</h4>
@@ -1662,7 +1662,7 @@ $$
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p99-original" title="英文课件第 99 页 · 自己按计算器，为什么不是 1.907？"><img src="../../sources/rebuild/lec02/originals/cs329z-02-p99.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 99：Loss = −log(0.0124)。自己按计算器，为什么不是 1.907？" /></figure>
+<figure class="art" id="p99-original" title="英文课件第 99 页 · 自己按计算器，为什么不是 1.907？"><img src="assets/slides/cs329z-02-p99.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 99：Loss = −log(0.0124)。自己按计算器，为什么不是 1.907？" /></figure>
 <span lang="en">Loss = −log(0.0124)</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture02.pdf#page=99" title="查看英文课件第 99 页（PDF，新标签页）">PPT 99</a><time class="recording">37:14</time></div></header>
 <div>
 <h4 id="p99-title">自己按计算器，为什么不是 1.907？</h4>
@@ -1676,7 +1676,7 @@ $$
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p100-original" title="英文课件第 100 页 · 为什么对整个词表求和，最后却只剩一项？"><img src="../../sources/rebuild/lec02/originals/cs329z-02-p100.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 100：Cross Entropy Loss。为什么对整个词表求和，最后却只剩一项？" /></figure>
+<figure class="art" id="p100-original" title="英文课件第 100 页 · 为什么对整个词表求和，最后却只剩一项？"><img src="assets/slides/cs329z-02-p100.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 100：Cross Entropy Loss。为什么对整个词表求和，最后却只剩一项？" /></figure>
 <span lang="en">Cross Entropy Loss</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture02.pdf#page=100" title="查看英文课件第 100 页（PDF，新标签页）">PPT 100</a><time class="recording">37:34</time></div></header>
 <div>
 <h4 id="p100-title">为什么对整个词表求和，最后却只剩一项？</h4>
@@ -1698,7 +1698,7 @@ $$
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p101-original" title="英文课件第 101 页 · 第一阶段先解决“读什么”"><img src="../../sources/rebuild/lec02/originals/cs329z-02-p101.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 101：Pretraining。第一阶段先解决“读什么”" /></figure>
+<figure class="art" id="p101-original" title="英文课件第 101 页 · 第一阶段先解决“读什么”"><img src="assets/slides/cs329z-02-p101.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 101：Pretraining。第一阶段先解决“读什么”" /></figure>
 <span lang="en">Pretraining</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture02.pdf#page=101" title="查看英文课件第 101 页（PDF，新标签页）">PPT 101</a><time class="recording">37:57</time></div></header>
 <div>
 <h4 id="p101-title">第一阶段先解决“读什么”</h4>
@@ -1714,7 +1714,7 @@ $$
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p102-original" title="英文课件第 102 页 · 每道过滤关心的问题不同"><img src="../../sources/rebuild/lec02/originals/cs329z-02-p102.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 102：Data · from HTML to training text。每道过滤关心的问题不同" /></figure>
+<figure class="art" id="p102-original" title="英文课件第 102 页 · 每道过滤关心的问题不同"><img src="assets/slides/cs329z-02-p102.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 102：Data · from HTML to training text。每道过滤关心的问题不同" /></figure>
 <span lang="en">Data · from HTML to training text</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture02.pdf#page=102" title="查看英文课件第 102 页（PDF，新标签页）">PPT 102</a><time class="recording">38:08</time></div></header>
 <div>
 <h4 id="p102-title">每道过滤关心的问题不同</h4>
@@ -1730,7 +1730,7 @@ $$
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p103-original" title="英文课件第 103 页 · 先认清桑基图所有百分比的分母"><img src="../../sources/rebuild/lec02/originals/cs329z-02-p103.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 103：DCLM-Pool → DCLM-Baseline。先认清桑基图所有百分比的分母" /></figure>
+<figure class="art" id="p103-original" title="英文课件第 103 页 · 先认清桑基图所有百分比的分母"><img src="assets/slides/cs329z-02-p103.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 103：DCLM-Pool → DCLM-Baseline。先认清桑基图所有百分比的分母" /></figure>
 <span lang="en">DCLM-Pool → DCLM-Baseline</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture02.pdf#page=103" title="查看英文课件第 103 页（PDF，新标签页）">PPT 103</a><time class="recording">39:25</time></div></header>
 <div>
 <h4 id="p103-title">先认清桑基图所有百分比的分母</h4>
@@ -1755,7 +1755,7 @@ $$
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p104-original" title="英文课件第 104 页 · 针对数学，哪几步需要换掉？"><img src="../../sources/rebuild/lec02/originals/cs329z-02-p104.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 104：Nemotron-CC-Math。针对数学，哪几步需要换掉？" /></figure>
+<figure class="art" id="p104-original" title="英文课件第 104 页 · 针对数学，哪几步需要换掉？"><img src="assets/slides/cs329z-02-p104.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 104：Nemotron-CC-Math。针对数学，哪几步需要换掉？" /></figure>
 <span lang="en">Nemotron-CC-Math</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture02.pdf#page=104" title="查看英文课件第 104 页（PDF，新标签页）">PPT 104</a><time class="recording">40:29</time></div></header>
 <div>
 <h4 id="p104-title">针对数学，哪几步需要换掉？</h4>
@@ -1772,7 +1772,7 @@ $$
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p105-original" title="英文课件第 105 页 · PDF 上为什么只能看清最上面那张纸？"><img src="../../sources/rebuild/lec02/originals/cs329z-02-p105.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 105：Examples of Data from DCLM。PDF 上为什么只能看清最上面那张纸？" /></figure>
+<figure class="art" id="p105-original" title="英文课件第 105 页 · PDF 上为什么只能看清最上面那张纸？"><img src="assets/slides/cs329z-02-p105.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 105：Examples of Data from DCLM。PDF 上为什么只能看清最上面那张纸？" /></figure>
 <span lang="en">Examples of Data from DCLM</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture02.pdf#page=105" title="查看英文课件第 105 页（PDF，新标签页）">PPT 105</a><time class="recording">40:50</time></div></header>
 <div>
 <h4 id="p105-title">PDF 上为什么只能看清最上面那张纸？</h4>
@@ -1789,7 +1789,7 @@ $$
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p106-original" title="英文课件第 106 页 · 中间的网页只是其中一块"><img src="../../sources/rebuild/lec02/originals/cs329z-02-p106.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 106：Composition of the Pile by Category。中间的网页只是其中一块" /></figure>
+<figure class="art" id="p106-original" title="英文课件第 106 页 · 中间的网页只是其中一块"><img src="assets/slides/cs329z-02-p106.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 106：Composition of the Pile by Category。中间的网页只是其中一块" /></figure>
 <span lang="en">Composition of the Pile by Category</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture02.pdf#page=106" title="查看英文课件第 106 页（PDF，新标签页）">PPT 106</a><time class="recording">41:42</time></div></header>
 <div>
 <h4 id="p106-title">中间的网页只是其中一块</h4>
@@ -1805,7 +1805,7 @@ $$
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p107-original" title="英文课件第 107 页 · 不为每种比例重训一个大模型"><img src="../../sources/rebuild/lec02/originals/cs329z-02-p107.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 107：Data Mixing · Swarm → Regression → Optimization。不为每种比例重训一个大模型" /></figure>
+<figure class="art" id="p107-original" title="英文课件第 107 页 · 不为每种比例重训一个大模型"><img src="assets/slides/cs329z-02-p107.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 107：Data Mixing · Swarm → Regression → Optimization。不为每种比例重训一个大模型" /></figure>
 <span lang="en">Data Mixing · Swarm → Regression → Optimization</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture02.pdf#page=107" title="查看英文课件第 107 页（PDF，新标签页）">PPT 107</a><time class="recording">42:09</time></div></header>
 <div>
 <h4 id="p107-title">不为每种比例重训一个大模型</h4>
@@ -1823,7 +1823,7 @@ $$
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p108-original" title="英文课件第 108 页 · 先动数据分布"><img src="../../sources/rebuild/lec02/originals/cs329z-02-p108.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 108：Midtraining。先动数据分布" /></figure>
+<figure class="art" id="p108-original" title="英文课件第 108 页 · 先动数据分布"><img src="assets/slides/cs329z-02-p108.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 108：Midtraining。先动数据分布" /></figure>
 <span lang="en">Midtraining</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture02.pdf#page=108" title="查看英文课件第 108 页（PDF，新标签页）">PPT 108</a><time class="recording">42:33</time></div></header>
 <div>
 <h4 id="p108-title">先动数据分布</h4>
@@ -1839,7 +1839,7 @@ $$
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p109-original" title="英文课件第 109 页 · 同一行同一列跨两张热图比"><img src="../../sources/rebuild/lec02/originals/cs329z-02-p109.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 109：Change your data mix。同一行同一列跨两张热图比" /></figure>
+<figure class="art" id="p109-original" title="英文课件第 109 页 · 同一行同一列跨两张热图比"><img src="assets/slides/cs329z-02-p109.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 109：Change your data mix。同一行同一列跨两张热图比" /></figure>
 <span lang="en">Change your data mix</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture02.pdf#page=109" title="查看英文课件第 109 页（PDF，新标签页）">PPT 109</a><time class="recording">42:35</time></div></header>
 <div>
 <h4 id="p109-title">同一行同一列跨两张热图比</h4>
@@ -1855,7 +1855,7 @@ $$
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p110-original" title="英文课件第 110 页 · 蓝色和橙色不能共用一根纵轴"><img src="../../sources/rebuild/lec02/originals/cs329z-02-p110.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 110：Specialized pretraining mix。蓝色和橙色不能共用一根纵轴" /></figure>
+<figure class="art" id="p110-original" title="英文课件第 110 页 · 蓝色和橙色不能共用一根纵轴"><img src="assets/slides/cs329z-02-p110.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 110：Specialized pretraining mix。蓝色和橙色不能共用一根纵轴" /></figure>
 <span lang="en">Specialized pretraining mix</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture02.pdf#page=110" title="查看英文课件第 110 页（PDF，新标签页）">PPT 110</a><time class="recording">43:04</time></div></header>
 <div>
 <h4 id="p110-title">蓝色和橙色不能共用一根纵轴</h4>
@@ -1870,7 +1870,7 @@ $$
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p111-original" title="英文课件第 111 页 · 为什么图里宁愿绕个弯？"><img src="../../sources/rebuild/lec02/originals/cs329z-02-p111.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 111：Midtraining bridges distributions。为什么图里宁愿绕个弯？" /></figure>
+<figure class="art" id="p111-original" title="英文课件第 111 页 · 为什么图里宁愿绕个弯？"><img src="assets/slides/cs329z-02-p111.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 111：Midtraining bridges distributions。为什么图里宁愿绕个弯？" /></figure>
 <span lang="en">Midtraining bridges distributions</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture02.pdf#page=111" title="查看英文课件第 111 页（PDF，新标签页）">PPT 111</a><time class="recording">43:45</time></div></header>
 <div>
 <h4 id="p111-title">为什么图里宁愿绕个弯？</h4>
@@ -1888,7 +1888,7 @@ $$
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p112-original" title="英文课件第 112 页 · 从接着写网页转向执行指令"><img src="../../sources/rebuild/lec02/originals/cs329z-02-p112.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 112：Posttraining。从接着写网页转向执行指令" /></figure>
+<figure class="art" id="p112-original" title="英文课件第 112 页 · 从接着写网页转向执行指令"><img src="assets/slides/cs329z-02-p112.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 112：Posttraining。从接着写网页转向执行指令" /></figure>
 <span lang="en">Posttraining</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture02.pdf#page=112" title="查看英文课件第 112 页（PDF，新标签页）">PPT 112</a><time class="recording">44:07</time></div></header>
 <div>
 <h4 id="p112-title">从接着写网页转向执行指令</h4>
@@ -1904,7 +1904,7 @@ $$
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p113-original" title="英文课件第 113 页 · 图上三种颜色怎样读？"><img src="../../sources/rebuild/lec02/originals/cs329z-02-p113.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 113：Instruction Finetuning。图上三种颜色怎样读？" /></figure>
+<figure class="art" id="p113-original" title="英文课件第 113 页 · 图上三种颜色怎样读？"><img src="assets/slides/cs329z-02-p113.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 113：Instruction Finetuning。图上三种颜色怎样读？" /></figure>
 <span lang="en">Instruction Finetuning</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture02.pdf#page=113" title="查看英文课件第 113 页（PDF，新标签页）">PPT 113</a><time class="recording">44:11</time></div></header>
 <div>
 <h4 id="p113-title">图上三种颜色怎样读？</h4>
@@ -1920,7 +1920,7 @@ $$
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p114-original" title="英文课件第 114 页 · 同一问题的几份回答怎样变成更新信号？"><img src="../../sources/rebuild/lec02/originals/cs329z-02-p114.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 114：Learning from Human Preferences。同一问题的几份回答怎样变成更新信号？" /></figure>
+<figure class="art" id="p114-original" title="英文课件第 114 页 · 同一问题的几份回答怎样变成更新信号？"><img src="assets/slides/cs329z-02-p114.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 114：Learning from Human Preferences。同一问题的几份回答怎样变成更新信号？" /></figure>
 <span lang="en">Learning from Human Preferences</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture02.pdf#page=114" title="查看英文课件第 114 页（PDF，新标签页）">PPT 114</a><time class="recording">44:52</time></div></header>
 <div>
 <h4 id="p114-title">同一问题的几份回答怎样变成更新信号？</h4>
@@ -1936,7 +1936,7 @@ $$
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p115-original" title="英文课件第 115 页 · 偏好不是固定不动的标准答案"><img src="../../sources/rebuild/lec02/originals/cs329z-02-p115.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 115：Problems with Human Feedback。偏好不是固定不动的标准答案" /></figure>
+<figure class="art" id="p115-original" title="英文课件第 115 页 · 偏好不是固定不动的标准答案"><img src="assets/slides/cs329z-02-p115.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 115：Problems with Human Feedback。偏好不是固定不动的标准答案" /></figure>
 <span lang="en">Problems with Human Feedback</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture02.pdf#page=115" title="查看英文课件第 115 页（PDF，新标签页）">PPT 115</a><time class="recording">45:34</time></div></header>
 <div>
 <h4 id="p115-title">偏好不是固定不动的标准答案</h4>
@@ -1954,7 +1954,7 @@ $$
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p116-original" title="英文课件第 116 页 · 把问题换成“能验过吗”"><img src="../../sources/rebuild/lec02/originals/cs329z-02-p116.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 116：Reinforcement Learning with Verifiable Rewards。把问题换成“能验过吗”" /></figure>
+<figure class="art" id="p116-original" title="英文课件第 116 页 · 把问题换成“能验过吗”"><img src="assets/slides/cs329z-02-p116.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 116：Reinforcement Learning with Verifiable Rewards。把问题换成“能验过吗”" /></figure>
 <span lang="en">Reinforcement Learning with Verifiable Rewards</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture02.pdf#page=116" title="查看英文课件第 116 页（PDF，新标签页）">PPT 116</a><time class="recording">46:49</time></div></header>
 <div>
 <h4 id="p116-title">把问题换成“能验过吗”</h4>
@@ -1975,7 +1975,7 @@ $$
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p117-original" title="英文课件第 117 页 · 从一个真实仓库做出一批能验收的任务"><img src="../../sources/rebuild/lec02/originals/cs329z-02-p117.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 117：Agent-Specific Training · SWE-smith。从一个真实仓库做出一批能验收的任务" /></figure>
+<figure class="art" id="p117-original" title="英文课件第 117 页 · 从一个真实仓库做出一批能验收的任务"><img src="assets/slides/cs329z-02-p117.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 117：Agent-Specific Training · SWE-smith。从一个真实仓库做出一批能验收的任务" /></figure>
 <span lang="en">Agent-Specific Training · SWE-smith</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture02.pdf#page=117" title="查看英文课件第 117 页（PDF，新标签页）">PPT 117</a><time class="recording">47:33</time></div></header>
 <div>
 <h4 id="p117-title">从一个真实仓库做出一批能验收的任务</h4>
@@ -1992,7 +1992,7 @@ $$
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p118-original" title="英文课件第 118 页 · 40.2 在哪一行，指什么？"><img src="../../sources/rebuild/lec02/originals/cs329z-02-p118.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 118：SWE-smith · Lite and Verified。40.2 在哪一行，指什么？" /></figure>
+<figure class="art" id="p118-original" title="英文课件第 118 页 · 40.2 在哪一行，指什么？"><img src="assets/slides/cs329z-02-p118.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 118：SWE-smith · Lite and Verified。40.2 在哪一行，指什么？" /></figure>
 <span lang="en">SWE-smith · Lite and Verified</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture02.pdf#page=118" title="查看英文课件第 118 页（PDF，新标签页）">PPT 118</a><time class="recording">48:30</time></div></header>
 <div>
 <h4 id="p118-title">40.2 在哪一行，指什么？</h4>
@@ -2011,7 +2011,7 @@ $$
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p119-original" title="英文课件第 119 页 · 章名已翻到推理，提问还在谈训练"><img src="../../sources/rebuild/lec02/originals/cs329z-02-p119.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 119：LLM Inference。章名已翻到推理，提问还在谈训练" /></figure>
+<figure class="art" id="p119-original" title="英文课件第 119 页 · 章名已翻到推理，提问还在谈训练"><img src="assets/slides/cs329z-02-p119.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 119：LLM Inference。章名已翻到推理，提问还在谈训练" /></figure>
 <span lang="en">LLM Inference</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture02.pdf#page=119" title="查看英文课件第 119 页（PDF，新标签页）">PPT 119</a><time class="recording">48:58</time></div></header>
 <div>
 <h4 id="p119-title">章名已翻到推理，提问还在谈训练</h4>
@@ -2055,7 +2055,7 @@ $$
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p120-original" title="英文课件第 120 页 · 两段都要经过同一个模型"><img src="../../sources/rebuild/lec02/originals/cs329z-02-p120.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 120：Prefill and Decode。两段都要经过同一个模型" /></figure>
+<figure class="art" id="p120-original" title="英文课件第 120 页 · 两段都要经过同一个模型"><img src="assets/slides/cs329z-02-p120.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 120：Prefill and Decode。两段都要经过同一个模型" /></figure>
 <span lang="en">Prefill and Decode</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture02.pdf#page=120" title="查看英文课件第 120 页（PDF，新标签页）">PPT 120</a><time class="recording">52:46</time></div></header>
 <div>
 <h4 id="p120-title">两段都要经过同一个模型</h4>
@@ -2071,7 +2071,7 @@ $$
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p121-original" title="英文课件第 121 页 · 绿色小格为什么差这么多？"><img src="../../sources/rebuild/lec02/originals/cs329z-02-p121.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 121：CPUs and GPUs。绿色小格为什么差这么多？" /></figure>
+<figure class="art" id="p121-original" title="英文课件第 121 页 · 绿色小格为什么差这么多？"><img src="assets/slides/cs329z-02-p121.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 121：CPUs and GPUs。绿色小格为什么差这么多？" /></figure>
 <span lang="en">CPUs and GPUs</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture02.pdf#page=121" title="查看英文课件第 121 页（PDF，新标签页）">PPT 121</a><time class="recording">52:56</time></div></header>
 <div>
 <h4 id="p121-title">绿色小格为什么差这么多？</h4>
@@ -2087,7 +2087,7 @@ $$
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p122-original" title="英文课件第 122 页 · 屋顶的拐点是怎么来的？"><img src="../../sources/rebuild/lec02/originals/cs329z-02-p122.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 122：Roofline Performance Model。屋顶的拐点是怎么来的？" /></figure>
+<figure class="art" id="p122-original" title="英文课件第 122 页 · 屋顶的拐点是怎么来的？"><img src="assets/slides/cs329z-02-p122.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 122：Roofline Performance Model。屋顶的拐点是怎么来的？" /></figure>
 <span lang="en">Roofline Performance Model</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture02.pdf#page=122" title="查看英文课件第 122 页（PDF，新标签页）">PPT 122</a><time class="recording">53:47</time></div></header>
 <div>
 <h4 id="p122-title">屋顶的拐点是怎么来的？</h4>
@@ -2106,7 +2106,7 @@ $$
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p123-original" title="英文课件第 123 页 · 橙色的狐狸怎样走到蓝色的后续词？"><img src="../../sources/rebuild/lec02/originals/cs329z-02-p123.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 123：Prefill and Decode · cached KV。橙色的狐狸怎样走到蓝色的后续词？" /></figure>
+<figure class="art" id="p123-original" title="英文课件第 123 页 · 橙色的狐狸怎样走到蓝色的后续词？"><img src="assets/slides/cs329z-02-p123.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 123：Prefill and Decode · cached KV。橙色的狐狸怎样走到蓝色的后续词？" /></figure>
 <span lang="en">Prefill and Decode · cached KV</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture02.pdf#page=123" title="查看英文课件第 123 页（PDF，新标签页）">PPT 123</a><time class="recording">55:01</time></div></header>
 <div>
 <h4 id="p123-title">橙色的狐狸怎样走到蓝色的后续词？</h4>
@@ -2122,7 +2122,7 @@ $$
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p124-original" title="英文课件第 124 页 · 四行都填满，遮罩为什么还在？"><img src="../../sources/rebuild/lec02/originals/cs329z-02-p124.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 124：Prefill。四行都填满，遮罩为什么还在？" /></figure>
+<figure class="art" id="p124-original" title="英文课件第 124 页 · 四行都填满，遮罩为什么还在？"><img src="assets/slides/cs329z-02-p124.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 124：Prefill。四行都填满，遮罩为什么还在？" /></figure>
 <span lang="en">Prefill</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture02.pdf#page=124" title="查看英文课件第 124 页（PDF，新标签页）">PPT 124</a><time class="recording">55:14</time></div></header>
 <div>
 <h4 id="p124-title">四行都填满，遮罩为什么还在？</h4>
@@ -2138,7 +2138,7 @@ $$
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p125-original" title="英文课件第 125 页 · 只有第一行亮着"><img src="../../sources/rebuild/lec02/originals/cs329z-02-p125.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 125：Decode · The。只有第一行亮着" /></figure>
+<figure class="art" id="p125-original" title="英文课件第 125 页 · 只有第一行亮着"><img src="assets/slides/cs329z-02-p125.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 125：Decode · The。只有第一行亮着" /></figure>
 <span lang="en">Decode · The</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture02.pdf#page=125" title="查看英文课件第 125 页（PDF，新标签页）">PPT 125</a><time class="recording">55:43</time></div></header>
 <div>
 <h4 id="p125-title">只有第一行亮着</h4>
@@ -2152,7 +2152,7 @@ $$
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p126-original" title="英文课件第 126 页 · 算完第一项后，第一次清屏"><img src="../../sources/rebuild/lec02/originals/cs329z-02-p126.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 126：Clear Unimportant Memory · one position。算完第一项后，第一次清屏" /></figure>
+<figure class="art" id="p126-original" title="英文课件第 126 页 · 算完第一项后，第一次清屏"><img src="assets/slides/cs329z-02-p126.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 126：Clear Unimportant Memory · one position。算完第一项后，第一次清屏" /></figure>
 <span lang="en">Clear Unimportant Memory · one position</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture02.pdf#page=126" title="查看英文课件第 126 页（PDF，新标签页）">PPT 126</a><time class="recording">56:01</time></div></header>
 <div>
 <h4 id="p126-title">算完第一项后，第一次清屏</h4>
@@ -2170,7 +2170,7 @@ $$
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p127-original" title="英文课件第 127 页 · 第二行怎样找到第一行？"><img src="../../sources/rebuild/lec02/originals/cs329z-02-p127.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 127：Decode · class。第二行怎样找到第一行？" /></figure>
+<figure class="art" id="p127-original" title="英文课件第 127 页 · 第二行怎样找到第一行？"><img src="assets/slides/cs329z-02-p127.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 127：Decode · class。第二行怎样找到第一行？" /></figure>
 <span lang="en">Decode · class</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture02.pdf#page=127" title="查看英文课件第 127 页（PDF，新标签页）">PPT 127</a><time class="recording">56:19</time></div></header>
 <div>
 <h4 id="p127-title">第二行怎样找到第一行？</h4>
@@ -2184,7 +2184,7 @@ $$
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p128-original" title="英文课件第 128 页 · 第二次停下来数点"><img src="../../sources/rebuild/lec02/originals/cs329z-02-p128.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 128：Clear Unimportant Memory · two positions。第二次停下来数点" /></figure>
+<figure class="art" id="p128-original" title="英文课件第 128 页 · 第二次停下来数点"><img src="assets/slides/cs329z-02-p128.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 128：Clear Unimportant Memory · two positions。第二次停下来数点" /></figure>
 <span lang="en">Clear Unimportant Memory · two positions</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture02.pdf#page=128" title="查看英文课件第 128 页（PDF，新标签页）">PPT 128</a><time class="recording">56:24</time></div></header>
 <div>
 <h4 id="p128-title">第二次停下来数点</h4>
@@ -2198,7 +2198,7 @@ $$
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p129-original" title="英文课件第 129 页 · 新的一行要读三份历史"><img src="../../sources/rebuild/lec02/originals/cs329z-02-p129.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 129：Decode · was。新的一行要读三份历史" /></figure>
+<figure class="art" id="p129-original" title="英文课件第 129 页 · 新的一行要读三份历史"><img src="assets/slides/cs329z-02-p129.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 129：Decode · was。新的一行要读三份历史" /></figure>
 <span lang="en">Decode · was</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture02.pdf#page=129" title="查看英文课件第 129 页（PDF，新标签页）">PPT 129</a><time class="recording">56:25</time></div></header>
 <div>
 <h4 id="p129-title">新的一行要读三份历史</h4>
@@ -2212,7 +2212,7 @@ $$
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p130-original" title="英文课件第 130 页 · 一闪而过的第三次清屏"><img src="../../sources/rebuild/lec02/originals/cs329z-02-p130.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 130：Clear Unimportant Memory · three positions。一闪而过的第三次清屏" /></figure>
+<figure class="art" id="p130-original" title="英文课件第 130 页 · 一闪而过的第三次清屏"><img src="assets/slides/cs329z-02-p130.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 130：Clear Unimportant Memory · three positions。一闪而过的第三次清屏" /></figure>
 <span lang="en">Clear Unimportant Memory · three positions</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture02.pdf#page=130" title="查看英文课件第 130 页（PDF，新标签页）">PPT 130</a><time class="recording">56:26</time></div></header>
 <div>
 <h4 id="p130-title">一闪而过的第三次清屏</h4>
@@ -2226,7 +2226,7 @@ $$
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p131-original" title="英文课件第 131 页 · 最后一个查询面对四组键值"><img src="../../sources/rebuild/lec02/originals/cs329z-02-p131.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 131：Decode · about。最后一个查询面对四组键值" /></figure>
+<figure class="art" id="p131-original" title="英文课件第 131 页 · 最后一个查询面对四组键值"><img src="assets/slides/cs329z-02-p131.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 131：Decode · about。最后一个查询面对四组键值" /></figure>
 <span lang="en">Decode · about</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture02.pdf#page=131" title="查看英文课件第 131 页（PDF，新标签页）">PPT 131</a><time class="recording">56:27</time></div></header>
 <div>
 <h4 id="p131-title">最后一个查询面对四组键值</h4>
@@ -2240,7 +2240,7 @@ $$
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p132-original" title="英文课件第 132 页 · 删掉本步结果后，还有什么增长？"><img src="../../sources/rebuild/lec02/originals/cs329z-02-p132.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 132：Clear Unimportant Memory · four positions。删掉本步结果后，还有什么增长？" /></figure>
+<figure class="art" id="p132-original" title="英文课件第 132 页 · 删掉本步结果后，还有什么增长？"><img src="assets/slides/cs329z-02-p132.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 132：Clear Unimportant Memory · four positions。删掉本步结果后，还有什么增长？" /></figure>
 <span lang="en">Clear Unimportant Memory · four positions</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture02.pdf#page=132" title="查看英文课件第 132 页（PDF，新标签页）">PPT 132</a><time class="recording">56:27</time></div></header>
 <div>
 <h4 id="p132-title">删掉本步结果后，还有什么增长？</h4>
@@ -2254,7 +2254,7 @@ $$
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p133-original" title="英文课件第 133 页 · 把计算图拿走，留下两块历史"><img src="../../sources/rebuild/lec02/originals/cs329z-02-p133.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 133：KV Cache。把计算图拿走，留下两块历史" /></figure>
+<figure class="art" id="p133-original" title="英文课件第 133 页 · 把计算图拿走，留下两块历史"><img src="assets/slides/cs329z-02-p133.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 133：KV Cache。把计算图拿走，留下两块历史" /></figure>
 <span lang="en">KV Cache</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture02.pdf#page=133" title="查看英文课件第 133 页（PDF，新标签页）">PPT 133</a><time class="recording">56:39</time></div></header>
 <div>
 <h4 id="p133-title">把计算图拿走，留下两块历史</h4>
@@ -2272,7 +2272,7 @@ $$
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p134-original" title="英文课件第 134 页 · 同一幅屋顶图，左右多了两个标签"><img src="../../sources/rebuild/lec02/originals/cs329z-02-p134.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 134：Roofline · Decode and Prefill。同一幅屋顶图，左右多了两个标签" /></figure>
+<figure class="art" id="p134-original" title="英文课件第 134 页 · 同一幅屋顶图，左右多了两个标签"><img src="assets/slides/cs329z-02-p134.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 134：Roofline · Decode and Prefill。同一幅屋顶图，左右多了两个标签" /></figure>
 <span lang="en">Roofline · Decode and Prefill</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture02.pdf#page=134" title="查看英文课件第 134 页（PDF，新标签页）">PPT 134</a><time class="recording">56:52</time></div></header>
 <div>
 <h4 id="p134-title">同一幅屋顶图，左右多了两个标签</h4>
@@ -2288,7 +2288,7 @@ $$
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p135-original" title="英文课件第 135 页 · 橙色长线和两个蓝点间的距离"><img src="../../sources/rebuild/lec02/originals/cs329z-02-p135.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 135：Metrics。橙色长线和两个蓝点间的距离" /></figure>
+<figure class="art" id="p135-original" title="英文课件第 135 页 · 橙色长线和两个蓝点间的距离"><img src="assets/slides/cs329z-02-p135.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 135：Metrics。橙色长线和两个蓝点间的距离" /></figure>
 <span lang="en">Metrics</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture02.pdf#page=135" title="查看英文课件第 135 页（PDF，新标签页）">PPT 135</a><time class="recording">57:27</time></div></header>
 <div>
 <h4 id="p135-title">橙色长线和两个蓝点间的距离</h4>
@@ -2308,7 +2308,7 @@ $$
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p136-original" title="英文课件第 136 页 · 小模型串行写，大模型并行验"><img src="../../sources/rebuild/lec02/originals/cs329z-02-p136.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 136：Speculative Decoding。小模型串行写，大模型并行验" /></figure>
+<figure class="art" id="p136-original" title="英文课件第 136 页 · 小模型串行写，大模型并行验"><img src="assets/slides/cs329z-02-p136.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 136：Speculative Decoding。小模型串行写，大模型并行验" /></figure>
 <span lang="en">Speculative Decoding</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture02.pdf#page=136" title="查看英文课件第 136 页（PDF，新标签页）">PPT 136</a><time class="recording">57:38</time></div></header>
 <div>
 <h4 id="p136-title">小模型串行写，大模型并行验</h4>
@@ -2333,7 +2333,7 @@ $$
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p137-original" title="英文课件第 137 页 · 三条横轴相同，纵轴完全不同"><img src="../../sources/rebuild/lec02/originals/cs329z-02-p137.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 137：Speculative Decoding · draft length K。三条横轴相同，纵轴完全不同" /></figure>
+<figure class="art" id="p137-original" title="英文课件第 137 页 · 三条横轴相同，纵轴完全不同"><img src="assets/slides/cs329z-02-p137.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 137：Speculative Decoding · draft length K。三条横轴相同，纵轴完全不同" /></figure>
 <span lang="en">Speculative Decoding · draft length K</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture02.pdf#page=137" title="查看英文课件第 137 页（PDF，新标签页）">PPT 137</a><time class="recording">59:21</time></div></header>
 <div>
 <h4 id="p137-title">三条横轴相同，纵轴完全不同</h4>
@@ -2354,7 +2354,7 @@ $$
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p138-original" title="英文课件第 138 页 · 改变的是解一道新题时的投入"><img src="../../sources/rebuild/lec02/originals/cs329z-02-p138.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 138：Inference Time Scaling · Test Time Scaling。改变的是解一道新题时的投入" /></figure>
+<figure class="art" id="p138-original" title="英文课件第 138 页 · 改变的是解一道新题时的投入"><img src="assets/slides/cs329z-02-p138.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 138：Inference Time Scaling · Test Time Scaling。改变的是解一道新题时的投入" /></figure>
 <span lang="en">Inference Time Scaling · Test Time Scaling</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture02.pdf#page=138" title="查看英文课件第 138 页（PDF，新标签页）">PPT 138</a><time class="recording">59:55</time></div></header>
 <div>
 <h4 id="p138-title">改变的是解一道新题时的投入</h4>
@@ -2370,7 +2370,7 @@ $$
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p139-original" title="英文课件第 139 页 · 餐厅究竟还剩几个苹果？"><img src="../../sources/rebuild/lec02/originals/cs329z-02-p139.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 139：Chain of Thought。餐厅究竟还剩几个苹果？" /></figure>
+<figure class="art" id="p139-original" title="英文课件第 139 页 · 餐厅究竟还剩几个苹果？"><img src="assets/slides/cs329z-02-p139.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 139：Chain of Thought。餐厅究竟还剩几个苹果？" /></figure>
 <span lang="en">Chain of Thought</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture02.pdf#page=139" title="查看英文课件第 139 页（PDF，新标签页）">PPT 139</a><time class="recording">1:00:04</time></div></header>
 <div>
 <h4 id="p139-title">餐厅究竟还剩几个苹果？</h4>
@@ -2386,7 +2386,7 @@ $$
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p140-original" title="英文课件第 140 页 · 先涨 25% 再打七五折，能回到 80 美元吗？"><img src="../../sources/rebuild/lec02/originals/cs329z-02-p140.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 140：Reasoning LLM · jacket。先涨 25% 再打七五折，能回到 80 美元吗？" /></figure>
+<figure class="art" id="p140-original" title="英文课件第 140 页 · 先涨 25% 再打七五折，能回到 80 美元吗？"><img src="assets/slides/cs329z-02-p140.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 140：Reasoning LLM · jacket。先涨 25% 再打七五折，能回到 80 美元吗？" /></figure>
 <span lang="en">Reasoning LLM · jacket</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture02.pdf#page=140" title="查看英文课件第 140 页（PDF，新标签页）">PPT 140</a><time class="recording">1:00:48</time></div></header>
 <div>
 <h4 id="p140-title">先涨 25% 再打七五折，能回到 80 美元吗？</h4>
@@ -2400,7 +2400,7 @@ $$
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p141-original" title="英文课件第 141 页 · 写下的中间量也能被反驳"><img src="../../sources/rebuild/lec02/originals/cs329z-02-p141.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 141：“Aha” moments。写下的中间量也能被反驳" /></figure>
+<figure class="art" id="p141-original" title="英文课件第 141 页 · 写下的中间量也能被反驳"><img src="assets/slides/cs329z-02-p141.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 141：“Aha” moments。写下的中间量也能被反驳" /></figure>
 <span lang="en">“Aha” moments</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture02.pdf#page=141" title="查看英文课件第 141 页（PDF，新标签页）">PPT 141</a><time class="recording">1:01:26</time></div></header>
 <div>
 <h4 id="p141-title">写下的中间量也能被反驳</h4>
@@ -2419,7 +2419,7 @@ $$
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p142-original" title="英文课件第 142 页 · 先读横轴，再决定往右走值不值"><img src="../../sources/rebuild/lec02/originals/cs329z-02-p142.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 142：Agents’ Last Exam · cost per task。先读横轴，再决定往右走值不值" /></figure>
+<figure class="art" id="p142-original" title="英文课件第 142 页 · 先读横轴，再决定往右走值不值"><img src="assets/slides/cs329z-02-p142.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 142：Agents’ Last Exam · cost per task。先读横轴，再决定往右走值不值" /></figure>
 <span lang="en">Agents’ Last Exam · cost per task</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture02.pdf#page=142" title="查看英文课件第 142 页（PDF，新标签页）">PPT 142</a><time class="recording">1:01:41</time></div></header>
 <div>
 <h4 id="p142-title">先读横轴，再决定往右走值不值</h4>
@@ -2436,7 +2436,7 @@ $$
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p143-original" title="英文课件第 143 页 · 用户的数学题不变，变的是系统消息"><img src="../../sources/rebuild/lec02/originals/cs329z-02-p143.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 143：Setting the Reasoning Level · GPT-OSS。用户的数学题不变，变的是系统消息" /></figure>
+<figure class="art" id="p143-original" title="英文课件第 143 页 · 用户的数学题不变，变的是系统消息"><img src="assets/slides/cs329z-02-p143.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 143：Setting the Reasoning Level · GPT-OSS。用户的数学题不变，变的是系统消息" /></figure>
 <span lang="en">Setting the Reasoning Level · GPT-OSS</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture02.pdf#page=143" title="查看英文课件第 143 页（PDF，新标签页）">PPT 143</a><time class="recording">1:02:22</time></div></header>
 <div>
 <h4 id="p143-title">用户的数学题不变，变的是系统消息</h4>
@@ -2452,7 +2452,7 @@ $$
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p144-original" title="英文课件第 144 页 · 一个按长度连续扣分，一个单独罚超支的错误"><img src="../../sources/rebuild/lec02/originals/cs329z-02-p144.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 144：Inkling · Kimi K3。一个按长度连续扣分，一个单独罚超支的错误" /></figure>
+<figure class="art" id="p144-original" title="英文课件第 144 页 · 一个按长度连续扣分，一个单独罚超支的错误"><img src="assets/slides/cs329z-02-p144.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 144：Inkling · Kimi K3。一个按长度连续扣分，一个单独罚超支的错误" /></figure>
 <span lang="en">Inkling · Kimi K3</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture02.pdf#page=144" title="查看英文课件第 144 页（PDF，新标签页）">PPT 144</a><time class="recording">1:02:36</time></div></header>
 <div>
 <h4 id="p144-title">一个按长度连续扣分，一个单独罚超支的错误</h4>
@@ -2471,7 +2471,7 @@ $$
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p145-original" title="英文课件第 145 页 · 把成败拆成覆盖和选择"><img src="../../sources/rebuild/lec02/originals/cs329z-02-p145.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 145：Scaling with Repeated Sampling。把成败拆成覆盖和选择" /></figure>
+<figure class="art" id="p145-original" title="英文课件第 145 页 · 把成败拆成覆盖和选择"><img src="assets/slides/cs329z-02-p145.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 145：Scaling with Repeated Sampling。把成败拆成覆盖和选择" /></figure>
 <span lang="en">Scaling with Repeated Sampling</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture02.pdf#page=145" title="查看英文课件第 145 页（PDF，新标签页）">PPT 145</a><time class="recording">1:04:01</time></div></header>
 <div>
 <h4 id="p145-title">把成败拆成覆盖和选择</h4>
@@ -2487,7 +2487,7 @@ $$
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p146-original" title="英文课件第 146 页 · 这四幅上升曲线没有测选择错误"><img src="../../sources/rebuild/lec02/originals/cs329z-02-p146.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 146：Coverage · pass@k。这四幅上升曲线没有测选择错误" /></figure>
+<figure class="art" id="p146-original" title="英文课件第 146 页 · 这四幅上升曲线没有测选择错误"><img src="assets/slides/cs329z-02-p146.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 146：Coverage · pass@k。这四幅上升曲线没有测选择错误" /></figure>
 <span lang="en">Coverage · pass@k</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture02.pdf#page=146" title="查看英文课件第 146 页（PDF，新标签页）">PPT 146</a><time class="recording">1:04:15</time></div></header>
 <div>
 <h4 id="p146-title">这四幅上升曲线没有测选择错误</h4>
@@ -2504,7 +2504,7 @@ $$
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p147-original" title="英文课件第 147 页 · 卖蛋一天能得多少钱？"><img src="../../sources/rebuild/lec02/originals/cs329z-02-p147.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 147：Self-Consistency。卖蛋一天能得多少钱？" /></figure>
+<figure class="art" id="p147-original" title="英文课件第 147 页 · 卖蛋一天能得多少钱？"><img src="assets/slides/cs329z-02-p147.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 147：Self-Consistency。卖蛋一天能得多少钱？" /></figure>
 <span lang="en">Self-Consistency</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture02.pdf#page=147" title="查看英文课件第 147 页（PDF，新标签页）">PPT 147</a><time class="recording">1:04:27</time></div></header>
 <div>
 <h4 id="p147-title">卖蛋一天能得多少钱？</h4>
@@ -2518,7 +2518,7 @@ $$
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p148-original" title="英文课件第 148 页 · 多条路径怎样汇合也很重要"><img src="../../sources/rebuild/lec02/originals/cs329z-02-p148.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 148：ARC (Challenge)。多条路径怎样汇合也很重要" /></figure>
+<figure class="art" id="p148-original" title="英文课件第 148 页 · 多条路径怎样汇合也很重要"><img src="assets/slides/cs329z-02-p148.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 148：ARC (Challenge)。多条路径怎样汇合也很重要" /></figure>
 <span lang="en">ARC (Challenge)</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture02.pdf#page=148" title="查看英文课件第 148 页（PDF，新标签页）">PPT 148</a><time class="recording">1:04:51</time></div></header>
 <div>
 <h4 id="p148-title">多条路径怎样汇合也很重要</h4>
@@ -2538,7 +2538,7 @@ $$
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p149-original" title="英文课件第 149 页 · 最后一段，回到应用层"><img src="../../sources/rebuild/lec02/originals/cs329z-02-p149.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 149：LLMs for Agents。最后一段，回到应用层" /></figure>
+<figure class="art" id="p149-original" title="英文课件第 149 页 · 最后一段，回到应用层"><img src="assets/slides/cs329z-02-p149.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 149：LLMs for Agents。最后一段，回到应用层" /></figure>
 <span lang="en">LLMs for Agents</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture02.pdf#page=149" title="查看英文课件第 149 页（PDF，新标签页）">PPT 149</a><time class="recording">1:04:58</time></div></header>
 <div>
 <h4 id="p149-title">最后一段，回到应用层</h4>
@@ -2552,7 +2552,7 @@ $$
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p150-original" title="英文课件第 150 页 · 红框没有包住整个智能体"><img src="../../sources/rebuild/lec02/originals/cs329z-02-p150.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 150：Agents: Key Components。红框没有包住整个智能体" /></figure>
+<figure class="art" id="p150-original" title="英文课件第 150 页 · 红框没有包住整个智能体"><img src="assets/slides/cs329z-02-p150.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 150：Agents: Key Components。红框没有包住整个智能体" /></figure>
 <span lang="en">Agents: Key Components</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture02.pdf#page=150" title="查看英文课件第 150 页（PDF，新标签页）">PPT 150</a><time class="recording">1:05:10</time></div></header>
 <div>
 <h4 id="p150-title">红框没有包住整个智能体</h4>
@@ -2569,7 +2569,7 @@ $$
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p151-original" title="英文课件第 151 页 · 能读懂一句话，不等于能接好下一个组件"><img src="../../sources/rebuild/lec02/originals/cs329z-02-p151.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 151：Structured I/O。能读懂一句话，不等于能接好下一个组件" /></figure>
+<figure class="art" id="p151-original" title="英文课件第 151 页 · 能读懂一句话，不等于能接好下一个组件"><img src="assets/slides/cs329z-02-p151.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 151：Structured I/O。能读懂一句话，不等于能接好下一个组件" /></figure>
 <span lang="en">Structured I/O</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture02.pdf#page=151" title="查看英文课件第 151 页（PDF，新标签页）">PPT 151</a><time class="recording">1:05:25</time></div></header>
 <div>
 <h4 id="p151-title">能读懂一句话，不等于能接好下一个组件</h4>
@@ -2583,7 +2583,7 @@ $$
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p152-original" title="英文课件第 152 页 · 从左边单一网络到右边一群组件"><img src="../../sources/rebuild/lec02/originals/cs329z-02-p152.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 152：Motivating Structured I/O。从左边单一网络到右边一群组件" /></figure>
+<figure class="art" id="p152-original" title="英文课件第 152 页 · 从左边单一网络到右边一群组件"><img src="assets/slides/cs329z-02-p152.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 152：Motivating Structured I/O。从左边单一网络到右边一群组件" /></figure>
 <span lang="en">Motivating Structured I/O</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture02.pdf#page=152" title="查看英文课件第 152 页（PDF，新标签页）">PPT 152</a><time class="recording">1:05:29</time></div></header>
 <div>
 <h4 id="p152-title">从左边单一网络到右边一群组件</h4>
@@ -2601,7 +2601,7 @@ $$
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p153-original" title="英文课件第 153 页 · 把只有一条路的若干步合起来"><img src="../../sources/rebuild/lec02/originals/cs329z-02-p153.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 153：Constrained Decoding · compressed FSM。把只有一条路的若干步合起来" /></figure>
+<figure class="art" id="p153-original" title="英文课件第 153 页 · 把只有一条路的若干步合起来"><img src="assets/slides/cs329z-02-p153.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 153：Constrained Decoding · compressed FSM。把只有一条路的若干步合起来" /></figure>
 <span lang="en">Constrained Decoding · compressed FSM</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture02.pdf#page=153" title="查看英文课件第 153 页（PDF，新标签页）">PPT 153</a><time class="recording">1:05:41</time></div></header>
 <div>
 <h4 id="p153-title">把只有一条路的若干步合起来</h4>
@@ -2618,7 +2618,7 @@ SGLang 用有限状态机来做这件事。唯一能走的路就直接走；如�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p154-original" title="英文课件第 154 页 · 从“会按格式写”到“单位时间能做几份”"><img src="../../sources/rebuild/lec02/originals/cs329z-02-p154.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 154：Normalized throughput on Llama-7B。从“会按格式写”到“单位时间能做几份”" /></figure>
+<figure class="art" id="p154-original" title="英文课件第 154 页 · 从“会按格式写”到“单位时间能做几份”"><img src="assets/slides/cs329z-02-p154.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 154：Normalized throughput on Llama-7B。从“会按格式写”到“单位时间能做几份”" /></figure>
 <span lang="en">Normalized throughput on Llama-7B</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture02.pdf#page=154" title="查看英文课件第 154 页（PDF，新标签页）">PPT 154</a><time class="recording">1:06:45</time></div></header>
 <div>
 <h4 id="p154-title">从“会按格式写”到“单位时间能做几份”</h4>
@@ -2635,7 +2635,7 @@ SGLang 用有限状态机来做这件事。唯一能走的路就直接走；如�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p155-original" title="英文课件第 155 页 · 从一条约见消息提取三项"><img src="../../sources/rebuild/lec02/originals/cs329z-02-p155.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 155：DSPy Signatures。从一条约见消息提取三项" /></figure>
+<figure class="art" id="p155-original" title="英文课件第 155 页 · 从一条约见消息提取三项"><img src="assets/slides/cs329z-02-p155.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 155：DSPy Signatures。从一条约见消息提取三项" /></figure>
 <span lang="en">DSPy Signatures</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture02.pdf#page=155" title="查看英文课件第 155 页（PDF，新标签页）">PPT 155</a><time class="recording">1:07:01</time></div></header>
 <div>
 <h4 id="p155-title">从一条约见消息提取三项</h4>
@@ -2652,7 +2652,7 @@ SGLang 用有限状态机来做这件事。唯一能走的路就直接走；如�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p156-original" title="英文课件第 156 页 · 声明被展开为系统与用户两段消息"><img src="../../sources/rebuild/lec02/originals/cs329z-02-p156.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 156：DSPy Signatures: Peek inside。声明被展开为系统与用户两段消息" /></figure>
+<figure class="art" id="p156-original" title="英文课件第 156 页 · 声明被展开为系统与用户两段消息"><img src="assets/slides/cs329z-02-p156.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 156：DSPy Signatures: Peek inside。声明被展开为系统与用户两段消息" /></figure>
 <span lang="en">DSPy Signatures: Peek inside</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture02.pdf#page=156" title="查看英文课件第 156 页（PDF，新标签页）">PPT 156</a><time class="recording">1:07:45</time></div></header>
 <div>
 <h4 id="p156-title">声明被展开为系统与用户两段消息</h4>
@@ -2671,7 +2671,7 @@ SGLang 用有限状态机来做这件事。唯一能走的路就直接走；如�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p157-original" title="英文课件第 157 页 · 固定两类时，直接接一个小头"><img src="../../sources/rebuild/lec02/originals/cs329z-02-p157.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 157：Constrain the Model: Classifiers。固定两类时，直接接一个小头" /></figure>
+<figure class="art" id="p157-original" title="英文课件第 157 页 · 固定两类时，直接接一个小头"><img src="assets/slides/cs329z-02-p157.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 157：Constrain the Model: Classifiers。固定两类时，直接接一个小头" /></figure>
 <span lang="en">Constrain the Model: Classifiers</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture02.pdf#page=157" title="查看英文课件第 157 页（PDF，新标签页）">PPT 157</a><time class="recording">1:07:59</time></div></header>
 <div>
 <h4 id="p157-title">固定两类时，直接接一个小头</h4>
@@ -2687,7 +2687,7 @@ SGLang 用有限状态机来做这件事。唯一能走的路就直接走；如�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p158-original" title="英文课件第 158 页 · 如果每一轮的候选动作都不一样呢？"><img src="../../sources/rebuild/lec02/originals/cs329z-02-p158.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 158：System One Models · contrastive state-action。如果每一轮的候选动作都不一样呢？" /></figure>
+<figure class="art" id="p158-original" title="英文课件第 158 页 · 如果每一轮的候选动作都不一样呢？"><img src="assets/slides/cs329z-02-p158.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 158：System One Models · contrastive state-action。如果每一轮的候选动作都不一样呢？" /></figure>
 <span lang="en">System One Models · contrastive state-action</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture02.pdf#page=158" title="查看英文课件第 158 页（PDF，新标签页）">PPT 158</a><time class="recording">1:08:24</time></div></header>
 <div>
 <h4 id="p158-title">如果每一轮的候选动作都不一样呢？</h4>
@@ -2706,7 +2706,7 @@ SGLang 用有限状态机来做这件事。唯一能走的路就直接走；如�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p159-original" title="英文课件第 159 页 · 颜色分别圈出工具请求和返回内容"><img src="../../sources/rebuild/lec02/originals/cs329z-02-p159.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 159：Example: Tool Calling。颜色分别圈出工具请求和返回内容" /></figure>
+<figure class="art" id="p159-original" title="英文课件第 159 页 · 颜色分别圈出工具请求和返回内容"><img src="assets/slides/cs329z-02-p159.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 159：Example: Tool Calling。颜色分别圈出工具请求和返回内容" /></figure>
 <span lang="en">Example: Tool Calling</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture02.pdf#page=159" title="查看英文课件第 159 页（PDF，新标签页）">PPT 159</a><time class="recording">1:09:35</time></div></header>
 <div>
 <h4 id="p159-title">颜色分别圈出工具请求和返回内容</h4>
@@ -2727,7 +2727,7 @@ SGLang 用有限状态机来做这件事。唯一能走的路就直接走；如�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p160-original" title="英文课件第 160 页 · 最后一个标题：管理整个输入"><img src="../../sources/rebuild/lec02/originals/cs329z-02-p160.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 160：Context Engineering。最后一个标题：管理整个输入" /></figure>
+<figure class="art" id="p160-original" title="英文课件第 160 页 · 最后一个标题：管理整个输入"><img src="assets/slides/cs329z-02-p160.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 160：Context Engineering。最后一个标题：管理整个输入" /></figure>
 <span lang="en">Context Engineering</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture02.pdf#page=160" title="查看英文课件第 160 页（PDF，新标签页）">PPT 160</a><time class="recording">1:10:12</time></div></header>
 <div>
 <h4 id="p160-title">最后一个标题：管理整个输入</h4>
@@ -2743,7 +2743,7 @@ SGLang 用有限状态机来做这件事。唯一能走的路就直接走；如�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p161-original" title="英文课件第 161 页 · 左边只发一次，右边每轮都在做选择"><img src="../../sources/rebuild/lec02/originals/cs329z-02-p161.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 161：Prompt engineering vs. context engineering。左边只发一次，右边每轮都在做选择" /></figure>
+<figure class="art" id="p161-original" title="英文课件第 161 页 · 左边只发一次，右边每轮都在做选择"><img src="assets/slides/cs329z-02-p161.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 161：Prompt engineering vs. context engineering。左边只发一次，右边每轮都在做选择" /></figure>
 <span lang="en">Prompt engineering vs. context engineering</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture02.pdf#page=161" title="查看英文课件第 161 页（PDF，新标签页）">PPT 161</a><time class="recording">1:10:20</time></div></header>
 <div>
 <h4 id="p161-title">左边只发一次，右边每轮都在做选择</h4>
@@ -2757,7 +2757,7 @@ SGLang 用有限状态机来做这件事。唯一能走的路就直接走；如�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p162-original" title="英文课件第 162 页 · 列出五类可能争抢位置的输入"><img src="../../sources/rebuild/lec02/originals/cs329z-02-p162.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 162：What goes in the context of an agent?。列出五类可能争抢位置的输入" /></figure>
+<figure class="art" id="p162-original" title="英文课件第 162 页 · 列出五类可能争抢位置的输入"><img src="assets/slides/cs329z-02-p162.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 162：What goes in the context of an agent?。列出五类可能争抢位置的输入" /></figure>
 <span lang="en">What goes in the context of an agent?</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture02.pdf#page=162" title="查看英文课件第 162 页（PDF，新标签页）">PPT 162</a><time class="recording">1:11:01</time></div></header>
 <div>
 <h4 id="p162-title">列出五类可能争抢位置的输入</h4>
@@ -2777,7 +2777,7 @@ SGLang 用有限状态机来做这件事。唯一能走的路就直接走；如�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p163-original" title="英文课件第 163 页 · 两种需要跨段累积的题"><img src="../../sources/rebuild/lec02/originals/cs329z-02-p163.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 163：Context Rot · OOLONG。两种需要跨段累积的题" /></figure>
+<figure class="art" id="p163-original" title="英文课件第 163 页 · 两种需要跨段累积的题"><img src="assets/slides/cs329z-02-p163.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 163：Context Rot · OOLONG。两种需要跨段累积的题" /></figure>
 <span lang="en">Context Rot · OOLONG</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture02.pdf#page=163" title="查看英文课件第 163 页（PDF，新标签页）">PPT 163</a><time class="recording">1:11:31</time></div></header>
 <div>
 <h4 id="p163-title">两种需要跨段累积的题</h4>
@@ -2792,7 +2792,7 @@ SGLang 用有限状态机来做这件事。唯一能走的路就直接走；如�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p164-original" title="英文课件第 164 页 · 黄线是哪一条，纵轴是哪种量？"><img src="../../sources/rebuild/lec02/originals/cs329z-02-p164.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 164：OOLONG-synth · OOLONG-real。黄线是哪一条，纵轴是哪种量？" /></figure>
+<figure class="art" id="p164-original" title="英文课件第 164 页 · 黄线是哪一条，纵轴是哪种量？"><img src="assets/slides/cs329z-02-p164.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 164：OOLONG-synth · OOLONG-real。黄线是哪一条，纵轴是哪种量？" /></figure>
 <span lang="en">OOLONG-synth · OOLONG-real</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture02.pdf#page=164" title="查看英文课件第 164 页（PDF，新标签页）">PPT 164</a><time class="recording">1:12:13</time></div></header>
 <div>
 <h4 id="p164-title">黄线是哪一条，纵轴是哪种量？</h4>
@@ -2809,7 +2809,7 @@ SGLang 用有限状态机来做这件事。唯一能走的路就直接走；如�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p165-original" title="英文课件第 165 页 · 第一次作业要自己试什么？"><img src="../../sources/rebuild/lec02/originals/cs329z-02-p165.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 165：There is no one way to build the context。第一次作业要自己试什么？" /></figure>
+<figure class="art" id="p165-original" title="英文课件第 165 页 · 第一次作业要自己试什么？"><img src="assets/slides/cs329z-02-p165.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 165：There is no one way to build the context。第一次作业要自己试什么？" /></figure>
 <span lang="en">There is no one way to build the context</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture02.pdf#page=165" title="查看英文课件第 165 页（PDF，新标签页）">PPT 165</a><time class="recording">1:12:45</time></div></header>
 <div>
 <h4 id="p165-title">第一次作业要自己试什么？</h4>
@@ -2827,7 +2827,7 @@ SGLang 用有限状态机来做这件事。唯一能走的路就直接走；如�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p166-original" title="英文课件第 166 页 · 固定模型后，比较三套运行框架"><img src="../../sources/rebuild/lec02/originals/cs329z-02-p166.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 166：Avoid bloat · Terminal-Bench 2。固定模型后，比较三套运行框架" /></figure>
+<figure class="art" id="p166-original" title="英文课件第 166 页 · 固定模型后，比较三套运行框架"><img src="assets/slides/cs329z-02-p166.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 166：Avoid bloat · Terminal-Bench 2。固定模型后，比较三套运行框架" /></figure>
 <span lang="en">Avoid bloat · Terminal-Bench 2</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture02.pdf#page=166" title="查看英文课件第 166 页（PDF，新标签页）">PPT 166</a><time class="recording">1:12:58</time></div></header>
 <div>
 <h4 id="p166-title">固定模型后，比较三套运行框架</h4>
@@ -2845,7 +2845,7 @@ SGLang 用有限状态机来做这件事。唯一能走的路就直接走；如�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p167-original" title="英文课件第 167 页 · 不是把整个库搬进提示"><img src="../../sources/rebuild/lec02/originals/cs329z-02-p167.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 167：Avoid bloat · retrieval。不是把整个库搬进提示" /></figure>
+<figure class="art" id="p167-original" title="英文课件第 167 页 · 不是把整个库搬进提示"><img src="assets/slides/cs329z-02-p167.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 167：Avoid bloat · retrieval。不是把整个库搬进提示" /></figure>
 <span lang="en">Avoid bloat · retrieval</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture02.pdf#page=167" title="查看英文课件第 167 页（PDF，新标签页）">PPT 167</a><time class="recording">1:13:41</time></div></header>
 <div>
 <h4 id="p167-title">不是把整个库搬进提示</h4>
@@ -2863,7 +2863,7 @@ SGLang 用有限状态机来做这件事。唯一能走的路就直接走；如�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p168-original" title="英文课件第 168 页 · 先记住红蓝点属于哪个前缀"><img src="../../sources/rebuild/lec02/originals/cs329z-02-p168.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 168：Add sequentially。先记住红蓝点属于哪个前缀" /></figure>
+<figure class="art" id="p168-original" title="英文课件第 168 页 · 先记住红蓝点属于哪个前缀"><img src="assets/slides/cs329z-02-p168.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 168：Add sequentially。先记住红蓝点属于哪个前缀" /></figure>
 <span lang="en">Add sequentially</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture02.pdf#page=168" title="查看英文课件第 168 页（PDF，新标签页）">PPT 168</a><time class="recording">1:13:59</time></div></header>
 <div>
 <h4 id="p168-title">先记住红蓝点属于哪个前缀</h4>
@@ -2879,7 +2879,7 @@ SGLang 用有限状态机来做这件事。唯一能走的路就直接走；如�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p169-original" title="英文课件第 169 页 · 为什么原来四项要一起打叉？"><img src="../../sources/rebuild/lec02/originals/cs329z-02-p169.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 169：Actually … · Invalidated。为什么原来四项要一起打叉？" /></figure>
+<figure class="art" id="p169-original" title="英文课件第 169 页 · 为什么原来四项要一起打叉？"><img src="assets/slides/cs329z-02-p169.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 169：Actually … · Invalidated。为什么原来四项要一起打叉？" /></figure>
 <span lang="en">Actually … · Invalidated</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture02.pdf#page=169" title="查看英文课件第 169 页（PDF，新标签页）">PPT 169</a><time class="recording">1:14:26</time></div></header>
 <div>
 <h4 id="p169-title">为什么原来四项要一起打叉？</h4>
@@ -2898,7 +2898,7 @@ SGLang 用有限状态机来做这件事。唯一能走的路就直接走；如�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p170-original" title="英文课件第 170 页 · 同一模型启用工具和禁用工具，曲线差多少？"><img src="../../sources/rebuild/lec02/originals/cs329z-02-p170.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 170：Evaluate context choices empirically。同一模型启用工具和禁用工具，曲线差多少？" /></figure>
+<figure class="art" id="p170-original" title="英文课件第 170 页 · 同一模型启用工具和禁用工具，曲线差多少？"><img src="assets/slides/cs329z-02-p170.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 170：Evaluate context choices empirically。同一模型启用工具和禁用工具，曲线差多少？" /></figure>
 <span lang="en">Evaluate context choices empirically</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture02.pdf#page=170" title="查看英文课件第 170 页（PDF，新标签页）">PPT 170</a><time class="recording">1:14:44</time></div></header>
 <div>
 <h4 id="p170-title">同一模型启用工具和禁用工具，曲线差多少？</h4>
@@ -2917,7 +2917,7 @@ SGLang 用有限状态机来做这件事。唯一能走的路就直接走；如�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p171-original" title="英文课件第 171 页 · 摘要漏掉了执行前提"><img src="../../sources/rebuild/lec02/originals/cs329z-02-p171.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 171：Compaction。摘要漏掉了执行前提" /></figure>
+<figure class="art" id="p171-original" title="英文课件第 171 页 · 摘要漏掉了执行前提"><img src="assets/slides/cs329z-02-p171.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 171：Compaction。摘要漏掉了执行前提" /></figure>
 <span lang="en">Compaction</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture02.pdf#page=171" title="查看英文课件第 171 页（PDF，新标签页）">PPT 171</a><time class="recording">1:15:15</time></div></header>
 <div>
 <h4 id="p171-title">摘要漏掉了执行前提</h4>
@@ -2937,7 +2937,7 @@ SGLang 用有限状态机来做这件事。唯一能走的路就直接走；如�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p172-original" title="英文课件第 172 页 · 大段输入不直接塞给顶层调用"><img src="../../sources/rebuild/lec02/originals/cs329z-02-p172.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 172：Recursive Language Models · prompt as a variable。大段输入不直接塞给顶层调用" /></figure>
+<figure class="art" id="p172-original" title="英文课件第 172 页 · 大段输入不直接塞给顶层调用"><img src="assets/slides/cs329z-02-p172.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 172：Recursive Language Models · prompt as a variable。大段输入不直接塞给顶层调用" /></figure>
 <span lang="en">Recursive Language Models · prompt as a variable</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture02.pdf#page=172" title="查看英文课件第 172 页（PDF，新标签页）">PPT 172</a><time class="recording">1:16:01</time></div></header>
 <div>
 <h4 id="p172-title">大段输入不直接塞给顶层调用</h4>
@@ -2958,7 +2958,7 @@ SGLang 用有限状态机来做这件事。唯一能走的路就直接走；如�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p173-original" title="英文课件第 173 页 · 小模型为什么能超过直接跑的大模型？"><img src="../../sources/rebuild/lec02/originals/cs329z-02-p173.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 173：OOLONG trec_coarse · 263k token context。小模型为什么能超过直接跑的大模型？" /></figure>
+<figure class="art" id="p173-original" title="英文课件第 173 页 · 小模型为什么能超过直接跑的大模型？"><img src="assets/slides/cs329z-02-p173.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 173：OOLONG trec_coarse · 263k token context。小模型为什么能超过直接跑的大模型？" /></figure>
 <span lang="en">OOLONG trec_coarse · 263k token context</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture02.pdf#page=173" title="查看英文课件第 173 页（PDF，新标签页）">PPT 173</a><time class="recording">1:16:57</time></div></header>
 <div>
 <h4 id="p173-title">小模型为什么能超过直接跑的大模型？</h4>
@@ -2977,7 +2977,7 @@ SGLang 用有限状态机来做这件事。唯一能走的路就直接走；如�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p174-original" title="英文课件第 174 页 · 五段进度条终于走完"><img src="../../sources/rebuild/lec02/originals/cs329z-02-p174.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 174：Summary。五段进度条终于走完" /></figure>
+<figure class="art" id="p174-original" title="英文课件第 174 页 · 五段进度条终于走完"><img src="assets/slides/cs329z-02-p174.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 174：Summary。五段进度条终于走完" /></figure>
 <span lang="en">Summary</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture02.pdf#page=174" title="查看英文课件第 174 页（PDF，新标签页）">PPT 174</a><time class="recording">1:17:25</time></div></header>
 <div>
 <h4 id="p174-title">五段进度条终于走完</h4>
@@ -2991,7 +2991,7 @@ SGLang 用有限状态机来做这件事。唯一能走的路就直接走；如�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p175-original" title="英文课件第 175 页 · 把五项连成一次调用"><img src="../../sources/rebuild/lec02/originals/cs329z-02-p175.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 175：Summary · five topics。把五项连成一次调用" /></figure>
+<figure class="art" id="p175-original" title="英文课件第 175 页 · 把五项连成一次调用"><img src="assets/slides/cs329z-02-p175.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 175：Summary · five topics。把五项连成一次调用" /></figure>
 <span lang="en">Summary · five topics</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture02.pdf#page=175" title="查看英文课件第 175 页（PDF，新标签页）">PPT 175</a><time class="recording">1:17:28</time></div></header>
 <div>
 <h4 id="p175-title">把五项连成一次调用</h4>
@@ -3009,7 +3009,7 @@ SGLang 用有限状态机来做这件事。唯一能走的路就直接走；如�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p176-original" title="英文课件第 176 页 · 仅课件：周三讲检索增强生成"><img src="../../sources/rebuild/lec02/originals/cs329z-02-p176.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 176：See you on Wednesday for RAG!。仅课件：周三讲检索增强生成" /></figure>
+<figure class="art" id="p176-original" title="英文课件第 176 页 · 仅课件：周三讲检索增强生成"><img src="assets/slides/cs329z-02-p176.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 176：See you on Wednesday for RAG!。仅课件：周三讲检索增强生成" /></figure>
 <span lang="en">See you on Wednesday for RAG!</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture02.pdf#page=176" title="查看英文课件第 176 页（PDF，新标签页）">PPT 176</a><span>仅课件</span></div></header>
 <div>
 <h4 id="p176-title">仅课件：周三讲检索增强生成</h4>
@@ -3031,4 +3031,4 @@ SGLang 用有限状态机来做这件事。唯一能走的路就直接走；如�
 
 - 编者核对：John Yang 等，[SWE-smith: Scaling Data for Software Engineering Agents](https://arxiv.org/pdf/2504.21798v1)，2025，第 2 页、§4 表 3；GNU Fortran，[EOSHIFT 函数](https://gcc.gnu.org/onlinedocs/gfortran/EOSHIFT.html)，说明与标准一节。
 
-- 其他实验曲线、模型名与案例按对应课件当时的标注解读，原始图源见各页图脚。课堂和课件未见开放再发布许可；不公开分发原字幕、课件图或录像截图。民间双语版仅作校读，非正式课程入口。
+- 其他实验曲线、模型名与案例按对应课件当时的标注解读，原始图源见各页图脚。不公开分发原字幕或录像截图。民间双语版仅作校读，非正式课程入口。

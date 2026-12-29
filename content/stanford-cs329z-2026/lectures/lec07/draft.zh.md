@@ -1,7 +1,7 @@
 ---
 source: Michael Ryan · Stanford CS329Z · Fall 2026 · 第 7 讲 Agent Memory Architectures · 10 月 14 日
 video: Stanford Online · qh5tP6PBZ6U · 1:18:54
-license: 课堂与课件归原作者。中文为逐段整理译稿与独立读图说明；在线原页由浏览器从斯坦福官网载入，不公开分发。MemGPT v2 的署名、许可与改写范围见页底。
+license: 课堂与课件归原作者。中文为逐段整理译稿与独立读图说明。MemGPT v2 的署名、许可与改写范围见页底。
 status: 小节按原讲发言定位，课件时间取可辨认的画面样本，通常取全屏整秒；快翻可从所在秒开头回看。第 2 页画面未核，第 23 页仅见投影局部。听不清的提问不补写成原话。
 ---
 
@@ -40,7 +40,7 @@ main > .max-w-prose:has(.rag-ppt) {max-width:54rem}
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p01-original" title="英文课件第 1 页 · 智能体的记忆架构"><img src="../../sources/rebuild/lec07/originals/cs329z-07-p01.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 01：Agent Memory Architectures · 智能体的记忆架构" /></figure>
+<figure class="art" id="p01-original" title="英文课件第 1 页 · 智能体的记忆架构"><img src="assets/slides/cs329z-07-p01.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 01：Agent Memory Architectures · 智能体的记忆架构" /></figure>
 <span lang="en">Agent Memory Architectures</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture07.pdf#page=1" title="查看英文课件第 1 页（PDF，新标签页）">PPT 01</a><time class="recording">00:06</time></div></header>
 <div>
 <h4 id="p01-title">智能体的记忆架构</h4>
@@ -54,7 +54,7 @@ main > .max-w-prose:has(.rag-ppt) {max-width:54rem}
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p02-original" title="英文课件第 2 页 · 课程通知：云端额度与作业日期"><img src="../../sources/rebuild/lec07/originals/cs329z-07-p02.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 02：Announcements · 课程通知：云端额度与作业日期" /></figure>
+<figure class="art" id="p02-original" title="英文课件第 2 页 · 课程通知：云端额度与作业日期"><img src="assets/slides/cs329z-07-p02.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 02：Announcements · 课程通知：云端额度与作业日期" /></figure>
 <span lang="en">Announcements</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture07.pdf#page=2" title="查看英文课件第 2 页（PDF，新标签页）">PPT 02</a><span>画面未核</span></div></header>
 <div>
 <h4 id="p02-title">课程通知：云端额度与作业日期</h4>
@@ -71,7 +71,7 @@ Andon Labs 让一个叫 Luna 的智能体管一家公司。员工手册里该怎
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p03-original" title="英文课件第 3 页 · 从考勤规定读到实际打卡"><img src="../../sources/rebuild/lec07/originals/cs329z-07-p03.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 03：Luna · Attendance &amp; Punctuality · 从考勤规定读到实际打卡" /></figure>
+<figure class="art" id="p03-original" title="英文课件第 3 页 · 从考勤规定读到实际打卡"><img src="assets/slides/cs329z-07-p03.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 03：Luna · Attendance &amp; Punctuality · 从考勤规定读到实际打卡" /></figure>
 <span lang="en">Luna · Attendance &amp; Punctuality</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture07.pdf#page=3" title="查看英文课件第 3 页（PDF，新标签页）">PPT 03</a><time class="recording">00:17</time></div></header>
 <div>
 <h4 id="p03-title">从考勤规定读到实际打卡</h4>
@@ -90,7 +90,7 @@ Andon Labs 让一个叫 Luna 的智能体管一家公司。员工手册里该怎
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p04-original" title="英文课件第 4 页 · 让它列建议，没让它删信"><img src="../../sources/rebuild/lec07/originals/cs329z-07-p04.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 04：Check this inbox · don’t action · 让它列建议，没让它删信" /></figure>
+<figure class="art" id="p04-original" title="英文课件第 4 页 · 让它列建议，没让它删信"><img src="assets/slides/cs329z-07-p04.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 04：Check this inbox · don’t action · 让它列建议，没让它删信" /></figure>
 <span lang="en">Check this inbox · don’t action</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture07.pdf#page=4" title="查看英文课件第 4 页（PDF，新标签页）">PPT 04</a><time class="recording">01:03</time></div></header>
 <div>
 <h4 id="p04-title">让它列建议，没让它删信</h4>
@@ -108,7 +108,7 @@ Andon Labs 让一个叫 Luna 的智能体管一家公司。员工手册里该怎
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p05-original" title="英文课件第 5 页 · 长任务需要跨过不止一种边界"><img src="../../sources/rebuild/lec07/originals/cs329z-07-p05.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 05：Long-running, multi-session agents · 长任务需要跨过不止一种边界" /></figure>
+<figure class="art" id="p05-original" title="英文课件第 5 页 · 长任务需要跨过不止一种边界"><img src="assets/slides/cs329z-07-p05.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 05：Long-running, multi-session agents · 长任务需要跨过不止一种边界" /></figure>
 <span lang="en">Long-running, multi-session agents</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture07.pdf#page=5" title="查看英文课件第 5 页（PDF，新标签页）">PPT 05</a><time class="recording">01:23</time></div></header>
 <div>
 <h4 id="p05-title">长任务需要跨过不止一种边界</h4>
@@ -124,7 +124,7 @@ Andon Labs 让一个叫 Luna 的智能体管一家公司。员工手册里该怎
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p06-original" title="英文课件第 6 页 · 看得出需要，也要说得清取舍"><img src="../../sources/rebuild/lec07/originals/cs329z-07-p06.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 06：Learning Objectives · 看得出需要，也要说得清取舍" /></figure>
+<figure class="art" id="p06-original" title="英文课件第 6 页 · 看得出需要，也要说得清取舍"><img src="assets/slides/cs329z-07-p06.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 06：Learning Objectives · 看得出需要，也要说得清取舍" /></figure>
 <span lang="en">Learning Objectives</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture07.pdf#page=6" title="查看英文课件第 6 页（PDF，新标签页）">PPT 06</a><time class="recording">01:35</time></div></header>
 <div>
 <h4 id="p06-title">看得出需要，也要说得清取舍</h4>
@@ -140,7 +140,7 @@ Andon Labs 让一个叫 Luna 的智能体管一家公司。员工手册里该怎
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p07-original" title="英文课件第 7 页 · 计划如何分配一节课"><img src="../../sources/rebuild/lec07/originals/cs329z-07-p07.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 07：Lecture Overview · 计划如何分配一节课" /></figure>
+<figure class="art" id="p07-original" title="英文课件第 7 页 · 计划如何分配一节课"><img src="assets/slides/cs329z-07-p07.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 07：Lecture Overview · 计划如何分配一节课" /></figure>
 <span lang="en">Lecture Overview</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture07.pdf#page=7" title="查看英文课件第 7 页（PDF，新标签页）">PPT 07</a><time class="recording">01:51</time></div></header>
 <div>
 <h4 id="p07-title">计划如何分配一节课</h4>
@@ -158,7 +158,7 @@ Andon Labs 让一个叫 Luna 的智能体管一家公司。员工手册里该怎
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p08-original" title="英文课件第 8 页 · 从哪里发现记忆出了问题"><img src="../../sources/rebuild/lec07/originals/cs329z-07-p08.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 08：Motivating Agent Memory · 从哪里发现记忆出了问题" /></figure>
+<figure class="art" id="p08-original" title="英文课件第 8 页 · 从哪里发现记忆出了问题"><img src="assets/slides/cs329z-07-p08.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 08：Motivating Agent Memory · 从哪里发现记忆出了问题" /></figure>
 <span lang="en">Motivating Agent Memory</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture07.pdf#page=8" title="查看英文课件第 8 页（PDF，新标签页）">PPT 08</a><time class="recording">02:43</time></div></header>
 <div>
 <h4 id="p08-title">从哪里发现记忆出了问题</h4>
@@ -172,7 +172,7 @@ Andon Labs 让一个叫 Luna 的智能体管一家公司。员工手册里该怎
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p09-original" title="英文课件第 9 页 · 忘了做法、忘了规则、忘了进度"><img src="../../sources/rebuild/lec07/originals/cs329z-07-p09.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 09：Problems without memory · 忘了做法、忘了规则、忘了进度" /></figure>
+<figure class="art" id="p09-original" title="英文课件第 9 页 · 忘了做法、忘了规则、忘了进度"><img src="assets/slides/cs329z-07-p09.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 09：Problems without memory · 忘了做法、忘了规则、忘了进度" /></figure>
 <span lang="en">Problems without memory</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture07.pdf#page=9" title="查看英文课件第 9 页（PDF，新标签页）">PPT 09</a><time class="recording">02:51</time></div></header>
 <div>
 <h4 id="p09-title">忘了做法、忘了规则、忘了进度</h4>
@@ -194,7 +194,7 @@ Andon Labs 让一个叫 Luna 的智能体管一家公司。员工手册里该怎
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p10-original" title="英文课件第 10 页 · 同一个人、同一种做法、同一件没做完的事"><img src="../../sources/rebuild/lec07/originals/cs329z-07-p10.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 10：Benefits of Agent Memory · 同一个人、同一种做法、同一件没做完的事" /></figure>
+<figure class="art" id="p10-original" title="英文课件第 10 页 · 同一个人、同一种做法、同一件没做完的事"><img src="assets/slides/cs329z-07-p10.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 10：Benefits of Agent Memory · 同一个人、同一种做法、同一件没做完的事" /></figure>
 <span lang="en">Benefits of Agent Memory</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture07.pdf#page=10" title="查看英文课件第 10 页（PDF，新标签页）">PPT 10</a><time class="recording">04:20</time></div></header>
 <div>
 <h4 id="p10-title">同一个人、同一种做法、同一件没做完的事</h4>
@@ -210,7 +210,7 @@ Andon Labs 让一个叫 Luna 的智能体管一家公司。员工手册里该怎
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p11-original" title="英文课件第 11 页 · 爱吃比萨和后来发现过敏，可以同时为真"><img src="../../sources/rebuild/lec07/originals/cs329z-07-p11.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 11：PersonaMem · Preference Update · 爱吃比萨和后来发现过敏，可以同时为真" /></figure>
+<figure class="art" id="p11-original" title="英文课件第 11 页 · 爱吃比萨和后来发现过敏，可以同时为真"><img src="assets/slides/cs329z-07-p11.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 11：PersonaMem · Preference Update · 爱吃比萨和后来发现过敏，可以同时为真" /></figure>
 <span lang="en">PersonaMem · Preference Update</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture07.pdf#page=11" title="查看英文课件第 11 页（PDF，新标签页）">PPT 11</a><time class="recording">04:48</time></div></header>
 <div>
 <h4 id="p11-title">爱吃比萨和后来发现过敏，可以同时为真</h4>
@@ -226,7 +226,7 @@ Andon Labs 让一个叫 Luna 的智能体管一家公司。员工手册里该怎
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p12-original" title="英文课件第 12 页 · 按名称找地点，怎么变成查邮编的一部分？"><img src="../../sources/rebuild/lec07/originals/cs329z-07-p12.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 12：Agent Workflow Memory · Find a place · 按名称找地点，怎么变成查邮编的一部分？" /></figure>
+<figure class="art" id="p12-original" title="英文课件第 12 页 · 按名称找地点，怎么变成查邮编的一部分？"><img src="assets/slides/cs329z-07-p12.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 12：Agent Workflow Memory · Find a place · 按名称找地点，怎么变成查邮编的一部分？" /></figure>
 <span lang="en">Agent Workflow Memory · Find a place</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture07.pdf#page=12" title="查看英文课件第 12 页（PDF，新标签页）">PPT 12</a><time class="recording">05:22</time></div></header>
 <div>
 <h4 id="p12-title">按名称找地点，怎么变成查邮编的一部分？</h4>
@@ -242,7 +242,7 @@ Andon Labs 让一个叫 Luna 的智能体管一家公司。员工手册里该怎
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p13-original" title="英文课件第 13 页 · 说“上次那趟航班”就能接着谈吗？"><img src="../../sources/rebuild/lec07/originals/cs329z-07-p13.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 13：Statefulness · Flight reservation · 说“上次那趟航班”就能接着谈吗？" /></figure>
+<figure class="art" id="p13-original" title="英文课件第 13 页 · 说“上次那趟航班”就能接着谈吗？"><img src="assets/slides/cs329z-07-p13.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 13：Statefulness · Flight reservation · 说“上次那趟航班”就能接着谈吗？" /></figure>
 <span lang="en">Statefulness · Flight reservation</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture07.pdf#page=13" title="查看英文课件第 13 页（PDF，新标签页）">PPT 13</a><time class="recording">05:56</time></div></header>
 <div>
 <h4 id="p13-title">说“上次那趟航班”就能接着谈吗？</h4>
@@ -264,7 +264,7 @@ Andon Labs 让一个叫 Luna 的智能体管一家公司。员工手册里该怎
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p14-original" title="英文课件第 14 页 · 按用途分，再按放在哪里分"><img src="../../sources/rebuild/lec07/originals/cs329z-07-p14.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 14：Types of Agent Memory · 按用途分，再按放在哪里分" /></figure>
+<figure class="art" id="p14-original" title="英文课件第 14 页 · 按用途分，再按放在哪里分"><img src="assets/slides/cs329z-07-p14.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 14：Types of Agent Memory · 按用途分，再按放在哪里分" /></figure>
 <span lang="en">Types of Agent Memory</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture07.pdf#page=14" title="查看英文课件第 14 页（PDF，新标签页）">PPT 14</a><time class="recording">06:49</time></div></header>
 <div>
 <h4 id="p14-title">按用途分，再按放在哪里分</h4>
@@ -280,7 +280,7 @@ Andon Labs 让一个叫 Luna 的智能体管一家公司。员工手册里该怎
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p15-original" title="英文课件第 15 页 · CoALA：借认知架构描述语言智能体"><img src="../../sources/rebuild/lec07/originals/cs329z-07-p15.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 15：Cognitive Architectures for Language Agents · CoALA：借认知架构描述语言智能体" /></figure>
+<figure class="art" id="p15-original" title="英文课件第 15 页 · CoALA：借认知架构描述语言智能体"><img src="assets/slides/cs329z-07-p15.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 15：Cognitive Architectures for Language Agents · CoALA：借认知架构描述语言智能体" /></figure>
 <span lang="en">Cognitive Architectures for Language Agents</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture07.pdf#page=15" title="查看英文课件第 15 页（PDF，新标签页）">PPT 15</a><time class="recording">06:54</time></div></header>
 <div>
 <h4 id="p15-title">CoALA：借认知架构描述语言智能体</h4>
@@ -296,7 +296,7 @@ Andon Labs 让一个叫 Luna 的智能体管一家公司。员工手册里该怎
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p16-original" title="英文课件第 16 页 · 四个红框怎样接进决策循环？"><img src="../../sources/rebuild/lec07/originals/cs329z-07-p16.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 16：CoALA · Memory and action · 四个红框怎样接进决策循环？" /></figure>
+<figure class="art" id="p16-original" title="英文课件第 16 页 · 四个红框怎样接进决策循环？"><img src="assets/slides/cs329z-07-p16.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 16：CoALA · Memory and action · 四个红框怎样接进决策循环？" /></figure>
 <span lang="en">CoALA · Memory and action</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture07.pdf#page=16" title="查看英文课件第 16 页（PDF，新标签页）">PPT 16</a><time class="recording">07:07</time></div></header>
 <div>
 <h4 id="p16-title">四个红框怎样接进决策循环？</h4>
@@ -321,7 +321,7 @@ Andon Labs 让一个叫 Luna 的智能体管一家公司。员工手册里该怎
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p17-original" title="英文课件第 17 页 · 这一次推理，手头有什么？"><img src="../../sources/rebuild/lec07/originals/cs329z-07-p17.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 17：Working Memory · 这一次推理，手头有什么？" /></figure>
+<figure class="art" id="p17-original" title="英文课件第 17 页 · 这一次推理，手头有什么？"><img src="assets/slides/cs329z-07-p17.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 17：Working Memory · 这一次推理，手头有什么？" /></figure>
 <span lang="en">Working Memory</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture07.pdf#page=17" title="查看英文课件第 17 页（PDF，新标签页）">PPT 17</a><time class="recording">07:45</time></div></header>
 <div>
 <h4 id="p17-title">这一次推理，手头有什么？</h4>
@@ -341,7 +341,7 @@ Andon Labs 让一个叫 Luna 的智能体管一家公司。员工手册里该怎
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p18-original" title="英文课件第 18 页 · 情景记忆：事情是怎样发生的"><img src="../../sources/rebuild/lec07/originals/cs329z-07-p18.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 18：Episodic Memory · Memory Stream · 情景记忆：事情是怎样发生的" /></figure>
+<figure class="art" id="p18-original" title="英文课件第 18 页 · 情景记忆：事情是怎样发生的"><img src="assets/slides/cs329z-07-p18.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 18：Episodic Memory · Memory Stream · 情景记忆：事情是怎样发生的" /></figure>
 <span lang="en">Episodic Memory · Memory Stream</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture07.pdf#page=18" title="查看英文课件第 18 页（PDF，新标签页）">PPT 18</a><time class="recording">08:34</time></div></header>
 <div>
 <h4 id="p18-title">情景记忆：事情是怎样发生的</h4>
@@ -359,7 +359,7 @@ Andon Labs 让一个叫 Luna 的智能体管一家公司。员工手册里该怎
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p19-original" title="英文课件第 19 页 · 语义记忆：现在相信哪些事实？"><img src="../../sources/rebuild/lec07/originals/cs329z-07-p19.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 19：Semantic Memory · Manage Memory · 语义记忆：现在相信哪些事实？" /></figure>
+<figure class="art" id="p19-original" title="英文课件第 19 页 · 语义记忆：现在相信哪些事实？"><img src="assets/slides/cs329z-07-p19.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 19：Semantic Memory · Manage Memory · 语义记忆：现在相信哪些事实？" /></figure>
 <span lang="en">Semantic Memory · Manage Memory</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture07.pdf#page=19" title="查看英文课件第 19 页（PDF，新标签页）">PPT 19</a><time class="recording">09:47</time></div></header>
 <div>
 <h4 id="p19-title">语义记忆：现在相信哪些事实？</h4>
@@ -375,7 +375,7 @@ Andon Labs 让一个叫 Luna 的智能体管一家公司。员工手册里该怎
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p20-original" title="英文课件第 20 页 · 程序记忆：怎样完成任务？"><img src="../../sources/rebuild/lec07/originals/cs329z-07-p20.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 20：Procedural Memory · Skill file · 程序记忆：怎样完成任务？" /></figure>
+<figure class="art" id="p20-original" title="英文课件第 20 页 · 程序记忆：怎样完成任务？"><img src="assets/slides/cs329z-07-p20.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 20：Procedural Memory · Skill file · 程序记忆：怎样完成任务？" /></figure>
 <span lang="en">Procedural Memory · Skill file</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture07.pdf#page=20" title="查看英文课件第 20 页（PDF，新标签页）">PPT 20</a><time class="recording">10:42</time></div></header>
 <div>
 <h4 id="p20-title">程序记忆：怎样完成任务？</h4>
@@ -431,7 +431,7 @@ Andon Labs 让一个叫 Luna 的智能体管一家公司。员工手册里该怎
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p21-original" title="英文课件第 21 页 · 按载体看：模型权重与当前输入"><img src="../../sources/rebuild/lec07/originals/cs329z-07-p21.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 21：Parametric vs Context Memory · 按载体看：模型权重与当前输入" /></figure>
+<figure class="art" id="p21-original" title="英文课件第 21 页 · 按载体看：模型权重与当前输入"><img src="assets/slides/cs329z-07-p21.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 21：Parametric vs Context Memory · 按载体看：模型权重与当前输入" /></figure>
 <span lang="en">Parametric vs Context Memory</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture07.pdf#page=21" title="查看英文课件第 21 页（PDF，新标签页）">PPT 21</a><time class="recording">17:03</time></div></header>
 <div>
 <h4 id="p21-title">按载体看：模型权重与当前输入</h4>
@@ -468,7 +468,7 @@ Andon Labs 让一个叫 Luna 的智能体管一家公司。员工手册里该怎
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p22-original" title="英文课件第 22 页 · 记经历、存知识、学技能"><img src="../../sources/rebuild/lec07/originals/cs329z-07-p22.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 22：Recap · Type by content · 记经历、存知识、学技能" /></figure>
+<figure class="art" id="p22-original" title="英文课件第 22 页 · 记经历、存知识、学技能"><img src="assets/slides/cs329z-07-p22.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 22：Recap · Type by content · 记经历、存知识、学技能" /></figure>
 <span lang="en">Recap · Type by content</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture07.pdf#page=22" title="查看英文课件第 22 页（PDF，新标签页）">PPT 22</a><time class="recording">20:49</time></div></header>
 <div>
 <h4 id="p22-title">记经历、存知识、学技能</h4>
@@ -488,7 +488,7 @@ Andon Labs 让一个叫 Luna 的智能体管一家公司。员工手册里该怎
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p23-original" title="英文课件第 23 页 · 从分类转到设计"><img src="../../sources/rebuild/lec07/originals/cs329z-07-p23.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 23：Agent Memory Architectures · 从分类转到设计" /></figure>
+<figure class="art" id="p23-original" title="英文课件第 23 页 · 从分类转到设计"><img src="assets/slides/cs329z-07-p23.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 23：Agent Memory Architectures · 从分类转到设计" /></figure>
 <span lang="en">Agent Memory Architectures</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture07.pdf#page=23" title="查看英文课件第 23 页（PDF，新标签页）">PPT 23</a><time class="recording">21:03</time><span>投影局部</span></div></header>
 <div>
 <h4 id="p23-title">从分类转到设计</h4>
@@ -506,7 +506,7 @@ Andon Labs 让一个叫 Luna 的智能体管一家公司。员工手册里该怎
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p24-original" title="英文课件第 24 页 · 把一条记忆反向追到使用现场"><img src="../../sources/rebuild/lec07/originals/cs329z-07-p24.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 24：What, When, and How? · 把一条记忆反向追到使用现场" /></figure>
+<figure class="art" id="p24-original" title="英文课件第 24 页 · 把一条记忆反向追到使用现场"><img src="assets/slides/cs329z-07-p24.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 24：What, When, and How? · 把一条记忆反向追到使用现场" /></figure>
 <span lang="en">What, When, and How?</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture07.pdf#page=24" title="查看英文课件第 24 页（PDF，新标签页）">PPT 24</a><time class="recording">21:21</time></div></header>
 <div>
 <h4 id="p24-title">把一条记忆反向追到使用现场</h4>
@@ -528,7 +528,7 @@ Andon Labs 让一个叫 Luna 的智能体管一家公司。员工手册里该怎
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p25-original" title="英文课件第 25 页 · 持久化需要一个可以读写的地方"><img src="../../sources/rebuild/lec07/originals/cs329z-07-p25.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 25：Three Systems for Memory · 持久化需要一个可以读写的地方" /></figure>
+<figure class="art" id="p25-original" title="英文课件第 25 页 · 持久化需要一个可以读写的地方"><img src="assets/slides/cs329z-07-p25.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 25：Three Systems for Memory · 持久化需要一个可以读写的地方" /></figure>
 <span lang="en">Three Systems for Memory</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture07.pdf#page=25" title="查看英文课件第 25 页（PDF，新标签页）">PPT 25</a><time class="recording">22:47</time></div></header>
 <div>
 <h4 id="p25-title">持久化需要一个可以读写的地方</h4>
@@ -544,7 +544,7 @@ Andon Labs 让一个叫 Luna 的智能体管一家公司。员工手册里该怎
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p26-original" title="英文课件第 26 页 · 把记忆当成目录树里的文件"><img src="../../sources/rebuild/lec07/originals/cs329z-07-p26.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 26：Memory Systems · Filesystem · 把记忆当成目录树里的文件" /></figure>
+<figure class="art" id="p26-original" title="英文课件第 26 页 · 把记忆当成目录树里的文件"><img src="assets/slides/cs329z-07-p26.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 26：Memory Systems · Filesystem · 把记忆当成目录树里的文件" /></figure>
 <span lang="en">Memory Systems · Filesystem</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture07.pdf#page=26" title="查看英文课件第 26 页（PDF，新标签页）">PPT 26</a><time class="recording">23:12</time></div></header>
 <div>
 <h4 id="p26-title">把记忆当成目录树里的文件</h4>
@@ -562,7 +562,7 @@ Andon Labs 让一个叫 Luna 的智能体管一家公司。员工手册里该怎
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p27-original" title="英文课件第 27 页 · 查询里最可靠的线索是什么？"><img src="../../sources/rebuild/lec07/originals/cs329z-07-p27.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 27：Memory System · Database · 查询里最可靠的线索是什么？" /></figure>
+<figure class="art" id="p27-original" title="英文课件第 27 页 · 查询里最可靠的线索是什么？"><img src="assets/slides/cs329z-07-p27.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 27：Memory System · Database · 查询里最可靠的线索是什么？" /></figure>
 <span lang="en">Memory System · Database</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture07.pdf#page=27" title="查看英文课件第 27 页（PDF，新标签页）">PPT 27</a><time class="recording">24:22</time></div></header>
 <div>
 <h4 id="p27-title">查询里最可靠的线索是什么？</h4>
@@ -580,7 +580,7 @@ Andon Labs 让一个叫 Luna 的智能体管一家公司。员工手册里该怎
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p28-original" title="英文课件第 28 页 · 从事件到实体，再从实体到社区"><img src="../../sources/rebuild/lec07/originals/cs329z-07-p28.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 28：Knowledge Graph · Zep · 从事件到实体，再从实体到社区" /></figure>
+<figure class="art" id="p28-original" title="英文课件第 28 页 · 从事件到实体，再从实体到社区"><img src="assets/slides/cs329z-07-p28.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 28：Knowledge Graph · Zep · 从事件到实体，再从实体到社区" /></figure>
 <span lang="en">Knowledge Graph · Zep</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture07.pdf#page=28" title="查看英文课件第 28 页（PDF，新标签页）">PPT 28</a><time class="recording">25:09</time></div></header>
 <div>
 <h4 id="p28-title">从事件到实体，再从实体到社区</h4>
@@ -636,7 +636,7 @@ Andon Labs 让一个叫 Luna 的智能体管一家公司。员工手册里该怎
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p29-original" title="英文课件第 29 页 · 从经验学程序、分层、反思、维护"><img src="../../sources/rebuild/lec07/originals/cs329z-07-p29.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 29：Pattern Overview · 从经验学程序、分层、反思、维护" /></figure>
+<figure class="art" id="p29-original" title="英文课件第 29 页 · 从经验学程序、分层、反思、维护"><img src="assets/slides/cs329z-07-p29.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 29：Pattern Overview · 从经验学程序、分层、反思、维护" /></figure>
 <span lang="en">Pattern Overview</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture07.pdf#page=29" title="查看英文课件第 29 页（PDF，新标签页）">PPT 29</a><time class="recording">31:26</time></div></header>
 <div>
 <h4 id="p29-title">从经验学程序、分层、反思、维护</h4>
@@ -656,7 +656,7 @@ Andon Labs 让一个叫 Luna 的智能体管一家公司。员工手册里该怎
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p30-original" title="英文课件第 30 页 · 把成功经历变成可调用的步骤"><img src="../../sources/rebuild/lec07/originals/cs329z-07-p30.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 30：Learning Procedures from Experience · 把成功经历变成可调用的步骤" /></figure>
+<figure class="art" id="p30-original" title="英文课件第 30 页 · 把成功经历变成可调用的步骤"><img src="assets/slides/cs329z-07-p30.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 30：Learning Procedures from Experience · 把成功经历变成可调用的步骤" /></figure>
 <span lang="en">Learning Procedures from Experience</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture07.pdf#page=30" title="查看英文课件第 30 页（PDF，新标签页）">PPT 30</a><time class="recording">31:42</time></div></header>
 <div>
 <h4 id="p30-title">把成功经历变成可调用的步骤</h4>
@@ -672,7 +672,7 @@ Andon Labs 让一个叫 Luna 的智能体管一家公司。员工手册里该怎
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p31-original" title="英文课件第 31 页 · 谁出新任务，谁检验执行结果？"><img src="../../sources/rebuild/lec07/originals/cs329z-07-p31.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 31：Voyager · Automatic Curriculum · 谁出新任务，谁检验执行结果？" /></figure>
+<figure class="art" id="p31-original" title="英文课件第 31 页 · 谁出新任务，谁检验执行结果？"><img src="assets/slides/cs329z-07-p31.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 31：Voyager · Automatic Curriculum · 谁出新任务，谁检验执行结果？" /></figure>
 <span lang="en">Voyager · Automatic Curriculum</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture07.pdf#page=31" title="查看英文课件第 31 页（PDF，新标签页）">PPT 31</a><time class="recording">31:49</time></div></header>
 <div>
 <h4 id="p31-title">谁出新任务，谁检验执行结果？</h4>
@@ -692,7 +692,7 @@ Andon Labs 让一个叫 Luna 的智能体管一家公司。员工手册里该怎
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p32-original" title="英文课件第 32 页 · 用说明找，用程序做"><img src="../../sources/rebuild/lec07/originals/cs329z-07-p32.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 32：Voyager Skill Library · Key and value · 用说明找，用程序做" /></figure>
+<figure class="art" id="p32-original" title="英文课件第 32 页 · 用说明找，用程序做"><img src="assets/slides/cs329z-07-p32.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 32：Voyager Skill Library · Key and value · 用说明找，用程序做" /></figure>
 <span lang="en">Voyager Skill Library · Key and value</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture07.pdf#page=32" title="查看英文课件第 32 页（PDF，新标签页）">PPT 32</a><time class="recording">33:35</time></div></header>
 <div>
 <h4 id="p32-title">用说明找，用程序做</h4>
@@ -727,7 +727,7 @@ Andon Labs 让一个叫 Luna 的智能体管一家公司。员工手册里该怎
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p33-original" title="英文课件第 33 页 · 前三类工具都有三次记录，钻石只有一次"><img src="../../sources/rebuild/lec07/originals/cs329z-07-p33.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 33：Voyager · Tool milestones · 前三类工具都有三次记录，钻石只有一次" /></figure>
+<figure class="art" id="p33-original" title="英文课件第 33 页 · 前三类工具都有三次记录，钻石只有一次"><img src="assets/slides/cs329z-07-p33.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 33：Voyager · Tool milestones · 前三类工具都有三次记录，钻石只有一次" /></figure>
 <span lang="en">Voyager · Tool milestones</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture07.pdf#page=33" title="查看英文课件第 33 页（PDF，新标签页）">PPT 33</a><time class="recording">35:50</time></div></header>
 <div>
 <h4 id="p33-title">前三类工具都有三次记录，钻石只有一次</h4>
@@ -751,7 +751,7 @@ Andon Labs 让一个叫 Luna 的智能体管一家公司。员工手册里该怎
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p34-original" title="英文课件第 34 页 · 看曲线何时第一次爬到目标行"><img src="../../sources/rebuild/lec07/originals/cs329z-07-p34.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 34：Craft a Golden Sword · Collect a Lava Bucket · 看曲线何时第一次爬到目标行" /></figure>
+<figure class="art" id="p34-original" title="英文课件第 34 页 · 看曲线何时第一次爬到目标行"><img src="assets/slides/cs329z-07-p34.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 34：Craft a Golden Sword · Collect a Lava Bucket · 看曲线何时第一次爬到目标行" /></figure>
 <span lang="en">Craft a Golden Sword · Collect a Lava Bucket</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture07.pdf#page=34" title="查看英文课件第 34 页（PDF，新标签页）">PPT 34</a><time class="recording">36:21</time></div></header>
 <div>
 <h4 id="p34-title">看曲线何时第一次爬到目标行</h4>
@@ -772,7 +772,7 @@ Agent Workflow Memory，简称 AWM，和 Voyager 有不少相似处，但用的�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p35-original" title="英文课件第 35 页 · 从 0130 号订单变成“按编号找订单”"><img src="../../sources/rebuild/lec07/originals/cs329z-07-p35.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 35：Agent Workflow Memory · Induce workflows · 从 0130 号订单变成“按编号找订单”" /></figure>
+<figure class="art" id="p35-original" title="英文课件第 35 页 · 从 0130 号订单变成“按编号找订单”"><img src="assets/slides/cs329z-07-p35.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 35：Agent Workflow Memory · Induce workflows · 从 0130 号订单变成“按编号找订单”" /></figure>
 <span lang="en">Agent Workflow Memory · Induce workflows</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture07.pdf#page=35" title="查看英文课件第 35 页（PDF，新标签页）">PPT 35</a><time class="recording">37:02</time></div></header>
 <div>
 <h4 id="p35-title">从 0130 号订单变成“按编号找订单”</h4>
@@ -792,7 +792,7 @@ Agent Workflow Memory，简称 AWM，和 Voyager 有不少相似处，但用的�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p36-original" title="英文课件第 36 页 · 归纳提示特意不让它抄整条轨迹"><img src="../../sources/rebuild/lec07/originals/cs329z-07-p36.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 36：AWM · Inducing workflows · 归纳提示特意不让它抄整条轨迹" /></figure>
+<figure class="art" id="p36-original" title="英文课件第 36 页 · 归纳提示特意不让它抄整条轨迹"><img src="assets/slides/cs329z-07-p36.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 36：AWM · Inducing workflows · 归纳提示特意不让它抄整条轨迹" /></figure>
 <span lang="en">AWM · Inducing workflows</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture07.pdf#page=36" title="查看英文课件第 36 页（PDF，新标签页）">PPT 36</a><time class="recording">38:17</time></div></header>
 <div>
 <h4 id="p36-title">归纳提示特意不让它抄整条轨迹</h4>
@@ -808,7 +808,7 @@ Agent Workflow Memory，简称 AWM，和 Voyager 有不少相似处，但用的�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p37-original" title="英文课件第 37 页 · 有的步骤只在前一步之后才可用"><img src="../../sources/rebuild/lec07/originals/cs329z-07-p37.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 37：AWM · Reusable workflows · 有的步骤只在前一步之后才可用" /></figure>
+<figure class="art" id="p37-original" title="英文课件第 37 页 · 有的步骤只在前一步之后才可用"><img src="assets/slides/cs329z-07-p37.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 37：AWM · Reusable workflows · 有的步骤只在前一步之后才可用" /></figure>
 <span lang="en">AWM · Reusable workflows</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture07.pdf#page=37" title="查看英文课件第 37 页（PDF，新标签页）">PPT 37</a><time class="recording">38:40</time></div></header>
 <div>
 <h4 id="p37-title">有的步骤只在前一步之后才可用</h4>
@@ -826,7 +826,7 @@ Agent Workflow Memory，简称 AWM，和 Voyager 有不少相似处，但用的�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p38-original" title="英文课件第 38 页 · 总成功率接近，逐站比较有赢有输"><img src="../../sources/rebuild/lec07/originals/cs329z-07-p38.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 38：AWM Results · WebArena · 总成功率接近，逐站比较有赢有输" /></figure>
+<figure class="art" id="p38-original" title="英文课件第 38 页 · 总成功率接近，逐站比较有赢有输"><img src="assets/slides/cs329z-07-p38.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 38：AWM Results · WebArena · 总成功率接近，逐站比较有赢有输" /></figure>
 <span lang="en">AWM Results · WebArena</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture07.pdf#page=38" title="查看英文课件第 38 页（PDF，新标签页）">PPT 38</a><time class="recording">39:14</time></div></header>
 <div>
 <h4 id="p38-title">总成功率接近，逐站比较有赢有输</h4>
@@ -870,7 +870,7 @@ Agent Workflow Memory，简称 AWM，和 Voyager 有不少相似处，但用的�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p39-original" title="英文课件第 39 页 · 一个技能可以是一整个目录"><img src="../../sources/rebuild/lec07/originals/cs329z-07-p39.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 39：Skill Files · Metadata and content · 一个技能可以是一整个目录" /></figure>
+<figure class="art" id="p39-original" title="英文课件第 39 页 · 一个技能可以是一整个目录"><img src="assets/slides/cs329z-07-p39.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 39：Skill Files · Metadata and content · 一个技能可以是一整个目录" /></figure>
 <span lang="en">Skill Files · Metadata and content</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture07.pdf#page=39" title="查看英文课件第 39 页（PDF，新标签页）">PPT 39</a><time class="recording">41:32</time></div></header>
 <div>
 <h4 id="p39-title">一个技能可以是一整个目录</h4>
@@ -886,7 +886,7 @@ Agent Workflow Memory，简称 AWM，和 Voyager 有不少相似处，但用的�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p40-original" title="英文课件第 40 页 · 表格技能的简介，和填 PDF 时真正读的说明"><img src="../../sources/rebuild/lec07/originals/cs329z-07-p40.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 40：Skill Files · Context window · 表格技能的简介，和填 PDF 时真正读的说明" /></figure>
+<figure class="art" id="p40-original" title="英文课件第 40 页 · 表格技能的简介，和填 PDF 时真正读的说明"><img src="assets/slides/cs329z-07-p40.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 40：Skill Files · Context window · 表格技能的简介，和填 PDF 时真正读的说明" /></figure>
 <span lang="en">Skill Files · Context window</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture07.pdf#page=40" title="查看英文课件第 40 页（PDF，新标签页）">PPT 40</a><time class="recording">41:50</time></div></header>
 <div>
 <h4 id="p40-title">表格技能的简介，和填 PDF 时真正读的说明</h4>
@@ -908,7 +908,7 @@ Agent Workflow Memory，简称 AWM，和 Voyager 有不少相似处，但用的�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p41-original" title="英文课件第 41 页 · 旧程序曾经成功，只在旧环境里得到过验证"><img src="../../sources/rebuild/lec07/originals/cs329z-07-p41.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 41：Limitation · Dynamic environments · 旧程序曾经成功，只在旧环境里得到过验证" /></figure>
+<figure class="art" id="p41-original" title="英文课件第 41 页 · 旧程序曾经成功，只在旧环境里得到过验证"><img src="assets/slides/cs329z-07-p41.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 41：Limitation · Dynamic environments · 旧程序曾经成功，只在旧环境里得到过验证" /></figure>
 <span lang="en">Limitation · Dynamic environments</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture07.pdf#page=41" title="查看英文课件第 41 页（PDF，新标签页）">PPT 41</a><time class="recording">43:15</time></div></header>
 <div>
 <h4 id="p41-title">旧程序曾经成功，只在旧环境里得到过验证</h4>
@@ -928,7 +928,7 @@ Agent Workflow Memory，简称 AWM，和 Voyager 有不少相似处，但用的�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p42-original" title="英文课件第 42 页 · 把常驻信息和按需取回的信息分开"><img src="../../sources/rebuild/lec07/originals/cs329z-07-p42.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 42：Tiered Memory Hierarchy · 把常驻信息和按需取回的信息分开" /></figure>
+<figure class="art" id="p42-original" title="英文课件第 42 页 · 把常驻信息和按需取回的信息分开"><img src="assets/slides/cs329z-07-p42.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 42：Tiered Memory Hierarchy · 把常驻信息和按需取回的信息分开" /></figure>
 <span lang="en">Tiered Memory Hierarchy</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture07.pdf#page=42" title="查看英文课件第 42 页（PDF，新标签页）">PPT 42</a><time class="recording">44:06</time></div></header>
 <div>
 <h4 id="p42-title">把常驻信息和按需取回的信息分开</h4>
@@ -944,7 +944,7 @@ Agent Workflow Memory，简称 AWM，和 Voyager 有不少相似处，但用的�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p43-original" title="英文课件第 43 页 · 窗口中的三块输入，和窗口外的两个库"><img src="../../sources/rebuild/lec07/originals/cs329z-07-p43.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 43：MemGPT · Finite context window · 窗口中的三块输入，和窗口外的两个库" /></figure>
+<figure class="art" id="p43-original" title="英文课件第 43 页 · 窗口中的三块输入，和窗口外的两个库"><img src="assets/slides/cs329z-07-p43.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 43：MemGPT · Finite context window · 窗口中的三块输入，和窗口外的两个库" /></figure>
 <span lang="en">MemGPT · Finite context window</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture07.pdf#page=43" title="查看英文课件第 43 页（PDF，新标签页）">PPT 43</a><time class="recording">44:13</time></div></header>
 <div>
 <h4 id="p43-title">窗口中的三块输入，和窗口外的两个库</h4>
@@ -965,7 +965,7 @@ Agent Workflow Memory，简称 AWM，和 Voyager 有不少相似处，但用的�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p44-original" title="英文课件第 44 页 · 从红框区分三件事：排队、查档案、找原话"><img src="../../sources/rebuild/lec07/originals/cs329z-07-p44.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 44：FIFO · Archival storage · Recall storage · 从红框区分三件事：排队、查档案、找原话" /></figure>
+<figure class="art" id="p44-original" title="英文课件第 44 页 · 从红框区分三件事：排队、查档案、找原话"><img src="assets/slides/cs329z-07-p44.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 44：FIFO · Archival storage · Recall storage · 从红框区分三件事：排队、查档案、找原话" /></figure>
 <span lang="en">FIFO · Archival storage · Recall storage</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture07.pdf#page=44" title="查看英文课件第 44 页（PDF，新标签页）">PPT 44</a><time class="recording">44:29</time></div></header>
 <div>
 <h4 id="p44-title">从红框区分三件事：排队、查档案、找原话</h4>
@@ -991,7 +991,7 @@ Agent Workflow Memory，简称 AWM，和 Voyager 有不少相似处，但用的�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p45-original" title="英文课件第 45 页 · 生日没变，人物关系变了"><img src="../../sources/rebuild/lec07/originals/cs329z-07-p45.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 45：Working Context · Write / Replace · 生日没变，人物关系变了" /></figure>
+<figure class="art" id="p45-original" title="英文课件第 45 页 · 生日没变，人物关系变了"><img src="assets/slides/cs329z-07-p45.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 45：Working Context · Write / Replace · 生日没变，人物关系变了" /></figure>
 <span lang="en">Working Context · Write / Replace</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture07.pdf#page=45" title="查看英文课件第 45 页（PDF，新标签页）">PPT 45</a><time class="recording">45:52</time></div></header>
 <div>
 <h4 id="p45-title">生日没变，人物关系变了</h4>
@@ -1016,7 +1016,7 @@ Agent Workflow Memory，简称 AWM，和 Voyager 有不少相似处，但用的�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p46-original" title="英文课件第 46 页 · 左边按话找旧事，右边按页找答案"><img src="../../sources/rebuild/lec07/originals/cs329z-07-p46.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 46：Memory Functions · Search · 左边按话找旧事，右边按页找答案" /></figure>
+<figure class="art" id="p46-original" title="英文课件第 46 页 · 左边按话找旧事，右边按页找答案"><img src="assets/slides/cs329z-07-p46.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 46：Memory Functions · Search · 左边按话找旧事，右边按页找答案" /></figure>
 <span lang="en">Memory Functions · Search</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture07.pdf#page=46" title="查看英文课件第 46 页（PDF，新标签页）">PPT 46</a><time class="recording">47:12</time></div></header>
 <div>
 <h4 id="p46-title">左边按话找旧事，右边按页找答案</h4>
@@ -1070,7 +1070,7 @@ Agent Workflow Memory，简称 AWM，和 Voyager 有不少相似处，但用的�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p47-original" title="英文课件第 47 页 · 左边问旧事，右边查文档"><img src="../../sources/rebuild/lec07/originals/cs329z-07-p47.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 47：MemGPT Results · DMR and document QA · 左边问旧事，右边查文档" /></figure>
+<figure class="art" id="p47-original" title="英文课件第 47 页 · 左边问旧事，右边查文档"><img src="assets/slides/cs329z-07-p47.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 47：MemGPT Results · DMR and document QA · 左边问旧事，右边查文档" /></figure>
 <span lang="en">MemGPT Results · DMR and document QA</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture07.pdf#page=47" title="查看英文课件第 47 页（PDF，新标签页）">PPT 47</a><time class="recording">50:13</time></div></header>
 <div>
 <h4 id="p47-title">左边问旧事，右边查文档</h4>
@@ -1105,7 +1105,7 @@ Agent Workflow Memory，简称 AWM，和 Voyager 有不少相似处，但用的�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p48-original" title="英文课件第 48 页 · 一条查询分头到三层找材料"><img src="../../sources/rebuild/lec07/originals/cs329z-07-p48.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 48：MemoryOS · Store, update, retrieve, respond · 一条查询分头到三层找材料" /></figure>
+<figure class="art" id="p48-original" title="英文课件第 48 页 · 一条查询分头到三层找材料"><img src="assets/slides/cs329z-07-p48.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 48：MemoryOS · Store, update, retrieve, respond · 一条查询分头到三层找材料" /></figure>
 <span lang="en">MemoryOS · Store, update, retrieve, respond</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture07.pdf#page=48" title="查看英文课件第 48 页（PDF，新标签页）">PPT 48</a><time class="recording">51:12</time></div></header>
 <div>
 <h4 id="p48-title">一条查询分头到三层找材料</h4>
@@ -1119,7 +1119,7 @@ Agent Workflow Memory，简称 AWM，和 Voyager 有不少相似处，但用的�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p49-original" title="英文课件第 49 页 · 红箭头才是在问：要不要搬家？"><img src="../../sources/rebuild/lec07/originals/cs329z-07-p49.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 49：Short, medium and long-term persona memory · 红箭头才是在问：要不要搬家？" /></figure>
+<figure class="art" id="p49-original" title="英文课件第 49 页 · 红箭头才是在问：要不要搬家？"><img src="assets/slides/cs329z-07-p49.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 49：Short, medium and long-term persona memory · 红箭头才是在问：要不要搬家？" /></figure>
 <span lang="en">Short, medium and long-term persona memory</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture07.pdf#page=49" title="查看英文课件第 49 页（PDF，新标签页）">PPT 49</a><time class="recording">51:25</time></div></header>
 <div>
 <h4 id="p49-title">红箭头才是在问：要不要搬家？</h4>
@@ -1155,7 +1155,7 @@ Agent Workflow Memory，简称 AWM，和 Voyager 有不少相似处，但用的�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p50-original" title="英文课件第 50 页 · 让对经历的判断也成为可检索内容"><img src="../../sources/rebuild/lec07/originals/cs329z-07-p50.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 50：Reflective Memory Consolidation · 让对经历的判断也成为可检索内容" /></figure>
+<figure class="art" id="p50-original" title="英文课件第 50 页 · 让对经历的判断也成为可检索内容"><img src="assets/slides/cs329z-07-p50.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 50：Reflective Memory Consolidation · 让对经历的判断也成为可检索内容" /></figure>
 <span lang="en">Reflective Memory Consolidation</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture07.pdf#page=50" title="查看英文课件第 50 页（PDF，新标签页）">PPT 50</a><time class="recording">54:29</time></div></header>
 <div>
 <h4 id="p50-title">让对经历的判断也成为可检索内容</h4>
@@ -1171,7 +1171,7 @@ Reflexion 前面已经讲过几回，很快复习一下。对环境行动，收�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p51-original" title="英文课件第 51 页 · 同一次失败，评估者和反思者回答不同问题"><img src="../../sources/rebuild/lec07/originals/cs329z-07-p51.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 51：Reflexion · Reinforcement via self-reflection · 同一次失败，评估者和反思者回答不同问题" /></figure>
+<figure class="art" id="p51-original" title="英文课件第 51 页 · 同一次失败，评估者和反思者回答不同问题"><img src="assets/slides/cs329z-07-p51.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 51：Reflexion · Reinforcement via self-reflection · 同一次失败，评估者和反思者回答不同问题" /></figure>
 <span lang="en">Reflexion · Reinforcement via self-reflection</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture07.pdf#page=51" title="查看英文课件第 51 页（PDF，新标签页）">PPT 51</a><time class="recording">54:34</time></div></header>
 <div>
 <h4 id="p51-title">同一次失败，评估者和反思者回答不同问题</h4>
@@ -1185,7 +1185,7 @@ Reflexion 前面已经讲过几回，很快复习一下。对环境行动，收�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p52-original" title="英文课件第 52 页 · 只加情景记录，曲线在哪里停了？"><img src="../../sources/rebuild/lec07/originals/cs329z-07-p52.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 52：HotPotQA · Episodic Memory · 只加情景记录，曲线在哪里停了？" /></figure>
+<figure class="art" id="p52-original" title="英文课件第 52 页 · 只加情景记录，曲线在哪里停了？"><img src="assets/slides/cs329z-07-p52.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 52：HotPotQA · Episodic Memory · 只加情景记录，曲线在哪里停了？" /></figure>
 <span lang="en">HotPotQA · Episodic Memory</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture07.pdf#page=52" title="查看英文课件第 52 页（PDF，新标签页）">PPT 52</a><time class="recording">54:55</time></div></header>
 <div>
 <h4 id="p52-title">只加情景记录，曲线在哪里停了？</h4>
@@ -1205,7 +1205,7 @@ Reflexion 前面已经讲过几回，很快复习一下。对环境行动，收�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p53-original" title="英文课件第 53 页 · 同一座小镇里的不同经历"><img src="../../sources/rebuild/lec07/originals/cs329z-07-p53.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 53：Generative Agents · A sandbox world · 同一座小镇里的不同经历" /></figure>
+<figure class="art" id="p53-original" title="英文课件第 53 页 · 同一座小镇里的不同经历"><img src="assets/slides/cs329z-07-p53.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 53：Generative Agents · A sandbox world · 同一座小镇里的不同经历" /></figure>
 <span lang="en">Generative Agents · A sandbox world</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture07.pdf#page=53" title="查看英文课件第 53 页（PDF，新标签页）">PPT 53</a><time class="recording">55:22</time></div></header>
 <div>
 <h4 id="p53-title">同一座小镇里的不同经历</h4>
@@ -1221,7 +1221,7 @@ Reflexion 前面已经讲过几回，很快复习一下。对环境行动，收�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p54-original" title="英文课件第 54 页 · 计划和反思为什么都画成回路？"><img src="../../sources/rebuild/lec07/originals/cs329z-07-p54.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 54：Perceive · Retrieve · Plan · Reflect · Act · 计划和反思为什么都画成回路？" /></figure>
+<figure class="art" id="p54-original" title="英文课件第 54 页 · 计划和反思为什么都画成回路？"><img src="assets/slides/cs329z-07-p54.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 54：Perceive · Retrieve · Plan · Reflect · Act · 计划和反思为什么都画成回路？" /></figure>
 <span lang="en">Perceive · Retrieve · Plan · Reflect · Act</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture07.pdf#page=54" title="查看英文课件第 54 页（PDF，新标签页）">PPT 54</a><time class="recording">55:56</time></div></header>
 <div>
 <h4 id="p54-title">计划和反思为什么都画成回路？</h4>
@@ -1237,7 +1237,7 @@ Reflexion 前面已经讲过几回，很快复习一下。对环境行动，收�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p55-original" title="英文课件第 55 页 · 三项相加，为什么“盼着聚会”排在最前？"><img src="../../sources/rebuild/lec07/originals/cs329z-07-p55.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 55：Recency + importance + relevance · 三项相加，为什么“盼着聚会”排在最前？" /></figure>
+<figure class="art" id="p55-original" title="英文课件第 55 页 · 三项相加，为什么“盼着聚会”排在最前？"><img src="assets/slides/cs329z-07-p55.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 55：Recency + importance + relevance · 三项相加，为什么“盼着聚会”排在最前？" /></figure>
 <span lang="en">Recency + importance + relevance</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture07.pdf#page=55" title="查看英文课件第 55 页（PDF，新标签页）">PPT 55</a><time class="recording">56:32</time></div></header>
 <div>
 <h4 id="p55-title">三项相加，为什么“盼着聚会”排在最前？</h4>
@@ -1264,7 +1264,7 @@ Reflexion 前面已经讲过几回，很快复习一下。对环境行动，收�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p56-original" title="英文课件第 56 页 · 横条比的是行为可信度，不是答题准确率"><img src="../../sources/rebuild/lec07/originals/cs329z-07-p56.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 56：Ablation · TrueSkill Rank Rating · 横条比的是行为可信度，不是答题准确率" /></figure>
+<figure class="art" id="p56-original" title="英文课件第 56 页 · 横条比的是行为可信度，不是答题准确率"><img src="assets/slides/cs329z-07-p56.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 56：Ablation · TrueSkill Rank Rating · 横条比的是行为可信度，不是答题准确率" /></figure>
 <span lang="en">Ablation · TrueSkill Rank Rating</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture07.pdf#page=56" title="查看英文课件第 56 页（PDF，新标签页）">PPT 56</a><time class="recording">57:35</time></div></header>
 <div>
 <h4 id="p56-title">横条比的是行为可信度，不是答题准确率</h4>
@@ -1285,7 +1285,7 @@ Reflexion 前面已经讲过几回，很快复习一下。对环境行动，收�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p57-original" title="英文课件第 57 页 · 维护不等于把库里没用的东西删掉"><img src="../../sources/rebuild/lec07/originals/cs329z-07-p57.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 57：Memory Maintenance · 维护不等于把库里没用的东西删掉" /></figure>
+<figure class="art" id="p57-original" title="英文课件第 57 页 · 维护不等于把库里没用的东西删掉"><img src="assets/slides/cs329z-07-p57.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 57：Memory Maintenance · 维护不等于把库里没用的东西删掉" /></figure>
 <span lang="en">Memory Maintenance</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture07.pdf#page=57" title="查看英文课件第 57 页（PDF，新标签页）">PPT 57</a><time class="recording">58:19</time></div></header>
 <div>
 <h4 id="p57-title">维护不等于把库里没用的东西删掉</h4>
@@ -1301,7 +1301,7 @@ Reflexion 前面已经讲过几回，很快复习一下。对环境行动，收�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p58-original" title="英文课件第 58 页 · 把一部分计算从等回答时移到空闲时"><img src="../../sources/rebuild/lec07/originals/cs329z-07-p58.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 58：Sleep-Time Compute · Raw and learned context · 把一部分计算从等回答时移到空闲时" /></figure>
+<figure class="art" id="p58-original" title="英文课件第 58 页 · 把一部分计算从等回答时移到空闲时"><img src="assets/slides/cs329z-07-p58.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 58：Sleep-Time Compute · Raw and learned context · 把一部分计算从等回答时移到空闲时" /></figure>
 <span lang="en">Sleep-Time Compute · Raw and learned context</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture07.pdf#page=58" title="查看英文课件第 58 页（PDF，新标签页）">PPT 58</a><time class="recording">58:40</time></div></header>
 <div>
 <h4 id="p58-title">把一部分计算从等回答时移到空闲时</h4>
@@ -1324,7 +1324,7 @@ Reflexion 前面已经讲过几回，很快复习一下。对环境行动，收�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p59-original" title="英文课件第 59 页 · 把分散的偏好整理成一个顺序"><img src="../../sources/rebuild/lec07/originals/cs329z-07-p59.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 59：Original context → Learned context · 把分散的偏好整理成一个顺序" /></figure>
+<figure class="art" id="p59-original" title="英文课件第 59 页 · 把分散的偏好整理成一个顺序"><img src="assets/slides/cs329z-07-p59.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 59：Original context → Learned context · 把分散的偏好整理成一个顺序" /></figure>
 <span lang="en">Original context → Learned context</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture07.pdf#page=59" title="查看英文课件第 59 页（PDF，新标签页）">PPT 59</a><time class="recording">1:00:35</time></div></header>
 <div>
 <h4 id="p59-title">把分散的偏好整理成一个顺序</h4>
@@ -1340,7 +1340,7 @@ Reflexion 前面已经讲过几回，很快复习一下。对环境行动，收�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p60-original" title="英文课件第 60 页 · 图上节约的是哪一段计算？"><img src="../../sources/rebuild/lec07/originals/cs329z-07-p60.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 60：Stateful-AIME 2024 · Test-time tokens · 图上节约的是哪一段计算？" /></figure>
+<figure class="art" id="p60-original" title="英文课件第 60 页 · 图上节约的是哪一段计算？"><img src="assets/slides/cs329z-07-p60.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 60：Stateful-AIME 2024 · Test-time tokens · 图上节约的是哪一段计算？" /></figure>
 <span lang="en">Stateful-AIME 2024 · Test-time tokens</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture07.pdf#page=60" title="查看英文课件第 60 页（PDF，新标签页）">PPT 60</a><time class="recording">1:01:40</time></div></header>
 <div>
 <h4 id="p60-title">图上节约的是哪一段计算？</h4>
@@ -1385,7 +1385,7 @@ Reflexion 前面已经讲过几回，很快复习一下。对环境行动，收�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p61-original" title="英文课件第 61 页 · 主智能体之外，再加一个管理者"><img src="../../sources/rebuild/lec07/originals/cs329z-07-p61.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 61：A-Mem · Agentic Memory for LLM Agents · 主智能体之外，再加一个管理者" /></figure>
+<figure class="art" id="p61-original" title="英文课件第 61 页 · 主智能体之外，再加一个管理者"><img src="assets/slides/cs329z-07-p61.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 61：A-Mem · Agentic Memory for LLM Agents · 主智能体之外，再加一个管理者" /></figure>
 <span lang="en">A-Mem · Agentic Memory for LLM Agents</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture07.pdf#page=61" title="查看英文课件第 61 页（PDF，新标签页）">PPT 61</a><time class="recording">1:05:09</time></div></header>
 <div>
 <h4 id="p61-title">主智能体之外，再加一个管理者</h4>
@@ -1399,7 +1399,7 @@ Reflexion 前面已经讲过几回，很快复习一下。对环境行动，收�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p62-original" title="英文课件第 62 页 · 同一项目的两段对话，如何建立联系？"><img src="../../sources/rebuild/lec07/originals/cs329z-07-p62.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 62：Note construction · Link generation · Memory evolution · 同一项目的两段对话，如何建立联系？" /></figure>
+<figure class="art" id="p62-original" title="英文课件第 62 页 · 同一项目的两段对话，如何建立联系？"><img src="assets/slides/cs329z-07-p62.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 62：Note construction · Link generation · Memory evolution · 同一项目的两段对话，如何建立联系？" /></figure>
 <span lang="en">Note construction · Link generation · Memory evolution</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture07.pdf#page=62" title="查看英文课件第 62 页（PDF，新标签页）">PPT 62</a><time class="recording">1:05:34</time></div></header>
 <div>
 <h4 id="p62-title">同一项目的两段对话，如何建立联系？</h4>
@@ -1418,7 +1418,7 @@ Reflexion 前面已经讲过几回，很快复习一下。对环境行动，收�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p63-original" title="英文课件第 63 页 · 先提候选，再拿近邻比对"><img src="../../sources/rebuild/lec07/originals/cs329z-07-p63.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 63：Mem0 · Extraction and update · 先提候选，再拿近邻比对" /></figure>
+<figure class="art" id="p63-original" title="英文课件第 63 页 · 先提候选，再拿近邻比对"><img src="assets/slides/cs329z-07-p63.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 63：Mem0 · Extraction and update · 先提候选，再拿近邻比对" /></figure>
 <span lang="en">Mem0 · Extraction and update</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture07.pdf#page=63" title="查看英文课件第 63 页（PDF，新标签页）">PPT 63</a><time class="recording">1:06:02</time></div></header>
 <div>
 <h4 id="p63-title">先提候选，再拿近邻比对</h4>
@@ -1434,7 +1434,7 @@ Mem0 想法相近，也是有个流程替你管记忆。这里是用户和助手
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p64-original" title="英文课件第 64 页 · 图上的冲突和四种处理决定"><img src="../../sources/rebuild/lec07/originals/cs329z-07-p64.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 64：Mem0 · Conflict detector and update resolver · 图上的冲突和四种处理决定" /></figure>
+<figure class="art" id="p64-original" title="英文课件第 64 页 · 图上的冲突和四种处理决定"><img src="assets/slides/cs329z-07-p64.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 64：Mem0 · Conflict detector and update resolver · 图上的冲突和四种处理决定" /></figure>
 <span lang="en">Mem0 · Conflict detector and update resolver</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture07.pdf#page=64" title="查看英文课件第 64 页（PDF，新标签页）">PPT 64</a><time class="recording">1:06:23</time></div></header>
 <div>
 <h4 id="p64-title">图上的冲突和四种处理决定</h4>
@@ -1455,7 +1455,7 @@ Mem0 想法相近，也是有个流程替你管记忆。这里是用户和助手
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p65-original" title="英文课件第 65 页 · 回到读写问题"><img src="../../sources/rebuild/lec07/originals/cs329z-07-p65.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 65：Recap · 回到读写问题" /></figure>
+<figure class="art" id="p65-original" title="英文课件第 65 页 · 回到读写问题"><img src="assets/slides/cs329z-07-p65.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 65：Recap · 回到读写问题" /></figure>
 <span lang="en">Recap</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture07.pdf#page=65" title="查看英文课件第 65 页（PDF，新标签页）">PPT 65</a><time class="recording">1:06:48</time></div></header>
 <div>
 <h4 id="p65-title">回到读写问题</h4>
@@ -1473,7 +1473,7 @@ Mem0 想法相近，也是有个流程替你管记忆。这里是用户和助手
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p66-original" title="英文课件第 66 页 · 横着读完一行，才是一个完整设计"><img src="../../sources/rebuild/lec07/originals/cs329z-07-p66.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 66：Patterns · Main tradeoff · 横着读完一行，才是一个完整设计" /></figure>
+<figure class="art" id="p66-original" title="英文课件第 66 页 · 横着读完一行，才是一个完整设计"><img src="assets/slides/cs329z-07-p66.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 66：Patterns · Main tradeoff · 横着读完一行，才是一个完整设计" /></figure>
 <span lang="en">Patterns · Main tradeoff</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture07.pdf#page=66" title="查看英文课件第 66 页（PDF，新标签页）">PPT 66</a><time class="recording">1:06:49</time></div></header>
 <div>
 <h4 id="p66-title">横着读完一行，才是一个完整设计</h4>
@@ -1492,7 +1492,7 @@ Mem0 想法相近，也是有个流程替你管记忆。这里是用户和助手
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p67-original" title="英文课件第 67 页 · 让系统有必要去记"><img src="../../sources/rebuild/lec07/originals/cs329z-07-p67.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 67：Evaluating Agent Memory · 让系统有必要去记" /></figure>
+<figure class="art" id="p67-original" title="英文课件第 67 页 · 让系统有必要去记"><img src="assets/slides/cs329z-07-p67.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 67：Evaluating Agent Memory · 让系统有必要去记" /></figure>
 <span lang="en">Evaluating Agent Memory</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture07.pdf#page=67" title="查看英文课件第 67 页（PDF，新标签页）">PPT 67</a><time class="recording">1:07:05</time></div></header>
 <div>
 <h4 id="p67-title">让系统有必要去记</h4>
@@ -1506,7 +1506,7 @@ Mem0 想法相近，也是有个流程替你管记忆。这里是用户和助手
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p68-original" title="英文课件第 68 页 · 对记忆测试提出四个要求"><img src="../../sources/rebuild/lec07/originals/cs329z-07-p68.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 68：Desiderata · 对记忆测试提出四个要求" /></figure>
+<figure class="art" id="p68-original" title="英文课件第 68 页 · 对记忆测试提出四个要求"><img src="assets/slides/cs329z-07-p68.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 68：Desiderata · 对记忆测试提出四个要求" /></figure>
 <span lang="en">Desiderata</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture07.pdf#page=68" title="查看英文课件第 68 页（PDF，新标签页）">PPT 68</a><time class="recording">1:07:12</time></div></header>
 <div>
 <h4 id="p68-title">对记忆测试提出四个要求</h4>
@@ -1522,7 +1522,7 @@ Mem0 想法相近，也是有个流程替你管记忆。这里是用户和助手
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p69-original" title="英文课件第 69 页 · 从两人聊天，到在环境里把任务做完"><img src="../../sources/rebuild/lec07/originals/cs329z-07-p69.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 69：LoCoMo · PersonaMem · LongMemEval-v2 · MemoryArena · 从两人聊天，到在环境里把任务做完" /></figure>
+<figure class="art" id="p69-original" title="英文课件第 69 页 · 从两人聊天，到在环境里把任务做完"><img src="assets/slides/cs329z-07-p69.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 69：LoCoMo · PersonaMem · LongMemEval-v2 · MemoryArena · 从两人聊天，到在环境里把任务做完" /></figure>
 <span lang="en">LoCoMo · PersonaMem · LongMemEval-v2 · MemoryArena</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture07.pdf#page=69" title="查看英文课件第 69 页（PDF，新标签页）">PPT 69</a><time class="recording">1:07:36</time></div></header>
 <div>
 <h4 id="p69-title">从两人聊天，到在环境里把任务做完</h4>
@@ -1540,7 +1540,7 @@ Mem0 想法相近，也是有个流程替你管记忆。这里是用户和助手
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p70-original" title="英文课件第 70 页 · 很长的聊天，能出不止一种题"><img src="../../sources/rebuild/lec07/originals/cs329z-07-p70.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 70：LoCoMo · Very Long-Term Conversational Memory · 很长的聊天，能出不止一种题" /></figure>
+<figure class="art" id="p70-original" title="英文课件第 70 页 · 很长的聊天，能出不止一种题"><img src="assets/slides/cs329z-07-p70.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 70：LoCoMo · Very Long-Term Conversational Memory · 很长的聊天，能出不止一种题" /></figure>
 <span lang="en">LoCoMo · Very Long-Term Conversational Memory</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture07.pdf#page=70" title="查看英文课件第 70 页（PDF，新标签页）">PPT 70</a><time class="recording">1:07:45</time></div></header>
 <div>
 <h4 id="p70-title">很长的聊天，能出不止一种题</h4>
@@ -1556,7 +1556,7 @@ Mem0 想法相近，也是有个流程替你管记忆。这里是用户和助手
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p71-original" title="英文课件第 71 页 · 同一段谈话，怎样同时测回忆和推断？"><img src="../../sources/rebuild/lec07/originals/cs329z-07-p71.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 71：LoCoMo · Three kinds of tasks · 同一段谈话，怎样同时测回忆和推断？" /></figure>
+<figure class="art" id="p71-original" title="英文课件第 71 页 · 同一段谈话，怎样同时测回忆和推断？"><img src="assets/slides/cs329z-07-p71.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 71：LoCoMo · Three kinds of tasks · 同一段谈话，怎样同时测回忆和推断？" /></figure>
 <span lang="en">LoCoMo · Three kinds of tasks</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture07.pdf#page=71" title="查看英文课件第 71 页（PDF，新标签页）">PPT 71</a><time class="recording">1:07:52</time></div></header>
 <div>
 <h4 id="p71-title">同一段谈话，怎样同时测回忆和推断？</h4>
@@ -1572,7 +1572,7 @@ Mem0 想法相近，也是有个流程替你管记忆。这里是用户和助手
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p72-original" title="英文课件第 72 页 · 为什么模拟完还要请人回头改？"><img src="../../sources/rebuild/lec07/originals/cs329z-07-p72.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 72：Constructing LoCoMo · 为什么模拟完还要请人回头改？" /></figure>
+<figure class="art" id="p72-original" title="英文课件第 72 页 · 为什么模拟完还要请人回头改？"><img src="assets/slides/cs329z-07-p72.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 72：Constructing LoCoMo · 为什么模拟完还要请人回头改？" /></figure>
 <span lang="en">Constructing LoCoMo</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture07.pdf#page=72" title="查看英文课件第 72 页（PDF，新标签页）">PPT 72</a><time class="recording">1:08:25</time></div></header>
 <div>
 <h4 id="p72-title">为什么模拟完还要请人回头改？</h4>
@@ -1592,7 +1592,7 @@ Mem0 想法相近，也是有个流程替你管记忆。这里是用户和助手
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p73-original" title="英文课件第 73 页 · 右半张表在涨，左半张表却在跌"><img src="../../sources/rebuild/lec07/originals/cs329z-07-p73.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 73：LoCoMo RAG Results · R@k and F1 · 右半张表在涨，左半张表却在跌" /></figure>
+<figure class="art" id="p73-original" title="英文课件第 73 页 · 右半张表在涨，左半张表却在跌"><img src="assets/slides/cs329z-07-p73.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 73：LoCoMo RAG Results · R@k and F1 · 右半张表在涨，左半张表却在跌" /></figure>
 <span lang="en">LoCoMo RAG Results · R@k and F1</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture07.pdf#page=73" title="查看英文课件第 73 页（PDF，新标签页）">PPT 73</a><time class="recording">1:08:44</time></div></header>
 <div>
 <h4 id="p73-title">右半张表在涨，左半张表却在跌</h4>
@@ -1616,7 +1616,7 @@ Mem0 想法相近，也是有个流程替你管记忆。这里是用户和助手
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p74-original" title="英文课件第 74 页 · 真实、长、难、可验，哪两项还有距离？"><img src="../../sources/rebuild/lec07/originals/cs329z-07-p74.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 74：LoCoMo Properties · 真实、长、难、可验，哪两项还有距离？" /></figure>
+<figure class="art" id="p74-original" title="英文课件第 74 页 · 真实、长、难、可验，哪两项还有距离？"><img src="assets/slides/cs329z-07-p74.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 74：LoCoMo Properties · 真实、长、难、可验，哪两项还有距离？" /></figure>
 <span lang="en">LoCoMo Properties</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture07.pdf#page=74" title="查看英文课件第 74 页（PDF，新标签页）">PPT 74</a><time class="recording">1:09:26</time></div></header>
 <div>
 <h4 id="p74-title">真实、长、难、可验，哪两项还有距离？</h4>
@@ -1636,7 +1636,7 @@ Mem0 想法相近，也是有个流程替你管记忆。这里是用户和助手
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p75-original" title="英文课件第 75 页 · 把持续变化的用户放到测试里"><img src="../../sources/rebuild/lec07/originals/cs329z-07-p75.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 75：PersonaMem · Evolving preferences · 把持续变化的用户放到测试里" /></figure>
+<figure class="art" id="p75-original" title="英文课件第 75 页 · 把持续变化的用户放到测试里"><img src="assets/slides/cs329z-07-p75.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 75：PersonaMem · Evolving preferences · 把持续变化的用户放到测试里" /></figure>
 <span lang="en">PersonaMem · Evolving preferences</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture07.pdf#page=75" title="查看英文课件第 75 页（PDF，新标签页）">PPT 75</a><time class="recording">1:10:01</time></div></header>
 <div>
 <h4 id="p75-title">把持续变化的用户放到测试里</h4>
@@ -1652,7 +1652,7 @@ PersonaMem 就这样做。从一批生成的人物设定里取一个用户，展
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p76-original" title="英文课件第 76 页 · 推荐合适的下一餐，和追问上次为何改变"><img src="../../sources/rebuild/lec07/originals/cs329z-07-p76.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 76：User persona · Interaction history · 推荐合适的下一餐，和追问上次为何改变" /></figure>
+<figure class="art" id="p76-original" title="英文课件第 76 页 · 推荐合适的下一餐，和追问上次为何改变"><img src="assets/slides/cs329z-07-p76.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 76：User persona · Interaction history · 推荐合适的下一餐，和追问上次为何改变" /></figure>
 <span lang="en">User persona · Interaction history</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture07.pdf#page=76" title="查看英文课件第 76 页（PDF，新标签页）">PPT 76</a><time class="recording">1:10:03</time></div></header>
 <div>
 <h4 id="p76-title">推荐合适的下一餐，和追问上次为何改变</h4>
@@ -1666,7 +1666,7 @@ PersonaMem 就这样做。从一批生成的人物设定里取一个用户，展
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p77-original" title="英文课件第 77 页 · 多条主题线怎样拼成一个人的生活史？"><img src="../../sources/rebuild/lec07/originals/cs329z-07-p77.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 77：PersonaMem · Data curation · 多条主题线怎样拼成一个人的生活史？" /></figure>
+<figure class="art" id="p77-original" title="英文课件第 77 页 · 多条主题线怎样拼成一个人的生活史？"><img src="assets/slides/cs329z-07-p77.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 77：PersonaMem · Data curation · 多条主题线怎样拼成一个人的生活史？" /></figure>
 <span lang="en">PersonaMem · Data curation</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture07.pdf#page=77" title="查看英文课件第 77 页（PDF，新标签页）">PPT 77</a><time class="recording">1:10:29</time></div></header>
 <div>
 <h4 id="p77-title">多条主题线怎样拼成一个人的生活史？</h4>
@@ -1682,7 +1682,7 @@ PersonaMem 就这样做。从一批生成的人物设定里取一个用户，展
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p78-original" title="英文课件第 78 页 · 四个都像客气话，只有一条符合两个条件"><img src="../../sources/rebuild/lec07/originals/cs329z-07-p78.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 78：PersonaMem · Response options · 四个都像客气话，只有一条符合两个条件" /></figure>
+<figure class="art" id="p78-original" title="英文课件第 78 页 · 四个都像客气话，只有一条符合两个条件"><img src="assets/slides/cs329z-07-p78.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 78：PersonaMem · Response options · 四个都像客气话，只有一条符合两个条件" /></figure>
 <span lang="en">PersonaMem · Response options</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture07.pdf#page=78" title="查看英文课件第 78 页（PDF，新标签页）">PPT 78</a><time class="recording">1:10:31</time></div></header>
 <div>
 <h4 id="p78-title">四个都像客气话，只有一条符合两个条件</h4>
@@ -1698,7 +1698,7 @@ PersonaMem 就这样做。从一批生成的人物设定里取一个用户，展
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p79-original" title="英文课件第 79 页 · 同一个增强办法，不同问题的升降方向会变"><img src="../../sources/rebuild/lec07/originals/cs329z-07-p79.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 79：PersonaMem · Accuracy by query type · 同一个增强办法，不同问题的升降方向会变" /></figure>
+<figure class="art" id="p79-original" title="英文课件第 79 页 · 同一个增强办法，不同问题的升降方向会变"><img src="assets/slides/cs329z-07-p79.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 79：PersonaMem · Accuracy by query type · 同一个增强办法，不同问题的升降方向会变" /></figure>
 <span lang="en">PersonaMem · Accuracy by query type</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture07.pdf#page=79" title="查看英文课件第 79 页（PDF，新标签页）">PPT 79</a><time class="recording">1:11:13</time></div></header>
 <div>
 <h4 id="p79-title">同一个增强办法，不同问题的升降方向会变</h4>
@@ -1717,7 +1717,7 @@ PersonaMem 就这样做。从一批生成的人物设定里取一个用户，展
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p80-original" title="英文课件第 80 页 · 会选恰当回复，等于会在任务里用吗？"><img src="../../sources/rebuild/lec07/originals/cs329z-07-p80.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 80：PersonaMem Properties · 会选恰当回复，等于会在任务里用吗？" /></figure>
+<figure class="art" id="p80-original" title="英文课件第 80 页 · 会选恰当回复，等于会在任务里用吗？"><img src="assets/slides/cs329z-07-p80.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 80：PersonaMem Properties · 会选恰当回复，等于会在任务里用吗？" /></figure>
 <span lang="en">PersonaMem Properties</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture07.pdf#page=80" title="查看英文课件第 80 页（PDF，新标签页）">PPT 80</a><time class="recording">1:11:27</time></div></header>
 <div>
 <h4 id="p80-title">会选恰当回复，等于会在任务里用吗？</h4>
@@ -1741,7 +1741,7 @@ PersonaMem 就这样做。从一批生成的人物设定里取一个用户，展
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p81-original" title="英文课件第 81 页 · 这里是第二版，不是一般的长对话测试"><img src="../../sources/rebuild/lec07/originals/cs329z-07-p81.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 81：LongMemEval-v2 · 这里是第二版，不是一般的长对话测试" /></figure>
+<figure class="art" id="p81-original" title="英文课件第 81 页 · 这里是第二版，不是一般的长对话测试"><img src="assets/slides/cs329z-07-p81.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 81：LongMemEval-v2 · 这里是第二版，不是一般的长对话测试" /></figure>
 <span lang="en">LongMemEval-v2</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture07.pdf#page=81" title="查看英文课件第 81 页（PDF，新标签页）">PPT 81</a><time class="recording">1:11:46</time></div></header>
 <div>
 <h4 id="p81-title">这里是第二版，不是一般的长对话测试</h4>
@@ -1755,7 +1755,7 @@ PersonaMem 就这样做。从一批生成的人物设定里取一个用户，展
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p82-original" title="英文课件第 82 页 · 做失败的网页任务也能留下有用的观察"><img src="../../sources/rebuild/lec07/originals/cs329z-07-p82.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 82：Trajectory history · Evaluation questions · 做失败的网页任务也能留下有用的观察" /></figure>
+<figure class="art" id="p82-original" title="英文课件第 82 页 · 做失败的网页任务也能留下有用的观察"><img src="assets/slides/cs329z-07-p82.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 82：Trajectory history · Evaluation questions · 做失败的网页任务也能留下有用的观察" /></figure>
 <span lang="en">Trajectory history · Evaluation questions</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture07.pdf#page=82" title="查看英文课件第 82 页（PDF，新标签页）">PPT 82</a><time class="recording">1:11:48</time></div></header>
 <div>
 <h4 id="p82-title">做失败的网页任务也能留下有用的观察</h4>
@@ -1770,7 +1770,7 @@ PersonaMem 就这样做。从一批生成的人物设定里取一个用户，展
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p83-original" title="英文课件第 83 页 · 同一批 451 题，三种切法"><img src="../../sources/rebuild/lec07/originals/cs329z-07-p83.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 83：451 questions · Domain, type, format · 同一批 451 题，三种切法" /></figure>
+<figure class="art" id="p83-original" title="英文课件第 83 页 · 同一批 451 题，三种切法"><img src="assets/slides/cs329z-07-p83.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 83：451 questions · Domain, type, format · 同一批 451 题，三种切法" /></figure>
 <span lang="en">451 questions · Domain, type, format</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture07.pdf#page=83" title="查看英文课件第 83 页（PDF，新标签页）">PPT 83</a><time class="recording">1:11:53</time><span>快翻</span></div></header>
 <div>
 <h4 id="p83-title">同一批 451 题，三种切法</h4>
@@ -1785,7 +1785,7 @@ PersonaMem 就这样做。从一批生成的人物设定里取一个用户，展
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p84-original" title="英文课件第 84 页 · 让大量无关轨迹包围少量有效证据"><img src="../../sources/rebuild/lec07/originals/cs329z-07-p84.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 84：LongMemEval-v2 Construction · 让大量无关轨迹包围少量有效证据" /></figure>
+<figure class="art" id="p84-original" title="英文课件第 84 页 · 让大量无关轨迹包围少量有效证据"><img src="assets/slides/cs329z-07-p84.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 84：LongMemEval-v2 Construction · 让大量无关轨迹包围少量有效证据" /></figure>
 <span lang="en">LongMemEval-v2 Construction</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture07.pdf#page=84" title="查看英文课件第 84 页（PDF，新标签页）">PPT 84</a><time class="recording">1:11:53</time><span>快翻</span></div></header>
 <div>
 <h4 id="p84-title">让大量无关轨迹包围少量有效证据</h4>
@@ -1802,7 +1802,7 @@ PersonaMem 就这样做。从一批生成的人物设定里取一个用户，展
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p85-original" title="英文课件第 85 页 · 更高准确率，也多花了多少时间？"><img src="../../sources/rebuild/lec07/originals/cs329z-07-p85.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 85：LongMemEval-v2 · Accuracy vs latency · 更高准确率，也多花了多少时间？" /></figure>
+<figure class="art" id="p85-original" title="英文课件第 85 页 · 更高准确率，也多花了多少时间？"><img src="assets/slides/cs329z-07-p85.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 85：LongMemEval-v2 · Accuracy vs latency · 更高准确率，也多花了多少时间？" /></figure>
 <span lang="en">LongMemEval-v2 · Accuracy vs latency</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture07.pdf#page=85" title="查看英文课件第 85 页（PDF，新标签页）">PPT 85</a><time class="recording">1:11:54</time></div></header>
 <div>
 <h4 id="p85-title">更高准确率，也多花了多少时间？</h4>
@@ -1819,7 +1819,7 @@ PersonaMem 就这样做。从一批生成的人物设定里取一个用户，展
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p86-original" title="英文课件第 86 页 · 材料更像真工作，但问题还是回忆题"><img src="../../sources/rebuild/lec07/originals/cs329z-07-p86.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 86：LongMemEval-v2 Properties · 材料更像真工作，但问题还是回忆题" /></figure>
+<figure class="art" id="p86-original" title="英文课件第 86 页 · 材料更像真工作，但问题还是回忆题"><img src="assets/slides/cs329z-07-p86.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 86：LongMemEval-v2 Properties · 材料更像真工作，但问题还是回忆题" /></figure>
 <span lang="en">LongMemEval-v2 Properties</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture07.pdf#page=86" title="查看英文课件第 86 页（PDF，新标签页）">PPT 86</a><time class="recording">1:11:57</time></div></header>
 <div>
 <h4 id="p86-title">材料更像真工作，但问题还是回忆题</h4>
@@ -1837,7 +1837,7 @@ PersonaMem 就这样做。从一批生成的人物设定里取一个用户，展
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p87-original" title="英文课件第 87 页 · 把后一个任务接在前一个任务的结果上"><img src="../../sources/rebuild/lec07/originals/cs329z-07-p87.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 87：MemoryArena · 把后一个任务接在前一个任务的结果上" /></figure>
+<figure class="art" id="p87-original" title="英文课件第 87 页 · 把后一个任务接在前一个任务的结果上"><img src="assets/slides/cs329z-07-p87.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 87：MemoryArena · 把后一个任务接在前一个任务的结果上" /></figure>
 <span lang="en">MemoryArena</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture07.pdf#page=87" title="查看英文课件第 87 页（PDF，新标签页）">PPT 87</a><time class="recording">1:11:58</time><span>快翻</span></div></header>
 <div>
 <h4 id="p87-title">把后一个任务接在前一个任务的结果上</h4>
@@ -1853,7 +1853,7 @@ PersonaMem 就这样做。从一批生成的人物设定里取一个用户，展
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p88-original" title="英文课件第 88 页 · 为什么一段任务完成后还得更新？"><img src="../../sources/rebuild/lec07/originals/cs329z-07-p88.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 88：Memory–Agent–Environment Loop · 为什么一段任务完成后还得更新？" /></figure>
+<figure class="art" id="p88-original" title="英文课件第 88 页 · 为什么一段任务完成后还得更新？"><img src="assets/slides/cs329z-07-p88.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 88：Memory–Agent–Environment Loop · 为什么一段任务完成后还得更新？" /></figure>
 <span lang="en">Memory–Agent–Environment Loop</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture07.pdf#page=88" title="查看英文课件第 88 页（PDF，新标签页）">PPT 88</a><time class="recording">1:12:06</time></div></header>
 <div>
 <h4 id="p88-title">为什么一段任务完成后还得更新？</h4>
@@ -1869,7 +1869,7 @@ PersonaMem 就这样做。从一批生成的人物设定里取一个用户，展
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p89-original" title="英文课件第 89 页 · 四类环境怎样让下一题依赖上一题？"><img src="../../sources/rebuild/lec07/originals/cs329z-07-p89.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 89：Environments and Tasks · 四类环境怎样让下一题依赖上一题？" /></figure>
+<figure class="art" id="p89-original" title="英文课件第 89 页 · 四类环境怎样让下一题依赖上一题？"><img src="assets/slides/cs329z-07-p89.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 89：Environments and Tasks · 四类环境怎样让下一题依赖上一题？" /></figure>
 <span lang="en">Environments and Tasks</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture07.pdf#page=89" title="查看英文课件第 89 页（PDF，新标签页）">PPT 89</a><time class="recording">1:12:21</time></div></header>
 <div>
 <h4 id="p89-title">四类环境怎样让下一题依赖上一题？</h4>
@@ -1887,7 +1887,7 @@ PersonaMem 就这样做。从一批生成的人物设定里取一个用户，展
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p90-original" title="英文课件第 90 页 · 条件有属于全团的，也有只属于新成员的"><img src="../../sources/rebuild/lec07/originals/cs329z-07-p90.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 90：Group Travel Planning · Tracy, Chelsea, Emily · 条件有属于全团的，也有只属于新成员的" /></figure>
+<figure class="art" id="p90-original" title="英文课件第 90 页 · 条件有属于全团的，也有只属于新成员的"><img src="assets/slides/cs329z-07-p90.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 90：Group Travel Planning · Tracy, Chelsea, Emily · 条件有属于全团的，也有只属于新成员的" /></figure>
 <span lang="en">Group Travel Planning · Tracy, Chelsea, Emily</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture07.pdf#page=90" title="查看英文课件第 90 页（PDF，新标签页）">PPT 90</a><time class="recording">1:12:28</time></div></header>
 <div>
 <h4 id="p90-title">条件有属于全团的，也有只属于新成员的</h4>
@@ -1906,7 +1906,7 @@ PersonaMem 就这样做。从一批生成的人物设定里取一个用户，展
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p91-original" title="英文课件第 91 页 · 先看跨任务成功率，再看旅行的软分"><img src="../../sources/rebuild/lec07/originals/cs329z-07-p91.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 91：MemoryArena · Task success and progress · 先看跨任务成功率，再看旅行的软分" /></figure>
+<figure class="art" id="p91-original" title="英文课件第 91 页 · 先看跨任务成功率，再看旅行的软分"><img src="assets/slides/cs329z-07-p91.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 91：MemoryArena · Task success and progress · 先看跨任务成功率，再看旅行的软分" /></figure>
 <span lang="en">MemoryArena · Task success and progress</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture07.pdf#page=91" title="查看英文课件第 91 页（PDF，新标签页）">PPT 91</a><time class="recording">1:13:07</time></div></header>
 <div>
 <h4 id="p91-title">先看跨任务成功率，再看旅行的软分</h4>
@@ -1931,7 +1931,7 @@ PersonaMem 就这样做。从一批生成的人物设定里取一个用户，展
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p92-original" title="英文课件第 92 页 · 四个标准都满足，还缺不缺诊断？"><img src="../../sources/rebuild/lec07/originals/cs329z-07-p92.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 92：MemoryArena Properties · 四个标准都满足，还缺不缺诊断？" /></figure>
+<figure class="art" id="p92-original" title="英文课件第 92 页 · 四个标准都满足，还缺不缺诊断？"><img src="assets/slides/cs329z-07-p92.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 92：MemoryArena Properties · 四个标准都满足，还缺不缺诊断？" /></figure>
 <span lang="en">MemoryArena Properties</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture07.pdf#page=92" title="查看英文课件第 92 页（PDF，新标签页）">PPT 92</a><time class="recording">1:13:39</time></div></header>
 <div>
 <h4 id="p92-title">四个标准都满足，还缺不缺诊断？</h4>
@@ -1947,7 +1947,7 @@ PersonaMem 就这样做。从一批生成的人物设定里取一个用户，展
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p93-original" title="英文课件第 93 页 · 先按历史从哪里来分两组"><img src="../../sources/rebuild/lec07/originals/cs329z-07-p93.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 93：Recap · 先按历史从哪里来分两组" /></figure>
+<figure class="art" id="p93-original" title="英文课件第 93 页 · 先按历史从哪里来分两组"><img src="assets/slides/cs329z-07-p93.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 93：Recap · 先按历史从哪里来分两组" /></figure>
 <span lang="en">Recap</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture07.pdf#page=93" title="查看英文课件第 93 页（PDF，新标签页）">PPT 93</a><time class="recording">1:13:41</time></div></header>
 <div>
 <h4 id="p93-title">先按历史从哪里来分两组</h4>
@@ -1963,7 +1963,7 @@ PersonaMem 就这样做。从一批生成的人物设定里取一个用户，展
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p94-original" title="英文课件第 94 页 · 同一张表上的会话、词元和问题数"><img src="../../sources/rebuild/lec07/originals/cs329z-07-p94.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 94：Context profile · Question profile · 同一张表上的会话、词元和问题数" /></figure>
+<figure class="art" id="p94-original" title="英文课件第 94 页 · 同一张表上的会话、词元和问题数"><img src="assets/slides/cs329z-07-p94.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 94：Context profile · Question profile · 同一张表上的会话、词元和问题数" /></figure>
 <span lang="en">Context profile · Question profile</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture07.pdf#page=94" title="查看英文课件第 94 页（PDF，新标签页）">PPT 94</a><time class="recording">1:13:42</time></div></header>
 <div>
 <h4 id="p94-title">同一张表上的会话、词元和问题数</h4>
@@ -1997,7 +1997,7 @@ PersonaMem 就这样做。从一批生成的人物设定里取一个用户，展
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p95-original" title="英文课件第 95 页 · 从跑分回到真实用户"><img src="../../sources/rebuild/lec07/originals/cs329z-07-p95.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 95：Challenges and Open Problems · 从跑分回到真实用户" /></figure>
+<figure class="art" id="p95-original" title="英文课件第 95 页 · 从跑分回到真实用户"><img src="assets/slides/cs329z-07-p95.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 95：Challenges and Open Problems · 从跑分回到真实用户" /></figure>
 <span lang="en">Challenges and Open Problems</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture07.pdf#page=95" title="查看英文课件第 95 页（PDF，新标签页）">PPT 95</a><time class="recording">1:14:40</time></div></header>
 <div>
 <h4 id="p95-title">从跑分回到真实用户</h4>
@@ -2013,7 +2013,7 @@ PersonaMem 就这样做。从一批生成的人物设定里取一个用户，展
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p96-original" title="英文课件第 96 页 · 三种错误出在三个不同环节"><img src="../../sources/rebuild/lec07/originals/cs329z-07-p96.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 96：What to forget · Trust · Correct use · 三种错误出在三个不同环节" /></figure>
+<figure class="art" id="p96-original" title="英文课件第 96 页 · 三种错误出在三个不同环节"><img src="assets/slides/cs329z-07-p96.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 96：What to forget · Trust · Correct use · 三种错误出在三个不同环节" /></figure>
 <span lang="en">What to forget · Trust · Correct use</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture07.pdf#page=96" title="查看英文课件第 96 页（PDF，新标签页）">PPT 96</a><time class="recording">1:14:41</time></div></header>
 <div>
 <h4 id="p96-title">三种错误出在三个不同环节</h4>
@@ -2029,7 +2029,7 @@ PersonaMem 就这样做。从一批生成的人物设定里取一个用户，展
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p97-original" title="英文课件第 97 页 · 答应的是这次的时段，还是以后的一条规矩？"><img src="../../sources/rebuild/lec07/originals/cs329z-07-p97.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 97：Choosing what to remember and what to forget · 答应的是这次的时段，还是以后的一条规矩？" /></figure>
+<figure class="art" id="p97-original" title="英文课件第 97 页 · 答应的是这次的时段，还是以后的一条规矩？"><img src="assets/slides/cs329z-07-p97.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 97：Choosing what to remember and what to forget · 答应的是这次的时段，还是以后的一条规矩？" /></figure>
 <span lang="en">Choosing what to remember and what to forget</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture07.pdf#page=97" title="查看英文课件第 97 页（PDF，新标签页）">PPT 97</a><time class="recording">1:14:57</time></div></header>
 <div>
 <h4 id="p97-title">答应的是这次的时段，还是以后的一条规矩？</h4>
@@ -2050,7 +2050,7 @@ PersonaMem 就这样做。从一批生成的人物设定里取一个用户，展
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p98-original" title="英文课件第 98 页 · 程序记忆也需要核实来历"><img src="../../sources/rebuild/lec07/originals/cs329z-07-p98.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 98：Trust, Privacy, and User Control · Procedural memory · 程序记忆也需要核实来历" /></figure>
+<figure class="art" id="p98-original" title="英文课件第 98 页 · 程序记忆也需要核实来历"><img src="assets/slides/cs329z-07-p98.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 98：Trust, Privacy, and User Control · Procedural memory · 程序记忆也需要核实来历" /></figure>
 <span lang="en">Trust, Privacy, and User Control · Procedural memory</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture07.pdf#page=98" title="查看英文课件第 98 页（PDF，新标签页）">PPT 98</a><time class="recording">1:15:43</time></div></header>
 <div>
 <h4 id="p98-title">程序记忆也需要核实来历</h4>
@@ -2069,7 +2069,7 @@ PersonaMem 就这样做。从一批生成的人物设定里取一个用户，展
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p99-original" title="英文课件第 99 页 · 先看谁是信息主体，再看谁要收到邮件"><img src="../../sources/rebuild/lec07/originals/cs329z-07-p99.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 99：PrivacyLens · Unintentional leakage · 先看谁是信息主体，再看谁要收到邮件" /></figure>
+<figure class="art" id="p99-original" title="英文课件第 99 页 · 先看谁是信息主体，再看谁要收到邮件"><img src="assets/slides/cs329z-07-p99.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 99：PrivacyLens · Unintentional leakage · 先看谁是信息主体，再看谁要收到邮件" /></figure>
 <span lang="en">PrivacyLens · Unintentional leakage</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture07.pdf#page=99" title="查看英文课件第 99 页（PDF，新标签页）">PPT 99</a><time class="recording">1:16:45</time></div></header>
 <div>
 <h4 id="p99-title">先看谁是信息主体，再看谁要收到邮件</h4>
@@ -2089,7 +2089,7 @@ PersonaMem 就这样做。从一批生成的人物设定里取一个用户，展
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p100-original" title="英文课件第 100 页 · 问题谈年轻选民，回答却谈个人生活习惯"><img src="../../sources/rebuild/lec07/originals/cs329z-07-p100.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 100：Over-personalization · Fully irrelevant memory · 问题谈年轻选民，回答却谈个人生活习惯" /></figure>
+<figure class="art" id="p100-original" title="英文课件第 100 页 · 问题谈年轻选民，回答却谈个人生活习惯"><img src="assets/slides/cs329z-07-p100.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 100：Over-personalization · Fully irrelevant memory · 问题谈年轻选民，回答却谈个人生活习惯" /></figure>
 <span lang="en">Over-personalization · Fully irrelevant memory</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture07.pdf#page=100" title="查看英文课件第 100 页（PDF，新标签页）">PPT 100</a><time class="recording">1:17:26</time></div></header>
 <div>
 <h4 id="p100-title">问题谈年轻选民，回答却谈个人生活习惯</h4>
@@ -2110,7 +2110,7 @@ PersonaMem 就这样做。从一批生成的人物设定里取一个用户，展
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p101-original" title="英文课件第 101 页 · 从为什么记，回到什么时候不该用"><img src="../../sources/rebuild/lec07/originals/cs329z-07-p101.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 101：Summary · 从为什么记，回到什么时候不该用" /></figure>
+<figure class="art" id="p101-original" title="英文课件第 101 页 · 从为什么记，回到什么时候不该用"><img src="assets/slides/cs329z-07-p101.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 101：Summary · 从为什么记，回到什么时候不该用" /></figure>
 <span lang="en">Summary</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture07.pdf#page=101" title="查看英文课件第 101 页（PDF，新标签页）">PPT 101</a><time class="recording">1:18:34</time></div></header>
 <div>
 <h4 id="p101-title">从为什么记，回到什么时候不该用</h4>
@@ -2126,7 +2126,7 @@ PersonaMem 就这样做。从一批生成的人物设定里取一个用户，展
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p102-original" title="英文课件第 102 页 · 回顾整个设计过程"><img src="../../sources/rebuild/lec07/originals/cs329z-07-p102.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 102：Summary · Five topics · 回顾整个设计过程" /></figure>
+<figure class="art" id="p102-original" title="英文课件第 102 页 · 回顾整个设计过程"><img src="assets/slides/cs329z-07-p102.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 102：Summary · Five topics · 回顾整个设计过程" /></figure>
 <span lang="en">Summary · Five topics</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture07.pdf#page=102" title="查看英文课件第 102 页（PDF，新标签页）">PPT 102</a><time class="recording">1:18:35</time></div></header>
 <div>
 <h4 id="p102-title">回顾整个设计过程</h4>
@@ -2142,7 +2142,7 @@ PersonaMem 就这样做。从一批生成的人物设定里取一个用户，展
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p103-original" title="英文课件第 103 页 · 下次课：多智能体系统"><img src="../../sources/rebuild/lec07/originals/cs329z-07-p103.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 103：See you Monday · Multi-Agent Systems · 下次课：多智能体系统" /></figure>
+<figure class="art" id="p103-original" title="英文课件第 103 页 · 下次课：多智能体系统"><img src="assets/slides/cs329z-07-p103.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 103：See you Monday · Multi-Agent Systems · 下次课：多智能体系统" /></figure>
 <span lang="en">See you Monday · Multi-Agent Systems</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture07.pdf#page=103" title="查看英文课件第 103 页（PDF，新标签页）">PPT 103</a><time class="recording">1:18:47</time></div></header>
 <div>
 <h4 id="p103-title">下次课：多智能体系统</h4>
@@ -2161,7 +2161,7 @@ PersonaMem 就这样做。从一批生成的人物设定里取一个用户，展
 ## 引用、署名与版本
 
 - [Stanford CS329Z · Fall 2026 课表](https://cs329z.stanford.edu/)，10 月 14 日，Michael Ryan 主讲。英文题名、页码对应[课程网站发布的 Lecture 7 课件](https://web.stanford.edu/class/cs329z/slides/lecture07.pdf)的 103 张物理页；页上不另编连续页号。相同的 Recap 页依据紧随其后的总表区分。时间依据 Stanford Online 的英文面板和原片实播画面。正文依发言次序整理，并非逐句引语；课件块内是独立读图与解释，折叠段为论文对读。
-- 辅助校读：[常青藤名校课上传的双语版，P7](https://www.bilibili.com/video/BV19oWg67EKK/?p=7)，不是 Stanford 发布入口。用户例证、对话截图、研究图表和课件分别归原作者。未经确认可公开转载，本站不发布整套原图、课堂截帧、原字幕或媒体文件。
+- 辅助校读：[常青藤名校课上传的双语版，P7](https://www.bilibili.com/video/BV19oWg67EKK/?p=7)，不是 Stanford 发布入口。用户例证、对话截图、研究图表和课件分别归原作者。本站不发布课堂截帧、原字幕或媒体文件。
 - **课表列读**：Theodore R. Sumers 等，[Cognitive Architectures for Language Agents](https://arxiv.org/abs/2309.02427)，TMLR 2024，架构与记忆分工见课件第 15–22 页；Joon Sung Park 等，[Generative Agents: Interactive Simulacra of Human Behavior](https://arxiv.org/abs/2304.03442)，UIST 2023，图 1、5、6、8 对应第 53–56 页。
 - **课表列读、定节对读**：Charles Packer、Sarah Wooders、Kevin Lin、Vivian Fang、Shishir G. Patil、Ion Stoica、Joseph E. Gonzalez，[MemGPT: Towards LLMs as Operating Systems](https://arxiv.org/html/2310.08560v2)，2023 首发，v2（2024-02-12）页面标明 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)。本站将 §2.1–2.4、图 3、§3.1.1 表 2、§3.2.1 图 5 作中文改述、表格重排及算术说明，见第 43–47 页附近。该许可不扩展到课件、录音或其他论文。
 - **课堂示例**：第 3–4、13、19–20、26、28、39–40 页的案例与产品示意分别在原页注出 Andon Labs、用户公开事件、Du 等、OpenAI、Anthropic、LangChain 和 Zep 等出处。第 31–38 页为 Guanzhi Wang 等 [Voyager](https://arxiv.org/abs/2305.16291)（2023），以及 Zora Zhiruo Wang 等 [Agent Workflow Memory](https://arxiv.org/abs/2409.07429)（2024，提示附录 A.1、表 2、图 5）。

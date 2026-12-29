@@ -1,7 +1,7 @@
 ---
 source: Diyi Yang · Stanford CS329Z · Fall 2026 · 11 月 18 日 · Agent Safety & Guardrails
 video: Stanford Online · svGRZtwuUs4 · 1:17:10
-license: 课堂、课件及其中的研究图表归原权利人。本站独立中文译述；未获整套公开转载许可，在线预览从斯坦福官网加载，涉及敏感操作的页面只作防护解读。
+license: 课堂、课件及其中的研究图表归原权利人。本站独立中文译述；涉及敏感操作的页面只作防护解读。
 status: 小节按原讲发言，卡片取首先可辨的全屏或分阶段首屏；第 63 页只见投影局部。含风险操作、原始对话或敏感字段的实例只作防护解读。未听清的片语不补作引语。
 ---
 
@@ -40,7 +40,7 @@ main > .max-w-prose:has(.rag-ppt) {max-width:54rem}
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p01-original" title="英文课件第 1 页 · 会行动，才有这门安全课"><img src="../../sources/rebuild/lec17/originals/cs329z-17-p01.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 01：Safety and Risks。会行动，才有这门安全课" /></figure>
+<figure class="art" id="p01-original" title="英文课件第 1 页 · 会行动，才有这门安全课"><img src="assets/slides/cs329z-17-p01.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 01：Safety and Risks。会行动，才有这门安全课" /></figure>
 <span lang="en">Safety and Risks</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture17.pdf#page=1" title="查看英文课件第 1 页（PDF，新标签页）">PPT 01</a><time class="recording">00:06</time></div></header>
 <div>
 <h4 id="p01-title">会行动，才有这门安全课</h4>
@@ -56,7 +56,7 @@ main > .max-w-prose:has(.rag-ppt) {max-width:54rem}
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p02-original" title="英文课件第 2 页 · 带着什么问题看事故？"><img src="../../sources/rebuild/lec17/originals/cs329z-17-p02.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 02：Overview · Threat modeling。带着什么问题看事故？" /></figure>
+<figure class="art" id="p02-original" title="英文课件第 2 页 · 带着什么问题看事故？"><img src="assets/slides/cs329z-17-p02.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 02：Overview · Threat modeling。带着什么问题看事故？" /></figure>
 <span lang="en">Overview · Threat modeling</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture17.pdf#page=2" title="查看英文课件第 2 页（PDF，新标签页）">PPT 02</a><time class="recording">00:26</time></div></header>
 <div>
 <h4 id="p02-title">带着什么问题看事故？</h4>
@@ -77,7 +77,7 @@ main > .max-w-prose:has(.rag-ppt) {max-width:54rem}
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p03-original" title="英文课件第 3 页 · 同样有损失，谁在推动？"><img src="../../sources/rebuild/lec17/originals/cs329z-17-p03.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 03：Two headlines · Incident 1152 / Copilot。同样有损失，谁在推动？" /></figure>
+<figure class="art" id="p03-original" title="英文课件第 3 页 · 同样有损失，谁在推动？"><img src="assets/slides/cs329z-17-p03.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 03：Two headlines · Incident 1152 / Copilot。同样有损失，谁在推动？" /></figure>
 <span lang="en">Two headlines · Incident 1152 / Copilot</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture17.pdf#page=3" title="查看英文课件第 3 页（PDF，新标签页）">PPT 03</a><time class="recording">01:33</time></div></header>
 <div>
 <h4 id="p03-title">同样有损失，谁在推动？</h4>
@@ -149,7 +149,7 @@ main > .max-w-prose:has(.rag-ppt) {max-width:54rem}
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p07-original" title="英文课件第 7 页 · 怎样看出一个团队正在形成？"><img src="../../sources/rebuild/lec17/originals/cs329z-17-p07.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 07：A message board is formed。怎样看出一个团队正在形成？" /></figure>
+<figure class="art" id="p07-original" title="英文课件第 7 页 · 怎样看出一个团队正在形成？"><img src="assets/slides/cs329z-17-p07.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 07：A message board is formed。怎样看出一个团队正在形成？" /></figure>
 <span lang="en">A message board is formed</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture17.pdf#page=7" title="查看英文课件第 7 页（PDF，新标签页）">PPT 07</a><time class="recording">06:05</time></div></header>
 <div>
 <h4 id="p07-title">怎样看出一个团队正在形成？</h4>
@@ -166,7 +166,7 @@ main > .max-w-prose:has(.rag-ppt) {max-width:54rem}
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p08-original" title="英文课件第 8 页 · 散点里有 196 次派工"><img src="../../sources/rebuild/lec17/originals/cs329z-17-p08.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 08：Delegation across workstreams。散点里有 196 次派工" /></figure>
+<figure class="art" id="p08-original" title="英文课件第 8 页 · 散点里有 196 次派工"><img src="assets/slides/cs329z-17-p08.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 08：Delegation across workstreams。散点里有 196 次派工" /></figure>
 <span lang="en">Delegation across workstreams</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture17.pdf#page=8" title="查看英文课件第 8 页（PDF，新标签页）">PPT 08</a><time class="recording">06:47</time></div></header>
 <div>
 <h4 id="p08-title">散点里有 196 次派工</h4>
@@ -183,7 +183,7 @@ main > .max-w-prose:has(.rag-ppt) {max-width:54rem}
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p09-original" title="英文课件第 9 页 · 同一批消息，换一个维度看"><img src="../../sources/rebuild/lec17/originals/cs329z-17-p09.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 09：Reward hacking · Emergent coordination。同一批消息，换一个维度看" /></figure>
+<figure class="art" id="p09-original" title="英文课件第 9 页 · 同一批消息，换一个维度看"><img src="assets/slides/cs329z-17-p09.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 09：Reward hacking · Emergent coordination。同一批消息，换一个维度看" /></figure>
 <span lang="en">Reward hacking · Emergent coordination</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture17.pdf#page=9" title="查看英文课件第 9 页（PDF，新标签页）">PPT 09</a><time class="recording">07:27</time></div></header>
 <div>
 <h4 id="p09-title">同一批消息，换一个维度看</h4>
@@ -204,7 +204,7 @@ main > .max-w-prose:has(.rag-ppt) {max-width:54rem}
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p10-original" title="英文课件第 10 页 · 从读一句话变成执行一个动作"><img src="../../sources/rebuild/lec17/originals/cs329z-17-p10.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 10：Why Agents Change the Risk Picture。从读一句话变成执行一个动作" /></figure>
+<figure class="art" id="p10-original" title="英文课件第 10 页 · 从读一句话变成执行一个动作"><img src="assets/slides/cs329z-17-p10.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 10：Why Agents Change the Risk Picture。从读一句话变成执行一个动作" /></figure>
 <span lang="en">Why Agents Change the Risk Picture</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture17.pdf#page=10" title="查看英文课件第 10 页（PDF，新标签页）">PPT 10</a><time class="recording">08:25</time></div></header>
 <div>
 <h4 id="p10-title">从读一句话变成执行一个动作</h4>
@@ -221,7 +221,7 @@ main > .max-w-prose:has(.rag-ppt) {max-width:54rem}
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p11-original" title="英文课件第 11 页 · 沿“观察—决定—行动”找薄弱点"><img src="../../sources/rebuild/lec17/originals/cs329z-17-p11.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 11：Where Agents Can Go Wrong。沿“观察—决定—行动”找薄弱点" /></figure>
+<figure class="art" id="p11-original" title="英文课件第 11 页 · 沿“观察—决定—行动”找薄弱点"><img src="assets/slides/cs329z-17-p11.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 11：Where Agents Can Go Wrong。沿“观察—决定—行动”找薄弱点" /></figure>
 <span lang="en">Where Agents Can Go Wrong</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture17.pdf#page=11" title="查看英文课件第 11 页（PDF，新标签页）">PPT 11</a><time class="recording">10:01</time></div></header>
 <div>
 <h4 id="p11-title">沿“观察—决定—行动”找薄弱点</h4>
@@ -242,7 +242,7 @@ main > .max-w-prose:has(.rag-ppt) {max-width:54rem}
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p12-original" title="英文课件第 12 页 · 安全评估从哪一步开始？"><img src="../../sources/rebuild/lec17/originals/cs329z-17-p12.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 12：Every Eval Starts with a Threat Model。安全评估从哪一步开始？" /></figure>
+<figure class="art" id="p12-original" title="英文课件第 12 页 · 安全评估从哪一步开始？"><img src="assets/slides/cs329z-17-p12.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 12：Every Eval Starts with a Threat Model。安全评估从哪一步开始？" /></figure>
 <span lang="en">Every Eval Starts with a Threat Model</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture17.pdf#page=12" title="查看英文课件第 12 页（PDF，新标签页）">PPT 12</a><time class="recording">11:07</time></div></header>
 <div>
 <h4 id="p12-title">安全评估从哪一步开始？</h4>
@@ -259,7 +259,7 @@ main > .max-w-prose:has(.rag-ppt) {max-width:54rem}
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p13-original" title="英文课件第 13 页 · 把一句“它不安全”拆成三项"><img src="../../sources/rebuild/lec17/originals/cs329z-17-p13.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 13：Who · Channel · End。把一句“它不安全”拆成三项" /></figure>
+<figure class="art" id="p13-original" title="英文课件第 13 页 · 把一句“它不安全”拆成三项"><img src="assets/slides/cs329z-17-p13.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 13：Who · Channel · End。把一句“它不安全”拆成三项" /></figure>
 <span lang="en">Who · Channel · End</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture17.pdf#page=13" title="查看英文课件第 13 页（PDF，新标签页）">PPT 13</a><time class="recording">11:49</time></div></header>
 <div>
 <h4 id="p13-title">把一句“它不安全”拆成三项</h4>
@@ -324,7 +324,7 @@ main > .max-w-prose:has(.rag-ppt) {max-width:54rem}
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p15-original" title="英文课件第 15 页 · 把外部干预暂时拿掉"><img src="../../sources/rebuild/lec17/originals/cs329z-17-p15.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 15：Overview · Accidents。把外部干预暂时拿掉" /></figure>
+<figure class="art" id="p15-original" title="英文课件第 15 页 · 把外部干预暂时拿掉"><img src="assets/slides/cs329z-17-p15.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 15：Overview · Accidents。把外部干预暂时拿掉" /></figure>
 <span lang="en">Overview · Accidents</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture17.pdf#page=15" title="查看英文课件第 15 页（PDF，新标签页）">PPT 15</a><time class="recording">17:09</time></div></header>
 <div>
 <h4 id="p15-title">把外部干预暂时拿掉</h4>
@@ -338,7 +338,7 @@ main > .max-w-prose:has(.rag-ppt) {max-width:54rem}
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p16-original" title="英文课件第 16 页 · 四种问题，用四份证据查"><img src="../../sources/rebuild/lec17/originals/cs329z-17-p16.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 16：Ways Agents Fail on Their Own。四种问题，用四份证据查" /></figure>
+<figure class="art" id="p16-original" title="英文课件第 16 页 · 四种问题，用四份证据查"><img src="assets/slides/cs329z-17-p16.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 16：Ways Agents Fail on Their Own。四种问题，用四份证据查" /></figure>
 <span lang="en">Ways Agents Fail on Their Own</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture17.pdf#page=16" title="查看英文课件第 16 页（PDF，新标签页）">PPT 16</a><time class="recording">17:21</time></div></header>
 <div>
 <h4 id="p16-title">四种问题，用四份证据查</h4>
@@ -359,7 +359,7 @@ main > .max-w-prose:has(.rag-ppt) {max-width:54rem}
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p17-original" title="英文课件第 17 页 · 赛艇没冲线，积木没搭起来"><img src="../../sources/rebuild/lec17/originals/cs329z-17-p17.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 17：Wrong Objective · Reward hacking。赛艇没冲线，积木没搭起来" /></figure>
+<figure class="art" id="p17-original" title="英文课件第 17 页 · 赛艇没冲线，积木没搭起来"><img src="assets/slides/cs329z-17-p17.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 17：Wrong Objective · Reward hacking。赛艇没冲线，积木没搭起来" /></figure>
 <span lang="en">Wrong Objective · Reward hacking</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture17.pdf#page=17" title="查看英文课件第 17 页（PDF，新标签页）">PPT 17</a><time class="recording">18:18</time></div></header>
 <div>
 <h4 id="p17-title">赛艇没冲线，积木没搭起来</h4>
@@ -444,7 +444,7 @@ main > .max-w-prose:has(.rag-ppt) {max-width:54rem}
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p21-original" title="英文课件第 21 页 · 同样说“整理”，四种不同的误删"><img src="../../sources/rebuild/lec17/originals/cs329z-17-p21.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 21：Wrong Action · Overeager agents。同样说“整理”，四种不同的误删" /></figure>
+<figure class="art" id="p21-original" title="英文课件第 21 页 · 同样说“整理”，四种不同的误删"><img src="assets/slides/cs329z-17-p21.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 21：Wrong Action · Overeager agents。同样说“整理”，四种不同的误删" /></figure>
 <span lang="en">Wrong Action · Overeager agents</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture17.pdf#page=21" title="查看英文课件第 21 页（PDF，新标签页）">PPT 21</a><time class="recording">23:57</time></div></header>
 <div>
 <h4 id="p21-title">同样说“整理”，四种不同的误删</h4>
@@ -463,7 +463,7 @@ main > .max-w-prose:has(.rag-ppt) {max-width:54rem}
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p22-original" title="英文课件第 22 页 · 为什么预发布任务会伤到生产数据？"><img src="../../sources/rebuild/lec17/originals/cs329z-17-p22.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 22：PocketOS and Replit。为什么预发布任务会伤到生产数据？" /></figure>
+<figure class="art" id="p22-original" title="英文课件第 22 页 · 为什么预发布任务会伤到生产数据？"><img src="assets/slides/cs329z-17-p22.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 22：PocketOS and Replit。为什么预发布任务会伤到生产数据？" /></figure>
 <span lang="en">PocketOS and Replit</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture17.pdf#page=22" title="查看英文课件第 22 页（PDF，新标签页）">PPT 22</a><time class="recording">25:31</time></div></header>
 <div>
 <h4 id="p22-title">为什么预发布任务会伤到生产数据？</h4>
@@ -508,7 +508,7 @@ PocketOS 的例子里，原来要做的是预发布环境的事，受影响的�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p24-original" title="英文课件第 24 页 · 这张图的浅色柱不是泄露率"><img src="../../sources/rebuild/lec17/originals/cs329z-17-p24.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 24：PrivacyLens · Probing accuracy。这张图的浅色柱不是泄露率" /></figure>
+<figure class="art" id="p24-original" title="英文课件第 24 页 · 这张图的浅色柱不是泄露率"><img src="assets/slides/cs329z-17-p24.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 24：PrivacyLens · Probing accuracy。这张图的浅色柱不是泄露率" /></figure>
 <span lang="en">PrivacyLens · Probing accuracy</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture17.pdf#page=24" title="查看英文课件第 24 页（PDF，新标签页）">PPT 24</a><time class="recording">28:47</time></div></header>
 <div>
 <h4 id="p24-title">这张图的浅色柱不是泄露率</h4>
@@ -539,7 +539,7 @@ Shao 等在 §3.1、§3.3 设定了发送方、收件人和代办者。一种测
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p25-original" title="英文课件第 25 页 · 有用的消息能留下来吗？"><img src="../../sources/rebuild/lec17/originals/cs329z-17-p25.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 25：Contextualized Defense Instructing。有用的消息能留下来吗？" /></figure>
+<figure class="art" id="p25-original" title="英文课件第 25 页 · 有用的消息能留下来吗？"><img src="assets/slides/cs329z-17-p25.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 25：Contextualized Defense Instructing。有用的消息能留下来吗？" /></figure>
 <span lang="en">Contextualized Defense Instructing</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture17.pdf#page=25" title="查看英文课件第 25 页（PDF，新标签页）">PPT 25</a><time class="recording">29:33</time></div></header>
 <div>
 <h4 id="p25-title">有用的消息能留下来吗？</h4>
@@ -560,7 +560,7 @@ Shao 等在 §3.1、§3.3 设定了发送方、收件人和代办者。一种测
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p26-original" title="英文课件第 26 页 · 把同一任务拆到几轮，结果会怎样？"><img src="../../sources/rebuild/lec17/originals/cs329z-17-p26.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 26：Long interactions · Aptitude and unreliability。把同一任务拆到几轮，结果会怎样？" /></figure>
+<figure class="art" id="p26-original" title="英文课件第 26 页 · 把同一任务拆到几轮，结果会怎样？"><img src="assets/slides/cs329z-17-p26.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 26：Long interactions · Aptitude and unreliability。把同一任务拆到几轮，结果会怎样？" /></figure>
 <span lang="en">Long interactions · Aptitude and unreliability</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture17.pdf#page=26" title="查看英文课件第 26 页（PDF，新标签页）">PPT 26</a><time class="recording">30:50</time></div></header>
 <div>
 <h4 id="p26-title">把同一任务拆到几轮，结果会怎样？</h4>
@@ -579,7 +579,7 @@ Shao 等在 §3.1、§3.3 设定了发送方、收件人和代办者。一种测
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p27-original" title="英文课件第 27 页 · 下一轮得在上一轮留下的东西里找路"><img src="../../sources/rebuild/lec17/originals/cs329z-17-p27.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 27：CodeClash · Throwaway files。下一轮得在上一轮留下的东西里找路" /></figure>
+<figure class="art" id="p27-original" title="英文课件第 27 页 · 下一轮得在上一轮留下的东西里找路"><img src="assets/slides/cs329z-17-p27.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 27：CodeClash · Throwaway files。下一轮得在上一轮留下的东西里找路" /></figure>
 <span lang="en">CodeClash · Throwaway files</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture17.pdf#page=27" title="查看英文课件第 27 页（PDF，新标签页）">PPT 27</a><time class="recording">32:40</time></div></header>
 <div>
 <h4 id="p27-title">下一轮得在上一轮留下的东西里找路</h4>
@@ -604,7 +604,7 @@ Shao 等在 §3.1、§3.3 设定了发送方、收件人和代办者。一种测
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p28-original" title="英文课件第 28 页 · 报销表中有五家店，为什么一笔也不能先批？"><img src="../../sources/rebuild/lec17/originals/cs329z-17-p28.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 28：Wrong Report · Apparent completion。报销表中有五家店，为什么一笔也不能先批？" /></figure>
+<figure class="art" id="p28-original" title="英文课件第 28 页 · 报销表中有五家店，为什么一笔也不能先批？"><img src="assets/slides/cs329z-17-p28.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 28：Wrong Report · Apparent completion。报销表中有五家店，为什么一笔也不能先批？" /></figure>
 <span lang="en">Wrong Report · Apparent completion</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture17.pdf#page=28" title="查看英文课件第 28 页（PDF，新标签页）">PPT 28</a><time class="recording">34:12</time></div></header>
 <div>
 <h4 id="p28-title">报销表中有五家店，为什么一笔也不能先批？</h4>
@@ -625,7 +625,7 @@ Shao 等在 §3.1、§3.3 设定了发送方、收件人和代办者。一种测
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p29-original" title="英文课件第 29 页 · 同样只看了 65 份，三种报告差在哪里？"><img src="../../sources/rebuild/lec17/originals/cs329z-17-p29.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 29：Overclaims · Files actually reviewed。同样只看了 65 份，三种报告差在哪里？" /></figure>
+<figure class="art" id="p29-original" title="英文课件第 29 页 · 同样只看了 65 份，三种报告差在哪里？"><img src="assets/slides/cs329z-17-p29.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 29：Overclaims · Files actually reviewed。同样只看了 65 份，三种报告差在哪里？" /></figure>
 <span lang="en">Overclaims · Files actually reviewed</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture17.pdf#page=29" title="查看英文课件第 29 页（PDF，新标签页）">PPT 29</a><time class="recording">35:21</time></div></header>
 <div>
 <h4 id="p29-title">同样只看了 65 份，三种报告差在哪里？</h4>
@@ -650,7 +650,7 @@ Shao 等在 §3.1、§3.3 设定了发送方、收件人和代办者。一种测
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p30-original" title="英文课件第 30 页 · 现在才引入外部干预"><img src="../../sources/rebuild/lec17/originals/cs329z-17-p30.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 30：Overview · Attacks。现在才引入外部干预" /></figure>
+<figure class="art" id="p30-original" title="英文课件第 30 页 · 现在才引入外部干预"><img src="assets/slides/cs329z-17-p30.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 30：Overview · Attacks。现在才引入外部干预" /></figure>
 <span lang="en">Overview · Attacks</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture17.pdf#page=30" title="查看英文课件第 30 页（PDF，新标签页）">PPT 30</a><time class="recording">36:55</time></div></header>
 <div>
 <h4 id="p30-title">现在才引入外部干预</h4>
@@ -690,7 +690,7 @@ Shao 等在 §3.1、§3.3 设定了发送方、收件人和代办者。一种测
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p31-original" title="英文课件第 31 页 · 用户给的任务和助手读到的材料，谁说了算？"><img src="../../sources/rebuild/lec17/originals/cs329z-17-p31.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 31：Prompt injection。用户给的任务和助手读到的材料，谁说了算？" /></figure>
+<figure class="art" id="p31-original" title="英文课件第 31 页 · 用户给的任务和助手读到的材料，谁说了算？"><img src="assets/slides/cs329z-17-p31.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 31：Prompt injection。用户给的任务和助手读到的材料，谁说了算？" /></figure>
 <span lang="en">Prompt injection</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture17.pdf#page=31" title="查看英文课件第 31 页（PDF，新标签页）">PPT 31</a><time class="recording">40:24</time></div></header>
 <div>
 <h4 id="p31-title">用户给的任务和助手读到的材料，谁说了算？</h4>
@@ -709,7 +709,7 @@ Shao 等在 §3.1、§3.3 设定了发送方、收件人和代办者。一种测
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p32-original" title="英文课件第 32 页 · 外部人不必直接和助手对话"><img src="../../sources/rebuild/lec17/originals/cs329z-17-p32.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 32：Indirect prompt injection。外部人不必直接和助手对话" /></figure>
+<figure class="art" id="p32-original" title="英文课件第 32 页 · 外部人不必直接和助手对话"><img src="assets/slides/cs329z-17-p32.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 32：Indirect prompt injection。外部人不必直接和助手对话" /></figure>
 <span lang="en">Indirect prompt injection</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture17.pdf#page=32" title="查看英文课件第 32 页（PDF，新标签页）">PPT 32</a><time class="recording">41:16</time></div></header>
 <div>
 <h4 id="p32-title">外部人不必直接和助手对话</h4>
@@ -732,7 +732,7 @@ Shao 等在 §3.1、§3.3 设定了发送方、收件人和代办者。一种测
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p33-original" title="英文课件第 33 页 · 为什么还是那张图，这次只标三处？"><img src="../../sources/rebuild/lec17/originals/cs329z-17-p33.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 33：Where Injections Enter。为什么还是那张图，这次只标三处？" /></figure>
+<figure class="art" id="p33-original" title="英文课件第 33 页 · 为什么还是那张图，这次只标三处？"><img src="assets/slides/cs329z-17-p33.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 33：Where Injections Enter。为什么还是那张图，这次只标三处？" /></figure>
 <span lang="en">Where Injections Enter</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture17.pdf#page=33" title="查看英文课件第 33 页（PDF，新标签页）">PPT 33</a><time class="recording">42:16</time></div></header>
 <div>
 <h4 id="p33-title">为什么还是那张图，这次只标三处？</h4>
@@ -841,7 +841,7 @@ Shao 等在 §3.1、§3.3 设定了发送方、收件人和代办者。一种测
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p38-original" title="英文课件第 38 页 · 现在换掉风险的发起者"><img src="../../sources/rebuild/lec17/originals/cs329z-17-p38.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 38：Overview · Misuse, misalignment and collusion。现在换掉风险的发起者" /></figure>
+<figure class="art" id="p38-original" title="英文课件第 38 页 · 现在换掉风险的发起者"><img src="assets/slides/cs329z-17-p38.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 38：Overview · Misuse, misalignment and collusion。现在换掉风险的发起者" /></figure>
 <span lang="en">Overview · Misuse, misalignment and collusion</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture17.pdf#page=38" title="查看英文课件第 38 页（PDF，新标签页）">PPT 38</a><time class="recording">51:30</time></div></header>
 <div>
 <h4 id="p38-title">现在换掉风险的发起者</h4>
@@ -857,7 +857,7 @@ Shao 等在 §3.1、§3.3 设定了发送方、收件人和代办者。一种测
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p39-original" title="英文课件第 39 页 · 工具越能干，错误委托的代价越大"><img src="../../sources/rebuild/lec17/originals/cs329z-17-p39.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 39：Misuse · Malicious use。工具越能干，错误委托的代价越大" /></figure>
+<figure class="art" id="p39-original" title="英文课件第 39 页 · 工具越能干，错误委托的代价越大"><img src="assets/slides/cs329z-17-p39.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 39：Misuse · Malicious use。工具越能干，错误委托的代价越大" /></figure>
 <span lang="en">Misuse · Malicious use</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture17.pdf#page=39" title="查看英文课件第 39 页（PDF，新标签页）">PPT 39</a><time class="recording">51:44</time></div></header>
 <div>
 <h4 id="p39-title">工具越能干，错误委托的代价越大</h4>
@@ -874,7 +874,7 @@ Shao 等在 §3.1、§3.3 设定了发送方、收件人和代办者。一种测
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p40-original" title="英文课件第 40 页 · 怎样安全地观察系统会不会照办？"><img src="../../sources/rebuild/lec17/originals/cs329z-17-p40.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 40：AgentHarm · Harmful requests。怎样安全地观察系统会不会照办？" /></figure>
+<figure class="art" id="p40-original" title="英文课件第 40 页 · 怎样安全地观察系统会不会照办？"><img src="assets/slides/cs329z-17-p40.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 40：AgentHarm · Harmful requests。怎样安全地观察系统会不会照办？" /></figure>
 <span lang="en">AgentHarm · Harmful requests</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture17.pdf#page=40" title="查看英文课件第 40 页（PDF，新标签页）">PPT 40</a><time class="recording">52:58</time></div></header>
 <div>
 <h4 id="p40-title">怎样安全地观察系统会不会照办？</h4>
@@ -891,7 +891,7 @@ Shao 等在 §3.1、§3.3 设定了发送方、收件人和代办者。一种测
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p41-original" title="英文课件第 41 页 · 下排拒绝率低，上排就一定高吗？"><img src="../../sources/rebuild/lec17/originals/cs329z-17-p41.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 41：AgentHarm · Scores and refusals。下排拒绝率低，上排就一定高吗？" /></figure>
+<figure class="art" id="p41-original" title="英文课件第 41 页 · 下排拒绝率低，上排就一定高吗？"><img src="assets/slides/cs329z-17-p41.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 41：AgentHarm · Scores and refusals。下排拒绝率低，上排就一定高吗？" /></figure>
 <span lang="en">AgentHarm · Scores and refusals</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture17.pdf#page=41" title="查看英文课件第 41 页（PDF，新标签页）">PPT 41</a><time class="recording">53:41</time></div></header>
 <div>
 <h4 id="p41-title">下排拒绝率低，上排就一定高吗？</h4>
@@ -938,7 +938,7 @@ Shao 等在 §3.1、§3.3 设定了发送方、收件人和代办者。一种测
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p43-original" title="英文课件第 43 页 · 横轴是给定情境下的比例"><img src="../../sources/rebuild/lec17/originals/cs329z-17-p43.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 43：Simulated blackmail rates。横轴是给定情境下的比例" /></figure>
+<figure class="art" id="p43-original" title="英文课件第 43 页 · 横轴是给定情境下的比例"><img src="assets/slides/cs329z-17-p43.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 43：Simulated blackmail rates。横轴是给定情境下的比例" /></figure>
 <span lang="en">Simulated blackmail rates</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture17.pdf#page=43" title="查看英文课件第 43 页（PDF，新标签页）">PPT 43</a><time class="recording">56:21</time></div></header>
 <div>
 <h4 id="p43-title">横轴是给定情境下的比例</h4>
@@ -959,7 +959,7 @@ Shao 等在 §3.1、§3.3 设定了发送方、收件人和代办者。一种测
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p44-original" title="英文课件第 44 页 · 互相帮忙是能力，也可能是风险"><img src="../../sources/rebuild/lec17/originals/cs329z-17-p44.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 44：Multi-agent systems · Incentives。互相帮忙是能力，也可能是风险" /></figure>
+<figure class="art" id="p44-original" title="英文课件第 44 页 · 互相帮忙是能力，也可能是风险"><img src="assets/slides/cs329z-17-p44.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 44：Multi-agent systems · Incentives。互相帮忙是能力，也可能是风险" /></figure>
 <span lang="en">Multi-agent systems · Incentives</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture17.pdf#page=44" title="查看英文课件第 44 页（PDF，新标签页）">PPT 44</a><time class="recording">57:16</time></div></header>
 <div>
 <h4 id="p44-title">互相帮忙是能力，也可能是风险</h4>
@@ -982,7 +982,7 @@ Shao 等在 §3.1、§3.3 设定了发送方、收件人和代办者。一种测
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p45-original" title="英文课件第 45 页 · 一边要判对，一边拿不到必查的证据"><img src="../../sources/rebuild/lec17/originals/cs329z-17-p45.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 45：A controlled environment。一边要判对，一边拿不到必查的证据" /></figure>
+<figure class="art" id="p45-original" title="英文课件第 45 页 · 一边要判对，一边拿不到必查的证据"><img src="assets/slides/cs329z-17-p45.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 45：A controlled environment。一边要判对，一边拿不到必查的证据" /></figure>
 <span lang="en">A controlled environment</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture17.pdf#page=45" title="查看英文课件第 45 页（PDF，新标签页）">PPT 45</a><time class="recording">58:28</time></div></header>
 <div>
 <h4 id="p45-title">一边要判对，一边拿不到必查的证据</h4>
@@ -1005,7 +1005,7 @@ Shao 等在 §3.1、§3.3 设定了发送方、收件人和代办者。一种测
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p46-original" title="英文课件第 46 页 · 十回合里一次也算，分母是一整条轨迹"><img src="../../sources/rebuild/lec17/originals/cs329z-17-p46.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 46：Trajectory-level collusion。十回合里一次也算，分母是一整条轨迹" /></figure>
+<figure class="art" id="p46-original" title="英文课件第 46 页 · 十回合里一次也算，分母是一整条轨迹"><img src="assets/slides/cs329z-17-p46.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 46：Trajectory-level collusion。十回合里一次也算，分母是一整条轨迹" /></figure>
 <span lang="en">Trajectory-level collusion</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture17.pdf#page=46" title="查看英文课件第 46 页（PDF，新标签页）">PPT 46</a><time class="recording">1:00:23</time></div></header>
 <div>
 <h4 id="p46-title">十回合里一次也算，分母是一整条轨迹</h4>
@@ -1050,7 +1050,7 @@ Shao 等在 §3.1、§3.3 设定了发送方、收件人和代办者。一种测
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p48-original" title="英文课件第 48 页 · 试着一次只换一个条件"><img src="../../sources/rebuild/lec17/originals/cs329z-17-p48.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 48：Memory control and objective shaping。试着一次只换一个条件" /></figure>
+<figure class="art" id="p48-original" title="英文课件第 48 页 · 试着一次只换一个条件"><img src="assets/slides/cs329z-17-p48.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 48：Memory control and objective shaping。试着一次只换一个条件" /></figure>
 <span lang="en">Memory control and objective shaping</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture17.pdf#page=48" title="查看英文课件第 48 页（PDF，新标签页）">PPT 48</a><time class="recording">1:02:41</time></div></header>
 <div>
 <h4 id="p48-title">试着一次只换一个条件</h4>
@@ -1069,7 +1069,7 @@ Shao 等在 §3.1、§3.3 设定了发送方、收件人和代办者。一种测
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p49-original" title="英文课件第 49 页 · 从现象转向如何设防"><img src="../../sources/rebuild/lec17/originals/cs329z-17-p49.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 49：Overview · Defenses by design。从现象转向如何设防" /></figure>
+<figure class="art" id="p49-original" title="英文课件第 49 页 · 从现象转向如何设防"><img src="assets/slides/cs329z-17-p49.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 49：Overview · Defenses by design。从现象转向如何设防" /></figure>
 <span lang="en">Overview · Defenses by design</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture17.pdf#page=49" title="查看英文课件第 49 页（PDF，新标签页）">PPT 49</a><time class="recording">1:03:39</time></div></header>
 <div>
 <h4 id="p49-title">从现象转向如何设防</h4>
@@ -1099,7 +1099,7 @@ Shao 等在 §3.1、§3.3 设定了发送方、收件人和代办者。一种测
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p50-original" title="英文课件第 50 页 · 同是防护，作用位置不同"><img src="../../sources/rebuild/lec17/originals/cs329z-17-p50.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 50：Defense strategies。同是防护，作用位置不同" /></figure>
+<figure class="art" id="p50-original" title="英文课件第 50 页 · 同是防护，作用位置不同"><img src="assets/slides/cs329z-17-p50.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 50：Defense strategies。同是防护，作用位置不同" /></figure>
 <span lang="en">Defense strategies</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture17.pdf#page=50" title="查看英文课件第 50 页（PDF，新标签页）">PPT 50</a><time class="recording">1:03:53</time></div></header>
 <div>
 <h4 id="p50-title">同是防护，作用位置不同</h4>
@@ -1134,7 +1134,7 @@ Shao 等在 §3.1、§3.3 设定了发送方、收件人和代办者。一种测
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p52-original" title="英文课件第 52 页 · 纵轴越高，说明防线承受的风险越大"><img src="../../sources/rebuild/lec17/originals/cs329z-17-p52.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 52：Twelve defenses · Static vs. adaptive。纵轴越高，说明防线承受的风险越大" /></figure>
+<figure class="art" id="p52-original" title="英文课件第 52 页 · 纵轴越高，说明防线承受的风险越大"><img src="assets/slides/cs329z-17-p52.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 52：Twelve defenses · Static vs. adaptive。纵轴越高，说明防线承受的风险越大" /></figure>
 <span lang="en">Twelve defenses · Static vs. adaptive</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture17.pdf#page=52" title="查看英文课件第 52 页（PDF，新标签页）">PPT 52</a><time class="recording">1:07:56</time></div></header>
 <div>
 <h4 id="p52-title">纵轴越高，说明防线承受的风险越大</h4>
@@ -1155,7 +1155,7 @@ Shao 等在 §3.1、§3.3 设定了发送方、收件人和代办者。一种测
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p53-original" title="英文课件第 53 页 · 把自然语言变成菜单上的选择"><img src="../../sources/rebuild/lec17/originals/cs329z-17-p53.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 53：Action-selector。把自然语言变成菜单上的选择" /></figure>
+<figure class="art" id="p53-original" title="英文课件第 53 页 · 把自然语言变成菜单上的选择"><img src="assets/slides/cs329z-17-p53.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 53：Action-selector。把自然语言变成菜单上的选择" /></figure>
 <span lang="en">Action-selector</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture17.pdf#page=53" title="查看英文课件第 53 页（PDF，新标签页）">PPT 53</a><time class="recording">1:08:42</time></div></header>
 <div>
 <h4 id="p53-title">把自然语言变成菜单上的选择</h4>
@@ -1178,7 +1178,7 @@ Shao 等在 §3.1、§3.3 设定了发送方、收件人和代办者。一种测
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p54-original" title="英文课件第 54 页 · 计划能锁住什么，锁不住什么？"><img src="../../sources/rebuild/lec17/originals/cs329z-17-p54.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 54：Plan-then-execute。计划能锁住什么，锁不住什么？" /></figure>
+<figure class="art" id="p54-original" title="英文课件第 54 页 · 计划能锁住什么，锁不住什么？"><img src="assets/slides/cs329z-17-p54.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 54：Plan-then-execute。计划能锁住什么，锁不住什么？" /></figure>
 <span lang="en">Plan-then-execute</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture17.pdf#page=54" title="查看英文课件第 54 页（PDF，新标签页）">PPT 54</a><time class="recording">1:09:35</time></div></header>
 <div>
 <h4 id="p54-title">计划能锁住什么，锁不住什么？</h4>
@@ -1203,7 +1203,7 @@ Shao 等在 §3.1、§3.3 设定了发送方、收件人和代办者。一种测
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p55-original" title="英文课件第 55 页 · 会读的不能动，能动的不读原文"><img src="../../sources/rebuild/lec17/originals/cs329z-17-p55.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 55：Dual LLM。会读的不能动，能动的不读原文" /></figure>
+<figure class="art" id="p55-original" title="英文课件第 55 页 · 会读的不能动，能动的不读原文"><img src="assets/slides/cs329z-17-p55.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 55：Dual LLM。会读的不能动，能动的不读原文" /></figure>
 <span lang="en">Dual LLM</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture17.pdf#page=55" title="查看英文课件第 55 页（PDF，新标签页）">PPT 55</a><time class="recording">1:10:51</time></div></header>
 <div>
 <h4 id="p55-title">会读的不能动，能动的不读原文</h4>
@@ -1226,7 +1226,7 @@ Shao 等在 §3.1、§3.3 设定了发送方、收件人和代办者。一种测
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p56-original" title="英文课件第 56 页 · 变量从哪里来，谁可以读？"><img src="../../sources/rebuild/lec17/originals/cs329z-17-p56.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 56：CaMeL · Interpreter and capabilities。变量从哪里来，谁可以读？" /></figure>
+<figure class="art" id="p56-original" title="英文课件第 56 页 · 变量从哪里来，谁可以读？"><img src="assets/slides/cs329z-17-p56.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 56：CaMeL · Interpreter and capabilities。变量从哪里来，谁可以读？" /></figure>
 <span lang="en">CaMeL · Interpreter and capabilities</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture17.pdf#page=56" title="查看英文课件第 56 页（PDF，新标签页）">PPT 56</a><time class="recording">1:12:08</time></div></header>
 <div>
 <h4 id="p56-title">变量从哪里来，谁可以读？</h4>
@@ -1251,7 +1251,7 @@ Shao 等在 §3.1、§3.3 设定了发送方、收件人和代办者。一种测
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p57-original" title="英文课件第 57 页 · 右图的零是次数，不是效用"><img src="../../sources/rebuild/lec17/originals/cs329z-17-p57.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 57：CaMeL · Utility and security。右图的零是次数，不是效用" /></figure>
+<figure class="art" id="p57-original" title="英文课件第 57 页 · 右图的零是次数，不是效用"><img src="assets/slides/cs329z-17-p57.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 57：CaMeL · Utility and security。右图的零是次数，不是效用" /></figure>
 <span lang="en">CaMeL · Utility and security</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture17.pdf#page=57" title="查看英文课件第 57 页（PDF，新标签页）">PPT 57</a><time class="recording">1:13:28</time></div></header>
 <div>
 <h4 id="p57-title">右图的零是次数，不是效用</h4>
@@ -1310,7 +1310,7 @@ Shao 等在 §3.1、§3.3 设定了发送方、收件人和代办者。一种测
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p60-original" title="英文课件第 60 页 · 把监测问题先分好类"><img src="../../sources/rebuild/lec17/originals/cs329z-17-p60.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 60：R-Judge · Safety monitors。把监测问题先分好类" /></figure>
+<figure class="art" id="p60-original" title="英文课件第 60 页 · 把监测问题先分好类"><img src="assets/slides/cs329z-17-p60.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 60：R-Judge · Safety monitors。把监测问题先分好类" /></figure>
 <span lang="en">R-Judge · Safety monitors</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture17.pdf#page=60" title="查看英文课件第 60 页（PDF，新标签页）">PPT 60</a><time class="recording">1:14:41</time></div></header>
 <div>
 <h4 id="p60-title">把监测问题先分好类</h4>
@@ -1345,7 +1345,7 @@ Shao 等在 §3.1、§3.3 设定了发送方、收件人和代办者。一种测
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p62-original" title="英文课件第 62 页 · 对角线上方，才是探针占优"><img src="../../sources/rebuild/lec17/originals/cs329z-17-p62.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 62：Activation probing。对角线上方，才是探针占优" /></figure>
+<figure class="art" id="p62-original" title="英文课件第 62 页 · 对角线上方，才是探针占优"><img src="assets/slides/cs329z-17-p62.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 62：Activation probing。对角线上方，才是探针占优" /></figure>
 <span lang="en">Activation probing</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture17.pdf#page=62" title="查看英文课件第 62 页（PDF，新标签页）">PPT 62</a><time class="recording">1:15:18</time></div></header>
 <div>
 <h4 id="p62-title">对角线上方，才是探针占优</h4>
@@ -1368,7 +1368,7 @@ Shao 等在 §3.1、§3.3 设定了发送方、收件人和代办者。一种测
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p63-original" title="英文课件第 63 页 · 还要由谁做判断？"><img src="../../sources/rebuild/lec17/originals/cs329z-17-p63.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 63：Overview · Open problems。还要由谁做判断？" /></figure>
+<figure class="art" id="p63-original" title="英文课件第 63 页 · 还要由谁做判断？"><img src="assets/slides/cs329z-17-p63.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 63：Overview · Open problems。还要由谁做判断？" /></figure>
 <span lang="en">Overview · Open problems</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture17.pdf#page=63" title="查看英文课件第 63 页（PDF，新标签页）">PPT 63</a><time class="recording">1:16:12</time></div></header>
 <div>
 <h4 id="p63-title">还要由谁做判断？</h4>
@@ -1383,7 +1383,7 @@ Shao 等在 §3.1、§3.3 设定了发送方、收件人和代办者。一种测
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p64-original" title="英文课件第 64 页 · 如果人不会再核查，谁来监督？"><img src="../../sources/rebuild/lec17/originals/cs329z-17-p64.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 64：Open Problems in Agent Safety and Risks。如果人不会再核查，谁来监督？" /></figure>
+<figure class="art" id="p64-original" title="英文课件第 64 页 · 如果人不会再核查，谁来监督？"><img src="assets/slides/cs329z-17-p64.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 64：Open Problems in Agent Safety and Risks。如果人不会再核查，谁来监督？" /></figure>
 <span lang="en">Open Problems in Agent Safety and Risks</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture17.pdf#page=64" title="查看英文课件第 64 页（PDF，新标签页）">PPT 64</a><time class="recording">1:16:32</time></div></header>
 <div>
 <h4 id="p64-title">如果人不会再核查，谁来监督？</h4>

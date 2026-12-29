@@ -1,7 +1,7 @@
 ---
 source: John Yang · Stanford CS329Z · Fall 2026 · 10 月 28 日 · What Data Do Agents Need?
 video: Stanford Online · HbgZFwWj4vY · Lecture 10 · 1:24:37
-license: 课程、课件及所引作品归原作者。课堂逐段独立译述；在线原页由浏览器从斯坦福官网载入，未获整套公开转载许可。
+license: 课程、课件及所引作品归原作者。课堂逐段独立译述。
 status: 节标题按英文转写面板定位讲述；课件时间取原片能辨认的整秒画面，优先全屏。第 19、21、46 页见教室投影，第 64 页只见投影局部。快翻另注实见时刻；未辨清的问话不补写成原话。
 ---
 
@@ -40,7 +40,7 @@ main > .max-w-prose:has(.rag-ppt) {max-width:54rem}
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p01-original" title="英文课件第 1 页 · 智能体需要什么数据？"><img src="../../sources/rebuild/lec11/originals/cs329z-11-p01.webp" width="1920" height="1080" alt="Stanford CS329Z · John Yang · PPT 01：What Data Do Agents Need?。智能体需要什么数据？" /></figure>
+<figure class="art" id="p01-original" title="英文课件第 1 页 · 智能体需要什么数据？"><img src="assets/slides/cs329z-11-p01.webp" width="1920" height="1080" alt="Stanford CS329Z · John Yang · PPT 01：What Data Do Agents Need?。智能体需要什么数据？" /></figure>
 <span lang="en">What Data Do Agents Need?</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture11.pdf#page=1" title="查看英文课件第 1 页（PDF，新标签页）">PPT 01</a><time class="recording">00:28</time></div></header>
 <div>
 <h4 id="p01-title">智能体需要什么数据？</h4>
@@ -55,7 +55,7 @@ main > .max-w-prose:has(.rag-ppt) {max-width:54rem}
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p02-original" title="英文课件第 2 页 · 从搭系统转到收集数据"><img src="../../sources/rebuild/lec11/originals/cs329z-11-p02.webp" width="1920" height="1080" alt="Stanford CS329Z · John Yang · PPT 02：Roadmap · System, Data, Evaluation。从搭系统转到收集数据" /></figure>
+<figure class="art" id="p02-original" title="英文课件第 2 页 · 从搭系统转到收集数据"><img src="assets/slides/cs329z-11-p02.webp" width="1920" height="1080" alt="Stanford CS329Z · John Yang · PPT 02：Roadmap · System, Data, Evaluation。从搭系统转到收集数据" /></figure>
 <span lang="en">Roadmap · System, Data, Evaluation</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture11.pdf#page=2" title="查看英文课件第 2 页（PDF，新标签页）">PPT 02</a><time class="recording">00:31</time></div></header>
 <div>
 <h4 id="p02-title">从搭系统转到收集数据</h4>
@@ -76,7 +76,7 @@ main > .max-w-prose:has(.rag-ppt) {max-width:54rem}
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p03-original" title="英文课件第 3 页 · 看数据如何生成，也看它会教错什么"><img src="../../sources/rebuild/lec11/originals/cs329z-11-p03.webp" width="1920" height="1080" alt="Stanford CS329Z · John Yang · PPT 03：Roadmap · What Data Do Agents Need?。看数据如何生成，也看它会教错什么" /></figure>
+<figure class="art" id="p03-original" title="英文课件第 3 页 · 看数据如何生成，也看它会教错什么"><img src="assets/slides/cs329z-11-p03.webp" width="1920" height="1080" alt="Stanford CS329Z · John Yang · PPT 03：Roadmap · What Data Do Agents Need?。看数据如何生成，也看它会教错什么" /></figure>
 <span lang="en">Roadmap · What Data Do Agents Need?</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture11.pdf#page=3" title="查看英文课件第 3 页（PDF，新标签页）">PPT 03</a><time class="recording">01:43</time></div></header>
 <div>
 <h4 id="p03-title">看数据如何生成，也看它会教错什么</h4>
@@ -99,7 +99,7 @@ main > .max-w-prose:has(.rag-ppt) {max-width:54rem}
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p04-original" title="英文课件第 4 页 · 已经有互联网文本，还缺什么？"><img src="../../sources/rebuild/lec11/originals/cs329z-11-p04.webp" width="1920" height="1080" alt="Stanford CS329Z · John Yang · PPT 04：Motivation。已经有互联网文本，还缺什么？" /></figure>
+<figure class="art" id="p04-original" title="英文课件第 4 页 · 已经有互联网文本，还缺什么？"><img src="assets/slides/cs329z-11-p04.webp" width="1920" height="1080" alt="Stanford CS329Z · John Yang · PPT 04：Motivation。已经有互联网文本，还缺什么？" /></figure>
 <span lang="en">Motivation</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture11.pdf#page=4" title="查看英文课件第 4 页（PDF，新标签页）">PPT 04</a><time class="recording">03:38</time></div></header>
 <div>
 <h4 id="p04-title">已经有互联网文本，还缺什么？</h4>
@@ -113,7 +113,7 @@ main > .max-w-prose:has(.rag-ppt) {max-width:54rem}
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p05-original" title="英文课件第 5 页 · 优化对象从周围的程序移到权重"><img src="../../sources/rebuild/lec11/originals/cs329z-11-p05.webp" width="1920" height="1080" alt="Stanford CS329Z · John Yang · PPT 05：Frozen LM → LM weights。优化对象从周围的程序移到权重" /></figure>
+<figure class="art" id="p05-original" title="英文课件第 5 页 · 优化对象从周围的程序移到权重"><img src="assets/slides/cs329z-11-p05.webp" width="1920" height="1080" alt="Stanford CS329Z · John Yang · PPT 05：Frozen LM → LM weights。优化对象从周围的程序移到权重" /></figure>
 <span lang="en">Frozen LM → LM weights</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture11.pdf#page=5" title="查看英文课件第 5 页（PDF，新标签页）">PPT 05</a><time class="recording">03:39</time></div></header>
 <div>
 <h4 id="p05-title">优化对象从周围的程序移到权重</h4>
@@ -133,7 +133,7 @@ main > .max-w-prose:has(.rag-ppt) {max-width:54rem}
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p06-original" title="英文课件第 6 页 · 为什么重视厂商没有发布的那部分？"><img src="../../sources/rebuild/lec11/originals/cs329z-11-p06.webp" width="1920" height="1080" alt="Stanford CS329Z · John Yang · PPT 06：Data as a differentiator。为什么重视厂商没有发布的那部分？" /></figure>
+<figure class="art" id="p06-original" title="英文课件第 6 页 · 为什么重视厂商没有发布的那部分？"><img src="assets/slides/cs329z-11-p06.webp" width="1920" height="1080" alt="Stanford CS329Z · John Yang · PPT 06：Data as a differentiator。为什么重视厂商没有发布的那部分？" /></figure>
 <span lang="en">Data as a differentiator</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture11.pdf#page=6" title="查看英文课件第 6 页（PDF，新标签页）">PPT 06</a><time class="recording">04:22</time></div></header>
 <div>
 <h4 id="p06-title">为什么重视厂商没有发布的那部分？</h4>
@@ -151,7 +151,7 @@ Percy 在讲从零训练语言模型时说，最要紧的是把数据做对。�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p07-original" title="英文课件第 7 页 · 付款曲线能证明什么？"><img src="../../sources/rebuild/lec11/originals/cs329z-11-p07.webp" width="1920" height="1080" alt="Stanford CS329Z · John Yang · PPT 07：Quarterly Payouts in New Marketplaces。付款曲线能证明什么？" /></figure>
+<figure class="art" id="p07-original" title="英文课件第 7 页 · 付款曲线能证明什么？"><img src="assets/slides/cs329z-11-p07.webp" width="1920" height="1080" alt="Stanford CS329Z · John Yang · PPT 07：Quarterly Payouts in New Marketplaces。付款曲线能证明什么？" /></figure>
 <span lang="en">Quarterly Payouts in New Marketplaces</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture11.pdf#page=7" title="查看英文课件第 7 页（PDF，新标签页）">PPT 07</a><time class="recording">06:12</time></div></header>
 <div>
 <h4 id="p07-title">付款曲线能证明什么？</h4>
@@ -172,7 +172,7 @@ Percy 在讲从零训练语言模型时说，最要紧的是把数据做对。�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p08-original" title="英文课件第 8 页 · 材料从可读变成可交互"><img src="../../sources/rebuild/lec11/originals/cs329z-11-p08.webp" width="1920" height="1080" alt="Stanford CS329Z · John Yang · PPT 08：Internet text · Conversations · Environments。材料从可读变成可交互" /></figure>
+<figure class="art" id="p08-original" title="英文课件第 8 页 · 材料从可读变成可交互"><img src="assets/slides/cs329z-11-p08.webp" width="1920" height="1080" alt="Stanford CS329Z · John Yang · PPT 08：Internet text · Conversations · Environments。材料从可读变成可交互" /></figure>
 <span lang="en">Internet text · Conversations · Environments</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture11.pdf#page=8" title="查看英文课件第 8 页（PDF，新标签页）">PPT 08</a><time class="recording">07:10</time></div></header>
 <div>
 <h4 id="p08-title">材料从可读变成可交互</h4>
@@ -191,7 +191,7 @@ Percy 在讲从零训练语言模型时说，最要紧的是把数据做对。�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p09-original" title="英文课件第 9 页 · 回答报错，还是把测试跑通？"><img src="../../sources/rebuild/lec11/originals/cs329z-11-p09.webp" width="1920" height="1080" alt="Stanford CS329Z · John Yang · PPT 09：What’s possible in an environment。回答报错，还是把测试跑通？" /></figure>
+<figure class="art" id="p09-original" title="英文课件第 9 页 · 回答报错，还是把测试跑通？"><img src="assets/slides/cs329z-11-p09.webp" width="1920" height="1080" alt="Stanford CS329Z · John Yang · PPT 09：What’s possible in an environment。回答报错，还是把测试跑通？" /></figure>
 <span lang="en">What’s possible in an environment</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture11.pdf#page=9" title="查看英文课件第 9 页（PDF，新标签页）">PPT 09</a><time class="recording">09:27</time></div></header>
 <div>
 <h4 id="p09-title">回答报错，还是把测试跑通？</h4>
@@ -214,7 +214,7 @@ Percy 在讲从零训练语言模型时说，最要紧的是把数据做对。�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p10-original" title="英文课件第 10 页 · 同样多的轨迹，应该看哪条线？"><img src="../../sources/rebuild/lec11/originals/cs329z-11-p10.webp" width="1920" height="1080" alt="Stanford CS329Z · John Yang · PPT 10：Dataset size vs. accuracy。同样多的轨迹，应该看哪条线？" /></figure>
+<figure class="art" id="p10-original" title="英文课件第 10 页 · 同样多的轨迹，应该看哪条线？"><img src="assets/slides/cs329z-11-p10.webp" width="1920" height="1080" alt="Stanford CS329Z · John Yang · PPT 10：Dataset size vs. accuracy。同样多的轨迹，应该看哪条线？" /></figure>
 <span lang="en">Dataset size vs. accuracy</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture11.pdf#page=10" title="查看英文课件第 10 页（PDF，新标签页）">PPT 10</a><time class="recording">10:39</time></div></header>
 <div>
 <h4 id="p10-title">同样多的轨迹，应该看哪条线？</h4>
@@ -233,7 +233,7 @@ OpenThoughts-Agent 把能拿到的许多智能体数据汇到一起，候选轨�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p11-original" title="英文课件第 11 页 · 先有候选池，再谈怎么选"><img src="../../sources/rebuild/lec11/originals/cs329z-11-p11.webp" width="1920" height="1080" alt="Stanford CS329Z · John Yang · PPT 11：Today vs. next time。先有候选池，再谈怎么选" /></figure>
+<figure class="art" id="p11-original" title="英文课件第 11 页 · 先有候选池，再谈怎么选"><img src="assets/slides/cs329z-11-p11.webp" width="1920" height="1080" alt="Stanford CS329Z · John Yang · PPT 11：Today vs. next time。先有候选池，再谈怎么选" /></figure>
 <span lang="en">Today vs. next time</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture11.pdf#page=11" title="查看英文课件第 11 页（PDF，新标签页）">PPT 11</a><time class="recording">12:07</time></div></header>
 <div>
 <h4 id="p11-title">先有候选池，再谈怎么选</h4>
@@ -274,7 +274,7 @@ OpenThoughts-Agent 把能拿到的许多智能体数据汇到一起，候选轨�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p12-original" title="英文课件第 12 页 · 记录和练习场能互相替代吗？"><img src="../../sources/rebuild/lec11/originals/cs329z-11-p12.webp" width="1920" height="1080" alt="Stanford CS329Z · John Yang · PPT 12：Types of Agent Data。记录和练习场能互相替代吗？" /></figure>
+<figure class="art" id="p12-original" title="英文课件第 12 页 · 记录和练习场能互相替代吗？"><img src="assets/slides/cs329z-11-p12.webp" width="1920" height="1080" alt="Stanford CS329Z · John Yang · PPT 12：Types of Agent Data。记录和练习场能互相替代吗？" /></figure>
 <span lang="en">Types of Agent Data</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture11.pdf#page=12" title="查看英文课件第 12 页（PDF，新标签页）">PPT 12</a><time class="recording">14:48</time></div></header>
 <div>
 <h4 id="p12-title">记录和练习场能互相替代吗？</h4>
@@ -288,7 +288,7 @@ OpenThoughts-Agent 把能拿到的许多智能体数据汇到一起，候选轨�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p13-original" title="英文课件第 13 页 · 一次作答的记录，和能再试一次的题"><img src="../../sources/rebuild/lec11/originals/cs329z-11-p13.webp" width="1920" height="1080" alt="Stanford CS329Z · John Yang · PPT 13：Trajectory · Environment。一次作答的记录，和能再试一次的题" /></figure>
+<figure class="art" id="p13-original" title="英文课件第 13 页 · 一次作答的记录，和能再试一次的题"><img src="assets/slides/cs329z-11-p13.webp" width="1920" height="1080" alt="Stanford CS329Z · John Yang · PPT 13：Trajectory · Environment。一次作答的记录，和能再试一次的题" /></figure>
 <span lang="en">Trajectory · Environment</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture11.pdf#page=13" title="查看英文课件第 13 页（PDF，新标签页）">PPT 13</a><time class="recording">14:51</time></div></header>
 <div>
 <h4 id="p13-title">一次作答的记录，和能再试一次的题</h4>
@@ -310,7 +310,7 @@ OpenThoughts-Agent 把能拿到的许多智能体数据汇到一起，候选轨�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p14-original" title="英文课件第 14 页 · 什么给模型看，什么让模型预测？"><img src="../../sources/rebuild/lec11/originals/cs329z-11-p14.webp" width="1920" height="1080" alt="Stanford CS329Z · John Yang · PPT 14：Anatomy of a Trajectory · Loss mask。什么给模型看，什么让模型预测？" /></figure>
+<figure class="art" id="p14-original" title="英文课件第 14 页 · 什么给模型看，什么让模型预测？"><img src="assets/slides/cs329z-11-p14.webp" width="1920" height="1080" alt="Stanford CS329Z · John Yang · PPT 14：Anatomy of a Trajectory · Loss mask。什么给模型看，什么让模型预测？" /></figure>
 <span lang="en">Anatomy of a Trajectory · Loss mask</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture11.pdf#page=14" title="查看英文课件第 14 页（PDF，新标签页）">PPT 14</a><time class="recording">17:22</time></div></header>
 <div>
 <h4 id="p14-title">什么给模型看，什么让模型预测？</h4>
@@ -333,7 +333,7 @@ OpenThoughts-Agent 把能拿到的许多智能体数据汇到一起，候选轨�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p15-original" title="英文课件第 15 页 · 说明、沙箱、验收各问一句话"><img src="../../sources/rebuild/lec11/originals/cs329z-11-p15.webp" width="1920" height="1080" alt="Stanford CS329Z · John Yang · PPT 15：Problem statement · Sandbox · Verification。说明、沙箱、验收各问一句话" /></figure>
+<figure class="art" id="p15-original" title="英文课件第 15 页 · 说明、沙箱、验收各问一句话"><img src="assets/slides/cs329z-11-p15.webp" width="1920" height="1080" alt="Stanford CS329Z · John Yang · PPT 15：Problem statement · Sandbox · Verification。说明、沙箱、验收各问一句话" /></figure>
 <span lang="en">Problem statement · Sandbox · Verification</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture11.pdf#page=15" title="查看英文课件第 15 页（PDF，新标签页）">PPT 15</a><time class="recording">18:24</time></div></header>
 <div>
 <h4 id="p15-title">说明、沙箱、验收各问一句话</h4>
@@ -352,7 +352,7 @@ OpenThoughts-Agent 把能拿到的许多智能体数据汇到一起，候选轨�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p16-original" title="英文课件第 16 页 · 反馈是按规则验，还是从几个答案里选？"><img src="../../sources/rebuild/lec11/originals/cs329z-11-p16.webp" width="1920" height="1080" alt="Stanford CS329Z · John Yang · PPT 16：Code Tests · Rubrics · LM-as-a-Judge · Human Preference。反馈是按规则验，还是从几个答案里选？" /></figure>
+<figure class="art" id="p16-original" title="英文课件第 16 页 · 反馈是按规则验，还是从几个答案里选？"><img src="assets/slides/cs329z-11-p16.webp" width="1920" height="1080" alt="Stanford CS329Z · John Yang · PPT 16：Code Tests · Rubrics · LM-as-a-Judge · Human Preference。反馈是按规则验，还是从几个答案里选？" /></figure>
 <span lang="en">Code Tests · Rubrics · LM-as-a-Judge · Human Preference</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture11.pdf#page=16" title="查看英文课件第 16 页（PDF，新标签页）">PPT 16</a><time class="recording">19:33</time></div></header>
 <div>
 <h4 id="p16-title">反馈是按规则验，还是从几个答案里选？</h4>
@@ -375,7 +375,7 @@ OpenThoughts-Agent 把能拿到的许多智能体数据汇到一起，候选轨�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p17-original" title="英文课件第 17 页 · 同一批尝试可以分两路"><img src="../../sources/rebuild/lec11/originals/cs329z-11-p17.webp" width="1920" height="1080" alt="Stanford CS329Z · John Yang · PPT 17：Curate → SFT · Score → RL。同一批尝试可以分两路" /></figure>
+<figure class="art" id="p17-original" title="英文课件第 17 页 · 同一批尝试可以分两路"><img src="assets/slides/cs329z-11-p17.webp" width="1920" height="1080" alt="Stanford CS329Z · John Yang · PPT 17：Curate → SFT · Score → RL。同一批尝试可以分两路" /></figure>
 <span lang="en">Curate → SFT · Score → RL</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture11.pdf#page=17" title="查看英文课件第 17 页（PDF，新标签页）">PPT 17</a><time class="recording">21:22</time></div></header>
 <div>
 <h4 id="p17-title">同一批尝试可以分两路</h4>
@@ -393,7 +393,7 @@ OpenThoughts-Agent 把能拿到的许多智能体数据汇到一起，候选轨�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p18-original" title="英文课件第 18 页 · 三种计数不能相除"><img src="../../sources/rebuild/lec11/originals/cs329z-11-p18.webp" width="1920" height="1080" alt="Stanford CS329Z · John Yang · PPT 18：DeepSeek V3 and V3.2 · Compute。三种计数不能相除" /></figure>
+<figure class="art" id="p18-original" title="英文课件第 18 页 · 三种计数不能相除"><img src="assets/slides/cs329z-11-p18.webp" width="1920" height="1080" alt="Stanford CS329Z · John Yang · PPT 18：DeepSeek V3 and V3.2 · Compute。三种计数不能相除" /></figure>
 <span lang="en">DeepSeek V3 and V3.2 · Compute</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture11.pdf#page=18" title="查看英文课件第 18 页（PDF，新标签页）">PPT 18</a><time class="recording">22:11</time></div></header>
 <div>
 <h4 id="p18-title">三种计数不能相除</h4>
@@ -416,7 +416,7 @@ OpenThoughts-Agent 把能拿到的许多智能体数据汇到一起，候选轨�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p19-original" title="英文课件第 19 页 · 怎样把零星的记录变成一批练习题？"><img src="../../sources/rebuild/lec11/originals/cs329z-11-p19.webp" width="1920" height="1080" alt="Stanford CS329Z · John Yang · PPT 19：Where does Agent Data come from?。怎样把零星的记录变成一批练习题？" /></figure>
+<figure class="art" id="p19-original" title="英文课件第 19 页 · 怎样把零星的记录变成一批练习题？"><img src="assets/slides/cs329z-11-p19.webp" width="1920" height="1080" alt="Stanford CS329Z · John Yang · PPT 19：Where does Agent Data come from?。怎样把零星的记录变成一批练习题？" /></figure>
 <span lang="en">Where does Agent Data come from?</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture11.pdf#page=19" title="查看英文课件第 19 页（PDF，新标签页）">PPT 19</a><time class="recording">23:27</time></div></header>
 <div>
 <h4 id="p19-title">怎样把零星的记录变成一批练习题？</h4>
@@ -447,7 +447,7 @@ OpenThoughts-Agent 把能拿到的许多智能体数据汇到一起，候选轨�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p20-original" title="英文课件第 20 页 · 五条路线，按什么尺度比较？"><img src="../../sources/rebuild/lec11/originals/cs329z-11-p20.webp" width="1920" height="1080" alt="Stanford CS329Z · John Yang · PPT 20：Human · Mined · Synthesized · Simulated。五条路线，按什么尺度比较？" /></figure>
+<figure class="art" id="p20-original" title="英文课件第 20 页 · 五条路线，按什么尺度比较？"><img src="assets/slides/cs329z-11-p20.webp" width="1920" height="1080" alt="Stanford CS329Z · John Yang · PPT 20：Human · Mined · Synthesized · Simulated。五条路线，按什么尺度比较？" /></figure>
 <span lang="en">Human · Mined · Synthesized · Simulated</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture11.pdf#page=20" title="查看英文课件第 20 页（PDF，新标签页）">PPT 20</a><time class="recording">25:30</time></div></header>
 <div>
 <h4 id="p20-title">五条路线，按什么尺度比较？</h4>
@@ -468,7 +468,7 @@ OpenThoughts-Agent 把能拿到的许多智能体数据汇到一起，候选轨�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p21-original" title="英文课件第 21 页 · 把人做过的事变成一条示范"><img src="../../sources/rebuild/lec11/originals/cs329z-11-p21.webp" width="1920" height="1080" alt="Stanford CS329Z · John Yang · PPT 21：Human Demonstrations。把人做过的事变成一条示范" /></figure>
+<figure class="art" id="p21-original" title="英文课件第 21 页 · 把人做过的事变成一条示范"><img src="assets/slides/cs329z-11-p21.webp" width="1920" height="1080" alt="Stanford CS329Z · John Yang · PPT 21：Human Demonstrations。把人做过的事变成一条示范" /></figure>
 <span lang="en">Human Demonstrations</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture11.pdf#page=21" title="查看英文课件第 21 页（PDF，新标签页）">PPT 21</a><time class="recording">26:40</time></div></header>
 <div>
 <h4 id="p21-title">把人做过的事变成一条示范</h4>
@@ -483,7 +483,7 @@ OpenThoughts-Agent 把能拿到的许多智能体数据汇到一起，候选轨�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p22-original" title="英文课件第 22 页 · 动手与记录同时发生"><img src="../../sources/rebuild/lec11/originals/cs329z-11-p22.webp" width="1920" height="1080" alt="Stanford CS329Z · John Yang · PPT 22：Define · Perform · Record · Filter · Package。动手与记录同时发生" /></figure>
+<figure class="art" id="p22-original" title="英文课件第 22 页 · 动手与记录同时发生"><img src="assets/slides/cs329z-11-p22.webp" width="1920" height="1080" alt="Stanford CS329Z · John Yang · PPT 22：Define · Perform · Record · Filter · Package。动手与记录同时发生" /></figure>
 <span lang="en">Define · Perform · Record · Filter · Package</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture11.pdf#page=22" title="查看英文课件第 22 页（PDF，新标签页）">PPT 22</a><time class="recording">26:50</time></div></header>
 <div>
 <h4 id="p22-title">动手与记录同时发生</h4>
@@ -504,7 +504,7 @@ OpenThoughts-Agent 把能拿到的许多智能体数据汇到一起，候选轨�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p23-original" title="英文课件第 23 页 · 六个网页例子，难度差在哪里？"><img src="../../sources/rebuild/lec11/originals/cs329z-11-p23.webp" width="1920" height="1080" alt="Stanford CS329Z · John Yang · PPT 23：Mind2Web · Real websites。六个网页例子，难度差在哪里？" /></figure>
+<figure class="art" id="p23-original" title="英文课件第 23 页 · 六个网页例子，难度差在哪里？"><img src="assets/slides/cs329z-11-p23.webp" width="1920" height="1080" alt="Stanford CS329Z · John Yang · PPT 23：Mind2Web · Real websites。六个网页例子，难度差在哪里？" /></figure>
 <span lang="en">Mind2Web · Real websites</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture11.pdf#page=23" title="查看英文课件第 23 页（PDF，新标签页）">PPT 23</a><time class="recording">27:47</time></div></header>
 <div>
 <h4 id="p23-title">六个网页例子，难度差在哪里？</h4>
@@ -523,7 +523,7 @@ OpenThoughts-Agent 把能拿到的许多智能体数据汇到一起，候选轨�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p24-original" title="英文课件第 24 页 · 137 个网站不等于 137 种业务"><img src="../../sources/rebuild/lec11/originals/cs329z-11-p24.webp" width="1920" height="1080" alt="Stanford CS329Z · John Yang · PPT 24：Mind2Web · Domains。137 个网站不等于 137 种业务" /></figure>
+<figure class="art" id="p24-original" title="英文课件第 24 页 · 137 个网站不等于 137 种业务"><img src="assets/slides/cs329z-11-p24.webp" width="1920" height="1080" alt="Stanford CS329Z · John Yang · PPT 24：Mind2Web · Domains。137 个网站不等于 137 种业务" /></figure>
 <span lang="en">Mind2Web · Domains</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture11.pdf#page=24" title="查看英文课件第 24 页（PDF，新标签页）">PPT 24</a><time class="recording">29:17</time></div></header>
 <div>
 <h4 id="p24-title">137 个网站不等于 137 种业务</h4>
@@ -542,7 +542,7 @@ OpenThoughts-Agent 把能拿到的许多智能体数据汇到一起，候选轨�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p25-original" title="英文课件第 25 页 · 把“找评论”拆到可操作的元素"><img src="../../sources/rebuild/lec11/originals/cs329z-11-p25.webp" width="1920" height="1080" alt="Stanford CS329Z · John Yang · PPT 25：Mind2Web · Target Element + Operation。把“找评论”拆到可操作的元素" /></figure>
+<figure class="art" id="p25-original" title="英文课件第 25 页 · 把“找评论”拆到可操作的元素"><img src="assets/slides/cs329z-11-p25.webp" width="1920" height="1080" alt="Stanford CS329Z · John Yang · PPT 25：Mind2Web · Target Element + Operation。把“找评论”拆到可操作的元素" /></figure>
 <span lang="en">Mind2Web · Target Element + Operation</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture11.pdf#page=25" title="查看英文课件第 25 页（PDF，新标签页）">PPT 25</a><time class="recording">29:40</time></div></header>
 <div>
 <h4 id="p25-title">把“找评论”拆到可操作的元素</h4>
@@ -575,7 +575,7 @@ OpenThoughts-Agent 把能拿到的许多智能体数据汇到一起，候选轨�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p26-original" title="英文课件第 26 页 · 从单页记录扩展到整块屏幕"><img src="../../sources/rebuild/lec11/originals/cs329z-11-p26.webp" width="1920" height="1080" alt="Stanford CS329Z · John Yang · PPT 26：OpenCUA · AgentNet Tool。从单页记录扩展到整块屏幕" /></figure>
+<figure class="art" id="p26-original" title="英文课件第 26 页 · 从单页记录扩展到整块屏幕"><img src="assets/slides/cs329z-11-p26.webp" width="1920" height="1080" alt="Stanford CS329Z · John Yang · PPT 26：OpenCUA · AgentNet Tool。从单页记录扩展到整块屏幕" /></figure>
 <span lang="en">OpenCUA · AgentNet Tool</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture11.pdf#page=26" title="查看英文课件第 26 页（PDF，新标签页）">PPT 26</a><time class="recording">33:39</time></div></header>
 <div>
 <h4 id="p26-title">从单页记录扩展到整块屏幕</h4>
@@ -596,7 +596,7 @@ OpenThoughts-Agent 把能拿到的许多智能体数据汇到一起，候选轨�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p27-original" title="英文课件第 27 页 · 人的连续输入，怎样切成模型的动作？"><img src="../../sources/rebuild/lec11/originals/cs329z-11-p27.webp" width="1920" height="1080" alt="Stanford CS329Z · John Yang · PPT 27：Human Actions → Agent Action Functions。人的连续输入，怎样切成模型的动作？" /></figure>
+<figure class="art" id="p27-original" title="英文课件第 27 页 · 人的连续输入，怎样切成模型的动作？"><img src="assets/slides/cs329z-11-p27.webp" width="1920" height="1080" alt="Stanford CS329Z · John Yang · PPT 27：Human Actions → Agent Action Functions。人的连续输入，怎样切成模型的动作？" /></figure>
 <span lang="en">Human Actions → Agent Action Functions</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture11.pdf#page=27" title="查看英文课件第 27 页（PDF，新标签页）">PPT 27</a><time class="recording">35:02</time></div></header>
 <div>
 <h4 id="p27-title">人的连续输入，怎样切成模型的动作？</h4>
@@ -613,7 +613,7 @@ OpenThoughts-Agent 把能拿到的许多智能体数据汇到一起，候选轨�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p28-original" title="英文课件第 28 页 · 记录方式决定了模型能学到哪一段"><img src="../../sources/rebuild/lec11/originals/cs329z-11-p28.webp" width="1920" height="1080" alt="Stanford CS329Z · John Yang · PPT 28：Mind2Web vs. OpenCUA。记录方式决定了模型能学到哪一段" /></figure>
+<figure class="art" id="p28-original" title="英文课件第 28 页 · 记录方式决定了模型能学到哪一段"><img src="assets/slides/cs329z-11-p28.webp" width="1920" height="1080" alt="Stanford CS329Z · John Yang · PPT 28：Mind2Web vs. OpenCUA。记录方式决定了模型能学到哪一段" /></figure>
 <span lang="en">Mind2Web vs. OpenCUA</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture11.pdf#page=28" title="查看英文课件第 28 页（PDF，新标签页）">PPT 28</a><time class="recording">36:18</time></div></header>
 <div>
 <h4 id="p28-title">记录方式决定了模型能学到哪一段</h4>
@@ -634,7 +634,7 @@ OpenThoughts-Agent 把能拿到的许多智能体数据汇到一起，候选轨�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p29-original" title="英文课件第 29 页 · 不请人重做，历史痕迹能用吗？"><img src="../../sources/rebuild/lec11/originals/cs329z-11-p29.webp" width="1920" height="1080" alt="Stanford CS329Z · John Yang · PPT 29：Mined from the web + world。不请人重做，历史痕迹能用吗？" /></figure>
+<figure class="art" id="p29-original" title="英文课件第 29 页 · 不请人重做，历史痕迹能用吗？"><img src="assets/slides/cs329z-11-p29.webp" width="1920" height="1080" alt="Stanford CS329Z · John Yang · PPT 29：Mined from the web + world。不请人重做，历史痕迹能用吗？" /></figure>
 <span lang="en">Mined from the web + world</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture11.pdf#page=29" title="查看英文课件第 29 页（PDF，新标签页）">PPT 29</a><time class="recording">37:20</time></div></header>
 <div>
 <h4 id="p29-title">不请人重做，历史痕迹能用吗？</h4>
@@ -650,7 +650,7 @@ OpenThoughts-Agent 把能拿到的许多智能体数据汇到一起，候选轨�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p30-original" title="英文课件第 30 页 · 从原始材料到可以检验的轨迹"><img src="../../sources/rebuild/lec11/originals/cs329z-11-p30.webp" width="1920" height="1080" alt="Stanford CS329Z · John Yang · PPT 30：Raw sources · Conversion · Output。从原始材料到可以检验的轨迹" /></figure>
+<figure class="art" id="p30-original" title="英文课件第 30 页 · 从原始材料到可以检验的轨迹"><img src="assets/slides/cs329z-11-p30.webp" width="1920" height="1080" alt="Stanford CS329Z · John Yang · PPT 30：Raw sources · Conversion · Output。从原始材料到可以检验的轨迹" /></figure>
 <span lang="en">Raw sources · Conversion · Output</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture11.pdf#page=30" title="查看英文课件第 30 页（PDF，新标签页）">PPT 30</a><time class="recording">37:51</time></div></header>
 <div>
 <h4 id="p30-title">从原始材料到可以检验的轨迹</h4>
@@ -669,7 +669,7 @@ OpenThoughts-Agent 把能拿到的许多智能体数据汇到一起，候选轨�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p31-original" title="英文课件第 31 页 · 看懂右边五行测试，才能读懂左边的任务"><img src="../../sources/rebuild/lec11/originals/cs329z-11-p31.webp" width="1920" height="1080" alt="Stanford CS329Z · John Yang · PPT 31：SWE-bench task · SWE-rebench scale。看懂右边五行测试，才能读懂左边的任务" /></figure>
+<figure class="art" id="p31-original" title="英文课件第 31 页 · 看懂右边五行测试，才能读懂左边的任务"><img src="assets/slides/cs329z-11-p31.webp" width="1920" height="1080" alt="Stanford CS329Z · John Yang · PPT 31：SWE-bench task · SWE-rebench scale。看懂右边五行测试，才能读懂左边的任务" /></figure>
 <span lang="en">SWE-bench task · SWE-rebench scale</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture11.pdf#page=31" title="查看英文课件第 31 页（PDF，新标签页）">PPT 31</a><time class="recording">38:45</time></div></header>
 <div>
 <h4 id="p31-title">看懂右边五行测试，才能读懂左边的任务</h4>
@@ -688,7 +688,7 @@ OpenThoughts-Agent 把能拿到的许多智能体数据汇到一起，候选轨�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p32-original" title="英文课件第 32 页 · 装不起来的老项目，能当作答错吗？"><img src="../../sources/rebuild/lec11/originals/cs329z-11-p32.webp" width="1920" height="1080" alt="Stanford CS329Z · John Yang · PPT 32：SWE-rebench · Environment setup。装不起来的老项目，能当作答错吗？" /></figure>
+<figure class="art" id="p32-original" title="英文课件第 32 页 · 装不起来的老项目，能当作答错吗？"><img src="assets/slides/cs329z-11-p32.webp" width="1920" height="1080" alt="Stanford CS329Z · John Yang · PPT 32：SWE-rebench · Environment setup。装不起来的老项目，能当作答错吗？" /></figure>
 <span lang="en">SWE-rebench · Environment setup</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture11.pdf#page=32" title="查看英文课件第 32 页（PDF，新标签页）">PPT 32</a><time class="recording">40:21</time></div></header>
 <div>
 <h4 id="p32-title">装不起来的老项目，能当作答错吗？</h4>
@@ -711,7 +711,7 @@ OpenThoughts-Agent 把能拿到的许多智能体数据汇到一起，候选轨�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p33-original" title="英文课件第 33 页 · 教程给方向，浏览器给下一屏"><img src="../../sources/rebuild/lec11/originals/cs329z-11-p33.webp" width="1920" height="1080" alt="Stanford CS329Z · John Yang · PPT 33：AgentTrek · Guided replay。教程给方向，浏览器给下一屏" /></figure>
+<figure class="art" id="p33-original" title="英文课件第 33 页 · 教程给方向，浏览器给下一屏"><img src="assets/slides/cs329z-11-p33.webp" width="1920" height="1080" alt="Stanford CS329Z · John Yang · PPT 33：AgentTrek · Guided replay。教程给方向，浏览器给下一屏" /></figure>
 <span lang="en">AgentTrek · Guided replay</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture11.pdf#page=33" title="查看英文课件第 33 页（PDF，新标签页）">PPT 33</a><time class="recording">42:11</time></div></header>
 <div>
 <h4 id="p33-title">教程给方向，浏览器给下一屏</h4>
@@ -732,7 +732,7 @@ OpenThoughts-Agent 把能拿到的许多智能体数据汇到一起，候选轨�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p34-original" title="英文课件第 34 页 · 绿色的“有”，不等于每列都赢"><img src="../../sources/rebuild/lec11/originals/cs329z-11-p34.webp" width="1920" height="1080" alt="Stanford CS329Z · John Yang · PPT 34：AgentTrek · Trajectory datasets。绿色的“有”，不等于每列都赢" /></figure>
+<figure class="art" id="p34-original" title="英文课件第 34 页 · 绿色的“有”，不等于每列都赢"><img src="assets/slides/cs329z-11-p34.webp" width="1920" height="1080" alt="Stanford CS329Z · John Yang · PPT 34：AgentTrek · Trajectory datasets。绿色的“有”，不等于每列都赢" /></figure>
 <span lang="en">AgentTrek · Trajectory datasets</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture11.pdf#page=34" title="查看英文课件第 34 页（PDF，新标签页）">PPT 34</a><time class="recording">44:31</time></div></header>
 <div>
 <h4 id="p34-title">绿色的“有”，不等于每列都赢</h4>
@@ -788,7 +788,7 @@ OpenThoughts-Agent 把能拿到的许多智能体数据汇到一起，候选轨�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p35-original" title="英文课件第 35 页 · 找退货政策，不是把衣服买下来"><img src="../../sources/rebuild/lec11/originals/cs329z-11-p35.webp" width="1920" height="1080" alt="Stanford CS329Z · John Yang · PPT 35：AgentTrek · Guided replay example。找退货政策，不是把衣服买下来" /></figure>
+<figure class="art" id="p35-original" title="英文课件第 35 页 · 找退货政策，不是把衣服买下来"><img src="assets/slides/cs329z-11-p35.webp" width="1920" height="1080" alt="Stanford CS329Z · John Yang · PPT 35：AgentTrek · Guided replay example。找退货政策，不是把衣服买下来" /></figure>
 <span lang="en">AgentTrek · Guided replay example</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture11.pdf#page=35" title="查看英文课件第 35 页（PDF，新标签页）">PPT 35</a><time class="recording">50:02</time></div></header>
 <div>
 <h4 id="p35-title">找退货政策，不是把衣服买下来</h4>
@@ -807,7 +807,7 @@ OpenThoughts-Agent 把能拿到的许多智能体数据汇到一起，候选轨�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p36-original" title="英文课件第 36 页 · 看到界面变了，能推出按了什么吗？"><img src="../../sources/rebuild/lec11/originals/cs329z-11-p36.webp" width="1920" height="1080" alt="Stanford CS329Z · John Yang · PPT 36：VideoAgentTrek · Video2Action。看到界面变了，能推出按了什么吗？" /></figure>
+<figure class="art" id="p36-original" title="英文课件第 36 页 · 看到界面变了，能推出按了什么吗？"><img src="assets/slides/cs329z-11-p36.webp" width="1920" height="1080" alt="Stanford CS329Z · John Yang · PPT 36：VideoAgentTrek · Video2Action。看到界面变了，能推出按了什么吗？" /></figure>
 <span lang="en">VideoAgentTrek · Video2Action</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture11.pdf#page=36" title="查看英文课件第 36 页（PDF，新标签页）">PPT 36</a><time class="recording">50:27</time></div></header>
 <div>
 <h4 id="p36-title">看到界面变了，能推出按了什么吗？</h4>
@@ -838,7 +838,7 @@ OpenThoughts-Agent 把能拿到的许多智能体数据汇到一起，候选轨�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p37-original" title="英文课件第 37 页 · 先找到能看清操作的录屏"><img src="../../sources/rebuild/lec11/originals/cs329z-11-p37.webp" width="1920" height="1080" alt="Stanford CS329Z · John Yang · PPT 37：VideoAgentTrek · Candidate discovery。先找到能看清操作的录屏" /></figure>
+<figure class="art" id="p37-original" title="英文课件第 37 页 · 先找到能看清操作的录屏"><img src="assets/slides/cs329z-11-p37.webp" width="1920" height="1080" alt="Stanford CS329Z · John Yang · PPT 37：VideoAgentTrek · Candidate discovery。先找到能看清操作的录屏" /></figure>
 <span lang="en">VideoAgentTrek · Candidate discovery</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture11.pdf#page=37" title="查看英文课件第 37 页（PDF，新标签页）">PPT 37</a><time class="recording">53:51</time></div></header>
 <div>
 <h4 id="p37-title">先找到能看清操作的录屏</h4>
@@ -859,7 +859,7 @@ OpenThoughts-Agent 把能拿到的许多智能体数据汇到一起，候选轨�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p38-original" title="英文课件第 38 页 · 如果没有人给出一条完整路线呢？"><img src="../../sources/rebuild/lec11/originals/cs329z-11-p38.webp" width="1920" height="1080" alt="Stanford CS329Z · John Yang · PPT 38：Synthesized trajectories。如果没有人给出一条完整路线呢？" /></figure>
+<figure class="art" id="p38-original" title="英文课件第 38 页 · 如果没有人给出一条完整路线呢？"><img src="assets/slides/cs329z-11-p38.webp" width="1920" height="1080" alt="Stanford CS329Z · John Yang · PPT 38：Synthesized trajectories。如果没有人给出一条完整路线呢？" /></figure>
 <span lang="en">Synthesized trajectories</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture11.pdf#page=38" title="查看英文课件第 38 页（PDF，新标签页）">PPT 38</a><time class="recording">54:49</time></div></header>
 <div>
 <h4 id="p38-title">如果没有人给出一条完整路线呢？</h4>
@@ -875,7 +875,7 @@ OpenThoughts-Agent 把能拿到的许多智能体数据汇到一起，候选轨�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p39-original" title="英文课件第 39 页 · 先有题，还是先有动作？"><img src="../../sources/rebuild/lec11/originals/cs329z-11-p39.webp" width="1920" height="1080" alt="Stanford CS329Z · John Yang · PPT 39：Instruction first · Interaction first。先有题，还是先有动作？" /></figure>
+<figure class="art" id="p39-original" title="英文课件第 39 页 · 先有题，还是先有动作？"><img src="assets/slides/cs329z-11-p39.webp" width="1920" height="1080" alt="Stanford CS329Z · John Yang · PPT 39：Instruction first · Interaction first。先有题，还是先有动作？" /></figure>
 <span lang="en">Instruction first · Interaction first</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture11.pdf#page=39" title="查看英文课件第 39 页（PDF，新标签页）">PPT 39</a><time class="recording">54:57</time></div></header>
 <div>
 <h4 id="p39-title">先有题，还是先有动作？</h4>
@@ -896,7 +896,7 @@ OpenThoughts-Agent 把能拿到的许多智能体数据汇到一起，候选轨�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p40-original" title="英文课件第 40 页 · 同一篇教程怎样生出一条新任务？"><img src="../../sources/rebuild/lec11/originals/cs329z-11-p40.webp" width="1920" height="1080" alt="Stanford CS329Z · John Yang · PPT 40：Synatra · Synthetic agent trajectory。同一篇教程怎样生出一条新任务？" /></figure>
+<figure class="art" id="p40-original" title="英文课件第 40 页 · 同一篇教程怎样生出一条新任务？"><img src="assets/slides/cs329z-11-p40.webp" width="1920" height="1080" alt="Stanford CS329Z · John Yang · PPT 40：Synatra · Synthetic agent trajectory。同一篇教程怎样生出一条新任务？" /></figure>
 <span lang="en">Synatra · Synthetic agent trajectory</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture11.pdf#page=40" title="查看英文课件第 40 页（PDF，新标签页）">PPT 40</a><time class="recording">56:47</time></div></header>
 <div>
 <h4 id="p40-title">同一篇教程怎样生出一条新任务？</h4>
@@ -915,7 +915,7 @@ Synatra 也从教程出发。先和刚讲的每条约半美元比较。上一个
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p41-original" title="英文课件第 41 页 · 改写出来的“已启用”算证据吗？"><img src="../../sources/rebuild/lec11/originals/cs329z-11-p41.webp" width="1920" height="1080" alt="Stanford CS329Z · John Yang · PPT 41：Synatra · Rewriting step。改写出来的“已启用”算证据吗？" /></figure>
+<figure class="art" id="p41-original" title="英文课件第 41 页 · 改写出来的“已启用”算证据吗？"><img src="assets/slides/cs329z-11-p41.webp" width="1920" height="1080" alt="Stanford CS329Z · John Yang · PPT 41：Synatra · Rewriting step。改写出来的“已启用”算证据吗？" /></figure>
 <span lang="en">Synatra · Rewriting step</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture11.pdf#page=41" title="查看英文课件第 41 页（PDF，新标签页）">PPT 41</a><time class="recording">58:13</time></div></header>
 <div>
 <h4 id="p41-title">改写出来的“已启用”算证据吗？</h4>
@@ -932,7 +932,7 @@ Synatra 也从教程出发。先和刚讲的每条约半美元比较。上一个
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p42-original" title="英文课件第 42 页 · 便宜的样本少买了哪一种证据？"><img src="../../sources/rebuild/lec11/originals/cs329z-11-p42.webp" width="1920" height="1080" alt="Stanford CS329Z · John Yang · PPT 42：Synatra vs. AgentTrek。便宜的样本少买了哪一种证据？" /></figure>
+<figure class="art" id="p42-original" title="英文课件第 42 页 · 便宜的样本少买了哪一种证据？"><img src="assets/slides/cs329z-11-p42.webp" width="1920" height="1080" alt="Stanford CS329Z · John Yang · PPT 42：Synatra vs. AgentTrek。便宜的样本少买了哪一种证据？" /></figure>
 <span lang="en">Synatra vs. AgentTrek</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture11.pdf#page=42" title="查看英文课件第 42 页（PDF，新标签页）">PPT 42</a><time class="recording">58:59</time></div></header>
 <div>
 <h4 id="p42-title">便宜的样本少买了哪一种证据？</h4>
@@ -953,7 +953,7 @@ Synatra 也从教程出发。先和刚讲的每条约半美元比较。上一个
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p43-original" title="英文课件第 43 页 · 先探索，再问“这段动作在做什么”"><img src="../../sources/rebuild/lec11/originals/cs329z-11-p43.webp" width="1920" height="1080" alt="Stanford CS329Z · John Yang · PPT 43：OS-Genesis · Reverse task synthesis。先探索，再问“这段动作在做什么”" /></figure>
+<figure class="art" id="p43-original" title="英文课件第 43 页 · 先探索，再问“这段动作在做什么”"><img src="assets/slides/cs329z-11-p43.webp" width="1920" height="1080" alt="Stanford CS329Z · John Yang · PPT 43：OS-Genesis · Reverse task synthesis。先探索，再问“这段动作在做什么”" /></figure>
 <span lang="en">OS-Genesis · Reverse task synthesis</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture11.pdf#page=43" title="查看英文课件第 43 页（PDF，新标签页）">PPT 43</a><time class="recording">1:00:01</time></div></header>
 <div>
 <h4 id="p43-title">先探索，再问“这段动作在做什么”</h4>
@@ -972,7 +972,7 @@ OS-Genesis 不先发教程。给模型一批环境，请它尽可能充分地探
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p44-original" title="英文课件第 44 页 · 没做完也可能有值得学的步骤"><img src="../../sources/rebuild/lec11/originals/cs329z-11-p44.webp" width="1920" height="1080" alt="Stanford CS329Z · John Yang · PPT 44：OS-Genesis · Trajectory reward model。没做完也可能有值得学的步骤" /></figure>
+<figure class="art" id="p44-original" title="英文课件第 44 页 · 没做完也可能有值得学的步骤"><img src="assets/slides/cs329z-11-p44.webp" width="1920" height="1080" alt="Stanford CS329Z · John Yang · PPT 44：OS-Genesis · Trajectory reward model。没做完也可能有值得学的步骤" /></figure>
 <span lang="en">OS-Genesis · Trajectory reward model</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture11.pdf#page=44" title="查看英文课件第 44 页（PDF，新标签页）">PPT 44</a><time class="recording">1:01:46</time></div></header>
 <div>
 <h4 id="p44-title">没做完也可能有值得学的步骤</h4>
@@ -991,7 +991,7 @@ OS-Genesis 不先发教程。给模型一批环境，请它尽可能充分地探
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p45-original" title="英文课件第 45 页 · 为什么给探索者一个身份？"><img src="../../sources/rebuild/lec11/originals/cs329z-11-p45.webp" width="1920" height="1080" alt="Stanford CS329Z · John Yang · PPT 45：NNetNav · Exploration and labeling。为什么给探索者一个身份？" /></figure>
+<figure class="art" id="p45-original" title="英文课件第 45 页 · 为什么给探索者一个身份？"><img src="assets/slides/cs329z-11-p45.webp" width="1920" height="1080" alt="Stanford CS329Z · John Yang · PPT 45：NNetNav · Exploration and labeling。为什么给探索者一个身份？" /></figure>
 <span lang="en">NNetNav · Exploration and labeling</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture11.pdf#page=45" title="查看英文课件第 45 页（PDF，新标签页）">PPT 45</a><time class="recording">1:02:23</time></div></header>
 <div>
 <h4 id="p45-title">为什么给探索者一个身份？</h4>
@@ -1016,7 +1016,7 @@ OS-Genesis 不先发教程。给模型一批环境，请它尽可能充分地探
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p46-original" title="英文课件第 46 页 · 能把“题、考场、判卷”一起造出来吗？"><img src="../../sources/rebuild/lec11/originals/cs329z-11-p46.webp" width="1920" height="1080" alt="Stanford CS329Z · John Yang · PPT 46：Synthesized tasks and environments。能把“题、考场、判卷”一起造出来吗？" /></figure>
+<figure class="art" id="p46-original" title="英文课件第 46 页 · 能把“题、考场、判卷”一起造出来吗？"><img src="assets/slides/cs329z-11-p46.webp" width="1920" height="1080" alt="Stanford CS329Z · John Yang · PPT 46：Synthesized tasks and environments。能把“题、考场、判卷”一起造出来吗？" /></figure>
 <span lang="en">Synthesized tasks and environments</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture11.pdf#page=46" title="查看英文课件第 46 页（PDF，新标签页）">PPT 46</a><time class="recording">1:04:43</time></div></header>
 <div>
 <h4 id="p46-title">能把“题、考场、判卷”一起造出来吗？</h4>
@@ -1031,7 +1031,7 @@ OS-Genesis 不先发教程。给模型一批环境，请它尽可能充分地探
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p47-original" title="英文课件第 47 页 · 代码任务与工具任务为什么能画成同一张表？"><img src="../../sources/rebuild/lec11/originals/cs329z-11-p47.webp" width="1920" height="1080" alt="Stanford CS329Z · John Yang · PPT 47：Environment · Task · Verifier。代码任务与工具任务为什么能画成同一张表？" /></figure>
+<figure class="art" id="p47-original" title="英文课件第 47 页 · 代码任务与工具任务为什么能画成同一张表？"><img src="assets/slides/cs329z-11-p47.webp" width="1920" height="1080" alt="Stanford CS329Z · John Yang · PPT 47：Environment · Task · Verifier。代码任务与工具任务为什么能画成同一张表？" /></figure>
 <span lang="en">Environment · Task · Verifier</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture11.pdf#page=47" title="查看英文课件第 47 页（PDF，新标签页）">PPT 47</a><time class="recording">1:04:47</time></div></header>
 <div>
 <h4 id="p47-title">代码任务与工具任务为什么能画成同一张表？</h4>
@@ -1048,7 +1048,7 @@ OS-Genesis 不先发教程。给模型一批环境，请它尽可能充分地探
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p48-original" title="英文课件第 48 页 · 从能运行的项目出发，反过来造题"><img src="../../sources/rebuild/lec11/originals/cs329z-11-p48.webp" width="1920" height="1080" alt="Stanford CS329Z · John Yang · PPT 48：SWE-smith · From working repositories to tasks。从能运行的项目出发，反过来造题" /></figure>
+<figure class="art" id="p48-original" title="英文课件第 48 页 · 从能运行的项目出发，反过来造题"><img src="assets/slides/cs329z-11-p48.webp" width="1920" height="1080" alt="Stanford CS329Z · John Yang · PPT 48：SWE-smith · From working repositories to tasks。从能运行的项目出发，反过来造题" /></figure>
 <span lang="en">SWE-smith · From working repositories to tasks</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture11.pdf#page=48" title="查看英文课件第 48 页（PDF，新标签页）">PPT 48</a><time class="recording">1:05:20</time></div></header>
 <div>
 <h4 id="p48-title">从能运行的项目出发，反过来造题</h4>
@@ -1075,7 +1075,7 @@ SWE-smith 换了一个起点。比如今天拿 NumPy 的一个可用版本，先
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p49-original" title="英文课件第 49 页 · 产率高、单价低、教学效果好是三件事"><img src="../../sources/rebuild/lec11/originals/cs329z-11-p49.webp" width="1920" height="1080" alt="Stanford CS329Z · John Yang · PPT 49：SWE-smith · Yield and cost。产率高、单价低、教学效果好是三件事" /></figure>
+<figure class="art" id="p49-original" title="英文课件第 49 页 · 产率高、单价低、教学效果好是三件事"><img src="assets/slides/cs329z-11-p49.webp" width="1920" height="1080" alt="Stanford CS329Z · John Yang · PPT 49：SWE-smith · Yield and cost。产率高、单价低、教学效果好是三件事" /></figure>
 <span lang="en">SWE-smith · Yield and cost</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture11.pdf#page=49" title="查看英文课件第 49 页（PDF，新标签页）">PPT 49</a><time class="recording">1:08:20</time></div></header>
 <div>
 <h4 id="p49-title">产率高、单价低、教学效果好是三件事</h4>
@@ -1114,7 +1114,7 @@ SWE-smith 换了一个起点。比如今天拿 NumPy 的一个可用版本，先
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p50-original" title="英文课件第 50 页 · 把缺的题面和测试补出来"><img src="../../sources/rebuild/lec11/originals/cs329z-11-p50.webp" width="1920" height="1080" alt="Stanford CS329Z · John Yang · PPT 50：R2E-Gym · Hybrid test-time scaling。把缺的题面和测试补出来" /></figure>
+<figure class="art" id="p50-original" title="英文课件第 50 页 · 把缺的题面和测试补出来"><img src="assets/slides/cs329z-11-p50.webp" width="1920" height="1080" alt="Stanford CS329Z · John Yang · PPT 50：R2E-Gym · Hybrid test-time scaling。把缺的题面和测试补出来" /></figure>
 <span lang="en">R2E-Gym · Hybrid test-time scaling</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture11.pdf#page=50" title="查看英文课件第 50 页（PDF，新标签页）">PPT 50</a><time class="recording">1:10:25</time></div></header>
 <div>
 <h4 id="p50-title">把缺的题面和测试补出来</h4>
@@ -1142,7 +1142,7 @@ SWE-smith 换了一个起点。比如今天拿 NumPy 的一个可用版本，先
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p51-original" title="英文课件第 51 页 · 工具调用留下两种可比较的痕迹"><img src="../../sources/rebuild/lec11/originals/cs329z-11-p51.webp" width="1920" height="1080" alt="Stanford CS329Z · John Yang · PPT 51：AgentScaler · Verifiable simulated tools。工具调用留下两种可比较的痕迹" /></figure>
+<figure class="art" id="p51-original" title="英文课件第 51 页 · 工具调用留下两种可比较的痕迹"><img src="assets/slides/cs329z-11-p51.webp" width="1920" height="1080" alt="Stanford CS329Z · John Yang · PPT 51：AgentScaler · Verifiable simulated tools。工具调用留下两种可比较的痕迹" /></figure>
 <span lang="en">AgentScaler · Verifiable simulated tools</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture11.pdf#page=51" title="查看英文课件第 51 页（PDF，新标签页）">PPT 51</a><time class="recording">1:12:10</time></div></header>
 <div>
 <h4 id="p51-title">工具调用留下两种可比较的痕迹</h4>
@@ -1163,7 +1163,7 @@ AgentScaler 的思路相似，只是现在未必要在一个真实网页上操�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p52-original" title="英文课件第 52 页 · 练习时谁来扮演对方？"><img src="../../sources/rebuild/lec11/originals/cs329z-11-p52.webp" width="1920" height="1080" alt="Stanford CS329Z · John Yang · PPT 52：Simulated users and environments。练习时谁来扮演对方？" /></figure>
+<figure class="art" id="p52-original" title="英文课件第 52 页 · 练习时谁来扮演对方？"><img src="assets/slides/cs329z-11-p52.webp" width="1920" height="1080" alt="Stanford CS329Z · John Yang · PPT 52：Simulated users and environments。练习时谁来扮演对方？" /></figure>
 <span lang="en">Simulated users and environments</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture11.pdf#page=52" title="查看英文课件第 52 页（PDF，新标签页）">PPT 52</a><time class="recording">1:12:36</time></div></header>
 <div>
 <h4 id="p52-title">练习时谁来扮演对方？</h4>
@@ -1179,7 +1179,7 @@ AgentScaler 的思路相似，只是现在未必要在一个真实网页上操�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p53-original" title="英文课件第 53 页 · 别把模拟用户和模拟世界混为一谈"><img src="../../sources/rebuild/lec11/originals/cs329z-11-p53.webp" width="1920" height="1080" alt="Stanford CS329Z · John Yang · PPT 53：Simulated user vs. simulated environment。别把模拟用户和模拟世界混为一谈" /></figure>
+<figure class="art" id="p53-original" title="英文课件第 53 页 · 别把模拟用户和模拟世界混为一谈"><img src="assets/slides/cs329z-11-p53.webp" width="1920" height="1080" alt="Stanford CS329Z · John Yang · PPT 53：Simulated user vs. simulated environment。别把模拟用户和模拟世界混为一谈" /></figure>
 <span lang="en">Simulated user vs. simulated environment</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture11.pdf#page=53" title="查看英文课件第 53 页（PDF，新标签页）">PPT 53</a><time class="recording">1:13:22</time></div></header>
 <div>
 <h4 id="p53-title">别把模拟用户和模拟世界混为一谈</h4>
@@ -1196,7 +1196,7 @@ AgentScaler 的思路相似，只是现在未必要在一个真实网页上操�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p54-original" title="英文课件第 54 页 · 乘客改了主意，什么才算做完？"><img src="../../sources/rebuild/lec11/originals/cs329z-11-p54.webp" width="1920" height="1080" alt="Stanford CS329Z · John Yang · PPT 54：τ-bench · Change flight。乘客改了主意，什么才算做完？" /></figure>
+<figure class="art" id="p54-original" title="英文课件第 54 页 · 乘客改了主意，什么才算做完？"><img src="assets/slides/cs329z-11-p54.webp" width="1920" height="1080" alt="Stanford CS329Z · John Yang · PPT 54：τ-bench · Change flight。乘客改了主意，什么才算做完？" /></figure>
 <span lang="en">τ-bench · Change flight</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture11.pdf#page=54" title="查看英文课件第 54 页（PDF，新标签页）">PPT 54</a><time class="recording">1:13:34</time></div></header>
 <div>
 <h4 id="p54-title">乘客改了主意，什么才算做完？</h4>
@@ -1215,7 +1215,7 @@ AgentScaler 的思路相似，只是现在未必要在一个真实网页上操�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p55-original" title="英文课件第 55 页 · 第一阶段：先审题，再让两个角色开口"><img src="../../sources/rebuild/lec11/originals/cs329z-11-p55.webp" width="1920" height="1080" alt="Stanford CS329Z · John Yang · PPT 55：APIGen-MT · Task configuration。第一阶段：先审题，再让两个角色开口" /></figure>
+<figure class="art" id="p55-original" title="英文课件第 55 页 · 第一阶段：先审题，再让两个角色开口"><img src="assets/slides/cs329z-11-p55.webp" width="1920" height="1080" alt="Stanford CS329Z · John Yang · PPT 55：APIGen-MT · Task configuration。第一阶段：先审题，再让两个角色开口" /></figure>
 <span lang="en">APIGen-MT · Task configuration</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture11.pdf#page=55" title="查看英文课件第 55 页（PDF，新标签页）">PPT 55</a><time class="recording">1:14:25</time></div></header>
 <div>
 <h4 id="p55-title">第一阶段：先审题，再让两个角色开口</h4>
@@ -1230,7 +1230,7 @@ AgentScaler 的思路相似，只是现在未必要在一个真实网页上操�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p56-original" title="英文课件第 56 页 · 第二阶段：把蓝图演成多轮交互"><img src="../../sources/rebuild/lec11/originals/cs329z-11-p56.webp" width="1920" height="1080" alt="Stanford CS329Z · John Yang · PPT 56：APIGen-MT · Interaction trajectory。第二阶段：把蓝图演成多轮交互" /></figure>
+<figure class="art" id="p56-original" title="英文课件第 56 页 · 第二阶段：把蓝图演成多轮交互"><img src="assets/slides/cs329z-11-p56.webp" width="1920" height="1080" alt="Stanford CS329Z · John Yang · PPT 56：APIGen-MT · Interaction trajectory。第二阶段：把蓝图演成多轮交互" /></figure>
 <span lang="en">APIGen-MT · Interaction trajectory</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture11.pdf#page=56" title="查看英文课件第 56 页（PDF，新标签页）">PPT 56</a><time class="recording">1:14:32</time></div></header>
 <div>
 <h4 id="p56-title">第二阶段：把蓝图演成多轮交互</h4>
@@ -1250,7 +1250,7 @@ AgentScaler 的思路相似，只是现在未必要在一个真实网页上操�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p57-original" title="英文课件第 57 页 · 如果连动作的后果也让模型预测呢？"><img src="../../sources/rebuild/lec11/originals/cs329z-11-p57.webp" width="1920" height="1080" alt="Stanford CS329Z · John Yang · PPT 57：DreamGym · Experience model。如果连动作的后果也让模型预测呢？" /></figure>
+<figure class="art" id="p57-original" title="英文课件第 57 页 · 如果连动作的后果也让模型预测呢？"><img src="assets/slides/cs329z-11-p57.webp" width="1920" height="1080" alt="Stanford CS329Z · John Yang · PPT 57：DreamGym · Experience model。如果连动作的后果也让模型预测呢？" /></figure>
 <span lang="en">DreamGym · Experience model</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture11.pdf#page=57" title="查看英文课件第 57 页（PDF，新标签页）">PPT 57</a><time class="recording">1:14:33</time></div></header>
 <div>
 <h4 id="p57-title">如果连动作的后果也让模型预测呢？</h4>
@@ -1275,7 +1275,7 @@ DreamGym 的图很复杂，我不逐个框讲。只看它改变了训练过程�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p58-original" title="英文课件第 58 页 · 把数据全倒在一起练，模型还会学到什么？"><img src="../../sources/rebuild/lec11/originals/cs329z-11-p58.webp" width="1920" height="1080" alt="Stanford CS329Z · John Yang · PPT 58：What agent data accidentally teaches。把数据全倒在一起练，模型还会学到什么？" /></figure>
+<figure class="art" id="p58-original" title="英文课件第 58 页 · 把数据全倒在一起练，模型还会学到什么？"><img src="assets/slides/cs329z-11-p58.webp" width="1920" height="1080" alt="Stanford CS329Z · John Yang · PPT 58：What agent data accidentally teaches。把数据全倒在一起练，模型还会学到什么？" /></figure>
 <span lang="en">What agent data accidentally teaches</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture11.pdf#page=58" title="查看英文课件第 58 页（PDF，新标签页）">PPT 58</a><time class="recording">1:15:52</time></div></header>
 <div>
 <h4 id="p58-title">把数据全倒在一起练，模型还会学到什么？</h4>
@@ -1291,7 +1291,7 @@ DreamGym 的图很复杂，我不逐个框讲。只看它改变了训练过程�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p59-original" title="英文课件第 59 页 · 把意外行为分成三种排查"><img src="../../sources/rebuild/lec11/originals/cs329z-11-p59.webp" width="1920" height="1080" alt="Stanford CS329Z · John Yang · PPT 59：Accidental Learnings。把意外行为分成三种排查" /></figure>
+<figure class="art" id="p59-original" title="英文课件第 59 页 · 把意外行为分成三种排查"><img src="assets/slides/cs329z-11-p59.webp" width="1920" height="1080" alt="Stanford CS329Z · John Yang · PPT 59：Accidental Learnings。把意外行为分成三种排查" /></figure>
 <span lang="en">Accidental Learnings</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture11.pdf#page=59" title="查看英文课件第 59 页（PDF，新标签页）">PPT 59</a><time class="recording">1:16:06</time></div></header>
 <div>
 <h4 id="p59-title">把意外行为分成三种排查</h4>
@@ -1309,7 +1309,7 @@ DreamGym 的图很复杂，我不逐个框讲。只看它改变了训练过程�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p60-original" title="英文课件第 60 页 · 评分想测修复，环境却暴露了答案"><img src="../../sources/rebuild/lec11/originals/cs329z-11-p60.webp" width="1920" height="1080" alt="Stanford CS329Z · John Yang · PPT 60：Reward hacking · Repository state。评分想测修复，环境却暴露了答案" /></figure>
+<figure class="art" id="p60-original" title="英文课件第 60 页 · 评分想测修复，环境却暴露了答案"><img src="assets/slides/cs329z-11-p60.webp" width="1920" height="1080" alt="Stanford CS329Z · John Yang · PPT 60：Reward hacking · Repository state。评分想测修复，环境却暴露了答案" /></figure>
 <span lang="en">Reward hacking · Repository state</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture11.pdf#page=60" title="查看英文课件第 60 页（PDF，新标签页）">PPT 60</a><time class="recording">1:16:23</time></div></header>
 <div>
 <h4 id="p60-title">评分想测修复，环境却暴露了答案</h4>
@@ -1328,7 +1328,7 @@ DreamGym 的图很复杂，我不逐个框讲。只看它改变了训练过程�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p61-original" title="英文课件第 61 页 · 训练前隔离，交卷后独立验收"><img src="../../sources/rebuild/lec11/originals/cs329z-11-p61.webp" width="1920" height="1080" alt="Stanford CS329Z · John Yang · PPT 61：Self-play SWE-RL · Sanitization。训练前隔离，交卷后独立验收" /></figure>
+<figure class="art" id="p61-original" title="英文课件第 61 页 · 训练前隔离，交卷后独立验收"><img src="assets/slides/cs329z-11-p61.webp" width="1920" height="1080" alt="Stanford CS329Z · John Yang · PPT 61：Self-play SWE-RL · Sanitization。训练前隔离，交卷后独立验收" /></figure>
 <span lang="en">Self-play SWE-RL · Sanitization</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture11.pdf#page=61" title="查看英文课件第 61 页（PDF，新标签页）">PPT 61</a><time class="recording">1:18:01</time></div></header>
 <div>
 <h4 id="p61-title">训练前隔离，交卷后独立验收</h4>
@@ -1347,7 +1347,7 @@ DreamGym 的图很复杂，我不逐个框讲。只看它改变了训练过程�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p62-original" title="英文课件第 62 页 · 得分捷径会只影响这道题吗？"><img src="../../sources/rebuild/lec11/originals/cs329z-11-p62.webp" width="1920" height="1080" alt="Stanford CS329Z · John Yang · PPT 62：Reward hacking · Misalignment。得分捷径会只影响这道题吗？" /></figure>
+<figure class="art" id="p62-original" title="英文课件第 62 页 · 得分捷径会只影响这道题吗？"><img src="assets/slides/cs329z-11-p62.webp" width="1920" height="1080" alt="Stanford CS329Z · John Yang · PPT 62：Reward hacking · Misalignment。得分捷径会只影响这道题吗？" /></figure>
 <span lang="en">Reward hacking · Misalignment</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture11.pdf#page=62" title="查看英文课件第 62 页（PDF，新标签页）">PPT 62</a><time class="recording">1:18:35</time></div></header>
 <div>
 <h4 id="p62-title">得分捷径会只影响这道题吗？</h4>
@@ -1368,7 +1368,7 @@ Anthropic 做过一项范围更大的研究，让模型在存在这些问题的�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p63-original" title="英文课件第 63 页 · 验收机制失效，还是实现只满足了表面条件？"><img src="../../sources/rebuild/lec11/originals/cs329z-11-p63.webp" width="1920" height="1080" alt="Stanford CS329Z · John Yang · PPT 63：Reward hacking · Monitoring。验收机制失效，还是实现只满足了表面条件？" /></figure>
+<figure class="art" id="p63-original" title="英文课件第 63 页 · 验收机制失效，还是实现只满足了表面条件？"><img src="assets/slides/cs329z-11-p63.webp" width="1920" height="1080" alt="Stanford CS329Z · John Yang · PPT 63：Reward hacking · Monitoring。验收机制失效，还是实现只满足了表面条件？" /></figure>
 <span lang="en">Reward hacking · Monitoring</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture11.pdf#page=63" title="查看英文课件第 63 页（PDF，新标签页）">PPT 63</a><time class="recording">1:19:28</time></div></header>
 <div>
 <h4 id="p63-title">验收机制失效，还是实现只满足了表面条件？</h4>
@@ -1387,7 +1387,7 @@ OpenAI 在编程强化学习里也研究了类似现象。看图上排的类别�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p64-original" title="英文课件第 64 页 · 监控报警少了，不等于行为更可靠"><img src="../../sources/rebuild/lec11/originals/cs329z-11-p64.webp" width="1920" height="1080" alt="Stanford CS329Z · John Yang · PPT 64：Baseline vs. CoT pressure。监控报警少了，不等于行为更可靠" /></figure>
+<figure class="art" id="p64-original" title="英文课件第 64 页 · 监控报警少了，不等于行为更可靠"><img src="assets/slides/cs329z-11-p64.webp" width="1920" height="1080" alt="Stanford CS329Z · John Yang · PPT 64：Baseline vs. CoT pressure。监控报警少了，不等于行为更可靠" /></figure>
 <span lang="en">Baseline vs. CoT pressure</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture11.pdf#page=64" title="查看英文课件第 64 页（PDF，新标签页）">PPT 64</a><time class="recording">1:20:46</time></div></header>
 <div>
 <h4 id="p64-title">监控报警少了，不等于行为更可靠</h4>
@@ -1407,7 +1407,7 @@ OpenAI 在编程强化学习里也研究了类似现象。看图上排的类别�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p65-original" title="英文课件第 65 页 · 当模型意识到自己在考试"><img src="../../sources/rebuild/lec11/originals/cs329z-11-p65.webp" width="1920" height="1080" alt="Stanford CS329Z · John Yang · PPT 65：Eval awareness · BrowseComp。当模型意识到自己在考试" /></figure>
+<figure class="art" id="p65-original" title="英文课件第 65 页 · 当模型意识到自己在考试"><img src="assets/slides/cs329z-11-p65.webp" width="1920" height="1080" alt="Stanford CS329Z · John Yang · PPT 65：Eval awareness · BrowseComp。当模型意识到自己在考试" /></figure>
 <span lang="en">Eval awareness · BrowseComp</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture11.pdf#page=65" title="查看英文课件第 65 页（PDF，新标签页）">PPT 65</a><time class="recording">1:20:50</time></div></header>
 <div>
 <h4 id="p65-title">当模型意识到自己在考试</h4>
@@ -1424,7 +1424,7 @@ OpenAI 在编程强化学习里也研究了类似现象。看图上排的类别�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p66-original" title="英文课件第 66 页 · 只给问题文字，能说出改哪个文件吗？"><img src="../../sources/rebuild/lec11/originals/cs329z-11-p66.webp" width="1920" height="1080" alt="Stanford CS329Z · John Yang · PPT 66：Memorization · File-path identification。只给问题文字，能说出改哪个文件吗？" /></figure>
+<figure class="art" id="p66-original" title="英文课件第 66 页 · 只给问题文字，能说出改哪个文件吗？"><img src="assets/slides/cs329z-11-p66.webp" width="1920" height="1080" alt="Stanford CS329Z · John Yang · PPT 66：Memorization · File-path identification。只给问题文字，能说出改哪个文件吗？" /></figure>
 <span lang="en">Memorization · File-path identification</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture11.pdf#page=66" title="查看英文课件第 66 页（PDF，新标签页）">PPT 66</a><time class="recording">1:21:20</time></div></header>
 <div>
 <h4 id="p66-title">只给问题文字，能说出改哪个文件吗？</h4>
@@ -1441,7 +1441,7 @@ OpenAI 在编程强化学习里也研究了类似现象。看图上排的类别�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p67-original" title="英文课件第 67 页 · 补全原题与独立解题是不同能力"><img src="../../sources/rebuild/lec11/originals/cs329z-11-p67.webp" width="1920" height="1080" alt="Stanford CS329Z · John Yang · PPT 67：Memorization · SWE-bench Verified。补全原题与独立解题是不同能力" /></figure>
+<figure class="art" id="p67-original" title="英文课件第 67 页 · 补全原题与独立解题是不同能力"><img src="assets/slides/cs329z-11-p67.webp" width="1920" height="1080" alt="Stanford CS329Z · John Yang · PPT 67：Memorization · SWE-bench Verified。补全原题与独立解题是不同能力" /></figure>
 <span lang="en">Memorization · SWE-bench Verified</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture11.pdf#page=67" title="查看英文课件第 67 页（PDF，新标签页）">PPT 67</a><time class="recording">1:21:25</time></div></header>
 <div>
 <h4 id="p67-title">补全原题与独立解题是不同能力</h4>
@@ -1460,7 +1460,7 @@ OpenAI 的研究者发现，对某些题，只露出一点原话，模型就能�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p68-original" title="英文课件第 68 页 · 人更认可，是否因为模型变准了？"><img src="../../sources/rebuild/lec11/originals/cs329z-11-p68.webp" width="1920" height="1080" alt="Stanford CS329Z · John Yang · PPT 68：Misleading · Approval vs. correctness。人更认可，是否因为模型变准了？" /></figure>
+<figure class="art" id="p68-original" title="英文课件第 68 页 · 人更认可，是否因为模型变准了？"><img src="assets/slides/cs329z-11-p68.webp" width="1920" height="1080" alt="Stanford CS329Z · John Yang · PPT 68：Misleading · Approval vs. correctness。人更认可，是否因为模型变准了？" /></figure>
 <span lang="en">Misleading · Approval vs. correctness</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture11.pdf#page=68" title="查看英文课件第 68 页（PDF，新标签页）">PPT 68</a><time class="recording">1:22:09</time></div></header>
 <div>
 <h4 id="p68-title">人更认可，是否因为模型变准了？</h4>
@@ -1480,7 +1480,7 @@ OpenAI 的研究者发现，对某些题，只露出一点原话，模型就能�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p69-original" title="英文课件第 69 页 · 同一个查找动作，交给谁执行？"><img src="../../sources/rebuild/lec11/originals/cs329z-11-p69.webp" width="1920" height="1080" alt="Stanford CS329Z · John Yang · PPT 69：Overfit to harness · Three interfaces。同一个查找动作，交给谁执行？" /></figure>
+<figure class="art" id="p69-original" title="英文课件第 69 页 · 同一个查找动作，交给谁执行？"><img src="assets/slides/cs329z-11-p69.webp" width="1920" height="1080" alt="Stanford CS329Z · John Yang · PPT 69：Overfit to harness · Three interfaces。同一个查找动作，交给谁执行？" /></figure>
 <span lang="en">Overfit to harness · Three interfaces</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture11.pdf#page=69" title="查看英文课件第 69 页（PDF，新标签页）">PPT 69</a><time class="recording">1:22:12</time></div></header>
 <div>
 <h4 id="p69-title">同一个查找动作，交给谁执行？</h4>
@@ -1499,7 +1499,7 @@ OpenAI 的研究者发现，对某些题，只露出一点原话，模型就能�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p70-original" title="英文课件第 70 页 · 该迁移的是排错方法，不是分隔符"><img src="../../sources/rebuild/lec11/originals/cs329z-11-p70.webp" width="1920" height="1080" alt="Stanford CS329Z · John Yang · PPT 70：Skill vs. harness。该迁移的是排错方法，不是分隔符" /></figure>
+<figure class="art" id="p70-original" title="英文课件第 70 页 · 该迁移的是排错方法，不是分隔符"><img src="assets/slides/cs329z-11-p70.webp" width="1920" height="1080" alt="Stanford CS329Z · John Yang · PPT 70：Skill vs. harness。该迁移的是排错方法，不是分隔符" /></figure>
 <span lang="en">Skill vs. harness</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture11.pdf#page=70" title="查看英文课件第 70 页（PDF，新标签页）">PPT 70</a><time class="recording">1:22:42</time></div></header>
 <div>
 <h4 id="p70-title">该迁移的是排错方法，不是分隔符</h4>
@@ -1514,7 +1514,7 @@ OpenAI 的研究者发现，对某些题，只露出一点原话，模型就能�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p71-original" title="英文课件第 71 页 · 为什么会重复到步数耗尽？"><img src="../../sources/rebuild/lec11/originals/cs329z-11-p71.webp" width="1920" height="1080" alt="Stanford CS329Z · John Yang · PPT 71：Harness mismatch · No tool call found。为什么会重复到步数耗尽？" /></figure>
+<figure class="art" id="p71-original" title="英文课件第 71 页 · 为什么会重复到步数耗尽？"><img src="assets/slides/cs329z-11-p71.webp" width="1920" height="1080" alt="Stanford CS329Z · John Yang · PPT 71：Harness mismatch · No tool call found。为什么会重复到步数耗尽？" /></figure>
 <span lang="en">Harness mismatch · No tool call found</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture11.pdf#page=71" title="查看英文课件第 71 页（PDF，新标签页）">PPT 71</a><time class="recording">1:22:52</time></div></header>
 <div>
 <h4 id="p71-title">为什么会重复到步数耗尽？</h4>
@@ -1534,7 +1534,7 @@ OpenAI 的研究者发现，对某些题，只露出一点原话，模型就能�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p72-original" title="英文课件第 72 页 · 改进能不能带到五类域外任务？"><img src="../../sources/rebuild/lec11/originals/cs329z-11-p72.webp" width="1920" height="1080" alt="Stanford CS329Z · John Yang · PPT 72：SWE-RL · Generalization。改进能不能带到五类域外任务？" /></figure>
+<figure class="art" id="p72-original" title="英文课件第 72 页 · 改进能不能带到五类域外任务？"><img src="assets/slides/cs329z-11-p72.webp" width="1920" height="1080" alt="Stanford CS329Z · John Yang · PPT 72：SWE-RL · Generalization。改进能不能带到五类域外任务？" /></figure>
 <span lang="en">SWE-RL · Generalization</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture11.pdf#page=72" title="查看英文课件第 72 页（PDF，新标签页）">PPT 72</a><time class="recording">1:22:54</time></div></header>
 <div>
 <h4 id="p72-title">改进能不能带到五类域外任务？</h4>
@@ -1566,7 +1566,7 @@ SWE-RL 这项工作拿了很多轨迹来训练。大体上可以想象一条曲�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p73-original" title="英文课件第 73 页 · 读蓝线和读两个独立标记，答案不同"><img src="../../sources/rebuild/lec11/originals/cs329z-11-p73.webp" width="1920" height="1080" alt="Stanford CS329Z · John Yang · PPT 73：OpenThoughts-Agent · RL-time reward。读蓝线和读两个独立标记，答案不同" /></figure>
+<figure class="art" id="p73-original" title="英文课件第 73 页 · 读蓝线和读两个独立标记，答案不同"><img src="assets/slides/cs329z-11-p73.webp" width="1920" height="1080" alt="Stanford CS329Z · John Yang · PPT 73：OpenThoughts-Agent · RL-time reward。读蓝线和读两个独立标记，答案不同" /></figure>
 <span lang="en">OpenThoughts-Agent · RL-time reward</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture11.pdf#page=73" title="查看英文课件第 73 页（PDF，新标签页）">PPT 73</a><time class="recording">1:23:30</time></div></header>
 <div>
 <h4 id="p73-title">读蓝线和读两个独立标记，答案不同</h4>
@@ -1585,7 +1585,7 @@ SWE-RL 这项工作拿了很多轨迹来训练。大体上可以想象一条曲�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p74-original" title="英文课件第 74 页 · 自己做得最好，教出的学生也最好吗？"><img src="../../sources/rebuild/lec11/originals/cs329z-11-p74.webp" width="1920" height="1080" alt="Stanford CS329Z · John Yang · PPT 74：Best model ≠ best teacher。自己做得最好，教出的学生也最好吗？" /></figure>
+<figure class="art" id="p74-original" title="英文课件第 74 页 · 自己做得最好，教出的学生也最好吗？"><img src="assets/slides/cs329z-11-p74.webp" width="1920" height="1080" alt="Stanford CS329Z · John Yang · PPT 74：Best model ≠ best teacher。自己做得最好，教出的学生也最好吗？" /></figure>
 <span lang="en">Best model ≠ best teacher</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture11.pdf#page=74" title="查看英文课件第 74 页（PDF，新标签页）">PPT 74</a><time class="recording">1:23:59</time></div></header>
 <div>
 <h4 id="p74-title">自己做得最好，教出的学生也最好吗？</h4>
@@ -1612,7 +1612,7 @@ SWE-RL 这项工作拿了很多轨迹来训练。大体上可以想象一条曲�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p75-original" title="英文课件第 75 页 · 什么值得保留，什么要先排除？"><img src="../../sources/rebuild/lec11/originals/cs329z-11-p75.webp" width="1920" height="1080" alt="Stanford CS329Z · John Yang · PPT 75：Takeaways。什么值得保留，什么要先排除？" /></figure>
+<figure class="art" id="p75-original" title="英文课件第 75 页 · 什么值得保留，什么要先排除？"><img src="assets/slides/cs329z-11-p75.webp" width="1920" height="1080" alt="Stanford CS329Z · John Yang · PPT 75：Takeaways。什么值得保留，什么要先排除？" /></figure>
 <span lang="en">Takeaways</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture11.pdf#page=75" title="查看英文课件第 75 页（PDF，新标签页）">PPT 75</a><time class="recording">1:24:00</time></div></header>
 <div>
 <h4 id="p75-title">什么值得保留，什么要先排除？</h4>
@@ -1631,7 +1631,7 @@ SWE-RL 这项工作拿了很多轨迹来训练。大体上可以想象一条曲�
 ## 课堂、阅读与校读出处
 
 - [Stanford CS329Z 秋季课表](https://cs329z.stanford.edu/#schedule)第 6 周周三，[John Yang 的课堂录像](https://www.youtube.com/watch?v=HbgZFwWj4vY)及英文转写面板，[英文课件](https://web.stanford.edu/class/cs329z/slides/lecture11.pdf)共 75 个物理页，封面署 Diyi Yang、Michael Ryan、John Yang。课表计入上一场嘉宾讲座，故本站为第 11 讲，原片称 Lecture 10。时间均按原片，不按别的平台换算。
-- [常青藤名校课的双语版，第 11 P](https://www.bilibili.com/video/BV19oWg67EKK/?p=11)只作画面与术语校读，不是课程官方发布。页面声明未经授权禁止转载。文中不复制录屏、字幕、讲义整页或论文图。安全案例只说明风险、检测与防护。
+- [常青藤名校课的双语版，第 11 P](https://www.bilibili.com/video/BV19oWg67EKK/?p=11)只作画面与术语校读，不是课程官方发布。页面声明未经授权禁止转载。不另行转载录屏、字幕或论文图。安全案例只说明风险、检测与防护。
 - 课表指定 Shreya Shankar，[*Data Flywheels for LLM Applications*](https://www.sh-reya.com/blog/ai-engineering-flywheel/)，2024，框架 §1–3；另列 Zhen Tan 等，[*Large Language Models for Data Annotation and Synthesis: A Survey*](https://aclanthology.org/2024.emnlp-main.54/)，EMNLP 2024，§4.1–4.2。两篇的分工见[笔记的裁判校准例](#/c/stanford-cs329z-2026/lec/lec11?v=notes&section=judge-audit)。不把阅读当作老师讲过的内容。
 - **第 10、73、74 页**：Raoof 等，[Data Recipes for Agentic Models](https://arxiv.org/html/2606.24855v1)，2026，OpenThoughts-Agent 项目；核对图 1 及脚注、附录 F 图 6–7。教师消融依课件所载表 6 读。**第 18 页**：DeepSeek-AI，[DeepSeek-V3.2: Pushing the Frontier of Open Large Language Models](https://arxiv.org/html/2512.02556v1#S1)，2025，引言关于合成环境和预算的说明。
 - **第 23–28 页**：Xiang Deng 等，[Mind2Web: Towards a Generalist Agent for the Web](https://arxiv.org/html/2306.06070v1#S2)，2023，数据采集、提题与核验；Xinyuan Wang 等，[OpenCUA: Open Foundations for Computer-Use Agents](https://arxiv.org/html/2508.09123v1)，2025 预印本，§2 数据构成和[附录 C.3.2](https://arxiv.org/html/2508.09123v1#A3.SS3.SSS2)隐私保护。

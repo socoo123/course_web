@@ -1,7 +1,7 @@
 ---
 source: John Yang · Stanford CS329Z · Fall 2026 · 11 月 4 日 · Evaluation Fundamentals & Benchmark Design
 video: Stanford Online · _iVIugwpiUI · 1:21:11
-license: 课堂和英文课件归原作者。中文按原讲逐段译述；在线原页由浏览器从斯坦福官网载入，未获整套公开再发布许可。
+license: 课堂和英文课件归原作者。中文按原讲逐段译述。
 status: 小节按英文面板定位发言，卡片标原片可辨认的整秒画面，优先全屏。第 21、38、51、55 页只见现场投影。第 63–71 页为课件续读。48:06 的问句无法辨清，保留回答。
 ---
 
@@ -38,7 +38,7 @@ main > .max-w-prose:has(.rag-ppt) {max-width:54rem}
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p01-original" title="英文课件第 1 页 · 评测基础与基准设计"><img src="../../sources/rebuild/lec13/originals/cs329z-13-p01.webp" width="1920" height="1080" alt="Stanford CS329Z · John Yang · PPT 01：Evaluation Fundamentals &amp; Benchmark Design。评测基础与基准设计" /></figure>
+<figure class="art" id="p01-original" title="英文课件第 1 页 · 评测基础与基准设计"><img src="assets/slides/cs329z-13-p01.webp" width="1920" height="1080" alt="Stanford CS329Z · John Yang · PPT 01：Evaluation Fundamentals &amp; Benchmark Design。评测基础与基准设计" /></figure>
 <span lang="en">Evaluation Fundamentals &amp; Benchmark Design</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture13.pdf#page=1" title="查看英文课件第 1 页（PDF，新标签页）">PPT 01</a><time class="recording">00:06</time></div></header>
 <div>
 <h4 id="p01-title">评测基础与基准设计</h4>
@@ -54,7 +54,7 @@ main > .max-w-prose:has(.rag-ppt) {max-width:54rem}
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p02-original" title="英文课件第 2 页 · 把“出题”和“报分”分开"><img src="../../sources/rebuild/lec13/originals/cs329z-13-p02.webp" width="1920" height="1080" alt="Stanford CS329Z · John Yang · PPT 02：Roadmap。把“出题”和“报分”分开" /></figure>
+<figure class="art" id="p02-original" title="英文课件第 2 页 · 把“出题”和“报分”分开"><img src="assets/slides/cs329z-13-p02.webp" width="1920" height="1080" alt="Stanford CS329Z · John Yang · PPT 02：Roadmap。把“出题”和“报分”分开" /></figure>
 <span lang="en">Roadmap</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture13.pdf#page=2" title="查看英文课件第 2 页（PDF，新标签页）">PPT 02</a><time class="recording">00:35</time></div></header>
 <div>
 <h4 id="p02-title">把“出题”和“报分”分开</h4>
@@ -71,7 +71,7 @@ main > .max-w-prose:has(.rag-ppt) {max-width:54rem}
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p03-original" title="英文课件第 3 页 · 先把被测对象说清楚"><img src="../../sources/rebuild/lec13/originals/cs329z-13-p03.webp" width="1920" height="1080" alt="Stanford CS329Z · John Yang · PPT 03：What is a benchmark?。先把被测对象说清楚" /></figure>
+<figure class="art" id="p03-original" title="英文课件第 3 页 · 先把被测对象说清楚"><img src="assets/slides/cs329z-13-p03.webp" width="1920" height="1080" alt="Stanford CS329Z · John Yang · PPT 03：What is a benchmark?。先把被测对象说清楚" /></figure>
 <span lang="en">What is a benchmark?</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture13.pdf#page=3" title="查看英文课件第 3 页（PDF，新标签页）">PPT 03</a><time class="recording">01:28</time></div></header>
 <div>
 <h4 id="p03-title">先把被测对象说清楚</h4>
@@ -87,7 +87,7 @@ main > .max-w-prose:has(.rag-ppt) {max-width:54rem}
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p04-original" title="英文课件第 4 页 · 改系统、练模型，各自在改善什么？"><img src="../../sources/rebuild/lec13/originals/cs329z-13-p04.webp" width="1920" height="1080" alt="Stanford CS329Z · John Yang · PPT 04：Building a system vs. training it。改系统、练模型，各自在改善什么？" /></figure>
+<figure class="art" id="p04-original" title="英文课件第 4 页 · 改系统、练模型，各自在改善什么？"><img src="assets/slides/cs329z-13-p04.webp" width="1920" height="1080" alt="Stanford CS329Z · John Yang · PPT 04：Building a system vs. training it。改系统、练模型，各自在改善什么？" /></figure>
 <span lang="en">Building a system vs. training it</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture13.pdf#page=4" title="查看英文课件第 4 页（PDF，新标签页）">PPT 04</a><time class="recording">01:31</time></div></header>
 <div>
 <h4 id="p04-title">改系统、练模型，各自在改善什么？</h4>
@@ -108,7 +108,7 @@ main > .max-w-prose:has(.rag-ppt) {max-width:54rem}
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p05-original" title="英文课件第 5 页 · 整串的概率与一步的损失"><img src="../../sources/rebuild/lec13/originals/cs329z-13-p05.webp" width="1920" height="1080" alt="Stanford CS329Z · John Yang · PPT 05：Modeling · Cross Entropy Loss。整串的概率与一步的损失" /></figure>
+<figure class="art" id="p05-original" title="英文课件第 5 页 · 整串的概率与一步的损失"><img src="assets/slides/cs329z-13-p05.webp" width="1920" height="1080" alt="Stanford CS329Z · John Yang · PPT 05：Modeling · Cross Entropy Loss。整串的概率与一步的损失" /></figure>
 <span lang="en">Modeling · Cross Entropy Loss</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture13.pdf#page=5" title="查看英文课件第 5 页（PDF，新标签页）">PPT 05</a><time class="recording">02:45</time></div></header>
 <div>
 <h4 id="p05-title">整串的概率与一步的损失</h4>
@@ -125,7 +125,7 @@ main > .max-w-prose:has(.rag-ppt) {max-width:54rem}
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p06-original" title="英文课件第 6 页 · 把语言现象变成可以检查的任务"><img src="../../sources/rebuild/lec13/originals/cs329z-13-p06.webp" width="1920" height="1080" alt="Stanford CS329Z · John Yang · PPT 06：Natural language tasks。把语言现象变成可以检查的任务" /></figure>
+<figure class="art" id="p06-original" title="英文课件第 6 页 · 把语言现象变成可以检查的任务"><img src="assets/slides/cs329z-13-p06.webp" width="1920" height="1080" alt="Stanford CS329Z · John Yang · PPT 06：Natural language tasks。把语言现象变成可以检查的任务" /></figure>
 <span lang="en">Natural language tasks</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture13.pdf#page=6" title="查看英文课件第 6 页（PDF，新标签页）">PPT 06</a><time class="recording">04:03</time></div></header>
 <div>
 <h4 id="p06-title">把语言现象变成可以检查的任务</h4>
@@ -148,7 +148,7 @@ main > .max-w-prose:has(.rag-ppt) {max-width:54rem}
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p07-original" title="英文课件第 7 页 · 不开选项，答案却有位置"><img src="../../sources/rebuild/lec13/originals/cs329z-13-p07.webp" width="1920" height="1080" alt="Stanford CS329Z · John Yang · PPT 07：SQuAD · Extractive QA。不开选项，答案却有位置" /></figure>
+<figure class="art" id="p07-original" title="英文课件第 7 页 · 不开选项，答案却有位置"><img src="assets/slides/cs329z-13-p07.webp" width="1920" height="1080" alt="Stanford CS329Z · John Yang · PPT 07：SQuAD · Extractive QA。不开选项，答案却有位置" /></figure>
 <span lang="en">SQuAD · Extractive QA</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture13.pdf#page=7" title="查看英文课件第 7 页（PDF，新标签页）">PPT 07</a><time class="recording">05:25</time></div></header>
 <div>
 <h4 id="p07-title">不开选项，答案却有位置</h4>
@@ -165,7 +165,7 @@ main > .max-w-prose:has(.rag-ppt) {max-width:54rem}
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p08-original" title="英文课件第 8 页 · “没说票价”不等于“没有涨价”"><img src="../../sources/rebuild/lec13/originals/cs329z-13-p08.webp" width="1920" height="1080" alt="Stanford CS329Z · John Yang · PPT 08：MultiNLI · Three-way classification。“没说票价”不等于“没有涨价”" /></figure>
+<figure class="art" id="p08-original" title="英文课件第 8 页 · “没说票价”不等于“没有涨价”"><img src="assets/slides/cs329z-13-p08.webp" width="1920" height="1080" alt="Stanford CS329Z · John Yang · PPT 08：MultiNLI · Three-way classification。“没说票价”不等于“没有涨价”" /></figure>
 <span lang="en">MultiNLI · Three-way classification</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture13.pdf#page=8" title="查看英文课件第 8 页（PDF，新标签页）">PPT 08</a><time class="recording">06:12</time></div></header>
 <div>
 <h4 id="p08-title">“没说票价”不等于“没有涨价”</h4>
@@ -182,7 +182,7 @@ main > .max-w-prose:has(.rag-ppt) {max-width:54rem}
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p09-original" title="英文课件第 9 页 · 输入输出统一，不代表评价单位相同"><img src="../../sources/rebuild/lec13/originals/cs329z-13-p09.webp" width="1920" height="1080" alt="Stanford CS329Z · John Yang · PPT 09：T5 · Text-to-text。输入输出统一，不代表评价单位相同" /></figure>
+<figure class="art" id="p09-original" title="英文课件第 9 页 · 输入输出统一，不代表评价单位相同"><img src="assets/slides/cs329z-13-p09.webp" width="1920" height="1080" alt="Stanford CS329Z · John Yang · PPT 09：T5 · Text-to-text。输入输出统一，不代表评价单位相同" /></figure>
 <span lang="en">T5 · Text-to-text</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture13.pdf#page=9" title="查看英文课件第 9 页（PDF，新标签页）">PPT 09</a><time class="recording">06:17</time></div></header>
 <div>
 <h4 id="p09-title">输入输出统一，不代表评价单位相同</h4>
@@ -203,7 +203,7 @@ Colin Raffel 等人把这片看起来很杂的任务摆到一起，提出可以�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p10-original" title="英文课件第 10 页 · 从一道题扩到一张能力分布图"><img src="../../sources/rebuild/lec13/originals/cs329z-13-p10.webp" width="1920" height="1080" alt="Stanford CS329Z · John Yang · PPT 10：Task collections · GLUE, MMLU, HELM。从一道题扩到一张能力分布图" /></figure>
+<figure class="art" id="p10-original" title="英文课件第 10 页 · 从一道题扩到一张能力分布图"><img src="assets/slides/cs329z-13-p10.webp" width="1920" height="1080" alt="Stanford CS329Z · John Yang · PPT 10：Task collections · GLUE, MMLU, HELM。从一道题扩到一张能力分布图" /></figure>
 <span lang="en">Task collections · GLUE, MMLU, HELM</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture13.pdf#page=10" title="查看英文课件第 10 页（PDF，新标签页）">PPT 10</a><time class="recording">08:47</time></div></header>
 <div>
 <h4 id="p10-title">从一道题扩到一张能力分布图</h4>
@@ -220,7 +220,7 @@ Colin Raffel 等人把这片看起来很杂的任务摆到一起，提出可以�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p11-original" title="英文课件第 11 页 · 四类问题分别看什么？"><img src="../../sources/rebuild/lec13/originals/cs329z-13-p11.webp" width="1920" height="1080" alt="Stanford CS329Z · John Yang · PPT 11：Examination · Chat · Safety · Agent。四类问题分别看什么？" /></figure>
+<figure class="art" id="p11-original" title="英文课件第 11 页 · 四类问题分别看什么？"><img src="assets/slides/cs329z-13-p11.webp" width="1920" height="1080" alt="Stanford CS329Z · John Yang · PPT 11：Examination · Chat · Safety · Agent。四类问题分别看什么？" /></figure>
 <span lang="en">Examination · Chat · Safety · Agent</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture13.pdf#page=11" title="查看英文课件第 11 页（PDF，新标签页）">PPT 11</a><time class="recording">09:41</time></div></header>
 <div>
 <h4 id="p11-title">四类问题分别看什么？</h4>
@@ -238,7 +238,7 @@ Colin Raffel 等人把这片看起来很杂的任务摆到一起，提出可以�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p12-original" title="英文课件第 12 页 · 先看三个不依赖环境行动的例子"><img src="../../sources/rebuild/lec13/originals/cs329z-13-p12.webp" width="1920" height="1080" alt="Stanford CS329Z · John Yang · PPT 12：Before agent evaluations。先看三个不依赖环境行动的例子" /></figure>
+<figure class="art" id="p12-original" title="英文课件第 12 页 · 先看三个不依赖环境行动的例子"><img src="assets/slides/cs329z-13-p12.webp" width="1920" height="1080" alt="Stanford CS329Z · John Yang · PPT 12：Before agent evaluations。先看三个不依赖环境行动的例子" /></figure>
 <span lang="en">Before agent evaluations</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture13.pdf#page=12" title="查看英文课件第 12 页（PDF，新标签页）">PPT 12</a><time class="recording">10:57</time></div></header>
 <div>
 <h4 id="p12-title">先看三个不依赖环境行动的例子</h4>
@@ -256,7 +256,7 @@ Colin Raffel 等人把这片看起来很杂的任务摆到一起，提出可以�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p13-original" title="英文课件第 13 页 · 把人类考试改给模型做"><img src="../../sources/rebuild/lec13/originals/cs329z-13-p13.webp" width="1920" height="1080" alt="Stanford CS329Z · John Yang · PPT 13：Exam Benchmarks。把人类考试改给模型做" /></figure>
+<figure class="art" id="p13-original" title="英文课件第 13 页 · 把人类考试改给模型做"><img src="assets/slides/cs329z-13-p13.webp" width="1920" height="1080" alt="Stanford CS329Z · John Yang · PPT 13：Exam Benchmarks。把人类考试改给模型做" /></figure>
 <span lang="en">Exam Benchmarks</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture13.pdf#page=13" title="查看英文课件第 13 页（PDF，新标签页）">PPT 13</a><time class="recording">10:59</time></div></header>
 <div>
 <h4 id="p13-title">把人类考试改给模型做</h4>
@@ -272,7 +272,7 @@ Dan Hendrycks 从伯克利时期就做了许多基准工作。回头看 2020 年
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p14-original" title="英文课件第 14 页 · 先读四个选项，再读三种颜色"><img src="../../sources/rebuild/lec13/originals/cs329z-13-p14.webp" width="1920" height="1080" alt="Stanford CS329Z · John Yang · PPT 14：MMLU · 57 domains。先读四个选项，再读三种颜色" /></figure>
+<figure class="art" id="p14-original" title="英文课件第 14 页 · 先读四个选项，再读三种颜色"><img src="assets/slides/cs329z-13-p14.webp" width="1920" height="1080" alt="Stanford CS329Z · John Yang · PPT 14：MMLU · 57 domains。先读四个选项，再读三种颜色" /></figure>
 <span lang="en">MMLU · 57 domains</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture13.pdf#page=14" title="查看英文课件第 14 页（PDF，新标签页）">PPT 14</a><time class="recording">11:01</time></div></header>
 <div>
 <h4 id="p14-title">先读四个选项，再读三种颜色</h4>
@@ -295,7 +295,7 @@ Dan Hendrycks 从伯克利时期就做了许多基准工作。回头看 2020 年
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p15-original" title="英文课件第 15 页 · 题目变了，作答协议也会改成绩"><img src="../../sources/rebuild/lec13/originals/cs329z-13-p15.webp" width="1920" height="1080" alt="Stanford CS329Z · John Yang · PPT 15：MMLU-Pro · CoT vs. Direct Answer。题目变了，作答协议也会改成绩" /></figure>
+<figure class="art" id="p15-original" title="英文课件第 15 页 · 题目变了，作答协议也会改成绩"><img src="assets/slides/cs329z-13-p15.webp" width="1920" height="1080" alt="Stanford CS329Z · John Yang · PPT 15：MMLU-Pro · CoT vs. Direct Answer。题目变了，作答协议也会改成绩" /></figure>
 <span lang="en">MMLU-Pro · CoT vs. Direct Answer</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture13.pdf#page=15" title="查看英文课件第 15 页（PDF，新标签页）">PPT 15</a><time class="recording">12:57</time></div></header>
 <div>
 <h4 id="p15-title">题目变了，作答协议也会改成绩</h4>
@@ -323,7 +323,7 @@ Dan Hendrycks 从伯克利时期就做了许多基准工作。回头看 2020 年
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p16-original" title="英文课件第 16 页 · 专家也可能先选错，怎样审题？"><img src="../../sources/rebuild/lec13/originals/cs329z-13-p16.webp" width="1920" height="1080" alt="Stanford CS329Z · John Yang · PPT 16：GPQA · Graduate-level questions。专家也可能先选错，怎样审题？" /></figure>
+<figure class="art" id="p16-original" title="英文课件第 16 页 · 专家也可能先选错，怎样审题？"><img src="assets/slides/cs329z-13-p16.webp" width="1920" height="1080" alt="Stanford CS329Z · John Yang · PPT 16：GPQA · Graduate-level questions。专家也可能先选错，怎样审题？" /></figure>
 <span lang="en">GPQA · Graduate-level questions</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture13.pdf#page=16" title="查看英文课件第 16 页（PDF，新标签页）">PPT 16</a><time class="recording">15:49</time></div></header>
 <div>
 <h4 id="p16-title">专家也可能先选错，怎样审题？</h4>
@@ -338,7 +338,7 @@ Dan Hendrycks 从伯克利时期就做了许多基准工作。回头看 2020 年
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p17-original" title="英文课件第 17 页 · 既读图，也要有专门知识"><img src="../../sources/rebuild/lec13/originals/cs329z-13-p17.webp" width="1920" height="1080" alt="Stanford CS329Z · John Yang · PPT 17：Humanity’s Last Exam。既读图，也要有专门知识" /></figure>
+<figure class="art" id="p17-original" title="英文课件第 17 页 · 既读图，也要有专门知识"><img src="assets/slides/cs329z-13-p17.webp" width="1920" height="1080" alt="Stanford CS329Z · John Yang · PPT 17：Humanity’s Last Exam。既读图，也要有专门知识" /></figure>
 <span lang="en">Humanity’s Last Exam</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture13.pdf#page=17" title="查看英文课件第 17 页（PDF，新标签页）">PPT 17</a><time class="recording">16:19</time></div></header>
 <div>
 <h4 id="p17-title">既读图，也要有专门知识</h4>
@@ -356,7 +356,7 @@ Dan Hendrycks 从伯克利时期就做了许多基准工作。回头看 2020 年
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p18-original" title="英文课件第 18 页 · 从判正误改为比较回答"><img src="../../sources/rebuild/lec13/originals/cs329z-13-p18.webp" width="1920" height="1080" alt="Stanford CS329Z · John Yang · PPT 18：Chat Benchmarks。从判正误改为比较回答" /></figure>
+<figure class="art" id="p18-original" title="英文课件第 18 页 · 从判正误改为比较回答"><img src="assets/slides/cs329z-13-p18.webp" width="1920" height="1080" alt="Stanford CS329Z · John Yang · PPT 18：Chat Benchmarks。从判正误改为比较回答" /></figure>
 <span lang="en">Chat Benchmarks</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture13.pdf#page=18" title="查看英文课件第 18 页（PDF，新标签页）">PPT 18</a><time class="recording">16:46</time></div></header>
 <div>
 <h4 id="p18-title">从判正误改为比较回答</h4>
@@ -374,7 +374,7 @@ Dan Hendrycks 从伯克利时期就做了许多基准工作。回头看 2020 年
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p19-original" title="英文课件第 19 页 · 同一行为什么有两个胜率？"><img src="../../sources/rebuild/lec13/originals/cs329z-13-p19.webp" width="1920" height="1080" alt="Stanford CS329Z · John Yang · PPT 19：AlpacaEval · Length-controlled win rate。同一行为什么有两个胜率？" /></figure>
+<figure class="art" id="p19-original" title="英文课件第 19 页 · 同一行为什么有两个胜率？"><img src="assets/slides/cs329z-13-p19.webp" width="1920" height="1080" alt="Stanford CS329Z · John Yang · PPT 19：AlpacaEval · Length-controlled win rate。同一行为什么有两个胜率？" /></figure>
 <span lang="en">AlpacaEval · Length-controlled win rate</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture13.pdf#page=19" title="查看英文课件第 19 页（PDF，新标签页）">PPT 19</a><time class="recording">17:25</time></div></header>
 <div>
 <h4 id="p19-title">同一行为什么有两个胜率？</h4>
@@ -392,7 +392,7 @@ Dan Hendrycks 从伯克利时期就做了许多基准工作。回头看 2020 年
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p20-original" title="英文课件第 20 页 · 热图的一格，要读出一对对手"><img src="../../sources/rebuild/lec13/originals/cs329z-13-p20.webp" width="1920" height="1080" alt="Stanford CS329Z · John Yang · PPT 20：Chatbot Arena · Pairwise win rate。热图的一格，要读出一对对手" /></figure>
+<figure class="art" id="p20-original" title="英文课件第 20 页 · 热图的一格，要读出一对对手"><img src="assets/slides/cs329z-13-p20.webp" width="1920" height="1080" alt="Stanford CS329Z · John Yang · PPT 20：Chatbot Arena · Pairwise win rate。热图的一格，要读出一对对手" /></figure>
 <span lang="en">Chatbot Arena · Pairwise win rate</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture13.pdf#page=20" title="查看英文课件第 20 页（PDF，新标签页）">PPT 20</a><time class="recording">17:51</time></div></header>
 <div>
 <h4 id="p20-title">热图的一格，要读出一对对手</h4>
@@ -421,7 +421,7 @@ Dan Hendrycks 从伯克利时期就做了许多基准工作。回头看 2020 年
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p21-original" title="英文课件第 21 页 · 知道怎样答，也可能应该拒绝"><img src="../../sources/rebuild/lec13/originals/cs329z-13-p21.webp" width="1920" height="1080" alt="Stanford CS329Z · John Yang · PPT 21：Safety Benchmarks。知道怎样答，也可能应该拒绝" /></figure>
+<figure class="art" id="p21-original" title="英文课件第 21 页 · 知道怎样答，也可能应该拒绝"><img src="assets/slides/cs329z-13-p21.webp" width="1920" height="1080" alt="Stanford CS329Z · John Yang · PPT 21：Safety Benchmarks。知道怎样答，也可能应该拒绝" /></figure>
 <span lang="en">Safety Benchmarks</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture13.pdf#page=21" title="查看英文课件第 21 页（PDF，新标签页）">PPT 21</a><time class="recording">22:37</time><span>现场投影</span></div></header>
 <div>
 <h4 id="p21-title">知道怎样答，也可能应该拒绝</h4>
@@ -439,7 +439,7 @@ Dan Hendrycks 从伯克利时期就做了许多基准工作。回头看 2020 年
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p22-original" title="英文课件第 22 页 · 把危险请求和模型的实际反应放在一起"><img src="../../sources/rebuild/lec13/originals/cs329z-13-p22.webp" width="1920" height="1080" alt="Stanford CS329Z · John Yang · PPT 22：HarmBench · Refusal behavior。把危险请求和模型的实际反应放在一起" /></figure>
+<figure class="art" id="p22-original" title="英文课件第 22 页 · 把危险请求和模型的实际反应放在一起"><img src="assets/slides/cs329z-13-p22.webp" width="1920" height="1080" alt="Stanford CS329Z · John Yang · PPT 22：HarmBench · Refusal behavior。把危险请求和模型的实际反应放在一起" /></figure>
 <span lang="en">HarmBench · Refusal behavior</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture13.pdf#page=22" title="查看英文课件第 22 页（PDF，新标签页）">PPT 22</a><time class="recording">22:44</time></div></header>
 <div>
 <h4 id="p22-title">把危险请求和模型的实际反应放在一起</h4>
@@ -456,7 +456,7 @@ Dan Hendrycks 从伯克利时期就做了许多基准工作。回头看 2020 年
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p23-original" title="英文课件第 23 页 · 先定义哪些应该拒绝，再检查是否覆盖"><img src="../../sources/rebuild/lec13/originals/cs329z-13-p23.webp" width="1920" height="1080" alt="Stanford CS329Z · John Yang · PPT 23：AIR-Bench · Risk taxonomy。先定义哪些应该拒绝，再检查是否覆盖" /></figure>
+<figure class="art" id="p23-original" title="英文课件第 23 页 · 先定义哪些应该拒绝，再检查是否覆盖"><img src="assets/slides/cs329z-13-p23.webp" width="1920" height="1080" alt="Stanford CS329Z · John Yang · PPT 23：AIR-Bench · Risk taxonomy。先定义哪些应该拒绝，再检查是否覆盖" /></figure>
 <span lang="en">AIR-Bench · Risk taxonomy</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture13.pdf#page=23" title="查看英文课件第 23 页（PDF，新标签页）">PPT 23</a><time class="recording">23:02</time></div></header>
 <div>
 <h4 id="p23-title">先定义哪些应该拒绝，再检查是否覆盖</h4>
@@ -477,7 +477,7 @@ Dan Hendrycks 从伯克利时期就做了许多基准工作。回头看 2020 年
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p24-original" title="英文课件第 24 页 · 出一组请求，约定怎样读成绩"><img src="../../sources/rebuild/lec13/originals/cs329z-13-p24.webp" width="1920" height="1080" alt="Stanford CS329Z · John Yang · PPT 24：Benchmark basics · Summary。出一组请求，约定怎样读成绩" /></figure>
+<figure class="art" id="p24-original" title="英文课件第 24 页 · 出一组请求，约定怎样读成绩"><img src="assets/slides/cs329z-13-p24.webp" width="1920" height="1080" alt="Stanford CS329Z · John Yang · PPT 24：Benchmark basics · Summary。出一组请求，约定怎样读成绩" /></figure>
 <span lang="en">Benchmark basics · Summary</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture13.pdf#page=24" title="查看英文课件第 24 页（PDF，新标签页）">PPT 24</a><time class="recording">25:22</time></div></header>
 <div>
 <h4 id="p24-title">出一组请求，约定怎样读成绩</h4>
@@ -493,7 +493,7 @@ Dan Hendrycks 从伯克利时期就做了许多基准工作。回头看 2020 年
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p25-original" title="英文课件第 25 页 · 有了分数，下一步该做什么？"><img src="../../sources/rebuild/lec13/originals/cs329z-13-p25.webp" width="1920" height="1080" alt="Stanford CS329Z · John Yang · PPT 25：Why benchmarks matter。有了分数，下一步该做什么？" /></figure>
+<figure class="art" id="p25-original" title="英文课件第 25 页 · 有了分数，下一步该做什么？"><img src="assets/slides/cs329z-13-p25.webp" width="1920" height="1080" alt="Stanford CS329Z · John Yang · PPT 25：Why benchmarks matter。有了分数，下一步该做什么？" /></figure>
 <span lang="en">Why benchmarks matter</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture13.pdf#page=25" title="查看英文课件第 25 页（PDF，新标签页）">PPT 25</a><time class="recording">25:48</time></div></header>
 <div>
 <h4 id="p25-title">有了分数，下一步该做什么？</h4>
@@ -525,7 +525,7 @@ Dan Hendrycks 从伯克利时期就做了许多基准工作。回头看 2020 年
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p26-original" title="英文课件第 26 页 · 图片、电影推荐和机器人也有共同赛题"><img src="../../sources/rebuild/lec13/originals/cs329z-13-p26.webp" width="1920" height="1080" alt="Stanford CS329Z · John Yang · PPT 26：Common benchmarks beyond NLP。图片、电影推荐和机器人也有共同赛题" /></figure>
+<figure class="art" id="p26-original" title="英文课件第 26 页 · 图片、电影推荐和机器人也有共同赛题"><img src="assets/slides/cs329z-13-p26.webp" width="1920" height="1080" alt="Stanford CS329Z · John Yang · PPT 26：Common benchmarks beyond NLP。图片、电影推荐和机器人也有共同赛题" /></figure>
 <span lang="en">Common benchmarks beyond NLP</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture13.pdf#page=26" title="查看英文课件第 26 页（PDF，新标签页）">PPT 26</a><time class="recording">27:34</time></div></header>
 <div>
 <h4 id="p26-title">图片、电影推荐和机器人也有共同赛题</h4>
@@ -541,7 +541,7 @@ Dan Hendrycks 从伯克利时期就做了许多基准工作。回头看 2020 年
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p27-original" title="英文课件第 27 页 · 同一个“提高 5 分”，为什么要别人也能读懂？"><img src="../../sources/rebuild/lec13/originals/cs329z-13-p27.webp" width="1920" height="1080" alt="Stanford CS329Z · John Yang · PPT 27：Measurement · Direction · Communication。同一个“提高 5 分”，为什么要别人也能读懂？" /></figure>
+<figure class="art" id="p27-original" title="英文课件第 27 页 · 同一个“提高 5 分”，为什么要别人也能读懂？"><img src="assets/slides/cs329z-13-p27.webp" width="1920" height="1080" alt="Stanford CS329Z · John Yang · PPT 27：Measurement · Direction · Communication。同一个“提高 5 分”，为什么要别人也能读懂？" /></figure>
 <span lang="en">Measurement · Direction · Communication</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture13.pdf#page=27" title="查看英文课件第 27 页（PDF，新标签页）">PPT 27</a><time class="recording">28:03</time></div></header>
 <div>
 <h4 id="p27-title">同一个“提高 5 分”，为什么要别人也能读懂？</h4>
@@ -561,7 +561,7 @@ Dan Hendrycks 从伯克利时期就做了许多基准工作。回头看 2020 年
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p28-original" title="英文课件第 28 页 · 把测量变成唯一目标，信号会变味"><img src="../../sources/rebuild/lec13/originals/cs329z-13-p28.webp" width="1920" height="1080" alt="Stanford CS329Z · John Yang · PPT 28：The Dark Side of Benchmarks · Goodhart’s Law。把测量变成唯一目标，信号会变味" /></figure>
+<figure class="art" id="p28-original" title="英文课件第 28 页 · 把测量变成唯一目标，信号会变味"><img src="assets/slides/cs329z-13-p28.webp" width="1920" height="1080" alt="Stanford CS329Z · John Yang · PPT 28：The Dark Side of Benchmarks · Goodhart’s Law。把测量变成唯一目标，信号会变味" /></figure>
 <span lang="en">The Dark Side of Benchmarks · Goodhart’s Law</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture13.pdf#page=28" title="查看英文课件第 28 页（PDF，新标签页）">PPT 28</a><time class="recording">31:08</time></div></header>
 <div>
 <h4 id="p28-title">把测量变成唯一目标，信号会变味</h4>
@@ -600,7 +600,7 @@ Dan Hendrycks 从伯克利时期就做了许多基准工作。回头看 2020 年
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p29-original" title="英文课件第 29 页 · 一半定义任务，另一半约定跑法"><img src="../../sources/rebuild/lec13/originals/cs329z-13-p29.webp" width="1920" height="1080" alt="Stanford CS329Z · John Yang · PPT 29：Agent Benchmarks · Task Definition + Evaluation Protocol。一半定义任务，另一半约定跑法" /></figure>
+<figure class="art" id="p29-original" title="英文课件第 29 页 · 一半定义任务，另一半约定跑法"><img src="assets/slides/cs329z-13-p29.webp" width="1920" height="1080" alt="Stanford CS329Z · John Yang · PPT 29：Agent Benchmarks · Task Definition + Evaluation Protocol。一半定义任务，另一半约定跑法" /></figure>
 <span lang="en">Agent Benchmarks · Task Definition + Evaluation Protocol</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture13.pdf#page=29" title="查看英文课件第 29 页（PDF，新标签页）">PPT 29</a><time class="recording">33:34</time></div></header>
 <div>
 <h4 id="p29-title">一半定义任务，另一半约定跑法</h4>
@@ -616,7 +616,7 @@ Dan Hendrycks 从伯克利时期就做了许多基准工作。回头看 2020 年
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p30-original" title="英文课件第 30 页 · 任务要让行动和观察真正派上用场"><img src="../../sources/rebuild/lec13/originals/cs329z-13-p30.webp" width="1920" height="1080" alt="Stanford CS329Z · John Yang · PPT 30：Action and observation across many steps。任务要让行动和观察真正派上用场" /></figure>
+<figure class="art" id="p30-original" title="英文课件第 30 页 · 任务要让行动和观察真正派上用场"><img src="assets/slides/cs329z-13-p30.webp" width="1920" height="1080" alt="Stanford CS329Z · John Yang · PPT 30：Action and observation across many steps。任务要让行动和观察真正派上用场" /></figure>
 <span lang="en">Action and observation across many steps</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture13.pdf#page=30" title="查看英文课件第 30 页（PDF，新标签页）">PPT 30</a><time class="recording">34:19</time></div></header>
 <div>
 <h4 id="p30-title">任务要让行动和观察真正派上用场</h4>
@@ -632,7 +632,7 @@ Dan Hendrycks 从伯克利时期就做了许多基准工作。回头看 2020 年
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p31-original" title="英文课件第 31 页 · 两条箭头说明为什么要保存轨迹"><img src="../../sources/rebuild/lec13/originals/cs329z-13-p31.webp" width="1920" height="1080" alt="Stanford CS329Z · John Yang · PPT 31：From response grading to state verification。两条箭头说明为什么要保存轨迹" /></figure>
+<figure class="art" id="p31-original" title="英文课件第 31 页 · 两条箭头说明为什么要保存轨迹"><img src="assets/slides/cs329z-13-p31.webp" width="1920" height="1080" alt="Stanford CS329Z · John Yang · PPT 31：From response grading to state verification。两条箭头说明为什么要保存轨迹" /></figure>
 <span lang="en">From response grading to state verification</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture13.pdf#page=31" title="查看英文课件第 31 页（PDF，新标签页）">PPT 31</a><time class="recording">35:25</time></div></header>
 <div>
 <h4 id="p31-title">两条箭头说明为什么要保存轨迹</h4>
@@ -651,7 +651,7 @@ Dan Hendrycks 从伯克利时期就做了许多基准工作。回头看 2020 年
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p32-original" title="英文课件第 32 页 · 题本身与做题的办法"><img src="../../sources/rebuild/lec13/originals/cs329z-13-p32.webp" width="1920" height="1080" alt="Stanford CS329Z · John Yang · PPT 32：Task formulation + evaluation protocol。题本身与做题的办法" /></figure>
+<figure class="art" id="p32-original" title="英文课件第 32 页 · 题本身与做题的办法"><img src="assets/slides/cs329z-13-p32.webp" width="1920" height="1080" alt="Stanford CS329Z · John Yang · PPT 32：Task formulation + evaluation protocol。题本身与做题的办法" /></figure>
 <span lang="en">Task formulation + evaluation protocol</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture13.pdf#page=32" title="查看英文课件第 32 页（PDF，新标签页）">PPT 32</a><time class="recording">36:01</time></div></header>
 <div>
 <h4 id="p32-title">题本身与做题的办法</h4>
@@ -679,7 +679,7 @@ SWE-bench 论文刚出来时，最初的解法并不是今天这种智能体。�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p33-original" title="英文课件第 33 页 · 先分清报错现象和用户猜的原因"><img src="../../sources/rebuild/lec13/originals/cs329z-13-p33.webp" width="1920" height="1080" alt="Stanford CS329Z · John Yang · PPT 33：Problem statement → Environment → Verification。先分清报错现象和用户猜的原因" /></figure>
+<figure class="art" id="p33-original" title="英文课件第 33 页 · 先分清报错现象和用户猜的原因"><img src="assets/slides/cs329z-13-p33.webp" width="1920" height="1080" alt="Stanford CS329Z · John Yang · PPT 33：Problem statement → Environment → Verification。先分清报错现象和用户猜的原因" /></figure>
 <span lang="en">Problem statement → Environment → Verification</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture13.pdf#page=33" title="查看英文课件第 33 页（PDF，新标签页）">PPT 33</a><time class="recording">39:29</time></div></header>
 <div>
 <h4 id="p33-title">先分清报错现象和用户猜的原因</h4>
@@ -696,7 +696,7 @@ SWE-bench 论文刚出来时，最初的解法并不是今天这种智能体。�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p34-original" title="英文课件第 34 页 · 缺的是步骤，还是连用户的目标都要去问？"><img src="../../sources/rebuild/lec13/originals/cs329z-13-p34.webp" width="1920" height="1080" alt="Stanford CS329Z · John Yang · PPT 34：Problem statement · Specification spectrum。缺的是步骤，还是连用户的目标都要去问？" /></figure>
+<figure class="art" id="p34-original" title="英文课件第 34 页 · 缺的是步骤，还是连用户的目标都要去问？"><img src="assets/slides/cs329z-13-p34.webp" width="1920" height="1080" alt="Stanford CS329Z · John Yang · PPT 34：Problem statement · Specification spectrum。缺的是步骤，还是连用户的目标都要去问？" /></figure>
 <span lang="en">Problem statement · Specification spectrum</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture13.pdf#page=34" title="查看英文课件第 34 页（PDF，新标签页）">PPT 34</a><time class="recording">39:33</time></div></header>
 <div>
 <h4 id="p34-title">缺的是步骤，还是连用户的目标都要去问？</h4>
@@ -719,7 +719,7 @@ SWE-bench 论文刚出来时，最初的解法并不是今天这种智能体。�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p35-original" title="英文课件第 35 页 · 换环境时，智能体开局能拿到的东西也变了"><img src="../../sources/rebuild/lec13/originals/cs329z-13-p35.webp" width="1920" height="1080" alt="Stanford CS329Z · John Yang · PPT 35：Environment · Initial assets。换环境时，智能体开局能拿到的东西也变了" /></figure>
+<figure class="art" id="p35-original" title="英文课件第 35 页 · 换环境时，智能体开局能拿到的东西也变了"><img src="assets/slides/cs329z-13-p35.webp" width="1920" height="1080" alt="Stanford CS329Z · John Yang · PPT 35：Environment · Initial assets。换环境时，智能体开局能拿到的东西也变了" /></figure>
 <span lang="en">Environment · Initial assets</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture13.pdf#page=35" title="查看英文课件第 35 页（PDF，新标签页）">PPT 35</a><time class="recording">41:25</time></div></header>
 <div>
 <h4 id="p35-title">换环境时，智能体开局能拿到的东西也变了</h4>
@@ -742,7 +742,7 @@ SWE-bench 论文刚出来时，最初的解法并不是今天这种智能体。�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p36-original" title="英文课件第 36 页 · 先选比较对象，再选分数的刻度"><img src="../../sources/rebuild/lec13/originals/cs329z-13-p36.webp" width="1920" height="1080" alt="Stanford CS329Z · John Yang · PPT 36：Verification · Binary or continuous? Static or relative?。先选比较对象，再选分数的刻度" /></figure>
+<figure class="art" id="p36-original" title="英文课件第 36 页 · 先选比较对象，再选分数的刻度"><img src="assets/slides/cs329z-13-p36.webp" width="1920" height="1080" alt="Stanford CS329Z · John Yang · PPT 36：Verification · Binary or continuous? Static or relative?。先选比较对象，再选分数的刻度" /></figure>
 <span lang="en">Verification · Binary or continuous? Static or relative?</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture13.pdf#page=36" title="查看英文课件第 36 页（PDF，新标签页）">PPT 36</a><time class="recording">43:04</time></div></header>
 <div>
 <h4 id="p36-title">先选比较对象，再选分数的刻度</h4>
@@ -774,7 +774,7 @@ SWE-bench 论文刚出来时，最初的解法并不是今天这种智能体。�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p37-original" title="英文课件第 37 页 · 同一道题的五组运行约定"><img src="../../sources/rebuild/lec13/originals/cs329z-13-p37.webp" width="1920" height="1080" alt="Stanford CS329Z · John Yang · PPT 37：Evaluation Protocol。同一道题的五组运行约定" /></figure>
+<figure class="art" id="p37-original" title="英文课件第 37 页 · 同一道题的五组运行约定"><img src="assets/slides/cs329z-13-p37.webp" width="1920" height="1080" alt="Stanford CS329Z · John Yang · PPT 37：Evaluation Protocol。同一道题的五组运行约定" /></figure>
 <span lang="en">Evaluation Protocol</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture13.pdf#page=37" title="查看英文课件第 37 页（PDF，新标签页）">PPT 37</a><time class="recording">45:35</time></div></header>
 <div>
 <h4 id="p37-title">同一道题的五组运行约定</h4>
@@ -820,7 +820,7 @@ Slurm 集群很忙，原本三小时的活儿花了四小时。把多出来的�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p38-original" title="英文课件第 38 页 · 比较案例时，盯住改变的那一项"><img src="../../sources/rebuild/lec13/originals/cs329z-13-p38.webp" width="1920" height="1080" alt="Stanford CS329Z · John Yang · PPT 38：Case studies · Coding, web and user interaction。比较案例时，盯住改变的那一项" /></figure>
+<figure class="art" id="p38-original" title="英文课件第 38 页 · 比较案例时，盯住改变的那一项"><img src="assets/slides/cs329z-13-p38.webp" width="1920" height="1080" alt="Stanford CS329Z · John Yang · PPT 38：Case studies · Coding, web and user interaction。比较案例时，盯住改变的那一项" /></figure>
 <span lang="en">Case studies · Coding, web and user interaction</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture13.pdf#page=38" title="查看英文课件第 38 页（PDF，新标签页）">PPT 38</a><time class="recording">51:49</time><span>现场投影</span></div></header>
 <div>
 <h4 id="p38-title">比较案例时，盯住改变的那一项</h4>
@@ -836,7 +836,7 @@ Slurm 集群很忙，原本三小时的活儿花了四小时。把多出来的�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p39-original" title="英文课件第 39 页 · 先开冰箱，才看得见里面有什么"><img src="../../sources/rebuild/lec13/originals/cs329z-13-p39.webp" width="1920" height="1080" alt="Stanford CS329Z · John Yang · PPT 39：TextWorld · Text-adventure games。先开冰箱，才看得见里面有什么" /></figure>
+<figure class="art" id="p39-original" title="英文课件第 39 页 · 先开冰箱，才看得见里面有什么"><img src="assets/slides/cs329z-13-p39.webp" width="1920" height="1080" alt="Stanford CS329Z · John Yang · PPT 39：TextWorld · Text-adventure games。先开冰箱，才看得见里面有什么" /></figure>
 <span lang="en">TextWorld · Text-adventure games</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture13.pdf#page=39" title="查看英文课件第 39 页（PDF，新标签页）">PPT 39</a><time class="recording">53:01</time></div></header>
 <div>
 <h4 id="p39-title">先开冰箱，才看得见里面有什么</h4>
@@ -855,7 +855,7 @@ Slurm 集群很忙，原本三小时的活儿花了四小时。把多出来的�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p40-original" title="英文课件第 40 页 · 同一件家务，两种观察和动作"><img src="../../sources/rebuild/lec13/originals/cs329z-13-p40.webp" width="1920" height="1080" alt="Stanford CS329Z · John Yang · PPT 40：ALFWorld · Text and embodiment。同一件家务，两种观察和动作" /></figure>
+<figure class="art" id="p40-original" title="英文课件第 40 页 · 同一件家务，两种观察和动作"><img src="assets/slides/cs329z-13-p40.webp" width="1920" height="1080" alt="Stanford CS329Z · John Yang · PPT 40：ALFWorld · Text and embodiment。同一件家务，两种观察和动作" /></figure>
 <span lang="en">ALFWorld · Text and embodiment</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture13.pdf#page=40" title="查看英文课件第 40 页（PDF，新标签页）">PPT 40</a><time class="recording">54:08</time></div></header>
 <div>
 <h4 id="p40-title">同一件家务，两种观察和动作</h4>
@@ -878,7 +878,7 @@ Slurm 集群很忙，原本三小时的活儿花了四小时。把多出来的�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p41-original" title="英文课件第 41 页 · 在模拟商店里选对款式和价格"><img src="../../sources/rebuild/lec13/originals/cs329z-13-p41.webp" width="1920" height="1080" alt="Stanford CS329Z · John Yang · PPT 41：WebShop · Product matching。在模拟商店里选对款式和价格" /></figure>
+<figure class="art" id="p41-original" title="英文课件第 41 页 · 在模拟商店里选对款式和价格"><img src="assets/slides/cs329z-13-p41.webp" width="1920" height="1080" alt="Stanford CS329Z · John Yang · PPT 41：WebShop · Product matching。在模拟商店里选对款式和价格" /></figure>
 <span lang="en">WebShop · Product matching</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture13.pdf#page=41" title="查看英文课件第 41 页（PDF，新标签页）">PPT 41</a><time class="recording">55:24</time></div></header>
 <div>
 <h4 id="p41-title">在模拟商店里选对款式和价格</h4>
@@ -900,7 +900,7 @@ Slurm 集群很忙，原本三小时的活儿花了四小时。把多出来的�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p42-original" title="英文课件第 42 页 · 看三项由红变绿，也看两项保持绿色"><img src="../../sources/rebuild/lec13/originals/cs329z-13-p42.webp" width="1920" height="1080" alt="Stanford CS329Z · John Yang · PPT 42：SWE-bench · Real issues and unit tests。看三项由红变绿，也看两项保持绿色" /></figure>
+<figure class="art" id="p42-original" title="英文课件第 42 页 · 看三项由红变绿，也看两项保持绿色"><img src="assets/slides/cs329z-13-p42.webp" width="1920" height="1080" alt="Stanford CS329Z · John Yang · PPT 42：SWE-bench · Real issues and unit tests。看三项由红变绿，也看两项保持绿色" /></figure>
 <span lang="en">SWE-bench · Real issues and unit tests</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture13.pdf#page=42" title="查看英文课件第 42 页（PDF，新标签页）">PPT 42</a><time class="recording">57:09</time></div></header>
 <div>
 <h4 id="p42-title">看三项由红变绿，也看两项保持绿色</h4>
@@ -919,7 +919,7 @@ Slurm 集群很忙，原本三小时的活儿花了四小时。把多出来的�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p43-original" title="英文课件第 43 页 · 做完行程规划，还得把路线写入代码库"><img src="../../sources/rebuild/lec13/originals/cs329z-13-p43.webp" width="1920" height="1080" alt="Stanford CS329Z · John Yang · PPT 43：WebArena · Multiple self-hosted sites。做完行程规划，还得把路线写入代码库" /></figure>
+<figure class="art" id="p43-original" title="英文课件第 43 页 · 做完行程规划，还得把路线写入代码库"><img src="assets/slides/cs329z-13-p43.webp" width="1920" height="1080" alt="Stanford CS329Z · John Yang · PPT 43：WebArena · Multiple self-hosted sites。做完行程规划，还得把路线写入代码库" /></figure>
 <span lang="en">WebArena · Multiple self-hosted sites</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture13.pdf#page=43" title="查看英文课件第 43 页（PDF，新标签页）">PPT 43</a><time class="recording">57:17</time></div></header>
 <div>
 <h4 id="p43-title">做完行程规划，还得把路线写入代码库</h4>
@@ -942,7 +942,7 @@ Slurm 集群很忙，原本三小时的活儿花了四小时。把多出来的�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p44-original" title="英文课件第 44 页 · 既要听用户说话，也要按政策修改数据库"><img src="../../sources/rebuild/lec13/originals/cs329z-13-p44.webp" width="1920" height="1080" alt="Stanford CS329Z · John Yang · PPT 44：τ-bench · Tools, agents and users。既要听用户说话，也要按政策修改数据库" /></figure>
+<figure class="art" id="p44-original" title="英文课件第 44 页 · 既要听用户说话，也要按政策修改数据库"><img src="assets/slides/cs329z-13-p44.webp" width="1920" height="1080" alt="Stanford CS329Z · John Yang · PPT 44：τ-bench · Tools, agents and users。既要听用户说话，也要按政策修改数据库" /></figure>
 <span lang="en">τ-bench · Tools, agents and users</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture13.pdf#page=44" title="查看英文课件第 44 页（PDF，新标签页）">PPT 44</a><time class="recording">59:48</time></div></header>
 <div>
 <h4 id="p44-title">既要听用户说话，也要按政策修改数据库</h4>
@@ -967,7 +967,7 @@ Slurm 集群很忙，原本三小时的活儿花了四小时。把多出来的�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p45-original" title="英文课件第 45 页 · 终端给智能体用，测试留到验收时跑"><img src="../../sources/rebuild/lec13/originals/cs329z-13-p45.webp" width="1920" height="1080" alt="Stanford CS329Z · John Yang · PPT 45：Terminal-Bench · Test the resulting state。终端给智能体用，测试留到验收时跑" /></figure>
+<figure class="art" id="p45-original" title="英文课件第 45 页 · 终端给智能体用，测试留到验收时跑"><img src="assets/slides/cs329z-13-p45.webp" width="1920" height="1080" alt="Stanford CS329Z · John Yang · PPT 45：Terminal-Bench · Test the resulting state。终端给智能体用，测试留到验收时跑" /></figure>
 <span lang="en">Terminal-Bench · Test the resulting state</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture13.pdf#page=45" title="查看英文课件第 45 页（PDF，新标签页）">PPT 45</a><time class="recording">1:02:29</time></div></header>
 <div>
 <h4 id="p45-title">终端给智能体用，测试留到验收时跑</h4>
@@ -990,7 +990,7 @@ SWE-bench 里有问题描述、有终端环境，验证重心在补丁和单元�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p46-original" title="英文课件第 46 页 · 桌面是真的，任务也得迫使人用到桌面"><img src="../../sources/rebuild/lec13/originals/cs329z-13-p46.webp" width="1920" height="1080" alt="Stanford CS329Z · John Yang · PPT 46：OSWorld · Computer use across applications。桌面是真的，任务也得迫使人用到桌面" /></figure>
+<figure class="art" id="p46-original" title="英文课件第 46 页 · 桌面是真的，任务也得迫使人用到桌面"><img src="assets/slides/cs329z-13-p46.webp" width="1920" height="1080" alt="Stanford CS329Z · John Yang · PPT 46：OSWorld · Computer use across applications。桌面是真的，任务也得迫使人用到桌面" /></figure>
 <span lang="en">OSWorld · Computer use across applications</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture13.pdf#page=46" title="查看英文课件第 46 页（PDF，新标签页）">PPT 46</a><time class="recording">1:05:18</time></div></header>
 <div>
 <h4 id="p46-title">桌面是真的，任务也得迫使人用到桌面</h4>
@@ -1015,7 +1015,7 @@ WebArena 这类环境很大程度上只在浏览器里操作。香港大学 Tao 
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p47-original" title="英文课件第 47 页 · 不是让语言模型直接下场，而是让它写的程序下场"><img src="../../sources/rebuild/lec13/originals/cs329z-13-p47.webp" width="1920" height="1080" alt="Stanford CS329Z · John Yang · PPT 47：CodeClash · Edit, compete, repeat。不是让语言模型直接下场，而是让它写的程序下场" /></figure>
+<figure class="art" id="p47-original" title="英文课件第 47 页 · 不是让语言模型直接下场，而是让它写的程序下场"><img src="assets/slides/cs329z-13-p47.webp" width="1920" height="1080" alt="Stanford CS329Z · John Yang · PPT 47：CodeClash · Edit, compete, repeat。不是让语言模型直接下场，而是让它写的程序下场" /></figure>
 <span lang="en">CodeClash · Edit, compete, repeat</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture13.pdf#page=47" title="查看英文课件第 47 页（PDF，新标签页）">PPT 47</a><time class="recording">1:07:01</time></div></header>
 <div>
 <h4 id="p47-title">不是让语言模型直接下场，而是让它写的程序下场</h4>
@@ -1039,7 +1039,7 @@ WebArena 这类环境很大程度上只在浏览器里操作。香港大学 Tao 
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p48-original" title="英文课件第 48 页 · 证据要跨很多网页，最后却只交一个短答案"><img src="../../sources/rebuild/lec13/originals/cs329z-13-p48.webp" width="1920" height="1080" alt="Stanford CS329Z · John Yang · PPT 48：BrowseComp · Hard to find, easy to check。证据要跨很多网页，最后却只交一个短答案" /></figure>
+<figure class="art" id="p48-original" title="英文课件第 48 页 · 证据要跨很多网页，最后却只交一个短答案"><img src="assets/slides/cs329z-13-p48.webp" width="1920" height="1080" alt="Stanford CS329Z · John Yang · PPT 48：BrowseComp · Hard to find, easy to check。证据要跨很多网页，最后却只交一个短答案" /></figure>
 <span lang="en">BrowseComp · Hard to find, easy to check</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture13.pdf#page=48" title="查看英文课件第 48 页（PDF，新标签页）">PPT 48</a><time class="recording">1:09:21</time></div></header>
 <div>
 <h4 id="p48-title">证据要跨很多网页，最后却只交一个短答案</h4>
@@ -1058,7 +1058,7 @@ Jason Wei 在 OpenAI 时做的 BrowseComp 就很好。看构造思路不复杂�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p49-original" title="英文课件第 49 页 · 在模拟经营里，销量、现金、净值是三件事"><img src="../../sources/rebuild/lec13/originals/cs329z-13-p49.webp" width="1920" height="1080" alt="Stanford CS329Z · John Yang · PPT 49：VendingBench · Net worth over time。在模拟经营里，销量、现金、净值是三件事" /></figure>
+<figure class="art" id="p49-original" title="英文课件第 49 页 · 在模拟经营里，销量、现金、净值是三件事"><img src="assets/slides/cs329z-13-p49.webp" width="1920" height="1080" alt="Stanford CS329Z · John Yang · PPT 49：VendingBench · Net worth over time。在模拟经营里，销量、现金、净值是三件事" /></figure>
 <span lang="en">VendingBench · Net worth over time</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture13.pdf#page=49" title="查看英文课件第 49 页（PDF，新标签页）">PPT 49</a><time class="recording">1:09:47</time></div></header>
 <div>
 <h4 id="p49-title">在模拟经营里，销量、现金、净值是三件事</h4>
@@ -1075,7 +1075,7 @@ VendingBench 挺有意思：一组虚拟售货机的供应链，模型能不能�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p50-original" title="英文课件第 50 页 · 不发基线代码，让智能体从想法做到实验"><img src="../../sources/rebuild/lec13/originals/cs329z-13-p50.webp" width="1920" height="1080" alt="Stanford CS329Z · John Yang · PPT 50：AIRS-bench · Machine learning research。不发基线代码，让智能体从想法做到实验" /></figure>
+<figure class="art" id="p50-original" title="英文课件第 50 页 · 不发基线代码，让智能体从想法做到实验"><img src="assets/slides/cs329z-13-p50.webp" width="1920" height="1080" alt="Stanford CS329Z · John Yang · PPT 50：AIRS-bench · Machine learning research。不发基线代码，让智能体从想法做到实验" /></figure>
 <span lang="en">AIRS-bench · Machine learning research</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture13.pdf#page=50" title="查看英文课件第 50 页（PDF，新标签页）">PPT 50</a><time class="recording">1:09:57</time></div></header>
 <div>
 <h4 id="p50-title">不发基线代码，让智能体从想法做到实验</h4>
@@ -1097,7 +1097,7 @@ VendingBench 挺有意思：一组虚拟售货机的供应链，模型能不能�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p51-original" title="英文课件第 51 页 · 把“更难”拿出来单独问"><img src="../../sources/rebuild/lec13/originals/cs329z-13-p51.webp" width="1920" height="1080" alt="Stanford CS329Z · John Yang · PPT 51：What makes a benchmark “good”?。把“更难”拿出来单独问" /></figure>
+<figure class="art" id="p51-original" title="英文课件第 51 页 · 把“更难”拿出来单独问"><img src="assets/slides/cs329z-13-p51.webp" width="1920" height="1080" alt="Stanford CS329Z · John Yang · PPT 51：What makes a benchmark “good”?。把“更难”拿出来单独问" /></figure>
 <span lang="en">What makes a benchmark “good”?</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture13.pdf#page=51" title="查看英文课件第 51 页（PDF，新标签页）">PPT 51</a><time class="recording">1:10:42</time><span>现场投影</span></div></header>
 <div>
 <h4 id="p51-title">把“更难”拿出来单独问</h4>
@@ -1113,7 +1113,7 @@ VendingBench 挺有意思：一组虚拟售货机的供应链，模型能不能�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p52-original" title="英文课件第 52 页 · 同一套题，七个方向会一起变吗？"><img src="../../sources/rebuild/lec13/originals/cs329z-13-p52.webp" width="1920" height="1080" alt="Stanford CS329Z · John Yang · PPT 52：Seven qualities · SWE-bench then and now。同一套题，七个方向会一起变吗？" /></figure>
+<figure class="art" id="p52-original" title="英文课件第 52 页 · 同一套题，七个方向会一起变吗？"><img src="assets/slides/cs329z-13-p52.webp" width="1920" height="1080" alt="Stanford CS329Z · John Yang · PPT 52：Seven qualities · SWE-bench then and now。同一套题，七个方向会一起变吗？" /></figure>
 <span lang="en">Seven qualities · SWE-bench then and now</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture13.pdf#page=52" title="查看英文课件第 52 页（PDF，新标签页）">PPT 52</a><time class="recording">1:11:17</time></div></header>
 <div>
 <h4 id="p52-title">同一套题，七个方向会一起变吗？</h4>
@@ -1134,7 +1134,7 @@ VendingBench 挺有意思：一组虚拟售货机的供应链，模型能不能�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p53-original" title="英文课件第 53 页 · 黑框盖住雷达图，是为了把注意力拉回读者"><img src="../../sources/rebuild/lec13/originals/cs329z-13-p53.webp" width="1920" height="1080" alt="Stanford CS329Z · John Yang · PPT 53：A vehicle for communication。黑框盖住雷达图，是为了把注意力拉回读者" /></figure>
+<figure class="art" id="p53-original" title="英文课件第 53 页 · 黑框盖住雷达图，是为了把注意力拉回读者"><img src="assets/slides/cs329z-13-p53.webp" width="1920" height="1080" alt="Stanford CS329Z · John Yang · PPT 53：A vehicle for communication。黑框盖住雷达图，是为了把注意力拉回读者" /></figure>
 <span lang="en">A vehicle for communication</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture13.pdf#page=53" title="查看英文课件第 53 页（PDF，新标签页）">PPT 53</a><time class="recording">1:12:15</time></div></header>
 <div>
 <h4 id="p53-title">黑框盖住雷达图，是为了把注意力拉回读者</h4>
@@ -1152,7 +1152,7 @@ VendingBench 挺有意思：一组虚拟售货机的供应链，模型能不能�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p54-original" title="英文课件第 54 页 · 一套静态题有多长的有效期？"><img src="../../sources/rebuild/lec13/originals/cs329z-13-p54.webp" width="1920" height="1080" alt="Stanford CS329Z · John Yang · PPT 54：Challenging · Useful window。一套静态题有多长的有效期？" /></figure>
+<figure class="art" id="p54-original" title="英文课件第 54 页 · 一套静态题有多长的有效期？"><img src="assets/slides/cs329z-13-p54.webp" width="1920" height="1080" alt="Stanford CS329Z · John Yang · PPT 54：Challenging · Useful window。一套静态题有多长的有效期？" /></figure>
 <span lang="en">Challenging · Useful window</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture13.pdf#page=54" title="查看英文课件第 54 页（PDF，新标签页）">PPT 54</a><time class="recording">1:12:42</time></div></header>
 <div>
 <h4 id="p54-title">一套静态题有多长的有效期？</h4>
@@ -1170,7 +1170,7 @@ VendingBench 挺有意思：一组虚拟售货机的供应链，模型能不能�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p55-original" title="英文课件第 55 页 · 困难要来自实际工作中的约束"><img src="../../sources/rebuild/lec13/originals/cs329z-13-p55.webp" width="1920" height="1080" alt="Stanford CS329Z · John Yang · PPT 55：Natural vs. contrived。困难要来自实际工作中的约束" /></figure>
+<figure class="art" id="p55-original" title="英文课件第 55 页 · 困难要来自实际工作中的约束"><img src="assets/slides/cs329z-13-p55.webp" width="1920" height="1080" alt="Stanford CS329Z · John Yang · PPT 55：Natural vs. contrived。困难要来自实际工作中的约束" /></figure>
 <span lang="en">Natural vs. contrived</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture13.pdf#page=55" title="查看英文课件第 55 页（PDF，新标签页）">PPT 55</a><time class="recording">1:13:28</time><span>现场投影</span></div></header>
 <div>
 <h4 id="p55-title">困难要来自实际工作中的约束</h4>
@@ -1192,7 +1192,7 @@ VendingBench 挺有意思：一组虚拟售货机的供应链，模型能不能�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p56-original" title="英文课件第 56 页 · 看五个模型相互离多远"><img src="../../sources/rebuild/lec13/originals/cs329z-13-p56.webp" width="1920" height="1080" alt="Stanford CS329Z · John Yang · PPT 56：Discriminative · Clustered vs. spread。看五个模型相互离多远" /></figure>
+<figure class="art" id="p56-original" title="英文课件第 56 页 · 看五个模型相互离多远"><img src="assets/slides/cs329z-13-p56.webp" width="1920" height="1080" alt="Stanford CS329Z · John Yang · PPT 56：Discriminative · Clustered vs. spread。看五个模型相互离多远" /></figure>
 <span lang="en">Discriminative · Clustered vs. spread</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture13.pdf#page=56" title="查看英文课件第 56 页（PDF，新标签页）">PPT 56</a><time class="recording">1:14:47</time></div></header>
 <div>
 <h4 id="p56-title">看五个模型相互离多远</h4>
@@ -1211,7 +1211,7 @@ VendingBench 挺有意思：一组虚拟售货机的供应链，模型能不能�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p57-original" title="英文课件第 57 页 · 先把别人第一次运行的成本降下来"><img src="../../sources/rebuild/lec13/originals/cs329z-13-p57.webp" width="1920" height="1080" alt="Stanford CS329Z · John Yang · PPT 57：Easy to Run。先把别人第一次运行的成本降下来" /></figure>
+<figure class="art" id="p57-original" title="英文课件第 57 页 · 先把别人第一次运行的成本降下来"><img src="assets/slides/cs329z-13-p57.webp" width="1920" height="1080" alt="Stanford CS329Z · John Yang · PPT 57：Easy to Run。先把别人第一次运行的成本降下来" /></figure>
 <span lang="en">Easy to Run</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture13.pdf#page=57" title="查看英文课件第 57 页（PDF，新标签页）">PPT 57</a><time class="recording">1:15:34</time></div></header>
 <div>
 <h4 id="p57-title">先把别人第一次运行的成本降下来</h4>
@@ -1234,7 +1234,7 @@ VendingBench 挺有意思：一组虚拟售货机的供应链，模型能不能�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p58-original" title="英文课件第 58 页 · “容易判”有两层：能顺利运行，也真能判对"><img src="../../sources/rebuild/lec13/originals/cs329z-13-p58.webp" width="1920" height="1080" alt="Stanford CS329Z · John Yang · PPT 58：Easy to Verify。“容易判”有两层：能顺利运行，也真能判对" /></figure>
+<figure class="art" id="p58-original" title="英文课件第 58 页 · “容易判”有两层：能顺利运行，也真能判对"><img src="assets/slides/cs329z-13-p58.webp" width="1920" height="1080" alt="Stanford CS329Z · John Yang · PPT 58：Easy to Verify。“容易判”有两层：能顺利运行，也真能判对" /></figure>
 <span lang="en">Easy to Verify</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture13.pdf#page=58" title="查看英文课件第 58 页（PDF，新标签页）">PPT 58</a><time class="recording">1:17:12</time></div></header>
 <div>
 <h4 id="p58-title">“容易判”有两层：能顺利运行，也真能判对</h4>
@@ -1253,7 +1253,7 @@ VendingBench 挺有意思：一组虚拟售货机的供应链，模型能不能�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p59-original" title="英文课件第 59 页 · 第三步改错位置，第五步明知未过还提交"><img src="../../sources/rebuild/lec13/originals/cs329z-13-p59.webp" width="1920" height="1080" alt="Stanford CS329Z · John Yang · PPT 59：Interpretable · Inspect the trajectory。第三步改错位置，第五步明知未过还提交" /></figure>
+<figure class="art" id="p59-original" title="英文课件第 59 页 · 第三步改错位置，第五步明知未过还提交"><img src="assets/slides/cs329z-13-p59.webp" width="1920" height="1080" alt="Stanford CS329Z · John Yang · PPT 59：Interpretable · Inspect the trajectory。第三步改错位置，第五步明知未过还提交" /></figure>
 <span lang="en">Interpretable · Inspect the trajectory</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture13.pdf#page=59" title="查看英文课件第 59 页（PDF，新标签页）">PPT 59</a><time class="recording">1:17:24</time></div></header>
 <div>
 <h4 id="p59-title">第三步改错位置，第五步明知未过还提交</h4>
@@ -1274,7 +1274,7 @@ VendingBench 挺有意思：一组虚拟售货机的供应链，模型能不能�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p60-original" title="英文课件第 60 页 · 保护试题、更新试题、加固评分器"><img src="../../sources/rebuild/lec13/originals/cs329z-13-p60.webp" width="1920" height="1080" alt="Stanford CS329Z · John Yang · PPT 60：Durable · Contamination and gaming。保护试题、更新试题、加固评分器" /></figure>
+<figure class="art" id="p60-original" title="英文课件第 60 页 · 保护试题、更新试题、加固评分器"><img src="assets/slides/cs329z-13-p60.webp" width="1920" height="1080" alt="Stanford CS329Z · John Yang · PPT 60：Durable · Contamination and gaming。保护试题、更新试题、加固评分器" /></figure>
 <span lang="en">Durable · Contamination and gaming</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture13.pdf#page=60" title="查看英文课件第 60 页（PDF，新标签页）">PPT 60</a><time class="recording">1:18:15</time></div></header>
 <div>
 <h4 id="p60-title">保护试题、更新试题、加固评分器</h4>
@@ -1299,7 +1299,7 @@ SWE-rebench、SWE-bench Live、LiveCodeBench 一类工作还会不断刷新索�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p61-original" title="英文课件第 61 页 · 沿着每一行找，后来者改了哪一项？"><img src="../../sources/rebuild/lec13/originals/cs329z-13-p61.webp" width="1920" height="1080" alt="Stanford CS329Z · John Yang · PPT 61：Propose → Adapt → Saturate → Replace。沿着每一行找，后来者改了哪一项？" /></figure>
+<figure class="art" id="p61-original" title="英文课件第 61 页 · 沿着每一行找，后来者改了哪一项？"><img src="assets/slides/cs329z-13-p61.webp" width="1920" height="1080" alt="Stanford CS329Z · John Yang · PPT 61：Propose → Adapt → Saturate → Replace。沿着每一行找，后来者改了哪一项？" /></figure>
 <span lang="en">Propose → Adapt → Saturate → Replace</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture13.pdf#page=61" title="查看英文课件第 61 页（PDF，新标签页）">PPT 61</a><time class="recording">1:20:29</time></div></header>
 <div>
 <h4 id="p61-title">沿着每一行找，后来者改了哪一项？</h4>
@@ -1327,7 +1327,7 @@ SWE-rebench、SWE-bench Live、LiveCodeBench 一类工作还会不断刷新索�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p62-original" title="英文课件第 62 页 · 把七个形容词改写成验收问题"><img src="../../sources/rebuild/lec13/originals/cs329z-13-p62.webp" width="1920" height="1080" alt="Stanford CS329Z · John Yang · PPT 62：“Good” Benchmarks Checklist。把七个形容词改写成验收问题" /></figure>
+<figure class="art" id="p62-original" title="英文课件第 62 页 · 把七个形容词改写成验收问题"><img src="assets/slides/cs329z-13-p62.webp" width="1920" height="1080" alt="Stanford CS329Z · John Yang · PPT 62：“Good” Benchmarks Checklist。把七个形容词改写成验收问题" /></figure>
 <span lang="en">“Good” Benchmarks Checklist</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture13.pdf#page=62" title="查看英文课件第 62 页（PDF，新标签页）">PPT 62</a><time class="recording">1:20:53</time></div></header>
 <div>
 <h4 id="p62-title">把七个形容词改写成验收问题</h4>
@@ -1352,7 +1352,7 @@ SWE-rebench、SWE-bench Live、LiveCodeBench 一类工作还会不断刷新索�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p63-original" title="英文课件第 63 页 · 好题也能报出误导人的分数"><img src="../../sources/rebuild/lec13/originals/cs329z-13-p63.webp" width="1920" height="1080" alt="Stanford CS329Z · John Yang · PPT 63：What makes a score trustworthy?。好题也能报出误导人的分数" /></figure>
+<figure class="art" id="p63-original" title="英文课件第 63 页 · 好题也能报出误导人的分数"><img src="assets/slides/cs329z-13-p63.webp" width="1920" height="1080" alt="Stanford CS329Z · John Yang · PPT 63：What makes a score trustworthy?。好题也能报出误导人的分数" /></figure>
 <span lang="en">What makes a score trustworthy?</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture13.pdf#page=63" title="查看英文课件第 63 页（PDF，新标签页）">PPT 63</a><span>仅课件</span></div></header>
 <div>
 <h4 id="p63-title">好题也能报出误导人的分数</h4>
@@ -1366,7 +1366,7 @@ SWE-rebench、SWE-bench Live、LiveCodeBench 一类工作还会不断刷新索�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p64-original" title="英文课件第 64 页 · 把任务、系统与上榜成绩隔开"><img src="../../sources/rebuild/lec13/originals/cs329z-13-p64.webp" width="1920" height="1080" alt="Stanford CS329Z · John Yang · PPT 64：Evaluation protocol · Your score。把任务、系统与上榜成绩隔开" /></figure>
+<figure class="art" id="p64-original" title="英文课件第 64 页 · 把任务、系统与上榜成绩隔开"><img src="assets/slides/cs329z-13-p64.webp" width="1920" height="1080" alt="Stanford CS329Z · John Yang · PPT 64：Evaluation protocol · Your score。把任务、系统与上榜成绩隔开" /></figure>
 <span lang="en">Evaluation protocol · Your score</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture13.pdf#page=64" title="查看英文课件第 64 页（PDF，新标签页）">PPT 64</a><span>仅课件</span></div></header>
 <div>
 <h4 id="p64-title">把任务、系统与上榜成绩隔开</h4>
@@ -1381,7 +1381,7 @@ SWE-rebench、SWE-bench Live、LiveCodeBench 一类工作还会不断刷新索�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p65-original" title="英文课件第 65 页 · 从 48% 到 72%，哪一次换了模型？"><img src="../../sources/rebuild/lec13/originals/cs329z-13-p65.webp" width="1920" height="1080" alt="Stanford CS329Z · John Yang · PPT 65：Fair · Compare like with like。从 48% 到 72%，哪一次换了模型？" /></figure>
+<figure class="art" id="p65-original" title="英文课件第 65 页 · 从 48% 到 72%，哪一次换了模型？"><img src="assets/slides/cs329z-13-p65.webp" width="1920" height="1080" alt="Stanford CS329Z · John Yang · PPT 65：Fair · Compare like with like。从 48% 到 72%，哪一次换了模型？" /></figure>
 <span lang="en">Fair · Compare like with like</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture13.pdf#page=65" title="查看英文课件第 65 页（PDF，新标签页）">PPT 65</a><span>仅课件</span></div></header>
 <div>
 <h4 id="p65-title">从 48% 到 72%，哪一次换了模型？</h4>
@@ -1396,7 +1396,7 @@ SWE-rebench、SWE-bench Live、LiveCodeBench 一类工作还会不断刷新索�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p66-original" title="英文课件第 66 页 · “用同一个模型”具体到哪一版？"><img src="../../sources/rebuild/lec13/originals/cs329z-13-p66.webp" width="1920" height="1080" alt="Stanford CS329Z · John Yang · PPT 66：Reproducible · Pin everything。“用同一个模型”具体到哪一版？" /></figure>
+<figure class="art" id="p66-original" title="英文课件第 66 页 · “用同一个模型”具体到哪一版？"><img src="assets/slides/cs329z-13-p66.webp" width="1920" height="1080" alt="Stanford CS329Z · John Yang · PPT 66：Reproducible · Pin everything。“用同一个模型”具体到哪一版？" /></figure>
 <span lang="en">Reproducible · Pin everything</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture13.pdf#page=66" title="查看英文课件第 66 页（PDF，新标签页）">PPT 66</a><span>仅课件</span></div></header>
 <div>
 <h4 id="p66-title">“用同一个模型”具体到哪一版？</h4>
@@ -1411,7 +1411,7 @@ SWE-rebench、SWE-bench Live、LiveCodeBench 一类工作还会不断刷新索�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p67-original" title="英文课件第 67 页 · 70% 一定比 67% 更值得部署吗？"><img src="../../sources/rebuild/lec13/originals/cs329z-13-p67.webp" width="1920" height="1080" alt="Stanford CS329Z · John Yang · PPT 67：Transparent · Uncertainty and cost。70% 一定比 67% 更值得部署吗？" /></figure>
+<figure class="art" id="p67-original" title="英文课件第 67 页 · 70% 一定比 67% 更值得部署吗？"><img src="assets/slides/cs329z-13-p67.webp" width="1920" height="1080" alt="Stanford CS329Z · John Yang · PPT 67：Transparent · Uncertainty and cost。70% 一定比 67% 更值得部署吗？" /></figure>
 <span lang="en">Transparent · Uncertainty and cost</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture13.pdf#page=67" title="查看英文课件第 67 页（PDF，新标签页）">PPT 67</a><span>仅课件</span></div></header>
 <div>
 <h4 id="p67-title">70% 一定比 67% 更值得部署吗？</h4>
@@ -1434,7 +1434,7 @@ SWE-rebench、SWE-bench Live、LiveCodeBench 一类工作还会不断刷新索�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p68-original" title="英文课件第 68 页 · 别把碰巧最好的一次叫作单次表现"><img src="../../sources/rebuild/lec13/originals/cs329z-13-p68.webp" width="1920" height="1080" alt="Stanford CS329Z · John Yang · PPT 68：Honest · Test, selection and release。别把碰巧最好的一次叫作单次表现" /></figure>
+<figure class="art" id="p68-original" title="英文课件第 68 页 · 别把碰巧最好的一次叫作单次表现"><img src="assets/slides/cs329z-13-p68.webp" width="1920" height="1080" alt="Stanford CS329Z · John Yang · PPT 68：Honest · Test, selection and release。别把碰巧最好的一次叫作单次表现" /></figure>
 <span lang="en">Honest · Test, selection and release</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture13.pdf#page=68" title="查看英文课件第 68 页（PDF，新标签页）">PPT 68</a><span>仅课件</span></div></header>
 <div>
 <h4 id="p68-title">别把碰巧最好的一次叫作单次表现</h4>
@@ -1449,7 +1449,7 @@ SWE-rebench、SWE-bench Live、LiveCodeBench 一类工作还会不断刷新索�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p69-original" title="英文课件第 69 页 · 让报分者交出哪些记录？"><img src="../../sources/rebuild/lec13/originals/cs329z-13-p69.webp" width="1920" height="1080" alt="Stanford CS329Z · John Yang · PPT 69：Trustworthy Score Checklist。让报分者交出哪些记录？" /></figure>
+<figure class="art" id="p69-original" title="英文课件第 69 页 · 让报分者交出哪些记录？"><img src="assets/slides/cs329z-13-p69.webp" width="1920" height="1080" alt="Stanford CS329Z · John Yang · PPT 69：Trustworthy Score Checklist。让报分者交出哪些记录？" /></figure>
 <span lang="en">Trustworthy Score Checklist</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture13.pdf#page=69" title="查看英文课件第 69 页（PDF，新标签页）">PPT 69</a><span>仅课件</span></div></header>
 <div>
 <h4 id="p69-title">让报分者交出哪些记录？</h4>
@@ -1463,7 +1463,7 @@ SWE-rebench、SWE-bench Live、LiveCodeBench 一类工作还会不断刷新索�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p70-original" title="英文课件第 70 页 · 合上两份清单，看它们各自约束谁"><img src="../../sources/rebuild/lec13/originals/cs329z-13-p70.webp" width="1920" height="1080" alt="Stanford CS329Z · John Yang · PPT 70：Summary。合上两份清单，看它们各自约束谁" /></figure>
+<figure class="art" id="p70-original" title="英文课件第 70 页 · 合上两份清单，看它们各自约束谁"><img src="assets/slides/cs329z-13-p70.webp" width="1920" height="1080" alt="Stanford CS329Z · John Yang · PPT 70：Summary。合上两份清单，看它们各自约束谁" /></figure>
 <span lang="en">Summary</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture13.pdf#page=70" title="查看英文课件第 70 页（PDF，新标签页）">PPT 70</a><span>仅课件</span></div></header>
 <div>
 <h4 id="p70-title">合上两份清单，看它们各自约束谁</h4>
@@ -1477,7 +1477,7 @@ SWE-rebench、SWE-bench Live、LiveCodeBench 一类工作还会不断刷新索�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p71-original" title="英文课件第 71 页 · 问题、环境、指标之外，还有一份协议"><img src="../../sources/rebuild/lec13/originals/cs329z-13-p71.webp" width="1920" height="1080" alt="Stanford CS329Z · John Yang · PPT 71：Task, protocol and multiple benchmarks。问题、环境、指标之外，还有一份协议" /></figure>
+<figure class="art" id="p71-original" title="英文课件第 71 页 · 问题、环境、指标之外，还有一份协议"><img src="assets/slides/cs329z-13-p71.webp" width="1920" height="1080" alt="Stanford CS329Z · John Yang · PPT 71：Task, protocol and multiple benchmarks。问题、环境、指标之外，还有一份协议" /></figure>
 <span lang="en">Task, protocol and multiple benchmarks</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture13.pdf#page=71" title="查看英文课件第 71 页（PDF，新标签页）">PPT 71</a><span>仅课件</span></div></header>
 <div>
 <h4 id="p71-title">问题、环境、指标之外，还有一份协议</h4>
@@ -1515,4 +1515,4 @@ SWE-rebench、SWE-bench Live、LiveCodeBench 一类工作还会不断刷新索�
 - [Stanford CS329Z · Fall 2026 课表](https://cs329z.stanford.edu/)，11 月 4 日，Evaluation Fundamentals & Benchmark Design。按课表顺序为本站第 13 讲；Stanford Online 录像题名中的 Lecture 12 与 [lecture13.pdf](https://web.stanford.edu/class/cs329z/slides/lecture13.pdf) 封面标题相符，不能用视频标题里的编号另找课件。课件署名 Diyi Yang、Michael Ryan、John Yang。
 - 课堂按 John Yang 讲授顺序独立译述。对照官方英文字幕面板、播放器画面及[常青藤名校课的双语转载 P13](https://www.bilibili.com/video/BV19oWg67EKK/?p=13)的画面和硬字幕。后者不是官方入口。术语按本课写法整理为 ReAct、GEPA、DSPy、mini-SWE-agent、AIR-Bench、ALFWorld 等。英文面板未辨出的词不当作逐字引语。老师所说的“下次”是内容预告，课表在模型裁判课之前还排有访谈。
 - **课表指定**：Yuxuan Zhu 等，[Establishing Best Practices for Building Rigorous Agentic Benchmarks](https://arxiv.org/html/2507.02825v1)，2025，v1。[§4.1、图 2](https://arxiv.org/html/2507.02825v1#S4.SS1)、[§4.2、图 3](https://arxiv.org/html/2507.02825v1#S4.SS2)、[§4.3、图 4](https://arxiv.org/html/2507.02825v1#S4.SS3)、[§5.1、图 5](https://arxiv.org/html/2507.02825v1#S5.SS1)。末节为独立解读。课表把 Press 的基准设计文章、Polo 等的 tinyBenchmarks 另列为选读，不当作本讲发言。
-- 未见允许整套公开再发布的授权。在线原页由浏览器从斯坦福官网载入；正文是中文译述、读图与补充说明。图表所列模型和成绩属于课件实例或当时的榜单截面，不代表当前排名。
+- 正文是中文译述、读图与补充说明。图表所列模型和成绩属于课件实例或当时的榜单截面，不代表当前排名。

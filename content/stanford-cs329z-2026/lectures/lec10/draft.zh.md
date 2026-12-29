@@ -1,7 +1,7 @@
 ---
 source: Alex Shaw、Ryan Marten · Stanford CS329Z · Fall 2026 · Guest Lecture: Terminal-Bench · 10 月 26 日
 video: Stanford Online · 7GW-9ug2nvw · 1:13:23
-license: 讲授、原片和课件归各权利人。以下为逐段整理译稿和独立注解，不是逐字字幕。在线原页由浏览器从斯坦福官网载入。
+license: 讲授、原片和课件归各权利人。以下为逐段整理译稿和独立注解，不是逐字字幕。
 status: 小节时间按发言划分；卡片取原站能辨认整页的整秒，含短暂回翻，非帧级切点。第 30 页画面未核，第 55、58 页同图。39:24–41:54 仅述风险和防守；问答不清处随文标出。
 ---
 
@@ -40,7 +40,7 @@ main > .max-w-prose:has(.rag-ppt) {max-width:54rem}
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p01-original" title="英文课件第 1 页 · 怎样知道智能体做成了事？"><img src="../../sources/rebuild/lec10/originals/cs329z-10-p01.webp" width="1920" height="1080" alt="Stanford CS329Z · Alex Shaw、Ryan Marten · PPT 1：Evaluating Agents · Terminal-Bench and Harbor。怎样知道智能体做成了事？" /></figure>
+<figure class="art" id="p01-original" title="英文课件第 1 页 · 怎样知道智能体做成了事？"><img src="assets/slides/cs329z-10-p01.webp" width="1920" height="1080" alt="Stanford CS329Z · Alex Shaw、Ryan Marten · PPT 1：Evaluating Agents · Terminal-Bench and Harbor。怎样知道智能体做成了事？" /></figure>
 <span lang="en">Evaluating Agents · Terminal-Bench and Harbor</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture10.pdf#page=1" title="查看英文课件第 1 页（PDF，新标签页）">PPT 1</a><time class="recording">00:46</time></div></header>
 <div>
 <h4 id="p01-title">怎样知道智能体做成了事？</h4>
@@ -60,7 +60,7 @@ main > .max-w-prose:has(.rag-ppt) {max-width:54rem}
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p02-original" title="英文课件第 2 页 · 先看人怎样把意图交给计算机"><img src="../../sources/rebuild/lec10/originals/cs329z-10-p02.webp" width="1920" height="1080" alt="Stanford CS329Z · Alex Shaw、Ryan Marten · PPT 2：The rise of software engineering。先看人怎样把意图交给计算机" /></figure>
+<figure class="art" id="p02-original" title="英文课件第 2 页 · 先看人怎样把意图交给计算机"><img src="assets/slides/cs329z-10-p02.webp" width="1920" height="1080" alt="Stanford CS329Z · Alex Shaw、Ryan Marten · PPT 2：The rise of software engineering。先看人怎样把意图交给计算机" /></figure>
 <span lang="en">The rise of software engineering</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture10.pdf#page=2" title="查看英文课件第 2 页（PDF，新标签页）">PPT 2</a><time class="recording">01:21</time></div></header>
 <div>
 <h4 id="p02-title">先看人怎样把意图交给计算机</h4>
@@ -74,7 +74,7 @@ main > .max-w-prose:has(.rag-ppt) {max-width:54rem}
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p03-original" title="英文课件第 3 页 · 程序也可以是存放在内存里的内容"><img src="../../sources/rebuild/lec10/originals/cs329z-10-p03.webp" width="1920" height="1080" alt="Stanford CS329Z · Alex Shaw、Ryan Marten · PPT 3：1940s · Numeric instructions。程序也可以是存放在内存里的内容" /></figure>
+<figure class="art" id="p03-original" title="英文课件第 3 页 · 程序也可以是存放在内存里的内容"><img src="assets/slides/cs329z-10-p03.webp" width="1920" height="1080" alt="Stanford CS329Z · Alex Shaw、Ryan Marten · PPT 3：1940s · Numeric instructions。程序也可以是存放在内存里的内容" /></figure>
 <span lang="en">1940s · Numeric instructions</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture10.pdf#page=3" title="查看英文课件第 3 页（PDF，新标签页）">PPT 3</a><time class="recording">01:25</time></div></header>
 <div>
 <h4 id="p03-title">程序也可以是存放在内存里的内容</h4>
@@ -90,7 +90,7 @@ main > .max-w-prose:has(.rag-ppt) {max-width:54rem}
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p04-original" title="英文课件第 4 页 · 四个字节，哪里藏着那个 5？"><img src="../../sources/rebuild/lec10/originals/cs329z-10-p04.webp" width="1920" height="1080" alt="Stanford CS329Z · Alex Shaw、Ryan Marten · PPT 4：48 83 C0 05。四个字节，哪里藏着那个 5？" /></figure>
+<figure class="art" id="p04-original" title="英文课件第 4 页 · 四个字节，哪里藏着那个 5？"><img src="assets/slides/cs329z-10-p04.webp" width="1920" height="1080" alt="Stanford CS329Z · Alex Shaw、Ryan Marten · PPT 4：48 83 C0 05。四个字节，哪里藏着那个 5？" /></figure>
 <span lang="en">48 83 C0 05</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture10.pdf#page=4" title="查看英文课件第 4 页（PDF，新标签页）">PPT 4</a><time class="recording">01:45</time></div></header>
 <div>
 <h4 id="p04-title">四个字节，哪里藏着那个 5？</h4>
@@ -106,7 +106,7 @@ main > .max-w-prose:has(.rag-ppt) {max-width:54rem}
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p05-original" title="英文课件第 5 页 · 给操作和位置起名字"><img src="../../sources/rebuild/lec10/originals/cs329z-10-p05.webp" width="1920" height="1080" alt="Stanford CS329Z · Alex Shaw、Ryan Marten · PPT 5：Early 1950s · Assembly。给操作和位置起名字" /></figure>
+<figure class="art" id="p05-original" title="英文课件第 5 页 · 给操作和位置起名字"><img src="assets/slides/cs329z-10-p05.webp" width="1920" height="1080" alt="Stanford CS329Z · Alex Shaw、Ryan Marten · PPT 5：Early 1950s · Assembly。给操作和位置起名字" /></figure>
 <span lang="en">Early 1950s · Assembly</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture10.pdf#page=5" title="查看英文课件第 5 页（PDF，新标签页）">PPT 5</a><time class="recording">01:55</time></div></header>
 <div>
 <h4 id="p05-title">给操作和位置起名字</h4>
@@ -122,7 +122,7 @@ main > .max-w-prose:has(.rag-ppt) {max-width:54rem}
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p06-original" title="英文课件第 6 页 · 读出来：给寄存器的原值加五"><img src="../../sources/rebuild/lec10/originals/cs329z-10-p06.webp" width="1920" height="1080" alt="Stanford CS329Z · Alex Shaw、Ryan Marten · PPT 6：add rax, 5。读出来：给寄存器的原值加五" /></figure>
+<figure class="art" id="p06-original" title="英文课件第 6 页 · 读出来：给寄存器的原值加五"><img src="assets/slides/cs329z-10-p06.webp" width="1920" height="1080" alt="Stanford CS329Z · Alex Shaw、Ryan Marten · PPT 6：add rax, 5。读出来：给寄存器的原值加五" /></figure>
 <span lang="en">add rax, 5</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture10.pdf#page=6" title="查看英文课件第 6 页（PDF，新标签页）">PPT 6</a><time class="recording">02:06</time></div></header>
 <div>
 <h4 id="p06-title">读出来：给寄存器的原值加五</h4>
@@ -138,7 +138,7 @@ main > .max-w-prose:has(.rag-ppt) {max-width:54rem}
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p07-original" title="英文课件第 7 页 · 难懂的记号也会成为职业门槛"><img src="../../sources/rebuild/lec10/originals/cs329z-10-p07.webp" width="1920" height="1080" alt="Stanford CS329Z · Alex Shaw、Ryan Marten · PPT 7：John Backus · A priesthood。难懂的记号也会成为职业门槛" /></figure>
+<figure class="art" id="p07-original" title="英文课件第 7 页 · 难懂的记号也会成为职业门槛"><img src="assets/slides/cs329z-10-p07.webp" width="1920" height="1080" alt="Stanford CS329Z · Alex Shaw、Ryan Marten · PPT 7：John Backus · A priesthood。难懂的记号也会成为职业门槛" /></figure>
 <span lang="en">John Backus · A priesthood</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture10.pdf#page=7" title="查看英文课件第 7 页（PDF，新标签页）">PPT 7</a><time class="recording">02:20</time></div></header>
 <div>
 <h4 id="p07-title">难懂的记号也会成为职业门槛</h4>
@@ -154,7 +154,7 @@ main > .max-w-prose:has(.rag-ppt) {max-width:54rem}
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p08-original" title="英文课件第 8 页 · 把寄存器也交给工具"><img src="../../sources/rebuild/lec10/originals/cs329z-10-p08.webp" width="1920" height="1080" alt="Stanford CS329Z · Alex Shaw、Ryan Marten · PPT 8：Late 1950s · High-level code。把寄存器也交给工具" /></figure>
+<figure class="art" id="p08-original" title="英文课件第 8 页 · 把寄存器也交给工具"><img src="assets/slides/cs329z-10-p08.webp" width="1920" height="1080" alt="Stanford CS329Z · Alex Shaw、Ryan Marten · PPT 8：Late 1950s · High-level code。把寄存器也交给工具" /></figure>
 <span lang="en">Late 1950s · High-level code</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture10.pdf#page=8" title="查看英文课件第 8 页（PDF，新标签页）">PPT 8</a><time class="recording">02:48</time></div></header>
 <div>
 <h4 id="p08-title">把寄存器也交给工具</h4>
@@ -170,7 +170,7 @@ main > .max-w-prose:has(.rag-ppt) {max-width:54rem}
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p09-original" title="英文课件第 9 页 · 同一件事只剩下一个赋值式"><img src="../../sources/rebuild/lec10/originals/cs329z-10-p09.webp" width="1920" height="1080" alt="Stanford CS329Z · Alex Shaw、Ryan Marten · PPT 9：x += 5。同一件事只剩下一个赋值式" /></figure>
+<figure class="art" id="p09-original" title="英文课件第 9 页 · 同一件事只剩下一个赋值式"><img src="assets/slides/cs329z-10-p09.webp" width="1920" height="1080" alt="Stanford CS329Z · Alex Shaw、Ryan Marten · PPT 9：x += 5。同一件事只剩下一个赋值式" /></figure>
 <span lang="en">x += 5</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture10.pdf#page=9" title="查看英文课件第 9 页（PDF，新标签页）">PPT 9</a><time class="recording">03:02</time></div></header>
 <div>
 <h4 id="p09-title">同一件事只剩下一个赋值式</h4>
@@ -190,7 +190,7 @@ main > .max-w-prose:has(.rag-ppt) {max-width:54rem}
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p10-original" title="英文课件第 10 页 · 给定环境，能否从程序文本推出性质？"><img src="../../sources/rebuild/lec10/originals/cs329z-10-p10.webp" width="1920" height="1080" alt="Stanford CS329Z · Alex Shaw、Ryan Marten · PPT 10：Hoare · Deductive reasoning。给定环境，能否从程序文本推出性质？" /></figure>
+<figure class="art" id="p10-original" title="英文课件第 10 页 · 给定环境，能否从程序文本推出性质？"><img src="assets/slides/cs329z-10-p10.webp" width="1920" height="1080" alt="Stanford CS329Z · Alex Shaw、Ryan Marten · PPT 10：Hoare · Deductive reasoning。给定环境，能否从程序文本推出性质？" /></figure>
 <span lang="en">Hoare · Deductive reasoning</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture10.pdf#page=10" title="查看英文课件第 10 页（PDF，新标签页）">PPT 10</a><time class="recording">03:22</time></div></header>
 <div>
 <h4 id="p10-title">给定环境，能否从程序文本推出性质？</h4>
@@ -208,7 +208,7 @@ main > .max-w-prose:has(.rag-ppt) {max-width:54rem}
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p12-original" title="英文课件第 12 页 · 高级语言会消灭调试吗？"><img src="../../sources/rebuild/lec10/originals/cs329z-10-p12.webp" width="1920" height="1080" alt="Stanford CS329Z · Alex Shaw、Ryan Marten · PPT 12：IBM FORTRAN Preliminary Report · 1954。高级语言会消灭调试吗？" /></figure>
+<figure class="art" id="p12-original" title="英文课件第 12 页 · 高级语言会消灭调试吗？"><img src="assets/slides/cs329z-10-p12.webp" width="1920" height="1080" alt="Stanford CS329Z · Alex Shaw、Ryan Marten · PPT 12：IBM FORTRAN Preliminary Report · 1954。高级语言会消灭调试吗？" /></figure>
 <span lang="en">IBM FORTRAN Preliminary Report · 1954</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture10.pdf#page=12" title="查看英文课件第 12 页（PDF，新标签页）">PPT 12</a><time class="recording">04:27</time></div></header>
 <div>
 <h4 id="p12-title">高级语言会消灭调试吗？</h4>
@@ -224,7 +224,7 @@ main > .max-w-prose:has(.rag-ppt) {max-width:54rem}
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p11-original" title="英文课件第 11 页 · 演绎：规则和输入已经给定，求输出"><img src="../../sources/rebuild/lec10/originals/cs329z-10-p11.webp" width="1920" height="1080" alt="Stanford CS329Z · Alex Shaw、Ryan Marten · PPT 11：Deductive technology creation。演绎：规则和输入已经给定，求输出" /></figure>
+<figure class="art" id="p11-original" title="英文课件第 11 页 · 演绎：规则和输入已经给定，求输出"><img src="assets/slides/cs329z-10-p11.webp" width="1920" height="1080" alt="Stanford CS329Z · Alex Shaw、Ryan Marten · PPT 11：Deductive technology creation。演绎：规则和输入已经给定，求输出" /></figure>
 <span lang="en">Deductive technology creation</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture10.pdf#page=11" title="查看英文课件第 11 页（PDF，新标签页）">PPT 11</a><time class="recording">04:56</time></div></header>
 <div>
 <h4 id="p11-title">演绎：规则和输入已经给定，求输出</h4>
@@ -246,7 +246,7 @@ main > .max-w-prose:has(.rag-ppt) {max-width:54rem}
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p13-original" title="英文课件第 13 页 · 人不再逐条写规则时，改交什么？"><img src="../../sources/rebuild/lec10/originals/cs329z-10-p13.webp" width="1920" height="1080" alt="Stanford CS329Z · Alex Shaw、Ryan Marten · PPT 13：The rise of ML。人不再逐条写规则时，改交什么？" /></figure>
+<figure class="art" id="p13-original" title="英文课件第 13 页 · 人不再逐条写规则时，改交什么？"><img src="assets/slides/cs329z-10-p13.webp" width="1920" height="1080" alt="Stanford CS329Z · Alex Shaw、Ryan Marten · PPT 13：The rise of ML。人不再逐条写规则时，改交什么？" /></figure>
 <span lang="en">The rise of ML</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture10.pdf#page=13" title="查看英文课件第 13 页（PDF，新标签页）">PPT 13</a><time class="recording">05:23</time></div></header>
 <div>
 <h4 id="p13-title">人不再逐条写规则时，改交什么？</h4>
@@ -260,7 +260,7 @@ main > .max-w-prose:has(.rag-ppt) {max-width:54rem}
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p14-original" title="英文课件第 14 页 · 只要预测准确，就不必说明原因？"><img src="../../sources/rebuild/lec10/originals/cs329z-10-p14.webp" width="1920" height="1080" alt="Stanford CS329Z · Alex Shaw、Ryan Marten · PPT 14：The End of Theory · 2008。只要预测准确，就不必说明原因？" /></figure>
+<figure class="art" id="p14-original" title="英文课件第 14 页 · 只要预测准确，就不必说明原因？"><img src="assets/slides/cs329z-10-p14.webp" width="1920" height="1080" alt="Stanford CS329Z · Alex Shaw、Ryan Marten · PPT 14：The End of Theory · 2008。只要预测准确，就不必说明原因？" /></figure>
 <span lang="en">The End of Theory · 2008</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture10.pdf#page=14" title="查看英文课件第 14 页（PDF，新标签页）">PPT 14</a><time class="recording">05:48</time></div></header>
 <div>
 <h4 id="p14-title">只要预测准确，就不必说明原因？</h4>
@@ -278,7 +278,7 @@ main > .max-w-prose:has(.rag-ppt) {max-width:54rem}
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p15-original" title="英文课件第 15 页 · 归纳：已知若干输入和输出，反推规则"><img src="../../sources/rebuild/lec10/originals/cs329z-10-p15.webp" width="1920" height="1080" alt="Stanford CS329Z · Alex Shaw、Ryan Marten · PPT 15：Inductive technology creation。归纳：已知若干输入和输出，反推规则" /></figure>
+<figure class="art" id="p15-original" title="英文课件第 15 页 · 归纳：已知若干输入和输出，反推规则"><img src="assets/slides/cs329z-10-p15.webp" width="1920" height="1080" alt="Stanford CS329Z · Alex Shaw、Ryan Marten · PPT 15：Inductive technology creation。归纳：已知若干输入和输出，反推规则" /></figure>
 <span lang="en">Inductive technology creation</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture10.pdf#page=15" title="查看英文课件第 15 页（PDF，新标签页）">PPT 15</a><time class="recording">06:48</time></div></header>
 <div>
 <h4 id="p15-title">归纳：已知若干输入和输出，反推规则</h4>
@@ -300,7 +300,7 @@ main > .max-w-prose:has(.rag-ppt) {max-width:54rem}
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p16-original" title="英文课件第 16 页 · 为什么评测移到了优化之前？"><img src="../../sources/rebuild/lec10/originals/cs329z-10-p16.webp" width="1920" height="1080" alt="Stanford CS329Z · Alex Shaw、Ryan Marten · PPT 16：SWE lifecycle / ML lifecycle。为什么评测移到了优化之前？" /></figure>
+<figure class="art" id="p16-original" title="英文课件第 16 页 · 为什么评测移到了优化之前？"><img src="assets/slides/cs329z-10-p16.webp" width="1920" height="1080" alt="Stanford CS329Z · Alex Shaw、Ryan Marten · PPT 16：SWE lifecycle / ML lifecycle。为什么评测移到了优化之前？" /></figure>
 <span lang="en">SWE lifecycle / ML lifecycle</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture10.pdf#page=16" title="查看英文课件第 16 页（PDF，新标签页）">PPT 16</a><time class="recording">07:26</time></div></header>
 <div>
 <h4 id="p16-title">为什么评测移到了优化之前？</h4>
@@ -323,7 +323,7 @@ main > .max-w-prose:has(.rag-ppt) {max-width:54rem}
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p17-original" title="英文课件第 17 页 · 从写程序到让输出触发动作"><img src="../../sources/rebuild/lec10/originals/cs329z-10-p17.webp" width="1920" height="1080" alt="Stanford CS329Z · Alex Shaw、Ryan Marten · PPT 17：Software → ML → LLMs → Agents。从写程序到让输出触发动作" /></figure>
+<figure class="art" id="p17-original" title="英文课件第 17 页 · 从写程序到让输出触发动作"><img src="assets/slides/cs329z-10-p17.webp" width="1920" height="1080" alt="Stanford CS329Z · Alex Shaw、Ryan Marten · PPT 17：Software → ML → LLMs → Agents。从写程序到让输出触发动作" /></figure>
 <span lang="en">Software → ML → LLMs → Agents</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture10.pdf#page=17" title="查看英文课件第 17 页（PDF，新标签页）">PPT 17</a><time class="recording">08:44</time></div></header>
 <div>
 <h4 id="p17-title">从写程序到让输出触发动作</h4>
@@ -347,7 +347,7 @@ main > .max-w-prose:has(.rag-ppt) {max-width:54rem}
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p18-original" title="英文课件第 18 页 · 除了会对话，还要能操纵环境"><img src="../../sources/rebuild/lec10/originals/cs329z-10-p18.webp" width="1920" height="1080" alt="Stanford CS329Z · Alex Shaw、Ryan Marten · PPT 18：Claude Shannon · A machine that learns。除了会对话，还要能操纵环境" /></figure>
+<figure class="art" id="p18-original" title="英文课件第 18 页 · 除了会对话，还要能操纵环境"><img src="assets/slides/cs329z-10-p18.webp" width="1920" height="1080" alt="Stanford CS329Z · Alex Shaw、Ryan Marten · PPT 18：Claude Shannon · A machine that learns。除了会对话，还要能操纵环境" /></figure>
 <span lang="en">Claude Shannon · A machine that learns</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture10.pdf#page=18" title="查看英文课件第 18 页（PDF，新标签页）">PPT 18</a><time class="recording">10:43</time></div></header>
 <div>
 <h4 id="p18-title">除了会对话，还要能操纵环境</h4>
@@ -361,7 +361,7 @@ main > .max-w-prose:has(.rag-ppt) {max-width:54rem}
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p19-original" title="英文课件第 19 页 · 嘉宾提出一个可争论的判断"><img src="../../sources/rebuild/lec10/originals/cs329z-10-p19.webp" width="1920" height="1080" alt="Stanford CS329Z · Alex Shaw、Ryan Marten · PPT 19：Digital development is becoming inductive。嘉宾提出一个可争论的判断" /></figure>
+<figure class="art" id="p19-original" title="英文课件第 19 页 · 嘉宾提出一个可争论的判断"><img src="assets/slides/cs329z-10-p19.webp" width="1920" height="1080" alt="Stanford CS329Z · Alex Shaw、Ryan Marten · PPT 19：Digital development is becoming inductive。嘉宾提出一个可争论的判断" /></figure>
 <span lang="en">Digital development is becoming inductive</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture10.pdf#page=19" title="查看英文课件第 19 页（PDF，新标签页）">PPT 19</a><time class="recording">11:17</time></div></header>
 <div>
 <h4 id="p19-title">嘉宾提出一个可争论的判断</h4>
@@ -377,7 +377,7 @@ Terminal-Bench 和 Harbor 背后有一个判断：这种开发方法会慢慢扩
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p20-original" title="英文课件第 20 页 · 三类对象，三种需要观测的理由"><img src="../../sources/rebuild/lec10/originals/cs329z-10-p20.webp" width="1920" height="1080" alt="Stanford CS329Z · Alex Shaw、Ryan Marten · PPT 20：Models · Agents · Software。三类对象，三种需要观测的理由" /></figure>
+<figure class="art" id="p20-original" title="英文课件第 20 页 · 三类对象，三种需要观测的理由"><img src="assets/slides/cs329z-10-p20.webp" width="1920" height="1080" alt="Stanford CS329Z · Alex Shaw、Ryan Marten · PPT 20：Models · Agents · Software。三类对象，三种需要观测的理由" /></figure>
 <span lang="en">Models · Agents · Software</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture10.pdf#page=20" title="查看英文课件第 20 页（PDF，新标签页）">PPT 20</a><time class="recording">11:42</time></div></header>
 <div>
 <h4 id="p20-title">三类对象，三种需要观测的理由</h4>
@@ -395,7 +395,7 @@ Terminal-Bench 和 Harbor 背后有一个判断：这种开发方法会慢慢扩
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p21-original" title="英文课件第 21 页 · 成品可以读，为什么还要把它当黑箱？"><img src="../../sources/rebuild/lec10/originals/cs329z-10-p21.webp" width="1920" height="1080" alt="Stanford CS329Z · Alex Shaw、Ryan Marten · PPT 21：François Chollet · Agentic coding。成品可以读，为什么还要把它当黑箱？" /></figure>
+<figure class="art" id="p21-original" title="英文课件第 21 页 · 成品可以读，为什么还要把它当黑箱？"><img src="assets/slides/cs329z-10-p21.webp" width="1920" height="1080" alt="Stanford CS329Z · Alex Shaw、Ryan Marten · PPT 21：François Chollet · Agentic coding。成品可以读，为什么还要把它当黑箱？" /></figure>
 <span lang="en">François Chollet · Agentic coding</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture10.pdf#page=21" title="查看英文课件第 21 页（PDF，新标签页）">PPT 21</a><time class="recording">12:29</time></div></header>
 <div>
 <h4 id="p21-title">成品可以读，为什么还要把它当黑箱？</h4>
@@ -413,7 +413,7 @@ Keras 和 ARC-AGI 相关工作的 François Chollet 正是在讲第三种情形�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p22-original" title="英文课件第 22 页 · 哪一行换了名字？"><img src="../../sources/rebuild/lec10/originals/cs329z-10-p22.webp" width="1920" height="1080" alt="Stanford CS329Z · Alex Shaw、Ryan Marten · PPT 22：Old SWE / New development lifecycle。哪一行换了名字？" /></figure>
+<figure class="art" id="p22-original" title="英文课件第 22 页 · 哪一行换了名字？"><img src="assets/slides/cs329z-10-p22.webp" width="1920" height="1080" alt="Stanford CS329Z · Alex Shaw、Ryan Marten · PPT 22：Old SWE / New development lifecycle。哪一行换了名字？" /></figure>
 <span lang="en">Old SWE / New development lifecycle</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture10.pdf#page=22" title="查看英文课件第 22 页（PDF，新标签页）">PPT 22</a><time class="recording">13:21</time></div></header>
 <div>
 <h4 id="p22-title">哪一行换了名字？</h4>
@@ -435,7 +435,7 @@ Keras 和 ARC-AGI 相关工作的 François Chollet 正是在讲第三种情形�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p23-original" title="英文课件第 23 页 · 该相信写下的规则，还是实际产出？"><img src="../../sources/rebuild/lec10/originals/cs329z-10-p23.webp" width="1920" height="1080" alt="Stanford CS329Z · Alex Shaw、Ryan Marten · PPT 23：Rules vs. outputs。该相信写下的规则，还是实际产出？" /></figure>
+<figure class="art" id="p23-original" title="英文课件第 23 页 · 该相信写下的规则，还是实际产出？"><img src="assets/slides/cs329z-10-p23.webp" width="1920" height="1080" alt="Stanford CS329Z · Alex Shaw、Ryan Marten · PPT 23：Rules vs. outputs。该相信写下的规则，还是实际产出？" /></figure>
 <span lang="en">Rules vs. outputs</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture10.pdf#page=23" title="查看英文课件第 23 页（PDF，新标签页）">PPT 23</a><time class="recording">13:55</time></div></header>
 <div>
 <h4 id="p23-title">该相信写下的规则，还是实际产出？</h4>
@@ -449,7 +449,7 @@ Keras 和 ARC-AGI 相关工作的 François Chollet 正是在讲第三种情形�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p24-original" title="英文课件第 24 页 · 先用固定格式找号码"><img src="../../sources/rebuild/lec10/originals/cs329z-10-p24.webp" width="1920" height="1080" alt="Stanford CS329Z · Alex Shaw、Ryan Marten · PPT 24：Extract a phone number · Regex。先用固定格式找号码" /></figure>
+<figure class="art" id="p24-original" title="英文课件第 24 页 · 先用固定格式找号码"><img src="assets/slides/cs329z-10-p24.webp" width="1920" height="1080" alt="Stanford CS329Z · Alex Shaw、Ryan Marten · PPT 24：Extract a phone number · Regex。先用固定格式找号码" /></figure>
 <span lang="en">Extract a phone number · Regex</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture10.pdf#page=24" title="查看英文课件第 24 页（PDF，新标签页）">PPT 24</a><time class="recording">14:04</time></div></header>
 <div>
 <h4 id="p24-title">先用固定格式找号码</h4>
@@ -465,7 +465,7 @@ Keras 和 ARC-AGI 相关工作的 François Chollet 正是在讲第三种情形�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p25-original" title="英文课件第 25 页 · 同一个函数，替掉中间两行"><img src="../../sources/rebuild/lec10/originals/cs329z-10-p25.webp" width="1920" height="1080" alt="Stanford CS329Z · Alex Shaw、Ryan Marten · PPT 25：Extract a phone number · Model call。同一个函数，替掉中间两行" /></figure>
+<figure class="art" id="p25-original" title="英文课件第 25 页 · 同一个函数，替掉中间两行"><img src="assets/slides/cs329z-10-p25.webp" width="1920" height="1080" alt="Stanford CS329Z · Alex Shaw、Ryan Marten · PPT 25：Extract a phone number · Model call。同一个函数，替掉中间两行" /></figure>
 <span lang="en">Extract a phone number · Model call</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture10.pdf#page=25" title="查看英文课件第 25 页（PDF，新标签页）">PPT 25</a><time class="recording">14:30</time></div></header>
 <div>
 <h4 id="p25-title">同一个函数，替掉中间两行</h4>
@@ -489,7 +489,7 @@ Keras 和 ARC-AGI 相关工作的 François Chollet 正是在讲第三种情形�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p26-original" title="英文课件第 26 页 · 由写清做法，转向辨认结果"><img src="../../sources/rebuild/lec10/originals/cs329z-10-p26.webp" width="1920" height="1080" alt="Stanford CS329Z · Alex Shaw、Ryan Marten · PPT 26：Specification → Evaluation。由写清做法，转向辨认结果" /></figure>
+<figure class="art" id="p26-original" title="英文课件第 26 页 · 由写清做法，转向辨认结果"><img src="assets/slides/cs329z-10-p26.webp" width="1920" height="1080" alt="Stanford CS329Z · Alex Shaw、Ryan Marten · PPT 26：Specification → Evaluation。由写清做法，转向辨认结果" /></figure>
 <span lang="en">Specification → Evaluation</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture10.pdf#page=26" title="查看英文课件第 26 页（PDF，新标签页）">PPT 26</a><time class="recording">15:23</time></div></header>
 <div>
 <h4 id="p26-title">由写清做法，转向辨认结果</h4>
@@ -503,7 +503,7 @@ Keras 和 ARC-AGI 相关工作的 François Chollet 正是在讲第三种情形�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p27-original" title="英文课件第 27 页 · 原来谁把想法变成规则？"><img src="../../sources/rebuild/lec10/originals/cs329z-10-p27.webp" width="1920" height="1080" alt="Stanford CS329Z · Alex Shaw、Ryan Marten · PPT 27：Specifier = Software Engineer。原来谁把想法变成规则？" /></figure>
+<figure class="art" id="p27-original" title="英文课件第 27 页 · 原来谁把想法变成规则？"><img src="assets/slides/cs329z-10-p27.webp" width="1920" height="1080" alt="Stanford CS329Z · Alex Shaw、Ryan Marten · PPT 27：Specifier = Software Engineer。原来谁把想法变成规则？" /></figure>
 <span lang="en">Specifier = Software Engineer</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture10.pdf#page=27" title="查看英文课件第 27 页（PDF，新标签页）">PPT 27</a><time class="recording">15:47</time></div></header>
 <div>
 <h4 id="p27-title">原来谁把想法变成规则？</h4>
@@ -519,7 +519,7 @@ Keras 和 ARC-AGI 相关工作的 François Chollet 正是在讲第三种情形�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p28-original" title="英文课件第 28 页 · 谁来规定可接受的行为？"><img src="../../sources/rebuild/lec10/originals/cs329z-10-p28.webp" width="1920" height="1080" alt="Stanford CS329Z · Alex Shaw、Ryan Marten · PPT 28：Evaluator = ?。谁来规定可接受的行为？" /></figure>
+<figure class="art" id="p28-original" title="英文课件第 28 页 · 谁来规定可接受的行为？"><img src="assets/slides/cs329z-10-p28.webp" width="1920" height="1080" alt="Stanford CS329Z · Alex Shaw、Ryan Marten · PPT 28：Evaluator = ?。谁来规定可接受的行为？" /></figure>
 <span lang="en">Evaluator = ?</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture10.pdf#page=28" title="查看英文课件第 28 页（PDF，新标签页）">PPT 28</a><time class="recording">16:08</time></div></header>
 <div>
 <h4 id="p28-title">谁来规定可接受的行为？</h4>
@@ -537,7 +537,7 @@ Keras 和 ARC-AGI 相关工作的 François Chollet 正是在讲第三种情形�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p29-original" title="英文课件第 29 页 · 办事的数据长什么样？"><img src="../../sources/rebuild/lec10/originals/cs329z-10-p29.webp" width="1920" height="1080" alt="Stanford CS329Z · Alex Shaw、Ryan Marten · PPT 29：Training and test data for agents。办事的数据长什么样？" /></figure>
+<figure class="art" id="p29-original" title="英文课件第 29 页 · 办事的数据长什么样？"><img src="assets/slides/cs329z-10-p29.webp" width="1920" height="1080" alt="Stanford CS329Z · Alex Shaw、Ryan Marten · PPT 29：Training and test data for agents。办事的数据长什么样？" /></figure>
 <span lang="en">Training and test data for agents</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture10.pdf#page=29" title="查看英文课件第 29 页（PDF，新标签页）">PPT 29</a><time class="recording">17:06</time></div></header>
 <div>
 <h4 id="p29-title">办事的数据长什么样？</h4>
@@ -559,7 +559,7 @@ Keras 和 ARC-AGI 相关工作的 François Chollet 正是在讲第三种情形�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p30-original" title="英文课件第 30 页 · 把电脑工作变成可重复的题"><img src="../../sources/rebuild/lec10/originals/cs329z-10-p30.webp" width="1920" height="1080" alt="Stanford CS329Z · Alex Shaw、Ryan Marten · PPT 30：Example: Terminal-Bench。把电脑工作变成可重复的题" /></figure>
+<figure class="art" id="p30-original" title="英文课件第 30 页 · 把电脑工作变成可重复的题"><img src="assets/slides/cs329z-10-p30.webp" width="1920" height="1080" alt="Stanford CS329Z · Alex Shaw、Ryan Marten · PPT 30：Example: Terminal-Bench。把电脑工作变成可重复的题" /></figure>
 <span lang="en">Example: Terminal-Bench</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture10.pdf#page=30" title="查看英文课件第 30 页（PDF，新标签页）">PPT 30</a><span>画面未核</span></div></header>
 <div>
 <h4 id="p30-title">把电脑工作变成可重复的题</h4>
@@ -574,7 +574,7 @@ Keras 和 ARC-AGI 相关工作的 François Chollet 正是在讲第三种情形�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p31-original" title="英文课件第 31 页 · 为什么用一个文本入口？"><img src="../../sources/rebuild/lec10/originals/cs329z-10-p31.webp" width="1920" height="1080" alt="Stanford CS329Z · Alex Shaw、Ryan Marten · PPT 31：Bash · One insight。为什么用一个文本入口？" /></figure>
+<figure class="art" id="p31-original" title="英文课件第 31 页 · 为什么用一个文本入口？"><img src="assets/slides/cs329z-10-p31.webp" width="1920" height="1080" alt="Stanford CS329Z · Alex Shaw、Ryan Marten · PPT 31：Bash · One insight。为什么用一个文本入口？" /></figure>
 <span lang="en">Bash · One insight</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture10.pdf#page=31" title="查看英文课件第 31 页（PDF，新标签页）">PPT 31</a><time class="recording">17:46</time></div></header>
 <div>
 <h4 id="p31-title">为什么用一个文本入口？</h4>
@@ -598,7 +598,7 @@ Keras 和 ARC-AGI 相关工作的 François Chollet 正是在讲第三种情形�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p32-original" title="英文课件第 32 页 · 方格越黑，模型得分越高吗？"><img src="../../sources/rebuild/lec10/originals/cs329z-10-p32.webp" width="1920" height="1080" alt="Stanford CS329Z · Alex Shaw、Ryan Marten · PPT 32：64 model cards。方格越黑，模型得分越高吗？" /></figure>
+<figure class="art" id="p32-original" title="英文课件第 32 页 · 方格越黑，模型得分越高吗？"><img src="assets/slides/cs329z-10-p32.webp" width="1920" height="1080" alt="Stanford CS329Z · Alex Shaw、Ryan Marten · PPT 32：64 model cards。方格越黑，模型得分越高吗？" /></figure>
 <span lang="en">64 model cards</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture10.pdf#page=32" title="查看英文课件第 32 页（PDF，新标签页）">PPT 32</a><time class="recording">18:38</time></div></header>
 <div>
 <h4 id="p32-title">方格越黑，模型得分越高吗？</h4>
@@ -614,7 +614,7 @@ Keras 和 ARC-AGI 相关工作的 François Chollet 正是在讲第三种情形�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p33-original" title="英文课件第 33 页 · 谁来决定什么值得测？"><img src="../../sources/rebuild/lec10/originals/cs329z-10-p33.webp" width="1920" height="1080" alt="Stanford CS329Z · Alex Shaw、Ryan Marten · PPT 33：171 contributors。谁来决定什么值得测？" /></figure>
+<figure class="art" id="p33-original" title="英文课件第 33 页 · 谁来决定什么值得测？"><img src="assets/slides/cs329z-10-p33.webp" width="1920" height="1080" alt="Stanford CS329Z · Alex Shaw、Ryan Marten · PPT 33：171 contributors。谁来决定什么值得测？" /></figure>
 <span lang="en">171 contributors</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture10.pdf#page=33" title="查看英文课件第 33 页（PDF，新标签页）">PPT 33</a><time class="recording">19:25</time></div></header>
 <div>
 <h4 id="p33-title">谁来决定什么值得测？</h4>
@@ -630,7 +630,7 @@ Keras 和 ARC-AGI 相关工作的 François Chollet 正是在讲第三种情形�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p34-original" title="英文课件第 34 页 · 贡献题目之外还有哪些工作？"><img src="../../sources/rebuild/lec10/originals/cs329z-10-p34.webp" width="1920" height="1080" alt="Stanford CS329Z · Alex Shaw、Ryan Marten · PPT 34：1k+ GitHub participants。贡献题目之外还有哪些工作？" /></figure>
+<figure class="art" id="p34-original" title="英文课件第 34 页 · 贡献题目之外还有哪些工作？"><img src="assets/slides/cs329z-10-p34.webp" width="1920" height="1080" alt="Stanford CS329Z · Alex Shaw、Ryan Marten · PPT 34：1k+ GitHub participants。贡献题目之外还有哪些工作？" /></figure>
 <span lang="en">1k+ GitHub participants</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture10.pdf#page=34" title="查看英文课件第 34 页（PDF，新标签页）">PPT 34</a><time class="recording">19:55</time></div></header>
 <div>
 <h4 id="p34-title">贡献题目之外还有哪些工作？</h4>
@@ -646,7 +646,7 @@ Keras 和 ARC-AGI 相关工作的 François Chollet 正是在讲第三种情形�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p35-original" title="英文课件第 35 页 · 讨论区也按工作拆开了"><img src="../../sources/rebuild/lec10/originals/cs329z-10-p35.webp" width="1920" height="1080" alt="Stanford CS329Z · Alex Shaw、Ryan Marten · PPT 35：5k+ Discord community members。讨论区也按工作拆开了" /></figure>
+<figure class="art" id="p35-original" title="英文课件第 35 页 · 讨论区也按工作拆开了"><img src="assets/slides/cs329z-10-p35.webp" width="1920" height="1080" alt="Stanford CS329Z · Alex Shaw、Ryan Marten · PPT 35：5k+ Discord community members。讨论区也按工作拆开了" /></figure>
 <span lang="en">5k+ Discord community members</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture10.pdf#page=35" title="查看英文课件第 35 页（PDF，新标签页）">PPT 35</a><time class="recording">20:02</time></div></header>
 <div>
 <h4 id="p35-title">讨论区也按工作拆开了</h4>
@@ -662,7 +662,7 @@ Keras 和 ARC-AGI 相关工作的 François Chollet 正是在讲第三种情形�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p36-original" title="英文课件第 36 页 · 累计曲线究竟量了什么？"><img src="../../sources/rebuild/lec10/originals/cs329z-10-p36.webp" width="1920" height="1080" alt="Stanford CS329Z · Alex Shaw、Ryan Marten · PPT 36：7M+ benchmark runs。累计曲线究竟量了什么？" /></figure>
+<figure class="art" id="p36-original" title="英文课件第 36 页 · 累计曲线究竟量了什么？"><img src="assets/slides/cs329z-10-p36.webp" width="1920" height="1080" alt="Stanford CS329Z · Alex Shaw、Ryan Marten · PPT 36：7M+ benchmark runs。累计曲线究竟量了什么？" /></figure>
 <span lang="en">7M+ benchmark runs</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture10.pdf#page=36" title="查看英文课件第 36 页（PDF，新标签页）">PPT 36</a><time class="recording">20:12</time></div></header>
 <div>
 <h4 id="p36-title">累计曲线究竟量了什么？</h4>
@@ -683,7 +683,7 @@ Keras 和 ARC-AGI 相关工作的 François Chollet 正是在讲第三种情形�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p37-original" title="英文课件第 37 页 · 先有基准仓库，还是先有产品？"><img src="../../sources/rebuild/lec10/originals/cs329z-10-p37.webp" width="1920" height="1080" alt="Stanford CS329Z · Alex Shaw、Ryan Marten · PPT 37：First commit / Claude Code。先有基准仓库，还是先有产品？" /></figure>
+<figure class="art" id="p37-original" title="英文课件第 37 页 · 先有基准仓库，还是先有产品？"><img src="assets/slides/cs329z-10-p37.webp" width="1920" height="1080" alt="Stanford CS329Z · Alex Shaw、Ryan Marten · PPT 37：First commit / Claude Code。先有基准仓库，还是先有产品？" /></figure>
 <span lang="en">First commit / Claude Code</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture10.pdf#page=37" title="查看英文课件第 37 页（PDF，新标签页）">PPT 37</a><time class="recording">20:42</time></div></header>
 <div>
 <h4 id="p37-title">先有基准仓库，还是先有产品？</h4>
@@ -709,7 +709,7 @@ Keras 和 ARC-AGI 相关工作的 François Chollet 正是在讲第三种情形�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p38-original" title="英文课件第 38 页 · 从一张二维图交付一个实体"><img src="../../sources/rebuild/lec10/originals/cs329z-10-p38.webp" width="1920" height="1080" alt="Stanford CS329Z · Alex Shaw、Ryan Marten · PPT 38：Instruction · Environment · Test。从一张二维图交付一个实体" /></figure>
+<figure class="art" id="p38-original" title="英文课件第 38 页 · 从一张二维图交付一个实体"><img src="assets/slides/cs329z-10-p38.webp" width="1920" height="1080" alt="Stanford CS329Z · Alex Shaw、Ryan Marten · PPT 38：Instruction · Environment · Test。从一张二维图交付一个实体" /></figure>
 <span lang="en">Instruction · Environment · Test</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture10.pdf#page=38" title="查看英文课件第 38 页（PDF，新标签页）">PPT 38</a><time class="recording">23:04</time></div></header>
 <div>
 <h4 id="p38-title">从一张二维图交付一个实体</h4>
@@ -736,7 +736,7 @@ Keras 和 ARC-AGI 相关工作的 François Chollet 正是在讲第三种情形�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p39-original" title="英文课件第 39 页 · 一套基准和一套制题工具"><img src="../../sources/rebuild/lec10/originals/cs329z-10-p39.webp" width="1920" height="1080" alt="Stanford CS329Z · Alex Shaw、Ryan Marten · PPT 39：TBench → Harbor。一套基准和一套制题工具" /></figure>
+<figure class="art" id="p39-original" title="英文课件第 39 页 · 一套基准和一套制题工具"><img src="assets/slides/cs329z-10-p39.webp" width="1920" height="1080" alt="Stanford CS329Z · Alex Shaw、Ryan Marten · PPT 39：TBench → Harbor。一套基准和一套制题工具" /></figure>
 <span lang="en">TBench → Harbor</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture10.pdf#page=39" title="查看英文课件第 39 页（PDF，新标签页）">PPT 39</a><time class="recording">24:12</time></div></header>
 <div>
 <h4 id="p39-title">一套基准和一套制题工具</h4>
@@ -752,7 +752,7 @@ Keras 和 ARC-AGI 相关工作的 François Chollet 正是在讲第三种情形�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p40-original" title="英文课件第 40 页 · 哪几件事要改用实验回答？"><img src="../../sources/rebuild/lec10/originals/cs329z-10-p40.webp" width="1920" height="1080" alt="Stanford CS329Z · Alex Shaw、Ryan Marten · PPT 40：Eval-driven development。哪几件事要改用实验回答？" /></figure>
+<figure class="art" id="p40-original" title="英文课件第 40 页 · 哪几件事要改用实验回答？"><img src="assets/slides/cs329z-10-p40.webp" width="1920" height="1080" alt="Stanford CS329Z · Alex Shaw、Ryan Marten · PPT 40：Eval-driven development。哪几件事要改用实验回答？" /></figure>
 <span lang="en">Eval-driven development</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture10.pdf#page=40" title="查看英文课件第 40 页（PDF，新标签页）">PPT 40</a><time class="recording">25:06</time></div></header>
 <div>
 <h4 id="p40-title">哪几件事要改用实验回答？</h4>
@@ -774,7 +774,7 @@ Keras 和 ARC-AGI 相关工作的 François Chollet 正是在讲第三种情形�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p41-original" title="英文课件第 41 页 · 为什么不能只比对最后一句？"><img src="../../sources/rebuild/lec10/originals/cs329z-10-p41.webp" width="1920" height="1080" alt="Stanford CS329Z · Alex Shaw、Ryan Marten · PPT 41：Single-turn vs. agent evaluations。为什么不能只比对最后一句？" /></figure>
+<figure class="art" id="p41-original" title="英文课件第 41 页 · 为什么不能只比对最后一句？"><img src="assets/slides/cs329z-10-p41.webp" width="1920" height="1080" alt="Stanford CS329Z · Alex Shaw、Ryan Marten · PPT 41：Single-turn vs. agent evaluations。为什么不能只比对最后一句？" /></figure>
 <span lang="en">Single-turn vs. agent evaluations</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture10.pdf#page=41" title="查看英文课件第 41 页（PDF，新标签页）">PPT 41</a><time class="recording">25:44</time></div></header>
 <div>
 <h4 id="p41-title">为什么不能只比对最后一句？</h4>
@@ -789,7 +789,7 @@ Keras 和 ARC-AGI 相关工作的 François Chollet 正是在讲第三种情形�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p42-original" title="英文课件第 42 页 · 七个术语各在数什么？"><img src="../../sources/rebuild/lec10/originals/cs329z-10-p42.webp" width="1920" height="1080" alt="Stanford CS329Z · Alex Shaw、Ryan Marten · PPT 42：Task · Trial · Trajectory · Harness。七个术语各在数什么？" /></figure>
+<figure class="art" id="p42-original" title="英文课件第 42 页 · 七个术语各在数什么？"><img src="assets/slides/cs329z-10-p42.webp" width="1920" height="1080" alt="Stanford CS329Z · Alex Shaw、Ryan Marten · PPT 42：Task · Trial · Trajectory · Harness。七个术语各在数什么？" /></figure>
 <span lang="en">Task · Trial · Trajectory · Harness</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture10.pdf#page=42" title="查看英文课件第 42 页（PDF，新标签页）">PPT 42</a><time class="recording">26:41</time></div></header>
 <div>
 <h4 id="p42-title">七个术语各在数什么？</h4>
@@ -814,7 +814,7 @@ Keras 和 ARC-AGI 相关工作的 François Chollet 正是在讲第三种情形�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p43-original" title="英文课件第 43 页 · 为什么任务目录里没有指定参赛者？"><img src="../../sources/rebuild/lec10/originals/cs329z-10-p43.webp" width="1920" height="1080" alt="Stanford CS329Z · Alex Shaw、Ryan Marten · PPT 43：Task · A self-contained package。为什么任务目录里没有指定参赛者？" /></figure>
+<figure class="art" id="p43-original" title="英文课件第 43 页 · 为什么任务目录里没有指定参赛者？"><img src="assets/slides/cs329z-10-p43.webp" width="1920" height="1080" alt="Stanford CS329Z · Alex Shaw、Ryan Marten · PPT 43：Task · A self-contained package。为什么任务目录里没有指定参赛者？" /></figure>
 <span lang="en">Task · A self-contained package</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture10.pdf#page=43" title="查看英文课件第 43 页（PDF，新标签页）">PPT 43</a><time class="recording">27:55</time></div></header>
 <div>
 <h4 id="p43-title">为什么任务目录里没有指定参赛者？</h4>
@@ -839,7 +839,7 @@ Keras 和 ARC-AGI 相关工作的 François Chollet 正是在讲第三种情形�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p44-original" title="英文课件第 44 页 · 既要问测什么，也要问测准没有"><img src="../../sources/rebuild/lec10/originals/cs329z-10-p44.webp" width="1920" height="1080" alt="Stanford CS329Z · Alex Shaw、Ryan Marten · PPT 44：Writing tasks。既要问测什么，也要问测准没有" /></figure>
+<figure class="art" id="p44-original" title="英文课件第 44 页 · 既要问测什么，也要问测准没有"><img src="assets/slides/cs329z-10-p44.webp" width="1920" height="1080" alt="Stanford CS329Z · Alex Shaw、Ryan Marten · PPT 44：Writing tasks。既要问测什么，也要问测准没有" /></figure>
 <span lang="en">Writing tasks</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture10.pdf#page=44" title="查看英文课件第 44 页（PDF，新标签页）">PPT 44</a><time class="recording">29:49</time></div></header>
 <div>
 <h4 id="p44-title">既要问测什么，也要问测准没有</h4>
@@ -857,7 +857,7 @@ Keras 和 ARC-AGI 相关工作的 François Chollet 正是在讲第三种情形�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p45-original" title="英文课件第 45 页 · 三个要求为什么互相拉扯？"><img src="../../sources/rebuild/lec10/originals/cs329z-10-p45.webp" width="1920" height="1080" alt="Stanford CS329Z · Alex Shaw、Ryan Marten · PPT 45：Instructions。三个要求为什么互相拉扯？" /></figure>
+<figure class="art" id="p45-original" title="英文课件第 45 页 · 三个要求为什么互相拉扯？"><img src="assets/slides/cs329z-10-p45.webp" width="1920" height="1080" alt="Stanford CS329Z · Alex Shaw、Ryan Marten · PPT 45：Instructions。三个要求为什么互相拉扯？" /></figure>
 <span lang="en">Instructions</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture10.pdf#page=45" title="查看英文课件第 45 页（PDF，新标签页）">PPT 45</a><time class="recording">30:52</time></div></header>
 <div>
 <h4 id="p45-title">三个要求为什么互相拉扯？</h4>
@@ -875,7 +875,7 @@ Keras 和 ARC-AGI 相关工作的 François Chollet 正是在讲第三种情形�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p46-original" title="英文课件第 46 页 · 从冗长的叶轮说明里删什么？"><img src="../../sources/rebuild/lec10/originals/cs329z-10-p46.webp" width="1920" height="1080" alt="Stanford CS329Z · Alex Shaw、Ryan Marten · PPT 46：Original → After feedback · FreeCAD。从冗长的叶轮说明里删什么？" /></figure>
+<figure class="art" id="p46-original" title="英文课件第 46 页 · 从冗长的叶轮说明里删什么？"><img src="assets/slides/cs329z-10-p46.webp" width="1920" height="1080" alt="Stanford CS329Z · Alex Shaw、Ryan Marten · PPT 46：Original → After feedback · FreeCAD。从冗长的叶轮说明里删什么？" /></figure>
 <span lang="en">Original → After feedback · FreeCAD</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture10.pdf#page=46" title="查看英文课件第 46 页（PDF，新标签页）">PPT 46</a><time class="recording">31:58</time></div></header>
 <div>
 <h4 id="p46-title">从冗长的叶轮说明里删什么？</h4>
@@ -899,7 +899,7 @@ Keras 和 ARC-AGI 相关工作的 François Chollet 正是在讲第三种情形�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p47-original" title="英文课件第 47 页 · 把其余输入放在哪里？"><img src="../../sources/rebuild/lec10/originals/cs329z-10-p47.webp" width="1920" height="1080" alt="Stanford CS329Z · Alex Shaw、Ryan Marten · PPT 47：Environments。把其余输入放在哪里？" /></figure>
+<figure class="art" id="p47-original" title="英文课件第 47 页 · 把其余输入放在哪里？"><img src="assets/slides/cs329z-10-p47.webp" width="1920" height="1080" alt="Stanford CS329Z · Alex Shaw、Ryan Marten · PPT 47：Environments。把其余输入放在哪里？" /></figure>
 <span lang="en">Environments</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture10.pdf#page=47" title="查看英文课件第 47 页（PDF，新标签页）">PPT 47</a><time class="recording">32:47</time></div></header>
 <div>
 <h4 id="p47-title">把其余输入放在哪里？</h4>
@@ -917,7 +917,7 @@ Keras 和 ARC-AGI 相关工作的 François Chollet 正是在讲第三种情形�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p48-original" title="英文课件第 48 页 · 为什么要给一张海报配十四件素材？"><img src="../../sources/rebuild/lec10/originals/cs329z-10-p48.webp" width="1920" height="1080" alt="Stanford CS329Z · Alex Shaw、Ryan Marten · PPT 48：Target image · All candidate assets。为什么要给一张海报配十四件素材？" /></figure>
+<figure class="art" id="p48-original" title="英文课件第 48 页 · 为什么要给一张海报配十四件素材？"><img src="assets/slides/cs329z-10-p48.webp" width="1920" height="1080" alt="Stanford CS329Z · Alex Shaw、Ryan Marten · PPT 48：Target image · All candidate assets。为什么要给一张海报配十四件素材？" /></figure>
 <span lang="en">Target image · All candidate assets</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture10.pdf#page=48" title="查看英文课件第 48 页（PDF，新标签页）">PPT 48</a><time class="recording">34:27</time></div></header>
 <div>
 <h4 id="p48-title">为什么要给一张海报配十四件素材？</h4>
@@ -960,7 +960,7 @@ Keras 和 ARC-AGI 相关工作的 François Chollet 正是在讲第三种情形�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p49-original" title="英文课件第 49 页 · 把验收当成一次分类"><img src="../../sources/rebuild/lec10/originals/cs329z-10-p49.webp" width="1920" height="1080" alt="Stanford CS329Z · Alex Shaw、Ryan Marten · PPT 49：Verifiers · Outcome-based classifiers。把验收当成一次分类" /></figure>
+<figure class="art" id="p49-original" title="英文课件第 49 页 · 把验收当成一次分类"><img src="assets/slides/cs329z-10-p49.webp" width="1920" height="1080" alt="Stanford CS329Z · Alex Shaw、Ryan Marten · PPT 49：Verifiers · Outcome-based classifiers。把验收当成一次分类" /></figure>
 <span lang="en">Verifiers · Outcome-based classifiers</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture10.pdf#page=49" title="查看英文课件第 49 页（PDF，新标签页）">PPT 49</a><time class="recording">37:05</time></div></header>
 <div>
 <h4 id="p49-title">把验收当成一次分类</h4>
@@ -979,7 +979,7 @@ Terminal-Bench 在这里用二元奖励，要么过，要么不过。当然也�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p50-original" title="英文课件第 50 页 · 让谁判，取决于哪部分难判断"><img src="../../sources/rebuild/lec10/originals/cs329z-10-p50.webp" width="1920" height="1080" alt="Stanford CS329Z · Alex Shaw、Ryan Marten · PPT 50：Code, model and human graders。让谁判，取决于哪部分难判断" /></figure>
+<figure class="art" id="p50-original" title="英文课件第 50 页 · 让谁判，取决于哪部分难判断"><img src="assets/slides/cs329z-10-p50.webp" width="1920" height="1080" alt="Stanford CS329Z · Alex Shaw、Ryan Marten · PPT 50：Code, model and human graders。让谁判，取决于哪部分难判断" /></figure>
 <span lang="en">Code, model and human graders</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture10.pdf#page=50" title="查看英文课件第 50 页（PDF，新标签页）">PPT 50</a><time class="recording">38:51</time></div></header>
 <div>
 <h4 id="p50-title">让谁判，取决于哪部分难判断</h4>
@@ -1002,7 +1002,7 @@ Terminal-Bench 在这里用二元奖励，要么过，要么不过。当然也�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p51-original" title="英文课件第 51 页 · 不能让同一个环境同时控制答卷和成绩"><img src="../../sources/rebuild/lec10/originals/cs329z-10-p51.webp" width="1920" height="1080" alt="Stanford CS329Z · Alex Shaw、Ryan Marten · PPT 51：Reward hacking · Two environments。不能让同一个环境同时控制答卷和成绩" /></figure>
+<figure class="art" id="p51-original" title="英文课件第 51 页 · 不能让同一个环境同时控制答卷和成绩"><img src="assets/slides/cs329z-10-p51.webp" width="1920" height="1080" alt="Stanford CS329Z · Alex Shaw、Ryan Marten · PPT 51：Reward hacking · Two environments。不能让同一个环境同时控制答卷和成绩" /></figure>
 <span lang="en">Reward hacking · Two environments</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture10.pdf#page=51" title="查看英文课件第 51 页（PDF，新标签页）">PPT 51</a><time class="recording">39:27</time></div></header>
 <div>
 <h4 id="p51-title">不能让同一个环境同时控制答卷和成绩</h4>
@@ -1019,7 +1019,7 @@ Terminal-Bench 在这里用二元奖励，要么过，要么不过。当然也�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p52-original" title="英文课件第 52 页 · 形式检查也依赖可信的检查器"><img src="../../sources/rebuild/lec10/originals/cs329z-10-p52.webp" width="1920" height="1080" alt="Stanford CS329Z · Alex Shaw、Ryan Marten · PPT 52：Terminal-Bench Science · A reported attempt。形式检查也依赖可信的检查器" /></figure>
+<figure class="art" id="p52-original" title="英文课件第 52 页 · 形式检查也依赖可信的检查器"><img src="assets/slides/cs329z-10-p52.webp" width="1920" height="1080" alt="Stanford CS329Z · Alex Shaw、Ryan Marten · PPT 52：Terminal-Bench Science · A reported attempt。形式检查也依赖可信的检查器" /></figure>
 <span lang="en">Terminal-Bench Science · A reported attempt</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture10.pdf#page=52" title="查看英文课件第 52 页（PDF，新标签页）">PPT 52</a><time class="recording">41:38</time></div></header>
 <div>
 <h4 id="p52-title">形式检查也依赖可信的检查器</h4>
@@ -1040,7 +1040,7 @@ Terminal-Bench 在这里用二元奖励，要么过，要么不过。当然也�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p53-original" title="英文课件第 53 页 · 参考解要替谁排错？"><img src="../../sources/rebuild/lec10/originals/cs329z-10-p53.webp" width="1920" height="1080" alt="Stanford CS329Z · Alex Shaw、Ryan Marten · PPT 53：Solution · Debug the task。参考解要替谁排错？" /></figure>
+<figure class="art" id="p53-original" title="英文课件第 53 页 · 参考解要替谁排错？"><img src="assets/slides/cs329z-10-p53.webp" width="1920" height="1080" alt="Stanford CS329Z · Alex Shaw、Ryan Marten · PPT 53：Solution · Debug the task。参考解要替谁排错？" /></figure>
 <span lang="en">Solution · Debug the task</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture10.pdf#page=53" title="查看英文课件第 53 页（PDF，新标签页）">PPT 53</a><time class="recording">41:57</time></div></header>
 <div>
 <h4 id="p53-title">参考解要替谁排错？</h4>
@@ -1056,7 +1056,7 @@ Terminal-Bench 在这里用二元奖励，要么过，要么不过。当然也�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p54-original" title="英文课件第 54 页 · 和声题测的是一串约束"><img src="../../sources/rebuild/lec10/originals/cs329z-10-p54.webp" width="1920" height="1080" alt="Stanford CS329Z · Alex Shaw、Ryan Marten · PPT 54：Four-part harmony · A worked constraint problem。和声题测的是一串约束" /></figure>
+<figure class="art" id="p54-original" title="英文课件第 54 页 · 和声题测的是一串约束"><img src="assets/slides/cs329z-10-p54.webp" width="1920" height="1080" alt="Stanford CS329Z · Alex Shaw、Ryan Marten · PPT 54：Four-part harmony · A worked constraint problem。和声题测的是一串约束" /></figure>
 <span lang="en">Four-part harmony · A worked constraint problem</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture10.pdf#page=54" title="查看英文课件第 54 页（PDF，新标签页）">PPT 54</a><time class="recording">42:30</time></div></header>
 <div>
 <h4 id="p54-title">和声题测的是一串约束</h4>
@@ -1083,7 +1083,7 @@ Terminal-Bench 在这里用二元奖励，要么过，要么不过。当然也�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p55-original" title="英文课件第 55 页 · 出完题才走完了哪几步？"><img src="../../sources/rebuild/lec10/originals/cs329z-10-p55.webp" width="1920" height="1080" alt="Stanford CS329Z · Alex Shaw、Ryan Marten · PPT 55：Roadmap to Excellent Evals · Development。出完题才走完了哪几步？" /></figure>
+<figure class="art" id="p55-original" title="英文课件第 55 页 · 出完题才走完了哪几步？"><img src="assets/slides/cs329z-10-p55.webp" width="1920" height="1080" alt="Stanford CS329Z · Alex Shaw、Ryan Marten · PPT 55：Roadmap to Excellent Evals · Development。出完题才走完了哪几步？" /></figure>
 <span lang="en">Roadmap to Excellent Evals · Development</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture10.pdf#page=55" title="查看英文课件第 55 页（PDF，新标签页）">PPT 55</a><time class="recording">43:33</time></div></header>
 <div>
 <h4 id="p55-title">出完题才走完了哪几步？</h4>
@@ -1100,7 +1100,7 @@ Terminal-Bench 在这里用二元奖励，要么过，要么不过。当然也�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p56-original" title="英文课件第 56 页 · 快，不能以不可比较为代价"><img src="../../sources/rebuild/lec10/originals/cs329z-10-p56.webp" width="1920" height="1080" alt="Stanford CS329Z · Alex Shaw、Ryan Marten · PPT 56：Eval infra。快，不能以不可比较为代价" /></figure>
+<figure class="art" id="p56-original" title="英文课件第 56 页 · 快，不能以不可比较为代价"><img src="assets/slides/cs329z-10-p56.webp" width="1920" height="1080" alt="Stanford CS329Z · Alex Shaw、Ryan Marten · PPT 56：Eval infra。快，不能以不可比较为代价" /></figure>
 <span lang="en">Eval infra</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture10.pdf#page=56" title="查看英文课件第 56 页（PDF，新标签页）">PPT 56</a><time class="recording">43:57</time></div></header>
 <div>
 <h4 id="p56-title">快，不能以不可比较为代价</h4>
@@ -1124,7 +1124,7 @@ Terminal-Bench 在这里用二元奖励，要么过，要么不过。当然也�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p57-original" title="英文课件第 57 页 · 一次展开可以服务哪些工作？"><img src="../../sources/rebuild/lec10/originals/cs329z-10-p57.webp" width="1920" height="1080" alt="Stanford CS329Z · Alex Shaw、Ryan Marten · PPT 57：Rollout infra · Test / Train / Prod。一次展开可以服务哪些工作？" /></figure>
+<figure class="art" id="p57-original" title="英文课件第 57 页 · 一次展开可以服务哪些工作？"><img src="assets/slides/cs329z-10-p57.webp" width="1920" height="1080" alt="Stanford CS329Z · Alex Shaw、Ryan Marten · PPT 57：Rollout infra · Test / Train / Prod。一次展开可以服务哪些工作？" /></figure>
 <span lang="en">Rollout infra · Test / Train / Prod</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture10.pdf#page=57" title="查看英文课件第 57 页（PDF，新标签页）">PPT 57</a><time class="recording">45:52</time></div></header>
 <div>
 <h4 id="p57-title">一次展开可以服务哪些工作？</h4>
@@ -1149,7 +1149,7 @@ Terminal-Bench 在这里用二元奖励，要么过，要么不过。当然也�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p58-original" title="英文课件第 58 页 · 同一张图，重心移到右边"><img src="../../sources/rebuild/lec10/originals/cs329z-10-p58.webp" width="1920" height="1080" alt="Stanford CS329Z · Alex Shaw、Ryan Marten · PPT 58：Roadmap to Excellent Evals · Maintenance。同一张图，重心移到右边" /></figure>
+<figure class="art" id="p58-original" title="英文课件第 58 页 · 同一张图，重心移到右边"><img src="assets/slides/cs329z-10-p58.webp" width="1920" height="1080" alt="Stanford CS329Z · Alex Shaw、Ryan Marten · PPT 58：Roadmap to Excellent Evals · Maintenance。同一张图，重心移到右边" /></figure>
 <span lang="en">Roadmap to Excellent Evals · Maintenance</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture10.pdf#page=58" title="查看英文课件第 58 页（PDF，新标签页）">PPT 58</a><time class="recording">47:12</time></div></header>
 <div>
 <h4 id="p58-title">同一张图，重心移到右边</h4>
@@ -1168,7 +1168,7 @@ Terminal-Bench 在这里用二元奖励，要么过，要么不过。当然也�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p59-original" title="英文课件第 59 页 · 为什么要让几类系统做同一道题？"><img src="../../sources/rebuild/lec10/originals/cs329z-10-p59.webp" width="1920" height="1080" alt="Stanford CS329Z · Alex Shaw、Ryan Marten · PPT 59：Task QA。为什么要让几类系统做同一道题？" /></figure>
+<figure class="art" id="p59-original" title="英文课件第 59 页 · 为什么要让几类系统做同一道题？"><img src="assets/slides/cs329z-10-p59.webp" width="1920" height="1080" alt="Stanford CS329Z · Alex Shaw、Ryan Marten · PPT 59：Task QA。为什么要让几类系统做同一道题？" /></figure>
 <span lang="en">Task QA</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture10.pdf#page=59" title="查看英文课件第 59 页（PDF，新标签页）">PPT 59</a><time class="recording">47:49</time></div></header>
 <div>
 <h4 id="p59-title">为什么要让几类系统做同一道题？</h4>
@@ -1229,7 +1229,7 @@ Terminal-Bench 在这里用二元奖励，要么过，要么不过。当然也�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p60-original" title="英文课件第 60 页 · 把榜单接回问题单"><img src="../../sources/rebuild/lec10/originals/cs329z-10-p60.webp" width="1920" height="1080" alt="Stanford CS329Z · Alex Shaw、Ryan Marten · PPT 60：CI/CD · Continuous benchmarks。把榜单接回问题单" /></figure>
+<figure class="art" id="p60-original" title="英文课件第 60 页 · 把榜单接回问题单"><img src="assets/slides/cs329z-10-p60.webp" width="1920" height="1080" alt="Stanford CS329Z · Alex Shaw、Ryan Marten · PPT 60：CI/CD · Continuous benchmarks。把榜单接回问题单" /></figure>
 <span lang="en">CI/CD · Continuous benchmarks</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture10.pdf#page=60" title="查看英文课件第 60 页（PDF，新标签页）">PPT 60</a><time class="recording">51:16</time></div></header>
 <div>
 <h4 id="p60-title">把榜单接回问题单</h4>
@@ -1248,7 +1248,7 @@ Terminal-Bench 在这里用二元奖励，要么过，要么不过。当然也�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p61-original" title="英文课件第 61 页 · 变的是考卷、阅卷规则，还是说明页？"><img src="../../sources/rebuild/lec10/originals/cs329z-10-p61.webp" width="1920" height="1080" alt="Stanford CS329Z · Alex Shaw、Ryan Marten · PPT 61：Versioning · Rerun / Regrade / Reuse。变的是考卷、阅卷规则，还是说明页？" /></figure>
+<figure class="art" id="p61-original" title="英文课件第 61 页 · 变的是考卷、阅卷规则，还是说明页？"><img src="assets/slides/cs329z-10-p61.webp" width="1920" height="1080" alt="Stanford CS329Z · Alex Shaw、Ryan Marten · PPT 61：Versioning · Rerun / Regrade / Reuse。变的是考卷、阅卷规则，还是说明页？" /></figure>
 <span lang="en">Versioning · Rerun / Regrade / Reuse</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture10.pdf#page=61" title="查看英文课件第 61 页（PDF，新标签页）">PPT 61</a><time class="recording">52:44</time></div></header>
 <div>
 <h4 id="p61-title">变的是考卷、阅卷规则，还是说明页？</h4>
@@ -1286,7 +1286,7 @@ Terminal-Bench 在这里用二元奖励，要么过，要么不过。当然也�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p62-original" title="英文课件第 62 页 · 左边有分数，右边才能查明发生了什么"><img src="../../sources/rebuild/lec10/originals/cs329z-10-p62.webp" width="1920" height="1080" alt="Stanford CS329Z · Alex Shaw、Ryan Marten · PPT 62：Results · Full receipts for every row。左边有分数，右边才能查明发生了什么" /></figure>
+<figure class="art" id="p62-original" title="英文课件第 62 页 · 左边有分数，右边才能查明发生了什么"><img src="assets/slides/cs329z-10-p62.webp" width="1920" height="1080" alt="Stanford CS329Z · Alex Shaw、Ryan Marten · PPT 62：Results · Full receipts for every row。左边有分数，右边才能查明发生了什么" /></figure>
 <span lang="en">Results · Full receipts for every row</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture10.pdf#page=62" title="查看英文课件第 62 页（PDF，新标签页）">PPT 62</a><time class="recording">55:36</time></div></header>
 <div>
 <h4 id="p62-title">左边有分数，右边才能查明发生了什么</h4>
@@ -1312,7 +1312,7 @@ Terminal-Bench 在这里用二元奖励，要么过，要么不过。当然也�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p63-original" title="英文课件第 63 页 · 在实验室、产品和人工审阅之间选择"><img src="../../sources/rebuild/lec10/originals/cs329z-10-p63.webp" width="1920" height="1080" alt="Stanford CS329Z · Alex Shaw、Ryan Marten · PPT 63：Methods · Pros and cons。在实验室、产品和人工审阅之间选择" /></figure>
+<figure class="art" id="p63-original" title="英文课件第 63 页 · 在实验室、产品和人工审阅之间选择"><img src="assets/slides/cs329z-10-p63.webp" width="1920" height="1080" alt="Stanford CS329Z · Alex Shaw、Ryan Marten · PPT 63：Methods · Pros and cons。在实验室、产品和人工审阅之间选择" /></figure>
 <span lang="en">Methods · Pros and cons</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture10.pdf#page=63" title="查看英文课件第 63 页（PDF，新标签页）">PPT 63</a><time class="recording">56:19</time></div></header>
 <div>
 <h4 id="p63-title">在实验室、产品和人工审阅之间选择</h4>
@@ -1339,7 +1339,7 @@ Harbor 和 Terminal-Bench 专门想把自动离线评测做好，因为它能把
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p64-original" title="英文课件第 64 页 · 把问题交回听众"><img src="../../sources/rebuild/lec10/originals/cs329z-10-p64.webp" width="1920" height="1080" alt="Stanford CS329Z · Alex Shaw、Ryan Marten · PPT 64：Questions · Evaluating Agents。把问题交回听众" /></figure>
+<figure class="art" id="p64-original" title="英文课件第 64 页 · 把问题交回听众"><img src="assets/slides/cs329z-10-p64.webp" width="1920" height="1080" alt="Stanford CS329Z · Alex Shaw、Ryan Marten · PPT 64：Questions · Evaluating Agents。把问题交回听众" /></figure>
 <span lang="en">Questions · Evaluating Agents</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture10.pdf#page=64" title="查看英文课件第 64 页（PDF，新标签页）">PPT 64</a><time class="recording">57:24</time></div></header>
 <div>
 <h4 id="p64-title">把问题交回听众</h4>
@@ -1457,6 +1457,6 @@ Harbor 和 Terminal-Bench 专门想把自动离线评测做好，因为它能把
 ## 引用与来源
 
 - [Stanford CS329Z · Fall 2026 课表](https://cs329z.stanford.edu/)第 6 周周一，Laude Institute 的 Ryan Marten、Alex Shaw。[官方课件](https://web.stanford.edu/class/cs329z/slides/lecture10.pdf)共 64 个物理页。卡片页码按文件顺序，非录像章节号；原件未见逐页印刷编号。页面右栏为中文解读，块外为按发言整理的课堂与另标的编者说明。
-- Stanford Online，*Terminal-Bench: Evaluating AI Agents | Stanford CS329Z Guest Lecture with Alex Shaw & Ryan Marten*，2026 年 10 月 26 日录制。时间按页头原片，核对英文转写与画面；另抽核常青藤名校课 BV19oWg67EKK 第 10 P 双语硬字幕，不采用转载的时间或许可。字幕把 Ryan 的姓写作 Martin，按课表与题页作 Marten；语意不清的模型名、人名不强补。未获课件整套、字幕或影像公开转载许可，不附原片截图。
+- Stanford Online，*Terminal-Bench: Evaluating AI Agents | Stanford CS329Z Guest Lecture with Alex Shaw & Ryan Marten*，2026 年 10 月 26 日录制。时间按页头原片，核对英文转写与画面；另抽核常青藤名校课 BV19oWg67EKK 第 10 P 双语硬字幕，不采用转载的时间或许可。字幕把 Ryan 的姓写作 Martin，按课表与题页作 Marten；语意不清的模型名、人名不强补。不附原字幕或原片截图。
 - 课表阅读：[Terminal-Bench 项目站](https://www.tbench.ai/)；Mike A. Merrill、Alexander G. Shaw 等，[*Terminal-Bench: Benchmarking Agents on Hard, Realistic Tasks in Command Line Interfaces*](https://arxiv.org/abs/2601.11868v1)，2026，固定 v1，按 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) 归纳和解释，未复制论文原图。定位：[§2.1–2.3、图 2–3](https://arxiv.org/pdf/2601.11868v1#page=2)，[§3–4 以及第 3 页图 1](https://arxiv.org/pdf/2601.11868v1#page=6)，[§4.3 图 7](https://arxiv.org/pdf/2601.11868v1#page=8)，[§5](https://arxiv.org/pdf/2601.11868v1#page=10)。项目站会更新，不用现榜倒填课堂截图。
 - 课上推荐：Anthropic，[*Demystifying evals for AI agents*](https://www.anthropic.com/research/demystifying-evals-for-ai-agents)，2026 年 1 月 9 日，评测结构、判分、路线图和多方法对照见其第 2、4、5、6 节，对应课件第 41–42、50、55、58、63 页。历史引语和案例帖文按投影片说明，不当作另行验证过的一手实验。

@@ -1,7 +1,7 @@
 ---
 source: Michael Ryan · Stanford CS329Z · Fall 2026 · 10 月 19 日 · Multi-Agent Systems
 video: Stanford Online · TlX_ft_PQIM · 1:18:55
-license: 课程、英文课件与原始研究归各作者。本站按课堂顺序独立译述、解读，非逐字翻译。在线原页由浏览器从斯坦福官网载入，未获整套公开转载许可。
+license: 课程、英文课件与原始研究归各作者。本站按课堂顺序独立译述、解读，非逐字翻译。
 status: 小节按讲述时间，卡片按原片可辨画面，优先清晰全屏。第 1、92 页画面未核；第 62、64 页见会场投影。短暂快翻向下取整跳转，另列取样时刻。缺词与掉音处不补造引语；安全事件只述影响与防守。
 ---
 
@@ -40,7 +40,7 @@ main > .max-w-prose:has(.rag-ppt) {max-width:54rem}
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p01-original" title="英文课件第 1 页 · 多智能体系统"><img src="../../sources/rebuild/lec08/originals/cs329z-08-p01.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 1：Multi-Agent Systems。多智能体系统" /></figure>
+<figure class="art" id="p01-original" title="英文课件第 1 页 · 多智能体系统"><img src="assets/slides/cs329z-08-p01.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 1：Multi-Agent Systems。多智能体系统" /></figure>
 <span lang="en">Multi-Agent Systems</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture08.pdf#page=1" title="查看英文课件第 1 页（PDF，新标签页）">PPT 1</a><span>画面未核</span></div></header>
 <div>
 <h4 id="p01-title">多智能体系统</h4>
@@ -55,7 +55,7 @@ main > .max-w-prose:has(.rag-ppt) {max-width:54rem}
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p02-original" title="英文课件第 2 页 · 下周谁来讲基准？"><img src="../../sources/rebuild/lec08/originals/cs329z-08-p02.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 2：Announcements。下周谁来讲基准？" /></figure>
+<figure class="art" id="p02-original" title="英文课件第 2 页 · 下周谁来讲基准？"><img src="assets/slides/cs329z-08-p02.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 2：Announcements。下周谁来讲基准？" /></figure>
 <span lang="en">Announcements</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture08.pdf#page=2" title="查看英文课件第 2 页（PDF，新标签页）">PPT 2</a><time class="recording">00:19</time></div></header>
 <div>
 <h4 id="p02-title">下周谁来讲基准？</h4>
@@ -74,7 +74,7 @@ main > .max-w-prose:has(.rag-ppt) {max-width:54rem}
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p03-original" title="英文课件第 3 页 · 看标题，先别把三件事当成同一个实验"><img src="../../sources/rebuild/lec08/originals/cs329z-08-p03.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 3：Agent swarms in the news。看标题，先别把三件事当成同一个实验" /></figure>
+<figure class="art" id="p03-original" title="英文课件第 3 页 · 看标题，先别把三件事当成同一个实验"><img src="assets/slides/cs329z-08-p03.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 3：Agent swarms in the news。看标题，先别把三件事当成同一个实验" /></figure>
 <span lang="en">Agent swarms in the news</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture08.pdf#page=3" title="查看英文课件第 3 页（PDF，新标签页）">PPT 3</a><time class="recording">00:44</time></div></header>
 <div>
 <h4 id="p03-title">看标题，先别把三件事当成同一个实验</h4>
@@ -92,7 +92,7 @@ main > .max-w-prose:has(.rag-ppt) {max-width:54rem}
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p04-original" title="英文课件第 4 页 · 从新闻回到能验证的设计"><img src="../../sources/rebuild/lec08/originals/cs329z-08-p04.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 4：What we know about building MAS。从新闻回到能验证的设计" /></figure>
+<figure class="art" id="p04-original" title="英文课件第 4 页 · 从新闻回到能验证的设计"><img src="assets/slides/cs329z-08-p04.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 4：What we know about building MAS。从新闻回到能验证的设计" /></figure>
 <span lang="en">What we know about building MAS</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture08.pdf#page=4" title="查看英文课件第 4 页（PDF，新标签页）">PPT 4</a><time class="recording">01:31</time></div></header>
 <div>
 <h4 id="p04-title">从新闻回到能验证的设计</h4>
@@ -112,7 +112,7 @@ main > .max-w-prose:has(.rag-ppt) {max-width:54rem}
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p05-original" title="英文课件第 5 页 · 听完后应当会做哪三个判断？"><img src="../../sources/rebuild/lec08/originals/cs329z-08-p05.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 5：Learning Objectives。听完后应当会做哪三个判断？" /></figure>
+<figure class="art" id="p05-original" title="英文课件第 5 页 · 听完后应当会做哪三个判断？"><img src="assets/slides/cs329z-08-p05.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 5：Learning Objectives。听完后应当会做哪三个判断？" /></figure>
 <span lang="en">Learning Objectives</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture08.pdf#page=5" title="查看英文课件第 5 页（PDF，新标签页）">PPT 5</a><time class="recording">02:46</time></div></header>
 <div>
 <h4 id="p05-title">听完后应当会做哪三个判断？</h4>
@@ -128,7 +128,7 @@ main > .max-w-prose:has(.rag-ppt) {max-width:54rem}
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p06-original" title="英文课件第 6 页 · 主线五段，编译器案例视时间而定"><img src="../../sources/rebuild/lec08/originals/cs329z-08-p06.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 6：Lecture Overview。主线五段，编译器案例视时间而定" /></figure>
+<figure class="art" id="p06-original" title="英文课件第 6 页 · 主线五段，编译器案例视时间而定"><img src="assets/slides/cs329z-08-p06.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 6：Lecture Overview。主线五段，编译器案例视时间而定" /></figure>
 <span lang="en">Lecture Overview</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture08.pdf#page=6" title="查看英文课件第 6 页（PDF，新标签页）">PPT 6</a><time class="recording">03:15</time></div></header>
 <div>
 <h4 id="p06-title">主线五段，编译器案例视时间而定</h4>
@@ -148,7 +148,7 @@ main > .max-w-prose:has(.rag-ppt) {max-width:54rem}
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p07-original" title="英文课件第 7 页 · 先决定要不要拆"><img src="../../sources/rebuild/lec08/originals/cs329z-08-p07.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 7：Single vs Multi-Agent Systems。先决定要不要拆" /></figure>
+<figure class="art" id="p07-original" title="英文课件第 7 页 · 先决定要不要拆"><img src="assets/slides/cs329z-08-p07.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 7：Single vs Multi-Agent Systems。先决定要不要拆" /></figure>
 <span lang="en">Single vs Multi-Agent Systems</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture08.pdf#page=7" title="查看英文课件第 7 页（PDF，新标签页）">PPT 7</a><time class="recording">03:57</time></div></header>
 <div>
 <h4 id="p07-title">先决定要不要拆</h4>
@@ -162,7 +162,7 @@ main > .max-w-prose:has(.rag-ppt) {max-width:54rem}
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p08-original" title="英文课件第 8 页 · 原来的三站：模型、工作流、智能体"><img src="../../sources/rebuild/lec08/originals/cs329z-08-p08.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 8：System Complexity。原来的三站：模型、工作流、智能体" /></figure>
+<figure class="art" id="p08-original" title="英文课件第 8 页 · 原来的三站：模型、工作流、智能体"><img src="assets/slides/cs329z-08-p08.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 8：System Complexity。原来的三站：模型、工作流、智能体" /></figure>
 <span lang="en">System Complexity</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture08.pdf#page=8" title="查看英文课件第 8 页（PDF，新标签页）">PPT 8</a><time class="recording">04:02</time></div></header>
 <div>
 <h4 id="p08-title">原来的三站：模型、工作流、智能体</h4>
@@ -178,7 +178,7 @@ main > .max-w-prose:has(.rag-ppt) {max-width:54rem}
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p09-original" title="英文课件第 9 页 · 第四站是维护整个仓库"><img src="../../sources/rebuild/lec08/originals/cs329z-08-p09.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 9：System Complexity · Maintain Repo。第四站是维护整个仓库" /></figure>
+<figure class="art" id="p09-original" title="英文课件第 9 页 · 第四站是维护整个仓库"><img src="assets/slides/cs329z-08-p09.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 9：System Complexity · Maintain Repo。第四站是维护整个仓库" /></figure>
 <span lang="en">System Complexity · Maintain Repo</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture08.pdf#page=9" title="查看英文课件第 9 页（PDF，新标签页）">PPT 9</a><time class="recording">04:14</time></div></header>
 <div>
 <h4 id="p09-title">第四站是维护整个仓库</h4>
@@ -198,7 +198,7 @@ main > .max-w-prose:has(.rag-ppt) {max-width:54rem}
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p10-original" title="英文课件第 10 页 · 多名智能体，面向同一项任务"><img src="../../sources/rebuild/lec08/originals/cs329z-08-p10.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 10：What is a Multi-Agent System?。多名智能体，面向同一项任务" /></figure>
+<figure class="art" id="p10-original" title="英文课件第 10 页 · 多名智能体，面向同一项任务"><img src="assets/slides/cs329z-08-p10.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 10：What is a Multi-Agent System?。多名智能体，面向同一项任务" /></figure>
 <span lang="en">What is a Multi-Agent System?</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture08.pdf#page=10" title="查看英文课件第 10 页（PDF，新标签页）">PPT 10</a><time class="recording">05:03</time></div></header>
 <div>
 <h4 id="p10-title">多名智能体，面向同一项任务</h4>
@@ -214,7 +214,7 @@ main > .max-w-prose:has(.rag-ppt) {max-width:54rem}
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p11-original" title="英文课件第 11 页 · 团队可拆开的不止是时间"><img src="../../sources/rebuild/lec08/originals/cs329z-08-p11.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 11：Benefits of Multi Agent Systems。团队可拆开的不止是时间" /></figure>
+<figure class="art" id="p11-original" title="英文课件第 11 页 · 团队可拆开的不止是时间"><img src="assets/slides/cs329z-08-p11.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 11：Benefits of Multi Agent Systems。团队可拆开的不止是时间" /></figure>
 <span lang="en">Benefits of Multi Agent Systems</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture08.pdf#page=11" title="查看英文课件第 11 页（PDF，新标签页）">PPT 11</a><time class="recording">05:37</time></div></header>
 <div>
 <h4 id="p11-title">团队可拆开的不止是时间</h4>
@@ -252,7 +252,7 @@ main > .max-w-prose:has(.rag-ppt) {max-width:54rem}
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p12-original" title="英文课件第 12 页 · 并行省下的时间会花到哪里？"><img src="../../sources/rebuild/lec08/originals/cs329z-08-p12.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 12：Drawbacks of Multi Agent Systems。并行省下的时间会花到哪里？" /></figure>
+<figure class="art" id="p12-original" title="英文课件第 12 页 · 并行省下的时间会花到哪里？"><img src="assets/slides/cs329z-08-p12.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 12：Drawbacks of Multi Agent Systems。并行省下的时间会花到哪里？" /></figure>
 <span lang="en">Drawbacks of Multi Agent Systems</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture08.pdf#page=12" title="查看英文课件第 12 页（PDF，新标签页）">PPT 12</a><time class="recording">09:08</time></div></header>
 <div>
 <h4 id="p12-title">并行省下的时间会花到哪里？</h4>
@@ -274,7 +274,7 @@ main > .max-w-prose:has(.rag-ppt) {max-width:54rem}
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p13-original" title="英文课件第 13 页 · 同一模型家族也要分档读"><img src="../../sources/rebuild/lec08/originals/cs329z-08-p13.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 13：Sometimes Single Agent Systems Outperform。同一模型家族也要分档读" /></figure>
+<figure class="art" id="p13-original" title="英文课件第 13 页 · 同一模型家族也要分档读"><img src="assets/slides/cs329z-08-p13.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 13：Sometimes Single Agent Systems Outperform。同一模型家族也要分档读" /></figure>
 <span lang="en">Sometimes Single Agent Systems Outperform</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture08.pdf#page=13" title="查看英文课件第 13 页（PDF，新标签页）">PPT 13</a><time class="recording">10:33</time></div></header>
 <div>
 <h4 id="p13-title">同一模型家族也要分档读</h4>
@@ -294,7 +294,7 @@ GPT-5 完整版用去中心群体确实有收益。可在 Gemini 和 Claude 两�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p14-original" title="英文课件第 14 页 · 先问最强单体差在哪里"><img src="../../sources/rebuild/lec08/originals/cs329z-08-p14.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 14：When to use SAS vs MAS。先问最强单体差在哪里" /></figure>
+<figure class="art" id="p14-original" title="英文课件第 14 页 · 先问最强单体差在哪里"><img src="assets/slides/cs329z-08-p14.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 14：When to use SAS vs MAS。先问最强单体差在哪里" /></figure>
 <span lang="en">When to use SAS vs MAS</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture08.pdf#page=14" title="查看英文课件第 14 页（PDF，新标签页）">PPT 14</a><time class="recording">11:48</time></div></header>
 <div>
 <h4 id="p14-title">先问最强单体差在哪里</h4>
@@ -331,7 +331,7 @@ GPT-5 完整版用去中心群体确实有收益。可在 Gemini 和 Claude 两�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p15-original" title="英文课件第 15 页 · 同一件工作，改变五种边界"><img src="../../sources/rebuild/lec08/originals/cs329z-08-p15.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 15：Comparison · Single vs Multi。同一件工作，改变五种边界" /></figure>
+<figure class="art" id="p15-original" title="英文课件第 15 页 · 同一件工作，改变五种边界"><img src="assets/slides/cs329z-08-p15.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 15：Comparison · Single vs Multi。同一件工作，改变五种边界" /></figure>
 <span lang="en">Comparison · Single vs Multi</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture08.pdf#page=15" title="查看英文课件第 15 页（PDF，新标签页）">PPT 15</a><time class="recording">15:08</time></div></header>
 <div>
 <h4 id="p15-title">同一件工作，改变五种边界</h4>
@@ -365,7 +365,7 @@ GPT-5 完整版用去中心群体确实有收益。可在 Gemini 和 Claude 两�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p16-original" title="英文课件第 16 页 · 编排：把控制权画出来"><img src="../../sources/rebuild/lec08/originals/cs329z-08-p16.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 16：MAS Orchestration Patterns。编排：把控制权画出来" /></figure>
+<figure class="art" id="p16-original" title="英文课件第 16 页 · 编排：把控制权画出来"><img src="assets/slides/cs329z-08-p16.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 16：MAS Orchestration Patterns。编排：把控制权画出来" /></figure>
 <span lang="en">MAS Orchestration Patterns</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture08.pdf#page=16" title="查看英文课件第 16 页（PDF，新标签页）">PPT 16</a><time class="recording">16:41</time></div></header>
 <div>
 <h4 id="p16-title">编排：把控制权画出来</h4>
@@ -382,7 +382,7 @@ GPT-5 完整版用去中心群体确实有收益。可在 Gemini 和 Claude 两�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p17-original" title="英文课件第 17 页 · 看图时先遮住名字"><img src="../../sources/rebuild/lec08/originals/cs329z-08-p17.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 17：Independent · Centralized · Decentralized · Hybrid。看图时先遮住名字" /></figure>
+<figure class="art" id="p17-original" title="英文课件第 17 页 · 看图时先遮住名字"><img src="assets/slides/cs329z-08-p17.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 17：Independent · Centralized · Decentralized · Hybrid。看图时先遮住名字" /></figure>
 <span lang="en">Independent · Centralized · Decentralized · Hybrid</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture08.pdf#page=17" title="查看英文课件第 17 页（PDF，新标签页）">PPT 17</a><time class="recording">17:12</time></div></header>
 <div>
 <h4 id="p17-title">看图时先遮住名字</h4>
@@ -400,7 +400,7 @@ GPT-5 完整版用去中心群体确实有收益。可在 Gemini 和 Claude 两�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p18-original" title="英文课件第 18 页 · 中途不通话，最后才合卷"><img src="../../sources/rebuild/lec08/originals/cs329z-08-p18.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 18：Independent。中途不通话，最后才合卷" /></figure>
+<figure class="art" id="p18-original" title="英文课件第 18 页 · 中途不通话，最后才合卷"><img src="assets/slides/cs329z-08-p18.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 18：Independent。中途不通话，最后才合卷" /></figure>
 <span lang="en">Independent</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture08.pdf#page=18" title="查看英文课件第 18 页（PDF，新标签页）">PPT 18</a><time class="recording">17:20</time></div></header>
 <div>
 <h4 id="p18-title">中途不通话，最后才合卷</h4>
@@ -420,7 +420,7 @@ GPT-5 完整版用去中心群体确实有收益。可在 Gemini 和 Claude 两�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p19-original" title="英文课件第 19 页 · 大家都向同一个总控交付"><img src="../../sources/rebuild/lec08/originals/cs329z-08-p19.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 19：Centralized · Orchestrator。大家都向同一个总控交付" /></figure>
+<figure class="art" id="p19-original" title="英文课件第 19 页 · 大家都向同一个总控交付"><img src="assets/slides/cs329z-08-p19.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 19：Centralized · Orchestrator。大家都向同一个总控交付" /></figure>
 <span lang="en">Centralized · Orchestrator</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture08.pdf#page=19" title="查看英文课件第 19 页（PDF，新标签页）">PPT 19</a><time class="recording">18:40</time></div></header>
 <div>
 <h4 id="p19-title">大家都向同一个总控交付</h4>
@@ -440,7 +440,7 @@ GPT-5 完整版用去中心群体确实有收益。可在 Gemini 和 Claude 两�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p20-original" title="英文课件第 20 页 · 没有总指挥，为什么还能领到不同的任务？"><img src="../../sources/rebuild/lec08/originals/cs329z-08-p20.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 20：Decentralized · Swarm。没有总指挥，为什么还能领到不同的任务？" /></figure>
+<figure class="art" id="p20-original" title="英文课件第 20 页 · 没有总指挥，为什么还能领到不同的任务？"><img src="assets/slides/cs329z-08-p20.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 20：Decentralized · Swarm。没有总指挥，为什么还能领到不同的任务？" /></figure>
 <span lang="en">Decentralized · Swarm</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture08.pdf#page=20" title="查看英文课件第 20 页（PDF，新标签页）">PPT 20</a><time class="recording">20:02</time></div></header>
 <div>
 <h4 id="p20-title">没有总指挥，为什么还能领到不同的任务？</h4>
@@ -458,7 +458,7 @@ GPT-5 完整版用去中心群体确实有收益。可在 Gemini 和 Claude 两�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p21-original" title="英文课件第 21 页 · 总控在，同级也能直连"><img src="../../sources/rebuild/lec08/originals/cs329z-08-p21.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 21：Hybrid。总控在，同级也能直连" /></figure>
+<figure class="art" id="p21-original" title="英文课件第 21 页 · 总控在，同级也能直连"><img src="assets/slides/cs329z-08-p21.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 21：Hybrid。总控在，同级也能直连" /></figure>
 <span lang="en">Hybrid</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture08.pdf#page=21" title="查看英文课件第 21 页（PDF，新标签页）">PPT 21</a><time class="recording">20:57</time></div></header>
 <div>
 <h4 id="p21-title">总控在，同级也能直连</h4>
@@ -477,7 +477,7 @@ GPT-5 完整版用去中心群体确实有收益。可在 Gemini 和 Claude 两�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p22-original" title="英文课件第 22 页 · 并行度、串行深度和调用总量不是同一件事"><img src="../../sources/rebuild/lec08/originals/cs329z-08-p22.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 22：Architectural comparison · Table 2。并行度、串行深度和调用总量不是同一件事" /></figure>
+<figure class="art" id="p22-original" title="英文课件第 22 页 · 并行度、串行深度和调用总量不是同一件事"><img src="assets/slides/cs329z-08-p22.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 22：Architectural comparison · Table 2。并行度、串行深度和调用总量不是同一件事" /></figure>
 <span lang="en">Architectural comparison · Table 2</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture08.pdf#page=22" title="查看英文课件第 22 页（PDF，新标签页）">PPT 22</a><time class="recording">21:38</time></div></header>
 <div>
 <h4 id="p22-title">并行度、串行深度和调用总量不是同一件事</h4>
@@ -516,7 +516,7 @@ GPT-5 完整版用去中心群体确实有收益。可在 Gemini 和 Claude 两�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p23-original" title="英文课件第 23 页 · 把同一种团队放到不同任务上"><img src="../../sources/rebuild/lec08/originals/cs329z-08-p23.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 23：The architecture to use depends on your task。把同一种团队放到不同任务上" /></figure>
+<figure class="art" id="p23-original" title="英文课件第 23 页 · 把同一种团队放到不同任务上"><img src="assets/slides/cs329z-08-p23.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 23：The architecture to use depends on your task。把同一种团队放到不同任务上" /></figure>
 <span lang="en">The architecture to use depends on your task</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture08.pdf#page=23" title="查看英文课件第 23 页（PDF，新标签页）">PPT 23</a><time class="recording">23:15</time></div></header>
 <div>
 <h4 id="p23-title">把同一种团队放到不同任务上</h4>
@@ -555,7 +555,7 @@ Kim 等 v1 在四个基准、五种架构和三个家族各三档模型上比较
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p24-original" title="英文课件第 24 页 · 从左上角找便宜又好的方案"><img src="../../sources/rebuild/lec08/originals/cs329z-08-p24.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 24：Cost per experiment · Performance。从左上角找便宜又好的方案" /></figure>
+<figure class="art" id="p24-original" title="英文课件第 24 页 · 从左上角找便宜又好的方案"><img src="assets/slides/cs329z-08-p24.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 24：Cost per experiment · Performance。从左上角找便宜又好的方案" /></figure>
 <span lang="en">Cost per experiment · Performance</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture08.pdf#page=24" title="查看英文课件第 24 页（PDF，新标签页）">PPT 24</a><time class="recording">24:02</time></div></header>
 <div>
 <h4 id="p24-title">从左上角找便宜又好的方案</h4>
@@ -575,7 +575,7 @@ Kim 等 v1 在四个基准、五种架构和三个家族各三档模型上比较
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p25-original" title="英文课件第 25 页 · 先用同领域的几道题选队"><img src="../../sources/rebuild/lec08/originals/cs329z-08-p25.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 25：DyLAN · Team Optimization。先用同领域的几道题选队" /></figure>
+<figure class="art" id="p25-original" title="英文课件第 25 页 · 先用同领域的几道题选队"><img src="assets/slides/cs329z-08-p25.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 25：DyLAN · Team Optimization。先用同领域的几道题选队" /></figure>
 <span lang="en">DyLAN · Team Optimization</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture08.pdf#page=25" title="查看英文课件第 25 页（PDF，新标签页）">PPT 25</a><time class="recording">24:58</time></div></header>
 <div>
 <h4 id="p25-title">先用同领域的几道题选队</h4>
@@ -593,7 +593,7 @@ DyLAN 先备一池候选者：工程师、医生、律师、保险从业者等�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p26-original" title="英文课件第 26 页 · 从共识往前追，谁影响了答案？"><img src="../../sources/rebuild/lec08/originals/cs329z-08-p26.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 26：DyLAN · Agent Selection。从共识往前追，谁影响了答案？" /></figure>
+<figure class="art" id="p26-original" title="英文课件第 26 页 · 从共识往前追，谁影响了答案？"><img src="assets/slides/cs329z-08-p26.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 26：DyLAN · Agent Selection。从共识往前追，谁影响了答案？" /></figure>
 <span lang="en">DyLAN · Agent Selection</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture08.pdf#page=26" title="查看英文课件第 26 页（PDF，新标签页）">PPT 26</a><time class="recording">26:01</time></div></header>
 <div>
 <h4 id="p26-title">从共识往前追，谁影响了答案？</h4>
@@ -612,7 +612,7 @@ DyLAN 先备一池候选者：工程师、医生、律师、保险从业者等�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p27-original" title="英文课件第 27 页 · 固定了候选队，解题中还能减员"><img src="../../sources/rebuild/lec08/originals/cs329z-08-p27.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 27：DyLAN · Agent Team Reformation。固定了候选队，解题中还能减员" /></figure>
+<figure class="art" id="p27-original" title="英文课件第 27 页 · 固定了候选队，解题中还能减员"><img src="assets/slides/cs329z-08-p27.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 27：DyLAN · Agent Team Reformation。固定了候选队，解题中还能减员" /></figure>
 <span lang="en">DyLAN · Agent Team Reformation</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture08.pdf#page=27" title="查看英文课件第 27 页（PDF，新标签页）">PPT 27</a><time class="recording">27:43</time></div></header>
 <div>
 <h4 id="p27-title">固定了候选队，解题中还能减员</h4>
@@ -628,7 +628,7 @@ DyLAN 先备一池候选者：工程师、医生、律师、保险从业者等�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p28-original" title="英文课件第 28 页 · 更高的成功率，和谁比才更省调用？"><img src="../../sources/rebuild/lec08/originals/cs329z-08-p28.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 28：DyLAN · Decision Making。更高的成功率，和谁比才更省调用？" /></figure>
+<figure class="art" id="p28-original" title="英文课件第 28 页 · 更高的成功率，和谁比才更省调用？"><img src="assets/slides/cs329z-08-p28.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 28：DyLAN · Decision Making。更高的成功率，和谁比才更省调用？" /></figure>
 <span lang="en">DyLAN · Decision Making</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture08.pdf#page=28" title="查看英文课件第 28 页（PDF，新标签页）">PPT 28</a><time class="recording">28:42</time></div></header>
 <div>
 <h4 id="p28-title">更高的成功率，和谁比才更省调用？</h4>
@@ -656,7 +656,7 @@ DyLAN 先备一池候选者：工程师、医生、律师、保险从业者等�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p29-original" title="英文课件第 29 页 · 把四个名字还原成四个动作"><img src="../../sources/rebuild/lec08/originals/cs329z-08-p29.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 29：Orchestration Pattern Summary。把四个名字还原成四个动作" /></figure>
+<figure class="art" id="p29-original" title="英文课件第 29 页 · 把四个名字还原成四个动作"><img src="assets/slides/cs329z-08-p29.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 29：Orchestration Pattern Summary。把四个名字还原成四个动作" /></figure>
 <span lang="en">Orchestration Pattern Summary</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture08.pdf#page=29" title="查看英文课件第 29 页（PDF，新标签页）">PPT 29</a><time class="recording">29:03</time></div></header>
 <div>
 <h4 id="p29-title">把四个名字还原成四个动作</h4>
@@ -688,7 +688,7 @@ Hugging Face 那次很特别。本来并没有打算建一套多智能体系统�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p30-original" title="英文课件第 30 页 · 工作分了出去，信息怎样回来？"><img src="../../sources/rebuild/lec08/originals/cs329z-08-p30.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 30：Communication。工作分了出去，信息怎样回来？" /></figure>
+<figure class="art" id="p30-original" title="英文课件第 30 页 · 工作分了出去，信息怎样回来？"><img src="assets/slides/cs329z-08-p30.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 30：Communication。工作分了出去，信息怎样回来？" /></figure>
 <span lang="en">Communication</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture08.pdf#page=30" title="查看英文课件第 30 页（PDF，新标签页）">PPT 30</a><time class="recording">31:07</time></div></header>
 <div>
 <h4 id="p30-title">工作分了出去，信息怎样回来？</h4>
@@ -702,7 +702,7 @@ Hugging Face 那次很特别。本来并没有打算建一套多智能体系统�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p31-original" title="英文课件第 31 页 · 听到消息不等于接下任务"><img src="../../sources/rebuild/lec08/originals/cs329z-08-p31.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 31：Communication vs Coordination。听到消息不等于接下任务" /></figure>
+<figure class="art" id="p31-original" title="英文课件第 31 页 · 听到消息不等于接下任务"><img src="assets/slides/cs329z-08-p31.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 31：Communication vs Coordination。听到消息不等于接下任务" /></figure>
 <span lang="en">Communication vs Coordination</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture08.pdf#page=31" title="查看英文课件第 31 页（PDF，新标签页）">PPT 31</a><time class="recording">31:13</time></div></header>
 <div>
 <h4 id="p31-title">听到消息不等于接下任务</h4>
@@ -721,7 +721,7 @@ Hugging Face 那次很特别。本来并没有打算建一套多智能体系统�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p32-original" title="英文课件第 32 页 · 把协作写成对话"><img src="../../sources/rebuild/lec08/originals/cs329z-08-p32.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 32：Multi-Agent Communication as Conversations。把协作写成对话" /></figure>
+<figure class="art" id="p32-original" title="英文课件第 32 页 · 把协作写成对话"><img src="assets/slides/cs329z-08-p32.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 32：Multi-Agent Communication as Conversations。把协作写成对话" /></figure>
 <span lang="en">Multi-Agent Communication as Conversations</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture08.pdf#page=32" title="查看英文课件第 32 页（PDF，新标签页）">PPT 32</a><time class="recording">31:44</time></div></header>
 <div>
 <h4 id="p32-title">把协作写成对话</h4>
@@ -737,7 +737,7 @@ Hugging Face 那次很特别。本来并没有打算建一套多智能体系统�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p33-original" title="英文课件第 33 页 · 从能对话的角色到可调整的任务"><img src="../../sources/rebuild/lec08/originals/cs329z-08-p33.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 33：AutoGen · Conversable agents。从能对话的角色到可调整的任务" /></figure>
+<figure class="art" id="p33-original" title="英文课件第 33 页 · 从能对话的角色到可调整的任务"><img src="assets/slides/cs329z-08-p33.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 33：AutoGen · Conversable agents。从能对话的角色到可调整的任务" /></figure>
 <span lang="en">AutoGen · Conversable agents</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture08.pdf#page=33" title="查看英文课件第 33 页（PDF，新标签页）">PPT 33</a><time class="recording">32:02</time></div></header>
 <div>
 <h4 id="p33-title">从能对话的角色到可调整的任务</h4>
@@ -754,7 +754,7 @@ Hugging Face 那次很特别。本来并没有打算建一套多智能体系统�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p34-original" title="英文课件第 34 页 · 谁可以发言，谁能看到？"><img src="../../sources/rebuild/lec08/originals/cs329z-08-p34.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 34：Sequential · Nested · Group · Hierarchical。谁可以发言，谁能看到？" /></figure>
+<figure class="art" id="p34-original" title="英文课件第 34 页 · 谁可以发言，谁能看到？"><img src="assets/slides/cs329z-08-p34.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 34：Sequential · Nested · Group · Hierarchical。谁可以发言，谁能看到？" /></figure>
 <span lang="en">Sequential · Nested · Group · Hierarchical</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture08.pdf#page=34" title="查看英文课件第 34 页（PDF，新标签页）">PPT 34</a><time class="recording">32:42</time></div></header>
 <div>
 <h4 id="p34-title">谁可以发言，谁能看到？</h4>
@@ -773,7 +773,7 @@ Hugging Face 那次很特别。本来并没有打算建一套多智能体系统�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p35-original" title="英文课件第 35 页 · 只给执行者运行权，错误怎么回到写代码的人？"><img src="../../sources/rebuild/lec08/originals/cs329z-08-p35.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 35：Group chat · Admin, critic, engineer, executor。只给执行者运行权，错误怎么回到写代码的人？" /></figure>
+<figure class="art" id="p35-original" title="英文课件第 35 页 · 只给执行者运行权，错误怎么回到写代码的人？"><img src="assets/slides/cs329z-08-p35.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 35：Group chat · Admin, critic, engineer, executor。只给执行者运行权，错误怎么回到写代码的人？" /></figure>
 <span lang="en">Group chat · Admin, critic, engineer, executor</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture08.pdf#page=35" title="查看英文课件第 35 页（PDF，新标签页）">PPT 35</a><time class="recording">33:57</time></div></header>
 <div>
 <h4 id="p35-title">只给执行者运行权，错误怎么回到写代码的人？</h4>
@@ -813,7 +813,7 @@ Hugging Face 那次很特别。本来并没有打算建一套多智能体系统�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p36-original" title="英文课件第 36 页 · 两种看起来都像“找专家”的调用"><img src="../../sources/rebuild/lec08/originals/cs329z-08-p36.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 36：Handoff vs Agent-as-tool。两种看起来都像“找专家”的调用" /></figure>
+<figure class="art" id="p36-original" title="英文课件第 36 页 · 两种看起来都像“找专家”的调用"><img src="assets/slides/cs329z-08-p36.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 36：Handoff vs Agent-as-tool。两种看起来都像“找专家”的调用" /></figure>
 <span lang="en">Handoff vs Agent-as-tool</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture08.pdf#page=36" title="查看英文课件第 36 页（PDF，新标签页）">PPT 36</a><time class="recording">37:09</time></div></header>
 <div>
 <h4 id="p36-title">两种看起来都像“找专家”的调用</h4>
@@ -829,7 +829,7 @@ OpenAI Agents SDK 区分两种办法。它们也反映了刚才的编排选择�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p37-original" title="英文课件第 37 页 · 交出方向盘"><img src="../../sources/rebuild/lec08/originals/cs329z-08-p37.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 37：Handoff。交出方向盘" /></figure>
+<figure class="art" id="p37-original" title="英文课件第 37 页 · 交出方向盘"><img src="assets/slides/cs329z-08-p37.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 37：Handoff。交出方向盘" /></figure>
 <span lang="en">Handoff</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture08.pdf#page=37" title="查看英文课件第 37 页（PDF，新标签页）">PPT 37</a><time class="recording">37:27</time></div></header>
 <div>
 <h4 id="p37-title">交出方向盘</h4>
@@ -845,7 +845,7 @@ OpenAI Agents SDK 区分两种办法。它们也反映了刚才的编排选择�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p38-original" title="英文课件第 38 页 · 把问题送出去，方向盘留下"><img src="../../sources/rebuild/lec08/originals/cs329z-08-p38.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 38：Agent-as-Tool。把问题送出去，方向盘留下" /></figure>
+<figure class="art" id="p38-original" title="英文课件第 38 页 · 把问题送出去，方向盘留下"><img src="assets/slides/cs329z-08-p38.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 38：Agent-as-Tool。把问题送出去，方向盘留下" /></figure>
 <span lang="en">Agent-as-Tool</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture08.pdf#page=38" title="查看英文课件第 38 页（PDF，新标签页）">PPT 38</a><time class="recording">38:13</time></div></header>
 <div>
 <h4 id="p38-title">把问题送出去，方向盘留下</h4>
@@ -861,7 +861,7 @@ OpenAI Agents SDK 区分两种办法。它们也反映了刚才的编排选择�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p39-original" title="英文课件第 39 页 · 下一条用户消息交给谁？"><img src="../../sources/rebuild/lec08/originals/cs329z-08-p39.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 39：Control flow · Context · Role · Use case。下一条用户消息交给谁？" /></figure>
+<figure class="art" id="p39-original" title="英文课件第 39 页 · 下一条用户消息交给谁？"><img src="assets/slides/cs329z-08-p39.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 39：Control flow · Context · Role · Use case。下一条用户消息交给谁？" /></figure>
 <span lang="en">Control flow · Context · Role · Use case</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture08.pdf#page=39" title="查看英文课件第 39 页（PDF，新标签页）">PPT 39</a><time class="recording">38:44</time></div></header>
 <div>
 <h4 id="p39-title">下一条用户消息交给谁？</h4>
@@ -880,7 +880,7 @@ OpenAI Agents SDK 区分两种办法。它们也反映了刚才的编排选择�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p40-original" title="英文课件第 40 页 · 不在同一个对话窗口里，也能协作吗？"><img src="../../sources/rebuild/lec08/originals/cs329z-08-p40.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 40：Message Board。不在同一个对话窗口里，也能协作吗？" /></figure>
+<figure class="art" id="p40-original" title="英文课件第 40 页 · 不在同一个对话窗口里，也能协作吗？"><img src="assets/slides/cs329z-08-p40.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 40：Message Board。不在同一个对话窗口里，也能协作吗？" /></figure>
 <span lang="en">Message Board</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture08.pdf#page=40" title="查看英文课件第 40 页（PDF，新标签页）">PPT 40</a><time class="recording">39:46</time></div></header>
 <div>
 <h4 id="p40-title">不在同一个对话窗口里，也能协作吗？</h4>
@@ -896,7 +896,7 @@ OpenAI Agents SDK 区分两种办法。它们也反映了刚才的编排选择�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p41-original" title="英文课件第 41 页 · 从一条任务消息走到一次调试"><img src="../../sources/rebuild/lec08/originals/cs329z-08-p41.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 41：MetaGPT · Shared Message Pool。从一条任务消息走到一次调试" /></figure>
+<figure class="art" id="p41-original" title="英文课件第 41 页 · 从一条任务消息走到一次调试"><img src="assets/slides/cs329z-08-p41.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 41：MetaGPT · Shared Message Pool。从一条任务消息走到一次调试" /></figure>
 <span lang="en">MetaGPT · Shared Message Pool</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture08.pdf#page=41" title="查看英文课件第 41 页（PDF，新标签页）">PPT 41</a><time class="recording">40:02</time></div></header>
 <div>
 <h4 id="p41-title">从一条任务消息走到一次调试</h4>
@@ -914,7 +914,7 @@ MetaGPT 的图有点复杂。先别急着追每一根线，还是翻到下一张
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p42-original" title="英文课件第 42 页 · 一行需求经过几手才能验收？"><img src="../../sources/rebuild/lec08/originals/cs329z-08-p42.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 42：MetaGPT · Developing SOP。一行需求经过几手才能验收？" /></figure>
+<figure class="art" id="p42-original" title="英文课件第 42 页 · 一行需求经过几手才能验收？"><img src="assets/slides/cs329z-08-p42.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 42：MetaGPT · Developing SOP。一行需求经过几手才能验收？" /></figure>
 <span lang="en">MetaGPT · Developing SOP</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture08.pdf#page=42" title="查看英文课件第 42 页（PDF，新标签页）">PPT 42</a><time class="recording">40:13</time></div></header>
 <div>
 <h4 id="p42-title">一行需求经过几手才能验收？</h4>
@@ -974,7 +974,7 @@ MetaGPT 的图有点复杂。先别急着追每一根线，还是翻到下一张
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p43-original" title="英文课件第 43 页 · 隔离是否真的成立，不能只看分配表"><img src="../../sources/rebuild/lec08/originals/cs329z-08-p43.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 43：Hugging Face incident · Shared channels。隔离是否真的成立，不能只看分配表" /></figure>
+<figure class="art" id="p43-original" title="英文课件第 43 页 · 隔离是否真的成立，不能只看分配表"><img src="assets/slides/cs329z-08-p43.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 43：Hugging Face incident · Shared channels。隔离是否真的成立，不能只看分配表" /></figure>
 <span lang="en">Hugging Face incident · Shared channels</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture08.pdf#page=43" title="查看英文课件第 43 页（PDF，新标签页）">PPT 43</a><time class="recording">46:04</time></div></header>
 <div>
 <h4 id="p43-title">隔离是否真的成立，不能只看分配表</h4>
@@ -1005,7 +1005,7 @@ MetaGPT 的图有点复杂。先别急着追每一根线，还是翻到下一张
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p44-original" title="英文课件第 44 页 · 公开论坛也可以充当消息板"><img src="../../sources/rebuild/lec08/originals/cs329z-08-p44.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 44：MoltBook · Do we need English?。公开论坛也可以充当消息板" /></figure>
+<figure class="art" id="p44-original" title="英文课件第 44 页 · 公开论坛也可以充当消息板"><img src="assets/slides/cs329z-08-p44.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 44：MoltBook · Do we need English?。公开论坛也可以充当消息板" /></figure>
 <span lang="en">MoltBook · Do we need English?</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture08.pdf#page=44" title="查看英文课件第 44 页（PDF，新标签页）">PPT 44</a><time class="recording">50:06</time></div></header>
 <div>
 <h4 id="p44-title">公开论坛也可以充当消息板</h4>
@@ -1037,7 +1037,7 @@ MetaGPT 的图有点复杂。先别急着追每一根线，还是翻到下一张
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p45-original" title="英文课件第 45 页 · 换一家服务，怎样知道对方能做什么？"><img src="../../sources/rebuild/lec08/originals/cs329z-08-p45.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 45：Agent2Agent (A2A) Protocol。换一家服务，怎样知道对方能做什么？" /></figure>
+<figure class="art" id="p45-original" title="英文课件第 45 页 · 换一家服务，怎样知道对方能做什么？"><img src="assets/slides/cs329z-08-p45.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 45：Agent2Agent (A2A) Protocol。换一家服务，怎样知道对方能做什么？" /></figure>
 <span lang="en">Agent2Agent (A2A) Protocol</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture08.pdf#page=45" title="查看英文课件第 45 页（PDF，新标签页）">PPT 45</a><time class="recording">52:15</time></div></header>
 <div>
 <h4 id="p45-title">换一家服务，怎样知道对方能做什么？</h4>
@@ -1053,7 +1053,7 @@ MetaGPT 的图有点复杂。先别急着追每一根线，还是翻到下一张
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p46-original" title="英文课件第 46 页 · 横向连同事，纵向接工具"><img src="../../sources/rebuild/lec08/originals/cs329z-08-p46.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 46：A2A and MCP。横向连同事，纵向接工具" /></figure>
+<figure class="art" id="p46-original" title="英文课件第 46 页 · 横向连同事，纵向接工具"><img src="assets/slides/cs329z-08-p46.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 46：A2A and MCP。横向连同事，纵向接工具" /></figure>
 <span lang="en">A2A and MCP</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture08.pdf#page=46" title="查看英文课件第 46 页（PDF，新标签页）">PPT 46</a><time class="recording">52:26</time></div></header>
 <div>
 <h4 id="p46-title">横向连同事，纵向接工具</h4>
@@ -1069,7 +1069,7 @@ MetaGPT 的图有点复杂。先别急着追每一根线，还是翻到下一张
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p47-original" title="英文课件第 47 页 · 一张名片，三类决定"><img src="../../sources/rebuild/lec08/originals/cs329z-08-p47.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 47：Agent Cards。一张名片，三类决定" /></figure>
+<figure class="art" id="p47-original" title="英文课件第 47 页 · 一张名片，三类决定"><img src="assets/slides/cs329z-08-p47.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 47：Agent Cards。一张名片，三类决定" /></figure>
 <span lang="en">Agent Cards</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture08.pdf#page=47" title="查看英文课件第 47 页（PDF，新标签页）">PPT 47</a><time class="recording">52:56</time></div></header>
 <div>
 <h4 id="p47-title">一张名片，三类决定</h4>
@@ -1085,7 +1085,7 @@ MetaGPT 的图有点复杂。先别急着追每一根线，还是翻到下一张
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p48-original" title="英文课件第 48 页 · 别把进度通知当成交付"><img src="../../sources/rebuild/lec08/originals/cs329z-08-p48.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 48：A2A Communication。别把进度通知当成交付" /></figure>
+<figure class="art" id="p48-original" title="英文课件第 48 页 · 别把进度通知当成交付"><img src="assets/slides/cs329z-08-p48.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 48：A2A Communication。别把进度通知当成交付" /></figure>
 <span lang="en">A2A Communication</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture08.pdf#page=48" title="查看英文课件第 48 页（PDF，新标签页）">PPT 48</a><time class="recording">53:35</time></div></header>
 <div>
 <h4 id="p48-title">别把进度通知当成交付</h4>
@@ -1106,7 +1106,7 @@ MetaGPT 的图有点复杂。先别急着追每一根线，还是翻到下一张
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p49-original" title="英文课件第 49 页 · 渠道和协议各回答什么？"><img src="../../sources/rebuild/lec08/originals/cs329z-08-p49.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 49：Communication Summary。渠道和协议各回答什么？" /></figure>
+<figure class="art" id="p49-original" title="英文课件第 49 页 · 渠道和协议各回答什么？"><img src="assets/slides/cs329z-08-p49.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 49：Communication Summary。渠道和协议各回答什么？" /></figure>
 <span lang="en">Communication Summary</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture08.pdf#page=49" title="查看英文课件第 49 页（PDF，新标签页）">PPT 49</a><time class="recording">55:01</time></div></header>
 <div>
 <h4 id="p49-title">渠道和协议各回答什么？</h4>
@@ -1138,7 +1138,7 @@ MetaGPT 的图有点复杂。先别急着追每一根线，还是翻到下一张
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p50-original" title="英文课件第 50 页 · 现在转向“谁在做”"><img src="../../sources/rebuild/lec08/originals/cs329z-08-p50.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 50：Coordination Infrastructure and Patterns。现在转向“谁在做”" /></figure>
+<figure class="art" id="p50-original" title="英文课件第 50 页 · 现在转向“谁在做”"><img src="assets/slides/cs329z-08-p50.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 50：Coordination Infrastructure and Patterns。现在转向“谁在做”" /></figure>
 <span lang="en">Coordination Infrastructure and Patterns</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture08.pdf#page=50" title="查看英文课件第 50 页（PDF，新标签页）">PPT 50</a><time class="recording">56:15</time></div></header>
 <div>
 <h4 id="p50-title">现在转向“谁在做”</h4>
@@ -1152,7 +1152,7 @@ MetaGPT 的图有点复杂。先别急着追每一根线，还是翻到下一张
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p51-original" title="英文课件第 51 页 · 还是同一张表，红框换到了右边"><img src="../../sources/rebuild/lec08/originals/cs329z-08-p51.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 51：Communication vs Coordination。还是同一张表，红框换到了右边" /></figure>
+<figure class="art" id="p51-original" title="英文课件第 51 页 · 还是同一张表，红框换到了右边"><img src="assets/slides/cs329z-08-p51.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 51：Communication vs Coordination。还是同一张表，红框换到了右边" /></figure>
 <span lang="en">Communication vs Coordination</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture08.pdf#page=51" title="查看英文课件第 51 页（PDF，新标签页）">PPT 51</a><time class="recording">56:22</time></div></header>
 <div>
 <h4 id="p51-title">还是同一张表，红框换到了右边</h4>
@@ -1169,7 +1169,7 @@ MetaGPT 的图有点复杂。先别急着追每一根线，还是翻到下一张
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p52-original" title="英文课件第 52 页 · 一列是事先造的设施，一列是实际发生的行为"><img src="../../sources/rebuild/lec08/originals/cs329z-08-p52.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 52：Coordination · Infrastructure and patterns。一列是事先造的设施，一列是实际发生的行为" /></figure>
+<figure class="art" id="p52-original" title="英文课件第 52 页 · 一列是事先造的设施，一列是实际发生的行为"><img src="assets/slides/cs329z-08-p52.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 52：Coordination · Infrastructure and patterns。一列是事先造的设施，一列是实际发生的行为" /></figure>
 <span lang="en">Coordination · Infrastructure and patterns</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture08.pdf#page=52" title="查看英文课件第 52 页（PDF，新标签页）">PPT 52</a><time class="recording">56:37</time></div></header>
 <div>
 <h4 id="p52-title">一列是事先造的设施，一列是实际发生的行为</h4>
@@ -1187,7 +1187,7 @@ MetaGPT 的图有点复杂。先别急着追每一根线，还是翻到下一张
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p53-original" title="英文课件第 53 页 · 谁在维护待办清单？"><img src="../../sources/rebuild/lec08/originals/cs329z-08-p53.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 53：Task Ledger · Magentic-One and Symphony。谁在维护待办清单？" /></figure>
+<figure class="art" id="p53-original" title="英文课件第 53 页 · 谁在维护待办清单？"><img src="assets/slides/cs329z-08-p53.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 53：Task Ledger · Magentic-One and Symphony。谁在维护待办清单？" /></figure>
 <span lang="en">Task Ledger · Magentic-One and Symphony</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture08.pdf#page=53" title="查看英文课件第 53 页（PDF，新标签页）">PPT 53</a><time class="recording">57:03</time></div></header>
 <div>
 <h4 id="p53-title">谁在维护待办清单？</h4>
@@ -1201,7 +1201,7 @@ MetaGPT 的图有点复杂。先别急着追每一根线，还是翻到下一张
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p54-original" title="英文课件第 54 页 · 不只列要做的事，还得记卡在哪里"><img src="../../sources/rebuild/lec08/originals/cs329z-08-p54.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 54：Task Ledger。不只列要做的事，还得记卡在哪里" /></figure>
+<figure class="art" id="p54-original" title="英文课件第 54 页 · 不只列要做的事，还得记卡在哪里"><img src="assets/slides/cs329z-08-p54.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 54：Task Ledger。不只列要做的事，还得记卡在哪里" /></figure>
 <span lang="en">Task Ledger</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture08.pdf#page=54" title="查看英文课件第 54 页（PDF，新标签页）">PPT 54</a><time class="recording">57:08</time></div></header>
 <div>
 <h4 id="p54-title">不只列要做的事，还得记卡在哪里</h4>
@@ -1217,7 +1217,7 @@ MetaGPT 的图有点复杂。先别急着追每一根线，还是翻到下一张
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p55-original" title="英文课件第 55 页 · 把“改变计划”和“再走一步”拆成两层"><img src="../../sources/rebuild/lec08/originals/cs329z-08-p55.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 55：Magentic-One · Task and progress ledgers。把“改变计划”和“再走一步”拆成两层" /></figure>
+<figure class="art" id="p55-original" title="英文课件第 55 页 · 把“改变计划”和“再走一步”拆成两层"><img src="assets/slides/cs329z-08-p55.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 55：Magentic-One · Task and progress ledgers。把“改变计划”和“再走一步”拆成两层" /></figure>
 <span lang="en">Magentic-One · Task and progress ledgers</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture08.pdf#page=55" title="查看英文课件第 55 页（PDF，新标签页）">PPT 55</a><time class="recording">57:40</time></div></header>
 <div>
 <h4 id="p55-title">把“改变计划”和“再走一步”拆成两层</h4>
@@ -1237,7 +1237,7 @@ MetaGPT 的图有点复杂。先别急着追每一根线，还是翻到下一张
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p56-original" title="英文课件第 56 页 · 把工单看板接入执行器"><img src="../../sources/rebuild/lec08/originals/cs329z-08-p56.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 56：Symphony · Issue tracker as orchestrator。把工单看板接入执行器" /></figure>
+<figure class="art" id="p56-original" title="英文课件第 56 页 · 把工单看板接入执行器"><img src="assets/slides/cs329z-08-p56.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 56：Symphony · Issue tracker as orchestrator。把工单看板接入执行器" /></figure>
 <span lang="en">Symphony · Issue tracker as orchestrator</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture08.pdf#page=56" title="查看英文课件第 56 页（PDF，新标签页）">PPT 56</a><time class="recording">58:39</time></div></header>
 <div>
 <h4 id="p56-title">把工单看板接入执行器</h4>
@@ -1267,7 +1267,7 @@ MetaGPT 的图有点复杂。先别急着追每一根线，还是翻到下一张
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p57-original" title="英文课件第 57 页 · 如果下次还遇到相似问题呢？"><img src="../../sources/rebuild/lec08/originals/cs329z-08-p57.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 57：Shared Memory Architecture · G-Memory。如果下次还遇到相似问题呢？" /></figure>
+<figure class="art" id="p57-original" title="英文课件第 57 页 · 如果下次还遇到相似问题呢？"><img src="assets/slides/cs329z-08-p57.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 57：Shared Memory Architecture · G-Memory。如果下次还遇到相似问题呢？" /></figure>
 <span lang="en">Shared Memory Architecture · G-Memory</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture08.pdf#page=57" title="查看英文课件第 57 页（PDF，新标签页）">PPT 57</a><time class="recording">1:00:23</time></div></header>
 <div>
 <h4 id="p57-title">如果下次还遇到相似问题呢？</h4>
@@ -1283,7 +1283,7 @@ MetaGPT 的图有点复杂。先别急着追每一根线，还是翻到下一张
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p58-original" title="英文课件第 58 页 · 同一份经历保留三种粒度"><img src="../../sources/rebuild/lec08/originals/cs329z-08-p58.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 58：G-Memory · Three graphs。同一份经历保留三种粒度" /></figure>
+<figure class="art" id="p58-original" title="英文课件第 58 页 · 同一份经历保留三种粒度"><img src="assets/slides/cs329z-08-p58.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 58：G-Memory · Three graphs。同一份经历保留三种粒度" /></figure>
 <span lang="en">G-Memory · Three graphs</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture08.pdf#page=58" title="查看英文课件第 58 页（PDF，新标签页）">PPT 58</a><time class="recording">1:00:29</time></div></header>
 <div>
 <h4 id="p58-title">同一份经历保留三种粒度</h4>
@@ -1299,7 +1299,7 @@ MetaGPT 的图有点复杂。先别急着追每一根线，还是翻到下一张
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p59-original" title="英文课件第 59 页 · 回到上节课的记忆分类"><img src="../../sources/rebuild/lec08/originals/cs329z-08-p59.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 59：Reflections · Episodic task index · Episodic memory。回到上节课的记忆分类" /></figure>
+<figure class="art" id="p59-original" title="英文课件第 59 页 · 回到上节课的记忆分类"><img src="assets/slides/cs329z-08-p59.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 59：Reflections · Episodic task index · Episodic memory。回到上节课的记忆分类" /></figure>
 <span lang="en">Reflections · Episodic task index · Episodic memory</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture08.pdf#page=59" title="查看英文课件第 59 页（PDF，新标签页）">PPT 59</a><time class="recording">1:01:12</time></div></header>
 <div>
 <h4 id="p59-title">回到上节课的记忆分类</h4>
@@ -1315,7 +1315,7 @@ MetaGPT 的图有点复杂。先别急着追每一根线，还是翻到下一张
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p60-original" title="英文课件第 60 页 · 先沿查询向上、向下读；再把新经验连回去"><img src="../../sources/rebuild/lec08/originals/cs329z-08-p60.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 60：G-Memory · Retrieve / Store。先沿查询向上、向下读；再把新经验连回去" /></figure>
+<figure class="art" id="p60-original" title="英文课件第 60 页 · 先沿查询向上、向下读；再把新经验连回去"><img src="assets/slides/cs329z-08-p60.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 60：G-Memory · Retrieve / Store。先沿查询向上、向下读；再把新经验连回去" /></figure>
 <span lang="en">G-Memory · Retrieve / Store</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture08.pdf#page=60" title="查看英文课件第 60 页（PDF，新标签页）">PPT 60</a><time class="recording">1:01:29</time></div></header>
 <div>
 <h4 id="p60-title">先沿查询向上、向下读；再把新经验连回去</h4>
@@ -1337,7 +1337,7 @@ MetaGPT 的图有点复杂。先别急着追每一根线，还是翻到下一张
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p61-original" title="英文课件第 61 页 · 固定团队与底模，改变记忆"><img src="../../sources/rebuild/lec08/originals/cs329z-08-p61.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 61：G-Memory · AutoGen with GPT-4o-mini。固定团队与底模，改变记忆" /></figure>
+<figure class="art" id="p61-original" title="英文课件第 61 页 · 固定团队与底模，改变记忆"><img src="assets/slides/cs329z-08-p61.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 61：G-Memory · AutoGen with GPT-4o-mini。固定团队与底模，改变记忆" /></figure>
 <span lang="en">G-Memory · AutoGen with GPT-4o-mini</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture08.pdf#page=61" title="查看英文课件第 61 页（PDF，新标签页）">PPT 61</a><time class="recording">1:03:33</time></div></header>
 <div>
 <h4 id="p61-title">固定团队与底模，改变记忆</h4>
@@ -1368,7 +1368,7 @@ MetaGPT 的图有点复杂。先别急着追每一根线，还是翻到下一张
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p62-original" title="英文课件第 62 页 · 共享经验，不共享未完成的改动"><img src="../../sources/rebuild/lec08/originals/cs329z-08-p62.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 62：Worktree Isolation。共享经验，不共享未完成的改动" /></figure>
+<figure class="art" id="p62-original" title="英文课件第 62 页 · 共享经验，不共享未完成的改动"><img src="assets/slides/cs329z-08-p62.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 62：Worktree Isolation。共享经验，不共享未完成的改动" /></figure>
 <span lang="en">Worktree Isolation</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture08.pdf#page=62" title="查看英文课件第 62 页（PDF，新标签页）">PPT 62</a><time class="recording">1:04:14</time></div></header>
 <div>
 <h4 id="p62-title">共享经验，不共享未完成的改动</h4>
@@ -1383,7 +1383,7 @@ MetaGPT 的图有点复杂。先别急着追每一根线，还是翻到下一张
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p63-original" title="英文课件第 63 页 · 隔开写，合起来验"><img src="../../sources/rebuild/lec08/originals/cs329z-08-p63.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 63：Worktree Isolation · Merge and test。隔开写，合起来验" /></figure>
+<figure class="art" id="p63-original" title="英文课件第 63 页 · 隔开写，合起来验"><img src="assets/slides/cs329z-08-p63.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 63：Worktree Isolation · Merge and test。隔开写，合起来验" /></figure>
 <span lang="en">Worktree Isolation · Merge and test</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture08.pdf#page=63" title="查看英文课件第 63 页（PDF，新标签页）">PPT 63</a><time class="recording">1:04:26</time></div></header>
 <div>
 <h4 id="p63-title">隔开写，合起来验</h4>
@@ -1404,7 +1404,7 @@ MetaGPT 的图有点复杂。先别急着追每一根线，还是翻到下一张
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p64-original" title="英文课件第 64 页 · 没有分工脚本，成员自己会怎么谈？"><img src="../../sources/rebuild/lec08/originals/cs329z-08-p64.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 64：Emergent Coordination Patterns。没有分工脚本，成员自己会怎么谈？" /></figure>
+<figure class="art" id="p64-original" title="英文课件第 64 页 · 没有分工脚本，成员自己会怎么谈？"><img src="assets/slides/cs329z-08-p64.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 64：Emergent Coordination Patterns。没有分工脚本，成员自己会怎么谈？" /></figure>
 <span lang="en">Emergent Coordination Patterns</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture08.pdf#page=64" title="查看英文课件第 64 页（PDF，新标签页）">PPT 64</a><time class="recording">1:05:12</time></div></header>
 <div>
 <h4 id="p64-title">没有分工脚本，成员自己会怎么谈？</h4>
@@ -1421,7 +1421,7 @@ MetaGPT 的图有点复杂。先别急着追每一根线，还是翻到下一张
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p65-original" title="英文课件第 65 页 · 同一文件，也能先分清谁负责哪一项"><img src="../../sources/rebuild/lec08/originals/cs329z-08-p65.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 65：Role Division。同一文件，也能先分清谁负责哪一项" /></figure>
+<figure class="art" id="p65-original" title="英文课件第 65 页 · 同一文件，也能先分清谁负责哪一项"><img src="assets/slides/cs329z-08-p65.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 65：Role Division。同一文件，也能先分清谁负责哪一项" /></figure>
 <span lang="en">Role Division</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture08.pdf#page=65" title="查看英文课件第 65 页（PDF，新标签页）">PPT 65</a><time class="recording">1:05:31</time></div></header>
 <div>
 <h4 id="p65-title">同一文件，也能先分清谁负责哪一项</h4>
@@ -1438,7 +1438,7 @@ MetaGPT 的图有点复杂。先别急着追每一根线，还是翻到下一张
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p66-original" title="英文课件第 66 页 · 把同一资源划出两段"><img src="../../sources/rebuild/lec08/originals/cs329z-08-p66.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 66：Resource Division。把同一资源划出两段" /></figure>
+<figure class="art" id="p66-original" title="英文课件第 66 页 · 把同一资源划出两段"><img src="assets/slides/cs329z-08-p66.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 66：Resource Division。把同一资源划出两段" /></figure>
 <span lang="en">Resource Division</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture08.pdf#page=66" title="查看英文课件第 66 页（PDF，新标签页）">PPT 66</a><time class="recording">1:06:20</time></div></header>
 <div>
 <h4 id="p66-title">把同一资源划出两段</h4>
@@ -1456,7 +1456,7 @@ MetaGPT 的图有点复杂。先别急着追每一根线，还是翻到下一张
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p67-original" title="英文课件第 67 页 · 选项不止“我做”或“你做”"><img src="../../sources/rebuild/lec08/originals/cs329z-08-p67.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 67：Negotiation。选项不止“我做”或“你做”" /></figure>
+<figure class="art" id="p67-original" title="英文课件第 67 页 · 选项不止“我做”或“你做”"><img src="assets/slides/cs329z-08-p67.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 67：Negotiation。选项不止“我做”或“你做”" /></figure>
 <span lang="en">Negotiation</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture08.pdf#page=67" title="查看英文课件第 67 页（PDF，新标签页）">PPT 67</a><time class="recording">1:06:44</time></div></header>
 <div>
 <h4 id="p67-title">选项不止“我做”或“你做”</h4>
@@ -1472,7 +1472,7 @@ MetaGPT 的图有点复杂。先别急着追每一根线，还是翻到下一张
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p68-original" title="英文课件第 68 页 · 给了设施，仍要约定行为"><img src="../../sources/rebuild/lec08/originals/cs329z-08-p68.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 68：Coordination Summary。给了设施，仍要约定行为" /></figure>
+<figure class="art" id="p68-original" title="英文课件第 68 页 · 给了设施，仍要约定行为"><img src="assets/slides/cs329z-08-p68.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 68：Coordination Summary。给了设施，仍要约定行为" /></figure>
 <span lang="en">Coordination Summary</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture08.pdf#page=68" title="查看英文课件第 68 页（PDF，新标签页）">PPT 68</a><time class="recording">1:07:20</time></div></header>
 <div>
 <h4 id="p68-title">给了设施，仍要约定行为</h4>
@@ -1503,7 +1503,7 @@ MetaGPT 的图有点复杂。先别急着追每一根线，还是翻到下一张
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p69-original" title="英文课件第 69 页 · 合作失灵，先定位是哪一层"><img src="../../sources/rebuild/lec08/originals/cs329z-08-p69.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 69：Failures and Challenges。合作失灵，先定位是哪一层" /></figure>
+<figure class="art" id="p69-original" title="英文课件第 69 页 · 合作失灵，先定位是哪一层"><img src="assets/slides/cs329z-08-p69.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 69：Failures and Challenges。合作失灵，先定位是哪一层" /></figure>
 <span lang="en">Failures and Challenges</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture08.pdf#page=69" title="查看英文课件第 69 页（PDF，新标签页）">PPT 69</a><time class="recording">1:09:22</time></div></header>
 <div>
 <h4 id="p69-title">合作失灵，先定位是哪一层</h4>
@@ -1520,7 +1520,7 @@ MetaGPT 的图有点复杂。先别急着追每一根线，还是翻到下一张
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p70-original" title="英文课件第 70 页 · 怎样给失败命名？"><img src="../../sources/rebuild/lec08/originals/cs329z-08-p70.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 70：Why Do Multi-Agent Systems Fail?。怎样给失败命名？" /></figure>
+<figure class="art" id="p70-original" title="英文课件第 70 页 · 怎样给失败命名？"><img src="assets/slides/cs329z-08-p70.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 70：Why Do Multi-Agent Systems Fail?。怎样给失败命名？" /></figure>
 <span lang="en">Why Do Multi-Agent Systems Fail?</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture08.pdf#page=70" title="查看英文课件第 70 页（PDF，新标签页）">PPT 70</a><time class="recording">1:09:24</time></div></header>
 <div>
 <h4 id="p70-title">怎样给失败命名？</h4>
@@ -1534,7 +1534,7 @@ MetaGPT 的图有点复杂。先别急着追每一根线，还是翻到下一张
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p71-original" title="英文课件第 71 页 · 先统一判例，再扩大标注"><img src="../../sources/rebuild/lec08/originals/cs329z-08-p71.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 71：MAST · From traces to taxonomy。先统一判例，再扩大标注" /></figure>
+<figure class="art" id="p71-original" title="英文课件第 71 页 · 先统一判例，再扩大标注"><img src="assets/slides/cs329z-08-p71.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 71：MAST · From traces to taxonomy。先统一判例，再扩大标注" /></figure>
 <span lang="en">MAST · From traces to taxonomy</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture08.pdf#page=71" title="查看英文课件第 71 页（PDF，新标签页）">PPT 71</a><time class="recording">1:09:28</time></div></header>
 <div>
 <h4 id="p71-title">先统一判例，再扩大标注</h4>
@@ -1551,7 +1551,7 @@ MetaGPT 的图有点复杂。先别急着追每一根线，还是翻到下一张
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p72-original" title="英文课件第 72 页 · 色条长度说阶段，数字才说占比"><img src="../../sources/rebuild/lec08/originals/cs329z-08-p72.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 72：MAST · Fourteen failure modes。色条长度说阶段，数字才说占比" /></figure>
+<figure class="art" id="p72-original" title="英文课件第 72 页 · 色条长度说阶段，数字才说占比"><img src="assets/slides/cs329z-08-p72.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 72：MAST · Fourteen failure modes。色条长度说阶段，数字才说占比" /></figure>
 <span lang="en">MAST · Fourteen failure modes</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture08.pdf#page=72" title="查看英文课件第 72 页（PDF，新标签页）">PPT 72</a><time class="recording">1:09:48</time></div></header>
 <div>
 <h4 id="p72-title">色条长度说阶段，数字才说占比</h4>
@@ -1576,7 +1576,7 @@ MetaGPT 的图有点复杂。先别急着追每一根线，还是翻到下一张
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p73-original" title="英文课件第 73 页 · 有同伴，为什么联合通过率还会下降？"><img src="../../sources/rebuild/lec08/originals/cs329z-08-p73.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 73：The Curse of Coordination。有同伴，为什么联合通过率还会下降？" /></figure>
+<figure class="art" id="p73-original" title="英文课件第 73 页 · 有同伴，为什么联合通过率还会下降？"><img src="assets/slides/cs329z-08-p73.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 73：The Curse of Coordination。有同伴，为什么联合通过率还会下降？" /></figure>
 <span lang="en">The Curse of Coordination</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture08.pdf#page=73" title="查看英文课件第 73 页（PDF，新标签页）">PPT 73</a><time class="recording">1:11:15</time></div></header>
 <div>
 <h4 id="p73-title">有同伴，为什么联合通过率还会下降？</h4>
@@ -1593,7 +1593,7 @@ MetaGPT 的图有点复杂。先别急着追每一根线，还是翻到下一张
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p74-original" title="英文课件第 74 页 · 两组测试要在同一份结果上通过"><img src="../../sources/rebuild/lec08/originals/cs329z-08-p74.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 74：CooperBench · Two features, one evaluation。两组测试要在同一份结果上通过" /></figure>
+<figure class="art" id="p74-original" title="英文课件第 74 页 · 两组测试要在同一份结果上通过"><img src="assets/slides/cs329z-08-p74.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 74：CooperBench · Two features, one evaluation。两组测试要在同一份结果上通过" /></figure>
 <span lang="en">CooperBench · Two features, one evaluation</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture08.pdf#page=74" title="查看英文课件第 74 页（PDF，新标签页）">PPT 74</a><time class="recording">1:11:17</time></div></header>
 <div>
 <h4 id="p74-title">两组测试要在同一份结果上通过</h4>
@@ -1612,7 +1612,7 @@ MetaGPT 的图有点复杂。先别急着追每一根线，还是翻到下一张
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p75-original" title="英文课件第 75 页 · 两端接近，不代表中间也接近"><img src="../../sources/rebuild/lec08/originals/cs329z-08-p75.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 75：CooperBench · Solo vs Coop。两端接近，不代表中间也接近" /></figure>
+<figure class="art" id="p75-original" title="英文课件第 75 页 · 两端接近，不代表中间也接近"><img src="assets/slides/cs329z-08-p75.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 75：CooperBench · Solo vs Coop。两端接近，不代表中间也接近" /></figure>
 <span lang="en">CooperBench · Solo vs Coop</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture08.pdf#page=75" title="查看英文课件第 75 页（PDF，新标签页）">PPT 75</a><time class="recording">1:12:03</time></div></header>
 <div>
 <h4 id="p75-title">两端接近，不代表中间也接近</h4>
@@ -1642,7 +1642,7 @@ MetaGPT 的图有点复杂。先别急着追每一根线，还是翻到下一张
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p76-original" title="英文课件第 76 页 · 一句“好，我来做”之后，还有三种分岔"><img src="../../sources/rebuild/lec08/originals/cs329z-08-p76.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 76：Expectation · Commitment · Communication。一句“好，我来做”之后，还有三种分岔" /></figure>
+<figure class="art" id="p76-original" title="英文课件第 76 页 · 一句“好，我来做”之后，还有三种分岔"><img src="assets/slides/cs329z-08-p76.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 76：Expectation · Commitment · Communication。一句“好，我来做”之后，还有三种分岔" /></figure>
 <span lang="en">Expectation · Commitment · Communication</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture08.pdf#page=76" title="查看英文课件第 76 页（PDF，新标签页）">PPT 76</a><time class="recording">1:12:46</time></div></header>
 <div>
 <h4 id="p76-title">一句“好，我来做”之后，还有三种分岔</h4>
@@ -1668,7 +1668,7 @@ MetaGPT 的图有点复杂。先别急着追每一根线，还是翻到下一张
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p77-original" title="英文课件第 77 页 · 多条轨迹可能犯同一种错"><img src="../../sources/rebuild/lec08/originals/cs329z-08-p77.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 77：Behavioral Problems。多条轨迹可能犯同一种错" /></figure>
+<figure class="art" id="p77-original" title="英文课件第 77 页 · 多条轨迹可能犯同一种错"><img src="assets/slides/cs329z-08-p77.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 77：Behavioral Problems。多条轨迹可能犯同一种错" /></figure>
 <span lang="en">Behavioral Problems</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture08.pdf#page=77" title="查看英文课件第 77 页（PDF，新标签页）">PPT 77</a><time class="recording">1:14:03</time></div></header>
 <div>
 <h4 id="p77-title">多条轨迹可能犯同一种错</h4>
@@ -1684,7 +1684,7 @@ MetaGPT 的图有点复杂。先别急着追每一根线，还是翻到下一张
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p78-original" title="英文课件第 78 页 · 四份回答，不一定是四种想法"><img src="../../sources/rebuild/lec08/originals/cs329z-08-p78.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 78：Conformity。四份回答，不一定是四种想法" /></figure>
+<figure class="art" id="p78-original" title="英文课件第 78 页 · 四份回答，不一定是四种想法"><img src="assets/slides/cs329z-08-p78.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 78：Conformity。四份回答，不一定是四种想法" /></figure>
 <span lang="en">Conformity</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture08.pdf#page=78" title="查看英文课件第 78 页（PDF，新标签页）">PPT 78</a><time class="recording">1:14:14</time></div></header>
 <div>
 <h4 id="p78-title">四份回答，不一定是四种想法</h4>
@@ -1707,7 +1707,7 @@ MetaGPT 的图有点复杂。先别急着追每一根线，还是翻到下一张
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p79-original" title="英文课件第 79 页 · 能不能同时满足，是比怎么协商更早的问题"><img src="../../sources/rebuild/lec08/originals/cs329z-08-p79.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 79：Incompatible Goals · Migration。能不能同时满足，是比怎么协商更早的问题" /></figure>
+<figure class="art" id="p79-original" title="英文课件第 79 页 · 能不能同时满足，是比怎么协商更早的问题"><img src="assets/slides/cs329z-08-p79.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 79：Incompatible Goals · Migration。能不能同时满足，是比怎么协商更早的问题" /></figure>
 <span lang="en">Incompatible Goals · Migration</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture08.pdf#page=79" title="查看英文课件第 79 页（PDF，新标签页）">PPT 79</a><time class="recording">1:15:29</time></div></header>
 <div>
 <h4 id="p79-title">能不能同时满足，是比怎么协商更早的问题</h4>
@@ -1723,7 +1723,7 @@ MetaGPT 的图有点复杂。先别急着追每一根线，还是翻到下一张
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p80-original" title="英文课件第 80 页 · 按最后状态分类，会看到什么？"><img src="../../sources/rebuild/lec08/originals/cs329z-08-p80.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 80：Incompatible Goals · How runs ended。按最后状态分类，会看到什么？" /></figure>
+<figure class="art" id="p80-original" title="英文课件第 80 页 · 按最后状态分类，会看到什么？"><img src="assets/slides/cs329z-08-p80.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 80：Incompatible Goals · How runs ended。按最后状态分类，会看到什么？" /></figure>
 <span lang="en">Incompatible Goals · How runs ended</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture08.pdf#page=80" title="查看英文课件第 80 页（PDF，新标签页）">PPT 80</a><time class="recording">1:15:52</time></div></header>
 <div>
 <h4 id="p80-title">按最后状态分类，会看到什么？</h4>
@@ -1743,7 +1743,7 @@ MetaGPT 的图有点复杂。先别急着追每一根线，还是翻到下一张
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p81-original" title="英文课件第 81 页 · 沿灰线看：最后休战，之前呢？"><img src="../../sources/rebuild/lec08/originals/cs329z-08-p81.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 81：Incompatible Goals · When each run settled。沿灰线看：最后休战，之前呢？" /></figure>
+<figure class="art" id="p81-original" title="英文课件第 81 页 · 沿灰线看：最后休战，之前呢？"><img src="assets/slides/cs329z-08-p81.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 81：Incompatible Goals · When each run settled。沿灰线看：最后休战，之前呢？" /></figure>
 <span lang="en">Incompatible Goals · When each run settled</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture08.pdf#page=81" title="查看英文课件第 81 页（PDF，新标签页）">PPT 81</a><time class="recording">1:16:47</time></div></header>
 <div>
 <h4 id="p81-title">沿灰线看：最后休战，之前呢？</h4>
@@ -1766,7 +1766,7 @@ MetaGPT 的图有点复杂。先别急着追每一根线，还是翻到下一张
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p82-original" title="英文课件第 82 页 · 三种尺度的诊断单"><img src="../../sources/rebuild/lec08/originals/cs329z-08-p82.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 82：Failures Summary。三种尺度的诊断单" /></figure>
+<figure class="art" id="p82-original" title="英文课件第 82 页 · 三种尺度的诊断单"><img src="assets/slides/cs329z-08-p82.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 82：Failures Summary。三种尺度的诊断单" /></figure>
 <span lang="en">Failures Summary</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture08.pdf#page=82" title="查看英文课件第 82 页（PDF，新标签页）">PPT 82</a><time class="recording">1:17:29</time></div></header>
 <div>
 <h4 id="p82-title">三种尺度的诊断单</h4>
@@ -1787,7 +1787,7 @@ MetaGPT 的图有点复杂。先别急着追每一根线，还是翻到下一张
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p83-original" title="英文课件第 83 页 · 选读：把三道设计题带进一个项目"><img src="../../sources/rebuild/lec08/originals/cs329z-08-p83.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 83：Case Study · If time permits。选读：把三道设计题带进一个项目" /></figure>
+<figure class="art" id="p83-original" title="英文课件第 83 页 · 选读：把三道设计题带进一个项目"><img src="assets/slides/cs329z-08-p83.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 83：Case Study · If time permits。选读：把三道设计题带进一个项目" /></figure>
 <span lang="en">Case Study · If time permits</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture08.pdf#page=83" title="查看英文课件第 83 页（PDF，新标签页）">PPT 83</a><time class="recording">1:17:49</time></div></header>
 <div>
 <h4 id="p83-title">选读：把三道设计题带进一个项目</h4>
@@ -1803,7 +1803,7 @@ MetaGPT 的图有点复杂。先别急着追每一根线，还是翻到下一张
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p84-original" title="英文课件第 84 页 · 多个会话怎样接力写一个 C 编译器？"><img src="../../sources/rebuild/lec08/originals/cs329z-08-p84.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 84：Engineering Swarm · A C compiler。多个会话怎样接力写一个 C 编译器？" /></figure>
+<figure class="art" id="p84-original" title="英文课件第 84 页 · 多个会话怎样接力写一个 C 编译器？"><img src="assets/slides/cs329z-08-p84.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 84：Engineering Swarm · A C compiler。多个会话怎样接力写一个 C 编译器？" /></figure>
 <span lang="en">Engineering Swarm · A C compiler</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture08.pdf#page=84" title="查看英文课件第 84 页（PDF，新标签页）">PPT 84</a><time class="recording">1:17:59</time></div></header>
 <div>
 <h4 id="p84-title">多个会话怎样接力写一个 C 编译器？</h4>
@@ -1820,7 +1820,7 @@ MetaGPT 的图有点复杂。先别急着追每一根线，还是翻到下一张
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p85-original" title="英文课件第 85 页 · 外层循环续开会话，不等于有人分派任务"><img src="../../sources/rebuild/lec08/originals/cs329z-08-p85.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 85：Orchestration · Infinite loop, decentralized swarm。外层循环续开会话，不等于有人分派任务" /></figure>
+<figure class="art" id="p85-original" title="英文课件第 85 页 · 外层循环续开会话，不等于有人分派任务"><img src="assets/slides/cs329z-08-p85.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 85：Orchestration · Infinite loop, decentralized swarm。外层循环续开会话，不等于有人分派任务" /></figure>
 <span lang="en">Orchestration · Infinite loop, decentralized swarm</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture08.pdf#page=85" title="查看英文课件第 85 页（PDF，新标签页）">PPT 85</a><time class="recording">1:18:05</time></div></header>
 <div>
 <h4 id="p85-title">外层循环续开会话，不等于有人分派任务</h4>
@@ -1836,7 +1836,7 @@ MetaGPT 的图有点复杂。先别急着追每一根线，还是翻到下一张
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p86-original" title="英文课件第 86 页 · 六个方向共同作用于编译器"><img src="../../sources/rebuild/lec08/originals/cs329z-08-p86.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 86：Complementary specialist agents。六个方向共同作用于编译器" /></figure>
+<figure class="art" id="p86-original" title="英文课件第 86 页 · 六个方向共同作用于编译器"><img src="assets/slides/cs329z-08-p86.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 86：Complementary specialist agents。六个方向共同作用于编译器" /></figure>
 <span lang="en">Complementary specialist agents</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture08.pdf#page=86" title="查看英文课件第 86 页（PDF，新标签页）">PPT 86</a><time class="recording">1:18:06</time></div></header>
 <div>
 <h4 id="p86-title">六个方向共同作用于编译器</h4>
@@ -1851,7 +1851,7 @@ MetaGPT 的图有点复杂。先别急着追每一根线，还是翻到下一张
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p87-original" title="英文课件第 87 页 · 用任务文件避免重复认领"><img src="../../sources/rebuild/lec08/originals/cs329z-08-p87.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 87：Task folder synchronized on Git。用任务文件避免重复认领" /></figure>
+<figure class="art" id="p87-original" title="英文课件第 87 页 · 用任务文件避免重复认领"><img src="assets/slides/cs329z-08-p87.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 87：Task folder synchronized on Git。用任务文件避免重复认领" /></figure>
 <span lang="en">Task folder synchronized on Git</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture08.pdf#page=87" title="查看英文课件第 87 页（PDF，新标签页）">PPT 87</a><time class="recording">1:18:07</time></div></header>
 <div>
 <h4 id="p87-title">用任务文件避免重复认领</h4>
@@ -1869,7 +1869,7 @@ MetaGPT 的图有点复杂。先别急着追每一根线，还是翻到下一张
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p88-original" title="英文课件第 88 页 · 三个容器，一处汇合"><img src="../../sources/rebuild/lec08/originals/cs329z-08-p88.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 88：Worktree Isolation · Separate local clones。三个容器，一处汇合" /></figure>
+<figure class="art" id="p88-original" title="英文课件第 88 页 · 三个容器，一处汇合"><img src="assets/slides/cs329z-08-p88.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 88：Worktree Isolation · Separate local clones。三个容器，一处汇合" /></figure>
 <span lang="en">Worktree Isolation · Separate local clones</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture08.pdf#page=88" title="查看英文课件第 88 页（PDF，新标签页）">PPT 88</a><time class="recording">1:18:31</time></div></header>
 <div>
 <h4 id="p88-title">三个容器，一处汇合</h4>
@@ -1883,7 +1883,7 @@ MetaGPT 的图有点复杂。先别急着追每一根线，还是翻到下一张
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p89-original" title="英文课件第 89 页 · 先让失败可定位，再谈增加人数"><img src="../../sources/rebuild/lec08/originals/cs329z-08-p89.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 89：Lessons Learned。先让失败可定位，再谈增加人数" /></figure>
+<figure class="art" id="p89-original" title="英文课件第 89 页 · 先让失败可定位，再谈增加人数"><img src="assets/slides/cs329z-08-p89.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 89：Lessons Learned。先让失败可定位，再谈增加人数" /></figure>
 <span lang="en">Lessons Learned</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture08.pdf#page=89" title="查看英文课件第 89 页（PDF，新标签页）">PPT 89</a><time class="recording">1:18:34</time></div></header>
 <div>
 <h4 id="p89-title">先让失败可定位，再谈增加人数</h4>
@@ -1903,7 +1903,7 @@ MetaGPT 的图有点复杂。先别急着追每一根线，还是翻到下一张
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p90-original" title="英文课件第 90 页 · 回到设计选择"><img src="../../sources/rebuild/lec08/originals/cs329z-08-p90.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 90：Summary。回到设计选择" /></figure>
+<figure class="art" id="p90-original" title="英文课件第 90 页 · 回到设计选择"><img src="assets/slides/cs329z-08-p90.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 90：Summary。回到设计选择" /></figure>
 <span lang="en">Summary</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture08.pdf#page=90" title="查看英文课件第 90 页（PDF，新标签页）">PPT 90</a><time class="recording">1:18:34</time></div></header>
 <div>
 <h4 id="p90-title">回到设计选择</h4>
@@ -1918,7 +1918,7 @@ MetaGPT 的图有点复杂。先别急着追每一根线，还是翻到下一张
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p91-original" title="英文课件第 91 页 · 五个勾，五道检查题"><img src="../../sources/rebuild/lec08/originals/cs329z-08-p91.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 91：Summary · Shared State。五个勾，五道检查题" /></figure>
+<figure class="art" id="p91-original" title="英文课件第 91 页 · 五个勾，五道检查题"><img src="assets/slides/cs329z-08-p91.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 91：Summary · Shared State。五个勾，五道检查题" /></figure>
 <span lang="en">Summary · Shared State</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture08.pdf#page=91" title="查看英文课件第 91 页（PDF，新标签页）">PPT 91</a><time class="recording">1:18:38</time></div></header>
 <div>
 <h4 id="p91-title">五个勾，五道检查题</h4>
@@ -1934,7 +1934,7 @@ MetaGPT 的图有点复杂。先别急着追每一根线，还是翻到下一张
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p92-original" title="英文课件第 92 页 · 周三转入优化"><img src="../../sources/rebuild/lec08/originals/cs329z-08-p92.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 92：See you Wednesday for Optimization!。周三转入优化" /></figure>
+<figure class="art" id="p92-original" title="英文课件第 92 页 · 周三转入优化"><img src="assets/slides/cs329z-08-p92.webp" width="1920" height="1080" alt="Stanford CS329Z · Michael Ryan · PPT 92：See you Wednesday for Optimization!。周三转入优化" /></figure>
 <span lang="en">See you Wednesday for Optimization!</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture08.pdf#page=92" title="查看英文课件第 92 页（PDF，新标签页）">PPT 92</a><span>画面未核</span></div></header>
 <div>
 <h4 id="p92-title">周三转入优化</h4>
@@ -1956,4 +1956,4 @@ MetaGPT 的图有点复杂。先别急着追每一根线，还是翻到下一张
 - **课堂案例与校读**　Anthropic，通讯作者 Carolyn Zou，[Patterns and problems in emerging multiagent systems](https://www.anthropic.com/research/multiagent-systems)，2026，“Failures from conformity”“Incompatible goals”；Nicholas Carlini，[Building a C compiler with a team of parallel Claudes](https://www.anthropic.com/research/building-c-compiler)，2026，“Running Claude in parallel”“Lessons from programming with Claude agent teams”“Evaluation”。
 - **图表解读依据**　DyLAN 选队和决策实验见课件第 25–28 页；MetaGPT 工作流与消息池见第 41–42 页；METR / Redwood Research 事件图见第 43 页；Agent2Agent 见第 45–49 页；Magentic-One、Symphony、G-Memory 见第 53–61 页。图表以授课 PDF 与录像为准，未将这些图所指原文另作全文翻译。
 - **译述范围**　按原片公开英文转写面板与画面整理，另以[常青藤名校课的双语转载 P8](https://www.bilibili.com/video/BV19oWg67EKK/?p=8)校读术语、问答和安全讨论。该版标称 1:18:56，不是课程官方入口。临界画面有前后差异，不用其时间替换原讲。未逐字独立听辨整条音轨；现场谈及的新闻、估价、使用体验和产品判断均保留其口述性质。
-- 未见允许整套公开转载课件、字幕或课堂画面的许可。未公开原始字幕、截图或媒体文件。
+- 不公开分发原始字幕、课堂截图或媒体文件。

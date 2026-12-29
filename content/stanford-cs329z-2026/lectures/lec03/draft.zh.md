@@ -1,6 +1,6 @@
 ---
 source: Diyi Yang · Stanford CS329Z · Fall 2026 · 第 3 讲 RAG + Agents · 9 月 30 日
-license: 课程与英文课件归原作者。课堂按发言顺序译述，中文注解与重绘图为本站整理。在线原页由浏览器从斯坦福官网载入，未获整套公开转载许可。
+license: 课程与英文课件归原作者。课堂按发言顺序译述，中文注解与重绘图为本站整理。
 status: 小节时间对应讲述，课件块的时间取原讲可辨认的整秒画面，通常为首次全屏；第 7 页仅见投影局部。第 2 页是否出现未核。原站字幕不清处不补作逐字引语。
 ---
 
@@ -39,7 +39,7 @@ main > .max-w-prose:has(.rag-ppt) {max-width:54rem}
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p01-original" title="英文课件第 1 页 · 检索增强生成与智能体"><img src="../../sources/rebuild/lec03/originals/cs329z-03-p01.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 01：RAG + Agents。检索增强生成与智能体。" /></figure>
+<figure class="art" id="p01-original" title="英文课件第 1 页 · 检索增强生成与智能体"><img src="assets/slides/cs329z-03-p01.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 01：RAG + Agents。检索增强生成与智能体。" /></figure>
 <span lang="en">RAG + Agents</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture03.pdf#page=1" title="查看英文课件第 1 页（PDF，新标签页）">PPT 01</a><time class="recording">00:09</time></div></header>
 <div>
 <h4 id="p01-title">检索增强生成与智能体</h4>
@@ -53,7 +53,7 @@ main > .max-w-prose:has(.rag-ppt) {max-width:54rem}
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p02-original" title="英文课件第 2 页 · 候补、旁听与近期安排"><img src="../../sources/rebuild/lec03/originals/cs329z-03-p02.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 02：Announcements。候补、旁听与近期安排。" /></figure>
+<figure class="art" id="p02-original" title="英文课件第 2 页 · 候补、旁听与近期安排"><img src="assets/slides/cs329z-03-p02.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 02：Announcements。候补、旁听与近期安排。" /></figure>
 <span lang="en">Announcements</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture03.pdf#page=2" title="查看英文课件第 2 页（PDF，新标签页）">PPT 02</a><span>画面未核</span></div></header>
 <div>
 <h4 id="p02-title">候补、旁听与近期安排</h4>
@@ -70,7 +70,7 @@ main > .max-w-prose:has(.rag-ppt) {max-width:54rem}
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p03-original" title="英文课件第 3 页 · 本讲安排"><img src="../../sources/rebuild/lec03/originals/cs329z-03-p03.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 03：Lecture Overview。本讲安排。" /></figure>
+<figure class="art" id="p03-original" title="英文课件第 3 页 · 本讲安排"><img src="assets/slides/cs329z-03-p03.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 03：Lecture Overview。本讲安排。" /></figure>
 <span lang="en">Lecture Overview</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture03.pdf#page=3" title="查看英文课件第 3 页（PDF，新标签页）">PPT 03</a><time class="recording">00:13</time></div></header>
 <div>
 <h4 id="p03-title">本讲安排</h4>
@@ -87,7 +87,7 @@ main > .max-w-prose:has(.rag-ppt) {max-width:54rem}
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p04-original" title="英文课件第 4 页 · 从任务中提出研究问题"><img src="../../sources/rebuild/lec03/originals/cs329z-03-p04.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 04：Research question。从任务中提出研究问题。" /></figure>
+<figure class="art" id="p04-original" title="英文课件第 4 页 · 从任务中提出研究问题"><img src="assets/slides/cs329z-03-p04.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 04：Research question。从任务中提出研究问题。" /></figure>
 <span lang="en">Research question</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture03.pdf#page=4" title="查看英文课件第 4 页（PDF，新标签页）">PPT 04</a><time class="recording">00:21</time></div></header>
 <div>
 <h4 id="p04-title">从任务中提出研究问题</h4>
@@ -104,7 +104,7 @@ main > .max-w-prose:has(.rag-ppt) {max-width:54rem}
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p05-original" title="英文课件第 5 页 · 项目怎样验收"><img src="../../sources/rebuild/lec03/originals/cs329z-03-p05.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 05：Rigorous evaluation。项目怎样验收。" /></figure>
+<figure class="art" id="p05-original" title="英文课件第 5 页 · 项目怎样验收"><img src="assets/slides/cs329z-03-p05.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 05：Rigorous evaluation。项目怎样验收。" /></figure>
 <span lang="en">Rigorous evaluation</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture03.pdf#page=5" title="查看英文课件第 5 页（PDF，新标签页）">PPT 05</a><time class="recording">00:55</time></div></header>
 <div>
 <h4 id="p05-title">项目怎样验收</h4>
@@ -131,7 +131,7 @@ main > .max-w-prose:has(.rag-ppt) {max-width:54rem}
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p06-original" title="英文课件第 6 页 · 研究问题与应用场景"><img src="../../sources/rebuild/lec03/originals/cs329z-03-p06.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 06：Research topics。研究问题与应用场景。" /></figure>
+<figure class="art" id="p06-original" title="英文课件第 6 页 · 研究问题与应用场景"><img src="assets/slides/cs329z-03-p06.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 06：Research topics。研究问题与应用场景。" /></figure>
 <span lang="en">Research topics</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture03.pdf#page=6" title="查看英文课件第 6 页（PDF，新标签页）">PPT 06</a><time class="recording">02:38</time></div></header>
 <div>
 <h4 id="p06-title">研究问题与应用场景</h4>
@@ -156,7 +156,7 @@ main > .max-w-prose:has(.rag-ppt) {max-width:54rem}
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p07-original" title="英文课件第 7 页 · 组队与资源"><img src="../../sources/rebuild/lec03/originals/cs329z-03-p07.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 07：Project Team。组队与资源。" /></figure>
+<figure class="art" id="p07-original" title="英文课件第 7 页 · 组队与资源"><img src="assets/slides/cs329z-03-p07.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 07：Project Team。组队与资源。" /></figure>
 <span lang="en">Project Team</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture03.pdf#page=7" title="查看英文课件第 7 页（PDF，新标签页）">PPT 07</a><time class="recording">04:30</time></div></header>
 <div>
 <h4 id="p07-title">组队与资源</h4>
@@ -173,7 +173,7 @@ main > .max-w-prose:has(.rag-ppt) {max-width:54rem}
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p08-original" title="英文课件第 8 页 · 先拿到数据"><img src="../../sources/rebuild/lec03/originals/cs329z-03-p08.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 08：Get your data first!。先拿到数据。" /></figure>
+<figure class="art" id="p08-original" title="英文课件第 8 页 · 先拿到数据"><img src="assets/slides/cs329z-03-p08.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 08：Get your data first!。先拿到数据。" /></figure>
 <span lang="en">Get your data first!</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture03.pdf#page=8" title="查看英文课件第 8 页（PDF，新标签页）">PPT 08</a><time class="recording">04:50</time></div></header>
 <div>
 <h4 id="p08-title">先拿到数据</h4>
@@ -197,7 +197,7 @@ main > .max-w-prose:has(.rag-ppt) {max-width:54rem}
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p09-original" title="英文课件第 9 页 · 检索的作用"><img src="../../sources/rebuild/lec03/originals/cs329z-03-p09.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 09：Why RAG。检索的作用。" /></figure>
+<figure class="art" id="p09-original" title="英文课件第 9 页 · 检索的作用"><img src="assets/slides/cs329z-03-p09.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 09：Why RAG。检索的作用。" /></figure>
 <span lang="en">Why RAG</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture03.pdf#page=9" title="查看英文课件第 9 页（PDF，新标签页）">PPT 09</a><time class="recording">05:59</time></div></header>
 <div>
 <h4 id="p09-title">检索的作用</h4>
@@ -215,7 +215,7 @@ main > .max-w-prose:has(.rag-ppt) {max-width:54rem}
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p10-original" title="英文课件第 10 页 · 这周哪场答疑排队的人最少？"><img src="../../sources/rebuild/lec03/originals/cs329z-03-p10.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 10：Which office hour this week is least crowded?。这周哪场答疑排队的人最少？。" /></figure>
+<figure class="art" id="p10-original" title="英文课件第 10 页 · 这周哪场答疑排队的人最少？"><img src="assets/slides/cs329z-03-p10.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 10：Which office hour this week is least crowded?。这周哪场答疑排队的人最少？。" /></figure>
 <span lang="en">Which office hour this week is least crowded?</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture03.pdf#page=10" title="查看英文课件第 10 页（PDF，新标签页）">PPT 10</a><time class="recording">06:46</time></div></header>
 <div>
 <h4 id="p10-title">这周哪场答疑排队的人最少？</h4>
@@ -242,7 +242,7 @@ main > .max-w-prose:has(.rag-ppt) {max-width:54rem}
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p11-original" title="英文课件第 11 页 · 知识可更新，答案可核查"><img src="../../sources/rebuild/lec03/originals/cs329z-03-p11.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 11：Dynamic · Interpretable。知识可更新，答案可核查。" /></figure>
+<figure class="art" id="p11-original" title="英文课件第 11 页 · 知识可更新，答案可核查"><img src="assets/slides/cs329z-03-p11.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 11：Dynamic · Interpretable。知识可更新，答案可核查。" /></figure>
 <span lang="en">Dynamic · Interpretable</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture03.pdf#page=11" title="查看英文课件第 11 页（PDF，新标签页）">PPT 11</a><time class="recording">07:53</time></div></header>
 <div>
 <h4 id="p11-title">知识可更新，答案可核查</h4>
@@ -264,7 +264,7 @@ main > .max-w-prose:has(.rag-ppt) {max-width:54rem}
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p12-original" title="英文课件第 12 页 · 开放域问答"><img src="../../sources/rebuild/lec03/originals/cs329z-03-p12.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 12：Open-Domain QA。开放域问答。" /></figure>
+<figure class="art" id="p12-original" title="英文课件第 12 页 · 开放域问答"><img src="assets/slides/cs329z-03-p12.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 12：Open-Domain QA。开放域问答。" /></figure>
 <span lang="en">Open-Domain QA</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture03.pdf#page=12" title="查看英文课件第 12 页（PDF，新标签页）">PPT 12</a><time class="recording">08:48</time></div></header>
 <div>
 <h4 id="p12-title">开放域问答</h4>
@@ -283,7 +283,7 @@ main > .max-w-prose:has(.rag-ppt) {max-width:54rem}
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p13-original" title="英文课件第 13 页 · 检索器与阅读器"><img src="../../sources/rebuild/lec03/originals/cs329z-03-p13.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 13：Retriever · Reader。检索器与阅读器。" /></figure>
+<figure class="art" id="p13-original" title="英文课件第 13 页 · 检索器与阅读器"><img src="assets/slides/cs329z-03-p13.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 13：Retriever · Reader。检索器与阅读器。" /></figure>
 <span lang="en">Retriever · Reader</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture03.pdf#page=13" title="查看英文课件第 13 页（PDF，新标签页）">PPT 13</a><time class="recording">09:47</time></div></header>
 <div>
 <h4 id="p13-title">检索器与阅读器</h4>
@@ -309,7 +309,7 @@ main > .max-w-prose:has(.rag-ppt) {max-width:54rem}
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p14-original" title="英文课件第 14 页 · 检索与生成如何连接"><img src="../../sources/rebuild/lec03/originals/cs329z-03-p14.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 14：Retrieval Augmented Generation。检索与生成如何连接。" /></figure>
+<figure class="art" id="p14-original" title="英文课件第 14 页 · 检索与生成如何连接"><img src="assets/slides/cs329z-03-p14.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 14：Retrieval Augmented Generation。检索与生成如何连接。" /></figure>
 <span lang="en">Retrieval Augmented Generation</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture03.pdf#page=14" title="查看英文课件第 14 页（PDF，新标签页）">PPT 14</a><time class="recording">11:19</time></div></header>
 <div>
 <h4 id="p14-title">检索与生成如何连接</h4>
@@ -338,7 +338,7 @@ main > .max-w-prose:has(.rag-ppt) {max-width:54rem}
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p15-original" title="英文课件第 15 页 · 从检索分数到答案概率"><img src="../../sources/rebuild/lec03/originals/cs329z-03-p15.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 15：The RAG pipeline。从检索分数到答案概率。" /></figure>
+<figure class="art" id="p15-original" title="英文课件第 15 页 · 从检索分数到答案概率"><img src="assets/slides/cs329z-03-p15.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 15：The RAG pipeline。从检索分数到答案概率。" /></figure>
 <span lang="en">The RAG pipeline</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture03.pdf#page=15" title="查看英文课件第 15 页（PDF，新标签页）">PPT 15</a><time class="recording">12:53</time></div></header>
 <div>
 <h4 id="p15-title">从检索分数到答案概率</h4>
@@ -354,7 +354,7 @@ main > .max-w-prose:has(.rag-ppt) {max-width:54rem}
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p16-original" title="英文课件第 16 页 · 按整句还是按词元加权"><img src="../../sources/rebuild/lec03/originals/cs329z-03-p16.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 16：RAG-Sequence · RAG-Token。按整句还是按词元加权。" /></figure>
+<figure class="art" id="p16-original" title="英文课件第 16 页 · 按整句还是按词元加权"><img src="assets/slides/cs329z-03-p16.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 16：RAG-Sequence · RAG-Token。按整句还是按词元加权。" /></figure>
 <span lang="en">RAG-Sequence · RAG-Token</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture03.pdf#page=16" title="查看英文课件第 16 页（PDF，新标签页）">PPT 16</a><time class="recording">13:08</time></div></header>
 <div>
 <h4 id="p16-title">按整句还是按词元加权</h4>
@@ -388,7 +388,7 @@ $$
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p17-original" title="英文课件第 17 页 · 联合训练的损失函数"><img src="../../sources/rebuild/lec03/originals/cs329z-03-p17.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 17：Negative marginal log-likelihood。联合训练的损失函数。" /></figure>
+<figure class="art" id="p17-original" title="英文课件第 17 页 · 联合训练的损失函数"><img src="assets/slides/cs329z-03-p17.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 17：Negative marginal log-likelihood。联合训练的损失函数。" /></figure>
 <span lang="en">Negative marginal log-likelihood</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture03.pdf#page=17" title="查看英文课件第 17 页（PDF，新标签页）">PPT 17</a><time class="recording">14:34</time></div></header>
 <div>
 <h4 id="p17-title">联合训练的损失函数</h4>
@@ -416,7 +416,7 @@ $$
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p18-original" title="英文课件第 18 页 · 用向量内积检索段落"><img src="../../sources/rebuild/lec03/originals/cs329z-03-p18.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 18：Retriever: DPR。用向量内积检索段落。" /></figure>
+<figure class="art" id="p18-original" title="英文课件第 18 页 · 用向量内积检索段落"><img src="assets/slides/cs329z-03-p18.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 18：Retriever: DPR。用向量内积检索段落。" /></figure>
 <span lang="en">Retriever: DPR</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture03.pdf#page=18" title="查看英文课件第 18 页（PDF，新标签页）">PPT 18</a><time class="recording">15:14</time></div></header>
 <div>
 <h4 id="p18-title">用向量内积检索段落</h4>
@@ -444,7 +444,7 @@ $$
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p19-original" title="英文课件第 19 页 · 把问题和一段资料一起编码"><img src="../../sources/rebuild/lec03/originals/cs329z-03-p19.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 19：Generator: BART。把问题和一段资料一起编码。" /></figure>
+<figure class="art" id="p19-original" title="英文课件第 19 页 · 把问题和一段资料一起编码"><img src="assets/slides/cs329z-03-p19.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 19：Generator: BART。把问题和一段资料一起编码。" /></figure>
 <span lang="en">Generator: BART</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture03.pdf#page=19" title="查看英文课件第 19 页（PDF，新标签页）">PPT 19</a><time class="recording">16:34</time></div></header>
 <div>
 <h4 id="p19-title">把问题和一段资料一起编码</h4>
@@ -466,7 +466,7 @@ $$
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p20-original" title="英文课件第 20 页 · 问答得分与人工偏好"><img src="../../sources/rebuild/lec03/originals/cs329z-03-p20.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 20：RAG Performance。问答得分与人工偏好。" /></figure>
+<figure class="art" id="p20-original" title="英文课件第 20 页 · 问答得分与人工偏好"><img src="assets/slides/cs329z-03-p20.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 20：RAG Performance。问答得分与人工偏好。" /></figure>
 <span lang="en">RAG Performance</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture03.pdf#page=20" title="查看英文课件第 20 页（PDF，新标签页）">PPT 20</a><time class="recording">17:28</time></div></header>
 <div>
 <h4 id="p20-title">问答得分与人工偏好</h4>
@@ -497,7 +497,7 @@ $$
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p21-original" title="英文课件第 21 页 · 三种检索增强流程"><img src="../../sources/rebuild/lec03/originals/cs329z-03-p21.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 21：Variants of RAG。三种检索增强流程。" /></figure>
+<figure class="art" id="p21-original" title="英文课件第 21 页 · 三种检索增强流程"><img src="assets/slides/cs329z-03-p21.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 21：Variants of RAG。三种检索增强流程。" /></figure>
 <span lang="en">Variants of RAG</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture03.pdf#page=21" title="查看英文课件第 21 页（PDF，新标签页）">PPT 21</a><time class="recording">18:43</time></div></header>
 <div>
 <h4 id="p21-title">三种检索增强流程</h4>
@@ -550,7 +550,7 @@ $$
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p22-original" title="英文课件第 22 页 · 建库时保留哪些信息"><img src="../../sources/rebuild/lec03/originals/cs329z-03-p22.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 22：Indexing。建库时保留哪些信息。" /></figure>
+<figure class="art" id="p22-original" title="英文课件第 22 页 · 建库时保留哪些信息"><img src="assets/slides/cs329z-03-p22.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 22：Indexing。建库时保留哪些信息。" /></figure>
 <span lang="en">Indexing</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture03.pdf#page=22" title="查看英文课件第 22 页（PDF，新标签页）">PPT 22</a><time class="recording">23:34</time></div></header>
 <div>
 <h4 id="p22-title">建库时保留哪些信息</h4>
@@ -566,7 +566,7 @@ $$
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p23-original" title="英文课件第 23 页 · 一个向量代表什么"><img src="../../sources/rebuild/lec03/originals/cs329z-03-p23.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 23：Embeddings。一个向量代表什么。" /></figure>
+<figure class="art" id="p23-original" title="英文课件第 23 页 · 一个向量代表什么"><img src="assets/slides/cs329z-03-p23.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 23：Embeddings。一个向量代表什么。" /></figure>
 <span lang="en">Embeddings</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture03.pdf#page=23" title="查看英文课件第 23 页（PDF，新标签页）">PPT 23</a><time class="recording">23:54</time></div></header>
 <div>
 <h4 id="p23-title">一个向量代表什么</h4>
@@ -602,7 +602,7 @@ $$
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p24-original" title="英文课件第 24 页 · 怎样划定检索单元"><img src="../../sources/rebuild/lec03/originals/cs329z-03-p24.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 24：Chunking。怎样划定检索单元。" /></figure>
+<figure class="art" id="p24-original" title="英文课件第 24 页 · 怎样划定检索单元"><img src="assets/slides/cs329z-03-p24.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 24：Chunking。怎样划定检索单元。" /></figure>
 <span lang="en">Chunking</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture03.pdf#page=24" title="查看英文课件第 24 页（PDF，新标签页）">PPT 24</a><time class="recording">26:24</time></div></header>
 <div>
 <h4 id="p24-title">怎样划定检索单元</h4>
@@ -629,7 +629,7 @@ $$
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p25-original" title="英文课件第 25 页 · 同一则评分说明的三种切法"><img src="../../sources/rebuild/lec03/originals/cs329z-03-p25.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 25：Same Text, Three Splits。同一则评分说明的三种切法。" /></figure>
+<figure class="art" id="p25-original" title="英文课件第 25 页 · 同一则评分说明的三种切法"><img src="assets/slides/cs329z-03-p25.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 25：Same Text, Three Splits。同一则评分说明的三种切法。" /></figure>
 <span lang="en">Same Text, Three Splits</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture03.pdf#page=25" title="查看英文课件第 25 页（PDF，新标签页）">PPT 25</a><time class="recording">28:29</time></div></header>
 <div>
 <h4 id="p25-title">同一则评分说明的三种切法</h4>
@@ -660,7 +660,7 @@ $$
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p26-original" title="英文课件第 26 页 · “该公司”的营收比上一季度增长了 3%"><img src="../../sources/rebuild/lec03/originals/cs329z-03-p26.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 26：The company’s revenue grew by 3% over the previous quarter.。“该公司”的营收比上一季度增长了 3%。" /></figure>
+<figure class="art" id="p26-original" title="英文课件第 26 页 · “该公司”的营收比上一季度增长了 3%"><img src="assets/slides/cs329z-03-p26.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 26：The company’s revenue grew by 3% over the previous quarter.。“该公司”的营收比上一季度增长了 3%。" /></figure>
 <span lang="en">The company’s revenue grew by 3% over the previous quarter.</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture03.pdf#page=26" title="查看英文课件第 26 页（PDF，新标签页）">PPT 26</a><time class="recording">29:36</time></div></header>
 <div>
 <h4 id="p26-title">“该公司”的营收比上一季度增长了 3%</h4>
@@ -681,7 +681,7 @@ Anthropic 的做法是让模型为每一块写一段背景，通常五十到一�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p27-original" title="英文课件第 27 页 · 一份文本，两条检索通路"><img src="../../sources/rebuild/lec03/originals/cs329z-03-p27.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 27：Hybrid retrieval。一份文本，两条检索通路。" /></figure>
+<figure class="art" id="p27-original" title="英文课件第 27 页 · 一份文本，两条检索通路"><img src="assets/slides/cs329z-03-p27.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 27：Hybrid retrieval。一份文本，两条检索通路。" /></figure>
 <span lang="en">Hybrid retrieval</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture03.pdf#page=27" title="查看英文课件第 27 页（PDF，新标签页）">PPT 27</a><time class="recording">30:55</time></div></header>
 <div>
 <h4 id="p27-title">一份文本，两条检索通路</h4>
@@ -707,7 +707,7 @@ Anthropic 的做法是让模型为每一块写一段背景，通常五十到一�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p28-original" title="英文课件第 28 页 · 给片段补一句背景"><img src="../../sources/rebuild/lec03/originals/cs329z-03-p28.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 28：Contextual Retrieval。给片段补一句背景。" /></figure>
+<figure class="art" id="p28-original" title="英文课件第 28 页 · 给片段补一句背景"><img src="assets/slides/cs329z-03-p28.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 28：Contextual Retrieval。给片段补一句背景。" /></figure>
 <span lang="en">Contextual Retrieval</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture03.pdf#page=28" title="查看英文课件第 28 页（PDF，新标签页）">PPT 28</a><time class="recording">32:32</time></div></header>
 <div>
 <h4 id="p28-title">给片段补一句背景</h4>
@@ -726,7 +726,7 @@ Anthropic 的做法是让模型为每一块写一段背景，通常五十到一�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p29-original" title="英文课件第 29 页 · 前 20 名漏掉了多少相关证据"><img src="../../sources/rebuild/lec03/originals/cs329z-03-p29.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 29：Retrieval Failure Rate。前 20 名漏掉了多少相关证据。" /></figure>
+<figure class="art" id="p29-original" title="英文课件第 29 页 · 前 20 名漏掉了多少相关证据"><img src="assets/slides/cs329z-03-p29.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 29：Retrieval Failure Rate。前 20 名漏掉了多少相关证据。" /></figure>
 <span lang="en">Retrieval Failure Rate</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture03.pdf#page=29" title="查看英文课件第 29 页（PDF，新标签页）">PPT 29</a><time class="recording">33:12</time></div></header>
 <div>
 <h4 id="p29-title">前 20 名漏掉了多少相关证据</h4>
@@ -755,7 +755,7 @@ Anthropic 的做法是让模型为每一块写一段背景，通常五十到一�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p30-original" title="英文课件第 30 页 · 延迟切块"><img src="../../sources/rebuild/lec03/originals/cs329z-03-p30.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 30：Late Chunking。延迟切块。" /></figure>
+<figure class="art" id="p30-original" title="英文课件第 30 页 · 延迟切块"><img src="assets/slides/cs329z-03-p30.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 30：Late Chunking。延迟切块。" /></figure>
 <span lang="en">Late Chunking</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture03.pdf#page=30" title="查看英文课件第 30 页（PDF，新标签页）">PPT 30</a><time class="recording">34:29</time></div></header>
 <div>
 <h4 id="p30-title">延迟切块</h4>
@@ -776,7 +776,7 @@ Anthropic 的做法是让模型为每一块写一段背景，通常五十到一�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p31-original" title="英文课件第 31 页 · 块大小对检索结果的影响"><img src="../../sources/rebuild/lec03/originals/cs329z-03-p31.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 31：Chunk Sizes。块大小对检索结果的影响。" /></figure>
+<figure class="art" id="p31-original" title="英文课件第 31 页 · 块大小对检索结果的影响"><img src="assets/slides/cs329z-03-p31.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 31：Chunk Sizes。块大小对检索结果的影响。" /></figure>
 <span lang="en">Chunk Sizes</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture03.pdf#page=31" title="查看英文课件第 31 页（PDF，新标签页）">PPT 31</a><time class="recording">35:42</time></div></header>
 <div>
 <h4 id="p31-title">块大小对检索结果的影响</h4>
@@ -806,7 +806,7 @@ Anthropic 的做法是让模型为每一块写一段背景，通常五十到一�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p32-original" title="英文课件第 32 页 · 把摘要也编进索引"><img src="../../sources/rebuild/lec03/originals/cs329z-03-p32.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 32：RAPTOR。把摘要也编进索引。" /></figure>
+<figure class="art" id="p32-original" title="英文课件第 32 页 · 把摘要也编进索引"><img src="assets/slides/cs329z-03-p32.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 32：RAPTOR。把摘要也编进索引。" /></figure>
 <span lang="en">RAPTOR</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture03.pdf#page=32" title="查看英文课件第 32 页（PDF，新标签页）">PPT 32</a><time class="recording">36:40</time></div></header>
 <div>
 <h4 id="p32-title">把摘要也编进索引</h4>
@@ -825,7 +825,7 @@ Anthropic 的做法是让模型为每一块写一段背景，通常五十到一�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p33-original" title="英文课件第 33 页 · 《灰姑娘》的主旨与结局"><img src="../../sources/rebuild/lec03/originals/cs329z-03-p33.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 33：Cinderella。《灰姑娘》的主旨与结局。" /></figure>
+<figure class="art" id="p33-original" title="英文课件第 33 页 · 《灰姑娘》的主旨与结局"><img src="assets/slides/cs329z-03-p33.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 33：Cinderella。《灰姑娘》的主旨与结局。" /></figure>
 <span lang="en">Cinderella</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture03.pdf#page=33" title="查看英文课件第 33 页（PDF，新标签页）">PPT 33</a><time class="recording">37:54</time></div></header>
 <div>
 <h4 id="p33-title">《灰姑娘》的主旨与结局</h4>
@@ -852,7 +852,7 @@ Anthropic 的做法是让模型为每一块写一段背景，通常五十到一�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p34-original" title="英文课件第 34 页 · 从社群摘要到全局回答"><img src="../../sources/rebuild/lec03/originals/cs329z-03-p34.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 34：GraphRAG。从社群摘要到全局回答。" /></figure>
+<figure class="art" id="p34-original" title="英文课件第 34 页 · 从社群摘要到全局回答"><img src="assets/slides/cs329z-03-p34.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 34：GraphRAG。从社群摘要到全局回答。" /></figure>
 <span lang="en">GraphRAG</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture03.pdf#page=34" title="查看英文课件第 34 页（PDF，新标签页）">PPT 34</a><time class="recording">38:49</time></div></header>
 <div>
 <h4 id="p34-title">从社群摘要到全局回答</h4>
@@ -875,7 +875,7 @@ Anthropic 的做法是让模型为每一块写一段背景，通常五十到一�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p35-original" title="英文课件第 35 页 · 在图上比较结构"><img src="../../sources/rebuild/lec03/originals/cs329z-03-p35.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 35：GraphRAG: More Variants。在图上比较结构。" /></figure>
+<figure class="art" id="p35-original" title="英文课件第 35 页 · 在图上比较结构"><img src="assets/slides/cs329z-03-p35.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 35：GraphRAG: More Variants。在图上比较结构。" /></figure>
 <span lang="en">GraphRAG: More Variants</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture03.pdf#page=35" title="查看英文课件第 35 页（PDF，新标签页）">PPT 35</a><time class="recording">39:52</time></div></header>
 <div>
 <h4 id="p35-title">在图上比较结构</h4>
@@ -933,7 +933,7 @@ Anthropic 的做法是让模型为每一块写一段背景，通常五十到一�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p36-original" title="英文课件第 36 页 · 精确搜索与近似搜索"><img src="../../sources/rebuild/lec03/originals/cs329z-03-p36.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 36：Vector Search。精确搜索与近似搜索。" /></figure>
+<figure class="art" id="p36-original" title="英文课件第 36 页 · 精确搜索与近似搜索"><img src="assets/slides/cs329z-03-p36.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 36：Vector Search。精确搜索与近似搜索。" /></figure>
 <span lang="en">Vector Search</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture03.pdf#page=36" title="查看英文课件第 36 页（PDF，新标签页）">PPT 36</a><time class="recording">45:18</time></div></header>
 <div>
 <h4 id="p36-title">精确搜索与近似搜索</h4>
@@ -962,7 +962,7 @@ Anthropic 的做法是让模型为每一块写一段背景，通常五十到一�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p37-original" title="英文课件第 37 页 · 从稀疏上层走到底层"><img src="../../sources/rebuild/lec03/originals/cs329z-03-p37.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 37：HNSW。从稀疏上层走到底层。" /></figure>
+<figure class="art" id="p37-original" title="英文课件第 37 页 · 从稀疏上层走到底层"><img src="assets/slides/cs329z-03-p37.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 37：HNSW。从稀疏上层走到底层。" /></figure>
 <span lang="en">HNSW</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture03.pdf#page=37" title="查看英文课件第 37 页（PDF，新标签页）">PPT 37</a><time class="recording">46:40</time></div></header>
 <div>
 <h4 id="p37-title">从稀疏上层走到底层</h4>
@@ -985,7 +985,7 @@ Anthropic 的做法是让模型为每一块写一段背景，通常五十到一�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p38-original" title="英文课件第 38 页 · 插入向量时怎样选邻居"><img src="../../sources/rebuild/lec03/originals/cs329z-03-p38.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 38：HNSW · Insertion。插入向量时怎样选邻居。" /></figure>
+<figure class="art" id="p38-original" title="英文课件第 38 页 · 插入向量时怎样选邻居"><img src="assets/slides/cs329z-03-p38.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 38：HNSW · Insertion。插入向量时怎样选邻居。" /></figure>
 <span lang="en">HNSW · Insertion</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture03.pdf#page=38" title="查看英文课件第 38 页（PDF，新标签页）">PPT 38</a><time class="recording">47:58</time></div></header>
 <div>
 <h4 id="p38-title">插入向量时怎样选邻居</h4>
@@ -1009,7 +1009,7 @@ Anthropic 的做法是让模型为每一块写一段背景，通常五十到一�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p39-original" title="英文课件第 39 页 · 从建索引转到相关性打分"><img src="../../sources/rebuild/lec03/originals/cs329z-03-p39.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 39：Retrieval。从建索引转到相关性打分。" /></figure>
+<figure class="art" id="p39-original" title="英文课件第 39 页 · 从建索引转到相关性打分"><img src="assets/slides/cs329z-03-p39.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 39：Retrieval。从建索引转到相关性打分。" /></figure>
 <span lang="en">Retrieval</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture03.pdf#page=39" title="查看英文课件第 39 页（PDF，新标签页）">PPT 39</a><time class="recording">48:46</time></div></header>
 <div>
 <h4 id="p39-title">从建索引转到相关性打分</h4>
@@ -1025,7 +1025,7 @@ Anthropic 的做法是让模型为每一块写一段背景，通常五十到一�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p40-original" title="英文课件第 40 页 · 按词、按段或逐词元匹配"><img src="../../sources/rebuild/lec03/originals/cs329z-03-p40.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 40：Types of Retrievers。按词、按段或逐词元匹配。" /></figure>
+<figure class="art" id="p40-original" title="英文课件第 40 页 · 按词、按段或逐词元匹配"><img src="assets/slides/cs329z-03-p40.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 40：Types of Retrievers。按词、按段或逐词元匹配。" /></figure>
 <span lang="en">Types of Retrievers</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture03.pdf#page=40" title="查看英文课件第 40 页（PDF，新标签页）">PPT 40</a><time class="recording">49:01</time></div></header>
 <div>
 <h4 id="p40-title">按词、按段或逐词元匹配</h4>
@@ -1047,7 +1047,7 @@ BM25 是 20 世纪 90 年代的办法，到今天做检索研究，大家还常�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p41-original" title="英文课件第 41 页 · 文长、稀有度与词频"><img src="../../sources/rebuild/lec03/originals/cs329z-03-p41.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 41：BM25。文长、稀有度与词频。" /></figure>
+<figure class="art" id="p41-original" title="英文课件第 41 页 · 文长、稀有度与词频"><img src="assets/slides/cs329z-03-p41.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 41：BM25。文长、稀有度与词频。" /></figure>
 <span lang="en">BM25</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture03.pdf#page=41" title="查看英文课件第 41 页（PDF，新标签页）">PPT 41</a><time class="recording">49:27</time></div></header>
 <div>
 <h4 id="p41-title">文长、稀有度与词频</h4>
@@ -1083,7 +1083,7 @@ $$
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p42-original" title="英文课件第 42 页 · 逆文档频率与词频饱和"><img src="../../sources/rebuild/lec03/originals/cs329z-03-p42.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 42：IDF · Term Frequency Saturation。逆文档频率与词频饱和。" /></figure>
+<figure class="art" id="p42-original" title="英文课件第 42 页 · 逆文档频率与词频饱和"><img src="assets/slides/cs329z-03-p42.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 42：IDF · Term Frequency Saturation。逆文档频率与词频饱和。" /></figure>
 <span lang="en">IDF · Term Frequency Saturation</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture03.pdf#page=42" title="查看英文课件第 42 页（PDF，新标签页）">PPT 42</a><time class="recording">51:19</time></div></header>
 <div>
 <h4 id="p42-title">逆文档频率与词频饱和</h4>
@@ -1116,7 +1116,7 @@ $k_1$ 大，同一个词再出现几次，还能增加不少分数，曲线要�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p43-original" title="英文课件第 43 页 · 稠密段落检索的离线与在线阶段"><img src="../../sources/rebuild/lec03/originals/cs329z-03-p43.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 43：Dense Passage Retrieval。稠密段落检索的离线与在线阶段。" /></figure>
+<figure class="art" id="p43-original" title="英文课件第 43 页 · 稠密段落检索的离线与在线阶段"><img src="assets/slides/cs329z-03-p43.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 43：Dense Passage Retrieval。稠密段落检索的离线与在线阶段。" /></figure>
 <span lang="en">Dense Passage Retrieval</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture03.pdf#page=43" title="查看英文课件第 43 页（PDF，新标签页）">PPT 43</a><time class="recording">53:20</time></div></header>
 <div>
 <h4 id="p43-title">稠密段落检索的离线与在线阶段</h4>
@@ -1136,7 +1136,7 @@ $k_1$ 大，同一个词再出现几次，还能增加不少分数，曲线要�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p44-original" title="英文课件第 44 页 · 正例和负例怎样影响训练"><img src="../../sources/rebuild/lec03/originals/cs329z-03-p44.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 44：DPR · Training。正例和负例怎样影响训练。" /></figure>
+<figure class="art" id="p44-original" title="英文课件第 44 页 · 正例和负例怎样影响训练"><img src="assets/slides/cs329z-03-p44.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 44：DPR · Training。正例和负例怎样影响训练。" /></figure>
 <span lang="en">DPR · Training</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture03.pdf#page=44" title="查看英文课件第 44 页（PDF，新标签页）">PPT 44</a><time class="recording">54:14</time></div></header>
 <div>
 <h4 id="p44-title">正例和负例怎样影响训练</h4>
@@ -1177,7 +1177,7 @@ $$
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p45-original" title="英文课件第 45 页 · 命中、零命中和位置折损"><img src="../../sources/rebuild/lec03/originals/cs329z-03-p45.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 45：Hit@k · Failed@k · nDCG@k。命中、零命中和位置折损。" /></figure>
+<figure class="art" id="p45-original" title="英文课件第 45 页 · 命中、零命中和位置折损"><img src="assets/slides/cs329z-03-p45.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 45：Hit@k · Failed@k · nDCG@k。命中、零命中和位置折损。" /></figure>
 <span lang="en">Hit@k · Failed@k · nDCG@k</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture03.pdf#page=45" title="查看英文课件第 45 页（PDF，新标签页）">PPT 45</a><time class="recording">55:58</time></div></header>
 <div>
 <h4 id="p45-title">命中、零命中和位置折损</h4>
@@ -1215,7 +1215,7 @@ $$
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p46-original" title="英文课件第 46 页 · 首条命中的位置与找全的比例"><img src="../../sources/rebuild/lec03/originals/cs329z-03-p46.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 46：MRR@k · Recall@k。首条命中的位置与找全的比例。" /></figure>
+<figure class="art" id="p46-original" title="英文课件第 46 页 · 首条命中的位置与找全的比例"><img src="assets/slides/cs329z-03-p46.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 46：MRR@k · Recall@k。首条命中的位置与找全的比例。" /></figure>
 <span lang="en">MRR@k · Recall@k</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture03.pdf#page=46" title="查看英文课件第 46 页（PDF，新标签页）">PPT 46</a><time class="recording">57:55</time></div></header>
 <div>
 <h4 id="p46-title">首条命中的位置与找全的比例</h4>
@@ -1238,7 +1238,7 @@ $$
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p47-original" title="英文课件第 47 页 · 五个题集上的检索命中率"><img src="../../sources/rebuild/lec03/originals/cs329z-03-p47.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 47：Top-20 · Top-100。五个题集上的检索命中率。" /></figure>
+<figure class="art" id="p47-original" title="英文课件第 47 页 · 五个题集上的检索命中率"><img src="assets/slides/cs329z-03-p47.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 47：Top-20 · Top-100。五个题集上的检索命中率。" /></figure>
 <span lang="en">Top-20 · Top-100</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture03.pdf#page=47" title="查看英文课件第 47 页（PDF，新标签页）">PPT 47</a><time class="recording">58:37</time></div></header>
 <div>
 <h4 id="p47-title">五个题集上的检索命中率</h4>
@@ -1269,7 +1269,7 @@ $$
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p48-original" title="英文课件第 48 页 · 训练数据量与检索效果"><img src="../../sources/rebuild/lec03/originals/cs329z-03-p48.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 48：1,000 QA pairs。训练数据量与检索效果。" /></figure>
+<figure class="art" id="p48-original" title="英文课件第 48 页 · 训练数据量与检索效果"><img src="assets/slides/cs329z-03-p48.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 48：1,000 QA pairs。训练数据量与检索效果。" /></figure>
 <span lang="en">1,000 QA pairs</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture03.pdf#page=48" title="查看英文课件第 48 页（PDF，新标签页）">PPT 48</a><time class="recording">59:30</time></div></header>
 <div>
 <h4 id="p48-title">训练数据量与检索效果</h4>
@@ -1293,7 +1293,7 @@ $$
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p49-original" title="英文课件第 49 页 · 倒数排名融合"><img src="../../sources/rebuild/lec03/originals/cs329z-03-p49.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 49：Reciprocal Rank Fusion。倒数排名融合。" /></figure>
+<figure class="art" id="p49-original" title="英文课件第 49 页 · 倒数排名融合"><img src="assets/slides/cs329z-03-p49.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 49：Reciprocal Rank Fusion。倒数排名融合。" /></figure>
 <span lang="en">Reciprocal Rank Fusion</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture03.pdf#page=49" title="查看英文课件第 49 页（PDF，新标签页）">PPT 49</a><time class="recording">1:00:27</time></div></header>
 <div>
 <h4 id="p49-title">倒数排名融合</h4>
@@ -1339,7 +1339,7 @@ $$
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p50-original" title="英文课件第 50 页 · 用交叉编码器重排候选"><img src="../../sources/rebuild/lec03/originals/cs329z-03-p50.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 50：Cross-Encoders and Reranking。用交叉编码器重排候选。" /></figure>
+<figure class="art" id="p50-original" title="英文课件第 50 页 · 用交叉编码器重排候选"><img src="assets/slides/cs329z-03-p50.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 50：Cross-Encoders and Reranking。用交叉编码器重排候选。" /></figure>
 <span lang="en">Cross-Encoders and Reranking</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture03.pdf#page=50" title="查看英文课件第 50 页（PDF，新标签页）">PPT 50</a><time class="recording">1:02:38</time></div></header>
 <div>
 <h4 id="p50-title">用交叉编码器重排候选</h4>
@@ -1359,7 +1359,7 @@ $$
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p51-original" title="英文课件第 51 页 · 到打分时才做词元匹配"><img src="../../sources/rebuild/lec03/originals/cs329z-03-p51.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 51：Late Interaction。到打分时才做词元匹配。" /></figure>
+<figure class="art" id="p51-original" title="英文课件第 51 页 · 到打分时才做词元匹配"><img src="assets/slides/cs329z-03-p51.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 51：Late Interaction。到打分时才做词元匹配。" /></figure>
 <span lang="en">Late Interaction</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture03.pdf#page=51" title="查看英文课件第 51 页（PDF，新标签页）">PPT 51</a><time class="recording">1:03:16</time></div></header>
 <div>
 <h4 id="p51-title">到打分时才做词元匹配</h4>
@@ -1407,7 +1407,7 @@ B 的做法是铺开一张大矩阵，一边是查询，一边是文档，在这
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p52-original" title="英文课件第 52 页 · 每行取最大值，再求和"><img src="../../sources/rebuild/lec03/originals/cs329z-03-p52.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 52：ColBERT · MaxSim。每行取最大值，再求和。" /></figure>
+<figure class="art" id="p52-original" title="英文课件第 52 页 · 每行取最大值，再求和"><img src="assets/slides/cs329z-03-p52.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 52：ColBERT · MaxSim。每行取最大值，再求和。" /></figure>
 <span lang="en">ColBERT · MaxSim</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture03.pdf#page=52" title="查看英文课件第 52 页（PDF，新标签页）">PPT 52</a><time class="recording">1:06:32</time></div></header>
 <div>
 <h4 id="p52-title">每行取最大值，再求和</h4>
@@ -1429,7 +1429,7 @@ B 的做法是铺开一张大矩阵，一边是查询，一边是文档，在这
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p53-original" title="英文课件第 53 页 · 单做重排与全库检索"><img src="../../sources/rebuild/lec03/originals/cs329z-03-p53.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 53：ColBERT。单做重排与全库检索。" /></figure>
+<figure class="art" id="p53-original" title="英文课件第 53 页 · 单做重排与全库检索"><img src="assets/slides/cs329z-03-p53.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 53：ColBERT。单做重排与全库检索。" /></figure>
 <span lang="en">ColBERT</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture03.pdf#page=53" title="查看英文课件第 53 页（PDF，新标签页）">PPT 53</a><time class="recording">1:07:07</time></div></header>
 <div>
 <h4 id="p53-title">单做重排与全库检索</h4>
@@ -1456,7 +1456,7 @@ B 的做法是铺开一张大矩阵，一边是查询，一边是文档，在这
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p54-original" title="英文课件第 54 页 · 四种方法的查询延迟"><img src="../../sources/rebuild/lec03/originals/cs329z-03-p54.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 54：Query latency。四种方法的查询延迟。" /></figure>
+<figure class="art" id="p54-original" title="英文课件第 54 页 · 四种方法的查询延迟"><img src="assets/slides/cs329z-03-p54.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 54：Query latency。四种方法的查询延迟。" /></figure>
 <span lang="en">Query latency</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture03.pdf#page=54" title="查看英文课件第 54 页（PDF，新标签页）">PPT 54</a><time class="recording">1:07:29</time></div></header>
 <div>
 <h4 id="p54-title">四种方法的查询延迟</h4>
@@ -1490,7 +1490,7 @@ B 的做法是铺开一张大矩阵，一边是查询，一边是文档，在这
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p55-original" title="英文课件第 55 页 · 由谁决定下一次检索"><img src="../../sources/rebuild/lec03/originals/cs329z-03-p55.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 55：Agentic RAG。由谁决定下一次检索。" /></figure>
+<figure class="art" id="p55-original" title="英文课件第 55 页 · 由谁决定下一次检索"><img src="assets/slides/cs329z-03-p55.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 55：Agentic RAG。由谁决定下一次检索。" /></figure>
 <span lang="en">Agentic RAG</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture03.pdf#page=55" title="查看英文课件第 55 页（PDF，新标签页）">PPT 55</a><time class="recording">1:08:27</time></div></header>
 <div>
 <h4 id="p55-title">由谁决定下一次检索</h4>
@@ -1506,7 +1506,7 @@ B 的做法是铺开一张大矩阵，一边是查询，一边是文档，在这
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p56-original" title="英文课件第 56 页 · 把检索变成可选的行动"><img src="../../sources/rebuild/lec03/originals/cs329z-03-p56.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 56：Retrieval inside the Loop。把检索变成可选的行动。" /></figure>
+<figure class="art" id="p56-original" title="英文课件第 56 页 · 把检索变成可选的行动"><img src="assets/slides/cs329z-03-p56.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 56：Retrieval inside the Loop。把检索变成可选的行动。" /></figure>
 <span lang="en">Retrieval inside the Loop</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture03.pdf#page=56" title="查看英文课件第 56 页（PDF，新标签页）">PPT 56</a><time class="recording">1:08:31</time></div></header>
 <div>
 <h4 id="p56-title">把检索变成可选的行动</h4>
@@ -1533,7 +1533,7 @@ B 的做法是铺开一张大矩阵，一边是查询，一边是文档，在这
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p57-original" title="英文课件第 57 页 · 模型自己检查证据和回答"><img src="../../sources/rebuild/lec03/originals/cs329z-03-p57.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 57：Self-RAG。模型自己检查证据和回答。" /></figure>
+<figure class="art" id="p57-original" title="英文课件第 57 页 · 模型自己检查证据和回答"><img src="assets/slides/cs329z-03-p57.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 57：Self-RAG。模型自己检查证据和回答。" /></figure>
 <span lang="en">Self-RAG</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture03.pdf#page=57" title="查看英文课件第 57 页（PDF，新标签页）">PPT 57</a><time class="recording">1:09:26</time></div></header>
 <div>
 <h4 id="p57-title">模型自己检查证据和回答</h4>
@@ -1565,7 +1565,7 @@ CRAG 换了个做法。如果我不想改生成器，能不能在检索器和生
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p58-original" title="英文课件第 58 页 · 根据检索质量选择下一步"><img src="../../sources/rebuild/lec03/originals/cs329z-03-p58.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 58：CRAG。根据检索质量选择下一步。" /></figure>
+<figure class="art" id="p58-original" title="英文课件第 58 页 · 根据检索质量选择下一步"><img src="assets/slides/cs329z-03-p58.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 58：CRAG。根据检索质量选择下一步。" /></figure>
 <span lang="en">CRAG</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture03.pdf#page=58" title="查看英文课件第 58 页（PDF，新标签页）">PPT 58</a><time class="recording">1:10:51</time></div></header>
 <div>
 <h4 id="p58-title">根据检索质量选择下一步</h4>
@@ -1596,7 +1596,7 @@ CRAG 换了个做法。如果我不想改生成器，能不能在检索器和生
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p59-original" title="英文课件第 59 页 · 靠多轮搜索补齐事实"><img src="../../sources/rebuild/lec03/originals/cs329z-03-p59.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 59：Search-R1。靠多轮搜索补齐事实。" /></figure>
+<figure class="art" id="p59-original" title="英文课件第 59 页 · 靠多轮搜索补齐事实"><img src="assets/slides/cs329z-03-p59.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 59：Search-R1。靠多轮搜索补齐事实。" /></figure>
 <span lang="en">Search-R1</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture03.pdf#page=59" title="查看英文课件第 59 页（PDF，新标签页）">PPT 59</a><time class="recording">1:12:01</time></div></header>
 <div>
 <h4 id="p59-title">靠多轮搜索补齐事实</h4>
@@ -1624,7 +1624,7 @@ CRAG 换了个做法。如果我不想改生成器，能不能在检索器和生
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p60-original" title="英文课件第 60 页 · 从搜索轨迹中学习"><img src="../../sources/rebuild/lec03/originals/cs329z-03-p60.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 60：PPO · GRPO。从搜索轨迹中学习。" /></figure>
+<figure class="art" id="p60-original" title="英文课件第 60 页 · 从搜索轨迹中学习"><img src="assets/slides/cs329z-03-p60.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 60：PPO · GRPO。从搜索轨迹中学习。" /></figure>
 <span lang="en">PPO · GRPO</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture03.pdf#page=60" title="查看英文课件第 60 页（PDF，新标签页）">PPT 60</a><time class="recording">1:13:05</time></div></header>
 <div>
 <h4 id="p60-title">从搜索轨迹中学习</h4>
@@ -1656,7 +1656,7 @@ CRAG 换了个做法。如果我不想改生成器，能不能在检索器和生
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p61-original" title="英文课件第 61 页 · 问答成绩与搜索次数"><img src="../../sources/rebuild/lec03/originals/cs329z-03-p61.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 61：Search-R1。问答成绩与搜索次数。" /></figure>
+<figure class="art" id="p61-original" title="英文课件第 61 页 · 问答成绩与搜索次数"><img src="assets/slides/cs329z-03-p61.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 61：Search-R1。问答成绩与搜索次数。" /></figure>
 <span lang="en">Search-R1</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture03.pdf#page=61" title="查看英文课件第 61 页（PDF，新标签页）">PPT 61</a><time class="recording">1:14:11</time></div></header>
 <div>
 <h4 id="p61-title">问答成绩与搜索次数</h4>
@@ -1690,7 +1690,7 @@ CRAG 换了个做法。如果我不想改生成器，能不能在检索器和生
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p62-original" title="英文课件第 62 页 · 分环节定位错误"><img src="../../sources/rebuild/lec03/originals/cs329z-03-p62.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 62：Failure modes。分环节定位错误。" /></figure>
+<figure class="art" id="p62-original" title="英文课件第 62 页 · 分环节定位错误"><img src="assets/slides/cs329z-03-p62.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 62：Failure modes。分环节定位错误。" /></figure>
 <span lang="en">Failure modes</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture03.pdf#page=62" title="查看英文课件第 62 页（PDF，新标签页）">PPT 62</a><time class="recording">1:14:40</time></div></header>
 <div>
 <h4 id="p62-title">分环节定位错误</h4>
@@ -1706,7 +1706,7 @@ CRAG 换了个做法。如果我不想改生成器，能不能在检索器和生
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p63-original" title="英文课件第 63 页 · 检索、阅读与循环各会出什么错"><img src="../../sources/rebuild/lec03/originals/cs329z-03-p63.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 63：Issues with RAG。检索、阅读与循环各会出什么错。" /></figure>
+<figure class="art" id="p63-original" title="英文课件第 63 页 · 检索、阅读与循环各会出什么错"><img src="assets/slides/cs329z-03-p63.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 63：Issues with RAG。检索、阅读与循环各会出什么错。" /></figure>
 <span lang="en">Issues with RAG</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture03.pdf#page=63" title="查看英文课件第 63 页（PDF，新标签页）">PPT 63</a><time class="recording">1:14:46</time></div></header>
 <div>
 <h4 id="p63-title">检索、阅读与循环各会出什么错</h4>
@@ -1738,7 +1738,7 @@ CRAG 换了个做法。如果我不想改生成器，能不能在检索器和生
 - Diyi Yang，Stanford CS329Z，Fall 2026，9 月 30 日。[课程表](https://cs329z.stanford.edu/)所列第 3 讲 [RAG + Agents 原课件](https://web.stanford.edu/class/cs329z/slides/lecture03.pdf)。编号按 PDF 的 **63 个物理页**；第 20 页之后印刷页脚跳到了 22，末页印作 64，不是又少看了一页。章节内的问答按实际讲述顺序编排，课件标出的几分钟是备课安排。
 - **录像与时间**：以页头 Stanford Online 原讲为准。原站英文人工字幕标出发言起点，区间右端用于衔接下一段，不是逐字音频边界。00:00 是片头定位，最后一个非空标记从 1:16:19 开始，1:16:26 是空标记。播放器实长约 1:16:30.54，页头按平台整秒时长显示 1:16:31。
 - **对照版本**：常青藤名校课的[英文原声、中英硬字幕版第 3 P](https://www.bilibili.com/video/BV19oWg67EKK/?p=3)仅供校读，不是官方入口。两站按整秒画面和部分转场对照，音轨只做了若干窗口的比对，不是逐字听校。点击课件块里的时间可回看相应画面；记录圈画时取画面中已经能看到它的时刻，不当作精确下笔时刻。
-- **图与原页**：左栏的 PPT 页码链接到官网原件。点图可放大。没有本机原图时，浏览器直接显示官网 PDF 的对应页；不支持内嵌 PDF 时保留英文关键词或例句。右栏是中文译注。块外是课堂译述，问答、现场说明和编者注另有标识。第 14、30、32、34、37、42、52 页的示意图依概念重绘，字母、示例矩阵和图中数字的取舍见各图说明。第 12 页的 DrQA 例子署 Chen 等（2017）；第 21 页的三种流程署 Gao 等；第 35 页的图数据示例署 Han 等；第 50 页的编码器原图署 Humeau 等。
+- **图与原页**：左栏按页展示英文课件，点图放大，点 PPT 页码打开官网原件。右栏是中文译注。块外是课堂译述，问答、现场说明和编者注另有标识。第 14、30、32、34、37、42、52 页的示意图依概念重绘，字母、示例矩阵和图中数字的取舍见各图说明。第 12 页的 DrQA 例子署 Chen 等（2017）；第 21 页的三种流程署 Gao 等；第 35 页的图数据示例署 Han 等；第 50 页的编码器原图署 Humeau 等。
 - **第 14–20 页**：Lewis 等，[Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks](https://arxiv.org/abs/2005.11401)，NeurIPS 2020，§2.1–2.5、§3.1、§4.1、§4.3。区分按序列或按词元求和、训练时固定的文档侧、问答精确匹配与出题的人评。第 14 页括注年份与课表不同，这里按会议年份。
 - **第 26–31 页**：Anthropic，[Introducing Contextual Retrieval](https://www.anthropic.com/research/contextual-retrieval)，2024，Implementing、Methodology、Performance improvements；Günther 等，[Late Chunking](https://arxiv.org/abs/2409.04701)，§3、§4.1–4.3，图区分普通切块与长文方案。
 - **第 32–38 页**：Sarthi 等，[RAPTOR](https://proceedings.iclr.cc/paper_files/paper/2024/file/8a2acd174940dbca361a6398a4f9df91-Paper-Conference.pdf)，ICLR 2024，树的构建与两种查询策略（第 32 页括注为 2025，链接是 2024 年会议版）；Edge 等，[From Local to Global](https://arxiv.org/abs/2404.16130)，§3.1.5–3.1.6，社区报告与全局问答；Malkov 与 Yashunin，[HNSW](https://arxiv.org/abs/1603.09320)，算法 1、2、4 的插入、分层搜索和选边。

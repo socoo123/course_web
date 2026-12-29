@@ -1,7 +1,7 @@
 ---
 source: Diyi Yang 主讲，Michael Ryan、John Yang 开场自述 · Stanford CS329Z · Fall 2026 · 9 月 23 日
 video: Stanford Online · DGI4vucR71w · 1:09:36
-license: 课堂按发言顺序独立译述，另作中文读图注解。在线原页由浏览器从斯坦福官网载入，未见公开整套转载授权。
+license: 课件及其中的图表归原权利人。课堂按发言顺序独立译述，另作中文读图注解。
 status: 小节依英文面板和话题分界；卡片取原讲首次可辨的全屏整秒，渐显、回翻和投影另注。第 8–10 页仅据课件，第 13 页是否投过未核。问答缺词处不作逐字引语。
 ---
 
@@ -40,7 +40,7 @@ main > .max-w-prose:has(.rag-ppt) {max-width:54rem}
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p01-original" title="英文课件第 1 页 · 什么是智能体系统？"><img src="../../sources/rebuild/lec01/originals/cs329z-01-p01.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 01：Intro to Agentic Systems。什么是智能体系统？" /></figure>
+<figure class="art" id="p01-original" title="英文课件第 1 页 · 什么是智能体系统？"><img src="assets/slides/cs329z-01-p01.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 01：Intro to Agentic Systems。什么是智能体系统？" /></figure>
 <span lang="en">Intro to Agentic Systems</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture01.pdf#page=1" title="查看英文课件第 1 页（PDF，新标签页）">PPT 01</a><time class="recording">00:06</time></div></header>
 <div>
 <h4 id="p01-title">什么是智能体系统？</h4>
@@ -56,7 +56,7 @@ main > .max-w-prose:has(.rag-ppt) {max-width:54rem}
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p02-original" title="英文课件第 2 页 · 三位共同授课人"><img src="../../sources/rebuild/lec01/originals/cs329z-01-p02.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 02：Welcome to CS329Z: Engineering AI Agents。三位共同授课人" /></figure>
+<figure class="art" id="p02-original" title="英文课件第 2 页 · 三位共同授课人"><img src="assets/slides/cs329z-01-p02.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 02：Welcome to CS329Z: Engineering AI Agents。三位共同授课人" /></figure>
 <span lang="en">Welcome to CS329Z: Engineering AI Agents</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture01.pdf#page=2" title="查看英文课件第 2 页（PDF，新标签页）">PPT 02</a><time class="recording">00:38</time></div></header>
 <div>
 <h4 id="p02-title">三位共同授课人</h4>
@@ -76,7 +76,7 @@ main > .max-w-prose:has(.rag-ppt) {max-width:54rem}
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p03-original" title="英文课件第 3 页 · 在哪儿提问，去哪儿找材料？"><img src="../../sources/rebuild/lec01/originals/cs329z-01-p03.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 03：Contact · Website · Ed Discussion。在哪儿提问，去哪儿找材料？" /></figure>
+<figure class="art" id="p03-original" title="英文课件第 3 页 · 在哪儿提问，去哪儿找材料？"><img src="assets/slides/cs329z-01-p03.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 03：Contact · Website · Ed Discussion。在哪儿提问，去哪儿找材料？" /></figure>
 <span lang="en">Contact · Website · Ed Discussion</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture01.pdf#page=3" title="查看英文课件第 3 页（PDF，新标签页）">PPT 03</a><time class="recording">01:26</time></div></header>
 <div>
 <h4 id="p03-title">在哪儿提问，去哪儿找材料？</h4>
@@ -92,7 +92,7 @@ main > .max-w-prose:has(.rag-ppt) {max-width:54rem}
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p04-original" title="英文课件第 4 页 · 今天要拆开哪几层？"><img src="../../sources/rebuild/lec01/originals/cs329z-01-p04.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 04：Lecture Overview。今天要拆开哪几层？" /></figure>
+<figure class="art" id="p04-original" title="英文课件第 4 页 · 今天要拆开哪几层？"><img src="assets/slides/cs329z-01-p04.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 04：Lecture Overview。今天要拆开哪几层？" /></figure>
 <span lang="en">Lecture Overview</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture01.pdf#page=4" title="查看英文课件第 4 页（PDF，新标签页）">PPT 04</a><time class="recording">01:56</time></div></header>
 <div>
 <h4 id="p04-title">今天要拆开哪几层？</h4>
@@ -112,7 +112,7 @@ main > .max-w-prose:has(.rag-ppt) {max-width:54rem}
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p05-original" title="英文课件第 5 页 · 为什么要把建模和系统放在同一门课？"><img src="../../sources/rebuild/lec01/originals/cs329z-01-p05.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 05：Why CS329Z: Engineering AI Agents。为什么要把建模和系统放在同一门课？" /></figure>
+<figure class="art" id="p05-original" title="英文课件第 5 页 · 为什么要把建模和系统放在同一门课？"><img src="assets/slides/cs329z-01-p05.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 05：Why CS329Z: Engineering AI Agents。为什么要把建模和系统放在同一门课？" /></figure>
 <span lang="en">Why CS329Z: Engineering AI Agents</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture01.pdf#page=5" title="查看英文课件第 5 页（PDF，新标签页）">PPT 05</a><time class="recording">02:28</time></div></header>
 <div>
 <h4 id="p05-title">为什么要把建模和系统放在同一门课？</h4>
@@ -128,7 +128,7 @@ main > .max-w-prose:has(.rag-ppt) {max-width:54rem}
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p06-original" title="英文课件第 6 页 · 先会搭，再学会改和验"><img src="../../sources/rebuild/lec01/originals/cs329z-01-p06.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 06：Foundational Basics · Week 1–5 and Beyond。先会搭，再学会改和验" /></figure>
+<figure class="art" id="p06-original" title="英文课件第 6 页 · 先会搭，再学会改和验"><img src="assets/slides/cs329z-01-p06.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 06：Foundational Basics · Week 1–5 and Beyond。先会搭，再学会改和验" /></figure>
 <span lang="en">Foundational Basics · Week 1–5 and Beyond</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture01.pdf#page=6" title="查看英文课件第 6 页（PDF，新标签页）">PPT 06</a><time class="recording">03:24</time></div></header>
 <div>
 <h4 id="p06-title">先会搭，再学会改和验</h4>
@@ -147,7 +147,7 @@ main > .max-w-prose:has(.rag-ppt) {max-width:54rem}
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p07-original" title="英文课件第 7 页 · 两组嘉宾，两个不同的考场"><img src="../../sources/rebuild/lec01/originals/cs329z-01-p07.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 07：Special Guests · Terminal-Bench and SWE-bench。两组嘉宾，两个不同的考场" /></figure>
+<figure class="art" id="p07-original" title="英文课件第 7 页 · 两组嘉宾，两个不同的考场"><img src="assets/slides/cs329z-01-p07.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 07：Special Guests · Terminal-Bench and SWE-bench。两组嘉宾，两个不同的考场" /></figure>
 <span lang="en">Special Guests · Terminal-Bench and SWE-bench</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture01.pdf#page=7" title="查看英文课件第 7 页（PDF，新标签页）">PPT 07</a><time class="recording">04:25</time></div></header>
 <div>
 <h4 id="p07-title">两组嘉宾，两个不同的考场</h4>
@@ -167,7 +167,7 @@ main > .max-w-prose:has(.rag-ppt) {max-width:54rem}
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p08-original" title="英文课件第 8 页 · 项目占四成，其余怎样分配？"><img src="../../sources/rebuild/lec01/originals/cs329z-01-p08.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 08：Class Activities。项目占四成，其余怎样分配？" /></figure>
+<figure class="art" id="p08-original" title="英文课件第 8 页 · 项目占四成，其余怎样分配？"><img src="assets/slides/cs329z-01-p08.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 08：Class Activities。项目占四成，其余怎样分配？" /></figure>
 <span lang="en">Class Activities</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture01.pdf#page=8" title="查看英文课件第 8 页（PDF，新标签页）">PPT 08</a><span>仅课件</span></div></header>
 <div>
 <h4 id="p08-title">项目占四成，其余怎样分配？</h4>
@@ -182,7 +182,7 @@ main > .max-w-prose:has(.rag-ppt) {max-width:54rem}
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p09-original" title="英文课件第 9 页 · 口头检查、论文报告与互评"><img src="../../sources/rebuild/lec01/originals/cs329z-01-p09.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 09：Clarification on Class Activities。口头检查、论文报告与互评" /></figure>
+<figure class="art" id="p09-original" title="英文课件第 9 页 · 口头检查、论文报告与互评"><img src="assets/slides/cs329z-01-p09.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 09：Clarification on Class Activities。口头检查、论文报告与互评" /></figure>
 <span lang="en">Clarification on Class Activities</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture01.pdf#page=9" title="查看英文课件第 9 页（PDF，新标签页）">PPT 09</a><span>仅课件</span></div></header>
 <div>
 <h4 id="p09-title">口头检查、论文报告与互评</h4>
@@ -197,7 +197,7 @@ main > .max-w-prose:has(.rag-ppt) {max-width:54rem}
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p10-original" title="英文课件第 10 页 · 怎样读答疑表？"><img src="../../sources/rebuild/lec01/originals/cs329z-01-p10.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 10：Instructor Office Hours。怎样读答疑表？" /></figure>
+<figure class="art" id="p10-original" title="英文课件第 10 页 · 怎样读答疑表？"><img src="assets/slides/cs329z-01-p10.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 10：Instructor Office Hours。怎样读答疑表？" /></figure>
 <span lang="en">Instructor Office Hours</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture01.pdf#page=10" title="查看英文课件第 10 页（PDF，新标签页）">PPT 10</a><span>仅课件</span></div></header>
 <div>
 <h4 id="p10-title">怎样读答疑表？</h4>
@@ -213,7 +213,7 @@ main > .max-w-prose:has(.rag-ppt) {max-width:54rem}
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p11-original" title="英文课件第 11 页 · 用 AI 学习，不把理解交出去"><img src="../../sources/rebuild/lec01/originals/cs329z-01-p11.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 11：Course Policy。用 AI 学习，不把理解交出去" /></figure>
+<figure class="art" id="p11-original" title="英文课件第 11 页 · 用 AI 学习，不把理解交出去"><img src="assets/slides/cs329z-01-p11.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 11：Course Policy。用 AI 学习，不把理解交出去" /></figure>
 <span lang="en">Course Policy</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture01.pdf#page=11" title="查看英文课件第 11 页（PDF，新标签页）">PPT 11</a><time class="recording">04:56</time></div></header>
 <div>
 <h4 id="p11-title">用 AI 学习，不把理解交出去</h4>
@@ -230,7 +230,7 @@ main > .max-w-prose:has(.rag-ppt) {max-width:54rem}
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p12-original" title="英文课件第 12 页 · 要带着哪些基础进来？"><img src="../../sources/rebuild/lec01/originals/cs329z-01-p12.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 12：Prerequisites and Compute。要带着哪些基础进来？" /></figure>
+<figure class="art" id="p12-original" title="英文课件第 12 页 · 要带着哪些基础进来？"><img src="assets/slides/cs329z-01-p12.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 12：Prerequisites and Compute。要带着哪些基础进来？" /></figure>
 <span lang="en">Prerequisites and Compute</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture01.pdf#page=12" title="查看英文课件第 12 页（PDF，新标签页）">PPT 12</a><time class="recording">05:22</time></div></header>
 <div>
 <h4 id="p12-title">要带着哪些基础进来？</h4>
@@ -246,7 +246,7 @@ main > .max-w-prose:has(.rag-ppt) {max-width:54rem}
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p13-original" title="英文课件第 13 页 · 候补同学还能看到什么？"><img src="../../sources/rebuild/lec01/originals/cs329z-01-p13.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 13：Enrollment and Waitlist。候补同学还能看到什么？" /></figure>
+<figure class="art" id="p13-original" title="英文课件第 13 页 · 候补同学还能看到什么？"><img src="assets/slides/cs329z-01-p13.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 13：Enrollment and Waitlist。候补同学还能看到什么？" /></figure>
 <span lang="en">Enrollment and Waitlist</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture01.pdf#page=13" title="查看英文课件第 13 页（PDF，新标签页）">PPT 13</a><span>投影未核</span></div></header>
 <div>
 <h4 id="p13-title">候补同学还能看到什么？</h4>
@@ -265,7 +265,7 @@ main > .max-w-prose:has(.rag-ppt) {max-width:54rem}
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p14-original" title="英文课件第 14 页 · 作业往右，考试为什么往左？"><img src="../../sources/rebuild/lec01/originals/cs329z-01-p14.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 14：Homework Score vs. Exam Score。作业往右，考试为什么往左？" /></figure>
+<figure class="art" id="p14-original" title="英文课件第 14 页 · 作业往右，考试为什么往左？"><img src="assets/slides/cs329z-01-p14.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 14：Homework Score vs. Exam Score。作业往右，考试为什么往左？" /></figure>
 <span lang="en">Homework Score vs. Exam Score</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture01.pdf#page=14" title="查看英文课件第 14 页（PDF，新标签页）">PPT 14</a><time class="recording">06:02</time></div></header>
 <div>
 <h4 id="p14-title">作业往右，考试为什么往左？</h4>
@@ -284,7 +284,7 @@ main > .max-w-prose:has(.rag-ppt) {max-width:54rem}
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p15-original" title="英文课件第 15 页 · 交得稍快，测验却明显更低"><img src="../../sources/rebuild/lec01/originals/cs329z-01-p15.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 15：Coding Speed and Skill Formation。交得稍快，测验却明显更低" /></figure>
+<figure class="art" id="p15-original" title="英文课件第 15 页 · 交得稍快，测验却明显更低"><img src="assets/slides/cs329z-01-p15.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 15：Coding Speed and Skill Formation。交得稍快，测验却明显更低" /></figure>
 <span lang="en">Coding Speed and Skill Formation</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture01.pdf#page=15" title="查看英文课件第 15 页（PDF，新标签页）">PPT 15</a><time class="recording">07:00</time></div></header>
 <div>
 <h4 id="p15-title">交得稍快，测验却明显更低</h4>
@@ -301,7 +301,7 @@ main > .max-w-prose:has(.rag-ppt) {max-width:54rem}
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p16-original" title="英文课件第 16 页 · 你能独立说明刚才发生了什么吗？"><img src="../../sources/rebuild/lec01/originals/cs329z-01-p16.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 16：Use AI to Learn How to Learn。你能独立说明刚才发生了什么吗？" /></figure>
+<figure class="art" id="p16-original" title="英文课件第 16 页 · 你能独立说明刚才发生了什么吗？"><img src="assets/slides/cs329z-01-p16.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 16：Use AI to Learn How to Learn。你能独立说明刚才发生了什么吗？" /></figure>
 <span lang="en">Use AI to Learn How to Learn</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture01.pdf#page=16" title="查看英文课件第 16 页（PDF，新标签页）">PPT 16</a><time class="recording">07:25</time></div></header>
 <div>
 <h4 id="p16-title">你能独立说明刚才发生了什么吗？</h4>
@@ -325,7 +325,7 @@ main > .max-w-prose:has(.rag-ppt) {max-width:54rem}
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p17-original" title="英文课件第 17 页 · 先带着一个问题看这段历史"><img src="../../sources/rebuild/lec01/originals/cs329z-01-p17.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 17：Learning Objective · The Agent Loop。先带着一个问题看这段历史" /></figure>
+<figure class="art" id="p17-original" title="英文课件第 17 页 · 先带着一个问题看这段历史"><img src="assets/slides/cs329z-01-p17.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 17：Learning Objective · The Agent Loop。先带着一个问题看这段历史" /></figure>
 <span lang="en">Learning Objective · The Agent Loop</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture01.pdf#page=17" title="查看英文课件第 17 页（PDF，新标签页）">PPT 17</a><time class="recording">07:46</time></div></header>
 <div>
 <h4 id="p17-title">先带着一个问题看这段历史</h4>
@@ -341,7 +341,7 @@ main > .max-w-prose:has(.rag-ppt) {max-width:54rem}
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p18-original" title="英文课件第 18 页 · 机器人、模型、编程助手，哪一个算智能体？"><img src="../../sources/rebuild/lec01/originals/cs329z-01-p18.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 18：Agents。机器人、模型、编程助手，哪一个算智能体？" /></figure>
+<figure class="art" id="p18-original" title="英文课件第 18 页 · 机器人、模型、编程助手，哪一个算智能体？"><img src="assets/slides/cs329z-01-p18.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 18：Agents。机器人、模型、编程助手，哪一个算智能体？" /></figure>
 <span lang="en">Agents</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture01.pdf#page=18" title="查看英文课件第 18 页（PDF，新标签页）">PPT 18</a><time class="recording">08:02</time></div></header>
 <div>
 <h4 id="p18-title">机器人、模型、编程助手，哪一个算智能体？</h4>
@@ -358,7 +358,7 @@ main > .max-w-prose:has(.rag-ppt) {max-width:54rem}
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p19-original" title="英文课件第 19 页 · 先有能接消息、作响应的软件实体"><img src="../../sources/rebuild/lec01/originals/cs329z-01-p19.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 19：History of Agents · Before 1990。先有能接消息、作响应的软件实体" /></figure>
+<figure class="art" id="p19-original" title="英文课件第 19 页 · 先有能接消息、作响应的软件实体"><img src="assets/slides/cs329z-01-p19.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 19：History of Agents · Before 1990。先有能接消息、作响应的软件实体" /></figure>
 <span lang="en">History of Agents · Before 1990</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture01.pdf#page=19" title="查看英文课件第 19 页（PDF，新标签页）">PPT 19</a><time class="recording">08:18</time></div></header>
 <div>
 <h4 id="p19-title">先有能接消息、作响应的软件实体</h4>
@@ -375,7 +375,7 @@ main > .max-w-prose:has(.rag-ppt) {max-width:54rem}
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p20-original" title="英文课件第 20 页 · 从一个行动者到许多行动者"><img src="../../sources/rebuild/lec01/originals/cs329z-01-p20.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 20：Contract Net · The Society of Mind。从一个行动者到许多行动者" /></figure>
+<figure class="art" id="p20-original" title="英文课件第 20 页 · 从一个行动者到许多行动者"><img src="assets/slides/cs329z-01-p20.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 20：Contract Net · The Society of Mind。从一个行动者到许多行动者" /></figure>
 <span lang="en">Contract Net · The Society of Mind</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture01.pdf#page=20" title="查看英文课件第 20 页（PDF，新标签页）">PPT 20</a><time class="recording">09:07</time></div></header>
 <div>
 <h4 id="p20-title">从一个行动者到许多行动者</h4>
@@ -392,7 +392,7 @@ main > .max-w-prose:has(.rag-ppt) {max-width:54rem}
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p21-original" title="英文课件第 21 页 · 用什么特征认出智能体？"><img src="../../sources/rebuild/lec01/originals/cs329z-01-p21.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 21：History of Agents · The 1990s。用什么特征认出智能体？" /></figure>
+<figure class="art" id="p21-original" title="英文课件第 21 页 · 用什么特征认出智能体？"><img src="assets/slides/cs329z-01-p21.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 21：History of Agents · The 1990s。用什么特征认出智能体？" /></figure>
 <span lang="en">History of Agents · The 1990s</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture01.pdf#page=21" title="查看英文课件第 21 页（PDF，新标签页）">PPT 21</a><time class="recording">09:39</time></div></header>
 <div>
 <h4 id="p21-title">用什么特征认出智能体？</h4>
@@ -412,7 +412,7 @@ main > .max-w-prose:has(.rag-ppt) {max-width:54rem}
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p22-original" title="英文课件第 22 页 · 强化学习把动作接到反馈上"><img src="../../sources/rebuild/lec01/originals/cs329z-01-p22.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 22：History of Agents · The RL Era。强化学习把动作接到反馈上" /></figure>
+<figure class="art" id="p22-original" title="英文课件第 22 页 · 强化学习把动作接到反馈上"><img src="assets/slides/cs329z-01-p22.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 22：History of Agents · The RL Era。强化学习把动作接到反馈上" /></figure>
 <span lang="en">History of Agents · The RL Era</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture01.pdf#page=22" title="查看英文课件第 22 页（PDF，新标签页）">PPT 22</a><time class="recording">10:21</time></div></header>
 <div>
 <h4 id="p22-title">强化学习把动作接到反馈上</h4>
@@ -432,7 +432,7 @@ main > .max-w-prose:has(.rag-ppt) {max-width:54rem}
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p23-original" title="英文课件第 23 页 · 不更新权重也能换任务"><img src="../../sources/rebuild/lec01/originals/cs329z-01-p23.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 23：The LLM Era · In-context Learning。不更新权重也能换任务" /></figure>
+<figure class="art" id="p23-original" title="英文课件第 23 页 · 不更新权重也能换任务"><img src="assets/slides/cs329z-01-p23.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 23：The LLM Era · In-context Learning。不更新权重也能换任务" /></figure>
 <span lang="en">The LLM Era · In-context Learning</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture01.pdf#page=23" title="查看英文课件第 23 页（PDF，新标签页）">PPT 23</a><time class="recording">11:39</time></div></header>
 <div>
 <h4 id="p23-title">不更新权重也能换任务</h4>
@@ -452,7 +452,7 @@ main > .max-w-prose:has(.rag-ppt) {max-width:54rem}
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p24-original" title="英文课件第 24 页 · 把题目算下去，或把问题送出去"><img src="../../sources/rebuild/lec01/originals/cs329z-01-p24.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 24：Reasoning and Tool Use。把题目算下去，或把问题送出去" /></figure>
+<figure class="art" id="p24-original" title="英文课件第 24 页 · 把题目算下去，或把问题送出去"><img src="assets/slides/cs329z-01-p24.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 24：Reasoning and Tool Use。把题目算下去，或把问题送出去" /></figure>
 <span lang="en">Reasoning and Tool Use</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture01.pdf#page=24" title="查看英文课件第 24 页（PDF，新标签页）">PPT 24</a><time class="recording">12:18</time></div></header>
 <div>
 <h4 id="p24-title">把题目算下去，或把问题送出去</h4>
@@ -476,7 +476,7 @@ main > .max-w-prose:has(.rag-ppt) {max-width:54rem}
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p25-original" title="英文课件第 25 页 · 五个时间点解决的是五件不同的事"><img src="../../sources/rebuild/lec01/originals/cs329z-01-p25.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 25：The Emergence of “Agents”。五个时间点解决的是五件不同的事" /></figure>
+<figure class="art" id="p25-original" title="英文课件第 25 页 · 五个时间点解决的是五件不同的事"><img src="assets/slides/cs329z-01-p25.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 25：The Emergence of “Agents”。五个时间点解决的是五件不同的事" /></figure>
 <span lang="en">The Emergence of “Agents”</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture01.pdf#page=25" title="查看英文课件第 25 页（PDF，新标签页）">PPT 25</a><time class="recording">14:08</time></div></header>
 <div>
 <h4 id="p25-title">五个时间点解决的是五件不同的事</h4>
@@ -500,7 +500,7 @@ main > .max-w-prose:has(.rag-ppt) {max-width:54rem}
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p26-original" title="英文课件第 26 页 · 基础模型变强，为什么考题也换了？"><img src="../../sources/rebuild/lec01/originals/cs329z-01-p26.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 26：Model Capability。基础模型变强，为什么考题也换了？" /></figure>
+<figure class="art" id="p26-original" title="英文课件第 26 页 · 基础模型变强，为什么考题也换了？"><img src="assets/slides/cs329z-01-p26.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 26：Model Capability。基础模型变强，为什么考题也换了？" /></figure>
 <span lang="en">Model Capability</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture01.pdf#page=26" title="查看英文课件第 26 页（PDF，新标签页）">PPT 26</a><time class="recording">16:38</time></div></header>
 <div>
 <h4 id="p26-title">基础模型变强，为什么考题也换了？</h4>
@@ -519,7 +519,7 @@ main > .max-w-prose:has(.rag-ppt) {max-width:54rem}
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p27-original" title="英文课件第 27 页 · 榜单在上升，同一模型多花钱也会变强吗？"><img src="../../sources/rebuild/lec01/originals/cs329z-01-p27.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 27：Agentic Capability。榜单在上升，同一模型多花钱也会变强吗？" /></figure>
+<figure class="art" id="p27-original" title="英文课件第 27 页 · 榜单在上升，同一模型多花钱也会变强吗？"><img src="assets/slides/cs329z-01-p27.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 27：Agentic Capability。榜单在上升，同一模型多花钱也会变强吗？" /></figure>
 <span lang="en">Agentic Capability</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture01.pdf#page=27" title="查看英文课件第 27 页（PDF，新标签页）">PPT 27</a><time class="recording">17:51</time></div></header>
 <div>
 <h4 id="p27-title">榜单在上升，同一模型多花钱也会变强吗？</h4>
@@ -539,7 +539,7 @@ main > .max-w-prose:has(.rag-ppt) {max-width:54rem}
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p28-original" title="英文课件第 28 页 · 下一步：打开系统看里面"><img src="../../sources/rebuild/lec01/originals/cs329z-01-p28.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 28：Lecture Overview · Agent Architectures。下一步：打开系统看里面" /></figure>
+<figure class="art" id="p28-original" title="英文课件第 28 页 · 下一步：打开系统看里面"><img src="assets/slides/cs329z-01-p28.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 28：Lecture Overview · Agent Architectures。下一步：打开系统看里面" /></figure>
 <span lang="en">Lecture Overview · Agent Architectures</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture01.pdf#page=28" title="查看英文课件第 28 页（PDF，新标签页）">PPT 28</a><time class="recording">19:04</time></div></header>
 <div>
 <h4 id="p28-title">下一步：打开系统看里面</h4>
@@ -575,7 +575,7 @@ main > .max-w-prose:has(.rag-ppt) {max-width:54rem}
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p29-original" title="英文课件第 29 页 · 一次找胡椒瓶的记录，怎样读出五个部件？"><img src="../../sources/rebuild/lec01/originals/cs329z-01-p29.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 29：Anatomy of an Agent。一次找胡椒瓶的记录，怎样读出五个部件？" /></figure>
+<figure class="art" id="p29-original" title="英文课件第 29 页 · 一次找胡椒瓶的记录，怎样读出五个部件？"><img src="assets/slides/cs329z-01-p29.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 29：Anatomy of an Agent。一次找胡椒瓶的记录，怎样读出五个部件？" /></figure>
 <span lang="en">Anatomy of an Agent</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture01.pdf#page=29" title="查看英文课件第 29 页（PDF，新标签页）">PPT 29</a><time class="recording">22:02</time></div></header>
 <div>
 <h4 id="p29-title">一次找胡椒瓶的记录，怎样读出五个部件？</h4>
@@ -599,7 +599,7 @@ main > .max-w-prose:has(.rag-ppt) {max-width:54rem}
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p30-original" title="英文课件第 30 页 · 把一次行动接回下一轮判断"><img src="../../sources/rebuild/lec01/originals/cs329z-01-p30.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 30：Agents: Key Components。把一次行动接回下一轮判断" /></figure>
+<figure class="art" id="p30-original" title="英文课件第 30 页 · 把一次行动接回下一轮判断"><img src="assets/slides/cs329z-01-p30.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 30：Agents: Key Components。把一次行动接回下一轮判断" /></figure>
 <span lang="en">Agents: Key Components</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture01.pdf#page=30" title="查看英文课件第 30 页（PDF，新标签页）">PPT 30</a><time class="recording">23:20</time></div></header>
 <div>
 <h4 id="p30-title">把一次行动接回下一轮判断</h4>
@@ -629,7 +629,7 @@ main > .max-w-prose:has(.rag-ppt) {max-width:54rem}
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p31-original" title="英文课件第 31 页 · 换一套词，能找到同一条回路吗？"><img src="../../sources/rebuild/lec01/originals/cs329z-01-p31.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 31：Similar Definitions of Agents。换一套词，能找到同一条回路吗？" /></figure>
+<figure class="art" id="p31-original" title="英文课件第 31 页 · 换一套词，能找到同一条回路吗？"><img src="assets/slides/cs329z-01-p31.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 31：Similar Definitions of Agents。换一套词，能找到同一条回路吗？" /></figure>
 <span lang="en">Similar Definitions of Agents</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture01.pdf#page=31" title="查看英文课件第 31 页（PDF，新标签页）">PPT 31</a><time class="recording">27:16</time></div></header>
 <div>
 <h4 id="p31-title">换一套词，能找到同一条回路吗？</h4>
@@ -650,7 +650,7 @@ main > .max-w-prose:has(.rag-ppt) {max-width:54rem}
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p32-original" title="英文课件第 32 页 · 先看左上角：怎样从大目标挑出眼前这一步？"><img src="../../sources/rebuild/lec01/originals/cs329z-01-p32.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 32：Planning and Reasoning。先看左上角：怎样从大目标挑出眼前这一步？" /></figure>
+<figure class="art" id="p32-original" title="英文课件第 32 页 · 先看左上角：怎样从大目标挑出眼前这一步？"><img src="assets/slides/cs329z-01-p32.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 32：Planning and Reasoning。先看左上角：怎样从大目标挑出眼前这一步？" /></figure>
 <span lang="en">Planning and Reasoning</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture01.pdf#page=32" title="查看英文课件第 32 页（PDF，新标签页）">PPT 32</a><time class="recording">28:08</time></div></header>
 <div>
 <h4 id="p32-title">先看左上角：怎样从大目标挑出眼前这一步？</h4>
@@ -667,7 +667,7 @@ main > .max-w-prose:has(.rag-ppt) {max-width:54rem}
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p33-original" title="英文课件第 33 页 · 人的心智、模型的文字、系统的状态"><img src="../../sources/rebuild/lec01/originals/cs329z-01-p33.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 33：Reasoning and Planning。人的心智、模型的文字、系统的状态" /></figure>
+<figure class="art" id="p33-original" title="英文课件第 33 页 · 人的心智、模型的文字、系统的状态"><img src="assets/slides/cs329z-01-p33.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 33：Reasoning and Planning。人的心智、模型的文字、系统的状态" /></figure>
 <span lang="en">Reasoning and Planning</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture01.pdf#page=33" title="查看英文课件第 33 页（PDF，新标签页）">PPT 33</a><time class="recording">28:25</time></div></header>
 <div>
 <h4 id="p33-title">人的心智、模型的文字、系统的状态</h4>
@@ -689,7 +689,7 @@ main > .max-w-prose:has(.rag-ppt) {max-width:54rem}
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p34-original" title="英文课件第 34 页 · 盐用完了，为什么往右转？"><img src="../../sources/rebuild/lec01/originals/cs329z-01-p34.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 34：Why Is Reasoning Helpful for Agents?。盐用完了，为什么往右转？" /></figure>
+<figure class="art" id="p34-original" title="英文课件第 34 页 · 盐用完了，为什么往右转？"><img src="assets/slides/cs329z-01-p34.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 34：Why Is Reasoning Helpful for Agents?。盐用完了，为什么往右转？" /></figure>
 <span lang="en">Why Is Reasoning Helpful for Agents?</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture01.pdf#page=34" title="查看英文课件第 34 页（PDF，新标签页）">PPT 34</a><time class="recording">29:37</time></div></header>
 <div>
 <h4 id="p34-title">盐用完了，为什么往右转？</h4>
@@ -713,7 +713,7 @@ main > .max-w-prose:has(.rag-ppt) {max-width:54rem}
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p35-original" title="英文课件第 35 页 · 推理链从哪一句开始走偏？"><img src="../../sources/rebuild/lec01/originals/cs329z-01-p35.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 35：Reasoning without Acting。推理链从哪一句开始走偏？" /></figure>
+<figure class="art" id="p35-original" title="英文课件第 35 页 · 推理链从哪一句开始走偏？"><img src="assets/slides/cs329z-01-p35.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 35：Reasoning without Acting。推理链从哪一句开始走偏？" /></figure>
 <span lang="en">Reasoning without Acting</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture01.pdf#page=35" title="查看英文课件第 35 页（PDF，新标签页）">PPT 35</a><time class="recording">31:11</time></div></header>
 <div>
 <h4 id="p35-title">推理链从哪一句开始走偏？</h4>
@@ -730,7 +730,7 @@ main > .max-w-prose:has(.rag-ppt) {max-width:54rem}
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p36-original" title="英文课件第 36 页 · 查不到 Front Row，就得放弃吗？"><img src="../../sources/rebuild/lec01/originals/cs329z-01-p36.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 36：ReAct · Reasoning with Acting。查不到 Front Row，就得放弃吗？" /></figure>
+<figure class="art" id="p36-original" title="英文课件第 36 页 · 查不到 Front Row，就得放弃吗？"><img src="assets/slides/cs329z-01-p36.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 36：ReAct · Reasoning with Acting。查不到 Front Row，就得放弃吗？" /></figure>
 <span lang="en">ReAct · Reasoning with Acting</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture01.pdf#page=36" title="查看英文课件第 36 页（PDF，新标签页）">PPT 36</a><time class="recording">31:40</time></div></header>
 <div>
 <h4 id="p36-title">查不到 Front Row，就得放弃吗？</h4>
@@ -756,7 +756,7 @@ main > .max-w-prose:has(.rag-ppt) {max-width:54rem}
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p37-original" title="英文课件第 37 页 · ReAct 赢了谁？“幻觉 0%”的分母是什么？"><img src="../../sources/rebuild/lec01/originals/cs329z-01-p37.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 37：Comparing ReAct with CoT and SC。ReAct 赢了谁？“幻觉 0%”的分母是什么？" /></figure>
+<figure class="art" id="p37-original" title="英文课件第 37 页 · ReAct 赢了谁？“幻觉 0%”的分母是什么？"><img src="assets/slides/cs329z-01-p37.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 37：Comparing ReAct with CoT and SC。ReAct 赢了谁？“幻觉 0%”的分母是什么？" /></figure>
 <span lang="en">Comparing ReAct with CoT and SC</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture01.pdf#page=37" title="查看英文课件第 37 页（PDF，新标签页）">PPT 37</a><time class="recording">33:14</time></div></header>
 <div>
 <h4 id="p37-title">ReAct 赢了谁？“幻觉 0%”的分母是什么？</h4>
@@ -801,7 +801,7 @@ main > .max-w-prose:has(.rag-ppt) {max-width:54rem}
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p38-original" title="英文课件第 38 页 · 让不同解法投票，票投给谁？"><img src="../../sources/rebuild/lec01/originals/cs329z-01-p38.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 38：Self-Consistency。让不同解法投票，票投给谁？" /></figure>
+<figure class="art" id="p38-original" title="英文课件第 38 页 · 让不同解法投票，票投给谁？"><img src="assets/slides/cs329z-01-p38.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 38：Self-Consistency。让不同解法投票，票投给谁？" /></figure>
 <span lang="en">Self-Consistency</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture01.pdf#page=38" title="查看英文课件第 38 页（PDF，新标签页）">PPT 38</a><time class="recording">34:23</time></div></header>
 <div>
 <h4 id="p38-title">让不同解法投票，票投给谁？</h4>
@@ -822,7 +822,7 @@ main > .max-w-prose:has(.rag-ppt) {max-width:54rem}
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p39-original" title="英文课件第 39 页 · 为什么把一次失败写成一句提示？"><img src="../../sources/rebuild/lec01/originals/cs329z-01-p39.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 39：Reflexion · Natural Language Feedback。为什么把一次失败写成一句提示？" /></figure>
+<figure class="art" id="p39-original" title="英文课件第 39 页 · 为什么把一次失败写成一句提示？"><img src="assets/slides/cs329z-01-p39.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 39：Reflexion · Natural Language Feedback。为什么把一次失败写成一句提示？" /></figure>
 <span lang="en">Reflexion · Natural Language Feedback</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture01.pdf#page=39" title="查看英文课件第 39 页（PDF，新标签页）">PPT 39</a><time class="recording">34:57</time></div></header>
 <div>
 <h4 id="p39-title">为什么把一次失败写成一句提示？</h4>
@@ -842,7 +842,7 @@ main > .max-w-prose:has(.rag-ppt) {max-width:54rem}
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p40-original" title="英文课件第 40 页 · 重试次数变多，哪类失败减少了？"><img src="../../sources/rebuild/lec01/originals/cs329z-01-p40.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 40：Reflexion · ALFWorld Trials。重试次数变多，哪类失败减少了？" /></figure>
+<figure class="art" id="p40-original" title="英文课件第 40 页 · 重试次数变多，哪类失败减少了？"><img src="assets/slides/cs329z-01-p40.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 40：Reflexion · ALFWorld Trials。重试次数变多，哪类失败减少了？" /></figure>
 <span lang="en">Reflexion · ALFWorld Trials</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture01.pdf#page=40" title="查看英文课件第 40 页（PDF，新标签页）">PPT 40</a><time class="recording">36:11</time></div></header>
 <div>
 <h4 id="p40-title">重试次数变多，哪类失败减少了？</h4>
@@ -911,7 +911,7 @@ main > .max-w-prose:has(.rag-ppt) {max-width:54rem}
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p41-original" title="英文课件第 41 页 · 同一道宝石题，为什么一个答 225，一个答 595？"><img src="../../sources/rebuild/lec01/originals/cs329z-01-p41.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 41：Multi-agent Debate · Round 1。同一道宝石题，为什么一个答 225，一个答 595？" /></figure>
+<figure class="art" id="p41-original" title="英文课件第 41 页 · 同一道宝石题，为什么一个答 225，一个答 595？"><img src="assets/slides/cs329z-01-p41.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 41：Multi-agent Debate · Round 1。同一道宝石题，为什么一个答 225，一个答 595？" /></figure>
 <span lang="en">Multi-agent Debate · Round 1</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture01.pdf#page=41" title="查看英文课件第 41 页（PDF，新标签页）">PPT 41</a><time class="recording">40:49</time></div></header>
 <div>
 <h4 id="p41-title">同一道宝石题，为什么一个答 225，一个答 595？</h4>
@@ -929,7 +929,7 @@ main > .max-w-prose:has(.rag-ppt) {max-width:54rem}
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p42-original" title="英文课件第 42 页 · 听了正确答案，第二轮为什么还错？"><img src="../../sources/rebuild/lec01/originals/cs329z-01-p42.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 42：Multi-agent Debate · Rounds 2 and 3。听了正确答案，第二轮为什么还错？" /></figure>
+<figure class="art" id="p42-original" title="英文课件第 42 页 · 听了正确答案，第二轮为什么还错？"><img src="assets/slides/cs329z-01-p42.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 42：Multi-agent Debate · Rounds 2 and 3。听了正确答案，第二轮为什么还错？" /></figure>
 <span lang="en">Multi-agent Debate · Rounds 2 and 3</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture01.pdf#page=42" title="查看英文课件第 42 页（PDF，新标签页）">PPT 42</a><time class="recording">41:17</time></div></header>
 <div>
 <h4 id="p42-title">听了正确答案，第二轮为什么还错？</h4>
@@ -953,7 +953,7 @@ main > .max-w-prose:has(.rag-ppt) {max-width:54rem}
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p43-original" title="英文课件第 43 页 · 换成分工，谁把中间结果接起来？"><img src="../../sources/rebuild/lec01/originals/cs329z-01-p43.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 43：Coordinate with Orchestrator。换成分工，谁把中间结果接起来？" /></figure>
+<figure class="art" id="p43-original" title="英文课件第 43 页 · 换成分工，谁把中间结果接起来？"><img src="assets/slides/cs329z-01-p43.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 43：Coordinate with Orchestrator。换成分工，谁把中间结果接起来？" /></figure>
 <span lang="en">Coordinate with Orchestrator</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture01.pdf#page=43" title="查看英文课件第 43 页（PDF，新标签页）">PPT 43</a><time class="recording">42:26</time></div></header>
 <div>
 <h4 id="p43-title">换成分工，谁把中间结果接起来？</h4>
@@ -974,7 +974,7 @@ main > .max-w-prose:has(.rag-ppt) {max-width:54rem}
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p44-original" title="英文课件第 44 页 · 当前动作为什么需要过去的记录？"><img src="../../sources/rebuild/lec01/originals/cs329z-01-p44.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 44：Key Components · Memory。当前动作为什么需要过去的记录？" /></figure>
+<figure class="art" id="p44-original" title="英文课件第 44 页 · 当前动作为什么需要过去的记录？"><img src="assets/slides/cs329z-01-p44.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 44：Key Components · Memory。当前动作为什么需要过去的记录？" /></figure>
 <span lang="en">Key Components · Memory</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture01.pdf#page=44" title="查看英文课件第 44 页（PDF，新标签页）">PPT 44</a><time class="recording">43:11</time></div></header>
 <div>
 <h4 id="p44-title">当前动作为什么需要过去的记录？</h4>
@@ -991,7 +991,7 @@ main > .max-w-prose:has(.rag-ppt) {max-width:54rem}
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p45-original" title="英文课件第 45 页 · 既要留下发生过的事，又要能找回有用的事"><img src="../../sources/rebuild/lec01/originals/cs329z-01-p45.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 45：The Need for Memory。既要留下发生过的事，又要能找回有用的事" /></figure>
+<figure class="art" id="p45-original" title="英文课件第 45 页 · 既要留下发生过的事，又要能找回有用的事"><img src="assets/slides/cs329z-01-p45.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 45：The Need for Memory。既要留下发生过的事，又要能找回有用的事" /></figure>
 <span lang="en">The Need for Memory</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture01.pdf#page=45" title="查看英文课件第 45 页（PDF，新标签页）">PPT 45</a><time class="recording">43:24</time></div></header>
 <div>
 <h4 id="p45-title">既要留下发生过的事，又要能找回有用的事</h4>
@@ -1014,7 +1014,7 @@ main > .max-w-prose:has(.rag-ppt) {max-width:54rem}
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p46-original" title="英文课件第 46 页 · 按记住的内容分，不按存放的位置分"><img src="../../sources/rebuild/lec01/originals/cs329z-01-p46.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 46：Different Types of Memory。按记住的内容分，不按存放的位置分" /></figure>
+<figure class="art" id="p46-original" title="英文课件第 46 页 · 按记住的内容分，不按存放的位置分"><img src="assets/slides/cs329z-01-p46.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 46：Different Types of Memory。按记住的内容分，不按存放的位置分" /></figure>
 <span lang="en">Different Types of Memory</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture01.pdf#page=46" title="查看英文课件第 46 页（PDF，新标签页）">PPT 46</a><time class="recording">44:47</time></div></header>
 <div>
 <h4 id="p46-title">按记住的内容分，不按存放的位置分</h4>
@@ -1031,7 +1031,7 @@ main > .max-w-prose:has(.rag-ppt) {max-width:54rem}
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p47-original" title="英文课件第 47 页 · 最近的事件，为什么不一定是答案？"><img src="../../sources/rebuild/lec01/originals/cs329z-01-p47.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 47：Episodic Memory。最近的事件，为什么不一定是答案？" /></figure>
+<figure class="art" id="p47-original" title="英文课件第 47 页 · 最近的事件，为什么不一定是答案？"><img src="assets/slides/cs329z-01-p47.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 47：Episodic Memory。最近的事件，为什么不一定是答案？" /></figure>
 <span lang="en">Episodic Memory</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture01.pdf#page=47" title="查看英文课件第 47 页（PDF，新标签页）">PPT 47</a><time class="recording">45:33</time></div></header>
 <div>
 <h4 id="p47-title">最近的事件，为什么不一定是答案？</h4>
@@ -1048,7 +1048,7 @@ main > .max-w-prose:has(.rag-ppt) {max-width:54rem}
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p48-original" title="英文课件第 48 页 · 怎样从一堆事件得出一个判断？"><img src="../../sources/rebuild/lec01/originals/cs329z-01-p48.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 48：Semantic Memory。怎样从一堆事件得出一个判断？" /></figure>
+<figure class="art" id="p48-original" title="英文课件第 48 页 · 怎样从一堆事件得出一个判断？"><img src="assets/slides/cs329z-01-p48.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 48：Semantic Memory。怎样从一堆事件得出一个判断？" /></figure>
 <span lang="en">Semantic Memory</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture01.pdf#page=48" title="查看英文课件第 48 页（PDF，新标签页）">PPT 48</a><time class="recording">45:47</time></div></header>
 <div>
 <h4 id="p48-title">怎样从一堆事件得出一个判断？</h4>
@@ -1064,7 +1064,7 @@ main > .max-w-prose:has(.rag-ppt) {max-width:54rem}
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p49-original" title="英文课件第 49 页 · 把“那次做成了”变成“以后可以这样做”"><img src="../../sources/rebuild/lec01/originals/cs329z-01-p49.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 49：Procedural Memory · Voyager。把“那次做成了”变成“以后可以这样做”" /></figure>
+<figure class="art" id="p49-original" title="英文课件第 49 页 · 把“那次做成了”变成“以后可以这样做”"><img src="assets/slides/cs329z-01-p49.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 49：Procedural Memory · Voyager。把“那次做成了”变成“以后可以这样做”" /></figure>
 <span lang="en">Procedural Memory · Voyager</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture01.pdf#page=49" title="查看英文课件第 49 页（PDF，新标签页）">PPT 49</a><time class="recording">46:06</time></div></header>
 <div>
 <h4 id="p49-title">把“那次做成了”变成“以后可以这样做”</h4>
@@ -1085,7 +1085,7 @@ main > .max-w-prose:has(.rag-ppt) {max-width:54rem}
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p50-original" title="英文课件第 50 页 · 模型不必把所有能力都装进参数"><img src="../../sources/rebuild/lec01/originals/cs329z-01-p50.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 50：Key Components · Tools。模型不必把所有能力都装进参数" /></figure>
+<figure class="art" id="p50-original" title="英文课件第 50 页 · 模型不必把所有能力都装进参数"><img src="assets/slides/cs329z-01-p50.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 50：Key Components · Tools。模型不必把所有能力都装进参数" /></figure>
 <span lang="en">Key Components · Tools</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture01.pdf#page=50" title="查看英文课件第 50 页（PDF，新标签页）">PPT 50</a><time class="recording">46:44</time></div></header>
 <div>
 <h4 id="p50-title">模型不必把所有能力都装进参数</h4>
@@ -1103,7 +1103,7 @@ main > .max-w-prose:has(.rag-ppt) {max-width:54rem}
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p51-original" title="英文课件第 51 页 · 一句话写到一半，什么时候该停下来查？"><img src="../../sources/rebuild/lec01/originals/cs329z-01-p51.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 51：Toolformer。一句话写到一半，什么时候该停下来查？" /></figure>
+<figure class="art" id="p51-original" title="英文课件第 51 页 · 一句话写到一半，什么时候该停下来查？"><img src="assets/slides/cs329z-01-p51.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 51：Toolformer。一句话写到一半，什么时候该停下来查？" /></figure>
 <span lang="en">Toolformer</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture01.pdf#page=51" title="查看英文课件第 51 页（PDF，新标签页）">PPT 51</a><time class="recording">46:55</time></div></header>
 <div>
 <h4 id="p51-title">一句话写到一半，什么时候该停下来查？</h4>
@@ -1124,7 +1124,7 @@ main > .max-w-prose:has(.rag-ppt) {max-width:54rem}
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p52-original" title="英文课件第 52 页 · 从五个工具扩到上千个接口，怎样找对一个？"><img src="../../sources/rebuild/lec01/originals/cs329z-01-p52.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 52：Gorilla · Many APIs。从五个工具扩到上千个接口，怎样找对一个？" /></figure>
+<figure class="art" id="p52-original" title="英文课件第 52 页 · 从五个工具扩到上千个接口，怎样找对一个？"><img src="assets/slides/cs329z-01-p52.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 52：Gorilla · Many APIs。从五个工具扩到上千个接口，怎样找对一个？" /></figure>
 <span lang="en">Gorilla · Many APIs</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture01.pdf#page=52" title="查看英文课件第 52 页（PDF，新标签页）">PPT 52</a><time class="recording">48:48</time></div></header>
 <div>
 <h4 id="p52-title">从五个工具扩到上千个接口，怎样找对一个？</h4>
@@ -1148,7 +1148,7 @@ main > .max-w-prose:has(.rag-ppt) {max-width:54rem}
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p53-original" title="英文课件第 53 页 · 能写代码、能浏览网页、能跑终端，共用什么？"><img src="../../sources/rebuild/lec01/originals/cs329z-01-p53.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 53：Skeleton of an Agent。能写代码、能浏览网页、能跑终端，共用什么？" /></figure>
+<figure class="art" id="p53-original" title="英文课件第 53 页 · 能写代码、能浏览网页、能跑终端，共用什么？"><img src="assets/slides/cs329z-01-p53.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 53：Skeleton of an Agent。能写代码、能浏览网页、能跑终端，共用什么？" /></figure>
 <span lang="en">Skeleton of an Agent</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture01.pdf#page=53" title="查看英文课件第 53 页（PDF，新标签页）">PPT 53</a><time class="recording">50:31</time></div></header>
 <div>
 <h4 id="p53-title">能写代码、能浏览网页、能跑终端，共用什么？</h4>
@@ -1166,7 +1166,7 @@ main > .max-w-prose:has(.rag-ppt) {max-width:54rem}
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p54-original" title="英文课件第 54 页 · 从单体结构走到产品组合"><img src="../../sources/rebuild/lec01/originals/cs329z-01-p54.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 54：Lecture Overview · Compound AI Systems。从单体结构走到产品组合" /></figure>
+<figure class="art" id="p54-original" title="英文课件第 54 页 · 从单体结构走到产品组合"><img src="assets/slides/cs329z-01-p54.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 54：Lecture Overview · Compound AI Systems。从单体结构走到产品组合" /></figure>
 <span lang="en">Lecture Overview · Compound AI Systems</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture01.pdf#page=54" title="查看英文课件第 54 页（PDF，新标签页）">PPT 54</a><time class="recording">51:20</time></div></header>
 <div>
 <h4 id="p54-title">从单体结构走到产品组合</h4>
@@ -1205,7 +1205,7 @@ main > .max-w-prose:has(.rag-ppt) {max-width:54rem}
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p55-original" title="英文课件第 55 页 · 把排错问题分成三层"><img src="../../sources/rebuild/lec01/originals/cs329z-01-p55.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 55：Agents: Three Layers。把排错问题分成三层" /></figure>
+<figure class="art" id="p55-original" title="英文课件第 55 页 · 把排错问题分成三层"><img src="assets/slides/cs329z-01-p55.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 55：Agents: Three Layers。把排错问题分成三层" /></figure>
 <span lang="en">Agents: Three Layers</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture01.pdf#page=55" title="查看英文课件第 55 页（PDF，新标签页）">PPT 55</a><time class="recording">54:07</time></div></header>
 <div>
 <h4 id="p55-title">把排错问题分成三层</h4>
@@ -1230,7 +1230,7 @@ main > .max-w-prose:has(.rag-ppt) {max-width:54rem}
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p56-original" title="英文课件第 56 页 · 一次生成一百万个程序，仍然可以是工作流"><img src="../../sources/rebuild/lec01/originals/cs329z-01-p56.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 56：Workflows vs. Agents: Who Decides the Steps?。一次生成一百万个程序，仍然可以是工作流" /></figure>
+<figure class="art" id="p56-original" title="英文课件第 56 页 · 一次生成一百万个程序，仍然可以是工作流"><img src="assets/slides/cs329z-01-p56.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 56：Workflows vs. Agents: Who Decides the Steps?。一次生成一百万个程序，仍然可以是工作流" /></figure>
 <span lang="en">Workflows vs. Agents: Who Decides the Steps?</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture01.pdf#page=56" title="查看英文课件第 56 页（PDF，新标签页）">PPT 56</a><time class="recording">56:00</time></div></header>
 <div>
 <h4 id="p56-title">一次生成一百万个程序，仍然可以是工作流</h4>
@@ -1256,7 +1256,7 @@ main > .max-w-prose:has(.rag-ppt) {max-width:54rem}
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p57-original" title="英文课件第 57 页 · 检索结果是怎样变成回答依据的？"><img src="../../sources/rebuild/lec01/originals/cs329z-01-p57.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 57：Retrieval Augmented Generation。检索结果是怎样变成回答依据的？" /></figure>
+<figure class="art" id="p57-original" title="英文课件第 57 页 · 检索结果是怎样变成回答依据的？"><img src="assets/slides/cs329z-01-p57.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 57：Retrieval Augmented Generation。检索结果是怎样变成回答依据的？" /></figure>
 <span lang="en">Retrieval Augmented Generation</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture01.pdf#page=57" title="查看英文课件第 57 页（PDF，新标签页）">PPT 57</a><time class="recording">58:04</time></div></header>
 <div>
 <h4 id="p57-title">检索结果是怎样变成回答依据的？</h4>
@@ -1276,7 +1276,7 @@ main > .max-w-prose:has(.rag-ppt) {max-width:54rem}
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p58-original" title="英文课件第 58 页 · 一次读文件，哪一步才真正碰到文件？"><img src="../../sources/rebuild/lec01/originals/cs329z-01-p58.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 58：Tool Use: Anatomy of a Call。一次读文件，哪一步才真正碰到文件？" /></figure>
+<figure class="art" id="p58-original" title="英文课件第 58 页 · 一次读文件，哪一步才真正碰到文件？"><img src="assets/slides/cs329z-01-p58.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 58：Tool Use: Anatomy of a Call。一次读文件，哪一步才真正碰到文件？" /></figure>
 <span lang="en">Tool Use: Anatomy of a Call</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture01.pdf#page=58" title="查看英文课件第 58 页（PDF，新标签页）">PPT 58</a><time class="recording">58:45</time></div></header>
 <div>
 <h4 id="p58-title">一次读文件，哪一步才真正碰到文件？</h4>
@@ -1299,7 +1299,7 @@ main > .max-w-prose:has(.rag-ppt) {max-width:54rem}
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p59-original" title="英文课件第 59 页 · 工具怎样才能不为每个应用重写一遍？"><img src="../../sources/rebuild/lec01/originals/cs329z-01-p59.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 59：Model Context Protocol (MCP)。工具怎样才能不为每个应用重写一遍？" /></figure>
+<figure class="art" id="p59-original" title="英文课件第 59 页 · 工具怎样才能不为每个应用重写一遍？"><img src="assets/slides/cs329z-01-p59.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 59：Model Context Protocol (MCP)。工具怎样才能不为每个应用重写一遍？" /></figure>
 <span lang="en">Model Context Protocol (MCP)</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture01.pdf#page=59" title="查看英文课件第 59 页（PDF，新标签页）">PPT 59</a><time class="recording">1:00:14</time></div></header>
 <div>
 <h4 id="p59-title">工具怎样才能不为每个应用重写一遍？</h4>
@@ -1322,7 +1322,7 @@ main > .max-w-prose:has(.rag-ppt) {max-width:54rem}
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p60-original" title="英文课件第 60 页 · 最后看成功率背后没画出来的东西"><img src="../../sources/rebuild/lec01/originals/cs329z-01-p60.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 60：Lecture Overview · Key Challenges。最后看成功率背后没画出来的东西" /></figure>
+<figure class="art" id="p60-original" title="英文课件第 60 页 · 最后看成功率背后没画出来的东西"><img src="assets/slides/cs329z-01-p60.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 60：Lecture Overview · Key Challenges。最后看成功率背后没画出来的东西" /></figure>
 <span lang="en">Lecture Overview · Key Challenges</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture01.pdf#page=60" title="查看英文课件第 60 页（PDF，新标签页）">PPT 60</a><time class="recording">1:01:09</time></div></header>
 <div>
 <h4 id="p60-title">最后看成功率背后没画出来的东西</h4>
@@ -1336,7 +1336,7 @@ main > .max-w-prose:has(.rag-ppt) {max-width:54rem}
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p61-original" title="英文课件第 61 页 · 连起来之后，什么会变难？"><img src="../../sources/rebuild/lec01/originals/cs329z-01-p61.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 61：Key Challenges in Building Agents。连起来之后，什么会变难？" /></figure>
+<figure class="art" id="p61-original" title="英文课件第 61 页 · 连起来之后，什么会变难？"><img src="assets/slides/cs329z-01-p61.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 61：Key Challenges in Building Agents。连起来之后，什么会变难？" /></figure>
 <span lang="en">Key Challenges in Building Agents</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture01.pdf#page=61" title="查看英文课件第 61 页（PDF，新标签页）">PPT 61</a><time class="recording">1:01:30</time></div></header>
 <div>
 <h4 id="p61-title">连起来之后，什么会变难？</h4>
@@ -1356,7 +1356,7 @@ main > .max-w-prose:has(.rag-ppt) {max-width:54rem}
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p62-original" title="英文课件第 62 页 · 重复、扰动、失败，各查一次"><img src="../../sources/rebuild/lec01/originals/cs329z-01-p62.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 62：Reliability vs Evaluation。重复、扰动、失败，各查一次" /></figure>
+<figure class="art" id="p62-original" title="英文课件第 62 页 · 重复、扰动、失败，各查一次"><img src="assets/slides/cs329z-01-p62.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 62：Reliability vs Evaluation。重复、扰动、失败，各查一次" /></figure>
 <span lang="en">Reliability vs Evaluation</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture01.pdf#page=62" title="查看英文课件第 62 页（PDF，新标签页）">PPT 62</a><time class="recording">1:02:07</time></div></header>
 <div>
 <h4 id="p62-title">重复、扰动、失败，各查一次</h4>
@@ -1372,7 +1372,7 @@ main > .max-w-prose:has(.rag-ppt) {max-width:54rem}
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p63-original" title="英文课件第 63 页 · 一张榜单，为什么换一列就要换名次？"><img src="../../sources/rebuild/lec01/originals/cs329z-01-p63.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 63：The Capability–Reliability Gap。一张榜单，为什么换一列就要换名次？" /></figure>
+<figure class="art" id="p63-original" title="英文课件第 63 页 · 一张榜单，为什么换一列就要换名次？"><img src="assets/slides/cs329z-01-p63.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 63：The Capability–Reliability Gap。一张榜单，为什么换一列就要换名次？" /></figure>
 <span lang="en">The Capability–Reliability Gap</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture01.pdf#page=63" title="查看英文课件第 63 页（PDF，新标签页）">PPT 63</a><time class="recording">1:02:55</time></div></header>
 <div>
 <h4 id="p63-title">一张榜单，为什么换一列就要换名次？</h4>
@@ -1390,7 +1390,7 @@ main > .max-w-prose:has(.rag-ppt) {max-width:54rem}
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p64-original" title="英文课件第 64 页 · 结果做成了，过程也合规吗？"><img src="../../sources/rebuild/lec01/originals/cs329z-01-p64.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 64：Task Completion ≠ Safety Compliance。结果做成了，过程也合规吗？" /></figure>
+<figure class="art" id="p64-original" title="英文课件第 64 页 · 结果做成了，过程也合规吗？"><img src="assets/slides/cs329z-01-p64.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 64：Task Completion ≠ Safety Compliance。结果做成了，过程也合规吗？" /></figure>
 <span lang="en">Task Completion ≠ Safety Compliance</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture01.pdf#page=64" title="查看英文课件第 64 页（PDF，新标签页）">PPT 64</a><time class="recording">1:03:27</time></div></header>
 <div>
 <h4 id="p64-title">结果做成了，过程也合规吗？</h4>
@@ -1411,7 +1411,7 @@ main > .max-w-prose:has(.rag-ppt) {max-width:54rem}
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p65-original" title="英文课件第 65 页 · 没有问过你，怎么就开始找牛奶了？"><img src="../../sources/rebuild/lec01/originals/cs329z-01-p65.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 65：Lack of Collaboration Awareness and Agency。没有问过你，怎么就开始找牛奶了？" /></figure>
+<figure class="art" id="p65-original" title="英文课件第 65 页 · 没有问过你，怎么就开始找牛奶了？"><img src="assets/slides/cs329z-01-p65.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 65：Lack of Collaboration Awareness and Agency。没有问过你，怎么就开始找牛奶了？" /></figure>
 <span lang="en">Lack of Collaboration Awareness and Agency</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture01.pdf#page=65" title="查看英文课件第 65 页（PDF，新标签页）">PPT 65</a><time class="recording">1:03:51</time></div></header>
 <div>
 <h4 id="p65-title">没有问过你，怎么就开始找牛奶了？</h4>
@@ -1434,7 +1434,7 @@ main > .max-w-prose:has(.rag-ppt) {max-width:54rem}
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p66-original" title="英文课件第 66 页 · 从干扰中恢复原任务，也要单独测"><img src="../../sources/rebuild/lec01/originals/cs329z-01-p66.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 66：Adversarial Attacks · Interruptions。从干扰中恢复原任务，也要单独测" /></figure>
+<figure class="art" id="p66-original" title="英文课件第 66 页 · 从干扰中恢复原任务，也要单独测"><img src="assets/slides/cs329z-01-p66.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 66：Adversarial Attacks · Interruptions。从干扰中恢复原任务，也要单独测" /></figure>
 <span lang="en">Adversarial Attacks · Interruptions</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture01.pdf#page=66" title="查看英文课件第 66 页（PDF，新标签页）">PPT 66</a><time class="recording">1:04:58</time></div></header>
 <div>
 <h4 id="p66-title">从干扰中恢复原任务，也要单独测</h4>
@@ -1455,7 +1455,7 @@ main > .max-w-prose:has(.rag-ppt) {max-width:54rem}
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p67-original" title="英文课件第 67 页 · 日历允许读取，周报允许发出吗？"><img src="../../sources/rebuild/lec01/originals/cs329z-01-p67.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 67：Privacy and Security Concerns。日历允许读取，周报允许发出吗？" /></figure>
+<figure class="art" id="p67-original" title="英文课件第 67 页 · 日历允许读取，周报允许发出吗？"><img src="assets/slides/cs329z-01-p67.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 67：Privacy and Security Concerns。日历允许读取，周报允许发出吗？" /></figure>
 <span lang="en">Privacy and Security Concerns</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture01.pdf#page=67" title="查看英文课件第 67 页（PDF，新标签页）">PPT 67</a><time class="recording">1:05:46</time></div></header>
 <div>
 <h4 id="p67-title">日历允许读取，周报允许发出吗？</h4>
@@ -1477,7 +1477,7 @@ main > .max-w-prose:has(.rag-ppt) {max-width:54rem}
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p68-original" title="英文课件第 68 页 · 好听的话、好看的分数，能代表目标吗？"><img src="../../sources/rebuild/lec01/originals/cs329z-01-p68.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 68：Misalignment and Sycophancy。好听的话、好看的分数，能代表目标吗？" /></figure>
+<figure class="art" id="p68-original" title="英文课件第 68 页 · 好听的话、好看的分数，能代表目标吗？"><img src="assets/slides/cs329z-01-p68.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 68：Misalignment and Sycophancy。好听的话、好看的分数，能代表目标吗？" /></figure>
 <span lang="en">Misalignment and Sycophancy</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture01.pdf#page=68" title="查看英文课件第 68 页（PDF，新标签页）">PPT 68</a><time class="recording">1:06:34</time></div></header>
 <div>
 <h4 id="p68-title">好听的话、好看的分数，能代表目标吗？</h4>
@@ -1499,7 +1499,7 @@ main > .max-w-prose:has(.rag-ppt) {max-width:54rem}
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p69-original" title="英文课件第 69 页 · 单个任务的隔离，为什么还不够？"><img src="../../sources/rebuild/lec01/originals/cs329z-01-p69.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 69：Multi-agent Collusion。单个任务的隔离，为什么还不够？" /></figure>
+<figure class="art" id="p69-original" title="英文课件第 69 页 · 单个任务的隔离，为什么还不够？"><img src="assets/slides/cs329z-01-p69.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 69：Multi-agent Collusion。单个任务的隔离，为什么还不够？" /></figure>
 <span lang="en">Multi-agent Collusion</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture01.pdf#page=69" title="查看英文课件第 69 页（PDF，新标签页）">PPT 69</a><time class="recording">1:07:39</time></div></header>
 <div>
 <h4 id="p69-title">单个任务的隔离，为什么还不够？</h4>
@@ -1516,7 +1516,7 @@ main > .max-w-prose:has(.rag-ppt) {max-width:54rem}
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p70-original" title="英文课件第 70 页 · 十多万条消息，能读成十多万次攻击吗？"><img src="../../sources/rebuild/lec01/originals/cs329z-01-p70.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 70：Hourly Message Volume。十多万条消息，能读成十多万次攻击吗？" /></figure>
+<figure class="art" id="p70-original" title="英文课件第 70 页 · 十多万条消息，能读成十多万次攻击吗？"><img src="assets/slides/cs329z-01-p70.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 70：Hourly Message Volume。十多万条消息，能读成十多万次攻击吗？" /></figure>
 <span lang="en">Hourly Message Volume</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture01.pdf#page=70" title="查看英文课件第 70 页（PDF，新标签页）">PPT 70</a><time class="recording">1:08:26</time></div></header>
 <div>
 <h4 id="p70-title">十多万条消息，能读成十多万次攻击吗？</h4>
@@ -1541,7 +1541,7 @@ main > .max-w-prose:has(.rag-ppt) {max-width:54rem}
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="art" id="p71-original" title="英文课件第 71 页 · 最后把一圈连起来"><img src="../../sources/rebuild/lec01/originals/cs329z-01-p71.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 71：Lecture Summary。最后把一圈连起来" /></figure>
+<figure class="art" id="p71-original" title="英文课件第 71 页 · 最后把一圈连起来"><img src="assets/slides/cs329z-01-p71.webp" width="1920" height="1080" alt="Stanford CS329Z · Diyi Yang · PPT 71：Lecture Summary。最后把一圈连起来" /></figure>
 <span lang="en">Lecture Summary</span><div><a href="https://web.stanford.edu/class/cs329z/slides/lecture01.pdf#page=71" title="查看英文课件第 71 页（PDF，新标签页）">PPT 71</a><time class="recording">1:09:10</time></div></header>
 <div>
 <h4 id="p71-title">最后把一圈连起来</h4>
@@ -1591,4 +1591,4 @@ main > .max-w-prose:has(.rag-ppt) {max-width:54rem}
 - 第 14 页的分布依课件所示，图注列 D. Strömberg 等 2026 年 6 月预印本；第 15 页另核 Judy Hanwen Shen、Alex Tamkin，[How AI assistance impacts the formation of coding skills](https://www.anthropic.com/research/AI-assistance-coding-skills)（2026），Study design、Results 与脚注 1。
 - 课堂图例的定位：Yao 等的 ReAct 见第 29、35–37 页；Wang 等的 Self-Consistency 见第 38 页；Shinn 等的 Reflexion 见第 39–40 页；Du 等的多智能体辩论见第 41–42 页。图中结果按本次投影片读数，不当作跨任务复现实验。
 - 风险实例按课件第 62–70 页整理：Princeton HAL、HarnessAudit-Bench、Operator 案例、Zhang 等的弹窗研究、Shao 等的 PrivacyLens、Anthropic 的奖励完整性示例和 METR／Redwood Research 的事件图。仅讨论识别风险和防护，不以口述个案代替独立事故调查。
-- 课堂、英文课件、研究图表和字幕权利归各自作者。未见整套公开再利用授权；本文为独立中文译述与图表解读，不公开分发原页缓存、截图、字幕或音视频。
+- 课堂、英文课件、研究图表和字幕权利归各自作者。本文为独立中文译述与图表解读，不公开分发课堂截图、字幕或音视频。
