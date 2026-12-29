@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="408" viewBox="0 0 480 408" role="img" aria-labelledby="title desc" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+<title id="title">同一位宽，交换三格</title>
+<desc id="desc">每格一位。FP16 是 1、5、10，BF16 是 1、8、7，FP32 是 1、8、23；下面比较它们在 1000 处的向上一步。</desc>
+<rect x="0" y="0" width="480" height="408" rx="0" fill="#f8fbfd" stroke="none" stroke-width="1.6"/>
+<rect x="16" y="17" width="5" height="45" rx="2" fill="#00695f" stroke="none" stroke-width="1.6"/>
+<text x="34" y="34" font-size="22" fill="#162f49" text-anchor="start" font-weight="700">把每一位排开</text>
+<text x="34" y="60" font-size="17" fill="#415d73" text-anchor="start" font-weight="500">灰格：符号　　蓝格：指数　　绿格：小数</text>
+<text x="17" y="107" font-size="19" fill="#162f49" text-anchor="start" font-weight="700">FP16</text>
+<rect x="101" y="87" width="9.8" height="26" rx="1.3" fill="#e5edf3" stroke="#516575" stroke-width="1"/>
+<rect x="112" y="87" width="9.8" height="26" rx="1.3" fill="#deedfc" stroke="#235993" stroke-width="1"/>
+<rect x="123" y="87" width="9.8" height="26" rx="1.3" fill="#deedfc" stroke="#235993" stroke-width="1"/>
+<rect x="134" y="87" width="9.8" height="26" rx="1.3" fill="#deedfc" stroke="#235993" stroke-width="1"/>
+<rect x="145" y="87" width="9.8" height="26" rx="1.3" fill="#deedfc" stroke="#235993" stroke-width="1"/>
+<rect x="156" y="87" width="9.8" height="26" rx="1.3" fill="#deedfc" stroke="#235993" stroke-width="1"/>
+<rect x="167" y="87" width="9.8" height="26" rx="1.3" fill="#d8f3ed" stroke="#00695f" stroke-width="1"/>
+<rect x="178" y="87" width="9.8" height="26" rx="1.3" fill="#d8f3ed" stroke="#00695f" stroke-width="1"/>
+<rect x="189" y="87" width="9.8" height="26" rx="1.3" fill="#d8f3ed" stroke="#00695f" stroke-width="1"/>
+<rect x="200" y="87" width="9.8" height="26" rx="1.3" fill="#d8f3ed" stroke="#00695f" stroke-width="1"/>
+<rect x="211" y="87" width="9.8" height="26" rx="1.3" fill="#d8f3ed" stroke="#00695f" stroke-width="1"/>
+<rect x="222" y="87" width="9.8" height="26" rx="1.3" fill="#d8f3ed" stroke="#00695f" stroke-width="1"/>
+<rect x="233" y="87" width="9.8" height="26" rx="1.3" fill="#d8f3ed" stroke="#00695f" stroke-width="1"/>
+<rect x="244" y="87" width="9.8" height="26" rx="1.3" fill="#d8f3ed" stroke="#00695f" stroke-width="1"/>
+<rect x="255" y="87" width="9.8" height="26" rx="1.3" fill="#d8f3ed" stroke="#00695f" stroke-width="1"/>
+<rect x="266" y="87" width="9.8" height="26" rx="1.3" fill="#d8f3ed" stroke="#00695f" stroke-width="1"/>
+<text x="101" y="139" font-size="17" fill="#415d73" text-anchor="start" font-weight="500">符号 1　指数 5　小数 10</text>
+<text x="17" y="184" font-size="19" fill="#162f49" text-anchor="start" font-weight="700">BF16</text>
+<rect x="101" y="164" width="9.8" height="26" rx="1.3" fill="#e5edf3" stroke="#516575" stroke-width="1"/>
+<rect x="112" y="164" width="9.8" height="26" rx="1.3" fill="#deedfc" stroke="#235993" stroke-width="1"/>
+<rect x="123" y="164" width="9.8" height="26" rx="1.3" fill="#deedfc" stroke="#235993" stroke-width="1"/>
+<rect x="134" y="164" width="9.8" height="26" rx="1.3" fill="#deedfc" stroke="#235993" stroke-width="1"/>
+<rect x="145" y="164" width="9.8" height="26" rx="1.3" fill="#deedfc" stroke="#235993" stroke-width="1"/>
+<rect x="156" y="164" width="9.8" height="26" rx="1.3" fill="#deedfc" stroke="#235993" stroke-width="1"/>
+<rect x="167" y="164" width="9.8" height="26" rx="1.3" fill="#deedfc" stroke="#235993" stroke-width="1"/>
+<rect x="178" y="164" width="9.8" height="26" rx="1.3" fill="#deedfc" stroke="#235993" stroke-width="1"/>
+<rect x="189" y="164" width="9.8" height="26" rx="1.3" fill="#deedfc" stroke="#235993" stroke-width="1"/>
+<rect x="200" y="164" width="9.8" height="26" rx="1.3" fill="#d8f3ed" stroke="#00695f" stroke-width="1"/>
+<rect x="211" y="164" width="9.8" height="26" rx="1.3" fill="#d8f3ed" stroke="#00695f" stroke-width="1"/>
+<rect x="222" y="164" width="9.8" height="26" rx="1.3" fill="#d8f3ed" stroke="#00695f" stroke-width="1"/>
+<rect x="233" y="164" width="9.8" height="26" rx="1.3" fill="#d8f3ed" stroke="#00695f" stroke-width="1"/>
+<rect x="244" y="164" width="9.8" height="26" rx="1.3" fill="#d8f3ed" stroke="#00695f" stroke-width="1"/>
+<rect x="255" y="164" width="9.8" height="26" rx="1.3" fill="#d8f3ed" stroke="#00695f" stroke-width="1"/>
+<rect x="266" y="164" width="9.8" height="26" rx="1.3" fill="#d8f3ed" stroke="#00695f" stroke-width="1"/>
+<text x="101" y="216" font-size="17" fill="#415d73" text-anchor="start" font-weight="500">符号 1　指数 8　小数 7</text>
+<text x="17" y="261" font-size="19" fill="#162f49" text-anchor="start" font-weight="700">FP32</text>
+<rect x="101" y="241" width="9.8" height="26" rx="1.3" fill="#e5edf3" stroke="#516575" stroke-width="1"/>
+<rect x="112" y="241" width="9.8" height="26" rx="1.3" fill="#deedfc" stroke="#235993" stroke-width="1"/>
+<rect x="123" y="241" width="9.8" height="26" rx="1.3" fill="#deedfc" stroke="#235993" stroke-width="1"/>
+<rect x="134" y="241" width="9.8" height="26" rx="1.3" fill="#deedfc" stroke="#235993" stroke-width="1"/>
+<rect x="145" y="241" width="9.8" height="26" rx="1.3" fill="#deedfc" stroke="#235993" stroke-width="1"/>
+<rect x="156" y="241" width="9.8" height="26" rx="1.3" fill="#deedfc" stroke="#235993" stroke-width="1"/>
+<rect x="167" y="241" width="9.8" height="26" rx="1.3" fill="#deedfc" stroke="#235993" stroke-width="1"/>
+<rect x="178" y="241" width="9.8" height="26" rx="1.3" fill="#deedfc" stroke="#235993" stroke-width="1"/>
+<rect x="189" y="241" width="9.8" height="26" rx="1.3" fill="#deedfc" stroke="#235993" stroke-width="1"/>
+<rect x="200" y="241" width="9.8" height="26" rx="1.3" fill="#d8f3ed" stroke="#00695f" stroke-width="1"/>
+<rect x="211" y="241" width="9.8" height="26" rx="1.3" fill="#d8f3ed" stroke="#00695f" stroke-width="1"/>
+<rect x="222" y="241" width="9.8" height="26" rx="1.3" fill="#d8f3ed" stroke="#00695f" stroke-width="1"/>
+<rect x="233" y="241" width="9.8" height="26" rx="1.3" fill="#d8f3ed" stroke="#00695f" stroke-width="1"/>
+<rect x="244" y="241" width="9.8" height="26" rx="1.3" fill="#d8f3ed" stroke="#00695f" stroke-width="1"/>
+<rect x="255" y="241" width="9.8" height="26" rx="1.3" fill="#d8f3ed" stroke="#00695f" stroke-width="1"/>
+<rect x="266" y="241" width="9.8" height="26" rx="1.3" fill="#d8f3ed" stroke="#00695f" stroke-width="1"/>
+<rect x="277" y="241" width="9.8" height="26" rx="1.3" fill="#d8f3ed" stroke="#00695f" stroke-width="1"/>
+<rect x="288" y="241" width="9.8" height="26" rx="1.3" fill="#d8f3ed" stroke="#00695f" stroke-width="1"/>
+<rect x="299" y="241" width="9.8" height="26" rx="1.3" fill="#d8f3ed" stroke="#00695f" stroke-width="1"/>
+<rect x="310" y="241" width="9.8" height="26" rx="1.3" fill="#d8f3ed" stroke="#00695f" stroke-width="1"/>
+<rect x="321" y="241" width="9.8" height="26" rx="1.3" fill="#d8f3ed" stroke="#00695f" stroke-width="1"/>
+<rect x="332" y="241" width="9.8" height="26" rx="1.3" fill="#d8f3ed" stroke="#00695f" stroke-width="1"/>
+<rect x="343" y="241" width="9.8" height="26" rx="1.3" fill="#d8f3ed" stroke="#00695f" stroke-width="1"/>
+<rect x="354" y="241" width="9.8" height="26" rx="1.3" fill="#d8f3ed" stroke="#00695f" stroke-width="1"/>
+<rect x="365" y="241" width="9.8" height="26" rx="1.3" fill="#d8f3ed" stroke="#00695f" stroke-width="1"/>
+<rect x="376" y="241" width="9.8" height="26" rx="1.3" fill="#d8f3ed" stroke="#00695f" stroke-width="1"/>
+<rect x="387" y="241" width="9.8" height="26" rx="1.3" fill="#d8f3ed" stroke="#00695f" stroke-width="1"/>
+<rect x="398" y="241" width="9.8" height="26" rx="1.3" fill="#d8f3ed" stroke="#00695f" stroke-width="1"/>
+<rect x="409" y="241" width="9.8" height="26" rx="1.3" fill="#d8f3ed" stroke="#00695f" stroke-width="1"/>
+<rect x="420" y="241" width="9.8" height="26" rx="1.3" fill="#d8f3ed" stroke="#00695f" stroke-width="1"/>
+<rect x="431" y="241" width="9.8" height="26" rx="1.3" fill="#d8f3ed" stroke="#00695f" stroke-width="1"/>
+<rect x="442" y="241" width="9.8" height="26" rx="1.3" fill="#d8f3ed" stroke="#00695f" stroke-width="1"/>
+<text x="101" y="293" font-size="17" fill="#415d73" text-anchor="start" font-weight="500">符号 1　指数 8　小数 23</text>
+<line x1="20" y1="310" x2="460" y2="310" stroke="#9bb0be" stroke-width="2" stroke-linecap="round"/>
+<text x="240" y="338" font-size="17" fill="#415d73" text-anchor="middle" font-weight="500">1000 处向上一步，按上面三行排序</text>
+<rect x="14" y="354" width="452" height="42" rx="7" fill="#d8f3ed" stroke="none" stroke-width="1.6"/>
+<text x="240" y="382" font-size="19" fill="#00695f" text-anchor="middle" font-weight="700">0.5　　　　4　　　　1 / 16384</text>
+</svg>

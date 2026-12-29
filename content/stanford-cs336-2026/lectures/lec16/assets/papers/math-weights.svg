@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 400" width="480" height="400" role="img" aria-labelledby="title desc" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+<title id="title">只画每个样本的局部权重 · 一组两错两对，留下、丢弃还是反向学？</title><desc id="desc">四个位置按错、错、对、对排列。图中把给定示范、筛正例、同题比较和参考代价分开，不声称这些方法现实中吃到相同样本。</desc>
+<rect x="0" y="0" width="480" height="400" rx="0" fill="#f9fbfd" stroke="#f9fbfd" stroke-width="0"/>
+<rect x="1" y="1" width="478" height="398" rx="12" fill="#f9fbfd" stroke="#a6b9c8" stroke-width="1.5"/>
+<text x="20" y="35.24" font-size="21" font-weight="600" text-anchor="start" fill="#17364d">算法改的是哪一条的权重？</text>
+<rect x="386" y="12" width="74" height="31" rx="7" fill="#edf3f7" stroke="#46657a" stroke-width="1.6"/>
+<text x="423.0" y="33.02" font-size="16" font-weight="600" text-anchor="middle" fill="#46657a">全图</text>
+<polyline points="20,54 460,54" stroke="#c8d6e1" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<rect x="53" y="73" width="82" height="33" rx="7" fill="#ffe5dc" stroke="#ae3b29" stroke-width="1.6"/>
+<text x="94.0" y="95.36" font-size="17" font-weight="600" text-anchor="middle" fill="#ae3b29">错一</text>
+<rect x="155" y="73" width="82" height="33" rx="7" fill="#ffe5dc" stroke="#ae3b29" stroke-width="1.6"/>
+<text x="196.0" y="95.36" font-size="17" font-weight="600" text-anchor="middle" fill="#ae3b29">错二</text>
+<rect x="257" y="73" width="82" height="33" rx="7" fill="#d8f3e9" stroke="#08705d" stroke-width="1.6"/>
+<text x="298.0" y="95.36" font-size="17" font-weight="600" text-anchor="middle" fill="#08705d">对一</text>
+<rect x="359" y="73" width="82" height="33" rx="7" fill="#d8f3e9" stroke="#08705d" stroke-width="1.6"/>
+<text x="400.0" y="95.36" font-size="17" font-weight="600" text-anchor="middle" fill="#08705d">对二</text>
+<polyline points="37,215 448,215" stroke="#17364d" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="21" y="220.52" font-size="16" font-weight="400" text-anchor="middle" fill="#46657a">0</text>
+<rect x="66" y="142" width="14" height="73" rx="3" fill="#1d639d" stroke="#1d639d" stroke-width="0"/>
+<rect x="168" y="142" width="14" height="73" rx="3" fill="#1d639d" stroke="#1d639d" stroke-width="0"/>
+<rect x="270" y="142" width="14" height="73" rx="3" fill="#1d639d" stroke="#1d639d" stroke-width="0"/>
+<rect x="372" y="142" width="14" height="73" rx="3" fill="#1d639d" stroke="#1d639d" stroke-width="0"/>
+<circle cx="94" cy="215" r="5" stroke="#9a570b" stroke-width="1.6" fill="#ffffff"/>
+<circle cx="196" cy="215" r="5" stroke="#9a570b" stroke-width="1.6" fill="#ffffff"/>
+<rect x="291" y="142" width="14" height="73" rx="3" fill="#9a570b" stroke="#9a570b" stroke-width="0"/>
+<rect x="393" y="142" width="14" height="73" rx="3" fill="#9a570b" stroke="#9a570b" stroke-width="0"/>
+<rect x="108" y="215" width="14" height="73" rx="3" fill="#6948a2" stroke="#6948a2" stroke-width="0"/>
+<rect x="210" y="215" width="14" height="73" rx="3" fill="#6948a2" stroke="#6948a2" stroke-width="0"/>
+<rect x="312" y="142" width="14" height="73" rx="3" fill="#6948a2" stroke="#6948a2" stroke-width="0"/>
+<rect x="414" y="142" width="14" height="73" rx="3" fill="#6948a2" stroke="#6948a2" stroke-width="0"/>
+<rect x="24.0" y="300" width="138.67" height="30" rx="7" fill="#dfedfc" stroke="#1d639d" stroke-width="1.6"/>
+<text x="93.33" y="320.18" font-size="15" font-weight="600" text-anchor="middle" fill="#1d639d">都模仿</text>
+<rect x="170.67" y="300" width="138.67" height="30" rx="7" fill="#ffedcf" stroke="#9a570b" stroke-width="1.6"/>
+<text x="240.0" y="320.18" font-size="15" font-weight="600" text-anchor="middle" fill="#9a570b">筛正例</text>
+<rect x="317.33" y="300" width="138.67" height="30" rx="7" fill="#ede6fb" stroke="#6948a2" stroke-width="1.6"/>
+<text x="386.67" y="320.18" font-size="15" font-weight="600" text-anchor="middle" fill="#6948a2">看分差</text>
+<rect x="18" y="344" width="444" height="40" rx="7" fill="#dfedfc" stroke="#1d639d" stroke-width="1.6"/>
+<text x="240.0" y="370.21" font-size="18" font-weight="600" text-anchor="middle" fill="#1d639d">筛掉错例的 0　与　保留负系数的 −1</text>
+</svg>

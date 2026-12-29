@@ -1,26 +1,48 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 760" role="img" aria-labelledby="title desc">
-<title id="title">WSD共享稳定前缀与独立退火分支</title>
-<desc id="desc">一个训练家族先warmup，再沿稳定学习率主干前进。从稳定阶段的三个checkpoint分别分支并完成decay，得到三个训练长度的终点。分支共享历史而不统计独立。不能从已经退火的短终点直接续训并当作等价的长run。</desc>
-<style>:root{color-scheme:light dark;--fg:CanvasText;--border:CanvasText;color:var(--fg)}text{fill:var(--fg);font:22px system-ui,-apple-system,"PingFang SC",sans-serif}.title{font-size:26px;font-weight:700}.small{font-size:20px}.box,.line{fill:none;stroke:var(--border);stroke-width:2}.thick{stroke-width:4}.dash{stroke-dasharray:7 6}circle{fill:var(--fg)}</style>
-<text class="title" x="28" y="42">复用稳定历史，不复用终点假设</text>
-<rect class="box" x="30" y="70" width="580" height="74" rx="10"/>
-<text x="320" y="102" text-anchor="middle">同一初始化、数据前缀与优化器历史</text>
-<text class="small" x="320" y="131" text-anchor="middle">三个终点 ≠ 三个独立随机种子</text>
-<text x="40" y="184">学习率</text>
-<path class="line" d="M70 203V395H592"/>
-<path class="line thick" d="M85 380L135 232H535"/>
-<circle cx="235" cy="232" r="6"/><circle cx="380" cy="232" r="6"/><circle cx="535" cy="232" r="6"/>
-<path class="line thick dash" d="M235 232L280 376 M380 232L425 376 M535 232L580 376"/>
-<text class="small" x="90" y="426">warmup</text>
-<text class="small" x="275" y="208">共享 stable 主干</text>
-<text class="small" x="247" y="454">每条虚线：独立完成 decay</text>
-<text class="small" x="443" y="426">已处理数据 →</text>
-<rect class="box" x="30" y="483" width="580" height="108" rx="10"/>
-<text x="52" y="520">正确分支点：稳定段 checkpoint</text>
-<text class="small" x="52" y="554">记录模型、优化器、数据位置和调度状态</text>
-<text class="small" x="52" y="580">每条分支的退火计算仍要计入成本</text>
-<rect class="box dash" x="30" y="615" width="580" height="105" rx="10"/>
-<text x="52" y="651">已退火短终点 → 直接继续训练</text>
-<text class="small" x="52" y="684">这改变了历史，不能自动等同于更长原配方。</text>
-<text class="small" x="35" y="747">原创示意；线长、坡度不代表实测或固定标准。</text>
+<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title desc" width="496" height="398" viewBox="0 0 496 398">
+<title id="title">同一条主干，三段收尾</title><desc id="desc">一条包含预热的主干延至 360M，分别从 90M、180M、360M 衰减到 100M、200M、400M。共享成本 430M，分开 700M。</desc>
+<rect width="496" height="398" fill="#ffffff"/>
+<g font-family="Arial, PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="#152e4b" stroke-linejoin="round" stroke-linecap="round">
+<rect x="1" y="1" width="494" height="396" rx="12" fill="#ffffff" stroke="#9aafc2" stroke-width="2"/>
+<rect x="20" y="18" width="6" height="21" rx="2" fill="#205aa9" stroke="#205aa9" stroke-width="0"/>
+<text x="36" y="36" text-anchor="start" font-size="21" font-weight="700" fill="#152e4b">学习率与三份终点</text>
+<text x="474" y="35" text-anchor="end" font-size="17" font-weight="600" fill="#205aa9">词元 · M</text>
+<text x="120" y="72" text-anchor="middle" font-size="17" font-weight="600" fill="#205aa9">蓝：预热和平台</text>
+<text x="362" y="72" text-anchor="middle" font-size="17" font-weight="600" fill="#006e60">绿：分别收尾</text>
+<polyline points="42,205 452,205" stroke="#455e75" stroke-width="2" fill="none"/>
+<polyline points="42,105 42,205" stroke="#455e75" stroke-width="2" fill="none"/>
+<polyline points="42,205 52.25,109 411,109" stroke="#205aa9" stroke-width="4" fill="none"/>
+<ellipse cx="134.25" cy="109" rx="5" ry="5" fill="#ffffff" stroke="#205aa9" stroke-width="2"/>
+<text x="134.25" y="96" text-anchor="middle" font-size="17" font-weight="600" fill="#205aa9">90</text>
+<ellipse cx="226.5" cy="109" rx="5" ry="5" fill="#ffffff" stroke="#205aa9" stroke-width="2"/>
+<text x="226.5" y="96" text-anchor="middle" font-size="17" font-weight="600" fill="#205aa9">180</text>
+<ellipse cx="411" cy="109" rx="5" ry="5" fill="#ffffff" stroke="#205aa9" stroke-width="2"/>
+<text x="411" y="96" text-anchor="middle" font-size="17" font-weight="600" fill="#205aa9">360</text>
+<polyline points="134.25,109 144.5,205" stroke="#006e60" stroke-width="4" fill="none"/>
+<ellipse cx="144.5" cy="205" rx="5" ry="5" fill="#006e60" stroke="#006e60" stroke-width="2"/>
+<text x="144.5" y="229" text-anchor="middle" font-size="17" font-weight="700" fill="#006e60">100</text>
+<text x="152.38" y="162" text-anchor="start" font-size="16" font-weight="600" fill="#006e60">+10</text>
+<polyline points="226.5,109 247,205" stroke="#006e60" stroke-width="4" fill="none"/>
+<ellipse cx="247" cy="205" rx="5" ry="5" fill="#006e60" stroke="#006e60" stroke-width="2"/>
+<text x="247" y="229" text-anchor="middle" font-size="17" font-weight="700" fill="#006e60">200</text>
+<text x="249.75" y="162" text-anchor="start" font-size="16" font-weight="600" fill="#006e60">+20</text>
+<polyline points="411,109 452,205" stroke="#006e60" stroke-width="4" fill="none"/>
+<ellipse cx="452" cy="205" rx="5" ry="5" fill="#006e60" stroke="#006e60" stroke-width="2"/>
+<text x="452" y="229" text-anchor="middle" font-size="17" font-weight="700" fill="#006e60">400</text>
+<text x="444.5" y="162" text-anchor="start" font-size="16" font-weight="600" fill="#006e60">+40</text>
+<text x="42" y="229" text-anchor="middle" font-size="17" font-weight="500" fill="#455e75">0</text>
+<text x="24" y="268" text-anchor="start" font-size="18" font-weight="500" fill="#152e4b">分开</text>
+<rect x="93" y="252" width="45.71" height="18" rx="1" fill="#455e75" stroke="none" stroke-width="0"/>
+<rect x="138.71" y="252" width="91.43" height="18" rx="1" fill="#9aafc2" stroke="none" stroke-width="0"/>
+<rect x="230.14" y="252" width="182.86" height="18" rx="1" fill="#455e75" stroke="none" stroke-width="0"/>
+<text x="469" y="268" text-anchor="end" font-size="18" font-weight="600" fill="#152e4b">700</text>
+<text x="24" y="311" text-anchor="start" font-size="18" font-weight="500" fill="#152e4b">共享</text>
+<rect x="93" y="295" width="320" height="18" rx="2" fill="#d5e0e9" stroke="none" stroke-width="0"/>
+<rect x="93" y="295" width="164.57" height="18" rx="1" fill="#205aa9" stroke="none" stroke-width="0"/>
+<rect x="257.57" y="295" width="4.57" height="18" rx="0" fill="#006e60" stroke="#ffffff" stroke-width="1"/>
+<rect x="262.14" y="295" width="9.14" height="18" rx="0" fill="#006e60" stroke="#ffffff" stroke-width="1"/>
+<rect x="271.29" y="295" width="18.29" height="18" rx="0" fill="#006e60" stroke="#ffffff" stroke-width="1"/>
+<text x="469" y="311" text-anchor="end" font-size="18" font-weight="600" fill="#152e4b">430</text>
+<rect x="18" y="340" width="460" height="42" rx="7" fill="#d9f5ec" stroke="none" stroke-width="0"/>
+<text x="248" y="368" text-anchor="middle" font-size="19" font-weight="600" fill="#006e60">360 + 10 + 20 + 40 = 430M</text>
+</g>
 </svg>

@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 374" width="480" height="374" role="img" aria-labelledby="ttl desc">
+<title id="ttl">同样 64 字节，发一次还是四次？ · 比较两行占住链路的长度</title>
+<desc id="desc">灰块是每次启动，彩块是实际载荷。下行很早就能交付第一份，但最后一份未必更早。</desc>
+<rect width="480" height="374" rx="12" fill="#fff"/>
+<g font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-variant-numeric="tabular-nums">
+<text x="18" y="32.5" text-anchor="start" font-size="22" font-weight="650" fill="#192f48">一条链路，两种发法</text>
+<text x="461" y="30.8" text-anchor="end" font-size="17" font-weight="500" fill="#52697c">每色块 16 B</text>
+<polyline points="18,48 462,48" stroke="#91a5b6" fill="none" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="34" y="69" width="18" height="18" rx="3" fill="#91a5b6" stroke="none" stroke-width="1.6"/>
+<text x="59" y="83.8" text-anchor="start" font-size="17" font-weight="500" fill="#192f48">启动</text>
+<rect x="123" y="69" width="18" height="18" rx="3" fill="#139081" stroke="none" stroke-width="1.6"/>
+<text x="148" y="83.8" text-anchor="start" font-size="17" font-weight="500" fill="#192f48">A</text>
+<rect x="212" y="69" width="18" height="18" rx="3" fill="#cf692d" stroke="none" stroke-width="1.6"/>
+<text x="237" y="83.8" text-anchor="start" font-size="17" font-weight="500" fill="#192f48">B</text>
+<rect x="301" y="69" width="18" height="18" rx="3" fill="#6c60ce" stroke="none" stroke-width="1.6"/>
+<text x="326" y="83.8" text-anchor="start" font-size="17" font-weight="500" fill="#192f48">C</text>
+<rect x="390" y="69" width="18" height="18" rx="3" fill="#54718a" stroke="none" stroke-width="1.6"/>
+<text x="415" y="83.8" text-anchor="start" font-size="17" font-weight="500" fill="#192f48">D</text>
+<text x="29" y="124.5" text-anchor="start" font-size="19" font-weight="650" fill="#192f48">整批</text>
+<rect x="29" y="141" width="50" height="39" rx="3" fill="#91a5b6" stroke="none" stroke-width="1.6"/>
+<rect x="80" y="141" width="50" height="39" rx="3" fill="#139081" stroke="none" stroke-width="1.6"/>
+<text x="105.5" y="166.1" text-anchor="middle" font-size="18" font-weight="650" fill="#ffffff">A</text>
+<rect x="131" y="141" width="50" height="39" rx="3" fill="#cf692d" stroke="none" stroke-width="1.6"/>
+<text x="156.5" y="166.1" text-anchor="middle" font-size="18" font-weight="650" fill="#ffffff">B</text>
+<rect x="182" y="141" width="50" height="39" rx="3" fill="#6c60ce" stroke="none" stroke-width="1.6"/>
+<text x="207.5" y="166.1" text-anchor="middle" font-size="18" font-weight="650" fill="#ffffff">C</text>
+<rect x="233" y="141" width="50" height="39" rx="3" fill="#54718a" stroke="none" stroke-width="1.6"/>
+<text x="258.5" y="166.1" text-anchor="middle" font-size="18" font-weight="650" fill="#ffffff">D</text>
+<polyline points="284,136 284,185" stroke="#54718a" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="450" y="125.1" text-anchor="end" font-size="21" font-weight="650" fill="#473ca4">5 μs</text>
+<polyline points="29,189 437,189" stroke="#91a5b6" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="29" y="236.5" text-anchor="start" font-size="19" font-weight="650" fill="#192f48">拆成四条</text>
+<rect x="29" y="253" width="50" height="39" rx="3" fill="#91a5b6" stroke="none" stroke-width="1.6"/>
+<rect x="80" y="253" width="50" height="39" rx="3" fill="#139081" stroke="none" stroke-width="1.6"/>
+<text x="105.5" y="278.1" text-anchor="middle" font-size="18" font-weight="650" fill="#ffffff">A</text>
+<rect x="131" y="253" width="50" height="39" rx="3" fill="#91a5b6" stroke="none" stroke-width="1.6"/>
+<rect x="182" y="253" width="50" height="39" rx="3" fill="#cf692d" stroke="none" stroke-width="1.6"/>
+<text x="207.5" y="278.1" text-anchor="middle" font-size="18" font-weight="650" fill="#ffffff">B</text>
+<rect x="233" y="253" width="50" height="39" rx="3" fill="#91a5b6" stroke="none" stroke-width="1.6"/>
+<rect x="284" y="253" width="50" height="39" rx="3" fill="#6c60ce" stroke="none" stroke-width="1.6"/>
+<text x="309.5" y="278.1" text-anchor="middle" font-size="18" font-weight="650" fill="#ffffff">C</text>
+<rect x="335" y="253" width="50" height="39" rx="3" fill="#91a5b6" stroke="none" stroke-width="1.6"/>
+<rect x="386" y="253" width="50" height="39" rx="3" fill="#54718a" stroke="none" stroke-width="1.6"/>
+<text x="411.5" y="278.1" text-anchor="middle" font-size="18" font-weight="650" fill="#ffffff">D</text>
+<polyline points="437,248 437,297" stroke="#54718a" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="450" y="237.1" text-anchor="end" font-size="21" font-weight="650" fill="#473ca4">8 μs</text>
+<polyline points="29,301 437,301" stroke="#91a5b6" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="18.0" y="322.5" width="444" height="41" rx="6" fill="#eaf0f6" stroke="none" stroke-width="1.7"/>
+<text x="240" y="349.5" text-anchor="middle" font-size="19" font-weight="650" fill="#192f48">每次启动 1 μs  ·  每传 16 B 再用 1 μs</text>
+</g>
+</svg>

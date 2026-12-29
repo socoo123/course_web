@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="472" height="416" viewBox="0 0 472 416" role="img" aria-labelledby="t d">
+<title id="t">同一笔 3 毫秒的通信，可见的等待有多长？ · 回看被省掉的部分</title>
+<desc id="d">短计算的串行终点 4 与重叠终点 3 相差 1，通信暴露 2 毫秒。</desc>
+<g font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,system-ui,sans-serif" font-weight="500">
+<rect x="0" y="0" width="472" height="416" rx="12" fill="#ffffff"/>
+<text x="18" y="33" text-anchor="start" font-size="21" font-weight="650" fill="#19334f">两件事都结束才开工</text>
+<text x="454" y="32" text-anchor="end" font-size="18" font-weight="650" fill="#5244b7">4 / 4</text>
+<line x1="18" y1="49" x2="454" y2="49" stroke="#c7d5e3" stroke-width="1.5" stroke-linecap="round"/>
+<rect x="33" y="66" width="19" height="14" rx="3" fill="#006e65"/>
+<text x="59" y="80" text-anchor="start" font-size="17" font-weight="550" fill="#536980">计算</text>
+<rect x="163" y="66" width="19" height="14" rx="3" fill="#5244b7"/>
+<text x="189" y="80" text-anchor="start" font-size="17" font-weight="550" fill="#536980">收集权重</text>
+<rect x="329" y="66" width="19" height="14" rx="3" fill="#b72f45"/>
+<text x="355" y="80" text-anchor="start" font-size="17" font-weight="550" fill="#536980">等待</text>
+<text x="117" y="112" text-anchor="middle" font-size="16" font-weight="550" fill="#536980">0</text>
+<line x1="117" y1="121" x2="117" y2="333" stroke="#c7d5e3" stroke-width="1" stroke-linecap="round" stroke-dasharray="5 5"/>
+<text x="156.2" y="112" text-anchor="middle" font-size="16" font-weight="550" fill="#536980">1</text>
+<line x1="156.2" y1="121" x2="156.2" y2="333" stroke="#c7d5e3" stroke-width="1" stroke-linecap="round" stroke-dasharray="5 5"/>
+<text x="195.4" y="112" text-anchor="middle" font-size="16" font-weight="550" fill="#536980">2</text>
+<line x1="195.4" y1="121" x2="195.4" y2="333" stroke="#c7d5e3" stroke-width="1" stroke-linecap="round" stroke-dasharray="5 5"/>
+<text x="234.6" y="112" text-anchor="middle" font-size="16" font-weight="550" fill="#536980">3</text>
+<line x1="234.6" y1="121" x2="234.6" y2="333" stroke="#c7d5e3" stroke-width="1" stroke-linecap="round" stroke-dasharray="5 5"/>
+<text x="273.8" y="112" text-anchor="middle" font-size="16" font-weight="550" fill="#536980">4</text>
+<line x1="273.8" y1="121" x2="273.8" y2="333" stroke="#c7d5e3" stroke-width="1" stroke-linecap="round" stroke-dasharray="5 5"/>
+<text x="313" y="112" text-anchor="middle" font-size="16" font-weight="550" fill="#536980">5</text>
+<line x1="313" y1="121" x2="313" y2="333" stroke="#c7d5e3" stroke-width="1" stroke-linecap="round" stroke-dasharray="5 5"/>
+<text x="352.2" y="112" text-anchor="middle" font-size="16" font-weight="550" fill="#536980">6</text>
+<line x1="352.2" y1="121" x2="352.2" y2="333" stroke="#c7d5e3" stroke-width="1" stroke-linecap="round" stroke-dasharray="5 5"/>
+<text x="391.4" y="112" text-anchor="middle" font-size="16" font-weight="550" fill="#536980">7</text>
+<line x1="391.4" y1="121" x2="391.4" y2="333" stroke="#c7d5e3" stroke-width="1" stroke-linecap="round" stroke-dasharray="5 5"/>
+<text x="430.6" y="112" text-anchor="middle" font-size="16" font-weight="550" fill="#536980">8</text>
+<line x1="430.6" y1="121" x2="430.6" y2="333" stroke="#c7d5e3" stroke-width="1" stroke-linecap="round" stroke-dasharray="5 5"/>
+<text x="23" y="112" text-anchor="start" font-size="17" font-weight="550" fill="#536980">毫秒</text>
+<text x="22" y="162" text-anchor="start" font-size="17" font-weight="650" fill="#19334f">先算再取</text>
+<text x="22" y="188" text-anchor="start" font-size="16" font-weight="550" fill="#b72f45">等 3 ms</text>
+<rect x="117" y="144" width="39.2" height="21" rx="4" fill="#006e65"/>
+<rect x="156.2" y="170" width="117.6" height="21" rx="4" fill="#5244b7"/>
+<text x="136.6" y="161" text-anchor="middle" font-size="16" font-weight="650" fill="#ffffff">1</text>
+<text x="215" y="187" text-anchor="middle" font-size="16" font-weight="650" fill="#ffffff">3</text>
+<rect x="157.2" y="144" width="116.6" height="21" rx="3" fill="#ffe6ea"/>
+<text x="215" y="161" text-anchor="middle" font-size="16" font-weight="650" fill="#b72f45">3</text>
+<line x1="273.8" y1="141" x2="273.8" y2="194" stroke="#536980" stroke-width="2.2" stroke-linecap="round"/>
+<circle cx="273.8" cy="142" r="4" fill="#536980"/>
+<text x="22" y="250" text-anchor="start" font-size="17" font-weight="650" fill="#19334f">提前取</text>
+<text x="22" y="276" text-anchor="start" font-size="16" font-weight="550" fill="#b72f45">等 2 ms</text>
+<rect x="117" y="232" width="39.2" height="21" rx="4" fill="#006e65"/>
+<rect x="117" y="258" width="117.6" height="21" rx="4" fill="#5244b7"/>
+<text x="136.6" y="249" text-anchor="middle" font-size="16" font-weight="650" fill="#ffffff">1</text>
+<text x="175.8" y="275" text-anchor="middle" font-size="16" font-weight="650" fill="#ffffff">3</text>
+<rect x="157.2" y="232" width="77.4" height="21" rx="3" fill="#ffe6ea"/>
+<text x="195.4" y="249" text-anchor="middle" font-size="16" font-weight="650" fill="#b72f45">2</text>
+<line x1="234.6" y1="229" x2="234.6" y2="282" stroke="#19334f" stroke-width="2.2" stroke-linecap="round"/>
+<circle cx="234.6" cy="230" r="4" fill="#19334f"/>
+<line x1="234.6" y1="307" x2="273.8" y2="307" stroke="#006e65" stroke-width="1.6" stroke-linecap="round"/>
+<line x1="234.6" y1="302" x2="234.6" y2="312" stroke="#006e65" stroke-width="1.6" stroke-linecap="round"/>
+<line x1="273.8" y1="302" x2="273.8" y2="312" stroke="#006e65" stroke-width="1.6" stroke-linecap="round"/>
+<text x="254.2" y="332" text-anchor="middle" font-size="17" font-weight="650" fill="#006e65">省 1 ms</text>
+<rect x="16" y="360" width="440" height="42" rx="7" fill="#d7f2ee"/>
+<text x="236" y="388" text-anchor="middle" font-size="19.5" font-weight="650" fill="#006e65">短计算只遮住了 1 毫秒</text>
+</g>
+</svg>

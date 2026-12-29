@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="408" viewBox="0 0 480 408" role="img" aria-labelledby="title desc" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+<title id="title">1 / 4　先把一分加在大数上</title>
+<desc id="desc">前两个输入合到上路中间结点。2049 存成 FP16 只剩 2048。</desc>
+<rect x="0" y="0" width="480" height="408" rx="0" fill="#f8fbfd" stroke="none" stroke-width="1.6"/>
+<rect x="16" y="17" width="5" height="45" rx="2" fill="#00695f" stroke="none" stroke-width="1.6"/>
+<text x="34" y="34" font-size="22" fill="#162f49" text-anchor="start" font-weight="700">FP16 · 三个加数，两棵求和树</text>
+<text x="34" y="60" font-size="17" fill="#415d73" text-anchor="start" font-weight="500">每个汇合点只做一次加法，随即写回</text>
+<rect x="18" y="86" width="91" height="32" rx="6" fill="#deedfc" stroke="#235993" stroke-width="1.6"/>
+<text x="63.5" y="107.865" font-size="17" fill="#235993" text-anchor="middle" font-weight="650">2048</text>
+<rect x="18" y="126" width="91" height="32" rx="6" fill="#efe9ff" stroke="#574686" stroke-width="1.6"/>
+<text x="63.5" y="147.865" font-size="17" fill="#574686" text-anchor="middle" font-weight="650">+1</text>
+<rect x="18" y="166" width="91" height="32" rx="6" fill="#e5edf3" stroke="#516575" stroke-width="1.6"/>
+<text x="63.5" y="187.865" font-size="17" fill="#516575" text-anchor="middle" font-weight="650">−2048</text>
+<polyline points="110,101 140,101 161.564,118.251" stroke="#a43f1a" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<polyline points="156.104,119.313 165,121 161.402,112.692 156.104,119.313" stroke="#a43f1a" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" fill="#a43f1a"/>
+<polyline points="110,141 140,141 161.564,123.749" stroke="#a43f1a" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<polyline points="161.402,129.308 165,121 156.104,122.687 161.402,129.308" stroke="#a43f1a" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" fill="#a43f1a"/>
+<rect x="169" y="103" width="98" height="36" rx="6" fill="#ffeadb" stroke="#a43f1a" stroke-width="1.6"/>
+<text x="218" y="127.555" font-size="19" fill="#a43f1a" text-anchor="middle" font-weight="650">2048</text>
+<text x="367" y="147" font-size="18" fill="#a43f1a" text-anchor="middle" font-weight="650">丢了一分</text>
+<line x1="17" y1="211" x2="463" y2="211" stroke="#9bb0be" stroke-width="2" stroke-linecap="round"/>
+<rect x="18" y="229" width="91" height="32" rx="6" fill="#deedfc" stroke="#235993" stroke-width="1.6"/>
+<text x="63.5" y="250.865" font-size="17" fill="#235993" text-anchor="middle" font-weight="650">2048</text>
+<rect x="18" y="269" width="91" height="32" rx="6" fill="#efe9ff" stroke="#574686" stroke-width="1.6"/>
+<text x="63.5" y="290.865" font-size="17" fill="#574686" text-anchor="middle" font-weight="650">+1</text>
+<rect x="18" y="309" width="91" height="32" rx="6" fill="#e5edf3" stroke="#516575" stroke-width="1.6"/>
+<text x="63.5" y="330.865" font-size="17" fill="#516575" text-anchor="middle" font-weight="650">−2048</text>
+<rect x="14" y="354" width="452" height="42" rx="7" fill="#ffeadb" stroke="none" stroke-width="1.6"/>
+<text x="240" y="382" font-size="19" fill="#a43f1a" text-anchor="middle" font-weight="700">2049 写回时舍成了 2048</text>
+</svg>

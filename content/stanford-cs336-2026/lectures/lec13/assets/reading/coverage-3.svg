@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="500" height="390" viewBox="0 0 500 390" role="img" aria-labelledby="ttl desc">
+<title id="ttl">有五条记录，为什么只覆盖 60%？ · 按地址合并再连线</title>
+<desc id="desc">A 的两个版本共用一个地址，另外还有 B、C、X。不同地址四个，与清单相交的只有 A、B、C。</desc>
+<rect width="500" height="390" fill="#ffffff"/>
+<g font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-variant-numeric="tabular-nums">
+<text x="18" y="32.48" font-size="22" text-anchor="start" font-weight="650" fill="#1b354d">先圈定五个目标地址</text>
+<text x="482" y="30.78" font-size="17" text-anchor="end" font-weight="500" fill="#465d71">两次 A，只算一格</text>
+<polyline points="17,49 483,49" fill="none" stroke="#6e879e" stroke-linejoin="round" stroke-linecap="round" stroke-width="1"/>
+<text x="19" y="84.12" font-size="18" text-anchor="start" font-weight="650" fill="#1b354d">目标</text>
+<polyline points="109,208 109,110" fill="none" stroke="#198579" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.6"/>
+<polygon points="109,110 114.06,118.63 103.94,118.63" fill="#198579"/>
+<rect x="79" y="60" width="60" height="42" rx="6" fill="#076961" stroke="#076961" stroke-width="1.5"/>
+<text x="109" y="88.14" font-size="21" text-anchor="middle" font-weight="650" fill="#ffffff">A</text>
+<polyline points="192,208 192,110" fill="none" stroke="#198579" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.6"/>
+<polygon points="192,110 197.06,118.63 186.94,118.63" fill="#198579"/>
+<rect x="162" y="60" width="60" height="42" rx="6" fill="#076961" stroke="#076961" stroke-width="1.5"/>
+<text x="192" y="88.14" font-size="21" text-anchor="middle" font-weight="650" fill="#ffffff">B</text>
+<polyline points="275,208 275,110" fill="none" stroke="#198579" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.6"/>
+<polygon points="275,110 280.06,118.63 269.94,118.63" fill="#198579"/>
+<rect x="245" y="60" width="60" height="42" rx="6" fill="#076961" stroke="#076961" stroke-width="1.5"/>
+<text x="275" y="88.14" font-size="21" text-anchor="middle" font-weight="650" fill="#ffffff">C</text>
+<rect x="328" y="60" width="60" height="42" rx="6" fill="#ffffff" stroke="#bf3f58" stroke-width="1.5" stroke-dasharray="6 5"/>
+<text x="358" y="88.14" font-size="21" text-anchor="middle" font-weight="650" fill="#96283c">D</text>
+<rect x="411" y="60" width="60" height="42" rx="6" fill="#ffffff" stroke="#bf3f58" stroke-width="1.5" stroke-dasharray="6 5"/>
+<text x="441" y="88.14" font-size="21" text-anchor="middle" font-weight="650" fill="#96283c">E</text>
+<text x="19" y="241.12" font-size="18" text-anchor="start" font-weight="650" fill="#1b354d">取得</text>
+<circle cx="109" cy="235" r="21" fill="#076961" stroke="#198579" stroke-width="2"/>
+<text x="109" y="242.14" font-size="21" text-anchor="middle" font-weight="650" fill="#ffffff">A</text>
+<text x="109" y="282.12" font-size="18" text-anchor="middle" font-weight="650" fill="#076961">× 2</text>
+<circle cx="192" cy="235" r="21" fill="#076961" stroke="#198579" stroke-width="2"/>
+<text x="192" y="242.14" font-size="21" text-anchor="middle" font-weight="650" fill="#ffffff">B</text>
+<circle cx="275" cy="235" r="21" fill="#076961" stroke="#198579" stroke-width="2"/>
+<text x="275" y="242.14" font-size="21" text-anchor="middle" font-weight="650" fill="#ffffff">C</text>
+<circle cx="358" cy="235" r="21" fill="#9a430b" stroke="#c37123" stroke-width="2"/>
+<text x="358" y="242.14" font-size="21" text-anchor="middle" font-weight="650" fill="#ffffff">X</text>
+<text x="358" y="282.12" font-size="18" text-anchor="middle" font-weight="650" fill="#9a430b">额外</text>
+<rect x="18" y="339" width="464" height="42" rx="6" fill="#d7f5ed" stroke="#198579" stroke-width="1.5"/>
+<text x="250" y="366.46" font-size="19" text-anchor="middle" font-weight="650" fill="#076961">不同地址 4 个，命中 3 个</text>
+</g>
+</svg>

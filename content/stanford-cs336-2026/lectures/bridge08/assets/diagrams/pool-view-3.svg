@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="408" viewBox="0 0 480 408" role="img" aria-labelledby="title desc" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+<title id="title">3 / 4　释放两格，不缩外框</title>
+<desc id="desc">当前张量退到两格，空闲增至三格，已保留仍是五格，峰值仍是四格。</desc>
+<rect x="0" y="0" width="480" height="408" rx="0" fill="#f8fbfd" stroke="none" stroke-width="1.6"/>
+<rect x="16" y="17" width="5" height="45" rx="2" fill="#00695f" stroke="none" stroke-width="1.6"/>
+<text x="34" y="34" font-size="22" fill="#162f49" text-anchor="start" font-weight="700">三种读数，不是三笔开销</text>
+<text x="34" y="60" font-size="17" fill="#415d73" text-anchor="start" font-weight="500">示意 · 每格 1 GiB，可单独借出与归还</text>
+<text x="33" y="103" font-size="19" fill="#162f49" text-anchor="start" font-weight="650">分配器管理 5 GiB</text>
+<rect x="29" y="119" width="422" height="84" rx="5" fill="#ffffff" stroke="#162f49" stroke-width="2"/>
+<rect x="37" y="128" width="78" height="66" rx="3" fill="#b1e4d8" stroke="#00695f" stroke-width="1.6"/>
+<text x="76" y="168" font-size="17" fill="#00695f" text-anchor="middle" font-weight="650">占用</text>
+<rect x="119" y="128" width="78" height="66" rx="3" fill="#b1e4d8" stroke="#00695f" stroke-width="1.6"/>
+<text x="158" y="168" font-size="17" fill="#00695f" text-anchor="middle" font-weight="650">占用</text>
+<rect x="201" y="128" width="78" height="66" rx="3" fill="#e5edf3" stroke="#516575" stroke-width="1.6"/>
+<text x="240" y="168" font-size="17" fill="#516575" text-anchor="middle" font-weight="650">缓存</text>
+<rect x="283" y="128" width="78" height="66" rx="3" fill="#e5edf3" stroke="#516575" stroke-width="1.6"/>
+<text x="322" y="168" font-size="17" fill="#516575" text-anchor="middle" font-weight="650">缓存</text>
+<rect x="365" y="128" width="78" height="66" rx="3" fill="#e5edf3" stroke="#516575" stroke-width="1.6"/>
+<text x="404" y="168" font-size="17" fill="#516575" text-anchor="middle" font-weight="650">缓存</text>
+<polyline points="37,208 37,216 197,216 197,208" stroke="#00695f" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<text x="33" y="240" font-size="18" fill="#00695f" text-anchor="start" font-weight="650">当前张量 2 GiB</text>
+<text x="449" y="240" font-size="17" fill="#415d73" text-anchor="end" font-weight="500">空闲 3 GiB</text>
+<text x="33" y="285" font-size="17" fill="#162f49" text-anchor="start" font-weight="650">自重置以来的峰值</text>
+<rect x="37" y="302" width="408" height="24" rx="2" fill="#ffffff" stroke="#9bb0be" stroke-width="1.6"/>
+<rect x="37" y="302" width="326" height="24" rx="2" fill="#efe9ff" stroke="#574686" stroke-width="1.6"/>
+<line x1="119" y1="302" x2="119" y2="326" stroke="#574686" stroke-width="1.4" stroke-linecap="round"/>
+<line x1="201" y1="302" x2="201" y2="326" stroke="#574686" stroke-width="1.4" stroke-linecap="round"/>
+<line x1="283" y1="302" x2="283" y2="326" stroke="#574686" stroke-width="1.4" stroke-linecap="round"/>
+<text x="449" y="285" font-size="18" fill="#574686" text-anchor="end" font-weight="650">4 GiB</text>
+<rect x="14" y="354" width="452" height="42" rx="7" fill="#d8f3ed" stroke="none" stroke-width="1.6"/>
+<text x="240" y="382" font-size="19" fill="#00695f" text-anchor="middle" font-weight="700">现在占两格，曾经最多占四格</text>
+</svg>

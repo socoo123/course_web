@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="456" height="422" viewBox="0 0 456 422" role="img" aria-labelledby="ttl desc">
+<title id="ttl">2 / 4　只把 4 交给损失</title>
+<desc id="desc">无穷大在输出处被挡住，标量损失是 4，反向给两项的信号为 0 和 1。</desc>
+<rect x="0" y="0" width="456" height="422" rx="12" fill="#F7FAFC"/>
+<rect x="18" y="18" width="5" height="43" rx="2" fill="#096A63"/>
+<text x="34" y="34.35" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif" font-size="21" font-weight="700" text-anchor="start" fill="#172F42">两条路的损失都是 4</text>
+<text x="34" y="58.6" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif" font-size="16" font-weight="500" text-anchor="start" fill="#485F70">左边从左向右算商；右边从右向左传梯度</text>
+<text x="21" y="88.95" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif" font-size="17" font-weight="700" text-anchor="start" fill="#172F42">先除后筛</text>
+<text x="155" y="88.6" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif" font-size="16" font-weight="700" text-anchor="middle" fill="#485F70">商</text>
+<text x="265" y="88.6" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif" font-size="16" font-weight="700" text-anchor="middle" fill="#624598">输入梯度</text>
+<text x="409" y="88.6" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif" font-size="16" font-weight="700" text-anchor="middle" fill="#624598">上游</text>
+<polyline points="212,77 212,187" fill="none" stroke="#B4C6D1" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="21" y="104.5" width="74" height="35" rx="7" fill="#FFE2DC" stroke="#AB3433" stroke-width="1.5"/>
+<text x="58" y="127.6" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif" font-size="16" font-weight="700" text-anchor="middle" fill="#AB3433">6 和 0</text>
+<polyline points="100,122 122.5,122" fill="none" stroke="#AB3433" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="128,122 118,127.1 118,116.9" fill="#AB3433"/>
+<text x="113" y="112.6" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif" font-size="16" font-weight="700" text-anchor="middle" fill="#485F70">÷</text>
+<rect x="132.5" y="105" width="43" height="34" rx="7" fill="#AB3433"/>
+<text x="154" y="129" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif" font-size="20" font-weight="700" text-anchor="middle" fill="#FFFFFF">∞</text>
+<polyline points="186,115 200,129" fill="none" stroke="#AB3433" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="200,115 186,129" fill="none" stroke="#AB3433" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="387" y="105.5" width="44" height="33" rx="7" fill="#EBE5F9" stroke="#624598" stroke-width="1.5"/>
+<text x="409" y="128.65" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif" font-size="19" font-weight="700" text-anchor="middle" fill="#624598">0</text>
+<rect x="21" y="150.5" width="74" height="35" rx="7" fill="#D6F2EB" stroke="#096A63" stroke-width="1.5"/>
+<text x="58" y="173.6" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif" font-size="16" font-weight="700" text-anchor="middle" fill="#096A63">8 和 2</text>
+<polyline points="100,168 122.5,168" fill="none" stroke="#096A63" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="128,168 118,173.1 118,162.9" fill="#096A63"/>
+<text x="113" y="158.6" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif" font-size="16" font-weight="700" text-anchor="middle" fill="#485F70">÷</text>
+<rect x="132.5" y="151" width="43" height="34" rx="7" fill="#096A63"/>
+<text x="154" y="175" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif" font-size="20" font-weight="700" text-anchor="middle" fill="#FFFFFF">4</text>
+<rect x="387" y="151.5" width="44" height="33" rx="7" fill="#EBE5F9" stroke="#624598" stroke-width="1.5"/>
+<text x="409" y="174.65" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif" font-size="19" font-weight="700" text-anchor="middle" fill="#624598">1</text>
+<polyline points="22,199 434,199" fill="none" stroke="#B4C6D1" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="21" y="231.95" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif" font-size="17" font-weight="700" text-anchor="start" fill="#172F42">先筛后除</text>
+<text x="155" y="231.6" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif" font-size="16" font-weight="700" text-anchor="middle" fill="#485F70">商</text>
+<text x="265" y="231.6" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif" font-size="16" font-weight="700" text-anchor="middle" fill="#624598">输入梯度</text>
+<text x="409" y="231.6" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif" font-size="16" font-weight="700" text-anchor="middle" fill="#624598">上游</text>
+<polyline points="212,220 212,330" fill="none" stroke="#B4C6D1" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="21" y="247.5" width="74" height="35" rx="7" fill="#E8EEF3" stroke="#B4C6D1" stroke-width="1.5"/>
+<text x="58" y="270.6" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif" font-size="16" font-weight="700" text-anchor="middle" fill="#485F70">6 和 0</text>
+<rect x="131" y="247.5" width="46" height="35" rx="7" fill="#FFFFFF" stroke="#B4C6D1" stroke-width="1.5" stroke-dasharray="5 4"/>
+<rect x="242" y="247.5" width="46" height="35" rx="7" fill="#FFFFFF" stroke="#B4C6D1" stroke-width="1.5" stroke-dasharray="5 4"/>
+<rect x="386" y="247.5" width="46" height="35" rx="7" fill="#FFFFFF" stroke="#B4C6D1" stroke-width="1.5" stroke-dasharray="5 4"/>
+<rect x="21" y="293.5" width="74" height="35" rx="7" fill="#E8EEF3" stroke="#B4C6D1" stroke-width="1.5"/>
+<text x="58" y="316.6" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif" font-size="16" font-weight="700" text-anchor="middle" fill="#485F70">8 和 2</text>
+<rect x="131" y="293.5" width="46" height="35" rx="7" fill="#FFFFFF" stroke="#B4C6D1" stroke-width="1.5" stroke-dasharray="5 4"/>
+<rect x="242" y="293.5" width="46" height="35" rx="7" fill="#FFFFFF" stroke="#B4C6D1" stroke-width="1.5" stroke-dasharray="5 4"/>
+<rect x="386" y="293.5" width="46" height="35" rx="7" fill="#FFFFFF" stroke="#B4C6D1" stroke-width="1.5" stroke-dasharray="5 4"/>
+<rect x="15" y="366" width="426" height="42" rx="7" fill="#FFE2DC"/>
+<text x="228" y="393.3" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif" font-size="18" font-weight="700" text-anchor="middle" fill="#AB3433">损失只取 4，传回 0 和 1</text>
+</svg>

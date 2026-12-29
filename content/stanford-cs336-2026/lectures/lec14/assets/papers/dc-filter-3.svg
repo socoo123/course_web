@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="400" viewBox="0 0 480 400" role="img" aria-labelledby="title desc" font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif">
+<title id="title">约四十万篇监督材料，怎样改变后面的选择？ · 把筛后的语料交给语言模型</title>
+<desc id="desc">表 4 的复现基线 CORE 为 27.5。困惑度过滤是 29.0，平均高位 logits 是 29.2，不能把这一列当成过滤器的置信度。</desc>
+<rect x="0" y="0" width="480" height="400" rx="0" fill="#ffffff" stroke="none" stroke-width="1.6"/>
+<text x="19" y="36.05" font-size="23" font-weight="650" fill="#19384d" text-anchor="start">表 4 · 先训分类器，再训语言模型</text>
+<polyline points="19,53 461,53" fill="none" stroke="#acbfca" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="22" y="74" width="210" height="43" rx="7" fill="#e4f0ff" stroke="#195eab" stroke-width="1.7"/>
+<text x="127" y="101.8" font-size="18" font-weight="650" fill="#195eab" text-anchor="middle">正例约 20 万</text>
+<polyline points="127,120 240,143" fill="none" stroke="#195eab" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="232.04,145.99 240,143 233.84,137.14" fill="none" stroke="#195eab" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="246" y="74" width="210" height="43" rx="7" fill="#fff0ce" stroke="#935501" stroke-width="1.7"/>
+<text x="351" y="101.8" font-size="18" font-weight="650" fill="#935501" text-anchor="middle">负例约 20 万</text>
+<polyline points="351,120 240,143" fill="none" stroke="#935501" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="246.14,137.12 240,143 247.97,145.96" fill="none" stroke="#935501" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="130" y="149" width="220" height="40" rx="7" fill="#ddf4ef" stroke="#00756d" stroke-width="1.7"/>
+<text x="240" y="175.3" font-size="18" font-weight="650" fill="#00756d" text-anchor="middle">fastText 筛选网页</text>
+<polyline points="240,192 240,205" fill="none" stroke="#00756d" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="235.48,197.8 240,205 244.52,197.8" fill="none" stroke="#00756d" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="22" y="223.6" font-size="16" font-weight="650" fill="#506b7c" text-anchor="start">1B-1x · CORE</text>
+<text x="22" y="246.6" font-size="16" font-weight="650" fill="#506b7c" text-anchor="start">复现基线</text>
+<rect x="141" y="234" width="247" height="14" rx="3" fill="#edf3f6" stroke="none" stroke-width="1.6"/>
+<rect x="141" y="234" width="212.27" height="14" rx="2" fill="#506b7c" stroke="none" stroke-width="1.6"/>
+<text x="452" y="246.95" font-size="17" font-weight="650" fill="#506b7c" text-anchor="end">27.5</text>
+<text x="22" y="272.6" font-size="16" font-weight="650" fill="#624ca3" text-anchor="start">困惑度</text>
+<rect x="141" y="260" width="247" height="14" rx="3" fill="#edf3f6" stroke="none" stroke-width="1.6"/>
+<rect x="141" y="260" width="223.84" height="14" rx="2" fill="#624ca3" stroke="none" stroke-width="1.6"/>
+<text x="452" y="272.95" font-size="17" font-weight="650" fill="#624ca3" text-anchor="end">29.0</text>
+<text x="22" y="298.6" font-size="16" font-weight="650" fill="#195eab" text-anchor="start">高位 logits</text>
+<rect x="141" y="286" width="247" height="14" rx="3" fill="#edf3f6" stroke="none" stroke-width="1.6"/>
+<rect x="141" y="286" width="225.39" height="14" rx="2" fill="#195eab" stroke="none" stroke-width="1.6"/>
+<text x="452" y="298.95" font-size="17" font-weight="650" fill="#195eab" text-anchor="end">29.2</text>
+<rect x="15" y="346" width="450" height="43" rx="8" fill="#ddf4ef" stroke="none" stroke-width="1.6"/>
+<text x="240" y="373.65" font-size="19" font-weight="650" fill="#00756d" text-anchor="middle">这些是语言模型的下游读数</text>
+</svg>

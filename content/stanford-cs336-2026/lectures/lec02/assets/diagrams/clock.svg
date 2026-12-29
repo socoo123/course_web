@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="456" height="422" viewBox="0 0 456 422" role="img" aria-labelledby="ttl desc">
+<title id="ttl">同一个四毫秒的设备任务，表上怎么能是 1、6、5？</title>
+<desc id="desc">无等待只测到提交 1 毫秒；只在末尾等连旧活算入共 6 毫秒；前后都等测到提交加执行 5 毫秒。</desc>
+<rect x="0" y="0" width="456" height="422" rx="12" fill="#F7FAFC"/>
+<rect x="18" y="18" width="5" height="43" rx="2" fill="#096A63"/>
+<text x="34" y="34.35" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif" font-size="21" font-weight="700" text-anchor="start" fill="#172F42">提交并不等于完成</text>
+<text x="34" y="58.6" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif" font-size="16" font-weight="500" text-anchor="start" fill="#485F70">灰色：旧任务　紫色：提交　蓝绿：新任务</text>
+<polyline points="35,88 35,323" fill="none" stroke="#B4C6D1" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 5"/>
+<text x="35" y="347.6" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif" font-size="16" font-weight="500" text-anchor="middle" fill="#485F70">0</text>
+<polyline points="89,88 89,323" fill="none" stroke="#B4C6D1" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 5"/>
+<text x="89" y="347.6" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif" font-size="16" font-weight="500" text-anchor="middle" fill="#485F70">1</text>
+<polyline points="143,88 143,323" fill="none" stroke="#B4C6D1" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 5"/>
+<text x="143" y="347.6" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif" font-size="16" font-weight="500" text-anchor="middle" fill="#485F70">2</text>
+<polyline points="197,88 197,323" fill="none" stroke="#B4C6D1" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 5"/>
+<text x="197" y="347.6" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif" font-size="16" font-weight="500" text-anchor="middle" fill="#485F70">3</text>
+<polyline points="251,88 251,323" fill="none" stroke="#B4C6D1" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 5"/>
+<text x="251" y="347.6" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif" font-size="16" font-weight="500" text-anchor="middle" fill="#485F70">4</text>
+<polyline points="305,88 305,323" fill="none" stroke="#B4C6D1" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 5"/>
+<text x="305" y="347.6" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif" font-size="16" font-weight="500" text-anchor="middle" fill="#485F70">5</text>
+<polyline points="359,88 359,323" fill="none" stroke="#B4C6D1" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 5"/>
+<text x="359" y="347.6" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif" font-size="16" font-weight="500" text-anchor="middle" fill="#485F70">6</text>
+<polyline points="413,88 413,323" fill="none" stroke="#B4C6D1" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 5"/>
+<text x="413" y="347.6" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif" font-size="16" font-weight="500" text-anchor="middle" fill="#485F70">7</text>
+<rect x="23" y="73" width="410" height="25" rx="0" fill="#F7FAFC"/>
+<text x="32" y="91.95" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif" font-size="17" font-weight="700" text-anchor="start" fill="#172F42">不等待</text>
+<text x="422" y="91.95" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif" font-size="17" font-weight="700" text-anchor="end" fill="#945000">1 毫秒</text>
+<rect x="35" y="109" width="108" height="22" rx="3" fill="#B4C6D1"/>
+<rect x="143" y="109" width="216" height="22" rx="3" fill="#096A63"/>
+<rect x="35" y="94" width="54" height="13" rx="3" fill="#624598"/>
+<polyline points="35,135 35,145 89,145 89,135" fill="none" stroke="#945000" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="23" y="159" width="410" height="25" rx="0" fill="#F7FAFC"/>
+<text x="32" y="177.95" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif" font-size="17" font-weight="700" text-anchor="start" fill="#172F42">只等末尾</text>
+<text x="422" y="177.95" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif" font-size="17" font-weight="700" text-anchor="end" fill="#945000">6 毫秒</text>
+<rect x="35" y="195" width="108" height="22" rx="3" fill="#B4C6D1"/>
+<rect x="143" y="195" width="216" height="22" rx="3" fill="#096A63"/>
+<rect x="35" y="180" width="54" height="13" rx="3" fill="#624598"/>
+<polyline points="35,221 35,231 359,231 359,221" fill="none" stroke="#945000" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="23" y="245" width="410" height="25" rx="0" fill="#F7FAFC"/>
+<text x="32" y="263.95" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif" font-size="17" font-weight="700" text-anchor="start" fill="#172F42">两端都等</text>
+<text x="422" y="263.95" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif" font-size="17" font-weight="700" text-anchor="end" fill="#945000">5 毫秒</text>
+<rect x="35" y="281" width="108" height="22" rx="3" fill="#B4C6D1"/>
+<rect x="197" y="281" width="216" height="22" rx="3" fill="#096A63"/>
+<rect x="143" y="266" width="54" height="13" rx="3" fill="#624598"/>
+<polyline points="143,307 143,317 413,317 413,307" fill="none" stroke="#945000" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="15" y="366" width="426" height="42" rx="7" fill="#FFE7BB"/>
+<text x="228" y="393.3" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif" font-size="18" font-weight="700" text-anchor="middle" fill="#945000">橙色括号是主机计时的区间</text>
+</svg>

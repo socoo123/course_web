@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="500" height="390" viewBox="0 0 500 390" role="img" aria-labelledby="ttl desc">
+<title id="ttl">编者图解 · 谁写答案，谁在分歧时再判断？ · 别把三种预测当成一次调用</title>
+<desc id="desc">图里用 A、B 代表选择题选项。两个系统给同一个问题作答；规则只决定谁交卷，不保证最后一定改对。</desc>
+<rect width="500" height="390" fill="#ffffff"/>
+<g font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-variant-numeric="tabular-nums">
+<text x="18" y="32.48" font-size="22" text-anchor="start" font-weight="650" fill="#1b354d">文字模型能看到什么？</text>
+<text x="482" y="30.78" font-size="17" text-anchor="end" font-weight="500" fill="#465d71">自拟选项 A、B</text>
+<polyline points="17,49 483,49" fill="none" stroke="#6e879e" stroke-linejoin="round" stroke-linecap="round" stroke-width="1"/>
+<rect x="21.5" y="63.5" width="163" height="43" rx="6" fill="#e3edf6" stroke="#547898" stroke-width="1.5"/>
+<text x="103" y="91.12" font-size="18" text-anchor="middle" font-weight="650" fill="#1b354d">题目 + 原图</text>
+<polyline points="103,110 103,140" fill="none" stroke="#547898" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.6"/>
+<polygon points="103,140 97.94,131.37 108.06,131.37" fill="#547898"/>
+<rect x="21.5" y="143" width="163" height="48" rx="6" fill="#1b354d" stroke="#1b354d" stroke-width="1.5"/>
+<text x="103" y="173.12" font-size="18" text-anchor="middle" font-weight="650" fill="#ffffff">LLaVA：B</text>
+<rect x="313.5" y="63.5" width="165" height="43" rx="6" fill="#ebe8ff" stroke="#7463cf" stroke-width="1.5"/>
+<text x="396" y="91.12" font-size="18" text-anchor="middle" font-weight="650" fill="#473a9e">只给题目</text>
+<polyline points="396,110 396,140" fill="none" stroke="#7463cf" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.6"/>
+<polygon points="396,140 390.94,131.37 401.06,131.37" fill="#7463cf"/>
+<rect x="313.5" y="143" width="165" height="48" rx="6" fill="#473a9e" stroke="#473a9e" stroke-width="1.5"/>
+<text x="396" y="172.78" font-size="17" text-anchor="middle" font-weight="650" fill="#ffffff">GPT-4：A</text>
+<polyline points="103,195 182,228" fill="none" stroke="#547898" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.6"/>
+<polygon points="182,228 172.09,229.34 175.99,220.01" fill="#547898"/>
+<polyline points="395,195 317,228" fill="none" stroke="#7463cf" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.6"/>
+<polygon points="317,228 322.98,219.98 326.92,229.29" fill="#7463cf"/>
+<rect x="135.5" y="228.5" width="229" height="43" rx="6" fill="#9a430b" stroke="#9a430b" stroke-width="1.5"/>
+<text x="250" y="256.12" font-size="18" text-anchor="middle" font-weight="650" fill="#ffffff">题目 + B + A 再判</text>
+<polyline points="250,274 250,293" fill="none" stroke="#c37123" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.6"/>
+<polygon points="250,293 244.94,284.37 255.06,284.37" fill="#c37123"/>
+<text x="250" y="318.78" font-size="17" text-anchor="middle" font-weight="650" fill="#9a430b">交评委的最终答案</text>
+<rect x="18" y="339" width="464" height="42" rx="6" fill="#d7f5ed" stroke="#198579" stroke-width="1.5"/>
+<text x="250" y="366.46" font-size="19" text-anchor="middle" font-weight="650" fill="#076961">分歧才重判；缺答时补位是另一套规则</text>
+</g>
+</svg>

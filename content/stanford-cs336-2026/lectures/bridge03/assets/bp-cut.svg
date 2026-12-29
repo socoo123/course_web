@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 446" width="480" height="446" role="img" aria-labelledby="title desc">
+<title id="title">全图 · 同为 28，回程有四种结果</title>
+<desc id="desc">四行对照中，连通两支得到 44；只接基础分得到 12；两支断开时 x.grad 为 None；接回零倍项得到数值 0。</desc>
+<g font-family="-apple-system, BlinkMacSystemFont, PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif">
+<rect x="0" y="0" width="480" height="446" rx="0" fill="#ffffff"/>
+<text x="16" y="33.48" text-anchor="start" font-size="22" font-weight="700" fill="#172e46">只画回程</text>
+<text x="464" y="32.12" text-anchor="end" font-size="18" font-weight="650" fill="#006b61">L = 28　p 的梯度 = 1</text>
+<text x="77" y="70.78" text-anchor="middle" font-size="17" font-weight="550" fill="#475e76">接法</text>
+<text x="238" y="70.78" text-anchor="middle" font-size="17" font-weight="550" fill="#475e76">回到 u 的路</text>
+<text x="404" y="70.78" text-anchor="middle" font-size="17" font-weight="550" fill="#475e76">x.grad</text>
+<rect x="10" y="78" width="460" height="76" rx="8" fill="#f1f5f9"/>
+<text x="76" y="122.12" text-anchor="middle" font-size="18" font-weight="650" fill="#172e46">两支全通</text>
+<text x="147" y="108.46" text-anchor="middle" font-size="19" font-weight="650" fill="#006b61">a</text>
+<polygon points="273,102 262.6,107.3 262.6,96.7" fill="#006b61"/>
+<polyline points="163,102 263.6,102" fill="none" stroke="#006b61" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="219" y="97.44" text-anchor="middle" font-size="16" font-weight="700" fill="#006b61">3</text>
+<text x="147" y="136.46" text-anchor="middle" font-size="19" font-weight="650" fill="#5641a4">b</text>
+<polygon points="273,130 262.6,135.3 262.6,124.7" fill="#5641a4"/>
+<polyline points="163,130 263.6,130" fill="none" stroke="#5641a4" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="219" y="125.44" text-anchor="middle" font-size="16" font-weight="700" fill="#5641a4">8</text>
+<rect x="275" y="91" width="47" height="50" rx="8" fill="#ffffff" stroke="#a6b8ca" stroke-width="1.6"/>
+<text x="298.5" y="122.8" text-anchor="middle" font-size="20" font-weight="600" fill="#172e46">u</text>
+<polygon points="359,116 349,121.1 349,110.9" fill="#006b61"/>
+<polyline points="325,116 350,116" fill="none" stroke="#006b61" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="341" y="106.44" text-anchor="middle" font-size="16" font-weight="550" fill="#006b61">×4</text>
+<rect x="362" y="92" width="92" height="48" rx="8" fill="#e0f5f0" stroke="#006b61" stroke-width="1.6"/>
+<text x="408" y="122.8" text-anchor="middle" font-size="20" font-weight="600" fill="#006b61">44</text>
+<rect x="10" y="167" width="460" height="76" rx="8" fill="#f1f5f9"/>
+<text x="76" y="211.12" text-anchor="middle" font-size="18" font-weight="650" fill="#172e46">只留基础</text>
+<text x="147" y="197.46" text-anchor="middle" font-size="19" font-weight="650" fill="#006b61">a</text>
+<polygon points="273,191 262.6,196.3 262.6,185.7" fill="#006b61"/>
+<polyline points="163,191 263.6,191" fill="none" stroke="#006b61" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="219" y="186.44" text-anchor="middle" font-size="16" font-weight="700" fill="#006b61">3</text>
+<text x="147" y="225.46" text-anchor="middle" font-size="19" font-weight="650" fill="#5641a4">b</text>
+<polygon points="194,219 183.6,224.3 183.6,213.7" fill="#5641a4"/>
+<polyline points="163,219 184.6,219" fill="none" stroke="#5641a4" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="198,212 212,226" fill="none" stroke="#a53723" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="198,226 212,212" fill="none" stroke="#a53723" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="275" y="180" width="47" height="50" rx="8" fill="#ffffff" stroke="#a6b8ca" stroke-width="1.6"/>
+<text x="298.5" y="211.8" text-anchor="middle" font-size="20" font-weight="600" fill="#172e46">u</text>
+<polygon points="359,205 349,210.1 349,199.9" fill="#006b61"/>
+<polyline points="325,205 350,205" fill="none" stroke="#006b61" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="341" y="195.44" text-anchor="middle" font-size="16" font-weight="550" fill="#006b61">×4</text>
+<rect x="362" y="181" width="92" height="48" rx="8" fill="#e0f5f0" stroke="#006b61" stroke-width="1.6"/>
+<text x="408" y="211.8" text-anchor="middle" font-size="20" font-weight="600" fill="#006b61">12</text>
+<rect x="10" y="256" width="460" height="76" rx="8" fill="#f1f5f9"/>
+<text x="76" y="300.12" text-anchor="middle" font-size="18" font-weight="650" fill="#172e46">两支断开</text>
+<text x="147" y="286.46" text-anchor="middle" font-size="19" font-weight="650" fill="#006b61">a</text>
+<polygon points="194,280 183.6,285.3 183.6,274.7" fill="#006b61"/>
+<polyline points="163,280 184.6,280" fill="none" stroke="#006b61" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="198,273 212,287" fill="none" stroke="#a53723" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="198,287 212,273" fill="none" stroke="#a53723" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="147" y="314.46" text-anchor="middle" font-size="19" font-weight="650" fill="#5641a4">b</text>
+<polygon points="194,308 183.6,313.3 183.6,302.7" fill="#5641a4"/>
+<polyline points="163,308 184.6,308" fill="none" stroke="#5641a4" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="198,301 212,315" fill="none" stroke="#a53723" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="198,315 212,301" fill="none" stroke="#a53723" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="275" y="269" width="47" height="50" rx="8" fill="#ffffff" stroke="#a6b8ca" stroke-width="1.6"/>
+<text x="298.5" y="300.8" text-anchor="middle" font-size="20" font-weight="600" fill="#172e46">u</text>
+<rect x="362" y="270" width="92" height="48" rx="8" fill="#ffffff" stroke="#a53723" stroke-width="1.6"/>
+<text x="408" y="300.8" text-anchor="middle" font-size="20" font-weight="600" fill="#a53723">None</text>
+<rect x="10" y="345" width="460" height="76" rx="8" fill="#f1f5f9"/>
+<text x="76" y="389.12" text-anchor="middle" font-size="18" font-weight="650" fill="#172e46">另加 0u</text>
+<text x="147" y="375.46" text-anchor="middle" font-size="19" font-weight="650" fill="#006b61">a</text>
+<polygon points="194,369 183.6,374.3 183.6,363.7" fill="#006b61"/>
+<polyline points="163,369 184.6,369" fill="none" stroke="#006b61" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="198,362 212,376" fill="none" stroke="#a53723" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="198,376 212,362" fill="none" stroke="#a53723" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="147" y="403.46" text-anchor="middle" font-size="19" font-weight="650" fill="#5641a4">b</text>
+<polygon points="194,397 183.6,402.3 183.6,391.7" fill="#5641a4"/>
+<polyline points="163,397 184.6,397" fill="none" stroke="#5641a4" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="198,390 212,404" fill="none" stroke="#a53723" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="198,404 212,390" fill="none" stroke="#a53723" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="272,383 262,388.1 262,377.9" fill="#85520c"/>
+<polyline points="216,383 263,383" fill="none" stroke="#85520c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="245" y="375.78" text-anchor="middle" font-size="17" font-weight="700" fill="#85520c">0</text>
+<rect x="275" y="358" width="47" height="50" rx="8" fill="#ffffff" stroke="#a6b8ca" stroke-width="1.6"/>
+<text x="298.5" y="389.8" text-anchor="middle" font-size="20" font-weight="600" fill="#172e46">u</text>
+<polygon points="359,383 349,388.1 349,377.9" fill="#006b61"/>
+<polyline points="325,383 350,383" fill="none" stroke="#006b61" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="341" y="373.44" text-anchor="middle" font-size="16" font-weight="550" fill="#006b61">×4</text>
+<rect x="362" y="359" width="92" height="48" rx="8" fill="#e0f5f0" stroke="#006b61" stroke-width="1.6"/>
+<text x="408" y="389.8" text-anchor="middle" font-size="20" font-weight="600" fill="#006b61">0</text>
+</g>
+</svg>

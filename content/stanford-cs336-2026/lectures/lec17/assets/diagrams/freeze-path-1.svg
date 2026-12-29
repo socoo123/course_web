@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="500" height="390" viewBox="0 0 500 390" role="img" aria-labelledby="ttl desc">
+<title id="ttl">固定了语言模型，错误怎么还能传回去？ · 先送入一个局部信号</title>
+<desc id="desc">视觉值 2 到达投影器。这里仅允许中间的 w 变化，读出端的 3 不更新。</desc>
+<rect width="500" height="390" fill="#ffffff"/>
+<g font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-variant-numeric="tabular-nums">
+<text x="18" y="32.48" font-size="22" text-anchor="start" font-weight="650" fill="#1b354d">让中间的 w 学会传信号</text>
+<text x="482" y="30.78" font-size="17" text-anchor="end" font-weight="500" fill="#465d71">固定乘子 3</text>
+<polyline points="17,49 483,49" fill="none" stroke="#6e879e" stroke-linejoin="round" stroke-linecap="round" stroke-width="1"/>
+<text x="64" y="89.78" font-size="17" text-anchor="middle" font-weight="650" fill="#1b354d">输入</text>
+<rect x="16.5" y="109.5" width="95" height="55" rx="6" fill="#e3edf6" stroke="#547898" stroke-width="1.5"/>
+<text x="64" y="143.8" font-size="20" text-anchor="middle" font-weight="650" fill="#1b354d">2</text>
+<polyline points="114,137 137,137" fill="none" stroke="#547898" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.6"/>
+<polygon points="137,137 128.37,142.06 128.37,131.94" fill="#547898"/>
+<text x="188" y="89.78" font-size="17" text-anchor="middle" font-weight="650" fill="#9a430b">可更新</text>
+<rect x="140.5" y="109.5" width="95" height="55" rx="6" fill="#9a430b" stroke="#9a430b" stroke-width="1.5"/>
+<text x="188" y="143.8" font-size="20" text-anchor="middle" font-weight="650" fill="#ffffff">× 0.50</text>
+<text x="312" y="89.78" font-size="17" text-anchor="middle" font-weight="650" fill="#473a9e">固定</text>
+<rect x="264.5" y="109.5" width="95" height="55" rx="6" fill="#ffffff" stroke="#7463cf" stroke-width="1.5" stroke-dasharray="6 5"/>
+<text x="312" y="143.8" font-size="20" text-anchor="middle" font-weight="650" fill="#473a9e">× 3</text>
+<text x="436" y="89.78" font-size="17" text-anchor="middle" font-weight="650" fill="#076961">读数</text>
+<rect x="388.5" y="109.5" width="95" height="55" rx="6" fill="#ffffff" stroke="#198579" stroke-width="1.5" stroke-dasharray="6 5"/>
+<text x="436" y="143.8" font-size="20" text-anchor="middle" font-weight="650" fill="#076961">？</text>
+<text x="250" y="242.14" font-size="21" text-anchor="middle" font-weight="650" fill="#9a430b">只更新橙色的乘子</text>
+<rect x="18" y="339" width="464" height="42" rx="6" fill="#d7f5ed" stroke="#198579" stroke-width="1.5"/>
+<text x="250" y="366.46" font-size="19" text-anchor="middle" font-weight="650" fill="#076961">2 → 乘 w → 固定读出 → 目标 4</text>
+</g>
+</svg>

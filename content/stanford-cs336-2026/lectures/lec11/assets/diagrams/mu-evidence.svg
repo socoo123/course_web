@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title desc" width="496" height="398" viewBox="0 0 496 398">
+<title id="title">原文 §7.4、图 15 与表 7</title><desc id="desc">重跑对照用绝对位置、FP16、余弦；迁移组用相对位置、FP32、线性。验证损失分别为 2.03、1.98。</desc>
+<rect width="496" height="398" fill="#ffffff"/>
+<g font-family="Arial, PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="#152e4b" stroke-linejoin="round" stroke-linecap="round">
+<rect x="1" y="1" width="494" height="396" rx="12" fill="#ffffff" stroke="#9aafc2" stroke-width="2"/>
+<rect x="20" y="18" width="6" height="21" rx="2" fill="#205aa9" stroke="#205aa9" stroke-width="0"/>
+<text x="36" y="36" text-anchor="start" font-size="21" font-weight="700" fill="#152e4b">两套训练配方</text>
+<text x="474" y="35" text-anchor="end" font-size="17" font-weight="600" fill="#205aa9">验证损失 ↓</text>
+<text x="130" y="73" text-anchor="middle" font-size="18" font-weight="700" fill="#205aa9">重跑对照</text>
+<rect x="64.5" y="87" width="131" height="36" rx="6" fill="#f0f5fa" stroke="#9aafc2" stroke-width="1.5"/>
+<text x="130" y="111.21" text-anchor="middle" font-size="18" font-weight="600" fill="#152e4b">6.7B</text>
+<polyline points="130,125 130,137.5" stroke="#205aa9" stroke-width="2.5" fill="none"/>
+<polyline points="130,141 133.29,134 126.71,134 130,141" stroke="#205aa9" stroke-width="1" fill="#205aa9"/>
+<rect x="64.5" y="144.5" width="131" height="35" rx="6" fill="#e2efff" stroke="#205aa9" stroke-width="1.5"/>
+<text x="130" y="167.87" text-anchor="middle" font-size="17" font-weight="600" fill="#205aa9">绝对位置</text>
+<polyline points="130,182 130,194.5" stroke="#205aa9" stroke-width="2.5" fill="none"/>
+<polyline points="130,198 133.29,191 126.71,191 130,198" stroke="#205aa9" stroke-width="1" fill="#205aa9"/>
+<rect x="64.5" y="201.5" width="131" height="35" rx="6" fill="#e2efff" stroke="#205aa9" stroke-width="1.5"/>
+<text x="130" y="224.87" text-anchor="middle" font-size="17" font-weight="600" fill="#205aa9">FP16</text>
+<polyline points="130,239 130,249.5" stroke="#205aa9" stroke-width="2.5" fill="none"/>
+<polyline points="130,253 133.29,246 126.71,246 130,253" stroke="#205aa9" stroke-width="1" fill="#205aa9"/>
+<polyline points="57,263 57,303 138,303" stroke="#9aafc2" stroke-width="1.5" fill="none"/>
+<polyline points="57,263 60.33,263.17 63.67,263.68 67,264.52 70.33,265.68 73.67,267.13 77,268.86 80.33,270.82 83.67,273 87,275.35 90.33,277.82 93.67,280.39 97,283 100.33,285.61 103.67,288.18 107,290.65 110.33,293 113.67,295.18 117,297.14 120.33,298.87 123.67,300.32 127,301.48 130.33,302.32 133.67,302.83 137,303" stroke="#205aa9" stroke-width="2.7" fill="none"/>
+<text x="177" y="277" text-anchor="middle" font-size="16" font-weight="600" fill="#205aa9">余弦</text>
+<text x="177" y="305" text-anchor="middle" font-size="19" font-weight="700" fill="#152e4b">2.03</text>
+<text x="366" y="73" text-anchor="middle" font-size="18" font-weight="700" fill="#006e60">迁移组</text>
+<rect x="300.5" y="87" width="131" height="36" rx="6" fill="#f0f5fa" stroke="#9aafc2" stroke-width="1.5"/>
+<text x="366" y="111.21" text-anchor="middle" font-size="18" font-weight="600" fill="#152e4b">6.7B</text>
+<polyline points="366,125 366,137.5" stroke="#006e60" stroke-width="2.5" fill="none"/>
+<polyline points="366,141 369.29,134 362.71,134 366,141" stroke="#006e60" stroke-width="1" fill="#006e60"/>
+<rect x="300.5" y="144.5" width="131" height="35" rx="6" fill="#d9f5ec" stroke="#006e60" stroke-width="1.5"/>
+<text x="366" y="167.87" text-anchor="middle" font-size="17" font-weight="600" fill="#006e60">相对位置</text>
+<polyline points="366,182 366,194.5" stroke="#006e60" stroke-width="2.5" fill="none"/>
+<polyline points="366,198 369.29,191 362.71,191 366,198" stroke="#006e60" stroke-width="1" fill="#006e60"/>
+<rect x="300.5" y="201.5" width="131" height="35" rx="6" fill="#d9f5ec" stroke="#006e60" stroke-width="1.5"/>
+<text x="366" y="224.87" text-anchor="middle" font-size="17" font-weight="600" fill="#006e60">FP32</text>
+<polyline points="366,239 366,249.5" stroke="#006e60" stroke-width="2.5" fill="none"/>
+<polyline points="366,253 369.29,246 362.71,246 366,253" stroke="#006e60" stroke-width="1" fill="#006e60"/>
+<polyline points="293,263 293,303 374,303" stroke="#9aafc2" stroke-width="1.5" fill="none"/>
+<polyline points="293,263 296.33,264.67 299.67,266.33 303,268 306.33,269.67 309.67,271.33 313,273 316.33,274.67 319.67,276.33 323,278 326.33,279.67 329.67,281.33 333,283 336.33,284.67 339.67,286.33 343,288 346.33,289.67 349.67,291.33 353,293 356.33,294.67 359.67,296.33 363,298 366.33,299.67 369.67,301.33 373,303" stroke="#006e60" stroke-width="2.7" fill="none"/>
+<text x="413" y="277" text-anchor="middle" font-size="16" font-weight="600" fill="#006e60">线性</text>
+<text x="413" y="305" text-anchor="middle" font-size="19" font-weight="700" fill="#152e4b">1.98</text>
+<text x="248" y="111" text-anchor="middle" font-size="16" font-weight="600" fill="#455e75">相同</text>
+<text x="248" y="168" text-anchor="middle" font-size="16" font-weight="600" fill="#a34a0c">不同</text>
+<text x="248" y="225" text-anchor="middle" font-size="16" font-weight="600" fill="#a34a0c">不同</text>
+<text x="248" y="285" text-anchor="middle" font-size="16" font-weight="600" fill="#455e75">调度</text>
+<rect x="18" y="340" width="460" height="42" rx="7" fill="#f0f5fa" stroke="none" stroke-width="0"/>
+<text x="248" y="368" text-anchor="middle" font-size="19" font-weight="600" fill="#152e4b">位置、精度、调度也在变化</text>
+</g>
+</svg>

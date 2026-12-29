@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="242" viewBox="0 0 920 242" role="img" aria-labelledby="title desc">
+<title id="title">先看数据在哪一块卡，再看下一步谁需要它</title>
+<desc id="desc">参数、激活、梯度、优化器状态是四类不同对象；下方用两张卡和两份局部贡献示意全归约后两端都得到合计。</desc>
+<g font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif">
+<rect x="0" y="0" width="920" height="242" rx="0" fill="#fcfdfb" stroke="none" stroke-width="0"/>
+<text x="24" y="35" font-size="22" fill="#173449" text-anchor="start" font-weight="600">systems()</text>
+<text x="895" y="35" font-size="18" fill="#476071" text-anchor="end" font-weight="400">事件重绘    /    step 234    /    行 350</text>
+<path d="M24 52 L896 52" fill="none" stroke="#cad8dc" stroke-width="1.5" stroke-linecap="round"/>
+<rect x="24" y="70" width="208.25" height="48" rx="7" fill="#e8f2fb" stroke="#6a9fc7" stroke-width="1.6"/>
+<text x="128.125" y="101.14" font-size="21" fill="#185588" text-anchor="middle" font-weight="600">参数</text>
+<rect x="245.25" y="70" width="208.25" height="48" rx="7" fill="#f0ecfb" stroke="#9881c2" stroke-width="1.6"/>
+<text x="349.375" y="101.14" font-size="21" fill="#5b4387" text-anchor="middle" font-weight="600">激活</text>
+<rect x="466.5" y="70" width="208.25" height="48" rx="7" fill="#fff1d8" stroke="#c18b31" stroke-width="1.6"/>
+<text x="570.625" y="101.14" font-size="21" fill="#884d08" text-anchor="middle" font-weight="600">梯度</text>
+<rect x="687.75" y="70" width="208.25" height="48" rx="7" fill="#edf2f4" stroke="#b5c8d1" stroke-width="1.6"/>
+<text x="791.875" y="101.14" font-size="21" fill="#2c4d5f" text-anchor="middle" font-weight="600">优化器状态</text>
+<text x="26" y="168" font-size="21" fill="#173449" text-anchor="start" font-weight="600">全归约示意</text>
+<rect x="202" y="137" width="198" height="46" rx="7" fill="#e8f2fb" stroke="#6a9fc7" stroke-width="1.6"/>
+<text x="301" y="167.14" font-size="21" fill="#185588" text-anchor="middle" font-weight="600">卡 1：a</text>
+<rect x="202" y="192" width="198" height="37" rx="7" fill="#e8f2fb" stroke="#6a9fc7" stroke-width="1.6"/>
+<text x="301" y="217.3" font-size="20" fill="#185588" text-anchor="middle" font-weight="600">卡 2：b</text>
+<path d="M410 158 L483.641 176.882" fill="none" stroke="#076351" stroke-width="2.5" stroke-linecap="round"/>
+<polygon points="488,178 478.03,180.647 480.534,170.883" fill="#076351"/>
+<path d="M410 210 L483.699 187.323" fill="none" stroke="#076351" stroke-width="2.5" stroke-linecap="round"/>
+<polygon points="488,186 480.88,193.464 477.916,183.83" fill="#076351"/>
+<rect x="500" y="153" width="125" height="58" rx="7" fill="#fff1d8" stroke="#c18b31" stroke-width="1.6"/>
+<text x="562.5" y="189.14" font-size="21" fill="#884d08" text-anchor="middle" font-weight="600">求和</text>
+<path d="M632 178 L681.78 159.563" fill="none" stroke="#076351" stroke-width="2.5" stroke-linecap="round"/>
+<polygon points="686,158 679.311,165.852 675.81,156.4" fill="#076351"/>
+<path d="M632 187 L681.78 205.437" fill="none" stroke="#076351" stroke-width="2.5" stroke-linecap="round"/>
+<polygon points="686,207 675.81,208.6 679.311,199.148" fill="#076351"/>
+<rect x="695" y="136" width="200" height="44" rx="7" fill="#dff4ed" stroke="#4eaa95" stroke-width="1.6"/>
+<text x="795" y="165.14" font-size="21" fill="#076351" text-anchor="middle" font-weight="600">卡 1：a + b</text>
+<rect x="695" y="189" width="200" height="40" rx="7" fill="#dff4ed" stroke="#4eaa95" stroke-width="1.6"/>
+<text x="795" y="216.14" font-size="21" fill="#076351" text-anchor="middle" font-weight="600">卡 2：a + b</text>
+</g>
+</svg>

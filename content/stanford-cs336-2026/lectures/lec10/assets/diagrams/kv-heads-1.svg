@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="400" viewBox="0 0 480 400" role="img" aria-labelledby="title desc">
+<title id="title">1 / 3　先给一个位置算一组</title><desc id="desc">每层一组 K、V，各有 128 个两字节的数。合上 32 层，一组跨层 16 KiB。方格现在只填亮第一组。</desc>
+<rect width="480" height="400" fill="#ffffff"/>
+<rect x="1" y="1" width="478" height="398" rx="12" fill="#f6f9fc" stroke="#c7d3df" stroke-width="1.6"/>
+<text x="21" y="36.48" fill="#172f47" text-anchor="start" font-size="22" font-weight="600" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif">每头宽 128，保留 32 层</text>
+<text x="455" y="34.78" fill="#3a5066" text-anchor="end" font-size="17" font-weight="600" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif">每数 2 字节</text>
+<path d="M22 53 L458 53" fill="none" stroke="#bbcad8" stroke-width="1.4" stroke-linecap="round"/>
+<text x="25" y="91.12" fill="#172f47" text-anchor="start" font-size="18" font-weight="600" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif">一套：键 128 个数 ＋ 值 128 个数</text>
+<rect x="40" y="114" width="188" height="47" rx="6" fill="#daebff" stroke="#467eb8" stroke-width="1.6"/>
+<text x="134" y="143.62" fill="#124777" text-anchor="middle" font-size="18" font-weight="600" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif">K · 256 字节</text>
+<rect x="251" y="114" width="188" height="47" rx="6" fill="#cdf1e4" stroke="#25866e" stroke-width="1.6"/>
+<text x="345" y="143.62" fill="#075546" text-anchor="middle" font-size="18" font-weight="600" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif">V · 256 字节</text>
+<path d="M240 170 L240 202" fill="none" stroke="#075546" stroke-width="2.4" stroke-linecap="round"/>
+<path d="M240 202 L236.02 195.06" fill="none" stroke="#075546" stroke-width="2.4" stroke-linecap="round"/>
+<path d="M240 202 L243.98 195.06" fill="none" stroke="#075546" stroke-width="2.4" stroke-linecap="round"/>
+<text x="240" y="231.8" fill="#075546" text-anchor="middle" font-size="20" font-weight="600" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif">32 层 × 512 字节 = 16 KiB</text>
+<rect x="32" y="266" width="10" height="30" rx="2" fill="#cdf1e4" stroke="#25866e" stroke-width="1.6"/>
+<rect x="45" y="266" width="10" height="30" rx="2" fill="#ffffff" stroke="#91a4b6" stroke-width="1.6" stroke-dasharray="5 4"/>
+<rect x="58" y="266" width="10" height="30" rx="2" fill="#ffffff" stroke="#91a4b6" stroke-width="1.6" stroke-dasharray="5 4"/>
+<rect x="71" y="266" width="10" height="30" rx="2" fill="#ffffff" stroke="#91a4b6" stroke-width="1.6" stroke-dasharray="5 4"/>
+<rect x="84" y="266" width="10" height="30" rx="2" fill="#ffffff" stroke="#91a4b6" stroke-width="1.6" stroke-dasharray="5 4"/>
+<rect x="97" y="266" width="10" height="30" rx="2" fill="#ffffff" stroke="#91a4b6" stroke-width="1.6" stroke-dasharray="5 4"/>
+<rect x="110" y="266" width="10" height="30" rx="2" fill="#ffffff" stroke="#91a4b6" stroke-width="1.6" stroke-dasharray="5 4"/>
+<rect x="123" y="266" width="10" height="30" rx="2" fill="#ffffff" stroke="#91a4b6" stroke-width="1.6" stroke-dasharray="5 4"/>
+<rect x="136" y="266" width="10" height="30" rx="2" fill="#ffffff" stroke="#91a4b6" stroke-width="1.6" stroke-dasharray="5 4"/>
+<rect x="149" y="266" width="10" height="30" rx="2" fill="#ffffff" stroke="#91a4b6" stroke-width="1.6" stroke-dasharray="5 4"/>
+<rect x="162" y="266" width="10" height="30" rx="2" fill="#ffffff" stroke="#91a4b6" stroke-width="1.6" stroke-dasharray="5 4"/>
+<rect x="175" y="266" width="10" height="30" rx="2" fill="#ffffff" stroke="#91a4b6" stroke-width="1.6" stroke-dasharray="5 4"/>
+<rect x="188" y="266" width="10" height="30" rx="2" fill="#ffffff" stroke="#91a4b6" stroke-width="1.6" stroke-dasharray="5 4"/>
+<rect x="201" y="266" width="10" height="30" rx="2" fill="#ffffff" stroke="#91a4b6" stroke-width="1.6" stroke-dasharray="5 4"/>
+<rect x="214" y="266" width="10" height="30" rx="2" fill="#ffffff" stroke="#91a4b6" stroke-width="1.6" stroke-dasharray="5 4"/>
+<rect x="227" y="266" width="10" height="30" rx="2" fill="#ffffff" stroke="#91a4b6" stroke-width="1.6" stroke-dasharray="5 4"/>
+<rect x="240" y="266" width="10" height="30" rx="2" fill="#ffffff" stroke="#91a4b6" stroke-width="1.6" stroke-dasharray="5 4"/>
+<rect x="253" y="266" width="10" height="30" rx="2" fill="#ffffff" stroke="#91a4b6" stroke-width="1.6" stroke-dasharray="5 4"/>
+<rect x="266" y="266" width="10" height="30" rx="2" fill="#ffffff" stroke="#91a4b6" stroke-width="1.6" stroke-dasharray="5 4"/>
+<rect x="279" y="266" width="10" height="30" rx="2" fill="#ffffff" stroke="#91a4b6" stroke-width="1.6" stroke-dasharray="5 4"/>
+<rect x="292" y="266" width="10" height="30" rx="2" fill="#ffffff" stroke="#91a4b6" stroke-width="1.6" stroke-dasharray="5 4"/>
+<rect x="305" y="266" width="10" height="30" rx="2" fill="#ffffff" stroke="#91a4b6" stroke-width="1.6" stroke-dasharray="5 4"/>
+<rect x="318" y="266" width="10" height="30" rx="2" fill="#ffffff" stroke="#91a4b6" stroke-width="1.6" stroke-dasharray="5 4"/>
+<rect x="331" y="266" width="10" height="30" rx="2" fill="#ffffff" stroke="#91a4b6" stroke-width="1.6" stroke-dasharray="5 4"/>
+<rect x="344" y="266" width="10" height="30" rx="2" fill="#ffffff" stroke="#91a4b6" stroke-width="1.6" stroke-dasharray="5 4"/>
+<rect x="357" y="266" width="10" height="30" rx="2" fill="#ffffff" stroke="#91a4b6" stroke-width="1.6" stroke-dasharray="5 4"/>
+<rect x="370" y="266" width="10" height="30" rx="2" fill="#ffffff" stroke="#91a4b6" stroke-width="1.6" stroke-dasharray="5 4"/>
+<rect x="383" y="266" width="10" height="30" rx="2" fill="#ffffff" stroke="#91a4b6" stroke-width="1.6" stroke-dasharray="5 4"/>
+<rect x="396" y="266" width="10" height="30" rx="2" fill="#ffffff" stroke="#91a4b6" stroke-width="1.6" stroke-dasharray="5 4"/>
+<rect x="409" y="266" width="10" height="30" rx="2" fill="#ffffff" stroke="#91a4b6" stroke-width="1.6" stroke-dasharray="5 4"/>
+<rect x="422" y="266" width="10" height="30" rx="2" fill="#ffffff" stroke="#91a4b6" stroke-width="1.6" stroke-dasharray="5 4"/>
+<rect x="435" y="266" width="10" height="30" rx="2" fill="#ffffff" stroke="#91a4b6" stroke-width="1.6" stroke-dasharray="5 4"/>
+<text x="240" y="324.78" fill="#3a5066" text-anchor="middle" font-size="17" font-weight="400" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif">只点亮第一套</text>
+<rect x="20" y="349" width="440" height="38" rx="7" fill="#daebff" stroke="#467eb8" stroke-width="1.2"/>
+<text x="240" y="374.46" fill="#124777" text-anchor="middle" font-size="19" font-weight="600" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif">一整套跨层键值占 16 KiB</text>
+</svg>

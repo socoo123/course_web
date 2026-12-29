@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="408" viewBox="0 0 480 408" role="img" aria-labelledby="title desc" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+<title id="title">4 / 4　同样加两次，改写回时机</title>
+<desc id="desc">两次单独加 1 都回到 2048。先把 1 和 1 合起来，再加 2，落在 2050。</desc>
+<rect x="0" y="0" width="480" height="408" rx="0" fill="#f8fbfd" stroke="none" stroke-width="1.6"/>
+<rect x="16" y="17" width="5" height="45" rx="2" fill="#00695f" stroke="none" stroke-width="1.6"/>
+<text x="34" y="34" font-size="22" fill="#162f49" text-anchor="start" font-weight="700">FP16 · 在 2048 处换挡</text>
+<text x="34" y="60" font-size="17" fill="#415d73" text-anchor="start" font-weight="500">左侧一分一格，右侧两分一格</text>
+<line x1="48" y1="190" x2="432" y2="190" stroke="#415d73" stroke-width="2" stroke-linecap="round"/>
+<line x1="48" y1="181" x2="48" y2="199" stroke="#162f49" stroke-width="2" stroke-linecap="round"/>
+<text x="48" y="222" font-size="17" fill="#162f49" text-anchor="middle" font-weight="500">2046</text>
+<line x1="96" y1="181" x2="96" y2="199" stroke="#162f49" stroke-width="2" stroke-linecap="round"/>
+<text x="96" y="222" font-size="17" fill="#162f49" text-anchor="middle" font-weight="500">2047</text>
+<line x1="144" y1="181" x2="144" y2="199" stroke="#162f49" stroke-width="2" stroke-linecap="round"/>
+<text x="144" y="222" font-size="17" fill="#162f49" text-anchor="middle" font-weight="500">2048</text>
+<line x1="240" y1="181" x2="240" y2="199" stroke="#162f49" stroke-width="2" stroke-linecap="round"/>
+<text x="240" y="222" font-size="17" fill="#162f49" text-anchor="middle" font-weight="500">2050</text>
+<line x1="336" y1="181" x2="336" y2="199" stroke="#162f49" stroke-width="2" stroke-linecap="round"/>
+<text x="336" y="222" font-size="17" fill="#162f49" text-anchor="middle" font-weight="500">2052</text>
+<line x1="432" y1="181" x2="432" y2="199" stroke="#162f49" stroke-width="2" stroke-linecap="round"/>
+<text x="432" y="222" font-size="17" fill="#162f49" text-anchor="middle" font-weight="500">2054</text>
+<text x="25" y="99" font-size="20" fill="#162f49" text-anchor="start" font-weight="650">先合两笔：1 ＋ 1 ＝ 2</text>
+<line x1="144" y1="150" x2="144" y2="180" stroke="#235993" stroke-width="2" stroke-linecap="round"/>
+<polyline points="144,150 235.6,150" stroke="#235993" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<polyline points="232,154.24 240,150 232,145.76 232,154.24" stroke="#235993" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" fill="#235993"/>
+<line x1="240" y1="150" x2="240" y2="179" stroke="#235993" stroke-width="1.5" stroke-linecap="round" stroke-dasharray="3 4"/>
+<circle cx="144" cy="190" r="5" fill="#235993" stroke="#235993" stroke-width="2.5"/>
+<circle cx="240" cy="190" r="8" fill="#00695f" stroke="#00695f" stroke-width="2.5"/>
+<circle cx="240" cy="190" r="1" fill="#ffffff" stroke="#ffffff" stroke-width="2.5"/>
+<text x="21" y="275" font-size="18" fill="#415d73" text-anchor="start" font-weight="500">格号</text>
+<rect x="110" y="250" width="68" height="36" rx="6" fill="#d8f3ed" stroke="#00695f" stroke-width="1.6"/>
+<text x="144" y="273.865" font-size="17" fill="#00695f" text-anchor="middle" font-weight="650">1024</text>
+<rect x="206" y="250" width="68" height="36" rx="6" fill="#e5edf3" stroke="#516575" stroke-width="1.6"/>
+<text x="240" y="273.865" font-size="17" fill="#516575" text-anchor="middle" font-weight="650">1025</text>
+<rect x="302" y="250" width="68" height="36" rx="6" fill="#d8f3ed" stroke="#00695f" stroke-width="1.6"/>
+<text x="336" y="273.865" font-size="17" fill="#00695f" text-anchor="middle" font-weight="650">1026</text>
+<rect x="398" y="250" width="68" height="36" rx="6" fill="#e5edf3" stroke="#516575" stroke-width="1.6"/>
+<text x="432" y="273.865" font-size="17" fill="#516575" text-anchor="middle" font-weight="650">1027</text>
+<text x="91" y="327" font-size="16" fill="#a43f1a" text-anchor="middle" font-weight="500">分开写回</text>
+<polyline points="147,321 178.6,321" stroke="#a43f1a" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<polyline points="175,325.24 183,321 175,316.76 175,325.24" stroke="#a43f1a" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" fill="#a43f1a"/>
+<polyline points="186,333 151.4,333" stroke="#a43f1a" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<polyline points="155,328.76 147,333 155,337.24 155,328.76" stroke="#a43f1a" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" fill="#a43f1a"/>
+<text x="325" y="331" font-size="17" fill="#a43f1a" text-anchor="middle" font-weight="500">每次都回到 2048</text>
+<rect x="14" y="354" width="452" height="42" rx="7" fill="#d8f3ed" stroke="none" stroke-width="1.6"/>
+<text x="240" y="382" font-size="19" fill="#00695f" text-anchor="middle" font-weight="700">2048 ＋ 2  →  2050</text>
+</svg>

@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="408" viewBox="0 0 480 408" role="img" aria-labelledby="title desc" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+<title id="title">一列一份，按宽度计费</title>
+<desc id="desc">参数和梯度各 2 MiB，两份历史各 4 MiB，总共 12 MiB；若另存主参数则 16 MiB。</desc>
+<rect x="0" y="0" width="480" height="408" rx="0" fill="#f8fbfd" stroke="none" stroke-width="1.6"/>
+<rect x="16" y="17" width="5" height="45" rx="2" fill="#00695f" stroke="none" stroke-width="1.6"/>
+<text x="34" y="34" font-size="22" fill="#162f49" text-anchor="start" font-weight="700">先按单个参数分账，再乘 N</text>
+<text x="34" y="60" font-size="17" fill="#415d73" text-anchor="start" font-weight="500">上面一格 1 B；下面一格 1 MiB</text>
+<text x="23" y="103" font-size="17" fill="#235993" text-anchor="start" font-weight="650">权重</text>
+<rect x="105" y="85" width="24" height="23" rx="2" fill="#deedfc" stroke="#235993" stroke-width="1.4"/>
+<rect x="131" y="85" width="24" height="23" rx="2" fill="#deedfc" stroke="#235993" stroke-width="1.4"/>
+<text x="235" y="103" font-size="17" fill="#235993" text-anchor="start" font-weight="650">BF16 × N</text>
+<polyline points="327,97 354.6,97" stroke="#235993" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<polyline points="351,101.24 359,97 351,92.76 351,101.24" stroke="#235993" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" fill="#235993"/>
+<text x="451" y="103" font-size="18" fill="#235993" text-anchor="end" font-weight="650">2 MiB</text>
+<rect x="32" y="291" width="24" height="27" rx="2" fill="#deedfc" stroke="#235993" stroke-width="1.4"/>
+<rect x="58" y="291" width="24" height="27" rx="2" fill="#deedfc" stroke="#235993" stroke-width="1.4"/>
+<text x="23" y="139" font-size="17" fill="#00695f" text-anchor="start" font-weight="650">梯度</text>
+<rect x="105" y="121" width="24" height="23" rx="2" fill="#d8f3ed" stroke="#00695f" stroke-width="1.4"/>
+<rect x="131" y="121" width="24" height="23" rx="2" fill="#d8f3ed" stroke="#00695f" stroke-width="1.4"/>
+<text x="235" y="139" font-size="17" fill="#00695f" text-anchor="start" font-weight="650">BF16 × N</text>
+<polyline points="327,133 354.6,133" stroke="#00695f" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<polyline points="351,137.24 359,133 351,128.76 351,137.24" stroke="#00695f" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" fill="#00695f"/>
+<text x="451" y="139" font-size="18" fill="#00695f" text-anchor="end" font-weight="650">2 MiB</text>
+<rect x="84" y="291" width="24" height="27" rx="2" fill="#d8f3ed" stroke="#00695f" stroke-width="1.4"/>
+<rect x="110" y="291" width="24" height="27" rx="2" fill="#d8f3ed" stroke="#00695f" stroke-width="1.4"/>
+<text x="23" y="175" font-size="17" fill="#574686" text-anchor="start" font-weight="650">一阶</text>
+<rect x="105" y="157" width="24" height="23" rx="2" fill="#efe9ff" stroke="#574686" stroke-width="1.4"/>
+<rect x="131" y="157" width="24" height="23" rx="2" fill="#efe9ff" stroke="#574686" stroke-width="1.4"/>
+<rect x="157" y="157" width="24" height="23" rx="2" fill="#efe9ff" stroke="#574686" stroke-width="1.4"/>
+<rect x="183" y="157" width="24" height="23" rx="2" fill="#efe9ff" stroke="#574686" stroke-width="1.4"/>
+<text x="235" y="175" font-size="17" fill="#574686" text-anchor="start" font-weight="650">FP32 × N</text>
+<polyline points="327,169 354.6,169" stroke="#574686" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<polyline points="351,173.24 359,169 351,164.76 351,173.24" stroke="#574686" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" fill="#574686"/>
+<text x="451" y="175" font-size="18" fill="#574686" text-anchor="end" font-weight="650">4 MiB</text>
+<rect x="136" y="291" width="24" height="27" rx="2" fill="#efe9ff" stroke="#574686" stroke-width="1.4"/>
+<rect x="162" y="291" width="24" height="27" rx="2" fill="#efe9ff" stroke="#574686" stroke-width="1.4"/>
+<rect x="188" y="291" width="24" height="27" rx="2" fill="#efe9ff" stroke="#574686" stroke-width="1.4"/>
+<rect x="214" y="291" width="24" height="27" rx="2" fill="#efe9ff" stroke="#574686" stroke-width="1.4"/>
+<text x="23" y="211" font-size="17" fill="#574686" text-anchor="start" font-weight="650">二阶</text>
+<rect x="105" y="193" width="24" height="23" rx="2" fill="#efe9ff" stroke="#574686" stroke-width="1.4"/>
+<rect x="131" y="193" width="24" height="23" rx="2" fill="#efe9ff" stroke="#574686" stroke-width="1.4"/>
+<rect x="157" y="193" width="24" height="23" rx="2" fill="#efe9ff" stroke="#574686" stroke-width="1.4"/>
+<rect x="183" y="193" width="24" height="23" rx="2" fill="#efe9ff" stroke="#574686" stroke-width="1.4"/>
+<text x="235" y="211" font-size="17" fill="#574686" text-anchor="start" font-weight="650">FP32 × N</text>
+<polyline points="327,205 354.6,205" stroke="#574686" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<polyline points="351,209.24 359,205 351,200.76 351,209.24" stroke="#574686" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" fill="#574686"/>
+<text x="451" y="211" font-size="18" fill="#574686" text-anchor="end" font-weight="650">4 MiB</text>
+<rect x="240" y="291" width="24" height="27" rx="2" fill="#efe9ff" stroke="#574686" stroke-width="1.4"/>
+<rect x="266" y="291" width="24" height="27" rx="2" fill="#efe9ff" stroke="#574686" stroke-width="1.4"/>
+<rect x="292" y="291" width="24" height="27" rx="2" fill="#efe9ff" stroke="#574686" stroke-width="1.4"/>
+<rect x="318" y="291" width="24" height="27" rx="2" fill="#efe9ff" stroke="#574686" stroke-width="1.4"/>
+<text x="23" y="247" font-size="17" fill="#8b5409" text-anchor="start" font-weight="650">主参数</text>
+<rect x="105" y="229" width="24" height="23" rx="2" fill="#fff0ca" stroke="#8b5409" stroke-width="1.4"/>
+<rect x="131" y="229" width="24" height="23" rx="2" fill="#fff0ca" stroke="#8b5409" stroke-width="1.4"/>
+<rect x="157" y="229" width="24" height="23" rx="2" fill="#fff0ca" stroke="#8b5409" stroke-width="1.4"/>
+<rect x="183" y="229" width="24" height="23" rx="2" fill="#fff0ca" stroke="#8b5409" stroke-width="1.4"/>
+<text x="235" y="247" font-size="17" fill="#8b5409" text-anchor="start" font-weight="650">FP32 × N</text>
+<polyline points="327,241 354.6,241" stroke="#8b5409" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<polyline points="351,245.24 359,241 351,236.76 351,245.24" stroke="#8b5409" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" fill="#8b5409"/>
+<text x="451" y="247" font-size="18" fill="#8b5409" text-anchor="end" font-weight="650">4 MiB</text>
+<rect x="344" y="291" width="24" height="27" rx="2" fill="#fff0ca" stroke="#8b5409" stroke-width="1.4"/>
+<rect x="370" y="291" width="24" height="27" rx="2" fill="#fff0ca" stroke="#8b5409" stroke-width="1.4"/>
+<rect x="396" y="291" width="24" height="27" rx="2" fill="#fff0ca" stroke="#8b5409" stroke-width="1.4"/>
+<rect x="422" y="291" width="24" height="27" rx="2" fill="#fff0ca" stroke="#8b5409" stroke-width="1.4"/>
+<polyline points="344,284 344,263 445,263 445,284" stroke="#8b5409" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<line x1="370" y1="270" x2="370" y2="325" stroke="#a43f1a" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="4 4"/>
+<text x="370" y="344" font-size="16" fill="#a43f1a" text-anchor="middle" font-weight="650">13 MiB</text>
+<text x="32" y="343" font-size="16" fill="#415d73" text-anchor="middle" font-weight="500">0</text>
+<text x="449" y="343" font-size="16" fill="#415d73" text-anchor="middle" font-weight="500">16</text>
+<rect x="14" y="354" width="452" height="42" rx="7" fill="#d8f3ed" stroke="none" stroke-width="1.6"/>
+<text x="240" y="382" font-size="19" fill="#00695f" text-anchor="middle" font-weight="700">没有主参数 12 MiB，有独立副本 16 MiB</text>
+</svg>

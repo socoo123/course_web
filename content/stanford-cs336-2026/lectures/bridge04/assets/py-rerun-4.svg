@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 432" width="480" height="432" role="img" aria-labelledby="title desc">
+<title id="title">4 / 4　把顺序还原，却换回错误算法</title>
+<desc id="desc">第二张的两行恢复原序、摘要回到甲，第二遍游标停在末尾，码点从 5 变成 0。</desc>
+<g font-family="-apple-system, BlinkMacSystemFont, PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif">
+<rect x="0" y="0" width="480" height="432" rx="0" fill="#ffffff"/>
+<text x="16" y="33.48" text-anchor="start" font-size="22" font-weight="700" fill="#172e46">核对两次记录</text>
+<text x="464" y="32.12" text-anchor="end" font-size="18" font-weight="650" fill="#006b61">UTF-8  ·  保留行尾</text>
+<rect x="12" y="49" width="456" height="150" rx="8" fill="#f1f5f9"/>
+<text x="28" y="79.46" text-anchor="start" font-size="19" font-weight="650" fill="#172e46">基准  ·  单遍统计</text>
+<text x="451" y="79.12" text-anchor="end" font-size="18" font-weight="670" fill="#006b61">摘要甲</text>
+<rect x="29" y="98" width="171" height="37" rx="8" fill="#f0ecff" stroke="#5641a4" stroke-width="1.6"/>
+<text x="114.5" y="122.62" text-anchor="middle" font-size="18" font-weight="600" fill="#5641a4">A  你  LF</text>
+<rect x="29" y="146" width="113" height="37" rx="8" fill="#e5f0fe" stroke="#205a98" stroke-width="1.6"/>
+<text x="85.5" y="170.62" text-anchor="middle" font-size="18" font-weight="600" fill="#205a98">B  LF</text>
+<text x="254" y="119.78" text-anchor="middle" font-size="17" font-weight="600" fill="#475e76">字节</text>
+<rect x="224" y="138" width="60" height="45" rx="8" fill="#ffffff" stroke="#a6b8ca" stroke-width="1.6"/>
+<text x="254" y="167.98" text-anchor="middle" font-size="22" font-weight="670" fill="#172e46">7</text>
+<text x="332" y="119.78" text-anchor="middle" font-size="17" font-weight="600" fill="#475e76">行</text>
+<rect x="302" y="138" width="60" height="45" rx="8" fill="#ffffff" stroke="#a6b8ca" stroke-width="1.6"/>
+<text x="332" y="167.98" text-anchor="middle" font-size="22" font-weight="670" fill="#172e46">2</text>
+<text x="410" y="119.78" text-anchor="middle" font-size="17" font-weight="600" fill="#475e76">码点</text>
+<rect x="380" y="138" width="60" height="45" rx="8" fill="#ffffff" stroke="#a6b8ca" stroke-width="1.6"/>
+<text x="410" y="167.98" text-anchor="middle" font-size="22" font-weight="670" fill="#172e46">5</text>
+<rect x="12" y="234" width="456" height="150" rx="8" fill="#f1f5f9"/>
+<text x="28" y="264.46" text-anchor="start" font-size="19" font-weight="650" fill="#172e46">换回旧版  ·  分两遍</text>
+<text x="451" y="264.12" text-anchor="end" font-size="18" font-weight="670" fill="#006b61">摘要甲</text>
+<rect x="29" y="283" width="171" height="37" rx="8" fill="#f0ecff" stroke="#5641a4" stroke-width="1.6"/>
+<text x="114.5" y="307.62" text-anchor="middle" font-size="18" font-weight="600" fill="#5641a4">A  你  LF</text>
+<rect x="29" y="331" width="113" height="37" rx="8" fill="#e5f0fe" stroke="#205a98" stroke-width="1.6"/>
+<text x="85.5" y="355.62" text-anchor="middle" font-size="18" font-weight="600" fill="#205a98">B  LF</text>
+<text x="254" y="304.78" text-anchor="middle" font-size="17" font-weight="600" fill="#475e76">字节</text>
+<rect x="224" y="323" width="60" height="45" rx="8" fill="#ffffff" stroke="#a6b8ca" stroke-width="1.6"/>
+<text x="254" y="352.98" text-anchor="middle" font-size="22" font-weight="670" fill="#172e46">7</text>
+<text x="332" y="304.78" text-anchor="middle" font-size="17" font-weight="600" fill="#475e76">行</text>
+<rect x="302" y="323" width="60" height="45" rx="8" fill="#ffffff" stroke="#a6b8ca" stroke-width="1.6"/>
+<text x="332" y="352.98" text-anchor="middle" font-size="22" font-weight="670" fill="#172e46">2</text>
+<text x="410" y="304.78" text-anchor="middle" font-size="17" font-weight="600" fill="#475e76">码点</text>
+<rect x="380" y="323" width="60" height="45" rx="8" fill="#ffede6" stroke="#a53723" stroke-width="1.6"/>
+<text x="410" y="352.98" text-anchor="middle" font-size="22" font-weight="670" fill="#a53723">0</text>
+<polyline points="155,331 155,369" fill="none" stroke="#a53723" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="170,341 188,359" fill="none" stroke="#a53723" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="170,359 188,341" fill="none" stroke="#a53723" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="254,231 248.9,221 259.1,221" fill="#006b61"/>
+<polyline points="254,201 254,222" fill="none" stroke="#006b61" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="332,231 326.9,221 337.1,221" fill="#006b61"/>
+<polyline points="332,201 332,222" fill="none" stroke="#006b61" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="410,231 404.9,221 415.1,221" fill="#a53723"/>
+<polyline points="410,201 410,222" fill="none" stroke="#a53723" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="240" y="416.12" text-anchor="middle" font-size="18" font-weight="650" fill="#a53723">摘要相同，旧版又读到末尾</text>
+</g>
+</svg>

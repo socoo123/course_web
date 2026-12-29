@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="500" height="390" viewBox="0 0 500 390" role="img" aria-labelledby="ttl desc">
+<title id="ttl">文档只有 120 字节，窗口宽 60 · 让起点向左出界</title>
+<desc id="desc">照论文范围允许从 −15 起。起点 −15 的名义窗口宽 60，实际只取前 45 字节，仍包含第一个字节。</desc>
+<rect width="500" height="390" fill="#ffffff"/>
+<g font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-variant-numeric="tabular-nums">
+<text x="18" y="32.48" font-size="22" text-anchor="start" font-weight="650" fill="#1b354d">沿字节轴移动窗口</text>
+<text x="482" y="30.78" font-size="17" text-anchor="end" font-weight="500" fill="#465d71">宽 60 · 文档长 120</text>
+<polyline points="17,49 483,49" fill="none" stroke="#6e879e" stroke-linejoin="round" stroke-linecap="round" stroke-width="1"/>
+<polyline points="39.1,93 469.6,93" fill="none" stroke="#547898" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.6"/>
+<polyline points="39.1,86 39.1,99" fill="none" stroke="#547898" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.5"/>
+<text x="39.1" y="75.44" font-size="16" text-anchor="middle" font-weight="500" fill="#465d71">-15</text>
+<polyline points="76,86 76,99" fill="none" stroke="#547898" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.5"/>
+<text x="76" y="75.44" font-size="16" text-anchor="middle" font-weight="500" fill="#465d71">0</text>
+<polyline points="149.8,86 149.8,99" fill="none" stroke="#547898" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.5"/>
+<text x="149.8" y="75.44" font-size="16" text-anchor="middle" font-weight="500" fill="#465d71">30</text>
+<polyline points="223.6,86 223.6,99" fill="none" stroke="#547898" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.5"/>
+<text x="223.6" y="75.44" font-size="16" text-anchor="middle" font-weight="500" fill="#465d71">60</text>
+<polyline points="297.4,86 297.4,99" fill="none" stroke="#547898" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.5"/>
+<text x="297.4" y="75.44" font-size="16" text-anchor="middle" font-weight="500" fill="#465d71">90</text>
+<polyline points="371.2,86 371.2,99" fill="none" stroke="#547898" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.5"/>
+<text x="371.2" y="75.44" font-size="16" text-anchor="middle" font-weight="500" fill="#465d71">120</text>
+<polyline points="469.6,86 469.6,99" fill="none" stroke="#547898" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.5"/>
+<text x="469.6" y="75.44" font-size="16" text-anchor="middle" font-weight="500" fill="#465d71">160</text>
+<polyline points="76,105 76,325" fill="none" stroke="#6e879e" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.2" stroke-dasharray="6 5"/>
+<polyline points="371.2,105 371.2,325" fill="none" stroke="#6e879e" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.2" stroke-dasharray="6 5"/>
+<rect x="76" y="110" width="147.6" height="32" rx="3" fill="#ffffff" stroke="#547898" stroke-width="1.5" stroke-dasharray="6 5"/>
+<rect x="76" y="111" width="147.6" height="30" rx="4" fill="#1b354d" stroke="#1b354d" stroke-width="1.1"/>
+<text x="149.8" y="131.78" font-size="17" text-anchor="middle" font-weight="650" fill="#ffffff">60</text>
+<text x="236" y="131.78" font-size="17" text-anchor="start" font-weight="650" fill="#1b354d">起点 0</text>
+<polyline points="76,107 76,144" fill="none" stroke="#bf3f58" stroke-linejoin="round" stroke-linecap="round" stroke-width="3"/>
+<rect x="39.1" y="167" width="147.6" height="32" rx="3" fill="#ffffff" stroke="#198579" stroke-width="1.5" stroke-dasharray="6 5"/>
+<rect x="76" y="168" width="110.7" height="30" rx="4" fill="#076961" stroke="#076961" stroke-width="1.1"/>
+<text x="131.35" y="188.78" font-size="17" text-anchor="middle" font-weight="650" fill="#ffffff">45</text>
+<text x="236" y="188.78" font-size="17" text-anchor="start" font-weight="650" fill="#076961">起点 -15</text>
+<rect x="18" y="339" width="464" height="42" rx="6" fill="#d7f5ed" stroke="#198579" stroke-width="1.5"/>
+<text x="250" y="366.46" font-size="19" text-anchor="middle" font-weight="650" fill="#076961">实际窗口 [0, 45)，长 45</text>
+</g>
+</svg>

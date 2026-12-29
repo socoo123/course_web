@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="440" viewBox="0 0 480 440" role="img" aria-labelledby="title desc">
+<title id="title">两个小方阵，拼不出一个大方阵 · 分开看线性和平方项</title>
+<desc id="desc">总 token 数固定，逐位置的前向仍是 5,120。打分、归一化和取值从 1,408 变成 2,816。</desc>
+<rect x="0" y="0" width="480" height="440" rx="0" fill="#FFFFFF"/>
+<rect x="1" y="1" width="478" height="438" rx="12" fill="#FFFFFF" stroke="#BCCFDC" stroke-width="1.5"/>
+<text x="17" y="37.94" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="23" font-weight="600" text-anchor="start" fill="#173148">分开看线性和平方项</text>
+<rect x="381" y="14.5" width="80" height="31" rx="7" fill="#ECF2F6"/>
+<text x="421" y="36.21" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="18" font-weight="600" text-anchor="middle" fill="#40596E">3 / 4</text>
+<polyline points="15,56 465,56" fill="none" stroke="#BCCFDC" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="25,83 48,83" fill="none" stroke="#165A99" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="36.5" cy="83" r="4" fill="#165A99"/>
+<text x="56" y="89.21" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="18" font-weight="600" text-anchor="start" fill="#165A99">逐位置项</text>
+<polyline points="237,83 260,83" fill="none" stroke="#A44513" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="248.5" cy="83" r="4" fill="#A44513"/>
+<text x="268" y="89.21" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="18" font-weight="600" text-anchor="start" fill="#A44513">位置配对项</text>
+<text x="240" y="125.56" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="19" font-weight="600" text-anchor="middle" fill="#173148">全模型 · 八个位置合计</text>
+<text x="28" y="168.56" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="19" font-weight="600" text-anchor="start" fill="#173148">两段</text>
+<text x="451" y="168.9" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="20" font-weight="600" text-anchor="end" fill="#173148">5,120 + 1,408 = 6,528</text>
+<rect x="30" y="189" width="251" height="29" rx="3" fill="#165A99"/>
+<rect x="283" y="189" width="69" height="29" rx="3" fill="#A44513"/>
+<text x="28" y="272.56" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="19" font-weight="600" text-anchor="start" fill="#173148">一段</text>
+<text x="451" y="272.9" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="20" font-weight="600" text-anchor="end" fill="#173148">5,120 + 2,816 = 7,936</text>
+<rect x="30" y="293" width="251" height="29" rx="3" fill="#165A99"/>
+<rect x="283" y="293" width="138" height="29" rx="3" fill="#A44513"/>
+<text x="240" y="360.21" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="18" font-weight="600" text-anchor="middle" fill="#40596E">前向 FLOPs</text>
+<rect x="18" y="382.5" width="444" height="45" rx="7" fill="#DAF3E9"/>
+<text x="240" y="412.25" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="21" font-weight="600" text-anchor="middle" fill="#046859">前向多出 1,408 次运算</text>
+</svg>

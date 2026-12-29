@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 374" width="480" height="374" role="img" aria-labelledby="ttl desc">
+<title id="ttl">从两个输入走到一个预测 · 第一层给出两个特征</title>
+<desc id="desc">第一张算 1 × 3 ＋ 2 × 4，得到 11。第二张算 1 × 5 ＋ 2 × 6，得到 17。两数都为正，通过第一层的 ReLU 不变。</desc>
+<rect width="480" height="374" rx="12" fill="#fff"/>
+<g font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-variant-numeric="tabular-nums">
+<text x="18" y="32.5" text-anchor="start" font-size="22" font-weight="650" fill="#192f48">两个特征，一个预测</text>
+<text x="461" y="30.8" text-anchor="end" font-size="17" font-weight="500" fill="#52697c">单个词元</text>
+<polyline points="18,48 462,48" stroke="#91a5b6" fill="none" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="175.0" y="60.5" width="130" height="39" rx="6" fill="#192f48" stroke="none" stroke-width="1.7"/>
+<text x="240" y="87.5" text-anchor="middle" font-size="22" font-weight="650" fill="#ffffff">[ 1,  2 ]</text>
+<polyline points="192,101 125,126" stroke="#139081" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="125,126 130.5,118.9 133.8,127.8" fill="#139081"/>
+<rect x="21.5" y="131.5" width="207" height="41" rx="6" fill="#dcf4ee" stroke="#139081" stroke-width="1.7"/>
+<text x="125" y="158.8" text-anchor="middle" font-size="20" font-weight="650" fill="#086a63">1×3 ＋ 2×4 = 11</text>
+<polyline points="288,101 355,126" stroke="#cf692d" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="355,126 346.2,127.8 349.5,118.9" fill="#cf692d"/>
+<rect x="251.5" y="131.5" width="207" height="41" rx="6" fill="#ffecdc" stroke="#cf692d" stroke-width="1.7"/>
+<text x="355" y="158.8" text-anchor="middle" font-size="20" font-weight="650" fill="#a24212">1×5 ＋ 2×6 = 17</text>
+<polyline points="22,212 458,212" stroke="#91a5b6" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 5"/>
+<rect x="52.0" y="241.0" width="376" height="54" rx="6" fill="#eceaff" stroke="none" stroke-width="1.7"/>
+<text x="240" y="275.5" text-anchor="middle" font-size="22" font-weight="650" fill="#473ca4">ReLU 保留两个正数</text>
+<rect x="18.0" y="321.5" width="444" height="41" rx="6" fill="#eaf0f6" stroke="none" stroke-width="1.7"/>
+<text x="240" y="348.5" text-anchor="middle" font-size="19" font-weight="650" fill="#192f48">留在两列：11 和 17</text>
+</g>
+</svg>

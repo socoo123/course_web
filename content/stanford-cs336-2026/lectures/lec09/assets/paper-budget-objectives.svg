@@ -1,22 +1,53 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 580" role="img" aria-labelledby="title desc">
-  <title id="title">训练最优与部署最优的目标边界</title>
-  <desc id="desc">原创概念图。训练预算固定时，在参数和训练token之间分配计算，以最小化结束损失。部署问题还需要纳入累计推理工作量、延迟和硬件约束，两个目标不等价。本图没有实验曲线。</desc>
-  <style>:root{color-scheme:light dark;--fg:CanvasText;--muted:CanvasText;--border:CanvasText;color:var(--fg)}text{font-family:system-ui,sans-serif;fill:var(--fg,currentColor)}rect,path{stroke:var(--border,currentColor);fill:none;stroke-width:2}</style>
-  <defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8" style="fill:var(--fg,currentColor);stroke:none"/></marker></defs>
-  <text x="28" y="40" font-size="26" font-weight="700">训练预算问题</text>
-  <rect x="28" y="64" width="544" height="68" rx="10"/>
-  <text x="300" y="107" text-anchor="middle" font-size="25">固定训练 FLOPs：C ≈ 6ND</text>
-  <path d="M300 134V172" marker-end="url(#arrow)"/>
-  <rect x="28" y="184" width="252" height="94" rx="10"/>
-  <rect x="320" y="184" width="252" height="94" rx="10"/>
-  <text x="154" y="222" text-anchor="middle" font-size="24">参数 N 增大</text>
-  <text x="154" y="255" text-anchor="middle" font-size="22">每个 token 更贵</text>
-  <text x="446" y="222" text-anchor="middle" font-size="24">训练 token D 增多</text>
-  <text x="446" y="255" text-anchor="middle" font-size="22">需要训练更久</text>
-  <path d="M154 280V312H446V280M300 312V340" marker-end="url(#arrow)"/>
-  <text x="300" y="378" text-anchor="middle" font-size="26" font-weight="700">选择结束损失最低的组合</text>
-  <path d="M28 409H572" stroke-dasharray="7 6"/>
-  <text x="28" y="450" font-size="26" font-weight="700">部署：换了目标，必须重新立题</text>
-  <text x="28" y="493" font-size="24">还要考虑：推理总量、延迟、硬件</text>
-  <text x="28" y="535" font-size="23">训练最优 ≠ 全生命周期成本最优</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="440" viewBox="0 0 480 440" role="img" aria-labelledby="title desc">
+<title id="title">把未来的请求也加上，哪条账单先越过另一条？ · 一条起步低，一条涨得慢</title>
+<desc id="desc">横轴为已服务的请求数，纵轴为累计成本。蓝线代表大模型，绿线代表小模型。先满足相同质量与延迟，才谈省钱。</desc>
+<rect x="0" y="0" width="480" height="440" rx="0" fill="#FFFFFF"/>
+<rect x="1" y="1" width="478" height="438" rx="12" fill="#FFFFFF" stroke="#BCCFDC" stroke-width="1.5"/>
+<text x="17" y="37.94" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="23" font-weight="600" text-anchor="start" fill="#173148">一条起步低，一条涨得慢</text>
+<rect x="381" y="14.5" width="80" height="31" rx="7" fill="#ECF2F6"/>
+<text x="421" y="36.21" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="18" font-weight="600" text-anchor="middle" fill="#40596E">全图</text>
+<polyline points="15,56 465,56" fill="none" stroke="#BCCFDC" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="27,84 50,84" fill="none" stroke="#165A99" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="38.5" cy="84" r="4" fill="#165A99"/>
+<text x="58" y="90.21" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="18" font-weight="600" text-anchor="start" fill="#165A99">大模型</text>
+<polyline points="188,84 211,84" fill="none" stroke="#046859" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="199.5" cy="84" r="4" fill="#046859"/>
+<text x="219" y="90.21" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="18" font-weight="600" text-anchor="start" fill="#046859">小模型</text>
+<text x="457" y="90.21" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="18" font-weight="600" text-anchor="end" fill="#173148">累计成本</text>
+<polyline points="62,292.83 447,292.83" fill="none" stroke="#BCCFDC" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="51" y="298.69" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="17" font-weight="600" text-anchor="end" fill="#40596E">100</text>
+<polyline points="62,244.3 447,244.3" fill="none" stroke="#BCCFDC" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="51" y="250.17" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="17" font-weight="600" text-anchor="end" fill="#40596E">130</text>
+<polyline points="62,211.96 447,211.96" fill="none" stroke="#BCCFDC" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="51" y="217.82" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="17" font-weight="600" text-anchor="end" fill="#40596E">150</text>
+<polyline points="62,179.61 447,179.61" fill="none" stroke="#BCCFDC" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="51" y="185.47" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="17" font-weight="600" text-anchor="end" fill="#40596E">170</text>
+<polyline points="62,131.09 447,131.09" fill="none" stroke="#BCCFDC" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="51" y="136.95" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="17" font-weight="600" text-anchor="end" fill="#40596E">200</text>
+<polyline points="62,118 62,309" fill="none" stroke="#40596E" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="62,309 447,309" fill="none" stroke="#40596E" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="70,309 70,315" fill="none" stroke="#40596E" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="70" y="337.21" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="18" font-weight="600" text-anchor="middle" fill="#173148">0</text>
+<polyline points="160,309 160,315" fill="none" stroke="#40596E" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="160" y="337.21" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="18" font-weight="600" text-anchor="middle" fill="#173148">5 千</text>
+<polyline points="250,309 250,315" fill="none" stroke="#40596E" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="250" y="337.21" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="18" font-weight="600" text-anchor="middle" fill="#173148">1 万</text>
+<polyline points="430,309 430,315" fill="none" stroke="#40596E" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="430" y="337.21" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="18" font-weight="600" text-anchor="middle" fill="#173148">2 万</text>
+<polyline points="70,292.83 160,252.39 250,211.96 430,131.09" fill="none" stroke="#165A99" stroke-width="3.4" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="70" cy="292.83" r="5.8" fill="#165A99" stroke="#FFFFFF" stroke-width="1.3"/>
+<circle cx="160" cy="252.39" r="5.8" fill="#165A99" stroke="#FFFFFF" stroke-width="1.3"/>
+<circle cx="250" cy="211.96" r="5.8" fill="#165A99" stroke="#FFFFFF" stroke-width="1.3"/>
+<circle cx="430" cy="131.09" r="5.8" fill="#165A99" stroke="#FFFFFF" stroke-width="1.3"/>
+<text x="412" y="122.3" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="18" font-weight="600" text-anchor="end" fill="#165A99">200</text>
+<polyline points="70,244.3 160,228.13 250,211.96 430,179.61" fill="none" stroke="#046859" stroke-width="3.4" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="70" cy="244.3" r="5.8" fill="#046859" stroke="#FFFFFF" stroke-width="1.3"/>
+<circle cx="160" cy="228.13" r="5.8" fill="#046859" stroke="#FFFFFF" stroke-width="1.3"/>
+<circle cx="250" cy="211.96" r="5.8" fill="#046859" stroke="#FFFFFF" stroke-width="1.3"/>
+<circle cx="430" cy="179.61" r="5.8" fill="#046859" stroke="#FFFFFF" stroke-width="1.3"/>
+<text x="412" y="170.82" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="18" font-weight="600" text-anchor="end" fill="#046859">170</text>
+<circle cx="250" cy="211.96" r="8" fill="#FFFFFF" stroke="#173148" stroke-width="2.6"/>
+<text x="240" y="366.21" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="18" font-weight="600" text-anchor="middle" fill="#40596E">服务请求数 · 两边已达同一质量门槛</text>
+<rect x="18" y="382.5" width="444" height="45" rx="7" fill="#DAF3E9"/>
+<text x="240" y="412.25" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="21" font-weight="600" text-anchor="middle" fill="#046859">超过 1 万次，小模型才更省</text>
 </svg>

@@ -1,32 +1,40 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 610" role="img" aria-labelledby="title desc">
-  <title id="title">LoRA的两条前向分支与反向资源账本</title>
-  <desc id="desc">输入x同时进入冻结基础矩阵W和可训练低秩分支A、B，两个输出相加。反向时基础矩阵不更新，但仍参与计算输入梯度。QLoRA将基础矩阵持久存为NF4编码及双重量化尺度，使用时恢复为计算精度。适配器仍有参数梯度与优化器状态。</desc>
-  <style>
-    :root{color-scheme:light dark;--fg:CanvasText;--muted:CanvasText;--border:CanvasText;color:var(--fg)}
-    text{font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;fill:var(--fg)}
-    .head{font-size:22px;font-weight:700}.body{font-size:19px}.small{font-size:17px}
-    .box{fill:none;stroke:var(--border);stroke-width:1.5}.arrow{fill:none;stroke:currentColor;stroke-width:2}
-  </style>
-  <text class="head" x="24" y="35">冻结参数 ≠ 切断输入梯度</text>
-  <rect class="box" x="185" y="55" width="130" height="48" rx="10"/>
-  <text class="body" x="220" y="85">输入 x</text>
-  <path class="arrow" d="M250 104 V120 H120 V145 M114 137 L120 145 L126 137 M250 120 H380 V145 M374 137 L380 145 L386 137"/>
-  <rect class="box" x="25" y="148" width="190" height="124" rx="10"/>
-  <text class="head" x="47" y="182">冻结基础 W</text>
-  <text class="body" x="47" y="214">前向：Wx</text>
-  <text class="small" x="47" y="246">不存参数梯度</text>
-  <rect class="box" x="285" y="148" width="190" height="124" rx="10"/>
-  <text class="head" x="305" y="182">训练 A、B</text>
-  <text class="body" x="305" y="214">前向：sB(Ax)</text>
-  <text class="small" x="305" y="246">存梯度与优化器状态</text>
-  <path class="arrow" d="M120 274 V294 H250 V315 M380 274 V294 H250 M244 307 L250 315 L256 307"/>
-  <rect class="box" x="156" y="318" width="188" height="48" rx="10"/>
-  <text class="body" x="179" y="349">相加得到输出 h</text>
-  <rect class="box" x="25" y="389" width="450" height="86" rx="10"/>
-  <text class="head" x="43" y="419">反向仍经过两条分支</text>
-  <text class="body" x="43" y="451">输入梯度 = Wᵀg + sAᵀBᵀg</text>
-  <rect class="box" x="25" y="495" width="450" height="94" rx="10"/>
-  <text class="head" x="43" y="526">QLoRA只改变基础权重表示</text>
-  <text class="small" x="43" y="553">持久存储：NF4码 + DQ尺度</text>
-  <text class="small" x="43" y="578">使用时恢复BF16；不更新量化基础权重</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="468" height="404" viewBox="0 0 468 404" role="img" aria-labelledby="title desc" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif">
+<title id="title">两条路都能传回变化</title><desc id="desc">冻结的底座传回 (1, 0)，适配器传回 (7, −3.5)。上一层应该收到两者之和 (8, −3.5)。</desc>
+<rect x="0" y="0" width="468" height="404" rx="0" fill="#ffffff"/>
+<text x="18" y="34" text-anchor="start" fill="#172f46" font-size="23" font-weight="650">两条路都能传回变化</text>
+<text x="448" y="33" text-anchor="end" fill="#354e67" font-size="18" font-weight="550">全图</text>
+<polyline points="18,49 450,49" fill="none" stroke="#c6d5e2" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="127" y="64" width="214" height="40" rx="7" fill="#f0eaff" stroke="#523695" stroke-width="1.5"/>
+<text x="234" y="90.46" text-anchor="middle" fill="#523695" font-size="19" font-weight="620">回传   (8, −3.5)</text>
+<rect x="23" y="146" width="195" height="62" rx="7" fill="#e5f0ff" stroke="#164e8d" stroke-width="1.6"/>
+<text x="120" y="172" text-anchor="middle" fill="#164e8d" font-size="20" font-weight="550">冻结   W₀</text>
+<text x="120" y="197" text-anchor="middle" fill="#164e8d" font-size="17" font-weight="550">不存参数梯度</text>
+<rect x="250" y="146" width="195" height="62" rx="7" fill="#dcf4ed" stroke="#075e55" stroke-width="1.6"/>
+<text x="347" y="172" text-anchor="middle" fill="#075e55" font-size="20" font-weight="550">训练   A、B</text>
+<text x="347" y="197" text-anchor="middle" fill="#075e55" font-size="17" font-weight="550">保存梯度和状态</text>
+<rect x="108" y="254" width="252" height="45" rx="7" fill="#eff4f8"/>
+<text x="234" y="283.3" text-anchor="middle" fill="#354e67" font-size="20" font-weight="620">逐项相加   h = (11, 7)</text>
+<text x="234" y="333" text-anchor="middle" fill="#523695" font-size="19" font-weight="550">上游信号  g = (1, 2)</text>
+<polyline points="234,314 234,306.72" fill="none" stroke="#523695" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="234,300 237.36,306.72 230.64,306.72" fill="#523695"/>
+<polyline points="109,275 38,275" fill="none" stroke="#523695" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="38,275 38,221" fill="none" stroke="#523695" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="38,211 43,221 33,221" fill="#523695"/>
+<polyline points="38,144 38,119" fill="none" stroke="#523695" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="38,109 43,119 33,119" fill="#523695"/>
+<polyline points="38,107 118,107" fill="none" stroke="#523695" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="5 5"/>
+<polyline points="360,275 428,275" fill="none" stroke="#523695" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="428,275 428,221" fill="none" stroke="#523695" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="428,211 433,221 423,221" fill="#523695"/>
+<polyline points="428,144 428,119" fill="none" stroke="#523695" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="428,109 433,119 423,119" fill="#523695"/>
+<polyline points="428,107 350,107" fill="none" stroke="#523695" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="5 5"/>
+<text x="65" y="92" text-anchor="middle" fill="#523695" font-size="18" font-weight="550">(1, 0)</text>
+<text x="400" y="92" text-anchor="middle" fill="#523695" font-size="18" font-weight="550">(7, −3.5)</text>
+<polyline points="119,107 123.68,101.8" fill="none" stroke="#523695" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="128,97 126.08,103.96 121.28,99.64" fill="#523695"/>
+<polyline points="349,107 344.32,101.8" fill="none" stroke="#523695" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="340,97 346.72,99.64 341.92,103.96" fill="#523695"/>
+<polyline points="18,354 450,354" fill="none" stroke="#c6d5e2" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="234" y="386" text-anchor="middle" fill="#523695" font-size="20" font-weight="650">1 + 7 = 8，不能漏掉老路</text>
 </svg>

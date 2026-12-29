@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 464 366" width="464" height="366" role="img" aria-labelledby="name detail">
+<title id="name">让 Adam 收到 2.5</title><desc id="detail">惩罚进了梯度，两格原值变为 1.25 与 1.5625。</desc>
+<rect width="464" height="366" fill="#ffffff"/>
+<g font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',sans-serif" style="font-variant-numeric:tabular-nums">
+<text x="20" y="33" font-size="22" fill="#172f49" text-anchor="start" font-weight="670">第一步，旧参数等于 1</text>
+<text x="444" y="33" font-size="16" fill="#435d75" text-anchor="end" font-weight="550">学习率 0.1，λ = 0.5</text>
+<path d="M20 48 L444 48" stroke="#b4c8d7" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="20" y="64" width="172" height="44" rx="6" fill="#e3effc" stroke="none" stroke-width="1.5"/>
+<text x="106" y="92.46" font-size="19" fill="#235f9d" text-anchor="middle" font-weight="620">数据梯度  2</text>
+<rect x="268" y="64" width="175" height="44" rx="6" fill="#ffebdc" stroke="none" stroke-width="1.5"/>
+<text x="355.5" y="92.46" font-size="19" fill="#ad421b" text-anchor="middle" font-weight="620">L2 梯度  0.5</text>
+<path d="M106 115 L180.633 152.317" stroke="#235f9d" stroke-width="2.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M180.132 146.903 L186 155 L176.001 155.164 L180.132 146.903" stroke="#235f9d" stroke-width="1" fill="#235f9d" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M355 115 L283.324 152.234" stroke="#ad421b" stroke-width="2.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M288 155.009 L278 155 L283.742 146.813 L288 155.009" stroke="#ad421b" stroke-width="1" fill="#ad421b" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="166" y="161" width="132" height="37" rx="6" fill="#ffebdc" stroke="none" stroke-width="1.5"/>
+<text x="232" y="185.62" font-size="18" fill="#ad421b" text-anchor="middle" font-weight="620">合为 2.5</text>
+<path d="M184 204 L132.193 233.994" stroke="#ad421b" stroke-width="2.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M136.99 236.552 L127 237 L132.363 228.559 L136.99 236.552" stroke="#ad421b" stroke-width="1" fill="#ad421b" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M280 204 L331.807 233.994" stroke="#ad421b" stroke-width="2.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M331.637 228.559 L337 237 L327.01 236.552 L331.637 228.559" stroke="#ad421b" stroke-width="1" fill="#ad421b" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="20" y="244" width="193" height="43" rx="6" fill="#daf3ec" stroke="none" stroke-width="1.5"/>
+<text x="116.5" y="271.96" font-size="19" fill="#087469" text-anchor="middle" font-weight="620">m = 1.25</text>
+<rect x="250" y="244" width="193" height="43" rx="6" fill="#eeeaff" stroke="none" stroke-width="1.5"/>
+<text x="346.5" y="271.96" font-size="19" fill="#5743a3" text-anchor="middle" font-weight="620">v = 1.5625</text>
+<rect x="18" y="312" width="428" height="40" rx="6" fill="#daf3ec" stroke="none" stroke-width="1.5"/>
+<text x="232" y="338.12" font-size="18" fill="#087469" text-anchor="middle" font-weight="620">两格都被 L2 改写，比值约 1，落点 0.9</text>
+</g>
+</svg>

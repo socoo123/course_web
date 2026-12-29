@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="406" viewBox="0 0 480 406" role="img" aria-labelledby="title desc">
+<title id="title">先算一次预测</title>
+<desc id="desc">固定输入 3 经可调的 w 得 3，再乘固定的 2 得 6。</desc>
+<rect width="480" height="406" fill="#ffffff"/>
+<g font-family="Arial, 'PingFang SC', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif">
+<rect x="17" y="14" width="6" height="23" rx="3" fill="#006557" stroke="#006557" stroke-width="0"/>
+<text x="33" y="32.656" fill="#142d42" font-size="22" font-weight="700" text-anchor="start">乘数固定，导数仍经过它</text>
+<text x="462" y="31.916" fill="#43586b" font-size="17" font-weight="600" text-anchor="end">前向与反向</text>
+<line x1="18" y1="49" x2="462" y2="49" stroke="#acbdca" stroke-width="1.3" stroke-linecap="round"/>
+<rect x="18" y="65" width="258" height="45" rx="6" fill="#edf2f6" stroke="#43586b" stroke-width="1.6"/>
+<text x="147" y="93.764" fill="#43586b" font-size="18" font-weight="700" text-anchor="middle">冻结视觉端  z = 3</text>
+<line x1="147" y1="115" x2="147" y2="130.15" stroke="#154f8e" stroke-width="2.7" stroke-linecap="round"/>
+<polygon points="147,136 142.05,127 151.95,127" fill="#154f8e"/>
+<rect x="18" y="141" width="258" height="45" rx="6" fill="#8fe0ca" stroke="#006557" stroke-width="1.6"/>
+<text x="147" y="169.764" fill="#142d42" font-size="18" font-weight="700" text-anchor="middle">投影  h = w × 3 = 3</text>
+<line x1="147" y1="191" x2="147" y2="206.15" stroke="#154f8e" stroke-width="2.7" stroke-linecap="round"/>
+<polygon points="147,212 142.05,203 151.95,203" fill="#154f8e"/>
+<rect x="18" y="217" width="258" height="45" rx="6" fill="#edf2f6" stroke="#43586b" stroke-width="1.6"/>
+<text x="147" y="245.764" fill="#43586b" font-size="18" font-weight="700" text-anchor="middle">冻结 LM  2 × 3 = 6</text>
+<text x="367" y="93.264" fill="#43586b" font-size="18" font-weight="600" text-anchor="middle">固定输入</text>
+<text x="367" y="169.264" fill="#006557" font-size="18" font-weight="600" text-anchor="middle">w = 1，可改</text>
+<text x="367" y="245.264" fill="#43586b" font-size="18" font-weight="600" text-anchor="middle">乘数 2 固定</text>
+<rect x="18" y="293" width="258" height="45" rx="6" fill="#f0eafe" stroke="#614295" stroke-width="1.6"/>
+<text x="147" y="322.112" fill="#614295" font-size="19" font-weight="700" text-anchor="middle">对照目标  12</text>
+<rect x="16" y="354" width="448" height="40" rx="7" fill="#e6edf3" stroke="none" stroke-width="0"/>
+<text x="240" y="380.612" fill="#142d42" font-size="19" font-weight="700" text-anchor="middle">先向下算：预测 6，比目标少 6</text>
+</g>
+</svg>

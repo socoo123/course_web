@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="500" height="420" viewBox="0 0 500 420" role="img" aria-labelledby="name detail" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+<title id="name">4 / 4　争带宽可能吃掉好处</title><desc id="detail">假设重叠时两路分别拖到 7 和 11。现在 1 加 11 加 8 加 3 是 23，甚至不如一次启动后串行做。</desc>
+<rect x="0" y="0" width="500" height="420" rx="0" fill="#ffffff" stroke="none" stroke-width="0"/>
+<rect x="1" y="1" width="498" height="418" rx="12" fill="#ffffff" stroke="#c2d1df" stroke-width="1.5"/>
+<text x="22" y="37.59" fill="#162f49" text-anchor="start" font-weight="600" font-size="22">争带宽可能吃掉好处</text>
+<text x="477" y="35.87" fill="#4e6378" text-anchor="end" font-weight="600" font-size="17">4 / 4</text>
+<polyline points="22,56 478,56" fill="none" stroke="#c2d1df" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="19.0" y="76" width="12" height="12" rx="3" fill="#627589" stroke="#627589" stroke-width="0"/>
+<text x="38.0" y="87.86" fill="#627589" text-anchor="start" font-weight="600" font-size="17">启动</text>
+<rect x="111.4" y="76" width="12" height="12" rx="3" fill="#235d9f" stroke="#235d9f" stroke-width="0"/>
+<text x="130.4" y="87.86" fill="#235d9f" text-anchor="start" font-weight="600" font-size="17">新 QKV</text>
+<rect x="203.8" y="76" width="12" height="12" rx="3" fill="#006e61" stroke="#006e61" stroke-width="0"/>
+<text x="222.8" y="87.86" fill="#006e61" text-anchor="start" font-weight="600" font-size="17">旧 KV</text>
+<rect x="296.2" y="76" width="12" height="12" rx="3" fill="#6540a3" stroke="#6540a3" stroke-width="0"/>
+<text x="315.2" y="87.86" fill="#6540a3" text-anchor="start" font-weight="600" font-size="17">注意力</text>
+<rect x="388.6" y="76" width="12" height="12" rx="3" fill="#a14408" stroke="#a14408" stroke-width="0"/>
+<text x="407.6" y="87.86" fill="#a14408" text-anchor="start" font-weight="600" font-size="17">投影</text>
+<text x="26" y="132.87" fill="#162f49" text-anchor="start" font-weight="600" font-size="17">一次启动 · 串行</text>
+<text x="475" y="132.87" fill="#162f49" text-anchor="end" font-weight="600" font-size="17">22 μs</text>
+<rect x="26" y="142" width="16" height="24" rx="3" fill="#627589" stroke="#627589" stroke-width="0"/>
+<rect x="43" y="142" width="67" height="24" rx="3" fill="#e1edfd" stroke="#235d9f" stroke-width="1.6"/>
+<text x="77.0" y="159.52" fill="#235d9f" text-anchor="middle" font-weight="600" font-size="16">4</text>
+<rect x="111" y="142" width="101" height="24" rx="3" fill="#d6f3eb" stroke="#006e61" stroke-width="1.6"/>
+<text x="162.0" y="159.52" fill="#006e61" text-anchor="middle" font-weight="600" font-size="16">6</text>
+<rect x="213" y="142" width="135" height="24" rx="3" fill="#eee7fb" stroke="#6540a3" stroke-width="1.6"/>
+<text x="281.0" y="159.52" fill="#6540a3" text-anchor="middle" font-weight="600" font-size="16">8</text>
+<rect x="349" y="142" width="50" height="24" rx="3" fill="#ffe9d4" stroke="#a14408" stroke-width="1.6"/>
+<text x="374.5" y="159.52" fill="#a14408" text-anchor="middle" font-weight="600" font-size="16">3</text>
+<polyline points="400,138 400,169" fill="none" stroke="#162f49" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="6 5"/>
+<text x="26" y="221.87" fill="#162f49" text-anchor="start" font-weight="600" font-size="17">争用链路 · 等较慢的 11</text>
+<text x="475" y="221.87" fill="#162f49" text-anchor="end" font-weight="600" font-size="17">23 μs</text>
+<rect x="26" y="231" width="16" height="24" rx="3" fill="#627589" stroke="#627589" stroke-width="0"/>
+<rect x="43" y="231" width="118" height="24" rx="3" fill="#e1edfd" stroke="#235d9f" stroke-width="1.6"/>
+<text x="102.5" y="248.52" fill="#235d9f" text-anchor="middle" font-weight="600" font-size="16">7</text>
+<rect x="43" y="258" width="186" height="24" rx="3" fill="#d6f3eb" stroke="#006e61" stroke-width="1.6"/>
+<text x="136.5" y="275.52" fill="#006e61" text-anchor="middle" font-weight="600" font-size="16">11</text>
+<rect x="230" y="231" width="135" height="24" rx="3" fill="#eee7fb" stroke="#6540a3" stroke-width="1.6"/>
+<text x="298.0" y="248.52" fill="#6540a3" text-anchor="middle" font-weight="600" font-size="16">8</text>
+<rect x="366" y="231" width="50" height="24" rx="3" fill="#ffe9d4" stroke="#a14408" stroke-width="1.6"/>
+<text x="391.5" y="248.52" fill="#a14408" text-anchor="middle" font-weight="600" font-size="16">3</text>
+<polyline points="417,227 417,285" fill="none" stroke="#162f49" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="6 5"/>
+<polyline points="26,315 451,315" fill="none" stroke="#4e6378" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="26.0,315 26.0,320" fill="none" stroke="#4e6378" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="26.0" y="338.52" fill="#4e6378" text-anchor="middle" font-weight="400" font-size="16">0</text>
+<polyline points="111.0,315 111.0,320" fill="none" stroke="#4e6378" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="111.0" y="338.52" fill="#4e6378" text-anchor="middle" font-weight="400" font-size="16">5</text>
+<polyline points="196.0,315 196.0,320" fill="none" stroke="#4e6378" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="196.0" y="338.52" fill="#4e6378" text-anchor="middle" font-weight="400" font-size="16">10</text>
+<polyline points="281.0,315 281.0,320" fill="none" stroke="#4e6378" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="281.0" y="338.52" fill="#4e6378" text-anchor="middle" font-weight="400" font-size="16">15</text>
+<polyline points="366.0,315 366.0,320" fill="none" stroke="#4e6378" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="366.0" y="338.52" fill="#4e6378" text-anchor="middle" font-weight="400" font-size="16">20</text>
+<polyline points="451.0,315 451.0,320" fill="none" stroke="#4e6378" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="451.0" y="338.52" fill="#4e6378" text-anchor="middle" font-weight="400" font-size="16">25</text>
+<rect x="20" y="358" width="460" height="42" rx="6" fill="#ffe6e8" stroke="#ae3046" stroke-width="1.6"/>
+<text x="250.0" y="385.21" fill="#ae3046" text-anchor="middle" font-weight="600" font-size="18">资源争用后：23 &gt; 22</text>
+</svg>

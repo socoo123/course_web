@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="500" height="420" viewBox="0 0 500 420" role="img" aria-labelledby="name detail" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+<title id="name">同样一份代码，从哪里起要重算？</title><desc id="detail">图中一小格装 128 个词元。青色表示仍可复用，橙色是本轮要算的位置。先猜：改在开头和添在末尾，差在哪？</desc>
+<rect x="0" y="0" width="500" height="420" rx="0" fill="#ffffff" stroke="none" stroke-width="0"/>
+<rect x="1" y="1" width="498" height="418" rx="12" fill="#ffffff" stroke="#c2d1df" stroke-width="1.5"/>
+<text x="22" y="37.59" fill="#162f49" text-anchor="start" font-weight="600" font-size="22">把历史切成 32 小格</text>
+<text x="477" y="35.87" fill="#4e6378" text-anchor="end" font-weight="600" font-size="17">全图</text>
+<polyline points="22,56 478,56" fill="none" stroke="#c2d1df" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="24.0" y="76" width="12" height="12" rx="3" fill="#4e6378" stroke="#4e6378" stroke-width="0"/>
+<text x="43.0" y="87.86" fill="#4e6378" text-anchor="start" font-weight="600" font-size="17">每格 128</text>
+<rect x="174.67" y="76" width="12" height="12" rx="3" fill="#006e61" stroke="#006e61" stroke-width="0"/>
+<text x="193.67" y="87.86" fill="#006e61" text-anchor="start" font-weight="600" font-size="17">复用</text>
+<rect x="325.33" y="76" width="12" height="12" rx="3" fill="#a14408" stroke="#a14408" stroke-width="0"/>
+<text x="344.33" y="87.86" fill="#a14408" text-anchor="start" font-weight="600" font-size="17">这次算</text>
+<text x="28" y="129.56" fill="#162f49" text-anchor="start" font-weight="600" font-size="19">只追加</text>
+<text x="472" y="129.21" fill="#a14408" text-anchor="end" font-weight="600" font-size="18">新算 128</text>
+<rect x="28.0" y="145" width="11.45" height="36" rx="2" fill="#006e61" stroke="#006e61" stroke-width="0"/>
+<rect x="41.45" y="145" width="11.45" height="36" rx="2" fill="#006e61" stroke="#006e61" stroke-width="0"/>
+<rect x="54.9" y="145" width="11.45" height="36" rx="2" fill="#006e61" stroke="#006e61" stroke-width="0"/>
+<rect x="68.35" y="145" width="11.45" height="36" rx="2" fill="#006e61" stroke="#006e61" stroke-width="0"/>
+<rect x="81.8" y="145" width="11.45" height="36" rx="2" fill="#006e61" stroke="#006e61" stroke-width="0"/>
+<rect x="95.25" y="145" width="11.45" height="36" rx="2" fill="#006e61" stroke="#006e61" stroke-width="0"/>
+<rect x="108.7" y="145" width="11.45" height="36" rx="2" fill="#006e61" stroke="#006e61" stroke-width="0"/>
+<rect x="122.15" y="145" width="11.45" height="36" rx="2" fill="#006e61" stroke="#006e61" stroke-width="0"/>
+<rect x="135.6" y="145" width="11.45" height="36" rx="2" fill="#006e61" stroke="#006e61" stroke-width="0"/>
+<rect x="149.05" y="145" width="11.45" height="36" rx="2" fill="#006e61" stroke="#006e61" stroke-width="0"/>
+<rect x="162.5" y="145" width="11.45" height="36" rx="2" fill="#006e61" stroke="#006e61" stroke-width="0"/>
+<rect x="175.95" y="145" width="11.45" height="36" rx="2" fill="#006e61" stroke="#006e61" stroke-width="0"/>
+<rect x="189.4" y="145" width="11.45" height="36" rx="2" fill="#006e61" stroke="#006e61" stroke-width="0"/>
+<rect x="202.85" y="145" width="11.45" height="36" rx="2" fill="#006e61" stroke="#006e61" stroke-width="0"/>
+<rect x="216.3" y="145" width="11.45" height="36" rx="2" fill="#006e61" stroke="#006e61" stroke-width="0"/>
+<rect x="229.75" y="145" width="11.45" height="36" rx="2" fill="#006e61" stroke="#006e61" stroke-width="0"/>
+<rect x="243.2" y="145" width="11.45" height="36" rx="2" fill="#006e61" stroke="#006e61" stroke-width="0"/>
+<rect x="256.65" y="145" width="11.45" height="36" rx="2" fill="#006e61" stroke="#006e61" stroke-width="0"/>
+<rect x="270.1" y="145" width="11.45" height="36" rx="2" fill="#006e61" stroke="#006e61" stroke-width="0"/>
+<rect x="283.55" y="145" width="11.45" height="36" rx="2" fill="#006e61" stroke="#006e61" stroke-width="0"/>
+<rect x="297.0" y="145" width="11.45" height="36" rx="2" fill="#006e61" stroke="#006e61" stroke-width="0"/>
+<rect x="310.45" y="145" width="11.45" height="36" rx="2" fill="#006e61" stroke="#006e61" stroke-width="0"/>
+<rect x="323.9" y="145" width="11.45" height="36" rx="2" fill="#006e61" stroke="#006e61" stroke-width="0"/>
+<rect x="337.35" y="145" width="11.45" height="36" rx="2" fill="#006e61" stroke="#006e61" stroke-width="0"/>
+<rect x="350.8" y="145" width="11.45" height="36" rx="2" fill="#006e61" stroke="#006e61" stroke-width="0"/>
+<rect x="364.25" y="145" width="11.45" height="36" rx="2" fill="#006e61" stroke="#006e61" stroke-width="0"/>
+<rect x="377.7" y="145" width="11.45" height="36" rx="2" fill="#006e61" stroke="#006e61" stroke-width="0"/>
+<rect x="391.15" y="145" width="11.45" height="36" rx="2" fill="#006e61" stroke="#006e61" stroke-width="0"/>
+<rect x="404.6" y="145" width="11.45" height="36" rx="2" fill="#006e61" stroke="#006e61" stroke-width="0"/>
+<rect x="418.05" y="145" width="11.45" height="36" rx="2" fill="#006e61" stroke="#006e61" stroke-width="0"/>
+<rect x="431.5" y="145" width="11.45" height="36" rx="2" fill="#006e61" stroke="#006e61" stroke-width="0"/>
+<rect x="444.95" y="145" width="11.45" height="36" rx="2" fill="#006e61" stroke="#006e61" stroke-width="0"/>
+<rect x="458.4" y="145" width="11.45" height="36" rx="2" fill="#a14408" stroke="#a14408" stroke-width="0"/>
+<polyline points="457.4,138 457.4,190" fill="none" stroke="#162f49" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="416,199 451.6,189.54" fill="none" stroke="#162f49" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="457.4,188 449.02,195.4 446.45,185.74" fill="#162f49"/>
+<text x="28" y="219.87" fill="#006e61" text-anchor="start" font-weight="400" font-size="17">可沿用 4,096</text>
+<text x="472" y="219.87" fill="#4e6378" text-anchor="end" font-weight="400" font-size="17">总长 4,224</text>
+<text x="28" y="252.56" fill="#162f49" text-anchor="start" font-weight="600" font-size="19">前面改了一个词</text>
+<text x="472" y="252.21" fill="#a14408" text-anchor="end" font-weight="600" font-size="18">新算 3,968</text>
+<rect x="28.0" y="268" width="11.45" height="36" rx="2" fill="#006e61" stroke="#006e61" stroke-width="0"/>
+<rect x="41.45" y="268" width="11.45" height="36" rx="2" fill="#006e61" stroke="#006e61" stroke-width="0"/>
+<rect x="54.9" y="268" width="11.45" height="36" rx="2" fill="#a14408" stroke="#a14408" stroke-width="0"/>
+<rect x="68.35" y="268" width="11.45" height="36" rx="2" fill="#a14408" stroke="#a14408" stroke-width="0"/>
+<rect x="81.8" y="268" width="11.45" height="36" rx="2" fill="#a14408" stroke="#a14408" stroke-width="0"/>
+<rect x="95.25" y="268" width="11.45" height="36" rx="2" fill="#a14408" stroke="#a14408" stroke-width="0"/>
+<rect x="108.7" y="268" width="11.45" height="36" rx="2" fill="#a14408" stroke="#a14408" stroke-width="0"/>
+<rect x="122.15" y="268" width="11.45" height="36" rx="2" fill="#a14408" stroke="#a14408" stroke-width="0"/>
+<rect x="135.6" y="268" width="11.45" height="36" rx="2" fill="#a14408" stroke="#a14408" stroke-width="0"/>
+<rect x="149.05" y="268" width="11.45" height="36" rx="2" fill="#a14408" stroke="#a14408" stroke-width="0"/>
+<rect x="162.5" y="268" width="11.45" height="36" rx="2" fill="#a14408" stroke="#a14408" stroke-width="0"/>
+<rect x="175.95" y="268" width="11.45" height="36" rx="2" fill="#a14408" stroke="#a14408" stroke-width="0"/>
+<rect x="189.4" y="268" width="11.45" height="36" rx="2" fill="#a14408" stroke="#a14408" stroke-width="0"/>
+<rect x="202.85" y="268" width="11.45" height="36" rx="2" fill="#a14408" stroke="#a14408" stroke-width="0"/>
+<rect x="216.3" y="268" width="11.45" height="36" rx="2" fill="#a14408" stroke="#a14408" stroke-width="0"/>
+<rect x="229.75" y="268" width="11.45" height="36" rx="2" fill="#a14408" stroke="#a14408" stroke-width="0"/>
+<rect x="243.2" y="268" width="11.45" height="36" rx="2" fill="#a14408" stroke="#a14408" stroke-width="0"/>
+<rect x="256.65" y="268" width="11.45" height="36" rx="2" fill="#a14408" stroke="#a14408" stroke-width="0"/>
+<rect x="270.1" y="268" width="11.45" height="36" rx="2" fill="#a14408" stroke="#a14408" stroke-width="0"/>
+<rect x="283.55" y="268" width="11.45" height="36" rx="2" fill="#a14408" stroke="#a14408" stroke-width="0"/>
+<rect x="297.0" y="268" width="11.45" height="36" rx="2" fill="#a14408" stroke="#a14408" stroke-width="0"/>
+<rect x="310.45" y="268" width="11.45" height="36" rx="2" fill="#a14408" stroke="#a14408" stroke-width="0"/>
+<rect x="323.9" y="268" width="11.45" height="36" rx="2" fill="#a14408" stroke="#a14408" stroke-width="0"/>
+<rect x="337.35" y="268" width="11.45" height="36" rx="2" fill="#a14408" stroke="#a14408" stroke-width="0"/>
+<rect x="350.8" y="268" width="11.45" height="36" rx="2" fill="#a14408" stroke="#a14408" stroke-width="0"/>
+<rect x="364.25" y="268" width="11.45" height="36" rx="2" fill="#a14408" stroke="#a14408" stroke-width="0"/>
+<rect x="377.7" y="268" width="11.45" height="36" rx="2" fill="#a14408" stroke="#a14408" stroke-width="0"/>
+<rect x="391.15" y="268" width="11.45" height="36" rx="2" fill="#a14408" stroke="#a14408" stroke-width="0"/>
+<rect x="404.6" y="268" width="11.45" height="36" rx="2" fill="#a14408" stroke="#a14408" stroke-width="0"/>
+<rect x="418.05" y="268" width="11.45" height="36" rx="2" fill="#a14408" stroke="#a14408" stroke-width="0"/>
+<rect x="431.5" y="268" width="11.45" height="36" rx="2" fill="#a14408" stroke="#a14408" stroke-width="0"/>
+<rect x="444.95" y="268" width="11.45" height="36" rx="2" fill="#a14408" stroke="#a14408" stroke-width="0"/>
+<rect x="458.4" y="268" width="11.45" height="36" rx="2" fill="#a14408" stroke="#a14408" stroke-width="0"/>
+<polyline points="53.9,261 53.9,313" fill="none" stroke="#162f49" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="87,322 59.59,312.89" fill="none" stroke="#162f49" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="53.9,311 64.97,309.41 61.81,318.9" fill="#162f49"/>
+<text x="28" y="342.87" fill="#006e61" text-anchor="start" font-weight="400" font-size="17">可沿用 256</text>
+<text x="472" y="342.87" fill="#4e6378" text-anchor="end" font-weight="400" font-size="17">总长 4,224</text>
+<rect x="20" y="358" width="460" height="42" rx="6" fill="#d6f3eb" stroke="#006e61" stroke-width="1.6"/>
+<text x="250.0" y="385.21" fill="#006e61" text-anchor="middle" font-weight="600" font-size="18">前缀在哪儿断开？</text>
+</svg>

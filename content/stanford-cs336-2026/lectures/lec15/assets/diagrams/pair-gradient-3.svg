@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 504 448" width="504" height="448" role="img" aria-labelledby="title desc">
+<title id="title">读出损失梯度</title>
+<desc id="desc">对 W 的局部系数约负 0.1899，对 L 约正 0.1899。它们是导数，不是要加到概率上的数。</desc>
+<rect x="0" y="0" width="504" height="448" rx="0" fill="#FFFFFF"/>
+<rect x="1" y="1" width="502" height="446" rx="13" fill="#FFFFFF" stroke="#BBCFDE" stroke-width="1.6"/>
+<text x="21" y="39.94" text-anchor="start" font-size="23" font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-weight="600" fill="#17334B">读出损失梯度</text>
+<rect x="403" y="15" width="80" height="34" rx="7" fill="#F0E8FC" stroke="#604393" stroke-width="1.6"/>
+<text x="443" y="38.21" text-anchor="middle" font-size="18" font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-weight="600" fill="#604393">3 / 4</text>
+<line x1="20" y1="61" x2="484" y2="61" stroke="#BBCFDE" stroke-width="1.2" stroke-linecap="round"/>
+<text x="252" y="97.21" text-anchor="middle" font-size="18" font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-weight="600" fill="#485F74">损失对两项对数概率的斜率</text>
+<line x1="267" y1="129" x2="267" y2="316" stroke="#63788D" stroke-width="1.7" stroke-linecap="round" stroke-dasharray="6 5"/>
+<rect x="25" y="139" width="62" height="40" rx="7" fill="#DDEEFF" stroke="#165B9C" stroke-width="1.6"/>
+<text x="56" y="165.9" text-anchor="middle" font-size="20" font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-weight="600" fill="#165B9C">W</text>
+<line x1="113" y1="159" x2="425" y2="159" stroke="#BBCFDE" stroke-width="1.4" stroke-linecap="round"/>
+<line x1="267" y1="141" x2="388.4" y2="141" stroke="#63788D" stroke-width="1.8" stroke-linecap="round" stroke-dasharray="6 5"/>
+<polygon points="394,141 386,136.04 386,145.96" fill="#63788D"/>
+<line x1="267" y1="159" x2="209.1" y2="159" stroke="#165B9C" stroke-width="4.7" stroke-linecap="round"/>
+<polygon points="200,159 213,167.06 213,150.94" fill="#165B9C"/>
+<circle cx="267" cy="159" r="5" fill="#17334B"/>
+<text x="200" y="193.21" text-anchor="middle" font-size="18" font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-weight="600" fill="#165B9C">-0.1899</text>
+<rect x="153" y="172" width="94" height="31" rx="5" fill="none" stroke="#165B9C" stroke-width="1.5"/>
+<rect x="25" y="238" width="62" height="40" rx="7" fill="#F0E8FC" stroke="#604393" stroke-width="1.6"/>
+<text x="56" y="264.9" text-anchor="middle" font-size="20" font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-weight="600" fill="#604393">L</text>
+<line x1="113" y1="258" x2="425" y2="258" stroke="#BBCFDE" stroke-width="1.4" stroke-linecap="round"/>
+<line x1="267" y1="240" x2="145.6" y2="240" stroke="#63788D" stroke-width="1.8" stroke-linecap="round" stroke-dasharray="6 5"/>
+<polygon points="140,240 148,244.96 148,235.04" fill="#63788D"/>
+<line x1="267" y1="258" x2="324.9" y2="258" stroke="#604393" stroke-width="4.7" stroke-linecap="round"/>
+<polygon points="334,258 321,249.94 321,266.06" fill="#604393"/>
+<circle cx="267" cy="258" r="5" fill="#17334B"/>
+<text x="334" y="292.21" text-anchor="middle" font-size="18" font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-weight="600" fill="#604393">+0.1899</text>
+<rect x="287" y="271" width="94" height="31" rx="5" fill="none" stroke="#604393" stroke-width="1.5"/>
+<rect x="47" y="322" width="411" height="42" rx="7" fill="#EDF3F8" stroke="#485F74" stroke-width="1.6"/>
+<text x="252.5" y="348.87" text-anchor="middle" font-size="17" font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-weight="600" fill="#485F74">冻结参考：不沿这两支箭头更新</text>
+<rect x="18" y="388" width="468" height="44" rx="7" fill="#D8F3E9"/>
+<rect x="21" y="397" width="4" height="26" rx="2" fill="#056653"/>
+<text x="254" y="416.56" text-anchor="middle" font-size="19" font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-weight="600" fill="#056653">损失梯度：W 为负，L 为正</text>
+</svg>

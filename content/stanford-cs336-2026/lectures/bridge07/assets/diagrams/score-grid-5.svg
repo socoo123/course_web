@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="408" viewBox="0 0 480 408" role="img" aria-labelledby="title desc" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+<title id="title">5 / 5　重来，先减去共同的 1000</title>
+<desc id="desc">重新从原分出发，先算差值。云为 0、雪为 1、烟为负 1，三个值转 BF16 后仍不同。</desc>
+<rect x="0" y="0" width="480" height="408" rx="0" fill="#f8fbfd" stroke="none" stroke-width="1.6"/>
+<rect x="16" y="17" width="5" height="45" rx="2" fill="#00695f" stroke="none" stroke-width="1.6"/>
+<text x="34" y="34" font-size="22" fill="#162f49" text-anchor="start" font-weight="700">从原分先减去 1000</text>
+<text x="34" y="60" font-size="17" fill="#415d73" text-anchor="start" font-weight="500">只标整数差值，三个点都能写成 BF16</text>
+<line x1="99" y1="115" x2="99" y2="160" stroke="#9bb0be" stroke-width="1.4" stroke-linecap="round" stroke-dasharray="4 6"/>
+<line x1="99" y1="192" x2="99" y2="237" stroke="#9bb0be" stroke-width="1.4" stroke-linecap="round" stroke-dasharray="4 6"/>
+<line x1="99" y1="269" x2="99" y2="314" stroke="#9bb0be" stroke-width="1.4" stroke-linecap="round" stroke-dasharray="4 6"/>
+<text x="99" y="98" font-size="17" fill="#415d73" text-anchor="middle" font-weight="500">-2</text>
+<line x1="271" y1="115" x2="271" y2="160" stroke="#9bb0be" stroke-width="1.4" stroke-linecap="round" stroke-dasharray="4 6"/>
+<line x1="271" y1="192" x2="271" y2="237" stroke="#9bb0be" stroke-width="1.4" stroke-linecap="round" stroke-dasharray="4 6"/>
+<line x1="271" y1="269" x2="271" y2="314" stroke="#9bb0be" stroke-width="1.4" stroke-linecap="round" stroke-dasharray="4 6"/>
+<text x="271" y="98" font-size="17" fill="#415d73" text-anchor="middle" font-weight="500">0</text>
+<line x1="443" y1="115" x2="443" y2="160" stroke="#9bb0be" stroke-width="1.4" stroke-linecap="round" stroke-dasharray="4 6"/>
+<line x1="443" y1="192" x2="443" y2="237" stroke="#9bb0be" stroke-width="1.4" stroke-linecap="round" stroke-dasharray="4 6"/>
+<line x1="443" y1="269" x2="443" y2="314" stroke="#9bb0be" stroke-width="1.4" stroke-linecap="round" stroke-dasharray="4 6"/>
+<text x="443" y="98" font-size="17" fill="#415d73" text-anchor="middle" font-weight="500">2</text>
+<text x="43" y="154" font-size="23" fill="#235993" text-anchor="middle" font-weight="700">云</text>
+<line x1="99" y1="147" x2="443" y2="147" stroke="#9bb0be" stroke-width="2" stroke-linecap="round"/>
+<circle cx="271" cy="147" r="8" fill="#235993" stroke="#235993" stroke-width="2.5"/>
+<circle cx="271" cy="147" r="1" fill="#ffffff" stroke="#ffffff" stroke-width="2.5"/>
+<text x="271" y="179" font-size="17" fill="#235993" text-anchor="middle" font-weight="650">0</text>
+<text x="43" y="231" font-size="23" fill="#00695f" text-anchor="middle" font-weight="700">雪</text>
+<line x1="99" y1="224" x2="443" y2="224" stroke="#9bb0be" stroke-width="2" stroke-linecap="round"/>
+<circle cx="357" cy="224" r="8" fill="#00695f" stroke="#00695f" stroke-width="2.5"/>
+<circle cx="357" cy="224" r="1" fill="#ffffff" stroke="#ffffff" stroke-width="2.5"/>
+<text x="357" y="256" font-size="17" fill="#00695f" text-anchor="middle" font-weight="650">1</text>
+<text x="43" y="308" font-size="23" fill="#574686" text-anchor="middle" font-weight="700">烟</text>
+<line x1="99" y1="301" x2="443" y2="301" stroke="#9bb0be" stroke-width="2" stroke-linecap="round"/>
+<circle cx="185" cy="301" r="8" fill="#574686" stroke="#574686" stroke-width="2.5"/>
+<circle cx="185" cy="301" r="1" fill="#ffffff" stroke="#ffffff" stroke-width="2.5"/>
+<text x="185" y="333" font-size="17" fill="#574686" text-anchor="middle" font-weight="650">-1</text>
+<rect x="14" y="354" width="452" height="42" rx="7" fill="#d8f3ed" stroke="none" stroke-width="1.6"/>
+<text x="240" y="382" font-size="19" fill="#00695f" text-anchor="middle" font-weight="700">保留差值：云 0，雪 1，烟 −1</text>
+</svg>

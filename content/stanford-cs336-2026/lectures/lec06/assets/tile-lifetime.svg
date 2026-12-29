@@ -1,17 +1,44 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 575" role="img" aria-labelledby="title desc">
-<style>:root{color-scheme:light dark;--fg:CanvasText;--muted:CanvasText;--border:CanvasText;color:var(--fg)}</style>
-<title id="title">共享tile的写入、读取和重用依赖</title><desc id="desc">一个block合作加载tile，先等待所有需要的写入完成，再计算使用旧tile；确认消费者不再读取之后，才能覆盖同一buffer加载下一tile。两个不同依赖分别防止读到未完成数据和下一轮过早覆盖。普通block同步不能同步整个grid。</desc>
-<style>text{font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;fill:var(--fg,#64748b);font-size:22px}.head{font-size:25px;font-weight:700}.small{font-size:20px}.box{fill:none;stroke:var(--border,#64748b);stroke-width:2}.barrier{fill:none;stroke:var(--accent,#64748b);stroke-width:3}.arrow{fill:none;stroke:var(--muted,#64748b);stroke-width:2}</style>
-<text class="head" x="25" y="36">共享buffer的两道依赖</text><text class="small" x="25" y="70">普通block、单缓冲的概念例子</text>
-<rect class="box" x="55" y="92" width="490" height="61" rx="10"/><text x="85" y="130">1. 合作加载第t个tile，写入buffer</text>
-<path class="arrow" d="M300 153V179M292 171L300 179L308 171"/>
-<rect class="barrier" x="55" y="185" width="490" height="61" rx="10"/><text x="85" y="223">2. 写完且可见，消费者才开始读</text>
-<path class="arrow" d="M300 246V272M292 264L300 272L308 264"/>
-<rect class="box" x="55" y="278" width="490" height="61" rx="10"/><text x="85" y="316">3. 消费旧tile，更新局部累加状态</text>
-<path class="arrow" d="M300 339V365M292 357L300 365L308 357"/>
-<rect class="barrier" x="55" y="371" width="490" height="61" rx="10"/><text x="85" y="409">4. 读完以后，下一轮才覆盖buffer</text>
-<path class="arrow" d="M545 401H574V122H545M554 114L545 122L554 130"/>
-<text class="small" x="25" y="482">这不是两次主机synchronize，而是块内依赖</text>
-<text class="small" x="25" y="517">同步作用域与参与线程必须匹配</text>
-<text class="small" x="25" y="552">普通block barrier不保证其他block已完成</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 386" width="460" height="386" role="img" aria-labelledby="name detail">
+<title id="name">两道门夹住同一次读取</title><desc id="detail">箭头从左向右推进。先写完 2，读者才进来；读者拿走 2 以后，才能覆写成 0。上、下两条红色支路分别违反其中一道门。</desc>
+<g font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',sans-serif" style="font-variant-numeric:tabular-nums">
+<rect x="0" y="0" width="460" height="386" rx="14" fill="#fafbfd" />
+<text x="20" y="36.05" text-anchor="start" font-size="23" font-weight="700" fill="#192e43">两个 warp · 共用一个格</text>
+<text x="440" y="33.95" text-anchor="end" font-size="17" font-weight="500" fill="#506579">时间向右</text>
+<text x="16" y="107.3" text-anchor="start" font-size="18" font-weight="650" fill="#006b5e">正确</text>
+<rect x="75" y="76.5" width="98" height="49" rx="6" fill="#e2edff" />
+<text x="124" y="108" text-anchor="middle" font-size="20" font-weight="650" fill="#2157a6">写 2</text>
+<line x1="178" y1="101" x2="194.2" y2="101" stroke="#006b5e" stroke-width="2" stroke-linecap="round"/>
+<polygon points="199,101 191,96.44 191,105.56" fill="#006b5e"/>
+<rect x="204" y="76.5" width="98" height="49" rx="6" fill="#d9f4e9" />
+<text x="253" y="108" text-anchor="middle" font-size="20" font-weight="650" fill="#006b5e">读 2</text>
+<line x1="307" y1="101" x2="323.2" y2="101" stroke="#006b5e" stroke-width="2" stroke-linecap="round"/>
+<polygon points="328,101 320,96.44 320,105.56" fill="#006b5e"/>
+<rect x="333" y="76.5" width="98" height="49" rx="6" fill="#e2edff" />
+<text x="382" y="108" text-anchor="middle" font-size="20" font-weight="650" fill="#2157a6">写 0</text>
+<line x1="188" y1="66" x2="188" y2="136" stroke="#006b5e" stroke-width="3" stroke-linecap="round"/>
+<line x1="317" y1="66" x2="317" y2="136" stroke="#006b5e" stroke-width="3" stroke-linecap="round"/>
+<text x="16" y="199.3" text-anchor="start" font-size="18" font-weight="650" fill="#af3144">早读</text>
+<rect x="75" y="168.5" width="98" height="49" rx="6" fill="#ffe4e6" />
+<text x="124" y="200" text-anchor="middle" font-size="20" font-weight="650" fill="#af3144">读 9</text>
+<line x1="178" y1="193" x2="194.2" y2="193" stroke="#af3144" stroke-width="2" stroke-linecap="round"/>
+<polygon points="199,193 191,188.44 191,197.56" fill="#af3144"/>
+<rect x="204" y="168.5" width="98" height="49" rx="6" fill="#e2edff" />
+<text x="253" y="200" text-anchor="middle" font-size="20" font-weight="650" fill="#2157a6">写 2</text>
+<line x1="307" y1="193" x2="323.2" y2="193" stroke="#af3144" stroke-width="2" stroke-linecap="round"/>
+<polygon points="328,193 320,188.44 320,197.56" fill="#af3144"/>
+<rect x="333" y="168.5" width="98" height="49" rx="6" fill="#e2edff" />
+<text x="382" y="200" text-anchor="middle" font-size="20" font-weight="650" fill="#2157a6">写 0</text>
+<text x="16" y="291.3" text-anchor="start" font-size="18" font-weight="650" fill="#af3144">早盖</text>
+<rect x="75" y="260.5" width="98" height="49" rx="6" fill="#e2edff" />
+<text x="124" y="292" text-anchor="middle" font-size="20" font-weight="650" fill="#2157a6">写 2</text>
+<line x1="178" y1="285" x2="194.2" y2="285" stroke="#af3144" stroke-width="2" stroke-linecap="round"/>
+<polygon points="199,285 191,280.44 191,289.56" fill="#af3144"/>
+<rect x="204" y="260.5" width="98" height="49" rx="6" fill="#ffe4e6" />
+<text x="253" y="292" text-anchor="middle" font-size="20" font-weight="650" fill="#af3144">写 0</text>
+<line x1="307" y1="285" x2="323.2" y2="285" stroke="#af3144" stroke-width="2" stroke-linecap="round"/>
+<polygon points="328,285 320,280.44 320,289.56" fill="#af3144"/>
+<rect x="333" y="260.5" width="98" height="49" rx="6" fill="#ffe4e6" />
+<text x="382" y="292" text-anchor="middle" font-size="20" font-weight="650" fill="#af3144">读 0</text>
+<text x="230" y="364" text-anchor="middle" font-size="20" font-weight="650" fill="#006b5e">两道门，护住中间那次读</text>
+</g>
 </svg>

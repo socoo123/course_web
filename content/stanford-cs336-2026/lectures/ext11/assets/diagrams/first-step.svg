@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="468" height="404" viewBox="0 0 468 404" role="img" aria-labelledby="title desc" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif">
+<title id="title">零增量有三种起点</title><desc id="desc">图中箭头表示非零的参数梯度。只让写端为零，先动写端；只让读端为零，先动读端。两端都为零就停住。</desc>
+<rect x="0" y="0" width="468" height="404" rx="0" fill="#ffffff"/>
+<text x="18" y="34" text-anchor="start" fill="#172f46" font-size="23" font-weight="650">零增量有三种起点</text>
+<text x="448" y="33" text-anchor="end" fill="#354e67" font-size="18" font-weight="550">全图</text>
+<polyline points="18,49 450,49" fill="none" stroke="#c6d5e2" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="111" y="86" text-anchor="middle" fill="#075e55" font-size="20" font-weight="550">读入 A</text>
+<text x="357" y="86" text-anchor="middle" fill="#075e55" font-size="20" font-weight="550">写回 B</text>
+<text x="234" y="86" text-anchor="middle" fill="#354e67" font-size="18" font-weight="550">先动谁</text>
+<rect x="36" y="110" width="150" height="49" rx="7" fill="#dcf4ed"/>
+<text x="111" y="141.3" text-anchor="middle" fill="#075e55" font-size="20" font-weight="620">非零</text>
+<rect x="282" y="110" width="150" height="49" rx="7" fill="#eff4f8"/>
+<text x="357" y="141.3" text-anchor="middle" fill="#354e67" font-size="20" font-weight="620">零</text>
+<text x="234" y="141" text-anchor="middle" fill="#523695" font-size="20" font-weight="550">B</text>
+<polyline points="248,134 268,134" fill="none" stroke="#523695" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="278,134 268,139 268,129" fill="#523695"/>
+<rect x="36" y="189" width="150" height="49" rx="7" fill="#eff4f8"/>
+<text x="111" y="220.3" text-anchor="middle" fill="#354e67" font-size="20" font-weight="620">零</text>
+<rect x="282" y="189" width="150" height="49" rx="7" fill="#dcf4ed"/>
+<text x="357" y="220.3" text-anchor="middle" fill="#075e55" font-size="20" font-weight="620">非零</text>
+<text x="234" y="220" text-anchor="middle" fill="#523695" font-size="20" font-weight="550">A</text>
+<polyline points="220,213 200,213" fill="none" stroke="#523695" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="190,213 200,208 200,218" fill="#523695"/>
+<rect x="36" y="268" width="150" height="49" rx="7" fill="#eff4f8"/>
+<text x="111" y="299.3" text-anchor="middle" fill="#354e67" font-size="20" font-weight="620">零</text>
+<rect x="282" y="268" width="150" height="49" rx="7" fill="#eff4f8"/>
+<text x="357" y="299.3" text-anchor="middle" fill="#354e67" font-size="20" font-weight="620">零</text>
+<text x="234" y="299" text-anchor="middle" fill="#523695" font-size="20" font-weight="550">无</text>
+<polyline points="257,284 273,300" fill="none" stroke="#9b2941" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="257,300 273,284" fill="none" stroke="#9b2941" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="18,354 450,354" fill="none" stroke="#c6d5e2" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="234" y="386" text-anchor="middle" fill="#354e67" font-size="20" font-weight="650">输入投影为零时，写端也收不到信号</text>
+</svg>

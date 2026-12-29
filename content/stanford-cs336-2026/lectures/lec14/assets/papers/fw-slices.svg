@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="400" viewBox="0 0 480 400" role="img" aria-labelledby="title desc" font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif">
+<title id="title">把被删掉的再捡回来，哪两份拿去训练？ · 31B 不该直接对 460B</title>
+<desc id="desc">图 4 比的是旧快照 2013-48 内的两个实验池。把原先移除的一侧单独去重后，才拿两边各自的等量样本训练。各行宽度按 token 量画。</desc>
+<rect x="0" y="0" width="480" height="400" rx="0" fill="#ffffff" stroke="none" stroke-width="1.6"/>
+<text x="19" y="36.05" font-size="23" font-weight="650" fill="#19384d" text-anchor="start">2013-48 · 拿被移除的材料再训练</text>
+<polyline points="19,53 461,53" fill="none" stroke="#acbfca" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="24" y="88.3" font-size="18" font-weight="650" fill="#195eab" text-anchor="start">全局去重后保留</text>
+<text x="454" y="88.65" font-size="19" font-weight="650" fill="#195eab" text-anchor="end">约 31B</text>
+<rect x="25" y="100" width="430" height="19" rx="3" fill="#edf3f6" stroke="none" stroke-width="1.6"/>
+<rect x="25" y="100" width="28.98" height="19" rx="2" fill="#195eab" stroke="none" stroke-width="1.6"/>
+<text x="24" y="154.3" font-size="18" font-weight="650" fill="#935501" text-anchor="start">原先移除</text>
+<text x="454" y="154.65" font-size="19" font-weight="650" fill="#935501" text-anchor="end">约 460B</text>
+<rect x="25" y="166" width="430" height="19" rx="3" fill="#edf3f6" stroke="none" stroke-width="1.6"/>
+<rect x="25" y="166" width="430" height="19" rx="2" fill="#935501" stroke="none" stroke-width="1.6"/>
+<text x="24" y="220.3" font-size="18" font-weight="650" fill="#00756d" text-anchor="start">移除部分再单独去重</text>
+<text x="454" y="220.65" font-size="19" font-weight="650" fill="#00756d" text-anchor="end">约 171B</text>
+<rect x="25" y="232" width="430" height="19" rx="3" fill="#edf3f6" stroke="none" stroke-width="1.6"/>
+<rect x="25" y="232" width="159.85" height="19" rx="2" fill="#00756d" stroke="none" stroke-width="1.6"/>
+<polyline points="290,189 290,226" fill="none" stroke="#935501" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="285.48,218.8 290,226 294.52,218.8" fill="none" stroke="#935501" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="25" y="96" width="26.17" height="27" rx="1" fill="none" stroke="#19384d" stroke-width="2.5"/>
+<rect x="25" y="228" width="26.17" height="27" rx="1" fill="none" stroke="#19384d" stroke-width="2.5"/>
+<rect x="23" y="281" width="162" height="42" rx="7" fill="#e4f0ff" stroke="#195eab" stroke-width="1.7"/>
+<text x="104" y="308.3" font-size="18" font-weight="650" fill="#195eab" text-anchor="middle">保留侧得分</text>
+<text x="231" y="310.05" font-size="23" font-weight="650" fill="#19384d" text-anchor="middle">&lt;</text>
+<rect x="273" y="281" width="181" height="42" rx="7" fill="#ddf4ef" stroke="#00756d" stroke-width="1.7"/>
+<text x="363.5" y="308.3" font-size="18" font-weight="650" fill="#00756d" text-anchor="middle">再去重侧得分</text>
+<polyline points="25,264 455,264" fill="none" stroke="#acbfca" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 5"/>
+<rect x="15" y="346" width="450" height="43" rx="8" fill="#ddf4ef" stroke="none" stroke-width="1.6"/>
+<text x="240" y="373.65" font-size="19" font-weight="650" fill="#00756d" text-anchor="middle">图 4：各取约 28B 训练，再比成绩</text>
+</svg>

@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="468" height="404" viewBox="0 0 468 404" role="img" aria-labelledby="title desc" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif">
+<title id="title">前向共用一个输入</title><desc id="desc">蓝路算原矩阵，绿路算缩放后的两次投影。输出相加，所以反向时同一对上游信号会分给两路。</desc>
+<rect x="0" y="0" width="468" height="404" rx="0" fill="#ffffff"/>
+<text x="18" y="34" text-anchor="start" fill="#172f46" font-size="23" font-weight="650">前向共用一个输入</text>
+<text x="448" y="33" text-anchor="end" fill="#354e67" font-size="18" font-weight="550">1 / 4</text>
+<polyline points="18,49 450,49" fill="none" stroke="#c6d5e2" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="127" y="64" width="214" height="40" rx="7" fill="#eff4f8"/>
+<text x="234" y="90.46" text-anchor="middle" fill="#354e67" font-size="19" font-weight="620">共同输入   x = (4, 2)</text>
+<rect x="23" y="146" width="195" height="62" rx="7" fill="#e5f0ff" stroke="#164e8d" stroke-width="1.6"/>
+<text x="120" y="172" text-anchor="middle" fill="#164e8d" font-size="20" font-weight="550">冻结   W₀</text>
+<text x="120" y="197" text-anchor="middle" fill="#164e8d" font-size="17" font-weight="550">不存参数梯度</text>
+<rect x="250" y="146" width="195" height="62" rx="7" fill="#dcf4ed" stroke="#075e55" stroke-width="1.6"/>
+<text x="347" y="172" text-anchor="middle" fill="#075e55" font-size="20" font-weight="550">训练   A、B</text>
+<text x="347" y="197" text-anchor="middle" fill="#075e55" font-size="17" font-weight="550">保存梯度和状态</text>
+<rect x="108" y="254" width="252" height="45" rx="7" fill="#eff4f8"/>
+<text x="234" y="283.3" text-anchor="middle" fill="#354e67" font-size="20" font-weight="620">逐项相加   h = (11, 7)</text>
+<polyline points="157,106 157,120 105,120" fill="none" stroke="#164e8d" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="105,120 105,133" fill="none" stroke="#164e8d" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="105,143 100,133 110,133" fill="#164e8d"/>
+<polyline points="105,210 105,233 157,233" fill="none" stroke="#164e8d" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="157,233 157,242.88" fill="none" stroke="#164e8d" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="157,252 152.44,242.88 161.56,242.88" fill="#164e8d"/>
+<polyline points="271,106 271,120 328,120" fill="none" stroke="#075e55" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="328,120 328,133" fill="none" stroke="#075e55" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="328,143 323,133 333,133" fill="#075e55"/>
+<polyline points="328,210 328,233 271,233" fill="none" stroke="#075e55" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="271,233 271,242.88" fill="none" stroke="#075e55" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="271,252 266.44,242.88 275.56,242.88" fill="#075e55"/>
+<text x="75" y="230" text-anchor="end" fill="#164e8d" font-size="17" font-weight="550">老路</text>
+<text x="348" y="229" text-anchor="start" fill="#075e55" font-size="17" font-weight="550">支路</text>
+<text x="234" y="334" text-anchor="middle" fill="#354e67" font-size="20" font-weight="550">前向 ↓   两路共用 x</text>
+<polyline points="18,354 450,354" fill="none" stroke="#c6d5e2" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="234" y="386" text-anchor="middle" fill="#164e8d" font-size="20" font-weight="650">冻结 W₀，保留它参与的计算</text>
+</svg>

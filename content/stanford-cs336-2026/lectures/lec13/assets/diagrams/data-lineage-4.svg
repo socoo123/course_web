@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="500" height="390" viewBox="0 0 500 390" role="img" aria-labelledby="ttl desc">
+<title id="ttl">沿着每次改写，找回同一张表 · 分别筛选和读入</title>
+<desc id="desc">问答筛过才得到 d4。两个阶段各按自己的配方读入；回溯仍汇到 d1。分阶段去重拦不住跨阶段的共同上游。</desc>
+<rect width="500" height="390" fill="#ffffff"/>
+<g font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-variant-numeric="tabular-nums">
+<text x="18" y="32.48" font-size="22" text-anchor="start" font-weight="650" fill="#1b354d">同一张表，分两条路</text>
+<text x="482" y="30.78" font-size="17" text-anchor="end" font-weight="500" fill="#465d71">d 是记录编号</text>
+<polyline points="17,49 483,49" fill="none" stroke="#6e879e" stroke-linejoin="round" stroke-linecap="round" stroke-width="1"/>
+<rect x="103" y="63" width="294" height="38" rx="6" fill="#e3edf6" stroke="#547898" stroke-width="1.5"/>
+<text x="250" y="88.12" font-size="18" text-anchor="middle" font-weight="650" fill="#1b354d">d0   原页 · 时间与取得依据</text>
+<polyline points="250,103 250,122" fill="none" stroke="#198579" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.6"/>
+<polygon points="250,122 244.94,113.37 255.06,113.37" fill="#198579"/>
+<rect x="103" y="124" width="294" height="38" rx="6" fill="#076961" stroke="#076961" stroke-width="1.5"/>
+<text x="250" y="149.46" font-size="19" text-anchor="middle" font-weight="650" fill="#ffffff">d1   抽取 · 40 对 43</text>
+<polyline points="250,165 250,181 128,181 128,202" fill="none" stroke="#198579" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.5"/>
+<polygon points="128,202 122.94,193.37 133.06,193.37" fill="#198579"/>
+<rect x="27" y="204" width="202" height="38" rx="6" fill="#d7f5ed" stroke="#198579" stroke-width="1.5"/>
+<text x="128" y="229.46" font-size="19" text-anchor="middle" font-weight="650" fill="#076961">d2   原文</text>
+<polyline points="250,165 250,181 372,181 372,202" fill="none" stroke="#7463cf" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.5"/>
+<polygon points="372,202 366.94,193.37 377.06,193.37" fill="#7463cf"/>
+<rect x="271" y="204" width="202" height="38" rx="6" fill="#ebe8ff" stroke="#7463cf" stroke-width="1.5"/>
+<text x="372" y="229.46" font-size="19" text-anchor="middle" font-weight="650" fill="#473a9e">d3   生成问答</text>
+<polyline points="128,245 128,280" fill="none" stroke="#198579" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.6"/>
+<polygon points="128,280 122.94,271.37 133.06,271.37" fill="#198579"/>
+<polyline points="372,245 372,280" fill="none" stroke="#7463cf" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.6"/>
+<polygon points="372,280 366.94,271.37 377.06,271.37" fill="#7463cf"/>
+<text x="147" y="268.44" font-size="16" text-anchor="start" font-weight="500" fill="#076961">筛选、配比</text>
+<text x="388" y="268.44" font-size="16" text-anchor="start" font-weight="500" fill="#473a9e">筛选</text>
+<rect x="27" y="283" width="202" height="40" rx="6" fill="#076961" stroke="#076961" stroke-width="1.5"/>
+<text x="128" y="309.12" font-size="18" text-anchor="middle" font-weight="650" fill="#ffffff">预训练读原文</text>
+<rect x="271" y="283" width="202" height="40" rx="6" fill="#473a9e" stroke="#473a9e" stroke-width="1.5"/>
+<text x="372" y="309.12" font-size="18" text-anchor="middle" font-weight="650" fill="#ffffff">d4   中期读问答</text>
+<rect x="18" y="339" width="464" height="42" rx="6" fill="#e3edf6" stroke="#547898" stroke-width="1.5"/>
+<text x="250" y="366.46" font-size="19" text-anchor="middle" font-weight="650" fill="#1b354d">两条训练路径，共用一次测量</text>
+</g>
+</svg>

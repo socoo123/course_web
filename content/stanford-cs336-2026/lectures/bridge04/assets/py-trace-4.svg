@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 416" width="480" height="416" role="img" aria-labelledby="title desc">
+<title id="title">4 / 4　回到传参处，改成四格</title>
+<desc id="desc">第 5 行改传 4，前四个字节组成 A 和你，解码成功后才进入第 6 行断言。</desc>
+<g font-family="-apple-system, BlinkMacSystemFont, PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif">
+<rect x="0" y="0" width="480" height="416" rx="0" fill="#ffffff"/>
+<text x="16" y="33.48" text-anchor="start" font-size="22" font-weight="700" fill="#172e46">跟着调用栈查错</text>
+<text x="464" y="32.12" text-anchor="end" font-size="18" font-weight="650" fill="#006b61">字节下标从 0 开始</text>
+<text x="54" y="71.44" text-anchor="middle" font-size="16" font-weight="600" fill="#475e76">0</text>
+<text x="116" y="71.44" text-anchor="middle" font-size="16" font-weight="600" fill="#475e76">1</text>
+<text x="178" y="71.44" text-anchor="middle" font-size="16" font-weight="600" fill="#475e76">2</text>
+<text x="240" y="71.44" text-anchor="middle" font-size="16" font-weight="600" fill="#475e76">3</text>
+<text x="302" y="71.44" text-anchor="middle" font-size="16" font-weight="600" fill="#475e76">4</text>
+<text x="364" y="71.44" text-anchor="middle" font-size="16" font-weight="600" fill="#475e76">5</text>
+<text x="426" y="71.44" text-anchor="middle" font-size="16" font-weight="600" fill="#475e76">6</text>
+<rect x="25" y="86" width="58" height="44" rx="5" fill="#e5f0fe" stroke="#205a98" stroke-width="1.6"/>
+<text x="54" y="114.46" text-anchor="middle" font-size="19" font-weight="660" fill="#205a98">65</text>
+<rect x="87" y="86" width="58" height="44" rx="5" fill="#f0ecff" stroke="#5641a4" stroke-width="1.6"/>
+<text x="116" y="114.46" text-anchor="middle" font-size="19" font-weight="660" fill="#5641a4">228</text>
+<rect x="149" y="86" width="58" height="44" rx="5" fill="#f0ecff" stroke="#5641a4" stroke-width="1.6"/>
+<text x="178" y="114.46" text-anchor="middle" font-size="19" font-weight="660" fill="#5641a4">189</text>
+<rect x="211" y="86" width="58" height="44" rx="5" fill="#f0ecff" stroke="#5641a4" stroke-width="1.6"/>
+<text x="240" y="114.46" text-anchor="middle" font-size="19" font-weight="660" fill="#5641a4">160</text>
+<rect x="273" y="86" width="58" height="44" rx="5" fill="#f1f5f9" stroke="#a6b8ca" stroke-width="1.6"/>
+<text x="302" y="114.46" text-anchor="middle" font-size="19" font-weight="660" fill="#475e76">10</text>
+<rect x="335" y="86" width="58" height="44" rx="5" fill="#f1f5f9" stroke="#a6b8ca" stroke-width="1.6"/>
+<text x="364" y="114.46" text-anchor="middle" font-size="19" font-weight="660" fill="#475e76">66</text>
+<rect x="397" y="86" width="58" height="44" rx="5" fill="#f1f5f9" stroke="#a6b8ca" stroke-width="1.6"/>
+<text x="426" y="114.46" text-anchor="middle" font-size="19" font-weight="660" fill="#475e76">10</text>
+<polyline points="24,138 24,147 268,147 268,138" fill="none" stroke="#006b61" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="20" y="159" width="440" height="44" rx="7" fill="#e0f5f0" stroke="#006b61" stroke-width="1.6"/>
+<text x="60" y="186.78" text-anchor="middle" font-size="17" font-weight="670" fill="#006b61">第 9 行</text>
+<text x="111" y="187.46" text-anchor="start" font-size="19" font-weight="610" fill="#172e46">inspect(raw)</text>
+<polygon points="47,242 40.24,245.45 40.24,238.55" fill="#475e76"/>
+<polyline points="34,206 34,242 41.24,242" fill="none" stroke="#475e76" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="48" y="220" width="412" height="44" rx="7" fill="#e0f5f0" stroke="#006b61" stroke-width="1.6"/>
+<text x="88" y="247.78" text-anchor="middle" font-size="17" font-weight="670" fill="#006b61">第 5 行</text>
+<text x="139" y="248.46" text-anchor="start" font-size="19" font-weight="610" fill="#172e46">decode_head(raw, 4)</text>
+<polygon points="75,303 68.24,306.45 68.24,299.55" fill="#475e76"/>
+<polyline points="62,267 62,303 69.24,303" fill="none" stroke="#475e76" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="76" y="281" width="384" height="44" rx="7" fill="#e0f5f0" stroke="#006b61" stroke-width="1.6"/>
+<text x="116" y="308.78" text-anchor="middle" font-size="17" font-weight="670" fill="#006b61">第 2 行</text>
+<text x="167" y="309.46" text-anchor="start" font-size="19" font-weight="610" fill="#172e46">解码成功  →  A你</text>
+<polygon points="88,367 77.6,372.3 77.6,361.7" fill="#006b61"/>
+<polyline points="72,302 38,302 38,367 78.6,367" fill="none" stroke="#006b61" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="92" y="343" width="362" height="49" rx="8" fill="#e0f5f0" stroke="#006b61" stroke-width="1.6"/>
+<text x="273" y="373.96" text-anchor="middle" font-size="19" font-weight="600" fill="#006b61">第 6 行　断言通过，长度为 2</text>
+</g>
+</svg>

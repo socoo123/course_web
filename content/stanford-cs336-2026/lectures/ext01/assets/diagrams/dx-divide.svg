@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 464 366" width="464" height="366" role="img" aria-labelledby="name detail">
+<title id="name">两条路线都只显示甲</title><desc id="detail">先除再选和先选再除都显示 ln 2，对空段总损失的梯度却分别为 NaN 与零。</desc>
+<rect width="464" height="366" fill="#ffffff"/>
+<g font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',sans-serif" style="font-variant-numeric:tabular-nums">
+<text x="20" y="33" font-size="22" fill="#172f49" text-anchor="start" font-weight="670">按段求平均，再挑出甲？</text>
+<text x="444" y="33" font-size="16" fill="#435d75" text-anchor="end" font-weight="550">只看甲与空段</text>
+<path d="M20 48 L444 48" stroke="#b4c8d7" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="20" y="84" width="95" height="41" rx="6" fill="#ffebdc" stroke="none" stroke-width="1.5"/>
+<text x="67.5" y="110.62" font-size="18" fill="#ad421b" text-anchor="middle" font-weight="620">都先除</text>
+<path d="M121 104 L159 104" stroke="#ad421b" stroke-width="2.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M156.13 99.382 L165 104 L156.13 108.618 L156.13 99.382" stroke="#ad421b" stroke-width="1" fill="#ad421b" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="173" y="84" width="95" height="41" rx="6" fill="#ffebdc" stroke="none" stroke-width="1.5"/>
+<text x="220.5" y="110.62" font-size="18" fill="#ad421b" text-anchor="middle" font-weight="620">再挑甲</text>
+<path d="M274 104 L308 104" stroke="#ad421b" stroke-width="2.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M305.13 99.382 L314 104 L305.13 108.618 L305.13 99.382" stroke="#ad421b" stroke-width="1" fill="#ad421b" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="321" y="84" width="122" height="41" rx="6" fill="#e3effc" stroke="none" stroke-width="1.5"/>
+<text x="382" y="110.62" font-size="18" fill="#235f9d" text-anchor="middle" font-weight="620">ln 2</text>
+<text x="20" y="160" font-size="16" fill="#435d75" text-anchor="start" font-weight="550">对两段总损失的梯度</text>
+<text x="441" y="160" font-size="20" fill="#ad421b" text-anchor="end" font-weight="550">½，NaN</text>
+<rect x="20" y="207" width="95" height="41" rx="6" fill="#daf3ec" stroke="none" stroke-width="1.5"/>
+<text x="67.5" y="233.62" font-size="18" fill="#087469" text-anchor="middle" font-weight="620">先挑甲</text>
+<path d="M121 227 L159 227" stroke="#087469" stroke-width="2.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M156.13 222.382 L165 227 L156.13 231.618 L156.13 222.382" stroke="#087469" stroke-width="1" fill="#087469" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="173" y="207" width="95" height="41" rx="6" fill="#daf3ec" stroke="none" stroke-width="1.5"/>
+<text x="220.5" y="233.62" font-size="18" fill="#087469" text-anchor="middle" font-weight="620">只除甲</text>
+<path d="M274 227 L308 227" stroke="#087469" stroke-width="2.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M305.13 222.382 L314 227 L305.13 231.618 L305.13 222.382" stroke="#087469" stroke-width="1" fill="#087469" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="321" y="207" width="122" height="41" rx="6" fill="#e3effc" stroke="none" stroke-width="1.5"/>
+<text x="382" y="233.62" font-size="18" fill="#235f9d" text-anchor="middle" font-weight="620">ln 2</text>
+<text x="20" y="283" font-size="16" fill="#435d75" text-anchor="start" font-weight="550">对两段总损失的梯度</text>
+<text x="441" y="283" font-size="20" fill="#087469" text-anchor="end" font-weight="550">½，0</text>
+<rect x="18" y="312" width="428" height="40" rx="6" fill="#daf3ec" stroke="none" stroke-width="1.5"/>
+<text x="232" y="338.12" font-size="18" fill="#087469" text-anchor="middle" font-weight="620">末端一样，要沿反向路径再走一遍</text>
+</g>
+</svg>

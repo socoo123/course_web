@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="390" viewBox="0 0 480 390" role="img" aria-labelledby="name detail">
+<title id="name">同样的答案，出口两种走法</title><desc id="detail">连续排号单环每台外发 224 MiB；先在机内分片，四组交换时每台外发 128 MiB。</desc>
+<g font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',sans-serif">
+<rect x="0" y="0" width="480" height="390" rx="0" fill="#ffffff" stroke="none" stroke-width="1.6"/>
+<text x="18" y="34" font-size="22" fill="#16314b" text-anchor="start" font-weight="700">只看两台机器的出口</text>
+<text x="460" y="34" font-size="16" fill="#455e73" text-anchor="end" font-weight="540">完整行 128 MiB</text>
+<polyline points="18,50 462,50" stroke="#a5b9c7" fill="none" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="19" y="84" width="76" height="54" rx="5" fill="#e2effe" stroke="#215b96" stroke-width="1.6"/>
+<text x="57" y="116.94" font-size="18" fill="#215b96" text-anchor="middle" font-weight="650">左机</text>
+<rect x="385" y="84" width="76" height="54" rx="5" fill="#e2effe" stroke="#215b96" stroke-width="1.6"/>
+<text x="423" y="116.94" font-size="18" fill="#215b96" text-anchor="middle" font-weight="650">右机</text>
+<polyline points="100,96 373.5,96" stroke="#215b96" fill="none" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="370.102,91.685 378,96 370.102,100.315 370.102,91.685" stroke="#215b96" fill="#215b96" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="378,126 104.5,126" stroke="#215b96" fill="none" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="107.898,130.315 100,126 107.898,121.685 107.898,130.315" stroke="#215b96" fill="#215b96" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="160" y="84" width="160" height="54" rx="5" fill="#e2effe" stroke="#215b96" stroke-width="1.6"/>
+<text x="240" y="116.61" font-size="17" fill="#215b96" text-anchor="middle" font-weight="650">大环 · 各 224</text>
+<rect x="23" y="151" width="430.08" height="19" rx="5" fill="#e2effe" stroke="#215b96" stroke-width="1.6"/>
+<rect x="19" y="214" width="76" height="54" rx="5" fill="#dcf5ed" stroke="#006c60" stroke-width="1.6"/>
+<text x="57" y="246.94" font-size="18" fill="#006c60" text-anchor="middle" font-weight="650">左机</text>
+<rect x="385" y="214" width="76" height="54" rx="5" fill="#dcf5ed" stroke="#006c60" stroke-width="1.6"/>
+<text x="423" y="246.94" font-size="18" fill="#006c60" text-anchor="middle" font-weight="650">右机</text>
+<polyline points="100,226 373.5,226" stroke="#006c60" fill="none" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="370.102,221.685 378,226 370.102,230.315 370.102,221.685" stroke="#006c60" fill="#006c60" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="378,256 104.5,256" stroke="#006c60" fill="none" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="107.898,260.315 100,256 107.898,251.685 107.898,260.315" stroke="#006c60" fill="#006c60" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="160" y="214" width="160" height="54" rx="5" fill="#dcf5ed" stroke="#006c60" stroke-width="1.6"/>
+<text x="240" y="246.61" font-size="17" fill="#006c60" text-anchor="middle" font-weight="650">分层 · 各 128</text>
+<rect x="23" y="281" width="245.76" height="19" rx="5" fill="#dcf5ed" stroke="#006c60" stroke-width="1.6"/>
+<rect x="15" y="334" width="450" height="42" rx="5" fill="#dcf5ed" stroke="none" stroke-width="1.6"/>
+<text x="240" y="360.94" font-size="18" fill="#006c60" text-anchor="middle" font-weight="650">单台外发：224 或 128 MiB</text>
+</g>
+</svg>

@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="500" height="390" viewBox="0 0 500 390" role="img" aria-labelledby="ttl desc">
+<title id="ttl">编者图解 · 对齐之后，是接着训同一批数据吗？ · 先定住两端</title>
+<desc id="desc">已有 CLIP 视觉塔和 Vicuna 语言模型，中间的 W 需要学。没有先把语言模型随机初始化。</desc>
+<rect width="500" height="390" fill="#ffffff"/>
+<g font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-variant-numeric="tabular-nums">
+<text x="18" y="32.48" font-size="22" text-anchor="start" font-weight="650" fill="#1b354d">训练从哪里分岔？</text>
+<text x="482" y="30.78" font-size="17" text-anchor="end" font-weight="500" fill="#465d71">初代 LLaVA</text>
+<polyline points="17,49 483,49" fill="none" stroke="#6e879e" stroke-linejoin="round" stroke-linecap="round" stroke-width="1"/>
+<rect x="25" y="73.5" width="132" height="59" rx="6" fill="#e3edf6" stroke="#547898" stroke-width="1.5"/>
+<text x="91" y="109.8" font-size="20" text-anchor="middle" font-weight="650" fill="#1b354d">视觉塔</text>
+<text x="91" y="157.44" font-size="16" text-anchor="middle" font-weight="650" fill="#1b354d">已冻结</text>
+<polyline points="160,103 181,103" fill="none" stroke="#6e879e" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.6"/>
+<polygon points="181,103 172.37,108.06 172.37,97.94" fill="#6e879e"/>
+<rect x="184" y="73.5" width="132" height="59" rx="6" fill="#9a430b" stroke="#9a430b" stroke-width="1.5"/>
+<text x="250" y="109.8" font-size="20" text-anchor="middle" font-weight="650" fill="#ffffff">W</text>
+<text x="250" y="157.44" font-size="16" text-anchor="middle" font-weight="650" fill="#9a430b">只更新它</text>
+<polyline points="319,103 340,103" fill="none" stroke="#6e879e" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.6"/>
+<polygon points="340,103 331.37,108.06 331.37,97.94" fill="#6e879e"/>
+<rect x="343" y="73.5" width="132" height="59" rx="6" fill="#ebe8ff" stroke="#7463cf" stroke-width="1.5"/>
+<text x="409" y="109.8" font-size="20" text-anchor="middle" font-weight="650" fill="#473a9e">语言模型</text>
+<text x="409" y="157.44" font-size="16" text-anchor="middle" font-weight="650" fill="#473a9e">已冻结</text>
+<rect x="18" y="339" width="464" height="42" rx="6" fill="#e3edf6" stroke="#547898" stroke-width="1.5"/>
+<text x="250" y="366.46" font-size="19" text-anchor="middle" font-weight="650" fill="#1b354d">先有视觉和语言两端，W 待训练</text>
+</g>
+</svg>

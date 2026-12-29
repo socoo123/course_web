@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="298" viewBox="0 0 920 298" role="img" aria-labelledby="title desc">
+<title id="title">把中间结果留在计算端</title>
+<desc id="desc">分开执行时依次是读、A、写、读、B、写；融合后是读、A、B、写，中间少一次写回和再读。</desc>
+<g font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif">
+<rect x="0" y="0" width="920" height="298" rx="0" fill="#fcfdfb" stroke="none" stroke-width="0"/>
+<text x="24" y="35" font-size="22" fill="#173449" text-anchor="start" font-weight="600">systems()</text>
+<text x="895" y="35" font-size="18" fill="#476071" text-anchor="end" font-weight="400">事件重绘    /    step 226    /    行 341</text>
+<path d="M24 52 L896 52" fill="none" stroke="#cad8dc" stroke-width="1.5" stroke-linecap="round"/>
+<text x="24" y="120" font-size="22" fill="#173449" text-anchor="start" font-weight="600">分开</text>
+<text x="24" y="220" font-size="22" fill="#173449" text-anchor="start" font-weight="600">融合</text>
+<rect x="126" y="85" width="101" height="52" rx="7" fill="#e8f2fb" stroke="#6a9fc7" stroke-width="1.6"/>
+<text x="176.5" y="118.48" font-size="22" fill="#185588" text-anchor="middle" font-weight="600">读</text>
+<path d="M231 111 L247.59 111" fill="none" stroke="#2c4d5f" stroke-width="2.5" stroke-linecap="round"/>
+<polygon points="252,111 243.18,115.939 243.18,106.061" fill="#2c4d5f"/>
+<rect x="257" y="85" width="101" height="52" rx="7" fill="#dff4ed" stroke="#4eaa95" stroke-width="1.6"/>
+<text x="307.5" y="118.48" font-size="22" fill="#076351" text-anchor="middle" font-weight="600">A</text>
+<path d="M362 111 L378.59 111" fill="none" stroke="#2c4d5f" stroke-width="2.5" stroke-linecap="round"/>
+<polygon points="383,111 374.18,115.939 374.18,106.061" fill="#2c4d5f"/>
+<rect x="388" y="85" width="101" height="52" rx="7" fill="#fff1d8" stroke="#c18b31" stroke-width="1.6"/>
+<text x="438.5" y="118.48" font-size="22" fill="#884d08" text-anchor="middle" font-weight="600">写</text>
+<path d="M493 111 L509.59 111" fill="none" stroke="#2c4d5f" stroke-width="2.5" stroke-linecap="round"/>
+<polygon points="514,111 505.18,115.939 505.18,106.061" fill="#2c4d5f"/>
+<rect x="519" y="85" width="101" height="52" rx="7" fill="#fff1d8" stroke="#c18b31" stroke-width="1.6"/>
+<text x="569.5" y="118.48" font-size="22" fill="#884d08" text-anchor="middle" font-weight="600">读</text>
+<path d="M624 111 L640.59 111" fill="none" stroke="#2c4d5f" stroke-width="2.5" stroke-linecap="round"/>
+<polygon points="645,111 636.18,115.939 636.18,106.061" fill="#2c4d5f"/>
+<rect x="650" y="85" width="101" height="52" rx="7" fill="#dff4ed" stroke="#4eaa95" stroke-width="1.6"/>
+<text x="700.5" y="118.48" font-size="22" fill="#076351" text-anchor="middle" font-weight="600">B</text>
+<path d="M755 111 L771.59 111" fill="none" stroke="#2c4d5f" stroke-width="2.5" stroke-linecap="round"/>
+<polygon points="776,111 767.18,115.939 767.18,106.061" fill="#2c4d5f"/>
+<rect x="781" y="85" width="101" height="52" rx="7" fill="#e8f2fb" stroke="#6a9fc7" stroke-width="1.6"/>
+<text x="831.5" y="118.48" font-size="22" fill="#185588" text-anchor="middle" font-weight="600">写</text>
+<rect x="126" y="185" width="101" height="52" rx="7" fill="#e8f2fb" stroke="#6a9fc7" stroke-width="1.6"/>
+<text x="176.5" y="218.48" font-size="22" fill="#185588" text-anchor="middle" font-weight="600">读</text>
+<path d="M231 211 L247.59 211" fill="none" stroke="#2c4d5f" stroke-width="2.5" stroke-linecap="round"/>
+<polygon points="252,211 243.18,215.939 243.18,206.061" fill="#2c4d5f"/>
+<rect x="257" y="185" width="101" height="52" rx="7" fill="#dff4ed" stroke="#4eaa95" stroke-width="1.6"/>
+<text x="307.5" y="218.48" font-size="22" fill="#076351" text-anchor="middle" font-weight="600">A</text>
+<path d="M362 211 L641.5 211" fill="none" stroke="#2c4d5f" stroke-width="2.5" stroke-linecap="round"/>
+<polygon points="646,211 637,216.04 637,205.96" fill="#2c4d5f"/>
+<rect x="650" y="185" width="101" height="52" rx="7" fill="#dff4ed" stroke="#4eaa95" stroke-width="1.6"/>
+<text x="700.5" y="218.48" font-size="22" fill="#076351" text-anchor="middle" font-weight="600">B</text>
+<path d="M755 211 L771.59 211" fill="none" stroke="#2c4d5f" stroke-width="2.5" stroke-linecap="round"/>
+<polygon points="776,211 767.18,215.939 767.18,206.061" fill="#2c4d5f"/>
+<rect x="781" y="185" width="101" height="52" rx="7" fill="#e8f2fb" stroke="#6a9fc7" stroke-width="1.6"/>
+<text x="831.5" y="218.48" font-size="22" fill="#185588" text-anchor="middle" font-weight="600">写</text>
+<path d="M388 143 L388 152" fill="none" stroke="#884d08" stroke-width="2.6" stroke-linecap="round"/>
+<path d="M620 143 L620 152" fill="none" stroke="#884d08" stroke-width="2.6" stroke-linecap="round"/>
+<path d="M388 152 L620 152" fill="none" stroke="#884d08" stroke-width="2.6" stroke-linecap="round"/>
+<text x="504" y="178" font-size="19" fill="#884d08" text-anchor="middle" font-weight="400">中间结果往返 HBM</text>
+<text x="504" y="271" font-size="21" fill="#076351" text-anchor="middle" font-weight="400">融合时留在计算端</text>
+</g>
+</svg>

@@ -1,18 +1,18 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 740" role="img" aria-labelledby="title desc">
-<style>:root{color-scheme:light dark;--fg:CanvasText;--muted:CanvasText;--border:CanvasText;color:var(--fg)}</style>
   <title id="title">两rank同步DP的一次更新合同</title>
   <desc id="desc">两个rank从相同参数和优化器状态出发，各自处理不同数据并产生局部梯度。梯度按有效样本或token数加权归约后，两个rank使用同一个全局梯度更新，保持参数和优化器状态一致。归约必须在更新之前完成，不表示实际系统不能重叠其他层的反向计算。</desc>
   <style>
-    text { font-family: system-ui, -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; fill: var(--fg, #64748b); font-size: 22px; }
+    text { font-family: system-ui, -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; fill: #192f48; font-size: 22px; }
     .head { font-size: 27px; font-weight: 700; }
     .bold { font-weight: 650; }
     .small { font-size: 20px; }
-    .box { fill: none; stroke: var(--border, #64748b); stroke-width: 2; }
-    .same { fill: none; stroke: var(--success, #10b981); stroke-width: 2.5; }
-    .flow { fill: none; stroke: var(--accent, #3b82f6); stroke-width: 2.5; }
-    .arrow { fill: var(--accent, #3b82f6); }
-    .rule { fill: none; stroke: var(--warning, #d97706); stroke-width: 2; stroke-dasharray: 7 5; }
+    .box { fill: #eaf0f6; stroke: #54718a; stroke-width: 2; }
+    .same { fill: #dcf4ee; stroke: #086a63; stroke-width: 2.5; }
+    .flow { fill: none; stroke: #473ca4; stroke-width: 2.5; }
+    .arrow { fill: #473ca4; }
+    .rule { fill: none; stroke: #a24212; stroke-width: 2; stroke-dasharray: 7 5; }
   </style>
+  <rect width="640" height="740" fill="#ffffff"/>
   <text class="head" x="30" y="43">不是平均模型，而是合并同一步的贡献</text>
   <rect class="same" x="30" y="68" width="580" height="73" rx="12"/>
   <text class="bold" x="320" y="99" text-anchor="middle">共同起点：θₜ、优化器状态 sₜ、步数</text>

@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="456" height="422" viewBox="0 0 456 422" role="img" aria-labelledby="ttl desc">
+<title id="ttl">1 / 4　第一次加</title>
+<desc id="desc">上路的空心点移到四分之一处，实点回到起点；下路实点到四分之一。</desc>
+<rect x="0" y="0" width="456" height="422" rx="12" fill="#F7FAFC"/>
+<rect x="18" y="18" width="5" height="43" rx="2" fill="#096A63"/>
+<text x="34" y="34.35" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif" font-size="21" font-weight="700" text-anchor="start" fill="#172F42">每次加 1/512，连续加四次</text>
+<text x="34" y="58.6" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif" font-size="16" font-weight="500" text-anchor="start" fill="#485F70">刻度从 1 向右，整段长度为 1/128</text>
+<text x="22" y="99.95" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif" font-size="17" font-weight="700" text-anchor="start" fill="#945000">每次都写回 bf16</text>
+<text x="433" y="99.6" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif" font-size="16" font-weight="700" text-anchor="end" fill="#485F70">第 1 次</text>
+<polyline points="60,157 396,157" fill="none" stroke="#B4C6D1" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="60,146 60,168" fill="none" stroke="#172F42" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="144,151 144,163" fill="none" stroke="#B4C6D1" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 5"/>
+<polyline points="228,151 228,163" fill="none" stroke="#B4C6D1" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 5"/>
+<polyline points="312,151 312,163" fill="none" stroke="#B4C6D1" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 5"/>
+<polyline points="396,146 396,168" fill="none" stroke="#172F42" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="60" y="190.6" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif" font-size="16" font-weight="500" text-anchor="middle" fill="#485F70">1</text>
+<text x="388" y="190.6" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif" font-size="16" font-weight="500" text-anchor="middle" fill="#485F70">1.0078125</text>
+<circle cx="144" cy="157" r="8" fill="#FFFFFF" stroke="#945000" stroke-width="3"/>
+<polyline points="144,145 144,125 60,125 60,138.5" fill="none" stroke="#945000" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="60,144 54.9,134 65.1,134" fill="#945000"/>
+<text x="157" y="131.6" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif" font-size="16" font-weight="700" text-anchor="start" fill="#945000">每次都舍回起点</text>
+<circle cx="60" cy="157" r="8" fill="#945000" stroke="none" stroke-width="2"/>
+<text x="22" y="236.95" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif" font-size="17" font-weight="700" text-anchor="start" fill="#096A63">先用 fp32 累计</text>
+<text x="433" y="236.6" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif" font-size="16" font-weight="700" text-anchor="end" fill="#485F70">第 1 次</text>
+<polyline points="60,294 396,294" fill="none" stroke="#B4C6D1" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="60,283 60,305" fill="none" stroke="#172F42" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="144,283 144,305" fill="none" stroke="#172F42" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="228,283 228,305" fill="none" stroke="#172F42" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="312,283 312,305" fill="none" stroke="#172F42" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="396,283 396,305" fill="none" stroke="#172F42" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="60" y="327.6" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif" font-size="16" font-weight="500" text-anchor="middle" fill="#485F70">1</text>
+<text x="388" y="327.6" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif" font-size="16" font-weight="500" text-anchor="middle" fill="#485F70">1.0078125</text>
+<polyline points="69,294 128.5,294" fill="none" stroke="#096A63" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="134,294 124,299.1 124,288.9" fill="#096A63"/>
+<circle cx="60" cy="294" r="6" fill="#D6F2EB" stroke="#096A63" stroke-width="1.6"/>
+<circle cx="144" cy="294" r="9" fill="#096A63" stroke="none" stroke-width="2"/>
+<text x="228" y="268.95" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif" font-size="17" font-weight="700" text-anchor="middle" fill="#096A63">累计 1/512</text>
+<rect x="15" y="366" width="426" height="42" rx="7" fill="#D6F2EB"/>
+<text x="228" y="393.3" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif" font-size="18" font-weight="700" text-anchor="middle" fill="#096A63">走四分之一格，离 1 最近</text>
+</svg>

@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 386" width="460" height="386" role="img" aria-labelledby="name detail">
+<title id="name">4 / 4　换成片内接力</title><desc id="detail">小片的分数在近处变成权重，立刻去更新行状态。没有整张 S 或 P 在边界两边往返；输入和最终结果仍然要搬。</desc>
+<g font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',sans-serif" style="font-variant-numeric:tabular-nums">
+<rect x="0" y="0" width="460" height="386" rx="14" fill="#fafbfd" />
+<text x="20" y="36.05" text-anchor="start" font-size="23" font-weight="700" fill="#192e43">中间表跨过几次边界？</text>
+<text x="440" y="33.95" text-anchor="end" font-size="17" font-weight="500" fill="#506579">只计 S、P</text>
+<rect x="16" y="57" width="177" height="265" rx="10" fill="#edf2f6" />
+<rect x="267" y="57" width="177" height="265" rx="10" fill="#e5f5f1" />
+<text x="104" y="89.3" text-anchor="middle" font-size="18" font-weight="650" fill="#192e43">显存 HBM</text>
+<text x="355" y="89.3" text-anchor="middle" font-size="18" font-weight="650" fill="#006b5e">片上工作区</text>
+<text x="104" y="164" text-anchor="middle" font-size="20" font-weight="650" fill="#006b5e">不写整表</text>
+<text x="104" y="210.35" text-anchor="middle" font-size="21" font-weight="650" fill="#506579">S、P</text>
+<line x1="62" y1="218" x2="145" y2="188" stroke="#af3144" stroke-width="3" stroke-linecap="round"/>
+<rect x="283" y="115" width="20" height="20" rx="2" fill="#2157a6" />
+<rect x="305" y="115" width="20" height="20" rx="2" fill="#2157a6" />
+<rect x="283" y="137" width="20" height="20" rx="2" fill="#2157a6" />
+<rect x="305" y="137" width="20" height="20" rx="2" fill="#2157a6" />
+<rect x="386" y="115" width="20" height="20" rx="2" fill="#6541a2" />
+<rect x="408" y="115" width="20" height="20" rx="2" fill="#6541a2" />
+<rect x="386" y="137" width="20" height="20" rx="2" fill="#6541a2" />
+<rect x="408" y="137" width="20" height="20" rx="2" fill="#6541a2" />
+<line x1="335" y1="136" x2="371.2" y2="136" stroke="#006b5e" stroke-width="2.5" stroke-linecap="round"/>
+<polygon points="376,136 368,131.44 368,140.56" fill="#006b5e"/>
+<text x="304" y="187.95" text-anchor="middle" font-size="17" font-weight="500" fill="#2157a6">分数</text>
+<text x="407" y="187.95" text-anchor="middle" font-size="17" font-weight="500" fill="#6541a2">权重</text>
+<line x1="406" y1="202" x2="373.04" y2="242.29" stroke="#006b5e" stroke-width="2.8" stroke-linecap="round"/>
+<polygon points="370,246 378.6,242.7 371.54,236.92" fill="#006b5e"/>
+<rect x="284.5" y="253" width="143" height="42" rx="6" fill="#006b5e" />
+<text x="356" y="280.3" text-anchor="middle" font-size="18" font-weight="650" fill="#ffffff">行状态更新</text>
+<text x="230" y="364" text-anchor="middle" font-size="20" font-weight="650" fill="#006b5e">没有 S、P 整表跨界</text>
+</g>
+</svg>

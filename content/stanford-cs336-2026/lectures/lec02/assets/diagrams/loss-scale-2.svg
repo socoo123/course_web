@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="456" height="422" viewBox="0 0 456 422" role="img" aria-labelledby="ttl desc">
+<title id="ttl">2 / 4　在反向开始前缩放损失</title>
+<desc id="desc">中排出现乘 4096 的通路，窄门内保存值为二的负十四次方。</desc>
+<rect x="0" y="0" width="456" height="422" rx="12" fill="#F7FAFC"/>
+<rect x="18" y="18" width="5" height="43" rx="2" fill="#096A63"/>
+<text x="34" y="34.35" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif" font-size="21" font-weight="700" text-anchor="start" fill="#172F42">缩放太晚，还是缩放太多？</text>
+<text x="34" y="58.6" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif" font-size="16" font-weight="500" text-anchor="start" fill="#485F70">窄门是 fp16；恢复原尺度时已在 fp32 中</text>
+<rect x="177" y="80" width="105" height="271" rx="9" fill="#DDEDFD" stroke="#225D99" stroke-width="1.5"/>
+<text x="229" y="103.95" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif" font-size="17" font-weight="700" text-anchor="middle" fill="#225D99">fp16</text>
+<text x="22" y="123.6" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif" font-size="16" font-weight="700" text-anchor="start" fill="#485F70">未缩放</text>
+<rect x="20" y="129" width="74" height="40" rx="7" fill="#FFFFFF" stroke="#172F42" stroke-width="1.5"/>
+<text x="57" y="156" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif" font-size="20" font-weight="700" text-anchor="middle" fill="#172F42">2⁻²⁶</text>
+<polyline points="100,149 180.5,149" fill="none" stroke="#AB3433" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="186,149 176,154.1 176,143.9" fill="#AB3433"/>
+<rect x="192.5" y="129" width="73" height="40" rx="7" fill="#AB3433"/>
+<text x="229" y="156.35" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif" font-size="21" font-weight="700" text-anchor="middle" fill="#FFFFFF">0</text>
+<text x="312" y="134.6" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif" font-size="16" font-weight="700" text-anchor="middle" fill="#AB3433">× 4,096</text>
+<polyline points="271,149 346.5,149" fill="none" stroke="#AB3433" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="352,149 342,154.1 342,143.9" fill="#AB3433"/>
+<rect x="359" y="129" width="76" height="40" rx="7" fill="#FFE2DC" stroke="#AB3433" stroke-width="1.5"/>
+<text x="397" y="155.3" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif" font-size="18" font-weight="700" text-anchor="middle" fill="#AB3433">仍是 0</text>
+<text x="22" y="210.6" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif" font-size="16" font-weight="700" text-anchor="start" fill="#485F70">先缩放</text>
+<rect x="20" y="216" width="74" height="40" rx="7" fill="#FFFFFF" stroke="#172F42" stroke-width="1.5"/>
+<text x="57" y="243" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif" font-size="20" font-weight="700" text-anchor="middle" fill="#172F42">2⁻²⁶</text>
+<polyline points="100,236 180.5,236" fill="none" stroke="#096A63" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="186,236 176,241.1 176,230.9" fill="#096A63"/>
+<text x="139" y="222.6" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif" font-size="16" font-weight="700" text-anchor="middle" fill="#096A63">× 4,096</text>
+<rect x="192.5" y="216" width="73" height="40" rx="7" fill="#096A63"/>
+<text x="229" y="243.35" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif" font-size="21" font-weight="700" text-anchor="middle" fill="#FFFFFF">2⁻¹⁴</text>
+<rect x="359" y="216" width="76" height="40" rx="7" fill="#FFFFFF" stroke="#B4C6D1" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="22" y="297.6" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif" font-size="16" font-weight="700" text-anchor="start" fill="#485F70">大梯度</text>
+<rect x="20" y="303" width="74" height="40" rx="7" fill="#FFFFFF" stroke="#172F42" stroke-width="1.5"/>
+<text x="57" y="330" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif" font-size="20" font-weight="700" text-anchor="middle" fill="#172F42">32</text>
+<rect x="192.5" y="303" width="73" height="40" rx="7" fill="#FFFFFF" stroke="#B4C6D1" stroke-width="1.5" stroke-dasharray="5 4"/>
+<rect x="359" y="303" width="76" height="40" rx="7" fill="#FFFFFF" stroke="#B4C6D1" stroke-width="1.5" stroke-dasharray="5 4"/>
+<rect x="15" y="366" width="426" height="42" rx="7" fill="#D6F2EB"/>
+<text x="228" y="393.3" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif" font-size="18" font-weight="700" text-anchor="middle" fill="#096A63">2⁻²⁶ × 2¹² = 2⁻¹⁴，刚好进入正规范围</text>
+</svg>

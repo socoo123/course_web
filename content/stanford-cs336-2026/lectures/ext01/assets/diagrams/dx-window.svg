@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 464 366" width="464" height="366" role="img" aria-labelledby="name detail">
+<title id="name">同一个缓冲区，单位必须一样</title><desc id="detail">两份都放大时是 600 和 800；只还原甲时变成 6 和 800，统一除后第一个坐标错误。</desc>
+<rect width="464" height="366" fill="#ffffff"/>
+<g font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',sans-serif" style="font-variant-numeric:tabular-nums">
+<text x="20" y="33" font-size="22" fill="#172f49" text-anchor="start" font-weight="670">缓冲区里的两个分量</text>
+<text x="444" y="33" font-size="16" fill="#435d75" text-anchor="end" font-weight="550">固定放大 100 倍</text>
+<path d="M20 48 L444 48" stroke="#b4c8d7" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="20" y="88" font-size="18" fill="#172f49" text-anchor="start" font-weight="650">都未还原</text>
+<text x="440" y="88" font-size="17" fill="#435d75" text-anchor="end" font-weight="550">最后 ÷ 100</text>
+<text x="20" y="123" font-size="17" fill="#087469" text-anchor="start" font-weight="550">甲</text>
+<rect x="59" y="106" width="201" height="19" rx="3" fill="#eef3f7" stroke="none" stroke-width="1.5"/>
+<rect x="59" y="106" width="150.75" height="19" rx="3" fill="#087469" stroke="none" stroke-width="1.5"/>
+<text x="307" y="123" font-size="16" fill="#087469" text-anchor="end" font-weight="550">600</text>
+<path d="M316 114 L354 114" stroke="#435d75" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M351.13 109.382 L360 114 L351.13 118.618 L351.13 109.382" stroke="#435d75" stroke-width="1" fill="#435d75" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="440" y="123" font-size="17" fill="#087469" text-anchor="end" font-weight="550">6</text>
+<text x="20" y="158" font-size="17" fill="#5743a3" text-anchor="start" font-weight="550">乙</text>
+<rect x="59" y="141" width="201" height="19" rx="3" fill="#eef3f7" stroke="none" stroke-width="1.5"/>
+<rect x="59" y="141" width="201" height="19" rx="3" fill="#5743a3" stroke="none" stroke-width="1.5"/>
+<text x="307" y="158" font-size="16" fill="#5743a3" text-anchor="end" font-weight="550">800</text>
+<path d="M316 149 L354 149" stroke="#435d75" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M351.13 144.382 L360 149 L351.13 153.618 L351.13 144.382" stroke="#435d75" stroke-width="1" fill="#435d75" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="440" y="158" font-size="17" fill="#5743a3" text-anchor="end" font-weight="550">8</text>
+<text x="20" y="211" font-size="18" fill="#172f49" text-anchor="start" font-weight="650">甲先还原</text>
+<text x="440" y="211" font-size="17" fill="#435d75" text-anchor="end" font-weight="550">最后 ÷ 100</text>
+<text x="20" y="246" font-size="17" fill="#087469" text-anchor="start" font-weight="550">甲</text>
+<rect x="59" y="229" width="201" height="19" rx="3" fill="#eef3f7" stroke="none" stroke-width="1.5"/>
+<rect x="59" y="229" width="1.508" height="19" rx="0.754" fill="#087469" stroke="none" stroke-width="1.5"/>
+<text x="307" y="246" font-size="16" fill="#087469" text-anchor="end" font-weight="550">6</text>
+<path d="M316 237 L354 237" stroke="#435d75" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M351.13 232.382 L360 237 L351.13 241.618 L351.13 232.382" stroke="#435d75" stroke-width="1" fill="#435d75" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="440" y="246" font-size="17" fill="#087469" text-anchor="end" font-weight="550">0.06</text>
+<text x="20" y="281" font-size="17" fill="#5743a3" text-anchor="start" font-weight="550">乙</text>
+<rect x="59" y="264" width="201" height="19" rx="3" fill="#eef3f7" stroke="none" stroke-width="1.5"/>
+<rect x="59" y="264" width="201" height="19" rx="3" fill="#5743a3" stroke="none" stroke-width="1.5"/>
+<text x="307" y="281" font-size="16" fill="#5743a3" text-anchor="end" font-weight="550">800</text>
+<path d="M316 272 L354 272" stroke="#435d75" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M351.13 267.382 L360 272 L351.13 276.618 L351.13 267.382" stroke="#435d75" stroke-width="1" fill="#435d75" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="440" y="281" font-size="17" fill="#5743a3" text-anchor="end" font-weight="550">8</text>
+<rect x="18" y="312" width="428" height="40" rx="6" fill="#daf3ec" stroke="none" stroke-width="1.5"/>
+<text x="232" y="338.12" font-size="18" fill="#087469" text-anchor="middle" font-weight="620">第二行只把第一份贡献缩小了 100 倍</text>
+</g>
+</svg>

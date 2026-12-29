@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 408" width="480" height="408" role="img" aria-labelledby="title desc">
+<title id="title">3 / 5　新图只接一个乘法</title>
+<desc id="desc">原计算分支退场，替换成 x 乘 5 得 10 的新图，下面仍保留上一轮的 44。</desc>
+<g font-family="-apple-system, BlinkMacSystemFont, PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif">
+<rect x="0" y="0" width="480" height="408" rx="0" fill="#ffffff"/>
+<text x="16" y="33.48" text-anchor="start" font-size="22" font-weight="700" fill="#172e46">计算图与存储槽</text>
+<text x="464" y="32.12" text-anchor="end" font-size="18" font-weight="650" fill="#006b61">同一个叶子 x</text>
+<rect x="11" y="50" width="458" height="216" rx="8" fill="#f1f5f9"/>
+<rect x="26" y="115" width="82" height="49" rx="8" fill="#ffffff" stroke="#205a98" stroke-width="1.6"/>
+<text x="67" y="146.3" text-anchor="middle" font-size="20" font-weight="600" fill="#172e46">x = 2</text>
+<rect x="183" y="115" width="110" height="49" rx="8" fill="#ffffff" stroke="#205a98" stroke-width="1.6"/>
+<text x="238" y="146.3" text-anchor="middle" font-size="20" font-weight="600" fill="#172e46">乘以 5</text>
+<rect x="367" y="115" width="86" height="49" rx="8" fill="#ffffff" stroke="#205a98" stroke-width="1.6"/>
+<text x="410" y="146.3" text-anchor="middle" font-size="20" font-weight="600" fill="#172e46">10</text>
+<polygon points="181,139 171,144.1 171,133.9" fill="#205a98"/>
+<polyline points="110,139 172,139" fill="none" stroke="#205a98" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="365,139 355,144.1 355,133.9" fill="#205a98"/>
+<polyline points="295,139 356,139" fill="none" stroke="#205a98" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="237" y="223.46" text-anchor="middle" font-size="19" font-weight="550" fill="#475e76">新的前向，还没反传</text>
+<rect x="11" y="285" width="458" height="111" rx="8" fill="#e0f5f0" stroke="#006b61" stroke-width="1.6"/>
+<text x="30" y="318.14" text-anchor="start" font-size="21" font-weight="670" fill="#172e46">x.grad  =  44</text>
+<text x="447" y="317.12" text-anchor="end" font-size="18" font-weight="620" fill="#475e76">旧值还在</text>
+<rect x="30" y="339" width="416" height="39" rx="5" fill="#ffffff" stroke="#a6b8ca" stroke-width="1.6"/>
+<rect x="32" y="341" width="369.6" height="35" rx="3" fill="#e0f5f0" stroke="#006b61" stroke-width="1.6"/>
+<text x="216.8" y="364.46" text-anchor="middle" font-size="19" font-weight="680" fill="#006b61">44</text>
+</g>
+</svg>

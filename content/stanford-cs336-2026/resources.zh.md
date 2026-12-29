@@ -1,7 +1,7 @@
 ---
-source: Stanford CS336 Spring 2026 官网（课程介绍、先修要求、作业概述与课表）；本站 production-plan.json
+source: Stanford CS336 Spring 2026 官网、Stanford Online 当季录像、固定版讲义和作业；学习路线与图解由本站编写。
 license: 本页为编者自主学习导航，不是官方讲义译文；外链材料分别核实许可，不据公开访问推定全文翻译权。
-status: 已写 L01–L17 与 L19 笔记及有限课堂译述、全部8篇先修桥接、16篇深挖专题、16篇论文指定核心的10份材料页，以及A1–A5正篇、A5安全选做和编者自拟综合项目说明／指导，共84份正文、50张原创SVG。十八讲29279条字幕已全文读取，未核音；论文不称全文精读。P8一次官方新发布核查仍未取得L18 Daniel Selsam课堂来源，不创建占位正文，课程不标完整完成。未执行官方作业或研究训练，没有收费算力。各批页面与发布结果以status.json和总验收／发布记录为准。
+status: 时间定位来自当季字幕，不代表已逐句听校。论文阅读范围见各归属页，不宣称复现论文实验。第 18 讲尚缺可核实的课堂来源。
 ---
 
 # 从零构建语言模型：公共资料与学习路线
@@ -12,10 +12,17 @@ status: 已写 L01–L17 与 L19 笔记及有限课堂译述、全部8篇先修�
 
 本路线以 **2026 年五份官方作业**串起模型、系统、缩放规律、数据和后训练。课程保留官方 L01–L19 编号，其中 L18、L19 为嘉宾课；8 个「先修」与 16 个「专题」是编者补充，不是新增的 Stanford 讲次。侧栏按建议学习顺序穿插这些条目，不伪造官方周次。
 
-- **课程笔记**：抓问题、推导、张量形状、设计取舍、易错点与自测。
-- **中文译稿**：按真实课堂时间整理；录像许可未确认时采用适度译述与完整时间导航，不声称全文翻译。若有课堂截图，只放这里。
-- **课程资料**：课外论文和阅读材料的获准译文或明确标注的自主精读；不是把讲过的幻灯片再译一遍。
-- **实验说明 / 实验指导**：前者忠实区分官方任务与编者补充，后者给思路与调试路线，不给可直接提交的完整答案。
+第一次读，先在**课程笔记**里猜结果，再点图旁的「下一步」核对。比如[六个头共用两组记录](#/c/stanford-cs336-2026/lec/lec03?v=notes&section=kv-share)，先数查询有几条，再数缓存有几份。关上推导也能做这道题。想检验自己是否真的懂了，换一个长度或一个输入，试着说出图上哪些数字会变。
+
+- **中文译稿**按发言顺序保留例子、追问和纠正。小节时间定位讲述；图下的预览时间只说明在那次抽样看到了什么。编程课的事件号指向可执行讲义的一步，不能当成录像秒数。没有本地原图时，仍能看中文译注，按页码或事件回到官方讲义。L19 没有配套讲义，点[课堂画面下的时间](#/c/stanford-cs336-2026/lec/lec19?v=draft&section=cpd)回到录像。
+- **课程资料**回答课外阅读中的具体问题。试着在[“猫追球”里先分配份额再遮住答案](#/c/stanford-cs336-2026/lec/lec03?v=materials&section=attention-read)，看看答案没有被直接读到，为什么仍会影响结果。获准译文、编者解释和自拟实验分别标注。
+- **实验说明 / 实验指导**分别列出要求与调试思路，不给完整实现。先修和专题是自学读物，没有虚构的课堂译稿；[量化与微调](#/c/stanford-cs336-2026/lec/ext11?v=materials)另有两篇论文精读。
+
+### 对照英文讲义时，先看链接里的单位
+
+- 链接末尾是 `#page=32`，表示从封面开始数的第 32 个 PDF 页面。老师可能回翻、跳过某页或分几次揭示一张图。要找发言，请用译稿的小节时间，别把页码顺序当成上课顺序。
+- 链接里有 `trace` 和 `step`，打开的是程序执行记录。先看高亮行，再看当时的变量。同一行在循环里会出现多次，**行号相同不表示变量相同**。例如第 1 讲的合并表每轮都长一项；官网的 `step` 从 0 开始计数。
+- 第 2 讲请选 **recording version** 对照录像。当前版的改动不会倒过来改变讲者当时看见的结果。遇到注释和运行值不符，先按单位复算，再看讲者有没有当场更正。
 
 ## 先修自检
 
@@ -23,14 +30,14 @@ status: 已写 L01–L17 与 L19 笔记及有限课堂译述、全部8篇先修�
 
 | 进入位置 | 编者桥接 | 自检目标 |
 |---|---|---|
-| L01 前 | [Python 实验工程基础](#/c/stanford-cs336-2026/lec/bridge04?v=notes) | 能建立隔离环境，读异常栈，写小测试，保存配置与结果 |
-| L01 前 | [概率、信息论与语言建模](#/c/stanford-cs336-2026/lec/bridge02?v=notes) | 能区分条件概率、负对数似然与采样；知道训练集和测试集为何分开 |
-| L02 前 | [线性代数与张量形状](#/c/stanford-cs336-2026/lec/bridge01?v=notes) | 能为矩阵乘法、广播和按轴归约写出输入输出形状 |
-| L02 前 | [PyTorch 的内存语义](#/c/stanford-cs336-2026/lec/bridge05?v=notes) | 能区分形状、stride、view、复制及设备迁移 |
-| L02 前 | [浮点数与数值稳定性](#/c/stanford-cs336-2026/lec/bridge07?v=notes) | 能解释溢出、下溢与累加误差，知道为何检查有限值 |
-| L02 前 | [资源估算与实验纪律](#/c/stanford-cs336-2026/lec/bridge08?v=notes) | 能分别估算参数、优化器状态、激活与运行时间，并记录预算 |
-| L03 前 | [反向传播与自动微分](#/c/stanford-cs336-2026/lec/bridge03?v=notes) | 能沿小计算图推导梯度，辨认错误的 detach 和梯度累积 |
-| L03 前 | [自回归模型训练闭环](#/c/stanford-cs336-2026/lec/bridge06?v=notes) | 能说明输入与标签错位、因果掩码、更新、验证和保存恢复 |
+| L01 前 | [Python 实验工程基础](#/c/stanford-cs336-2026/lec/bridge04?v=notes) | 读到两行却数出零个字符，能[沿文件游标找错](#/c/stanford-cs336-2026/lec/bridge04?v=notes&section=py-cursor)，用[运行记录](#/c/stanford-cs336-2026/lec/bridge04?v=notes&section=py-rerun)复查输入 |
+| L01 前 | [概率、信息论与语言建模](#/c/stanford-cs336-2026/lec/bridge02?v=notes) | 同一句话的概率都是一成，能解释[为什么困惑度不同](#/c/stanford-cs336-2026/lec/bridge02?v=notes&section=byte-base) |
+| L02 前 | [线性代数与张量形状](#/c/stanford-cs336-2026/lec/bridge01?v=notes) | 报表形状没变，能[从多卖的一杯茶定位错轴](#/c/stanford-cs336-2026/lec/bridge01?v=notes&section=spot-delta)，说清乘法、广播和归约各动哪一栏 |
+| L02 前 | [PyTorch 的内存语义](#/c/stanford-cs336-2026/lec/bridge05?v=notes) | 能[沿步长找出展平失败的原因](#/c/stanford-cs336-2026/lec/bridge05?v=notes&section=flat-fail)，预判[改一格时谁会跟着变](#/c/stanford-cs336-2026/lec/bridge05?v=notes&section=flat-copy) |
+| L02 前 | [浮点数与数值稳定性](#/c/stanford-cs336-2026/lec/bridge07?v=notes) | 能解释[为什么 1001 和 999 会打平](#/c/stanford-cs336-2026/lec/bridge07?v=notes&section=score-grid)，区分存储时舍入与[求和时溢出](#/c/stanford-cs336-2026/lec/bridge07?v=notes&section=sum-width) |
+| L02 前 | [资源估算与实验纪律](#/c/stanford-cs336-2026/lec/bridge08?v=notes) | 权重只占 2 MiB，能[找出超过 13 MiB 的时刻](#/c/stanford-cs336-2026/lec/bridge08?v=notes&section=peak-live)，说清[计时器在等什么](#/c/stanford-cs336-2026/lec/bridge08?v=notes&section=async-clock) |
+| L03 前 | [反向传播与自动微分](#/c/stanford-cs336-2026/lec/bridge03?v=notes) | 总分仍是 28，能[查出哪条回路断了](#/c/stanford-cs336-2026/lec/bridge03?v=notes&section=bp-cut)，区分零梯度、没有梯度和[上轮留下的梯度](#/c/stanford-cs336-2026/lec/bridge03?v=notes&section=bp-buffer) |
+| L03 前 | [自回归模型训练闭环](#/c/stanford-cs336-2026/lec/bridge06?v=notes) | 能[改一个未来词检查泄漏](#/c/stanford-cs336-2026/lec/bridge06?v=notes&section=future-test)，解释[只恢复权重会丢掉什么](#/c/stanford-cs336-2026/lec/bridge06?v=notes&section=resume-mark) |
 
 官网要求熟练 Python、深度学习与 PyTorch、基本系统优化知识，以及微积分、线性代数、概率统计。桥接用于补缺，不把高实现强度的课程变成无需基础的入门课。
 
@@ -72,18 +79,18 @@ L09 → L10 → L11 → L12 仍按官方顺序学习；表中把两次 Scaling L
 
 | 读完主线 | 编者专题 | 聚焦的问题 |
 |---|---|---|
-| L02–L03 | [稳定计算与梯度诊断](#/c/stanford-cs336-2026/lec/ext01?v=notes)、[优化器与训练动态](#/c/stanford-cs336-2026/lec/ext02?v=notes) | loss 看似正常时，怎样定位梯度、更新量与数值异常？ |
-| L03–L04 | [位置编码与长上下文](#/c/stanford-cs336-2026/lec/ext03?v=notes) | 位置机制、训练长度和长度外推不是同一个问题 |
-| L04、L10 | [Attention 的资源账本](#/c/stanford-cs336-2026/lec/ext04?v=notes) | 训练、prefill 与 decode 的计算和内存项怎样变化？ |
-| L05–L06 | [FlashAttention 数学推导](#/c/stanford-cs336-2026/lec/ext05?v=notes)、[GPU 性能分析方法](#/c/stanford-cs336-2026/lec/ext06?v=notes) | 怎样把等价计算重排成更少的数据搬运，并测出真实收益？ |
-| L07–L08 | [集合通信算法](#/c/stanford-cs336-2026/lec/ext07?v=notes)、[分片训练与恢复](#/c/stanford-cs336-2026/lec/ext08?v=notes)、[MoE 的系统问题](#/c/stanford-cs336-2026/lec/ext09?v=notes) | 状态放在哪里，通信与负载失衡的代价由谁承担？ |
-| L10 | [推理服务与 KV 内存管理](#/c/stanford-cs336-2026/lec/ext10?v=notes) | 延迟、吞吐、批处理和 KV 内存如何相互制约？ |
-| L10 后可独立阅读，L15 再回用 | [量化与参数高效微调](#/c/stanford-cs336-2026/lec/ext11?v=notes) | 减少权重存储和减少可训练参数分别解决什么问题？ |
-| L09、L11 | [Scaling Laws 的统计方法](#/c/stanford-cs336-2026/lec/ext12?v=notes) | 拟合是否可识别，误差和外推区间怎样报告？ |
-| L12–L14 | [数据配方与污染审计](#/c/stanford-cs336-2026/lec/ext13?v=notes) | 数据质量结论依赖哪些分割、混合和去重条件？ |
-| L15–L16 | [后训练目标统一推导](#/c/stanford-cs336-2026/lec/ext14?v=notes) | 目标、采样策略、奖励与估计器各自起什么作用？ |
-| L17 | [多模态连接方式](#/c/stanford-cs336-2026/lec/ext15?v=notes) | 图像表示怎样连接语言模型，哪些参数和数据在改变？ |
-| L03、L08、L10、L16 | [技术报告与源码阅读方法](#/c/stanford-cs336-2026/lec/ext16?v=notes) | 如何从声称、实验配置与实现证据之间找出缺失环节？ |
+| L02–L03 | [稳定计算与梯度诊断](#/c/stanford-cs336-2026/lec/ext01?v=notes)、[优化器与训练动态](#/c/stanford-cs336-2026/lec/ext02?v=notes) | 损失没变，[更新量为什么小了百倍](#/c/stanford-cs336-2026/lec/ext01?v=notes&section=dx-scale)？梯度转向了，[参数为什么还往回走](#/c/stanford-cs336-2026/lec/ext02?v=notes&section=opt-turn)？ |
+| L03–L04 | [位置编码与长上下文](#/c/stanford-cs336-2026/lec/ext03?v=notes) | 续算两格时，[掩码的台阶从哪一列开始](#/c/stanford-cs336-2026/lec/ext03?v=notes&section=chunk-edge)？怎样[分开测长度和距离](#/c/stanford-cs336-2026/lec/ext03?v=notes&section=length-gap)？ |
+| L04、L10 | [Attention 的资源账本](#/c/stanford-cs336-2026/lec/ext04?v=notes) | [整块跳过和算完再遮](#/c/stanford-cs336-2026/lec/ext04?v=notes&section=causal-work)省的乘法一样多吗？[共享 KV](#/c/stanford-cs336-2026/lec/ext04?v=notes&section=group-store)又省了哪一笔？ |
+| L05–L06 | [FlashAttention 数学推导](#/c/stanford-cs336-2026/lec/ext05?v=notes)、[GPU 性能分析方法](#/c/stanford-cs336-2026/lec/ext06?v=notes) | 只见半行，[怎样把旧结果换到新刻度](#/c/stanford-cs336-2026/lec/ext05?v=notes&section=fa-scale)？内核快了一倍，[整步为什么仍要 16 毫秒](#/c/stanford-cs336-2026/lec/ext06?v=notes&section=trace-path)？ |
+| L07–L08 | [集合通信算法](#/c/stanford-cs336-2026/lec/ext07?v=notes)、[分片训练与恢复](#/c/stanford-cs336-2026/lec/ext08?v=notes)、[MoE 的系统问题](#/c/stanford-cs336-2026/lec/ext09?v=notes) | [沿环传完的和](#/c/stanford-cs336-2026/lec/ext07?v=notes&section=cc-reduce)、[重启后的参数](#/c/stanford-cs336-2026/lec/ext08?v=notes&section=sh-reshard)和[两个同名词元的输出](#/c/stanford-cs336-2026/lec/ext09?v=notes&section=moe-return)，分别该交给谁？ |
+| L10 | [推理服务与 KV 内存管理](#/c/stanford-cs336-2026/lec/ext10?v=notes) | 两个请求[从共享到分叉](#/c/stanford-cs336-2026/lec/ext10?v=notes&section=kv-copy-on-write)，第三个请求[还要等多久](#/c/stanford-cs336-2026/lec/ext10?v=notes&section=serve-gaps)？ |
+| L10 后可独立阅读，L15 再回用 | [量化与参数高效微调](#/c/stanford-cs336-2026/lec/ext11?v=notes) | 冻结的权重[为什么还要参与反向](#/c/stanford-cs336-2026/lec/ext11?v=notes&section=back-route)？[合并再量化](#/c/stanford-cs336-2026/lec/ext11?v=notes&section=merge-grid)还能得到同样的分数吗？ |
+| L09、L11 | [Scaling Laws 的统计方法](#/c/stanford-cs336-2026/lec/ext12?v=notes) | 两条线[都穿过已知点](#/c/stanford-cs336-2026/lec/ext12?v=notes&section=fork)，下一笔钱花在哪里？[拿新点重拟合](#/c/stanford-cs336-2026/lec/ext12?v=notes&section=refit)后还能用它打分吗？ |
+| L12–L14 | [数据配方与污染审计](#/c/stanford-cs336-2026/lec/ext13?v=notes) | [换一下去重和过滤的顺序](#/c/stanford-cs336-2026/lec/ext13?v=notes&section=recipe-order)，哪篇会消失？[抽查一百次都没命中](#/c/stanford-cs336-2026/lec/ext13?v=notes&section=zero)，能排除多少污染？ |
+| L15–L16 | [后训练目标统一推导](#/c/stanford-cs336-2026/lec/ext14?v=notes) | 同一句指路回答，[为什么既变多又变少](#/c/stanford-cs336-2026/lec/ext14?v=notes&section=route-roles)？[改用每词平均](#/c/stanford-cs336-2026/lec/ext14?v=notes&section=pair-length)会让胜负翻转吗？ |
+| L17 | [多模态连接方式](#/c/stanford-cs336-2026/lec/ext15?v=notes) | 模型把取餐号当成了金额。是[候选里没有正确答案](#/c/stanford-cs336-2026/lec/ext15?v=notes&section=missing-total)，还是[压缩时丢了细节](#/c/stanford-cs336-2026/lec/ext15?v=notes&section=thin-grid)？ |
+| L03、L08、L10、L16 | [技术报告与源码阅读方法](#/c/stanford-cs336-2026/lec/ext16?v=notes) | [同样四张答卷](#/c/stanford-cs336-2026/lec/ext16?v=notes&section=six-ballots)怎么得出三个分数？写进配置的采样参数[真的发出去了吗](#/c/stanford-cs336-2026/lec/ext16?v=notes&section=forward-field)？ |
 
 如果需要复习内存层级、锁与并发，可回看[操作系统工程](#/c/mit-6.s081-2020)；分析多机通信、故障和恢复时，可对照[分布式系统](#/c/mit-6.824-2021)。这两门课提供思考工具，但训练并行不等同于 Raft 共识。
 
@@ -171,9 +178,41 @@ nvidia-smi
 | reward / advantage / loss reduction | 奖励 / 相对权重 / token与序列归约 | 减组均值、除组标准差、按长度平均是不同操作；全同奖励组不因分母很小就产生无限更新 |
 | checkpoint | 训练检查点 | 恢复训练可能还需要优化器、调度器、随机数及数据进度，不等于只保存权重 |
 
+## 从一个反例查到课外阅读
+
+下表是编者选读。先把问题里的条件固定，再打开图解；各页末尾给出查阅的原文位置和版本。文档版本用于核对规则，不代表授课电脑的安装版本。
+
+| 想不通的地方 | 先动哪一步 | 对照什么 |
+|---|---|---|
+| L01　“瓷”有两个编号，为什么一个也解不出来？ | [先接字节，再读文字](#/c/stanford-cs336-2026/lec/lec01?v=materials&section=pieces)；再试[最低顺位与最长前缀](#/c/stanford-cs336-2026/lec/lec01?v=materials&section=rank) | RFC 3629、tiktoken 0.12.0；[Sennrich 等人的字符与词尾](#/c/stanford-cs336-2026/lec/lec01?v=materials&section=word-end)用的是另一套起始单位 |
+| L02　输出都是 9，为什么反向会算出 6 和 10？ | [改一次重放时的偏移](#/c/stanford-cs336-2026/lec/lec02?v=materials&section=replay-drift)；再查[哪些值需要留到反向](#/c/stanford-cs336-2026/lec/lec02?v=materials&section=save-life) | PyTorch 2.15 的自动微分、重算与混合精度；布局问题另看 [einops 并轴顺序](#/c/stanford-cs336-2026/lec/lec02?v=materials&section=pack-order) |
+| L03　旧键还在，换一块输入后得分为何变了？ | [让新查询从零计数](#/c/stanford-cs336-2026/lec/lec03?v=materials&section=cache-offset)，再让键和查询一起换原点 | RoFormer 的[共同平移](#/c/stanford-cs336-2026/lec/lec03?v=materials&section=rope-shift)；对照 [Transformer 里的加法位置](#/c/stanford-cs336-2026/lec/lec03?v=materials&section=addition-shift) |
+| L04　只改乙的记录，甲的读数为什么也变了？ | [移动斜着的键](#/c/stanford-cs336-2026/lec/lec04?v=materials&section=tilt)，再看[同一块里连写两次](#/c/stanford-cs336-2026/lec/lec04?v=materials&section=block) | Gated Delta Networks 的定向改写与整体衰减 |
+| L04　没被选中的专家，还能影响输出吗？ | 对照[全体分母](#/c/stanford-cs336-2026/lec/lec04?v=materials&section=switch-gate)和[只改名单的偏置](#/c/stanford-cs336-2026/lec/lec04?v=materials&section=bias) | Switch Transformers 与 DeepSeek-V3 的路由规则不同；V3 的[缓存](#/c/stanford-cs336-2026/lec/lec04?v=materials&section=latent)和[多步预测](#/c/stanford-cs336-2026/lec/lec04?v=materials&section=depth)另算 |
+| L05　每组线程多读一段，总流量会同比增加吗？ | [把两组请求错开一个数](#/c/stanford-cs336-2026/lec/lec05?v=materials&section=sector-overlap)，再看[分块和尾波](#/c/stanford-cs336-2026/lec/lec05?v=materials&section=two-cliffs) | NVIDIA CUDA 13.5、矩阵乘法指南；[四位数的分组与缩放](#/c/stanford-cs336-2026/lec/lec05?v=materials&section=four-bit)按厂商格式对照 |
+| L05　一次乘加做完，整行结果就到齐了吗？ | [跟着两行输入穿过阵列](#/c/stanford-cs336-2026/lec/lec05?v=materials&section=pulse-array)，再读[利用率与吞吐量](#/c/stanford-cs336-2026/lec/lec05?v=materials&section=counter-gap) | Jouppi 等人的初代推理 TPU 和 Google Cloud 描述的现代芯片不是同一代设备 |
+| L06　两半各算出 4 和 8，合起来怎么会是 7？ | [把旧权重换到新刻度](#/c/stanford-cs336-2026/lec/lec06?v=materials&section=running-mass)，再[把方向写反](#/c/stanford-cs336-2026/lec/lec06?v=materials&section=move-peak) | 两篇 FlashAttention 论文；换成[查询在外层](#/c/stanford-cs336-2026/lec/lec06?v=materials&section=q-outer)后，哪一片要多读几次？ |
+| L07　两张卡都交回四个数，能证明通信对了吗？ | [沿行发、沿列收](#/c/stanford-cs336-2026/lec/lec07?v=materials&section=split-ledger)，再试[只颠倒一侧的调用顺序](#/c/stanford-cs336-2026/lec/lec07?v=materials&section=slot-order) | PyTorch 2.9 分布式接口、DDP 和 NCCL；[跨流等待](#/c/stanford-cs336-2026/lec/lec07?v=materials&section=wait-edge)与[带宽折算](#/c/stanford-cs336-2026/lec/lec07?v=notes&section=byte-scale)分开查 |
+| L08　把 B 交给别人更新，这张卡还得算 B 的梯度吗？ | [看 B 何时由 20 变成 17](#/c/stanford-cs336-2026/lec/lec08?v=materials&section=gather)，再[只改传输精度](#/c/stanford-cs336-2026/lec/lec08?v=materials&section=wire) | ZeRO 的模型状态、临时缓冲与通信字节要分开算；[理论上限与实测](#/c/stanford-cs336-2026/lec/lec08?v=materials&section=results)也在不同列 |
+| L09　试过的模型里 10 亿参数最好，为什么还要试 11.2 亿？ | [分清测到的点和拟合的谷底](#/c/stanford-cs336-2026/lec/lec09?v=materials&section=vertex)，再[改变服务次数](#/c/stanford-cs336-2026/lec/lec09?v=materials&section=lifetime) | Chinchilla 的三种估计都先固定训练预算，部署后的每次开销要另算 |
+| L10　两个乘客共用六个词的开头，只剩一块空地，够两边接着写吗？ | [先复制，再分头写](#/c/stanford-cs336-2026/lec/lec10?v=materials&section=cow)；一人离开，[哪些块能收回](#/c/stanford-cs336-2026/lec/lec10?v=materials&section=refs)？ | PagedAttention 的块表与引用计数；[整组换出](#/c/stanford-cs336-2026/lec/lec10?v=materials&section=evict)不等于丢掉已生成的词 |
+| L11　拿到一份训练存档，重用的是已经走过的步数，还是调出来的设置？ | [三次收尾共用一段训练](#/c/stanford-cs336-2026/lec/lec11?v=materials&section=cool-budget)，再试[换成四倍宽](#/c/stanford-cs336-2026/lec/lec11?v=materials&section=mu-one-step) | Hägele 等人的冷却实验与 Yang 等人的 μTransfer；[同一笔调参费](#/c/stanford-cs336-2026/lec/lec11?v=materials&section=mu-proxy)可以买几次尝试？ |
+| L12　题没换，模型没换，准确率能从 79.1% 变成 30.2% 吗？ | 先拆开[题目、适配和指标](#/c/stanford-cs336-2026/lec/lec12?v=materials&section=design)，再[换一种递交选项的办法](#/c/stanford-cs336-2026/lec/lec12?v=materials&section=adapter) | HELM；[校准误差](#/c/stanford-cs336-2026/lec/lec12?v=materials&section=calibration)也会随分箱而变 |
+| L12　裁判两次都选左边，算意见一致吗？ | [先交换次序](#/c/stanford-cs336-2026/lec/lec12?v=materials&section=swap)，再[按回答身份汇总](#/c/stanford-cs336-2026/lec/lec12?v=materials&section=balanced) | Zheng 等人的 MT-Bench 判胜规则与 Wang 等人的位置平衡计分 |
+| L12　模型偏爱原题顺序，或什么也没做就通过了，先查哪一项？ | [把有前后关系的题打乱](#/c/stanford-cs336-2026/lec/lec12?v=materials&section=shuffle)；再看[两条路径、同一个末态](#/c/stanford-cs336-2026/lec/lec12?v=materials&section=no-op) | Oren 等人的污染检验先问题序能否互换，Zhu 等人的智能体评测检查表先问判分漏了什么 |
+| L13　两条记录都是同一个网址，能拿来测抽取器漏了多少字吗？ | [核对土星词条的时间和回指](#/c/stanford-cs336-2026/lec/lec13?v=materials&section=saturn)，再看[索引还在，原件却不在](#/c/stanford-cs336-2026/lec/lec13?v=materials&section=missing-file) | Common Crawl 的存档与勘误、WARC 1.1。能定位记录，不等于能取得那次响应 |
+| L13　总共才读了库存的八分之一，为什么百科能读超过一遍？ | [把 300B 分给六个子库](#/c/stanford-cs336-2026/lec/lec13?v=materials&section=gopher-mix)，再[把剩下的 95% 分给四库](#/c/stanford-cs336-2026/lec/lec13?v=materials&section=weights) | Gopher 表 2 和图 A4 的配比不能逐项对齐。按表估算的遍数不等于训练日志 |
+| L14　25 行里有 3 行以标点结尾，删还是留？ | [把文档放在 0.12 的边界上](#/c/stanford-cs336-2026/lec/lec14?v=materials&section=fw-boundary)，再查[三条规则会不会删掉同一篇](#/c/stanford-cs336-2026/lec/lec14?v=materials&section=fw-union) | FineWeb 的候选规则与最后采用的规则；[分桶去重](#/c/stanford-cs336-2026/lec/lec14?v=materials&section=fw-chance)还要看每桶装几项 |
+| L14　最后一道筛子留了一成，为什么一千篇只剩十四篇？ | [从原始文档数逐步扣除](#/c/stanford-cs336-2026/lec/lec14?v=materials&section=dc-flow)，再[改一次保留比例](#/c/stanford-cs336-2026/lec/lec14?v=materials&section=dc-top) | DataComp-LM 图 4 和表 5。文章数、词元数和下游分数分别看 |
+| L15　模型只有四成机会写出 W，怎么会有六成多的机会选它？ | [把当前和参考的赔率放在一起](#/c/stanford-cs336-2026/lec/lec15?v=materials&section=relative-odds)，再[给没参加比较的答案让出位置](#/c/stanford-cs336-2026/lec/lec15?v=materials&section=free-mass) | DPO 的偏好概率不是生成概率；[改用每词平均](#/c/stanford-cs336-2026/lec/lec15?v=materials&section=length-flip)甚至会翻转胜负 |
+| L16　两份答卷的平均分是 3，还是 2.5？ | [先让每份卷子一票，再让每个格子一票](#/c/stanford-cs336-2026/lec/lec16?v=materials&section=math-average)，再试[整条裁剪和逐词裁剪](#/c/stanford-cs336-2026/lec/lec16?v=materials&section=ratio-level) | DeepSeekMath 和 DeepSeek-R1 的公式；评测时也要分清[单次答对和多数票胜出](#/c/stanford-cs336-2026/lec/lec16?v=materials&section=vote-eight) |
+| L17　两张图都选对了文字，反过来怎么还会错？ | [把同一张表转过来按列选图](#/c/stanford-cs336-2026/lec/lec17?v=materials&section=joint-pressure)，再试[把两个提示合成一个方向](#/c/stanford-cs336-2026/lec/lec17?v=materials&section=prompt-mean) | CLIP 在候选里选；LLaVA 要直接写答案。先看[出题的教师能看见什么](#/c/stanford-cs336-2026/lec/lec17?v=materials&section=teacher-view)，再找[学生要预测的格子](#/c/stanford-cs336-2026/lec/lec17?v=materials&section=answer-shift) |
+| L19　缓存命中了，为什么还要等？ | [跟三次请求看状态存在哪儿](#/c/stanford-cs336-2026/lec/lec19?v=materials&section=cpd-path)，再让[已命中和未命中各占一半](#/c/stanford-cs336-2026/lec/lec19?v=materials&section=preble-branch) | Together 的 CPD 分配预填资源；Preble 给请求选副本。再往下看 Hazy Research 的 Megakernel [如何等到一块数据就开工](#/c/stanford-cs336-2026/lec/lec19?v=materials&section=chunk-ready) |
+| L19　把负数反复相乘，状态一定会缩小吗？ | [从同一个负二出发，追两条轨迹](#/c/stanford-cs336-2026/lec/lec19?v=materials&section=parcae-decay) | Parcae 先把连续参数变成每轮的乘子。[固定训练预算再看输赢](#/c/stanford-cs336-2026/lec/lec19?v=materials&section=core-flip)，循环也并非总能胜出 |
+
 ## 论文只在一个位置展开
 
-下面是单一正文归属。精确节号、版本、已读范围与处理类型记录在 `sources/reading-map.json`：A2 明确推荐 FlashAttention 两篇，并要求针对 ZeRO stage 1 做比较；A3 推荐熟悉 Chinchilla 方法。其余课堂引用、方法实现和编者必读不能混成官方全文必读。FineWeb 不等于 A4 引用的 RefinedWeb，DataComp-LM 也不是 A4 指定阅读。
+同一篇论文只在一页展开。要找具体公式、图表或许可，点「正文归属」，看页底的原文定位。A2 明确推荐两篇 FlashAttention，并要求针对 ZeRO stage 1 做比较；A3 推荐熟悉 Chinchilla 方法。课堂举例或作业采用某种算法，不等于要求读完相应论文。FineWeb 不等于 A4 引用的 RefinedWeb，DataComp-LM 也不是 A4 指定阅读。
 
 | 论文 | 正文归属 | 共享使用 |
 |---|---|---|
@@ -183,22 +222,23 @@ nvidia-smi
 | Training Compute-Optimal Large Language Models | [L09 课程资料](#/c/stanford-cs336-2026/lec/lec09?v=materials) | L11、统计专题、A3 |
 | Efficient Memory Management for Large Language Model Serving with PagedAttention | [L10 课程资料](#/c/stanford-cs336-2026/lec/lec10?v=materials) | 推理服务专题 |
 | The FineWeb Datasets；DataComp-LM | [L14 课程资料](#/c/stanford-cs336-2026/lec/lec14?v=materials) | L12–L13、数据审计专题、A4 |
-| LoRA；QLoRA | [量化与参数高效微调专题的课程资料](#/c/stanford-cs336-2026/lec/ext11?v=materials) | L10、L15 |
+| LoRA；QLoRA | [量化与参数高效微调专题的课程资料](#/c/stanford-cs336-2026/lec/ext11?v=materials) | L10、L15；从[同样的参数预算怎样分](#/c/stanford-cs336-2026/lec/ext11?v=materials&section=spend-eight)到[表 4 的八组对照](#/c/stanford-cs336-2026/lec/ext11?v=materials&section=mmlu-pairs) |
 | Direct Preference Optimization | [L15 课程资料](#/c/stanford-cs336-2026/lec/lec15?v=materials) | 后训练目标专题、A5 官方选做 |
 | DeepSeekMath；DeepSeek-R1 | [L16 课程资料](#/c/stanford-cs336-2026/lec/lec16?v=materials) | 后训练目标专题、A5 推理强化学习 |
 | Learning Transferable Visual Models From Natural Language Supervision（CLIP）；Visual Instruction Tuning（LLaVA） | [L17 课程资料](#/c/stanford-cs336-2026/lec/lec17?v=materials) | 多模态专题 |
 
 获准全文或章节翻译时，保留作者、版本、许可、原文定位和修改说明；许可不明时采用自主中文精读和必要有限短引，明确不称完整译文。课堂讲义已经讲过的内容随译稿整理，不在课程资料再展开一次；课上未讲到的阅读才单独定位。
 
-PagedAttention、FineWeb、DataComp-LM、QLoRA、DPO、LLaVA 的固定论文版本明确使用 CC BY 4.0，可按署名、版本与修改说明等条件翻译。RoFormer 使用 CC BY-NC-ND 4.0，不能据此公开翻译改编；其余已核论文的 arXiv 分发许可也不等于公众翻译许可，采用自主精读。论文许可不自动覆盖模型、训练数据和第三方图像。DeepSeek-R1 本次固定 2026 年 v2，不能套用 2025 年 v1 的节号。
+上表中 PagedAttention、FineWeb、DataComp-LM、QLoRA、DPO、LLaVA 的固定版本明确使用 CC BY 4.0，可按署名、版本与修改说明等条件翻译。RoFormer 使用 CC BY-NC-ND 4.0，不能据此公开翻译改编；其余论文的 arXiv 分发许可也不等于公众翻译许可。补充选读另按所用版本核实。比如 Switch Transformers 的期刊版在论文首页明确授予 CC BY 4.0，不能只看 arXiv 的记录。论文许可不自动覆盖模型、训练数据和第三方图像。DeepSeek-R1 采用 2026 年 v2，不能套用 2025 年 v1 的节号。
 
 ## 引用与来源
 
-- Stanford CS336 教学团队，[2026 官方课程主页与课表](https://cs336.stanford.edu/)，2026-11-14 首读、2026-11-15 P8复核：学期、19个官方讲次和嘉宾姓名不变，L18／L19仍无讲义链接。本站学习顺序、桥接、专题、星级、符号表与综合项目为编者整理，不是官方要求逐字翻译。
-- 官方 [2026 YouTube 播放列表](https://www.youtube.com/playlist?list=PLoROMvodv4rMqXOcazWaTUHhq-yembLCV)：P8核实仍为Stanford Online的L01–L17与Dan Fu/L19共18条；列表第18项不是Daniel Selsam/L18。一次针对性检索亦未发现L18可信课堂来源，这不证明全网不存在。P2–P7已读27746 cues，P8全读L19的1533条，累计29279条；L19新增19处大于2秒的内部空隙，未把无字幕段认作已核静音。视频开放翻译许可未确认，未核音或全片观看，manual/non-ASR仅平台分类。L19页头71:40来自固定单视频元数据，列表71:41的差异单独保留。
-- [固定讲义仓库](https://github.com/stanford-cs336/lectures/tree/de53a9f979a6ee35f7d13a5e1aadee5ea1afc58e)：保存17讲讲义及独立 L02 recording trace；这是课后更新的当前版本，不保证与录像完全一致，图片依赖未全部本地下载。仓库未找到统一许可证，不能据公开访问宣称可全文翻译。
+- Stanford CS336 教学团队，[2026 官方课程主页与课表](https://cs336.stanford.edu/)。2026-12-30 复核：19 讲中，6 月 1 日列 Daniel Selsam，6 月 3 日列 Dan Fu。两位嘉宾的课件栏均为空，[官方讲义仓库](https://github.com/stanford-cs336/lectures)也未找到对应文件。学习顺序、桥接、专题、星级、符号表和综合项目由本站编者整理。
+- [Stanford Online 当季播放列表](https://www.youtube.com/playlist?list=PLoROMvodv4rMqXOcazWaTUHhq-yembLCV)的 18 条公开视频依次是 L01–L17 和 [Dan Fu 的 L19](https://www.youtube.com/watch?v=9EEm4iMAF5s)。列表末项显示 71:41，页头采用单片元数据的 71:40。未找到可核实的 L18 录像，不据此断言从未录制。
+- 18 条录像共 29,279 条有效字幕。中文译稿为自主译述，未逐句听校或通看全部录像；抽样预览不能证明两次抽样之间的画面，无字幕不等于静音。平台标注的字幕类型也不是听校证明。
+- [讲义仓库固定快照](https://github.com/stanford-cs336/lectures/tree/de53a9f979a6ee35f7d13a5e1aadee5ea1afc58e)收录 L01–L17，另有独立的 L02 录制版。该提交晚于授课，不保证与当日画面完全一致。可在官方查看器直接看 [L01 的第三次合并记录](https://cs336.stanford.edu/lectures/?trace=lecture_01&step=497)和 [L02 录制版的 ReLU 算术强度](https://cs336.stanford.edu/lectures/?trace=lecture_02_recording&step=274)。后者的变量是 0.25；如果读到注释里的 1/2，别漏算写回。
 - 固定作业仓库：[A1](https://github.com/stanford-cs336/assignment1-basics/tree/a158843b20107949f1a8d7df1b05cd33b9166712)、[A2](https://github.com/stanford-cs336/assignment2-systems/tree/ca8bc81a59b70516f7ebb2da4808daade877c736)、[A3](https://github.com/stanford-cs336/assignment3-scaling/tree/03e9372992e913061b9e78b5cfcb62ad8a87de35)、[A4](https://github.com/stanford-cs336/assignment4-data/tree/0555bea66369872d912652debf10b115ca0688c8)、[A5](https://github.com/stanford-cs336/assignment5-alignment/tree/c2734a26308710949fe13226960a1e8cece94b7e)。五份正篇已由 PDF 内文核实 Spring 2026；A1 README 遗留的2025标题不是讲义年份。A1–A4 有 MIT 许可；A5 未找到明确作业许可证，第三方材料不能继承代码许可。
 - A5 官网的旧选做路径已失效。采用从固定仓库发现并核对封面的 [2026 补充讲义](https://github.com/stanford-cs336/assignment5-alignment/blob/c2734a26308710949fe13226960a1e8cece94b7e/cs336_spring2026_assignment5_supplement_safety_rlhf.pdf)（Spring 2026，26.0.0）；另行固定的2025旧版只作对照，不能搬用其 Together 路径、硬件预算或测试接口。
 - [2026 集群指南](https://docs.google.com/document/d/1cHE0iKVyXLJ3XpIs2XuXTmZ-HMmPk2hIPeCvy-AydMg/edit)与 [AI 政策](https://docs.google.com/document/d/1SZAlExB1qAc9izHt54gwunNpjKE6wXb8Y7yA_e-baK8/edit)已读取公开正文并存快照；指南公开不等于获得集群资格。未创建账号、获取凭据或运行云任务。
 - [Spring 2025 历史官网](https://cs336.stanford.edu/spring2025/)单独存档，只读取历史页身份元数据，不与2026共用视频时间轴。当前首页仍为动态页面，获取日期与哈希见快照记录。
-- 实施与审计记录：`sources/P1-REVIEW.txt`至`sources/P8-REVIEW.txt`、`sources/p8-acceptance.json`、`sources/production-plan.json`、`sources/manifest.json`、`sources/reading-map.json`、`sources/p8-model-preflight.json`、`sources/p8-publication-record.json`和`status.json`。作者分片是交接时快照，最终审查／验收以批次总记录为准。登记、采集、实际阅读、撰写、审查、页面验收与实验执行分开记录；原件留本地，GitHub仅提交正文与轻量审计记录。本批完成可制作内容并保留缺口，不自动启动新批次；L18缺来源、未核音、未整篇精读、数据／模型访问限制和未执行实验均不因收尾而消失。
+- 各讲的时间索引、阅读范围和许可说明见相应页面底部。英文课件、程序讲义配图及字幕未核实公开转载许可的部分只用于本机核对。本站提供自主译述和原创示意图，不提供这些原件的公开下载包。

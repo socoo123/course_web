@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 423" width="480" height="423" role="img" aria-labelledby="title desc">
+<title id="title">4 / 4　只改读取配置</title>
+<desc id="desc">九字节文件不变，改用 None 后每对 CR LF 都缩为一个 LF，两行分别变成 3 和 2 个码点。</desc>
+<g font-family="-apple-system, BlinkMacSystemFont, PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif">
+<rect x="0" y="0" width="480" height="423" rx="0" fill="#ffffff"/>
+<text x="16" y="33.48" text-anchor="start" font-size="22" font-weight="700" fill="#172e46">同一个行尾</text>
+<text x="464" y="32.12" text-anchor="end" font-size="18" font-weight="650" fill="#006b61">13 是 CR  ·  10 是 LF</text>
+<text x="24" y="72.12" text-anchor="start" font-size="18" font-weight="640" fill="#475e76">文件原件</text>
+<text x="456" y="72.12" text-anchor="end" font-size="18" font-weight="680" fill="#205a98">9 字节</text>
+<rect x="26" y="89" width="44" height="44" rx="5" fill="#e5f0fe" stroke="#205a98" stroke-width="1.6"/>
+<text x="48" y="116.78" text-anchor="middle" font-size="17" font-weight="660" fill="#205a98">65</text>
+<rect x="74" y="89" width="44" height="44" rx="5" fill="#f0ecff" stroke="#5641a4" stroke-width="1.6"/>
+<text x="96" y="116.78" text-anchor="middle" font-size="17" font-weight="660" fill="#5641a4">228</text>
+<rect x="122" y="89" width="44" height="44" rx="5" fill="#f0ecff" stroke="#5641a4" stroke-width="1.6"/>
+<text x="144" y="116.78" text-anchor="middle" font-size="17" font-weight="660" fill="#5641a4">189</text>
+<rect x="170" y="89" width="44" height="44" rx="5" fill="#f0ecff" stroke="#5641a4" stroke-width="1.6"/>
+<text x="192" y="116.78" text-anchor="middle" font-size="17" font-weight="660" fill="#5641a4">160</text>
+<rect x="218" y="89" width="44" height="44" rx="5" fill="#e5f0fe" stroke="#205a98" stroke-width="1.6"/>
+<text x="240" y="116.78" text-anchor="middle" font-size="17" font-weight="660" fill="#205a98">13</text>
+<rect x="266" y="89" width="44" height="44" rx="5" fill="#e5f0fe" stroke="#205a98" stroke-width="1.6"/>
+<text x="288" y="116.78" text-anchor="middle" font-size="17" font-weight="660" fill="#205a98">10</text>
+<rect x="314" y="89" width="44" height="44" rx="5" fill="#e5f0fe" stroke="#205a98" stroke-width="1.6"/>
+<text x="336" y="116.78" text-anchor="middle" font-size="17" font-weight="660" fill="#205a98">66</text>
+<rect x="362" y="89" width="44" height="44" rx="5" fill="#e5f0fe" stroke="#205a98" stroke-width="1.6"/>
+<text x="384" y="116.78" text-anchor="middle" font-size="17" font-weight="660" fill="#205a98">13</text>
+<rect x="410" y="89" width="44" height="44" rx="5" fill="#e5f0fe" stroke="#205a98" stroke-width="1.6"/>
+<text x="432" y="116.78" text-anchor="middle" font-size="17" font-weight="660" fill="#205a98">10</text>
+<polyline points="218,140 218,149 310,149 310,140" fill="none" stroke="#85520c" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="362,140 362,149 454,149 454,140" fill="none" stroke="#85520c" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="24" y="177.12" text-anchor="start" font-size="18" font-weight="650" fill="#172e46">保留行尾</text>
+<text x="456" y="177.12" text-anchor="end" font-size="18" font-weight="640" fill="#006b61">4 + 3 = 7 码点</text>
+<rect x="46" y="198" width="52" height="43" rx="5" fill="#e5f0fe" stroke="#205a98" stroke-width="1.6"/>
+<text x="72" y="225.62" text-anchor="middle" font-size="18" font-weight="660" fill="#205a98">A</text>
+<rect x="102" y="198" width="52" height="43" rx="5" fill="#f0ecff" stroke="#5641a4" stroke-width="1.6"/>
+<text x="128" y="225.62" text-anchor="middle" font-size="18" font-weight="660" fill="#5641a4">你</text>
+<rect x="158" y="198" width="52" height="43" rx="5" fill="#fff3d4" stroke="#85520c" stroke-width="1.6"/>
+<text x="184" y="225.62" text-anchor="middle" font-size="18" font-weight="660" fill="#85520c">CR</text>
+<rect x="214" y="198" width="52" height="43" rx="5" fill="#e0f5f0" stroke="#006b61" stroke-width="1.6"/>
+<text x="240" y="225.62" text-anchor="middle" font-size="18" font-weight="660" fill="#006b61">LF</text>
+<rect x="270" y="198" width="52" height="43" rx="5" fill="#e5f0fe" stroke="#205a98" stroke-width="1.6"/>
+<text x="296" y="225.62" text-anchor="middle" font-size="18" font-weight="660" fill="#205a98">B</text>
+<rect x="326" y="198" width="52" height="43" rx="5" fill="#fff3d4" stroke="#85520c" stroke-width="1.6"/>
+<text x="352" y="225.62" text-anchor="middle" font-size="18" font-weight="660" fill="#85520c">CR</text>
+<rect x="382" y="198" width="52" height="43" rx="5" fill="#e0f5f0" stroke="#006b61" stroke-width="1.6"/>
+<text x="408" y="225.62" text-anchor="middle" font-size="18" font-weight="660" fill="#006b61">LF</text>
+<polyline points="268,192 268,248" fill="none" stroke="#475e76" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 4"/>
+<polyline points="47,252 264,252" fill="none" stroke="#006b61" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="272,252 433,252" fill="none" stroke="#006b61" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="165,258 165,272 259,272 259,258" fill="none" stroke="#85520c" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="240,303 229.66,299.25 236.97,292.43" fill="#85520c"/>
+<polyline points="212,273 234,296.57" fill="none" stroke="#85520c" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="333,258 333,272 427,272 427,258" fill="none" stroke="#85520c" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="352,303 355.03,292.43 362.34,299.25" fill="#85520c"/>
+<polyline points="380,273 358,296.57" fill="none" stroke="#85520c" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="24" y="325.12" text-anchor="start" font-size="18" font-weight="650" fill="#172e46">统一成 LF</text>
+<text x="456" y="325.12" text-anchor="end" font-size="18" font-weight="640" fill="#006b61">3 + 2 = 5 码点</text>
+<rect x="102" y="346" width="52" height="43" rx="5" fill="#e5f0fe" stroke="#205a98" stroke-width="1.6"/>
+<text x="128" y="373.62" text-anchor="middle" font-size="18" font-weight="660" fill="#205a98">A</text>
+<rect x="158" y="346" width="52" height="43" rx="5" fill="#f0ecff" stroke="#5641a4" stroke-width="1.6"/>
+<text x="184" y="373.62" text-anchor="middle" font-size="18" font-weight="660" fill="#5641a4">你</text>
+<rect x="214" y="346" width="52" height="43" rx="5" fill="#e0f5f0" stroke="#006b61" stroke-width="1.6"/>
+<text x="240" y="373.62" text-anchor="middle" font-size="18" font-weight="660" fill="#006b61">LF</text>
+<rect x="270" y="346" width="52" height="43" rx="5" fill="#e5f0fe" stroke="#205a98" stroke-width="1.6"/>
+<text x="296" y="373.62" text-anchor="middle" font-size="18" font-weight="660" fill="#205a98">B</text>
+<rect x="326" y="346" width="52" height="43" rx="5" fill="#e0f5f0" stroke="#006b61" stroke-width="1.6"/>
+<text x="352" y="373.62" text-anchor="middle" font-size="18" font-weight="660" fill="#006b61">LF</text>
+<polyline points="268,340 268,396" fill="none" stroke="#475e76" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 4"/>
+<polyline points="103,400 264,400" fill="none" stroke="#006b61" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="272,400 377,400" fill="none" stroke="#006b61" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+</svg>

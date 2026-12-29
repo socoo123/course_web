@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 464 366" width="464" height="366" role="img" aria-labelledby="name detail">
+<title id="name">先减数据项再缩呢？</title><desc id="detail">若从 1 先减到 0.9，再乘 0.95，得到约 0.855。</desc>
+<rect width="464" height="366" fill="#ffffff"/>
+<g font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',sans-serif" style="font-variant-numeric:tabular-nums">
+<text x="20" y="33" font-size="22" fill="#172f49" text-anchor="start" font-weight="670">第一步，旧参数等于 1</text>
+<text x="444" y="33" font-size="16" fill="#435d75" text-anchor="end" font-weight="550">学习率 0.1，λ = 0.5</text>
+<path d="M20 48 L444 48" stroke="#b4c8d7" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="20" y="64" width="188" height="46" rx="6" fill="#e3effc" stroke="none" stroke-width="1.5"/>
+<text x="114" y="93.46" font-size="19" fill="#235f9d" text-anchor="middle" font-weight="620">数据梯度  2</text>
+<rect x="255" y="64" width="188" height="46" rx="6" fill="#eef3f7" stroke="none" stroke-width="1.5"/>
+<text x="349" y="93.46" font-size="19" fill="#172f49" text-anchor="middle" font-weight="620">旧参数  1</text>
+<path d="M114 115 L114 139" stroke="#235f9d" stroke-width="2.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M118.618 136.13 L114 145 L109.382 136.13 L118.618 136.13" stroke="#235f9d" stroke-width="1" fill="#235f9d" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="20" y="150" width="188" height="43" rx="6" fill="#e3effc" stroke="none" stroke-width="1.5"/>
+<text x="114" y="177.62" font-size="18" fill="#235f9d" text-anchor="middle" font-weight="620">m = 1，v = 1</text>
+<path d="M349 115 L349 139" stroke="#5743a3" stroke-width="2.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M353.618 136.13 L349 145 L344.382 136.13 L353.618 136.13" stroke="#5743a3" stroke-width="1" fill="#5743a3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M212 171 L243 171" stroke="#235f9d" stroke-width="2.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M240.13 166.382 L249 171 L240.13 175.618 L240.13 166.382" stroke="#235f9d" stroke-width="1" fill="#235f9d" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="255" y="150" width="188" height="43" rx="6" fill="#eeeaff" stroke="none" stroke-width="1.5"/>
+<text x="349" y="177.62" font-size="18" fill="#5743a3" text-anchor="middle" font-weight="620">先减到 0.9</text>
+<path d="M349 198 L349 232" stroke="#5743a3" stroke-width="2.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M353.618 229.13 L349 238 L344.382 229.13 L353.618 229.13" stroke="#5743a3" stroke-width="1" fill="#5743a3" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="60" y="246" width="344" height="43" rx="6" fill="#eeeaff" stroke="none" stroke-width="1.5"/>
+<text x="232" y="274.3" font-size="20" fill="#5743a3" text-anchor="middle" font-weight="620">0.9 × 0.95 = 0.855</text>
+<rect x="18" y="312" width="428" height="40" rx="6" fill="#daf3ec" stroke="none" stroke-width="1.5"/>
+<text x="232" y="338.12" font-size="18" fill="#087469" text-anchor="middle" font-weight="620">后缩还会缩小刚减去的 0.1</text>
+</g>
+</svg>

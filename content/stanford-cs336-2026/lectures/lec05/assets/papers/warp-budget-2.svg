@@ -1,0 +1,106 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="432" viewBox="0 0 480 432" role="img" aria-labelledby="title desc">
+<title id="title">每块 128 条线程</title>
+<desc id="desc">四组打包，一块占 5,120 个寄存器。按这笔预算能接 12 块，活动组为 48 个，占 64 个位置的 75%。</desc>
+<rect x="0" y="0" width="480" height="432" rx="16" fill="#FFFFFF"/>
+<text x="19" y="36.44" fill="#192F45" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,system-ui,sans-serif" font-size="22" text-anchor="start" font-weight="650">每块 128 条线程</text>
+<rect x="394" y="14" width="70" height="30" rx="7" fill="#EDF2F6"/>
+<text x="429" y="34.75" fill="#53687B" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,system-ui,sans-serif" font-size="17" text-anchor="middle" font-weight="620">2 / 4</text>
+<path d="M18 54 L462 54" fill="none" stroke="#C8D6DE" stroke-width="1.4" stroke-linecap="round"/>
+<text x="240" y="88.08" fill="#192F45" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,system-ui,sans-serif" font-size="18" text-anchor="middle" font-weight="550">一个 warp · 32 × 37 = 1,184 个寄存器</text>
+<rect x="23" y="107" width="82" height="39" rx="4" fill="#EDF2F6" stroke="#C8D6DE" stroke-width="1.4"/>
+<rect x="23" y="107" width="82" height="39" rx="4" fill="#067764"/>
+<text x="64" y="133.08" fill="#FFFFFF" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,system-ui,sans-serif" font-size="18" text-anchor="middle" font-weight="640">256</text>
+<rect x="110.6" y="107" width="82" height="39" rx="4" fill="#EDF2F6" stroke="#C8D6DE" stroke-width="1.4"/>
+<rect x="110.6" y="107" width="82" height="39" rx="4" fill="#067764"/>
+<text x="151.6" y="133.08" fill="#FFFFFF" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,system-ui,sans-serif" font-size="18" text-anchor="middle" font-weight="640">256</text>
+<rect x="198.2" y="107" width="82" height="39" rx="4" fill="#EDF2F6" stroke="#C8D6DE" stroke-width="1.4"/>
+<rect x="198.2" y="107" width="82" height="39" rx="4" fill="#067764"/>
+<text x="239.2" y="133.08" fill="#FFFFFF" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,system-ui,sans-serif" font-size="18" text-anchor="middle" font-weight="640">256</text>
+<rect x="285.8" y="107" width="82" height="39" rx="4" fill="#EDF2F6" stroke="#C8D6DE" stroke-width="1.4"/>
+<rect x="285.8" y="107" width="82" height="39" rx="4" fill="#067764"/>
+<text x="326.8" y="133.08" fill="#FFFFFF" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,system-ui,sans-serif" font-size="18" text-anchor="middle" font-weight="640">256</text>
+<rect x="373.4" y="107" width="82" height="39" rx="4" fill="#EDF2F6" stroke="#C8D6DE" stroke-width="1.4"/>
+<rect x="373.4" y="107" width="51.25" height="39" rx="4" fill="#AD5117"/>
+<text x="398.4" y="133.08" fill="#FFFFFF" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,system-ui,sans-serif" font-size="18" text-anchor="middle" font-weight="640">160</text>
+<text x="240" y="173.08" fill="#AD5117" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,system-ui,sans-serif" font-size="18" text-anchor="middle" font-weight="550">领 5 份，共 1,280 个，差额 96</text>
+<rect x="25" y="231" width="11" height="32" rx="2" fill="#067764"/>
+<rect x="38.5" y="231" width="11" height="32" rx="2" fill="#067764"/>
+<rect x="52" y="231" width="11" height="32" rx="2" fill="#067764"/>
+<rect x="65.5" y="231" width="11" height="32" rx="2" fill="#067764"/>
+<rect x="79" y="231" width="11" height="32" rx="2" fill="#6043A0"/>
+<rect x="92.5" y="231" width="11" height="32" rx="2" fill="#6043A0"/>
+<rect x="106" y="231" width="11" height="32" rx="2" fill="#6043A0"/>
+<rect x="119.5" y="231" width="11" height="32" rx="2" fill="#6043A0"/>
+<rect x="133" y="231" width="11" height="32" rx="2" fill="#067764"/>
+<rect x="146.5" y="231" width="11" height="32" rx="2" fill="#067764"/>
+<rect x="160" y="231" width="11" height="32" rx="2" fill="#067764"/>
+<rect x="173.5" y="231" width="11" height="32" rx="2" fill="#067764"/>
+<rect x="187" y="231" width="11" height="32" rx="2" fill="#6043A0"/>
+<rect x="200.5" y="231" width="11" height="32" rx="2" fill="#6043A0"/>
+<rect x="214" y="231" width="11" height="32" rx="2" fill="#6043A0"/>
+<rect x="227.5" y="231" width="11" height="32" rx="2" fill="#6043A0"/>
+<rect x="241" y="231" width="11" height="32" rx="2" fill="#067764"/>
+<rect x="254.5" y="231" width="11" height="32" rx="2" fill="#067764"/>
+<rect x="268" y="231" width="11" height="32" rx="2" fill="#067764"/>
+<rect x="281.5" y="231" width="11" height="32" rx="2" fill="#067764"/>
+<rect x="295" y="231" width="11" height="32" rx="2" fill="#6043A0"/>
+<rect x="308.5" y="231" width="11" height="32" rx="2" fill="#6043A0"/>
+<rect x="322" y="231" width="11" height="32" rx="2" fill="#6043A0"/>
+<rect x="335.5" y="231" width="11" height="32" rx="2" fill="#6043A0"/>
+<rect x="349" y="231" width="11" height="32" rx="2" fill="#067764"/>
+<rect x="362.5" y="231" width="11" height="32" rx="2" fill="#067764"/>
+<rect x="376" y="231" width="11" height="32" rx="2" fill="#067764"/>
+<rect x="389.5" y="231" width="11" height="32" rx="2" fill="#067764"/>
+<rect x="403" y="231" width="11" height="32" rx="2" fill="#6043A0"/>
+<rect x="416.5" y="231" width="11" height="32" rx="2" fill="#6043A0"/>
+<rect x="430" y="231" width="11" height="32" rx="2" fill="#6043A0"/>
+<rect x="443.5" y="231" width="11" height="32" rx="2" fill="#6043A0"/>
+<rect x="23" y="227" width="55" height="40" rx="3" fill="none" stroke="#192F45" stroke-width="1.5"/>
+<rect x="77" y="227" width="55" height="40" rx="3" fill="none" stroke="#192F45" stroke-width="1.5"/>
+<rect x="131" y="227" width="55" height="40" rx="3" fill="none" stroke="#192F45" stroke-width="1.5"/>
+<rect x="185" y="227" width="55" height="40" rx="3" fill="none" stroke="#192F45" stroke-width="1.5"/>
+<rect x="239" y="227" width="55" height="40" rx="3" fill="none" stroke="#192F45" stroke-width="1.5"/>
+<rect x="293" y="227" width="55" height="40" rx="3" fill="none" stroke="#192F45" stroke-width="1.5"/>
+<rect x="347" y="227" width="55" height="40" rx="3" fill="none" stroke="#192F45" stroke-width="1.5"/>
+<rect x="401" y="227" width="55" height="40" rx="3" fill="none" stroke="#192F45" stroke-width="1.5"/>
+<rect x="25" y="287" width="11" height="32" rx="2" fill="#067764"/>
+<rect x="38.5" y="287" width="11" height="32" rx="2" fill="#067764"/>
+<rect x="52" y="287" width="11" height="32" rx="2" fill="#067764"/>
+<rect x="65.5" y="287" width="11" height="32" rx="2" fill="#067764"/>
+<rect x="79" y="287" width="11" height="32" rx="2" fill="#6043A0"/>
+<rect x="92.5" y="287" width="11" height="32" rx="2" fill="#6043A0"/>
+<rect x="106" y="287" width="11" height="32" rx="2" fill="#6043A0"/>
+<rect x="119.5" y="287" width="11" height="32" rx="2" fill="#6043A0"/>
+<rect x="133" y="287" width="11" height="32" rx="2" fill="#067764"/>
+<rect x="146.5" y="287" width="11" height="32" rx="2" fill="#067764"/>
+<rect x="160" y="287" width="11" height="32" rx="2" fill="#067764"/>
+<rect x="173.5" y="287" width="11" height="32" rx="2" fill="#067764"/>
+<rect x="187" y="287" width="11" height="32" rx="2" fill="#6043A0"/>
+<rect x="200.5" y="287" width="11" height="32" rx="2" fill="#6043A0"/>
+<rect x="214" y="287" width="11" height="32" rx="2" fill="#6043A0"/>
+<rect x="227.5" y="287" width="11" height="32" rx="2" fill="#6043A0"/>
+<rect x="241" y="287" width="11" height="32" rx="2" fill="#EDF2F6"/>
+<rect x="254.5" y="287" width="11" height="32" rx="2" fill="#EDF2F6"/>
+<rect x="268" y="287" width="11" height="32" rx="2" fill="#EDF2F6"/>
+<rect x="281.5" y="287" width="11" height="32" rx="2" fill="#EDF2F6"/>
+<rect x="295" y="287" width="11" height="32" rx="2" fill="#EDF2F6"/>
+<rect x="308.5" y="287" width="11" height="32" rx="2" fill="#EDF2F6"/>
+<rect x="322" y="287" width="11" height="32" rx="2" fill="#EDF2F6"/>
+<rect x="335.5" y="287" width="11" height="32" rx="2" fill="#EDF2F6"/>
+<rect x="349" y="287" width="11" height="32" rx="2" fill="#EDF2F6"/>
+<rect x="362.5" y="287" width="11" height="32" rx="2" fill="#EDF2F6"/>
+<rect x="376" y="287" width="11" height="32" rx="2" fill="#EDF2F6"/>
+<rect x="389.5" y="287" width="11" height="32" rx="2" fill="#EDF2F6"/>
+<rect x="403" y="287" width="11" height="32" rx="2" fill="#EDF2F6"/>
+<rect x="416.5" y="287" width="11" height="32" rx="2" fill="#EDF2F6"/>
+<rect x="430" y="287" width="11" height="32" rx="2" fill="#EDF2F6"/>
+<rect x="443.5" y="287" width="11" height="32" rx="2" fill="#EDF2F6"/>
+<rect x="23" y="283" width="55" height="40" rx="3" fill="none" stroke="#192F45" stroke-width="1.5"/>
+<rect x="77" y="283" width="55" height="40" rx="3" fill="none" stroke="#192F45" stroke-width="1.5"/>
+<rect x="131" y="283" width="55" height="40" rx="3" fill="none" stroke="#192F45" stroke-width="1.5"/>
+<rect x="185" y="283" width="55" height="40" rx="3" fill="none" stroke="#192F45" stroke-width="1.5"/>
+<text x="240" y="207.08" fill="#192F45" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,system-ui,sans-serif" font-size="18" text-anchor="middle" font-weight="550">12 块，每块 4 个 warp</text>
+<text x="240" y="355.75" fill="#53687B" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,system-ui,sans-serif" font-size="17" text-anchor="middle" font-weight="550">从上排到下排连续编号 · 一个短格一组</text>
+<rect x="16" y="377.5" width="448" height="45" rx="7" fill="#DFF4ED"/>
+<text x="240" y="407.1" fill="#067764" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,system-ui,sans-serif" font-size="21" text-anchor="middle" font-weight="620">48 / 64 = 75%</text>
+</svg>

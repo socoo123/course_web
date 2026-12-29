@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="472" height="416" viewBox="0 0 472 416" role="img" aria-labelledby="t d">
+<title id="t">从前向取回到反向释放，一次只借一个单元 · 释放并更新</title>
+<desc id="d">两卡临时槽空，长期分片分别为 A8、C26 和 B17、D35，不在步末额外拼成一整份。</desc>
+<g font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,system-ui,sans-serif" font-weight="500">
+<rect x="0" y="0" width="472" height="416" rx="12" fill="#ffffff"/>
+<text x="18" y="33" text-anchor="start" font-size="21" font-weight="650" fill="#19334f">上方常驻，下方临时取用</text>
+<text x="454" y="32" text-anchor="end" font-size="18" font-weight="650" fill="#5244b7">5 / 5</text>
+<line x1="18" y1="49" x2="454" y2="49" stroke="#c7d5e3" stroke-width="1.5" stroke-linecap="round"/>
+<text x="116.5" y="79" text-anchor="middle" font-size="17" font-weight="650" fill="#1c5d96">R0  保管 A、C</text>
+<rect x="17.5" y="90" width="198" height="87" rx="9" fill="#ffffff" stroke="#1c5d96" stroke-width="1.4"/>
+<text x="49" y="113" text-anchor="middle" font-size="16" font-weight="550" fill="#536980">A</text>
+<rect x="30" y="126" width="38" height="36" rx="6" fill="#1c5d96"/>
+<text x="49" y="149.87" text-anchor="middle" font-size="17" font-weight="650" fill="#ffffff">8</text>
+<text x="94" y="113" text-anchor="middle" font-size="16" font-weight="550" fill="#536980">B</text>
+<rect x="75" y="126" width="38" height="36" rx="4" fill="#eef3f8"/>
+<text x="139" y="113" text-anchor="middle" font-size="16" font-weight="550" fill="#536980">C</text>
+<rect x="120" y="126" width="38" height="36" rx="6" fill="#1c5d96"/>
+<text x="139" y="149.87" text-anchor="middle" font-size="17" font-weight="650" fill="#ffffff">26</text>
+<text x="184" y="113" text-anchor="middle" font-size="16" font-weight="550" fill="#536980">D</text>
+<rect x="165" y="126" width="38" height="36" rx="4" fill="#eef3f8"/>
+<text x="354.5" y="79" text-anchor="middle" font-size="17" font-weight="650" fill="#1c5d96">R1  保管 B、D</text>
+<rect x="255.5" y="90" width="198" height="87" rx="9" fill="#ffffff" stroke="#1c5d96" stroke-width="1.4"/>
+<text x="287" y="113" text-anchor="middle" font-size="16" font-weight="550" fill="#536980">A</text>
+<rect x="268" y="126" width="38" height="36" rx="4" fill="#eef3f8"/>
+<text x="332" y="113" text-anchor="middle" font-size="16" font-weight="550" fill="#536980">B</text>
+<rect x="313" y="126" width="38" height="36" rx="6" fill="#1c5d96"/>
+<text x="332" y="149.87" text-anchor="middle" font-size="17" font-weight="650" fill="#ffffff">17</text>
+<text x="377" y="113" text-anchor="middle" font-size="16" font-weight="550" fill="#536980">C</text>
+<rect x="358" y="126" width="38" height="36" rx="4" fill="#eef3f8"/>
+<text x="422" y="113" text-anchor="middle" font-size="16" font-weight="550" fill="#536980">D</text>
+<rect x="403" y="126" width="38" height="36" rx="6" fill="#1c5d96"/>
+<text x="422" y="149.87" text-anchor="middle" font-size="17" font-weight="650" fill="#ffffff">35</text>
+<text x="236" y="202" text-anchor="middle" font-size="18" font-weight="650" fill="#5244b7">完整缓冲已释放</text>
+<rect x="29" y="217" width="40" height="36" rx="5" fill="#ffffff" stroke="#c7d5e3" stroke-width="1.2" stroke-dasharray="5 4"/>
+<rect x="29" y="307" width="40" height="35" rx="5" fill="#eef3f8"/>
+<rect x="74" y="217" width="40" height="36" rx="5" fill="#ffffff" stroke="#c7d5e3" stroke-width="1.2" stroke-dasharray="5 4"/>
+<rect x="74" y="307" width="40" height="35" rx="5" fill="#eef3f8"/>
+<rect x="119" y="217" width="40" height="36" rx="5" fill="#ffffff" stroke="#c7d5e3" stroke-width="1.2" stroke-dasharray="5 4"/>
+<rect x="119" y="307" width="40" height="35" rx="5" fill="#eef3f8"/>
+<rect x="164" y="217" width="40" height="36" rx="5" fill="#ffffff" stroke="#c7d5e3" stroke-width="1.2" stroke-dasharray="5 4"/>
+<rect x="164" y="307" width="40" height="35" rx="5" fill="#eef3f8"/>
+<text x="116.5" y="291" text-anchor="middle" font-size="17" font-weight="550" fill="#536980">已用于更新</text>
+<rect x="267" y="217" width="40" height="36" rx="5" fill="#ffffff" stroke="#c7d5e3" stroke-width="1.2" stroke-dasharray="5 4"/>
+<rect x="267" y="307" width="40" height="35" rx="5" fill="#eef3f8"/>
+<rect x="312" y="217" width="40" height="36" rx="5" fill="#ffffff" stroke="#c7d5e3" stroke-width="1.2" stroke-dasharray="5 4"/>
+<rect x="312" y="307" width="40" height="35" rx="5" fill="#eef3f8"/>
+<rect x="357" y="217" width="40" height="36" rx="5" fill="#ffffff" stroke="#c7d5e3" stroke-width="1.2" stroke-dasharray="5 4"/>
+<rect x="357" y="307" width="40" height="35" rx="5" fill="#eef3f8"/>
+<rect x="402" y="217" width="40" height="36" rx="5" fill="#ffffff" stroke="#c7d5e3" stroke-width="1.2" stroke-dasharray="5 4"/>
+<rect x="402" y="307" width="40" height="35" rx="5" fill="#eef3f8"/>
+<text x="354.5" y="291" text-anchor="middle" font-size="17" font-weight="550" fill="#536980">已用于更新</text>
+<line x1="27" y1="213" x2="444" y2="213" stroke="#c7d5e3" stroke-width="1.2" stroke-linecap="round"/>
+<line x1="27" y1="259" x2="444" y2="259" stroke="#c7d5e3" stroke-width="1.2" stroke-linecap="round"/>
+<circle cx="217" cy="183" r="3.3" fill="#006e65"/>
+<circle cx="226" cy="183" r="3.3" fill="#006e65"/>
+<circle cx="235" cy="183" r="3.3" fill="#006e65"/>
+<circle cx="244" cy="183" r="3.3" fill="#006e65"/>
+<circle cx="253" cy="183" r="3.3" fill="#006e65"/>
+<rect x="16" y="360" width="440" height="42" rx="7" fill="#d7f2ee"/>
+<text x="236" y="388" text-anchor="middle" font-size="19.5" font-weight="650" fill="#006e65">更新后，B＝17 只常驻在 R1</text>
+</g>
+</svg>

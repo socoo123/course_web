@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title desc" width="496" height="398" viewBox="0 0 496 398">
+<title id="title">按计划长度近似 · B 表示十亿</title><desc id="desc">短组 350 次各 4B，长组 117 次各 16B，一共 3,272B；按参数量加权约为目标预算的 6.51%。</desc>
+<rect width="496" height="398" fill="#ffffff"/>
+<g font-family="Arial, PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="#152e4b" stroke-linejoin="round" stroke-linecap="round">
+<rect x="1" y="1" width="494" height="396" rx="12" fill="#ffffff" stroke="#9aafc2" stroke-width="2"/>
+<rect x="20" y="18" width="6" height="21" rx="2" fill="#205aa9" stroke="#205aa9" stroke-width="0"/>
+<text x="36" y="36" text-anchor="start" font-size="21" font-weight="700" fill="#152e4b">代理训练的预算</text>
+<text x="474" y="35" text-anchor="end" font-size="17" font-weight="600" fill="#205aa9">词元 · 十亿</text>
+<text x="31" y="86" text-anchor="start" font-size="17" font-weight="600" fill="#205aa9">350 次 × 4B</text>
+<rect x="31" y="98" width="330" height="19" rx="3" fill="#d5e0e9" stroke="none" stroke-width="0"/>
+<rect x="31" y="98" width="231" height="19" rx="3" fill="#205aa9" stroke="none" stroke-width="0"/>
+<text x="464" y="114" text-anchor="end" font-size="18" font-weight="600" fill="#205aa9">1,400B</text>
+<text x="31" y="151" text-anchor="start" font-size="17" font-weight="600" fill="#006e60">117 次 × 16B</text>
+<rect x="31" y="163" width="330" height="19" rx="3" fill="#d5e0e9" stroke="none" stroke-width="0"/>
+<rect x="31" y="163" width="308.88" height="19" rx="3" fill="#006e60" stroke="none" stroke-width="0"/>
+<text x="464" y="179" text-anchor="end" font-size="18" font-weight="600" fill="#006e60">1,872B</text>
+<polyline points="133,192 133,207.5" stroke="#455e75" stroke-width="2.5" fill="none"/>
+<polyline points="133,211 136.29,204 129.71,204 133,211" stroke="#455e75" stroke-width="1" fill="#455e75"/>
+<polyline points="332,192 332,207.5" stroke="#455e75" stroke-width="2.5" fill="none"/>
+<polyline points="332,211 335.29,204 328.71,204 332,211" stroke="#455e75" stroke-width="1" fill="#455e75"/>
+<rect x="37.5" y="217" width="421" height="40" rx="6" fill="#eee7ff" stroke="#654092" stroke-width="1.5"/>
+<text x="248" y="243.56" text-anchor="middle" font-size="19" font-weight="600" fill="#654092">3,272B × 40 / 6,700 ≈ 19.53B</text>
+<rect x="32" y="293" width="428" height="21" rx="3" fill="#d5e0e9" stroke="none" stroke-width="0"/>
+<rect x="32" y="293" width="27.87" height="21" rx="3" fill="#654092" stroke="none" stroke-width="0"/>
+<text x="32" y="284" text-anchor="start" font-size="16" font-weight="600" fill="#654092">代理折算</text>
+<text x="461" y="284" text-anchor="end" font-size="16" font-weight="600" fill="#455e75">一次目标预训练 300B</text>
+<rect x="18" y="340" width="460" height="42" rx="7" fill="#f0f5fa" stroke="none" stroke-width="0"/>
+<text x="248" y="368" text-anchor="middle" font-size="19" font-weight="600" fill="#152e4b">两种模型大小，按参数量近似换算</text>
+</g>
+</svg>

@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="440" viewBox="0 0 480 440" role="img" aria-labelledby="title desc">
+<title id="title">从 16 个点到 256 个点，为什么每格只多了四倍？ · 先估四个局部均值</title>
+<desc id="desc">每边分两段，16 个点分到四格，平均每格 4 个。盯住左上角的小块。</desc>
+<rect x="0" y="0" width="480" height="440" rx="0" fill="#FFFFFF"/>
+<rect x="1" y="1" width="478" height="438" rx="12" fill="#FFFFFF" stroke="#BCCFDC" stroke-width="1.5"/>
+<text x="17" y="37.94" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="23" font-weight="600" text-anchor="start" fill="#173148">先估四个局部均值</text>
+<rect x="381" y="14.5" width="80" height="31" rx="7" fill="#ECF2F6"/>
+<text x="421" y="36.21" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="18" font-weight="600" text-anchor="middle" fill="#40596E">1 / 4</text>
+<polyline points="15,56 465,56" fill="none" stroke="#BCCFDC" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="240" y="92.56" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="19" font-weight="600" text-anchor="middle" fill="#40596E">比较左上角 · 只数涂色格中的点</text>
+<rect x="30" y="133" width="94" height="94" rx="0" fill="#DAF3E9"/>
+<polyline points="30,133 30,321" fill="none" stroke="#40596E" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="30,133 218,133" fill="none" stroke="#40596E" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="124,133 124,321" fill="none" stroke="#40596E" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="30,227 218,227" fill="none" stroke="#40596E" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="218,133 218,321" fill="none" stroke="#40596E" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="30,321 218,321" fill="none" stroke="#40596E" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="53.5" cy="156.5" r="4.9" fill="#046859"/>
+<circle cx="100.5" cy="156.5" r="4.9" fill="#046859"/>
+<circle cx="147.5" cy="156.5" r="4.9" fill="#6A8093"/>
+<circle cx="194.5" cy="156.5" r="4.9" fill="#6A8093"/>
+<circle cx="53.5" cy="203.5" r="4.9" fill="#046859"/>
+<circle cx="100.5" cy="203.5" r="4.9" fill="#046859"/>
+<circle cx="147.5" cy="203.5" r="4.9" fill="#6A8093"/>
+<circle cx="194.5" cy="203.5" r="4.9" fill="#6A8093"/>
+<circle cx="53.5" cy="250.5" r="4.9" fill="#6A8093"/>
+<circle cx="100.5" cy="250.5" r="4.9" fill="#6A8093"/>
+<circle cx="147.5" cy="250.5" r="4.9" fill="#6A8093"/>
+<circle cx="194.5" cy="250.5" r="4.9" fill="#6A8093"/>
+<circle cx="53.5" cy="297.5" r="4.9" fill="#6A8093"/>
+<circle cx="100.5" cy="297.5" r="4.9" fill="#6A8093"/>
+<circle cx="147.5" cy="297.5" r="4.9" fill="#6A8093"/>
+<circle cx="194.5" cy="297.5" r="4.9" fill="#6A8093"/>
+<rect x="30" y="133" width="94" height="94" rx="0" fill="none" stroke="#046859" stroke-width="3.1"/>
+<text x="124" y="117.56" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="19" font-weight="600" text-anchor="middle" fill="#173148">16 点 · 4 格</text>
+<rect x="262" y="133" width="188" height="188" rx="0" fill="#FFFFFF" stroke="#BCCFDC" stroke-width="2" stroke-dasharray="6 5"/>
+<text x="356" y="225.59" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="22" font-weight="600" text-anchor="middle" fill="#40596E">下一批</text>
+<text x="356" y="256.9" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="20" font-weight="600" text-anchor="middle" fill="#40596E">256 个点</text>
+<text x="124" y="355.56" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="19" font-weight="600" text-anchor="middle" fill="#046859">涂色格 4 点</text>
+<text x="356" y="355.56" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="19" font-weight="600" text-anchor="middle" fill="#40596E">还没切分</text>
+<rect x="18" y="382.5" width="444" height="45" rx="7" fill="#DAF3E9"/>
+<text x="240" y="412.25" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="21" font-weight="600" text-anchor="middle" fill="#046859">16 ÷ 4 = 4</text>
+</svg>

@@ -1,30 +1,63 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 910" role="img" aria-labelledby="title desc">
-<title id="title">多模态的三种学习合同</title>
-<desc id="desc">图文对比从图和文分别得到向量，在批次匹配分数上计算损失。视觉指令模型把图像网格特征投影成连续输入，在助手答案上计算损失。离散视觉生成先学习可重建图像的码本，再预测视觉码编号。特征对齐不等于人类偏好或安全对齐。</desc>
-<style>:root{color-scheme:light dark;--fg:CanvasText;--border:CanvasText;color:var(--fg)}text{fill:var(--fg);font:17px system-ui,-apple-system,"PingFang SC",sans-serif}.h{font-size:21px;font-weight:700}.s{font-size:15px}.box,.arrow{fill:none;stroke:var(--border);stroke-width:1.8}.tip{fill:var(--fg)}.dash{stroke-dasharray:5 4}</style>
-<text class="h" x="24" y="34">先找损失，再解释“对齐”</text>
-<rect class="box" x="20" y="58" width="380" height="218" rx="12"/>
-<text class="h" x="38" y="89">① 图文配对：CLIP</text>
-<text x="38" y="123">图像编码器 → 单图向量 u</text>
-<text x="38" y="155">文本编码器 → 整句向量 v</text>
-<path class="arrow" d="M210 166V190"/><path class="tip" d="M205 183L210 193L215 183Z"/>
-<text x="38" y="217">损失：批次内的双向匹配</text>
-<text class="s" x="38" y="250">能比较相似度，不等于能生成回答。</text>
-<rect class="box" x="20" y="300" width="380" height="245" rx="12"/>
-<text class="h" x="38" y="333">② 条件文本：LLaVA</text>
-<text x="38" y="367">图像 → 网格特征 → 投影器 W</text>
-<text x="38" y="399">连续视觉token ＋ 用户问题</text>
-<path class="arrow" d="M210 412V436"/><path class="tip" d="M205 429L210 439L215 429Z"/>
-<text x="38" y="466">语言模型 → 助手答案</text>
-<text x="38" y="497">损失：答案及停止符的预测</text>
-<text class="s" x="38" y="526">视觉token是条件，不是待预测词ID。</text>
-<rect class="box" x="20" y="569" width="380" height="204" rx="12"/>
-<text class="h" x="38" y="602">③ 离散视觉生成：概念路径</text>
-<text x="38" y="637">图像 ↔ 视觉码本与解码器</text>
-<text x="38" y="670">文本ID ＋ 视觉码ID → 自回归模型</text>
-<text x="38" y="708">损失：指定输出位置的码预测</text>
-<text class="s" x="38" y="746">生成像素还需要视觉解码器。</text>
-<rect class="box dash" x="20" y="798" width="380" height="89" rx="12"/>
-<text x="38" y="831">接口对齐 ≠ 偏好／安全对齐</text>
-<text class="s" x="38" y="861">原创概念图；不代表课堂截图或实测。</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="500" height="390" viewBox="0 0 500 390" role="img" aria-labelledby="ttl desc">
+<title id="ttl">“匹配它”“读出它”“画出它”各走哪条路？ · 从出口往回走</title>
+<desc id="desc">同一张票可以出三种题。先看答案要填在哪儿，再选表示。图中的三行是三种系统，不是一个模型的三个必经步骤。</desc>
+<rect width="500" height="390" fill="#ffffff"/>
+<g font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-variant-numeric="tabular-nums">
+<text x="18" y="32.48" font-size="22" text-anchor="start" font-weight="650" fill="#1b354d">从最后一步区分三种任务</text>
+<text x="482" y="30.78" font-size="17" text-anchor="end" font-weight="500" fill="#465d71">数值为示意</text>
+<polyline points="17,49 483,49" fill="none" stroke="#6e879e" stroke-linejoin="round" stroke-linecap="round" stroke-width="1"/>
+<text x="23" y="111.12" font-size="18" text-anchor="start" font-weight="650" fill="#076961">匹配</text>
+<rect x="81" y="79.5" width="94" height="51" rx="6" fill="#d7f5ed" stroke="#198579" stroke-width="1.5"/>
+<text x="128" y="111.12" font-size="18" text-anchor="middle" font-weight="650" fill="#076961">图与文</text>
+<polyline points="179,105 207,105" fill="none" stroke="#198579" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.6"/>
+<polygon points="207,105 198.37,110.06 198.37,99.94" fill="#198579"/>
+<rect x="212.5" y="79.5" width="77" height="51" rx="6" fill="#076961" stroke="#076961" stroke-width="1.5"/>
+<text x="251" y="111.12" font-size="18" text-anchor="middle" font-weight="650" fill="#ffffff">双塔</text>
+<polyline points="295,105 323,105" fill="none" stroke="#198579" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.6"/>
+<polygon points="323,105 314.37,110.06 314.37,99.94" fill="#198579"/>
+<rect x="341.5" y="75" width="29" height="28" rx="6" fill="#076961" stroke="#076961" stroke-width="1.5"/>
+<text x="356" y="95.12" font-size="18" text-anchor="middle" font-weight="650" fill="#ffffff">+</text>
+<rect x="374.5" y="75" width="29" height="28" rx="6" fill="#eff3f7" stroke="#93a8bc" stroke-width="1.5"/>
+<text x="389" y="95.12" font-size="18" text-anchor="middle" font-weight="650" fill="#465d71">−</text>
+<rect x="341.5" y="107" width="29" height="28" rx="6" fill="#eff3f7" stroke="#93a8bc" stroke-width="1.5"/>
+<text x="356" y="127.12" font-size="18" text-anchor="middle" font-weight="650" fill="#465d71">−</text>
+<rect x="374.5" y="107" width="29" height="28" rx="6" fill="#076961" stroke="#076961" stroke-width="1.5"/>
+<text x="389" y="127.12" font-size="18" text-anchor="middle" font-weight="650" fill="#ffffff">+</text>
+<text x="447" y="110.78" font-size="17" text-anchor="middle" font-weight="650" fill="#076961">配对</text>
+<text x="23" y="197.12" font-size="18" text-anchor="start" font-weight="650" fill="#1b354d">读票</text>
+<rect x="81" y="165.5" width="94" height="51" rx="6" fill="#e3edf6" stroke="#547898" stroke-width="1.5"/>
+<text x="128" y="197.12" font-size="18" text-anchor="middle" font-weight="650" fill="#1b354d">图与问</text>
+<polyline points="179,191 207,191" fill="none" stroke="#547898" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.6"/>
+<polygon points="207,191 198.37,196.06 198.37,185.94" fill="#547898"/>
+<rect x="212.5" y="165.5" width="77" height="51" rx="6" fill="#1b354d" stroke="#1b354d" stroke-width="1.5"/>
+<text x="251" y="197.12" font-size="18" text-anchor="middle" font-weight="650" fill="#ffffff">投影</text>
+<polyline points="295,191 323,191" fill="none" stroke="#547898" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.6"/>
+<polygon points="323,191 314.37,196.06 314.37,185.94" fill="#547898"/>
+<rect x="331.5" y="168.5" width="41" height="45" rx="6" fill="#9a430b" stroke="#9a430b" stroke-width="1.5"/>
+<text x="352" y="197.12" font-size="18" text-anchor="middle" font-weight="650" fill="#ffffff">J</text>
+<rect x="378.5" y="168.5" width="41" height="45" rx="6" fill="#9a430b" stroke="#9a430b" stroke-width="1.5"/>
+<text x="399" y="197.12" font-size="18" text-anchor="middle" font-weight="650" fill="#ffffff">7</text>
+<rect x="425.5" y="168.5" width="41" height="45" rx="6" fill="#9a430b" stroke="#9a430b" stroke-width="1.5"/>
+<text x="446" y="197.12" font-size="18" text-anchor="middle" font-weight="650" fill="#ffffff">停</text>
+<text x="23" y="283.12" font-size="18" text-anchor="start" font-weight="650" fill="#473a9e">画票</text>
+<rect x="81" y="251.5" width="94" height="51" rx="6" fill="#ebe8ff" stroke="#7463cf" stroke-width="1.5"/>
+<text x="128" y="283.12" font-size="18" text-anchor="middle" font-weight="650" fill="#473a9e">前缀</text>
+<polyline points="179,277 207,277" fill="none" stroke="#7463cf" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.6"/>
+<polygon points="207,277 198.37,282.06 198.37,271.94" fill="#7463cf"/>
+<rect x="212.5" y="251.5" width="77" height="51" rx="6" fill="#473a9e" stroke="#473a9e" stroke-width="1.5"/>
+<text x="251" y="283.12" font-size="18" text-anchor="middle" font-weight="650" fill="#ffffff">续写</text>
+<polyline points="295,277 323,277" fill="none" stroke="#7463cf" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.6"/>
+<polygon points="323,277 314.37,282.06 314.37,271.94" fill="#7463cf"/>
+<rect x="329.5" y="255" width="53" height="44" rx="6" fill="#473a9e" stroke="#473a9e" stroke-width="1.5"/>
+<text x="356" y="283.12" font-size="18" text-anchor="middle" font-weight="650" fill="#ffffff">码</text>
+<polyline points="387,277 419,277" fill="none" stroke="#7463cf" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.6"/>
+<polygon points="419,277 410.37,282.06 410.37,271.94" fill="#7463cf"/>
+<rect x="425" y="254" width="55" height="46" rx="3" fill="#e3edf6" stroke="#547898" stroke-width="1.5"/>
+<polyline points="434,266 472,266" fill="none" stroke="#198579" stroke-linejoin="round" stroke-linecap="round" stroke-width="4"/>
+<polyline points="437,277 454,277" fill="none" stroke="#6e879e" stroke-linejoin="round" stroke-linecap="round" stroke-width="2"/>
+<polyline points="437,287 465,287" fill="none" stroke="#6e879e" stroke-linejoin="round" stroke-linecap="round" stroke-width="2"/>
+<text x="430" y="325.44" font-size="16" text-anchor="middle" font-weight="650" fill="#473a9e">解码</text>
+<rect x="18" y="339" width="464" height="42" rx="6" fill="#e3edf6" stroke="#547898" stroke-width="1.5"/>
+<text x="250" y="366.46" font-size="19" text-anchor="middle" font-weight="650" fill="#1b354d">配对分数、回答文字、可解码的图像编号</text>
+</g>
 </svg>

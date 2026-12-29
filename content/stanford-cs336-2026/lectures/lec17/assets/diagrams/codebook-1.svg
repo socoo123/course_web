@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="500" height="390" viewBox="0 0 500 390" role="img" aria-labelledby="ttl desc">
+<title id="ttl">两种笔画，为什么量化后都变成了同一个？ · 先保留连续值</title>
+<desc id="desc">两点隔着 0.08，还有办法区分。下面三个码本原型分别是 0、0.50、1。</desc>
+<rect width="500" height="390" fill="#ffffff"/>
+<g font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-variant-numeric="tabular-nums">
+<text x="18" y="32.48" font-size="22" text-anchor="start" font-weight="650" fill="#1b354d">最近的码，能否分开两笔？</text>
+<text x="482" y="30.78" font-size="17" text-anchor="end" font-weight="500" fill="#465d71">一维示范</text>
+<polyline points="17,49 483,49" fill="none" stroke="#6e879e" stroke-linejoin="round" stroke-linecap="round" stroke-width="1"/>
+<text x="24" y="85.78" font-size="17" text-anchor="start" font-weight="650" fill="#1b354d">原值</text>
+<polyline points="44,151 456,151" fill="none" stroke="#6e879e" stroke-linejoin="round" stroke-linecap="round" stroke-width="2"/>
+<circle cx="233.52" cy="151" r="7" fill="#1b354d" stroke="#547898" stroke-width="2"/>
+<polyline points="233.52,140 175,110" fill="none" stroke="#547898" stroke-linejoin="round" stroke-linecap="round" stroke-width="2"/>
+<text x="175" y="94.46" font-size="19" text-anchor="middle" font-weight="650" fill="#1b354d">I  0.46</text>
+<circle cx="266.48" cy="151" r="7" fill="#473a9e" stroke="#7463cf" stroke-width="2"/>
+<polyline points="266.48,140 325,110" fill="none" stroke="#7463cf" stroke-linejoin="round" stroke-linecap="round" stroke-width="2"/>
+<text x="325" y="94.46" font-size="19" text-anchor="middle" font-weight="650" fill="#473a9e">J  0.54</text>
+<rect x="12" y="230" width="64" height="44" rx="6" fill="#eff3f7" stroke="#93a8bc" stroke-width="1.5"/>
+<text x="44" y="257.78" font-size="17" text-anchor="middle" font-weight="650" fill="#465d71">0.00</text>
+<text x="44" y="304.44" font-size="16" text-anchor="middle" font-weight="650" fill="#465d71">码 0</text>
+<rect x="218" y="230" width="64" height="44" rx="6" fill="#076961" stroke="#076961" stroke-width="1.5"/>
+<text x="250" y="257.78" font-size="17" text-anchor="middle" font-weight="650" fill="#ffffff">0.50</text>
+<text x="250" y="304.44" font-size="16" text-anchor="middle" font-weight="650" fill="#465d71">码 1</text>
+<rect x="424" y="230" width="64" height="44" rx="6" fill="#eff3f7" stroke="#93a8bc" stroke-width="1.5"/>
+<text x="456" y="257.78" font-size="17" text-anchor="middle" font-weight="650" fill="#465d71">1.00</text>
+<text x="456" y="304.44" font-size="16" text-anchor="middle" font-weight="650" fill="#465d71">码 2</text>
+<rect x="18" y="339" width="464" height="42" rx="6" fill="#d7f5ed" stroke="#198579" stroke-width="1.5"/>
+<text x="250" y="366.46" font-size="19" text-anchor="middle" font-weight="650" fill="#076961">蓝点和紫点的距离是 0.08</text>
+</g>
+</svg>

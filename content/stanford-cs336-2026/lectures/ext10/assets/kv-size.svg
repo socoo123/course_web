@@ -1,0 +1,112 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 406" width="480" height="406" role="img" aria-labelledby="title desc">
+<title id="title">从一对向量数到六个块</title>
+<desc id="desc">每头每层的 K、V 共 64 字节，四层两头共 512 字节；四格一块，六块占 12 KiB。</desc>
+<rect width="480" height="406" fill="#ffffff"/>
+<g font-family="-apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif">
+<text x="18" y="32.7" font-size="22" font-weight="730" fill="#172f49" text-anchor="start">一个位置，几份记录？</text>
+<text x="461" y="31.95" font-size="17" font-weight="550" fill="#435972" text-anchor="end">每个数 2 字节</text>
+<line x1="18" y1="49" x2="462" y2="49" stroke="#a7b8c9" stroke-width="1.3" stroke-linecap="round"/>
+<text x="21" y="81.65" font-size="19" font-weight="700" fill="#1d539f" text-anchor="start">K</text>
+<rect x="53" y="64" width="13" height="21" rx="2" fill="#e2eeff" stroke="#1d539f" stroke-width="1.2"/>
+<rect x="69" y="64" width="13" height="21" rx="2" fill="#e2eeff" stroke="#1d539f" stroke-width="1.2"/>
+<rect x="85" y="64" width="13" height="21" rx="2" fill="#e2eeff" stroke="#1d539f" stroke-width="1.2"/>
+<rect x="101" y="64" width="13" height="21" rx="2" fill="#e2eeff" stroke="#1d539f" stroke-width="1.2"/>
+<rect x="117" y="64" width="13" height="21" rx="2" fill="#e2eeff" stroke="#1d539f" stroke-width="1.2"/>
+<rect x="133" y="64" width="13" height="21" rx="2" fill="#e2eeff" stroke="#1d539f" stroke-width="1.2"/>
+<rect x="149" y="64" width="13" height="21" rx="2" fill="#e2eeff" stroke="#1d539f" stroke-width="1.2"/>
+<rect x="165" y="64" width="13" height="21" rx="2" fill="#e2eeff" stroke="#1d539f" stroke-width="1.2"/>
+<rect x="181" y="64" width="13" height="21" rx="2" fill="#e2eeff" stroke="#1d539f" stroke-width="1.2"/>
+<rect x="197" y="64" width="13" height="21" rx="2" fill="#e2eeff" stroke="#1d539f" stroke-width="1.2"/>
+<rect x="213" y="64" width="13" height="21" rx="2" fill="#e2eeff" stroke="#1d539f" stroke-width="1.2"/>
+<rect x="229" y="64" width="13" height="21" rx="2" fill="#e2eeff" stroke="#1d539f" stroke-width="1.2"/>
+<rect x="245" y="64" width="13" height="21" rx="2" fill="#e2eeff" stroke="#1d539f" stroke-width="1.2"/>
+<rect x="261" y="64" width="13" height="21" rx="2" fill="#e2eeff" stroke="#1d539f" stroke-width="1.2"/>
+<rect x="277" y="64" width="13" height="21" rx="2" fill="#e2eeff" stroke="#1d539f" stroke-width="1.2"/>
+<rect x="293" y="64" width="13" height="21" rx="2" fill="#e2eeff" stroke="#1d539f" stroke-width="1.2"/>
+<text x="457" y="80.3" font-size="18" font-weight="650" fill="#1d539f" text-anchor="end">16 × 2 = 32 B</text>
+<text x="21" y="111.65" font-size="19" font-weight="700" fill="#006a60" text-anchor="start">V</text>
+<rect x="53" y="94" width="13" height="21" rx="2" fill="#d9f4ed" stroke="#006a60" stroke-width="1.2"/>
+<rect x="69" y="94" width="13" height="21" rx="2" fill="#d9f4ed" stroke="#006a60" stroke-width="1.2"/>
+<rect x="85" y="94" width="13" height="21" rx="2" fill="#d9f4ed" stroke="#006a60" stroke-width="1.2"/>
+<rect x="101" y="94" width="13" height="21" rx="2" fill="#d9f4ed" stroke="#006a60" stroke-width="1.2"/>
+<rect x="117" y="94" width="13" height="21" rx="2" fill="#d9f4ed" stroke="#006a60" stroke-width="1.2"/>
+<rect x="133" y="94" width="13" height="21" rx="2" fill="#d9f4ed" stroke="#006a60" stroke-width="1.2"/>
+<rect x="149" y="94" width="13" height="21" rx="2" fill="#d9f4ed" stroke="#006a60" stroke-width="1.2"/>
+<rect x="165" y="94" width="13" height="21" rx="2" fill="#d9f4ed" stroke="#006a60" stroke-width="1.2"/>
+<rect x="181" y="94" width="13" height="21" rx="2" fill="#d9f4ed" stroke="#006a60" stroke-width="1.2"/>
+<rect x="197" y="94" width="13" height="21" rx="2" fill="#d9f4ed" stroke="#006a60" stroke-width="1.2"/>
+<rect x="213" y="94" width="13" height="21" rx="2" fill="#d9f4ed" stroke="#006a60" stroke-width="1.2"/>
+<rect x="229" y="94" width="13" height="21" rx="2" fill="#d9f4ed" stroke="#006a60" stroke-width="1.2"/>
+<rect x="245" y="94" width="13" height="21" rx="2" fill="#d9f4ed" stroke="#006a60" stroke-width="1.2"/>
+<rect x="261" y="94" width="13" height="21" rx="2" fill="#d9f4ed" stroke="#006a60" stroke-width="1.2"/>
+<rect x="277" y="94" width="13" height="21" rx="2" fill="#d9f4ed" stroke="#006a60" stroke-width="1.2"/>
+<rect x="293" y="94" width="13" height="21" rx="2" fill="#d9f4ed" stroke="#006a60" stroke-width="1.2"/>
+<text x="457" y="110.3" font-size="18" font-weight="650" fill="#006a60" text-anchor="end">16 × 2 = 32 B</text>
+<text x="20" y="161.3" font-size="18" font-weight="680" fill="#172f49" text-anchor="start">4 层</text>
+<rect x="85" y="132" width="59" height="25" rx="4" fill="#ede9ff" stroke="#5842a1" stroke-width="1.5"/>
+<text x="114.5" y="150.1" font-size="16" font-weight="650" fill="#5842a1" text-anchor="middle">64 B</text>
+<rect x="85" y="161" width="59" height="25" rx="4" fill="#ede9ff" stroke="#5842a1" stroke-width="1.5"/>
+<text x="114.5" y="179.1" font-size="16" font-weight="650" fill="#5842a1" text-anchor="middle">64 B</text>
+<rect x="150" y="132" width="59" height="25" rx="4" fill="#ede9ff" stroke="#5842a1" stroke-width="1.5"/>
+<text x="179.5" y="150.1" font-size="16" font-weight="650" fill="#5842a1" text-anchor="middle">64 B</text>
+<rect x="150" y="161" width="59" height="25" rx="4" fill="#ede9ff" stroke="#5842a1" stroke-width="1.5"/>
+<text x="179.5" y="179.1" font-size="16" font-weight="650" fill="#5842a1" text-anchor="middle">64 B</text>
+<rect x="215" y="132" width="59" height="25" rx="4" fill="#ede9ff" stroke="#5842a1" stroke-width="1.5"/>
+<text x="244.5" y="150.1" font-size="16" font-weight="650" fill="#5842a1" text-anchor="middle">64 B</text>
+<rect x="215" y="161" width="59" height="25" rx="4" fill="#ede9ff" stroke="#5842a1" stroke-width="1.5"/>
+<text x="244.5" y="179.1" font-size="16" font-weight="650" fill="#5842a1" text-anchor="middle">64 B</text>
+<rect x="280" y="132" width="59" height="25" rx="4" fill="#ede9ff" stroke="#5842a1" stroke-width="1.5"/>
+<text x="309.5" y="150.1" font-size="16" font-weight="650" fill="#5842a1" text-anchor="middle">64 B</text>
+<rect x="280" y="161" width="59" height="25" rx="4" fill="#ede9ff" stroke="#5842a1" stroke-width="1.5"/>
+<text x="309.5" y="179.1" font-size="16" font-weight="650" fill="#5842a1" text-anchor="middle">64 B</text>
+<text x="457" y="164" font-size="20" font-weight="680" fill="#5842a1" text-anchor="end">512 B</text>
+<text x="20" y="228.3" font-size="18" font-weight="680" fill="#172f49" text-anchor="start">4 格</text>
+<rect x="85" y="201" width="59" height="40" rx="5" fill="#a9e8d9" stroke="#006a60" stroke-width="1.5"/>
+<text x="114.5" y="226.95" font-size="17" font-weight="650" fill="#172f49" text-anchor="middle">512</text>
+<rect x="150" y="201" width="59" height="40" rx="5" fill="#a9e8d9" stroke="#006a60" stroke-width="1.5"/>
+<text x="179.5" y="226.95" font-size="17" font-weight="650" fill="#172f49" text-anchor="middle">512</text>
+<rect x="215" y="201" width="59" height="40" rx="5" fill="#a9e8d9" stroke="#006a60" stroke-width="1.5"/>
+<text x="244.5" y="226.95" font-size="17" font-weight="650" fill="#172f49" text-anchor="middle">512</text>
+<rect x="280" y="201" width="59" height="40" rx="5" fill="#a9e8d9" stroke="#006a60" stroke-width="1.5"/>
+<text x="309.5" y="226.95" font-size="17" font-weight="650" fill="#172f49" text-anchor="middle">512</text>
+<text x="457" y="228" font-size="20" font-weight="680" fill="#006a60" text-anchor="end">2 KiB</text>
+<rect x="19" y="271" width="67" height="53" rx="5" fill="#e2eeff" stroke="#1d539f" stroke-width="1.6"/>
+<text x="52" y="292.6" font-size="16" font-weight="650" fill="#1d539f" text-anchor="middle">P0</text>
+<rect x="24" y="303" width="12" height="15" rx="1" fill="#ffffff" stroke="#1d539f" stroke-width="1.1"/>
+<rect x="39" y="303" width="12" height="15" rx="1" fill="#ffffff" stroke="#1d539f" stroke-width="1.1"/>
+<rect x="54" y="303" width="12" height="15" rx="1" fill="#ffffff" stroke="#1d539f" stroke-width="1.1"/>
+<rect x="69" y="303" width="12" height="15" rx="1" fill="#ffffff" stroke="#1d539f" stroke-width="1.1"/>
+<rect x="94" y="271" width="67" height="53" rx="5" fill="#e2eeff" stroke="#1d539f" stroke-width="1.6"/>
+<text x="127" y="292.6" font-size="16" font-weight="650" fill="#1d539f" text-anchor="middle">P1</text>
+<rect x="99" y="303" width="12" height="15" rx="1" fill="#ffffff" stroke="#1d539f" stroke-width="1.1"/>
+<rect x="114" y="303" width="12" height="15" rx="1" fill="#ffffff" stroke="#1d539f" stroke-width="1.1"/>
+<rect x="129" y="303" width="12" height="15" rx="1" fill="#ffffff" stroke="#1d539f" stroke-width="1.1"/>
+<rect x="144" y="303" width="12" height="15" rx="1" fill="#ffffff" stroke="#1d539f" stroke-width="1.1"/>
+<rect x="169" y="271" width="67" height="53" rx="5" fill="#e2eeff" stroke="#1d539f" stroke-width="1.6"/>
+<text x="202" y="292.6" font-size="16" font-weight="650" fill="#1d539f" text-anchor="middle">P2</text>
+<rect x="174" y="303" width="12" height="15" rx="1" fill="#ffffff" stroke="#1d539f" stroke-width="1.1"/>
+<rect x="189" y="303" width="12" height="15" rx="1" fill="#ffffff" stroke="#1d539f" stroke-width="1.1"/>
+<rect x="204" y="303" width="12" height="15" rx="1" fill="#ffffff" stroke="#1d539f" stroke-width="1.1"/>
+<rect x="219" y="303" width="12" height="15" rx="1" fill="#ffffff" stroke="#1d539f" stroke-width="1.1"/>
+<rect x="244" y="271" width="67" height="53" rx="5" fill="#e2eeff" stroke="#1d539f" stroke-width="1.6"/>
+<text x="277" y="292.6" font-size="16" font-weight="650" fill="#1d539f" text-anchor="middle">P3</text>
+<rect x="249" y="303" width="12" height="15" rx="1" fill="#ffffff" stroke="#1d539f" stroke-width="1.1"/>
+<rect x="264" y="303" width="12" height="15" rx="1" fill="#ffffff" stroke="#1d539f" stroke-width="1.1"/>
+<rect x="279" y="303" width="12" height="15" rx="1" fill="#ffffff" stroke="#1d539f" stroke-width="1.1"/>
+<rect x="294" y="303" width="12" height="15" rx="1" fill="#ffffff" stroke="#1d539f" stroke-width="1.1"/>
+<rect x="319" y="271" width="67" height="53" rx="5" fill="#e2eeff" stroke="#1d539f" stroke-width="1.6"/>
+<text x="352" y="292.6" font-size="16" font-weight="650" fill="#1d539f" text-anchor="middle">P4</text>
+<rect x="324" y="303" width="12" height="15" rx="1" fill="#ffffff" stroke="#1d539f" stroke-width="1.1"/>
+<rect x="339" y="303" width="12" height="15" rx="1" fill="#ffffff" stroke="#1d539f" stroke-width="1.1"/>
+<rect x="354" y="303" width="12" height="15" rx="1" fill="#ffffff" stroke="#1d539f" stroke-width="1.1"/>
+<rect x="369" y="303" width="12" height="15" rx="1" fill="#ffffff" stroke="#1d539f" stroke-width="1.1"/>
+<rect x="394" y="271" width="67" height="53" rx="5" fill="#e2eeff" stroke="#1d539f" stroke-width="1.6"/>
+<text x="427" y="292.6" font-size="16" font-weight="650" fill="#1d539f" text-anchor="middle">P5</text>
+<rect x="399" y="303" width="12" height="15" rx="1" fill="#ffffff" stroke="#1d539f" stroke-width="1.1"/>
+<rect x="414" y="303" width="12" height="15" rx="1" fill="#ffffff" stroke="#1d539f" stroke-width="1.1"/>
+<rect x="429" y="303" width="12" height="15" rx="1" fill="#ffffff" stroke="#1d539f" stroke-width="1.1"/>
+<rect x="444" y="303" width="12" height="15" rx="1" fill="#ffffff" stroke="#1d539f" stroke-width="1.1"/>
+<rect x="15" y="355" width="450" height="40" rx="7" fill="#e9eff7" stroke="none" stroke-width="0"/>
+<text x="240" y="381.65" font-size="19" font-weight="680" fill="#172f49" text-anchor="middle">6 块 × 2 KiB = 12 KiB</text>
+</g>
+</svg>

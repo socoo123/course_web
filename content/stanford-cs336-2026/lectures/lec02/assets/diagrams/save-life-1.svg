@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="456" height="422" viewBox="0 0 456 422" role="img" aria-labelledby="ttl desc">
+<title id="ttl">1 / 5　第一次平方</title>
+<desc id="desc">正向箭头由 x 等于 2 到 a 等于 4，保存区亮起 x，损失和梯度区尚空。</desc>
+<rect x="0" y="0" width="456" height="422" rx="12" fill="#F7FAFC"/>
+<rect x="18" y="18" width="5" height="43" rx="2" fill="#096A63"/>
+<text x="34" y="34.35" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif" font-size="21" font-weight="700" text-anchor="start" fill="#172F42">两次平方，反向先用哪个数？</text>
+<text x="34" y="58.6" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif" font-size="16" font-weight="500" text-anchor="start" fill="#485F70">上排是值，中间是求导所需的保存区</text>
+<text x="66" y="96.95" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif" font-size="17" font-weight="700" text-anchor="middle" fill="#485F70">输入 x</text>
+<text x="228" y="96.95" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif" font-size="17" font-weight="700" text-anchor="middle" fill="#485F70">中间 a</text>
+<text x="390" y="96.95" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif" font-size="17" font-weight="700" text-anchor="middle" fill="#485F70">损失</text>
+<rect x="28" y="111.5" width="76" height="43" rx="7" fill="#096A63"/>
+<text x="66" y="140.7" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif" font-size="22" font-weight="700" text-anchor="middle" fill="#FFFFFF">2</text>
+<polyline points="110,133 178.5,133" fill="none" stroke="#485F70" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="184,133 174,138.1 174,127.9" fill="#485F70"/>
+<text x="147" y="120.25" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif" font-size="15" font-weight="500" text-anchor="middle" fill="#485F70">平方</text>
+<rect x="190" y="111.5" width="76" height="43" rx="7" fill="#225D99"/>
+<text x="228" y="140.7" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif" font-size="22" font-weight="700" text-anchor="middle" fill="#FFFFFF">4</text>
+<rect x="352" y="111.5" width="76" height="43" rx="7" fill="#FFFFFF" stroke="#B4C6D1" stroke-width="1.5" stroke-dasharray="5 4"/>
+<polyline points="66,161 66,177.5" fill="none" stroke="#096A63" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 5"/>
+<polygon points="66,183 60.9,173 71.1,173" fill="#096A63"/>
+<rect x="14.5" y="186" width="103" height="38" rx="7" fill="#D6F2EB" stroke="#096A63" stroke-width="1.5"/>
+<text x="66" y="210.95" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif" font-size="17" font-weight="700" text-anchor="middle" fill="#096A63">存 x = 2</text>
+<rect x="176.5" y="186" width="103" height="38" rx="7" fill="#FFFFFF" stroke="#B4C6D1" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="377" y="210.6" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif" font-size="16" font-weight="500" text-anchor="middle" fill="#485F70">保存值</text>
+<text x="228" y="324.6" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif" font-size="16" font-weight="700" text-anchor="middle" fill="#485F70">a.grad：空</text>
+<rect x="10.5" y="299.5" width="117" height="39" rx="7" fill="#FFFFFF" stroke="#B4C6D1" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="69" y="324.95" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif" font-size="17" font-weight="700" text-anchor="middle" fill="#485F70">x.grad: 空</text>
+<rect x="15" y="366" width="426" height="42" rx="7" fill="#D6F2EB"/>
+<text x="228" y="393.3" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif" font-size="18" font-weight="700" text-anchor="middle" fill="#096A63">第一次平方要记得输入 2</text>
+</svg>

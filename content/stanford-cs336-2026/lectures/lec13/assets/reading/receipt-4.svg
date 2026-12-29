@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="500" height="390" viewBox="0 0 500 390" role="img" aria-labelledby="ttl desc">
+<title id="ttl">为什么收了四条响应，C 却一次都没读到？ · 把留下的块读两遍</title>
+<desc id="desc">两行都只有 A 六格和 B 两格。总计十六个消费位置，A 十二、B 四、C 零。C 丢在切块，不是没抓到。</desc>
+<rect width="500" height="390" fill="#ffffff"/>
+<g font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-variant-numeric="tabular-nums">
+<text x="18" y="32.48" font-size="22" text-anchor="start" font-weight="650" fill="#1b354d">给每一个消费位置找来路</text>
+<text x="482" y="30.78" font-size="17" text-anchor="end" font-weight="500" fill="#465d71">自拟端到端例</text>
+<polyline points="17,49 483,49" fill="none" stroke="#6e879e" stroke-linejoin="round" stroke-linecap="round" stroke-width="1"/>
+<rect x="15.5" y="68" width="81" height="38" rx="6" fill="#076961" stroke="#076961" stroke-width="1.5"/>
+<text x="56" y="93.46" font-size="19" text-anchor="middle" font-weight="650" fill="#ffffff">A</text>
+<text x="56" y="133.44" font-size="16" text-anchor="middle" font-weight="650" fill="#076961">× 2</text>
+<rect x="112.5" y="68" width="81" height="38" rx="6" fill="#9a430b" stroke="#9a430b" stroke-width="1.5"/>
+<text x="153" y="93.46" font-size="19" text-anchor="middle" font-weight="650" fill="#ffffff">B</text>
+<text x="153" y="133.44" font-size="16" text-anchor="middle" font-weight="650" fill="#9a430b">× 1</text>
+<rect x="209.5" y="68" width="81" height="38" rx="6" fill="#473a9e" stroke="#473a9e" stroke-width="1.5"/>
+<text x="250" y="93.46" font-size="19" text-anchor="middle" font-weight="650" fill="#ffffff">C</text>
+<text x="250" y="133.44" font-size="16" text-anchor="middle" font-weight="650" fill="#473a9e">× 1</text>
+<rect x="306.5" y="68" width="81" height="38" rx="6" fill="#ffffff" stroke="#bf3f58" stroke-width="1.5" stroke-dasharray="6 5"/>
+<text x="347" y="93.46" font-size="19" text-anchor="middle" font-weight="650" fill="#96283c">D</text>
+<text x="347" y="133.44" font-size="16" text-anchor="middle" font-weight="650" fill="#96283c">仅索引</text>
+<rect x="403.5" y="68" width="81" height="38" rx="6" fill="#ffffff" stroke="#bf3f58" stroke-width="1.5" stroke-dasharray="6 5"/>
+<text x="444" y="93.46" font-size="19" text-anchor="middle" font-weight="650" fill="#96283c">E</text>
+<text x="444" y="133.44" font-size="16" text-anchor="middle" font-weight="650" fill="#96283c">未见</text>
+<rect x="26.5" y="160.5" width="27" height="33" rx="6" fill="#076961" stroke="#076961" stroke-width="1.5"/>
+<text x="40" y="182.44" font-size="16" text-anchor="middle" font-weight="650" fill="#ffffff">A</text>
+<rect x="56.5" y="160.5" width="27" height="33" rx="6" fill="#076961" stroke="#076961" stroke-width="1.5"/>
+<text x="70" y="182.44" font-size="16" text-anchor="middle" font-weight="650" fill="#ffffff">A</text>
+<rect x="86.5" y="160.5" width="27" height="33" rx="6" fill="#076961" stroke="#076961" stroke-width="1.5"/>
+<text x="100" y="182.44" font-size="16" text-anchor="middle" font-weight="650" fill="#ffffff">A</text>
+<rect x="116.5" y="160.5" width="27" height="33" rx="6" fill="#076961" stroke="#076961" stroke-width="1.5"/>
+<text x="130" y="182.44" font-size="16" text-anchor="middle" font-weight="650" fill="#ffffff">A</text>
+<rect x="146.5" y="160.5" width="27" height="33" rx="6" fill="#076961" stroke="#076961" stroke-width="1.5"/>
+<text x="160" y="182.44" font-size="16" text-anchor="middle" font-weight="650" fill="#ffffff">A</text>
+<rect x="176.5" y="160.5" width="27" height="33" rx="6" fill="#076961" stroke="#076961" stroke-width="1.5"/>
+<text x="190" y="182.44" font-size="16" text-anchor="middle" font-weight="650" fill="#ffffff">A</text>
+<rect x="206.5" y="160.5" width="27" height="33" rx="6" fill="#9a430b" stroke="#9a430b" stroke-width="1.5"/>
+<text x="220" y="182.44" font-size="16" text-anchor="middle" font-weight="650" fill="#ffffff">B</text>
+<rect x="236.5" y="160.5" width="27" height="33" rx="6" fill="#9a430b" stroke="#9a430b" stroke-width="1.5"/>
+<text x="250" y="182.44" font-size="16" text-anchor="middle" font-weight="650" fill="#ffffff">B</text>
+<rect x="266.5" y="160.5" width="27" height="33" rx="6" fill="#9a430b" stroke="#9a430b" stroke-width="1.5"/>
+<text x="280" y="182.44" font-size="16" text-anchor="middle" font-weight="650" fill="#ffffff">B</text>
+<rect x="296.5" y="160.5" width="27" height="33" rx="6" fill="#9a430b" stroke="#9a430b" stroke-width="1.5"/>
+<text x="310" y="182.44" font-size="16" text-anchor="middle" font-weight="650" fill="#ffffff">B</text>
+<rect x="326.5" y="160.5" width="27" height="33" rx="6" fill="#473a9e" stroke="#473a9e" stroke-width="1.5"/>
+<text x="340" y="182.44" font-size="16" text-anchor="middle" font-weight="650" fill="#ffffff">C</text>
+<rect x="356.5" y="160.5" width="27" height="33" rx="6" fill="#473a9e" stroke="#473a9e" stroke-width="1.5"/>
+<text x="370" y="182.44" font-size="16" text-anchor="middle" font-weight="650" fill="#ffffff">C</text>
+<rect x="386.5" y="160.5" width="27" height="33" rx="6" fill="#473a9e" stroke="#473a9e" stroke-width="1.5"/>
+<text x="400" y="182.44" font-size="16" text-anchor="middle" font-weight="650" fill="#ffffff">C</text>
+<rect x="416.5" y="160.5" width="27" height="33" rx="6" fill="#473a9e" stroke="#473a9e" stroke-width="1.5"/>
+<text x="430" y="182.44" font-size="16" text-anchor="middle" font-weight="650" fill="#ffffff">C</text>
+<rect x="446.5" y="160.5" width="27" height="33" rx="6" fill="#473a9e" stroke="#473a9e" stroke-width="1.5"/>
+<text x="460" y="182.44" font-size="16" text-anchor="middle" font-weight="650" fill="#ffffff">C</text>
+<polyline points="265,151 265,208" fill="none" stroke="#bf3f58" stroke-linejoin="round" stroke-linecap="round" stroke-width="3" stroke-dasharray="6 5"/>
+<polyline points="143,204 143,225" fill="none" stroke="#198579" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.6"/>
+<polygon points="143,225 137.94,216.37 148.06,216.37" fill="#198579"/>
+<polyline points="272,198 272,208 477,208 477,198" fill="none" stroke="#bf3f58" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.5"/>
+<polyline points="367,201 381,215" fill="none" stroke="#bf3f58" stroke-linejoin="round" stroke-linecap="round" stroke-width="3"/>
+<polyline points="367,215 381,201" fill="none" stroke="#bf3f58" stroke-linejoin="round" stroke-linecap="round" stroke-width="3"/>
+<rect x="26.5" y="232" width="27" height="32" rx="6" fill="#076961" stroke="#076961" stroke-width="1.5"/>
+<text x="40" y="253.44" font-size="16" text-anchor="middle" font-weight="650" fill="#ffffff">A</text>
+<rect x="56.5" y="232" width="27" height="32" rx="6" fill="#076961" stroke="#076961" stroke-width="1.5"/>
+<text x="70" y="253.44" font-size="16" text-anchor="middle" font-weight="650" fill="#ffffff">A</text>
+<rect x="86.5" y="232" width="27" height="32" rx="6" fill="#076961" stroke="#076961" stroke-width="1.5"/>
+<text x="100" y="253.44" font-size="16" text-anchor="middle" font-weight="650" fill="#ffffff">A</text>
+<rect x="116.5" y="232" width="27" height="32" rx="6" fill="#076961" stroke="#076961" stroke-width="1.5"/>
+<text x="130" y="253.44" font-size="16" text-anchor="middle" font-weight="650" fill="#ffffff">A</text>
+<rect x="146.5" y="232" width="27" height="32" rx="6" fill="#076961" stroke="#076961" stroke-width="1.5"/>
+<text x="160" y="253.44" font-size="16" text-anchor="middle" font-weight="650" fill="#ffffff">A</text>
+<rect x="176.5" y="232" width="27" height="32" rx="6" fill="#076961" stroke="#076961" stroke-width="1.5"/>
+<text x="190" y="253.44" font-size="16" text-anchor="middle" font-weight="650" fill="#ffffff">A</text>
+<rect x="206.5" y="232" width="27" height="32" rx="6" fill="#9a430b" stroke="#9a430b" stroke-width="1.5"/>
+<text x="220" y="253.44" font-size="16" text-anchor="middle" font-weight="650" fill="#ffffff">B</text>
+<rect x="236.5" y="232" width="27" height="32" rx="6" fill="#9a430b" stroke="#9a430b" stroke-width="1.5"/>
+<text x="250" y="253.44" font-size="16" text-anchor="middle" font-weight="650" fill="#ffffff">B</text>
+<text x="374" y="253.78" font-size="17" text-anchor="middle" font-weight="650" fill="#1b354d">A 六格  B 两格</text>
+<rect x="26.5" y="288" width="27" height="32" rx="6" fill="#076961" stroke="#076961" stroke-width="1.5"/>
+<text x="40" y="309.44" font-size="16" text-anchor="middle" font-weight="650" fill="#ffffff">A</text>
+<rect x="56.5" y="288" width="27" height="32" rx="6" fill="#076961" stroke="#076961" stroke-width="1.5"/>
+<text x="70" y="309.44" font-size="16" text-anchor="middle" font-weight="650" fill="#ffffff">A</text>
+<rect x="86.5" y="288" width="27" height="32" rx="6" fill="#076961" stroke="#076961" stroke-width="1.5"/>
+<text x="100" y="309.44" font-size="16" text-anchor="middle" font-weight="650" fill="#ffffff">A</text>
+<rect x="116.5" y="288" width="27" height="32" rx="6" fill="#076961" stroke="#076961" stroke-width="1.5"/>
+<text x="130" y="309.44" font-size="16" text-anchor="middle" font-weight="650" fill="#ffffff">A</text>
+<rect x="146.5" y="288" width="27" height="32" rx="6" fill="#076961" stroke="#076961" stroke-width="1.5"/>
+<text x="160" y="309.44" font-size="16" text-anchor="middle" font-weight="650" fill="#ffffff">A</text>
+<rect x="176.5" y="288" width="27" height="32" rx="6" fill="#076961" stroke="#076961" stroke-width="1.5"/>
+<text x="190" y="309.44" font-size="16" text-anchor="middle" font-weight="650" fill="#ffffff">A</text>
+<rect x="206.5" y="288" width="27" height="32" rx="6" fill="#9a430b" stroke="#9a430b" stroke-width="1.5"/>
+<text x="220" y="309.44" font-size="16" text-anchor="middle" font-weight="650" fill="#ffffff">B</text>
+<rect x="236.5" y="288" width="27" height="32" rx="6" fill="#9a430b" stroke="#9a430b" stroke-width="1.5"/>
+<text x="250" y="309.44" font-size="16" text-anchor="middle" font-weight="650" fill="#ffffff">B</text>
+<text x="374" y="309.78" font-size="17" text-anchor="middle" font-weight="650" fill="#1b354d">再读同一块</text>
+<rect x="18" y="339" width="464" height="42" rx="6" fill="#e3edf6" stroke="#547898" stroke-width="1.5"/>
+<text x="250" y="366.12" font-size="18" text-anchor="middle" font-weight="650" fill="#1b354d">读两轮：A 12 格，B 4 格，C 0 格</text>
+</g>
+</svg>

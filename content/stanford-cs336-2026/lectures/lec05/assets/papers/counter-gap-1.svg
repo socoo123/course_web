@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="432" viewBox="0 0 480 432" role="img" aria-labelledby="title desc">
+<title id="title">先把矩阵活动的部分划出来</title>
+<desc id="desc">CNN1 有 46.2% 的周期在做矩阵运算。其余 53.8% 还没解释，不能说它们全在等显存。</desc>
+<rect x="0" y="0" width="480" height="432" rx="16" fill="#FFFFFF"/>
+<text x="19" y="36.44" fill="#192F45" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,system-ui,sans-serif" font-size="22" text-anchor="start" font-weight="650">先把矩阵活动的部分划出来</text>
+<rect x="394" y="14" width="70" height="30" rx="7" fill="#EDF2F6"/>
+<text x="429" y="34.75" fill="#53687B" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,system-ui,sans-serif" font-size="17" text-anchor="middle" font-weight="620">1 / 4</text>
+<path d="M18 54 L462 54" fill="none" stroke="#C8D6DE" stroke-width="1.4" stroke-linecap="round"/>
+<text x="21" y="85.42" fill="#192F45" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,system-ui,sans-serif" font-size="19" text-anchor="start" font-weight="640">CNN1　总周期 100%</text>
+<rect x="21" y="103" width="201.56" height="35" rx="1" fill="#2767A1"/>
+<text x="122.18" y="125.75" fill="#FFFFFF" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,system-ui,sans-serif" font-size="17" text-anchor="middle" font-weight="650">46.2</text>
+<rect x="223.36" y="103" width="122.28" height="35" rx="1" fill="#EDF2F6"/>
+<rect x="346.43" y="103" width="29.86" height="35" rx="1" fill="#EDF2F6"/>
+<rect x="377.09" y="103" width="81.11" height="35" rx="1" fill="#EDF2F6"/>
+<text x="240" y="164.75" fill="#53687B" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,system-ui,sans-serif" font-size="17" text-anchor="middle" font-weight="550">矩阵活动 46.2%，灰色尚未分解</text>
+<text x="240" y="211.08" fill="#AD5117" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,system-ui,sans-serif" font-size="18" text-anchor="middle" font-weight="550">其余 53.8% 都在等权重吗？</text>
+<path d="M21 245 L459 245" fill="none" stroke="#C8D6DE" stroke-width="1.4" stroke-linecap="round"/>
+<rect x="62.5" y="280.5" width="355" height="45" rx="7" fill="#EDF2F6"/>
+<text x="240" y="309.42" fill="#53687B" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,system-ui,sans-serif" font-size="19" text-anchor="middle" font-weight="620">活动时，所有乘加都有效吗？</text>
+<rect x="16" y="377.5" width="448" height="45" rx="7" fill="#E4F0FB"/>
+<text x="240" y="407.1" fill="#2767A1" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,system-ui,sans-serif" font-size="21" text-anchor="middle" font-weight="620">阵列只在部分周期工作</text>
+</svg>

@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="472" height="416" viewBox="0 0 472 416" role="img" aria-labelledby="t d">
+<title id="t">改一个精度，1.5 倍就消失了 · 只改线上梯度精度</title>
+<desc id="d">三个方案的橙段各加倍，蓝段不动；DP 16，阶段二 12，阶段三 16 字节。</desc>
+<g font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,system-ui,sans-serif" font-weight="500">
+<rect x="0" y="0" width="472" height="416" rx="12" fill="#ffffff"/>
+<text x="18" y="33" text-anchor="start" font-size="21" font-weight="650" fill="#19334f">两卡四参数 · 每卡发送字节</text>
+<text x="454" y="32" text-anchor="end" font-size="18" font-weight="650" fill="#5244b7">4 / 5</text>
+<line x1="18" y1="49" x2="454" y2="49" stroke="#c7d5e3" stroke-width="1.5" stroke-linecap="round"/>
+<rect x="24" y="66" width="15" height="15" rx="3" fill="#aa4d0d"/>
+<text x="47" y="80" text-anchor="start" font-size="17" font-weight="550" fill="#536980">梯度</text>
+<rect x="133" y="66" width="15" height="15" rx="3" fill="#1c5d96"/>
+<text x="156" y="80" text-anchor="start" font-size="17" font-weight="550" fill="#536980">参数</text>
+<text x="441" y="80" text-anchor="end" font-size="16" font-weight="550" fill="#536980">每卡只算发出</text>
+<text x="22" y="124" text-anchor="start" font-size="17" font-weight="650" fill="#19334f">梯度 4 字节，参数 2 字节</text>
+<text x="446" y="124" text-anchor="end" font-size="16" font-weight="550" fill="#536980">合计</text>
+<text x="105" y="158" text-anchor="end" font-size="16" font-weight="550" fill="#536980">普通 DP</text>
+<rect x="123" y="135" width="131" height="34" rx="3" fill="#aa4d0d"/>
+<text x="189" y="158" text-anchor="middle" font-size="17" font-weight="650" fill="#ffffff">8</text>
+<rect x="255" y="135" width="131" height="34" rx="3" fill="#aa4d0d"/>
+<text x="321" y="158" text-anchor="middle" font-size="17" font-weight="650" fill="#ffffff">8</text>
+<text x="441" y="158" text-anchor="end" font-size="16" font-weight="650" fill="#19334f">16 B</text>
+<text x="105" y="209" text-anchor="end" font-size="16" font-weight="550" fill="#536980">第二阶段</text>
+<rect x="123" y="186" width="131" height="34" rx="3" fill="#aa4d0d"/>
+<text x="189" y="209" text-anchor="middle" font-size="17" font-weight="650" fill="#ffffff">8</text>
+<rect x="255" y="186" width="65" height="34" rx="3" fill="#1c5d96"/>
+<text x="288" y="209" text-anchor="middle" font-size="17" font-weight="650" fill="#ffffff">4</text>
+<text x="441" y="209" text-anchor="end" font-size="16" font-weight="650" fill="#19334f">12 B</text>
+<text x="105" y="260" text-anchor="end" font-size="16" font-weight="550" fill="#536980">第三阶段</text>
+<rect x="123" y="237" width="131" height="34" rx="3" fill="#aa4d0d"/>
+<text x="189" y="260" text-anchor="middle" font-size="17" font-weight="650" fill="#ffffff">8</text>
+<rect x="255" y="237" width="65" height="34" rx="3" fill="#1c5d96"/>
+<text x="288" y="260" text-anchor="middle" font-size="17" font-weight="650" fill="#ffffff">4</text>
+<rect x="321" y="237" width="65" height="34" rx="3" fill="#1c5d96"/>
+<text x="354" y="260" text-anchor="middle" font-size="17" font-weight="650" fill="#ffffff">4</text>
+<text x="441" y="260" text-anchor="end" font-size="16" font-weight="650" fill="#19334f">16 B</text>
+<text x="235" y="328" text-anchor="middle" font-size="17" font-weight="550" fill="#536980">只改变传输宽度，存储账本不变</text>
+<rect x="16" y="360" width="440" height="42" rx="7" fill="#d7f2ee"/>
+<text x="236" y="388" text-anchor="middle" font-size="19.5" font-weight="650" fill="#006e65">橙色加倍，蓝色不变</text>
+</g>
+</svg>

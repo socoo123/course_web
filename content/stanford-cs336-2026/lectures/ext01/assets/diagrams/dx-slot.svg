@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 464 366" width="464" height="366" role="img" aria-labelledby="name detail">
+<title id="name">按路径读梯度槽</title><desc id="detail">没用 q、加 q 减 q、加 q、加根号 q，四次梯度依次是 None、零、一、正无穷。</desc>
+<rect width="464" height="366" fill="#ffffff"/>
+<g font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',sans-serif" style="font-variant-numeric:tabular-nums">
+<text x="20" y="33" font-size="22" fill="#172f49" text-anchor="start" font-weight="670">同一个额外参数 q = 0</text>
+<text x="444" y="33" font-size="16" fill="#435d75" text-anchor="end" font-weight="550">清空后反传一次</text>
+<path d="M20 48 L444 48" stroke="#b4c8d7" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="20" y="79" font-size="17" fill="#435d75" text-anchor="start" font-weight="550">加到原损失上的项</text>
+<text x="442" y="79" font-size="17" fill="#435d75" text-anchor="end" font-weight="550">q 的梯度槽</text>
+<rect x="20" y="95" width="122" height="36" rx="6" fill="#eef3f7" stroke="none" stroke-width="1.5"/>
+<text x="81" y="119.12" font-size="18" fill="#435d75" text-anchor="middle" font-weight="620">没用 q</text>
+<path d="M154 113 L315 113" stroke="#435d75" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 5"/>
+<rect x="327" y="95" width="114" height="36" rx="6" fill="#eef3f7" stroke="none" stroke-width="1.5"/>
+<text x="384" y="119.46" font-size="19" fill="#435d75" text-anchor="middle" font-weight="620">None</text>
+<rect x="20" y="148" width="122" height="36" rx="6" fill="#daf3ec" stroke="none" stroke-width="1.5"/>
+<text x="81" y="172.12" font-size="18" fill="#087469" text-anchor="middle" font-weight="620">q − q</text>
+<path d="M154 166 L315 166" stroke="#087469" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="327" y="148" width="114" height="36" rx="6" fill="#daf3ec" stroke="none" stroke-width="1.5"/>
+<text x="384" y="172.46" font-size="19" fill="#087469" text-anchor="middle" font-weight="620">0</text>
+<rect x="20" y="201" width="122" height="36" rx="6" fill="#e3effc" stroke="none" stroke-width="1.5"/>
+<text x="81" y="225.12" font-size="18" fill="#235f9d" text-anchor="middle" font-weight="620">q</text>
+<path d="M154 219 L315 219" stroke="#235f9d" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="327" y="201" width="114" height="36" rx="6" fill="#e3effc" stroke="none" stroke-width="1.5"/>
+<text x="384" y="225.46" font-size="19" fill="#235f9d" text-anchor="middle" font-weight="620">1</text>
+<rect x="20" y="254" width="122" height="36" rx="6" fill="#ffebdc" stroke="none" stroke-width="1.5"/>
+<text x="81" y="278.12" font-size="18" fill="#ad421b" text-anchor="middle" font-weight="620">√q</text>
+<path d="M154 272 L315 272" stroke="#ad421b" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="327" y="254" width="114" height="36" rx="6" fill="#ffebdc" stroke="none" stroke-width="1.5"/>
+<text x="384" y="278.46" font-size="19" fill="#ad421b" text-anchor="middle" font-weight="620">+∞</text>
+<rect x="18" y="312" width="428" height="40" rx="6" fill="#daf3ec" stroke="none" stroke-width="1.5"/>
+<text x="232" y="338.12" font-size="18" fill="#087469" text-anchor="middle" font-weight="620">四次损失都等于 ln 2，梯度却不同</text>
+</g>
+</svg>

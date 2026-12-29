@@ -1,8 +1,43 @@
 {
   "courseId": "stanford-cs336-2026",
   "plannedAt": "2026-11-14",
-  "updatedAt": "2026-11-15",
-  "phase": "P8_complete_with_documented_gaps",
+  "updatedAt": "2026-12-30",
+  "phase": "visual_rebuild_complete_with_documented_gaps",
+  "visualRebuild": {
+    "localPlan": "GOAL.txt",
+    "batch": "B08",
+    "state": "all_batches_accepted",
+    "acceptedBatches": ["B01", "B02", "B03", "B04", "B05", "B06", "B07", "B08"],
+    "acceptance": {
+      "B01": {"pages": 12, "reels": 81, "steps": 338, "classroomPanels": 226, "privateOriginals": 194, "exampleChecks": 84, "evidence": "sources/visual-rebuild/B01/acceptance.json"},
+      "B02": {"pages": 12, "reels": 104, "steps": 421, "classroomPanels": 233, "privateOriginals": 233, "exampleChecks": 87, "evidence": "sources/visual-rebuild/B02/acceptance.json"},
+      "B03": {"pages": 12, "reels": 117, "steps": 451, "classroomPanels": 261, "privateOriginals": 261, "exampleChecks": 115, "evidence": "sources/visual-rebuild/B03/acceptance.json"},
+      "B04": {"pages": 12, "reels": 141, "steps": 564, "classroomPanels": 298, "privateOriginals": 298, "exampleChecks": 123, "evidence": "sources/visual-rebuild/B04/acceptance.json"},
+      "B05": {"pages": 10, "reels": 111, "steps": 447, "classroomPanels": 156, "privateOriginals": 156, "exampleChecks": 130, "evidence": "sources/visual-rebuild/B05/acceptance.json"},
+      "B06": {"pages": 8, "reels": 92, "steps": 371, "classroomPanels": 0, "privateOriginals": 0, "exampleChecks": 110, "evidence": "sources/visual-rebuild/B06/acceptance.json"},
+      "B07": {"pages": 8, "reels": 124, "steps": 507, "classroomPanels": 0, "privateOriginals": 0, "exampleChecks": 129, "evidence": "sources/visual-rebuild/B07/acceptance.json"},
+      "B08": {"pages": 5, "reels": 94, "steps": 376, "classroomPanels": 0, "privateOriginals": 0, "exampleChecks": 123, "evidence": "sources/visual-rebuild/B08/acceptance.json"}
+    },
+    "totals": {
+      "entriesWithContent": 42,
+      "pages": 79,
+      "notes": 42,
+      "drafts": 18,
+      "materials": 19,
+      "lectureSvg": 4389,
+      "reels": 864,
+      "steps": 3475,
+      "classroomPanels": 1174,
+      "privateOriginals": 1142,
+      "exampleChecks": 901,
+      "stepSequenceChecks": 11251,
+      "timedReelsAndZoom": 32
+    },
+    "scope": "18 讲三页、8 篇先修、16 篇专题及 ext11 独立资料；不含公共资料和原有实验。L03 笔记与译稿保留样章。第 18 讲仅保留官方日程与已核实的缺口。",
+    "dispatch": "OMP 原生四会话，逐批显式匹配主模型与思考强度",
+    "localEvidence": "sources/visual-rebuild/",
+    "previousEdition": "P8_complete_with_documented_gaps"
+  },
   "plan": "sources/production-plan.json",
   "sourcesManifest": "sources/manifest.json",
   "readingMap": "sources/reading-map.json",
@@ -28,7 +63,7 @@
     "officialOptionalAssignmentEntries": 1,
     "editorialCapstoneEntries": 1,
     "labEntries": 7,
-    "lectureDocumentsWritten": 70,
+    "lectureDocumentsWritten": 79,
     "labDocumentsWritten": 14,
     "officialLecturesWithNotesAndDraft": 18,
     "bridgesWithNotes": 8,
@@ -36,7 +71,7 @@
     "captionCuesRead": 29279,
     "a1HandoutPagesTextRead": 47,
     "a1ScoredTasksMapped": 38,
-    "originalSvgAssets": 50,
+    "originalSvgAssets": 4395,
     "p2BodyPagesAccepted": 11,
     "p3BodyPagesAccepted": 12,
     "editorialExtensionsWithNotes": 16,
@@ -63,7 +98,7 @@
     "a4SourcePointsMapped": 71,
     "p7BodyPagesAccepted": 15,
     "p8BodyPagesAccepted": 5,
-    "bodyPagesWritten": 84,
+    "bodyPagesWritten": 93,
     "editorialCapstoneAccepted": true,
     "a5ReasoningHandoutPagesTextRead": 39,
     "a5ReasoningScoredTasksMapped": 28,
@@ -80,7 +115,8 @@
     "papersFullyCloseRead": 0,
     "fixedAssignmentRepositories": 5,
     "fixed2026AssignmentHandouts": 6,
-    "fixedClassroomHandouts": 18
+    "fixedClassroomHandouts": 18,
+    "lecturesWithOfficialHandouts": 17
   },
   "batches": {
     "P0": "complete",
@@ -94,420 +130,420 @@
     "P8": "complete_with_documented_gaps"
   },
   "sourceCoverage": {
-    "officialHomepage": "P8 current2026 homepage and all18 official public playlist entries reread;19 schedule rows remain. L18 source gap reconfirmed in one targeted release check; no claim of exhaustive web absence. Historical2025 identity remains separate.",
-    "videos": "All18 acquired tracks,L01–L17 andL19,fully read acrossP2–P8:29279 cues. P8 L19 adds1533 cues,40 navigation sections,19 internal gaps>2s. Header71:40/9EEm4iMAF5s and default notes verified at1440/390;both actual clicks opened new tabs and preserved notes. No audio/frame verification;L18 unknown.",
-    "handouts": "P7 complete L15 PDF extracted text622 lines,L16 PDF554 lines,L17 py302 lines and230 trace renderings. The pinned post-term tree contains PDFs,not lecture_15.py/lecture_16.py. Selected visual scopes in worker logs;not all-page/audio verification.",
-    "papers": "All16 specified cores retain their sole accepted material homes;not whole-paper reading. P8 ext16 reuses scoped DPOv3/R1v2 report,metadata and static-code evidence;author re-viewed4 original PDF pages. Exact ranges in p8-ext16/reading-updates.json;earlier accepted scopes preserved.",
-    "assignments": "A1–A5 and A5 optional instructions/conceptual guides remain accepted;optional is not Assignment6. P8 adds editorialLAB0 capstone with two alternative research routes,8 navigation tasks and honest unrun/negative-result contracts. No implementation or official/project experiment completion.",
-    "experiments": "P8 Main independently computed24 original scalar/statistical/budget groups with Python3.11.8 standard library. No official assignment imports/tests,environment installation,training data/models,GPU,Modal,cloud,scoring or paid compute."
+    "officialHomepage": "Spring 2026 schedule: 19 classes. Official playlist: 18 recordings, ending with Dan Fu (L19). No L18 recording identified in the official list or targeted recheck. No guest handouts in the schedule or fixed repository tree. See visual-rebuild/guest-recheck.json.",
+    "videos": "L01–L17 and L19: 18 recordings, 86,987 seconds of single-video metadata, 29,279 caption cues and 383 internal gaps over 2s. The complete tracks were read and matched to source timing and text. Desktop and mobile headers verified for all 18. L19: 71:40, 69 sections, 94 preview cards. Sampled visuals; not audio-verified or a frame-by-frame review.",
+    "handouts": "L01–L17: 8 PDFs and 9 executable handouts. The 10 archived traces include both L02 versions. The transcripts pair 496 physical PDF pages and 584 event cards with speech, plus 94 timed previews for L19. Of 1,174 cards, 32 L01 diagrams are original; 1,142 private originals are omitted from the public build. Titles, Chinese annotations and official links remain. See visual-rebuild/classroom-coverage.json.",
+    "papers": "The 16 fixed editions retain their designated reading sections and single material homes. PagedAttention, FineWeb, DataComp-LM, QLoRA, DPO and LLaVA retain attributed CC BY 4.0 translations of selected sections. The other 10 are independent readings. This is not full-paper coverage. Additional readings are identified separately. See reading-map.json and visual-rebuild/B01–B08.",
+    "assignments": "A1–A5, the optional A5 supplement and the editorial capstone retain their existing instructions and conceptual guides. The visual rebuild did not modify labs, implement solutions or run assignments.",
+    "experiments": "901 independent checks of examples across eight batches, including arithmetic, finite differences, enumeration and small CPU demonstrations. No training, GPU benchmarks, production inference, official assignment runs, model downloads or paid compute. These checks do not reproduce the papers' experiments."
   },
   "entries": {
     "lectures": {
       "bridge04": {
         "kind": "editorial_bridge",
         "metadata": "registered",
-        "notes": "written_reviewed_page_accepted",
+        "notes": "visual_rebuild_B05_accepted",
         "draft": "not_applicable_no_official_classroom",
-        "materials": "no_separate_reading_assigned_in_P1",
+        "materials": "not_applicable",
         "video": "not_applicable",
-        "page": "notes_accepted_desktop_mobile_P2"
+        "page": "B05_desktop_accepted_python_file_and_error_examples_executed"
       },
       "bridge02": {
         "kind": "editorial_bridge",
         "metadata": "registered",
-        "notes": "written_reviewed_page_accepted",
+        "notes": "visual_rebuild_B05_accepted",
         "draft": "not_applicable_no_official_classroom",
-        "materials": "no_separate_reading_assigned_in_P1",
+        "materials": "not_applicable",
         "video": "not_applicable",
-        "page": "notes_accepted_desktop_mobile_P2"
+        "page": "B05_desktop_accepted_probability_and_tokenization_examples_checked"
       },
       "lec01": {
         "kind": "official",
         "metadata": "source_checked",
-        "notes": "written_reviewed_page_accepted",
-        "draft": "limited_chronological_paraphrase_reviewed_page_accepted_not_full_translation",
-        "materials": "not_created_no_independent_assigned_reading_body",
+        "notes": "visual_rebuild_B01_accepted",
+        "draft": "chronological_paraphrase_and_46_trace_panels",
+        "materials": "editorial_RFC3629_Sennrich2016_tiktoken_0.12.0",
         "video": "verified_header_accepted_captions_fully_read_not_audio_verified",
-        "page": "notes_and_draft_accepted_desktop_mobile_P2",
-        "sourceRead": "All1509 cues and762-line Python source read; selected trace fields only. See p2-lec01 fragment and reading-log."
+        "page": "B01_three_tabs_desktop_mobile_header_no_originals_fallback_checked",
+        "sourceRead": "1509 cues, 617 trace events, 52 speech intervals. 14 private handout images and 32 original state diagrams. See visual-rebuild/B01/A/review.txt."
       },
       "bridge01": {
         "kind": "editorial_bridge",
         "metadata": "registered",
-        "notes": "written_reviewed_page_accepted",
+        "notes": "visual_rebuild_B05_accepted",
         "draft": "not_applicable_no_official_classroom",
-        "materials": "no_separate_reading_assigned_in_P1",
+        "materials": "not_applicable",
         "video": "not_applicable",
-        "page": "notes_accepted_desktop_mobile_P2"
+        "page": "B05_desktop_accepted_tensor_axes_example_executed_on_CPU"
       },
       "bridge05": {
         "kind": "editorial_bridge",
         "metadata": "registered",
-        "notes": "written_reviewed_page_accepted",
+        "notes": "visual_rebuild_B06_accepted",
         "draft": "not_applicable_no_official_classroom",
-        "materials": "no_separate_reading_assigned_in_P1",
+        "materials": "not_applicable",
         "video": "not_applicable",
-        "page": "notes_accepted_desktop_mobile_P2"
+        "page": "B06_desktop_public_and_local_storage_examples_executed"
       },
       "bridge07": {
         "kind": "editorial_bridge",
         "metadata": "registered",
-        "notes": "written_reviewed_page_accepted",
+        "notes": "visual_rebuild_B06_accepted",
         "draft": "not_applicable_no_official_classroom",
-        "materials": "no_separate_reading_assigned_in_P1",
+        "materials": "not_applicable",
         "video": "not_applicable",
-        "page": "notes_accepted_desktop_mobile_P2"
+        "page": "B06_desktop_public_and_local_precision_examples_executed"
       },
       "bridge08": {
         "kind": "editorial_bridge",
         "metadata": "registered",
-        "notes": "written_reviewed_page_accepted",
+        "notes": "visual_rebuild_B06_accepted",
         "draft": "not_applicable_no_official_classroom",
-        "materials": "no_separate_reading_assigned_in_P1",
+        "materials": "not_applicable",
         "video": "not_applicable",
-        "page": "notes_accepted_desktop_mobile_P2"
+        "page": "B06_desktop_public_and_local_budget_and_CPU_timer_checked"
       },
       "lec02": {
         "kind": "official",
         "metadata": "source_checked",
-        "notes": "written_reviewed_page_accepted",
-        "draft": "limited_chronological_paraphrase_reviewed_page_accepted_not_full_translation",
-        "materials": "not_created_no_independent_assigned_reading_body",
+        "notes": "visual_rebuild_B01_accepted",
+        "draft": "chronological_paraphrase_and_53_recording_trace_panels",
+        "materials": "editorial_einops_0.8.2_and_PyTorch_2.15",
         "video": "verified_header_accepted_captions_fully_read_not_audio_verified",
-        "page": "notes_and_draft_accepted_desktop_mobile_P2",
-        "sourceRead": "All1425 cues and881-line recording embedded Python read; current source diff only, not entire trace event stream. Classroom self-corrections distinguished from editorial explanation."
+        "page": "B01_three_tabs_desktop_mobile_header_no_originals_fallback_checked",
+        "sourceRead": "1425 cues, 49 speech intervals. Recording trace (992 events), embedded 881-line source, selected variable values and original illustrations. See visual-rebuild/B01/B/review.txt."
       },
       "bridge03": {
         "kind": "editorial_bridge",
         "metadata": "registered",
-        "notes": "written_reviewed_page_accepted",
+        "notes": "visual_rebuild_B05_accepted",
         "draft": "not_applicable_no_official_classroom",
-        "materials": "no_separate_reading_assigned_in_P1",
+        "materials": "not_applicable",
         "video": "not_applicable",
-        "page": "notes_accepted_desktop_mobile_P3"
+        "page": "B05_desktop_accepted_autograd_examples_executed_on_CPU"
       },
       "bridge06": {
         "kind": "editorial_bridge",
         "metadata": "registered",
-        "notes": "written_reviewed_page_accepted",
+        "notes": "visual_rebuild_B06_accepted",
         "draft": "not_applicable_no_official_classroom",
-        "materials": "no_separate_reading_assigned_in_P1",
+        "materials": "not_applicable",
         "video": "not_applicable",
-        "page": "notes_accepted_desktop_mobile_P3"
+        "page": "B06_desktop_public_and_local_masks_and_evaluation_checked"
       },
       "lec03": {
         "kind": "official",
         "metadata": "source_checked",
-        "notes": "written_reviewed_page_accepted",
-        "draft": "limited_classroom_paraphrase_reviewed_page_accepted_not_full_translation",
-        "materials": "paper01_paper02_specified_core_independent_close_reading_accepted",
+        "notes": "accepted_sample_unchanged",
+        "draft": "accepted_sample_unchanged_67_PDF_pages",
+        "materials": "B01_paper01_paper02_scoped_reading_14_reels_62_steps",
         "video": "verified_header_accepted_captions_fully_read_not_audio_verified",
-        "page": "notes_draft_materials_accepted_desktop_mobile_P3",
-        "sourceRead": "All2020 cues and801 extracted handout lines; five selected handout pages viewed. Full timeline navigation with gaps/INAUDIBLE and post-term handout conflicts separated; no audio/frame audit."
+        "page": "B01_three_tabs_desktop_mobile_header_no_originals_fallback_checked",
+        "sourceRead": "2020 cues; preview samples on pp.2–67, not p.1. Rechecked paper equations including RoFormer (36). See visual-rebuild/B01/C/review.txt."
       },
       "ext01": {
         "kind": "editorial_extension",
         "metadata": "registered",
-        "notes": "written_reviewed_page_accepted",
+        "notes": "visual_rebuild_B06_accepted",
         "draft": "not_applicable_no_official_classroom",
-        "materials": "no_separate_reading_assigned_in_P1",
+        "materials": "not_applicable",
         "video": "not_applicable",
-        "page": "notes_accepted_desktop_mobile_P3"
+        "page": "B06_desktop_public_and_local_gradient_diagnostics_checked"
       },
       "ext02": {
         "kind": "editorial_extension",
         "metadata": "registered",
-        "notes": "written_reviewed_page_accepted",
+        "notes": "visual_rebuild_B06_accepted",
         "draft": "not_applicable_no_official_classroom",
-        "materials": "no_separate_reading_assigned_in_P1",
+        "materials": "not_applicable",
         "video": "not_applicable",
-        "page": "notes_accepted_desktop_mobile_P3"
+        "page": "B06_desktop_public_and_local_optimizer_examples_checked"
       },
       "lec04": {
         "kind": "official",
         "metadata": "source_checked",
-        "notes": "written_reviewed_page_accepted",
-        "draft": "limited_classroom_paraphrase_reviewed_page_accepted_not_full_translation",
-        "materials": "no_separate_reading_assigned_in_P1",
+        "notes": "visual_rebuild_B01_accepted",
+        "draft": "chronological_paraphrase_and_60_PDF_pages",
+        "materials": "editorial_Gated_Delta_Networks_Switch_Transformers_and_DeepSeek_V3",
         "video": "verified_header_accepted_captions_fully_read_not_audio_verified",
-        "page": "notes_and_draft_accepted_desktop_mobile_P3",
-        "sourceRead": "All1938 cues and502 extracted handout lines; eight selected handout pages viewed. Full timeline navigation with gaps/INAUDIBLE and conflicting MoE slide labels separated; no audio/frame audit."
+        "page": "B01_three_tabs_desktop_mobile_header_no_originals_fallback_checked",
+        "sourceRead": "1938 cues, 52 speech intervals; all 60 pages with representative previews. MoE slide conflicts checked against V3 v2. See visual-rebuild/B01/D/review.txt."
       },
       "ext03": {
         "kind": "editorial_extension",
         "metadata": "registered",
-        "notes": "written_reviewed_page_accepted",
+        "notes": "visual_rebuild_B06_accepted",
         "draft": "not_applicable_no_official_classroom",
-        "materials": "no_separate_reading_assigned_in_P1",
+        "materials": "not_applicable",
         "video": "not_applicable",
-        "page": "notes_accepted_desktop_mobile_P3"
+        "page": "B06_desktop_public_and_local_position_examples_checked"
       },
       "lec05": {
         "kind": "official",
         "metadata": "source_checked",
-        "notes": "complete_independent_notes_reviewed_page_accepted",
-        "draft": "limited_paraphrase_full_timeline_reviewed_page_accepted",
-        "materials": "no_separate_reading_assigned_in_P1",
-        "video": "verified_header_accepted_full_captions_read",
-        "page": "notes_and_draft_accepted_desktop_mobile_P4",
-        "sourceRead": "All1925 cues and535 extracted handout lines;5 selected PDF pages;not audio/frame verification"
+        "notes": "visual_rebuild_B02_accepted",
+        "draft": "chronological_paraphrase_and_55_PDF_pages",
+        "materials": "editorial_CUDA_13.5_NVIDIA_precision_and_TPU_architectures",
+        "video": "verified_header_accepted_captions_fully_read_not_audio_verified",
+        "page": "B02_three_tabs_desktop_mobile_header_no_originals_fallback_checked",
+        "sourceRead": "1925 cues, 49 speech intervals. 55 pages with representative previews; distinguish MXFP4 and NVFP4. See visual-rebuild/B02/A/review.txt."
       },
       "lec06": {
         "kind": "official",
         "metadata": "source_checked",
-        "notes": "complete_independent_notes_reviewed_page_accepted",
-        "draft": "limited_paraphrase_full_timeline_reviewed_page_accepted",
-        "materials": "paper03_paper04_specified_core_close_read_reviewed_page_accepted",
-        "video": "verified_header_accepted_full_captions_read",
-        "page": "notes_draft_materials_accepted_desktop_mobile_P4",
-        "sourceRead": "All1552 cues and745 source lines;post-term bandwidth revision separated;no code execution"
+        "notes": "visual_rebuild_B02_accepted",
+        "draft": "chronological_paraphrase_and_51_trace_panels",
+        "materials": "paper03_paper04_scoped_reading_online_state_IO_and_work_partitioning",
+        "video": "verified_header_accepted_captions_fully_read_not_audio_verified",
+        "page": "B02_three_tabs_desktop_mobile_header_no_originals_fallback_checked",
+        "sourceRead": "1552 cues, 32 speech intervals, 442 events. Classroom vs post-term bandwidth and timing changes separated. See visual-rebuild/B02/B/review.txt."
       },
       "ext05": {
         "kind": "editorial_extension",
         "metadata": "registered",
-        "notes": "complete_independent_notes_reviewed_page_accepted",
+        "notes": "visual_rebuild_B07_accepted",
         "draft": "not_applicable_no_official_classroom",
-        "materials": "no_separate_reading_assigned_in_P1",
+        "materials": "not_applicable",
         "video": "not_applicable",
-        "page": "notes_accepted_desktop_mobile_P4"
+        "page": "B07_desktop_public_and_local_attention_gradients_checked"
       },
       "ext06": {
         "kind": "editorial_extension",
         "metadata": "registered",
-        "notes": "complete_independent_notes_reviewed_page_accepted",
+        "notes": "visual_rebuild_B07_accepted",
         "draft": "not_applicable_no_official_classroom",
-        "materials": "no_separate_reading_assigned_in_P1",
+        "materials": "not_applicable",
         "video": "not_applicable",
-        "page": "notes_accepted_desktop_mobile_P4"
+        "page": "B07_desktop_public_and_local_timeline_checked"
       },
       "lec07": {
         "kind": "official",
         "metadata": "source_checked",
-        "notes": "complete_independent_notes_reviewed_page_accepted",
-        "draft": "limited_paraphrase_full_timeline_reviewed_page_accepted",
-        "materials": "no_separate_reading_assigned_in_P1",
-        "video": "verified_header_accepted_full_captions_read",
-        "page": "notes_and_draft_accepted_desktop_mobile_P4",
-        "sourceRead": "All1312 cues and619 source lines;teaching no-op trace not actual multi-rank execution"
+        "notes": "visual_rebuild_B02_accepted",
+        "draft": "chronological_paraphrase_and_54_trace_panels",
+        "materials": "editorial_PyTorch_2.9_DDP_NCCL_2.32.3",
+        "video": "verified_header_accepted_captions_fully_read_not_audio_verified",
+        "page": "B02_three_tabs_desktop_mobile_header_no_originals_fallback_checked",
+        "sourceRead": "1312 cues, 53 speech intervals; 633 events distinguished from multi-rank stdout. No matching preview for 5 panels. See visual-rebuild/B02/C/review.txt."
       },
       "lec08": {
         "kind": "official",
         "metadata": "source_checked",
-        "notes": "complete_independent_notes_reviewed_page_accepted",
-        "draft": "limited_paraphrase_full_timeline_reviewed_page_accepted",
-        "materials": "paper05_specified_core_close_read_reviewed_page_accepted",
-        "video": "verified_header_accepted_full_captions_read",
-        "page": "notes_draft_materials_accepted_desktop_mobile_P4",
-        "sourceRead": "All1870 cues and675 extracted handout lines;12 selected PDF pages;no audio/frame verification"
+        "notes": "visual_rebuild_B02_accepted",
+        "draft": "chronological_paraphrase_and_73_PDF_pages",
+        "materials": "paper05_scoped_reading_ZeRO_ownership_transfer_and_peak_usage",
+        "video": "verified_header_accepted_captions_fully_read_not_audio_verified",
+        "page": "B02_three_tabs_desktop_mobile_header_no_originals_fallback_checked",
+        "sourceRead": "1870 cues, 67 speech intervals. 73 pages with previews; additional EP views not present in the fixed PDF. See visual-rebuild/B02/D/review.txt."
       },
       "ext07": {
         "kind": "editorial_extension",
         "metadata": "registered",
-        "notes": "complete_independent_notes_reviewed_page_accepted",
+        "notes": "visual_rebuild_B07_accepted",
         "draft": "not_applicable_no_official_classroom",
-        "materials": "no_separate_reading_assigned_in_P1",
+        "materials": "not_applicable",
         "video": "not_applicable",
-        "page": "notes_accepted_desktop_mobile_P4"
+        "page": "B07_desktop_public_and_local_collectives_checked"
       },
       "ext08": {
         "kind": "editorial_extension",
         "metadata": "registered",
-        "notes": "complete_independent_notes_reviewed_page_accepted",
+        "notes": "visual_rebuild_B07_accepted",
         "draft": "not_applicable_no_official_classroom",
-        "materials": "no_separate_reading_assigned_in_P1",
+        "materials": "not_applicable",
         "video": "not_applicable",
-        "page": "notes_accepted_desktop_mobile_P4"
+        "page": "B07_desktop_public_and_local_resharding_checked"
       },
       "ext09": {
         "kind": "editorial_extension",
         "metadata": "registered",
-        "notes": "complete_independent_notes_reviewed_page_accepted",
+        "notes": "visual_rebuild_B07_accepted",
         "draft": "not_applicable_no_official_classroom",
-        "materials": "no_separate_reading_assigned_in_P1",
+        "materials": "not_applicable",
         "video": "not_applicable",
-        "page": "notes_accepted_desktop_mobile_P4"
+        "page": "B07_desktop_public_and_local_moe_routing_checked"
       },
       "lec09": {
         "kind": "official",
         "metadata": "source_checked",
-        "notes": "complete_independent_notes_reviewed_page_accepted",
-        "draft": "limited_classroom_paraphrase_full_caption_track_read_reviewed_page_accepted",
-        "materials": "Chinchilla_specified_core_independent_close_reading_reviewed_page_accepted",
-        "video": "verified_header_accepted_full_caption_track_read",
-        "page": "notes_draft_materials_accepted_desktop_mobile_P5",
-        "sourceRead": "All1812 cues and548 source lines;6 selected lecture-PDF pages;Chinchilla specified core and declared selections;no audio verification"
+        "notes": "visual_rebuild_B03_accepted",
+        "draft": "chronological_paraphrase_and_57_PDF_pages",
+        "materials": "paper06_Chinchilla_v1_scoped_reading_budget_fits_and_deployment",
+        "video": "verified_header_accepted_captions_fully_read_not_audio_verified",
+        "page": "B03_three_tabs_desktop_mobile_header_no_originals_fallback_checked",
+        "sourceRead": "1812 cues, 57 speech intervals. All 57 pages with sampled views. Preserve N/D reversal and correction. See visual-rebuild/B03/A/review.txt."
       },
       "lec10": {
         "kind": "official",
         "metadata": "source_checked",
-        "notes": "complete_independent_notes_reviewed_page_accepted",
-        "draft": "limited_classroom_paraphrase_full_caption_track_read_reviewed_page_accepted",
-        "materials": "PagedAttention_specified_core_authorized_translation_reviewed_page_accepted",
-        "video": "verified_header_accepted_full_caption_track_read",
-        "page": "notes_draft_materials_accepted_desktop_mobile_P5",
-        "sourceRead": "All1509 cues and611 source lines;selected upstream trace nodes separately recorded;PagedAttention specified core;no audio or code execution"
+        "notes": "visual_rebuild_B03_accepted",
+        "draft": "chronological_paraphrase_and_70_trace_panels",
+        "materials": "paper07_PagedAttention_v1_CC_BY_4.0_selected_sections_retained_with_editorial_diagrams",
+        "video": "verified_header_accepted_captions_fully_read_not_audio_verified",
+        "page": "B03_three_tabs_desktop_mobile_header_no_originals_fallback_checked",
+        "sourceRead": "1509 cues, 72 speech intervals, 437 events. Steps 12 and 48 differ from 2026-04-29; no matching preview details for four panels. See visual-rebuild/B03/B/review.txt."
       },
       "ext04": {
         "kind": "editorial_extension",
         "metadata": "registered",
-        "notes": "complete_independent_notes_reviewed_page_accepted",
+        "notes": "visual_rebuild_B06_accepted",
         "draft": "not_applicable_no_official_classroom",
-        "materials": "no_separate_reading_assigned_in_P1",
+        "materials": "not_applicable",
         "video": "not_applicable",
-        "page": "notes_accepted_desktop_mobile_P4"
+        "page": "B06_desktop_public_and_local_attention_budget_checked"
       },
       "ext10": {
         "kind": "editorial_extension",
         "metadata": "registered",
-        "notes": "complete_independent_notes_reviewed_page_accepted",
+        "notes": "visual_rebuild_B07_accepted",
         "draft": "not_applicable_no_official_classroom",
-        "materials": "no_separate_reading_assigned_in_P1",
+        "materials": "not_applicable",
         "video": "not_applicable",
-        "page": "notes_accepted_desktop_mobile_P5"
+        "page": "B07_desktop_public_and_local_kv_and_queue_checked"
       },
       "lec11": {
         "kind": "official",
         "metadata": "source_checked",
-        "notes": "complete_independent_notes_reviewed_page_accepted",
-        "draft": "limited_classroom_paraphrase_full_caption_track_read_reviewed_page_accepted",
-        "materials": "no_separate_reading_assigned_in_P1",
-        "video": "verified_header_accepted_full_caption_track_read",
-        "page": "notes_draft_accepted_desktop_mobile_P5",
-        "sourceRead": "All1808 cues and455 source lines;14 selected lecture-PDF pages;no audio verification or claim that post-term handout equals recording"
+        "notes": "visual_rebuild_B03_accepted",
+        "draft": "chronological_paraphrase_and_58_PDF_pages",
+        "materials": "editorial_Haegele_cooldown_v3_and_Yang_Tensor_Programs_V_v2",
+        "video": "verified_header_accepted_captions_fully_read_not_audio_verified",
+        "page": "B03_three_tabs_desktop_mobile_header_no_originals_fallback_checked",
+        "sourceRead": "1808 cues, 54 speech intervals. All 58 pages and representative samples, distinguish muted words and caption gaps. See visual-rebuild/B03/C/review.txt."
       },
       "ext12": {
         "kind": "editorial_extension",
         "metadata": "registered",
-        "notes": "complete_independent_notes_reviewed_page_accepted",
+        "notes": "visual_rebuild_B08_accepted",
         "draft": "not_applicable_no_official_classroom",
-        "materials": "no_separate_reading_assigned_in_P1",
+        "materials": "not_applicable",
         "video": "not_applicable",
-        "page": "notes_accepted_desktop_mobile_P5"
+        "page": "B08_desktop_public_and_local_extrapolation_checked"
       },
       "lec12": {
         "kind": "official",
         "metadata": "source_checked",
-        "notes": "complete_independent_notes_reviewed_page_accepted",
-        "draft": "limited_classroom_paraphrase_full_caption_track_read_reviewed_page_accepted",
-        "materials": "no_separate_reading_assigned_in_P1",
-        "video": "verified_header_accepted_full_caption_track_read",
-        "page": "notes_draft_accepted_desktop_mobile_P5",
-        "sourceRead": "All1376 cues and394 source lines;selected original trace-rendering excerpts;no audio verification"
+        "notes": "visual_rebuild_B03_accepted",
+        "draft": "chronological_paraphrase_and_76_trace_panels",
+        "materials": "editorial_HELM_MT_Bench_position_calibration_contamination_and_agent_benchmarks",
+        "video": "verified_header_accepted_captions_fully_read_not_audio_verified",
+        "page": "B03_three_tabs_desktop_mobile_header_no_originals_fallback_checked",
+        "sourceRead": "1376 cues, 55 speech intervals, 313 events. Step 48 and 54 notation checked, sensitive details obscured in local plates. See visual-rebuild/B03/D/review.txt."
       },
       "lec13": {
         "kind": "official",
         "metadata": "source_checked",
-        "notes": "accepted_original_synthesis",
-        "draft": "accepted_limited_caption_based_paraphrase",
-        "materials": "no_separate_reading_assigned_in_P1",
-        "video": "verified_82:01_header_desktop_mobile_and_actual_new_tab_click",
-        "page": "accepted_P6_desktop_mobile",
-        "sourceRead": "All1419 cues and fixed lecture text;21 internal >2s gaps recorded;no audio/frame verification. p6-lec13/reading-log.json"
+        "notes": "visual_rebuild_B04_accepted",
+        "draft": "chronological_paraphrase_and_90_trace_panels",
+        "materials": "editorial_Common_Crawl_WARC_1_1_and_Gopher_v2",
+        "video": "verified_header_accepted_captions_fully_read_not_audio_verified",
+        "page": "B04_three_tabs_desktop_mobile_header_no_originals_fallback_checked",
+        "sourceRead": "1419 cues; 21 internal gaps over 2s; 489 events, 18 pictures across 17 events. April 2026 archive compared with classroom and handout. See visual-rebuild/B04/A/review.txt."
       },
       "lec14": {
         "kind": "official",
         "metadata": "source_checked",
-        "notes": "accepted_original_synthesis",
-        "draft": "accepted_limited_caption_based_paraphrase",
-        "materials": "accepted_FineWeb_v2_DCLM_v4_complete_designated_core_translations_not_whole_papers",
-        "video": "verified_84:46_header_desktop_mobile_and_actual_new_tab_click",
-        "page": "accepted_P6_desktop_mobile",
-        "sourceRead": "All1448 cues and fixed lecture text;36 internal >2s gaps recorded;no audio/frame verification. Paper cores and18 visual PDF pages recorded separately. p6-lec14/reading-log.json;p6-papers/reading-updates.json"
+        "notes": "visual_rebuild_B04_accepted",
+        "draft": "chronological_paraphrase_and_82_trace_panels",
+        "materials": "FineWeb_v2_and_DCLM_v4_licensed_core_translations_and_diagrams",
+        "video": "verified_header_new_tab_and_captions_fully_read_not_audio_verified",
+        "page": "B04_three_tabs_desktop_mobile_header_no_originals_fallback_checked",
+        "sourceRead": "1448 cues; 36 internal gaps over 2s; 406 events. Core translations retained in order. See visual-rebuild/B04/B/review.txt and lec14-translation-ordered.json."
       },
       "ext13": {
         "kind": "editorial_extension",
         "metadata": "registered",
-        "notes": "accepted_original_data_recipe_and_contamination_audit_synthesis",
+        "notes": "visual_rebuild_B08_accepted",
         "draft": "not_applicable_no_official_classroom",
-        "materials": "no_separate_reading_assigned_in_P1",
+        "materials": "not_applicable",
         "video": "not_applicable",
-        "page": "accepted_P6_desktop_mobile"
+        "page": "B08_desktop_public_and_local_data_audit_checked"
       },
       "lec15": {
         "kind": "official",
         "metadata": "source_checked",
-        "notes": "complete_independent_notes_reviewed_page_accepted",
-        "draft": "limited_independent_paraphrase_and_full_timeline_reviewed_page_accepted_not_full_translation",
-        "materials": "DPO_specified_core_authorized_translation_reviewed_page_accepted",
-        "video": "official_header_default_notes_and_duration_accepted_P7",
-        "page": "accepted_P7_desktop_1440_mobile390",
-        "sourceRead": "1872 cues fully read;lecture_15.pdf_text622lines;selected visual pages and limits in sources/p7-lec15/reading-log.json;no audio verification"
+        "notes": "visual_rebuild_B04_accepted",
+        "draft": "chronological_paraphrase_and_65_pdf_pages",
+        "materials": "DPO_v3_licensed_core_translation_and_diagrams",
+        "video": "verified_header_accepted_captions_fully_read_not_audio_verified",
+        "page": "B04_three_tabs_desktop_mobile_header_no_originals_fallback_checked",
+        "sourceRead": "1872 cues; 6 internal gaps over 2s; 65 physical pages incl. the skipped p63. DPO main sign checked against A.4 and B. See visual-rebuild/B04/C/review.txt and lec15-translation-ordered.json."
       },
       "ext11": {
         "kind": "editorial_extension",
         "metadata": "registered",
-        "notes": "complete_independent_notes_reviewed_page_accepted",
+        "notes": "visual_rebuild_B07_accepted",
         "draft": "not_applicable_no_official_classroom",
-        "materials": "LoRA_specified_core_independent_reading_and_QLoRA_specified_core_authorized_translation_reviewed_page_accepted",
+        "materials": "paper10_LoRA_v2_independent_reading_and_paper11_QLoRA_v1_CC_BY_4.0_authorized_core_with_editorial_diagrams",
         "video": "not_applicable",
-        "page": "notes_materials_accepted_desktop_mobile_P5"
+        "page": "B07_desktop_public_and_local_notes_materials_gradients_and_NF4_checked"
       },
       "lec16": {
         "kind": "official",
         "metadata": "source_checked",
-        "notes": "complete_independent_notes_reviewed_page_accepted",
-        "draft": "limited_independent_paraphrase_and_full_timeline_reviewed_page_accepted_not_full_translation",
-        "materials": "DeepSeekMath_and_R1_specified_core_independent_reading_reviewed_page_accepted",
-        "video": "official_header_default_notes_and_duration_accepted_P7",
-        "page": "accepted_P7_desktop_1440_mobile390",
-        "sourceRead": "1687 cues fully read;lecture_16.pdf_text554lines;selected visual pages and limits in sources/p7-lec16/reading-log.json;no audio verification"
+        "notes": "visual_rebuild_B04_accepted",
+        "draft": "chronological_paraphrase_and_61_pdf_pages",
+        "materials": "DeepSeekMath_v3_and_DeepSeek_R1_2026_v2_independent_reading_and_diagrams",
+        "video": "verified_header_accepted_captions_fully_read_not_audio_verified",
+        "page": "B04_three_tabs_desktop_mobile_header_no_originals_fallback_checked",
+        "sourceRead": "1687 cues; 9 internal gaps over 2s; 61 physical pages. No unambiguous preview match for p10. Verified loss denominators, R1 stages and sampling conventions. See visual-rebuild/B04/D/review.txt."
       },
       "ext14": {
         "kind": "editorial_extension",
         "metadata": "registered",
-        "notes": "accepted_original_unified_posttraining_objective_tutorial",
+        "notes": "visual_rebuild_B08_accepted",
         "draft": "not_applicable_no_official_classroom",
-        "materials": "no_separate_reading_assigned_in_P1",
+        "materials": "not_applicable",
         "video": "not_applicable",
-        "page": "accepted_P7_desktop_mobile"
+        "page": "B08_desktop_public_and_local_policy_gradients_checked"
       },
       "ext16": {
         "kind": "editorial_extension",
         "metadata": "registered",
-        "notes": "accepted_original_evidence_reading_method_with_scoped_primary_examples",
+        "notes": "visual_rebuild_B08_accepted",
         "draft": "not_applicable_no_official_classroom",
-        "materials": "no_separate_reading_assigned_in_P1",
+        "materials": "not_applicable",
         "video": "not_applicable",
-        "page": "accepted_P8_desktop1440_mobile390"
+        "page": "B08_desktop_public_and_local_reports_and_static_code_checked"
       },
       "lec17": {
         "kind": "official",
         "metadata": "source_checked",
-        "notes": "complete_independent_notes_reviewed_page_accepted",
-        "draft": "limited_independent_paraphrase_and_full_timeline_reviewed_page_accepted_not_full_translation",
-        "materials": "CLIP_independent_core_and_LLaVA_authorized_core_translation_reviewed_page_accepted",
-        "video": "official_header_default_notes_and_duration_accepted_P7",
-        "page": "accepted_P7_desktop_1440_mobile390",
-        "sourceRead": "1264 cues fully read;lecture_17.py302lines_and230trace_renderings;selected visual pages and limits in sources/p7-lec17/reading-log.json;no audio verification"
+        "notes": "visual_rebuild_B05_accepted",
+        "draft": "chronological_paraphrase_and_62_trace_cards",
+        "materials": "CLIP_v1_independent_core_and_LLaVA_v2_authorized_core_translation_retained",
+        "video": "verified_header_accepted_captions_fully_read_not_audio_verified",
+        "page": "B05_three_tabs_desktop_mobile_header_no_originals_fallback_checked",
+        "sourceRead": "1264 cues, 72 sections, 29 internal gaps over 2s. 235 trace events including 32 image events. LLaVA v2 Tables 2 and 14 and Qwen2-VL v2 section 2.1 checked. See visual-rebuild/B05/A/review.txt."
       },
       "ext15": {
         "kind": "editorial_extension",
         "metadata": "registered",
-        "notes": "accepted_original_multimodal_connector_tutorial",
+        "notes": "visual_rebuild_B08_accepted",
         "draft": "not_applicable_no_official_classroom",
-        "materials": "no_separate_reading_assigned_in_P1",
+        "materials": "not_applicable",
         "video": "not_applicable",
-        "page": "accepted_P7_desktop_mobile"
+        "page": "B08_desktop_public_and_local_multimodal_interfaces_checked"
       },
       "lec18": {
         "kind": "official_guest",
-        "metadata": "2026-11-15_official_source_recheck_completed",
+        "metadata": "2026-12-30_official_source_recheck_completed",
         "notes": "not_created_missing_classroom_source",
         "draft": "not_created_missing_classroom_source",
         "materials": "no_reliable_guest_reading_identified",
-        "video": "not_found_official_sources_reconfirmed_P8",
+        "video": "no_verified_Spring_2026_recording",
         "page": "no_unverified_video_header_or_placeholder_body",
-        "sourceRead": "Current homepage and all18 public playlist entries checked;one targeted public search found no new official classroom source. See sources/p8-shared/guest-recheck.json."
+        "sourceRead": "2026-12-30: checked all 19 course rows, 425 paths in the complete official tree, all 18 Stanford Online entries and the Dan Fu watch page. See sources/visual-rebuild/guest-recheck.json."
       },
       "lec19": {
         "kind": "official_guest",
         "metadata": "official_identity_and_full_caption_topic_checked",
-        "notes": "complete_independent_notes_reviewed_page_accepted",
-        "draft": "limited_eight_window_paraphrase_and_full_navigation_accepted_not_full_translation",
-        "materials": "not_created_no_verified_external_reading",
-        "video": "official_header71:40_default_notes_and_actual_new_tab_clicks_accepted_P8",
-        "page": "accepted_P8_desktop1440_mobile390",
-        "sourceRead": "All1533 cues read;40 sections and19 internal gaps>2s recorded. Main independently read304 cues. No audio/frame/Parcae-equation verification;no guest handout."
+        "notes": "visual_rebuild_B05_accepted",
+        "draft": "chronological_paraphrase_and_94_timed_classroom_previews_no_official_handout",
+        "materials": "editorial_CPD_Preble_v2_Megakernel_and_Parcae_v1_readings",
+        "video": "verified_header_71:40_actual_new_tab_accepted_captions_fully_read_not_audio_verified",
+        "page": "B05_three_tabs_desktop_mobile_header_no_originals_fallback_checked",
+        "sourceRead": "1533 cues, 69 sections, 19 internal gaps over 2s. Main independently sampled 481 cues and checked all 94 chosen previews against the official video at nominal sample times. Parcae v1 and injection code checked, no model run. See visual-rebuild/B05/B/review.txt."
       }
     },
     "labs": {
@@ -577,14 +613,14 @@
     {
       "id": "lec18-recording",
       "scope": "lec18",
-      "detail": "2026-11-15 P8一次官方新发布核查：官网仍仅列姓名，官方18条公共录像是L01–L17与Dan Fu/L19；一次针对性检索未发现Daniel Selsam对应课堂。ID/时长/字幕/主题未知，不创建占位正文、不用Dan Fu或2025替代，不宣称全网不存在。",
-      "evidence": "p8-shared/guest-recheck.json"
+      "detail": "2026-12-30 当季课表第 18 讲只列 Daniel Selsam 和日期。Stanford Online 的 18 条公开视频为 L01–17 及 Dan Fu 的 L19；定向补查也未找到对应课堂。主题、ID、时长和字幕未知，不用其他讲次或年份替代。",
+      "evidence": "visual-rebuild/guest-recheck.json"
     },
     {
       "id": "guest-handouts",
       "scope": "lec18–lec19",
-      "detail": "P8当前课表仍无两位嘉宾讲义链接；此前固定仓库树无对应文件。不把公开论文冒充课堂讲义，不推断全网不存在。",
-      "evidence": "p8-shared/guest-recheck.json;p1-lectures/variant-audit.json"
+      "detail": "2026-12-30 两位嘉宾的课表资料栏仍为空；官方 main 的完整树 de53a9f97 未列对应讲义。论文和画面抽样不代替正式讲义。",
+      "evidence": "visual-rebuild/guest-recheck.json;p1-lectures/variant-audit.json"
     },
     {
       "id": "translation-permissions",
@@ -593,13 +629,13 @@
     },
     {
       "id": "reading-and-assets",
-      "detail": "P2–P8全读L01–L17及L19字幕，累计29279 cues，未核音或观看课堂画面；L18缺失。16篇仅指定核心及登记选读，不称全文精读。P8 Main读5页新正文、304 cues、DPO/R1/A5原文选段及完整模型/数据卡；ext16作者复看4原PDF页。原件/模型/数据不随站点发布，不是完整离线包。",
-      "evidence": "P8-REVIEW.txt;p8-shared/source-spotcheck.json;p8-lec19/reading-log.json;p8-ext16/reading-updates.json;prior P2–P7 records"
+      "detail": "18 条已发布录像的字幕按时序核读；画面取自正式讲义或当季原站的抽样预览，不等于逐帧通看或逐句听校。抽样之间的切换时间未知，无字幕处不推断静音。16 篇论文按登记的核心范围与选读处理，不称整篇精读。未取得公开授权的课件与预览、模型和数据不随站点发布。",
+      "evidence": "visual-rebuild/classroom-coverage.json;visual-rebuild/B05/lec19-preview-pairs.json;reading-map.json"
     },
     {
       "id": "post-term-lecture-revision",
-      "detail": "课堂讲义固定提交2026-09-12晚于学期，L06存在课后修订；L02当前与recording trace分别登记，不能混时间轴。",
-      "evidence": "p1-lectures/variant-audit.json"
+      "detail": "课堂讲义固定提交 2026-09-12 晚于学期；L02 当前版与录制版分开，L06 有课后修订。L10 的 4 月 29 日版与 5 月 2 日修订后版本在事件 12、48 不同，后者将 G 组改为 K 组。译稿按课堂先保留原问题和追问。",
+      "evidence": "p1-lectures/variant-audit.json;visual-rebuild/B03/B/evidence.json"
     },
     {
       "id": "a5-stale-optional-url",
@@ -623,7 +659,7 @@
     },
     {
       "id": "cluster-and-dependencies",
-      "detail": "Modal课程workspace仅enrolled students。通用指南建议并发≤3GPU与作业多卡配置须staff协调；依赖隔离，尚无安装/训练/性能实测；不启动收费计算。",
+      "detail": "Modal 课程工作区仅供注册学生。通用并发建议和作业多卡配置须与课程方协调。小型 CPU 算例使用独立环境，不等于安装作业环境或完成训练、GPU 性能验证；未启动收费计算。",
       "evidence": "p1-shared/policy-audit.json"
     },
     {
@@ -633,11 +669,11 @@
     },
     {
       "id": "source-backup-boundary",
-      "detail": "GitHub提交轻量清单/计划/审核/获取脚本，不提交许可不明全文、PDF/字幕大文件；本地采集不等于远端备份，新克隆须按固定URL重取。",
+      "detail": "原件、字幕、课堂预览和本机审阅证据不随本次公开提交发布。新克隆可读自绘图与译注、使用页底原始链接，不能把站点当作课程原件的离线镜像。",
       "evidence": "P1-REVIEW.txt"
     }
   ],
-  "verification": {
+  "p8Verification": {
     "status": "passed_P8_content_build_and_page_acceptance_with_documented_gaps",
     "date": "2026-11-15",
     "evidence": "sources/p8-acceptance.json",
@@ -647,7 +683,7 @@
     "videoAcceptance": "L19 official71:40 header/defaultnotes accepted atboth widths;actual desktop andmobile clicks opened9EEm4iMAF5s in newtabs and preserved reading page. See sources/p8-shared/page-check.json.",
     "courseExperimentExecution": "not_run"
   },
-  "nextStage": {
+  "p8NextStage": {
     "id": null,
     "state": "course_production_closed_with_documented_gaps_no_automatic_next_batch",
     "autoStart": false
@@ -674,7 +710,7 @@
   "p8Review": "sources/P8-REVIEW.txt",
   "p8Publication": "sources/p8-publication-record.json",
   "catalogDecision": "Keep active,not done:one scheduled guest classroom remains unavailable;content production is not learner progress or experiment completion.",
-  "latestAttempt": {
+  "p8Attempt": {
     "phase": "P8",
     "date": "2026-11-15",
     "status": "three_exact_model_workers_completed_Main_local_acceptance_passed",

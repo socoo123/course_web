@@ -1,31 +1,43 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 560" role="img" aria-labelledby="title desc">
-<style>:root{color-scheme:light dark;--fg:CanvasText;--muted:CanvasText;--border:CanvasText;color:var(--fg)}</style>
-  <title id="title">FlashAttention-2 前后向的读写所有权</title>
-  <desc id="desc">前向不同线程块读取相同键值，各自拥有查询行输出。论文后向不同键列块各自拥有键值梯度，却对共同的查询梯度贡献，因此需要安全累加。原创依赖图，不是性能测量。</desc>
-  <defs>
-    <marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8" fill="var(--fg, currentColor)"/></marker>
-  </defs>
-  <g font-family="system-ui, sans-serif" fill="var(--fg, currentColor)" font-size="22">
-    <text x="24" y="34" font-weight="700">前向：输出按查询行分开</text>
-    <rect x="195" y="58" width="250" height="52" rx="9" fill="none" stroke="var(--border, currentColor)" stroke-width="2"/>
-    <text x="320" y="92" text-anchor="middle">共同读取 K / V</text>
-    <path d="M250 111 L154 160 M390 111 L486 160" fill="none" stroke="var(--fg, currentColor)" stroke-width="2" marker-end="url(#arrow)"/>
-    <rect x="24" y="170" width="270" height="82" rx="9" fill="none" stroke="var(--c1, currentColor)" stroke-width="3"/>
-    <rect x="346" y="170" width="270" height="82" rx="9" fill="none" stroke="var(--c2, currentColor)" stroke-width="3"/>
-    <text x="159" y="204" text-anchor="middle">线程块 A：Q 的行块 A</text>
-    <text x="159" y="235" text-anchor="middle">独占 O 的行块 A</text>
-    <text x="481" y="204" text-anchor="middle">线程块 B：Q 的行块 B</text>
-    <text x="481" y="235" text-anchor="middle">独占 O 的行块 B</text>
-    <path d="M24 281 H616" stroke="var(--border, currentColor)" stroke-width="2"/>
-    <text x="24" y="318" font-weight="700">后向：列块共享查询梯度的写入</text>
-    <rect x="24" y="345" width="270" height="82" rx="9" fill="none" stroke="var(--c1, currentColor)" stroke-width="3"/>
-    <rect x="346" y="345" width="270" height="82" rx="9" fill="none" stroke="var(--c2, currentColor)" stroke-width="3"/>
-    <text x="159" y="379" text-anchor="middle">线程块 A：K/V 列块 A</text>
-    <text x="159" y="410" text-anchor="middle">独占 dK / dV 的 A 行</text>
-    <text x="481" y="379" text-anchor="middle">线程块 B：K/V 列块 B</text>
-    <text x="481" y="410" text-anchor="middle">独占 dK / dV 的 B 行</text>
-    <path d="M159 428 L260 478 M481 428 L380 478" fill="none" stroke="var(--fg, currentColor)" stroke-width="2" marker-end="url(#arrow)"/>
-    <rect x="147" y="487" width="346" height="52" rx="9" fill="none" stroke="var(--warning, currentColor)" stroke-width="3"/>
-    <text x="320" y="521" text-anchor="middle">共同累加 dQ：不可覆盖彼此</text>
-  </g>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 386" width="460" height="386" role="img" aria-labelledby="name detail">
+<title id="name">把同一张表横切或竖切</title><desc id="detail">左边按查询行分工，各自产生输出。右边按键列分工，各自有键和值的梯度，却都能碰到同一行的查询梯度。</desc>
+<g font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',sans-serif" style="font-variant-numeric:tabular-nums">
+<rect x="0" y="0" width="460" height="386" rx="14" fill="#fafbfd" />
+<text x="20" y="36.05" text-anchor="start" font-size="23" font-weight="700" fill="#192e43">同一张表 · 两种所有权</text>
+<text x="440" y="33.95" text-anchor="end" font-size="17" font-weight="500" fill="#506579">甲、乙为块</text>
+<text x="117" y="81.65" text-anchor="middle" font-size="19" font-weight="650" fill="#192e43">前向 · 按行</text>
+<text x="335" y="81.65" text-anchor="middle" font-size="19" font-weight="650" fill="#192e43">后向 · 按列</text>
+<rect x="21.5" y="120.5" width="51" height="51" rx="6" fill="#e2edff" />
+<text x="47" y="152.65" text-anchor="middle" font-size="19" font-weight="650" fill="#2157a6">甲</text>
+<rect x="78.5" y="120.5" width="51" height="51" rx="6" fill="#e2edff" />
+<text x="104" y="152.65" text-anchor="middle" font-size="19" font-weight="650" fill="#2157a6">甲</text>
+<rect x="21.5" y="177.5" width="51" height="51" rx="6" fill="#eee7ff" />
+<text x="47" y="209.65" text-anchor="middle" font-size="19" font-weight="650" fill="#6541a2">乙</text>
+<rect x="78.5" y="177.5" width="51" height="51" rx="6" fill="#eee7ff" />
+<text x="104" y="209.65" text-anchor="middle" font-size="19" font-weight="650" fill="#6541a2">乙</text>
+<rect x="264" y="108" width="68" height="68" rx="6" fill="#e2edff" />
+<text x="298" y="148.65" text-anchor="middle" font-size="19" font-weight="650" fill="#2157a6">甲</text>
+<rect x="338" y="108" width="68" height="68" rx="6" fill="#eee7ff" />
+<text x="372" y="148.65" text-anchor="middle" font-size="19" font-weight="650" fill="#6541a2">乙</text>
+<rect x="264" y="182" width="68" height="68" rx="6" fill="#e2edff" />
+<text x="298" y="222.65" text-anchor="middle" font-size="19" font-weight="650" fill="#2157a6">甲</text>
+<rect x="338" y="182" width="68" height="68" rx="6" fill="#eee7ff" />
+<text x="372" y="222.65" text-anchor="middle" font-size="19" font-weight="650" fill="#6541a2">乙</text>
+<line x1="136" y1="146" x2="152.2" y2="146" stroke="#2157a6" stroke-width="2.5" stroke-linecap="round"/>
+<polygon points="157,146 149,141.44 149,150.56" fill="#2157a6"/>
+<rect x="161.5" y="126" width="67" height="40" rx="6" fill="#e2edff" />
+<text x="195" y="151.95" text-anchor="middle" font-size="17" font-weight="650" fill="#2157a6">O 上</text>
+<line x1="298" y1="260" x2="319.4" y2="278.83" stroke="#2157a6" stroke-width="2.5" stroke-linecap="round"/>
+<polygon points="323,282 320.01,273.29 313.98,280.14" fill="#2157a6"/>
+<line x1="136" y1="203" x2="152.2" y2="203" stroke="#6541a2" stroke-width="2.5" stroke-linecap="round"/>
+<polygon points="157,203 149,198.44 149,207.56" fill="#6541a2"/>
+<rect x="161.5" y="183" width="67" height="40" rx="6" fill="#eee7ff" />
+<text x="195" y="208.95" text-anchor="middle" font-size="17" font-weight="650" fill="#6541a2">O 下</text>
+<line x1="372" y1="260" x2="350.6" y2="278.83" stroke="#6541a2" stroke-width="2.5" stroke-linecap="round"/>
+<polygon points="347,282 356.02,280.14 349.99,273.29" fill="#6541a2"/>
+<rect x="34" y="289" width="166" height="38" rx="6" fill="#d9f4e9" />
+<text x="117" y="314.3" text-anchor="middle" font-size="18" font-weight="650" fill="#006b5e">各写自己的行</text>
+<rect x="260" y="289" width="150" height="38" rx="6" fill="#ffe7c8" />
+<text x="335" y="314.3" text-anchor="middle" font-size="18" font-weight="650" fill="#9e510b">共同加 dQ</text>
+<text x="230" y="363.65" text-anchor="middle" font-size="19" font-weight="650" fill="#006b5e">后向各管 dK、dV，一起写 dQ</text>
+</g>
 </svg>

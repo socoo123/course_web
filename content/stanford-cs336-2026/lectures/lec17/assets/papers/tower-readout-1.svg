@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="500" height="390" viewBox="0 0 500 390" role="img" aria-labelledby="ttl desc">
+<title id="ttl">同样两个数，为什么不一定读回 1？ · 先读两格</title>
+<desc id="desc">左边值是 0，右边是 2。若各给一半，左边贡献 0，右边贡献 1。</desc>
+<rect width="500" height="390" fill="#ffffff"/>
+<g font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-variant-numeric="tabular-nums">
+<text x="18" y="32.48" font-size="22" text-anchor="start" font-weight="650" fill="#1b354d">两个值，汇总一次还是两次？</text>
+<text x="482" y="30.78" font-size="17" text-anchor="end" font-weight="500" fill="#465d71">修改版 ResNet</text>
+<polyline points="17,49 483,49" fill="none" stroke="#6e879e" stroke-linejoin="round" stroke-linecap="round" stroke-width="1"/>
+<rect x="35" y="70" width="104" height="50" rx="6" fill="#1b354d" stroke="#1b354d" stroke-width="1.5"/>
+<text x="87" y="102.14" font-size="21" text-anchor="middle" font-weight="650" fill="#ffffff">值  0</text>
+<polyline points="141,97 188,132" fill="none" stroke="#547898" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.6"/>
+<polygon points="188,132 178.06,130.9 184.1,122.79" fill="#547898"/>
+<rect x="361" y="70" width="104" height="50" rx="6" fill="#1b354d" stroke="#1b354d" stroke-width="1.5"/>
+<text x="413" y="102.14" font-size="21" text-anchor="middle" font-weight="650" fill="#ffffff">值  2</text>
+<polyline points="359,97 312,132" fill="none" stroke="#547898" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.6"/>
+<polygon points="312,132 315.9,122.79 321.94,130.9" fill="#547898"/>
+<rect x="190" y="115.5" width="120" height="47" rx="6" fill="#e3edf6" stroke="#547898" stroke-width="1.5"/>
+<text x="250" y="145.8" font-size="20" text-anchor="middle" font-weight="650" fill="#1b354d">平均 1</text>
+<rect x="82" y="231" width="167" height="52" rx="4" fill="#1b354d" stroke="#1b354d" stroke-width="1.1"/>
+<text x="165.5" y="263.12" font-size="18" text-anchor="middle" font-weight="650" fill="#ffffff">0 × ½</text>
+<rect x="251" y="231" width="167" height="52" rx="4" fill="#076961" stroke="#076961" stroke-width="1.1"/>
+<text x="334.5" y="263.12" font-size="18" text-anchor="middle" font-weight="650" fill="#ffffff">2 × ½</text>
+<text x="250" y="313.12" font-size="18" text-anchor="middle" font-weight="650" fill="#1b354d">直接相加 = 1</text>
+<rect x="18" y="339" width="464" height="42" rx="6" fill="#d7f5ed" stroke="#198579" stroke-width="1.5"/>
+<text x="250" y="366.46" font-size="19" text-anchor="middle" font-weight="650" fill="#076961">平均池化：两个位置各一半</text>
+</g>
+</svg>

@@ -1,30 +1,45 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 830" role="img" aria-labelledby="title desc">
-<title id="title">数据、行为、当前和参考策略是四种不同角色</title>
-<desc id="desc">原创四角色账本。数据分布决定问题与示范，行为策略生成固定样本和旧log概率，当前策略产生可求导log概率，reference提供冻结比较锚点。重要性比用当前除行为，KL与DPO的比较用当前相对reference。冻结旧概率仍允许当前概率梯度。</desc>
-<style>:root{color-scheme:light dark;--fg:CanvasText;--border:CanvasText;color:var(--fg)}text{fill:var(--fg);font:17px system-ui,-apple-system,"PingFang SC",sans-serif}.h{font-size:20px;font-weight:700}.s{font-size:15px}.box,.line{fill:none;stroke:var(--border);stroke-width:1.6}.dash{stroke-dasharray:5 4}</style>
-<text class="h" x="22" y="34">同一权重快照，也可能有不同角色</text>
-<rect class="box" x="22" y="57" width="376" height="111" rx="8"/>
-<text class="h" x="40" y="89">① 数据分布 D</text>
-<text x="40" y="119">问题、示范或偏好对从哪里来？</text>
-<text class="s" x="40" y="146">固定数据不因当前参数改变采样概率</text>
-<rect class="box" x="22" y="190" width="376" height="111" rx="8"/>
-<text class="h" x="40" y="222">② 行为策略 μ / old</text>
-<text x="40" y="252">真正生成这批回答的分布</text>
-<text class="s" x="40" y="279">旧log概率冻结；更新后样本会变旧</text>
-<rect class="box" x="22" y="323" width="376" height="111" rx="8"/>
-<text class="h" x="40" y="355">③ 当前策略 πθ</text>
-<text x="40" y="385">在固定样本上重新计算log概率</text>
-<text class="s" x="40" y="412">这里保留梯度，优化器只更新这一支</text>
-<rect class="box" x="22" y="456" width="376" height="111" rx="8"/>
-<text class="h" x="40" y="488">④ 参考策略 q / ref</text>
-<text x="40" y="518">KL与偏好目标的比较锚点</text>
-<text class="s" x="40" y="545">更新窗口内冻结；换锚点须明确记录</text>
-<rect class="box dash" x="22" y="590" width="376" height="166" rx="8"/>
-<text x="40" y="623">重要性比：πθ / μ</text>
-<text class="s" x="40" y="650">回答“采样分布变了多少？”</text>
-<text x="40" y="684">参考log比：log πθ − log q</text>
-<text class="s" x="40" y="711">回答“相对锚点偏移了多少？”</text>
-<text class="s" x="40" y="738">两处分母不能因为数值相等就混用</text>
-<text class="s" x="22" y="795">特别注意：比值为1，不代表导数为0。</text>
-<text class="s" x="22" y="819">冻结分母 ≠ 删除整个比值。</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 400" width="480" height="400" role="img" aria-labelledby="title desc" font-family="Arial, PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+<title id="title">四个分布，只追踪乙</title><desc id="desc">示范中乙占四分之一，行为策略给乙五成，当前给四成，参考给三成；四成分别除以五成和三成。</desc>
+<rect x="0" y="0" width="480" height="400" rx="0" fill="#ffffff" stroke="none" stroke-width="1.5"/>
+<text x="20" y="34.82" font-size="23" fill="#162f47" font-weight="700" text-anchor="start">四行概率，乙有几份？</text>
+<text x="460" y="33.12" font-size="18" fill="#405a70" font-weight="700" text-anchor="end">单位：%</text>
+<line x1="20" y1="51" x2="460" y2="51" stroke="#9eb2c0" stroke-width="1.5" stroke-linecap="round"/>
+<rect x="30" y="68" width="16" height="16" rx="3" fill="#bcf0df" stroke="#09685c" stroke-width="1.5"/>
+<text x="54" y="82.12" font-size="18" fill="#09685c" font-weight="700" text-anchor="start">甲 · 西门</text>
+<rect x="166" y="68" width="16" height="16" rx="3" fill="#e2d9ff" stroke="#59429b" stroke-width="1.5"/>
+<text x="190" y="82.12" font-size="18" fill="#59429b" font-weight="700" text-anchor="start">乙 · 解释</text>
+<rect x="316" y="68" width="16" height="16" rx="3" fill="#ffdfad" stroke="#954410" stroke-width="1.5"/>
+<text x="340" y="82.12" font-size="18" fill="#954410" font-weight="700" text-anchor="start">丙 · 东门</text>
+<text x="20" y="125.96" font-size="19" fill="#162f47" font-weight="700" text-anchor="start">示范 D</text>
+<rect x="112" y="101" width="258.75" height="37" rx="0" fill="#bcf0df" stroke="#09685c" stroke-width="1.4"/>
+<text x="241.375" y="125.62" font-size="18" fill="#09685c" font-weight="700" text-anchor="middle">75</text>
+<rect x="370.75" y="101" width="86.25" height="37" rx="0" fill="#e2d9ff" stroke="#59429b" stroke-width="1.4"/>
+<text x="413.875" y="125.62" font-size="18" fill="#59429b" font-weight="700" text-anchor="middle">25</text>
+<text x="20" y="181.96" font-size="19" fill="#162f47" font-weight="700" text-anchor="start">行为 μ</text>
+<rect x="112" y="157" width="138" height="37" rx="0" fill="#bcf0df" stroke="#09685c" stroke-width="1.4"/>
+<text x="181" y="181.62" font-size="18" fill="#09685c" font-weight="700" text-anchor="middle">40</text>
+<rect x="250" y="157" width="172.5" height="37" rx="0" fill="#e2d9ff" stroke="#59429b" stroke-width="1.4"/>
+<text x="336.25" y="181.62" font-size="18" fill="#59429b" font-weight="700" text-anchor="middle">50</text>
+<rect x="422.5" y="157" width="34.5" height="37" rx="0" fill="#ffdfad" stroke="#954410" stroke-width="1.4"/>
+<text x="439.75" y="181.62" font-size="18" fill="#954410" font-weight="700" text-anchor="middle">10</text>
+<text x="20" y="237.96" font-size="19" fill="#162f47" font-weight="700" text-anchor="start">当前 p</text>
+<rect x="112" y="213" width="172.5" height="37" rx="0" fill="#bcf0df" stroke="#09685c" stroke-width="1.4"/>
+<text x="198.25" y="237.62" font-size="18" fill="#09685c" font-weight="700" text-anchor="middle">50</text>
+<rect x="284.5" y="213" width="138" height="37" rx="0" fill="#e2d9ff" stroke="#59429b" stroke-width="1.4"/>
+<text x="353.5" y="237.62" font-size="18" fill="#59429b" font-weight="700" text-anchor="middle">40</text>
+<rect x="422.5" y="213" width="34.5" height="37" rx="0" fill="#ffdfad" stroke="#954410" stroke-width="1.4"/>
+<text x="439.75" y="237.62" font-size="18" fill="#954410" font-weight="700" text-anchor="middle">10</text>
+<text x="20" y="293.96" font-size="19" fill="#162f47" font-weight="700" text-anchor="start">参考 q</text>
+<rect x="112" y="269" width="207" height="37" rx="0" fill="#bcf0df" stroke="#09685c" stroke-width="1.4"/>
+<text x="215.5" y="293.62" font-size="18" fill="#09685c" font-weight="700" text-anchor="middle">60</text>
+<rect x="319" y="269" width="103.5" height="37" rx="0" fill="#e2d9ff" stroke="#59429b" stroke-width="1.4"/>
+<text x="370.75" y="293.62" font-size="18" fill="#59429b" font-weight="700" text-anchor="middle">30</text>
+<rect x="422.5" y="269" width="34.5" height="37" rx="0" fill="#ffdfad" stroke="#954410" stroke-width="1.4"/>
+<text x="439.75" y="293.62" font-size="18" fill="#954410" font-weight="700" text-anchor="middle">10</text>
+<line x1="354" y1="211" x2="354" y2="204" stroke="#59429b" stroke-width="2.5" stroke-linecap="round"/>
+<polygon points="354,196 358.8,204 349.2,204" fill="#59429b"/>
+<line x1="370" y1="252" x2="370" y2="259" stroke="#59429b" stroke-width="2.5" stroke-linecap="round"/>
+<polygon points="370,267 365.2,259 374.8,259" fill="#59429b"/>
+<line x1="20" y1="347" x2="460" y2="347" stroke="#9eb2c0" stroke-width="1.5" stroke-linecap="round"/>
+<text x="240" y="378.8" font-size="20" fill="#59429b" font-weight="700" text-anchor="middle">乙：40 ÷ 50 = 0.8　　40 ÷ 30 = 4/3</text>
 </svg>

@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 464 366" width="464" height="366" role="img" aria-labelledby="name detail">
+<title id="name">改成逐题等权</title><desc id="detail">把两份权重从甲移给乙，梯度变成 6 和 8。</desc>
+<rect width="464" height="366" fill="#ffffff"/>
+<g font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',sans-serif" style="font-variant-numeric:tabular-nums">
+<text x="20" y="33" font-size="22" fill="#172f49" text-anchor="start" font-weight="670">两个平均损失都是 ln 2</text>
+<text x="444" y="33" font-size="16" fill="#435d75" text-anchor="end" font-weight="550">按谁平分？</text>
+<path d="M20 48 L444 48" stroke="#b4c8d7" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="21" y="75" width="48" height="34" rx="6" fill="#087469" stroke="none" stroke-width="1.5"/>
+<rect x="74" y="75" width="48" height="34" rx="6" fill="#087469" stroke="none" stroke-width="1.5"/>
+<rect x="127" y="75" width="48" height="34" rx="6" fill="#5743a3" stroke="none" stroke-width="1.5"/>
+<rect x="180" y="75" width="48" height="34" rx="6" fill="#5743a3" stroke="none" stroke-width="1.5"/>
+<rect x="233" y="75" width="48" height="34" rx="6" fill="#5743a3" stroke="none" stroke-width="1.5"/>
+<rect x="286" y="75" width="48" height="34" rx="6" fill="#5743a3" stroke="none" stroke-width="1.5"/>
+<rect x="339" y="75" width="48" height="34" rx="6" fill="#5743a3" stroke="none" stroke-width="1.5"/>
+<rect x="392" y="75" width="48" height="34" rx="6" fill="#5743a3" stroke="none" stroke-width="1.5"/>
+<text x="20" y="139" font-size="18" fill="#087469" text-anchor="start" font-weight="550">甲 · 2/8</text>
+<text x="443" y="139" font-size="18" fill="#5743a3" text-anchor="end" font-weight="550">乙 · 6/8</text>
+<text x="20" y="180" font-size="17" fill="#087469" text-anchor="start" font-weight="550">x 分量</text>
+<rect x="102" y="160" width="264" height="24" rx="3" fill="#eef3f7" stroke="none" stroke-width="1.5"/>
+<rect x="102" y="160" width="66" height="24" rx="3" fill="#087469" stroke="none" stroke-width="1.5"/>
+<text x="440" y="180" font-size="19" fill="#087469" text-anchor="end" font-weight="550">6</text>
+<text x="20" y="227" font-size="17" fill="#5743a3" text-anchor="start" font-weight="550">y 分量</text>
+<rect x="102" y="207" width="264" height="24" rx="3" fill="#eef3f7" stroke="none" stroke-width="1.5"/>
+<rect x="102" y="207" width="88" height="24" rx="3" fill="#5743a3" stroke="none" stroke-width="1.5"/>
+<text x="440" y="227" font-size="19" fill="#5743a3" text-anchor="end" font-weight="550">8</text>
+<rect x="21" y="250" width="420" height="44" rx="6" fill="#e3effc" stroke="none" stroke-width="1.5"/>
+<text x="231" y="278.12" font-size="18" fill="#235f9d" text-anchor="middle" font-weight="620">每个有效目标都拿八分之一</text>
+<rect x="18" y="312" width="428" height="40" rx="6" fill="#daf3ec" stroke="none" stroke-width="1.5"/>
+<text x="232" y="338.12" font-size="18" fill="#087469" text-anchor="middle" font-weight="620">甲只占四分之一，合并得到 (6, 8)</text>
+</g>
+</svg>

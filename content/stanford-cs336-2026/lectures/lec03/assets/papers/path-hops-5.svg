@@ -1,0 +1,142 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="432" height="448" viewBox="0 0 432 448" role="img" aria-labelledby="title desc">
+<title id="title">换成一个个传的状态</title>
+<desc id="desc">循环状态沿零到六传递六次。下面两张表仍只对照全局和局部注意力的一层。</desc>
+<style>text{font-family:"PingFang SC","Noto Sans CJK SC","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}</style>
+<rect x="0" y="0" width="432" height="448" rx="0" fill="#ffffff"/>
+<text x="18" y="37.05" text-anchor="start" font-size="23" font-weight="700" fill="#192e46">换成一个个传的状态</text>
+<text x="414" y="35.65" text-anchor="end" font-size="19" font-weight="600" fill="#476078">5 / 5</text>
+<text x="216" y="87.35" text-anchor="middle" font-size="21" font-weight="600" fill="#ab481d">单向循环：同一层内逐个传递</text>
+<path d="M92 143 C92 98 142 98 142 137" stroke="#ab481d" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<path d="M142 141 L137.84 133 L146.16 133 Z" stroke="#ab481d" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" fill="#ab481d"/>
+<path d="M142 143 C142 98 192 98 192 137" stroke="#ab481d" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<path d="M192 141 L187.84 133 L196.16 133 Z" stroke="#ab481d" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" fill="#ab481d"/>
+<path d="M192 143 C192 98 242 98 242 137" stroke="#ab481d" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<path d="M242 141 L237.84 133 L246.16 133 Z" stroke="#ab481d" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" fill="#ab481d"/>
+<path d="M242 143 C242 98 292 98 292 137" stroke="#ab481d" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<path d="M292 141 L287.84 133 L296.16 133 Z" stroke="#ab481d" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" fill="#ab481d"/>
+<path d="M292 143 C292 98 342 98 342 137" stroke="#ab481d" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<path d="M342 141 L337.84 133 L346.16 133 Z" stroke="#ab481d" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" fill="#ab481d"/>
+<path d="M342 143 C342 98 392 98 392 137" stroke="#ab481d" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<path d="M392 141 L387.84 133 L396.16 133 Z" stroke="#ab481d" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" fill="#ab481d"/>
+<text x="42" y="165.3" text-anchor="middle" font-size="18" font-weight="600" fill="#476078">状态</text>
+<circle cx="92" cy="159" r="15" fill="#ab481d" stroke="#ab481d" stroke-width="1.5"/>
+<text x="92" y="164.95" text-anchor="middle" font-size="17" font-weight="600" fill="#ffffff">0</text>
+<circle cx="142" cy="159" r="15" fill="#ab481d" stroke="#ab481d" stroke-width="1.5"/>
+<text x="142" y="164.95" text-anchor="middle" font-size="17" font-weight="600" fill="#ffffff">1</text>
+<circle cx="192" cy="159" r="15" fill="#ab481d" stroke="#ab481d" stroke-width="1.5"/>
+<text x="192" y="164.95" text-anchor="middle" font-size="17" font-weight="600" fill="#ffffff">2</text>
+<circle cx="242" cy="159" r="15" fill="#ab481d" stroke="#ab481d" stroke-width="1.5"/>
+<text x="242" y="164.95" text-anchor="middle" font-size="17" font-weight="600" fill="#ffffff">3</text>
+<circle cx="292" cy="159" r="15" fill="#ab481d" stroke="#ab481d" stroke-width="1.5"/>
+<text x="292" y="164.95" text-anchor="middle" font-size="17" font-weight="600" fill="#ffffff">4</text>
+<circle cx="342" cy="159" r="15" fill="#ab481d" stroke="#ab481d" stroke-width="1.5"/>
+<text x="342" y="164.95" text-anchor="middle" font-size="17" font-weight="600" fill="#ffffff">5</text>
+<circle cx="392" cy="159" r="15" fill="#ab481d" stroke="#ab481d" stroke-width="1.5"/>
+<text x="392" y="164.95" text-anchor="middle" font-size="17" font-weight="600" fill="#ffffff">6</text>
+<text x="216" y="221" text-anchor="middle" font-size="20" font-weight="600" fill="#192e46">6 次交接，不是 6 层注意力</text>
+<path d="M18 258 L414 258" stroke="#c5d5e3" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<rect x="21" y="273" width="12" height="12" rx="2" fill="#08786e"/>
+<rect x="35" y="273" width="12" height="12" rx="2" fill="#f1f6fb"/>
+<rect x="49" y="273" width="12" height="12" rx="2" fill="#f1f6fb"/>
+<rect x="63" y="273" width="12" height="12" rx="2" fill="#f1f6fb"/>
+<rect x="77" y="273" width="12" height="12" rx="2" fill="#f1f6fb"/>
+<rect x="91" y="273" width="12" height="12" rx="2" fill="#f1f6fb"/>
+<rect x="105" y="273" width="12" height="12" rx="2" fill="#f1f6fb"/>
+<rect x="21" y="287" width="12" height="12" rx="2" fill="#08786e"/>
+<rect x="35" y="287" width="12" height="12" rx="2" fill="#08786e"/>
+<rect x="49" y="287" width="12" height="12" rx="2" fill="#f1f6fb"/>
+<rect x="63" y="287" width="12" height="12" rx="2" fill="#f1f6fb"/>
+<rect x="77" y="287" width="12" height="12" rx="2" fill="#f1f6fb"/>
+<rect x="91" y="287" width="12" height="12" rx="2" fill="#f1f6fb"/>
+<rect x="105" y="287" width="12" height="12" rx="2" fill="#f1f6fb"/>
+<rect x="21" y="301" width="12" height="12" rx="2" fill="#08786e"/>
+<rect x="35" y="301" width="12" height="12" rx="2" fill="#08786e"/>
+<rect x="49" y="301" width="12" height="12" rx="2" fill="#08786e"/>
+<rect x="63" y="301" width="12" height="12" rx="2" fill="#f1f6fb"/>
+<rect x="77" y="301" width="12" height="12" rx="2" fill="#f1f6fb"/>
+<rect x="91" y="301" width="12" height="12" rx="2" fill="#f1f6fb"/>
+<rect x="105" y="301" width="12" height="12" rx="2" fill="#f1f6fb"/>
+<rect x="21" y="315" width="12" height="12" rx="2" fill="#08786e"/>
+<rect x="35" y="315" width="12" height="12" rx="2" fill="#08786e"/>
+<rect x="49" y="315" width="12" height="12" rx="2" fill="#08786e"/>
+<rect x="63" y="315" width="12" height="12" rx="2" fill="#08786e"/>
+<rect x="77" y="315" width="12" height="12" rx="2" fill="#f1f6fb"/>
+<rect x="91" y="315" width="12" height="12" rx="2" fill="#f1f6fb"/>
+<rect x="105" y="315" width="12" height="12" rx="2" fill="#f1f6fb"/>
+<rect x="21" y="329" width="12" height="12" rx="2" fill="#08786e"/>
+<rect x="35" y="329" width="12" height="12" rx="2" fill="#08786e"/>
+<rect x="49" y="329" width="12" height="12" rx="2" fill="#08786e"/>
+<rect x="63" y="329" width="12" height="12" rx="2" fill="#08786e"/>
+<rect x="77" y="329" width="12" height="12" rx="2" fill="#08786e"/>
+<rect x="91" y="329" width="12" height="12" rx="2" fill="#f1f6fb"/>
+<rect x="105" y="329" width="12" height="12" rx="2" fill="#f1f6fb"/>
+<rect x="21" y="343" width="12" height="12" rx="2" fill="#08786e"/>
+<rect x="35" y="343" width="12" height="12" rx="2" fill="#08786e"/>
+<rect x="49" y="343" width="12" height="12" rx="2" fill="#08786e"/>
+<rect x="63" y="343" width="12" height="12" rx="2" fill="#08786e"/>
+<rect x="77" y="343" width="12" height="12" rx="2" fill="#08786e"/>
+<rect x="91" y="343" width="12" height="12" rx="2" fill="#08786e"/>
+<rect x="105" y="343" width="12" height="12" rx="2" fill="#f1f6fb"/>
+<rect x="21" y="357" width="12" height="12" rx="2" fill="#08786e"/>
+<rect x="35" y="357" width="12" height="12" rx="2" fill="#08786e"/>
+<rect x="49" y="357" width="12" height="12" rx="2" fill="#08786e"/>
+<rect x="63" y="357" width="12" height="12" rx="2" fill="#08786e"/>
+<rect x="77" y="357" width="12" height="12" rx="2" fill="#08786e"/>
+<rect x="91" y="357" width="12" height="12" rx="2" fill="#08786e"/>
+<rect x="105" y="357" width="12" height="12" rx="2" fill="#08786e"/>
+<text x="163" y="302.3" text-anchor="middle" font-size="18" font-weight="600" fill="#476078">全局</text>
+<text x="163" y="339.35" text-anchor="middle" font-size="21" font-weight="600" fill="#08786e">28 对</text>
+<rect x="227" y="273" width="12" height="12" rx="2" fill="#5146ad"/>
+<rect x="241" y="273" width="12" height="12" rx="2" fill="#f1f6fb"/>
+<rect x="255" y="273" width="12" height="12" rx="2" fill="#f1f6fb"/>
+<rect x="269" y="273" width="12" height="12" rx="2" fill="#f1f6fb"/>
+<rect x="283" y="273" width="12" height="12" rx="2" fill="#f1f6fb"/>
+<rect x="297" y="273" width="12" height="12" rx="2" fill="#f1f6fb"/>
+<rect x="311" y="273" width="12" height="12" rx="2" fill="#f1f6fb"/>
+<rect x="227" y="287" width="12" height="12" rx="2" fill="#5146ad"/>
+<rect x="241" y="287" width="12" height="12" rx="2" fill="#5146ad"/>
+<rect x="255" y="287" width="12" height="12" rx="2" fill="#f1f6fb"/>
+<rect x="269" y="287" width="12" height="12" rx="2" fill="#f1f6fb"/>
+<rect x="283" y="287" width="12" height="12" rx="2" fill="#f1f6fb"/>
+<rect x="297" y="287" width="12" height="12" rx="2" fill="#f1f6fb"/>
+<rect x="311" y="287" width="12" height="12" rx="2" fill="#f1f6fb"/>
+<rect x="227" y="301" width="12" height="12" rx="2" fill="#5146ad"/>
+<rect x="241" y="301" width="12" height="12" rx="2" fill="#5146ad"/>
+<rect x="255" y="301" width="12" height="12" rx="2" fill="#5146ad"/>
+<rect x="269" y="301" width="12" height="12" rx="2" fill="#f1f6fb"/>
+<rect x="283" y="301" width="12" height="12" rx="2" fill="#f1f6fb"/>
+<rect x="297" y="301" width="12" height="12" rx="2" fill="#f1f6fb"/>
+<rect x="311" y="301" width="12" height="12" rx="2" fill="#f1f6fb"/>
+<rect x="227" y="315" width="12" height="12" rx="2" fill="#f1f6fb"/>
+<rect x="241" y="315" width="12" height="12" rx="2" fill="#5146ad"/>
+<rect x="255" y="315" width="12" height="12" rx="2" fill="#5146ad"/>
+<rect x="269" y="315" width="12" height="12" rx="2" fill="#5146ad"/>
+<rect x="283" y="315" width="12" height="12" rx="2" fill="#f1f6fb"/>
+<rect x="297" y="315" width="12" height="12" rx="2" fill="#f1f6fb"/>
+<rect x="311" y="315" width="12" height="12" rx="2" fill="#f1f6fb"/>
+<rect x="227" y="329" width="12" height="12" rx="2" fill="#f1f6fb"/>
+<rect x="241" y="329" width="12" height="12" rx="2" fill="#f1f6fb"/>
+<rect x="255" y="329" width="12" height="12" rx="2" fill="#5146ad"/>
+<rect x="269" y="329" width="12" height="12" rx="2" fill="#5146ad"/>
+<rect x="283" y="329" width="12" height="12" rx="2" fill="#5146ad"/>
+<rect x="297" y="329" width="12" height="12" rx="2" fill="#f1f6fb"/>
+<rect x="311" y="329" width="12" height="12" rx="2" fill="#f1f6fb"/>
+<rect x="227" y="343" width="12" height="12" rx="2" fill="#f1f6fb"/>
+<rect x="241" y="343" width="12" height="12" rx="2" fill="#f1f6fb"/>
+<rect x="255" y="343" width="12" height="12" rx="2" fill="#f1f6fb"/>
+<rect x="269" y="343" width="12" height="12" rx="2" fill="#5146ad"/>
+<rect x="283" y="343" width="12" height="12" rx="2" fill="#5146ad"/>
+<rect x="297" y="343" width="12" height="12" rx="2" fill="#5146ad"/>
+<rect x="311" y="343" width="12" height="12" rx="2" fill="#f1f6fb"/>
+<rect x="227" y="357" width="12" height="12" rx="2" fill="#f1f6fb"/>
+<rect x="241" y="357" width="12" height="12" rx="2" fill="#f1f6fb"/>
+<rect x="255" y="357" width="12" height="12" rx="2" fill="#f1f6fb"/>
+<rect x="269" y="357" width="12" height="12" rx="2" fill="#f1f6fb"/>
+<rect x="283" y="357" width="12" height="12" rx="2" fill="#5146ad"/>
+<rect x="297" y="357" width="12" height="12" rx="2" fill="#5146ad"/>
+<rect x="311" y="357" width="12" height="12" rx="2" fill="#5146ad"/>
+<text x="369" y="302.3" text-anchor="middle" font-size="18" font-weight="600" fill="#476078">滑窗</text>
+<text x="369" y="339.35" text-anchor="middle" font-size="21" font-weight="600" fill="#5146ad">18 对</text>
+<rect x="17" y="384" width="398" height="50" rx="6" fill="#fff0e8"/>
+<text x="216" y="416.7" text-anchor="middle" font-size="22" font-weight="650" fill="#ab481d">少走几跳，不等于少算几对</text>
+</svg>

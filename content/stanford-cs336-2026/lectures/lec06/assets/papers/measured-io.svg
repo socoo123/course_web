@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 386" width="460" height="386" role="img" aria-labelledby="name detail">
+<title id="name">三个量各自看比值</title><desc id="detail">每行按标准实现等于 1 对齐，不跨行混比单位。上面算得更多，中间搬得更少，下面耗时才是最后的结果。</desc>
+<g font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',sans-serif" style="font-variant-numeric:tabular-nums">
+<rect x="0" y="0" width="460" height="386" rx="14" fill="#fafbfd" />
+<text x="20" y="36.05" text-anchor="start" font-size="23" font-weight="700" fill="#192e43">A100 · 前向加后向</text>
+<text x="440" y="33.95" text-anchor="end" font-size="17" font-weight="500" fill="#506579">标准实现 = 1</text>
+<rect x="21" y="58" width="16" height="15" rx="3" fill="#506579" />
+<text x="47" y="70.95" text-anchor="start" font-size="17" font-weight="500" fill="#506579">标准实现</text>
+<rect x="172" y="58" width="16" height="15" rx="3" fill="#006b5e" />
+<text x="199" y="70.95" text-anchor="start" font-size="17" font-weight="500" fill="#006b5e">FlashAttention</text>
+<text x="21" y="116.3" text-anchor="start" font-size="18" font-weight="650" fill="#192e43">运算 · GFLOPs</text>
+<text x="438" y="116.65" text-anchor="end" font-size="19" font-weight="650" fill="#006b5e">66.6   →   75.2</text>
+<rect x="22" y="129" width="350" height="13" rx="3" fill="#506579" />
+<rect x="22" y="147" width="395.2" height="13" rx="3" fill="#006b5e" />
+<text x="21" y="200.3" text-anchor="start" font-size="18" font-weight="650" fill="#192e43">搬运 · GB</text>
+<text x="438" y="200.65" text-anchor="end" font-size="19" font-weight="650" fill="#006b5e">40.3   →   4.4</text>
+<rect x="22" y="213" width="350" height="13" rx="3" fill="#506579" />
+<rect x="22" y="231" width="38.21" height="13" rx="3" fill="#006b5e" />
+<text x="21" y="284.3" text-anchor="start" font-size="18" font-weight="650" fill="#192e43">耗时 · ms</text>
+<text x="438" y="284.65" text-anchor="end" font-size="19" font-weight="650" fill="#006b5e">41.7   →   7.3</text>
+<rect x="22" y="297" width="350" height="13" rx="3" fill="#506579" />
+<rect x="22" y="315" width="61.27" height="13" rx="3" fill="#006b5e" />
+<text x="230" y="363.65" text-anchor="middle" font-size="19" font-weight="650" fill="#006b5e">算得多，搬得少，耗时也短</text>
+</g>
+</svg>

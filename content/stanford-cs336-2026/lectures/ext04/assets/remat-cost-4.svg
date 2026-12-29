@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 468 414" width="468" height="414" role="img" aria-labelledby="title desc">
+<title id="title">4 / 4　换成不保存完整概率的路径</title><desc id="desc">重新计算一次分数，七次主要乘法合计约 60.13 GFLOPs。</desc>
+<g font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',sans-serif" style="font-variant-numeric:tabular-nums">
+<rect x="0" y="0" width="468" height="414" rx="0" fill="#ffffff" stroke="none" stroke-width="1.5"/>
+<text x="21" y="33" text-anchor="start" font-size="22" font-weight="650" fill="#142f46">七次等算量的矩阵乘</text>
+<text x="447" y="32" text-anchor="end" font-size="17" font-weight="500" fill="#435e71">稠密 · 同头宽</text>
+<path d="M21 48L447 48" stroke="#a3b6c6" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="23" y="80" text-anchor="start" font-size="18" font-weight="550" fill="#435e71">每一格约 8.59 GFLOPs</text>
+<text x="23" y="124" text-anchor="start" font-size="18" font-weight="550" fill="#16599b">前向</text>
+<rect x="112" y="98" width="144" height="37" rx="6" fill="#dfedfc" stroke="#16599b" stroke-width="1.5"/>
+<text x="184" y="122.62" text-anchor="middle" font-size="18" font-weight="650" fill="#16599b">打分</text>
+<rect x="267" y="98" width="144" height="37" rx="6" fill="#dfedfc" stroke="#16599b" stroke-width="1.5"/>
+<text x="339" y="122.62" text-anchor="middle" font-size="18" font-weight="650" fill="#16599b">取值</text>
+<text x="23" y="173" text-anchor="start" font-size="18" font-weight="550" fill="#086854">反向</text>
+<rect x="112" y="147" width="144" height="37" rx="6" fill="#d7f3e9" stroke="#086854" stroke-width="1.5"/>
+<text x="184" y="171.62" text-anchor="middle" font-size="18" font-weight="650" fill="#086854">求 dV</text>
+<rect x="267" y="147" width="144" height="37" rx="6" fill="#d7f3e9" stroke="#086854" stroke-width="1.5"/>
+<text x="339" y="171.62" text-anchor="middle" font-size="18" font-weight="650" fill="#086854">求 dP</text>
+<text x="23" y="222" text-anchor="start" font-size="18" font-weight="550" fill="#086854">反向</text>
+<rect x="112" y="196" width="144" height="37" rx="6" fill="#d7f3e9" stroke="#086854" stroke-width="1.5"/>
+<text x="184" y="220.62" text-anchor="middle" font-size="18" font-weight="650" fill="#086854">求 dQ</text>
+<rect x="267" y="196" width="144" height="37" rx="6" fill="#d7f3e9" stroke="#086854" stroke-width="1.5"/>
+<text x="339" y="220.62" text-anchor="middle" font-size="18" font-weight="650" fill="#086854">求 dK</text>
+<text x="23" y="271" text-anchor="start" font-size="18" font-weight="550" fill="#885006">重建</text>
+<rect x="112" y="245" width="144" height="37" rx="6" fill="#fff0c9" stroke="#885006" stroke-width="1.5"/>
+<text x="184" y="269.62" text-anchor="middle" font-size="18" font-weight="650" fill="#885006">再打分</text>
+<rect x="25" y="309" width="54" height="23" rx="4" fill="#dfedfc" stroke="#16599b" stroke-width="1.4"/>
+<rect x="85" y="309" width="54" height="23" rx="4" fill="#dfedfc" stroke="#16599b" stroke-width="1.4"/>
+<rect x="145" y="309" width="54" height="23" rx="4" fill="#d7f3e9" stroke="#086854" stroke-width="1.4"/>
+<rect x="205" y="309" width="54" height="23" rx="4" fill="#d7f3e9" stroke="#086854" stroke-width="1.4"/>
+<rect x="265" y="309" width="54" height="23" rx="4" fill="#d7f3e9" stroke="#086854" stroke-width="1.4"/>
+<rect x="325" y="309" width="54" height="23" rx="4" fill="#d7f3e9" stroke="#086854" stroke-width="1.4"/>
+<rect x="385" y="309" width="54" height="23" rx="4" fill="#fff0c9" stroke="#885006" stroke-width="1.4"/>
+<rect x="18" y="354" width="432" height="45" rx="6" fill="#fff0c9" stroke="none" stroke-width="1.5"/>
+<text x="234" y="382.62" text-anchor="middle" font-size="18" font-weight="650" fill="#885006">加一次重算，合计约 60.13 GFLOPs</text>
+</g>
+</svg>

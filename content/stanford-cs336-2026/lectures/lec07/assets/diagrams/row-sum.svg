@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 374" width="480" height="374" role="img" aria-labelledby="ttl desc">
+<title id="ttl">第二层：两笔贡献何时能过零点？ · 先找负号</title>
+<desc id="desc">一把水平尺标出 0。青色向右加 22，橙色向左减 51，落点在零的左边。偏移量暂时不计入。</desc>
+<rect width="480" height="374" rx="12" fill="#fff"/>
+<g font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-variant-numeric="tabular-nums">
+<text x="18" y="32.5" text-anchor="start" font-size="22" font-weight="650" fill="#192f48">同一坐标的两笔账</text>
+<text x="461" y="30.8" text-anchor="end" font-size="17" font-weight="500" fill="#52697c">偏移前</text>
+<polyline points="18,48 462,48" stroke="#91a5b6" fill="none" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="21.5" y="61.5" width="205" height="41" rx="6" fill="#086a63" stroke="none" stroke-width="1.7"/>
+<text x="124" y="89.1" text-anchor="middle" font-size="21" font-weight="650" fill="#ffffff">11 × 2 = 22</text>
+<rect x="253.5" y="61.5" width="205" height="41" rx="6" fill="#a24212" stroke="none" stroke-width="1.7"/>
+<text x="356" y="88.5" text-anchor="middle" font-size="19" font-weight="650" fill="#ffffff">17 × (−3) = −51</text>
+<polyline points="40,178 433,178" stroke="#91a5b6" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="260,165 260,188" stroke="#91a5b6" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="56" y="207.1" text-anchor="middle" font-size="18" font-weight="500" fill="#52697c">−51</text>
+<text x="144" y="207.1" text-anchor="middle" font-size="18" font-weight="500" fill="#52697c">−29</text>
+<text x="260" y="207.1" text-anchor="middle" font-size="18" font-weight="500" fill="#52697c">0</text>
+<text x="348" y="207.1" text-anchor="middle" font-size="18" font-weight="500" fill="#52697c">22</text>
+<polyline points="260,127 348,127" stroke="#139081" fill="none" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="348,127 340.4,131.8 340.4,122.2" fill="#139081"/>
+<circle cx="260" cy="127" r="5" fill="#086a63"/>
+<polyline points="348,127 348,151" stroke="#91a5b6" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 5"/>
+<polyline points="348,151 144,151" stroke="#cf692d" fill="none" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="144,151 151.6,146.2 151.6,155.8" fill="#cf692d"/>
+<polyline points="144,151 144,178" stroke="#cf692d" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="144" cy="178" r="5" fill="#a24212"/>
+<polyline points="20,220 460,220" stroke="#91a5b6" fill="none" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="28" y="254.5" text-anchor="start" font-size="19" font-weight="650" fill="#192f48">先加</text>
+<text x="28" y="298.5" text-anchor="start" font-size="19" font-weight="650" fill="#192f48">先截</text>
+<rect x="97.0" y="231.0" width="94" height="34" rx="6" fill="#ffecdc" stroke="none" stroke-width="1.7"/>
+<text x="144" y="254.5" text-anchor="middle" font-size="19" font-weight="650" fill="#a24212">−29</text>
+<polyline points="196,248 231,248" stroke="#6c60ce" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="231,248 223.4,252.8 223.4,243.2" fill="#6c60ce"/>
+<rect x="238.0" y="231.0" width="130" height="34" rx="6" fill="#eceaff" stroke="#6c60ce" stroke-width="1.7"/>
+<text x="303" y="254.5" text-anchor="middle" font-size="19" font-weight="650" fill="#473ca4">ReLU → 0</text>
+<rect x="97.0" y="275.0" width="94" height="34" rx="6" fill="#dcf4ee" stroke="none" stroke-width="1.7"/>
+<text x="144" y="298.5" text-anchor="middle" font-size="19" font-weight="650" fill="#086a63">22</text>
+<text x="211" y="298.8" text-anchor="middle" font-size="20" font-weight="500" fill="#192f48">＋</text>
+<rect x="229.5" y="275.0" width="45" height="34" rx="6" fill="#ffecdc" stroke="none" stroke-width="1.7"/>
+<text x="252" y="298.5" text-anchor="middle" font-size="19" font-weight="650" fill="#a24212">0</text>
+<polyline points="283,292 312,292" stroke="#c34361" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="312,292 304.4,296.8 304.4,287.2" fill="#c34361"/>
+<rect x="317.0" y="275.0" width="56" height="34" rx="6" fill="#a22b46" stroke="none" stroke-width="1.7"/>
+<text x="345" y="298.5" text-anchor="middle" font-size="19" font-weight="650" fill="#ffffff">22</text>
+<rect x="18.0" y="322.5" width="444" height="41" rx="6" fill="#ffe7ec" stroke="none" stroke-width="1.7"/>
+<text x="240" y="349.5" text-anchor="middle" font-size="19" font-weight="650" fill="#a22b46">−51 被提前抹掉，22 留了下来</text>
+</g>
+</svg>

@@ -1,343 +1,868 @@
 ---
-title: "并行方案不是排行榜：沿状态、依赖和互连选布局"
-lectureId: lec08
-kind: "自主学习笔记"
-sourceVersion: "Spring 2026录像6-cXp-aOmdg；73页讲义固定de53a9f979a6ee35f7d13a5e1aadee5ea1afc58e。"
-readingScope: "完整阅读1870条字幕、讲义提取文本675行及元数据；视觉读取原PDF第25、26、28、34、38、40、46–49、55、66页。"
-license: "录像、讲义和第三方图像未确认开放全文翻译许可；本文为自主讲解、推导及原创示意图。"
-status: "未核音、未观看录像、未执行课程或GPU实验；算例均为声明假设后的分析，不是实测。"
+source: Tatsunori Hashimoto · Stanford CS336 · Spring 2026 · Lecture 8: Parallelism
+video: Stanford Online · 6-cXp-aOmdg · 80:10
+license: 训练任务、算例与分步图为编者自拟。课堂、论文和图表的权利归原作者。
+status: 以固定模型和批量比较几种拆法。容量与时长都是条件算例，不是实测；讲述位置据英文字幕。
 ---
 
-# 并行方案不是排行榜：沿状态、依赖和互连选布局
+# 并行训练：第 26 GB 是什么时候挤进来的？
 
-## 1. 要选的不是缩写，而是瓶颈的解法
+**每张卡有 25 GB 可用，平分后的训练状态每张才 16 GB。为什么一打开「提前取下一层」，反而装不下了？**
 
-[L07](#/c/stanford-cs336-2026/lec/lec07?v=notes)解决“分布后怎样仍是同一次更新”；本讲进一步问：**在哪条轴上切、让什么东西移动、用哪种资源换取另一种资源？**
+你要训练一个有 80 亿个参数的模型。先给你 8 张卡，每卡的可用额度就这么多。模型必须完整跑完，每次更新仍要用 64 条序列，每条 2,048 个位置。有人提议把东西平均分，有人提议让每张卡只算一段。先别投票，看看第一种方案究竟在哪个时刻出了问题。
 
-没有一种方案在容量、吞吐、延迟、工程复杂度和可扩展性上同时占优。先写出四个约束：
+<style>
+.rag-reel {margin:1.45em 0; padding:1.2em 0; border-block:1px solid rgb(var(--line)); scroll-margin-top:4.5rem; container-type:inline-size}
+.rag-toolbar {display:flex; align-items:center; flex-wrap:wrap; gap:.65rem; margin-bottom:1rem}
+.rag-toolbar strong {flex:1 1 12rem; text-wrap:balance}
+.rag-toolbar button[type=reset] {min-height:44px}
+.rag-controls,.rag-frames {display:grid; min-width:0}
+.rag-reel .figure-open:focus-visible {outline:2px solid rgb(var(--course)); outline-offset:4px}
+.rag-frames .study-figure > button > span {font-size:13px; line-height:1.5}
+.rag-frames .study-figure > button > span > span:first-child {overflow-wrap:anywhere}
+.rag-reel .rag-frames p {line-height:1.8; text-wrap:pretty}
+.rag-reel .rag-frames figure img {border-radius:10px}
+.rag-frames > div > p {align-self:center}
+.rag-controls > div,.rag-frames > div {grid-area:1/1; display:grid; align-items:center; min-width:0}
+.rag-controls > div {grid-template-columns:repeat(3,1fr); gap:.4rem}
+.rag-controls :is(label,button) {display:grid; place-items:center; position:relative; min-width:4.5rem; min-height:2.75rem; border:1px solid rgb(var(--line-strong)); border-radius:7px; font-size:14px; color:rgb(var(--ink)); font-weight:500}
+.rag-controls label:hover {background:rgb(var(--surface-2))}
+.rag-controls label.rag-action {background:rgb(var(--ink)); color:rgb(var(--bg)); border-color:transparent; font-weight:600}
+.rag-controls label.rag-action:hover {opacity:.88}
+.rag-controls button:disabled {opacity:.45}
+.rag-controls input {position:absolute; inset:0; width:100%; height:100%; margin:0; opacity:0; cursor:pointer}
+.rag-controls label:has(:focus-visible) {outline:2px solid rgb(var(--course)); outline-offset:2px}
+.rag-frames > div {grid-template-columns:54% minmax(0,1fr); gap:1.5rem}
+.reading .rag-frames .study-figure {margin:0}
+.reading .rag-frames .figure-open img {background:none; border:0}
+.rag-frames p strong {display:block; margin-bottom:.55em}
+@container (max-width:31rem) {
+.rag-controls {width:100%}
+.rag-frames > div {grid-template-columns:minmax(0,1fr); gap:.5rem; align-content:start}
+.reading .rag-frames p {margin:.5em 0}
+}
+/* 步进与暂停都定格在指定帧。继续时从这一帧开始，控件、图和解说共用时钟。 */
+.rag-reel :is(.rag-step,.rag-keys),.rag-reel:has(:checked) :is(.rag-overview,.rag-initial) {visibility:hidden}
+.rag-reel:not(:has(:checked)) button[type=reset] {visibility:hidden}
+.rag-reel:has([value^=hold]:checked) .rag-pause,.rag-reel:not(:has([value^=hold]:checked)) .rag-resume,
+.rag-reel:has([value=again]:checked) .rag-again,.rag-reel:not(:has([value=again]:checked)) .rag-repeat {display:none}
+@keyframes rag-run {from,to {visibility:visible}}
+@keyframes rag-again {from,to {visibility:visible}}
+@keyframes rag-still {from,to {visibility:visible}}
+.rag-reel:has([value=again]:checked) {--take:rag-again}
+.rag-reel:has([value^=hold]:checked) {--take:rag-still; --state:paused}
+.rag-reel:has([value$="-2"]:checked) {--from:5s}
+.rag-reel:has([value$="-3"]:checked) {--from:10s}
+.rag-reel:has([value$="-4"]:checked) {--from:15s}
+.rag-reel:has([value$="-5"]:checked) {--from:20s}
+.rag-reel:has([value$="-6"]:checked) {--from:25s}
+.rag-reel:has(:checked) :is(.rag-step,.rag-keys) {animation:var(--take,rag-run) 5s step-end calc(var(--at) - var(--from,0s)) var(--state,running)}
+.rag-reel:has(:checked) :is(.rag-step,.rag-keys):last-child {animation-fill-mode:forwards}
+.rag-reel:has(dialog[open]) :is(.rag-step,.rag-keys) {animation-play-state:paused}
+@media (prefers-reduced-motion:no-preference) {
+.rag-reel:has([value=start]:checked,[value^=run]:checked,[value=again]:checked,[value=repeat]:checked) .rag-frames .rag-step .figure-open img {animation:cs336-read-frame 280ms cubic-bezier(.19,1,.22,1) calc(var(--at) - var(--from,0s)) both}
+@keyframes cs336-read-frame {from {clip-path:inset(0 0 3% 0);opacity:.75} to {clip-path:inset(0);opacity:1}}
+}
+@media (prefers-reduced-motion:reduce) {.rag-reel .btn {transition:none}}
+</style>
 
-1. 一张卡在最坏时刻是否装得下，而非只算初始化后的参数？
-2. 固定全局有效batch后，还能分出多少有用的数据工作？
-3. 当前通信在关键依赖链上，还是有独立计算可以覆盖？
-4. 同组设备跨过了哪些快慢互连边界？
+<form class="rag-reel" id="window" tabindex="-1" aria-labelledby="window-title">
+<div class="rag-toolbar">
+<strong id="window-title">把八张卡中的一张停在前向中间</strong>
+<button type="reset" class="btn">全图</button>
+<div class="rag-controls">
+<div class="rag-initial"><button type="button" disabled>上一步</button><label class="rag-action rag-start"><input type="radio" name="seek" value="start" />播放</label><label><input type="radio" name="seek" value="hold-1" />下一步</label></div>
+<div class="rag-keys" style="--at:0s"><button type="button" disabled>上一步</button><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-1" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-1" />继续</label><label><input type="radio" name="seek" value="hold-2" />下一步</label></div>
+<div class="rag-keys" style="--at:5s"><label><input type="radio" name="seek" value="hold-1" />上一步</label><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-2" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-2" />继续</label><label><input type="radio" name="seek" value="hold-3" />下一步</label></div>
+<div class="rag-keys" style="--at:10s"><label><input type="radio" name="seek" value="hold-2" />上一步</label><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-3" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-3" />继续</label><label><input type="radio" name="seek" value="hold-4" />下一步</label></div>
+<div class="rag-keys" style="--at:15s"><label><input type="radio" name="seek" value="hold-3" />上一步</label><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-4" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-4" />继续</label><label><input type="radio" name="seek" value="hold-5" />下一步</label></div>
+<div class="rag-keys" style="--at:20s"><label><input type="radio" name="seek" value="hold-4" />上一步</label><label class="rag-action rag-again"><input type="radio" name="seek" value="again" />重播</label><label class="rag-action rag-repeat"><input type="radio" name="seek" value="repeat" />重播</label><button type="button" disabled>下一步</button></div>
+</div>
+</div>
+<div class="rag-frames">
+<div class="rag-overview">
+<figure class="diagram" id="window-full" title="同一张卡的五种占用状态"><img src="assets/fsdp-parameter-window.svg" width="472" height="416" alt="同一张卡先后算得 16、24、25、26 GB。预取时越过 25 GB；改为先释放再取回到 25 GB。" /></figure>
+<p><strong>先猜哪一行越线</strong>蓝色是一直保留的状态片，灰色是激活和工作区，绿色、紫色分别是当前和下一单元的完整权重。虚线是 25 GB。</p>
+</div>
+<div class="rag-step" style="--at:0s">
+<figure class="diagram" id="window-1" title="1 / 5　平摊以后"><img src="assets/diagrams/window-1.svg" width="472" height="416" alt="蓝色状态片占 16 GB，距 25 GB 额度还差 9 GB。" /></figure>
+<p><strong>只数模型状态，确实只有 16 GB</strong>80 亿个参数，每个位置需要 16 字节训练状态。128 GB 分给 8 张卡，每张 16 GB。</p>
+</div>
+<div class="rag-step" style="--at:5s">
+<figure class="diagram" id="window-2" title="2 / 5　回到运行现场"><img src="assets/diagrams/window-2.svg" width="472" height="416" alt="蓝色 16 GB 之后加灰色激活 6 GB 和工作区 2 GB，合计 24 GB。" /></figure>
+<p><strong>眼下只剩 1 GB</strong>在我们截取的这个窗口，还有 6 GB 要留给反向的激活、2 GB 工作区。先别把余量许给两个人。</p>
+</div>
+<div class="rag-step" style="--at:10s">
+<figure class="diagram" id="window-3" title="3 / 5　拼齐正在算的单元"><img src="assets/diagrams/window-3.svg" width="472" height="416" alt="在 24 GB 后追加绿色 1 GB 当前参数，合计 25 GB，触及上限。" /></figure>
+<p><strong>刚好碰到上限</strong>这一单元有 5 亿个参数，计算权重每个 2 字节。完整缓冲另占 1 GB；原来那一片还在。</p>
+</div>
+<div class="rag-step" style="--at:15s">
+<figure class="diagram" id="window-4" title="4 / 5　预取下一单元"><img src="assets/diagrams/window-4.svg" width="472" height="416" alt="保留绿色缓冲，紫色 1 GB 加到右端超过 25 GB 线，合计 26 GB。" /></figure>
+<p><strong>第 26 GB 出现了</strong>下一单元也有 5 亿个参数。想让它提前到，得在当前单元还没退场时给它腾位置。紫块越线整整 1 GB。</p>
+</div>
+<div class="rag-step" style="--at:20s">
+<figure class="diagram" id="window-5" title="5 / 5　改成用完再取"><img src="assets/diagrams/window-5.svg" width="472" height="416" alt="绿色完整缓冲退出，下一单元的紫块占同一格，合计又是 25 GB。蓝色分片始终保留。" /></figure>
+<p><strong>省下 1 GB，也失去一段重叠</strong>假如先让当前单元所有读者用完，再把它的整块缓冲释放或复用，下一单元单独进来，只占到 25 GB。下一步能马上算吗？</p>
+</div>
+</div>
+</form>
 
-以下按问题重组，而不是复述录像顺序。ZeRO三阶段的论文定义、内存/通信推导及论文证据只在[ZeRO材料](#/c/stanford-cs336-2026/lec/lec08?v=materials)。这里保留理解课堂所需的状态分片区别，重点分析**执行时序、峰值与组合**。ring/tree在[ext07](#/c/stanford-cs336-2026/lec/ext07?v=notes)，检查点与恢复在[ext08](#/c/stanford-cs336-2026/lec/ext08?v=notes)。
+这张图只证明一件事：**能不能装下，要看同一时刻还活着哪些东西。** 最后一步也只是不再超出这个窗口的纸面额度，没给碎片、其他临时量和反向峰值留任何余地。
 
-## 2. 把“存在哪里”和“谁算这一层”分开
+## 1. 我只保管八分之一，为什么一整层还得我算？
 
-| 方案 | 常驻参数与状态 | 一份数据由谁计算 | 主要跨卡内容 |
-| --- | --- | --- | --- |
-| 普通DP | 每rank完整复制 | 每rank独立走全模型 | 参数梯度 |
-| ZeRO-1/2 | 参数仍复制；分别再分片优化器状态、梯度 | 仍是数据并行 | 归约梯度、更新后参数 |
-| FSDP/ZeRO-3 | 参数、梯度、优化器状态分片 | 每数据rank仍走全模型；当前单元临时完整 | 按需收集参数、归约梯度 |
-| TP | 每层大矩阵分片 | 同一层由一组rank合作 | 激活与激活梯度 |
-| PP | 每stage持有一段层 | 同一microbatch依次经过各stage | 阶段边界激活与其梯度 |
+把不同的句子分给不同卡，让每张卡都从头到尾读自己的句子，这叫**数据并行**（DP）。卡上的工作进程在通信组内有个编号，叫 **rank**。下文按一张卡一个进程来画。普通 DP 的每个人都要走完整模型，最省事的做法是每人把全套状态存一份。可单份已经 128 GB，多加七张卡只会多出七份。
 
-课堂26:12–27:55的问答特别重要：**FSDP不是“第0层在GPU0，第1层在GPU1”**。后者是按层模型并行；FSDP切的是存储责任，运行到某个单元时每个数据rank收集该单元参数，计算自己的数据。
+换个约定。每人负责保管一片，也只负责更新那一片；到了要算某一层的时候，大家相互借齐那层其余部分。**保管谁的参数**和**替哪些样本算这一层**是两件事。这里用的是全分片数据并行（FSDP）的一种排法：
 
-ZeRO-1的课堂版本先产生完整局部梯度，再由各owner承担一部分更新；ZeRO-2进一步沿反向逐段归约、释放不再需要的梯度；ZeRO-3把参数也按需物化。阶段编号不是“按同样方式再切一次”：越晚物化、越早释放，越需要精确的依赖和生存期管理。
+- 前向前，把当前单元的权重片收齐，叫 **all-gather**，下文简写 AG。完成计算后还掉完整缓冲，不删长期的本地片。
+- 反向时再收齐权重，读出保存的激活或重算它，求出本地样本对所有相关参数的贡献。
+- 对齐同一个参数，把各人的贡献合并，再把不同区段分给负责更新的人，叫 **reduce-scatter**，简写 RS。通信与相关计算用完临时量后才可释放。
 
-讲义第55页把FSDP同步概括成“gradient all reduce”，与第25页及录像详细过程不一致。本页采用详细过程的**参数all-gather、梯度reduce-scatter**；不能把汇总表当作精确执行规范。
+普通 DP 分的是样本。ZeRO 第一步再分优化器状态，第二步让梯度边产生边归约，第三步连参数也不必长期复制。这里借用了第三步的思路，**并没有把第 0 层指定给 0 号卡、第 1 层指定给 1 号卡。** 那是稍后才讨论的流水线。
 
-## 3. FSDP的核心是一个有生存期的参数窗口
+[课堂 20:26–22:44 · 两行执行图](#/c/stanford-cs336-2026/lec/lec08?v=draft&section=p25) · [26:13–27:55 · 为什么每张卡都算完整模型](#/c/stanford-cs336-2026/lec/lec08?v=draft&section=fsdp-qa) · [资料 · 逐片看参数怎样取回和放掉](#/c/stanford-cs336-2026/lec/lec08?v=materials&section=gather)
 
-### 3.1 一份单元参数的旅程
+<details><summary>为什么是 16 字节？为什么课堂容量表却用 12？怎样才不重复计算存储？</summary>
 
-以“前向后重新分片、反向前再收集”的课堂简化策略为例：
+本例用计算权重 2、梯度 2、主权重 4、两个矩各 4 字节的混合精度 Adam。按十进制，1 GB 是十亿字节。第 28 页换了假设，两个矩改为各 2 字节，所以是 12；它给出的八卡 53.33B 只数三类模型状态，没扣当前单元等。看[译稿 27:55–28:54](#/c/stanford-cs336-2026/lec/lec08?v=draft&section=p28)和[资料 · 一格参数到底有几笔账](#/c/stanford-cs336-2026/lec/lec08?v=materials&section=ledger)。
 
-1. 常驻的是参数分片与相应更新状态。
-2. 前向前all-gather当前单元的参数，等它可用后才能计算。
-3. 前向结束，释放不再需要的完整参数缓冲；本地分片并没有消失。
-4. 反向前重新all-gather，结合保存或重算的激活求梯度。
-5. 将该单元的梯度reduce-scatter到owner；通信及所有相关消费者结束后，释放可释放的临时量。
-6. owner使用本次归约后的梯度和自己的优化器状态，完成相应参数更新。
-
-![FSDP按需物化参数和预取下一单元的依赖窗口](assets/fsdp-parameter-window.svg)
-
-*编者原创，依据课堂20:25–26:12和讲义第25–26页重组。图只展示前向预取关系，不是原论文图，也不是测得的时间线。*
-
-“FSDP等于ZeRO-3”在本讲表示**三类模型状态全部分片这一思路**，不表示不同库、不同重分片策略、共享参数处理和checkpoint格式完全相同。若保留某些完整权重跨越前后向，参数通信可减少，但内存窗口会增大；“两次AG加一次RS”是声明策略后的计数，不是所有配置的API调用定律。
-
-### 3.2 为什么平均存储不是峰值存储？
-
-沿用[L02](#/c/stanford-cs336-2026/lec/lec02?v=notes)的字节和生存期账本，把每rank峰值写成：
-
-$$
-\begin{aligned}
-M_{\rm live}(t)={}&M_{\rm state\ shards}(t)\\
-&+M_{\rm materialized}(t)\\
-&+M_{\rm activations}(t)\\
-&+M_{\rm workspace}(t),\\
-M_{\rm peak}={}&\max_t M_{\rm live}(t).
-\end{aligned}
-$$
-
-这些项应按**唯一存储**计数，别把view和底层storage重复相加。`materialized`包括当前参数单元、预取参数及正在通信的梯度临时缓冲，具体是否共享空间取决于实现。
-
-**自拟容量窗口。** 假设8B参数，指定训练状态账本为16 bytes/parameter，8个分片rank，理想状态片是16 GB/卡。若当前和下一单元各有0.5B参数，以2 bytes/parameter物化，且各另占1 GB缓冲；这一前向窗口还保有6 GB激活、2 GB其他工作区，则模型化载荷为：
-
-$$
-16+1+1+6+2=26\ \mathrm{GB/卡}.
-$$
-
-这里使用十进制GB，并且刻意假设完整缓冲与常驻片不共享存储。数字不是任何框架的测量，也未计分配器碎片或其他窗口；它只说明**16 GB的理想状态片不能当26 GB窗口的容量答案**。反向峰值还应重新计算。
-
-单元分得太大，临时完整参数占用高；分得太小，启动次数多、计算粒度小、可覆盖窗口可能不足。包装粒度、prefetch深度和内存上限是一项联合选择，而不是“分得越碎越省且越快”。
-
-### 3.3 “通信免费”到底需要什么条件？
-
-设下一个单元收集参数耗时 $a_{i+1}$，当前单元可与之独立重叠的计算耗时 $c_i$。在独立资源、无竞争、已经正确建立依赖的理想模型中，暴露出的额外等待近似为：
-
-$$
-w_{i+1}=\max(0,a_{i+1}-c_i).
-$$
-
-若二者为3 ms和5 ms，这一局部窗口理论上可覆盖收集；若为3 ms和1 ms，仍留下2 ms等待。**这是虚构时长的依赖算例，不是性能报告。** 第一单元的启动、最后通信的排空、带宽竞争、CPU发起速度及额外缓冲仍可能暴露。
-
-课堂22:43–26:12所说“接近免费”应读作这些条件下的潜力。异步API只提供安排工作的机会，不保证同时使用的通信kernel与计算kernel互不争抢资源。完整测量方法见[ext06](#/c/stanford-cs336-2026/lec/ext06?v=notes)。
-
-## 4. DP的扩展预算不仅是GPU数，还有有效batch
-
-设数据并行度为 $D$，每数据副本每microbatch有 $b$ 条序列，累积 $m$ 份，序列长度为 $S$。无padding差异时：
-
-$$
-B_{\rm global}=Dbm,
-\qquad
-T_{\rm global}=DbmS.
-$$
-
-TP/PP合作完成一个数据副本，不应再乘进全局样本数。SP通常复用TP组，也不是额外的数据倍数。
-
-固定全局batch时增加 $D$，每rank的有效计算变小；参数级通信却没有按相同比例变小。反之固定每rank batch去增大 $D$，会增加全局batch，改变优化过程。课堂28:53–31:49引入critical batch size，是提醒**优化收益有递减**，不是给出适用于所有模型的常数阈值。
-
-对一个参数数为 $P$ 的稠密线性层，令 $T_r$ 为本rank每次同步前处理的token数，前后向主项约 $6T_rP$ FLOPs。普通DP一次参数梯度all-reduce的每rank发送载荷，在带宽模型下约为：
-
-$$
-Q_{\rm DP}\approx
-2\frac{D-1}{D}q_gP\quad\mathrm{bytes},
-$$
-
-$q_g$为通信梯度每元素字节数。相应计算/通信比为：
-
-$$
-\frac FQ\approx
-\frac{3T_rD}{q_g(D-1)}
-\quad\mathrm{FLOP/byte}.
-$$
-
-这不是速度预测，而是说明**参数数 $P$ 在这个简化比值中消掉，局部token数成为重要变量**。若每microbatch都同步，则不能把多个microbatch的token总数代入“一次同步”的分子。FSDP又可能每次前后向都收集参数；梯度累积并不自动把这部分通信摊成一次。
-
-增加累积次数可以在显存受限时达到选定的有效batch，但不会自动变大每个矩阵乘法。把“梯度累积必然改善GPU利用率”当普遍规律，会忽略小矩阵、FSDP参数流量和既定优化预算。
-
-## 5. TP的高效配对：别急着收集中间激活
-
-### 5.1 列切上投影，行切下投影
-
-采用右乘约定，$X:(M,h)$、上投影 $A:(h,f)$、下投影 $B:(f,h)$。将扩展维 $f$ 切成 $T$ 份：
+图中假设梯度槽已分配，完整权重缓冲与常驻片不共享存储，比较的几个瞬间中其他占用固定。令 $u$ 表示时刻，只计仍需存在的不同底层存储：
 
 $$
 \begin{aligned}
-A&=[A_0\;\cdots\;A_{T-1}],\\
-B&=[B_0^{\mathsf T}\;\cdots\;B_{T-1}^{\mathsf T}]^{\mathsf T},\\
-H_r&=\phi(XA_r),\quad H_r:(M,f/T),\\
-Z_r&=H_rB_r,\quad Z_r:(M,h),\\
-Z&=\sum_rZ_r.
+M(u)={}& M_{\rm shards}(u)+M_{\rm active}(u)\\
+ &+M_{\rm saved}(u)+M_{\rm work}(u),\\
+M_{\rm peak}={}&\max_u M(u).
 \end{aligned}
 $$
 
-只要非线性对这些输出坐标可独立执行，就不必先all-gather完整 $H$。各rank直接用配对的 $B_r$ 产生部分和，最后归约 $Z$。这比L07“每层列切后完整收集”的演示多了一步**布局相容性设计**。
+四项分别是长期状态片、完整单元和通信中的临时量、留下的激活、其余工作区。不能把互为视图的张量加两次，也不能把不同时间的四个最大值相加就当实测峰值。反向早期，激活还没放完，梯度临时量已开始出现，总峰值未必在前向。分配器保留不等于仍活跃，实际可满足的分配还受碎片影响。见[课堂 44:56–46:45](#/c/stanford-cs336-2026/lec/lec08?v=draft&section=p44)。
 
-**手算。** $X=[1,2]$，$A_0=[1,0]^{\mathsf T}$、$A_1=[0,1]^{\mathsf T}$，采用ReLU，$B_0=[1,3]$、$B_1=[2,4]$。局部隐藏值为1、2；部分输出为 $[1,3]$、$[4,8]$；归约后为 $[5,11]$。中间无需复制 $[1,2]$ 到每个rank。
+能把单元变小吗？本例若将两份同时存在的完整权重各缩至 0.5 GB，合计又是 25 GB。但更多单元意味着更多启动、更短的计算段，且不一定每一层都能如此切。还可以换成前后向之间保留某些权重，少取一次，却会延长驻留。具体要看框架的重新分片策略与共享参数用法，不是所有 FSDP 都固定两次 AG 加一次 RS。
 
-### 5.2 前向与反向的通信不应机械对称
+</details>
 
-课堂39:27–42:22用 $f,g$ 标记边界：输入复制/identity边界的反向需要相加不同分支的输入梯度；输出部分和归约之后，反向把同一个逻辑上游梯度交给各分支即可。
+## 2. 只差 1 GB，为什么不干脆关掉预取？
 
-这里的“前向all-reduce、反向identity”是**逻辑张量布局约定下的TP边界**。它不否认一般all-reduce作为“多个独立物理输出”的线性映射具有另一个伴随计算；不能在每张卡都重复定义同一份损失后再盲目多加一次。
+因为别人把权重送来需要时间。下一单元要等两个条件：**前一单元的输出到了，自己的权重也到了**。只满足一个，计算就不能开始。先猜：收集要 3 毫秒，正在算的单元能独立算 5 毫秒。提前取省几毫秒？如果这一单元只算 1 毫秒呢？
 
-典型Transformer中，QKV和FFN上投影用列切，Attention输出和FFN下投影用行切；小的norm/router参数可能复制。这个概括依赖具体架构和布局，不等于全部参数及激活都严格减少为 $1/T$。
+<form class="rag-reel" id="overlap" tabindex="-1" aria-labelledby="overlap-title">
+<div class="rag-toolbar">
+<strong id="overlap-title">同一笔 3 毫秒的通信，可见的等待有多长？</strong>
+<button type="reset" class="btn">全图</button>
+<div class="rag-controls">
+<div class="rag-initial"><button type="button" disabled>上一步</button><label class="rag-action rag-start"><input type="radio" name="seek" value="start" />播放</label><label><input type="radio" name="seek" value="hold-1" />下一步</label></div>
+<div class="rag-keys" style="--at:0s"><button type="button" disabled>上一步</button><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-1" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-1" />继续</label><label><input type="radio" name="seek" value="hold-2" />下一步</label></div>
+<div class="rag-keys" style="--at:5s"><label><input type="radio" name="seek" value="hold-1" />上一步</label><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-2" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-2" />继续</label><label><input type="radio" name="seek" value="hold-3" />下一步</label></div>
+<div class="rag-keys" style="--at:10s"><label><input type="radio" name="seek" value="hold-2" />上一步</label><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-3" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-3" />继续</label><label><input type="radio" name="seek" value="hold-4" />下一步</label></div>
+<div class="rag-keys" style="--at:15s"><label><input type="radio" name="seek" value="hold-3" />上一步</label><label class="rag-action rag-again"><input type="radio" name="seek" value="again" />重播</label><label class="rag-action rag-repeat"><input type="radio" name="seek" value="repeat" />重播</label><button type="button" disabled>下一步</button></div>
+</div>
+</div>
+<div class="rag-frames">
+<div class="rag-overview">
+<figure class="diagram" id="overlap-full" title="同一时间轴上的两种安排"><img src="assets/diagrams/overlap.svg" width="472" height="416" alt="横轴每格 1 毫秒，串行 5 加 3 到 8，重叠取较晚者到 5。" /></figure>
+<p><strong>看下一单元的起跑线</strong>按同一刻度，纵向比较。先算 5 毫秒再取，要到第 8 毫秒；能同时做，就能在第 5 毫秒接上。</p>
+</div>
+<div class="rag-step" style="--at:0s">
+<figure class="diagram" id="overlap-1" title="1 / 4　先算再取"><img src="assets/diagrams/overlap-1.svg" width="472" height="416" alt="计算占 0 到 5，收集占 5 到 8，输入就绪后有 3 毫秒等待。" /></figure>
+<p><strong>这一回要等满 3 毫秒</strong>先从 0 算到 5。没有多余缓冲，当前单元放掉后才开始收下一份。第 8 毫秒才齐。</p>
+</div>
+<div class="rag-step" style="--at:5s">
+<figure class="diagram" id="overlap-2" title="2 / 4　允许预取"><img src="assets/diagrams/overlap-2.svg" width="472" height="416" alt="通信移到 0 到 3，当前计算仍从 0 到 5，下一单元最早从 5 开始。" /></figure>
+<p><strong>权重先到，还要等输入</strong>现在假定多出了完整缓冲。第 0 毫秒就开始收，第 3 毫秒收到。此时当前计算还有 2 毫秒，不能早开工。</p>
+</div>
+<div class="rag-step" style="--at:10s">
+<figure class="diagram" id="overlap-3" title="3 / 4　让本地工作变少"><img src="assets/diagrams/overlap-3.svg" width="472" height="416" alt="计算缩到 1 毫秒，收集仍从 0 到 3，等权重的窗口是 1 到 3。" /></figure>
+<p><strong>输入先到，改成等权重</strong>这次计算只做 1 毫秒，收集仍做 3 毫秒。输入到了，绿色条已结束，紫色条还剩两格。</p>
+</div>
+<div class="rag-step" style="--at:15s">
+<figure class="diagram" id="overlap-4" title="4 / 4　回看被省掉的部分"><img src="assets/diagrams/overlap-4.svg" width="472" height="416" alt="短计算的串行终点 4 与重叠终点 3 相差 1，通信暴露 2 毫秒。" /></figure>
+<p><strong>3 毫秒只遮住了 1 毫秒</strong>短计算若不预取，算完再收要到第 4 毫秒。现在第 3 毫秒能开工，只提前 1 毫秒，仍等了 2 毫秒。</p>
+</div>
+</div>
+</form>
 
-### 5.3 为什么TP偏爱低延迟高速互连？
+所以「把通信藏起来」不是让网络少送了一份数据。你用同时容纳两份权重的空间，买了一段提前量。若真的卡在 25 GB，图里的第二种排法还没资格参加速度比较。
 
-若标准块在前向有两个激活尺寸的all-reduce，反向也有两个，令消息含 $Mh$ 个元素、每元素 $q$ 字节，则按上述带宽计数模型，每rank发送主项为：
+<details><summary>把两条依赖写成一个式子，顺便找出乐观之处</summary>
+
+设当前计算能独立进行 $c$ 毫秒，下一单元收集要 $a$ 毫秒，都从 0 启动。下一单元最早在 $\max(c,a)$ 开始，而不是 $c+a$。输入已经准备好以后还得等 $\max(0,a-c)$，相对串行节省 $\min(a,c)$。这是局部窗口，不是整个训练步。
+
+首个单元可能无事可供覆盖；多个通信操作会排队，计算和通信也可能争用内存带宽或计算资源。异步接口只让提前发起成为可能。要查占用和时间线，见[性能分析方法](#/c/stanford-cs336-2026/lec/ext06?v=notes)。
+
+</details>
+
+[课堂 22:44–24:57 · 对照计算流和通信流](#/c/stanford-cs336-2026/lec/lec08?v=draft&section=p26) · [资料 · 同样字节为什么不是同样时间](#/c/stanford-cs336-2026/lec/lec08?v=materials&section=traffic)
+
+## 3. 再给你一些卡，为什么有的卡没句子可读？
+
+仍旧一次更新 64 条序列。我们决定每个数据副本一趟读 2 条，这一小份叫**微批次**。每个副本分几趟读完，最后才更新一次，叫梯度累积。现在只比较工作量，先假定各候选都另有办法装下模型。
+
+<form class="rag-reel" id="budget" tabindex="-1" aria-labelledby="budget-title">
+<div class="rag-toolbar">
+<strong id="budget-title">64 条序列，够分给多少个副本？</strong>
+<button type="reset" class="btn">全图</button>
+<div class="rag-controls">
+<div class="rag-initial"><button type="button" disabled>上一步</button><label class="rag-action rag-start"><input type="radio" name="seek" value="start" />播放</label><label><input type="radio" name="seek" value="hold-1" />下一步</label></div>
+<div class="rag-keys" style="--at:0s"><button type="button" disabled>上一步</button><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-1" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-1" />继续</label><label><input type="radio" name="seek" value="hold-2" />下一步</label></div>
+<div class="rag-keys" style="--at:5s"><label><input type="radio" name="seek" value="hold-1" />上一步</label><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-2" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-2" />继续</label><label><input type="radio" name="seek" value="hold-3" />下一步</label></div>
+<div class="rag-keys" style="--at:10s"><label><input type="radio" name="seek" value="hold-2" />上一步</label><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-3" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-3" />继续</label><label><input type="radio" name="seek" value="hold-4" />下一步</label></div>
+<div class="rag-keys" style="--at:15s"><label><input type="radio" name="seek" value="hold-3" />上一步</label><label class="rag-action rag-again"><input type="radio" name="seek" value="again" />重播</label><label class="rag-action rag-repeat"><input type="radio" name="seek" value="repeat" />重播</label><button type="button" disabled>下一步</button></div>
+</div>
+</div>
+<div class="rag-frames">
+<div class="rag-overview">
+<figure class="diagram" id="budget-full" title="把同一批数据折成几排"><img src="assets/diagrams/budget.svg" width="472" height="416" alt="32 个二序列微批次，四个副本各八趟，八个各四趟，十六个各两趟，三十二个各一趟。" /></figure>
+<p><strong>总共只有 32 格</strong>每一小格就是一趟两条。每行是一个独立读数据的副本，不是单个矩阵分片。增加行数，行就得缩短。</p>
+</div>
+<div class="rag-step" style="--at:0s">
+<figure class="diagram" id="budget-1" title="1 / 4　四个副本"><img src="assets/diagrams/budget-1.svg" width="472" height="416" alt="四行八列共 32 格，每个数据副本分到 16 条序列。" /></figure>
+<p><strong>每人要跑八趟</strong>每行八格，合计 4 乘 8 等于 32 格。每格两条，总共 64 条。</p>
+</div>
+<div class="rag-step" style="--at:5s">
+<figure class="diagram" id="budget-2" title="2 / 4　八个副本"><img src="assets/diagrams/budget-2.svg" width="472" height="416" alt="八行四列共 32 格，每行 4 个二序列微批次。" /></figure>
+<p><strong>开头的八张卡，每人四趟</strong>同样 32 格，改成八行四列。一次更新前，每人读 8 条，共 16,384 个位置。</p>
+</div>
+<div class="rag-step" style="--at:10s">
+<figure class="diagram" id="budget-3" title="3 / 4　十六个副本"><img src="assets/diagrams/budget-3.svg" width="472" height="416" alt="十六行两列，每副本四条序列，每次更新前 8,192 个位置。" /></figure>
+<p><strong>每人两趟，不是每趟减半</strong>仍然两条一起进矩阵乘。缩短的是一次更新之前能连着跑的趟数。</p>
+</div>
+<div class="rag-step" style="--at:15s">
+<figure class="diagram" id="budget-4" title="4 / 4　三十二个副本"><img src="assets/diagrams/budget-4.svg" width="472" height="416" alt="三十二个副本各一格，虚线空位是分不到第 33 格的新副本。" /></figure>
+<p><strong>维持一趟两条，已经分到底</strong>每行只剩一格。再添一个副本，就需要第 33 格；要么改微批次，要么改变批量或分工。</p>
+</div>
+</div>
+</form>
+
+这里用掉的资源叫 **batch 预算**。不是把 64 改成 128 就完事了。把更多样本塞进同一步，和用同样的样本多走几步，得到的模型未必一样。超过某个区域，继续加大 batch 的收益会递减。见[课堂 28:54–30:11](#/c/stanford-cs336-2026/lec/lec08?v=draft&section=critical)。
+
+<details><summary>用每次同步前的本地词元数，估算通信会不会先变成瓶颈</summary>
+
+数据并行度记 $D$，每趟每副本有 $b$ 条，累积 $m$ 趟，每条长 $S$。无填充差异时，$B=Dbm$ 条序列、$BS$ 个位置。每个副本每次更新处理 $bmS$ 个位置。若只有一趟，固定全局 batch 增加 $D$，只能缩小 $b$ 或改别的条件。
+
+单看一个有 $P$ 个参数的稠密线性层，普通 DP 每次只在累积末尾同步一次，记两次同步间每副本处理的位置数为 $T_r$。矩阵乘主项前向、求输入梯度、求权重梯度各约 $2T_rP$ 次浮点运算。线上梯度每元素 $q_g$ 字节，带宽模型按每个 rank **发送**算，有
 
 $$
-Q_{\rm TP,block}
-\approx8\frac{T-1}{T}qMh.
+\begin{aligned}
+F&\simeq6T_rP,\\
+Q&\simeq2\frac{D-1}{D}q_gP,\\
+F/Q&\simeq\frac{3T_rD}{q_g(D-1)}.
+\end{aligned}
 $$
 
-这里是**一个块的一次前向加反向、每rank发送**，不是send+receive之和，更不是整网通信量；SP会把collective的组织方式改变，实际布局可能改变调用计数。该式解释讲义第43页的“8”来自什么条件，不拿它冒充所有Transformer的恒定成本。
+参数数约掉了。取 $D=8$、$q_g=2$，四趟同步一次，$T_r=16{,}384$，约 28,087 FLOP/字节；若每趟都同步，分子只能放 4,096 个位置，约 7,022 FLOP/字节。比值高不等于已经跑得快；还要结合每秒能算多少、能传多少。全分片的参数可能每趟都要取，不能把这个普通 DP 的四倍摊薄照搬过去。
 
-TP通信频繁且紧贴依赖边；即便总字节不大，多次启动延迟也可能显著。把TP加倍还会把矩阵切得更小，可能降低每卡矩阵乘效率。课堂“TP通常不超过节点内8卡”是所讨论GPU拓扑的经验，**不是数学限制**；更大的高速域、TPU拓扑和不同模型会改变答案。
+梯度是求和还是平均、变长样本怎样加权，回到[上一讲](#/c/stanford-cs336-2026/lec/lec07?v=notes)。通信分母看[资料的每卡发送量](#/c/stanford-cs336-2026/lec/lec08?v=materials&section=wire)。
 
-## 6. PP用时间调度换较少的边界通信
+</details>
 
-### 6.1 气泡有两个常被混淆的分母
+## 4. 同一批句子，改让四张卡接力呢？
 
-设 $p$ 个等速stage，$m$ 个microbatch。忽略通信和更新，采用先完成全部前向、再完成全部反向的flush式理想调度。设每stage每份前向耗时 $t_f$、反向耗时 $t_b$，则：
+把层按深度分成四段，一张卡只算自己的那段。这才是**流水线并行**（PP）。顺着句子走，段和段之间交的是上一段算出的特征，叫激活。反着走，交的是损失对这份特征的梯度。权重没有跟着句子旅行。
+
+如果一个数据副本拿到八个微批次，第一段交出第一份，就可以动第二份。先猜最后一段第几拍接到第一份？第八份又在第几拍离开？
+
+<form class="rag-reel" id="pipeline" tabindex="-1" aria-labelledby="pipeline-title">
+<div class="rag-toolbar">
+<strong id="pipeline-title">八份工作穿过四段，为什么用了十一拍？</strong>
+<button type="reset" class="btn">全图</button>
+<div class="rag-controls">
+<div class="rag-initial"><button type="button" disabled>上一步</button><label class="rag-action rag-start"><input type="radio" name="seek" value="start" />播放</label><label><input type="radio" name="seek" value="hold-1" />下一步</label></div>
+<div class="rag-keys" style="--at:0s"><button type="button" disabled>上一步</button><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-1" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-1" />继续</label><label><input type="radio" name="seek" value="hold-2" />下一步</label></div>
+<div class="rag-keys" style="--at:5s"><label><input type="radio" name="seek" value="hold-1" />上一步</label><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-2" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-2" />继续</label><label><input type="radio" name="seek" value="hold-3" />下一步</label></div>
+<div class="rag-keys" style="--at:10s"><label><input type="radio" name="seek" value="hold-2" />上一步</label><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-3" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-3" />继续</label><label><input type="radio" name="seek" value="hold-4" />下一步</label></div>
+<div class="rag-keys" style="--at:15s"><label><input type="radio" name="seek" value="hold-3" />上一步</label><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-4" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-4" />继续</label><label><input type="radio" name="seek" value="hold-5" />下一步</label></div>
+<div class="rag-keys" style="--at:20s"><label><input type="radio" name="seek" value="hold-4" />上一步</label><label class="rag-action rag-again"><input type="radio" name="seek" value="again" />重播</label><label class="rag-action rag-repeat"><input type="radio" name="seek" value="repeat" />重播</label><button type="button" disabled>下一步</button></div>
+</div>
+</div>
+<div class="rag-frames">
+<div class="rag-overview">
+<figure class="diagram" id="pipeline-full" title="四行沿对角线接力"><img src="assets/diagrams/pipeline.svg" width="472" height="416" alt="四段各做八份，非空带依次右移一格，第四段从第 4 拍做到第 11 拍。" /></figure>
+<p><strong>先找同一个编号</strong>每行是一段，格中数字是微批次。第 1 份向右下走，后面七份依次跟上。空白是还不能算或已经算完的时段。</p>
+</div>
+<div class="rag-step" style="--at:0s">
+<figure class="diagram" id="pipeline-1" title="1 / 5　只递一份"><img src="assets/diagrams/pipeline-1.svg" width="472" height="416" alt="一份工作占四个对角格，四段各忙一拍，其余三拍空闲。" /></figure>
+<p><strong>四张卡一次只忙一张</strong>整批不再拆时，四段依次处理一份工作。只看这四拍，每段只有一拍在做前向。</p>
+</div>
+<div class="rag-step" style="--at:5s">
+<figure class="diagram" id="pipeline-2" title="2 / 5　把第二份跟上"><img src="assets/diagrams/pipeline-2.svg" width="472" height="416" alt="第二拍，第一段做 2、第二段做 1，第三和第四段尚无输入。" /></figure>
+<p><strong>第二拍已经有两张卡在忙</strong>改成八个微批次。第一份进入第二段，第一段同时处理第二份。编号说明算的是哪份数据。</p>
+</div>
+<div class="rag-step" style="--at:10s">
+<figure class="diagram" id="pipeline-3" title="3 / 5　第四拍"><img src="assets/diagrams/pipeline-3.svg" width="472" height="416" alt="第四列自上而下是 4、3、2、1，流水线刚填满。" /></figure>
+<p><strong>四段第一次全忙</strong>第四段终于见到第一份。第一段此刻在处理第四份。</p>
+</div>
+<div class="rag-step" style="--at:15s">
+<figure class="diagram" id="pipeline-4" title="4 / 5　第八拍"><img src="assets/diagrams/pipeline-4.svg" width="472" height="416" alt="第八拍第一段已到 8，第四段才到 5，尚需三拍才能交完。" /></figure>
+<p><strong>第一段把最后一份交出去了</strong>这一列的四个编号是 8、7、6、5。最后一份还有三段要走，第一段却没新输入了。</p>
+</div>
+<div class="rag-step" style="--at:20s">
+<figure class="diagram" id="pipeline-5" title="5 / 5　第十一拍"><img src="assets/diagrams/pipeline-5.svg" width="472" height="416" alt="四段共经历十一拍。每行八个有色格、三个空格，利用率为 8/11。" /></figure>
+<p><strong>每段忙八拍，空三拍</strong>空闲对有用是 3 除以 8。空闲占总时间却是 3 除以 11。把这两个数混起来，连利用率都会算错。</p>
+</div>
+</div>
+</form>
+
+等一条流水线填满、再等它排空，留下的空档叫**气泡**。这个例子里，空闲对有用是 37.5%，空闲占总时间约 27.3%，理想利用率约 72.7%。增加的是微批的**份数**，不是非得把每份做大。总量固定时切得过碎，单次矩阵乘又可能太小。
+
+<details><summary>把反向算进去，再算一次边界要送多少数据</summary>
+
+设 $p$ 个阶段等速，先完成所有前向再反向，忽略通信和更新，单段每份前、反向各需 $t_f,t_b$。前向有 $m$ 份工作和 $p-1$ 拍填充排空；反向倒着来一次。
 
 $$
 \begin{aligned}
 T_{\rm step}&=(m+p-1)(t_f+t_b),\\
-U&=\frac{m}{m+p-1},\\
-\frac{\text{空闲}}{\text{有用计算}}&=\frac{p-1}{m},\\
-\frac{\text{空闲}}{\text{总时间}}&=\frac{p-1}{m+p-1}.
+U&=m/(m+p-1),\\
+T_{\rm idle}/T_{\rm work}&=(p-1)/m,\\
+T_{\rm idle}/T_{\rm step}&=(p-1)/(m+p-1).
 \end{aligned}
 $$
 
-$p=4,m=8$时，空闲/有用为 $3/8=37.5\%$，空闲占总时间为 $3/11\approx27.3\%$，理想利用率约72.7%。这三个数不矛盾；录像33:37–33:59的简略口述不能把它们混成“利用率等于stage数除microbatch数”。讲义第34页明确写的是**bubble/useful**。
+只有一份时，四级理想利用率 25%；八份时升到 8/11。阶段不均衡、更新、通信和改排程都会改变实耗。
 
-增加 $m$ 能减少填充排空气泡，但固定global batch时会减少每microbatch大小，可能制造低效小矩阵；若保持 $b$ 不变，则增加有效batch。不同调度、stage不均衡、通信与内存限制又会改变公式，不能把这个模型当通用实测曲线。
+取这批句子的宽度 $h=4096$，每个数 $q=2$ 字节。一个未分片的逻辑边界，每微批前向传 $qbSh=2\times2\times2048\times4096$ 字节，即 32 MiB；反向同样精度再传 32 MiB，合计 64 MiB，八份合计 512 MiB。这里 1 MiB 是 $2^{20}$ 字节，别和开头的十进制 GB 混算。没有乘上阶段内部的层数。若 TP 组复制或拆分边界，要按真正发消息的 rank 重新数。
 
-### 6.2 传递的是边界，不是每层的全部参数
+PP 只在边界点对点交接，适合尝试放在较慢链路上；不代表激活永远小于参数。超长序列、大微批都会让这笔账变重。
 
-对一个stage边界，激活形状 $(b,S,h)$，一次前向传输载荷为 $qbSh$ 字节，反向通常还要传同形边界梯度。取自拟 $b=2,S=2048,h=4096,q=2$，单向前向载荷为32 MiB；一个microbatch前向加反向经过这一边界为64 MiB。不能再无说明地乘上该stage内部的层数。
+</details>
 
-PP常能利用较慢的跨节点链路，但“激活永远小于参数”不是定理：长序列、大microbatch或过细stage都会改变比较。通信对象、频率和点到点拓扑共同决定效果。
+[课堂 31:49–34:13 · 空白格的分母](#/c/stanford-cs336-2026/lec/lec08?v=draft&section=p34) · [35:23–36:35 · 为什么边界通信可能便宜](#/c/stanford-cs336-2026/lec/lec08?v=draft&section=pp-qa)
 
-### 6.3 反向可以拆，但不能任意晚做
+## 5. 前一段到底在等哪一个梯度？
 
-对于 $Y=XW$，L02已推导两支梯度：$\nabla_X=GW^{\mathsf T}$、$\nabla_W=X^{\mathsf T}G$。前者使上一stage能够继续反向，往往在关键链上；后者可在依赖满足且输入仍保留时延后，填进空档。这是课堂37:13–39:27解释zero-bubble思路的重点。
+把第 2 段里一个运算缩到只剩一次乘法：输入 2，权重 3，输出 6。现在从后一段传来一个 4，表示损失对输出的导数。你有两件事要算。**如果只能先交一件，应该交 12，还是交 8？**
 
-“权重梯度可以随时做”只是相对于向前一stage传播信号而言：它仍须等所需输入与上游梯度可用，在释放它们之前完成，并赶在本次优化器更新之前完成。延迟还可能延长激活寿命。因此zero-bubble不意味着零通信、零内存成本、任意负载下绝对无气泡。
+<form class="rag-reel" id="chain" tabindex="-1" aria-labelledby="chain-title">
+<div class="rag-toolbar">
+<strong id="chain-title">能先放行上一段，再算自己的权重梯度吗？</strong>
+<button type="reset" class="btn">全图</button>
+<div class="rag-controls">
+<div class="rag-initial"><button type="button" disabled>上一步</button><label class="rag-action rag-start"><input type="radio" name="seek" value="start" />播放</label><label><input type="radio" name="seek" value="hold-1" />下一步</label></div>
+<div class="rag-keys" style="--at:0s"><button type="button" disabled>上一步</button><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-1" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-1" />继续</label><label><input type="radio" name="seek" value="hold-2" />下一步</label></div>
+<div class="rag-keys" style="--at:5s"><label><input type="radio" name="seek" value="hold-1" />上一步</label><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-2" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-2" />继续</label><label><input type="radio" name="seek" value="hold-3" />下一步</label></div>
+<div class="rag-keys" style="--at:10s"><label><input type="radio" name="seek" value="hold-2" />上一步</label><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-3" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-3" />继续</label><label><input type="radio" name="seek" value="hold-4" />下一步</label></div>
+<div class="rag-keys" style="--at:15s"><label><input type="radio" name="seek" value="hold-3" />上一步</label><label class="rag-action rag-again"><input type="radio" name="seek" value="again" />重播</label><label class="rag-action rag-repeat"><input type="radio" name="seek" value="repeat" />重播</label><button type="button" disabled>下一步</button></div>
+</div>
+</div>
+<div class="rag-frames">
+<div class="rag-overview">
+<figure class="diagram" id="chain-full" title="一个上游梯度，两个目的地"><img src="assets/diagrams/chain.svg" width="472" height="416" alt="上游 4 乘权重 3 得输入梯度 12，乘输入 2 得权重梯度 8。前者向上一段，后者进更新。" /></figure>
+<p><strong>一条支路通向别人，一条支路通向本地更新</strong>左支的 12 才是上一段要等的信号；右支的 8 给本段更新。先做左支，右支才有机会挪到空档。</p>
+</div>
+<div class="rag-step" style="--at:0s">
+<figure class="diagram" id="chain-1" title="1 / 4　向前算完"><img src="assets/diagrams/chain-1.svg" width="472" height="416" alt="输入 2 和权重 3 连到输出 6，反向两处待填。" /></figure>
+<p><strong>留好输入，暂时没有 4</strong>输入 2 乘权重 3 得到 6。输出已经向后送走。不能因为当前前向结束，就丢掉之后算权重梯度所需的输入。</p>
+</div>
+<div class="rag-step" style="--at:5s">
+<figure class="diagram" id="chain-2" title="2 / 4　上游梯度到了"><img src="assets/diagrams/chain-2.svg" width="472" height="416" alt="上游梯度 4 进入分叉，输入与权重仍在，两条支路均待算。" /></figure>
+<p><strong>同一个 4 有两处用法</strong>4 不是输出值。它告诉这一段，输出变化一点会怎样影响损失。两条导数支路现在都有条件计算。</p>
+</div>
+<div class="rag-step" style="--at:10s">
+<figure class="diagram" id="chain-3" title="3 / 4　先做 B"><img src="assets/diagrams/chain-3.svg" width="472" height="416" alt="左支得到 12 并发给上一段，右支仍空，输入 2 继续保留。" /></figure>
+<p><strong>交给上一段的是 12</strong>4 乘 3 得到输入梯度。把 12 送回去，上一段就不用继续等。本地还欠一次运算。</p>
+</div>
+<div class="rag-step" style="--at:15s">
+<figure class="diagram" id="chain-4" title="4 / 4　空档里做 W"><img src="assets/diagrams/chain-4.svg" width="472" height="416" alt="右支补出 8，左支 12 已送出，权重梯度在更新前到齐。" /></figure>
+<p><strong>交给更新的是 8</strong>4 乘 2 得到权重梯度，才能计入这次更新。若第三步就释放了输入，除非愿意重算，否则补不出来。</p>
+</div>
+</div>
+</form>
 
-## 7. SP补的是TP遗漏的激活，不是重命名Attention
+这就是所谓零气泡调度里可以挪动的那部分。优先做 B，让前一段开始反向；W 在本地找空档。它不保证每条线都能填平，推迟 W 还可能延长输入的寿命。另一种做法是在一台设备上交错安排多段层，前向和反向穿插，代价可能是多过几次设备边界。
 
-### 7.1 哪些激活没有被矩阵分片消掉？
+<details><summary>换成矩阵，两个方向还成立吗？</summary>
 
-讲义第46–49页采用传统Transformer保存策略的近似账本。设 $a$ 为Attention头数，$S$为长度，$b$为microbatch大小，$h$为宽度，$T$为TP度，**每层、每rank**的激活字节模型写成：
+写 $Y=XW$，上游梯度是 $G$。交回上一段的是 $GW^{\mathsf T}$，本地参数需要的是 $X^{\mathsf T}G$。后一支需要的 $X,G$ 都不能早丢；它还必须赶在依赖它的归约、裁剪和更新之前完成。矩阵求导可回到[第 2 讲](#/c/stanford-cs336-2026/lec/lec02?v=notes)。
+
+</details>
+
+[课堂 36:35–39:28 · 交错与拆反向](#/c/stanford-cs336-2026/lec/lec08?v=draft&section=zero-bubble)
+
+## 6. 不按层接力，同一层让几张卡一起算呢？
+
+还是这批句子，挑出其中一个词元，把它的 4,096 个特征缩成两个，写成 `[1, 2]`。先把两个输入分别投到两个中间位置，再投回两个输出。试试看，中间结果一定得拼成一整排才能往下走吗？
+
+<form class="rag-reel" id="tensor" tabindex="-1" aria-labelledby="tensor-title">
+<div class="rag-toolbar">
+<strong id="tensor-title">为什么两个分支交回的是和，而不是拼接？</strong>
+<button type="reset" class="btn">全图</button>
+<div class="rag-controls">
+<div class="rag-initial"><button type="button" disabled>上一步</button><label class="rag-action rag-start"><input type="radio" name="seek" value="start" />播放</label><label><input type="radio" name="seek" value="hold-1" />下一步</label></div>
+<div class="rag-keys" style="--at:0s"><button type="button" disabled>上一步</button><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-1" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-1" />继续</label><label><input type="radio" name="seek" value="hold-2" />下一步</label></div>
+<div class="rag-keys" style="--at:5s"><label><input type="radio" name="seek" value="hold-1" />上一步</label><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-2" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-2" />继续</label><label><input type="radio" name="seek" value="hold-3" />下一步</label></div>
+<div class="rag-keys" style="--at:10s"><label><input type="radio" name="seek" value="hold-2" />上一步</label><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-3" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-3" />继续</label><label><input type="radio" name="seek" value="hold-4" />下一步</label></div>
+<div class="rag-keys" style="--at:15s"><label><input type="radio" name="seek" value="hold-3" />上一步</label><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-4" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-4" />继续</label><label><input type="radio" name="seek" value="hold-5" />下一步</label></div>
+<div class="rag-keys" style="--at:20s"><label><input type="radio" name="seek" value="hold-4" />上一步</label><label class="rag-action rag-again"><input type="radio" name="seek" value="again" />重播</label><label class="rag-action rag-repeat"><input type="radio" name="seek" value="repeat" />重播</label><button type="button" disabled>下一步</button></div>
+</div>
+</div>
+<div class="rag-frames">
+<div class="rag-overview">
+<figure class="diagram" id="tensor-full" title="上投影分列，下投影配行"><img src="assets/diagrams/tensor.svg" width="472" height="416" alt="同一输入经过两个局部分支，得到向量 [1,3] 与 [4,8]，逐坐标求和为 [5,11]。" /></figure>
+<p><strong>盯着输出的第一个位置</strong>两卡各产出两个数。第一张交回 1 和 3，第二张交回 4 和 8。相同位置相加，两个输出是 5 和 11。</p>
+</div>
+<div class="rag-step" style="--at:0s">
+<figure class="diagram" id="tensor-1" title="1 / 5　复制输入，拆开列"><img src="assets/diagrams/tensor-1.svg" width="472" height="416" alt="共同输入 [1,2] 向下分叉，对应两列 [1,0] 和 [0,1]。" /></figure>
+<p><strong>两个分支都读得到 1 和 2</strong>把上投影的两列分别交给两卡。第一列只取第一个特征，第二列只取第二个。</p>
+</div>
+<div class="rag-step" style="--at:5s">
+<figure class="diagram" id="tensor-2" title="2 / 5　各算自己的中间值"><img src="assets/diagrams/tensor-2.svg" width="472" height="416" alt="左支得 1，右支得 2；两个绿色中间位置仍分别在本地。" /></figure>
+<p><strong>一个得到 1，一个得到 2</strong>这里用最简单的 ReLU，负值变零，正值不变。单看各自的数就能做，无须先向邻居请示。</p>
+</div>
+<div class="rag-step" style="--at:10s">
+<figure class="diagram" id="tensor-3" title="3 / 5　让每个数乘配对的一行"><img src="assets/diagrams/tensor-3.svg" width="472" height="416" alt="左支部分和 [1,3]，右支 [4,8]；没有把两个中间值先拼起来。" /></figure>
+<p><strong>得到两份部分和</strong>左边用 1 乘 [1,3]，右边用 2 乘 [2,4]。注意两边都对两个最终位置有贡献。</p>
+</div>
+<div class="rag-step" style="--at:15s">
+<figure class="diagram" id="tensor-4" title="4 / 5　合并输出"><img src="assets/diagrams/tensor-4.svg" width="472" height="416" alt="两条向下箭头将 [1,3] 与 [4,8] 合为 [5,11]。" /></figure>
+<p><strong>同一格对齐再加</strong>第一格是 1 加 4，第二格是 3 加 8。若拼成四格，形状和数值都错了。</p>
+</div>
+<div class="rag-step" style="--at:20s">
+<figure class="diagram" id="tensor-5" title="5 / 5　把导数送回入口"><img src="assets/diagrams/tensor-5.svg" width="472" height="416" alt="反向箭头从 [1,1] 分给两支，局部输入梯度 [4,0] 和 [0,6] 在共同入口相加。" /></figure>
+<p><strong>反向要在另一端合并</strong>若损失就是两个输出的和，每支都读到上游 [1,1]。左支给输入 [4,0]，右支给 [0,6]，入口合成 [4,6]。</p>
+</div>
+</div>
+</form>
+
+这叫**张量并行**（TP）。上投影按输出列分，下投影就按同一维度的行分。省的是中间那次收集。前提是中间的非线性可以在各片上独立完成。如果换成「用所有中间坐标的平均值去中心化」，两边各自算自己的均值，会把 1 和 2 都变成 0，正确结果却是 −0.5 和 0.5。
+
+<details><summary>把例子推广到实际形状，并核对每块 192 MiB 从何而来</summary>
+
+令 $M=bS$ 为本次位置数，$h$ 为宽度，$f$ 为中间维，$T$ 为 TP 度。按右乘约定，$X$ 有 $M$ 行、$h$ 列。第 $r$ 张卡拿上投影的 $f/T$ 列和下投影配对的 $f/T$ 行：
 
 $$
 \begin{aligned}
-M_0&\approx Sb h\left(34+5\frac{aS}{h}\right),\\
-M_{\rm TP}&\approx Sb h\left(10+\frac{24}{T}
-+5\frac{aS}{hT}\right).
+A_r&:(h,f/T),\quad B_r:(f/T,h),\\
+H_r&=\phi(XA_r),\quad H_r:(M,f/T),\\
+Z_r&=H_r B_r,\quad Z=\sum_r Z_r.
 \end{aligned}
 $$
 
-这里的34、10、24、5已经包含该保存方案的dtype与保存量约定，**不是元素数再统一乘2**。它不是任意RMSNorm/SwiGLU/GQA/FlashAttention模型的通用公式。本页实际核读的是课堂公式与原PDF，不声称独立完成其引用论文的全部推导。
+每个 $Z_r$ 都有 $M$ 行、$h$ 列。前向入口复制、出口求和，反向出口让各支得到同一份上游梯度、入口合并贡献。这里是同一个逻辑损失；若在每张卡又独立定义一份相同损失再求和，梯度会放大。注意力中可按头给 Q、K、V 投影分列，输出投影配行；小的归一化和路由器参数可能复制。
 
-关键结构比系数重要：被TP切开的矩阵运算相关保存量除以 $T$，但约 $10Sbh$ 的norm、dropout和边界输入等仍复制。让 $T$无限增大也无法删除这项。课堂把24项简称为MLP，讲义更准确地将其放在Attention与MLP矩阵计算分片的语境中；不把口头简称当精确逐算子分账。
-
-### 7.2 把每个token的完整特征留在同一rank
-
-这里的sequence parallel（SP）把norm、dropout等区域的激活沿**序列轴**分片。在这些区域，每个rank保有部分token的完整 $h$ 维特征；LayerNorm/RMSNorm仍对单个token的完整特征轴归一化。它对序列位置可独立，**不表示归一化对特征轴逐元素独立**。
-
-进入TP区域前all-gather所需激活，退出时用reduce-scatter转换成序列片；反向关系相应互换。于是上述账本变为：
+普通块若前向、反向各有两次激活大小的全归约，按均匀环形算法、每个 rank 的发送量计：
 
 $$
-M_{\rm TP+SP}\approx
-\frac{Sbh}{T}\left(34+5\frac{aS}{h}\right).
+Q_{\rm TP}=4\times2\frac{T-1}{T}\,qMh.
 $$
 
-再采用该课堂模型里的选择性Attention重算，消掉二次中间量保存项，可得到约 $34Sbh/T$。它是该策略族的参考值，**不是激活内存不可突破的信息论下界**。52:33–53:19的问答也承认可以进一步重算MLP，只是要权衡成本。
+取 $T=4$，本批一次微批的 $qMh$ 是 32 MiB。所以每次归约发送 48 MiB，四次合计 192 MiB。是**一个块、一次前后向、每个参与者只算发出**。不是全网收发总和，也不能拿它直接除以上一节的一个流水边界就比较整网。换成 SP 等布局，集合操作的组织会变。
 
-**只看线性项的自拟例子。** 取 $S=2048,b=1,h=4096,T=4$，则 $Sbh=8{,}388{,}608$。无并行时34项为272 MiB；仅TP时 $(10+24/4)$ 项为128 MiB；TP+SP时 $34/4$ 项为68 MiB。这里只比较线性保存项，二次项、层数、在途microbatch和工作区未加进来；不是整模型峰值。
+</details>
 
-Attention资源账本见[ext04](#/c/stanford-cs336-2026/lec/ext04?v=notes)，选择性重算和FlashAttention算法证据见[L06材料](#/c/stanford-cs336-2026/lec/lec06?v=materials)。不在这里重做论文精读。
+TP 不用先灌满一条长流水线，但每个块都要等同伴，卡越多，局部矩阵越小。优先试在低延迟、高带宽的域内。规则网格擅长可预测的邻接交换，灵活交换网络更能适应路由的变化；硬件代际也会变。八路只是课堂那套机箱的经验界线。见[课堂 04:22–08:44 · 网络](#/c/stanford-cs336-2026/lec/lec08?v=draft&section=topology)、[40:08–41:33 · 前后向](#/c/stanford-cs336-2026/lec/lec08?v=draft&section=p40)、[44:03–44:56 · 口径](#/c/stanford-cs336-2026/lec/lec08?v=draft&section=p43)。
 
-### 7.3 SP与CP并非同一种分片
+## 7. 矩阵都切成四片了，为什么还有一整份激活？
 
-本讲的SP主要是TP的配套激活布局；context parallel（CP）则把长上下文的Attention工作分到多个设备，仍需正确处理跨片key/value与因果依赖。不能每卡只做自己的局部Attention，就声称得到原来的全局Attention。课堂60:59–61:51只作定位，没有给出ring attention算法或完整实现；本页也不扩写成来源未覆盖的教程。
+先从两条序列中抽一条，单看一层、一个 rank。设有 32 个注意力头。把反向需要保存的东西分三堆：**普通 TP 没切掉的输入和归一化等**、**随矩阵分开的部分**、**随位置对增长的注意力中间量**。猜一下：只重算第三堆，和只拆掉第一堆里的重复，哪种在这里省得更多？
 
-## 8. 混合并行先画组，别把缩写度数全乘起来
+<form class="rag-reel" id="activation" tabindex="-1" aria-labelledby="activation-title">
+<div class="rag-toolbar">
+<strong id="activation-title">同一层的五种存法：哪一块还在？</strong>
+<button type="reset" class="btn">全图</button>
+<div class="rag-controls">
+<div class="rag-initial"><button type="button" disabled>上一步</button><label class="rag-action rag-start"><input type="radio" name="seek" value="start" />播放</label><label><input type="radio" name="seek" value="hold-1" />下一步</label></div>
+<div class="rag-keys" style="--at:0s"><button type="button" disabled>上一步</button><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-1" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-1" />继续</label><label><input type="radio" name="seek" value="hold-2" />下一步</label></div>
+<div class="rag-keys" style="--at:5s"><label><input type="radio" name="seek" value="hold-1" />上一步</label><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-2" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-2" />继续</label><label><input type="radio" name="seek" value="hold-3" />下一步</label></div>
+<div class="rag-keys" style="--at:10s"><label><input type="radio" name="seek" value="hold-2" />上一步</label><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-3" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-3" />继续</label><label><input type="radio" name="seek" value="hold-4" />下一步</label></div>
+<div class="rag-keys" style="--at:15s"><label><input type="radio" name="seek" value="hold-3" />上一步</label><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-4" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-4" />继续</label><label><input type="radio" name="seek" value="hold-5" />下一步</label></div>
+<div class="rag-keys" style="--at:20s"><label><input type="radio" name="seek" value="hold-4" />上一步</label><label class="rag-action rag-again"><input type="radio" name="seek" value="again" />重播</label><label class="rag-action rag-repeat"><input type="radio" name="seek" value="repeat" />重播</label><button type="button" disabled>下一步</button></div>
+</div>
+</div>
+<div class="rag-frames">
+<div class="rag-overview">
+<figure class="diagram" id="activation-full" title="五行用同一把尺"><img src="assets/diagrams/activation.svg" width="472" height="416" alt="同一条序列每层依次为不切 912、仅 TP 288、TP 加 SP 228、TP 加重算 128、三者合用 68 MiB。" /></figure>
+<p><strong>不要只看最后一行</strong>灰色是 TP 留下的复制项，绿色跟矩阵分，紫色是注意力二次项。第三、四行都是从第二行单独改一个条件。</p>
+</div>
+<div class="rag-step" style="--at:0s">
+<figure class="diagram" id="activation-1" title="1 / 5　先把三堆全放下"><img src="assets/diagrams/activation-1.svg" width="472" height="416" alt="基线一行，灰色 80 MiB，绿色 192 MiB，紫色 640 MiB，共 912 MiB。" /></figure>
+<p><strong>80 加 192 加 640</strong>长度 2,048，宽度 4,096。注意力那堆在这里比前两堆合起来还大。</p>
+</div>
+<div class="rag-step" style="--at:5s">
+<figure class="diagram" id="activation-2" title="2 / 5　只做四路 TP"><img src="assets/diagrams/activation-2.svg" width="472" height="416" alt="新增 TP 行，由 80、48、160 三段组成，共 288 MiB。" /></figure>
+<p><strong>第一堆仍是 80</strong>第二、三堆各除以四，变成 48 和 160。第一堆没动，总数 288，比整条除以四多出 60。</p>
+</div>
+<div class="rag-step" style="--at:10s">
+<figure class="diagram" id="activation-3" title="3 / 5　沿位置分掉重复"><img src="assets/diagrams/activation-3.svg" width="472" height="416" alt="新增 TP 加 SP 行，由 20、48、160 组成，共 228 MiB。" /></figure>
+<p><strong>80 变成 20</strong>序列并行只改第一堆，节省 60 MiB。现在三堆都已除以四，合计 228。</p>
+</div>
+<div class="rag-step" style="--at:15s">
+<figure class="diagram" id="activation-4" title="4 / 5　换一条路，只重算注意力"><img src="assets/diagrams/activation-4.svg" width="472" height="416" alt="新增 TP 加选择性重算行，灰色恢复为 80，绿色仍为 48，紫色消失，共 128 MiB。" /></figure>
+<p><strong>从第二行出发，拿掉 160</strong>不加序列并行，改成不保留平方规模中间量。80 加 48 得 128。在这个例子里，这一招省得更多。</p>
+</div>
+<div class="rag-step" style="--at:20s">
+<figure class="diagram" id="activation-5" title="5 / 5　两招合用"><img src="assets/diagrams/activation-5.svg" width="472" height="416" alt="最后一行只有灰色 20 与绿色 48，共 68 MiB。对比最初 912，二次保存量已消除。" /></figure>
+<p><strong>20 加 48，剩下 68</strong>两项改动作用在不同的块上。此时能说的只是这套保存策略的估计，不能说重算别的东西也无法再降。</p>
+</div>
+</div>
+</form>
 
-对**相互独立**的DP、PP、TP网格，可用坐标 $(d,p,t)$ 表示rank：
+52 分钟附近，同学就问到了关键处：能不能连 MLP 也再算一回？可以，不过那是用额外的大矩阵乘去换保存量。图上消失的紫色指不必长期保存那一批中间结果，不是注意力从此没有计算开销。
+
+<details><summary>复算五行：34、10、24、5 各乘什么？</summary>
+
+取第 46–49 页特定 Transformer 的字节约定，并非所有现代架构通用。此处只算 **一条序列**，令 $b=1$，$a=32$ 个头，$T=4$。$Sbh=8{,}388{,}608$。按课件保存方案分成三项：
 
 $$
-N_{\rm GPU}=D\times P_{\rm stages}\times T.
+\begin{aligned}
+R&=10Sbh=80\ \mathrm{MiB},\\
+L&=24Sbh=192\ \mathrm{MiB},\\
+A&=5abS^2=640\ \mathrm{MiB}.
+\end{aligned}
 $$
 
-- 固定 $(d,p)$、改变 $t$：同一stage的TP组。
-- 固定 $(d,t)$、改变 $p$：同一模型副本的流水路径。
-- 固定 $(p,t)$、改变 $d$：相同参数布局的数据副本组。
+$R$ 由归一化、dropout 和边界输入等构成，系数按本页是 4、2、4；$L$ 是矩阵分片相关的线性项，不给某一个算子独占。合并就是 $Sbh(34+5aS/h)$ 字节，**不要再整体乘 2**。五行依次是
 
-**自拟32卡布局。** $D=4,P_{\rm stages}=2,T=4$；每数据副本分成2个stage，每stage的4卡合作。若 $b=2,m=8$，全局batch为64条序列，而不是 $32\times2\times8=512$。SP若沿这4张TP卡实现，不需要再乘一个4。
+$$
+\begin{aligned}
+R+L+A&=912,\\
+R+(L+A)/T&=288,\\
+(R+L+A)/T&=228,\\
+R+L/T&=128,\\
+(R+L)/T&=68.
+\end{aligned}
+$$
 
-对于MoE，EP经常嵌在数据并行设备集合内，并把Attention的TP/DP与专家层的ETP/EP/EDP分开配置；因此**不能把DP×TP×PP×EP随手当设备总数**。课堂57:59–60:59说EP受DP域约束，是所举共享设备布局的性质，不是所有拓扑必须满足严格 $EP<DP$ 的定理。
+右侧单位均为 MiB。只看线性项，则不切、TP、TP 加 SP 依次为 272、128、68 MiB。恢复本例两条序列，最后一行变成 136 MiB；不能再直接认作开头 6 GB 那个整段窗口。还要清点在途微批、保留的层数、重算和工作区。改用 RMSNorm、门控 MLP、GQA 或不同注意力内核，先看实际留了什么，再决定能否沿用这些系数。
 
-L04已解释专家模型本身。系统上，TP把专家矩阵再切小，EP则倾向保留专家矩阵、把token送到对应专家；EP收益仍取决于每专家token数量、负载与dispatch延迟。专家间不均衡和共享专家的处理见[ext09](#/c/stanford-cs336-2026/lec/ext09?v=notes)，此处不重讲router公式。
+</details>
 
-### 一个可操作的选择顺序
+[课堂 46:45–49:21 · 三堆怎么来的](#/c/stanford-cs336-2026/lec/lec08?v=draft&section=p47) · [50:58–53:20 · 第 49 页及重算追问](#/c/stanford-cs336-2026/lec/lec08?v=draft&section=rows) · [第 6 讲资料](#/c/stanford-cs336-2026/lec/lec06?v=materials) · [注意力资源账本](#/c/stanford-cs336-2026/lec/ext04?v=notes)
 
-1. **固定训练目标和有效batch**，再决定可以用多少DP，而非先买卡再无限增batch。
-2. **写最坏窗口的显存账本**。状态大可考虑分片；激活大须同时考虑microbatch、重算、TP/SP或长上下文策略。
-3. **把高频紧依赖通信放入高速域**。TP/EP先受形状和网络约束，不强行套“8”。
-4. **需要跨较慢链路时比较PP与FSDP**：前者边界激活通信但有调度气泡；后者传参数且可预取，却需要物化缓冲和足够计算窗口。
-5. **在真实形状上测关键链**。理论上能重叠不等于实测已重叠；容量估算通过也不是训练稳定性证明。
+## 8. 都叫「把序列切开」，切的是同一件事吗？
 
-这是一组筛选问题，不是自动求得最优配置的算法。基础通信计数见ext07，性能测量见ext06；不要把本页算例当作A2的提交答案。
+**序列并行**（SP）先解决上一节留下的 80 MiB。四个位置分给两张卡，前两个位置给甲，后两个给乙。每个位置的所有特征仍在一起，这样对一个位置做归一化，才不用向另一张卡问它的均值。
 
-## 9. 课堂案例应该怎样使用
+<form class="rag-reel" id="sequence" tabindex="-1" aria-labelledby="sequence-title">
+<div class="rag-toolbar">
+<strong id="sequence-title">四个位置怎样穿过一次 TP 区域？</strong>
+<button type="reset" class="btn">全图</button>
+<div class="rag-controls">
+<div class="rag-initial"><button type="button" disabled>上一步</button><label class="rag-action rag-start"><input type="radio" name="seek" value="start" />播放</label><label><input type="radio" name="seek" value="hold-1" />下一步</label></div>
+<div class="rag-keys" style="--at:0s"><button type="button" disabled>上一步</button><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-1" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-1" />继续</label><label><input type="radio" name="seek" value="hold-2" />下一步</label></div>
+<div class="rag-keys" style="--at:5s"><label><input type="radio" name="seek" value="hold-1" />上一步</label><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-2" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-2" />继续</label><label><input type="radio" name="seek" value="hold-3" />下一步</label></div>
+<div class="rag-keys" style="--at:10s"><label><input type="radio" name="seek" value="hold-2" />上一步</label><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-3" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-3" />继续</label><label><input type="radio" name="seek" value="hold-4" />下一步</label></div>
+<div class="rag-keys" style="--at:15s"><label><input type="radio" name="seek" value="hold-3" />上一步</label><label class="rag-action rag-again"><input type="radio" name="seek" value="again" />重播</label><label class="rag-action rag-repeat"><input type="radio" name="seek" value="repeat" />重播</label><button type="button" disabled>下一步</button></div>
+</div>
+</div>
+<div class="rag-frames">
+<div class="rag-overview">
+<figure class="diagram" id="sequence-full" title="位置片与局部贡献交替"><img src="assets/diagrams/sequence.svg" width="472" height="416" alt="两张卡从各有两行，到各有四行，再产生对四行的局部贡献；相加后各拿两行。" /></figure>
+<p><strong>看哪条边界要拼，哪条要加</strong>绿色代表前两个位置，紫色代表后两个。浅色小格在两边都出现时，先辨认它是完整输入，还是等待相加的贡献。</p>
+</div>
+<div class="rag-step" style="--at:0s">
+<figure class="diagram" id="sequence-1" title="1 / 4　归一化各做各的"><img src="assets/diagrams/sequence-1.svg" width="472" height="416" alt="甲卡只有绿色第 1、2 行，乙卡只有紫色第 3、4 行，每行均有两个特征。" /></figure>
+<p><strong>每个位置的两个特征都在</strong>左边存位置 1、2，右边存 3、4。若沿特征硬拆，每人只见半个位置，直接归一化就错了。</p>
+</div>
+<div class="rag-step" style="--at:5s">
+<figure class="diagram" id="sequence-2" title="2 / 4　进入 TP 区前"><img src="assets/diagrams/sequence-2.svg" width="472" height="416" alt="两卡之间双向收集，甲乙都拥有四行完整输入。" /></figure>
+<p><strong>先把位置收齐</strong>两边互发缺的两行。此时每边都有四个位置，才能对所有位置算自己那片矩阵。</p>
+</div>
+<div class="rag-step" style="--at:10s">
+<figure class="diagram" id="sequence-3" title="3 / 4　分别做局部投影"><img src="assets/diagrams/sequence-3.svg" width="472" height="416" alt="甲卡四行的两列均为 1；乙卡四行每列依次为 1、3、5、7，尚未归约。" /></figure>
+<p><strong>四行都有，但每行都只是一份贡献</strong>举个能心算的投影：甲用每行第二个数减第一个数，乙取每行第一个数。两边都把自己的数写到两个输出坐标。</p>
+</div>
+<div class="rag-step" style="--at:15s">
+<figure class="diagram" id="sequence-4" title="4 / 4　退出 TP 区"><img src="assets/diagrams/sequence-4.svg" width="472" height="416" alt="甲持有值为 2、4 的两行，乙持有值为 6、8 的两行；每个位置保留两个完整坐标。" /></figure>
+<p><strong>按位置归约并分回去</strong>同格相加得到 2、4、6、8。前两行只给甲，后两行只给乙。进入下一段轻量操作时，不再长期复制四行。</p>
+</div>
+</div>
+</form>
 
-69:37–72:33借历史扩展实验说明：TP在高速域内增长、PP使模型装得下，剩余设备尽量用于DP；重算可能以更多FLOPs换更大可用microbatch，从而改善整体吞吐。这里没有独立复现那些图，也不把某个历史最优点推广成现代硬件定律。
+这里「能独立做」指不同位置之间，不指同一位置的特征彼此独立。进入 TP 区前做 AG，出来做 RS，反向经过相同边界时两者对调。SP 经常复用 TP 这组卡，并不另外创造样本。
 
-74:50–76:24的Llama3案例可教清“训练阶段改变布局”：讲义第66页的常规预训练行是TP8、CP1、PP16、DP128，长上下文行是TP8、CP16、PP16、DP8。两行设备度数乘积都为16384；CP增加时DP下降，不是凭空多出16倍设备。它们是**课堂引用报告的配置**，不是本项目运行结果；“Stage 1/2/3”在该页指训练阶段，不是ZeRO等级。
+现在换个问题。把同样四个位置留在各自的卡上，**连注意力本身也要分着算**，第三个位置还能看见第一、二个吗？这才碰到**上下文并行**（CP）的难点。
 
-课堂关于OLMo、DeepSeek、Yi、Gemma的讨论与后面的Megatron Bridge推荐配置也不能混为“模型作者实际训练记录”。后者可能只是某硬件上的推荐配方。这里保留来源类型与定性用途，不复制完整配置排行榜或未独立核实的性能数字。故障只作动机，恢复语义回到[ext08](#/c/stanford-cs336-2026/lec/ext08?v=notes)。
+<form class="rag-reel" id="context" tabindex="-1" aria-labelledby="context-title">
+<div class="rag-toolbar">
+<strong id="context-title">第三个位置，究竟该读回 6、4.5 还是 4？</strong>
+<button type="reset" class="btn">全图</button>
+<div class="rag-controls">
+<div class="rag-initial"><button type="button" disabled>上一步</button><label class="rag-action rag-start"><input type="radio" name="seek" value="start" />播放</label><label><input type="radio" name="seek" value="hold-1" />下一步</label></div>
+<div class="rag-keys" style="--at:0s"><button type="button" disabled>上一步</button><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-1" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-1" />继续</label><label><input type="radio" name="seek" value="hold-2" />下一步</label></div>
+<div class="rag-keys" style="--at:5s"><label><input type="radio" name="seek" value="hold-1" />上一步</label><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-2" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-2" />继续</label><label><input type="radio" name="seek" value="hold-3" />下一步</label></div>
+<div class="rag-keys" style="--at:10s"><label><input type="radio" name="seek" value="hold-2" />上一步</label><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-3" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-3" />继续</label><label><input type="radio" name="seek" value="hold-4" />下一步</label></div>
+<div class="rag-keys" style="--at:15s"><label><input type="radio" name="seek" value="hold-3" />上一步</label><label class="rag-action rag-again"><input type="radio" name="seek" value="again" />重播</label><label class="rag-action rag-repeat"><input type="radio" name="seek" value="repeat" />重播</label><button type="button" disabled>下一步</button></div>
+</div>
+</div>
+<div class="rag-frames">
+<div class="rag-overview">
+<figure class="diagram" id="context-full" title="同样的四行，读法不同"><img src="assets/diagrams/context.svg" width="472" height="416" alt="位置 3 合法值是 2、4、6，平均为 4。只看本地得 6，等分两卡均值则错得 4.5。" /></figure>
+<p><strong>先选出合法的三份</strong>取上一图每行的一个坐标作值。假设合法位置打分相同。第三个位置能读 1、2、3，不能偷看 4。</p>
+</div>
+<div class="rag-step" style="--at:0s">
+<figure class="diagram" id="context-1" title="1 / 4　只看本地"><img src="assets/diagrams/context-1.svg" width="472" height="416" alt="乙卡的查询只能在本地用位置 3，位置 4 的值 8 被遮挡，本地和 6、份数 1。" /></figure>
+<p><strong>读到 6，还缺两份历史</strong>第三个位置在乙。乙手里只有 6 和 8，8 是未来，不能读。直接在本地结束只会拿到 6。</p>
+</div>
+<div class="rag-step" style="--at:5s">
+<figure class="diagram" id="context-2" title="2 / 4　让旧位置过来"><img src="assets/diagrams/context-2.svg" width="472" height="416" alt="左侧位置 1、2 的键值经过箭头到乙，远端和 6、份数 2，本地和 6、份数 1。" /></figure>
+<p><strong>查询还留在乙</strong>甲的键和值送到乙。第三个位置现在能读到 2 和 4，两份相加也是 6，但这边有两份。</p>
+</div>
+<div class="rag-step" style="--at:10s">
+<figure class="diagram" id="context-3" title="3 / 4　错把两张卡当两票"><img src="assets/diagrams/context-3.svg" width="472" height="416" alt="两张卡的局部均值 3 和 6 各占一半，给出错误结果 4.5。" /></figure>
+<p><strong>两边均值不能平分</strong>甲算出的均值是 3，乙的是 6。各取一半得到 4.5，等于把第三个位置的权重放大了。</p>
+</div>
+<div class="rag-step" style="--at:15s">
+<figure class="diagram" id="context-4" title="4 / 4　合并分子与分母"><img src="assets/diagrams/context-4.svg" width="472" height="416" alt="合并远端两份和本地一份，2、4、6 三个值各占三分之一，输出 4。" /></figure>
+<p><strong>应该按三个位置来分</strong>两边的和加起来是 12，份数是 2 加 1。12 除以 3 才是 4。未来那个 8 始终不能进来。</p>
+</div>
+</div>
+</form>
 
-## 10. 自测与答案
+这是等分数时的反例，不是环形注意力的完整算法。分数不等时，要在同一数值尺度上合并带权分子与归一化量。沿环送键值块只是一种办法。课堂只用它定位长上下文问题。见[49:21–50:58 · SP 布局](#/c/stanford-cs336-2026/lec/lec08?v=draft&section=p48)、[61:00–61:53 · CP](#/c/stanford-cs336-2026/lec/lec08?v=draft&section=p54)、[资料 · 为什么激活检查点还要认组](#/c/stanford-cs336-2026/lec/lec08?v=materials&section=checkpoint)。
 
-1. **FSDP能让每个rank只计算其持有的参数片吗？** 通常不是本讲的机制；数据rank临时收集当前单元的完整参数，处理自己的数据。
-2. **状态从128 GB分到8卡，是不是每卡只需16 GB？** 16 GB只是理想状态片，尚有完整单元、预取、激活、梯度缓冲与工作区。
-3. **通信3 ms、可覆盖计算1 ms，开启异步后等待必为0吗？** 不是；理想模型还剩2 ms，实际可能更多。
-4. **$p=4,m=8$时37.5%就是总时间气泡占比吗？** 不是；这是空闲/有用，空闲/总时间为3/11。
-5. **SP对序列位置独立，意味着可把LayerNorm特征轴任意切开吗？** 不意味着；每个被分配token仍要满足原归一化定义。
-6. **TP+SP的34项是所有模型的激活内存下界吗？** 不是；它属于特定架构、dtype与保存策略，还能用进一步重算改变。
-7. **32卡、DP4/PP2/TP4、每microbatch2条、累积8次，全局batch是多少？** 64；模型并行协作不增加独立样本。
-8. **模型报告写Stage 3就代表ZeRO-3吗？** 不能。先看上下文；Llama3这张课堂表的Stage 3是长上下文训练阶段。
+## 9. 如果每个位置只去一个专家呢？
 
-## 全片时间导航
+把这四个位置送入一个假想的混合专家层。不是让两卡各算半个矩阵，而是各放一个完整前馈网络。为方便验算，甲的专家只做加一，乙的只做乘二。路由器把第 1、3、4 个位置交给甲，第 2 个交给乙。**按专家算完直接接在一起，能得到原句序吗？**
 
-已完整读1870 cues（00:05.240–80:05.220）。下表按cue起点切分、显示到秒；不是官方章节或逐秒核音记录。开头5.240秒、末尾4.780秒无字幕，内部8处大于2秒的空隙均在来源清单列明。
+<form class="rag-reel" id="route" tabindex="-1" aria-labelledby="route-title">
+<div class="rag-toolbar">
+<strong id="route-title">词元按专家排队，结果按原句序归还</strong>
+<button type="reset" class="btn">全图</button>
+<div class="rag-controls">
+<div class="rag-initial"><button type="button" disabled>上一步</button><label class="rag-action rag-start"><input type="radio" name="seek" value="start" />播放</label><label><input type="radio" name="seek" value="hold-1" />下一步</label></div>
+<div class="rag-keys" style="--at:0s"><button type="button" disabled>上一步</button><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-1" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-1" />继续</label><label><input type="radio" name="seek" value="hold-2" />下一步</label></div>
+<div class="rag-keys" style="--at:5s"><label><input type="radio" name="seek" value="hold-1" />上一步</label><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-2" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-2" />继续</label><label><input type="radio" name="seek" value="hold-3" />下一步</label></div>
+<div class="rag-keys" style="--at:10s"><label><input type="radio" name="seek" value="hold-2" />上一步</label><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-3" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-3" />继续</label><label><input type="radio" name="seek" value="hold-4" />下一步</label></div>
+<div class="rag-keys" style="--at:15s"><label><input type="radio" name="seek" value="hold-3" />上一步</label><label class="rag-action rag-again"><input type="radio" name="seek" value="again" />重播</label><label class="rag-action rag-repeat"><input type="radio" name="seek" value="repeat" />重播</label><button type="button" disabled>下一步</button></div>
+</div>
+</div>
+<div class="rag-frames">
+<div class="rag-overview">
+<figure class="diagram" id="route-full" title="两个专家分别处理三份和一份"><img src="assets/diagrams/route.svg" width="472" height="416" alt="位置 1、3、4 送甲加一，位置 2 送乙乘二。返回后各位置依次为 3、8、7、9。" /></figure>
+<p><strong>盯住原来的位置编号</strong>输入 2、4、6、8。甲收到 2、6、8，乙收到 4。算完按原位置散回，答案是 3、8、7、9。</p>
+</div>
+<div class="rag-step" style="--at:0s">
+<figure class="diagram" id="route-1" title="1 / 4　决定目的地"><img src="assets/diagrams/route-1.svg" width="472" height="416" alt="四个位置各标出目的专家：甲、乙、甲、甲，仍按原句顺序摆放。" /></figure>
+<p><strong>每个位置只派给一位专家</strong>甲卡原有位置 1、2，乙卡有 3、4。第 1 个位置不用动，其余三个要跨卡。</p>
+</div>
+<div class="rag-step" style="--at:5s">
+<figure class="diagram" id="route-2" title="2 / 4　分发"><img src="assets/diagrams/route-2.svg" width="472" height="416" alt="分发箭头指向两张卡，甲队列为 1、3、4，乙队列只有 2。" /></figure>
+<p><strong>甲的队伍变长了</strong>甲把位置 2 交给乙；乙把位置 3 和 4 交给甲。现在甲有三份活，乙只有一份。</p>
+</div>
+<div class="rag-step" style="--at:10s">
+<figure class="diagram" id="route-3" title="3 / 4　各做一次专家变换"><img src="assets/diagrams/route-3.svg" width="472" height="416" alt="甲的三份输出为 3、7、9，乙的输出为 8，仍带原始编号。" /></figure>
+<p><strong>按专家顺序读，会拿错结果</strong>甲分别算出 3、7、9，乙算出 8。若就这么接起来，第二个位置会错拿到 7。</p>
+</div>
+<div class="rag-step" style="--at:15s">
+<figure class="diagram" id="route-4" title="4 / 4　送回原位"><img src="assets/diagrams/route-4.svg" width="472" height="416" alt="两个返回方向与分发相反，甲卡按位置拿到 3、8，乙卡拿到 7、9。" /></figure>
+<p><strong>第 2 个位置重新回到甲卡</strong>把 8 送还甲卡的第 2 格，把 7、9 送还乙卡。输出才恢复原句顺序。</p>
+</div>
+</div>
+</form>
 
-| 时间 | 回看问题 |
+这是**专家并行**（EP）。选择专家由路由器负责，EP 决定专家放在哪里、激活怎样分发和收回。专家矩阵没切小，不代表 GPU 就很忙：也许每位专家只接到几个词元，也许这次大家都涌向甲。若每个词元选多位专家，还要按原位置归并多份加权输出。见[第 4 讲](#/c/stanford-cs336-2026/lec/lec04?v=notes)、[课堂 53:20–57:59](#/c/stanford-cs336-2026/lec/lec08?v=draft&section=experts)和[专家通信专题](#/c/stanford-cs336-2026/lec/ext09?v=notes)。
+
+## 10. 现在有 32 张卡，13 号该跟谁说话？
+
+回到 80 亿参数、每次更新 64 条序列的任务。新机器共有 32 张卡，每组四张卡之间很快。试一个候选：四个数据副本，每个副本分前后两段，每段四卡切矩阵。编号从 0 起。给定 13 号，先在图上找它，再猜它找谁合并当前层的部分和，找谁拿上一段的激活，找谁同步同一块权重的梯度。
+
+<form class="rag-reel" id="grid" tabindex="-1" aria-labelledby="grid-title">
+<div class="rag-toolbar">
+<strong id="grid-title">13 号卡有三组不同的同伴</strong>
+<button type="reset" class="btn">全图</button>
+<div class="rag-controls">
+<div class="rag-initial"><button type="button" disabled>上一步</button><label class="rag-action rag-start"><input type="radio" name="seek" value="start" />播放</label><label><input type="radio" name="seek" value="hold-1" />下一步</label></div>
+<div class="rag-keys" style="--at:0s"><button type="button" disabled>上一步</button><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-1" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-1" />继续</label><label><input type="radio" name="seek" value="hold-2" />下一步</label></div>
+<div class="rag-keys" style="--at:5s"><label><input type="radio" name="seek" value="hold-1" />上一步</label><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-2" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-2" />继续</label><label><input type="radio" name="seek" value="hold-3" />下一步</label></div>
+<div class="rag-keys" style="--at:10s"><label><input type="radio" name="seek" value="hold-2" />上一步</label><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-3" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-3" />继续</label><label><input type="radio" name="seek" value="hold-4" />下一步</label></div>
+<div class="rag-keys" style="--at:15s"><label><input type="radio" name="seek" value="hold-3" />上一步</label><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-4" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-4" />继续</label><label><input type="radio" name="seek" value="hold-5" />下一步</label></div>
+<div class="rag-keys" style="--at:20s"><label><input type="radio" name="seek" value="hold-4" />上一步</label><label class="rag-action rag-again"><input type="radio" name="seek" value="again" />重播</label><label class="rag-action rag-repeat"><input type="radio" name="seek" value="repeat" />重播</label><button type="button" disabled>下一步</button></div>
+</div>
+</div>
+<div class="rag-frames">
+<div class="rag-overview">
+<figure class="diagram" id="grid-full" title="同一张卡，参加三种通信"><img src="assets/diagrams/grid.svg" width="472" height="416" alt="13 号的 TP 组是 12 到 15，流水搭档是 9，同一参数的 DP 组是 5、13、21、29。" /></figure>
+<p><strong>先按行，再按列读</strong>每行八张卡是一份模型，分左右两段。13 号在第二行的后段，段内编号是 1。三种连线一次只改变一个坐标。</p>
+</div>
+<div class="rag-step" style="--at:0s">
+<figure class="diagram" id="grid-1" title="1 / 5　给 13 号定位"><img src="assets/diagrams/grid-1.svg" width="472" height="416" alt="四行八列列出 0 至 31，13 号处在第二行右半边第二列。" /></figure>
+<p><strong>先固定是哪份模型、哪一段</strong>从 0 开始，13 号在副本 1、阶段 1、张量片 1。三个 1 的意思不同。</p>
+</div>
+<div class="rag-step" style="--at:5s">
+<figure class="diagram" id="grid-2" title="2 / 5　同一层合作"><img src="assets/diagrams/grid-2.svg" width="472" height="416" alt="第二行后半的四张卡 12、13、14、15 被横向连成 TP 组。" /></figure>
+<p><strong>找同段的另外三张</strong>固定副本和阶段，变化张量片编号。12、13、14、15 合并这次计算的部分和。SP 也可以用这四张。</p>
+</div>
+<div class="rag-step" style="--at:10s">
+<figure class="diagram" id="grid-3" title="3 / 5　上一段传来输入"><img src="assets/diagrams/grid-3.svg" width="472" height="416" alt="第二行前段 9 号到后段 13 号有一条向右的交接箭头。" /></figure>
+<p><strong>回到同一行的前半边</strong>若边界按相同片号配对，前段的 9 号把对应的激活交给后段 13 号，反向沿原路返回。</p>
+</div>
+<div class="rag-step" style="--at:15s">
+<figure class="diagram" id="grid-4" title="4 / 5　谁算过同一块权重？"><img src="assets/diagrams/grid-4.svg" width="472" height="416" alt="第六列的 5、13、21、29 纵向连成数据并行组。" /></figure>
+<p><strong>这次沿列找</strong>固定阶段和张量片，四个数据副本中同一位置是 5、13、21、29。普通 DP 在这四张间同步，按此轴全分片也在这组内取片。</p>
+</div>
+<div class="rag-step" style="--at:20s">
+<figure class="diagram" id="grid-5" title="5 / 5　退远看样本"><img src="assets/diagrams/grid-5.svg" width="472" height="416" alt="每行八张卡收成一个数据副本，四份各 16 条，合计 64 条。" /></figure>
+<p><strong>一行八卡只读一份数据</strong>一行每趟 2 条，累积 8 趟共 16 条。四行一共 64 条，不是 32 张卡各自读 16 条。</p>
+</div>
+</div>
+</form>
+
+<details><summary>把 32 卡、64 条序列和八卡起步方案算在同一张纸上</summary>
+
+独立的三条轴记作 $(d,p,t)$，编号 $r=8d+4p+t$。设备数 $4\times2\times4=32$，有效 batch 是 $4\times2\times8=64$，共 131,072 个位置。若得到 512 条，就把同一句子在八张合作卡上数了八次。
+
+假设权重恰好由两段、每段四片均分，没有任何复制的小模块，则一张卡管十亿参数，按本例状态口径是 16 GB。若再沿四路数据轴把这些状态均分，理想状态片是 4 GB。数字与八卡起步时相同或更小，含义却不同：原先 16 GB 换来的是全模型的临时取回，现在 16 GB 对应本段本片的计算。新排法还要重算临时量、通信、激活和排程。两级八份的理想利用率是 8/9，而不是前面的 8/11。
+
+</details>
+
+再做一个变体。让模型里的前馈层换成八位专家。有人说：「再乘八，我们需要 256 张卡。」错在哪儿？同样的设备，走到不同的层，可以换一套分组。
+
+<form class="rag-reel" id="fold" tabindex="-1" aria-labelledby="fold-title">
+<div class="rag-toolbar">
+<strong id="fold-title">让同一批 16 张卡换一种组法</strong>
+<button type="reset" class="btn">全图</button>
+<div class="rag-controls">
+<div class="rag-initial"><button type="button" disabled>上一步</button><label class="rag-action rag-start"><input type="radio" name="seek" value="start" />播放</label><label><input type="radio" name="seek" value="hold-1" />下一步</label></div>
+<div class="rag-keys" style="--at:0s"><button type="button" disabled>上一步</button><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-1" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-1" />继续</label><label><input type="radio" name="seek" value="hold-2" />下一步</label></div>
+<div class="rag-keys" style="--at:5s"><label><input type="radio" name="seek" value="hold-1" />上一步</label><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-2" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-2" />继续</label><label><input type="radio" name="seek" value="hold-3" />下一步</label></div>
+<div class="rag-keys" style="--at:10s"><label><input type="radio" name="seek" value="hold-2" />上一步</label><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-3" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-3" />继续</label><label><input type="radio" name="seek" value="hold-4" />下一步</label></div>
+<div class="rag-keys" style="--at:15s"><label><input type="radio" name="seek" value="hold-3" />上一步</label><label class="rag-action rag-again"><input type="radio" name="seek" value="again" />重播</label><label class="rag-action rag-repeat"><input type="radio" name="seek" value="repeat" />重播</label><button type="button" disabled>下一步</button></div>
+</div>
+</div>
+<div class="rag-frames">
+<div class="rag-overview">
+<figure class="diagram" id="fold-full" title="四行四列，换成两套专家"><img src="assets/diagrams/fold.svg" width="472" height="416" alt="后段的 16 张卡在注意力侧是四组四张，在专家侧变成两组八张，13 和 29 均持有专家 5。" /></figure>
+<p><strong>只取流水线后段的卡</strong>注意力按四个数据副本、每份四路 TP 排。专家层改成两套专家副本，每套八位专家。每位专家内部不再切。</p>
+</div>
+<div class="rag-step" style="--at:0s">
+<figure class="diagram" id="fold-1" title="1 / 4　保留后段"><img src="assets/diagrams/fold-1.svg" width="472" height="416" alt="保留四行，每行四张后段卡。13 号在第二行第二格。" /></figure>
+<p><strong>拿掉前段，不改变编号</strong>只看 4 到 7、12 到 15、20 到 23、28 到 31。13 号还在原来的位置。</p>
+</div>
+<div class="rag-step" style="--at:5s">
+<figure class="diagram" id="fold-2" title="2 / 4　注意力的分组"><img src="assets/diagrams/fold-2.svg" width="472" height="416" alt="四条横框各含四张卡，四行的第二列是 5、13、21、29。" /></figure>
+<p><strong>每行四张卡算同一份输入</strong>四个数据副本分别切四份注意力；从 13 号看，同一份参数的伙伴仍然在同一列。</p>
+</div>
+<div class="rag-step" style="--at:10s">
+<figure class="diagram" id="fold-3" title="3 / 4　专家层改组"><img src="assets/diagrams/fold-3.svg" width="472" height="416" alt="四条横框合成两个大框，每框八张，专家编号各从 0 到 7。" /></figure>
+<p><strong>把相邻两行合为一套</strong>上两行共八卡，一张放一个专家，编号 0 到 7。下两行再放同样八位。13 号放的是专家 5。</p>
+</div>
+<div class="rag-step" style="--at:15s">
+<figure class="diagram" id="fold-4" title="4 / 4　谁还保存专家 5？"><img src="assets/diagrams/fold-4.svg" width="472" height="416" alt="13 号与 29 号的专家 5 被连起，5 号与 21 号的专家 1 排除在这次同步外。" /></figure>
+<p><strong>13 号这次只找 29 号</strong>同一个专家在另一套里的位置对应 29 号。5 和 21 现在放专家 1，不能和它们平均专家 5 的梯度。</p>
+</div>
+</div>
+</form>
+
+这只是一个可复算的编组，并不声称所有库都允许随处改组。改变布局需要重排、分发和正确的梯度归约。在这种编组里，注意力是 TP 4、DP 4，专家是专家内部 TP 1、EP 8、专家数据副本 2。**两种乘积都等于 16，不能把它们再相乘。** 在另一类设计里，规定只许在已有 DP 组内放专家，EP 就不能超过那个组的大小，可以等于组大小。限制来自组定义。
+
+[课堂 57:59–61:00 · 为什么注意力和专家想要不同的 TP](#/c/stanford-cs336-2026/lec/lec08?v=draft&section=p53) · [66:05–68:44 · 如何选组合](#/c/stanford-cs336-2026/lec/lec08?v=draft&section=recipe)
+
+## 11. 真要选一套配置，先淘汰哪些？
+
+1. **先守住训练目标。** 不让多出来的卡偷偷改变全局 batch 和每次更新的样本权重。若样本已分到底，再加速就得让更多卡合作读同一份。
+2. **把过不了峰值的方案划掉。** 起步方案只算常驻是 16 GB，开预取就到 26 GB。减少预取深度、减小单元、分激活或重算，是几种不同的让步。没有重新算过反向，就还不能说能跑。
+3. **给通信挑地方。** 每个块都要等同伴，先试高速域；只在阶段边界交接，才有机会跨慢链路。再比较矩阵切小、路由失衡、流水气泡和参数等待。没有链路速度和真实形状，就不能断言 32 卡候选一定最快。
+4. **改变阶段时重新分配。** 课堂的 Llama 3 405B 例子，主体和长上下文阶段都是 16,384 张卡。TP 8、PP 16 不动；CP 从 1 到 16，DP 从 128 降到 8。没有多出一张卡。表中的 Stage 3 是训练阶段，不是 ZeRO-3。
+
+不要把历史 A100 实验、模型作者的分阶段报告和某个库的推荐配方当成同一级证据。重算可能让更大的微批次成为可能，也可能只增加时间。读图时先看横轴和实验固定了什么。见[课堂 69:37–72:34 · 扩展实验](#/c/stanford-cs336-2026/lec/lec08?v=draft&section=sweep)、[74:51–75:54 · 长上下文](#/c/stanford-cs336-2026/lec/lec08?v=draft&section=p66)、[77:04–79:21 · 推荐配方](#/c/stanford-cs336-2026/lec/lec08?v=draft&section=mixtral)。
+
+## 12. 换一个条件，先自己判一次
+
+1. 仍是 25 GB。当前完整单元 1 GB，下一单元只有 0.5 GB，能直接预取吗？
+2. 收集改成 4 毫秒，本地有 2 毫秒独立计算。能省多少，仍等多少？
+3. 两级流水线，四个微批次。空闲对有用、空闲占总时间各是多少？如果只把每份变大呢？
+4. TP 支路算出 `[1,3]`、`[4,8]`，能用全收集直接交给原来的下一层吗？
+5. 位置 3 只在本地读到 6，加入远端后读到 4。若位置 4 从 8 改成 800，哪一个答案变？
+6. 图中的 13 号卡在注意力层和专家层都跟 5 号卡同步全部参数，错在哪里？
+7. 32 张卡的方案若把微批次从两条改成一条，又要保持 64 条一次更新，累积几趟？TP 和 SP 会让这个数再变吗？
+8. 一个表写「第三级，CP 16」，另一个表写「每卡状态约除以 DP 度」。两个「级」是同一个意思吗？
+
+<details><summary>对答案：把结论旁边的条件也说出来</summary>
+
+1. 不能。24 GB 底座加 1 和 0.5 是 25.5 GB。除非改变其他占用或共享存储，否则仍超额。
+2. 理想并发把串行的 6 毫秒压到 4，省 2；输入到达以后还等 2。
+3. 1/4 与 1/5。理想均衡时只把各份同比放大，拍数不变，比例也不变。
+4. 不能直接交。按输出坐标相加才得 `[5,11]`；全收集只把两份都拿到，并未相加。
+5. 都不变。位置 4 在未来，正确与否不能只靠这个测试判断；还得检查是否遗漏了合法的过去。
+6. 注意力层 5 和 13 是同片的不同数据副本，专家层分别是专家 1 与 5。后者只能让 13 和 29 同步这位专家。
+7. 每副本 16 趟。TP、同组的 SP 都没有新增独立数据副本；每趟 FSDP 的取参开销却可能被重复更多次。
+8. 不是。要看训练进程中的阶段，还是 ZeRO 消除状态副本的阶段；CP 和 ZeRO 还能同时使用。
+
+</details>
+
+## 按问题回到课堂
+
+<details><summary>展开全片分段表 · 00:00–80:10</summary>
+
+时间按英文字幕的段首起点四舍五入到秒，链接落在讲述处，不是精确换页。首尾、超过两秒的内部空隙和不可辨的整条字幕时间另列在译稿末尾。
+
+| 讲述时间 | 回到课堂 |
 | --- | --- |
-| 00:00–00:05 | 开头无字幕 |
-| 00:05–04:21 | 目标、互连与集合通信复习 |
-| 04:21–07:31 | TPU/GPU拓扑的工作负载取舍 |
-| 07:31–08:43 | TPU8发布与拓扑变化的课堂观察 |
-| 08:43–10:34 | 大互连域与功耗代价 |
-| 10:34–12:01 | 数据中心视角与并行分类 |
-| 12:01–15:04 | 普通DP与状态内存账本 |
-| 15:04–16:48 | 从复制到状态分片 |
-| 16:48–19:15 | ZeRO-1：更新责任分片 |
-| 19:15–20:25 | ZeRO-2：逐段归约和释放梯度 |
-| 20:25–22:43 | ZeRO-3/FSDP的按需物化 |
-| 22:43–26:12 | 通信计算重叠与成本条件 |
-| 26:12–27:55 | FSDP不是流水线：问答澄清 |
-| 27:55–28:53 | 容量上界与硬件容量问答 |
-| 28:53–31:49 | batch预算与转向模型并行 |
-| 31:49–36:35 | 逐层切分、microbatch与流水线代价 |
-| 36:35–37:13 | 交错流水线的通信交换 |
-| 37:13–39:27 | 拆开输入梯度和权重梯度 |
-| 39:27–42:22 | 列/行TP与前后向通信 |
-| 42:22–44:55 | TP/PP取舍与高速域 |
-| 44:55–46:44 | 动态显存峰值 |
-| 46:44–47:52 | 传统激活模型与二次项 |
-| 47:52–49:20 | TP后的残留激活 |
-| 49:20–52:14 | SP补足激活分片 |
-| 52:14–53:19 | 进一步重算的问答 |
-| 53:19–57:59 | EP、矩阵效率和dispatch工程 |
-| 57:59–60:59 | DP/EP嵌套及Attention/MoE解耦 |
-| 60:59–61:51 | CP与长上下文的范围 |
-| 61:51–63:58 | 并行方法的非支配取舍 |
-| 63:58–66:05 | 计算/通信比与batch |
-| 66:05–68:05 | 3D/4D组合启发式 |
-| 68:05–69:37 | SP术语及循环模型问答 |
-| 69:37–72:33 | 历史扩展实验与重算收益 |
-| 72:33–74:50 | OLMo、DeepSeek、Yi的课堂例子 |
-| 74:50–76:24 | Llama3分阶段配置及故障侧记 |
-| 76:24–77:04 | Gemma与TPU的课堂例子 |
-| 77:04–78:49 | Megatron配方和MoE配置 |
-| 78:49–80:05 | 共性与全讲总结 |
-| 80:05–80:10 | 末尾无字幕 |
+| 00:00–00:05 | 首条字幕之前 |
+| 00:05–01:18 | [训练一个大模型，为什么会同时用四种并行？](#/c/stanford-cs336-2026/lec/lec08?v=draft&section=intro) |
+| 01:18–02:39 | [单卡有两道不同的上限](#/c/stanford-cs336-2026/lec/lec08?v=draft&section=limits) |
+| 02:39–03:58 | [今天怎样给通信记账？](#/c/stanford-cs336-2026/lec/lec08?v=draft&section=collective) |
+| 03:58–04:22 | [为什么偏挑这一种分解？](#/c/stanford-cs336-2026/lec/lec08?v=draft&section=split-qa) |
+| 04:22–06:56 | [如果只跟邻居说话，还需要一棵大树吗？](#/c/stanford-cs336-2026/lec/lec08?v=draft&section=topology) |
+| 06:56–08:44 | [从稠密矩阵到临时决定目的地的词元](#/c/stanford-cs336-2026/lec/lec08?v=draft&section=workload) |
+| 08:44–10:35 | [既然连得快好，何不把所有设备都连起来？](#/c/stanford-cs336-2026/lec/lec08?v=draft&section=power) |
+| 10:35–12:00 | [计算单位变成数据中心之后](#/c/stanford-cs336-2026/lec/lec08?v=draft&section=axes) |
+| 12:00–13:28 | [把一个 batch 分掉以后，哪些东西还留在原地？](#/c/stanford-cs336-2026/lec/lec08?v=draft&section=naive) |
+| 13:28–15:05 | [单个参数背后还跟着四个位置](#/c/stanford-cs336-2026/lec/lec08?v=draft&section=five) |
+| 15:05–16:49 | [从 120 GB 到约 1.9 GB，要拿什么去换？](#/c/stanford-cs336-2026/lec/lec08?v=draft&section=shard) |
+| 16:49–19:15 | [第一步：只指定谁改哪一段](#/c/stanford-cs336-2026/lec/lec08?v=draft&section=stage-one) |
+| 19:15–20:26 | [第二步：梯度没必要同时全到齐](#/c/stanford-cs336-2026/lec/lec08?v=draft&section=stage-two) |
+| 20:26–21:14 | [进到这一层才把它拼起来](#/c/stanford-cs336-2026/lec/lec08?v=draft&section=stage-three) |
+| 21:14–22:44 | [跟着两张卡做一次前向和反向](#/c/stanford-cs336-2026/lec/lec08?v=draft&section=fsdp) |
+| 22:44–24:57 | [趁 GPU 还在算，能不能先把下一层拿过来？](#/c/stanford-cs336-2026/lec/lec08?v=draft&section=overlap) |
+| 24:57–26:13 | [多一遍参数收集意味着什么？](#/c/stanford-cs336-2026/lec/lec08?v=draft&section=count) |
+| 26:13–27:25 | [反向要等下一张卡把梯度传回来吗？](#/c/stanford-cs336-2026/lec/lec08?v=draft&section=fsdp-qa) |
+| 27:25–27:55 | [每层都通信，怎么没有再乘层数？](#/c/stanford-cs336-2026/lec/lec08?v=draft&section=layers-qa) |
+| 27:55–28:54 | [八张 80 GB 的卡，表里写能放多少？](#/c/stanford-cs336-2026/lec/lec08?v=draft&section=capacity) |
+| 28:54–30:11 | [不能永远靠加大 batch](#/c/stanford-cs336-2026/lec/lec08?v=draft&section=critical) |
+| 30:11–30:41 | [还有什么没跟着卡数一起缩小？](#/c/stanford-cs336-2026/lec/lec08?v=draft&section=stage-fix) |
+| 30:41–31:49 | [同样分参数，这次飞来飞去的是激活](#/c/stanford-cs336-2026/lec/lec08?v=draft&section=models) |
+| 31:49–33:06 | [四张卡为什么只忙一张？](#/c/stanford-cs336-2026/lec/lec08?v=draft&section=one-batch) |
+| 33:06–34:13 | [让下一份输入追上来](#/c/stanford-cs336-2026/lec/lec08?v=draft&section=pipe) |
+| 34:13–35:23 | [这么难写的流水线，为什么不干脆放弃？](#/c/stanford-cs336-2026/lec/lec08?v=draft&section=links) |
+| 35:23–36:35 | [同样八级，为什么两条线差那么多？](#/c/stanford-cs336-2026/lec/lec08?v=draft&section=pp-qa) |
+| 36:35–37:13 | [能不能让反向插进前向的空档？](#/c/stanford-cs336-2026/lec/lec08?v=draft&section=interleave) |
+| 37:13–39:28 | [先把别人等着的梯度送走](#/c/stanford-cs336-2026/lec/lec08?v=draft&section=zero-bubble) |
+| 39:28–40:08 | [一次矩阵乘法能分成两次小的吗？](#/c/stanford-cs336-2026/lec/lec08?v=draft&section=width) |
+| 40:08–41:33 | [两个矩阵怎么切，才能把中间一步留在卡上？](#/c/stanford-cs336-2026/lec/lec08?v=draft&section=pair) |
+| 41:33–42:22 | [行切和列切，在一个 Transformer 块里怎么配对？](#/c/stanford-cs336-2026/lec/lec08?v=draft&section=column) |
+| 42:22–44:03 | [张量并行为什么挑网络？](#/c/stanford-cs336-2026/lec/lec08?v=draft&section=fast) |
+| 44:03–44:56 | [没有流水线气泡，就一定更好吗？](#/c/stanford-cs336-2026/lec/lec08?v=draft&section=tp-pp) |
+| 44:56–46:45 | [显存的最高点随计算移动](#/c/stanford-cs336-2026/lec/lec08?v=draft&section=dynamic) |
+| 46:45–47:53 | [每层的激活跟哪些数一起长？](#/c/stanford-cs336-2026/lec/lec08?v=draft&section=square) |
+| 47:53–49:21 | [切了一千份矩阵，为什么还有一项原封不动？](#/c/stanford-cs336-2026/lec/lec08?v=draft&section=leftover) |
+| 49:21–50:58 | [不沿特征切，换成每人留几个位置](#/c/stanford-cs336-2026/lec/lec08?v=draft&section=sp) |
+| 50:58–52:15 | [表里最后两行只差哪一次切分？](#/c/stanford-cs336-2026/lec/lec08?v=draft&section=rows) |
+| 52:15–53:20 | [既然注意力能重算，MLP 为什么不能？](#/c/stanford-cs336-2026/lec/lec08?v=draft&section=recompute-qa) |
+| 53:20–55:44 | [按整个专家分，还是把每个专家的矩阵切细？](#/c/stanford-cs336-2026/lec/lec08?v=draft&section=experts) |
+| 55:44–57:59 | [为什么要专门写一套发词元的库？](#/c/stanford-cs336-2026/lec/lec08?v=draft&section=dispatch) |
+| 57:59–59:22 | [八个数据副本之外，还要再找八张卡吗？](#/c/stanford-cs336-2026/lec/lec08?v=draft&section=nesting) |
+| 59:22–61:00 | [注意力想多切，专家反而想少切](#/c/stanford-cs336-2026/lec/lec08?v=draft&section=fold-why) |
+| 61:00–61:53 | [长序列拆开后，远处的键和值怎么过来？](#/c/stanford-cs336-2026/lec/lec08?v=draft&section=cp) |
+| 61:53–63:20 | [把所有方法放在一张表里看](#/c/stanford-cs336-2026/lec/lec08?v=draft&section=tradeoffs) |
+| 63:20–63:59 | [做了 MoE，流水线和 FSDP 还用得上吗？](#/c/stanford-cs336-2026/lec/lec08?v=draft&section=moe-qa) |
+| 63:59–66:05 | [把每层计算时间除以通信时间](#/c/stanford-cs336-2026/lec/lec08?v=draft&section=ratio) |
+| 66:05–67:09 | [三维、四维，落到机器上怎么摆？](#/c/stanford-cs336-2026/lec/lec08?v=draft&section=recipe) |
+| 67:09–68:05 | [倒着读一遍工程指南](#/c/stanford-cs336-2026/lec/lec08?v=draft&section=guidelines) |
+| 68:05–68:44 | [序列并行要不要另算一维？](#/c/stanford-cs336-2026/lec/lec08?v=draft&section=sp-qa) |
+| 68:44–69:37 | [假如同一组层要反复经过呢？](#/c/stanford-cs336-2026/lec/lec08?v=draft&section=loop-qa) |
+| 69:37–70:47 | [模型从十几亿长到万亿，哪个维度先停？](#/c/stanford-cs336-2026/lec/lec08?v=draft&section=sweep) |
+| 70:47–71:20 | [卡多了，单卡的产出能不能稳住？](#/c/stanford-cs336-2026/lec/lec08?v=draft&section=scale) |
+| 71:20–71:52 | [固定 64 张卡，宽度和深度应该各分几份？](#/c/stanford-cs336-2026/lec/lec08?v=draft&section=sweep-tp) |
+| 71:52–72:34 | [多算一次，反而能多处理几条序列？](#/c/stanford-cs336-2026/lec/lec08?v=draft&section=extra-work) |
+| 72:34–73:24 | [一种方法能用到多大规模？](#/c/stanford-cs336-2026/lec/lec08?v=draft&section=olmo) |
+| 73:24–74:24 | [从稠密模型的 TP 到跨八台机器的 EP](#/c/stanford-cs336-2026/lec/lec08?v=draft&section=deepseek) |
+| 74:24–74:51 | [同一类组合，换一个模型再看一次](#/c/stanford-cs336-2026/lec/lec08?v=draft&section=yi) |
+| 74:51–75:54 | [同一批卡，为什么长上下文阶段少了那么多数据副本？](#/c/stanford-cs336-2026/lec/lec08?v=draft&section=llama) |
+| 75:54–76:25 | [跑得快还不够，机器会出故障](#/c/stanford-cs336-2026/lec/lec08?v=draft&section=faults) |
+| 76:25–77:04 | [换到 TPU 上，非做流水线不可吗？](#/c/stanford-cs336-2026/lec/lec08?v=draft&section=gemma) |
+| 77:04–77:54 | [不同层完全可以有不同的组](#/c/stanford-cs336-2026/lec/lec08?v=draft&section=mixtral) |
+| 77:54–78:04 | [长上下文加专家，哪两项可以同时很大？](#/c/stanford-cs336-2026/lec/lec08?v=draft&section=nemotron) |
+| 78:04–78:50 | [写着同一个 TP 度，为什么表现还会不一样？](#/c/stanford-cs336-2026/lec/lec08?v=draft&section=qwen) |
+| 78:50–79:21 | [把表格遮去型号，还看得出什么规律？](#/c/stanford-cs336-2026/lec/lec08?v=draft&section=patterns) |
+| 79:21–80:05 | [把快链路、慢链路和 batch 一起安排](#/c/stanford-cs336-2026/lec/lec08?v=draft&section=end) |
+| 80:05–80:10 | 最后一条字幕之后 |
 
-## 来源、校正与边界
+</details>
 
-- Tatsunori Hashimoto，Stanford CS336 Spring 2026，Lecture 8，课表日期2026-04-22；[Stanford Online录像](https://www.youtube.com/watch?v=6-cXp-aOmdg)，单视频元数据80:10，playlist平铺多1秒。已读全部字幕，未听音或观看视频；manual/non-ASR不等于独立核音。
-- [固定73页PDF](https://github.com/stanford-cs336/lectures/blob/de53a9f979a6ee35f7d13a5e1aadee5ea1afc58e/lecture_08.pdf)：全部675行提取文本；原页视觉核读25、26、28、34、38、40、46、47、48、49、55、66。没有把其他嵌入图片、引用论文或网页一概记为全文读过。固定仓库快照晚于学期，不据此替换录像时间轴。
-- [适度译述与疑词](#/c/stanford-cs336-2026/lec/lec08?v=draft)记录原讲与编者澄清。特别区分：30:21–30:25字幕把参数分片说成stage2，按前文与讲义应为stage3；“memory none”应按固定local batch及模型状态口径理解；“免费”和“线性扩展”均有条件。
-- 第28页容量表仅为指定12 bytes/parameter且忽略激活等的上界，不能当8卡必定可训练53B的承诺；第49页的34项不是通用下界；第55页的FSDP collective用详细流程校正。原图不转载，本文SVG不是课堂截图。
-- 论文相关推导仅回链[ZeRO材料](#/c/stanford-cs336-2026/lec/lec08?v=materials)与[L06材料](#/c/stanford-cs336-2026/lec/lec06?v=materials)。[A2指导](#/c/stanford-cs336-2026/lab/a2-systems?v=guide)提供任务与调试边界，不提供AI实现。环境与授权说明回到[共享资源](#/c/stanford-cs336-2026)。
-- 证据在 `sources/p4-lec08/manifest-fragment.json`、`reading-log.json`、`time-intervals.json`及`review.txt`；保留完整哈希、读取窗口和疑词，不把采集、阅读、页面验收与课程实验当同一种完成。
+## 来源与延伸阅读
+
+- Tatsunori Hashimoto，Stanford CS336 Spring 2026，[Lecture 8: Parallelism](https://www.youtube.com/watch?v=6-cXp-aOmdg)，4 月 22 日课程，Stanford Online 于 4 月 28 日发布。[学校讲义](https://cs336.stanford.edu/lectures/lecture_08.pdf)共 73 页；[固定快照](https://github.com/stanford-cs336/lectures/blob/de53a9f979a6ee35f7d13a5e1aadee5ea1afc58e/lecture_08.pdf)晚于学期。第 25–28 页对应执行和容量，第 34、38、40–43 页对应流水与张量，第 44–55 页对应激活和不同分组。公式沿用课堂特定假设，示意图、队列、时长和数值任务均为自拟，并非任一训练库的测量。
+- Samyam Rajbhandari 等，2020，[ZeRO v3](https://arxiv.org/abs/1910.02054v3)，§§3、5、7；见[课程资料 · 真实通信安排与纸面口径](#/c/stanford-cs336-2026/lec/lec08?v=materials&section=replace)。A2 只要求针对性查阅第一阶段的比较，见[实验指导](#/c/stanford-cs336-2026/lab/a2-systems?v=guide)。
+- [集合通信专题](#/c/stanford-cs336-2026/lec/ext07?v=notes)讲环与树的逐轮动作；[分片训练与恢复专题](#/c/stanford-cs336-2026/lec/ext08?v=notes)讲状态落盘、故障和重排。这里的「释放」指临时副本不再使用，不意味着丢弃唯一的持久训练状态。

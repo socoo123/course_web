@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="468" height="404" viewBox="0 0 468 404" role="img" aria-labelledby="title desc" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif">
+<title id="title">加回支路的运算</title><desc id="desc">A 和 B 都有前向、输入和权重梯度。下排为放大示意；每组两个小乘法，合起来远小于一次大乘法。</desc>
+<rect x="0" y="0" width="468" height="404" rx="0" fill="#ffffff"/>
+<text x="18" y="34" text-anchor="start" fill="#172f46" font-size="23" font-weight="650">加回支路的运算</text>
+<text x="448" y="33" text-anchor="end" fill="#354e67" font-size="18" font-weight="550">4 / 4</text>
+<polyline points="18,49 450,49" fill="none" stroke="#c6d5e2" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="24" y="84" text-anchor="start" fill="#164e8d" font-size="19" font-weight="550">底座 · 每格约 2Tdk 次浮点运算</text>
+<rect x="24" y="105" width="128" height="68" rx="7" fill="#e5f0ff" stroke="#164e8d" stroke-width="1.5"/>
+<text x="88" y="145.8" text-anchor="middle" fill="#164e8d" font-size="20" font-weight="620">前向</text>
+<rect x="168" y="105" width="128" height="68" rx="7" fill="#e5f0ff" stroke="#164e8d" stroke-width="1.5"/>
+<text x="232" y="145.8" text-anchor="middle" fill="#164e8d" font-size="20" font-weight="620">输入梯度</text>
+<rect x="312" y="105" width="128" height="68" rx="6" fill="#f7f9fc" stroke="#354e67" stroke-width="1.6" stroke-dasharray="5 5"/>
+<text x="376" y="145" text-anchor="middle" fill="#354e67" font-size="19" font-weight="550">权重梯度</text>
+<polyline points="318,164 434,113" fill="none" stroke="#9b2941" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="88,175 88,196 232,196" fill="none" stroke="#164e8d" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="232,196 232,185.6" fill="none" stroke="#164e8d" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="232,176 236.8,185.6 227.2,185.6" fill="#164e8d"/>
+<text x="24" y="245" text-anchor="start" fill="#075e55" font-size="18" font-weight="550">支路 · 单独放大</text>
+<rect x="24" y="258" width="60" height="40" rx="7" fill="#dcf4ed" stroke="#075e55" stroke-width="1.5"/>
+<text x="54" y="284.46" text-anchor="middle" fill="#075e55" font-size="19" font-weight="620">A</text>
+<rect x="92" y="258" width="60" height="40" rx="7" fill="#dcf4ed" stroke="#075e55" stroke-width="1.5"/>
+<text x="122" y="284.46" text-anchor="middle" fill="#075e55" font-size="19" font-weight="620">B</text>
+<text x="88" y="327" text-anchor="middle" fill="#075e55" font-size="17" font-weight="550">前向</text>
+<rect x="168" y="258" width="60" height="40" rx="7" fill="#dcf4ed" stroke="#075e55" stroke-width="1.5"/>
+<text x="198" y="284.46" text-anchor="middle" fill="#075e55" font-size="19" font-weight="620">A</text>
+<rect x="236" y="258" width="60" height="40" rx="7" fill="#dcf4ed" stroke="#075e55" stroke-width="1.5"/>
+<text x="266" y="284.46" text-anchor="middle" fill="#075e55" font-size="19" font-weight="620">B</text>
+<text x="232" y="327" text-anchor="middle" fill="#075e55" font-size="17" font-weight="550">输入梯度</text>
+<rect x="312" y="258" width="60" height="40" rx="7" fill="#dcf4ed" stroke="#075e55" stroke-width="1.5"/>
+<text x="342" y="284.46" text-anchor="middle" fill="#075e55" font-size="19" font-weight="620">A</text>
+<rect x="380" y="258" width="60" height="40" rx="7" fill="#dcf4ed" stroke="#075e55" stroke-width="1.5"/>
+<text x="410" y="284.46" text-anchor="middle" fill="#075e55" font-size="19" font-weight="620">B</text>
+<text x="376" y="327" text-anchor="middle" fill="#075e55" font-size="17" font-weight="550">权重梯度</text>
+<polyline points="18,354 450,354" fill="none" stroke="#c6d5e2" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="234" y="386" text-anchor="middle" fill="#354e67" font-size="20" font-weight="650">每组小乘法合计约为大格的 1/256</text>
+</svg>

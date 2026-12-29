@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 400" width="480" height="400" role="img" aria-labelledby="title desc" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+<title id="title">竖线接着训练，横向虚线只送数据 · 顺着实线找参数，顺着虚线找示范</title><desc id="desc">顶端三个 Base 表示从共同基座分别出发。不要把左到右的所有箭头串成一次连续的参数更新。</desc>
+<rect x="0" y="0" width="480" height="400" rx="0" fill="#f9fbfd" stroke="#f9fbfd" stroke-width="0"/>
+<rect x="1" y="1" width="478" height="398" rx="12" fill="#f9fbfd" stroke="#a6b9c8" stroke-width="1.5"/>
+<text x="20" y="35.24" font-size="21" font-weight="600" text-anchor="start" fill="#17364d">图 2 · 训练起点与示范流向</text>
+<rect x="386" y="12" width="74" height="31" rx="7" fill="#edf3f7" stroke="#46657a" stroke-width="1.6"/>
+<text x="423.0" y="33.02" font-size="16" font-weight="600" text-anchor="middle" fill="#46657a">全图</text>
+<polyline points="20,54 460,54" stroke="#c8d6e1" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<rect x="24" y="70" width="116" height="35" rx="7" fill="#dfedfc" stroke="#1d639d" stroke-width="1.6"/>
+<text x="82.0" y="93.36" font-size="17" font-weight="600" text-anchor="middle" fill="#1d639d">V3-Base</text>
+<rect x="180" y="70" width="116" height="35" rx="7" fill="#dfedfc" stroke="#1d639d" stroke-width="1.6"/>
+<text x="238.0" y="93.36" font-size="17" font-weight="600" text-anchor="middle" fill="#1d639d">V3-Base</text>
+<rect x="340" y="70" width="116" height="35" rx="7" fill="#dfedfc" stroke="#1d639d" stroke-width="1.6"/>
+<text x="398.0" y="93.36" font-size="17" font-weight="600" text-anchor="middle" fill="#1d639d">V3-Base</text>
+<polyline points="82,106 82.0,137.0" stroke="#1d639d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<polygon points="82,144 86.6,135.0 77.4,135.0" fill="#1d639d"/>
+<rect x="29" y="146" width="106" height="35" rx="7" fill="#dfedfc" stroke="#1d639d" stroke-width="1.6"/>
+<text x="82.0" y="169.37" font-size="17" font-weight="600" text-anchor="middle" fill="#1d639d">Zero</text>
+<text x="103" y="129.18" font-size="15" font-weight="400" text-anchor="start" fill="#1d639d">RL</text>
+<polyline points="82,182 82.0,216.0" stroke="#9a570b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="6 5"/>
+<polygon points="82,223 86.6,214.0 77.4,214.0" fill="#9a570b"/>
+<rect x="29" y="225" width="106" height="35" rx="7" fill="#ffedcf" stroke="#9a570b" stroke-width="1.6"/>
+<text x="82.0" y="248.37" font-size="17" font-weight="600" text-anchor="middle" fill="#9a570b">筛选改写</text>
+<polyline points="136,242 158,242 158,163 175.0,163.0" stroke="#9a570b" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="6 5"/>
+<polygon points="182,163 173.0,158.4 173.0,167.6" fill="#9a570b"/>
+<polyline points="238,106 238.0,137.0" stroke="#08705d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<polygon points="238,144 242.6,135.0 233.4,135.0" fill="#08705d"/>
+<rect x="185" y="146" width="106" height="35" rx="7" fill="#d8f3e9" stroke="#08705d" stroke-width="1.6"/>
+<text x="238.0" y="169.37" font-size="17" font-weight="600" text-anchor="middle" fill="#08705d">Dev1</text>
+<text x="254" y="129.18" font-size="15" font-weight="400" text-anchor="start" fill="#08705d">SFT</text>
+<polyline points="238,182 238.0,216.0" stroke="#08705d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<polygon points="238,223 242.6,214.0 233.4,214.0" fill="#08705d"/>
+<rect x="185" y="225" width="106" height="35" rx="7" fill="#d8f3e9" stroke="#08705d" stroke-width="1.6"/>
+<text x="238.0" y="248.37" font-size="17" font-weight="600" text-anchor="middle" fill="#08705d">Dev2</text>
+<text x="255" y="207.18" font-size="15" font-weight="400" text-anchor="start" fill="#08705d">RL</text>
+<polyline points="293,242 318,242 318,163 336.0,163.0" stroke="#9a570b" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="6 5"/>
+<polygon points="343,163 334.0,158.4 334.0,167.6" fill="#9a570b"/>
+<rect x="345" y="146" width="106" height="35" rx="7" fill="#d8f3e9" stroke="#08705d" stroke-width="1.6"/>
+<text x="398.0" y="169.37" font-size="17" font-weight="600" text-anchor="middle" fill="#08705d">混合微调</text>
+<rect x="197" y="284" width="109" height="38" rx="7" fill="#ffedcf" stroke="#9a570b" stroke-width="1.6"/>
+<text x="251.5" y="308.87" font-size="17" font-weight="600" text-anchor="middle" fill="#9a570b">V3 通用</text>
+<polyline points="309,303 332,303 332,173 335.0,173.0" stroke="#9a570b" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="6 5"/>
+<polygon points="342,173 333.0,168.4 333.0,177.6" fill="#9a570b"/>
+<polyline points="398,106 398.0,137.0" stroke="#08705d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<polygon points="398,144 402.6,135.0 393.4,135.0" fill="#08705d"/>
+<text x="414" y="129.18" font-size="15" font-weight="400" text-anchor="start" fill="#08705d">SFT</text>
+<polyline points="398,183 398.0,209.0" stroke="#08705d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<polygon points="398,216 402.6,207.0 393.4,207.0" fill="#08705d"/>
+<rect x="345" y="218" width="106" height="35" rx="7" fill="#d8f3e9" stroke="#08705d" stroke-width="1.6"/>
+<text x="398.0" y="241.37" font-size="17" font-weight="600" text-anchor="middle" fill="#08705d">Dev3</text>
+<polyline points="398,254 398.0,278.0" stroke="#08705d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<polygon points="398,285 402.6,276.0 393.4,276.0" fill="#08705d"/>
+<rect x="345" y="287" width="106" height="35" rx="7" fill="#d8f3e9" stroke="#08705d" stroke-width="1.6"/>
+<text x="398.0" y="310.37" font-size="17" font-weight="600" text-anchor="middle" fill="#08705d">R1</text>
+<text x="414" y="275.18" font-size="15" font-weight="400" text-anchor="start" fill="#08705d">RL</text>
+<rect x="18" y="344" width="444" height="40" rx="7" fill="#dfedfc" stroke="#1d639d" stroke-width="1.6"/>
+<text x="240.0" y="370.21" font-size="18" font-weight="600" text-anchor="middle" fill="#1d639d">蓝绿实线：训练　橙色虚线：传数据</text>
+</svg>

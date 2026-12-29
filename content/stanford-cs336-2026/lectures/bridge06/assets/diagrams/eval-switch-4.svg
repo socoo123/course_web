@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="464" height="414" viewBox="0 0 464 414" role="img" aria-labelledby="name detail">
+<title id="name">关梯度但切回训练模式</title><desc id="detail">训练模式仍丢弃三个 1，乘 2 后为三个 0。右边也没有反向路径。</desc>
+<rect width="464" height="414" fill="#ffffff"/>
+<g font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',sans-serif" style="font-variant-numeric:tabular-nums">
+<text x="18" y="34.59" font-size="22" fill="#182f48" text-anchor="start" font-weight="650">关梯度但切回训练模式</text>
+<text x="446" y="33.21" font-size="18" fill="#48627b" text-anchor="end" font-weight="550">4 / 4</text>
+<path d="M18 49L446 49" fill="none" stroke="#c1d0df" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/>
+<text x="20" y="95.56" font-size="19" fill="#182f48" text-anchor="start" font-weight="550">输入</text>
+<rect x="114.5" y="68" width="71" height="42" rx="6" fill="#dbf4ed" stroke="none" stroke-width="1.6"/>
+<text x="150" y="96.25" font-size="21" fill="#086f65" text-anchor="middle" font-weight="650">1</text>
+<path d="M143 127l14 14M143 141l14 -14" fill="none" stroke="#aa411c" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/>
+<rect x="197.5" y="68" width="71" height="42" rx="6" fill="#dbf4ed" stroke="none" stroke-width="1.6"/>
+<text x="233" y="96.25" font-size="21" fill="#086f65" text-anchor="middle" font-weight="650">1</text>
+<path d="M226 127l14 14M226 141l14 -14" fill="none" stroke="#aa411c" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/>
+<rect x="280.5" y="68" width="71" height="42" rx="6" fill="#dbf4ed" stroke="none" stroke-width="1.6"/>
+<text x="316" y="96.25" font-size="21" fill="#086f65" text-anchor="middle" font-weight="650">1</text>
+<path d="M309 127l14 14M309 141l14 -14" fill="none" stroke="#aa411c" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/>
+<text x="20" y="184.56" font-size="19" fill="#182f48" text-anchor="start" font-weight="550">丢弃后</text>
+<rect x="114.5" y="157" width="71" height="42" rx="6" fill="#f0f5fa" stroke="none" stroke-width="1.6"/>
+<text x="150" y="185.25" font-size="21" fill="#182f48" text-anchor="middle" font-weight="650">0</text>
+<defs><marker id="arrow086f65" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#086f65"/></marker></defs>
+<path d="M150 203L150 240" fill="none" stroke="#086f65" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.8" marker-end="url(#arrow086f65)"/>
+<rect x="197.5" y="157" width="71" height="42" rx="6" fill="#f0f5fa" stroke="none" stroke-width="1.6"/>
+<text x="233" y="185.25" font-size="21" fill="#182f48" text-anchor="middle" font-weight="650">0</text>
+<path d="M233 203L233 240" fill="none" stroke="#086f65" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.8" marker-end="url(#arrow086f65)"/>
+<rect x="280.5" y="157" width="71" height="42" rx="6" fill="#f0f5fa" stroke="none" stroke-width="1.6"/>
+<text x="316" y="185.25" font-size="21" fill="#182f48" text-anchor="middle" font-weight="650">0</text>
+<path d="M316 203L316 240" fill="none" stroke="#086f65" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.8" marker-end="url(#arrow086f65)"/>
+<text x="20" y="273.56" font-size="19" fill="#182f48" text-anchor="start" font-weight="550">再乘 2</text>
+<rect x="114.5" y="246" width="71" height="42" rx="6" fill="#f0f5fa" stroke="none" stroke-width="1.6"/>
+<text x="150" y="274.25" font-size="21" fill="#182f48" text-anchor="middle" font-weight="650">0</text>
+<rect x="197.5" y="246" width="71" height="42" rx="6" fill="#f0f5fa" stroke="none" stroke-width="1.6"/>
+<text x="233" y="274.25" font-size="21" fill="#182f48" text-anchor="middle" font-weight="650">0</text>
+<rect x="280.5" y="246" width="71" height="42" rx="6" fill="#f0f5fa" stroke="none" stroke-width="1.6"/>
+<text x="316" y="274.25" font-size="21" fill="#182f48" text-anchor="middle" font-weight="650">0</text>
+<path d="M360 267L401 267" fill="none" stroke="#48627b" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.4" stroke-dasharray="4 5"/>
+<path d="M393 224l16 16M393 240l16 -16" fill="none" stroke="#aa411c" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/>
+<text x="232" y="324.90" font-size="20" fill="#175b94" text-anchor="middle" font-weight="550">训练模式</text>
+<rect x="18" y="353" width="428" height="48" rx="6" fill="#dbf4ed" stroke="none" stroke-width="1.6"/>
+<text x="232" y="383.90" font-size="20" fill="#086f65" text-anchor="middle" font-weight="650">只关求导：训练时仍会丢弃</text>
+</g>
+</svg>

@@ -10,13 +10,16 @@
     .box { fill: var(--surface, #eef4fb); stroke: var(--border, #6582a4); stroke-width: 2; }
     .merged { fill: var(--accent-soft, #e0f2ef); stroke: var(--accent, #247568); stroke-width: 2; }
     .line { stroke: var(--fg, #536b84); stroke-width: 2; fill: none; }
+    .paper { fill: #fcfdfb; }
     @media (prefers-color-scheme: dark) {
+      .paper { fill: #122235; }
       text { fill: var(--fg, #e3edf7); }
       .box { fill: var(--surface, #223449); stroke: var(--border, #9cb7d3); }
       .merged { fill: var(--accent-soft, #183f3b); stroke: var(--accent, #86c9ba); }
       .line { stroke: var(--fg, #b2c8de); }
     }
   </style>
+  <rect class="paper" width="720" height="530" rx="10"/>
   <text x="34" y="43" class="title">BPE 的一次合并，交换了什么？</text>
   <text x="34" y="78" class="body">自拟文本 ababx：总共 5 个 UTF-8 字节</text>
   <text x="34" y="122" class="label">合并前：5 个 token</text>

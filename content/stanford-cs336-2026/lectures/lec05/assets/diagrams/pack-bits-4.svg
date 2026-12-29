@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="432" viewBox="0 0 480 432" role="img" aria-labelledby="title desc">
+<title id="title">另存一份高精度权重呢？</title>
+<desc id="desc">在上一步之外再留一份 FP32 的 W，占 32 KiB。总量回到 192 KiB，仍未计算优化器、梯度或格式转换的临时区。</desc>
+<rect x="0" y="0" width="480" height="432" rx="16" fill="#FFFFFF"/>
+<text x="19" y="36.44" fill="#192F45" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,system-ui,sans-serif" font-size="22" text-anchor="start" font-weight="650">另存一份高精度权重呢？</text>
+<rect x="394" y="14" width="70" height="30" rx="7" fill="#EDF2F6"/>
+<text x="429" y="34.75" fill="#53687B" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,system-ui,sans-serif" font-size="17" text-anchor="middle" font-weight="620">4 / 4</text>
+<path d="M18 54 L462 54" fill="none" stroke="#C8D6DE" stroke-width="1.4" stroke-linecap="round"/>
+<text x="240" y="87.08" fill="#53687B" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,system-ui,sans-serif" font-size="18" text-anchor="middle" font-weight="550">同一比例 · 每段标 KiB</text>
+<rect x="21" y="101.5" width="72" height="33" rx="7" fill="#DFF4ED"/>
+<text x="57" y="124.08" fill="#067764" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,system-ui,sans-serif" font-size="18" text-anchor="middle" font-weight="620">X</text>
+<rect x="107" y="101.5" width="72" height="33" rx="7" fill="#EEE9FA"/>
+<text x="143" y="124.08" fill="#6043A0" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,system-ui,sans-serif" font-size="18" text-anchor="middle" font-weight="620">W</text>
+<rect x="193" y="101.5" width="72" height="33" rx="7" fill="#E4F0FB"/>
+<text x="229" y="124.08" fill="#2767A1" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,system-ui,sans-serif" font-size="18" text-anchor="middle" font-weight="620">C</text>
+<rect x="289" y="101.5" width="158" height="33" rx="7" fill="#FCEBD7"/>
+<text x="368" y="124.08" fill="#AD5117" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,system-ui,sans-serif" font-size="18" text-anchor="middle" font-weight="620">另存 W</text>
+<text x="49" y="174.08" fill="#53687B" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,system-ui,sans-serif" font-size="18" text-anchor="middle" font-weight="550">原来</text>
+<rect x="91" y="152" width="29.4" height="32" rx="3" fill="#067764"/>
+<text x="106.2" y="173.75" fill="#FFFFFF" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,system-ui,sans-serif" font-size="17" text-anchor="middle" font-weight="620">32</text>
+<rect x="121.4" y="152" width="29.4" height="32" rx="3" fill="#6043A0"/>
+<text x="136.6" y="173.75" fill="#FFFFFF" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,system-ui,sans-serif" font-size="17" text-anchor="middle" font-weight="620">32</text>
+<rect x="151.8" y="152" width="242.2" height="32" rx="3" fill="#2767A1"/>
+<text x="273.4" y="174.42" fill="#FFFFFF" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,system-ui,sans-serif" font-size="19" text-anchor="middle" font-weight="620">256</text>
+<text x="435" y="174.76" fill="#192F45" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,system-ui,sans-serif" font-size="20" text-anchor="middle" font-weight="650">320</text>
+<text x="49" y="229.08" fill="#53687B" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,system-ui,sans-serif" font-size="18" text-anchor="middle" font-weight="550">短输入</text>
+<rect x="91" y="207" width="14.2" height="32" rx="3" fill="#067764"/>
+<rect x="106.2" y="207" width="14.2" height="32" rx="3" fill="#6043A0"/>
+<rect x="121.4" y="207" width="242.2" height="32" rx="3" fill="#2767A1"/>
+<text x="243" y="229.42" fill="#FFFFFF" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,system-ui,sans-serif" font-size="19" text-anchor="middle" font-weight="620">256</text>
+<text x="435" y="229.76" fill="#192F45" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,system-ui,sans-serif" font-size="20" text-anchor="middle" font-weight="650">288</text>
+<text x="49" y="284.08" fill="#53687B" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,system-ui,sans-serif" font-size="18" text-anchor="middle" font-weight="550">短输出</text>
+<rect x="91" y="262" width="14.2" height="32" rx="3" fill="#067764"/>
+<rect x="106.2" y="262" width="14.2" height="32" rx="3" fill="#6043A0"/>
+<rect x="121.4" y="262" width="120.6" height="32" rx="3" fill="#2767A1"/>
+<text x="182.2" y="284.42" fill="#FFFFFF" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,system-ui,sans-serif" font-size="19" text-anchor="middle" font-weight="620">128</text>
+<text x="435" y="284.76" fill="#192F45" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,system-ui,sans-serif" font-size="20" text-anchor="middle" font-weight="650">160</text>
+<text x="49" y="339.08" fill="#53687B" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,system-ui,sans-serif" font-size="18" text-anchor="middle" font-weight="550">加副本</text>
+<rect x="91" y="317" width="14.2" height="32" rx="3" fill="#067764"/>
+<rect x="106.2" y="317" width="14.2" height="32" rx="3" fill="#6043A0"/>
+<rect x="121.4" y="317" width="120.6" height="32" rx="3" fill="#2767A1"/>
+<text x="182.2" y="339.42" fill="#FFFFFF" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,system-ui,sans-serif" font-size="19" text-anchor="middle" font-weight="620">128</text>
+<rect x="243" y="317" width="29.4" height="32" rx="3" fill="#AD5117"/>
+<text x="258.2" y="338.75" fill="#FFFFFF" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,system-ui,sans-serif" font-size="17" text-anchor="middle" font-weight="620">32</text>
+<text x="435" y="339.76" fill="#192F45" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,system-ui,sans-serif" font-size="20" text-anchor="middle" font-weight="650">192</text>
+<text x="240" y="366.75" fill="#53687B" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,system-ui,sans-serif" font-size="17" text-anchor="middle" font-weight="550">最细的绿、紫短格各表示 16 KiB</text>
+<rect x="16" y="377.5" width="448" height="45" rx="7" fill="#FCEBD7"/>
+<text x="240" y="407.1" fill="#AD5117" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,system-ui,sans-serif" font-size="21" text-anchor="middle" font-weight="620">160 + 32 = 192 KiB</text>
+</svg>

@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="468" height="404" viewBox="0 0 468 404" role="img" aria-labelledby="title desc" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif">
+<title id="title">从小层到宽层</title><desc id="desc">小层没有省下任何可训练数。换到 4096 进、4096 出、中间 8 格，适配器的训练状态只要 1 MiB，底座仍占 32 MiB。</desc>
+<rect x="0" y="0" width="468" height="404" rx="0" fill="#ffffff"/>
+<text x="18" y="34" text-anchor="start" fill="#172f46" font-size="23" font-weight="650">从小层到宽层</text>
+<text x="448" y="33" text-anchor="end" fill="#354e67" font-size="18" font-weight="550">全图</text>
+<polyline points="18,49 450,49" fill="none" stroke="#c6d5e2" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="22" y="82" text-anchor="start" fill="#354e67" font-size="20" font-weight="550">大层   4096 × 4096</text>
+<text x="446" y="82" text-anchor="end" fill="#354e67" font-size="17" font-weight="550">单位 MiB</text>
+<rect x="22" y="103" width="103" height="36" rx="7" fill="#e5f0ff"/>
+<text x="73.5" y="126.78" text-anchor="middle" fill="#164e8d" font-size="17" font-weight="620">参数 32</text>
+<rect x="129" y="103" width="103" height="36" rx="7" fill="#ffedda"/>
+<text x="180.5" y="126.78" text-anchor="middle" fill="#904117" font-size="17" font-weight="620">梯度 32</text>
+<rect x="236" y="103" width="103" height="36" rx="7" fill="#f0eaff"/>
+<text x="287.5" y="126.78" text-anchor="middle" fill="#523695" font-size="17" font-weight="620">主副本 64</text>
+<rect x="343" y="103" width="103" height="36" rx="7" fill="#dcf4ed"/>
+<text x="394.5" y="126.78" text-anchor="middle" fill="#075e55" font-size="17" font-weight="620">两矩 128</text>
+<text x="23" y="174" text-anchor="start" fill="#172f46" font-size="19" font-weight="550">全参  256</text>
+<rect x="24" y="187" width="52" height="30" rx="0" fill="#2672b6"/>
+<rect x="76" y="187" width="52" height="30" rx="0" fill="#c36622"/>
+<rect x="128" y="187" width="104" height="30" rx="0" fill="#7356be"/>
+<rect x="232" y="187" width="208" height="30" rx="0" fill="#087f70"/>
+<text x="24" y="258" text-anchor="start" fill="#172f46" font-size="19" font-weight="550">LoRA  33</text>
+<rect x="24" y="272" width="52" height="30" rx="0" fill="#2672b6"/>
+<rect x="76" y="272" width="1.625" height="30" rx="0" fill="#087f70"/>
+<polyline points="145,287 91,287" fill="none" stroke="#075e55" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="81,287 91,282 91,292" fill="#075e55"/>
+<text x="154" y="294" text-anchor="start" fill="#075e55" font-size="18" font-weight="550">窄支路全部状态 1 MiB</text>
+<text x="24" y="331" text-anchor="start" fill="#164e8d" font-size="18" font-weight="550">底座 32</text>
+<polyline points="18,354 450,354" fill="none" stroke="#c6d5e2" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="234" y="386" text-anchor="middle" fill="#354e67" font-size="20" font-weight="650">支路小了，底座还在：32 + 1 = 33</text>
+</svg>

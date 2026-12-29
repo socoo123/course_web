@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="432" viewBox="0 0 480 432" role="img" aria-labelledby="title desc">
+<title id="title">让块内所有组都到齐</title>
+<desc id="desc">第 1 组放下自己的 B 行。图中只画两组，实际要等整个线程块完成这一轮装载，再越过块级屏障。</desc>
+<rect x="0" y="0" width="480" height="432" rx="16" fill="#FFFFFF"/>
+<text x="19" y="36.44" fill="#192F45" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,system-ui,sans-serif" font-size="22" text-anchor="start" font-weight="650">让块内所有组都到齐</text>
+<rect x="394" y="14" width="70" height="30" rx="7" fill="#EDF2F6"/>
+<text x="429" y="34.75" fill="#53687B" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,system-ui,sans-serif" font-size="17" text-anchor="middle" font-weight="620">3 / 4</text>
+<path d="M18 54 L462 54" fill="none" stroke="#C8D6DE" stroke-width="1.4" stroke-linecap="round"/>
+<text x="130" y="90.42" fill="#067764" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,system-ui,sans-serif" font-size="19" text-anchor="middle" font-weight="620">共享 A</text>
+<text x="350" y="90.42" fill="#6043A0" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,system-ui,sans-serif" font-size="19" text-anchor="middle" font-weight="620">共享 B</text>
+<rect x="44" y="109" width="174" height="45" rx="6" fill="#DFF4ED"/>
+<text x="80" y="137.25" fill="#067764" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,system-ui,sans-serif" font-size="17" text-anchor="middle" font-weight="550">组 0</text>
+<rect x="115" y="119" width="16" height="25" rx="3" fill="#92CFC0"/>
+<rect x="134" y="119" width="16" height="25" rx="3" fill="#067764"/>
+<rect x="153" y="119" width="16" height="25" rx="3" fill="#92CFC0"/>
+<rect x="172" y="119" width="16" height="25" rx="3" fill="#92CFC0"/>
+<rect x="191" y="119" width="16" height="25" rx="3" fill="#92CFC0"/>
+<rect x="44" y="163" width="174" height="45" rx="6" fill="#DFF4ED"/>
+<text x="80" y="191.25" fill="#067764" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,system-ui,sans-serif" font-size="17" text-anchor="middle" font-weight="550">组 1</text>
+<rect x="115" y="173" width="16" height="25" rx="3" fill="#92CFC0"/>
+<rect x="134" y="173" width="16" height="25" rx="3" fill="#92CFC0"/>
+<rect x="153" y="173" width="16" height="25" rx="3" fill="#92CFC0"/>
+<rect x="172" y="173" width="16" height="25" rx="3" fill="#92CFC0"/>
+<rect x="191" y="173" width="16" height="25" rx="3" fill="#92CFC0"/>
+<rect x="264" y="109" width="174" height="45" rx="6" fill="#EEE9FA"/>
+<text x="300" y="137.25" fill="#6043A0" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,system-ui,sans-serif" font-size="17" text-anchor="middle" font-weight="550">组 0</text>
+<rect x="335" y="119" width="16" height="25" rx="3" fill="#B6A7D8"/>
+<rect x="354" y="119" width="16" height="25" rx="3" fill="#B6A7D8"/>
+<rect x="373" y="119" width="16" height="25" rx="3" fill="#B6A7D8"/>
+<rect x="392" y="119" width="16" height="25" rx="3" fill="#B6A7D8"/>
+<rect x="411" y="119" width="16" height="25" rx="3" fill="#B6A7D8"/>
+<rect x="264" y="163" width="174" height="45" rx="6" fill="#EEE9FA"/>
+<text x="300" y="191.25" fill="#6043A0" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,system-ui,sans-serif" font-size="17" text-anchor="middle" font-weight="550">组 1</text>
+<rect x="335" y="173" width="16" height="25" rx="3" fill="#B6A7D8"/>
+<rect x="354" y="173" width="16" height="25" rx="3" fill="#B6A7D8"/>
+<rect x="373" y="173" width="16" height="25" rx="3" fill="#B6A7D8"/>
+<rect x="392" y="173" width="16" height="25" rx="3" fill="#B6A7D8"/>
+<rect x="411" y="173" width="16" height="25" rx="3" fill="#B6A7D8"/>
+<path d="M44 238 L178 238" fill="none" stroke="#2767A1" stroke-width="3.5" stroke-linecap="round"/>
+<path d="M302 238 L438 238" fill="none" stroke="#2767A1" stroke-width="3.5" stroke-linecap="round"/>
+<rect x="178.5" y="220.5" width="123" height="35" rx="7" fill="#E4F0FB"/>
+<text x="240" y="244.08" fill="#2767A1" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,system-ui,sans-serif" font-size="18" text-anchor="middle" font-weight="620">块级屏障</text>
+<rect x="40.5" y="306.5" width="179" height="45" rx="7" fill="#EDF2F6"/>
+<text x="130" y="335.08" fill="#53687B" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,system-ui,sans-serif" font-size="18" text-anchor="middle" font-weight="620">第 0 组就绪</text>
+<rect x="260.5" y="306.5" width="179" height="45" rx="7" fill="#EDF2F6"/>
+<text x="350" y="335.08" fill="#53687B" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,system-ui,sans-serif" font-size="18" text-anchor="middle" font-weight="620">第 1 组就绪</text>
+<rect x="16" y="377.5" width="448" height="45" rx="7" fill="#DFF4ED"/>
+<text x="240" y="407.1" fill="#067764" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,system-ui,sans-serif" font-size="21" text-anchor="middle" font-weight="620">等这一轮所有写入到齐</text>
+</svg>

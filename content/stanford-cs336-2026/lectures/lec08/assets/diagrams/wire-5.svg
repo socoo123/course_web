@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="472" height="416" viewBox="0 0 472 416" role="img" aria-labelledby="t d">
+<title id="t">改一个精度，1.5 倍就消失了 · 比较相同的终点</title>
+<desc id="d">两条线在 16 字节处对齐，阶段二终点是 12；四字节线上梯度使第三阶段与 DP 等量。</desc>
+<g font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,system-ui,sans-serif" font-weight="500">
+<rect x="0" y="0" width="472" height="416" rx="12" fill="#ffffff"/>
+<text x="18" y="33" text-anchor="start" font-size="21" font-weight="650" fill="#19334f">两卡四参数 · 每卡发送字节</text>
+<text x="454" y="32" text-anchor="end" font-size="18" font-weight="650" fill="#5244b7">5 / 5</text>
+<line x1="18" y1="49" x2="454" y2="49" stroke="#c7d5e3" stroke-width="1.5" stroke-linecap="round"/>
+<rect x="24" y="66" width="15" height="15" rx="3" fill="#aa4d0d"/>
+<text x="47" y="80" text-anchor="start" font-size="17" font-weight="550" fill="#536980">梯度</text>
+<rect x="133" y="66" width="15" height="15" rx="3" fill="#1c5d96"/>
+<text x="156" y="80" text-anchor="start" font-size="17" font-weight="550" fill="#536980">参数</text>
+<text x="441" y="80" text-anchor="end" font-size="16" font-weight="550" fill="#536980">每卡只算发出</text>
+<text x="22" y="124" text-anchor="start" font-size="17" font-weight="650" fill="#19334f">梯度 4 字节，参数 2 字节</text>
+<text x="446" y="124" text-anchor="end" font-size="16" font-weight="550" fill="#536980">合计</text>
+<text x="105" y="158" text-anchor="end" font-size="16" font-weight="550" fill="#536980">普通 DP</text>
+<rect x="123" y="135" width="131" height="34" rx="3" fill="#aa4d0d"/>
+<text x="189" y="158" text-anchor="middle" font-size="17" font-weight="650" fill="#ffffff">8</text>
+<rect x="255" y="135" width="131" height="34" rx="3" fill="#aa4d0d"/>
+<text x="321" y="158" text-anchor="middle" font-size="17" font-weight="650" fill="#ffffff">8</text>
+<text x="441" y="158" text-anchor="end" font-size="16" font-weight="650" fill="#19334f">16 B</text>
+<text x="105" y="209" text-anchor="end" font-size="16" font-weight="550" fill="#536980">第二阶段</text>
+<rect x="123" y="186" width="131" height="34" rx="3" fill="#aa4d0d"/>
+<text x="189" y="209" text-anchor="middle" font-size="17" font-weight="650" fill="#ffffff">8</text>
+<rect x="255" y="186" width="65" height="34" rx="3" fill="#1c5d96"/>
+<text x="288" y="209" text-anchor="middle" font-size="17" font-weight="650" fill="#ffffff">4</text>
+<text x="441" y="209" text-anchor="end" font-size="16" font-weight="650" fill="#19334f">12 B</text>
+<text x="105" y="260" text-anchor="end" font-size="16" font-weight="550" fill="#536980">第三阶段</text>
+<rect x="123" y="237" width="131" height="34" rx="3" fill="#aa4d0d"/>
+<text x="189" y="260" text-anchor="middle" font-size="17" font-weight="650" fill="#ffffff">8</text>
+<rect x="255" y="237" width="65" height="34" rx="3" fill="#1c5d96"/>
+<text x="288" y="260" text-anchor="middle" font-size="17" font-weight="650" fill="#ffffff">4</text>
+<rect x="321" y="237" width="65" height="34" rx="3" fill="#1c5d96"/>
+<text x="354" y="260" text-anchor="middle" font-size="17" font-weight="650" fill="#ffffff">4</text>
+<text x="441" y="260" text-anchor="end" font-size="16" font-weight="650" fill="#19334f">16 B</text>
+<line x1="390" y1="130" x2="390" y2="278" stroke="#006e65" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="5 5"/>
+<line x1="321" y1="286" x2="387" y2="286" stroke="#006e65" stroke-width="1.6" stroke-linecap="round"/>
+<line x1="321" y1="281" x2="321" y2="291" stroke="#006e65" stroke-width="1.6" stroke-linecap="round"/>
+<line x1="387" y1="281" x2="387" y2="291" stroke="#006e65" stroke-width="1.6" stroke-linecap="round"/>
+<text x="354" y="311" text-anchor="middle" font-size="17" font-weight="650" fill="#006e65">差 4 B</text>
+<rect x="16" y="360" width="440" height="42" rx="7" fill="#d7f2ee"/>
+<text x="236" y="388" text-anchor="middle" font-size="19.5" font-weight="650" fill="#006e65">两条线都到 16，操作次数仍不同</text>
+</g>
+</svg>

@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 464 366" width="464" height="366" role="img" aria-labelledby="name detail">
+<title id="name">对齐目标总量</title><desc id="detail">同样处理 1024000 个目标，小批要 1000 秒，大批要 500 秒。</desc>
+<rect width="464" height="366" fill="#ffffff"/>
+<g font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',sans-serif" style="font-variant-numeric:tabular-nums">
+<text x="20" y="33" font-size="22" fill="#172f49" text-anchor="start" font-weight="670">每步更慢，整趟反而更快？</text>
+<text x="444" y="33" font-size="16" fill="#435d75" text-anchor="end" font-weight="550">假设固定吞吐</text>
+<path d="M20 48 L444 48" stroke="#b4c8d7" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="20" y="86" font-size="19" fill="#172f49" text-anchor="start" font-weight="640">处理 1,024,000 个目标耗时</text>
+<text x="20" y="127" font-size="17" fill="#087469" text-anchor="start" font-weight="550">批量 8</text>
+<text x="442" y="127" font-size="18" fill="#087469" text-anchor="end" font-weight="550">1,000 秒</text>
+<rect x="20" y="146" width="422" height="31" rx="3" fill="#eef3f7" stroke="none" stroke-width="1.5"/>
+<rect x="20" y="146" width="422" height="31" rx="3" fill="#087469" stroke="none" stroke-width="1.5"/>
+<text x="20" y="226" font-size="17" fill="#5743a3" text-anchor="start" font-weight="550">批量 32</text>
+<text x="442" y="226" font-size="18" fill="#5743a3" text-anchor="end" font-weight="550">500 秒</text>
+<rect x="20" y="245" width="422" height="31" rx="3" fill="#eef3f7" stroke="none" stroke-width="1.5"/>
+<rect x="20" y="245" width="211" height="31" rx="3" fill="#5743a3" stroke="none" stroke-width="1.5"/>
+<rect x="18" y="312" width="428" height="40" rx="6" fill="#daf3ec" stroke="none" stroke-width="1.5"/>
+<text x="232" y="338.12" font-size="18" fill="#087469" text-anchor="middle" font-weight="620">同量耗时：1000 × 1 秒，250 × 2 秒</text>
+</g>
+</svg>

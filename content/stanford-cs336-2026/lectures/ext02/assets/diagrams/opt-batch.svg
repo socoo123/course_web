@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 464 366" width="464" height="366" role="img" aria-labelledby="name detail">
+<title id="name">同样读 1,024,000 个目标</title><desc id="detail">批量 8 需要 1000 步，批量 32 需要 250 步；若都预热一成，则分别预热 100 与 25 步。</desc>
+<rect width="464" height="366" fill="#ffffff"/>
+<g font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',sans-serif" style="font-variant-numeric:tabular-nums">
+<text x="20" y="33" font-size="22" fill="#172f49" text-anchor="start" font-weight="670">把同一步改成同一训练量</text>
+<text x="444" y="33" font-size="16" fill="#435d75" text-anchor="end" font-weight="550">每条 128 个目标</text>
+<path d="M20 48 L444 48" stroke="#b4c8d7" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="20" y="76" font-size="18" fill="#087469" text-anchor="start" font-weight="550">批量 8</text>
+<text x="442" y="76" font-size="17" fill="#087469" text-anchor="end" font-weight="550">每步 1,024</text>
+<text x="20" y="107" font-size="16" fill="#172f49" text-anchor="start" font-weight="550">1,000 步</text>
+<text x="442" y="107" font-size="16" fill="#172f49" text-anchor="end" font-weight="550">1,024,000 个目标</text>
+<rect x="21" y="119" width="420" height="20" rx="3" fill="#eef3f7" stroke="none" stroke-width="1.5"/>
+<rect x="21" y="119" width="420" height="20" rx="3" fill="#087469" stroke="none" stroke-width="1.5"/>
+<rect x="21" y="119" width="42" height="20" rx="2" fill="#ffebdc" stroke="#ad421b" stroke-width="1.5"/>
+<text x="20" y="164" font-size="16" fill="#ad421b" text-anchor="start" font-weight="550">预热 100 步</text>
+<text x="442" y="164" font-size="16" fill="#ad421b" text-anchor="end" font-weight="550">102,400 个目标</text>
+<text x="20" y="195" font-size="18" fill="#5743a3" text-anchor="start" font-weight="550">批量 32</text>
+<text x="442" y="195" font-size="17" fill="#5743a3" text-anchor="end" font-weight="550">每步 4,096</text>
+<text x="20" y="226" font-size="16" fill="#172f49" text-anchor="start" font-weight="550">250 步</text>
+<text x="442" y="226" font-size="16" fill="#172f49" text-anchor="end" font-weight="550">1,024,000 个目标</text>
+<rect x="21" y="238" width="420" height="20" rx="3" fill="#eef3f7" stroke="none" stroke-width="1.5"/>
+<rect x="21" y="238" width="420" height="20" rx="3" fill="#5743a3" stroke="none" stroke-width="1.5"/>
+<rect x="21" y="238" width="42" height="20" rx="2" fill="#ffebdc" stroke="#ad421b" stroke-width="1.5"/>
+<text x="20" y="283" font-size="16" fill="#ad421b" text-anchor="start" font-weight="550">预热 25 步</text>
+<text x="442" y="283" font-size="16" fill="#ad421b" text-anchor="end" font-weight="550">102,400 个目标</text>
+<path d="M63 115 L63 143" stroke="#ad421b" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M63 234 L63 262" stroke="#ad421b" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="18" y="312" width="428" height="40" rx="6" fill="#daf3ec" stroke="none" stroke-width="1.5"/>
+<text x="232" y="338.12" font-size="18" fill="#087469" text-anchor="middle" font-weight="620">同样的总量和预热份额，不同更新次数</text>
+</g>
+</svg>

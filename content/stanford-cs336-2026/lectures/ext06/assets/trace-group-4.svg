@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 376" width="480" height="376" role="img" aria-labelledby="name detail">
+<title id="name">放大主机上的两毫秒</title><desc id="detail">主机父范围为 0 至 2，子调用各占 0.5，剩余两段自身时间共 1。</desc>
+<rect width="480" height="376" fill="#ffffff"/>
+<g font-family="'PingFang SC', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif" style="font-variant-numeric:tabular-nums">
+<text x="18" y="34" font-size="22" font-weight="700" text-anchor="start" fill="#172f47">同名的两次矩阵乘</text>
+<text x="460" y="33" font-size="17" font-weight="550" text-anchor="end" fill="#425d70">假想 · 毫秒</text>
+<path d="M18 48L462 48" stroke="#bccddd" stroke-width="1.3" stroke-linecap="round" fill="none"/>
+<path d="M90 105L90 224" stroke="#bccddd" stroke-width="1.2" stroke-linecap="round" stroke-dasharray="3 5" fill="none"/>
+<text x="90" y="96" font-size="16" font-weight="550" text-anchor="middle" fill="#425d70">0</text>
+<path d="M180 105L180 224" stroke="#bccddd" stroke-width="1.2" stroke-linecap="round" stroke-dasharray="3 5" fill="none"/>
+<text x="180" y="96" font-size="16" font-weight="550" text-anchor="middle" fill="#425d70">0.5</text>
+<path d="M270 105L270 224" stroke="#bccddd" stroke-width="1.2" stroke-linecap="round" stroke-dasharray="3 5" fill="none"/>
+<text x="270" y="96" font-size="16" font-weight="550" text-anchor="middle" fill="#425d70">1</text>
+<path d="M360 105L360 224" stroke="#bccddd" stroke-width="1.2" stroke-linecap="round" stroke-dasharray="3 5" fill="none"/>
+<text x="360" y="96" font-size="16" font-weight="550" text-anchor="middle" fill="#425d70">1.5</text>
+<path d="M450 105L450 224" stroke="#bccddd" stroke-width="1.2" stroke-linecap="round" stroke-dasharray="3 5" fill="none"/>
+<text x="450" y="96" font-size="16" font-weight="550" text-anchor="middle" fill="#425d70">2</text>
+<path d="M90 105L450 105" stroke="#bccddd" stroke-width="1.5" stroke-linecap="round" fill="none"/>
+<text x="16" y="135" font-size="17" font-weight="550" text-anchor="start" fill="#425d70">父</text>
+<rect x="90" y="114" width="360" height="30" rx="3" fill="#eae6ff" stroke="#5745a1" stroke-width="1.7"/>
+<text x="270" y="135.12" font-size="18" font-weight="650" text-anchor="middle" fill="#5745a1">主机父区间　2</text>
+<text x="16" y="178" font-size="17" font-weight="550" text-anchor="start" fill="#425d70">子</text>
+<rect x="180" y="157" width="90" height="30" rx="3" fill="#dcecff" stroke="#1b5798" stroke-width="1.7"/>
+<text x="225" y="177.78" font-size="17" font-weight="650" text-anchor="middle" fill="#1b5798">启动 A</text>
+<rect x="360" y="157" width="90" height="30" rx="3" fill="#d1f1e9" stroke="#006e65" stroke-width="1.7"/>
+<text x="405" y="177.78" font-size="17" font-weight="650" text-anchor="middle" fill="#006e65">启动 B</text>
+<text x="16" y="219" font-size="17" font-weight="550" text-anchor="start" fill="#425d70">自身</text>
+<rect x="90" y="198" width="90" height="30" rx="3" fill="#fff0cd" stroke="#85500b" stroke-width="1.7"/>
+<text x="135" y="219.12" font-size="18" font-weight="650" text-anchor="middle" fill="#85500b">0.5</text>
+<rect x="270" y="198" width="90" height="30" rx="3" fill="#fff0cd" stroke="#85500b" stroke-width="1.7"/>
+<text x="315" y="219.12" font-size="18" font-weight="650" text-anchor="middle" fill="#85500b">0.5</text>
+<text x="270" y="282" font-size="21" font-weight="550" text-anchor="middle" fill="#85500b">2 − 0.5 − 0.5 = 1</text>
+<rect x="16" y="321" width="448" height="43" rx="7" fill="#eae6ff" stroke="#5745a1" stroke-width="1.2"/>
+<text x="240" y="349.46" font-size="19" font-weight="650" text-anchor="middle" fill="#5745a1">父含子，不能再把子项加一遍</text>
+</g>
+</svg>

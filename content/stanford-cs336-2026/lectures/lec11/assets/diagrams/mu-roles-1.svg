@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title desc" width="496" height="398" viewBox="0 0 496 398">
+<title id="title">先画窄模型</title><desc id="desc">三张表依次是 4×8、4×4、8×4。</desc>
+<rect width="496" height="398" fill="#ffffff"/>
+<g font-family="Arial, PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="#152e4b" stroke-linejoin="round" stroke-linecap="round">
+<rect x="1" y="1" width="494" height="396" rx="12" fill="#ffffff" stroke="#9aafc2" stroke-width="2"/>
+<rect x="20" y="18" width="6" height="21" rx="2" fill="#205aa9" stroke="#205aa9" stroke-width="0"/>
+<text x="36" y="36" text-anchor="start" font-size="21" font-weight="700" fill="#152e4b">行是输出，列是输入</text>
+<text x="474" y="35" text-anchor="end" font-size="17" font-weight="600" fill="#205aa9">固定词表 8</text>
+<text x="95" y="78" text-anchor="middle" font-size="18" font-weight="600" fill="#152e4b">输入嵌入</text>
+<rect x="67" y="165" width="56" height="28" rx="0" fill="#e2efff" stroke="#9aafc2" stroke-width="1"/>
+<polyline points="67,172 123,172" stroke="#9aafc2" stroke-width="0.7" fill="none"/>
+<polyline points="67,179 123,179" stroke="#9aafc2" stroke-width="0.7" fill="none"/>
+<polyline points="67,186 123,186" stroke="#9aafc2" stroke-width="0.7" fill="none"/>
+<polyline points="74,165 74,193" stroke="#9aafc2" stroke-width="0.7" fill="none"/>
+<polyline points="81,165 81,193" stroke="#9aafc2" stroke-width="0.7" fill="none"/>
+<polyline points="88,165 88,193" stroke="#9aafc2" stroke-width="0.7" fill="none"/>
+<polyline points="95,165 95,193" stroke="#9aafc2" stroke-width="0.7" fill="none"/>
+<polyline points="102,165 102,193" stroke="#9aafc2" stroke-width="0.7" fill="none"/>
+<polyline points="109,165 109,193" stroke="#9aafc2" stroke-width="0.7" fill="none"/>
+<polyline points="116,165 116,193" stroke="#9aafc2" stroke-width="0.7" fill="none"/>
+<polyline points="63,165 63,193" stroke="#205aa9" stroke-width="3.5" fill="none"/>
+<text x="95" y="273" text-anchor="middle" font-size="19" font-weight="700" fill="#205aa9">4 × 8</text>
+<text x="95" y="309" text-anchor="middle" font-size="16" font-weight="500" fill="#455e75">行会增长</text>
+<text x="248" y="78" text-anchor="middle" font-size="18" font-weight="600" fill="#152e4b">隐藏投影</text>
+<rect x="234" y="165" width="28" height="28" rx="0" fill="#e2efff" stroke="#9aafc2" stroke-width="1"/>
+<polyline points="234,172 262,172" stroke="#9aafc2" stroke-width="0.7" fill="none"/>
+<polyline points="234,179 262,179" stroke="#9aafc2" stroke-width="0.7" fill="none"/>
+<polyline points="234,186 262,186" stroke="#9aafc2" stroke-width="0.7" fill="none"/>
+<polyline points="241,165 241,193" stroke="#9aafc2" stroke-width="0.7" fill="none"/>
+<polyline points="248,165 248,193" stroke="#9aafc2" stroke-width="0.7" fill="none"/>
+<polyline points="255,165 255,193" stroke="#9aafc2" stroke-width="0.7" fill="none"/>
+<polyline points="230,165 230,193" stroke="#205aa9" stroke-width="3.5" fill="none"/>
+<polyline points="234,197 262,197" stroke="#205aa9" stroke-width="3.5" fill="none"/>
+<text x="248" y="273" text-anchor="middle" font-size="19" font-weight="700" fill="#205aa9">4 × 4</text>
+<text x="248" y="309" text-anchor="middle" font-size="16" font-weight="500" fill="#455e75">两边都长</text>
+<text x="401" y="78" text-anchor="middle" font-size="18" font-weight="600" fill="#152e4b">词表读出</text>
+<rect x="387" y="151" width="28" height="56" rx="0" fill="#e2efff" stroke="#9aafc2" stroke-width="1"/>
+<polyline points="387,158 415,158" stroke="#9aafc2" stroke-width="0.7" fill="none"/>
+<polyline points="387,165 415,165" stroke="#9aafc2" stroke-width="0.7" fill="none"/>
+<polyline points="387,172 415,172" stroke="#9aafc2" stroke-width="0.7" fill="none"/>
+<polyline points="387,179 415,179" stroke="#9aafc2" stroke-width="0.7" fill="none"/>
+<polyline points="387,186 415,186" stroke="#9aafc2" stroke-width="0.7" fill="none"/>
+<polyline points="387,193 415,193" stroke="#9aafc2" stroke-width="0.7" fill="none"/>
+<polyline points="387,200 415,200" stroke="#9aafc2" stroke-width="0.7" fill="none"/>
+<polyline points="394,151 394,207" stroke="#9aafc2" stroke-width="0.7" fill="none"/>
+<polyline points="401,151 401,207" stroke="#9aafc2" stroke-width="0.7" fill="none"/>
+<polyline points="408,151 408,207" stroke="#9aafc2" stroke-width="0.7" fill="none"/>
+<polyline points="387,211 415,211" stroke="#205aa9" stroke-width="3.5" fill="none"/>
+<text x="401" y="273" text-anchor="middle" font-size="19" font-weight="700" fill="#205aa9">8 × 4</text>
+<text x="401" y="309" text-anchor="middle" font-size="16" font-weight="500" fill="#455e75">列会增长</text>
+<rect x="18" y="340" width="460" height="42" rx="7" fill="#f0f5fa" stroke="none" stroke-width="0"/>
+<text x="248" y="368" text-anchor="middle" font-size="19" font-weight="600" fill="#152e4b">同一层宽 4，三种映射方向</text>
+</g>
+</svg>

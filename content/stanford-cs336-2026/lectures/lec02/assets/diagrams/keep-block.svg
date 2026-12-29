@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="456" height="422" viewBox="0 0 456 422" role="img" aria-labelledby="ttl desc">
+<title id="ttl">正向只留一份，不等于反向只要一份</title>
+<desc id="desc">前向只长期留 h₁，占 64 字节；反向需要重建 h₂ 时两者同时占 128 字节，超过 96 字节。</desc>
+<rect x="0" y="0" width="456" height="422" rx="12" fill="#F7FAFC"/>
+<rect x="18" y="18" width="5" height="43" rx="2" fill="#096A63"/>
+<text x="34" y="34.35" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif" font-size="21" font-weight="700" text-anchor="start" fill="#172F42">四张卡，重建时能塞进 96 字节吗？</text>
+<text x="34" y="58.6" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif" font-size="16" font-weight="500" text-anchor="start" fill="#485F70">只计两个内部值；每份都是 4 × 8 × 2 字节</text>
+<polyline points="89,125 129.5,125" fill="none" stroke="#485F70" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="135,125 125,130.1 125,119.9" fill="#485F70"/>
+<polyline points="206,125 246.5,125" fill="none" stroke="#485F70" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="252,125 242,130.1 242,119.9" fill="#485F70"/>
+<polyline points="323,125 363.5,125" fill="none" stroke="#485F70" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="369,125 359,130.1 359,119.9" fill="#485F70"/>
+<rect x="21" y="102" width="66" height="46" rx="7" fill="#E8EEF3" stroke="#B4C6D1" stroke-width="1.5"/>
+<text x="54" y="131.65" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif" font-size="19" font-weight="700" text-anchor="middle" fill="#485F70">输入</text>
+<rect x="138" y="102" width="66" height="46" rx="7" fill="#D6F2EB" stroke="#096A63" stroke-width="1.5"/>
+<text x="171" y="131.65" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif" font-size="19" font-weight="700" text-anchor="middle" fill="#096A63">h₁</text>
+<rect x="255" y="102" width="66" height="46" rx="7" fill="#FFE7BB" stroke="#945000" stroke-width="1.5"/>
+<text x="288" y="131.65" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif" font-size="19" font-weight="700" text-anchor="middle" fill="#945000">h₂</text>
+<rect x="372" y="102" width="66" height="46" rx="7" fill="#E8EEF3" stroke="#B4C6D1" stroke-width="1.5"/>
+<text x="405" y="131.65" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif" font-size="19" font-weight="700" text-anchor="middle" fill="#485F70">出口</text>
+<polyline points="405,164 295.5,164" fill="none" stroke="#624598" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="290,164 300,158.9 300,169.1" fill="#624598"/>
+<polyline points="171,85 282.5,85" fill="none" stroke="#945000" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="288,85 278,90.1 278,79.9" fill="#945000"/>
+<text x="25" y="223.95" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif" font-size="17" font-weight="700" text-anchor="start" fill="#172F42">活着的内部值</text>
+<rect x="33" y="256" width="384" height="48" rx="6" fill="#E8EEF3" stroke="#B4C6D1" stroke-width="1.5"/>
+<rect x="34" y="257" width="190" height="46" rx="6" fill="#096A63"/>
+<text x="129" y="286.65" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif" font-size="19" font-weight="700" text-anchor="middle" fill="#FFFFFF">h₁ · 64</text>
+<rect x="226" y="257" width="190" height="46" rx="6" fill="#945000"/>
+<text x="272" y="286.65" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif" font-size="19" font-weight="700" text-anchor="middle" fill="#FFFFFF">h₂</text>
+<rect x="322" y="257" width="94" height="46" rx="6" fill="#AB3433"/>
+<text x="369" y="285.95" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif" font-size="17" font-weight="700" text-anchor="middle" fill="#FFFFFF">超 32</text>
+<polyline points="321,238 321,317" fill="none" stroke="#AB3433" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 5"/>
+<text x="321" y="227.6" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif" font-size="16" font-weight="700" text-anchor="middle" fill="#AB3433">预算 96</text>
+<text x="33" y="337.6" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif" font-size="16" font-weight="500" text-anchor="middle" fill="#485F70">0</text>
+<text x="225" y="337.6" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif" font-size="16" font-weight="500" text-anchor="middle" fill="#485F70">64</text>
+<text x="417" y="337.6" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif" font-size="16" font-weight="500" text-anchor="middle" fill="#485F70">128</text>
+<rect x="15" y="366" width="426" height="42" rx="7" fill="#FFE2DC"/>
+<text x="228" y="393.3" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif" font-size="18" font-weight="700" text-anchor="middle" fill="#AB3433">峰值 128，比余量多 32 字节</text>
+</svg>

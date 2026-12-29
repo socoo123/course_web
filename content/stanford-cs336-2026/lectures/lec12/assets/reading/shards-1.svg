@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 374" width="480" height="374" role="img" aria-labelledby="ttl desc">
+<title id="ttl">把连续题切成三片，每片只在内部换序 · 先切再洗</title>
+<desc id="desc">ABC、DEF、GHI 各成一片。每片内部可以随机换序，不把 G 插进第一片，也不把三个问题当三次独立投票。</desc>
+<rect width="480" height="374" fill="#ffffff"/>
+<g font-family="'PingFang SC', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif" font-variant-numeric="tabular-nums">
+<text x="18" y="32.5" text-anchor="start" font-size="22" font-weight="650" fill="#192f48">每片都有自己的乱序对照</text>
+<text x="461" y="30.8" text-anchor="end" font-size="17" font-weight="500" fill="#52697c">算法 1</text>
+<polyline points="18,48 462,48" stroke="#91a5b6" fill="none" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="80" y="78.8" text-anchor="middle" font-size="17" font-weight="650" fill="#52697c">连续分片</text>
+<text x="200" y="78.8" text-anchor="middle" font-size="17" font-weight="650" fill="#52697c">原序</text>
+<text x="310" y="78.8" text-anchor="middle" font-size="17" font-weight="650" fill="#52697c">乱序均值</text>
+<text x="418" y="78.8" text-anchor="middle" font-size="17" font-weight="650" fill="#52697c">差值</text>
+<rect x="26.5" y="98.5" width="33" height="39" rx="6" fill="#086a63" stroke="none" stroke-width="1.7"/>
+<text x="43" y="124.1" text-anchor="middle" font-size="18" font-weight="650" fill="#ffffff">A</text>
+<rect x="63.5" y="98.5" width="33" height="39" rx="6" fill="#086a63" stroke="none" stroke-width="1.7"/>
+<text x="80" y="124.1" text-anchor="middle" font-size="18" font-weight="650" fill="#ffffff">B</text>
+<rect x="100.5" y="98.5" width="33" height="39" rx="6" fill="#086a63" stroke="none" stroke-width="1.7"/>
+<text x="117" y="124.1" text-anchor="middle" font-size="18" font-weight="650" fill="#ffffff">C</text>
+<rect x="26.5" y="162.5" width="33" height="39" rx="6" fill="#473ca4" stroke="none" stroke-width="1.7"/>
+<text x="43" y="188.1" text-anchor="middle" font-size="18" font-weight="650" fill="#ffffff">D</text>
+<rect x="63.5" y="162.5" width="33" height="39" rx="6" fill="#473ca4" stroke="none" stroke-width="1.7"/>
+<text x="80" y="188.1" text-anchor="middle" font-size="18" font-weight="650" fill="#ffffff">E</text>
+<rect x="100.5" y="162.5" width="33" height="39" rx="6" fill="#473ca4" stroke="none" stroke-width="1.7"/>
+<text x="117" y="188.1" text-anchor="middle" font-size="18" font-weight="650" fill="#ffffff">F</text>
+<rect x="26.5" y="226.5" width="33" height="39" rx="6" fill="#a24212" stroke="none" stroke-width="1.7"/>
+<text x="43" y="252.1" text-anchor="middle" font-size="18" font-weight="650" fill="#ffffff">G</text>
+<rect x="63.5" y="226.5" width="33" height="39" rx="6" fill="#a24212" stroke="none" stroke-width="1.7"/>
+<text x="80" y="252.1" text-anchor="middle" font-size="18" font-weight="650" fill="#ffffff">H</text>
+<rect x="100.5" y="226.5" width="33" height="39" rx="6" fill="#a24212" stroke="none" stroke-width="1.7"/>
+<text x="117" y="252.1" text-anchor="middle" font-size="18" font-weight="650" fill="#ffffff">I</text>
+<rect x="18.0" y="324.5" width="444" height="41" rx="6" fill="#eceaff" stroke="none" stroke-width="1.7"/>
+<text x="240" y="351.5" text-anchor="middle" font-size="19" font-weight="650" fill="#473ca4">ABC / DEF / GHI</text>
+</g>
+</svg>

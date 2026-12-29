@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 408" width="480" height="408" role="img" aria-labelledby="title desc">
+<title id="title">1 / 5　先给中间量留个位置</title>
+<desc id="desc">第一张图的 x 经过 u 分支得到 28；u 请求保留梯度，叶子 x 的槽尚为空。</desc>
+<g font-family="-apple-system, BlinkMacSystemFont, PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif">
+<rect x="0" y="0" width="480" height="408" rx="0" fill="#ffffff"/>
+<text x="16" y="33.48" text-anchor="start" font-size="22" font-weight="700" fill="#172e46">计算图与存储槽</text>
+<text x="464" y="32.12" text-anchor="end" font-size="18" font-weight="650" fill="#006b61">同一个叶子 x</text>
+<rect x="11" y="50" width="458" height="216" rx="8" fill="#f1f5f9"/>
+<rect x="26" y="115" width="82" height="49" rx="8" fill="#ffffff" stroke="#205a98" stroke-width="1.6"/>
+<text x="67" y="146.3" text-anchor="middle" font-size="20" font-weight="600" fill="#172e46">x = 2</text>
+<rect x="147" y="115" width="83" height="49" rx="8" fill="#ffffff" stroke="#205a98" stroke-width="1.6"/>
+<text x="188.5" y="146.3" text-anchor="middle" font-size="20" font-weight="600" fill="#172e46">u = 4</text>
+<polygon points="145,140 135.5,144.84 135.5,135.16" fill="#205a98"/>
+<polyline points="110,140 136.5,140" fill="none" stroke="#205a98" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="270" y="70" width="85" height="40" rx="8" fill="#ffffff" stroke="#006b61" stroke-width="1.6"/>
+<text x="312.5" y="96.12" text-anchor="middle" font-size="18" font-weight="600" fill="#006b61">a = 12</text>
+<polygon points="268,90 264.61,99.99 257.92,93.12" fill="#205a98"/>
+<polyline points="231,126 261.98,95.86" fill="none" stroke="#205a98" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="390,127 380.11,123.32 387.17,116.83" fill="#205a98"/>
+<polyline points="356,90 384.32,120.81" fill="none" stroke="#205a98" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="270" y="161" width="85" height="40" rx="8" fill="#ffffff" stroke="#5641a4" stroke-width="1.6"/>
+<text x="312.5" y="187.12" text-anchor="middle" font-size="18" font-weight="600" fill="#5641a4">b = 16</text>
+<polygon points="268,181 257.79,178.32 264.18,171.17" fill="#205a98"/>
+<polyline points="231,148 261.73,175.41" fill="none" stroke="#205a98" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="390,149 386.44,158.93 379.87,151.95" fill="#205a98"/>
+<polyline points="356,181 383.88,154.76" fill="none" stroke="#205a98" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="392" y="115" width="61" height="49" rx="8" fill="#ffffff" stroke="#205a98" stroke-width="1.6"/>
+<text x="422.5" y="146.3" text-anchor="middle" font-size="20" font-weight="600" fill="#172e46">28</text>
+<rect x="129" y="219" width="222" height="35" rx="8" fill="#ffffff" stroke="#a6b8ca" stroke-width="1.6"/>
+<text x="240" y="242.62" text-anchor="middle" font-size="18" font-weight="600" fill="#172e46">u.grad  =  None</text>
+<rect x="11" y="285" width="458" height="111" rx="8" fill="#f1f5f9" stroke="#a6b8ca" stroke-width="1.6"/>
+<text x="30" y="318.14" text-anchor="start" font-size="21" font-weight="670" fill="#172e46">x.grad  =  None</text>
+<text x="447" y="317.12" text-anchor="end" font-size="18" font-weight="620" fill="#475e76">还没写入</text>
+<rect x="30" y="339" width="416" height="39" rx="5" fill="#ffffff" stroke="#a6b8ca" stroke-width="1.6"/>
+</g>
+</svg>

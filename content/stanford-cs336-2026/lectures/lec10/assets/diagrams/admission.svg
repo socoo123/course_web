@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="400" viewBox="0 0 480 400" role="img" aria-labelledby="title desc">
+<title id="title">批量不动，为什么下一轮越线了？</title><desc id="desc">上面是每轮固定的权重和留给历史的余额。下方只放大 9,400 个位置以后的用量，右边竖线是上限。缓存长度指本轮开始前的长度。</desc>
+<rect width="480" height="400" fill="#ffffff"/>
+<rect x="1" y="1" width="478" height="398" rx="12" fill="#f6f9fc" stroke="#c7d3df" stroke-width="1.6"/>
+<text x="21" y="36.48" fill="#172f47" text-anchor="start" font-size="22" font-weight="600" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif">每轮最多读 9.216 GiB</text>
+<text x="455" y="34.78" fill="#3a5066" text-anchor="end" font-size="17" font-weight="600" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif">9 毫秒</text>
+<path d="M22 53 L458 53" fill="none" stroke="#bbcad8" stroke-width="1.4" stroke-linecap="round"/>
+<text x="25" y="85.12" fill="#172f47" text-anchor="start" font-size="18" font-weight="600" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif">上限分成固定和可变两段</text>
+<rect x="25" y="102" width="373" height="38" rx="6" fill="#e9e3ff" stroke="#7864b1" stroke-width="1.6"/>
+<text x="211.5" y="127.12" fill="#473783" text-anchor="middle" font-size="18" font-weight="600" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif">8 GiB 权重</text>
+<rect x="398" y="102" width="57" height="38" rx="6" fill="#cdf1e4" stroke="#25866e" stroke-width="1.6"/>
+<text x="426.5" y="126.44" fill="#075546" text-anchor="middle" font-size="16" font-weight="600" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif">1.216</text>
+<path d="M398 146 L26 184" fill="none" stroke="#3a5066" stroke-width="1.4" stroke-linecap="round" stroke-dasharray="5 4"/>
+<path d="M455 146 L455 184" fill="none" stroke="#3a5066" stroke-width="1.4" stroke-linecap="round" stroke-dasharray="5 4"/>
+<rect x="25" y="186" width="430" height="30" rx="5" fill="#ffffff" stroke="#91a4b6" stroke-width="1.6"/>
+<text x="240" y="207.12" fill="#075546" text-anchor="middle" font-size="18" font-weight="600" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif">剩余最多读 9,961 个完整位置</text>
+<text x="80" y="245.44" fill="#172f47" text-anchor="middle" font-size="16" font-weight="600" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif">19 × 512</text>
+<rect x="140" y="232" width="131.2" height="16" rx="2" fill="#cdf1e4" stroke="#25866e" stroke-width="1.6"/>
+<text x="424" y="245.44" fill="#075546" text-anchor="middle" font-size="16" font-weight="600" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif">9,728</text>
+<text x="80" y="273.44" fill="#172f47" text-anchor="middle" font-size="16" font-weight="600" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif">19 × 524</text>
+<rect x="140" y="260" width="222.4" height="16" rx="2" fill="#cdf1e4" stroke="#25866e" stroke-width="1.6"/>
+<text x="424" y="273.44" fill="#075546" text-anchor="middle" font-size="16" font-weight="600" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif">9,956</text>
+<text x="80" y="301.44" fill="#172f47" text-anchor="middle" font-size="16" font-weight="600" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif">19 × 525</text>
+<rect x="140" y="288" width="230" height="16" rx="2" fill="#ffded6" stroke="#bf5549" stroke-width="1.6"/>
+<text x="424" y="301.44" fill="#892e25" text-anchor="middle" font-size="16" font-weight="600" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif">9,975</text>
+<text x="80" y="329.44" fill="#172f47" text-anchor="middle" font-size="16" font-weight="600" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif">18 × 525</text>
+<rect x="140" y="316" width="20" height="16" rx="2" fill="#daebff" stroke="#467eb8" stroke-width="1.6"/>
+<text x="424" y="329.44" fill="#124777" text-anchor="middle" font-size="16" font-weight="600" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif">9,450</text>
+<path d="M364.4 224 L364.4 338" fill="none" stroke="#892e25" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="5 4"/>
+<rect x="20" y="349" width="440" height="38" rx="7" fill="#cdf1e4" stroke="#25866e" stroke-width="1.2"/>
+<text x="240" y="374.12" fill="#075546" text-anchor="middle" font-size="18" font-weight="600" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif">下方各条只画 9,400 以上的部分</text>
+</svg>

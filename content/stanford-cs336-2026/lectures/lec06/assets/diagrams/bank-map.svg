@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 386" width="460" height="386" role="img" aria-labelledby="name detail">
+<title id="name">相邻、跨行、再给行尾垫一格</title><desc id="detail">全图上下成对，每个字地址对应一个 bank 编号。播放时再加入全局内存的 32 字节段。两种边界不能混在一起数。</desc>
+<g font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',sans-serif" style="font-variant-numeric:tabular-nums">
+<rect x="0" y="0" width="460" height="386" rx="14" fill="#fafbfd" />
+<text x="20" y="36.05" text-anchor="start" font-size="23" font-weight="700" fill="#192e43">四条 lane · 每个字 4 字节</text>
+<text x="440" y="33.95" text-anchor="end" font-size="17" font-weight="500" fill="#506579">按字寻址</text>
+<text x="18" y="84.3" text-anchor="start" font-size="18" font-weight="500" fill="#192e43">连续</text>
+<rect x="113" y="61" width="74" height="34" rx="6" fill="#e2edff" />
+<text x="150" y="84.3" text-anchor="middle" font-size="18" font-weight="650" fill="#2157a6">0</text>
+<rect x="192" y="61" width="74" height="34" rx="6" fill="#e2edff" />
+<text x="229" y="84.3" text-anchor="middle" font-size="18" font-weight="650" fill="#2157a6">1</text>
+<rect x="271" y="61" width="74" height="34" rx="6" fill="#e2edff" />
+<text x="308" y="84.3" text-anchor="middle" font-size="18" font-weight="650" fill="#2157a6">2</text>
+<rect x="350" y="61" width="74" height="34" rx="6" fill="#e2edff" />
+<text x="387" y="84.3" text-anchor="middle" font-size="18" font-weight="650" fill="#2157a6">3</text>
+<text x="18" y="120.95" text-anchor="start" font-size="17" font-weight="500" fill="#506579">bank</text>
+<rect x="113" y="99" width="74" height="32" rx="6" fill="#d9f4e9" />
+<text x="150" y="121.3" text-anchor="middle" font-size="18" font-weight="650" fill="#006b5e">0</text>
+<rect x="192" y="99" width="74" height="32" rx="6" fill="#d9f4e9" />
+<text x="229" y="121.3" text-anchor="middle" font-size="18" font-weight="650" fill="#006b5e">1</text>
+<rect x="271" y="99" width="74" height="32" rx="6" fill="#d9f4e9" />
+<text x="308" y="121.3" text-anchor="middle" font-size="18" font-weight="650" fill="#006b5e">2</text>
+<rect x="350" y="99" width="74" height="32" rx="6" fill="#d9f4e9" />
+<text x="387" y="121.3" text-anchor="middle" font-size="18" font-weight="650" fill="#006b5e">3</text>
+<text x="18" y="176.3" text-anchor="start" font-size="18" font-weight="500" fill="#192e43">行距 32</text>
+<rect x="113" y="153" width="74" height="34" rx="6" fill="#e2edff" />
+<text x="150" y="176.3" text-anchor="middle" font-size="18" font-weight="650" fill="#2157a6">0</text>
+<rect x="192" y="153" width="74" height="34" rx="6" fill="#e2edff" />
+<text x="229" y="176.3" text-anchor="middle" font-size="18" font-weight="650" fill="#2157a6">32</text>
+<rect x="271" y="153" width="74" height="34" rx="6" fill="#e2edff" />
+<text x="308" y="176.3" text-anchor="middle" font-size="18" font-weight="650" fill="#2157a6">64</text>
+<rect x="350" y="153" width="74" height="34" rx="6" fill="#e2edff" />
+<text x="387" y="176.3" text-anchor="middle" font-size="18" font-weight="650" fill="#2157a6">96</text>
+<text x="18" y="212.95" text-anchor="start" font-size="17" font-weight="500" fill="#506579">bank</text>
+<rect x="113" y="191" width="74" height="32" rx="6" fill="#ffe4e6" />
+<text x="150" y="213.3" text-anchor="middle" font-size="18" font-weight="650" fill="#af3144">0</text>
+<rect x="192" y="191" width="74" height="32" rx="6" fill="#ffe4e6" />
+<text x="229" y="213.3" text-anchor="middle" font-size="18" font-weight="650" fill="#af3144">0</text>
+<rect x="271" y="191" width="74" height="32" rx="6" fill="#ffe4e6" />
+<text x="308" y="213.3" text-anchor="middle" font-size="18" font-weight="650" fill="#af3144">0</text>
+<rect x="350" y="191" width="74" height="32" rx="6" fill="#ffe4e6" />
+<text x="387" y="213.3" text-anchor="middle" font-size="18" font-weight="650" fill="#af3144">0</text>
+<text x="18" y="268.3" text-anchor="start" font-size="18" font-weight="500" fill="#192e43">行距 33</text>
+<rect x="113" y="245" width="74" height="34" rx="6" fill="#e2edff" />
+<text x="150" y="268.3" text-anchor="middle" font-size="18" font-weight="650" fill="#2157a6">0</text>
+<rect x="192" y="245" width="74" height="34" rx="6" fill="#e2edff" />
+<text x="229" y="268.3" text-anchor="middle" font-size="18" font-weight="650" fill="#2157a6">33</text>
+<rect x="271" y="245" width="74" height="34" rx="6" fill="#e2edff" />
+<text x="308" y="268.3" text-anchor="middle" font-size="18" font-weight="650" fill="#2157a6">66</text>
+<rect x="350" y="245" width="74" height="34" rx="6" fill="#e2edff" />
+<text x="387" y="268.3" text-anchor="middle" font-size="18" font-weight="650" fill="#2157a6">99</text>
+<text x="18" y="304.95" text-anchor="start" font-size="17" font-weight="500" fill="#506579">bank</text>
+<rect x="113" y="283" width="74" height="32" rx="6" fill="#d9f4e9" />
+<text x="150" y="305.3" text-anchor="middle" font-size="18" font-weight="650" fill="#006b5e">0</text>
+<rect x="192" y="283" width="74" height="32" rx="6" fill="#d9f4e9" />
+<text x="229" y="305.3" text-anchor="middle" font-size="18" font-weight="650" fill="#006b5e">1</text>
+<rect x="271" y="283" width="74" height="32" rx="6" fill="#d9f4e9" />
+<text x="308" y="305.3" text-anchor="middle" font-size="18" font-weight="650" fill="#006b5e">2</text>
+<rect x="350" y="283" width="74" height="32" rx="6" fill="#d9f4e9" />
+<text x="387" y="305.3" text-anchor="middle" font-size="18" font-weight="650" fill="#006b5e">3</text>
+<text x="230" y="363.65" text-anchor="middle" font-size="19" font-weight="650" fill="#006b5e">列间相同，行尾多一格就能错开</text>
+</g>
+</svg>

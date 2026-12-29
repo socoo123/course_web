@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 374" width="480" height="374" role="img" aria-labelledby="ttl desc">
+<title id="ttl">一次写回，两条可能的读写路径 · 发起只把工作排进队列</title>
+<desc id="desc">主机拿到句柄后可以提交无关工作。通信还要读旧值、写回 11；句柄不是计算好的 11。</desc>
+<rect width="480" height="374" rx="12" fill="#fff"/>
+<g font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-variant-numeric="tabular-nums">
+<text x="18" y="32.5" text-anchor="start" font-size="22" font-weight="650" fill="#192f48">B 要把结果再加 100</text>
+<text x="461" y="30.8" text-anchor="end" font-size="17" font-weight="500" fill="#52697c">R0 · 第 0 格</text>
+<polyline points="18,48 462,48" stroke="#91a5b6" fill="none" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="43" y="91.1" text-anchor="middle" font-size="18" font-weight="650" fill="#192f48">主机</text>
+<polyline points="87,85 457,85" stroke="#91a5b6" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="457,85 449.4,89.8 449.4,80.2" fill="#91a5b6"/>
+<text x="43" y="153.1" text-anchor="middle" font-size="18" font-weight="650" fill="#473ca4">通信</text>
+<polyline points="87,147 457,147" stroke="#91a5b6" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="457,147 449.4,151.8 449.4,142.2" fill="#91a5b6"/>
+<text x="43" y="215.1" text-anchor="middle" font-size="18" font-weight="650" fill="#086a63">流 A</text>
+<polyline points="87,209 457,209" stroke="#91a5b6" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="457,209 449.4,213.8 449.4,204.2" fill="#91a5b6"/>
+<text x="43" y="277.1" text-anchor="middle" font-size="18" font-weight="650" fill="#a24212">流 B</text>
+<polyline points="87,271 457,271" stroke="#91a5b6" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="457,271 449.4,275.8 449.4,266.2" fill="#91a5b6"/>
+<rect x="89.5" y="67.0" width="117" height="36" rx="6" fill="#192f48" stroke="none" stroke-width="1.7"/>
+<text x="148" y="91.1" text-anchor="middle" font-size="18" font-weight="650" fill="#ffffff">拿到句柄</text>
+<polyline points="148,106 148,127" stroke="#6c60ce" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="148,127 143.2,119.4 152.8,119.4" fill="#6c60ce"/>
+<rect x="91.5" y="129.0" width="165" height="36" rx="6" fill="#473ca4" stroke="none" stroke-width="1.7"/>
+<text x="174" y="153.5" text-anchor="middle" font-size="19" font-weight="650" fill="#ffffff">SUM · 1 ＋ 10</text>
+<rect x="246.0" y="67.0" width="152" height="36" rx="6" fill="#eaf0f6" stroke="#54718a" stroke-width="1.7"/>
+<text x="322" y="90.8" text-anchor="middle" font-size="17" font-weight="650" fill="#192f48">无关工作</text>
+<rect x="270.0" y="191.0" width="162" height="36" rx="6" fill="#fff" stroke="#91a5b6" stroke-width="1.7" stroke-dasharray="5 4"/>
+<text x="351" y="214.8" text-anchor="middle" font-size="17" font-weight="650" fill="#52697c">尚无等待</text>
+<rect x="18.0" y="321.5" width="444" height="41" rx="6" fill="#eceaff" stroke="none" stroke-width="1.7"/>
+<text x="240" y="348.5" text-anchor="middle" font-size="19" font-weight="650" fill="#473ca4">发起不等于设备已经写回</text>
+</g>
+</svg>

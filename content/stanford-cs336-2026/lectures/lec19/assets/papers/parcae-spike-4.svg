@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="500" height="420" viewBox="0 0 500 420" role="img" aria-labelledby="name detail" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+<title id="name">4 / 4　沿输入回溯前段</title><desc id="detail">图 22 再向前查，前段内部已有一次显著跃升。修正是在前段输出与 B 之间加归一化，而不是只在最后截小输出。</desc>
+<rect x="0" y="0" width="500" height="420" rx="0" fill="#ffffff" stroke="none" stroke-width="0"/>
+<rect x="1" y="1" width="498" height="418" rx="12" fill="#ffffff" stroke="#c2d1df" stroke-width="1.5"/>
+<text x="22" y="37.59" fill="#162f49" text-anchor="start" font-weight="600" font-size="22">沿输入回溯前段</text>
+<text x="477" y="35.87" fill="#4e6378" text-anchor="end" font-weight="600" font-size="17">4 / 4</text>
+<polyline points="22,56 478,56" fill="none" stroke="#c2d1df" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="24.0" y="76" width="12" height="12" rx="3" fill="#235d9f" stroke="#235d9f" stroke-width="0"/>
+<text x="43.0" y="87.86" fill="#235d9f" text-anchor="start" font-weight="600" font-size="17">检查位置</text>
+<rect x="174.67" y="76" width="12" height="12" rx="3" fill="#a14408" stroke="#a14408" stroke-width="0"/>
+<text x="193.67" y="87.86" fill="#a14408" text-anchor="start" font-weight="600" font-size="17">出现跳变</text>
+<rect x="325.33" y="76" width="12" height="12" rx="3" fill="#006e61" stroke="#006e61" stroke-width="0"/>
+<text x="344.33" y="87.86" fill="#006e61" text-anchor="start" font-weight="600" font-size="17">修正位置</text>
+<text x="25" y="144.87" fill="#162f49" text-anchor="start" font-weight="600" font-size="17">前段内部</text>
+<rect x="148" y="121" width="36" height="38" rx="6" fill="#e1edfd" stroke="#235d9f" stroke-width="1.6"/>
+<text x="166.0" y="145.52" fill="#235d9f" text-anchor="middle" font-weight="600" font-size="16">L0</text>
+<rect x="189" y="121" width="36" height="38" rx="6" fill="#ffe9d4" stroke="#a14408" stroke-width="1.6"/>
+<text x="207.0" y="145.52" fill="#a14408" text-anchor="middle" font-weight="600" font-size="16">L1</text>
+<rect x="230" y="121" width="36" height="38" rx="6" fill="#e1edfd" stroke="#235d9f" stroke-width="1.6"/>
+<text x="248.0" y="145.52" fill="#235d9f" text-anchor="middle" font-weight="600" font-size="16">L2</text>
+<rect x="271" y="121" width="36" height="38" rx="6" fill="#e1edfd" stroke="#235d9f" stroke-width="1.6"/>
+<text x="289.0" y="145.52" fill="#235d9f" text-anchor="middle" font-weight="600" font-size="16">L3</text>
+<rect x="312" y="121" width="36" height="38" rx="6" fill="#e1edfd" stroke="#235d9f" stroke-width="1.6"/>
+<text x="330.0" y="145.52" fill="#235d9f" text-anchor="middle" font-weight="600" font-size="16">L4</text>
+<rect x="353" y="121" width="36" height="38" rx="6" fill="#e1edfd" stroke="#235d9f" stroke-width="1.6"/>
+<text x="371.0" y="145.52" fill="#235d9f" text-anchor="middle" font-weight="600" font-size="16">L5</text>
+<rect x="394" y="121" width="36" height="38" rx="6" fill="#e1edfd" stroke="#235d9f" stroke-width="1.6"/>
+<text x="412.0" y="145.52" fill="#235d9f" text-anchor="middle" font-weight="600" font-size="16">L6</text>
+<rect x="435" y="121" width="36" height="38" rx="6" fill="#e1edfd" stroke="#235d9f" stroke-width="1.6"/>
+<text x="453.0" y="145.52" fill="#235d9f" text-anchor="middle" font-weight="600" font-size="16">L7</text>
+<polyline points="210,181 210.0,167.0" fill="none" stroke="#a14408" stroke-width="2.7" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="210,161 215.0,171.0 205.0,171.0" fill="#a14408"/>
+<text x="210" y="204.52" fill="#a14408" text-anchor="middle" font-weight="400" font-size="16">定位到前段</text>
+<rect x="33" y="247" width="116" height="49" rx="6" fill="#ffe9d4" stroke="#a14408" stroke-width="1.6"/>
+<text x="91.0" y="277.71" fill="#a14408" text-anchor="middle" font-weight="600" font-size="18">前段输出</text>
+<polyline points="150,271 184.0,271.0" fill="none" stroke="#006e61" stroke-width="2.7" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="190,271 180.0,276.0 180.0,266.0" fill="#006e61"/>
+<rect x="191" y="247" width="118" height="49" rx="6" fill="#d6f3eb" stroke="#006e61" stroke-width="1.6"/>
+<text x="250.0" y="277.71" fill="#006e61" text-anchor="middle" font-weight="600" font-size="18">归一化</text>
+<polyline points="310,271 344.0,271.0" fill="none" stroke="#006e61" stroke-width="2.7" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="350,271 340.0,276.0 340.0,266.0" fill="#006e61"/>
+<rect x="351" y="247" width="116" height="49" rx="6" fill="#e1edfd" stroke="#235d9f" stroke-width="1.6"/>
+<text x="409.0" y="277.71" fill="#235d9f" text-anchor="middle" font-weight="600" font-size="18">送入 B</text>
+<rect x="20" y="358" width="460" height="42" rx="6" fill="#d6f3eb" stroke="#006e61" stroke-width="1.6"/>
+<text x="250.0" y="385.21" fill="#006e61" text-anchor="middle" font-weight="600" font-size="18">修正点放在前段之后、注入之前</text>
+</svg>

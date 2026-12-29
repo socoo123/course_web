@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="456" height="422" viewBox="0 0 456 422" role="img" aria-labelledby="ttl desc">
+<title id="ttl">四张卡的 512 次工作，能换几种搬法？</title>
+<desc id="desc">四张一轮、每轮两张、每轮一张的总流量分别是 256、384、640 字节。每种都做约 512 次运算。</desc>
+<rect x="0" y="0" width="456" height="422" rx="12" fill="#F7FAFC"/>
+<rect x="18" y="18" width="5" height="43" rx="2" fill="#096A63"/>
+<text x="34" y="34.35" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif" font-size="21" font-weight="700" text-anchor="start" fill="#172F42">同样做 512 次，表要拿几回？</text>
+<text x="34" y="58.6" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif" font-size="16" font-weight="500" text-anchor="start" fill="#485F70">蓝绿：读输入、写输出　紫色：读一张权重表</text>
+<text x="24" y="102.3" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif" font-size="18" font-weight="700" text-anchor="start" fill="#172F42">每轮 4 张 · 1 轮</text>
+<text x="430" y="102.3" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif" font-size="18" font-weight="700" text-anchor="end" fill="#096A63">256 字节</text>
+<rect x="24" y="119" width="408" height="38" rx="4" fill="#E8EEF3"/>
+<rect x="25" y="120" width="38.8" height="36" rx="2" fill="#096A63"/>
+<rect x="65.8" y="120" width="79.6" height="36" rx="2" fill="#624598"/>
+<text x="105.6" y="143.95" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif" font-size="17" font-weight="700" text-anchor="middle" fill="#FFFFFF">128</text>
+<rect x="147.4" y="120" width="38.8" height="36" rx="2" fill="#096A63"/>
+<text x="199.2" y="143.6" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif" font-size="16" font-weight="500" text-anchor="start" fill="#485F70">复用 4 行</text>
+<text x="24" y="193.3" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif" font-size="18" font-weight="700" text-anchor="start" fill="#172F42">每轮 2 张 · 2 轮</text>
+<text x="430" y="193.3" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif" font-size="18" font-weight="700" text-anchor="end" fill="#096A63">384 字节</text>
+<rect x="24" y="210" width="408" height="38" rx="4" fill="#E8EEF3"/>
+<rect x="25" y="211" width="18.4" height="36" rx="2" fill="#096A63"/>
+<rect x="45.4" y="211" width="79.6" height="36" rx="2" fill="#624598"/>
+<text x="85.2" y="234.95" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif" font-size="17" font-weight="700" text-anchor="middle" fill="#FFFFFF">128</text>
+<rect x="127" y="211" width="18.4" height="36" rx="2" fill="#096A63"/>
+<polyline points="146.4,207 146.4,252" fill="none" stroke="#172F42" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="147.4" y="211" width="18.4" height="36" rx="2" fill="#096A63"/>
+<rect x="167.8" y="211" width="79.6" height="36" rx="2" fill="#624598"/>
+<text x="207.6" y="234.95" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif" font-size="17" font-weight="700" text-anchor="middle" fill="#FFFFFF">128</text>
+<rect x="249.4" y="211" width="18.4" height="36" rx="2" fill="#096A63"/>
+<text x="280.8" y="234.6" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif" font-size="16" font-weight="500" text-anchor="start" fill="#485F70">复用 2 行</text>
+<text x="24" y="284.3" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif" font-size="18" font-weight="700" text-anchor="start" fill="#172F42">每轮 1 张 · 4 轮</text>
+<text x="430" y="284.3" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif" font-size="18" font-weight="700" text-anchor="end" fill="#096A63">640 字节</text>
+<rect x="24" y="301" width="408" height="38" rx="4" fill="#E8EEF3"/>
+<rect x="25" y="302" width="8.2" height="36" rx="2" fill="#096A63"/>
+<rect x="35.2" y="302" width="79.6" height="36" rx="2" fill="#624598"/>
+<text x="75" y="325.95" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif" font-size="17" font-weight="700" text-anchor="middle" fill="#FFFFFF">128</text>
+<rect x="116.8" y="302" width="8.2" height="36" rx="2" fill="#096A63"/>
+<polyline points="126,298 126,343" fill="none" stroke="#172F42" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="127" y="302" width="8.2" height="36" rx="2" fill="#096A63"/>
+<rect x="137.2" y="302" width="79.6" height="36" rx="2" fill="#624598"/>
+<text x="177" y="325.95" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif" font-size="17" font-weight="700" text-anchor="middle" fill="#FFFFFF">128</text>
+<rect x="218.8" y="302" width="8.2" height="36" rx="2" fill="#096A63"/>
+<polyline points="228,298 228,343" fill="none" stroke="#172F42" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="229" y="302" width="8.2" height="36" rx="2" fill="#096A63"/>
+<rect x="239.2" y="302" width="79.6" height="36" rx="2" fill="#624598"/>
+<text x="279" y="325.95" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif" font-size="17" font-weight="700" text-anchor="middle" fill="#FFFFFF">128</text>
+<rect x="320.8" y="302" width="8.2" height="36" rx="2" fill="#096A63"/>
+<polyline points="330,298 330,343" fill="none" stroke="#172F42" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="331" y="302" width="8.2" height="36" rx="2" fill="#096A63"/>
+<rect x="341.2" y="302" width="79.6" height="36" rx="2" fill="#624598"/>
+<text x="381" y="325.95" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif" font-size="17" font-weight="700" text-anchor="middle" fill="#FFFFFF">128</text>
+<rect x="422.8" y="302" width="8.2" height="36" rx="2" fill="#096A63"/>
+<rect x="15" y="366" width="426" height="42" rx="7" fill="#D6F2EB"/>
+<text x="228" y="393.3" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif" font-size="18" font-weight="700" text-anchor="middle" fill="#096A63">四张卡共用表，少搬了 384 字节</text>
+</svg>

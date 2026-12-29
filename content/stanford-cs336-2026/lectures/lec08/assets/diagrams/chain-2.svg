@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="472" height="416" viewBox="0 0 472 416" role="img" aria-labelledby="t d">
+<title id="t">能先放行上一段，再算自己的权重梯度吗？ · 上游梯度到了</title>
+<desc id="d">上游梯度 4 进入分叉，输入与权重仍在，两条支路均待算。</desc>
+<g font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,system-ui,sans-serif" font-weight="500">
+<rect x="0" y="0" width="472" height="416" rx="12" fill="#ffffff"/>
+<text x="18" y="33" text-anchor="start" font-size="21" font-weight="650" fill="#19334f">把反向拆成两条支路</text>
+<text x="454" y="32" text-anchor="end" font-size="18" font-weight="650" fill="#5244b7">2 / 4</text>
+<line x1="18" y1="49" x2="454" y2="49" stroke="#c7d5e3" stroke-width="1.5" stroke-linecap="round"/>
+<rect x="50" y="69" width="136" height="38" rx="6" fill="#dfefff"/>
+<text x="118" y="94.21" text-anchor="middle" font-size="18" font-weight="650" fill="#1c5d96">输入  2</text>
+<rect x="286" y="69" width="136" height="38" rx="6" fill="#eeebff"/>
+<text x="354" y="94.21" text-anchor="middle" font-size="18" font-weight="650" fill="#5244b7">权重  3</text>
+<line x1="130" y1="110" x2="181.93" y2="129.91" stroke="#1c5d96" stroke-width="2.7" stroke-linecap="round"/>
+<polygon points="190,133 182.65,125.22 179.34,133.87" fill="#1c5d96"/>
+<line x1="342" y1="110" x2="290.07" y2="129.91" stroke="#5244b7" stroke-width="2.7" stroke-linecap="round"/>
+<polygon points="282,133 292.66,133.87 289.35,125.22" fill="#5244b7"/>
+<rect x="163.5" y="132" width="145" height="38" rx="6" fill="#eef3f8"/>
+<text x="236" y="157.21" text-anchor="middle" font-size="18" font-weight="650" fill="#19334f">输出  6</text>
+<line x1="436" y1="151" x2="326.64" y2="151" stroke="#aa4d0d" stroke-width="2.7" stroke-linecap="round"/>
+<polygon points="318,151 327.64,155.63 327.64,146.37" fill="#aa4d0d"/>
+<text x="386" y="135" text-anchor="middle" font-size="17" font-weight="550" fill="#aa4d0d">反向</text>
+<rect x="161" y="190.5" width="150" height="37" rx="6" fill="#ffead3"/>
+<text x="236" y="215.21" text-anchor="middle" font-size="18" font-weight="650" fill="#aa4d0d">上游梯度  4</text>
+<line x1="220" y1="232" x2="126.49" y2="256.75" stroke="#c7d5e3" stroke-width="2.8" stroke-linecap="round" stroke-dasharray="5 5"/>
+<polygon points="118,259 128.66,261.04 126.25,251.96" fill="#c7d5e3"/>
+<rect x="36" y="261.5" width="164" height="39" rx="6" fill="#ffffff" stroke="#c7d5e3" stroke-width="1.7" stroke-dasharray="5 4"/>
+<text x="118" y="286.87" text-anchor="middle" font-size="17" font-weight="650" fill="#536980">待计算</text>
+<text x="118" y="335" text-anchor="middle" font-size="18" font-weight="650" fill="#536980">B · 给上一段</text>
+<line x1="252" y1="232" x2="345.51" y2="256.75" stroke="#c7d5e3" stroke-width="2.8" stroke-linecap="round" stroke-dasharray="5 5"/>
+<polygon points="354,259 345.75,251.96 343.34,261.04" fill="#c7d5e3"/>
+<rect x="272" y="261.5" width="164" height="39" rx="6" fill="#ffffff" stroke="#c7d5e3" stroke-width="1.7" stroke-dasharray="5 4"/>
+<text x="354" y="286.87" text-anchor="middle" font-size="17" font-weight="650" fill="#536980">待计算</text>
+<text x="354" y="335" text-anchor="middle" font-size="18" font-weight="650" fill="#536980">W · 本地更新</text>
+<rect x="16" y="360" width="440" height="42" rx="7" fill="#d7f2ee"/>
+<text x="236" y="388" text-anchor="middle" font-size="19.5" font-weight="650" fill="#006e65">两边都要用这个 4</text>
+</g>
+</svg>

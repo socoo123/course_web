@@ -1,158 +1,500 @@
 ---
-title: "稳定计算与梯度诊断：找到第一个失去意义的量"
+title: 稳定计算与梯度诊断：损失没变，更新怎么小了百倍？
 lectureId: ext01
-kind: "编者专题；非 Stanford 官方讲次"
-sourceVersion: "PyTorch 2.9 文档快照；anomaly_mode 固定 v2.9.0；A1 Spring 2026 v26.0.3"
-sourceManifest: "sources/p3-bridges/manifest-fragment.json"
-status: "自主诊断方法与独立CPU机制例子；不是A1实现、训练配方或GPU性能复现。"
-mediaStatus: "无独立官方录像；仅 notes，不制作 draft 或 materials。"
+kind: 编者专题，非 Stanford 官方讲次
+source: PyTorch 2.9 文档、v2.9.0 自动微分调试源码；CS336 Spring 2026 A1 v26.0.3；第 2、3 讲。
+license: 八个目标的例子、推导、分步图和自测均为编者自拟。上游资料权利归各自作者。
+status: 单次更新的诊断练习。图中用理想范数裁剪；CPU 片段只验证局部机制，不是作业实现、训练结果或 GPU 实测。
 ---
 
-# 稳定计算与梯度诊断：找到第一个失去意义的量
+# 稳定计算与梯度诊断：损失没变，更新怎么小了百倍？
 
-## 1. 先建立证据顺序，不要先调一个“更稳”的超参数
+**同一批题做两遍，平均损失都是 0.6931，刚裁完的梯度长度都是 5。** 学习率也没变。可是两个参数合起来，第一次移动了 0.5，第二次只移动了 0.005。该先调大学习率，还是先查那两个「5」？
 
-看到 loss 突然变大、梯度为零或 `NaN`，立刻降低学习率、加裁剪、换 dtype，可能让症状暂时消失，却没有回答错误从哪里开始。
+先把现场缩到一张纸上。模型只在「茶、水」里选下一个字。甲有 2 个要猜的字，乙有 6 个，分两次计算，最后只更新一次。起点是两个参数 $(1,2)$，普通 SGD，学习率 0.1，没有动量和衰减。两次都把反向信号放大了 100 倍，也都在更新前还原。日志没写的是：在哪一步还原？
 
-本页采用一条诊断链：
+**先预测：** 如果只是把一批题拆开算，哪几个数必须保持不变？下面每次只改一个地方。先找出即使损失不变也会出错的环节，再用它们排查这次的百倍差距。
 
-> 输入与计分契约 → 前向数值 → 输出分布 → 反向梯度 → 实际参数更新。
+<style>
+.rag-reel {margin:1.45em 0; padding:1.2em 0; border-block:1px solid rgb(var(--line)); scroll-margin-top:4.5rem; container-type:inline-size}
+.rag-toolbar {display:flex; align-items:center; flex-wrap:wrap; gap:.65rem; margin-bottom:1rem}
+.rag-toolbar strong {flex:1 1 12rem; text-wrap:balance}
+.rag-toolbar button[type=reset] {min-height:44px}
+.rag-controls,.rag-frames {display:grid; min-width:0}
+.rag-reel .figure-open:focus-visible {outline:2px solid rgb(var(--course)); outline-offset:4px}
+.rag-frames .study-figure > button > span {font-size:13px; line-height:1.5}
+.rag-frames .study-figure > button > span > span:first-child {overflow-wrap:anywhere}
+.rag-reel .rag-frames p {line-height:1.8; text-wrap:pretty}
+.rag-reel .rag-frames figure img {border-radius:10px}
+.rag-frames > div > p {align-self:center}
+.rag-controls > div,.rag-frames > div {grid-area:1/1; display:grid; align-items:center; min-width:0}
+.rag-controls > div {grid-template-columns:repeat(3,1fr); gap:.4rem}
+.rag-controls :is(label,button) {display:grid; place-items:center; position:relative; min-width:4.5rem; min-height:2.75rem; border:1px solid rgb(var(--line-strong)); border-radius:7px; font-size:14px; color:rgb(var(--ink)); font-weight:500}
+.rag-controls label:hover {background:rgb(var(--surface-2))}
+.rag-controls label.rag-action {background:rgb(var(--ink)); color:rgb(var(--bg)); border-color:transparent; font-weight:600}
+.rag-controls label.rag-action:hover {opacity:.88}
+.rag-controls button:disabled {opacity:.45}
+.rag-controls input {position:absolute; inset:0; width:100%; height:100%; margin:0; opacity:0; cursor:pointer}
+.rag-controls label:has(:focus-visible) {outline:2px solid rgb(var(--course)); outline-offset:2px}
+.rag-frames > div {grid-template-columns:54% minmax(0,1fr); gap:1.5rem}
+.reading .rag-frames .study-figure {margin:0}
+.reading .rag-frames .figure-open img {background:none; border:0}
+.rag-frames p strong {display:block; margin-bottom:.55em}
+@container (max-width:31rem) {
+.rag-controls {width:100%}
+.rag-frames > div {grid-template-columns:minmax(0,1fr); gap:.5rem; align-content:start}
+.reading .rag-frames p {margin:.5em 0}
+}
+/* 步进与暂停都定格在指定帧。继续时从这一帧开始，控件、图和解说共用时钟。 */
+.rag-reel :is(.rag-step,.rag-keys),.rag-reel:has(:checked) :is(.rag-overview,.rag-initial) {visibility:hidden}
+.rag-reel:not(:has(:checked)) button[type=reset] {visibility:hidden}
+.rag-reel:has([value^=hold]:checked) .rag-pause,.rag-reel:not(:has([value^=hold]:checked)) .rag-resume,
+.rag-reel:has([value=again]:checked) .rag-again,.rag-reel:not(:has([value=again]:checked)) .rag-repeat {display:none}
+@keyframes rag-run {from,to {visibility:visible}}
+@keyframes rag-again {from,to {visibility:visible}}
+@keyframes rag-still {from,to {visibility:visible}}
+.rag-reel:has([value=again]:checked) {--take:rag-again}
+.rag-reel:has([value^=hold]:checked) {--take:rag-still; --state:paused}
+.rag-reel:has([value$="-2"]:checked) {--from:5s}
+.rag-reel:has([value$="-3"]:checked) {--from:10s}
+.rag-reel:has([value$="-4"]:checked) {--from:15s}
+.rag-reel:has([value$="-5"]:checked) {--from:20s}
+.rag-reel:has([value$="-6"]:checked) {--from:25s}
+.rag-reel:has(:checked) :is(.rag-step,.rag-keys) {animation:var(--take,rag-run) 5s step-end calc(var(--at) - var(--from,0s)) var(--state,running)}
+.rag-reel:has(:checked) :is(.rag-step,.rag-keys):last-child {animation-fill-mode:forwards}
+.rag-reel:has(dialog[open]) :is(.rag-step,.rag-keys) {animation-play-state:paused}
+@media (prefers-reduced-motion:no-preference) {
+.rag-reel:has([value=start]:checked,[value^=run]:checked,[value=again]:checked,[value=repeat]:checked) .rag-frames .rag-step .figure-open img {animation:cs336-read-frame 280ms cubic-bezier(.19,1,.22,1) calc(var(--at) - var(--from,0s)) both}
+@keyframes cs336-read-frame {from {clip-path:inset(0 0 3% 0);opacity:.75} to {clip-path:inset(0);opacity:1}}
+}
+@media (prefers-reduced-motion:reduce) {.rag-reel .btn {transition:none}}
+</style>
 
-每一站先判断定义是否成立，再判断尺度是否异常。浮点位宽、范围、稳定 softmax 与 logsumexp 的推导见 [bridge07](#/c/stanford-cs336-2026/lec/bridge07?v=notes)，这里不重新讲一遍；反向传播和叶子语义见 [bridge03](#/c/stanford-cs336-2026/lec/bridge03?v=notes)。
+## 1. 先核对一道题：能读哪一格，哪一格要计分？
 
-一份最小故障记录应能回答：发生在哪个有效更新编号、哪一批数据/有效目标集合、哪个张量角色、shape/dtype/device、哪个梯度累积阶段；若启用 loss scaling，还要记录 scale 和本次更新是否被跳过。不要只留下“第100步炸了”。
+甲的原串是「水 茶 茶」，乙是「水」后面接六个「茶」。每条从第一个字开始猜下一个，不跨到另一条。两行各留六个输入槽。甲的第一个输入是「水」，它对应的目标是什么？
 
-## 2. 第一站：先确认检查的是有意义的输入
+<form class="rag-reel" id="dx-mask" tabindex="-1" aria-labelledby="dx-mask-title">
+<div class="rag-toolbar">
+<strong id="dx-mask-title">第一格看到自己，算不算偷看？</strong>
+<button type="reset" class="btn">全图</button>
+<div class="rag-controls">
+<div class="rag-initial"><button type="button" disabled>上一步</button><label class="rag-action rag-start"><input type="radio" name="seek" value="start" />播放</label><label><input type="radio" name="seek" value="hold-1" />下一步</label></div>
+<div class="rag-keys" style="--at:0s"><button type="button" disabled>上一步</button><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-1" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-1" />继续</label><label><input type="radio" name="seek" value="hold-2" />下一步</label></div>
+<div class="rag-keys" style="--at:5s"><label><input type="radio" name="seek" value="hold-1" />上一步</label><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-2" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-2" />继续</label><label><input type="radio" name="seek" value="hold-3" />下一步</label></div>
+<div class="rag-keys" style="--at:10s"><label><input type="radio" name="seek" value="hold-2" />上一步</label><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-3" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-3" />继续</label><label><input type="radio" name="seek" value="hold-4" />下一步</label></div>
+<div class="rag-keys" style="--at:15s"><label><input type="radio" name="seek" value="hold-3" />上一步</label><label class="rag-action rag-again"><input type="radio" name="seek" value="again" />重播</label><label class="rag-action rag-repeat"><input type="radio" name="seek" value="repeat" />重播</label><button type="button" disabled>下一步</button></div>
+</div>
+</div>
+<div class="rag-frames">
+<div class="rag-overview">
+<figure class="diagram" id="dx-mask-full" title="先分开数键和目标"><img src="assets/diagrams/dx-mask.svg" width="464" height="366" alt="甲只有两个计分目标，乙有六个；第一格输入是水，目标是茶。" /></figure>
+<p><strong>先分开数键和目标</strong>上排是已知输入，下排是评判答案。横着读哪些输入，和竖着看哪些目标计分，是两条规则。</p>
+</div>
+<div class="rag-step" style="--at:0s">
+<figure class="diagram" id="dx-mask-1" title="1 / 4　让答案原地不动"><img src="assets/diagrams/dx-mask-1.svg" width="464" height="366" alt="错误地把甲前两个输入当目标，第一格读水就能抄水。" /></figure>
+<p><strong>让答案原地不动</strong>先看第 1 列。即使不许看右边，只要目标照抄输入，模型就能靠抄自己得分。</p>
+</div>
+<div class="rag-step" style="--at:5s">
+<figure class="diagram" id="dx-mask-2" title="2 / 4　只改目标还不够"><img src="assets/diagrams/dx-mask-2.svg" width="464" height="366" alt="第一格的目标改成第二个字茶，但仍能读到右边两个茶。" /></figure>
+<p><strong>只改目标还不够</strong>把下一个字移来作目标。如果第 1 格还能读第 2 格，答案仍在它眼前。</p>
+</div>
+<div class="rag-step" style="--at:10s">
+<figure class="diagram" id="dx-mask-3" title="3 / 4　把自己也挡掉呢？"><img src="assets/diagrams/dx-mask-3.svg" width="464" height="366" alt="第一格只允许读严格左侧时，六个位置全被遮住。" /></figure>
+<p><strong>把自己也挡掉呢？</strong>这里左边一个字也没有。如果还要求它分配注意力，就没有分母可用。</p>
+</div>
+<div class="rag-step" style="--at:15s">
+<figure class="diagram" id="dx-mask-4" title="4 / 4　给每道题一份合法前缀"><img src="assets/diagrams/dx-mask-4.svg" width="464" height="366" alt="第一个查询只读水，目标是茶，右边五格都不读。" /></figure>
+<p><strong>给每道题一份合法前缀</strong>因果规则包含当前输入，不含未来。第 2 格可以读前两格，甲的第 3 格起不再计分。</p>
+</div>
+</div>
+</form>
 
-| 检查对象 | 先问什么 | 常见误判 |
-| --- | --- | --- |
-| token ID | 是否为整数，是否落在词表范围，词表身份是否匹配 | ID 合法就以为 tokenizer 一定匹配 |
-| 输入与目标 | shift、位置、文档边界是否正确 | loss 很低就以为没有标签泄漏 |
-| 计分集合 | 有效目标数量是否大于0，分母是否一致 | 空集合强行输出0 loss |
-| 张量形状 | batch/time/feature/vocabulary 轴是否对应 | 能广播、能运行就以为语义正确 |
-| 参数与普通激活 | 进入计算前是否已有 `NaN`/`inf` | 只检查最终 loss |
+甲的第 3 格可以摆着原串末字，却没有下一个字可猜。「—」表示没有输入或不计分，不是要模型预测的第三类。**有效目标数是 8，不是 12。** 如果整批一个目标也没有，平均值无定义；停止这次计算或按明示规则跳过，不把它报成零损失。
 
-只有检查完这个接口，数值诊断才有可靠对象。目标错一位、把 token 总损失与 token 平均损失混用，都能制造异常梯度尺度；这不是更高精度能修复的错误。
+检查掩码要看用途。加性注意力掩码可以用 `-inf` 表示禁止；未遮挡的普通分数、参数和激活却应当有限。需要归一化的每行至少要有一个合法键。忽略填充查询要单独规定，不能把某个后端恰好返回的零行当通用语义。试着只替换未来的输入，固定随机性和其余条件，较早位置的预测不应超出舍入误差地变化。
 
-### “有限值检查”也要尊重角色
+[第 3 讲资料：右移和遮挡各挡住哪条路](#/c/stanford-cs336-2026/lec/lec03?v=materials&section=read-mask) · [第 3 讲笔记：为什么限幅会把禁区重新打开](#/c/stanford-cs336-2026/lec/lec03?v=notes&section=mask-order)
 
-`torch.isfinite` 用于区分有限值与 `NaN/±inf`，但不能机械要求每个中间张量所有元素有限。例如，加性 attention mask 中的 `-inf` 可以是明确约定的禁止标记；**掩码前的正常分数**与**掩码后的受限分数**必须分开检查。
+<details>
+<summary>再查三个即使形状对了也可能错的地方</summary>
 
-若某一需要归一化的行没有任何允许的位置，数学上没有正常的概率分布。先修复数据/掩码契约，而不是把 `NaN` 替换成0后继续训练。是否跳过 padding 查询行也必须有明确语义，不能靠 softmax 的偶然后端行为决定。
+- 输入编号是整数、在嵌入表范围内，还要核对分词器及特殊符号的身份；不同词表里的同一编号可以是不同字。输出目标要落在输出词表内，忽略位按接口另算。
+- 写明批、时间、特征、词表各是哪一轴。能广播不表示沿对了轴。把逐位置得分留到最后，手查甲第 1 格到底在两个候选字间归一化，还是把别的位置也算进去了。
+- 核对文档边界、移位方向和分母。训练损失异常低，先排查抄答案；异常高，先看正确目标的概率和计分集合。均匀预测的损失是 $\ln V$，真实随机初始化未必均匀。
 
-## 3. 第二站：找第一处异常，而不只盯着最大绝对值
+</details>
 
-缩小到可重复触发问题的输入后，在较粗的模块边界观察；发现前一站正常、后一站异常，再缩小到这个区间里的运算。这样比长期记录所有激活更清楚，也避免诊断自身制造巨大内存/同步开销。
+## 2. 两个分数都涨到一千，哪一项才值得报警？
 
-对一个普通浮点张量，可以先记录：
+先抽出一道目标为「茶」的题。模型给两个候选字的分数叫 logits。起点都是 0，答对概率各题都是一半，单题交叉熵即 $-\ln(1/2)=\ln 2$。把两个分数都加 1000，会不会让它突然很肯定？
 
-- 非有限元素的数量与第一个位置；
-- 有限部分的最小/最大值、均值与 RMS；
-- 适合该算子的分位数、零值比例或离群值比例；
-- 统计口径：全张量，还是逐 token、逐特征、逐层。
+<form class="rag-reel" id="dx-output" tabindex="-1" aria-labelledby="dx-output-title">
+<div class="rag-toolbar">
+<strong id="dx-output-title">平移和换第一名，哪种变化更危险？</strong>
+<button type="reset" class="btn">全图</button>
+<div class="rag-controls">
+<div class="rag-initial"><button type="button" disabled>上一步</button><label class="rag-action rag-start"><input type="radio" name="seek" value="start" />播放</label><label><input type="radio" name="seek" value="hold-1" />下一步</label></div>
+<div class="rag-keys" style="--at:0s"><button type="button" disabled>上一步</button><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-1" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-1" />继续</label><label><input type="radio" name="seek" value="hold-2" />下一步</label></div>
+<div class="rag-keys" style="--at:5s"><label><input type="radio" name="seek" value="hold-1" />上一步</label><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-2" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-2" />继续</label><label><input type="radio" name="seek" value="hold-3" />下一步</label></div>
+<div class="rag-keys" style="--at:10s"><label><input type="radio" name="seek" value="hold-2" />上一步</label><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-3" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-3" />继续</label><label><input type="radio" name="seek" value="hold-4" />下一步</label></div>
+<div class="rag-keys" style="--at:15s"><label><input type="radio" name="seek" value="hold-3" />上一步</label><label class="rag-action rag-again"><input type="radio" name="seek" value="again" />重播</label><label class="rag-action rag-repeat"><input type="radio" name="seek" value="repeat" />重播</label><button type="button" disabled>下一步</button></div>
+</div>
+</div>
+<div class="rag-frames">
+<div class="rag-overview">
+<figure class="diagram" id="dx-output-full" title="同时读份额、损失和熵"><img src="assets/diagrams/dx-output.svg" width="464" height="366" alt="两次平局的茶概率都为一半；领先者互换后茶概率为四分之一或四分之三。" /></figure>
+<p><strong>同时读份额、损失和熵</strong>绿条是「茶」的概率。损失只追问正确答案分了多少；熵追问整行有多集中，不看答案是谁。</p>
+</div>
+<div class="rag-step" style="--at:0s">
+<figure class="diagram" id="dx-output-1" title="1 / 4　先给两边各一份"><img src="assets/diagrams/dx-output-1.svg" width="464" height="366" alt="分数都是零，茶、水各半，损失和熵都约为 0.693。" /></figure>
+<p><strong>先给两边各一份</strong>用自然对数，损失和熵以 nat 计。这里的两份相等，模型还没有偏向。</p>
+</div>
+<div class="rag-step" style="--at:5s">
+<figure class="diagram" id="dx-output-2" title="2 / 4　两列同加 1000"><img src="assets/diagrams/dx-output-2.svg" width="464" height="366" alt="两列都从零加到 1000，共同加分的标记右移，概率不变。" /></figure>
+<p><strong>两列同加 1000</strong>只要分差保留下来，两边的相对份数仍是 1 比 1。直接算很大的指数却可能先溢出。</p>
+</div>
+<div class="rag-step" style="--at:10s">
+<figure class="diagram" id="dx-output-3" title="3 / 4　让水多拿两份"><img src="assets/diagrams/dx-output-3.svg" width="464" height="366" alt="水比分数相同的基线高 ln 3，茶分到 25%，损失约 1.386，熵约 0.562。" /></figure>
+<p><strong>让水多拿两份</strong>水只要高出 ln 3 分，取指数后的份数就是茶的三倍。目标在少的一边。</p>
+</div>
+<div class="rag-step" style="--at:15s">
+<figure class="diagram" id="dx-output-4" title="4 / 4　把领先者换成茶"><img src="assets/diagrams/dx-output-4.svg" width="464" height="366" alt="茶分到 75%，损失约 0.288，熵仍约 0.562。" /></figure>
+<p><strong>把领先者换成茶</strong>两份概率只是对调，集中程度相同。只看熵，分不出来它是自信地答对，还是自信地答错。</p>
+</div>
+</div>
+</form>
 
-不要只报告全局均值。两个 batch 的数值相反可能抵消；一个极端位置可能被百万个正常位置淹没。RMS 对尺寸的归一化定义为
+本案两次都逐位置打平。检查的不是总均值，而是相同输入下、相同位置的分差、目标概率和归一化结果。平移不改变精确算术下的预测；浮点加法可能抹掉细小分差。稳定求值见[浮点数与误差](#/c/stanford-cs336-2026/lec/bridge07?v=notes)。[第 3 讲 65:02–67:07](#/c/stanford-cs336-2026/lec/lec03?v=draft&section=p52)把损失和梯度尖峰对起来看；[67:07–69:28](#/c/stanford-cs336-2026/lec/lec03?v=draft&section=p54)讲的是额外约束整体漂移，不能拿它代替这里的检查。
+
+<details>
+<summary>熵在哪一轴算？怎样缩小到第一个坏值？</summary>
+
+对位置 $(b,t)$，令 $p_{btv}$ 是第 $v$ 个候选的概率。熵为
 
 $$
-\begin{aligned}
-\operatorname{RMS}(a)
-&=\sqrt{\frac{1}{n}\sum_{i=1}^{n}a_i^2},\\
-&\qquad n>0.
-\end{aligned}
+H_{bt}=-\sum_{v=1}^{V}p_{btv}\ln p_{btv},\qquad 0\ln 0:=0.
 $$
 
-它仍会受归约精度与极端中间平方影响。有限元素的范数也可能因计算中间量溢出而变成 `inf`；必要时在很小的诊断样本上先转更高精度再比较，而不是事后把已溢出的范数转为 FP64。高精度对照是定位手段，不是“所有训练张量一律转 double”的建议。
+均匀分布给出 $\ln V$，不是 $\ln(BT)$；候选受限时按实际分布解释。低熵也可能是塌缩，高熵也可能是题难。没有适合所有数据和训练阶段的警戒线。
 
-### 输出分布的检查比“logits 很大”更有信息
+先在模块交界处用 `torch.isfinite` 找非有限元素的数量和首个坐标，缩小到「前一个正常、后一个异常」的区间，再进到具体操作。有限子集非空才报最小、最大、均值、均方根和需要的分位数、零值或离群比例。注明是整层、每个位置还是每列，不要用全局均值淹没相反信号。只对故障小样本加密观察，避免长期保留整张激活表和频繁同步。
 
-同一位置的 logits 整体加上一个有限常数，数学上的 softmax 分布不变。因此只看到 logits 均值为1000，不能断言分布已经异常；应同时观察相对差距、归一化结果、真实目标概率和熵。
+</details>
 
-对位置 $(b,t)$，熵是在**词表轴**上求和：
+## 3. 末端都是 0.6931，为什么反向能走出两种坏数？
 
-$$
-H_{bt}=-\sum_{v=1}^{V}p_{btv}\ln p_{btv}.
-$$
+先做两次故障试验，之后都撤掉。第一种，甲旁边有一段全是填充。想单独查看甲的段均值，能否**先把所有段都除一遍，再挑非空段**？
 
-概率为零的项按 $0\ln0=0$ 的连续极限理解。均匀分布的熵是 $\ln V$，不是 $\ln(BT)$；若候选集合被另外限制，要按那套明确分布解释。低熵可能表示自信，也可能是塌缩；高熵可能表示不确定，也可能是健康的困难样本。**不存在脱离数据、训练阶段和分布定义的统一“健康熵阈值”。**
+<form class="rag-reel" id="dx-divide" tabindex="-1" aria-labelledby="dx-divide-title">
+<div class="rag-toolbar">
+<strong id="dx-divide-title">丢掉空段的结果，等于没做那次除法吗？</strong>
+<button type="reset" class="btn">全图</button>
+<div class="rag-controls">
+<div class="rag-initial"><button type="button" disabled>上一步</button><label class="rag-action rag-start"><input type="radio" name="seek" value="start" />播放</label><label><input type="radio" name="seek" value="hold-1" />下一步</label></div>
+<div class="rag-keys" style="--at:0s"><button type="button" disabled>上一步</button><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-1" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-1" />继续</label><label><input type="radio" name="seek" value="hold-2" />下一步</label></div>
+<div class="rag-keys" style="--at:5s"><label><input type="radio" name="seek" value="hold-1" />上一步</label><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-2" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-2" />继续</label><label><input type="radio" name="seek" value="hold-3" />下一步</label></div>
+<div class="rag-keys" style="--at:10s"><label><input type="radio" name="seek" value="hold-2" />上一步</label><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-3" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-3" />继续</label><label><input type="radio" name="seek" value="hold-4" />下一步</label></div>
+<div class="rag-keys" style="--at:15s"><label><input type="radio" name="seek" value="hold-3" />上一步</label><label class="rag-action rag-again"><input type="radio" name="seek" value="again" />重播</label><label class="rag-action rag-repeat"><input type="radio" name="seek" value="repeat" />重播</label><button type="button" disabled>下一步</button></div>
+</div>
+</div>
+<div class="rag-frames">
+<div class="rag-overview">
+<figure class="diagram" id="dx-divide-full" title="两条路线都只显示甲"><img src="assets/diagrams/dx-divide.svg" width="464" height="366" alt="先除再选和先选再除都显示 ln 2，对空段总损失的梯度却分别为 NaN 与零。" /></figure>
+<p><strong>两条路线都只显示甲</strong>把每段总损失先看成一个独立输入。这里只观察甲的均值，不改变八道题的训练目标。</p>
+</div>
+<div class="rag-step" style="--at:0s">
+<figure class="diagram" id="dx-divide-1" title="1 / 4　空段没有分母"><img src="assets/diagrams/dx-divide-1.svg" width="464" height="366" alt="甲的总损失是 2 ln 2，除以 2；空段总损失 0，除以 0。" /></figure>
+<p><strong>空段没有分母</strong>空段的总和是零，平均却没有定义。第一处错误已在前向发生。</p>
+</div>
+<div class="rag-step" style="--at:5s">
+<figure class="diagram" id="dx-divide-2" title="2 / 4　删掉坏结果"><img src="assets/diagrams/dx-divide-2.svg" width="464" height="366" alt="挑出甲后输出等于 ln 2，空段刚算出的 NaN 没有进入读数。" /></figure>
+<p><strong>删掉坏结果</strong>只看末端会以为一切正常。可那次除法仍留在自动微分记录里。</p>
+</div>
+<div class="rag-step" style="--at:10s">
+<figure class="diagram" id="dx-divide-3" title="3 / 4　反向仍经过除法"><img src="assets/diagrams/dx-divide-3.svg" width="464" height="366" alt="上游给甲和空段的信号为 1 和 0，分别除以 2 和 0 后得到 0.5 和 NaN。" /></figure>
+<p><strong>反向仍经过除法</strong>反向求分子梯度要用上游信号除以分母。零信号也不能让 0 除以 0 变合法。</p>
+</div>
+<div class="rag-step" style="--at:15s">
+<figure class="diagram" id="dx-divide-4" title="4 / 4　把选择放在除法前"><img src="assets/diagrams/dx-divide-4.svg" width="464" height="366" alt="只为甲建除法，空段不参与，两个输入梯度分别为 0.5 和 0。" /></figure>
+<p><strong>把选择放在除法前</strong>先选计数大于零的段，再做有意义的除法。空段的总损失没有贡献，得到真正的零。</p>
+</div>
+</div>
+</form>
 
-可以把初始 loss 与均匀词表预测的 $\ln V$ 作量级参照，但真实随机初始化不保证严格等于它。异常低 loss 首先排查标签泄漏；异常高 loss 同时看目标概率和计分分母，而不是只看一条平均曲线。
+同样，先把非零数除以零再筛掉 `inf` 也会留下非法路径。若条件选择前两边的表达式已经求值，换成 `where` 并不会自动避开除零。`nan_to_num` 或 `detach()` 也不能替你定义正确的目标。[第 2 讲资料：从反向图看选择的位置](#/c/stanford-cs336-2026/lec/lec02?v=materials&section=mask-before)
 
-## 4. 有限的 loss 不保证有限的梯度
+第二种，不再有非法除法。另加一项 $\sqrt r$，让 $r$ 从正数靠近 0。它对损失的贡献越来越小，对自己的梯度也越来越小吗？
 
-原因有两类：
+<form class="rag-reel" id="dx-root" tabindex="-1" aria-labelledby="dx-root-title">
+<div class="rag-toolbar">
+<strong id="dx-root-title">额外损失变小，斜率会跟着变小吗？</strong>
+<button type="reset" class="btn">全图</button>
+<div class="rag-controls">
+<div class="rag-initial"><button type="button" disabled>上一步</button><label class="rag-action rag-start"><input type="radio" name="seek" value="start" />播放</label><label><input type="radio" name="seek" value="hold-1" />下一步</label></div>
+<div class="rag-keys" style="--at:0s"><button type="button" disabled>上一步</button><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-1" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-1" />继续</label><label><input type="radio" name="seek" value="hold-2" />下一步</label></div>
+<div class="rag-keys" style="--at:5s"><label><input type="radio" name="seek" value="hold-1" />上一步</label><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-2" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-2" />继续</label><label><input type="radio" name="seek" value="hold-3" />下一步</label></div>
+<div class="rag-keys" style="--at:10s"><label><input type="radio" name="seek" value="hold-2" />上一步</label><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-3" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-3" />继续</label><label><input type="radio" name="seek" value="hold-4" />下一步</label></div>
+<div class="rag-keys" style="--at:15s"><label><input type="radio" name="seek" value="hold-3" />上一步</label><label class="rag-action rag-again"><input type="radio" name="seek" value="again" />重播</label><label class="rag-action rag-repeat"><input type="radio" name="seek" value="repeat" />重播</label><button type="button" disabled>下一步</button></div>
+</div>
+</div>
+<div class="rag-frames">
+<div class="rag-overview">
+<figure class="diagram" id="dx-root-full" title="沿曲线走向左下角"><img src="assets/diagrams/dx-root.svg" width="464" height="366" alt="平方根的值走向零，右侧斜率却从二分之一增长到无界。" /></figure>
+<p><strong>沿曲线走向左下角</strong>横轴是独立的非负参数 r。蓝线是它贡献的值，绿线的陡峭程度表示这项对参数有多敏感。</p>
+</div>
+<div class="rag-step" style="--at:0s">
+<figure class="diagram" id="dx-root-1" title="1 / 4　从 1 开始"><img src="assets/diagrams/dx-root-1.svg" width="464" height="366" alt="在 r 等于 1 时，值为 1，切线斜率为 0.5。" /></figure>
+<p><strong>从 1 开始</strong>让 r 稍微动一点，平方根只动约一半。两者的数值都正常。</p>
+</div>
+<div class="rag-step" style="--at:5s">
+<figure class="diagram" id="dx-root-2" title="2 / 4　向左移到四分之一"><img src="assets/diagrams/dx-root-2.svg" width="464" height="366" alt="在 0.25 处，值为 0.5，斜率变成 1。" /></figure>
+<p><strong>向左移到四分之一</strong>曲线降低，切线却更陡了。这两种变化可以同时发生。</p>
+</div>
+<div class="rag-step" style="--at:10s">
+<figure class="diagram" id="dx-root-3" title="3 / 4　再靠近零"><img src="assets/diagrams/dx-root-3.svg" width="464" height="366" alt="在 0.01 处，值为 0.1，斜率已达 5。" /></figure>
+<p><strong>再靠近零</strong>输入还在合法范围内。计算值没有溢出，敏感度已经是出发时的十倍。</p>
+</div>
+<div class="rag-step" style="--at:15s">
+<figure class="diagram" id="dx-root-4" title="4 / 4　正好走到零"><img src="assets/diagrams/dx-root-4.svg" width="464" height="366" alt="在零处平方根为零，右侧斜率无界，PyTorch 反向给出正无穷。" /></figure>
+<p><strong>正好走到零</strong>总损失回到原来的 ln 2。坏数第一次出现在反传，不能用梯度裁剪补出有限导数。</p>
+</div>
+</div>
+</form>
 
-1. 终点值合法，但局部导数有奇点。
-2. 非法中间运算虽然没进入最终可见值，仍留在反向图里。
+两种故障的修法不同。前者要阻止未定义的运算进入图，后者要检查这个目标在边界上是否适用。给根号里添常数会改变函数，不能不加解释地当成修复。
 
-最小的第一类例子是 $L=\sqrt{x}$ 在 $x=0$：$L=0$ 有限，但右侧导数 $1/(2\sqrt{x})$ 无界。这不是“loss 已经最优，所以梯度必须是零”。
+<details>
+<summary>用一个 CPU 标量看清「值有限」和「梯度有限」</summary>
 
-独立 CPU 反例 A，不包含模型或训练：
+$r>0$ 时斜率是 $1/(2\sqrt r)$。在 0 处没有有限的右导数。把原来那项与 $r$ 无关的损失拿掉，结果更容易看清：
 
 ```python
 import torch
 
-x = torch.tensor(0.0, dtype=torch.float64, requires_grad=True)
-loss = x.sqrt()
+r = torch.tensor(0.0, dtype=torch.float64, requires_grad=True)
+loss = r.sqrt()
 loss.backward()
-print(loss.item(), x.grad.item())
-print(torch.isfinite(loss).item(), torch.isfinite(x.grad).item())
+print(loss.item(), r.grad.item())
+print(torch.isfinite(loss).item(), torch.isfinite(r.grad).item())
 ```
 
-根据该 API 的导数约定，预期为 `0.0 inf` 和 `True False`。此处应该先反思目标定义在该点是否适用，不是盲目裁剪一个非有限梯度。
+两行分别为 `0.0 inf` 和 `True False`。若还不清楚哪个反向节点生成了 `NaN`，让可重现片段的前向和反向都处在 `torch.autograd.detect_anomaly()` 内，以便看到对应的前向调用。默认 `check_nan=True` 针对反向 `NaN`，不能指望它抓住所有 `inf`、错位目标或坏尺度。只在调试时启用，不用它计时。
 
-第二类常见于“先除零，后把结果屏蔽掉”：最终 loss 可能有限，但 autograd 仍对已经记录的除法求导，产生非有限贡献。正确思路是让不合法的运算根本不在那条计算路径中发生，并保留你真正想表达的有效元素集合；不是用输出掩码、`nan_to_num` 或 `detach()` 掩盖原因。即使使用条件选择 API，也要弄清两个分支的表达式是否已在选择前被计算。
+</details>
 
-## 5. 第三站：把梯度的三种状态分开，再看尺度
+## 4. 先看梯度栏里有没有数，再问数有多大
 
-先对应该训练的参数区分：
+另拿一个可以求导的标量 $q=0$ 当探针。每次先把梯度清成 `None`，重建计算图，在原损失上加一项，做一次普通 `backward()`。加 $q$ 和加 $q-q$ 都没改损失，梯度栏会相同吗？
 
-| 状态 | 诊断方向 |
-| --- | --- |
-| `.grad is None` | 未反向、当前路径未使用、清零时机、冻结或意外断图；若看的是非叶子，先核对保留规则 |
-| 零梯度 | 真正零导数、分支/掩码、抵消、饱和、低精度下溢等；不是自动说明断图 |
-| 非有限梯度 | 前向非法操作、反向奇点、范围溢出或归约问题；先找发生位置 |
+<form class="rag-reel" id="dx-slot" tabindex="-1" aria-labelledby="dx-slot-title">
+<div class="rag-toolbar">
+<strong id="dx-slot-title">空栏、零和无穷，哪一个表示没写入？</strong>
+<button type="reset" class="btn">全图</button>
+<div class="rag-controls">
+<div class="rag-initial"><button type="button" disabled>上一步</button><label class="rag-action rag-start"><input type="radio" name="seek" value="start" />播放</label><label><input type="radio" name="seek" value="hold-1" />下一步</label></div>
+<div class="rag-keys" style="--at:0s"><button type="button" disabled>上一步</button><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-1" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-1" />继续</label><label><input type="radio" name="seek" value="hold-2" />下一步</label></div>
+<div class="rag-keys" style="--at:5s"><label><input type="radio" name="seek" value="hold-1" />上一步</label><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-2" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-2" />继续</label><label><input type="radio" name="seek" value="hold-3" />下一步</label></div>
+<div class="rag-keys" style="--at:10s"><label><input type="radio" name="seek" value="hold-2" />上一步</label><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-3" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-3" />继续</label><label><input type="radio" name="seek" value="hold-4" />下一步</label></div>
+<div class="rag-keys" style="--at:15s"><label><input type="radio" name="seek" value="hold-3" />上一步</label><label class="rag-action rag-again"><input type="radio" name="seek" value="again" />重播</label><label class="rag-action rag-repeat"><input type="radio" name="seek" value="repeat" />重播</label><button type="button" disabled>下一步</button></div>
+</div>
+</div>
+<div class="rag-frames">
+<div class="rag-overview">
+<figure class="diagram" id="dx-slot-full" title="按路径读梯度槽"><img src="assets/diagrams/dx-slot.svg" width="464" height="366" alt="没用 q、加 q 减 q、加 q、加根号 q，四次梯度依次是 None、零、一、正无穷。" /></figure>
+<p><strong>按路径读梯度槽</strong>原损失只依赖那两个参数。四次都把 q 设成零，只换它与损失的连接。</p>
+</div>
+<div class="rag-step" style="--at:0s">
+<figure class="diagram" id="dx-slot-1" title="1 / 4　没有走过这条路"><img src="assets/diagrams/dx-slot-1.svg" width="464" height="366" alt="没有连接到 q 的反向边，梯度槽保持 None。" /></figure>
+<p><strong>没有走过这条路</strong>原损失可以正常反传，却没用到 q。清空以后，没有东西写回这个槽。</p>
+</div>
+<div class="rag-step" style="--at:5s">
+<figure class="diagram" id="dx-slot-2" title="2 / 4　走了两条，彼此抵消"><img src="assets/diagrams/dx-slot-2.svg" width="464" height="366" alt="正一和负一两条反向贡献汇入 q.grad，得到零。" /></figure>
+<p><strong>走了两条，彼此抵消</strong>这里确实算了两份梯度。结果为零不能证明断图。</p>
+</div>
+<div class="rag-step" style="--at:10s">
+<figure class="diagram" id="dx-slot-3" title="3 / 4　只留正的那条"><img src="assets/diagrams/dx-slot-3.svg" width="464" height="366" alt="删去负支路，q 的值仍为零，梯度变为一。" /></figure>
+<p><strong>只留正的那条</strong>函数值和变化率不是同一个数。只看原损失的末位小数，完全察觉不到这次改动。</p>
+</div>
+<div class="rag-step" style="--at:15s">
+<figure class="diagram" id="dx-slot-4" title="4 / 4　换成开方支路"><img src="assets/diagrams/dx-slot-4.svg" width="464" height="366" alt="对 q 开平方的路径传回正无穷。" /></figure>
+<p><strong>换成开方支路</strong>这回既不是空栏，也不是正常的非零梯度。先停在这个节点，别把它混进全局范数。</p>
+</div>
+</div>
+</form>
 
-只统计一个总范数会把这些差别压扁。模型有条件分支时，某些参数在当前批次没有梯度可能符合设计；稠密路径中本该使用的参数突然全为 `None` 则值得追踪。不能用“把所有 None 变成零”来消除警报。
+本案要更新的是两个参数，不是探针。检查时对照「本批应该用到谁」的名单。冻结、条件分支未走、还没反向、清零太早、意外断图，都可能留下空栏。零还可能来自遮挡、饱和或低精度下溢。把空栏全填成零会改变某些优化器的行为，已有动量或衰减可能继续推参数。
 
-### 每层至少把尺寸与尺度分开
+非叶子中间量默认不留 `.grad`；要观察它，须事先保留，或直接向 `torch.autograd.grad` 要返回值，后者不负责累积到 `.grad`。[第 2 讲 60:16–62:08：保留中间梯度](#/c/stanford-cs336-2026/lec/lec02?v=draft&section=retain) · [反向传播：空槽和跳过更新](#/c/stanford-cs336-2026/lec/bridge03?v=notes&section=bp-skip)
 
-对第 $k$ 组参数，定义
+## 5. 同样是八次平局，怎么得到长度 10？
+
+撤掉探针。给这张纸上的模型装两个旋钮。第一个参数离 1 的偏移叫 $x$，第二个离 2 的偏移叫 $y$。起点两个偏移都是 0。「茶」的分数固定为 0，「水」的分数按位置取：
+
+| 位置 | 甲的两题 | 乙的前四题 | 乙的后两题 |
+| --- | ---: | ---: | ---: |
+| 「水」的分数 | $48x$ | $16y$ | $32y$ |
+
+这是按位置预先规定的灵敏度，不拿目标当输入。所有题在起点都给「水」一半概率。把它的分数稍微抬高，正确答案「茶」的损失就会上升。**先猜：** 甲只有两题，贡献一定比乙小三倍吗？
+
+<form class="rag-reel" id="dx-slope" tabindex="-1" aria-labelledby="dx-slope-title">
+<div class="rag-toolbar">
+<strong id="dx-slope-title">每题都损失 ln 2，为什么推力不一样？</strong>
+<button type="reset" class="btn">全图</button>
+<div class="rag-controls">
+<div class="rag-initial"><button type="button" disabled>上一步</button><label class="rag-action rag-start"><input type="radio" name="seek" value="start" />播放</label><label><input type="radio" name="seek" value="hold-1" />下一步</label></div>
+<div class="rag-keys" style="--at:0s"><button type="button" disabled>上一步</button><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-1" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-1" />继续</label><label><input type="radio" name="seek" value="hold-2" />下一步</label></div>
+<div class="rag-keys" style="--at:5s"><label><input type="radio" name="seek" value="hold-1" />上一步</label><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-2" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-2" />继续</label><label><input type="radio" name="seek" value="hold-3" />下一步</label></div>
+<div class="rag-keys" style="--at:10s"><label><input type="radio" name="seek" value="hold-2" />上一步</label><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-3" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-3" />继续</label><label><input type="radio" name="seek" value="hold-4" />下一步</label></div>
+<div class="rag-keys" style="--at:15s"><label><input type="radio" name="seek" value="hold-3" />上一步</label><label class="rag-action rag-again"><input type="radio" name="seek" value="again" />重播</label><label class="rag-action rag-repeat"><input type="radio" name="seek" value="repeat" />重播</label><button type="button" disabled>下一步</button></div>
+</div>
+</div>
+<div class="rag-frames">
+<div class="rag-overview">
+<figure class="diagram" id="dx-slope-full" title="按列从上往下算"><img src="assets/diagrams/dx-slope.svg" width="464" height="366" alt="八个水分数的斜率分别为两份 48、四份 16 和两份 32，减半后两组和为 48 与 64，再各除 8。" /></figure>
+<p><strong>按列从上往下算</strong>上面是分数对相应旋钮的斜率。下面先换成损失的斜率，再把每题的贡献放回同一个平均数。</p>
+</div>
+<div class="rag-step" style="--at:0s">
+<figure class="diagram" id="dx-slope-1" title="1 / 4　先看哪个旋钮在动"><img src="assets/diagrams/dx-slope-1.svg" width="464" height="366" alt="甲的两根柱长 48，乙有四根 16、两根 32。" /></figure>
+<p><strong>先看哪个旋钮在动</strong>只动 x，只有甲的分数变。只动 y，只有乙的分数变。柱高不是概率。</p>
+</div>
+<div class="rag-step" style="--at:5s">
+<figure class="diagram" id="dx-slope-2" title="2 / 4　从分数换成损失"><img src="assets/diagrams/dx-slope-2.svg" width="464" height="366" alt="把每题斜率乘以一半，得到 24、24、四个 8、两个 16。" /></figure>
+<p><strong>从分数换成损失</strong>目标是茶。打平时，损失对水的分数的斜率恰好是水的概率，也就是一半。</p>
+</div>
+<div class="rag-step" style="--at:10s">
+<figure class="diagram" id="dx-slope-3" title="3 / 4　分别加到两个坐标"><img src="assets/diagrams/dx-slope-3.svg" width="464" height="366" alt="甲的两份 24 相加为 48；乙的四份 8 和两份 16 相加为 64。" /></figure>
+<p><strong>分别加到两个坐标</strong>不同参数的贡献分开收集。现在得到的是总损失的梯度，还差一次除法。</p>
+</div>
+<div class="rag-step" style="--at:15s">
+<figure class="diagram" id="dx-slope-4" title="4 / 4　共用八题的分母"><img src="assets/diagrams/dx-slope-4.svg" width="464" height="366" alt="用 48 和 64 各除以 8，得到梯度的两个分量 6 和 8。" /></figure>
+<p><strong>共用八题的分母</strong>这就是平均损失的原始梯度。两个分量平方后相加是 100，开平方得到长度 10。</p>
+</div>
+</div>
+</form>
+
+<details>
+<summary>为什么乘「水」的概率？如果本来就想选水呢？</summary>
+
+令 $u$ 是水的分数，茶为 0。若目标是茶，则 $p_{\text{茶}}=1/(1+e^u)$，损失 $\ell=\ln(1+e^u)$，所以
 
 $$
-\begin{aligned}
-G_k&=\|g_k\|_2,\\
-R_k&=G_k/\sqrt{n_k},\\
-U_k&=\frac{\|\Delta\theta_k\|_2}
-{\|\theta_k\|_2+\varepsilon}.
-\end{aligned}
+\frac{\partial\ell}{\partial u}=\frac{e^u}{1+e^u}=p_{\text{水}}.
 $$
 
-$n_k$ 是该组参数元素数；$R_k$ 是梯度 RMS，便于避免仅因大矩阵元素多就把它判为“梯度更不稳”。$\Delta\theta_k$ 则是更新前后参数差，不是原始梯度。比较 $U_k$ 时，零初始化或极小参数范数会让分母敏感，应单列解释，不设普遍阈值。
+若目标是水，损失再减一个 $u$，斜率就成了 $p_{\text{水}}-1$。两种目标在平局时损失相等，斜率却正好相反。这也是为什么先核对标签，不能只看损失曲线。上式用于推导，不建议用朴素指数处理极值。
 
-这三者回答不同问题：$G_k$ 看该组总梯度量级，$R_k$ 看每元素尺度，$U_k$ 看实际参数变化相对现有参数的大小。自适应优化器、历史状态、衰减与学习率都会让“梯度大”和“更新大”不完全同步；详细动态见 [ext02](#/c/stanford-cs336-2026/lec/ext02?v=notes)。
+</details>
 
-观测时要注明是 **scaled/unscaled、裁剪前/裁剪后、微批/有效批次** 的梯度。把这些阶段混到同一曲线上，曲线跳变本身就没有可解释性。共享参数也只能作为同一份参数统计一次，不按引用次数重复计入范数。
+### 大层的总范数更大，就更危险？
 
-### 何时使用 anomaly detection？
+换一个观察口径。把刚才的 $(6,8)$ 看成一组梯度，再造一个有四对同样数值的组。只增加元素数，哪一个读数应该不变？
 
-当问题已缩小但具体反向节点不明时，可临时启用 `torch.autograd.detect_anomaly()`，并让相关**前向和反向都处于检测上下文**，以保留失败反向对应的前向调用线索。默认 `check_nan=True` 针对反向产生的 `NaN` 报错；不要把它当成捕获所有 `inf`、语义错误或不良训练动态的万能检查器。
+<form class="rag-reel" id="dx-rms" tabindex="-1" aria-labelledby="dx-rms-title">
+<div class="rag-toolbar">
+<strong id="dx-rms-title">四倍的元素，等于四倍的梯度强度吗？</strong>
+<button type="reset" class="btn">全图</button>
+<div class="rag-controls">
+<div class="rag-initial"><button type="button" disabled>上一步</button><label class="rag-action rag-start"><input type="radio" name="seek" value="start" />播放</label><label><input type="radio" name="seek" value="hold-1" />下一步</label></div>
+<div class="rag-keys" style="--at:0s"><button type="button" disabled>上一步</button><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-1" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-1" />继续</label><label><input type="radio" name="seek" value="hold-2" />下一步</label></div>
+<div class="rag-keys" style="--at:5s"><label><input type="radio" name="seek" value="hold-1" />上一步</label><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-2" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-2" />继续</label><label><input type="radio" name="seek" value="hold-3" />下一步</label></div>
+<div class="rag-keys" style="--at:10s"><label><input type="radio" name="seek" value="hold-2" />上一步</label><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-3" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-3" />继续</label><label><input type="radio" name="seek" value="hold-4" />下一步</label></div>
+<div class="rag-keys" style="--at:15s"><label><input type="radio" name="seek" value="hold-3" />上一步</label><label class="rag-action rag-again"><input type="radio" name="seek" value="again" />重播</label><label class="rag-action rag-repeat"><input type="radio" name="seek" value="repeat" />重播</label><button type="button" disabled>下一步</button></div>
+</div>
+</div>
+<div class="rag-frames">
+<div class="rag-overview">
+<figure class="diagram" id="dx-rms-full" title="用同一把尺量总量和每个数"><img src="assets/diagrams/dx-rms.svg" width="464" height="366" alt="两组的二范数分别为 10 和 20，每元素均方根都约 7.07。" /></figure>
+<p><strong>用同一把尺量总量和每个数</strong>蓝条是整组长度，绿条是每元素的均方根。各组的数值模式一样，只有组的尺寸不同。</p>
+</div>
+<div class="rag-step" style="--at:0s">
+<figure class="diagram" id="dx-rms-1" title="1 / 4　先放一对"><img src="assets/diagrams/dx-rms-1.svg" width="464" height="366" alt="6 和 8 的平方和是 100，总范数为 10。" /></figure>
+<p><strong>先放一对</strong>这里有两个标量，不是一个。求均方根要用元素数，不用参数张量的个数。</p>
+</div>
+<div class="rag-step" style="--at:5s">
+<figure class="diagram" id="dx-rms-2" title="2 / 4　第二对入列"><img src="assets/diagrams/dx-rms-2.svg" width="464" height="366" alt="两对重复，平方和 200，范数约 14.14。" /></figure>
+<p><strong>第二对入列</strong>再添两个一样的数，平方和翻倍，范数没有翻倍。</p>
+</div>
+<div class="rag-step" style="--at:10s">
+<figure class="diagram" id="dx-rms-3" title="3 / 4　凑齐四对"><img src="assets/diagrams/dx-rms-3.svg" width="464" height="366" alt="四对共八个数，平方和 400，范数 20。" /></figure>
+<p><strong>凑齐四对</strong>只看蓝条，很容易把尺寸变大误读成单个元素异常。</p>
+</div>
+<div class="rag-step" style="--at:15s">
+<figure class="diagram" id="dx-rms-4" title="4 / 4　换成每个元素的尺度"><img src="assets/diagrams/dx-rms-4.svg" width="464" height="366" alt="用 20 除以根号 8 得 7.07，与第一组相同。" /></figure>
+<p><strong>换成每个元素的尺度</strong>比较同一阶段的梯度，再加上零值比例、极端位置和实际参数变化。不能只按总长度给层排危险等级。</p>
+</div>
+</div>
+</form>
 
-它有明显额外开销，适合缩小后的故障片段，不适合未经说明地常开后再报告训练吞吐。有限值检查、形状/轴检查仍各有职责。
+<details>
+<summary>总范数、均方根、实际更新比，分别记什么？</summary>
 
-## 6. 用方向导数核对梯度，而不是逐个扰动百万参数
-
-对很小、平滑、确定的函数 $f$，选单位方向 $d$。自动微分给出的梯度应满足
+对第 $k$ 组，$n_k>0$ 为元素数。共享参数只按同一份参数计一次。设 $g_k$ 为这组在指定阶段的梯度，$\Delta\theta_k$ 为更新后减更新前的参数差：
 
 $$
-\begin{aligned}
-q_{\mathrm{AD}}&=\nabla f(x)^\top d,\\
-q_{\mathrm{FD}}&=\frac{f(x+hd)-f(x-hd)}{2h}.
-\end{aligned}
+G_k=\|g_k\|_2,\qquad R_k=G_k/\sqrt{n_k},\qquad
+U_k=\frac{\|\Delta\theta_k\|_2}{\|\theta_{k,\text{前}}\|_2+\varepsilon}.
 $$
 
-中心差分在足够平滑时具有 $O(h^2)$ 截断误差；$h$ 太小又会放大减法消去和舍入。应在合理的几个步长上观察趋势，而不是选一个极小 $h$ 就认为它是精确真值。不可微点、随机 Dropout、不同分支或离散采样都会破坏简单比较的前提。
+$R_k$ 就是先把每个数平方、取平均、再开方；对普通激活也能这样量。$U_k$ 里的小正数只是保护分母。接近零初始化时单报绝对位移，不设统一比率阈值。本例忽略这项小修正，起点长度 $\sqrt5$，两次实际更新比分别约 0.224 和 0.00224。
 
-独立 CPU 微例 B，只验证一个自拟四次多项式的导数，不实现任何作业算子：
+有限元素也可能在平方或求和时溢出。例如两个 $10^{20}$ 的二范数约为 $1.4142\times10^{20}$，能用 FP32 近似表示，但直接在 FP32 里平方已经过大。小样本对照要在归约**之前**提高精度；把已经溢出的范数转成双精度没有用。
+
+</details>
+
+## 6. 反向写得对吗？只往一个方向推一下
+
+让第一个参数增加 $0.6h$，第二个减少 $0.8h$，这就是沿单位方向 $d=(0.6,-0.8)$ 走一小步。刚才算出的梯度预测：损失对这一步的斜率是 $6\times0.6-8\times0.8=-2.8$。向前走一点，应该变小。
+
+独立核对只需要两次函数值：从同一个起点向前和向后各走 $h$，把两端的损失差除以 $2h$。这叫**中心差分**。八道题在平局处特别对称，误差不明显。仍用同一个起点和方向，先换一个弯得更明显的测试函数 $f(a,b)=(a^2+b^2)^2$。步子越小，结果一定越好吗？
+
+<form class="rag-reel" id="dx-probe" tabindex="-1" aria-labelledby="dx-probe-title">
+<div class="rag-toolbar">
+<strong id="dx-probe-title">两次前向，能不能验出一个方向的梯度？</strong>
+<button type="reset" class="btn">全图</button>
+<div class="rag-controls">
+<div class="rag-initial"><button type="button" disabled>上一步</button><label class="rag-action rag-start"><input type="radio" name="seek" value="start" />播放</label><label><input type="radio" name="seek" value="hold-1" />下一步</label></div>
+<div class="rag-keys" style="--at:0s"><button type="button" disabled>上一步</button><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-1" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-1" />继续</label><label><input type="radio" name="seek" value="hold-2" />下一步</label></div>
+<div class="rag-keys" style="--at:5s"><label><input type="radio" name="seek" value="hold-1" />上一步</label><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-2" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-2" />继续</label><label><input type="radio" name="seek" value="hold-3" />下一步</label></div>
+<div class="rag-keys" style="--at:10s"><label><input type="radio" name="seek" value="hold-2" />上一步</label><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-3" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-3" />继续</label><label><input type="radio" name="seek" value="hold-4" />下一步</label></div>
+<div class="rag-keys" style="--at:15s"><label><input type="radio" name="seek" value="hold-3" />上一步</label><label class="rag-action rag-again"><input type="radio" name="seek" value="again" />重播</label><label class="rag-action rag-repeat"><input type="radio" name="seek" value="repeat" />重播</label><button type="button" disabled>下一步</button></div>
+</div>
+</div>
+<div class="rag-frames">
+<div class="rag-overview">
+<figure class="diagram" id="dx-probe-full" title="用已知答案校准尺子"><img src="assets/diagrams/dx-probe.svg" width="464" height="366" alt="四次中心差分分别约为负 21、负 20.04、负 20.0004 和零。" /></figure>
+<p><strong>用已知答案校准尺子</strong>这次解析斜率是 −20。全图比较斜率大小；播放时横轴是沿方向 d 挪动的距离，纵轴是函数值。</p>
+</div>
+<div class="rag-step" style="--at:0s">
+<figure class="diagram" id="dx-probe-1" title="1 / 4　先跨一大步"><img src="assets/diagrams/dx-probe-1.svg" width="464" height="366" alt="横坐标负 0.5 和正 0.5 的两个绿点相距一整步，连线斜率为负 21。" /></figure>
+<p><strong>先跨一大步</strong>蓝色曲线在两端弯曲。绿线连的是两次采样，紫虚线是起点的切线。</p>
+</div>
+<div class="rag-step" style="--at:5s">
+<figure class="diagram" id="dx-probe-2" title="2 / 4　把两点向中间挪"><img src="assets/diagrams/dx-probe-2.svg" width="464" height="366" alt="两端改成负 0.1 与正 0.1，差分斜率变为负 20.04。" /></figure>
+<p><strong>把两点向中间挪</strong>这次读数接近切线。若左右两次换了数据、掩码或随机分支，连线就不再属于同一条曲线。</p>
+</div>
+<div class="rag-step" style="--at:10s">
+<figure class="diagram" id="dx-probe-3" title="3 / 4　再靠近十倍"><img src="assets/diagrams/dx-probe-3.svg" width="464" height="366" alt="在正负 0.01 取样，斜率约负 20.0004。" /></figure>
+<p><strong>再靠近十倍</strong>缩小间距确实有用，但要看连续几个步长的趋势，不用最小步长当真值。</p>
+</div>
+<div class="rag-step" style="--at:15s">
+<figure class="diagram" id="dx-probe-4" title="4 / 4　小到连输入都没动"><img src="assets/diagrams/dx-probe-4.svg" width="464" height="366" alt="步长十的负十八次方，双精度下两个扰动点重合，分子变为零。" /></figure>
+<p><strong>小到连输入都没动</strong>这次算出的零不能推翻自动微分。先检查两次输入在机器里是否真的不同。</p>
+</div>
+</div>
+</form>
+
+<details>
+<summary>复算两条斜率，再用 CPU 对照四次函数</summary>
+
+在光滑、确定的邻域内，比较
+
+$$
+q_{\rm AD}=\nabla f(\theta)^\top d,\qquad
+q_{\rm FD}=\frac{f(\theta+hd)-f(\theta-hd)}{2h}.
+$$
+
+中心差分在三阶导数有界等条件下有 $O(h^2)$ 截断误差。四次函数在 $(1,2)$ 的值是 25，梯度是 $(20,40)$。沿 $d$ 移动 $u$，函数变为 $(5-2u+u^2)^2$，所以中心差分在精确算术下等于 $-20-4h^2$。八题原例则利用 $\ln(1+e^u)-\ln(1+e^{-u})=u$，正负两端相减恰好抵消偶次部分，得到前面的 $-2.8$。
 
 ```python
 import torch
@@ -163,163 +505,312 @@ f = lambda q: q.square().sum().square()
 (g,) = torch.autograd.grad(f(x), x)
 with torch.no_grad():
     h = 1e-4
-    finite_difference = (f(x + h * d) - f(x - h * d)) / (2 * h)
+    fd = (f(x + h * d) - f(x - h * d)) / (2 * h)
 print(g.tolist())
-print(f"{torch.dot(g, d).item():.6f} {finite_difference.item():.6f}")
+print(f"{torch.dot(g, d).item():.6f} {fd.item():.6f}")
 ```
 
-解析值：$f(x)=25$、$\nabla f(x)=(20,40)$、方向导数为−20。预期第一行是 `[20.0, 40.0]`，第二行打印两个 `-20.000000`；核对数值可用绝对误差 $10^{-5}$，不要求所有浮点位相同。通过一次方向检查也只提供这个点和这个方向的证据，不证明整个实现处处正确。
+输出为 `[20.0, 40.0]` 和 `-20.000000 -20.000000`，这里可用 $10^{-5}$ 的绝对误差对照。不同方向可能暴露不同错误；一个方向投影相同，不能证明整个梯度都对。跨过不可微点、换了离散分支、撒了不同的 dropout 掩码，都会破坏简单比较的前提。
 
-## 7. 梯度裁剪：限制有限梯度，不是修复 `NaN`
+</details>
 
-把所有待更新参数的梯度逻辑上连接为一个向量 $g$，全局二范数为
+## 7. 损失相同，为什么合并以后方向反了？
 
-$$
-\begin{aligned}
-G&=\sqrt{\sum_k\sum_i g_{k,i}^2},\\
-\widetilde g&=\alpha g.
-\end{aligned}
-$$
+回到八道题。把甲的总梯度除以甲的两题，得到 $(24,0)$；把乙的总梯度除以乙的六题，得到 $(0,32/3)$。两份平均损失都是 $\ln 2$。既然看起来一样，直接把两个平均梯度各取一半呢？
 
-理想的范数裁剪规定：$G\le M$ 时 $\alpha=1$；$G>M$ 时 $\alpha=M/G$，其中 $M>0$ 是阈值。这对非零梯度做统一缩放，保留整体方向。实现可在分母加入小 $\varepsilon$ 防止除零，使裁剪后范数略小于阈值；不要把微小差异当作另一个优化算法。
+<form class="rag-reel" id="dx-weight" tabindex="-1" aria-labelledby="dx-weight-title">
+<div class="rag-toolbar">
+<strong id="dx-weight-title">平分给两批，还是平分给八道题？</strong>
+<button type="reset" class="btn">全图</button>
+<div class="rag-controls">
+<div class="rag-initial"><button type="button" disabled>上一步</button><label class="rag-action rag-start"><input type="radio" name="seek" value="start" />播放</label><label><input type="radio" name="seek" value="hold-1" />下一步</label></div>
+<div class="rag-keys" style="--at:0s"><button type="button" disabled>上一步</button><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-1" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-1" />继续</label><label><input type="radio" name="seek" value="hold-2" />下一步</label></div>
+<div class="rag-keys" style="--at:5s"><label><input type="radio" name="seek" value="hold-1" />上一步</label><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-2" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-2" />继续</label><label><input type="radio" name="seek" value="hold-3" />下一步</label></div>
+<div class="rag-keys" style="--at:10s"><label><input type="radio" name="seek" value="hold-2" />上一步</label><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-3" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-3" />继续</label><label><input type="radio" name="seek" value="hold-4" />下一步</label></div>
+<div class="rag-keys" style="--at:15s"><label><input type="radio" name="seek" value="hold-3" />上一步</label><label class="rag-action rag-again"><input type="radio" name="seek" value="again" />重播</label><label class="rag-action rag-repeat"><input type="radio" name="seek" value="repeat" />重播</label><button type="button" disabled>下一步</button></div>
+</div>
+</div>
+<div class="rag-frames">
+<div class="rag-overview">
+<figure class="diagram" id="dx-weight-full" title="把同一方向当试纸"><img src="assets/diagrams/dx-weight.svg" width="464" height="366" alt="按目标权重为二比六，投影负 2.8；按批权重为四比四，投影约正 2.93。" /></figure>
+<p><strong>把同一方向当试纸</strong>上面的八格代表总权重分成八份，不是八个新样本。绿色给甲，紫色给乙。下面量合并后的两个梯度分量。</p>
+</div>
+<div class="rag-step" style="--at:0s">
+<figure class="diagram" id="dx-weight-1" title="1 / 4　先只听甲的"><img src="assets/diagrams/dx-weight-1.svg" width="464" height="366" alt="八份权重全给甲，梯度为 24 和 0。" /></figure>
+<p><strong>先只听甲的</strong>甲的两题都只影响第一个参数。若只优化甲的均值，乙不会有贡献。</p>
+</div>
+<div class="rag-step" style="--at:5s">
+<figure class="diagram" id="dx-weight-2" title="2 / 4　两批各分一半"><img src="assets/diagrams/dx-weight-2.svg" width="464" height="366" alt="权重分成四份与四份，合并梯度为 12 和约 5.33。" /></figure>
+<p><strong>两批各分一半</strong>短批里每道题都比长批里的一道题重要三倍。这是一套不同的目标。</p>
+</div>
+<div class="rag-step" style="--at:10s">
+<figure class="diagram" id="dx-weight-3" title="3 / 4　改成逐题等权"><img src="assets/diagrams/dx-weight-3.svg" width="464" height="366" alt="把两份权重从甲移给乙，梯度变成 6 和 8。" /></figure>
+<p><strong>改成逐题等权</strong>甲有八题中的两题，只拿四分之一。乙拿四分之三。现在与一次算完八题相同。</p>
+</div>
+<div class="rag-step" style="--at:15s">
+<figure class="diagram" id="dx-weight-4" title="4 / 4　向同一方向投影"><img src="assets/diagrams/dx-weight-4.svg" width="464" height="366" alt="蓝箭头指负方向，橙箭头指正方向，读数分别为负 2.8 和约正 2.93。" /></figure>
+<p><strong>向同一方向投影</strong>横轴是沿 d 的有符号斜率，中央为零。两套目标连应该升还是降都没说到一起，损失数字却一模一样。</p>
+</div>
+</div>
+</form>
 
-例如 $g=(3,4)$，$G=5$，阈值 $M=2$，理想结果为 $(1.2,1.6)$。逐元素截断到 $[-2,2]$ 会得到 $(2,2)$，既不是同一个范数限制，也改变了方向。
-
-应记录**裁剪前**的范数与发生裁剪的比例；只看裁剪后每次都接近 $M$，会掩盖原梯度正在逐渐失控。总是触发裁剪可能来自任务尺度、分母、异常数据或超参数，不能只得出“阈值需要再小一点”。
-
-PyTorch 的 `clip_grad_norm_` 在原地修改梯度，并返回所计算的总范数；可启用 `error_if_nonfinite=True` 在总范数非有限时明确报错。这个 API 说明用于理解行为，**不是允许在要求从零实现的 A1 组件中直接调用它**。`inf` 或 `NaN` 不是一个正常的“大梯度”，裁剪也不能恢复已经丢失的数学信息。
-
-## 8. 梯度累积：先让目标函数相同，再谈“大批次等价”
-
-第 $i$ 个微批有 $n_i$ 个有效目标，平均损失为
-
-$$
-L_i=\frac{1}{n_i}\sum_{j=1}^{n_i}\ell_{ij}.
-$$
-
-希望优化这一整个有效批次的 token 平均损失时，必须有
-
-$$
-\begin{aligned}
-N&=\sum_i n_i>0,\\
-L&=\sum_i\frac{n_i}{N}L_i,\\
-\nabla L&=\sum_i\frac{n_i}{N}\nabla L_i.
-\end{aligned}
-$$
-
-因此“每个微批 loss 除以微批数 $K$”只在 $n_i$ 全相同时对应这个目标。不等长、padding、选择性计分或最后一个不完整窗口，都可能使它不成立。
-
-自拟标量检查：两个微批有效数为2、6，平均损失的某个梯度分量为1、3。正确贡献是 $2/8\times1+6/8\times3=2.5$；简单平均是2，已经优化了另一套权重。分母错误不会被自动微分发现，因为框架会忠实求出你写下的错误目标的导数。
-
-“大批次等价”还要求参数在这些微批之间不更新、目标可加，并正确处理批次依赖与随机性。像依赖当前批次统计的模块，拆分微批可能改变前向函数；即使数学目标相同，浮点归约路径和随机实现也不承诺逐位一致。
-
-### 为什么要先累积，再裁剪一次？
-
-裁剪是非线性操作，通常有
-
-$$
-\begin{aligned}
-&\operatorname{clip}(g_1+g_2)\\
-&\quad\ne\operatorname{clip}(g_1)
-+\operatorname{clip}(g_2).
-\end{aligned}
-$$
-
-把已经按目标正确加权的两份贡献设为 $(6,0)$ 和 $(0,8)$，阈值为5：
-
-- 先相加得 $(6,8)$，范数10，再裁剪得 $(3,4)$。
-- 各自裁剪得 $(5,0)$ 与 $(0,5)$，相加为 $(5,5)$，范数还大于5。
-
-所以若目标是限制**一次参数更新所用的全局梯度**，应在该有效批次累积完之后裁剪，而不是每个微批各裁一次。每个微批清梯度或更新优化器，也分别改变了累积结果或优化轨迹。
-
-## 9. 混合精度：两个机制、一个不可乱的顺序
-
-`autocast` 与 loss scaling 解决不同问题：
-
-- **autocast** 根据算子选择计算 dtype；不等于把所有参数、状态与运算统一变成16位。
-- **loss scaling** 将标量目标乘上 $s>0$，使反向信号在低精度中更不易下溢。在实数算术中，$\nabla(sL)=s\nabla L$，更新前需去掉这个尺度。
-
-Scaling 不能修复已经溢出的前向，也不会提升低精度尾数精度。使用 BF16、FP16 或其他方案时，是否需要 scaler 取决于实际范围与实现，不能仅由“混合精度”四个字断言。
-
-在普通**单优化器**、带梯度累积和范数裁剪的流程中，关键顺序如下：
-
-| 次序 | 操作语义 | 不能提前做什么 |
-| --- | --- | --- |
-| 1 | 为整个有效批次清梯度；确定分母 | 不在每个微批清掉旧贡献 |
-| 2 | 每个微批前向并形成正确加权的目标 | 不把各微批都当成完整平均目标 |
-| 3 | 用同一个 scale 反向，累积 scaled 梯度 | 不在中途改变 scale 或去缩放 |
-| 4 | 所有贡献到齐后，对该优化器去缩放一次 | 不重复 `unscale_`，也不再混入 scaled 梯度 |
-| 5 | 检查/记录未缩放、裁剪前的梯度，再作裁剪 | 不对带 scale 的值套原阈值 |
-| 6 | 由 scaler 的 step 机制决定调用或跳过优化器更新 | 不绕过检测后直接无条件更新 |
-| 7 | 更新 scale，记录真实更新状态，进入下一窗口 | 调度/步数推进必须遵守声明的时钟 |
-
-PyTorch 文档建议 autocast 包围前向与损失计算，不推荐把 backward 也置于 autocast 区域。反向会按相关前向所选的 dtype 运行；不能期待在反向外层临时开 autocast 就重写已有前向的数值信息。
-
-### 两个可手算的顺序错误
-
-**在去缩放前裁剪。** 真正梯度 $g=(3,4)$，$s=100$，阈值5。对 scaled 梯度 $(300,400)$ 裁成 $(3,4)$，再除100，得到 $(0.03,0.04)$；本来无需明显缩小的梯度被缩小了100倍。
-
-**累积到一半去缩放。** 第一微批已去缩放得到 $g_1$，第二微批又加入 $s g_2$，缓冲区变为 $g_1+s g_2$。最后再除 $s$ 得到 $g_1/s+g_2$，不等于目标 $g_1+g_2$。所以 scale 与是否去缩放必须在同一有效窗口内一致。
-
-检测到非有限梯度后跳过更新，是 scaler 的数值保护，不证明根因已解决。应保留该批次与失败阶段信息；持续跳步、scale 持续下降或 loss 异常，都应返回前面的证据链定位。
-
-## 10. 一个可执行的诊断决策顺序
-
-这是一套检查问题的顺序，不是新的训练框架：
-
-1. **目标或轴不明？** 先手写一个位置的前缀、目标和分母；停止讨论学习率。
-2. **输入已有非有限值？** 追到数据或参数来源；不要让后续替换值隐藏问题。
-3. **前向首次异常？** 缩小到该算子，检查定义域、掩码、极端值和计算 dtype。
-4. **前向正常、反向异常？** 查局部导数奇点、非法路径与图的连接；必要时用 anomaly detection 和小型高精度方向对照。
-5. **梯度存在且有限，但尺度异常？** 核对有效目标权重、累积阶段、scale 和裁剪阶段，再看逐层分布。
-6. **梯度正常、更新异常？** 对照实际参数差，转到优化器状态、学习率和调度器分析，而不是重新归罪于 autograd。
-
-在固定的小反例上只改变一个因素，记录前后证据。这个流程不要求先购买 GPU 或下载完整训练集；它也不把 CPU 微例通过包装成官方模型训练成功。
-
-## 11. 自测
+所以差分也要选对参照。对写错的「批均值再平均」做自动微分和差分，两者完全可以一致。**要查分母，就把独立的八题逐题平均当参照。** [第 2 讲 72:10–73:20：为什么先积累再更新](#/c/stanford-cs336-2026/lec/lec02?v=draft&section=accumulate) · [另一组不等长微批](#/c/stanford-cs336-2026/lec/lec02?v=notes&section=micro-split)
 
 <details>
-<summary>1. loss 有限，但一个参数梯度为 inf，能排除数学定义问题吗？</summary>
+<summary>变长、空微批和最后一个不足窗口怎么算？</summary>
 
-不能。$\sqrt{x}$ 在0的例子就是有限前向值和无界导数。还要考虑被最终掩码遮住、却已记录在反向图里的非法中间运算。
+令第 $i$ 个非空微批有 $n_i$ 个有效目标，均值 $L_i=\sum_j\ell_{ij}/n_i$。有效集合不依赖参数，且 $N=\sum_i n_i>0$ 时：
+
+$$
+L=\sum_i\frac{n_i}{N}L_i,\qquad
+\nabla L=\sum_i\frac{n_i}{N}\nabla L_i.
+$$
+
+空微批没有自己的均值，可按约定只累计非空贡献。末窗要用真实 $N$。只有各批有效数相同，按微批数平分才普遍等价。另拿一个分量检查：有效数 2、6，两个均值的斜率是 1、3，逐题等权为 $(2+18)/8=2.5$，逐批等权是 2。上图误算的投影是 $0.6\times12-0.8\times16/3=44/15$。
+
+这些等式还要求在相同参数处计算、目标可加。不在微批之间更新或清空梯度；若模块依赖批统计、随机选择不同，拆批可能已经改变前向函数。即使数学等价，浮点归约也不保证逐位相同。
+
+</details>
+
+## 8. 把每一份都裁到 5 以内，总和还会超吗？
+
+现在甲、乙按八题分母折算好的贡献是 $(6,0)$ 和 $(0,8)$。限制一次更新的梯度长度，意思是给**合起来的整根箭头**规定一个最大长度。先画出两份贡献，再选在哪里动剪刀。
+
+<form class="rag-reel" id="dx-clip" tabindex="-1" aria-labelledby="dx-clip-title">
+<div class="rag-toolbar">
+<strong id="dx-clip-title">先合后裁，还是先裁后合？</strong>
+<button type="reset" class="btn">全图</button>
+<div class="rag-controls">
+<div class="rag-initial"><button type="button" disabled>上一步</button><label class="rag-action rag-start"><input type="radio" name="seek" value="start" />播放</label><label><input type="radio" name="seek" value="hold-1" />下一步</label></div>
+<div class="rag-keys" style="--at:0s"><button type="button" disabled>上一步</button><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-1" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-1" />继续</label><label><input type="radio" name="seek" value="hold-2" />下一步</label></div>
+<div class="rag-keys" style="--at:5s"><label><input type="radio" name="seek" value="hold-1" />上一步</label><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-2" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-2" />继续</label><label><input type="radio" name="seek" value="hold-3" />下一步</label></div>
+<div class="rag-keys" style="--at:10s"><label><input type="radio" name="seek" value="hold-2" />上一步</label><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-3" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-3" />继续</label><label><input type="radio" name="seek" value="hold-4" />下一步</label></div>
+<div class="rag-keys" style="--at:15s"><label><input type="radio" name="seek" value="hold-3" />上一步</label><label class="rag-action rag-again"><input type="radio" name="seek" value="again" />重播</label><label class="rag-action rag-repeat"><input type="radio" name="seek" value="repeat" />重播</label><button type="button" disabled>下一步</button></div>
+</div>
+</div>
+<div class="rag-frames">
+<div class="rag-overview">
+<figure class="diagram" id="dx-clip-full" title="盯住箭头尖和蓝色边界"><img src="assets/diagrams/dx-clip.svg" width="464" height="366" alt="半径 5 的圆弧上有点 3、4，分别裁剪后的和 5、5 却在圆外。" /></figure>
+<p><strong>盯住箭头尖和蓝色边界</strong>这里只画第一象限。蓝弧上每个点到原点的距离都是 5，弧内才满足限制。</p>
+</div>
+<div class="rag-step" style="--at:0s">
+<figure class="diagram" id="dx-clip-1" title="1 / 4　沿两个坐标接起来"><img src="assets/diagrams/dx-clip-1.svg" width="464" height="366" alt="先沿横轴走 6，再竖直走 8，合向量长度是 10。" /></figure>
+<p><strong>沿两个坐标接起来</strong>两份贡献已经按有效目标加权。虚线从原点指向它们的和。</p>
+</div>
+<div class="rag-step" style="--at:5s">
+<figure class="diagram" id="dx-clip-2" title="2 / 4　整根缩成一半"><img src="assets/diagrams/dx-clip-2.svg" width="464" height="366" alt="两个分量同时缩小一半，尖端落在 3、4。" /></figure>
+<p><strong>整根缩成一半</strong>方向不变，长度刚好是 5。这里用理想裁剪，忽略实现中的小修正。</p>
+</div>
+<div class="rag-step" style="--at:10s">
+<figure class="diagram" id="dx-clip-3" title="3 / 4　退回去，分开裁"><img src="assets/diagrams/dx-clip-3.svg" width="464" height="366" alt="横向的 6 缩成 5，纵向的 8 也缩成 5，拼起来到达 5、5。" /></figure>
+<p><strong>退回去，分开裁</strong>每一小段单独看都合规。可两段用了不同的缩放倍数，合起来并没有落在弧上。</p>
+</div>
+<div class="rag-step" style="--at:15s">
+<figure class="diagram" id="dx-clip-4" title="4 / 4　从同一个原点比"><img src="assets/diagrams/dx-clip-4.svg" width="464" height="366" alt="合后裁长 5，分开裁再相加长约 7.07，两箭头方向也不同。" /></figure>
+<p><strong>从同一个原点比</strong>即使再补一次总裁剪，也只能把橙箭头拉短，不能把它转回绿色方向。</p>
+</div>
+</div>
+</form>
+
+本案两次都应该对同一份完整梯度裁一次。真实日志要同时保留**裁剪前**的范数、触发比例和裁剪后值。只记最后的 5，看不出原来是 10 还是 1000。频繁触发时，先查数据、任务尺度和分母，不急着再降阈值。
+
+<details>
+<summary>全局二范数、逐元素截断和框架返回值</summary>
+
+把各组有限梯度视作一根长向量，$G^2=\sum_k\sum_i g_{k,i}^2$。阈值 $M>0$；理想规则在 $G\le M$ 时原样保留，否则统一乘 $M/G$。非零方向得以保留。$g=(3,4)$、$M=2$ 时变为 $(1.2,1.6)$；逐元素截到 $[-2,2]$ 却会得到 $(2,2)$，长度为 $\sqrt8$，方向也变了。
+
+PyTorch 的 `clip_grad_norm_` 原地改梯度，返回所算的裁剪前总范数；`error_if_nonfinite=True` 可让非有限总范数显式报错。分母加小量会让边界附近的结果略小于理想值；A1 §4.5 明列 $10^{-6}$。这些都不能把 `NaN` 或 `inf` 还原成可靠的有限梯度。框架行为用来辨认日志，作业另有从零实现的要求。
+
+</details>
+
+## 9. 放大 100 倍，应该在哪一步还原？
+
+**自动选择精度**（autocast）按算子选择计算类型。**损失缩放**（loss scaling）把标量损失乘以正数 $s$，使反向传播中的小数不那么容易下溢。前者不表示把所有状态都改为 16 位；后者不增加尾数精度，也救不回前向已经溢出的数。是否需要缩放取决于范围、算子和实现，不能只看 BF16 或 FP16 的名字。
+
+[第 2 讲 11:01–13:07：存储与计算的精度](#/c/stanford-cs336-2026/lec/lec02?v=draft&section=mixed) · [第 2 讲资料：缩放得抢在什么时候](#/c/stanford-cs336-2026/lec/lec02?v=materials&section=loss-scale)
+
+先排查一种容易混淆的错误。甲算完时立即把自己的梯度除回去，再加乙放大过的梯度，最后统一除一次。哪一份会少算？
+
+<form class="rag-reel" id="dx-window" tabindex="-1" aria-labelledby="dx-window-title">
+<div class="rag-toolbar">
+<strong id="dx-window-title">只提前还原甲，后来还能一起除吗？</strong>
+<button type="reset" class="btn">全图</button>
+<div class="rag-controls">
+<div class="rag-initial"><button type="button" disabled>上一步</button><label class="rag-action rag-start"><input type="radio" name="seek" value="start" />播放</label><label><input type="radio" name="seek" value="hold-1" />下一步</label></div>
+<div class="rag-keys" style="--at:0s"><button type="button" disabled>上一步</button><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-1" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-1" />继续</label><label><input type="radio" name="seek" value="hold-2" />下一步</label></div>
+<div class="rag-keys" style="--at:5s"><label><input type="radio" name="seek" value="hold-1" />上一步</label><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-2" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-2" />继续</label><label><input type="radio" name="seek" value="hold-3" />下一步</label></div>
+<div class="rag-keys" style="--at:10s"><label><input type="radio" name="seek" value="hold-2" />上一步</label><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-3" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-3" />继续</label><label><input type="radio" name="seek" value="hold-4" />下一步</label></div>
+<div class="rag-keys" style="--at:15s"><label><input type="radio" name="seek" value="hold-3" />上一步</label><label class="rag-action rag-again"><input type="radio" name="seek" value="again" />重播</label><label class="rag-action rag-repeat"><input type="radio" name="seek" value="repeat" />重播</label><button type="button" disabled>下一步</button></div>
+</div>
+</div>
+<div class="rag-frames">
+<div class="rag-overview">
+<figure class="diagram" id="dx-window-full" title="同一个缓冲区，单位必须一样"><img src="assets/diagrams/dx-window.svg" width="464" height="366" alt="两份都放大时是 600 和 800；只还原甲时变成 6 和 800，统一除后第一个坐标错误。" /></figure>
+<p><strong>同一个缓冲区，单位必须一样</strong>第一排两项都带着放大倍数。第二排只有乙还带着。比较最后两个坐标，能反推哪一段先混了单位。</p>
+</div>
+<div class="rag-step" style="--at:0s">
+<figure class="diagram" id="dx-window-1" title="1 / 4　甲先写入 600"><img src="assets/diagrams/dx-window-1.svg" width="464" height="366" alt="按目标加权后的甲分量是 6，乘 100 后得到 600，乙还没写入。" /></figure>
+<p><strong>甲先写入 600</strong>缩放整个损失，导数也整体放大。现在看到的梯度不是原单位。</p>
+</div>
+<div class="rag-step" style="--at:5s">
+<figure class="diagram" id="dx-window-2" title="2 / 4　中途还原甲"><img src="assets/diagrams/dx-window-2.svg" width="464" height="366" alt="缓冲区的第一项从 600 降为 6。" /></figure>
+<p><strong>中途还原甲</strong>单看这一步很合理。但准备继续往同一个槽里加贡献时，它已经不再与下一份同尺度。</p>
+</div>
+<div class="rag-step" style="--at:10s">
+<figure class="diagram" id="dx-window-3" title="3 / 4　乙仍放大 100 倍"><img src="assets/diagrams/dx-window-3.svg" width="464" height="366" alt="加入乙以后缓冲区是 6 和 800，两个坐标的单位不同。" /></figure>
+<p><strong>乙仍放大 100 倍</strong>不能再用一个公共倍数还原。若两份落在同一个坐标里，连各自占多少都分不出来。</p>
+</div>
+<div class="rag-step" style="--at:15s">
+<figure class="diagram" id="dx-window-4" title="4 / 4　手算再除一次的后果"><img src="assets/diagrams/dx-window-4.svg" width="464" height="366" alt="假想再除 100，缓冲区变成 0.06 和 8，橙线标出第一项应在 6。" /></figure>
+<p><strong>手算再除一次的后果</strong>这里只是错误算术。框架并不允许对同一优化器的一次更新重复调用去缩放接口。</p>
+</div>
+</div>
+</form>
+
+这会只削弱甲，还会改变方向，并非开头两个分量一起变小的现象。再试另一种：**先拿阈值 5 去裁放大后的梯度，再除以 100**。这回两个「5」的单位一样吗？
+
+<form class="rag-reel" id="dx-scale" tabindex="-1" aria-labelledby="dx-scale-title">
+<div class="rag-toolbar">
+<strong id="dx-scale-title">两次都裁到 5，参数为什么只动了百分之一？</strong>
+<button type="reset" class="btn">全图</button>
+<div class="rag-controls">
+<div class="rag-initial"><button type="button" disabled>上一步</button><label class="rag-action rag-start"><input type="radio" name="seek" value="start" />播放</label><label><input type="radio" name="seek" value="hold-1" />下一步</label></div>
+<div class="rag-keys" style="--at:0s"><button type="button" disabled>上一步</button><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-1" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-1" />继续</label><label><input type="radio" name="seek" value="hold-2" />下一步</label></div>
+<div class="rag-keys" style="--at:5s"><label><input type="radio" name="seek" value="hold-1" />上一步</label><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-2" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-2" />继续</label><label><input type="radio" name="seek" value="hold-3" />下一步</label></div>
+<div class="rag-keys" style="--at:10s"><label><input type="radio" name="seek" value="hold-2" />上一步</label><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-3" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-3" />继续</label><label><input type="radio" name="seek" value="hold-4" />下一步</label></div>
+<div class="rag-keys" style="--at:15s"><label><input type="radio" name="seek" value="hold-3" />上一步</label><label class="rag-action rag-again"><input type="radio" name="seek" value="again" />重播</label><label class="rag-action rag-repeat"><input type="radio" name="seek" value="repeat" />重播</label><button type="button" disabled>下一步</button></div>
+</div>
+</div>
+<div class="rag-frames">
+<div class="rag-overview">
+<figure class="diagram" id="dx-scale-full" title="先把「5」贴上单位"><img src="assets/diagrams/dx-scale.svg" width="464" height="366" alt="先还原再裁得到长度 5，先裁再还原得到 0.05，乘学习率后为 0.5 和 0.005。" /></figure>
+<p><strong>先把「5」贴上单位</strong>两条路线都从同一份梯度开始，差别只是两次操作对调。每帧右下标出满格值；等单位相同再比大小。</p>
+</div>
+<div class="rag-step" style="--at:0s">
+<figure class="diagram" id="dx-scale-1" title="1 / 4　先收齐两份"><img src="assets/diagrams/dx-scale-1.svg" width="464" height="366" alt="甲乙放大后的缓冲区为 600 和 800，长度为 1000。" /></figure>
+<p><strong>先收齐两份</strong>这次没有中途还原。甲、乙在同一个尺度上，可以统一处理。</p>
+</div>
+<div class="rag-step" style="--at:5s">
+<figure class="diagram" id="dx-scale-2" title="2 / 4　一边还原，一边先裁"><img src="assets/diagrams/dx-scale-2.svg" width="464" height="366" alt="上排先除以 100 得 10，下排把放大后的 1000 直接裁到 5。" /></figure>
+<p><strong>一边还原，一边先裁</strong>下排的 5 仍是放大后的长度。它等价于给原单位设了 0.05 的阈值。</p>
+</div>
+<div class="rag-step" style="--at:10s">
+<figure class="diagram" id="dx-scale-3" title="3 / 4　完成剩下的操作"><img src="assets/diagrams/dx-scale-3.svg" width="464" height="366" alt="上排原梯度从 10 裁到 5，下排裁后的 5 再除以 100 得 0.05。" /></figure>
+<p><strong>完成剩下的操作</strong>上排交给优化器的是 3 和 4，下排是 0.03 和 0.04。现在才是同一单位下的比较。</p>
+</div>
+<div class="rag-step" style="--at:15s">
+<figure class="diagram" id="dx-scale-4" title="4 / 4　读回更新后的参数"><img src="assets/diagrams/dx-scale-4.svg" width="464" height="366" alt="学习率 0.1，起点 1 和 2，分别到达 0.7 和 1.6，或 0.997 和 1.996。" /></figure>
+<p><strong>读回更新后的参数</strong>两条位移相差 100 倍。放大学习率会掩盖某一批的症状；下一批若没触发裁剪，反会走得过远。</p>
+</div>
+</div>
+</form>
+
+这就是开头的故障。即使原梯度本来只有 $(3,4)$，在阈值 5 处不需缩短，先裁 $(300,400)$ 再还原也会得到 $(0.03,0.04)$。这里能把缩小倍数直接传给位移，是因为用的是普通 SGD；[自适应优化器](#/c/stanford-cs336-2026/lec/ext02?v=notes&section=opt-eps)不一定如此。
+
+<details>
+<summary>单个优化器配合 GradScaler，按什么顺序观察？</summary>
+
+1. 确定完整窗口的有效目标分母，开始时清一次梯度。每个微批按正确权重算前向和损失；通常仅用 autocast 包住这一部分，反向放在作用域外。反向相关算子沿用对应前向选定的类型。
+2. 同一窗口内保持 $s>0$ 不变，利用 $\nabla(sL)=s\nabla L$ 累积。中途改变倍数，或把 $g_1+s g_2$ 整体除以 $s$，得到的是 $g_1/s+g_2$，不是 $g_1+g_2$。
+3. 所有贡献到齐，若要检查或裁剪，才对该优化器显式 `unscale_` 一次，记录未缩放、未裁剪的值。遇到非有限值不试图用裁剪修复；有限时才按原尺度裁。若元素有限但总范数算溢出，也要先停下核查，不能假定元素检查会拦住它。
+4. 由 `scaler.step` 按检测结果决定是否实际调用优化器；已经显式还原过就不再还原。`scaler.update` 在这一窗口结束时调整后续倍数。若在检测后又自行造出非有限值，不要指望已有检测替后续变换担保。
+5. 记录尝试编号、实际更新编号、是否跳过和前后 scale。按约定推进调度，别把一次跳过记成成功更新。持续跳步或倍数持续下降要重新定位。
+
+</details>
+
+## 10. 如果只能多记一列日志，先补哪一列？
+
+这次最有用的是**裁剪入口的范数，连同它的单位**。图中从参数倒查，看为什么只补「裁剪出口」会把人引向错误结论。
+
+<form class="rag-reel" id="dx-find" tabindex="-1" aria-labelledby="dx-find-title">
+<div class="rag-toolbar">
+<strong id="dx-find-title">从真实位移倒查第一次分歧</strong>
+<button type="reset" class="btn">全图</button>
+<div class="rag-controls">
+<div class="rag-initial"><button type="button" disabled>上一步</button><label class="rag-action rag-start"><input type="radio" name="seek" value="start" />播放</label><label><input type="radio" name="seek" value="hold-1" />下一步</label></div>
+<div class="rag-keys" style="--at:0s"><button type="button" disabled>上一步</button><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-1" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-1" />继续</label><label><input type="radio" name="seek" value="hold-2" />下一步</label></div>
+<div class="rag-keys" style="--at:5s"><label><input type="radio" name="seek" value="hold-1" />上一步</label><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-2" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-2" />继续</label><label><input type="radio" name="seek" value="hold-3" />下一步</label></div>
+<div class="rag-keys" style="--at:10s"><label><input type="radio" name="seek" value="hold-2" />上一步</label><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-3" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-3" />继续</label><label><input type="radio" name="seek" value="hold-4" />下一步</label></div>
+<div class="rag-keys" style="--at:15s"><label><input type="radio" name="seek" value="hold-3" />上一步</label><label class="rag-action rag-again"><input type="radio" name="seek" value="again" />重播</label><label class="rag-action rag-repeat"><input type="radio" name="seek" value="repeat" />重播</label><button type="button" disabled>下一步</button></div>
+</div>
+</div>
+<div class="rag-frames">
+<div class="rag-overview">
+<figure class="diagram" id="dx-find-full" title="上下有顺序，左右作对照"><img src="assets/diagrams/dx-find.svg" width="464" height="366" alt="原始缓冲区长度均为 1000；送入裁剪分别为 10 与 1000，裁完都为 5，交给 SGD 为 5 与 0.05。" /></figure>
+<p><strong>上下有顺序，左右作对照</strong>同一行两根短线按该行较大的数定标。不同的行不共用横尺。最早分歧不一定出现在波动最大的曲线上。</p>
+</div>
+<div class="rag-step" style="--at:0s">
+<figure class="diagram" id="dx-find-1" title="1 / 4　对齐更新编号"><img src="assets/diagrams/dx-find-1.svg" width="464" height="366" alt="两次参数位移长度分别是 0.5 和 0.005。" /></figure>
+<p><strong>对齐更新编号</strong>先确认两边真做了一次更新，学习率都是 0.1。否则先查跳步和时钟。</p>
+</div>
+<div class="rag-step" style="--at:5s">
+<figure class="diagram" id="dx-find-2" title="2 / 4　只向前追一个接口"><img src="assets/diagrams/dx-find-2.svg" width="464" height="366" alt="两次送进普通 SGD 的梯度长度分别是 5 和 0.05。" /></figure>
+<p><strong>只向前追一个接口</strong>这一步没有优化器历史。交进来的量已经差了 100 倍，先不用责怪更新公式。</p>
+</div>
+<div class="rag-step" style="--at:10s">
+<figure class="diagram" id="dx-find-3" title="3 / 4　裁剪出口看起来相同"><img src="assets/diagrams/dx-find-3.svg" width="464" height="366" alt="两次刚裁完都是 5，但只有故障一侧随后又除以 100。" /></figure>
+<p><strong>裁剪出口看起来相同</strong>数字一样并不表示单位一样。再把入口和累积结束时的记录调出来。</p>
+</div>
+<div class="rag-step" style="--at:15s">
+<figure class="diagram" id="dx-find-4" title="4 / 4　找到最早的不同"><img src="assets/diagrams/dx-find-4.svg" width="464" height="366" alt="两边累积完都是 1000，送入裁剪前只有对照组降到 10。" /></figure>
+<p><strong>找到最早的不同</strong>故障组先裁后还原。只交换这两步，再用同一输入、参数和倍数复算，位移回到 0.5。</p>
+</div>
+</div>
+</form>
+
+面对另一批题，先把输入与计分写在纸上，再沿着数值产生的方向查。每次仅改一项，保留前后对照。
+
+| 第一处对不上 | 下一步只检查什么 |
+| --- | --- |
+| 目标、轴或分母 | 手写一个前缀和答案，数有效位置；空集合不求均值 |
+| 普通输入或参数已有坏值 | 退回数据、参数加载或上一次更新 |
+| 前向中间量先异常 | 缩到一个算子，查定义域、允许集合与实际计算精度 |
+| 前向全正常，反向才坏 | 分清空槽和数值，查局部奇点，必要时用异常检测或平滑点差分 |
+| 梯度存在且有限但尺度错 | 对照逐题目标、累积进度、缩放单位和裁剪入口 |
+| 交给优化器的梯度一致，位移却不同 | 核对学习率、矩状态、衰减和计步；见[优化器状态对照](#/c/stanford-cs336-2026/lec/ext02?v=notes&section=opt-resume) |
+
+故障记录至少能还原：哪批、哪次尝试与实际更新、哪些目标计分、微批进度、张量角色及形状、数据类型和设备、缩放与裁剪阶段、是否跳过、更新前后参数。只留下「第 100 步炸了」，连这一步是否真的更新过都不知道。
+
+## 11. 换一个条件，再判断一次
+
+<details>
+<summary>损失有限，梯度却为 inf，能排除定义域问题吗？</summary>
+
+不能。平方根在零处值有限，右侧斜率无界。也要向前查被筛掉的非法中间量：只看最终损失，分不清这两种起因。
 
 </details>
 
 <details>
-<summary>2. 两层总梯度范数相差十倍，较大的一层一定更不稳定吗？</summary>
+<summary>一层的梯度范数是另一层的十倍，要先裁这一层吗？</summary>
 
-不一定。元素数、参数尺度和任务角色都可能不同。应至少比较每元素 RMS、非有限/零比例和实际相对更新，并保持缩放/裁剪阶段一致；不能仅按总范数排序判定故障。
-
-</details>
-
-<details>
-<summary>3. 两个微批有效目标数为1和3，平均损失梯度分量分别为8和0，合并梯度是多少？</summary>
-
-按有效 token 平均目标，应为 $1/4\times8+3/4\times0=2$。微批均值再平均会得到4，相当于给第一个微批中的每个 token 更高权重。
+不一定。相同 RMS 下，元素数多一百倍，总范数就大十倍。先统一缩放和裁剪口径，比较逐元素尺度、非有限与零值比例、参数大小和实际位移。按层单独裁还会改变整体方向。
 
 </details>
 
 <details>
-<summary>4. 先裁剪每个微批，再累加，能保证最终范数小于阈值吗？</summary>
+<summary>两批各有 1、3 个有效目标，均值梯度分量是 8、0，合并是多少？</summary>
 
-不能。本页 $(6,0)$ 和 $(0,8)$ 的例子各裁到范数5后，相加范数为 $\sqrt{50}>5$。若约束的是本次更新的梯度，应在贡献正确累积后对总梯度裁剪。
+逐题平均得 $(1\times8+3\times0)/4=2$。逐批平分得到 4，给第一题的权重翻了倍。若第二批全是填充，不能先给它造一个平均值。
 
 </details>
 
 <details>
-<summary>5. GradScaler 跳过一次更新后，loss scale 变了，能直接说训练已经恢复健康吗？</summary>
+<summary>每份微批的贡献都裁到最多 5，累加结果一定不超过 5 吗？</summary>
 
-不能。跳过只是避免将那次非有限梯度用于参数更新；要核对后续是否恢复正常、数据/前向是否仍有问题，并记录更新时钟与调度策略。scale 数值本身不是训练质量指标。
+不保证。$(6,0)$ 与 $(0,8)$ 分开裁再加，范数是 $\sqrt{50}$。若限制一次更新的输入，应正确加权，合并后再裁。[回到蓝色圆弧](#/c/stanford-cs336-2026/lec/ext01?v=notes&section=dx-clip)
 
 </details>
 
-## 来源与处理范围
+<details>
+<summary>GradScaler 跳过一步，下一次 scale 降了，就能宣布故障解除吗？</summary>
 
-本页是编者诊断方法，图表式流程、所有数值、自测及两个 CPU 片段为自拟。它不提供 A1 裁剪、交叉熵、优化器、训练循环或混合精度训练实现。
+不能。它只阻止了那次不合格的更新。检查后续能否恢复、坏值首次出现在哪里，以及跳过时调度有没有被错误推进。scale 不是训练质量指标。
 
-- PyTorch 2.9 [Numerical accuracy](https://docs.pytorch.org/docs/2.9/notes/numerical_accuracy.html)：复用 P2 原始快照，实际读全部主正文；本页使用非结合、极端中间值和归约的边界，不展开 TF32/系统后端专题。
-- [Autograd mechanics](https://docs.pytorch.org/docs/2.9/notes/autograd.html)：实际读保存图、不可微点、Division by Zero、grad modes、原地检查；[autograd.grad](https://docs.pytorch.org/docs/2.9/generated/torch.autograd.grad.html) 与 [clip_grad_norm_](https://docs.pytorch.org/docs/2.9/generated/torch.nn.utils.clip_grad_norm_.html)：实际读完整 API 正文。
-- [AMP examples](https://docs.pytorch.org/docs/2.9/notes/amp_examples.html)：实际读开场、Typical Mixed Precision Training、Working with Unscaled Gradients / Gradient clipping、Working with Scaled Gradients / Gradient accumulation；未把其完整训练示例复制为作业答案，也不扩展梯度惩罚、多模型或分布式章节。
-- [anomaly_mode.py，固定 v2.9.0](https://github.com/pytorch/pytorch/blob/v2.9.0/torch/autograd/anomaly_mode.py)：实际读完整文件，核对前向 traceback、`check_nan` 与调试开销；不声称它捕获所有非有限错误。
-- CS336 Staff，[A1 固定讲义](https://github.com/stanford-cs336/assignment1-basics/blob/a158843b20107949f1a8d7df1b05cd33b9166712/cs336_assignment1_basics.pdf)，Spring 2026 / v26.0.3，实际读 §4.1、§4.5 与 AI 政策，只用来固定损失/裁剪的概念边界和禁止代写实现的约束。官方任务导航见 [A1 指导](#/c/stanford-cs336-2026/lab/a1-basics?v=guide)。
-- 已读 PyTorch [BSD 三条款许可](https://github.com/pytorch/pytorch/blob/v2.9.0/LICENSE) 和 A1 第一方文档 [MIT](https://github.com/stanford-cs336/assignment1-basics/blob/a158843b20107949f1a8d7df1b05cd33b9166712/LICENSE)；不将这些许可外推课程录像、第三方数据或图片。逐源版本、UTC、哈希和实际范围见本页 `sourceManifest`。2.9 文档快照不代表课程依赖或本地验证版本。
+</details>
+
+## 来源与使用范围
+
+- 编者专题，无独立课堂。文中时间按 2026 年 Stanford Online 英文字幕对应的站内译稿分段取整，定位讲述而非换页。Percy Liang，[第 2 讲 recording](https://cs336.stanford.edu/lectures/?trace=lecture_02_recording&step=88) 的精度、保留梯度和累积；Tatsunori Hashimoto，[第 3 讲讲义](https://cs336.stanford.edu/lectures/lecture_03.pdf#page=52) 第 52–56 页。因果掩码与目标移位另见 Vaswani 等 2017 年 *Attention Is All You Need*，[v7 §3.1、§3.2.3](https://arxiv.org/pdf/1706.03762v7#page=3) 及[第 3 讲资料](#/c/stanford-cs336-2026/lec/lec03?v=materials&section=read-mask)。
+- PyTorch 贡献者，2.9 文档：[Numerical accuracy](https://docs.pytorch.org/docs/2.9/notes/numerical_accuracy.html) 的批量归约和极值；[Autograd mechanics](https://docs.pytorch.org/docs/2.9/notes/autograd.html) 的计算图、不可微点、除零与梯度模式；[is_leaf](https://docs.pytorch.org/docs/2.9/generated/torch.Tensor.is_leaf.html)、[backward](https://docs.pytorch.org/docs/2.9/generated/torch.Tensor.backward.html)、[autograd.grad](https://docs.pytorch.org/docs/2.9/generated/torch.autograd.grad.html)、[zero_grad](https://docs.pytorch.org/docs/2.9/generated/torch.optim.Optimizer.zero_grad.html)、[clip_grad_norm_](https://docs.pytorch.org/docs/2.9/generated/torch.nn.utils.clip_grad_norm_.html) 的参数与返回语义。
+- PyTorch 贡献者，[AMP examples](https://docs.pytorch.org/docs/2.9/notes/amp_examples.html) 的单优化器示例、Gradient clipping、Gradient accumulation；[anomaly_mode.py，v2.9.0](https://github.com/pytorch/pytorch/blob/v2.9.0/torch/autograd/anomaly_mode.py) 的回溯、`check_nan` 和开销。[上游 BSD 式许可](https://github.com/pytorch/pytorch/blob/v2.9.0/LICENSE)不外推至文档站第三方材料。2.9 文档不是课程环境的版本声明。
+- CS336 Staff，[Assignment 1 (basics): Building a Transformer LM](https://github.com/stanford-cs336/assignment1-basics/blob/a158843b20107949f1a8d7df1b05cd33b9166712/cs336_assignment1_basics.pdf)，Spring 2026，v26.0.3，§4.1、§4.5 及 AI 工具政策。[MIT](https://github.com/stanford-cs336/assignment1-basics/blob/a158843b20107949f1a8d7df1b05cd33b9166712/LICENSE)仅及第一方软件与配套文档。八题、空段和两个 CPU 片段是独立教学例，课程任务回到 [A1 指导](#/c/stanford-cs336-2026/lab/a1-basics?v=guide)。

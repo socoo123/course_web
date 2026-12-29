@@ -1,41 +1,52 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 1010" role="img" aria-labelledby="title desc">
-<title id="title">RLVR的一轮：冻结什么，更新什么，验证什么</title>
-<desc id="desc">原创流程图。题目分布经过冻结的行为策略生成同题多条响应，受保护的验证器产生奖励，组统计和旧概率停止梯度。当前策略用响应token学习，参考策略提供独立的偏移约束。同一批响应被第二次更新使用时已是旧数据；更高验证分数还须独立质量检查。</desc>
-<style>:root{color-scheme:light dark;--fg:CanvasText;--line:CanvasText;color:var(--fg)}text{fill:var(--fg);font:16px system-ui,-apple-system,"PingFang SC",sans-serif}.head{font-size:20px;font-weight:700}.small{font-size:14px}.box,.arrow,.dash{fill:none;stroke:var(--line);stroke-width:1.6}.dash{stroke-dasharray:6 4}.tip{fill:var(--fg)}</style>
-<text class="head" x="24" y="30">一轮RLVR：三个策略，一道边界</text>
-<rect class="box" x="24" y="50" width="372" height="77" rx="9"/>
-<text x="42" y="80">题目 x 来自声明的训练分布</text>
-<text class="small" x="42" y="106">题目去重 · 难度筛选 · 独立评测隔离</text>
-<path class="arrow" d="M210 127V151"/><path class="tip" d="M205 145L210 155L215 145Z"/>
-<rect class="box" x="24" y="158" width="372" height="99" rx="9"/>
-<text x="42" y="188">行为策略 old：生成同题 G 个响应</text>
-<text class="small" x="42" y="213">保存快照身份、旧log概率、采样配置</text>
-<text class="small" x="42" y="238">温度、截断、EOS也定义实际采样分布</text>
-<path class="arrow" d="M210 257V281"/><path class="tip" d="M205 275L210 285L215 275Z"/>
-<rect class="dash" x="24" y="288" width="372" height="99" rx="9"/>
-<text x="42" y="318">验证器 V：响应 → 奖励</text>
-<text class="small" x="42" y="343">解析、等价判断、测试与环境都可能出错</text>
-<text class="small" x="42" y="368">受保护的规则 ≠ 对真实质量的完美判断</text>
-<path class="arrow" d="M210 387V411"/><path class="tip" d="M205 405L210 415L215 405Z"/>
-<rect class="box" x="24" y="418" width="372" height="99" rx="9"/>
-<text x="42" y="448">组相对优势：比较同题响应</text>
-<text class="small" x="42" y="473">reward、组统计、old概率：停止梯度</text>
-<text class="small" x="42" y="498">全同奖励 → 零优势；不是无限大信号</text>
-<path class="arrow" d="M210 517V541"/><path class="tip" d="M205 535L210 545L215 535Z"/>
-<rect class="box" x="24" y="548" width="372" height="110" rx="9"/>
-<text x="42" y="578">当前策略 current：只更新这一份参数</text>
-<text class="small" x="42" y="603">响应mask · current / old比率 · clip</text>
-<text class="small" x="42" y="628">长度分母与组标准差是两个不同选择</text>
-<text class="small" x="42" y="648">比率值为1时，导数仍不必为0</text>
-<path class="arrow" d="M210 658V682"/><path class="tip" d="M205 676L210 686L215 676Z"/>
-<rect class="box" x="24" y="689" width="372" height="92" rx="9"/>
-<text x="42" y="719">冻结参考 ref：若使用，约束策略偏移</text>
-<text class="small" x="42" y="744">ref不自动等于old，也不随每步更新</text>
-<text class="small" x="42" y="767">KL方向、采样分布、估计器须分别声明</text>
-<rect class="dash" x="24" y="805" width="372" height="84" rx="9"/>
-<text x="42" y="835">同批再次optimizer更新？</text>
-<text class="small" x="42" y="862">current已改变，rollout已旧；重新评估偏移</text>
-<text class="head" x="30" y="930">奖励上升，还不是能力证明</text>
-<text class="small" x="30" y="957">另看独立正确性、预算、种子与错误类型。</text>
-<text class="small" x="30" y="982">概念图；不是官方实现或训练实测。</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 650" width="560" height="650" role="img" aria-labelledby="title desc" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+<title id="title">一轮 RLVR，冻结什么、更新什么</title><desc id="desc">老策略生成，验证器和组统计发出固定权重，当前计算概率比，参考只供可选的偏离项。生成和下一次更新之间要记录版本差，另留独立评测。</desc>
+<rect x="0" y="0" width="560" height="650" rx="0" fill="#f9fbfd" stroke="#f9fbfd" stroke-width="0"/>
+<rect x="1" y="1" width="558" height="648" rx="12" fill="#f9fbfd" stroke="#a6b9c8" stroke-width="1.5"/>
+<text x="280" y="38.94" font-size="23" font-weight="600" text-anchor="middle" fill="#17364d">一组回答怎样送到下一次更新？</text>
+<rect x="22" y="60" width="316" height="68" rx="8" fill="#dfedfc" stroke="#1d639d" stroke-width="1.7"/>
+<text x="180.0" y="87.56" font-size="19" font-weight="600" text-anchor="middle" fill="#1d639d">训练题 · 去重，再按难度选</text>
+<text x="180.0" y="112.52" font-size="16" font-weight="400" text-anchor="middle" fill="#17364d">另留独立评测，不参与更新</text>
+<rect x="22" y="157" width="316" height="68" rx="8" fill="#dfedfc" stroke="#1d639d" stroke-width="1.7"/>
+<text x="180.0" y="184.56" font-size="19" font-weight="600" text-anchor="middle" fill="#1d639d">old · 生成同题多条回答</text>
+<text x="180.0" y="209.52" font-size="16" font-weight="400" text-anchor="middle" fill="#17364d">留版本、温度、截断与终止、旧概率</text>
+<rect x="22" y="254" width="316" height="68" rx="8" fill="#ffedcf" stroke="#9a570b" stroke-width="1.7"/>
+<text x="180.0" y="281.56" font-size="19" font-weight="600" text-anchor="middle" fill="#9a570b">隔离的验证器 · 解析再判分</text>
+<text x="180.0" y="306.52" font-size="16" font-weight="400" text-anchor="middle" fill="#17364d">查答案等价、测试覆盖和工具边界</text>
+<rect x="22" y="351" width="316" height="68" rx="8" fill="#d8f3e9" stroke="#08705d" stroke-width="1.7"/>
+<text x="180.0" y="378.56" font-size="19" font-weight="600" text-anchor="middle" fill="#08705d">同题比较 · 冻结奖励与组统计</text>
+<text x="180.0" y="403.52" font-size="16" font-weight="400" text-anchor="middle" fill="#17364d">同分时不给相对方向，另定分母处理</text>
+<polyline points="180,130 180.0,148.0" stroke="#08705d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<polygon points="180,155 184.6,146.0 175.4,146.0" fill="#08705d"/>
+<polyline points="180,227 180.0,245.0" stroke="#08705d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<polygon points="180,252 184.6,243.0 175.4,243.0" fill="#08705d"/>
+<polyline points="180,324 180.0,342.0" stroke="#08705d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<polygon points="180,349 184.6,340.0 175.4,340.0" fill="#08705d"/>
+<polyline points="180,421 180.0,439.0" stroke="#08705d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<polygon points="180,446 184.6,437.0 175.4,437.0" fill="#08705d"/>
+<rect x="356" y="157" width="182" height="68" rx="8" fill="#dfedfc" stroke="#1d639d" stroke-width="1.7"/>
+<text x="447.0" y="184.56" font-size="19" font-weight="600" text-anchor="middle" fill="#1d639d">旧概率不动</text>
+<text x="447.0" y="209.52" font-size="16" font-weight="400" text-anchor="middle" fill="#17364d">同前缀的分母</text>
+<polyline points="339,191 347.0,191.0" stroke="#1d639d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<polygon points="354,191 345.0,186.4 345.0,195.6" fill="#1d639d"/>
+<rect x="356" y="351" width="182" height="68" rx="8" fill="#ede6fb" stroke="#6948a2" stroke-width="1.7"/>
+<text x="447.0" y="378.56" font-size="19" font-weight="600" text-anchor="middle" fill="#6948a2">ref · 可选参照</text>
+<text x="447.0" y="403.52" font-size="16" font-weight="400" text-anchor="middle" fill="#17364d">按配方刷新</text>
+<polyline points="446,226 446.0,268.0" stroke="#1d639d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<polygon points="446,275 450.6,266.0 441.4,266.0" fill="#1d639d"/>
+<rect x="356" y="277" width="182" height="42" rx="7" fill="#dfedfc" stroke="#1d639d" stroke-width="1.6"/>
+<text x="447.0" y="304.21" font-size="18" font-weight="600" text-anchor="middle" fill="#1d639d">当前 ÷ 旧</text>
+<polyline points="356,299 346,299 346,430 326,430 326.0,438.0" stroke="#1d639d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="6 5"/>
+<polygon points="326,445 330.6,436.0 321.4,436.0" fill="#1d639d"/>
+<polyline points="448,421 448.0,439.0" stroke="#6948a2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<polygon points="448,446 452.6,437.0 443.4,437.0" fill="#6948a2"/>
+<rect x="22" y="448" width="516" height="68" rx="8" fill="#d8f3e9" stroke="#08705d" stroke-width="1.7"/>
+<text x="280.0" y="475.56" font-size="19" font-weight="600" text-anchor="middle" fill="#08705d">current · 只改当前策略</text>
+<text x="280.0" y="500.52" font-size="16" font-weight="400" text-anchor="middle" fill="#17364d">选有效动作，先按比率比较，再合入偏离代价，按约定归约</text>
+<polyline points="280,517 280.0,538.0" stroke="#08705d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<polygon points="280,545 284.6,536.0 275.4,536.0" fill="#08705d"/>
+<rect x="22" y="547" width="250" height="42" rx="7" fill="#dfedfc" stroke="#1d639d" stroke-width="1.6"/>
+<text x="147.0" y="574.21" font-size="18" font-weight="600" text-anchor="middle" fill="#1d639d">重采：登记新版本</text>
+<rect x="289" y="547" width="249" height="42" rx="7" fill="#ffedcf" stroke="#9a570b" stroke-width="1.6"/>
+<text x="413.5" y="574.21" font-size="18" font-weight="600" text-anchor="middle" fill="#9a570b">复用：重算当前概率</text>
+<text x="280" y="624.55" font-size="19" font-weight="600" text-anchor="middle" fill="#17364d">独立复核正确率、预算、种子和错误类型</text>
 </svg>

@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 407" width="480" height="407" role="img" aria-labelledby="title desc">
+<title id="title">全图 · 一份文件，两种走法</title>
+<desc id="desc">错误做法先读两行，第二遍从文件末尾开始读到零项；正确做法读第一行同时记 1 和 3，再读第二行记到 2 和 5。</desc>
+<g font-family="-apple-system, BlinkMacSystemFont, PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif">
+<rect x="0" y="0" width="480" height="407" rx="0" fill="#ffffff"/>
+<text x="16" y="33.48" text-anchor="start" font-size="22" font-weight="700" fill="#172e46">书签指向下一行</text>
+<text x="464" y="32.12" text-anchor="end" font-size="18" font-weight="650" fill="#006b61">行尾也计数</text>
+<rect x="12" y="51" width="456" height="163" rx="8" fill="#f1f5f9"/>
+<text x="26" y="80.12" text-anchor="start" font-size="18" font-weight="650" fill="#172e46">分两遍，同一书签</text>
+<text x="451" y="80.12" text-anchor="end" font-size="18" font-weight="670" fill="#a53723">2 行 · 0 码点</text>
+<rect x="24" y="118" width="176" height="49" rx="8" fill="#e0f5f0" stroke="#006b61" stroke-width="1.6"/>
+<text x="112" y="148.96" text-anchor="middle" font-size="19" font-weight="600" fill="#006b61">A　你　LF</text>
+<rect x="213" y="118" width="131" height="49" rx="8" fill="#e0f5f0" stroke="#006b61" stroke-width="1.6"/>
+<text x="278.5" y="148.96" text-anchor="middle" font-size="19" font-weight="600" fill="#006b61">B　LF</text>
+<rect x="358" y="118" width="97" height="49" rx="8" fill="#f1f5f9" stroke="#a6b8ca" stroke-width="1.6"/>
+<text x="406.5" y="148.96" text-anchor="middle" font-size="19" font-weight="600" fill="#172e46">末尾</text>
+<polygon points="358,116 352.7,105.6 363.3,105.6" fill="#5641a4"/>
+<polyline points="358,89 358,106.6" fill="none" stroke="#5641a4" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="358,122 358,172" fill="none" stroke="#5641a4" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="359,171 364.1,181 353.9,181" fill="#a53723"/>
+<polyline points="238,195 359,195 359,180" fill="none" stroke="#a53723" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="120" y="199.78" text-anchor="middle" font-size="17" font-weight="620" fill="#a53723">第二遍从这里开始</text>
+<polyline points="376,181 392,197" fill="none" stroke="#a53723" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="376,197 392,181" fill="none" stroke="#a53723" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="12" y="228" width="456" height="163" rx="8" fill="#f1f5f9"/>
+<text x="26" y="257.12" text-anchor="start" font-size="18" font-weight="650" fill="#172e46">重开后，一遍记两项</text>
+<text x="451" y="257.12" text-anchor="end" font-size="18" font-weight="670" fill="#006b61">2 行 · 5 码点</text>
+<rect x="24" y="295" width="176" height="49" rx="8" fill="#e0f5f0" stroke="#006b61" stroke-width="1.6"/>
+<text x="112" y="325.96" text-anchor="middle" font-size="19" font-weight="600" fill="#006b61">A　你　LF</text>
+<rect x="213" y="295" width="131" height="49" rx="8" fill="#e0f5f0" stroke="#006b61" stroke-width="1.6"/>
+<text x="278.5" y="325.96" text-anchor="middle" font-size="19" font-weight="600" fill="#006b61">B　LF</text>
+<rect x="358" y="295" width="97" height="49" rx="8" fill="#f1f5f9" stroke="#a6b8ca" stroke-width="1.6"/>
+<text x="406.5" y="325.96" text-anchor="middle" font-size="19" font-weight="600" fill="#172e46">末尾</text>
+<polygon points="358,293 352.7,282.6 363.3,282.6" fill="#5641a4"/>
+<polyline points="358,266 358,283.6" fill="none" stroke="#5641a4" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="358,299 358,349" fill="none" stroke="#5641a4" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="110" y="373.78" text-anchor="middle" font-size="17" font-weight="650" fill="#006b61">+ 1 行，+ 3</text>
+<text x="278" y="373.78" text-anchor="middle" font-size="17" font-weight="650" fill="#006b61">+ 1 行，+ 2</text>
+</g>
+</svg>

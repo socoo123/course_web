@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 468 414" width="468" height="414" role="img" aria-labelledby="title desc">
+<title id="title">注意力和标签各有一道边界</title><desc id="desc">甲蓝与乙红问分开，问最远只能读到乙，蓝到乙的预测也被排除。</desc>
+<g font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',sans-serif" style="font-variant-numeric:tabular-nums">
+<rect x="0" y="0" width="468" height="414" rx="0" fill="#ffffff" stroke="none" stroke-width="1.5"/>
+<text x="21" y="33" text-anchor="start" font-size="22" font-weight="650" fill="#142f46">同一张纸，两篇文档</text>
+<text x="447" y="32" text-anchor="end" font-size="17" font-weight="500" fill="#435e71">从「问」回读</text>
+<path d="M21 48L447 48" stroke="#a3b6c6" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="30" y="98" width="70" height="45" rx="6" fill="#d7f3e9" stroke="none" stroke-width="1.5"/>
+<text x="65" y="127.3" text-anchor="middle" font-size="20" font-weight="650" fill="#086854">甲</text>
+<text x="65" y="85" text-anchor="middle" font-size="17" font-weight="550" fill="#435e71">位 0</text>
+<path d="M66 282L137 282" stroke="#435e71" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M141 282L133 286L133 278Z" stroke="#435e71" stroke-width="1" fill="#435e71" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="65" y="311" text-anchor="middle" font-size="19" font-weight="550" fill="#142f46">甲</text>
+<rect x="114" y="98" width="70" height="45" rx="6" fill="#dfedfc" stroke="none" stroke-width="1.5"/>
+<text x="149" y="127.3" text-anchor="middle" font-size="20" font-weight="650" fill="#16599b">蓝</text>
+<text x="149" y="85" text-anchor="middle" font-size="17" font-weight="550" fill="#435e71">位 1</text>
+<text x="149" y="311" text-anchor="middle" font-size="19" font-weight="550" fill="#16599b">蓝</text>
+<rect x="198" y="98" width="70" height="45" rx="6" fill="#eff4f8" stroke="none" stroke-width="1.5"/>
+<text x="233" y="127.3" text-anchor="middle" font-size="20" font-weight="650" fill="#142f46">乙</text>
+<text x="233" y="85" text-anchor="middle" font-size="17" font-weight="550" fill="#435e71">位 0</text>
+<path d="M234 282L305 282" stroke="#435e71" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M309 282L301 286L301 278Z" stroke="#435e71" stroke-width="1" fill="#435e71" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="233" y="311" text-anchor="middle" font-size="19" font-weight="550" fill="#142f46">乙</text>
+<rect x="282" y="98" width="70" height="45" rx="6" fill="#ffebe5" stroke="none" stroke-width="1.5"/>
+<text x="317" y="127.3" text-anchor="middle" font-size="20" font-weight="650" fill="#a43520">红</text>
+<text x="317" y="85" text-anchor="middle" font-size="17" font-weight="550" fill="#435e71">位 1</text>
+<path d="M318 282L389 282" stroke="#435e71" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M393 282L385 286L385 278Z" stroke="#435e71" stroke-width="1" fill="#435e71" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="317" y="311" text-anchor="middle" font-size="19" font-weight="550" fill="#142f46">红</text>
+<rect x="366" y="98" width="70" height="45" rx="6" fill="#ede7fc" stroke="none" stroke-width="1.5"/>
+<text x="401" y="127.3" text-anchor="middle" font-size="20" font-weight="650" fill="#573da2">问</text>
+<text x="401" y="85" text-anchor="middle" font-size="17" font-weight="550" fill="#435e71">位 2</text>
+<text x="401" y="311" text-anchor="middle" font-size="19" font-weight="550" fill="#142f46">问</text>
+<path d="M191 56L191 221" stroke="#573da2" stroke-width="2.3" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 5"/>
+<path d="M191 263L191 337" stroke="#573da2" stroke-width="2.3" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 5"/>
+<path d="M401 149V195H233" stroke="#086854" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M233 195L233 154.5" stroke="#086854" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M233 150L237.5 159L228.5 159Z" stroke="#086854" stroke-width="1" fill="#086854" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="317" y="183" text-anchor="middle" font-size="17" font-weight="550" fill="#086854">最早读「乙」</text>
+<rect x="185" y="147" width="12" height="68" rx="3" fill="#573da2" stroke="none" stroke-width="1.5"/>
+<text x="25" y="250" text-anchor="start" font-size="18" font-weight="550" fill="#435e71">训练时：用左格预测右格</text>
+<path d="M185 276L197 288" stroke="#a43520" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M185 288L197 276" stroke="#a43520" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="24" y="62" width="157" height="88" rx="8" fill="none" stroke="#16599b" stroke-width="2"/>
+<rect x="18" y="354" width="432" height="45" rx="6" fill="#d7f3e9" stroke="none" stroke-width="1.5"/>
+<text x="234" y="382.62" text-anchor="middle" font-size="18" font-weight="650" fill="#086854">两道边界：读不到，也不跨篇计分</text>
+</g>
+</svg>

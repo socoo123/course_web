@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="472" height="416" viewBox="0 0 472 416" role="img" aria-labelledby="t d">
+<title id="t">把 B 的四笔额外开销一格格放回去 · 一个位置，五个同形字段</title>
+<desc id="d">B 的 FP16 权重与梯度各两字节，FP32 主权重和一阶、二阶矩各四字节，共十六字节。</desc>
+<g font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,system-ui,sans-serif" font-weight="500">
+<rect x="0" y="0" width="472" height="416" rx="12" fill="#ffffff"/>
+<text x="18" y="33" text-anchor="start" font-size="21" font-weight="650" fill="#19334f">位置 B · 每小格 1 字节</text>
+<text x="454" y="32" text-anchor="end" font-size="18" font-weight="650" fill="#5244b7">全图</text>
+<line x1="18" y1="49" x2="454" y2="49" stroke="#c7d5e3" stroke-width="1.5" stroke-linecap="round"/>
+<text x="22" y="79" text-anchor="start" font-size="17" font-weight="550" fill="#536980">每个位置都要列同样的清单</text>
+<text x="444" y="79" text-anchor="end" font-size="19" font-weight="650" fill="#1c5d96">16 字节</text>
+<rect x="44" y="101" width="21" height="26" rx="3" fill="#eef3f8"/>
+<rect x="68" y="101" width="21" height="26" rx="3" fill="#eef3f8"/>
+<rect x="92" y="101" width="21" height="26" rx="3" fill="#eef3f8"/>
+<rect x="116" y="101" width="21" height="26" rx="3" fill="#eef3f8"/>
+<rect x="140" y="101" width="21" height="26" rx="3" fill="#eef3f8"/>
+<rect x="164" y="101" width="21" height="26" rx="3" fill="#eef3f8"/>
+<rect x="188" y="101" width="21" height="26" rx="3" fill="#eef3f8"/>
+<rect x="212" y="101" width="21" height="26" rx="3" fill="#eef3f8"/>
+<rect x="236" y="101" width="21" height="26" rx="3" fill="#eef3f8"/>
+<rect x="260" y="101" width="21" height="26" rx="3" fill="#eef3f8"/>
+<rect x="284" y="101" width="21" height="26" rx="3" fill="#eef3f8"/>
+<rect x="308" y="101" width="21" height="26" rx="3" fill="#eef3f8"/>
+<rect x="332" y="101" width="21" height="26" rx="3" fill="#eef3f8"/>
+<rect x="356" y="101" width="21" height="26" rx="3" fill="#eef3f8"/>
+<rect x="380" y="101" width="21" height="26" rx="3" fill="#eef3f8"/>
+<rect x="404" y="101" width="21" height="26" rx="3" fill="#eef3f8"/>
+<rect x="44" y="101" width="21" height="26" rx="3" fill="#1c5d96"/>
+<rect x="68" y="101" width="21" height="26" rx="3" fill="#1c5d96"/>
+<line x1="44" y1="135" x2="89" y2="135" stroke="#1c5d96" stroke-width="2.3" stroke-linecap="round"/>
+<rect x="263" y="172" width="20" height="20" rx="3" fill="#1c5d96"/>
+<rect x="286" y="172" width="20" height="20" rx="3" fill="#1c5d96"/>
+<text x="42" y="188" text-anchor="start" font-size="17" font-weight="650" fill="#1c5d96">计算权重</text>
+<text x="182" y="188" text-anchor="middle" font-size="17" font-weight="550" fill="#536980">FP16</text>
+<text x="426" y="188" text-anchor="end" font-size="17" font-weight="650" fill="#1c5d96">2 B</text>
+<rect x="92" y="101" width="21" height="26" rx="3" fill="#aa4d0d"/>
+<rect x="116" y="101" width="21" height="26" rx="3" fill="#aa4d0d"/>
+<line x1="92" y1="135" x2="137" y2="135" stroke="#aa4d0d" stroke-width="2.3" stroke-linecap="round"/>
+<rect x="263" y="206" width="20" height="20" rx="3" fill="#aa4d0d"/>
+<rect x="286" y="206" width="20" height="20" rx="3" fill="#aa4d0d"/>
+<text x="42" y="222" text-anchor="start" font-size="17" font-weight="650" fill="#aa4d0d">梯度</text>
+<text x="182" y="222" text-anchor="middle" font-size="17" font-weight="550" fill="#536980">FP16</text>
+<text x="426" y="222" text-anchor="end" font-size="17" font-weight="650" fill="#aa4d0d">2 B</text>
+<rect x="140" y="101" width="21" height="26" rx="3" fill="#5244b7"/>
+<rect x="164" y="101" width="21" height="26" rx="3" fill="#5244b7"/>
+<rect x="188" y="101" width="21" height="26" rx="3" fill="#5244b7"/>
+<rect x="212" y="101" width="21" height="26" rx="3" fill="#5244b7"/>
+<line x1="140" y1="135" x2="233" y2="135" stroke="#5244b7" stroke-width="2.3" stroke-linecap="round"/>
+<rect x="263" y="240" width="20" height="20" rx="3" fill="#5244b7"/>
+<rect x="286" y="240" width="20" height="20" rx="3" fill="#5244b7"/>
+<rect x="309" y="240" width="20" height="20" rx="3" fill="#5244b7"/>
+<rect x="332" y="240" width="20" height="20" rx="3" fill="#5244b7"/>
+<text x="42" y="256" text-anchor="start" font-size="17" font-weight="650" fill="#5244b7">主权重</text>
+<text x="182" y="256" text-anchor="middle" font-size="17" font-weight="550" fill="#536980">FP32</text>
+<text x="426" y="256" text-anchor="end" font-size="17" font-weight="650" fill="#5244b7">4 B</text>
+<rect x="236" y="101" width="21" height="26" rx="3" fill="#5244b7"/>
+<rect x="260" y="101" width="21" height="26" rx="3" fill="#5244b7"/>
+<rect x="284" y="101" width="21" height="26" rx="3" fill="#5244b7"/>
+<rect x="308" y="101" width="21" height="26" rx="3" fill="#5244b7"/>
+<line x1="236" y1="135" x2="329" y2="135" stroke="#5244b7" stroke-width="2.3" stroke-linecap="round"/>
+<rect x="263" y="274" width="20" height="20" rx="3" fill="#5244b7"/>
+<rect x="286" y="274" width="20" height="20" rx="3" fill="#5244b7"/>
+<rect x="309" y="274" width="20" height="20" rx="3" fill="#5244b7"/>
+<rect x="332" y="274" width="20" height="20" rx="3" fill="#5244b7"/>
+<text x="42" y="290" text-anchor="start" font-size="17" font-weight="650" fill="#5244b7">一阶矩</text>
+<text x="182" y="290" text-anchor="middle" font-size="17" font-weight="550" fill="#536980">FP32</text>
+<text x="426" y="290" text-anchor="end" font-size="17" font-weight="650" fill="#5244b7">4 B</text>
+<rect x="332" y="101" width="21" height="26" rx="3" fill="#5244b7"/>
+<rect x="356" y="101" width="21" height="26" rx="3" fill="#5244b7"/>
+<rect x="380" y="101" width="21" height="26" rx="3" fill="#5244b7"/>
+<rect x="404" y="101" width="21" height="26" rx="3" fill="#5244b7"/>
+<line x1="332" y1="135" x2="425" y2="135" stroke="#5244b7" stroke-width="2.3" stroke-linecap="round"/>
+<rect x="263" y="308" width="20" height="20" rx="3" fill="#5244b7"/>
+<rect x="286" y="308" width="20" height="20" rx="3" fill="#5244b7"/>
+<rect x="309" y="308" width="20" height="20" rx="3" fill="#5244b7"/>
+<rect x="332" y="308" width="20" height="20" rx="3" fill="#5244b7"/>
+<text x="42" y="324" text-anchor="start" font-size="17" font-weight="650" fill="#5244b7">二阶矩</text>
+<text x="182" y="324" text-anchor="middle" font-size="17" font-weight="550" fill="#536980">FP32</text>
+<text x="426" y="324" text-anchor="end" font-size="17" font-weight="650" fill="#5244b7">4 B</text>
+<line x1="140" y1="144" x2="425" y2="144" stroke="#5244b7" stroke-width="1.4" stroke-linecap="round"/>
+<text x="280" y="163" text-anchor="middle" font-size="16" font-weight="650" fill="#5244b7">优化器状态 · 12 字节</text>
+<rect x="16" y="360" width="440" height="42" rx="7" fill="#d7f2ee"/>
+<text x="236" y="388" text-anchor="middle" font-size="19.5" font-weight="650" fill="#006e65">2 ＋ 2 ＋ 4 ＋ 4 ＋ 4 ＝ 16</text>
+</g>
+</svg>

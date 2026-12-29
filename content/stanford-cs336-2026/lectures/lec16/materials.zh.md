@@ -1,204 +1,490 @@
 ---
-title: DeepSeekMath与DeepSeek-R1：GRPO机制、训练阶段与证据精读
-source: DeepSeekMath；DeepSeek-R1
-source_version: DeepSeekMath arXiv 2402.03300v3（2024-04-27）；DeepSeek-R1 arXiv 2501.12948v2（2026-01-04，86页）
-license: 两篇固定论文均为arXiv non-exclusive distribution 1.0；不提供公众全文翻译许可，本页为自主中文精读，不以模型或软件许可替代论文授权
-status: 两篇指定核心完整精读，另读明确列出的讨论和附录；不是两篇全文翻译或全文精读，未复现训练与评测
+title: 同一组答卷，两份 GRPO 公式 · DeepSeekMath 与 DeepSeek-R1 精读
+source: Zhihong Shao 等，DeepSeekMath；DeepSeek-AI，DeepSeek-R1。两篇均为编者选定的核心节与延伸阅读。
+source_version: arXiv 2402.03300v3（2024-04-27）；2501.12948v2（2026-01-04，86 页）
+license: 两篇论文均为 arXiv 非独占分发许可。自主中文精读、编者推导与重绘，不是论文译本。
+status: 核心范围与选读页码见文末。表格保留原评测口径，演算和反例不代表复现实验。
 ---
 
-# 从DeepSeekMath到DeepSeek-R1：变化的不只是奖励函数
+# 两份 GRPO 公式，三种不同的“做得更好”
 
-## 如何读这两篇论文
+两份答卷，一份写了 2 格，一份写了 6 格。老师给短卷的每一格打 4 分，给长卷的每一格打 2 分。现在问：**两份平均多少分？**
 
-把两篇都概括为“GRPO去掉critic，于是模型会推理”，会遗漏最有教学价值的细节：DeepSeekMath怎样定义token级目标，R1如何组织不同数据与奖励，观察到的提升究竟支持哪一级结论。下面按**算法合同—实验比较—证据强度**展开。
+说 3 的人，让每张卷子投一票。说 2.5 的人，让每个格子投一票。两人没有算错，分歧在谁有一票。DeepSeekMath 的目标把两道除法写在式子里；DeepSeek-R1 的展示式连所比较的概率单位都变了。[直接对看两行原式的粒度。](#/c/stanford-cs336-2026/lec/lec16?v=materials&section=ratio-level)
 
-## 第一篇：DeepSeekMath
+再往下，看到“成绩变好”也要问单位：是同一题的一次尝试更常答对，还是多试几次能碰到新的正确答案？是同一组权重接着练，还是换一个基座去学别人生成的解答？这些问题决定了两篇报告各自能证明什么。
 
-### 1. §4.1.1的真正改动：不估计每个前缀的value
+## 1. DeepSeekMath 图 4：去掉了谁，代价移到了哪里？
 
-PPO通常让一个价值模型预测当前前缀的未来回报，再以GAE构造token优势。语言生成经常只有回答末尾获得结果奖励，价值模型却要对每个中间位置估值；这既增加与策略规模相近的模型状态，也带来训练困难。DeepSeekMath图4用一组同题回答的相对分数替代这个学习到的基线。
+把答案遮住，只给你看开头两行。你能预测写到最后会得几分吗？哪怕这两行很像正确的开头，模型后面也可能算错；开头走错了，后面还可能自己纠正。这就是给每个前缀训练一个估值器的困难，尤其当判卷器只在最后给一次分时。
 
-这省掉的是**独立value model**，不是所有辅助模型、所有基线或所有采样成本。本文仍使用reward model、reference model，并为每题生成多个回答。显存收益不能直接等价为训练总成本下降同样比例，因为分组rollout和奖励评分仍需计算。
+<style>
+.rag-reel {margin:1.45em 0; padding:1.2em 0; border-block:1px solid rgb(var(--line)); scroll-margin-top:4.5rem; container-type:inline-size}
+.rag-toolbar {display:flex; align-items:center; flex-wrap:wrap; gap:.65rem; margin-bottom:1rem}
+.rag-toolbar strong {flex:1 1 12rem; text-wrap:balance}
+.rag-toolbar button[type=reset] {min-height:44px}
+.rag-controls,.rag-frames {display:grid; min-width:0}
+.rag-reel .figure-open:focus-visible {outline:2px solid rgb(var(--course)); outline-offset:4px}
+.rag-frames .study-figure > button > span {font-size:13px; line-height:1.5}
+.rag-frames .study-figure > button > span > span:first-child {overflow-wrap:anywhere}
+.rag-reel .rag-frames p {line-height:1.8; text-wrap:pretty}
+.rag-reel .rag-frames figure img {border-radius:10px}
+.rag-frames > div > p {align-self:center}
+.rag-controls > div,.rag-frames > div {grid-area:1/1; display:grid; align-items:center; min-width:0}
+.rag-controls > div {grid-template-columns:repeat(3,1fr); gap:.4rem}
+.rag-controls :is(label,button) {display:grid; place-items:center; position:relative; min-width:4.5rem; min-height:2.75rem; border:1px solid rgb(var(--line-strong)); border-radius:7px; font-size:14px; color:rgb(var(--ink)); font-weight:500}
+.rag-controls label:hover {background:rgb(var(--surface-2))}
+.rag-controls label.rag-action {background:rgb(var(--ink)); color:rgb(var(--bg)); border-color:transparent; font-weight:600}
+.rag-controls label.rag-action:hover {opacity:.88}
+.rag-controls button:disabled {opacity:.45}
+.rag-controls input {position:absolute; inset:0; width:100%; height:100%; margin:0; opacity:0; cursor:pointer}
+.rag-controls label:has(:focus-visible) {outline:2px solid rgb(var(--course)); outline-offset:2px}
+.rag-frames > div {grid-template-columns:54% minmax(0,1fr); gap:1.5rem}
+.reading .rag-frames .study-figure {margin:0}
+.reading .rag-frames .figure-open img {background:none; border:0}
+.rag-frames p strong {display:block; margin-bottom:.55em}
+@container (max-width:31rem) {
+.rag-controls {width:100%}
+.rag-frames > div {grid-template-columns:minmax(0,1fr); gap:.5rem; align-content:start}
+.reading .rag-frames p {margin:.5em 0}
+}
+/* 步进与暂停都定格在指定帧。继续时从这一帧开始，控件、图和解说共用时钟。 */
+.rag-reel :is(.rag-step,.rag-keys),.rag-reel:has(:checked) :is(.rag-overview,.rag-initial) {visibility:hidden}
+.rag-reel:not(:has(:checked)) button[type=reset] {visibility:hidden}
+.rag-reel:has([value^=hold]:checked) .rag-pause,.rag-reel:not(:has([value^=hold]:checked)) .rag-resume,
+.rag-reel:has([value=again]:checked) .rag-again,.rag-reel:not(:has([value=again]:checked)) .rag-repeat {display:none}
+@keyframes rag-run {from,to {visibility:visible}}
+@keyframes rag-again {from,to {visibility:visible}}
+@keyframes rag-still {from,to {visibility:visible}}
+.rag-reel:has([value=again]:checked) {--take:rag-again}
+.rag-reel:has([value^=hold]:checked) {--take:rag-still; --state:paused}
+.rag-reel:has([value$="-2"]:checked) {--from:5s}
+.rag-reel:has([value$="-3"]:checked) {--from:10s}
+.rag-reel:has([value$="-4"]:checked) {--from:15s}
+.rag-reel:has([value$="-5"]:checked) {--from:20s}
+.rag-reel:has([value$="-6"]:checked) {--from:25s}
+.rag-reel:has(:checked) :is(.rag-step,.rag-keys) {animation:var(--take,rag-run) 5s step-end calc(var(--at) - var(--from,0s)) var(--state,running)}
+.rag-reel:has(:checked) :is(.rag-step,.rag-keys):last-child {animation-fill-mode:forwards}
+.rag-reel:has(dialog[open]) :is(.rag-step,.rag-keys) {animation-play-state:paused}
+@media (prefers-reduced-motion:no-preference) {
+.rag-reel:has([value=start]:checked,[value^=run]:checked,[value=again]:checked,[value=repeat]:checked) .rag-frames .rag-step .figure-open img {animation:cs336-read-frame 280ms cubic-bezier(.19,1,.22,1) calc(var(--at) - var(--from,0s)) both}
+@keyframes cs336-read-frame {from {clip-path:inset(0 0 3% 0);opacity:.75} to {clip-path:inset(0);opacity:1}}
+}
+@media (prefers-reduced-motion:reduce) {.rag-reel .btn {transition:none}}
+</style>
 
-先把三个策略角色固定：
+<form class="rag-reel" id="critic-switch" tabindex="-1" aria-labelledby="critic-switch-title">
+<div class="rag-toolbar">
+<strong id="critic-switch-title">把估值器拔掉，哪两条线还得留下？</strong>
+<button type="reset" class="btn">全图</button>
+<div class="rag-controls">
+<div class="rag-initial"><button type="button" disabled>上一步</button><label class="rag-action rag-start"><input type="radio" name="seek" value="start" />播放</label><label><input type="radio" name="seek" value="hold-1" />下一步</label></div>
+<div class="rag-keys" style="--at:0s"><button type="button" disabled>上一步</button><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-1" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-1" />继续</label><label><input type="radio" name="seek" value="hold-2" />下一步</label></div>
+<div class="rag-keys" style="--at:5s"><label><input type="radio" name="seek" value="hold-1" />上一步</label><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-2" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-2" />继续</label><label><input type="radio" name="seek" value="hold-3" />下一步</label></div>
+<div class="rag-keys" style="--at:10s"><label><input type="radio" name="seek" value="hold-2" />上一步</label><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-3" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-3" />继续</label><label><input type="radio" name="seek" value="hold-4" />下一步</label></div>
+<div class="rag-keys" style="--at:15s"><label><input type="radio" name="seek" value="hold-3" />上一步</label><label class="rag-action rag-again"><input type="radio" name="seek" value="again" />重播</label><label class="rag-action rag-repeat"><input type="radio" name="seek" value="repeat" />重播</label><button type="button" disabled>下一步</button></div>
+</div>
+</div>
+<div class="rag-frames">
+<div class="rag-overview">
+<figure class="diagram" id="critic-switch-full" title="上下两排解决同一个问题"><img src="assets/papers/critic-switch.svg" width="480" height="400" alt="上排用前缀估值，下排用同题的多次作答。追踪紫色的偏离项：在两个方案里，它加入的位置不一样。" /></figure>
+<p><strong>上下两排解决同一个问题</strong>上排用前缀估值，下排用同题的多次作答。追踪紫色的偏离项：在两个方案里，它加入的位置不一样。</p>
+</div>
+<div class="rag-step" style="--at:0s">
+<figure class="diagram" id="critic-switch-1" title="1 / 4　在每个前缀预测"><img src="assets/papers/critic-switch-1.svg" width="480" height="400" alt="上排只有一条轨迹。价值模型要根据已经写出的部分预测剩余回报。它和负责生成的策略都要训练。" /></figure>
+<p><strong>在每个前缀预测</strong>上排只有一条轨迹。价值模型要根据已经写出的部分预测剩余回报。它和负责生成的策略都要训练。</p>
+</div>
+<div class="rag-step" style="--at:5s">
+<figure class="diagram" id="critic-switch-2" title="2 / 4　先改奖励，再估优势"><img src="assets/papers/critic-switch-2.svg" width="480" height="400" alt="按 Math 式（2），逐词的偏离代价先并入奖励，再和估值一起送往 GAE。因此改了代价也会改变优势。" /></figure>
+<p><strong>先改奖励，再估优势</strong>按 Math 式（2），逐词的偏离代价先并入奖励，再和估值一起送往 GAE。因此改了代价也会改变优势。</p>
+</div>
+<div class="rag-step" style="--at:10s">
+<figure class="diagram" id="critic-switch-3" title="3 / 4　换成同题多答"><img src="assets/papers/critic-switch-3.svg" width="480" height="400" alt="下排把同一道题展开为一组，分别评分，用同伴的分数作比较。独立价值模型消失了，采样和评分没有消失。" /></figure>
+<p><strong>换成同题多答</strong>下排把同一道题展开为一组，分别评分，用同伴的分数作比较。独立价值模型消失了，采样和评分没有消失。</p>
+</div>
+<div class="rag-step" style="--at:15s">
+<figure class="diagram" id="critic-switch-4" title="4 / 4　把正则移到另一条路"><img src="assets/papers/critic-switch-4.svg" width="480" height="400" alt="下排的参考偏离项直接进入目标，不先改组分数。比较线来自同题，给分者与参照模型仍有各自的工作。" /></figure>
+<p><strong>把正则移到另一条路</strong>下排的参考偏离项直接进入目标，不先改组分数。比较线来自同题，给分者与参照模型仍有各自的工作。</p>
+</div>
+</div>
+</form>
 
-| 记号 | 角色 | 什么时候改变 |
-| --- | --- | --- |
-| $\pi_{\mathrm{old}}$ | 生成这一批回答的行为策略快照 | 新的探索批次开始时复制当前策略 |
-| $\pi_\theta$ | 正在优化的策略 | optimizer更新时改变 |
-| $\pi_{\mathrm{ref}}$ | KL锚点 | 在一个外层迭代内冻结；算法1外层开始时更新 |
+按 Math v3 §4.1.1，PPO 的价值网络常与策略同量级，省去它确实能省显存和计算。可是**没有价值模型不等于没有比较基准**，更不代表没有奖励模型、没有冻结的参考或只用生成一条答案。Math 这套训练仍要专门打分，每题还要并行探索许多次。
 
-因此old与reference即使最初同源，也不是同一个概念。$q$来自问题分布$P(Q)$；组内$G$个回答从$\pi_{\mathrm{old}}$采样。这里的训练目标既依赖问题分布，也依赖行为策略产生的前缀分布。reward和组统计在策略梯度中当作给定的学习信号，不沿离散采样或奖励评分器反传。
+<details><summary>式（1）与式（2）：为什么给奖励减一项，不等于最后再减一项？</summary>
 
-### 2. 完整式(3)：两层平均、token比率、独立KL
-
-为了不把长式塞进手机屏幕，先令$h_{i,t}=(q,o_{i,<t})$，有效回答长度为$T_i$。定义token重要性比率：
+记题目为 $q$，生成答案 $o$，第 $t$ 个动作前的状态为 $h_t=(q,o_{<t})$。在同一个状态上，$\pi_\theta$ 是当前策略，$\pi_{\rm old}$ 给出采样时的概率，$\pi_{\rm ref}$ 是冻结的参照。令 $\rho_t=\pi_\theta(o_t\mid h_t)/\pi_{\rm old}(o_t\mid h_t)$。用下面的简写表示两路取小：
 
 $$
-\rho_{i,t}
-=\frac{\pi_\theta(o_{i,t}\mid h_{i,t})}
-{\pi_{\mathrm{old}}(o_{i,t}\mid h_{i,t})}.
+C(\rho,A)=\min\{\rho A,\operatorname{clip}(\rho,1-\epsilon,1+\epsilon)A\}.
 $$
 
-再定义clip和surrogate：
+Math 在式（1）中最大化 $\mathbb E[|o|^{-1}\sum_t C(\rho_t,A_t)]$。题来自问题分布，回答来自旧策略。式（2）把反馈改为
 
 $$
-\bar\rho_{i,t}
-=\operatorname{clip}(\rho_{i,t},1-\epsilon,1+\epsilon),
+r_t=r_\varphi(q,o_{\le t})-\beta\log\frac{\pi_\theta(o_t\mid h_t)}{\pi_{\rm ref}(o_t\mid h_t)}.
 $$
 
+$\beta$ 控制偏离代价。常见情形是奖励模型只给终局分，但每一步可以都有第二项。GAE 以估值和未来奖励构造优势。例如余下还有两步，各扣 0.1，终局得 1；不折扣、末端估值为 0 时，两处的剩余回报是 0.8 和 0.9，再各自减去当前估值。若先用原始终局分算优势，再在外面另扣偏离项，就不会把这串未来代价送到同一个估计器里。
+
+</details>
+
+## 2. Math 式（3）：短卷第一格能有几票？
+
+现在只看同一道题的两条回答。把每个格子里的**整个目标项**暂时当成一个现成数，不把它当成概率。第一回短卷是 1、3，长卷每格都是 2。两种平均会碰巧相等。哪两个数一改，就能让错误实现露出来？
+
+<form class="rag-reel" id="math-average" tabindex="-1" aria-labelledby="math-average-title">
+<div class="rag-toolbar">
+<strong id="math-average-title">不重新采样，先让错误的分母也算对一次</strong>
+<button type="reset" class="btn">全图</button>
+<div class="rag-controls">
+<div class="rag-initial"><button type="button" disabled>上一步</button><label class="rag-action rag-start"><input type="radio" name="seek" value="start" />播放</label><label><input type="radio" name="seek" value="hold-1" />下一步</label></div>
+<div class="rag-keys" style="--at:0s"><button type="button" disabled>上一步</button><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-1" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-1" />继续</label><label><input type="radio" name="seek" value="hold-2" />下一步</label></div>
+<div class="rag-keys" style="--at:5s"><label><input type="radio" name="seek" value="hold-1" />上一步</label><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-2" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-2" />继续</label><label><input type="radio" name="seek" value="hold-3" />下一步</label></div>
+<div class="rag-keys" style="--at:10s"><label><input type="radio" name="seek" value="hold-2" />上一步</label><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-3" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-3" />继续</label><label><input type="radio" name="seek" value="hold-4" />下一步</label></div>
+<div class="rag-keys" style="--at:15s"><label><input type="radio" name="seek" value="hold-3" />上一步</label><label class="rag-action rag-again"><input type="radio" name="seek" value="again" />重播</label><label class="rag-action rag-repeat"><input type="radio" name="seek" value="repeat" />重播</label><button type="button" disabled>下一步</button></div>
+</div>
+</div>
+<div class="rag-frames">
+<div class="rag-overview">
+<figure class="diagram" id="math-average-full" title="每个小方格是一个有效词元"><img src="assets/papers/math-average.svg" width="480" height="400" alt="顶上两行有 2 格和 6 格。下面两条带子分别把一票分给两条回答或八个位置。色块的宽度表示权重，不是分值。" /></figure>
+<p><strong>每个小方格是一个有效词元</strong>顶上两行有 2 格和 6 格。下面两条带子分别把一票分给两条回答或八个位置。色块的宽度表示权重，不是分值。</p>
+</div>
+<div class="rag-step" style="--at:0s">
+<figure class="diagram" id="math-average-1" title="1 / 4　先遇到巧合"><img src="assets/papers/math-average-1.svg" width="480" height="400" alt="短卷 1、3 的均值是 2，长卷也为 2。先按卷或直接算八格，结果都等于 2。这一例检不出分母写错。" /></figure>
+<p><strong>先遇到巧合</strong>短卷 1、3 的均值是 2，长卷也为 2。先按卷或直接算八格，结果都等于 2。这一例检不出分母写错。</p>
+</div>
+<div class="rag-step" style="--at:5s">
+<figure class="diagram" id="math-average-2" title="2 / 4　只换短卷的两个值"><img src="assets/papers/math-average-2.svg" width="480" height="400" alt="两个格子变成 4、4，长卷仍是六个 2。总和现在是 20，先别着急除。" /></figure>
+<p><strong>只换短卷的两个值</strong>两个格子变成 4、4，长卷仍是六个 2。总和现在是 20，先别着急除。</p>
+</div>
+<div class="rag-step" style="--at:10s">
+<figure class="diagram" id="math-average-3" title="3 / 4　式（3）先给每卷半票"><img src="assets/papers/math-average-3.svg" width="480" height="400" alt="第一卷每格占 1/4，第二卷每格占 1/12。两卷分别贡献 2 和 1，相加是 3。" /></figure>
+<p><strong>式（3）先给每卷半票</strong>第一卷每格占 1/4，第二卷每格占 1/12。两卷分别贡献 2 和 1，相加是 3。</p>
+</div>
+<div class="rag-step" style="--at:15s">
+<figure class="diagram" id="math-average-4" title="4 / 4　另试八格等权"><img src="assets/papers/math-average-4.svg" width="480" height="400" alt="每格改占 1/8，短卷一共只剩 1/4 票。短卷贡献 1，长卷贡献 1.5，合计 2.5。两行输入没动。" /></figure>
+<p><strong>另试八格等权</strong>每格改占 1/8，短卷一共只剩 1/4 票。短卷贡献 1，长卷贡献 1.5，合计 2.5。两行输入没动。</p>
+</div>
+</div>
+</form>
+
+这两种分母并非乘上固定学习率就能互换。只要长短两行的平均恰好一样，或回答都等长，两套实现都可能蒙混过关。要验证自己在算哪一个量，就选**长度不同且行均值不同**的输入。[把正负号也放回去试一次。](#/c/stanford-cs336-2026/lec/lec16?v=notes&section=length-weights)
+
+<details><summary>展开第 13 页完整式（3），确认 KL 在哪层求和里</summary>
+
+先按 $q\sim P(Q)$ 抽问题，再由 $\pi_{\rm old}(\cdot\mid q)$ 抽 $G$ 个回答 $o_i$。令 $T_i=|o_i|$，$h_{it}=(q,o_{i,<t})$。第一个除号只比较同一前缀上实际选中的同一个词：
+
 $$
-S_{i,t}=\min\{\rho_{i,t}\widehat A_{i,t},
-\bar\rho_{i,t}\widehat A_{i,t}\}.
+\rho_{it}=\frac{\pi_\theta(o_{it}\mid h_{it})}{\pi_{\rm old}(o_{it}\mid h_{it})}.
 $$
 
-原式(3)的结构就是
+按原式次序，把最大化的目标拆写为
 
 $$
 \begin{aligned}
-J&=\mathbb E_{q,\{o_i\}\sim\pi_{\mathrm{old}}}
-\left[\overline J\right],\\
-\overline J&=\frac1G\sum_{i=1}^{G}J_i.
+a_{it}&=C(\rho_{it},\widehat A_{it})-\beta k_{it},\\
+J_i&=\frac{1}{T_i}\sum_{t=1}^{T_i}a_{it},\\
+J_{\rm GRPO}&=\mathbb E_{q,\{o_i\}}\!\left[\frac1G\sum_{i=1}^G J_i\right].
 \end{aligned}
 $$
 
+$k_{it}$ 是下一节的式（4）。它在逐词的括号里，随整项一起取回答内平均，不是跟着优势去做组内标准化。只有生成的有效动作进入这里的 $T_i$。题面和对齐用的空格都不是动作；结束符、截断边界还要看实际实现。[检查预测目标的错位](#/c/stanford-cs336-2026/lec/lec16?v=notes&section=one-mask)。
+
+</details>
+
+<details><summary>对照计算：为什么先裁概率比、后乘优势、最后才比大小？</summary>
+
+另取 $\epsilon=0.2$，和 R1 v2 的训练常数无关。始终选择两个带符号乘积里较小的那个。
+
+| 原比率 | 优势 | 原乘积 | 裁过比率再乘 | 最终值 |
+| ---: | ---: | ---: | ---: | ---: |
+| 1.5 | 2 | 3 | 2.4 | 2.4 |
+| 0.5 | −2 | −1 | −1.6 | −1.6 |
+| 1.5 | −2 | −3 | −2.4 | −3 |
+| 0.5 | 2 | 1 | 1.6 | 1 |
+
+正优势只在右侧走平，负优势只在左侧走平。最后两行保留原比率；先把两个比率取小再乘负优势，会答错。看[笔记的两条折线](#/c/stanford-cs336-2026/lec/lec16?v=notes&section=clip-sign)。
+
+</details>
+
+## 3. Math 式（4）：既然写着 ref 除 current，为什么不是反向 KL？
+
+固定一个前缀，只可能接“甲”或“乙”两个词。当前模型给它们一半一半，参考模型给四分之一、四分之三。把参考除以当前，得到 **0.5 和 1.5**。式（4）对每个比值做同一个加工：减去它的自然对数，再减 1。得到约 **0.1931 和 0.0945**。
+
+谁规定这两个数各占几成？不是分数线上面写着谁，而是**实际用谁的分布来平均**。把旧模型换成更偏爱甲的版本，能直接平均出同一个 KL 吗？
+
+<form class="rag-reel" id="kl-shift" tabindex="-1" aria-labelledby="kl-shift-title">
+<div class="rag-toolbar">
+<strong id="kl-shift-title">两个样本值固定，只移动取样的分界</strong>
+<button type="reset" class="btn">全图</button>
+<div class="rag-controls">
+<div class="rag-initial"><button type="button" disabled>上一步</button><label class="rag-action rag-start"><input type="radio" name="seek" value="start" />播放</label><label><input type="radio" name="seek" value="hold-1" />下一步</label></div>
+<div class="rag-keys" style="--at:0s"><button type="button" disabled>上一步</button><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-1" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-1" />继续</label><label><input type="radio" name="seek" value="hold-2" />下一步</label></div>
+<div class="rag-keys" style="--at:5s"><label><input type="radio" name="seek" value="hold-1" />上一步</label><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-2" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-2" />继续</label><label><input type="radio" name="seek" value="hold-3" />下一步</label></div>
+<div class="rag-keys" style="--at:10s"><label><input type="radio" name="seek" value="hold-2" />上一步</label><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-3" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-3" />继续</label><label><input type="radio" name="seek" value="hold-4" />下一步</label></div>
+<div class="rag-keys" style="--at:15s"><label><input type="radio" name="seek" value="hold-3" />上一步</label><label class="rag-action rag-again"><input type="radio" name="seek" value="again" />重播</label><label class="rag-action rag-repeat"><input type="radio" name="seek" value="repeat" />重播</label><button type="button" disabled>下一步</button></div>
+</div>
+</div>
+<div class="rag-frames">
+<div class="rag-overview">
+<figure class="diagram" id="kl-shift-full" title="一个前缀，两个可能的动作"><img src="assets/papers/kl-shift.svg" width="480" height="400" alt="蓝色是第一个词，橙色是第二个。条带宽度是期望里的权重，不是两次随机抽签恰好得到的频数。" /></figure>
+<p><strong>一个前缀，两个可能的动作</strong>蓝色是第一个词，橙色是第二个。条带宽度是期望里的权重，不是两次随机抽签恰好得到的频数。</p>
+</div>
+<div class="rag-step" style="--at:0s">
+<figure class="diagram" id="kl-shift-1" title="1 / 4　先算两种代价"><img src="assets/papers/kl-shift-1.svg" width="480" height="400" alt="参照与当前的概率之比分别是 0.5、1.5。代入后第一个词代价更大。之后不改这两个数。" /></figure>
+<p><strong>先算两种代价</strong>参照与当前的概率之比分别是 0.5、1.5。代入后第一个词代价更大。之后不改这两个数。</p>
+</div>
+<div class="rag-step" style="--at:5s">
+<figure class="diagram" id="kl-shift-2" title="2 / 4　按当前各占一半"><img src="assets/papers/kl-shift-2.svg" width="480" height="400" alt="把 0.1931 和 0.0945 等权相加，得到约 0.1438。这才是这个前缀下当前到参照的 KL。" /></figure>
+<p><strong>按当前各占一半</strong>把 0.1931 和 0.0945 等权相加，得到约 0.1438。这才是这个前缀下当前到参照的 KL。</p>
+</div>
+<div class="rag-step" style="--at:10s">
+<figure class="diagram" id="kl-shift-3" title="3 / 4　按旧策略三比一"><img src="assets/papers/kl-shift-3.svg" width="480" height="400" alt="旧策略给甲 3/4，给乙 1/4。代价更大的甲权重增加，平均变成约 0.1685，方向已经偏了。" /></figure>
+<p><strong>按旧策略三比一</strong>旧策略给甲 3/4，给乙 1/4。代价更大的甲权重增加，平均变成约 0.1685，方向已经偏了。</p>
+</div>
+<div class="rag-step" style="--at:15s">
+<figure class="diagram" id="kl-shift-4" title="4 / 4　只在这个前缀纠正"><img src="assets/papers/kl-shift-4.svg" width="480" height="400" alt="把旧权重分别乘 2/3 和 2，回到一半一半。若生成到此的前缀本身也换了分布，这一步没有替你纠正它。" /></figure>
+<p><strong>只在这个前缀纠正</strong>把旧权重分别乘 2/3 和 2，回到一半一半。若生成到此的前缀本身也换了分布，这一步没有替你纠正它。</p>
+</div>
+</div>
+</form>
+
+这里是用有限分布完整求和，不是宣称随便抽两条旧回答就恰好等于这个数。Math 式（3）对旧样本上的偏离项没有额外乘上这组校正权重；最后一步是**编者对照**，不是在改原式。
+
+<details><summary>数值、采样分布和求导，为什么要分三次问？</summary>
+
+固定前缀，简写当前分布为 $p$，参考为 $r$，旧策略为 $b$。设支持相同，各比值可定义且可积。Math p.14 的逐词量为
+
 $$
-J_i=\frac1{T_i}\sum_{t=1}^{T_i}
-\big(S_{i,t}-\beta k_{i,t}\big).
+u_t=\frac{r_t}{p_t},\qquad k_t=u_t-\log u_t-1.
 $$
 
-这里省略的仅是重复条件记号，不是省略奖励或分母。此式**先对每条回答取token平均，再对组内回答平均**。它不是把整个组所有token相加后除以总token数。长度为2与6的两条回答，原式中各占组权重的一半，但每token权重分别为$1/4$和$1/12$；全组token平均则每token都是$1/8$。两种约定会改变梯度的长度权重，不能只在代码变量名里改成“mean”就当作同一目标。
-
-只对生成回答的有效token使用这些权重；prompt和padding不是待奖励动作。输出末尾奖励可广播到回答token，但不能据此给prompt token也加损失。是否包含EOS、截断回答如何处理，需由实现协议另定，核心公式没有替读者解决全部边界。
-
-clip也不是把所有梯度都截成一个常数：当$\widehat A>0$且$\rho>1+\epsilon$时，好回答的继续增大被限制；当$\widehat A<0$且$\rho<1-\epsilon$时，坏回答的继续减小被限制。另一侧可能仍使用未裁剪分支。最小值必须在乘上带符号优势之后比较。
-
-### 3. 式(4)叫“KL估计器”，还必须问样本来自谁
-
-论文将KL直接放进损失，而不像其PPO式(2)那样先把KL加入奖励，再进入优势估计。设
+这里下标标记可选词，$r_t$ 表示参考概率，不是奖励。因为 $u-1\ge\log u$，每项非负；$u=1$ 时正好等于零，并非严格大于零。当前分布下 $\mathbb E_p[r/p]=1$，所以
 
 $$
-u_{i,t}
-=\frac{\pi_{\mathrm{ref}}(o_{i,t}\mid h_{i,t})}
-{\pi_\theta(o_{i,t}\mid h_{i,t})},
+\mathbb E_p[k]=\mathbb E_p[\log(p/r)]=D_{\rm KL}(p\Vert r).
 $$
 
-则式(4)的逐样本量为
-
-$$
-k_{i,t}=u_{i,t}-\log u_{i,t}-1.
-$$
-
-因为$u-1\ge\log u$，它**非负**；等号在$u=1$成立。因此原文“guaranteed to be positive”在严格数学表述中应理解为非负，而非每个样本都严格大于零。
-
-固定前缀，记当前token分布为$p$、参考分布为$r$。若token确实从$p$采样，且支持条件允许比值成立，则
-
-$$
-\mathbb E_p[r/p]=1,
-$$
-
-$$
-\mathbb E_p[k]
-=\mathbb E_p\log(p/r)
-=D_{\mathrm{KL}}(p\|r).
-$$
-
-注意方向是**当前到reference**，尽管逐样本式子第一项写着reference/current。反向分数并不意味着反向KL。
-
-但式(3)的数据来自old。当前策略变化后，直接对旧样本平均$k$得到的是$\mathbb E_{\mathrm{old}}k$，不自动等于$D_{\mathrm{KL}}(\pi_\theta\|\pi_{\mathrm{ref}})$。如要精确把固定前缀下的期望换回当前token分布，需要相应的重要性权重；连前缀分布也变化时，还涉及轨迹分布问题。**本文没有把这种修正偷偷补进原式**，而是保留原目标并指出其“无偏”表述依赖采样条件。
-
-还有一个常被漏掉的区别：**数值估计无偏，不等于把采样当常量后求导就得到真实KL的完整梯度。** 附录A.1.6分析的是固定采样分布下的surrogate梯度。对固定token有
-
-$$
-\nabla_\theta k=(1-u)\nabla_\theta\log\pi_\theta,
-$$
-
-所以$-\beta k$的局部贡献为$\beta(u-1)\nabla\log\pi_\theta$。这是后面式(21)中的KL项，不应与对随$\theta$变化的采样分布求完整导数混为一谈。
-
-### 4. §§4.1.2–4.1.3：一组回答，两个不同的监督粒度
-
-#### 结果监督：同一回答的所有token共享标准分
-
-每条回答有一个分数$r_i$。组内均值和标准差给出
+反过来，单个 $\log(p/r)$ 可以为负。把它硬截到零，和用式（4）绝不是一回事。图中的两个均值准确写成
 
 $$
 \begin{aligned}
-\bar r&=\frac1G\sum_i r_i,\\
-\widehat A_{i,t}&=\frac{r_i-\bar r}{s_r}.
+\mathbb E_p[k]&=\tfrac12\log(4/3),\\
+\mathbb E_b[k]&=-\tfrac14+\tfrac34\log 2-\tfrac14\log(3/2).
 \end{aligned}
 $$
 
-同一回答中所有$t$共享这个优势。它表达的是“这条回答相对同题其他回答好多少”，并未识别哪个推理步骤导致成败。组基线适合比较式奖励，但不把错误奖励自动变正确。
+在这个固定前缀下，$\mathbb E_b[(p/b)k]=\mathbb E_p[k]$。但若要求的是整段当前轨迹上的期望，还得面对前缀分布变化。
 
-原核心用$\operatorname{std}$，没有在这里指定总体/样本标准差修正或零方差分支。本页原创算例显式使用总体标准差；实际复现必须查具体实现，不能凭公式猜`ddof`。全对或全错且分数相同的组，分子和标准差都为零；必须明确零优势、跳过、或数值稳定处理的约定。加很小的数只处理分母数值，不会创造一个不存在的组内排序信号。
+最后是梯度。把当前采到的词固定，$\nabla k=(1-u)\nabla\log p$。因此最大化目标中的 $-\beta k$ 会给出 $\beta(u-1)\nabla\log p$。对随参数变化的 $\mathbb E_p[k]$ 求完整导数，还要考虑采样分布的变化。一个数值估计在给定条件下无偏，不能自动担保固定样本反传得到的也是那个完整导数。
 
-组均值包含当前样本自身，因此也不能不加条件地称作“独立baseline使策略梯度严格无偏”。比如未除标准差时，在独立同分布的一组样本中，含自身的均值会使期望score-function项出现$(G-1)/G$系数；再除组内随机标准差，会进一步改变估计器。GRPO的实用机制和教科书中独立baseline的无偏性结论应分开。
+</details>
 
-#### 过程监督：先统一归一化，再按未来步骤累加
+## 4. 步骤分都一样，为什么前半段和后半段收到的信号不同？
 
-若第$i$条回答共有$K_i$步，第$j$步结束位置为$e_{i,j}$，过程奖励记为$r_{i,j}$。Math §4.1.3用**同题整个组的全部步骤奖励集合**$\mathcal R$计算均值与标准差：
+Math §4.1.2 是结果监督。比如同题四次得到 0、0、1、1，总体均值和总体标准差都是 0.5，所以组内标准分是 −1、−1、+1、+1。整条回答复用自己的一个分数。这只说明它比同伴好还是坏，没指出哪一步推理才关键。
+
+§4.1.3 给每个步骤末尾都打分。换一组**只有两条回答**的例子，每条四个词，分别在第 2、4 格结束一步。两条的步骤分恰好都是 0、2。你若只看最后，两条根本拉不开差距。改成过程监督后，第 2 格和第 3 格收到的信号一样吗？
+
+<form class="rag-reel" id="step-returns" tabindex="-1" aria-labelledby="step-returns-title">
+<div class="rag-toolbar">
+<strong id="step-returns-title">前一笔扣分，能不能追到后来的动作？</strong>
+<button type="reset" class="btn">全图</button>
+<div class="rag-controls">
+<div class="rag-initial"><button type="button" disabled>上一步</button><label class="rag-action rag-start"><input type="radio" name="seek" value="start" />播放</label><label><input type="radio" name="seek" value="hold-1" />下一步</label></div>
+<div class="rag-keys" style="--at:0s"><button type="button" disabled>上一步</button><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-1" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-1" />继续</label><label><input type="radio" name="seek" value="hold-2" />下一步</label></div>
+<div class="rag-keys" style="--at:5s"><label><input type="radio" name="seek" value="hold-1" />上一步</label><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-2" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-2" />继续</label><label><input type="radio" name="seek" value="hold-3" />下一步</label></div>
+<div class="rag-keys" style="--at:10s"><label><input type="radio" name="seek" value="hold-2" />上一步</label><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-3" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-3" />继续</label><label><input type="radio" name="seek" value="hold-4" />下一步</label></div>
+<div class="rag-keys" style="--at:15s"><label><input type="radio" name="seek" value="hold-3" />上一步</label><label class="rag-action rag-again"><input type="radio" name="seek" value="again" />重播</label><label class="rag-action rag-repeat"><input type="radio" name="seek" value="repeat" />重播</label><button type="button" disabled>下一步</button></div>
+</div>
+</div>
+<div class="rag-frames">
+<div class="rag-overview">
+<figure class="diagram" id="step-returns-full" title="上下两条共用一个统计池"><img src="assets/papers/step-returns.svg" width="480" height="400" alt="两条各四格。数字记在步骤结束处；给某个词分配信号时，只收结束位置不早于它的分数。看第 2 格和第 3 格之间的边界。" /></figure>
+<p><strong>上下两条共用一个统计池</strong>两条各四格。数字记在步骤结束处；给某个词分配信号时，只收结束位置不早于它的分数。看第 2 格和第 3 格之间的边界。</p>
+</div>
+<div class="rag-step" style="--at:0s">
+<figure class="diagram" id="step-returns-1" title="1 / 4　先收齐四个步骤"><img src="assets/papers/step-returns-1.svg" width="480" height="400" alt="两条各在第 2 格得 0、第 4 格得 2。放到一起是 0、2、0、2，均值 1，总体标准差 1。" /></figure>
+<p><strong>先收齐四个步骤</strong>两条各在第 2 格得 0、第 4 格得 2。放到一起是 0、2、0、2，均值 1，总体标准差 1。</p>
+</div>
+<div class="rag-step" style="--at:5s">
+<figure class="diagram" id="step-returns-2" title="2 / 4　再换成标准分"><img src="assets/papers/step-returns-2.svg" width="480" height="400" alt="两条的第一个结束点都变成 −1，第二个都变成 +1。不要分别按回答求和再做标准化。" /></figure>
+<p><strong>再换成标准分</strong>两条的第一个结束点都变成 −1，第二个都变成 +1。不要分别按回答求和再做标准化。</p>
+</div>
+<div class="rag-step" style="--at:10s">
+<figure class="diagram" id="step-returns-3" title="3 / 4　从最后一步往前发"><img src="assets/papers/step-returns-3.svg" width="480" height="400" alt="末步的 +1 能到达第 1 到第 4 格，因为四个动作都可能影响最后一步。暂时四格都是 +1。" /></figure>
+<p><strong>从最后一步往前发</strong>末步的 +1 能到达第 1 到第 4 格，因为四个动作都可能影响最后一步。暂时四格都是 +1。</p>
+</div>
+<div class="rag-step" style="--at:15s">
+<figure class="diagram" id="step-returns-4" title="4 / 4　第一个结束点只管前两格"><img src="assets/papers/step-returns-4.svg" width="480" height="400" alt="再把 −1 送到第 1、2 格，刚好抵消。每条最终都是 0、0、1、1。第 3 格不能为已经结束的第一步负责。" /></figure>
+<p><strong>第一个结束点只管前两格</strong>再把 −1 送到第 1、2 格，刚好抵消。每条最终都是 0、0、1、1。第 3 格不能为已经结束的第一步负责。</p>
+</div>
+</div>
+</form>
+
+若只看终局 2、2，是零方差组。论文写出的标准化式在这里没有定义；用[带稳定项的约定](#/c/stanford-cs336-2026/lec/lec16?v=notes&section=flat-group)才得到全零。过程分能给信号，不表示步骤判定一定靠谱。两条步骤数不同时，**每一步一票**和**每条回答一票**也会产生不同的均值。
+
+<details><summary>原式的集合、求和下标和零方差条件</summary>
+
+结果监督用 $\widehat A_{it}=(r_i-\bar r)/s_r$。正文只写标准差，没有指定总体或样本修正，也没写零方差分支；加 $10^{-4}$ 是课堂示例代码的处理。若均值包含本条且样本独立，光做中心化的期望会有 $(G-1)/G$ 倍缩放。再除以随机标准差时，不能照搬独立基线的无偏结论。
+
+过程监督记第 $i$ 条的第 $j$ 步结束位置为 $e_{ij}$，用同题所有步骤的分数构成多重集 $\mathcal R$，重复分数也按出现次数计入：
 
 $$
-\widetilde r_{i,j}
-=\frac{r_{i,j}-\operatorname{mean}(\mathcal R)}
-{\operatorname{std}(\mathcal R)}.
+\widetilde r_{ij}=\frac{r_{ij}-\operatorname{mean}(\mathcal R)}{\operatorname{std}(\mathcal R)},\qquad
+\widehat A_{it}=\sum_{j:e_{ij}\ge t}\widetilde r_{ij}.
 $$
 
-token优势为该token之后、包括当前结束位置的所有步骤奖励之和：
+等号让第 2 格也算第一步，往后求和让它同时算第二步。两种监督最后都回到式（3），不同的是构造 $\widehat A$ 的方式。
+
+</details>
+
+## 5. 算法 1：两个快照为什么不同步？
+
+先把当前版本叫作 0。你可以把它复印两份。一份当作**这次答案是谁写的**的凭据，另一份当作**别偏离太远**的参照。下一批题来了，两个副本都要换吗？
+
+<form class="rag-reel" id="two-clocks" tabindex="-1" aria-labelledby="two-clocks-title">
+<div class="rag-toolbar">
+<strong id="two-clocks-title">Math 的两层循环分别刷新什么？</strong>
+<button type="reset" class="btn">全图</button>
+<div class="rag-controls">
+<div class="rag-initial"><button type="button" disabled>上一步</button><label class="rag-action rag-start"><input type="radio" name="seek" value="start" />播放</label><label><input type="radio" name="seek" value="hold-1" />下一步</label></div>
+<div class="rag-keys" style="--at:0s"><button type="button" disabled>上一步</button><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-1" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-1" />继续</label><label><input type="radio" name="seek" value="hold-2" />下一步</label></div>
+<div class="rag-keys" style="--at:5s"><label><input type="radio" name="seek" value="hold-1" />上一步</label><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-2" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-2" />继续</label><label><input type="radio" name="seek" value="hold-3" />下一步</label></div>
+<div class="rag-keys" style="--at:10s"><label><input type="radio" name="seek" value="hold-2" />上一步</label><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-3" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-3" />继续</label><label><input type="radio" name="seek" value="hold-4" />下一步</label></div>
+<div class="rag-keys" style="--at:15s"><label><input type="radio" name="seek" value="hold-3" />上一步</label><label class="rag-action rag-again"><input type="radio" name="seek" value="again" />重播</label><label class="rag-action rag-repeat"><input type="radio" name="seek" value="repeat" />重播</label><button type="button" disabled>下一步</button></div>
+</div>
+</div>
+<div class="rag-frames">
+<div class="rag-overview">
+<figure class="diagram" id="two-clocks-full" title="版本号是编者演示"><img src="assets/papers/two-clocks.svg" width="480" height="400" alt="圆点沿着更新顺序前进。旧策略跟着采样批走，参考策略跟着外层迭代走。这里特意让首批走两步，不是主表实验的设置。" /></figure>
+<p><strong>版本号是编者演示</strong>圆点沿着更新顺序前进。旧策略跟着采样批走，参考策略跟着外层迭代走。这里特意让首批走两步，不是主表实验的设置。</p>
+</div>
+<div class="rag-step" style="--at:0s">
+<figure class="diagram" id="two-clocks-1" title="1 / 4　外层开始，先定参照"><img src="assets/papers/two-clocks-1.svg" width="480" height="400" alt="当前为 0，复制出 ref 0。第一批开始时再存 old 0，按它采样和算组分数。" /></figure>
+<p><strong>外层开始，先定参照</strong>当前为 0，复制出 ref 0。第一批开始时再存 old 0，按它采样和算组分数。</p>
+</div>
+<div class="rag-step" style="--at:5s">
+<figure class="diagram" id="two-clocks-2" title="2 / 4　同批更新两次"><img src="assets/papers/two-clocks-2.svg" width="480" height="400" alt="当前依次走到 1、2。旧概率仍属于生成这批回答的 0，参考也没有动。第二步不能再假设比率等于一。" /></figure>
+<p><strong>同批更新两次</strong>当前依次走到 1、2。旧概率仍属于生成这批回答的 0，参考也没有动。第二步不能再假设比率等于一。</p>
+</div>
+<div class="rag-step" style="--at:10s">
+<figure class="diagram" id="two-clocks-3" title="3 / 4　下一批才换采样者"><img src="assets/papers/two-clocks-3.svg" width="480" height="400" alt="开始新批，old 取 2，ref 仍是 0。假定本批只更新一次，当前到 3，两个快照首次明显分开。" /></figure>
+<p><strong>下一批才换采样者</strong>开始新批，old 取 2，ref 仍是 0。假定本批只更新一次，当前到 3，两个快照首次明显分开。</p>
+</div>
+<div class="rag-step" style="--at:15s">
+<figure class="diagram" id="two-clocks-4" title="4 / 4　外层交接"><img src="assets/papers/two-clocks-4.svg" width="480" height="400" alt="用新策略样本更新评分器，回放混入 10% 历史数据。新外层再取 ref 3。下一次采样才需要给新批登记 old。" /></figure>
+<p><strong>外层交接</strong>用新策略样本更新评分器，回放混入 10% 历史数据。新外层再取 ref 3。下一次采样才需要给新批登记 old。</p>
+</div>
+</div>
+</form>
+
+§4.1.4 担心旧评分器跟不上新策略。外层更新的是奖励模型和参照，不是每次给策略反传就顺带训练评分器。算法 1 内层允许同一批做 $\mu$ 次更新。**§4.2 的 7B 主结果却明确是每次探索后只更新一次。** 不要用算法允许的上限替代实际实验安排。
+
+<details><summary>算法 1 第 11 行确实指向式（21），为什么不能把它当作损失？</summary>
+
+固定 v3 p.14 的原文写的是 Equation 21。p.13 才是含裁剪、两层平均和 KL 的完整目标式（3）。p.29–30 附录 A.1.5–A.1.6 为简化分析先假设每轮采完只更新一次，在求梯度处 current 数值等于 old，裁剪不活跃。此时式（19）的比率分子仍可求导。按式（20）收集乘在每个 $\nabla\log\pi_\theta$ 前的因子，才得到式（21）：
 
 $$
-\widehat A_{i,t}
-=\sum_{j:e_{i,j}\ge t}\widetilde r_{i,j}.
+GC_{\rm GRPO}=\widehat A_{it}+\beta\left(\frac{\pi_{\rm ref}(o_{it}\mid h_{it})}{\pi_\theta(o_{it}\mid h_{it})}-1\right).
 $$
 
-这不是“对每条回答分别归一化”，不是“仅使用最近一步分数”，也不是“先把步骤奖励加总，再对总分标准化”。它把早期token连接到更多未来步骤，信号更细，但依赖步骤划分和步骤评分的可靠性。若不同回答步数不同，全部步骤等权形成的统计量与每条回答等权形成的统计量也不同。
+例如某个词的优势是 1、参照除当前是 0.5、$\beta=0.04$，局部系数就是 0.98。它是**梯度系数**，不是一个可以拿来直接求最大值的标量损失。只求这个系数的导数，固定的优势就消失了。附录末尾比值的条件简记为既往词元，这里补明同一题目，按式（19）读。不能悄悄把原算法行号改了，也不能把简化条件搬到多次更新上。[比率等于 1 时仍有导数](#/c/stanford-cs336-2026/lec/lec16?v=notes&section=ratio-one)。
 
-### 5. §4.1.4与算法1：两个更新时钟，不能静默改式号
+</details>
 
-算法1包含外层奖励模型迭代和内层策略训练。外层开始时，用当前策略设置reference；内层每批问题开始时，再复制当前策略为old，生成$G$个回答、评分、构造优势，并可在固定这批数据上做$\mu$轮GRPO更新。外层结束后，奖励模型根据新策略产生的数据继续训练，并通过replay混入**10%历史数据**。
+## 6. 把正负样本交给不同算法，究竟换了哪个开关？
 
-这带来两种分布变化：当前策略相对old变化影响重要性比率，reference的外层重置则改变正则锚点。reward model更新是另一个训练过程，不能把它写成每次策略反传时顺带训练评分器。
+按 Math §5.2.1 式（5）、表 10，把“用什么方法训练”拆成三个可以逐个问的问题：谁生成了这条？谁判的？最后给这个词的梯度乘了几？下图为了隔离最后一个问题，先固定同一组四条和对错，不去重画论文曲线。
 
-**固定v3的交叉引用差异必须保留：** 物理页14算法1第11行确实写“Equation 21”；但物理页13的完整、带clip和KL的GRPO目标是**式(3)**。物理页30式(21)其实是附录在简化条件下整理出的**梯度系数**：
+<form class="rag-reel" id="math-weights" tabindex="-1" aria-labelledby="math-weights-title">
+<div class="rag-toolbar">
+<strong id="math-weights-title">一组两错两对，留下、丢弃还是反向学？</strong>
+<button type="reset" class="btn">全图</button>
+<div class="rag-controls">
+<div class="rag-initial"><button type="button" disabled>上一步</button><label class="rag-action rag-start"><input type="radio" name="seek" value="start" />播放</label><label><input type="radio" name="seek" value="hold-1" />下一步</label></div>
+<div class="rag-keys" style="--at:0s"><button type="button" disabled>上一步</button><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-1" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-1" />继续</label><label><input type="radio" name="seek" value="hold-2" />下一步</label></div>
+<div class="rag-keys" style="--at:5s"><label><input type="radio" name="seek" value="hold-1" />上一步</label><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-2" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-2" />继续</label><label><input type="radio" name="seek" value="hold-3" />下一步</label></div>
+<div class="rag-keys" style="--at:10s"><label><input type="radio" name="seek" value="hold-2" />上一步</label><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-3" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-3" />继续</label><label><input type="radio" name="seek" value="hold-4" />下一步</label></div>
+<div class="rag-keys" style="--at:15s"><label><input type="radio" name="seek" value="hold-3" />上一步</label><label class="rag-action rag-again"><input type="radio" name="seek" value="again" />重播</label><label class="rag-action rag-repeat"><input type="radio" name="seek" value="repeat" />重播</label><button type="button" disabled>下一步</button></div>
+</div>
+</div>
+<div class="rag-frames">
+<div class="rag-overview">
+<figure class="diagram" id="math-weights-full" title="只画每个样本的局部权重"><img src="assets/papers/math-weights.svg" width="480" height="400" alt="四个位置按错、错、对、对排列。图中把给定示范、筛正例、同题比较和参考代价分开，不声称这些方法现实中吃到相同样本。" /></figure>
+<p><strong>只画每个样本的局部权重</strong>四个位置按错、错、对、对排列。图中把给定示范、筛正例、同题比较和参考代价分开，不声称这些方法现实中吃到相同样本。</p>
+</div>
+<div class="rag-step" style="--at:0s">
+<figure class="diagram" id="math-weights-1" title="1 / 4　全部当示范"><img src="assets/papers/math-weights-1.svg" width="480" height="400" alt="若把四条都作为无条件要模仿的记录，四个系数都是 1。图里故意保留错答来暴露这个假设，并非说真实 SFT 不筛数据。" /></figure>
+<p><strong>全部当示范</strong>若把四条都作为无条件要模仿的记录，四个系数都是 1。图里故意保留错答来暴露这个假设，并非说真实 SFT 不筛数据。</p>
+</div>
+<div class="rag-step" style="--at:5s">
+<figure class="diagram" id="math-weights-2" title="2 / 4　只模仿答对的"><img src="assets/papers/math-weights-2.svg" width="480" height="400" alt="用正确性筛选，前两条变成 0，后两条仍是 1。RFT 没给错答一个直接的负系数。" /></figure>
+<p><strong>只模仿答对的</strong>用正确性筛选，前两条变成 0，后两条仍是 1。RFT 没给错答一个直接的负系数。</p>
+</div>
+<div class="rag-step" style="--at:10s">
+<figure class="diagram" id="math-weights-3" title="3 / 4　改作同题标准分"><img src="assets/papers/math-weights-3.svg" width="480" height="400" alt="用二元分数和总体标准差，得到 −1、−1、+1、+1。前两条现在有明确的反向信号。" /></figure>
+<p><strong>改作同题标准分</strong>用二元分数和总体标准差，得到 −1、−1、+1、+1。前两条现在有明确的反向信号。</p>
+</div>
+<div class="rag-step" style="--at:15s">
+<figure class="diagram" id="math-weights-4" title="4 / 4　单看第三条的正则修正"><img src="assets/papers/math-weights-4.svg" width="480" height="400" alt="假定在更新起点，第三条选中词的参照概率为当前的一半。系数由 1 变 0.98。其余示意词的参照比均取 1。" /></figure>
+<p><strong>单看第三条的正则修正</strong>假定在更新起点，第三条选中词的参照概率为当前的一半。系数由 1 变 0.98。其余示意词的参照比均取 1。</p>
+</div>
+</div>
+</form>
 
-$$
-GC_{\mathrm{GRPO}}
-=\widehat A_{i,t}+\beta(u_{i,t}-1).
-$$
+附录 A.1 的 SFT 示例来自选定数据；离线 RFT 从初始 SFT 模型取样，在线 RFT 从正在学习的策略取样，二者筛正例的办法可以相同。PPO 用奖励和估值算优势，GRPO 则用组比较。论文的 GRPO 实验还把规则换成了学到的奖励模型，不能把成绩差只算在“有了负梯度”上。
 
-因此不能把算法1的原字样偷偷改为式(3)，也不能据此把式(21)当成可以直接最大化的完整标量目标。本页的处理是：记录原引用，执行数学解释时以式(3)识别完整目标，以A.1.6识别式(21)的局部分析角色。
+<details><summary>DPO 为什么需要另回原论文？PPO 和 GRPO 差距又有多依赖调参？</summary>
 
-#### 为什么old=current不代表重要性比率没有梯度？
+Math 附录 A.1.4 的式（12）把正负回答内的对数比各按长度平均，式（14）又用压缩的词级记法表示系数。不要拿这个统一视角反过来覆盖原 DPO 论文的成对目标：原文用整条序列对数概率的和，再由整对差值决定 sigmoid 权重。见[上一讲 DPO 精读](#/c/stanford-cs336-2026/lec/lec15?v=materials)。
 
-A.1.5–A.1.6明确为简化分析设$\pi_{\mathrm{old}}=\pi_\theta$，并去掉min/clip的活跃影响。它指的是**在一次更新开始处数值相同**：分母是冻结快照，分子仍是参数化当前策略。因此
+另一个**独立对照**在 R1 v2 附录 A.3 图 4，p.16。用的是 DeepSeek-Coder-V2-Lite（16B MoE，每次激活 2.4B）在 MATH 上的实验。PPO 的 GAE 参数从 0.95 调到 1.0，曲线明显靠近 GRPO。优势包括不用再调这部分和省去估值器，不是证明调好的 PPO 永远学不会。它和 Math 的 1.3B、7B 都不是同一组实验。
 
-$$
-\rho=1,
-\qquad
-\nabla_\theta\rho=\nabla_\theta\log\pi_\theta.
-$$
+</details>
 
-若把分母也连接到同一个可求导张量，做成$\pi_\theta/\pi_\theta$，梯度反而消失。这不是论文想要的策略更新。一次数据采样后有多次optimizer更新时，从后续更新开始，old与current连数值都不再相同。
+## 7. 看表 5 前，先给每条实验线贴好型号
 
-此外，Math附录A.1.4把DPO写成各回答内的长度平均形式，其梯度系数展示也有压缩记号；这不是原DPO论文式(7)的逐字重印。严谨比较DPO应回到上一讲材料的**序列log-prob求和**与成对sigmoid系数，不用Math的统一表格覆盖原方法定义。
+Math §4.2 从 **DeepSeekMath-Instruct 7B** 开始，在原 SFT 集里只取 GSM8K、MATH 相关的思维链题，约 14.4 万道。下图选同为 MATH 的两组，想一想：只把“用不用工具”换一下，强化学习前后的差还一样大吗？
 
-### 6. §4.2：配方完整，因果解释仍要克制
+<form class="rag-reel" id="math-transfer" tabindex="-1" aria-labelledby="math-transfer-title">
+<div class="rag-toolbar">
+<strong id="math-transfer-title">同一个 7B，MATH 的两条起跑线</strong>
+<button type="reset" class="btn">全图</button>
+<div class="rag-controls">
+<div class="rag-initial"><button type="button" disabled>上一步</button><label class="rag-action rag-start"><input type="radio" name="seek" value="start" />播放</label><label><input type="radio" name="seek" value="hold-1" />下一步</label></div>
+<div class="rag-keys" style="--at:0s"><button type="button" disabled>上一步</button><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-1" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-1" />继续</label><label><input type="radio" name="seek" value="hold-2" />下一步</label></div>
+<div class="rag-keys" style="--at:5s"><label><input type="radio" name="seek" value="hold-1" />上一步</label><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-2" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-2" />继续</label><label><input type="radio" name="seek" value="hold-3" />下一步</label></div>
+<div class="rag-keys" style="--at:10s"><label><input type="radio" name="seek" value="hold-2" />上一步</label><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-3" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-3" />继续</label><label><input type="radio" name="seek" value="hold-4" />下一步</label></div>
+<div class="rag-keys" style="--at:15s"><label><input type="radio" name="seek" value="hold-3" />上一步</label><label class="rag-action rag-again"><input type="radio" name="seek" value="again" />重播</label><label class="rag-action rag-repeat"><input type="radio" name="seek" value="repeat" />重播</label><button type="button" disabled>下一步</button></div>
+</div>
+</div>
+<div class="rag-frames">
+<div class="rag-overview">
+<figure class="diagram" id="math-transfer-full" title="横轴是准确率，不是提升百分比"><img src="assets/papers/math-transfer.svg" width="480" height="400" alt="只比较表 5 里同一种推理方式的前后两行。圆点是 Instruct，方点是 RL。横轴截取 40% 至 65%，差值按百分点读。" /></figure>
+<p><strong>横轴是准确率，不是提升百分比</strong>只比较表 5 里同一种推理方式的前后两行。圆点是 Instruct，方点是 RL。横轴截取 40% 至 65%，差值按百分点读。</p>
+</div>
+<div class="rag-step" style="--at:0s">
+<figure class="diagram" id="math-transfer-1" title="1 / 4　先固定无工具的口径"><img src="assets/papers/math-transfer-1.svg" width="480" height="400" alt="只取思维链这一行，训练前 MATH 是 46.8%。先把这个点钉住。" /></figure>
+<p><strong>先固定无工具的口径</strong>只取思维链这一行，训练前 MATH 是 46.8%。先把这个点钉住。</p>
+</div>
+<div class="rag-step" style="--at:5s">
+<figure class="diagram" id="math-transfer-2" title="2 / 4　沿同一行去找 RL"><img src="assets/papers/math-transfer-2.svg" width="480" height="400" alt="RL 行为 51.7%，差 4.9 个百分点。这是该阶段见过相应题型的情形。" /></figure>
+<p><strong>沿同一行去找 RL</strong>RL 行为 51.7%，差 4.9 个百分点。这是该阶段见过相应题型的情形。</p>
+</div>
+<div class="rag-step" style="--at:10s">
+<figure class="diagram" id="math-transfer-3" title="3 / 4　换路线，重置起点"><img src="assets/papers/math-transfer-3.svg" width="480" height="400" alt="工具集成的 Instruct 原本就有 57.4%。不能拿它和刚才那一行的终点算本路线的增益。" /></figure>
+<p><strong>换路线，重置起点</strong>工具集成的 Instruct 原本就有 57.4%。不能拿它和刚才那一行的终点算本路线的增益。</p>
+</div>
+<div class="rag-step" style="--at:15s">
+<figure class="diagram" id="math-transfer-4" title="4 / 4　同路线增加 1.4 点"><img src="assets/papers/math-transfer-4.svg" width="480" height="400" alt="工具集成的 RL 行为 58.8%。终点更高，增加量却更小。两条线不是一次只改了工具开关的随机实验。" /></figure>
+<p><strong>同路线增加 1.4 点</strong>工具集成的 RL 行为 58.8%。终点更高，增加量却更小。两条线不是一次只改了工具开关的随机实验。</p>
+</div>
+</div>
+</form>
 
-| 实验要素 | 固定v3 §4.2的设置 |
-| --- | --- |
-| 策略起点 | DeepSeekMath-Instruct 7B |
-| RL问题 | SFT数据中GSM8K/MATH相关CoT格式问题，约144K |
-| 初始reward model | 基于DeepSeekMath-Base 7B；学习率$2\times10^{-5}$ |
-| 策略学习率 | $10^{-6}$ |
-| KL系数 | 0.04 |
-| 每题输出 | 64 |
-| 最大长度 | 1024 |
-| 训练batch size | 1024；核心段落未进一步分解其计数口径 |
-| 采样—更新关系 | 每个探索阶段后，策略只有一次更新 |
-
-不能把这里的64个输出、1024训练batch机械套到A5，也不能把算法1允许的多轮$\mu$更新直接说成这组实验做了多次数据复用。
-
-原表5同时列CoT与工具集成推理，并区分英文、中文任务。下面只重排本论文同规模Instruct/RL两行的事实数字，不镜像整张外部模型排行榜。数值单位是百分比。
+按原表重排相关四行，数值单位为百分比：
 
 | 推理方式／模型 | GSM8K | MATH | MGSM-zh | CMATH |
 | --- | ---: | ---: | ---: | ---: |
@@ -207,153 +493,475 @@ $$
 | 工具集成／Instruct 7B | 83.7 | 57.4 | 72.0 | 84.3 |
 | 工具集成／RL 7B | 86.7 | 58.8 | 78.4 | 87.6 |
 
-其中CoT的GSM8K、MATH可视为**相对RL阶段的域内任务**；其他组合在作者定义下是域外。并不是说这些数据在预训练或SFT阶段都从未出现。训练只取GSM8K/MATH的CoT问题，确实使其他任务提升成为有价值的迁移观察，但不能据此宣布整个训练历史零污染。
+原表 p.12 灰字是 32 候选投票，GSM8K 列 Gemini Ultra 的 94.4 和 Gemini Pro 的 86.5 都是灰字。上面四行用的是其余数字的 Top1 口径。作者报告 RL 后各项都提高，并与当时多种开放及闭源模型作比较；外部行不意味着训练和推理预算都对齐。
 
-原表5还注明灰色数字为32候选多数投票，其余为Top1。视觉核对显示灰色的是Gemini Ultra的GSM8K 94.4%；上表四行均不是灰色多数投票数字。不能把论文所称优于多种7B–70B开放模型与闭源模型的结论，转成所有行都在统一训练数据、统一推理预算下比较的因果实验。
+所谓域内只相对这次 RL 阶段：GSM8K 和 MATH 的**思维链**设定是域内，其他组合按作者划为域外。看到中文题、工具集成等也改善，可以谈迁移迹象，不能推出预训练或 SFT 从未见过类似题。
 
-### 7. 选读§5.2与§6：RL提升的是命中率、排序，还是可达能力？
+<details><summary>§4.2 的其余训练数值，以及哪三幅图不该接成一条曲线</summary>
 
-Math用“数据来源、奖励来源、梯度系数”三个轴比较SFT、RFT、DPO、PPO和GRPO。这个组织法有助于识别混杂因素：在线RFT与离线RFT改变了采样来源，GRPO与在线RFT还改变了正负权重和奖励粒度。不能看到一条曲线更高，就把所有提升归给“有负梯度”一个因素。
-
-- 图5比较的是**DeepSeekMath-Instruct 1.3B**上的方法，而§4.2主结果为7B，不可跨规模拼成同一条消融链。作者观察到在线RFT后期优于离线RFT，GRPO优于在线RFT，过程监督GRPO优于结果监督GRPO。
-- 图6为7B的迭代RL，作者报告两轮迭代，首次迭代收益尤其明显。reward model、reference和新采样数据一起参与变化，不是纯粹“增加训练步数”的单因素实验。
-- 图7在温度0.7下比较不同候选数的Maj@K和Pass@K。作者观察到RL提高Maj@K，但没有提高Pass@K，并提出“更多是在既有候选中提高正确答案概率”的解释。它支持分布重新分配的证据，不足以证明所有RL都永远不能扩大可解问题集合。
-
-这里要严格区分：Pass@K问$K$次中是否至少一次正确，Maj@K问多数答案是否正确。二者用的选择规则不同；只看后者上升不能推出前者也上升。本文不从图中读取未经标注的小数点坐标。
-
-§5.2.3提出三个后续方向：拓展问题分布与搜索/解码方法；研究对噪声奖励稳健的算法；提升reward model在新问题、新解码输出上的泛化、可表达不确定性和过程监督质量。文中约20%的PRM800K标注问题是其引用的报告，本页没有独立复审该数据集，不能改写为本页测得的误标率。
-
-§6还提示了几何与定理证明较弱、三角形和椭圆相关试题的初步失败、few-shot收益弱于GPT-4等限制。其预训练500B token、其中语料来源含120B数学token的概括不等于本轮已精读§§2–3数据流水线；本页不把该概括扩充成未经本轮审计的训练复现配方。
-
-## 第二篇：DeepSeek-R1（2026年v2）
-
-### 8. 先读版本，再读“纯RL”
-
-本页使用2026-01-04的**2501.12948v2，86页**。它不是2025年的v1；章节组织、训练细节和部分报告数值已不同。v2中Zero在§2，R1在§3，实验在§4，限制在§6，蒸馏在F。把旧版的§2.2/§2.3标题搬来会造成错误定位。
-
-“R1-Zero不经过SFT”指**从DeepSeek-V3-Base出发的这一后训练路线**不先做SFT。它不是从随机参数训练、没有预训练语料、没有问题选择、没有验证器设计，也不是R1完整路线完全不使用SFT。R1正是为可读性、语言混杂和通用交互问题引入多阶段SFT/RL。
-
-#### §2.1的公式层级与Math不同
-
-R1 v2展示的式(1)写的是回答级概率比：
-
-$$
-\rho_i=\frac{\pi_\theta(o_i\mid q)}{\pi_{\mathrm{old}}(o_i\mid q)},
-$$
-
-$$
-\begin{aligned}
-\bar\rho_i&=\operatorname{clip}(\rho_i,1-\epsilon,1+\epsilon),\\
-S_i&=\min\{\rho_i A_i,\bar\rho_i A_i\}.
-\end{aligned}
-$$
-
-$$
-J=\mathbb E\left[\frac1G\sum_i(S_i-\beta k_i)\right].
-$$
-
-式(2)的$k_i$同样使用回答概率之比构造$u_i-\log u_i-1$；式(3)为组奖励标准化。**原展示没有Math式(3)的token索引和$1/|o_i|$。** 本页不暗中给它加上token平均，也不据这段简写声称已独立核对所有训练kernel究竟采取哪种token实现。研究报告公式、实际实现和2026作业的目标各有独立证据入口。
-
-### 9. §§2.1–2.2：Zero的计算与奖励账本
-
-| 设置 | R1-Zero v2核心原文 |
+| 设置 | 原文口径 |
 | --- | --- |
-| 学习率／KL系数 | $3\times10^{-6}$／0.001 |
-| rollout温度／组大小 | 1／16 |
-| 最大输出长度 | 8.2k步之前32,768；之后65,536 |
-| 总训练步／数据轮次 | 10,400步／1.6 epochs |
-| 单训练步 | 32个不同问题，共512个输出 |
-| reference更新 | 每400步替换为最新策略 |
-| 一次rollout | 8192个输出，随机拆为16个mini-batch，只做一个inner epoch |
+| 初始奖励模型 | DeepSeekMath-Base 7B，学习率 $2\times10^{-5}$ |
+| 策略 | Instruct 7B，学习率 $10^{-6}$，KL 系数 0.04 |
+| 探索 | 每题 64 个输出，最大长度 1,024；每次探索后一次更新 |
+| 训练批大小 | 1,024；该段没再拆计数口径，不把它擅自改写成题数 |
 
-图1图注明确，训练step是一次策略更新。于是$32\times16=512$，$8192/512=16$。**一个inner epoch不等于一个rollout只做一次optimizer step**：这个rollout分成16个mini-batch；在后续mini-batch更新时，参数已经改变。也不能把“每400步更新reference”当成“每400步才刷新行为策略”。
+- **图 5，p.19**：1.3B 的 RFT、在线 RFT 和两种监督的 GRPO。早期在线和离线采样者还像，后期在线 RFT 拉开；作者报告组比较更好，过程监督又有收益。
+- **图 6，p.20**：另看 7B 迭代训练，两轮里第一次变化尤其明显。参照、评分器和采样数据也会变，不是单独多跑几步。
+- **图 7，p.21**：7B 在温度 0.7、不同候选数下的 Maj@K 与 Pass@K。作者概括为投票命中改善，但至少一次命中的指标未相应改善。它支持“把已有正确候选推到更常见位置”的解释，不证明所有强化学习都无法扩大可解题的集合。[用八张选票拆开这两件事。](#/c/stanford-cs336-2026/lec/lec16?v=materials&section=vote-eight)
 
-奖励包含两个等权相加的部分（式4）：
+</details>
 
-$$
-R_{\mathrm{rule}}=R_{\mathrm{acc}}+R_{\mathrm{format}}.
-$$
+§5.2.3 提出拓宽题目与搜索方式、让算法对噪声反馈更稳、让评分器能应对新题和新解码分布，表达不确定性并提供可靠步骤分。文中提到 PRM800K 约 20% 的标注问题是作者援引的报告，不是这里重新测出的误标率。
 
-准确性奖励用于有明确判定条件的数学、代码和逻辑任务：数学要求可解析的最终答案，代码通过编译/执行与预设测试用例获得反馈。格式奖励鼓励把推理部分放进`<think>`与`</think>`之间。表1模板还要求最终回答用`<answer>`标签区分；这里仅说明结构，不复制整段原提示。
+§6 的边界也很具体：几何和定理证明仍偏弱，初试三角形、椭圆题有失败；少样例提示没有显示出 GPT-4 那样的增益。论文所述继续训练总量 5,000 亿词元，其中约 1,200 亿数学词元来自 Common Crawl。这是基座的背景，不能拿约 14.4 万道后训练题代表全部学习成本。
 
-两个边界很重要：
+## 8. DeepSeek-R1：同名 GRPO，比较的还是一个词吗？
 
-1. **论文不是A5评分合同。** R1 v2确实把accuracy与format等权相加；A5正篇的total reward只取答案正确性、format另记，应按作业要求而非论文擅自加分。
-2. **规则也会出错。** 答案等价解析不完整、测试用例不足、格式判定可利用、训练题选择偏差，都能让代理指标偏离真实任务能力。规则型reward比开放式偏好评委更容易可靠，并不等于数学上无噪声真值。
+把一条回答缩成两个词。第一个词在新策略下比旧策略常见 40%，第二个在相应前缀上少见 30%。两个词各看一次都越了 0.8–1.2 这条带，整句却几乎没有变。**什么时候相乘，什么时候裁剪，不能交换。**
 
-作者在推理任务中不使用神经网络结果/过程奖励，理由是大规模RL中易被reward hacking，且重训评分器成本高。这个决定与DeepSeekMath使用神经reward model不同。不能把“GRPO”这个算法名理解成它必须配规则奖励，也不能把规则奖励称为GRPO本身。
+下面读的是 **2026 年 1 月 4 日的 v2**，共 86 页。Zero 在 §2，完整 R1 在 §3，阶段评测在 §4，局限在 §6，蒸馏在附录 F。不要用 2025 年初另一版的章节号来找这些公式。
 
-### 10. §2.3：77.9%、86.7%和aha分别是什么证据？
+<form class="rag-reel" id="ratio-level" tabindex="-1" aria-labelledby="ratio-level-title">
+<div class="rag-toolbar">
+<strong id="ratio-level-title">1.4 和 0.7 各过一次门，还是先乘？</strong>
+<button type="reset" class="btn">全图</button>
+<div class="rag-controls">
+<div class="rag-initial"><button type="button" disabled>上一步</button><label class="rag-action rag-start"><input type="radio" name="seek" value="start" />播放</label><label><input type="radio" name="seek" value="hold-1" />下一步</label></div>
+<div class="rag-keys" style="--at:0s"><button type="button" disabled>上一步</button><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-1" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-1" />继续</label><label><input type="radio" name="seek" value="hold-2" />下一步</label></div>
+<div class="rag-keys" style="--at:5s"><label><input type="radio" name="seek" value="hold-1" />上一步</label><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-2" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-2" />继续</label><label><input type="radio" name="seek" value="hold-3" />下一步</label></div>
+<div class="rag-keys" style="--at:10s"><label><input type="radio" name="seek" value="hold-2" />上一步</label><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-3" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-3" />继续</label><label><input type="radio" name="seek" value="hold-4" />下一步</label></div>
+<div class="rag-keys" style="--at:15s"><label><input type="radio" name="seek" value="hold-3" />上一步</label><label class="rag-action rag-again"><input type="radio" name="seek" value="again" />重播</label><label class="rag-action rag-repeat"><input type="radio" name="seek" value="repeat" />重播</label><button type="button" disabled>下一步</button></div>
+</div>
+</div>
+<div class="rag-frames">
+<div class="rag-overview">
+<figure class="diagram" id="ratio-level-full" title="两条路用同一对条件概率比"><img src="assets/papers/ratio-level.svg" width="480" height="400" alt="为隔离粒度，暂设优势 +1、裁剪半径 0.2，不计 KL。图是按论文展示式做的编者对照，并非 R1 的真实训练常数。" /></figure>
+<p><strong>两条路用同一对条件概率比</strong>为隔离粒度，暂设优势 +1、裁剪半径 0.2，不计 KL。图是按论文展示式做的编者对照，并非 R1 的真实训练常数。</p>
+</div>
+<div class="rag-step" style="--at:0s">
+<figure class="diagram" id="ratio-level-1" title="1 / 4　检查第一格"><img src="assets/papers/ratio-level-1.svg" width="480" height="400" alt="当前除旧是 1.4。正优势那一路在 1.2 处走平，所以逐词方式先记 1.2。" /></figure>
+<p><strong>检查第一格</strong>当前除旧是 1.4。正优势那一路在 1.2 处走平，所以逐词方式先记 1.2。</p>
+</div>
+<div class="rag-step" style="--at:5s">
+<figure class="diagram" id="ratio-level-2" title="2 / 4　检查第二格"><img src="assets/papers/ratio-level-2.svg" width="480" height="400" alt="在同一段回答的第二个前缀上，比率 0.7。正优势要保留这次不利变化，第二格仍记 0.7。" /></figure>
+<p><strong>检查第二格</strong>在同一段回答的第二个前缀上，比率 0.7。正优势要保留这次不利变化，第二格仍记 0.7。</p>
+</div>
+<div class="rag-step" style="--at:10s">
+<figure class="diagram" id="ratio-level-3" title="3 / 4　Math 式（3）"><img src="assets/papers/ratio-level-3.svg" width="480" height="400" alt="两格各处理过了，才在行内取平均。得到 0.95。此处只画一条回答对组平均前的贡献。" /></figure>
+<p><strong>Math 式（3）</strong>两格各处理过了，才在行内取平均。得到 0.95。此处只画一条回答对组平均前的贡献。</p>
+</div>
+<div class="rag-step" style="--at:15s">
+<figure class="diagram" id="ratio-level-4" title="4 / 4　R1 式（1）的写法"><img src="assets/papers/ratio-level-4.svg" width="480" height="400" alt="换一条计算路，原始比率连乘是 0.98，在带内。按整条只裁一次就留下 0.98，和 0.95 不同。" /></figure>
+<p><strong>R1 式（1）的写法</strong>换一条计算路，原始比率连乘是 0.98，在带内。按整条只裁一次就留下 0.98，和 0.95 不同。</p>
+</div>
+</div>
+</form>
 
-v2报告R1-Zero的AIME 2024平均pass@1从15.6%升至77.9%，自一致性结果达到86.7%。图1(a)的曲线标签是**cons@16**；不是把86.7%写成单次作答准确率，也不是因为附录D.1另有cons@64，就把此图自动改成64次。
+Math §4.1.1 是逐词元的比率和回答内平均。R1 v2 §2.1 式（1）与附录 A.3 式（11）写的是**回答概率比**，没有逐词下标，也没有每条的长度分母。不能为了让两式看起来一样，给后者擅自添一层平均。反过来，报告只展示了这个层级，也不能拿它断言训练内核逐行怎么写。
 
-图1(b)显示训练中的平均回答长度增加，作者据此讨论更多思考时间、反思和尝试替代方案的出现。与此同时，§2.1明确记录8.2k步后最大长度从32,768提高到65,536，并指出性能与响应长度发生跃升。因此解释整段轨迹时必须同时保留两个事实：模型生成行为在训练中变化；训练允许的长度上限也在指定时点改变。不能把跨这个时点的全部跳升归因于“完全没有外部设置改变的自发涌现”。
+<details><summary>按 R1 第 3 页的顺序读式（1）–（3）</summary>
 
-表2给出一个中间checkpoint的数学回答，出现“Wait, wait”式自我修正；§2.3还指向附录中的词频和推理模式观察。**aha moment是作者对样例与轨迹的解释，不是独立因果验证。** 一个自我修正样例不能证明内部执行了人类式顿悟，也不能独立证明这种语言标记导致最终正确率上升。本页不翻译整条模型推理轨迹，不将其写成读者应模仿的固定模板。
-
-对这类主张，可以分三层读：
-
-- **可直接核对的报告事实：** 固定版本列出的分数、曲线轴、长度设置和样例文本。
-- **合理但需限定的经验解释：** 奖励驱动训练促进了较长、可回溯的生成策略。
-- **尚未由这些图单独证明的因果命题：** 反思词是能力提升的机制、长度本身是唯一原因、任意弱基座都能复制同样增长。
-
-### 11. §3与图2：R1的四阶段，不是一条权重直线
-
-图2最容易读错的地方是把所有箭头都当成参数继续训练。图中还有**生成数据、过滤、改写**的箭头。R1-Zero输出经过准确性/格式筛选，并由DeepSeek-V3与人类修订，形成冷启动长CoT数据；这些数据用于微调一个DeepSeek-V3-Base，得到Dev1。Dev1做推理RL得到Dev2。随后对Dev2采样，结合DeepSeek-V3生成的非推理数据，再对DeepSeek-V3-Base做SFT得到Dev3；Dev3最后经混合任务RL成为R1。
-
-| 阶段 | 主要输入和操作 | 要解决的问题 |
-| --- | --- | --- |
-| 冷启动SFT → Dev1 | 数千条更可读、面向对话的长CoT数据 | 建立人类可用的输出形态 |
-| 第一轮RL → Dev2 | 推理问题、规则奖励、语言一致性 | 提升推理，同时减少语言混杂 |
-| 再次SFT → Dev3 | 拒绝采样的推理回答 + 非推理数据 | 补充写作、一般交互与代码工程能力 |
-| 第二轮RL → R1 | 推理与通用问题的分阶段混合奖励 | 继续推理训练并增强帮助性、安全性 |
-
-因此“Dev2 → Dev3”首先是**数据供给关系**，不能自动当作将Dev2权重直接继续SFT。核心引导只说冷启动数据为数千条；更细的数据制作细节在B.3，本轮未把B.3作为完整精读范围，不补造其精确构成。
-
-### 12. §3.1：helpfulness与safety的评分对象不同
-
-R1对开放式一般任务使用模型奖励，但两个评分器不是同一个二分类器换名字。
-
-**帮助性评分器。** 它只看最终给用户的摘要/回答，尽量不让内部推理文本干扰效用与相关性评价。训练偏好对来自DeepSeek-V3评判：每对查询4次，随机交换A/B位置，平均独立判断，保留分差$\Delta>1$的对；整体数据中chosen/rejected长度尽量可比。共66,000对，问题来自公开来源或用户明确同意用于改进模型的数据，且为非推理问题。奖励模型架构与R1一致，增加标量reward head。
-
-**安全评分器。** 它检查整个响应，包含推理过程和最终回答；106,000个prompt及其模型响应按安全准则标注safe/unsafe，采用point-wise训练，而不是帮助性的pairwise损失。不能因为最终答案看起来无害，就把可见推理区域从安全评估中删除。
-
-二者训练都使用batch 256、学习率$6\times10^{-6}$、1 epoch、训练最大长度8192；文中说奖励推理阶段没有显式施加长度上限，不等于硬件和模型上下文真正无限。
-
-对于一般问题，样本归属于帮助性或安全数据集中的一类，使用其对应奖励。不能把§3.1改写为每个问题都同时累加完整helpfulness和safety两项。随机交换位置与长度匹配降低特定偏差，但不能据此声称评委偏差全部消失；过滤$\Delta>1$也改变了偏好对的训练分布，使训练更偏向明显可区分的样例。
-
-### 13. §§3.2.1–3.2.2：两个RL阶段的精确差异
-
-第一轮RL的学习率为$3\times10^{-6}$、KL系数0.001、rollout温度1、组大小16、最大长度32,768；每步32题/512输出；每400步替换reference；每rollout8192输出，16个mini-batch，单inner epoch。**原文GRPO clip参数$\epsilon=10$**，不是0.1或0.2。原PDF页7确实如此，本页不“修正”为熟悉的PPO默认值。若直接代入其展示的对称区间，就是$[1-10,1+10]=[-9,11]$；正概率比不会触及负下界，但这只是该展示公式的解释，不据此补写未审计实现。
-
-第一轮还引入语言一致性奖励。令$W_{\mathrm{target}}$为CoT中的目标语言词数，$W$为CoT全部词数：
-
-$$
-R_{\mathrm{lang}}=\frac{W_{\mathrm{target}}}{W}.
-$$
-
-分母是**词数**，不是BPE token数、回答数量或目标语言字符数。文中将它直接加到最终奖励，并用于推理及非推理数据；同时说明对齐会轻微损害任务表现，但提高可读性，详细消融在B.6。本页保留其权衡，不声称已逐项读取B.6。
-
-第二轮保留多数参数，把温度降为**0.7**；作者观察更高温度会使生成不连贯。共**1700步**，只有**最后400步**引入一般指令数据与偏好模型奖励，而非1700步全部都用同一个混合比例。更长时间使用模型偏好奖励可能导致reward hacking，核心将证据指向B.5。
-
-式(8)–(10)概括混合奖励时可按任务类型阅读：
-
-$$
-R=R_{\mathrm{reason}}+R_{\mathrm{general}}+R_{\mathrm{lang}},
-$$
+沿用第 1 节的 $C$。$q\sim P(Q)$，同题 $G$ 条回答由冻结的旧策略采样：
 
 $$
 \begin{aligned}
-R_{\mathrm{reason}}&=R_{\mathrm{rule}},\\
-R_{\mathrm{general}}&=R_{\mathrm{RM}}+R_{\mathrm{format}}.
+\rho_i&=\frac{\pi_\theta(o_i\mid q)}{\pi_{\rm old}(o_i\mid q)},\\
+J&=\mathbb E\!\left[\frac1G\sum_i\big(C(\rho_i,A_i)-\beta k_i\big)\right],\\
+u_i&=\frac{\pi_{\rm ref}(o_i\mid q)}{\pi_\theta(o_i\mid q)},\qquad k_i=u_i-\log u_i-1,\\
+A_i&=\frac{r_i-\operatorname{mean}(r)}{\operatorname{std}(r)}.
 \end{aligned}
 $$
 
-这是混合批次的组成说明；推理样本用推理奖励，一般样本用相应模型奖励，并不意味着每条样本无条件加上全部任务分支。奖励组件的数值尺度、数据混合比例以及组内标准化共同决定有效梯度，单列一个总奖励公式还不足以重建完整训练。
+式（1）用当前除旧来比较变化，式（2）里是参考除当前，式（3）把同题奖励变成相对信号。若按自回归模型对同一完整回答逐位置连乘，整条比率就是各条件比率的积；没有先取几何平均。式（2）称为 KL 估计时，仍有[前文的取样前提](#/c/stanford-cs336-2026/lec/lec16?v=materials&section=kl-shift)。
 
-### 14. §4表3：开发阶段不是所有指标单调上升
+</details>
 
-以下完整保留表3的21行数值，以便检查哪些能力增长、哪些没有。百分制指标不能与Codeforces rating相加取平均；EM、F1、pass@1、strict prompt通过率、胜率也不是同一种测量。原表以粗体标出作者报告的$t$检验$p<0.01$结果；本表只呈现数字，不重新宣称独立完成显著性检验。
+## 9. Zero：不先做监督微调，仍要设计什么？
+
+Zero 从 DeepSeek-V3-Base 起步。所谓“纯 RL”，是这个**后训练分支**没有先拿人工解题轨迹做 SFT，不是从随机参数开始，也没有省掉选题、提示模板、核验器或预训练。看 §2.2 式（4），即使只给规则分，也有两个独立问题：能不能判对，能不能按约定区分推理和答案？
+
+<form class="rag-reel" id="zero-rule" tabindex="-1" aria-labelledby="zero-rule-title">
+<div class="rag-toolbar">
+<strong id="zero-rule-title">两个各值一分的条件，谁会打成平手？</strong>
+<button type="reset" class="btn">全图</button>
+<div class="rag-controls">
+<div class="rag-initial"><button type="button" disabled>上一步</button><label class="rag-action rag-start"><input type="radio" name="seek" value="start" />播放</label><label><input type="radio" name="seek" value="hold-1" />下一步</label></div>
+<div class="rag-keys" style="--at:0s"><button type="button" disabled>上一步</button><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-1" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-1" />继续</label><label><input type="radio" name="seek" value="hold-2" />下一步</label></div>
+<div class="rag-keys" style="--at:5s"><label><input type="radio" name="seek" value="hold-1" />上一步</label><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-2" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-2" />继续</label><label><input type="radio" name="seek" value="hold-3" />下一步</label></div>
+<div class="rag-keys" style="--at:10s"><label><input type="radio" name="seek" value="hold-2" />上一步</label><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-3" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-3" />继续</label><label><input type="radio" name="seek" value="hold-4" />下一步</label></div>
+<div class="rag-keys" style="--at:15s"><label><input type="radio" name="seek" value="hold-3" />上一步</label><label class="rag-action rag-again"><input type="radio" name="seek" value="again" />重播</label><label class="rag-action rag-repeat"><input type="radio" name="seek" value="repeat" />重播</label><button type="button" disabled>下一步</button></div>
+</div>
+</div>
+<div class="rag-frames">
+<div class="rag-overview">
+<figure class="diagram" id="zero-rule-full" title="独立示例，不是作业评分器"><img src="assets/papers/zero-rule.svg" width="480" height="400" alt="假定末答单独可提取，内容和推理标签分别判为 0 或 1。四个组合恰好各出现一次，观察哪些答卷最后同分。" /></figure>
+<p><strong>独立示例，不是作业评分器</strong>假定末答单独可提取，内容和推理标签分别判为 0 或 1。四个组合恰好各出现一次，观察哪些答卷最后同分。</p>
+</div>
+<div class="rag-step" style="--at:0s">
+<figure class="diagram" id="zero-rule-1" title="1 / 4　只检查末答"><img src="assets/papers/zero-rule-1.svg" width="480" height="400" alt="甲乙的数值正确，丙丁错误。若只看答案，两张正确卷同分。" /></figure>
+<p><strong>只检查末答</strong>甲乙的数值正确，丙丁错误。若只看答案，两张正确卷同分。</p>
+</div>
+<div class="rag-step" style="--at:5s">
+<figure class="diagram" id="zero-rule-2" title="2 / 4　另查推理标签"><img src="assets/papers/zero-rule-2.svg" width="480" height="400" alt="甲丙用了指定格式，乙丁没有。这里格式检查不会把另一栏的原始记录抹掉。" /></figure>
+<p><strong>另查推理标签</strong>甲丙用了指定格式，乙丁没有。这里格式检查不会把另一栏的原始记录抹掉。</p>
+</div>
+<div class="rag-step" style="--at:10s">
+<figure class="diagram" id="zero-rule-3" title="3 / 4　两栏等权相加"><img src="assets/papers/zero-rule-3.svg" width="480" height="400" alt="甲 2，乙和丙各 1，丁 0。一个答对但格式错，一个格式对但答错，单看总分无法分辨。" /></figure>
+<p><strong>两栏等权相加</strong>甲 2，乙和丙各 1，丁 0。一个答对但格式错，一个格式对但答错，单看总分无法分辨。</p>
+</div>
+<div class="rag-step" style="--at:15s">
+<figure class="diagram" id="zero-rule-4" title="4 / 4　减掉组平均"><img src="assets/papers/zero-rule-4.svg" width="480" height="400" alt="均值恰为 1。乙和丙的相对信号都为零，甲和丁方向相反。除以非零标准差也不会打破平手。" /></figure>
+<p><strong>减掉组平均</strong>均值恰为 1。乙和丙的相对信号都为零，甲和丁方向相反。除以非零标准差也不会打破平手。</p>
+</div>
+</div>
+</form>
+
+数学题得能提取最终答案，代码题要编译、执行、看测试，逻辑题也得有明确判据。格式奖励让推理放入 `<think>` 区域，表 1 模板还把最终回答放入 `<answer>` 区域。式（4）写的是 $R_{\rm rule}=R_{\rm acc}+R_{\rm format}$，两项同权。上图的二元组合是为展示相加的效果，不是假定每个真实解析器都允许内容正确但格式不合的情形。
+
+这里没有为推理任务训练神经网络结果奖励或过程奖励模型。作者担心持续优化会放大评分器的漏洞，也要反复花钱重训。**规则奖励是 Zero 的选择，不是 GRPO 的定义。** Math 就用了学习得到的奖励模型。[A5 正篇](#/c/stanford-cs336-2026/lab/a5-reasoning?v=zh)又另有要求：总分取答案项，格式也可能影响能否判出答案，但不额外加一分。
+
+### 一次 rollout 和一次更新相差多少？
+
+<form class="rag-reel" id="zero-batch" tabindex="-1" aria-labelledby="zero-batch-title">
+<div class="rag-toolbar">
+<strong id="zero-batch-title">同样是 16，第一次在数回答，第二次在数更新</strong>
+<button type="reset" class="btn">全图</button>
+<div class="rag-controls">
+<div class="rag-initial"><button type="button" disabled>上一步</button><label class="rag-action rag-start"><input type="radio" name="seek" value="start" />播放</label><label><input type="radio" name="seek" value="hold-1" />下一步</label></div>
+<div class="rag-keys" style="--at:0s"><button type="button" disabled>上一步</button><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-1" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-1" />继续</label><label><input type="radio" name="seek" value="hold-2" />下一步</label></div>
+<div class="rag-keys" style="--at:5s"><label><input type="radio" name="seek" value="hold-1" />上一步</label><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-2" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-2" />继续</label><label><input type="radio" name="seek" value="hold-3" />下一步</label></div>
+<div class="rag-keys" style="--at:10s"><label><input type="radio" name="seek" value="hold-2" />上一步</label><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-3" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-3" />继续</label><label><input type="radio" name="seek" value="hold-4" />下一步</label></div>
+<div class="rag-keys" style="--at:15s"><label><input type="radio" name="seek" value="hold-3" />上一步</label><label class="rag-action rag-again"><input type="radio" name="seek" value="again" />重播</label><label class="rag-action rag-repeat"><input type="radio" name="seek" value="repeat" />重播</label><button type="button" disabled>下一步</button></div>
+</div>
+</div>
+<div class="rag-frames">
+<div class="rag-overview">
+<figure class="diagram" id="zero-batch-full" title="由小到大对齐三层单位"><img src="assets/papers/zero-batch.svg" width="480" height="400" alt="点表示一条回答，小块表示该步的一道题，长条分段表示一次生成覆盖的更新。不要把 8,192 看成独立题数。" /></figure>
+<p><strong>由小到大对齐三层单位</strong>点表示一条回答，小块表示该步的一道题，长条分段表示一次生成覆盖的更新。不要把 8,192 看成独立题数。</p>
+</div>
+<div class="rag-step" style="--at:0s">
+<figure class="diagram" id="zero-batch-1" title="1 / 4　同题生成 16 条"><img src="assets/papers/zero-batch-1.svg" width="480" height="400" alt="先收齐一组，比较的是同一个问题下的 16 个输出。每个小点是一条完整回答。" /></figure>
+<p><strong>同题生成 16 条</strong>先收齐一组，比较的是同一个问题下的 16 个输出。每个小点是一条完整回答。</p>
+</div>
+<div class="rag-step" style="--at:5s">
+<figure class="diagram" id="zero-batch-2" title="2 / 4　一步使用 32 题"><img src="assets/papers/zero-batch-2.svg" width="480" height="400" alt="每题 16 条，一步合计 512 条。图中的每个小块现在代表刚才的整组。" /></figure>
+<p><strong>一步使用 32 题</strong>每题 16 条，一步合计 512 条。图中的每个小块现在代表刚才的整组。</p>
+</div>
+<div class="rag-step" style="--at:10s">
+<figure class="diagram" id="zero-batch-3" title="3 / 4　一轮生成供 16 步"><img src="assets/papers/zero-batch-3.svg" width="480" height="400" alt="8,192 条随机拆成 16 个各含 512 条的小批，每批处理一遍。后面的批次即使首次使用，也可能面对已更新的参数。" /></figure>
+<p><strong>一轮生成供 16 步</strong>8,192 条随机拆成 16 个各含 512 条的小批，每批处理一遍。后面的批次即使首次使用，也可能面对已更新的参数。</p>
+</div>
+<div class="rag-step" style="--at:15s">
+<figure class="diagram" id="zero-batch-4" title="4 / 4　参照每 400 步刷新"><img src="assets/papers/zero-batch-4.svg" width="480" height="400" alt="按每轮 16 步换算，400 步容纳 25 轮。不要把刷新参考的周期当作每隔 400 步才重新采样。" /></figure>
+<p><strong>参照每 400 步刷新</strong>按每轮 16 步换算，400 步容纳 25 轮。不要把刷新参考的周期当作每隔 400 步才重新采样。</p>
+</div>
+</div>
+</form>
+
+图 1 图注明确，step 是一次策略更新。于是 $32\times16=512$，$8192/512=16$。**一个内部 epoch 说明数据过几遍，不说明参数只改一次。** 按整轮无残批换算，10,400 步是 650 轮生成，包含 5,324,800 个回答使用位置；不是这么多独立题，更不是这么多个不同的训练样本来源。
+
+<details><summary>把 Zero、R1 首轮与第二轮的设置分开</summary>
+
+| 比较项 | R1-Zero §2.1 | R1 第一轮 RL §3.2.1 |
+| --- | --- | --- |
+| 学习率；KL 系数 | $3\times10^{-6}$；0.001 | 同左 |
+| 生成温度；每题条数 | 1；16 | 同左 |
+| 单步 | 32 道不同的题，512 条输出 | 同左 |
+| rollout | 8,192 条拆成 16 个小批，内部只过一遍 | 同左 |
+| 参考更新 | 每 400 步用最新策略替换 | 同左 |
+| 长度上限 | 到约 8.2k 步由 32,768 改为 65,536 | 32,768 |
+| 另需辨认 | 共 10,400 步，1.6 个训练周期 | 原文明确写 $\epsilon=10$；不能套入 Zero 未明列的参数 |
+
+第二轮另见[最后 400 步](#/c/stanford-cs336-2026/lec/lec16?v=materials&section=late-mix)。这里的设置不能拿去覆盖 Math §4.2 的一次探索后单次更新，也不等于作业规定的单步基线。
+
+</details>
+
+## 10. 在图 1 的横轴上，还有一道不画出来就会漏掉的线
+
+读到平均回答更长、准确率更高，先把图盖住。假如中途把可写的纸从一张变成两张，你还会把那一刻的全部增长都归给模型自己吗？
+
+<form class="rag-reel" id="zero-cap" tabindex="-1" aria-labelledby="zero-cap-title">
+<div class="rag-toolbar">
+<strong id="zero-cap-title">先画可用额度，再读“想得更久”</strong>
+<button type="reset" class="btn">全图</button>
+<div class="rag-controls">
+<div class="rag-initial"><button type="button" disabled>上一步</button><label class="rag-action rag-start"><input type="radio" name="seek" value="start" />播放</label><label><input type="radio" name="seek" value="hold-1" />下一步</label></div>
+<div class="rag-keys" style="--at:0s"><button type="button" disabled>上一步</button><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-1" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-1" />继续</label><label><input type="radio" name="seek" value="hold-2" />下一步</label></div>
+<div class="rag-keys" style="--at:5s"><label><input type="radio" name="seek" value="hold-1" />上一步</label><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-2" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-2" />继续</label><label><input type="radio" name="seek" value="hold-3" />下一步</label></div>
+<div class="rag-keys" style="--at:10s"><label><input type="radio" name="seek" value="hold-2" />上一步</label><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-3" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-3" />继续</label><label><input type="radio" name="seek" value="hold-4" />下一步</label></div>
+<div class="rag-keys" style="--at:15s"><label><input type="radio" name="seek" value="hold-3" />上一步</label><label class="rag-action rag-again"><input type="radio" name="seek" value="again" />重播</label><label class="rag-action rag-repeat"><input type="radio" name="seek" value="repeat" />重播</label><button type="button" disabled>下一步</button></div>
+</div>
+</div>
+<div class="rag-frames">
+<div class="rag-overview">
+<figure class="diagram" id="zero-cap-full" title="只画报告明列的上限和结果"><img src="assets/papers/zero-cap.svg" width="480" height="400" alt="横轴是训练更新，纵向蓝色高度是允许写到的最大长度，不是实际平均长度。下方成绩是报告的摘要数，不是拟合曲线。" /></figure>
+<p><strong>只画报告明列的上限和结果</strong>横轴是训练更新，纵向蓝色高度是允许写到的最大长度，不是实际平均长度。下方成绩是报告的摘要数，不是拟合曲线。</p>
+</div>
+<div class="rag-step" style="--at:0s">
+<figure class="diagram" id="zero-cap-1" title="1 / 4　起点是已有的基座"><img src="assets/papers/zero-cap-1.svg" width="480" height="400" alt="初始 AIME 2024 平均 pass@1 为 15.6%。训练先允许每条最多 32,768 个词元。" /></figure>
+<p><strong>起点是已有的基座</strong>初始 AIME 2024 平均 pass@1 为 15.6%。训练先允许每条最多 32,768 个词元。</p>
+</div>
+<div class="rag-step" style="--at:5s">
+<figure class="diagram" id="zero-cap-2" title="2 / 4　把 8.2k 标出来"><img src="assets/papers/zero-cap-2.svg" width="480" height="400" alt="在总共 10,400 步的轴上放好分界。左边训练的上限一直只有后面的一半。" /></figure>
+<p><strong>把 8.2k 标出来</strong>在总共 10,400 步的轴上放好分界。左边训练的上限一直只有后面的一半。</p>
+</div>
+<div class="rag-step" style="--at:10s">
+<figure class="diagram" id="zero-cap-3" title="3 / 4　分界后上限翻倍"><img src="assets/papers/zero-cap-3.svg" width="480" height="400" alt="新的上限为 65,536。作者还报告这里成绩与长度均有跳升。单看这道分界，分不出预算和参数学习分别贡献多少。" /></figure>
+<p><strong>分界后上限翻倍</strong>新的上限为 65,536。作者还报告这里成绩与长度均有跳升。单看这道分界，分不出预算和参数学习分别贡献多少。</p>
+</div>
+<div class="rag-step" style="--at:15s">
+<figure class="diagram" id="zero-cap-4" title="4 / 4　把两种读数分开"><img src="assets/papers/zero-cap-4.svg" width="480" height="400" alt="最终平均 pass@1 是 77.9%，自一致性报告为 86.7%。这不是同一个模型先后两次训练的成绩。" /></figure>
+<p><strong>把两种读数分开</strong>最终平均 pass@1 是 77.9%，自一致性报告为 86.7%。这不是同一个模型先后两次训练的成绩。</p>
+</div>
+</div>
+</form>
+
+§2.3 和图 1(a) 讨论 AIME 2024；相对 15.6%，最终单次估计增加 **62.3 个百分点**。图例明确标蓝线 pass@1、红线 cons@16。正文还报告自一致性 86.7%。附录 D.1 另有 cons@64，不能反过来给这条红线改名。[课堂第 28 页](#/c/stanford-cs336-2026/lec/lec16?v=draft&section=p28)嵌表则是 **71.0 / 86.7**，两列明确为 pass@1 与 cons@64。数值部分重合，版本和标签仍要分开。
+
+图 1(b) 画的是**训练集每条回答的平均长度**，与 AIME 评测不是同一纵轴。作者把变长、反思、尝试其他解法解释为自主发展出来的策略，也提到表 2 中间检查点会在解根式题时停下来重查，及附录 C 的词频现象。样例能证明它写出了这种表达，不能证明某个词触发了正确推理。尤其不能抹掉 §2.1 明写的上限变化。要追因果，至少固定长度预算、抽样和判卷协议，再对比成功率与错误类型。
+
+## 11. 图 2 的三份基座，不能连成一条权重线
+
+Zero 的长回答有时混用语言，可读性也不稳定。R1 希望把能解题的本事放到对话系统里。第 6 页图 2 从上方画了多份 **V3-Base**，另有一份 **V3**。想一想：如果只把 Dev2 的权重继续训练，干吗还要在 Dev3 上面再画一次 Base？
+
+<form class="rag-reel" id="dev-fork" tabindex="-1" aria-labelledby="dev-fork-title">
+<div class="rag-toolbar">
+<strong id="dev-fork-title">顺着实线找参数，顺着虚线找示范</strong>
+<button type="reset" class="btn">全图</button>
+<div class="rag-controls">
+<div class="rag-initial"><button type="button" disabled>上一步</button><label class="rag-action rag-start"><input type="radio" name="seek" value="start" />播放</label><label><input type="radio" name="seek" value="hold-1" />下一步</label></div>
+<div class="rag-keys" style="--at:0s"><button type="button" disabled>上一步</button><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-1" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-1" />继续</label><label><input type="radio" name="seek" value="hold-2" />下一步</label></div>
+<div class="rag-keys" style="--at:5s"><label><input type="radio" name="seek" value="hold-1" />上一步</label><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-2" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-2" />继续</label><label><input type="radio" name="seek" value="hold-3" />下一步</label></div>
+<div class="rag-keys" style="--at:10s"><label><input type="radio" name="seek" value="hold-2" />上一步</label><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-3" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-3" />继续</label><label><input type="radio" name="seek" value="hold-4" />下一步</label></div>
+<div class="rag-keys" style="--at:15s"><label><input type="radio" name="seek" value="hold-3" />上一步</label><label class="rag-action rag-again"><input type="radio" name="seek" value="again" />重播</label><label class="rag-action rag-repeat"><input type="radio" name="seek" value="repeat" />重播</label><button type="button" disabled>下一步</button></div>
+</div>
+</div>
+<div class="rag-frames">
+<div class="rag-overview">
+<figure class="diagram" id="dev-fork-full" title="竖线接着训练，横向虚线只送数据"><img src="assets/papers/dev-fork.svg" width="480" height="400" alt="顶端三个 Base 表示从共同基座分别出发。不要把左到右的所有箭头串成一次连续的参数更新。" /></figure>
+<p><strong>竖线接着训练，横向虚线只送数据</strong>顶端三个 Base 表示从共同基座分别出发。不要把左到右的所有箭头串成一次连续的参数更新。</p>
+</div>
+<div class="rag-step" style="--at:0s">
+<figure class="diagram" id="dev-fork-1" title="1 / 4　先有 Zero 的尝试"><img src="assets/papers/dev-fork-1.svg" width="480" height="400" alt="第一份 Base 做规则强化学习得到 Zero。筛过正确性、格式的轨迹再经 V3 和人整理，提供冷启动材料。" /></figure>
+<p><strong>先有 Zero 的尝试</strong>第一份 Base 做规则强化学习得到 Zero。筛过正确性、格式的轨迹再经 V3 和人整理，提供冷启动材料。</p>
+</div>
+<div class="rag-step" style="--at:5s">
+<figure class="diagram" id="dev-fork-2" title="2 / 4　第二份 Base 学示范"><img src="assets/papers/dev-fork-2.svg" width="480" height="400" alt="冷启动数据送到第二列。由 Base 微调得到 Dev1，再做第一轮推理强化学习得到 Dev2。这里是连续的权重路径。" /></figure>
+<p><strong>第二份 Base 学示范</strong>冷启动数据送到第二列。由 Base 微调得到 Dev1，再做第一轮推理强化学习得到 Dev2。这里是连续的权重路径。</p>
+</div>
+<div class="rag-step" style="--at:10s">
+<figure class="diagram" id="dev-fork-3" title="3 / 4　把 Dev2 的输出转给第三列"><img src="assets/papers/dev-fork-3.svg" width="480" height="400" alt="Dev2 送的是筛过的解答，不是直接把参数交给 Dev3。还有 V3 一侧提供的通用数据。两路汇进新一轮微调。" /></figure>
+<p><strong>把 Dev2 的输出转给第三列</strong>Dev2 送的是筛过的解答，不是直接把参数交给 Dev3。还有 V3 一侧提供的通用数据。两路汇进新一轮微调。</p>
+</div>
+<div class="rag-step" style="--at:15s">
+<figure class="diagram" id="dev-fork-4" title="4 / 4　看 Dev3 究竟从哪儿来"><img src="assets/papers/dev-fork-4.svg" width="480" height="400" alt="第三份 Base 接受这批混合示范得到 Dev3。之后才沿这一列继续做第二轮强化学习，得到 R1。" /></figure>
+<p><strong>看 Dev3 究竟从哪儿来</strong>第三份 Base 接受这批混合示范得到 Dev3。之后才沿这一列继续做第二轮强化学习，得到 R1。</p>
+</div>
+</div>
+</form>
+
+| 图 2 的落点 | 策略从哪里起步 | 数据或奖励解决什么问题 |
+| --- | --- | --- |
+| Dev1 | V3-Base 做冷启动 SFT | 数千条对话式长示范，让过程更易读 |
+| Dev2 | Dev1 做第一轮 RL | 推理题规则分，加语言一致性 |
+| Dev3 | 另从 V3-Base 做 SFT | 用 Dev2 筛出的推理示范，混入通用表达和工程任务 |
+| R1 | 从 Dev3 继续第二轮 RL | 保留推理反馈，后段再加通用指令和偏好 |
+
+附录 B.3.2 开头说，先由人把部分轨迹改得更自然，作为示例让模型改写更多，再人工复核。作者还提醒，第一人称、反思语气有面向用户的设计成分，不应凭文字风格认定它具有人的心智。这里补的是指定版本披露的流程，不把[课堂的冷启动猜测](#/c/stanford-cs336-2026/lec/lec16?v=draft&section=p32)写成确定的外部蒸馏关系。
+
+### 约 80 万份示范，为什么不是 80 万份同一种长推理？
+
+<form class="rag-reel" id="dev-data" tabindex="-1" aria-labelledby="dev-data-title">
+<div class="rag-toolbar">
+<strong id="dev-data-title">把约数和表 5 的精确计数放在不同的尺上</strong>
+<button type="reset" class="btn">全图</button>
+<div class="rag-controls">
+<div class="rag-initial"><button type="button" disabled>上一步</button><label class="rag-action rag-start"><input type="radio" name="seek" value="start" />播放</label><label><input type="radio" name="seek" value="hold-1" />下一步</label></div>
+<div class="rag-keys" style="--at:0s"><button type="button" disabled>上一步</button><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-1" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-1" />继续</label><label><input type="radio" name="seek" value="hold-2" />下一步</label></div>
+<div class="rag-keys" style="--at:5s"><label><input type="radio" name="seek" value="hold-1" />上一步</label><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-2" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-2" />继续</label><label><input type="radio" name="seek" value="hold-3" />下一步</label></div>
+<div class="rag-keys" style="--at:10s"><label><input type="radio" name="seek" value="hold-2" />上一步</label><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-3" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-3" />继续</label><label><input type="radio" name="seek" value="hold-4" />下一步</label></div>
+<div class="rag-keys" style="--at:15s"><label><input type="radio" name="seek" value="hold-3" />上一步</label><label class="rag-action rag-again"><input type="radio" name="seek" value="again" />重播</label><label class="rag-action rag-repeat"><input type="radio" name="seek" value="repeat" />重播</label><button type="button" disabled>下一步</button></div>
+</div>
+</div>
+<div class="rag-frames">
+<div class="rag-overview">
+<figure class="diagram" id="dev-data-full" title="两种分类，不是两套要相加的数据"><img src="assets/papers/dev-data.svg" width="480" height="400" alt="上方按采集路线读约数；下方按论文表 5 的任务领域累加。两种描述都指监督数据，别在它们之间画一一对应关系。" /></figure>
+<p><strong>两种分类，不是两套要相加的数据</strong>上方按采集路线读约数；下方按论文表 5 的任务领域累加。两种描述都指监督数据，别在它们之间画一一对应关系。</p>
+</div>
+<div class="rag-step" style="--at:0s">
+<figure class="diagram" id="dev-data-1" title="1 / 4　从推理分支采样筛选"><img src="assets/papers/dev-data-1.svg" width="480" height="400" alt="第一轮 RL 的检查点为同题生成多条，保留合格回答。约 60 万条推理相关数据，有些还借助 V3 比对参考答案。" /></figure>
+<p><strong>从推理分支采样筛选</strong>第一轮 RL 的检查点为同题生成多条，保留合格回答。约 60 万条推理相关数据，有些还借助 V3 比对参考答案。</p>
+</div>
+<div class="rag-step" style="--at:5s">
+<figure class="diagram" id="dev-data-2" title="2 / 4　加入其他类型"><img src="assets/papers/dev-data-2.svg" width="480" height="400" alt="约 20 万条非推理数据也进来，包括表达、问答和工程任务。上面两个约数合起来是约 80 万。" /></figure>
+<p><strong>加入其他类型</strong>约 20 万条非推理数据也进来，包括表达、问答和工程任务。上面两个约数合起来是约 80 万。</p>
+</div>
+<div class="rag-step" style="--at:10s">
+<figure class="diagram" id="dev-data-3" title="3 / 4　改按领域核算"><img src="assets/papers/dev-data-3.svg" width="480" height="400" alt="下面重新起算。数学 395,285 加代码 211,129，共 606,414。不能把这两类直接等同于上面的推理分支。" /></figure>
+<p><strong>改按领域核算</strong>下面重新起算。数学 395,285 加代码 211,129，共 606,414。不能把这两类直接等同于上面的推理分支。</p>
+</div>
+<div class="rag-step" style="--at:15s">
+<figure class="diagram" id="dev-data-4" title="4 / 4　补齐其余三类"><img src="assets/papers/dev-data-4.svg" width="480" height="400" alt="再加 STEM 10,124、逻辑 10,395、通用 177,812，表内总数为 804,745。它不是再额外生成的一批。" /></figure>
+<p><strong>补齐其余三类</strong>再加 STEM 10,124、逻辑 10,395、通用 177,812，表内总数为 804,745。它不是再额外生成的一批。</p>
+</div>
+</div>
+</form>
+
+附录 B.3.3，pp.26–27：推理数据还会过滤混杂语言、过长段落、代码块等可读性问题；第二类部分复用 V3 的数据，有写作、事实问答、翻译、程序修复和前端开发等。简单寒暄不必配长推理。表 5 按领域计，多为单轮，平均 5,355.3 词元；作者提醒这可能限制多轮对话能力。
+
+B.4.2 在 p.35 给两次 SFT 写的是 V3-Base、2–3 轮、批大小 128、上下文 32,768、学习率从 $5\times10^{-5}$ 余弦降到 $5\times10^{-6}$。[课堂第 35 页](#/c/stanford-cs336-2026/lec/lec16?v=draft&section=p35)写两轮。读固定版要保留其范围，不能拿课堂概览替换附录。后面做蒸馏的那句“80 万”也要顺着 B.4.3 和 F 的交叉指向读，不能把这些数直接相加当成独立样本量。
+
+## 12. 一般问题分给哪位评委？两位看到的范围一样吗？
+
+§3.1 的帮助性评分器只看交给用户的最终回答，避免过程长度和措辞干扰对效用的判断。安全评分器的任务不同，即使末答看起来无害，过程里的风险也得算进去。把两位评委都接到同一个截断函数上，至少有一位会看到错误范围。
+
+<form class="rag-reel" id="reward-view" tabindex="-1" aria-labelledby="reward-view-title">
+<div class="rag-toolbar">
+<strong id="reward-view-title">同一段响应，移动评审窗口</strong>
+<button type="reset" class="btn">全图</button>
+<div class="rag-controls">
+<div class="rag-initial"><button type="button" disabled>上一步</button><label class="rag-action rag-start"><input type="radio" name="seek" value="start" />播放</label><label><input type="radio" name="seek" value="hold-1" />下一步</label></div>
+<div class="rag-keys" style="--at:0s"><button type="button" disabled>上一步</button><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-1" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-1" />继续</label><label><input type="radio" name="seek" value="hold-2" />下一步</label></div>
+<div class="rag-keys" style="--at:5s"><label><input type="radio" name="seek" value="hold-1" />上一步</label><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-2" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-2" />继续</label><label><input type="radio" name="seek" value="hold-3" />下一步</label></div>
+<div class="rag-keys" style="--at:10s"><label><input type="radio" name="seek" value="hold-2" />上一步</label><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-3" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-3" />继续</label><label><input type="radio" name="seek" value="hold-4" />下一步</label></div>
+<div class="rag-keys" style="--at:15s"><label><input type="radio" name="seek" value="hold-3" />上一步</label><label class="rag-action rag-again"><input type="radio" name="seek" value="again" />重播</label><label class="rag-action rag-repeat"><input type="radio" name="seek" value="repeat" />重播</label><button type="button" disabled>下一步</button></div>
+</div>
+</div>
+<div class="rag-frames">
+<div class="rag-overview">
+<figure class="diagram" id="reward-view-full" title="先分任务，再决定看哪一段"><img src="assets/papers/reward-view.svg" width="480" height="400" alt="绿色是最终回答，蓝色是推理部分。框线圈住送入评审的内容。这里比较评分器的训练与输入，不是每条都要同时打两次分。" /></figure>
+<p><strong>先分任务，再决定看哪一段</strong>绿色是最终回答，蓝色是推理部分。框线圈住送入评审的内容。这里比较评分器的训练与输入，不是每条都要同时打两次分。</p>
+</div>
+<div class="rag-step" style="--at:0s">
+<figure class="diagram" id="reward-view-1" title="1 / 4　画出一条完整记录"><img src="assets/papers/reward-view-1.svg" width="480" height="400" alt="每条响应有两段。训练帮助性评委时，还要为同一提示配上另一条候选，不能把前后两段当成一对答案。" /></figure>
+<p><strong>画出一条完整记录</strong>每条响应有两段。训练帮助性评委时，还要为同一提示配上另一条候选，不能把前后两段当成一对答案。</p>
+</div>
+<div class="rag-step" style="--at:5s">
+<figure class="diagram" id="reward-view-2" title="2 / 4　帮助性看两个末答"><img src="assets/papers/reward-view-2.svg" width="480" height="400" alt="对 A、B 分别只取最终回答，成对比较。交换位置、做多次判断，是为降低把左边误当成更好的偏差。" /></figure>
+<p><strong>帮助性看两个末答</strong>对 A、B 分别只取最终回答，成对比较。交换位置、做多次判断，是为降低把左边误当成更好的偏差。</p>
+</div>
+<div class="rag-step" style="--at:10s">
+<figure class="diagram" id="reward-view-3" title="3 / 4　安全看整条"><img src="assets/papers/reward-view-3.svg" width="480" height="400" alt="现在换成安全任务，取一条完整响应，过程与末答都看。给单条打安全或不安全的标签，不做 A 胜 B 的选择。" /></figure>
+<p><strong>安全看整条</strong>现在换成安全任务，取一条完整响应，过程与末答都看。给单条打安全或不安全的标签，不做 A 胜 B 的选择。</p>
+</div>
+<div class="rag-step" style="--at:15s">
+<figure class="diagram" id="reward-view-4" title="4 / 4　路由不相加"><img src="assets/papers/reward-view-4.svg" width="480" height="400" alt="一般问题按数据所属类别使用相应模型反馈。图中两路通向各自的结果，不是把两个模型分数无条件加到一条上。" /></figure>
+<p><strong>路由不相加</strong>一般问题按数据所属类别使用相应模型反馈。图中两路通向各自的结果，不是把两个模型分数无条件加到一条上。</p>
+</div>
+</div>
+</form>
+
+<details><summary>式（5）和（6）：66,000 和 106,000 的单位为什么不同？</summary>
+
+- **帮助性**：66,000 对。非推理问题来自公开数据或用户明确同意用于改进模型的数据。用 DeepSeek-V3 按 Arena-Hard 风格作判断，每对询问 4 次，随机交换位置，平均独立判断，保留分差 $\Delta>1$ 的对。整个数据集中较优与较差回答长度尽量可比。架构沿用 R1 并加标量奖励头。筛分差也改变了训练分布，偏向较易区分的对。
+- **安全性**：106,000 个提示及其模型响应，按安全准则做单条标注。它不是 106,000 个偏好对。
+- 二者训练批大小 256、学习率 $6\times10^{-6}$、训练一轮、最长 8,192 词元。打分推理时文中说没另设显式上限，不是物理上下文无限。
+
+</details>
+
+### 第一轮的 10，第二轮的 400
+
+§3.2.1 把第一轮的 GRPO 裁剪参数明确写成 **10**。按展示的对称区间直接代入，得到 $[-9,11]$。非负概率比不会撞到负下界；不能凭熟悉的 PPO 例子把它改成 0.1 或 0.2。报告指出，设小了截断较多，设大了可能不稳。这里解释的是纸面公式，没有根据这行话反推未公开内核。
+
+语言一致性分数按**推理中的词数**算，8 个词里 6 个属于目标语言便是 0.75，不是按字符、分词器词元或回答条数来除。式（7）把该比例加到最终奖励，论文说推理与非推理数据均适用。B.6 图 7 的语言消融用的是 **DeepSeek-R1-Distill-Qwen-7B**，不是拿最终大模型做的一对重复训练。作者观察到加该项后语言较稳，数学接近，代码略有代价。
+
+<form class="rag-reel" id="late-mix" tabindex="-1" aria-labelledby="late-mix-title">
+<div class="rag-toolbar">
+<strong id="late-mix-title">最后 400 步是什么意思？</strong>
+<button type="reset" class="btn">全图</button>
+<div class="rag-controls">
+<div class="rag-initial"><button type="button" disabled>上一步</button><label class="rag-action rag-start"><input type="radio" name="seek" value="start" />播放</label><label><input type="radio" name="seek" value="hold-1" />下一步</label></div>
+<div class="rag-keys" style="--at:0s"><button type="button" disabled>上一步</button><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-1" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-1" />继续</label><label><input type="radio" name="seek" value="hold-2" />下一步</label></div>
+<div class="rag-keys" style="--at:5s"><label><input type="radio" name="seek" value="hold-1" />上一步</label><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-2" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-2" />继续</label><label><input type="radio" name="seek" value="hold-3" />下一步</label></div>
+<div class="rag-keys" style="--at:10s"><label><input type="radio" name="seek" value="hold-2" />上一步</label><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-3" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-3" />继续</label><label><input type="radio" name="seek" value="hold-4" />下一步</label></div>
+<div class="rag-keys" style="--at:15s"><label><input type="radio" name="seek" value="hold-3" />上一步</label><label class="rag-action rag-again"><input type="radio" name="seek" value="again" />重播</label><label class="rag-action rag-repeat"><input type="radio" name="seek" value="repeat" />重播</label><button type="button" disabled>下一步</button></div>
+</div>
+</div>
+<div class="rag-frames">
+<div class="rag-overview">
+<figure class="diagram" id="late-mix-full" title="第二轮总长固定为 1,700 步"><img src="assets/papers/late-mix.svg" width="480" height="400" alt="先别把所有奖励分支涂满整条时间轴。图下半是后段批次的两类样本，蓝、橙两路各走各的。" /></figure>
+<p><strong>第二轮总长固定为 1,700 步</strong>先别把所有奖励分支涂满整条时间轴。图下半是后段批次的两类样本，蓝、橙两路各走各的。</p>
+</div>
+<div class="rag-step" style="--at:0s">
+<figure class="diagram" id="late-mix-1" title="1 / 4　先放入原来的推理任务"><img src="assets/papers/late-mix-1.svg" width="480" height="400" alt="第二轮从 Dev3 开始，采样温度改为 0.7。前 1,300 步尚未引入一般指令和偏好模型奖励。" /></figure>
+<p><strong>先放入原来的推理任务</strong>第二轮从 Dev3 开始，采样温度改为 0.7。前 1,300 步尚未引入一般指令和偏好模型奖励。</p>
+</div>
+<div class="rag-step" style="--at:5s">
+<figure class="diagram" id="late-mix-2" title="2 / 4　仅在最后一段加入"><img src="assets/papers/late-mix-2.svg" width="480" height="400" alt="标出末尾 400 步。它占这一轮约 23.5% 的步数，不代表一般样本占整个训练集的 23.5%。" /></figure>
+<p><strong>仅在最后一段加入</strong>标出末尾 400 步。它占这一轮约 23.5% 的步数，不代表一般样本占整个训练集的 23.5%。</p>
+</div>
+<div class="rag-step" style="--at:10s">
+<figure class="diagram" id="late-mix-3" title="3 / 4　追一条推理样本"><img src="assets/papers/late-mix-3.svg" width="480" height="400" alt="数学、代码或逻辑样本沿规则判分的路走。保留本来的正确和格式结构，不要求帮助性模型再打一次分。" /></figure>
+<p><strong>追一条推理样本</strong>数学、代码或逻辑样本沿规则判分的路走。保留本来的正确和格式结构，不要求帮助性模型再打一次分。</p>
+</div>
+<div class="rag-step" style="--at:15s">
+<figure class="diagram" id="late-mix-4" title="4 / 4　再追一条一般样本"><img src="assets/papers/late-mix-4.svg" width="480" height="400" alt="按类别选相应模型分，另有格式项。语言一致性是可加到两类样本上的一项，不是第三个互斥的题库。" /></figure>
+<p><strong>再追一条一般样本</strong>按类别选相应模型分，另有格式项。语言一致性是可加到两类样本上的一项，不是第三个互斥的题库。</p>
+</div>
+</div>
+</form>
+
+§3.2.2 说更高温度会出现不连贯生成。一般指令与基于偏好的反馈只在 1,700 步的最后 400 步加入。不要把这个 400 和**每 400 步刷新参考策略**混为同一个开关。B.5 图 6 另举了一次奖励继续升而 Codeforces 测试表现下降的例子；这是偏好分可被过度优化的证据，并非对最后 400 步每一步的逐点描述。
+
+<details><summary>式（7）–（10）：总式里有三项，每条样本都拿三份分吗？</summary>
+
+$$
+\begin{aligned}
+R_{\rm lang}&=\frac{\#\text{目标语言词}}{\#\text{推理中的词}},\\
+R&=R_{\rm reasoning}+R_{\rm general}+R_{\rm lang},\\
+R_{\rm reasoning}&=R_{\rm rule},\\
+R_{\rm general}&=R_{\rm reward\ model}+R_{\rm format}.
+\end{aligned}
+$$
+
+这里按混合批次理解：推理题走规则，一般问题用分到的模型反馈。不能把一个样本既当数学规则题又当两种一般偏好题。原文没有在这几式里给出足以重建所有混合比例、空推理段分母和奖励标度的约定。
+
+</details>
+
+## 13. 表 3：把最后一列遮住，猜哪一行会掉分
+
+先挑两行。AIME 2024 看单次解题表现，IF-Eval 要整条提示严格通过。若把更好用的回答形式教给基座，两条线一定同时上升吗？
+
+<form class="rag-reel" id="stage-scores" tabindex="-1" aria-labelledby="stage-scores-title">
+<div class="rag-toolbar">
+<strong id="stage-scores-title">对齐五列，不把列顺序当作一条训练轨迹</strong>
+<button type="reset" class="btn">全图</button>
+<div class="rag-controls">
+<div class="rag-initial"><button type="button" disabled>上一步</button><label class="rag-action rag-start"><input type="radio" name="seek" value="start" />播放</label><label><input type="radio" name="seek" value="hold-1" />下一步</label></div>
+<div class="rag-keys" style="--at:0s"><button type="button" disabled>上一步</button><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-1" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-1" />继续</label><label><input type="radio" name="seek" value="hold-2" />下一步</label></div>
+<div class="rag-keys" style="--at:5s"><label><input type="radio" name="seek" value="hold-1" />上一步</label><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-2" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-2" />继续</label><label><input type="radio" name="seek" value="hold-3" />下一步</label></div>
+<div class="rag-keys" style="--at:10s"><label><input type="radio" name="seek" value="hold-2" />上一步</label><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-3" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-3" />继续</label><label><input type="radio" name="seek" value="hold-4" />下一步</label></div>
+<div class="rag-keys" style="--at:15s"><label><input type="radio" name="seek" value="hold-3" />上一步</label><label class="rag-action rag-again"><input type="radio" name="seek" value="again" />重播</label><label class="rag-action rag-repeat"><input type="radio" name="seek" value="repeat" />重播</label><button type="button" disabled>下一步</button></div>
+</div>
+</div>
+<div class="rag-frames">
+<div class="rag-overview">
+<figure class="diagram" id="stage-scores-full" title="每一列都是独立列出的模型"><img src="assets/papers/stage-scores.svg" width="480" height="400" alt="点的位置共用百分制刻度，蓝点为 AIME，绿方块为 IF-Eval。按图 2 的分支来读：Zero 和 Dev1 并非一次连续更新，Dev2 到 Dev3 也经过重新微调。" /></figure>
+<p><strong>每一列都是独立列出的模型</strong>点的位置共用百分制刻度，蓝点为 AIME，绿方块为 IF-Eval。按图 2 的分支来读：Zero 和 Dev1 并非一次连续更新，Dev2 到 Dev3 也经过重新微调。</p>
+</div>
+<div class="rag-step" style="--at:0s">
+<figure class="diagram" id="stage-scores-1" title="1 / 4　先放 Zero 和 Dev1"><img src="assets/papers/stage-scores-1.svg" width="480" height="400" alt="AIME 从 77.9 对到 59.0，IF-Eval 从 46.6 对到 71.7。同一对系统，两个指标给出的排序正相反。" /></figure>
+<p><strong>先放 Zero 和 Dev1</strong>AIME 从 77.9 对到 59.0，IF-Eval 从 46.6 对到 71.7。同一对系统，两个指标给出的排序正相反。</p>
+</div>
+<div class="rag-step" style="--at:5s">
+<figure class="diagram" id="stage-scores-2" title="2 / 4　加入 Dev2"><img src="assets/papers/stage-scores-2.svg" width="480" height="400" alt="第一轮推理 RL 后，AIME 到 74.0，IF-Eval 到 72.0。相对 Dev1，两项增加的幅度并不接近。" /></figure>
+<p><strong>加入 Dev2</strong>第一轮推理 RL 后，AIME 到 74.0，IF-Eval 到 72.0。相对 Dev1，两项增加的幅度并不接近。</p>
+</div>
+<div class="rag-step" style="--at:10s">
+<figure class="diagram" id="stage-scores-3" title="3 / 4　加入 Dev3"><img src="assets/papers/stage-scores-3.svg" width="480" height="400" alt="重做混合示范微调后，AIME 是 78.1，IF-Eval 也是 78.1。图里两种记号在同一高度，不代表两项在测同一件事。" /></figure>
+<p><strong>加入 Dev3</strong>重做混合示范微调后，AIME 是 78.1，IF-Eval 也是 78.1。图里两种记号在同一高度，不代表两项在测同一件事。</p>
+</div>
+<div class="rag-step" style="--at:15s">
+<figure class="diagram" id="stage-scores-4" title="4 / 4　最后加入 R1"><img src="assets/papers/stage-scores-4.svg" width="480" height="400" alt="AIME 到 79.8，IF-Eval 到 83.3。最后一步还是两项都涨，换到表里的 MMLU 或 C-SimpleQA 却不是这样。" /></figure>
+<p><strong>最后加入 R1</strong>AIME 到 79.8，IF-Eval 到 83.3。最后一步还是两项都涨，换到表里的 MMLU 或 C-SimpleQA 却不是这样。</p>
+</div>
+</div>
+</form>
+
+再看另外两行。Dev3 到 R1，AlpacaEval 2.0 从 62.1 到 87.6，增加 **25.5 个百分点**；ArenaHard 从 75.6 到 92.3，增加 **16.7 个百分点**。摘要式的“25%、17%”不能读成相对增长。同期 AIME 只增加 1.7 个百分点。Zero 的 GPQA 75.8、CNMO 88.1 反而高于 R1 的 71.5、78.8。只看最终模型获胜的行会漏掉重要的权衡。
+
+<details><summary>展开 p.9 表 3 的 21 行，逐项比较五个开发结果</summary>
 
 | 基准／指标 | Zero | Dev1 | Dev2 | Dev3 | R1 |
 | --- | ---: | ---: | ---: | ---: | ---: |
@@ -379,147 +987,262 @@ $$
 | C-Eval／EM | 92.8 | 85.7 | 91.9 | 86.4 | 91.8 |
 | C-SimpleQA／Correct | 66.4 | 58.8 | 64.2 | 66.9 | 63.7 |
 
-怎么从表中得出不越界的结论？
+保留原指标口径。Codeforces 的 rating 不能和百分位混加，EM、三样例 F1、通过率、偏好胜率也不能求一个“平均能力”。原表用粗体标记作者报告的 $t$ 检验 $p<0.01$ 的结果，此处只列数值，不重做显著性判断。
 
-- Zero到Dev1：IF-Eval从46.6到71.7、ArenaHard从53.6到77.0，但AIME从77.9降到59.0。它展示可用性与推理表现的不同变化；因为二者训练路线并不只是同一checkpoint上增添一个操作，不能把差额当作严格单因素SFT因果效应。
-- Dev1到Dev2：AIME、代码与STEM表现明显提高，AlpacaEval的变化较小，符合第一轮偏推理的训练目的。
-- Dev2到Dev3：AlpacaEval与Aider显著提高，和引入非推理及工程数据相一致；不是所有数学/知识指标都同步上升。
-- Dev3到R1：AlpacaEval从62.1到87.6，**增加25.5个百分点**；ArenaHard从75.6到92.3，**增加16.7个百分点**。原文概括“25%”“17%”，不能把它们误解成相对百分比增长。AIME只提高1.7个百分点；与此同时MMLU、C-SimpleQA等指标并非都提高。
+Zero 对 Dev1，ArenaHard 也从 53.6 换到 77.0，和可用性的改善一致；不能把两条不同训练路线相减，当作只改 SFT 的因果效应。Dev1 到 Dev2 代码、数学和 STEM 多项提高，一般偏好指标并非都如此。Dev2 和 Dev3 对照，AlpacaEval 与 Aider-Polyglot 提高，与加入通用、工程数据相符，不能证明每个单项收益只来自一个数据源。
 
-还有两个容易混淆的数：R1-Zero的GPQA为75.8，高于R1的71.5；CNMO的88.1也高于R1的78.8。完整报告这些反例，比只挑最终模型最好的行更能说明多目标后训练的权衡。表格记录了这一配方和评测协议的阶段差异，不是“每次对齐都有固定代价”的普适定律。
+</details>
 
-### 15. 选读D.1：pass@1不是“只生成一次”
+## 14. 八个回答中三个正确，能知道投票结果吗？
 
-D.1解释了为什么对长输出推理模型不默认贪心：贪心更易重复，不同checkpoint之间变化大。其评测使用温度**0.6**、top-$p$ **0.95**、最大生成长度**32,768**，对同题多次采样来稳定估计pass@1。AIME、GPQA各64次，MATH、Codeforces各16次，LiveCodeBench各8次。
+在 Math 图 7 里，至少一次命中和投票命中可以有不同趋势。R1 附录 D.1 还要用很多次采样**估一次答对的概率**。用同一批票把三种算法算一遍，先别看模型名字。
 
-固定一道题，$c_j\in\{0,1\}$是第$j$次回答是否正确，则
+<form class="rag-reel" id="vote-eight" tabindex="-1" aria-labelledby="vote-eight-title">
+<div class="rag-toolbar">
+<strong id="vote-eight-title">只改变五张错票怎样分堆</strong>
+<button type="reset" class="btn">全图</button>
+<div class="rag-controls">
+<div class="rag-initial"><button type="button" disabled>上一步</button><label class="rag-action rag-start"><input type="radio" name="seek" value="start" />播放</label><label><input type="radio" name="seek" value="hold-1" />下一步</label></div>
+<div class="rag-keys" style="--at:0s"><button type="button" disabled>上一步</button><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-1" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-1" />继续</label><label><input type="radio" name="seek" value="hold-2" />下一步</label></div>
+<div class="rag-keys" style="--at:5s"><label><input type="radio" name="seek" value="hold-1" />上一步</label><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-2" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-2" />继续</label><label><input type="radio" name="seek" value="hold-3" />下一步</label></div>
+<div class="rag-keys" style="--at:10s"><label><input type="radio" name="seek" value="hold-2" />上一步</label><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-3" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-3" />继续</label><label><input type="radio" name="seek" value="hold-4" />下一步</label></div>
+<div class="rag-keys" style="--at:15s"><label><input type="radio" name="seek" value="hold-3" />上一步</label><label class="rag-action rag-again"><input type="radio" name="seek" value="again" />重播</label><label class="rag-action rag-repeat"><input type="radio" name="seek" value="repeat" />重播</label><button type="button" disabled>下一步</button></div>
+</div>
+</div>
+<div class="rag-frames">
+<div class="rag-overview">
+<figure class="diagram" id="vote-eight-full" title="正确答案一直有三票"><img src="assets/papers/vote-eight.svg" width="480" height="400" alt="绿色是相同的正确答案，橙色与紫色等表示不同错误答案。按完全相同的最终答案堆叠，取票数最多的一堆，不涉及平票规则。" /></figure>
+<p><strong>正确答案一直有三票</strong>绿色是相同的正确答案，橙色与紫色等表示不同错误答案。按完全相同的最终答案堆叠，取票数最多的一堆，不涉及平票规则。</p>
+</div>
+<div class="rag-step" style="--at:0s">
+<figure class="diagram" id="vote-eight-1" title="1 / 4　先看八次里的对错"><img src="assets/papers/vote-eight-1.svg" width="480" height="400" alt="三次正确、五次错误。随机取这八次中的一次，命中比例为 3/8。它估的是单次表现。" /></figure>
+<p><strong>先看八次里的对错</strong>三次正确、五次错误。随机取这八次中的一次，命中比例为 3/8。它估的是单次表现。</p>
+</div>
+<div class="rag-step" style="--at:5s">
+<figure class="diagram" id="vote-eight-2" title="2 / 4　换成“有没有”"><img src="assets/papers/vote-eight-2.svg" width="480" height="400" alt="只要出现过一次正确就算命中。这一组的指示值为 1。它既不是单次正确率，也不是对所有题的 pass@8 估计。" /></figure>
+<p><strong>换成“有没有”</strong>只要出现过一次正确就算命中。这一组的指示值为 1。它既不是单次正确率，也不是对所有题的 pass@8 估计。</p>
+</div>
+<div class="rag-step" style="--at:10s">
+<figure class="diagram" id="vote-eight-3" title="3 / 4　五张错票投向同一个答案"><img src="assets/papers/vote-eight-3.svg" width="480" height="400" alt="正确只有三票，对面错误答案有五票。得票最高的答案是错的。" /></figure>
+<p><strong>五张错票投向同一个答案</strong>正确只有三票，对面错误答案有五票。得票最高的答案是错的。</p>
+</div>
+<div class="rag-step" style="--at:15s">
+<figure class="diagram" id="vote-eight-4" title="4 / 4　另作一个分堆对照"><img src="assets/papers/vote-eight-4.svg" width="480" height="400" alt="五张错票改成 2、2、1。正确答案的三票变成最大的一堆。对错向量不变，票选结果却翻转了。" /></figure>
+<p><strong>另作一个分堆对照</strong>五张错票改成 2、2、1。正确答案的三票变成最大的一堆。对错向量不变，票选结果却翻转了。</p>
+</div>
+</div>
+</form>
 
-$$
-\widehat{\mathrm{pass@1}}
-=\frac1K\sum_{j=1}^{K}c_j.
-$$
+只凭 3/8，无法知道具体的 cons@8。最后一步改的是错答的身份，没改正确次数。D.1 的做法则是用每次是否正确的指示数求均值，再跨题汇总。**用 64 次估 pass@1，不等于在报 pass@64。**
 
-再跨题汇总。这里$K$是**估计单次成功概率的采样次数**；不是把“至少一次正确”算作pass@1。论文还报告AIME的cons@64，属于另一种多答案聚合指标。图1的cons@16必须保持自身标签，不能用这里的64覆盖。
+<details><summary>评测提示、采样预算和污染检查：哪些比较不能直接做？</summary>
 
-D.1中其他协议同样影响可比性：开放式AlpacaEval/ArenaHard由GPT-4-Turbo-1106作成对判断，仅给最终摘要，减少推理长度造成的偏差；MMLU等采用对应框架提示，多种原few-shot模板改为zero-shot；LiveCodeBench使用2024-08至2025-01数据；Codeforces基于10场Div.2比赛及专家构建测试；SWE Verified使用agentless框架，Aider采用diff格式。一些OpenAI-o1-1217数据因访问困难引用官方报告，不应宣称所有外部基线均由同一团队在完全同条件下重跑。
+D.1，pp.39–41。贪心生成长输出更容易重复，检查点间波动也大。报告用温度 0.6、top-p 0.95、上限 32,768 采样，AIME 和 GPQA 每题 64 次，MATH 和 Codeforces 每题 16 次，LiveCodeBench 每题 8 次。设 $c_j$ 表示第 $j$ 次的正确性，单题 $\widehat{\mathrm{pass@1}}=K^{-1}\sum_{j=1}^K c_j$。AIME 还另报 cons@64，不覆盖训练图的 cons@16。
 
-去污染方面，作者报告预训练与后训练用评测题目或参考解的**10-gram**匹配过滤；数学领域删除约600万份潜在预训练文本，数学SFT/RL题目来自2023年之前竞赛，并做相同过滤。文中同时承认n-gram不能排除改写，2024年前基准仍可能受污染影响。因此“做过过滤”不能推出零污染；知识截止日期也不能替代对具体题目传播路径的检查。本页未下载这些训练数据或重新执行去污染。
+- AlpacaEval 2.0、Arena-Hard 由 GPT-4-Turbo-1106 成对比较，只给最终摘要，减少推理长度的干扰。若干原本的少样例模板改成零样例，MMLU 等沿用对应评测框架的提示。
+- LiveCodeBench 取 2024 年 8 月至 2025 年 1 月；Codeforces 取 10 场 Div.2，配专家测试；SWE Verified 用 agentless，Aider 用 diff。部分 o1-1217 分数来自其官方报告，不是同一团队统一重跑。
+- 作者报告预训练、后训练都用题目或参考解的 10-gram 做过滤；数学方面移除约 600 万份潜在预训练文本，数学 SFT 与 RL 题来自 2023 年之前的竞赛，也做匹配过滤。改写仍可能穿过，作者承认 2024 年前的基准可能有污染。基座知识截止时间也不能单独证明某题没见过。
 
-### 16. §6与选读F/G：限制与可迁移结论
+</details>
 
-#### 哪些能力仍然不足？
+## 15. 32B 学生胜出，先把老师花的钱画回去
 
-§6的限制不是一句“还可能幻觉”能够代替：
+附录 F 里的学生只做 SFT，没有再跑一轮 RL。F.1 另让 Qwen2.5-32B-Base 自己探索数学、代码、STEM，训练超过一万步。两个方向都能得出 32B 模型，它们拥有的信息却不同。把训练示范这条箭头抹掉，会误以为是两种算法在同一起跑线上跑了一次。
 
-- **结构化输出与工具使用：** 相对其他模型仍不理想；报告中的R1尚不能在其设定下利用搜索/计算器提升输出。作者认为可构造相应RL环境是未来方向，不是已交付能力。
-- **token效率：** 难题用更多token、简单题用较少token是作者观察，但简单题仍会过度思考。回答更长不自动等于单位计算更高效。
-- **语言混杂：** 优化重点是中英文，其他语言仍可能转为英语推理/作答；作者将此与基座分布联系起来，而非保证语言奖励已彻底解决。
-- **提示敏感性：** few-shot在该模型的评测中反而降分，建议直接描述问题与输出格式的zero-shot。不是所有语言模型都应禁用few-shot。
-- **软件工程：** 评测慢影响RL吞吐，未广泛采用大规模RL，因此相对DeepSeek-V3没有数学竞赛那样大的改善；拒绝采样与异步评估是提出的后续方向。
-- **开放式奖励可靠性：** 写作等难以验证任务上，模型奖励更易被利用；实际路线仍依赖人工监督数据，并限制RL步数。可验证任务的成功不能直接外推到任意主观任务。
+<form class="rag-reel" id="distill-path" tabindex="-1" aria-labelledby="distill-path-title">
+<div class="rag-toolbar">
+<strong id="distill-path-title">表 16：只比较两条 32B 路线</strong>
+<button type="reset" class="btn">全图</button>
+<div class="rag-controls">
+<div class="rag-initial"><button type="button" disabled>上一步</button><label class="rag-action rag-start"><input type="radio" name="seek" value="start" />播放</label><label><input type="radio" name="seek" value="hold-1" />下一步</label></div>
+<div class="rag-keys" style="--at:0s"><button type="button" disabled>上一步</button><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-1" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-1" />继续</label><label><input type="radio" name="seek" value="hold-2" />下一步</label></div>
+<div class="rag-keys" style="--at:5s"><label><input type="radio" name="seek" value="hold-1" />上一步</label><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-2" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-2" />继续</label><label><input type="radio" name="seek" value="hold-3" />下一步</label></div>
+<div class="rag-keys" style="--at:10s"><label><input type="radio" name="seek" value="hold-2" />上一步</label><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-3" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-3" />继续</label><label><input type="radio" name="seek" value="hold-4" />下一步</label></div>
+<div class="rag-keys" style="--at:15s"><label><input type="radio" name="seek" value="hold-3" />上一步</label><label class="rag-action rag-again"><input type="radio" name="seek" value="again" />重播</label><label class="rag-action rag-repeat"><input type="radio" name="seek" value="repeat" />重播</label><button type="button" disabled>下一步</button></div>
+</div>
+</div>
+<div class="rag-frames">
+<div class="rag-overview">
+<figure class="diagram" id="distill-path-full" title="上排自己探索，下排接收教师数据"><img src="assets/papers/distill-path.svg" width="480" height="400" alt="两排横条都只读 AIME 2024 的 pass@1。方框数量不代表计算量。对照中没有把老师的花费算成零。" /></figure>
+<p><strong>上排自己探索，下排接收教师数据</strong>两排横条都只读 AIME 2024 的 pass@1。方框数量不代表计算量。对照中没有把老师的花费算成零。</p>
+</div>
+<div class="rag-step" style="--at:0s">
+<figure class="diagram" id="distill-path-1" title="1 / 4　让 32B 自己找解"><img src="assets/papers/distill-path-1.svg" width="480" height="400" alt="上排用数学、代码和 STEM 做超过一万步强化学习，得到 Qwen2.5-32B-Zero。单次列是 47.0。" /></figure>
+<p><strong>让 32B 自己找解</strong>上排用数学、代码和 STEM 做超过一万步强化学习，得到 Qwen2.5-32B-Zero。单次列是 47.0。</p>
+</div>
+<div class="rag-step" style="--at:5s">
+<figure class="diagram" id="distill-path-2" title="2 / 4　另给学生整理好的示范"><img src="assets/papers/distill-path-2.svg" width="480" height="400" alt="下排先有更强的教师和筛选过程，再有约 80 万份监督数据。这里的知识并非学生独立搜索所得。" /></figure>
+<p><strong>另给学生整理好的示范</strong>下排先有更强的教师和筛选过程，再有约 80 万份监督数据。这里的知识并非学生独立搜索所得。</p>
+</div>
+<div class="rag-step" style="--at:10s">
+<figure class="diagram" id="distill-path-3" title="3 / 4　学生只做监督微调"><img src="assets/papers/distill-path-3.svg" width="480" height="400" alt="蒸馏 Qwen-32B 在同一列为 72.6。把两个端点相减得到 25.6 个百分点，不是节省了 25.6% 算力。" /></figure>
+<p><strong>学生只做监督微调</strong>蒸馏 Qwen-32B 在同一列为 72.6。把两个端点相减得到 25.6 个百分点，不是节省了 25.6% 算力。</p>
+</div>
+<div class="rag-step" style="--at:15s">
+<figure class="diagram" id="distill-path-4" title="4 / 4　换成投票列再比"><img src="assets/papers/distill-path-4.svg" width="480" height="400" alt="同两行换看 cons@64，分别是 60.0、83.3。差值换成 23.3 点。两条路线与两列口径始终分开。" /></figure>
+<p><strong>换成投票列再比</strong>同两行换看 cons@64，分别是 60.0、83.3。差值换成 23.3 点。两条路线与两列口径始终分开。</p>
+</div>
+</div>
+</form>
 
-作者还讨论工具增强推理乃至现实世界实验反馈的潜力。这是未来设想，不是本论文已经在化学或生物实验中验证的结果。
+B.4.3 说用 B.3.3 所述约 80 万数据训练 2–3 轮，批大小 64，上下文 32,768，余弦衰减到初始学习率的十分之一。F 把这批概括成用 R1 生成并整理的示范；B.3.3 展开了推理与通用数据的不同渠道。因此不能进一步声称每条都是最终 R1 独自产出的长推理，或把学生的 SFT 成本当作整条路线的成本。
 
-#### F–F.1：蒸馏与自己探索不是同一信息预算
+<details><summary>表 6、15、16、17：底座、学生、独立 RL 三种记录逐行对齐</summary>
 
-附录F用800,000个整理过的教师生成样本微调Qwen/Llama学生；这些蒸馏学生**只做SFT，没有再做RL**。F.1另把Qwen2.5-32B-Base做超过10k步大规模RL，与教师蒸馏的32B学生比较。作者报告蒸馏者在列出的推理基准上更强，并强调小模型独立RL也可能付出很大计算成本。
+以下六行为蒸馏学生。起点按 p.35 表 6，成绩按 p.61 表 15，前两个分数是 AIME 2024 单次和 64 票，最后一个是 MATH 单次。
 
-这个比较说明强教师轨迹可以有效转移，而不是证明“SFT原则上比RL强”：学生得到的教师输出已包含大模型搜索、训练和筛选的信息。应分别核算教师训练成本、数据生成成本、学生训练成本和部署成本。F.1还给出Qwen2-Math-7B的早期纯RL实验；因此G.1所述某些7B/16B初期失败不能改写成“小于32B的任何模型都不可能从RL获益”。
+| 学生 | 实际起点 | 初始学习率 | 单次 | 64 票 | MATH |
+| --- | --- | ---: | ---: | ---: | ---: |
+| Qwen 1.5B | Qwen2.5-Math-1.5B | 0.00010 | 28.9 | 52.7 | 83.9 |
+| Qwen 7B | Qwen2.5-Math-7B | 0.00008 | 55.5 | 83.3 | 92.8 |
+| Qwen 14B | Qwen2.5-14B | 0.00007 | 69.7 | 80.0 | 93.9 |
+| Qwen 32B | Qwen2.5-32B | 0.00006 | 72.6 | 83.3 | 94.3 |
+| Llama 8B | Llama-3.1-8B | 0.00005 | 50.4 | 80.0 | 89.1 |
+| Llama 70B | Llama-3.3-70B-Instruct | 0.00002 | 70.0 | 86.7 | 94.5 |
 
-#### G.1：基座与verifier是前提，不是装饰
+看 Qwen 7B、14B：单次提高，投票列反而下降。学生并非共用一套起点和超参数，尤其 Llama 70B 的起点已经是 Instruct。不能仅凭这张表量出参数量的净效应。
 
-G.1记录早期7B dense与16B MoE基座在AIME验证上缺乏有意义改善，长度增长常伴随重复；改用32B dense、230B/671B MoE后观察到收益。这个证据支持能力与数据分布重要，不支持把参数量当成单一充分条件。AIME在这里被用作主要验证集，说明它参与研发反馈；不能把它同时描述成完全未看过、从未用于选择的独立终测。
+另一个对照，p.61 表 16：
 
-verifier部分还区分规则判定与根据明确ground truth进行的LLM答案核对：后者对短、确定答案较适用，对长篇开放生成泛化有限。关键不是评分器是否使用神经网络，而是反馈是否能可靠辨别任务成败。多阶段路线中，RL负责探索可验证问题的解答，SFT承担难以可靠评分的通用表达任务，两者互补。
+| 模型 | AIME 单次 | AIME 64 票 | MATH | GPQA | LiveCodeBench |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| QwQ-32B-Preview | 50.0 | 60.0 | 90.6 | 54.5 | 41.9 |
+| Qwen2.5-32B-Zero | 47.0 | 60.0 | 91.6 | 55.0 | 40.2 |
+| R1-Distill-Qwen-32B | 72.6 | 83.3 | 94.3 | 62.1 | 57.2 |
 
-#### G.2：失败经验不是不可能性定理
+独立 RL 这行按 B.4.1 使用学习率 $2\times10^{-6}$、每题 16 条、温度 1，不能把大模型的所有超参平移过来。蒸馏路线在列出的指标更高，但教师训练、生成与筛选、学生训练、最后部署是四笔费用。B.4.4 表 7 的 Zero 101K、SFT 数据准备 5K 和 R1 41K 合为 147K H800 GPU 小时，是报告列的上游费用，不是表 16 这两个 32B 实验各自的对等预算。
 
-- **PRM：** 一般推理很难统一定义步骤；中间步骤正确性难自动标注，人工又难扩展；训练会利用评分器漏洞，重训还增加成本。作者并未否认PRM用于候选重排或引导搜索的价值，而是认为在自己的大规模RL配置里，收益不足以抵消额外复杂度。
-- **MCTS：** token生成的搜索空间远大于固定棋盘动作；限制节点扩展会陷入局部选择；细粒度value model又难训练。带预训练value的推理搜索可能有收益，但通过自搜索反复提升训练模型在此设置中困难。不能简化为“MCTS不适用于语言”。
+再换一项**独立实验**。p.62 表 17 用 Qwen2-Math-7B，约一万步策略更新的 Zero 和 Instruct 在 AIME 2024 分别为 22.3、7.9，2025 分别为 18.1、4.6。不能和表 15 的 Qwen2.5-Math-7B 蒸馏学生接成同一条训练线。
 
-## 原创机制算例与自测
+</details>
 
-这些是编者自建的有限数字，不是论文实验、官方作业答案或训练性能复现。
+## 16. 什么失败了？先问是训练，还是挑答案
 
-### 算例A：标准化与长度归一化是两个开关
+附录 G.1 里早期 7B 稠密、16B 混合专家基座在 AIME 验证上没有明显改善，回答变长却常重复。换到 32B 稠密、230B 或 671B 混合专家后才看到明显收益。上一节表 17 又有特定 7B 的正面例子。**基座、已有能力、数据与反馈都重要，不能据此定出一个“低于 32B 必败”的门槛。** AIME 还是研发时的主要验证集，不应再标为从未参与选择的盲测。
 
-同题奖励$(0,0,1,1)$，使用总体标准差，则均值$1/2$、标准差$1/2$，优势为$(-1,-1,1,1)$。组优势均值为零，但若每条回答的score-function不同，策略梯度并不必然为零。
+判断一条短而有标准答案的输出，规则和对照真值的模型核验都可能好用；把同样做法推广到长篇创作，可靠性就难保证。作者主张用 RL 找可验证题的解，用 SFT 补难可靠打分的表达任务。G.2 里留下的两次困难，恰好能解释反馈为什么这么贵。
 
-另有两条回答的token surrogate分别为$(1,3)$与$(2,2,2,2,2,2)$。按Math的先回答平均再组平均，值为2；按全组token平均，也碰巧为2。这只能说明此组输入恰好一致，不能证明两个定义等价。将第一条改成$(4,4)$、第二条保留六个2，前者得到3，后者得到2.5。对比实验必须使用能区分定义的输入。
+<form class="rag-reel" id="search-cost" tabindex="-1" aria-labelledby="search-cost-title">
+<div class="rag-toolbar">
+<strong id="search-cost-title">另一个玩具例：一条解答上多加两次检查</strong>
+<button type="reset" class="btn">全图</button>
+<div class="rag-controls">
+<div class="rag-initial"><button type="button" disabled>上一步</button><label class="rag-action rag-start"><input type="radio" name="seek" value="start" />播放</label><label><input type="radio" name="seek" value="hold-1" />下一步</label></div>
+<div class="rag-keys" style="--at:0s"><button type="button" disabled>上一步</button><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-1" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-1" />继续</label><label><input type="radio" name="seek" value="hold-2" />下一步</label></div>
+<div class="rag-keys" style="--at:5s"><label><input type="radio" name="seek" value="hold-1" />上一步</label><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-2" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-2" />继续</label><label><input type="radio" name="seek" value="hold-3" />下一步</label></div>
+<div class="rag-keys" style="--at:10s"><label><input type="radio" name="seek" value="hold-2" />上一步</label><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-3" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-3" />继续</label><label><input type="radio" name="seek" value="hold-4" />下一步</label></div>
+<div class="rag-keys" style="--at:15s"><label><input type="radio" name="seek" value="hold-3" />上一步</label><label class="rag-action rag-again"><input type="radio" name="seek" value="again" />重播</label><label class="rag-action rag-repeat"><input type="radio" name="seek" value="repeat" />重播</label><button type="button" disabled>下一步</button></div>
+</div>
+</div>
+<div class="rag-frames">
+<div class="rag-overview">
+<figure class="diagram" id="search-cost-full" title="比较的是工作量，不是胜率"><img src="assets/papers/search-cost.svg" width="480" height="400" alt="树只画三层，每次保留两条可能的延伸。它用来数待判断的中间状态，不是论文测出的树宽或运行时间。" /></figure>
+<p><strong>比较的是工作量，不是胜率</strong>树只画三层，每次保留两条可能的延伸。它用来数待判断的中间状态，不是论文测出的树宽或运行时间。</p>
+</div>
+<div class="rag-step" style="--at:0s">
+<figure class="diagram" id="search-cost-1" title="1 / 4　只核验终点"><img src="assets/papers/search-cost-1.svg" width="480" height="400" alt="先沿一条线走三步。若只看最后是否过关，只向末端的检查器问一次。前两步没有各自的判定。" /></figure>
+<p><strong>只核验终点</strong>先沿一条线走三步。若只看最后是否过关，只向末端的检查器问一次。前两步没有各自的判定。</p>
+</div>
+<div class="rag-step" style="--at:5s">
+<figure class="diagram" id="search-cost-2" title="2 / 4　逐步都问"><img src="assets/papers/search-cost-2.svg" width="480" height="400" alt="改成过程监督，同一条线要判三次。现在不仅得定什么算一步，还得知道哪些中间状态值得肯定。" /></figure>
+<p><strong>逐步都问</strong>改成过程监督，同一条线要判三次。现在不仅得定什么算一步，还得知道哪些中间状态值得肯定。</p>
+</div>
+<div class="rag-step" style="--at:10s">
+<figure class="diagram" id="search-cost-3" title="3 / 4　再把每层展开两路"><img src="assets/papers/search-cost-3.svg" width="480" height="400" alt="允许每个节点有两个后继，三层的新节点数依次是 2、4、8，合计 14 个。要处处估值，代价不同了。" /></figure>
+<p><strong>再把每层展开两路</strong>允许每个节点有两个后继，三层的新节点数依次是 2、4、8，合计 14 个。要处处估值，代价不同了。</p>
+</div>
+<div class="rag-step" style="--at:15s">
+<figure class="diagram" id="search-cost-4" title="4 / 4　如果第一层就剪去一边"><img src="assets/papers/search-cost-4.svg" width="480" height="400" alt="这棵示意树的八个终点只剩四个。若唯一合格的终点在被剪的那一侧，后面估得再细也到不了。" /></figure>
+<p><strong>如果第一层就剪去一边</strong>这棵示意树的八个终点只剩四个。若唯一合格的终点在被剪的那一侧，后面估得再细也到不了。</p>
+</div>
+</div>
+</form>
 
-### 算例B：过程监督对一个token到底归哪些步骤？
+- **过程奖励模型**（PRM）：怎样切步骤、怎样给中间状态标真值、怎样避免模型专挑评分器弱点？人工不易扩展，自动标注有噪声，重训还要算成本。用它重排已生成候选或辅助搜索仍可能值得。这里没获得足够回报的是作者的大规模训练设置。
+- **蒙特卡洛树搜索**（MCTS）：作者试过用预训练的价值模型指导分步搜索，再用找到的问答训练策略和价值模型。词元续写空间远大于固定棋盘的动作集合，限制扩展会过早放弃某些路径，细粒度估值又难训。推理时多算一些能得到好解，不等于反复用自搜索数据就能稳定提升训练中的模型。
 
-两条回答各两步，步骤奖励分别为$(0,2)$与$(0,2)$；整个组的步骤均值1、总体标准差1，标准化后均为$(-1,+1)$。若每条回答步骤结束位置为2和4，则token优势为
+### 不要把这个版本的结论带到它没有做好的地方
 
-$$
-(A_1,A_2,A_3,A_4)=(0,0,1,1).
-$$
+| §6 里的边界 | 为什么不能从数学分数外推 |
+| --- | --- |
+| 结构化输出和工具 | 这一版的结构化输出仍不理想，不能靠搜索或计算器稳定改善表现。构造专门环境是设想，不是已有能力。 |
+| 词元效率 | 难题可能分到更多计算，简单题仍会想得过久。长度增加并不自动意味着效率提高。 |
+| 语言混用 | 训练重点偏中英文，其他语言仍可能转到英语。语言一致性奖励没有抹掉基座分布的影响。 |
+| 提示敏感 | 少样例在其评测里可能降分，作者建议直接描述问题与输出格式。不能推成所有模型都应禁用示范。 |
+| 软件工程 | 环境评测很慢，作者没有在此广泛铺开大规模 RL，相比 V3 的增益有限。拒绝采样与异步评测是后续方向。 |
+| 开放任务 | 可靠奖励难造，长时间追逐偏好模型会强化捷径，所以仍要人工监督和有限更新。工具与真实世界反馈的前景不等于这些实验已经完成。 |
 
-前两个token面对两个未来步骤，后两个只面对第二步。结果监督若只以最终分数2评分，则两条回答同分、零方差，不能得到这个过程信号。这说明两种监督不是换个名称。
+## 17. 自测：只给一个式号或一个分数，够不够？
 
-### 算例C：正负优势的clip并不对称
+<details><summary>1．没有价值模型，是不是连基线也没有？</summary>
 
-取$\epsilon=0.2$。
+不是。Math 的估值网络消失了，组均值还在。对同一题全对或全错时，中心化分子为零；标准差也为零，需先约定如何处理。
 
-| $\rho$ | $A$ | 未clip乘积 | clip后乘积 | min结果 |
-| ---: | ---: | ---: | ---: | ---: |
-| 1.5 | 2 | 3 | 2.4 | 2.4 |
-| 0.5 | -2 | -1 | -1.6 | -1.6 |
-| 1.5 | -2 | -3 | -2.4 | -3 |
-| 0.5 | 2 | 1 | 1.6 | 1 |
+</details>
 
-最后两行说明，clip并非在任何情况下都把比率强制替换为边界值。这里用0.2仅为原创示例，不是R1 v2报告的10。
+<details><summary>2．算法 1 让我看式（21），能直接把它求平均再当 loss 吗？</summary>
 
-### 算例D：KL的方向与采样分布
+不能。那是一次更新起点附近的梯度系数。含裁剪和逐词 KL 的完整标量目标要找式（3）。[对齐两套时钟。](#/c/stanford-cs336-2026/lec/lec16?v=materials&section=two-clocks)
 
-固定一个前缀，当前分布$p=(1/2,1/2)$，参考$r=(1/4,3/4)$。两个token上的$u$分别为$1/2,3/2$，所以
+</details>
 
-$$
-\mathbb E_p[k]=\tfrac12\log(4/3).
-$$
+<details><summary>3．推理步骤在位置 2、4 结束，标准分为 −1、+1，位置 2 能看到哪两个信号？</summary>
 
-这等于$D_{\mathrm{KL}}(p\|r)$。若old分布改为$b=(3/4,1/4)$，但仍不加权平均同一个$k$，结果变成
+两笔都能，因为结束位置等于当前位置也算，合计 0。位置 3 只剩 +1。[用反向箭头核对。](#/c/stanford-cs336-2026/lec/lec16?v=materials&section=step-returns)
 
-$$
-\begin{aligned}
-\mathbb E_b[k]&=-\tfrac14+\tfrac34\log2\\
-&\quad-\tfrac14\log(3/2),
-\end{aligned}
-$$
+</details>
 
-与前者不同。用$b$采样而乘上$p/b$，才在这个**固定前缀的两点分布算例**中恢复$\mathbb E_p[k]$。该例不把轨迹分布差异一并假定解决。
+<details><summary>4．第二轮全部 1,700 步都用偏好模型吗？</summary>
 
-### 算例E：pass@1估计与多采样决策
+不是。最后 400 步才引入一般指令和偏好奖励。一个一般问题用对应的评委，不同时无条件叠加所有分支。
 
-一道题采样8个回答，其中3个正确，则该题pass@1估计为$3/8$。如果这8个里至少一个正确，则这个具体样本集合的“至少一次正确”指示为1；它不是pass@1等于100%。多数票还取决于5个错误回答是否聚在同一个错误答案上。只知道“3个正确”不能确定cons@8。
+</details>
 
-最后自测：
+<details><summary>5．训练图有 86.7%，能只按这个数把它标成 cons@64 或 pass@1 吗？</summary>
 
-1. **删掉value model是否等于没有baseline？** 否，组均值就是baseline，只是没有学习每个前缀的value网络。
-2. **组内全对为什么也可能没有学习信号？** 若奖励都相同，组内中心化为零；绝对任务表现好不等于该组能提供相对方向。
-3. **R1第二轮1700步是否全部使用偏好模型奖励？** 否，一般指令和偏好奖励只在最后400步引入。
-4. **AIME的64次采样是否意味着报告的是pass@64？** 否，D.1用多次采样估计单次pass@1；cons@64是另一个指标。
-5. **Math算法1第11行的式(21)可以直接当loss吗？** 不可以，它是简化分析的梯度系数；完整目标在式(3)，原交叉引用差异应保留。
-6. **aha样例能否独立证明反思导致正确率提升？** 不能。样例、词频和同时变化的训练轨迹提供观察，因果结论还需控制干预与更严格证据。
+不能。图 1 标 cons@16 和 pass@1，正文另述自一致性结果；D.1 与课堂嵌表另有 cons@64。先认图表和指标，再填数字。64 次采样求均值仍可在估 pass@1。
 
-## 来源、许可与阅读审计
+</details>
 
-- **DeepSeekMath：** Zhihong Shao、Peiyi Wang、Qihao Zhu、Runxin Xu、Junxiao Song、Xiao Bi、Haowei Zhang、Mingchuan Zhang、Y. K. Li、Y. Wu、Daya Guo，*DeepSeekMath: Pushing the Limits of Mathematical Reasoning in Open Language Models*。[固定v3](https://arxiv.org/abs/2402.03300v3)，2024-04-27，[固定PDF](https://arxiv.org/pdf/2402.03300v3)。本轮完整重读§4.1.1–4.1.4、4.2与表5；另读§5.2.1–5.2.3、6、A.1.4–A.1.6及引导段。实际视觉核对物理页12、13、14、15、30，确认表5灰色/普通数字、完整式(3)的双重平均、算法1式号、过程奖励归属、训练常数和式(21)的梯度系数身份。未把§§2–3、§5.1或全部外部基线作为完整精读范围。
-- **DeepSeek-R1：** DeepSeek-AI、Daya Guo等作者，*DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning*；完整作者名单见[固定v2](https://arxiv.org/abs/2501.12948v2)。版本2026-01-04，[86页固定PDF](https://arxiv.org/pdf/2501.12948v2)。本轮完整重读§§2.1–2.3、3.1–3.2.2、4、6；另读§3引导、D.1、F–F.1、G.1–G.2。实际视觉核对物理页3、4、6、7、8、9，确认序列级展示公式、Zero训练设置、cons@16图例、阶段数据箭头、奖励路由、$\epsilon=10$以及表3全部数值。未将B的数据/系统全章、D.2–D.3全部评测/安全报告、E全章或H–J算作完整精读。
-- **处理权利：** 两篇固定元数据均指向[arXiv non-exclusive distribution 1.0](https://arxiv.org/licenses/nonexclusive-distrib/1.0/)。该声明向arXiv授予分发权，不向读者授予论文全文翻译/改编权。本页独立组织分析、推导与事实比较，不发布完整中译、原页图像或模型轨迹镜像。R1相关模型的MIT许可与论文版权不是一回事；数据、权重、代码及第三方基准分别遵守自己的条款。
-- **完成边界：** 本页是两篇**指定核心完整精读**，不是整篇论文精读；本文观点与算例是编者教学分析，不冒充作者补充实验。原PDF、抽取文本、元数据沿用P1固定字节；本轮读取范围、真实时间、SHA256和视觉页身份见`sources/p7-rl-papers/`。图像只作为本地核源证据，不放入发布正文。没有下载模型或训练语料，没有运行论文实验、官方作业、GPU、云服务或付费API；最终页面与构建验收另由主流程记录。
+<details><summary>6．拿到一个会说“等一下”的样本，能证明反思使它答对了吗？</summary>
 
-### 逐节阅读范围与内部入口
+只能证实生成了这种文本。要看同样预算下正确率、原基座已有的表达和中途长度上限变化。对照还需隔离想检验的变量。
 
-| 固定论文范围 | 物理页 | 本页问题 |
+</details>
+
+<details><summary>7．Dev2、Dev3 和最后的蒸馏学生，哪些传的是参数？</summary>
+
+Dev2 生成的数据用于另一份 Base 上的 SFT，不能把 Dev3 当作直接继承 Dev2 的权重。Dev3 到 R1 才继续更新。学生用自己的起点学整理后的示范，不继承大教师整套参数。[回看图 2。](#/c/stanford-cs336-2026/lec/lec16?v=materials&section=dev-fork)
+
+</details>
+
+## 带着问题回到原页
+
+页码按固定 PDF 从 1 数。这里的核心与选读由编者划分；课堂推荐、作业沿用方法或提示模板，都不等于官方要求全文阅读。
+
+| 核心节 | 物理页 | 可回看的难点 |
 | --- | --- | --- |
-| Math §4.1.1 | 11–14 | 行为策略、当前策略、reference；完整目标和KL |
-| Math §§4.1.2–4.1.3 | 14 | 结果/过程监督的标准化与回报归属 |
-| Math §4.1.4、§4.2 | 15；相关表5在12 | 奖励模型迭代、训练配方和域外边界 |
-| R1 §§2.1–2.3 | 2–5 | Zero的目标、规则奖励、训练轨迹与aha证据 |
-| R1 §§3.1–3.2.2 | 6–8 | 多阶段路线、偏好/安全奖励及两轮RL |
-| R1 §4 | 8–9 | 五个开发阶段的指标变化 |
-| R1 §6 | 10–11 | 能力限制、奖励可靠性和方法边界 |
+| DeepSeekMath §4.1.1 | 11–14 | [图 4 估值路径](#/c/stanford-cs336-2026/lec/lec16?v=materials&section=critic-switch)、[式（3）双层平均](#/c/stanford-cs336-2026/lec/lec16?v=materials&section=math-average)、[式（4）KL](#/c/stanford-cs336-2026/lec/lec16?v=materials&section=kl-shift) |
+| Math §§4.1.2–4.1.3 | 14 | [末答与过程分的不同归属](#/c/stanford-cs336-2026/lec/lec16?v=materials&section=step-returns) |
+| Math §4.1.4、§4.2 | 15；算法 1 在 14，表 5 在 12 | [两个快照](#/c/stanford-cs336-2026/lec/lec16?v=materials&section=two-clocks)、[7B 域内与域外](#/c/stanford-cs336-2026/lec/lec16?v=materials&section=math-transfer) |
+| DeepSeek-R1 §§2.1–2.3 | 2–5 | [回答比率](#/c/stanford-cs336-2026/lec/lec16?v=materials&section=ratio-level)、[规则奖励](#/c/stanford-cs336-2026/lec/lec16?v=materials&section=zero-rule)、[更新批次](#/c/stanford-cs336-2026/lec/lec16?v=materials&section=zero-batch)、[长度与成绩](#/c/stanford-cs336-2026/lec/lec16?v=materials&section=zero-cap) |
+| R1 §§3.1–3.2.2 及图 2 | 6–8 | [权重和数据](#/c/stanford-cs336-2026/lec/lec16?v=materials&section=dev-fork)、[评分范围](#/c/stanford-cs336-2026/lec/lec16?v=materials&section=reward-view)、[两轮 RL](#/c/stanford-cs336-2026/lec/lec16?v=materials&section=late-mix) |
+| R1 §4 | 8–9 | [五个开发结果和表 3](#/c/stanford-cs336-2026/lec/lec16?v=materials&section=stage-scores) |
+| R1 §6 | 10–11 | [反馈、工具与泛化局限](#/c/stanford-cs336-2026/lec/lec16?v=materials&section=search-cost) |
 
-选读范围也在本轮实际重读：Math §§5.2.1–5.2.3、6（页18–22）及A.1.4–A.1.6（页29–30）；R1 D.1（页39–41）、F–F.1（页60–62）、G.1–G.2（页62–64）。此外读取了两篇核心前的短引导，R1图2所在的§3引导也已读。这里的核心是**编者选定范围**，不是“官方要求读完整篇”。课堂见[RLVR笔记](#/c/stanford-cs336-2026/lec/lec16?v=notes)，算法之间的统一推导见[专题](#/c/stanford-cs336-2026/lec/ext14?v=notes)，具体作业变体以[A5正式任务](#/c/stanford-cs336-2026/lab/a5-reasoning?v=zh)为准。DPO的完整核心译文只放在[上一讲材料](#/c/stanford-cs336-2026/lec/lec15?v=materials)。
+| 选读或补充核对 | 物理页 | 位置 |
+| --- | --- | --- |
+| Math §§5.2.1–5.2.3、§6 | 18–22 | [表 10、图 5–7 与梯度系数](#/c/stanford-cs336-2026/lec/lec16?v=materials&section=math-weights) |
+| Math A.1.4–A.1.6，另对照 A.1.1–A.1.3 | 29–30；前置在 28 | [式（21）的假设](#/c/stanford-cs336-2026/lec/lec16?v=materials&section=two-clocks) |
+| R1 D.1 | 39–41 | [单次估计、多次尝试与投票](#/c/stanford-cs336-2026/lec/lec16?v=materials&section=vote-eight) |
+| R1 F–F.1 | 60–62 | [表 15–17 的蒸馏与独立 RL](#/c/stanford-cs336-2026/lec/lec16?v=materials&section=distill-path) |
+| R1 G.1–G.2 | 62–64 | [基座、验证器、PRM 与 MCTS](#/c/stanford-cs336-2026/lec/lec16?v=materials&section=search-cost) |
+| R1 A.3 | 14–16 | 另一个基座上的 PPO 调参比较 |
+| R1 B.3.2、B.3.3 的方法段和表 5；B.4–B.6 的训练设置、表 6–7 与图 6–7 | 20–21、26–27、34–37 | [监督数据](#/c/stanford-cs336-2026/lec/lec16?v=materials&section=dev-data)、[偏好信号与语言对照](#/c/stanford-cs336-2026/lec/lec16?v=materials&section=late-mix) |
 
+## 来源、版本和许可
+
+- Zhihong Shao、Peiyi Wang、Qihao Zhu、Runxin Xu、Junxiao Song、Xiao Bi、Haowei Zhang、Mingchuan Zhang、Y. K. Li、Y. Wu、Daya Guo，*DeepSeekMath: Pushing the Limits of Mathematical Reasoning in Open Language Models*，[v3，2024-04-27](https://arxiv.org/abs/2402.03300v3) · [固定 PDF](https://arxiv.org/pdf/2402.03300v3)。精读范围见上表，不含完整的预训练、监督微调章节及 §5.1，未独立复核所有外部基线。
+- DeepSeek-AI、Daya Guo 等，*DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning*，[v2，2026-01-04 与作者名单](https://arxiv.org/abs/2501.12948v2) · [固定 PDF](https://arxiv.org/pdf/2501.12948v2)。正文及附录范围见上表。B 的补充核对不含全部示范、系统实现；D.2、D.3、E 和 H–J 等未作为完整精读。没有复现训练或重新跑评测。
+- 两篇均按 [arXiv 非独占分发许可](https://arxiv.org/licenses/nonexclusive-distrib/1.0/)处理，不把模型的 MIT 或软件许可延伸成论文翻译权。采用自主讲解、事实数据重排、编者推导与自绘图。图中注明的论文数值保留各自的比较单位，其余小例子并非作者追加实验。
+- [回到本讲笔记](#/c/stanford-cs336-2026/lec/lec16?v=notes) · [后训练目标专题](#/c/stanford-cs336-2026/lec/ext14?v=notes) · [A5 正篇](#/c/stanford-cs336-2026/lab/a5-reasoning?v=zh)。

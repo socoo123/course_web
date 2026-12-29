@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 376" width="480" height="376" role="img" aria-labelledby="name detail">
+<title id="name">区分正常运行和工具重放</title><desc id="detail">原请求的 A、B 有重叠。逐内核指标可能需要串行和多次重放；按范围重放时指标属于整个范围。</desc>
+<rect width="480" height="376" fill="#ffffff"/>
+<g font-family="'PingFang SC', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif" style="font-variant-numeric:tabular-nums">
+<text x="18" y="34" font-size="22" font-weight="700" text-anchor="start" fill="#172f47">哪些执行是为了采集？</text>
+<text x="460" y="33" font-size="17" font-weight="550" text-anchor="end" fill="#425d70">示意 · 非时间轴</text>
+<path d="M18 48L462 48" stroke="#bccddd" stroke-width="1.3" stroke-linecap="round" fill="none"/>
+<rect x="37" y="86" width="64" height="38" rx="5" fill="#eef3f6" stroke="#425d70" stroke-width="1.5"/>
+<text x="69" y="110.78" font-size="17" font-weight="650" text-anchor="middle" fill="#425d70">开始</text>
+<rect x="163" y="67" width="116" height="31" rx="5" fill="#dcecff" stroke="#1b5798" stroke-width="1.5"/>
+<text x="221" y="88.62" font-size="18" font-weight="650" text-anchor="middle" fill="#1b5798">A</text>
+<rect x="163" y="113" width="116" height="31" rx="5" fill="#d1f1e9" stroke="#006e65" stroke-width="1.5"/>
+<text x="221" y="134.62" font-size="18" font-weight="650" text-anchor="middle" fill="#006e65">B</text>
+<rect x="344" y="86" width="80" height="38" rx="5" fill="#eae6ff" stroke="#5745a1" stroke-width="1.5"/>
+<text x="384" y="111.12" font-size="18" font-weight="650" text-anchor="middle" fill="#5745a1">C</text>
+<path d="M103 105L159 83" stroke="#1b5798" stroke-width="2.3" stroke-linecap="round" fill="none"/>
+<path d="M159 83L151.053 82.0767" stroke="#1b5798" stroke-width="2.3" stroke-linecap="round" fill="none"/>
+<path d="M159 83L153.807 89.0853" stroke="#1b5798" stroke-width="2.3" stroke-linecap="round" fill="none"/>
+<path d="M282 83L340 105" stroke="#1b5798" stroke-width="2.3" stroke-linecap="round" fill="none"/>
+<path d="M340 105L334.735 98.9763" stroke="#1b5798" stroke-width="2.3" stroke-linecap="round" fill="none"/>
+<path d="M340 105L332.065 106.017" stroke="#1b5798" stroke-width="2.3" stroke-linecap="round" fill="none"/>
+<path d="M103 105L159 129" stroke="#006e65" stroke-width="2.3" stroke-linecap="round" fill="none"/>
+<path d="M159 129L153.995 122.759" stroke="#006e65" stroke-width="2.3" stroke-linecap="round" fill="none"/>
+<path d="M159 129L151.029 129.68" stroke="#006e65" stroke-width="2.3" stroke-linecap="round" fill="none"/>
+<path d="M282 129L340 105" stroke="#006e65" stroke-width="2.3" stroke-linecap="round" fill="none"/>
+<path d="M340 105L332.038 104.22" stroke="#006e65" stroke-width="2.3" stroke-linecap="round" fill="none"/>
+<path d="M340 105L334.917 111.178" stroke="#006e65" stroke-width="2.3" stroke-linecap="round" fill="none"/>
+<path d="M20 166L460 166" stroke="#bccddd" stroke-width="2" stroke-linecap="round" fill="none"/>
+<text x="21" y="197" font-size="18" font-weight="550" text-anchor="start" fill="#425d70">逐内核多轮</text>
+<rect x="142" y="174" width="80" height="34" rx="5" fill="#d1f1e9" stroke="#006e65" stroke-width="1.5"/>
+<text x="182" y="197.46" font-size="19" font-weight="650" text-anchor="middle" fill="#006e65">B ①</text>
+<path d="M226 191L296 191" stroke="#5745a1" stroke-width="2.3" stroke-linecap="round" fill="none"/>
+<path d="M296 191L288.941 187.235" stroke="#5745a1" stroke-width="2.3" stroke-linecap="round" fill="none"/>
+<path d="M296 191L288.941 194.765" stroke="#5745a1" stroke-width="2.3" stroke-linecap="round" fill="none"/>
+<rect x="302" y="174" width="80" height="34" rx="5" fill="#d1f1e9" stroke="#006e65" stroke-width="1.5"/>
+<text x="342" y="197.46" font-size="19" font-weight="650" text-anchor="middle" fill="#006e65">B ②</text>
+<rect x="144" y="226" width="116" height="79" rx="7" fill="#ffffff" stroke="#5745a1" stroke-width="2"/>
+<rect x="154" y="232" width="96" height="29" rx="5" fill="#dcecff" stroke="#1b5798" stroke-width="1.5"/>
+<text x="202" y="252.28" font-size="17" font-weight="650" text-anchor="middle" fill="#1b5798">A</text>
+<rect x="154" y="270" width="96" height="29" rx="5" fill="#d1f1e9" stroke="#006e65" stroke-width="1.5"/>
+<text x="202" y="290.28" font-size="17" font-weight="650" text-anchor="middle" fill="#006e65">B</text>
+<rect x="300" y="226" width="116" height="79" rx="7" fill="#ffffff" stroke="#5745a1" stroke-width="2"/>
+<rect x="310" y="232" width="96" height="29" rx="5" fill="#dcecff" stroke="#1b5798" stroke-width="1.5"/>
+<text x="358" y="252.28" font-size="17" font-weight="650" text-anchor="middle" fill="#1b5798">A</text>
+<rect x="310" y="270" width="96" height="29" rx="5" fill="#d1f1e9" stroke="#006e65" stroke-width="1.5"/>
+<text x="358" y="290.28" font-size="17" font-weight="650" text-anchor="middle" fill="#006e65">B</text>
+<text x="21" y="273" font-size="18" font-weight="550" text-anchor="start" fill="#425d70">按范围多轮</text>
+<path d="M265 265L296 265" stroke="#5745a1" stroke-width="2.3" stroke-linecap="round" fill="none"/>
+<path d="M296 265L288.941 261.235" stroke="#5745a1" stroke-width="2.3" stroke-linecap="round" fill="none"/>
+<path d="M296 265L288.941 268.765" stroke="#5745a1" stroke-width="2.3" stroke-linecap="round" fill="none"/>
+<rect x="16" y="321" width="448" height="43" rx="7" fill="#eae6ff" stroke="#5745a1" stroke-width="1.2"/>
+<text x="240" y="349.12" font-size="18" font-weight="650" text-anchor="middle" fill="#5745a1">两种重放都不能当成原来的耗时</text>
+</g>
+</svg>

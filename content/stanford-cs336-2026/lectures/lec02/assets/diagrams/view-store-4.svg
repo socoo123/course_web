@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="456" height="422" viewBox="0 0 456 422" role="img" aria-labelledby="ttl desc">
+<title id="ttl">4 / 4　从视图写回 9</title>
+<desc id="desc">视图的第二行第一格和原存储地址 1 同时变为 9，下方独立副本的第三格保持 2。</desc>
+<rect x="0" y="0" width="456" height="422" rx="12" fill="#F7FAFC"/>
+<rect x="18" y="18" width="5" height="43" rx="2" fill="#096A63"/>
+<text x="34" y="34.35" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif" font-size="21" font-weight="700" text-anchor="start" fill="#172F42">地址不变，读数的路线先变了</text>
+<text x="34" y="58.6" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif" font-size="16" font-weight="500" text-anchor="start" fill="#485F70">按从 0 开始的地址读；原表连续存放两行</text>
+<text x="21" y="94.95" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif" font-size="17" font-weight="700" text-anchor="start" fill="#172F42">原存储</text>
+<text x="111" y="92.25" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif" font-size="15" font-weight="500" text-anchor="middle" fill="#485F70">0</text>
+<rect x="85.5" y="104.5" width="51" height="37" rx="7" fill="#D6F2EB" stroke="#096A63" stroke-width="1.5"/>
+<text x="111" y="129.65" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif" font-size="19" font-weight="700" text-anchor="middle" fill="#096A63">1</text>
+<text x="170" y="92.25" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif" font-size="15" font-weight="500" text-anchor="middle" fill="#485F70">1</text>
+<rect x="144.5" y="104.5" width="51" height="37" rx="7" fill="#945000"/>
+<text x="170" y="129.65" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif" font-size="19" font-weight="700" text-anchor="middle" fill="#FFFFFF">9</text>
+<text x="229" y="92.25" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif" font-size="15" font-weight="500" text-anchor="middle" fill="#485F70">2</text>
+<rect x="203.5" y="104.5" width="51" height="37" rx="7" fill="#D6F2EB" stroke="#096A63" stroke-width="1.5"/>
+<text x="229" y="129.65" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif" font-size="19" font-weight="700" text-anchor="middle" fill="#096A63">3</text>
+<text x="288" y="92.25" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif" font-size="15" font-weight="500" text-anchor="middle" fill="#485F70">3</text>
+<rect x="262.5" y="104.5" width="51" height="37" rx="7" fill="#EBE5F9" stroke="#624598" stroke-width="1.5"/>
+<text x="288" y="129.65" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif" font-size="19" font-weight="700" text-anchor="middle" fill="#624598">4</text>
+<text x="347" y="92.25" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif" font-size="15" font-weight="500" text-anchor="middle" fill="#485F70">4</text>
+<rect x="321.5" y="104.5" width="51" height="37" rx="7" fill="#EBE5F9" stroke="#624598" stroke-width="1.5"/>
+<text x="347" y="129.65" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif" font-size="19" font-weight="700" text-anchor="middle" fill="#624598">5</text>
+<text x="406" y="92.25" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif" font-size="15" font-weight="500" text-anchor="middle" fill="#485F70">5</text>
+<rect x="380.5" y="104.5" width="51" height="37" rx="7" fill="#EBE5F9" stroke="#624598" stroke-width="1.5"/>
+<text x="406" y="129.65" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif" font-size="19" font-weight="700" text-anchor="middle" fill="#624598">6</text>
+<polyline points="258.5,100 258.5,146" fill="none" stroke="#485F70" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 5"/>
+<polyline points="111,146 111,162 154,162 154,174.56" fill="none" stroke="#096A63" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="154,180 148.95,170.1 159.05,170.1" fill="#096A63"/>
+<polyline points="288,146 288,162 213,162 213,174.56" fill="none" stroke="#624598" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="213,180 207.95,170.1 218.05,170.1" fill="#624598"/>
+<text x="20" y="201.95" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif" font-size="17" font-weight="700" text-anchor="start" fill="#172F42">转置视图</text>
+<text x="267" y="198.6" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif" font-size="16" font-weight="700" text-anchor="start" fill="#485F70">读取的地址</text>
+<rect x="128.5" y="186.5" width="51" height="31" rx="7" fill="#D6F2EB" stroke="#096A63" stroke-width="1.5"/>
+<text x="154" y="208.3" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif" font-size="18" font-weight="700" text-anchor="middle" fill="#096A63">1</text>
+<rect x="187.5" y="186.5" width="51" height="31" rx="7" fill="#EBE5F9" stroke="#624598" stroke-width="1.5"/>
+<text x="213" y="208.3" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif" font-size="18" font-weight="700" text-anchor="middle" fill="#624598">4</text>
+<text x="293" y="222.95" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif" font-size="17" font-weight="500" text-anchor="start" fill="#485F70">0  →  3</text>
+<rect x="128.5" y="222.5" width="51" height="31" rx="7" fill="#945000"/>
+<text x="154" y="244.3" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif" font-size="18" font-weight="700" text-anchor="middle" fill="#FFFFFF">9</text>
+<rect x="187.5" y="222.5" width="51" height="31" rx="7" fill="#EBE5F9" stroke="#624598" stroke-width="1.5"/>
+<text x="213" y="244.3" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif" font-size="18" font-weight="700" text-anchor="middle" fill="#624598">5</text>
+<text x="293" y="258.95" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif" font-size="17" font-weight="500" text-anchor="start" fill="#485F70">1  →  4</text>
+<rect x="128.5" y="258.5" width="51" height="31" rx="7" fill="#D6F2EB" stroke="#096A63" stroke-width="1.5"/>
+<text x="154" y="280.3" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif" font-size="18" font-weight="700" text-anchor="middle" fill="#096A63">3</text>
+<rect x="187.5" y="258.5" width="51" height="31" rx="7" fill="#EBE5F9" stroke="#624598" stroke-width="1.5"/>
+<text x="213" y="280.3" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif" font-size="18" font-weight="700" text-anchor="middle" fill="#624598">6</text>
+<text x="293" y="294.95" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif" font-size="17" font-weight="500" text-anchor="start" fill="#485F70">2  →  5</text>
+<polyline points="125,238 109,238 109,173 170,173 170,150.5" fill="none" stroke="#945000" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="170,145 175.1,155 164.9,155" fill="#945000"/>
+<text x="22" y="335.95" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif" font-size="17" font-weight="700" text-anchor="start" fill="#172F42">新存储</text>
+<rect x="85.5" y="312" width="51" height="36" rx="7" fill="#D6F2EB" stroke="#096A63" stroke-width="1.5"/>
+<text x="111" y="336.65" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif" font-size="19" font-weight="700" text-anchor="middle" fill="#096A63">1</text>
+<rect x="144.5" y="312" width="51" height="36" rx="7" fill="#EBE5F9" stroke="#624598" stroke-width="1.5"/>
+<text x="170" y="336.65" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif" font-size="19" font-weight="700" text-anchor="middle" fill="#624598">4</text>
+<rect x="203.5" y="312" width="51" height="36" rx="7" fill="#D6F2EB" stroke="#096A63" stroke-width="1.5"/>
+<text x="229" y="336.65" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif" font-size="19" font-weight="700" text-anchor="middle" fill="#096A63">2</text>
+<rect x="200" y="309" width="58" height="42" rx="8" fill="none" stroke="#945000" stroke-width="2" stroke-dasharray="5 4"/>
+<rect x="262.5" y="312" width="51" height="36" rx="7" fill="#EBE5F9" stroke="#624598" stroke-width="1.5"/>
+<text x="288" y="336.65" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif" font-size="19" font-weight="700" text-anchor="middle" fill="#624598">5</text>
+<rect x="321.5" y="312" width="51" height="36" rx="7" fill="#D6F2EB" stroke="#096A63" stroke-width="1.5"/>
+<text x="347" y="336.65" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif" font-size="19" font-weight="700" text-anchor="middle" fill="#096A63">3</text>
+<rect x="380.5" y="312" width="51" height="36" rx="7" fill="#EBE5F9" stroke="#624598" stroke-width="1.5"/>
+<text x="406" y="336.65" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif" font-size="19" font-weight="700" text-anchor="middle" fill="#624598">6</text>
+<rect x="15" y="366" width="426" height="42" rx="7" fill="#D6F2EB"/>
+<text x="228" y="393.3" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif" font-size="18" font-weight="700" text-anchor="middle" fill="#096A63">从视图写回，只有共享者跟着变</text>
+</svg>

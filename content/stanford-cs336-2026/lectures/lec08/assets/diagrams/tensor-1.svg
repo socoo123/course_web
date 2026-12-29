@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="472" height="416" viewBox="0 0 472 416" role="img" aria-labelledby="t d">
+<title id="t">为什么两个分支交回的是和，而不是拼接？ · 复制输入，拆开列</title>
+<desc id="d">共同输入 [1,2] 向下分叉，对应两列 [1,0] 和 [0,1]。</desc>
+<g font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,system-ui,sans-serif" font-weight="500">
+<rect x="0" y="0" width="472" height="416" rx="12" fill="#ffffff"/>
+<text x="18" y="33" text-anchor="start" font-size="21" font-weight="650" fill="#19334f">两条支路，同一个输出</text>
+<text x="454" y="32" text-anchor="end" font-size="18" font-weight="650" fill="#5244b7">1 / 5</text>
+<line x1="18" y1="49" x2="454" y2="49" stroke="#c7d5e3" stroke-width="1.5" stroke-linecap="round"/>
+<rect x="132" y="65" width="208" height="36" rx="6" fill="#dfefff"/>
+<text x="236" y="89.56" text-anchor="middle" font-size="19" font-weight="650" fill="#1c5d96">输入  [1, 2]</text>
+<line x1="183" y1="103" x2="126.92" y2="127.53" stroke="#006e65" stroke-width="2.7" stroke-linecap="round"/>
+<polygon points="119,131 129.69,131.38 125.98,122.89" fill="#006e65"/>
+<rect x="35" y="133" width="168" height="34" rx="6" fill="#d7f2ee"/>
+<text x="119" y="156.21" text-anchor="middle" font-size="18" font-weight="650" fill="#006e65">列  [1, 0]ᵀ</text>
+<line x1="289" y1="103" x2="345.08" y2="127.53" stroke="#5244b7" stroke-width="2.7" stroke-linecap="round"/>
+<polygon points="353,131 346.02,122.89 342.31,131.38" fill="#5244b7"/>
+<rect x="269" y="133" width="168" height="34" rx="6" fill="#eeebff"/>
+<text x="353" y="156.21" text-anchor="middle" font-size="18" font-weight="650" fill="#5244b7">列  [0, 1]ᵀ</text>
+<line x1="236" y1="121" x2="236" y2="237" stroke="#c7d5e3" stroke-width="1.5" stroke-linecap="round" stroke-dasharray="5 5"/>
+<text x="119" y="213" text-anchor="middle" font-size="18" font-weight="650" fill="#006e65">甲取第 1 个特征</text>
+<text x="353" y="213" text-anchor="middle" font-size="18" font-weight="650" fill="#5244b7">乙取第 2 个特征</text>
+<text x="236" y="308" text-anchor="middle" font-size="18" font-weight="550" fill="#536980">列向量各留一边，输入两边相同</text>
+<rect x="16" y="360" width="440" height="42" rx="7" fill="#d7f2ee"/>
+<text x="236" y="388" text-anchor="middle" font-size="19.5" font-weight="650" fill="#006e65">同一个输入，两种列投影</text>
+</g>
+</svg>

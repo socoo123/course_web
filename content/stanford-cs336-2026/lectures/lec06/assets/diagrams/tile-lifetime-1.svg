@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 386" width="460" height="386" role="img" aria-labelledby="name detail">
+<title id="name">1 / 4　旧数还没换就去读</title><desc id="detail">缓冲区仍是上一轮的 9，读者先到了。没有「写完再读」这道门，合法地址也可能给出旧数。</desc>
+<g font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',sans-serif" style="font-variant-numeric:tabular-nums">
+<rect x="0" y="0" width="460" height="386" rx="14" fill="#fafbfd" />
+<text x="20" y="36.05" text-anchor="start" font-size="23" font-weight="700" fill="#192e43">两个 warp · 共用一个格</text>
+<text x="440" y="33.95" text-anchor="end" font-size="17" font-weight="500" fill="#506579">时间向右</text>
+<text x="20" y="105.3" text-anchor="start" font-size="18" font-weight="650" fill="#192e43">写者</text>
+<line x1="74" y1="99" x2="441" y2="99" stroke="#cbd7df" stroke-width="1.5" stroke-linecap="round"/>
+<text x="20" y="201.3" text-anchor="start" font-size="18" font-weight="650" fill="#192e43">缓冲</text>
+<line x1="74" y1="195" x2="441" y2="195" stroke="#cbd7df" stroke-width="1.5" stroke-linecap="round"/>
+<text x="20" y="294.3" text-anchor="start" font-size="18" font-weight="650" fill="#192e43">读者</text>
+<line x1="74" y1="288" x2="441" y2="288" stroke="#cbd7df" stroke-width="1.5" stroke-linecap="round"/>
+<rect x="80" y="173" width="62" height="44" rx="6" fill="#edf2f6" />
+<text x="111" y="202.7" text-anchor="middle" font-size="22" font-weight="650" fill="#506579">9</text>
+<rect x="183" y="173" width="62" height="44" rx="6" fill="#edf2f6" />
+<text x="214" y="202.7" text-anchor="middle" font-size="22" font-weight="650" fill="#506579">9</text>
+<rect x="286" y="173" width="62" height="44" rx="6" fill="#d9f4e9" />
+<text x="317" y="202.7" text-anchor="middle" font-size="22" font-weight="650" fill="#006b5e">2</text>
+<rect x="282.5" y="80" width="69" height="38" rx="6" fill="#e2edff" />
+<text x="317" y="105.65" text-anchor="middle" font-size="19" font-weight="650" fill="#2157a6">写 2</text>
+<line x1="317" y1="123" x2="317" y2="161.2" stroke="#2157a6" stroke-width="2.5" stroke-linecap="round"/>
+<polygon points="317,166 321.56,158 312.44,158" fill="#2157a6"/>
+<rect x="388" y="173" width="62" height="44" rx="6" fill="#d9f4e9" />
+<text x="419" y="202.7" text-anchor="middle" font-size="22" font-weight="650" fill="#006b5e">2</text>
+<line x1="214" y1="225" x2="214" y2="256.2" stroke="#af3144" stroke-width="2.5" stroke-linecap="round"/>
+<polygon points="214,261 218.56,253 209.44,253" fill="#af3144"/>
+<rect x="178" y="268" width="72" height="40" rx="6" fill="#af3144" />
+<text x="214" y="294.3" text-anchor="middle" font-size="18" font-weight="650" fill="#ffffff">读 9</text>
+<text x="230" y="364" text-anchor="middle" font-size="20" font-weight="650" fill="#af3144">过早读取 · 拿到旧的 9</text>
+</g>
+</svg>

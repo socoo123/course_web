@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 464 366" width="464" height="366" role="img" aria-labelledby="name detail">
+<title id="name">读回更新后的参数</title><desc id="detail">学习率 0.1，起点 1 和 2，分别到达 0.7 和 1.6，或 0.997 和 1.996。</desc>
+<rect width="464" height="366" fill="#ffffff"/>
+<g font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',sans-serif" style="font-variant-numeric:tabular-nums">
+<text x="20" y="33" font-size="22" fill="#172f49" text-anchor="start" font-weight="670">同一个阈值 5，用在哪一步？</text>
+<text x="444" y="33" font-size="16" fill="#435d75" text-anchor="end" font-weight="550">读向量长度</text>
+<path d="M20 48 L444 48" stroke="#b4c8d7" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="20" y="86" font-size="18" fill="#087469" text-anchor="start" font-weight="550">正确 · 参数位移</text>
+<text x="440" y="86" font-size="20" fill="#087469" text-anchor="end" font-weight="550">0.5</text>
+<rect x="22" y="97" width="420" height="31" rx="3" fill="#eef3f7" stroke="none" stroke-width="1.5"/>
+<rect x="22" y="97" width="210" height="31" rx="3" fill="#087469" stroke="none" stroke-width="1.5"/>
+<text x="24" y="154" font-size="17" fill="#087469" text-anchor="start" font-weight="550">新参数 (0.7, 1.6)</text>
+<text x="20" y="190" font-size="18" fill="#ad421b" text-anchor="start" font-weight="550">错误 · 参数位移</text>
+<text x="440" y="190" font-size="20" fill="#ad421b" text-anchor="end" font-weight="550">0.005</text>
+<rect x="22" y="201" width="420" height="31" rx="3" fill="#eef3f7" stroke="none" stroke-width="1.5"/>
+<rect x="22" y="201" width="2.1" height="31" rx="1.05" fill="#ad421b" stroke="none" stroke-width="1.5"/>
+<text x="24" y="258" font-size="17" fill="#ad421b" text-anchor="start" font-weight="550">新参数 (0.997, 1.996)</text>
+<text x="442" y="294" font-size="16" fill="#435d75" text-anchor="end" font-weight="550">本帧满格 1</text>
+<rect x="18" y="312" width="428" height="40" rx="6" fill="#daf3ec" stroke="none" stroke-width="1.5"/>
+<text x="232" y="338.12" font-size="18" fill="#087469" text-anchor="middle" font-weight="620">普通 SGD 再乘 0.1：0.5 对 0.005</text>
+</g>
+</svg>

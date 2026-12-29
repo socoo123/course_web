@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="456" height="422" viewBox="0 0 456 422" role="img" aria-labelledby="ttl desc">
+<title id="ttl">1 / 3　四张一起处理</title>
+<desc id="desc">四张卡共用一份紫色表，单次读写合计 256 字节。</desc>
+<rect x="0" y="0" width="456" height="422" rx="12" fill="#F7FAFC"/>
+<rect x="18" y="18" width="5" height="43" rx="2" fill="#096A63"/>
+<text x="34" y="34.35" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif" font-size="21" font-weight="700" text-anchor="start" fill="#172F42">同样做 512 次，表要拿几回？</text>
+<text x="34" y="58.6" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif" font-size="16" font-weight="500" text-anchor="start" fill="#485F70">蓝绿：读输入、写输出　紫色：读一张权重表</text>
+<text x="24" y="102.3" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif" font-size="18" font-weight="700" text-anchor="start" fill="#172F42">每轮 4 张 · 1 轮</text>
+<text x="430" y="102.3" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif" font-size="18" font-weight="700" text-anchor="end" fill="#096A63">256 字节</text>
+<rect x="24" y="119" width="408" height="38" rx="4" fill="#E8EEF3"/>
+<rect x="25" y="120" width="38.8" height="36" rx="2" fill="#096A63"/>
+<rect x="65.8" y="120" width="79.6" height="36" rx="2" fill="#624598"/>
+<text x="105.6" y="143.95" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif" font-size="17" font-weight="700" text-anchor="middle" fill="#FFFFFF">128</text>
+<rect x="147.4" y="120" width="38.8" height="36" rx="2" fill="#096A63"/>
+<text x="199.2" y="143.6" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif" font-size="16" font-weight="500" text-anchor="start" fill="#485F70">复用 4 行</text>
+<text x="24" y="193.3" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif" font-size="18" font-weight="700" text-anchor="start" fill="#172F42">每轮 2 张 · 2 轮</text>
+<text x="430" y="193.3" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif" font-size="18" font-weight="700" text-anchor="end" fill="#485F70">待比较</text>
+<rect x="24" y="210" width="408" height="38" rx="4" fill="#E8EEF3"/>
+<text x="24" y="284.3" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif" font-size="18" font-weight="700" text-anchor="start" fill="#172F42">每轮 1 张 · 4 轮</text>
+<text x="430" y="284.3" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif" font-size="18" font-weight="700" text-anchor="end" fill="#485F70">待比较</text>
+<rect x="24" y="301" width="408" height="38" rx="4" fill="#E8EEF3"/>
+<rect x="15" y="366" width="426" height="42" rx="7" fill="#D6F2EB"/>
+<text x="228" y="393.3" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif" font-size="18" font-weight="700" text-anchor="middle" fill="#096A63">每字节：512 ÷ 256 = 2 次</text>
+</svg>

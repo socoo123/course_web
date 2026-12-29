@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 400" width="480" height="400" role="img" aria-labelledby="title desc" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+<title id="title">一次更新以后 · 同一个词、同一个前缀，移动哪根刻度？</title><desc id="desc">假设 current 移到 0.70。若还用这一条乙，旧值仍是 0.50，比率已到 1.40。ref 仍在 0.25，没有自动追过来。</desc>
+<rect x="0" y="0" width="480" height="400" rx="0" fill="#f9fbfd" stroke="#f9fbfd" stroke-width="0"/>
+<rect x="1" y="1" width="478" height="398" rx="12" fill="#f9fbfd" stroke="#a6b9c8" stroke-width="1.5"/>
+<text x="20" y="35.24" font-size="21" font-weight="600" text-anchor="start" fill="#17364d">冻结两份概率，只移动当前值</text>
+<circle cx="391" cy="28" r="5" stroke="#1d639d" stroke-width="1.5" fill="#1d639d"/>
+<circle cx="409" cy="28" r="5" stroke="#1d639d" stroke-width="1.5" fill="#1d639d"/>
+<circle cx="427" cy="28" r="5" stroke="#1d639d" stroke-width="1.5" fill="#1d639d"/>
+<circle cx="445" cy="28" r="5" stroke="#1d639d" stroke-width="1.5" fill="#1d639d"/>
+<polyline points="20,54 460,54" stroke="#c8d6e1" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="64" y="117.86" font-size="17" font-weight="600" text-anchor="middle" fill="#1d639d">old</text>
+<polyline points="126,112 376,112" stroke="#c8d6e1" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<polyline points="126.0,106 126.0,118" stroke="#46657a" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<polyline points="188.5,106 188.5,118" stroke="#46657a" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<polyline points="251.0,106 251.0,118" stroke="#46657a" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<polyline points="313.5,106 313.5,118" stroke="#46657a" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<polyline points="376.0,106 376.0,118" stroke="#46657a" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<rect x="126" y="106" width="125.0" height="12" rx="3" fill="#1d639d" stroke="#1d639d" stroke-width="0"/>
+<circle cx="251.0" cy="112" r="8" stroke="#1d639d" stroke-width="3" fill="#ffffff"/>
+<text x="420" y="118.21" font-size="18" font-weight="600" text-anchor="middle" fill="#1d639d">0.50</text>
+<text x="64" y="200.87" font-size="17" font-weight="600" text-anchor="middle" fill="#08705d">current</text>
+<polyline points="126,195 376,195" stroke="#c8d6e1" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<polyline points="126.0,189 126.0,201" stroke="#46657a" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<polyline points="188.5,189 188.5,201" stroke="#46657a" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<polyline points="251.0,189 251.0,201" stroke="#46657a" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<polyline points="313.5,189 313.5,201" stroke="#46657a" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<polyline points="376.0,189 376.0,201" stroke="#46657a" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<rect x="126" y="189" width="175.0" height="12" rx="3" fill="#08705d" stroke="#08705d" stroke-width="0"/>
+<circle cx="301.0" cy="195" r="8" stroke="#08705d" stroke-width="3" fill="#ffffff"/>
+<text x="420" y="201.21" font-size="18" font-weight="600" text-anchor="middle" fill="#08705d">0.70</text>
+<text x="64" y="283.87" font-size="17" font-weight="600" text-anchor="middle" fill="#6948a2">ref</text>
+<polyline points="126,278 376,278" stroke="#c8d6e1" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<polyline points="126.0,272 126.0,284" stroke="#46657a" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<polyline points="188.5,272 188.5,284" stroke="#46657a" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<polyline points="251.0,272 251.0,284" stroke="#46657a" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<polyline points="313.5,272 313.5,284" stroke="#46657a" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<polyline points="376.0,272 376.0,284" stroke="#46657a" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<rect x="126" y="272" width="62.5" height="12" rx="3" fill="#6948a2" stroke="#6948a2" stroke-width="0"/>
+<circle cx="188.5" cy="278" r="8" stroke="#6948a2" stroke-width="3" fill="#ffffff"/>
+<text x="420" y="284.21" font-size="18" font-weight="600" text-anchor="middle" fill="#6948a2">0.25</text>
+<text x="126" y="83.52" font-size="16" font-weight="400" text-anchor="middle" fill="#46657a">0</text>
+<text x="251" y="83.52" font-size="16" font-weight="400" text-anchor="middle" fill="#46657a">0.5</text>
+<text x="376" y="83.52" font-size="16" font-weight="400" text-anchor="middle" fill="#46657a">1</text>
+<polyline points="251,124 251,212" stroke="#1d639d" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="6 5"/>
+<polyline points="251,168 294.0,168.0" stroke="#08705d" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<polygon points="301,168 292.0,163.4 292.0,172.6" fill="#08705d"/>
+<rect x="18" y="344" width="444" height="40" rx="7" fill="#dfedfc" stroke="#1d639d" stroke-width="1.6"/>
+<text x="240.0" y="370.21" font-size="18" font-weight="600" text-anchor="middle" fill="#1d639d">0.70 ÷ 0.50 = 1.40　旧值不追新值</text>
+</svg>

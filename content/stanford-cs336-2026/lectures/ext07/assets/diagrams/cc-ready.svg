@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="390" viewBox="0 0 480 390" role="img" aria-labelledby="name detail">
+<title id="name">沿依赖读时间轴</title><desc id="detail">生产占 0 到 2，通信占 2 到 6，独立计算占 2 到 5，使用结果从 6 开始。</desc>
+<g font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',sans-serif">
+<rect x="0" y="0" width="480" height="390" rx="0" fill="#ffffff" stroke="none" stroke-width="1.6"/>
+<text x="18" y="34" font-size="22" fill="#16314b" text-anchor="start" font-weight="700">什么时候能改写？</text>
+<text x="460" y="34" font-size="16" fill="#455e73" text-anchor="end" font-weight="540">每格一拍</text>
+<polyline points="18,50 462,50" stroke="#a5b9c7" fill="none" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="98" y="82" font-size="16" fill="#455e73" text-anchor="middle" font-weight="540">0</text>
+<polyline points="98,93 98,293" stroke="#a5b9c7" fill="none" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="4 5"/>
+<text x="143" y="82" font-size="16" fill="#455e73" text-anchor="middle" font-weight="540">1</text>
+<polyline points="143,93 143,293" stroke="#a5b9c7" fill="none" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="4 5"/>
+<text x="188" y="82" font-size="16" fill="#455e73" text-anchor="middle" font-weight="540">2</text>
+<polyline points="188,93 188,293" stroke="#a5b9c7" fill="none" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="4 5"/>
+<text x="233" y="82" font-size="16" fill="#455e73" text-anchor="middle" font-weight="540">3</text>
+<polyline points="233,93 233,293" stroke="#a5b9c7" fill="none" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="4 5"/>
+<text x="278" y="82" font-size="16" fill="#455e73" text-anchor="middle" font-weight="540">4</text>
+<polyline points="278,93 278,293" stroke="#a5b9c7" fill="none" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="4 5"/>
+<text x="323" y="82" font-size="16" fill="#455e73" text-anchor="middle" font-weight="540">5</text>
+<polyline points="323,93 323,293" stroke="#a5b9c7" fill="none" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="4 5"/>
+<text x="368" y="82" font-size="16" fill="#455e73" text-anchor="middle" font-weight="540">6</text>
+<polyline points="368,93 368,293" stroke="#a5b9c7" fill="none" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="4 5"/>
+<text x="413" y="82" font-size="16" fill="#455e73" text-anchor="middle" font-weight="540">7</text>
+<polyline points="413,93 413,293" stroke="#a5b9c7" fill="none" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="4 5"/>
+<text x="458" y="82" font-size="16" fill="#455e73" text-anchor="middle" font-weight="540">8</text>
+<polyline points="458,93 458,293" stroke="#a5b9c7" fill="none" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="4 5"/>
+<text x="50" y="122" font-size="17" fill="#16314b" text-anchor="middle" font-weight="540">生产</text>
+<text x="50" y="173" font-size="17" fill="#16314b" text-anchor="middle" font-weight="540">通信</text>
+<text x="50" y="224" font-size="17" fill="#16314b" text-anchor="middle" font-weight="540">独立算</text>
+<text x="50" y="275" font-size="17" fill="#16314b" text-anchor="middle" font-weight="540">读结果</text>
+<rect x="98" y="98" width="90" height="35" rx="5" fill="#e2effe" stroke="#215b96" stroke-width="1.6"/>
+<text x="143" y="121.11" font-size="17" fill="#215b96" text-anchor="middle" font-weight="650">写入</text>
+<rect x="188" y="149" width="180" height="35" rx="5" fill="#efe9ff" stroke="#60459c" stroke-width="1.6"/>
+<text x="278" y="172.11" font-size="17" fill="#60459c" text-anchor="middle" font-weight="650">归约中</text>
+<polyline points="188,135 188,143.28" stroke="#215b96" fill="none" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="191.567,140.471 188,147 184.433,140.471 191.567,140.471" stroke="#215b96" fill="#215b96" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="188" y="200" width="135" height="35" rx="5" fill="#dcf5ed" stroke="#006c60" stroke-width="1.6"/>
+<text x="255.5" y="223.11" font-size="17" fill="#006c60" text-anchor="middle" font-weight="650">无关工作</text>
+<rect x="368" y="251" width="90" height="35" rx="5" fill="#dcf5ed" stroke="#006c60" stroke-width="1.6"/>
+<text x="413" y="274.11" font-size="17" fill="#006c60" text-anchor="middle" font-weight="650">可读</text>
+<polyline points="368,186 368,242.5" stroke="#60459c" fill="none" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="372.315,239.102 368,247 363.685,239.102 372.315,239.102" stroke="#60459c" fill="#60459c" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="323,294 323,301 368,301 368,294" stroke="#a63d19" fill="none" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="345.5" y="322" font-size="16" fill="#a63d19" text-anchor="middle" font-weight="540">等 1</text>
+<rect x="15" y="334" width="450" height="42" rx="5" fill="#dcf5ed" stroke="none" stroke-width="1.6"/>
+<text x="240" y="360.94" font-size="18" fill="#006c60" text-anchor="middle" font-weight="650">第 6 拍边界之后才开始消费</text>
+</g>
+</svg>

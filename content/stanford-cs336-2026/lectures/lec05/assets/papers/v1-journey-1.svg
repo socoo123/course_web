@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="432" viewBox="0 0 480 432" role="img" aria-labelledby="title desc">
+<title id="title">主机把输入放进来</title>
+<desc id="desc">主机通过设备通路把输入送入片上的统一缓冲区 UB。它有 24 MiB，也能保存中间结果。这个输入还不是权重。</desc>
+<rect x="0" y="0" width="480" height="432" rx="16" fill="#FFFFFF"/>
+<text x="19" y="36.44" fill="#192F45" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,system-ui,sans-serif" font-size="22" text-anchor="start" font-weight="650">主机把输入放进来</text>
+<rect x="394" y="14" width="70" height="30" rx="7" fill="#EDF2F6"/>
+<text x="429" y="34.75" fill="#53687B" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,system-ui,sans-serif" font-size="17" text-anchor="middle" font-weight="620">1 / 4</text>
+<path d="M18 54 L462 54" fill="none" stroke="#C8D6DE" stroke-width="1.4" stroke-linecap="round"/>
+<rect x="23" y="68.5" width="200" height="45" rx="7" fill="#DFF4ED"/>
+<text x="123" y="97.08" fill="#067764" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,system-ui,sans-serif" font-size="18" text-anchor="middle" font-weight="620">主机 · 输入</text>
+<path d="M123 118 L123 136.2" fill="none" stroke="#067764" stroke-width="2.5" stroke-linecap="round"/>
+<polygon fill="#067764" points="123,143 127.72,135 118.28,135"/>
+<rect x="23" y="147" width="200" height="44" rx="7" fill="#067764"/>
+<text x="123" y="175.42" fill="#FFFFFF" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,system-ui,sans-serif" font-size="19" text-anchor="middle" font-weight="620">统一缓冲 UB</text>
+<path d="M123 194 L185.7 219.44" fill="none" stroke="#067764" stroke-width="2.5" stroke-linecap="round"/>
+<polygon fill="#067764" points="192,222 186.36,214.62 182.81,223.37"/>
+<rect x="257" y="68.5" width="200" height="45" rx="7" fill="#EDF2F6"/>
+<text x="357" y="97.08" fill="#53687B" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,system-ui,sans-serif" font-size="18" text-anchor="middle" font-weight="620">权重存储 · 8 GiB</text>
+<rect x="257" y="147" width="200" height="44" rx="7" fill="#EDF2F6"/>
+<text x="357" y="175.42" fill="#53687B" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,system-ui,sans-serif" font-size="19" text-anchor="middle" font-weight="620">权重 FIFO</text>
+<rect x="110.5" y="225" width="259" height="46" rx="7" fill="#EDF2F6"/>
+<text x="240" y="254.76" fill="#53687B" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,system-ui,sans-serif" font-size="20" text-anchor="middle" font-weight="620">256 × 256  乘加阵列</text>
+<rect x="228.5" y="302.5" width="173" height="43" rx="7" fill="#EDF2F6"/>
+<text x="315" y="330.08" fill="#53687B" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,system-ui,sans-serif" font-size="18" text-anchor="middle" font-weight="620">32 位累加器</text>
+<rect x="65" y="302.5" width="130" height="43" rx="7" fill="#EDF2F6"/>
+<text x="130" y="330.08" fill="#53687B" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,system-ui,sans-serif" font-size="18" text-anchor="middle" font-weight="620">激活单元</text>
+<rect x="16" y="377.5" width="448" height="45" rx="7" fill="#DFF4ED"/>
+<text x="240" y="407.1" fill="#067764" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,system-ui,sans-serif" font-size="21" text-anchor="middle" font-weight="620">主机 → 24 MiB 的 UB</text>
+</svg>

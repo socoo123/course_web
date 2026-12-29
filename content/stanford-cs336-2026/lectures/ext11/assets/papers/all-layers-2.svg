@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="468" height="404" viewBox="0 0 468 404" role="img" aria-labelledby="title desc" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif">
+<title id="title">把注意力这一组圈全</title><desc id="desc">把键和输出投影也放进来。此时前馈部分仍然没有自己的可训练增量。</desc>
+<rect x="0" y="0" width="468" height="404" rx="0" fill="#ffffff"/>
+<text x="18" y="34" text-anchor="start" fill="#172f46" font-size="23" font-weight="650">把注意力这一组圈全</text>
+<text x="448" y="33" text-anchor="end" fill="#354e67" font-size="18" font-weight="550">2 / 4</text>
+<polyline points="18,49 450,49" fill="none" stroke="#c6d5e2" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="22" y="78" text-anchor="start" fill="#354e67" font-size="19" font-weight="550">注意力投影</text>
+<text x="444" y="78" text-anchor="end" fill="#075e55" font-size="18" font-weight="550">带支路 4</text>
+<rect x="22" y="95" width="98" height="44" rx="7" fill="#e5f0ff"/>
+<text x="71" y="123.8" text-anchor="middle" fill="#164e8d" font-size="20" font-weight="620">Q</text>
+<polyline points="71,140 71,155" fill="none" stroke="#075e55" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="32" y="156" width="78" height="30" rx="7" fill="#dcf4ed" stroke="#075e55" stroke-width="1.5"/>
+<text x="71" y="176.78" text-anchor="middle" fill="#075e55" font-size="17" font-weight="620">LoRA</text>
+<rect x="128" y="95" width="98" height="44" rx="7" fill="#e5f0ff"/>
+<text x="177" y="123.8" text-anchor="middle" fill="#164e8d" font-size="20" font-weight="620">K</text>
+<polyline points="177,140 177,155" fill="none" stroke="#075e55" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="138" y="156" width="78" height="30" rx="7" fill="#dcf4ed" stroke="#075e55" stroke-width="1.5"/>
+<text x="177" y="176.78" text-anchor="middle" fill="#075e55" font-size="17" font-weight="620">LoRA</text>
+<rect x="234" y="95" width="98" height="44" rx="7" fill="#e5f0ff"/>
+<text x="283" y="123.8" text-anchor="middle" fill="#164e8d" font-size="20" font-weight="620">V</text>
+<polyline points="283,140 283,155" fill="none" stroke="#075e55" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="244" y="156" width="78" height="30" rx="7" fill="#dcf4ed" stroke="#075e55" stroke-width="1.5"/>
+<text x="283" y="176.78" text-anchor="middle" fill="#075e55" font-size="17" font-weight="620">LoRA</text>
+<rect x="340" y="95" width="98" height="44" rx="7" fill="#e5f0ff"/>
+<text x="389" y="123.8" text-anchor="middle" fill="#164e8d" font-size="20" font-weight="620">O</text>
+<polyline points="389,140 389,155" fill="none" stroke="#075e55" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="350" y="156" width="78" height="30" rx="7" fill="#dcf4ed" stroke="#075e55" stroke-width="1.5"/>
+<text x="389" y="176.78" text-anchor="middle" fill="#075e55" font-size="17" font-weight="620">LoRA</text>
+<text x="22" y="219" text-anchor="start" fill="#354e67" font-size="19" font-weight="550">前馈投影</text>
+<text x="444" y="219" text-anchor="end" fill="#075e55" font-size="18" font-weight="550">带支路 0</text>
+<rect x="22" y="236" width="133.333" height="44" rx="7" fill="#e5f0ff"/>
+<text x="88.667" y="264.8" text-anchor="middle" fill="#164e8d" font-size="20" font-weight="620">门</text>
+<rect x="163.333" y="236" width="133.333" height="44" rx="7" fill="#e5f0ff"/>
+<text x="230" y="264.8" text-anchor="middle" fill="#164e8d" font-size="20" font-weight="620">上投影</text>
+<rect x="304.667" y="236" width="133.333" height="44" rx="7" fill="#e5f0ff"/>
+<text x="371.333" y="264.8" text-anchor="middle" fill="#164e8d" font-size="20" font-weight="620">下投影</text>
+<polyline points="18,354 450,354" fill="none" stroke="#c6d5e2" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="234" y="386" text-anchor="middle" fill="#354e67" font-size="20" font-weight="650">注意力一组打开，前馈不动</text>
+</svg>

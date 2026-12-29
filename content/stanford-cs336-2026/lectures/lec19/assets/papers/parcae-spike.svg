@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="500" height="420" viewBox="0 0 500 420" role="img" aria-labelledby="name detail" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+<title id="name">把一个晚期尖峰追到循环之前</title><desc id="detail">横向箭头表示处理次序，橙色标出突然变大的位置。画的是定位过程，不从原图估计具体激活值。</desc>
+<rect x="0" y="0" width="500" height="420" rx="0" fill="#ffffff" stroke="none" stroke-width="0"/>
+<rect x="1" y="1" width="498" height="418" rx="12" fill="#ffffff" stroke="#c2d1df" stroke-width="1.5"/>
+<text x="22" y="37.59" fill="#162f49" text-anchor="start" font-weight="600" font-size="22">按作者的排查顺序缩小范围</text>
+<text x="477" y="35.87" fill="#4e6378" text-anchor="end" font-weight="600" font-size="17">全图</text>
+<polyline points="22,56 478,56" fill="none" stroke="#c2d1df" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="24.0" y="76" width="12" height="12" rx="3" fill="#235d9f" stroke="#235d9f" stroke-width="0"/>
+<text x="43.0" y="87.86" fill="#235d9f" text-anchor="start" font-weight="600" font-size="17">检查位置</text>
+<rect x="174.67" y="76" width="12" height="12" rx="3" fill="#a14408" stroke="#a14408" stroke-width="0"/>
+<text x="193.67" y="87.86" fill="#a14408" text-anchor="start" font-weight="600" font-size="17">出现跳变</text>
+<rect x="325.33" y="76" width="12" height="12" rx="3" fill="#006e61" stroke="#006e61" stroke-width="0"/>
+<text x="344.33" y="87.86" fill="#006e61" text-anchor="start" font-weight="600" font-size="17">修正位置</text>
+<text x="26" y="129.87" fill="#162f49" text-anchor="start" font-weight="400" font-size="17">从左到右：条件进入，状态循环，最后投影</text>
+<rect x="28.0" y="158" width="81.8" height="39" rx="6" fill="#e1edfd" stroke="#235d9f" stroke-width="1.6"/>
+<text x="68.9" y="183.02" fill="#235d9f" text-anchor="middle" font-weight="600" font-size="16">前段</text>
+<rect x="116.8" y="158" width="81.8" height="39" rx="6" fill="#e1edfd" stroke="#235d9f" stroke-width="1.6"/>
+<text x="157.7" y="183.02" fill="#235d9f" text-anchor="middle" font-weight="600" font-size="16">归一化</text>
+<rect x="205.6" y="158" width="81.8" height="39" rx="6" fill="#ffe9d4" stroke="#a14408" stroke-width="1.6"/>
+<text x="246.5" y="183.02" fill="#a14408" text-anchor="middle" font-weight="600" font-size="16">注入</text>
+<polyline points="247.0,137 247.0,151.0" fill="none" stroke="#a14408" stroke-width="2.7" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="247.0,157 242.0,147.0 252.0,147.0" fill="#a14408"/>
+<rect x="294.4" y="158" width="81.8" height="39" rx="6" fill="#e1edfd" stroke="#235d9f" stroke-width="1.6"/>
+<text x="335.3" y="183.02" fill="#235d9f" text-anchor="middle" font-weight="600" font-size="16">循环</text>
+<rect x="383.2" y="158" width="81.8" height="39" rx="6" fill="#e1edfd" stroke="#235d9f" stroke-width="1.6"/>
+<text x="424.1" y="183.02" fill="#235d9f" text-anchor="middle" font-weight="600" font-size="16">投影</text>
+<polyline points="160,231 160.0,205.0" fill="none" stroke="#006e61" stroke-width="2.7" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="160,199 165.0,209.0 155.0,209.0" fill="#006e61"/>
+<rect x="54" y="234" width="211" height="44" rx="6" fill="#d6f3eb" stroke="#006e61" stroke-width="1.6"/>
+<text x="159.5" y="261.87" fill="#006e61" text-anchor="middle" font-weight="600" font-size="17">先调节输入的大小</text>
+<rect x="290" y="234" width="151" height="44" rx="6" fill="#e1edfd" stroke="#235d9f" stroke-width="1.6"/>
+<text x="365.5" y="261.87" fill="#235d9f" text-anchor="middle" font-weight="600" font-size="17">输出端未必错</text>
+<rect x="20" y="358" width="460" height="42" rx="6" fill="#d6f3eb" stroke="#006e61" stroke-width="1.6"/>
+<text x="250.0" y="385.21" fill="#006e61" text-anchor="middle" font-weight="600" font-size="18">排查方向与执行方向相反</text>
+</svg>

@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="456" height="422" viewBox="0 0 456 422" role="img" aria-labelledby="ttl desc">
+<title id="ttl">2 / 4　第一次重建保持偏移</title>
+<desc id="desc">中排绿色复算由 2 经加 1 到 3，反传箭头给出 6。</desc>
+<rect x="0" y="0" width="456" height="422" rx="12" fill="#F7FAFC"/>
+<rect x="18" y="18" width="5" height="43" rx="2" fill="#096A63"/>
+<text x="34" y="34.35" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif" font-size="21" font-weight="700" text-anchor="start" fill="#172F42">重放用的偏移，还是原来那一个吗？</text>
+<text x="34" y="58.6" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif" font-size="16" font-weight="500" text-anchor="start" fill="#485F70">输入 x = 2，先加偏移 c，再平方</text>
+<text x="21" y="94.95" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif" font-size="17" font-weight="700" text-anchor="start" fill="#172F42">原来的前向</text>
+<text x="434" y="94.6" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif" font-size="16" font-weight="500" text-anchor="end" fill="#485F70">前向损失</text>
+<rect x="20.5" y="108.5" width="49" height="39" rx="7" fill="#096A63"/>
+<text x="45" y="134.65" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif" font-size="19" font-weight="700" text-anchor="middle" fill="#FFFFFF">2</text>
+<text x="83" y="134.3" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif" font-size="18" font-weight="700" text-anchor="middle" fill="#172F42">+</text>
+<rect x="95" y="108.5" width="74" height="39" rx="7" fill="#EBE5F9" stroke="#624598" stroke-width="1.5"/>
+<text x="132" y="134.3" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif" font-size="18" font-weight="700" text-anchor="middle" fill="#624598">c = 1</text>
+<polyline points="176,128 203.5,128" fill="none" stroke="#225D99" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="209,128 199,133.1 199,122.9" fill="#225D99"/>
+<rect x="216" y="108.5" width="50" height="39" rx="7" fill="#225D99"/>
+<text x="241" y="135" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif" font-size="20" font-weight="700" text-anchor="middle" fill="#FFFFFF">3</text>
+<text x="311" y="118.6" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif" font-size="16" font-weight="700" text-anchor="middle" fill="#225D99">平方</text>
+<polyline points="275,132 342.5,132" fill="none" stroke="#225D99" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="348,132 338,137.1 338,126.9" fill="#225D99"/>
+<rect x="356" y="108.5" width="76" height="39" rx="7" fill="#225D99"/>
+<text x="394" y="135.35" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif" font-size="21" font-weight="700" text-anchor="middle" fill="#FFFFFF">9</text>
+<text x="21" y="192.95" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif" font-size="17" font-weight="700" text-anchor="start" fill="#172F42">重放时不改</text>
+<text x="434" y="192.6" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif" font-size="16" font-weight="500" text-anchor="end" fill="#485F70">传给 x 的梯度</text>
+<rect x="20.5" y="206.5" width="49" height="39" rx="7" fill="#096A63"/>
+<text x="45" y="232.65" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif" font-size="19" font-weight="700" text-anchor="middle" fill="#FFFFFF">2</text>
+<text x="83" y="232.3" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif" font-size="18" font-weight="700" text-anchor="middle" fill="#172F42">+</text>
+<rect x="95" y="206.5" width="74" height="39" rx="7" fill="#EBE5F9" stroke="#624598" stroke-width="1.5"/>
+<text x="132" y="232.3" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif" font-size="18" font-weight="700" text-anchor="middle" fill="#624598">c = 1</text>
+<polyline points="176,226 203.5,226" fill="none" stroke="#096A63" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="209,226 199,231.1 199,220.9" fill="#096A63"/>
+<rect x="216" y="206.5" width="50" height="39" rx="7" fill="#096A63"/>
+<text x="241" y="233" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif" font-size="20" font-weight="700" text-anchor="middle" fill="#FFFFFF">3</text>
+<text x="311" y="216.6" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif" font-size="16" font-weight="700" text-anchor="middle" fill="#096A63">乘 2</text>
+<polyline points="275,230 342.5,230" fill="none" stroke="#096A63" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="348,230 338,235.1 338,224.9" fill="#096A63"/>
+<rect x="356" y="206.5" width="76" height="39" rx="7" fill="#096A63"/>
+<text x="394" y="233.35" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif" font-size="21" font-weight="700" text-anchor="middle" fill="#FFFFFF">6</text>
+<text x="21" y="290.95" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif" font-size="17" font-weight="700" text-anchor="start" fill="#172F42">重放时改了</text>
+<text x="434" y="290.6" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif" font-size="16" font-weight="500" text-anchor="end" fill="#485F70">传给 x 的梯度</text>
+<rect x="20.5" y="304.5" width="49" height="39" rx="7" fill="#096A63"/>
+<text x="45" y="330.65" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif" font-size="19" font-weight="700" text-anchor="middle" fill="#FFFFFF">2</text>
+<rect x="95" y="304.5" width="74" height="39" rx="7" fill="#FFFFFF" stroke="#B4C6D1" stroke-width="1.5" stroke-dasharray="5 4"/>
+<rect x="216" y="304.5" width="50" height="39" rx="7" fill="#FFFFFF" stroke="#B4C6D1" stroke-width="1.5" stroke-dasharray="5 4"/>
+<rect x="356" y="304.5" width="76" height="39" rx="7" fill="#FFFFFF" stroke="#B4C6D1" stroke-width="1.5" stroke-dasharray="5 4"/>
+<rect x="15" y="366" width="426" height="42" rx="7" fill="#D6F2EB"/>
+<text x="228" y="393.3" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif" font-size="18" font-weight="700" text-anchor="middle" fill="#096A63">原样重建：2 × 3 = 6</text>
+</svg>

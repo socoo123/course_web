@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 468 414" width="468" height="414" role="img" aria-labelledby="title desc">
+<title id="title">4 / 4　读概率</title><desc id="desc">为乘 V 取回 P，累计 1024 MiB。</desc>
+<g font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',sans-serif" style="font-variant-numeric:tabular-nums">
+<rect x="0" y="0" width="468" height="414" rx="0" fill="#ffffff" stroke="none" stroke-width="1.5"/>
+<text x="21" y="33" text-anchor="start" font-size="22" font-weight="650" fill="#142f46">只跟两张大表过边界</text>
+<text x="447" y="32" text-anchor="end" font-size="17" font-weight="500" fill="#435e71">每次 256 MiB</text>
+<path d="M21 48L447 48" stroke="#a3b6c6" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="21" y="65" width="125" height="42" rx="6" fill="#dfedfc" stroke="none" stroke-width="1.5"/>
+<text x="83.5" y="92.46" text-anchor="middle" font-size="19" font-weight="650" fill="#16599b">片上</text>
+<rect x="322" y="65" width="125" height="42" rx="6" fill="#d7f3e9" stroke="none" stroke-width="1.5"/>
+<text x="384.5" y="92.46" text-anchor="middle" font-size="19" font-weight="650" fill="#086854">HBM</text>
+<path d="M234 57L234 326" stroke="#a3b6c6" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 6"/>
+<rect x="21" y="120" width="125" height="39" rx="6" fill="#fff0c9" stroke="none" stroke-width="1.5"/>
+<text x="83.5" y="145.62" text-anchor="middle" font-size="18" font-weight="650" fill="#885006">算分</text>
+<rect x="322" y="120" width="125" height="39" rx="6" fill="#fff0c9" stroke="none" stroke-width="1.5"/>
+<text x="384.5" y="145.62" text-anchor="middle" font-size="18" font-weight="650" fill="#885006">存 A</text>
+<path d="M153 140L310 140" stroke="#885006" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M315 140L305 145L305 135Z" stroke="#885006" stroke-width="1" fill="#885006" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="201" y="123" width="66" height="34" rx="6" fill="#ffffff" stroke="none" stroke-width="1.5"/>
+<text x="234" y="145.78" text-anchor="middle" font-size="17" font-weight="650" fill="#885006">写 A</text>
+<rect x="21" y="174" width="125" height="39" rx="6" fill="#fff0c9" stroke="none" stroke-width="1.5"/>
+<text x="83.5" y="199.62" text-anchor="middle" font-size="18" font-weight="650" fill="#885006">归一化</text>
+<rect x="322" y="174" width="125" height="39" rx="6" fill="#fff0c9" stroke="none" stroke-width="1.5"/>
+<text x="384.5" y="199.62" text-anchor="middle" font-size="18" font-weight="650" fill="#885006">取 A</text>
+<path d="M315 194L158 194" stroke="#885006" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M153 194L163 189L163 199Z" stroke="#885006" stroke-width="1" fill="#885006" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="201" y="177" width="66" height="34" rx="6" fill="#ffffff" stroke="none" stroke-width="1.5"/>
+<text x="234" y="199.78" text-anchor="middle" font-size="17" font-weight="650" fill="#885006">读 A</text>
+<rect x="21" y="228" width="125" height="39" rx="6" fill="#ede7fc" stroke="none" stroke-width="1.5"/>
+<text x="83.5" y="253.62" text-anchor="middle" font-size="18" font-weight="650" fill="#573da2">归一化</text>
+<rect x="322" y="228" width="125" height="39" rx="6" fill="#ede7fc" stroke="none" stroke-width="1.5"/>
+<text x="384.5" y="253.62" text-anchor="middle" font-size="18" font-weight="650" fill="#573da2">存 P</text>
+<path d="M153 248L310 248" stroke="#573da2" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M315 248L305 253L305 243Z" stroke="#573da2" stroke-width="1" fill="#573da2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="201" y="231" width="66" height="34" rx="6" fill="#ffffff" stroke="none" stroke-width="1.5"/>
+<text x="234" y="253.78" text-anchor="middle" font-size="17" font-weight="650" fill="#573da2">写 P</text>
+<rect x="21" y="282" width="125" height="39" rx="6" fill="#ede7fc" stroke="none" stroke-width="1.5"/>
+<text x="83.5" y="307.62" text-anchor="middle" font-size="18" font-weight="650" fill="#573da2">乘 V</text>
+<rect x="322" y="282" width="125" height="39" rx="6" fill="#ede7fc" stroke="none" stroke-width="1.5"/>
+<text x="384.5" y="307.62" text-anchor="middle" font-size="18" font-weight="650" fill="#573da2">取 P</text>
+<path d="M315 302L158 302" stroke="#573da2" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M153 302L163 297L163 307Z" stroke="#573da2" stroke-width="1" fill="#573da2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="201" y="285" width="66" height="34" rx="6" fill="#ffffff" stroke="none" stroke-width="1.5"/>
+<text x="234" y="307.78" text-anchor="middle" font-size="17" font-weight="650" fill="#573da2">读 P</text>
+<rect x="18" y="354" width="432" height="45" rx="6" fill="#eff4f8" stroke="none" stroke-width="1.5"/>
+<text x="234" y="382.96" text-anchor="middle" font-size="19" font-weight="650" fill="#142f46">累计 4 × 256 = 1024 MiB</text>
+</g>
+</svg>

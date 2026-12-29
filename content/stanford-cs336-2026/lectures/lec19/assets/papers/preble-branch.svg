@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="500" height="420" viewBox="0 0 500 420" role="img" aria-labelledby="name detail" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+<title id="name">把五个词改成六个，路由规则就变了？</title><desc id="detail">同样的前三格，甲有状态，乙没有。假定当前没有触发解码占比的优先规则。先别按“热”这个名字猜。</desc>
+<rect x="0" y="0" width="500" height="420" rx="0" fill="#ffffff" stroke="none" stroke-width="0"/>
+<rect x="1" y="1" width="498" height="418" rx="12" fill="#ffffff" stroke="#c2d1df" stroke-width="1.5"/>
+<text x="22" y="37.59" fill="#162f49" text-anchor="start" font-weight="600" font-size="22">先数已经匹配的，再数没有匹配的</text>
+<text x="477" y="35.87" fill="#4e6378" text-anchor="end" font-weight="600" font-size="17">全图</text>
+<polyline points="22,56 478,56" fill="none" stroke="#c2d1df" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="24.0" y="76" width="12" height="12" rx="3" fill="#006e61" stroke="#006e61" stroke-width="0"/>
+<text x="43.0" y="87.86" fill="#006e61" text-anchor="start" font-weight="600" font-size="17">已匹配 3</text>
+<rect x="174.67" y="76" width="12" height="12" rx="3" fill="#a14408" stroke="#a14408" stroke-width="0"/>
+<text x="193.67" y="87.86" fill="#a14408" text-anchor="start" font-weight="600" font-size="17">新位置</text>
+<rect x="325.33" y="76" width="12" height="12" rx="3" fill="#627589" stroke="#627589" stroke-width="0"/>
+<text x="344.33" y="87.86" fill="#627589" text-anchor="start" font-weight="600" font-size="17">未入选</text>
+<rect x="55" y="111" width="56" height="39" rx="6" fill="#d6f3eb" stroke="#006e61" stroke-width="1.6"/>
+<text x="83.0" y="136.71" fill="#006e61" text-anchor="middle" font-weight="600" font-size="18">1</text>
+<rect x="121" y="111" width="56" height="39" rx="6" fill="#d6f3eb" stroke="#006e61" stroke-width="1.6"/>
+<text x="149.0" y="136.71" fill="#006e61" text-anchor="middle" font-weight="600" font-size="18">2</text>
+<rect x="187" y="111" width="56" height="39" rx="6" fill="#d6f3eb" stroke="#006e61" stroke-width="1.6"/>
+<text x="215.0" y="136.71" fill="#006e61" text-anchor="middle" font-weight="600" font-size="18">3</text>
+<rect x="253" y="111" width="56" height="39" rx="6" fill="#ffe9d4" stroke="#a14408" stroke-width="1.6"/>
+<text x="281.0" y="136.71" fill="#a14408" text-anchor="middle" font-weight="600" font-size="18">4</text>
+<rect x="319" y="111" width="56" height="39" rx="6" fill="#ffe9d4" stroke="#a14408" stroke-width="1.6"/>
+<text x="347.0" y="136.71" fill="#a14408" text-anchor="middle" font-weight="600" font-size="18">5</text>
+<rect x="385" y="111" width="56" height="39" rx="6" fill="#ffffff" stroke="#c2d1df" stroke-width="1.5" stroke-dasharray="5 4"/>
+<polyline points="247,103 247,157" fill="none" stroke="#162f49" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="148" y="179" width="204" height="40" rx="6" fill="#eee7fb" stroke="#6540a3" stroke-width="1.6"/>
+<text x="250.0" y="205.21" fill="#6540a3" text-anchor="middle" font-weight="600" font-size="18">新位置 &lt; 已匹配？</text>
+<polyline points="247,152 247.0,172.0" fill="none" stroke="#4e6378" stroke-width="2.7" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="247,178 242.0,168.0 252.0,168.0" fill="#4e6378"/>
+<polyline points="207,219 122.02,274.71" fill="none" stroke="#006e61" stroke-width="2.7" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="117,278 122.62,268.34 128.1,276.7" fill="#006e61"/>
+<polyline points="293,219 378.97,274.74" fill="none" stroke="#6540a3" stroke-width="2.7" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="384,278 372.89,276.76 378.33,268.36" fill="#6540a3"/>
+<rect x="27" y="279" width="181" height="51" rx="6" fill="#d6f3eb" stroke="#006e61" stroke-width="1.6"/>
+<text x="117.5" y="310.71" fill="#006e61" text-anchor="middle" font-weight="600" font-size="18">是 · 限定候选</text>
+<rect x="292" y="279" width="181" height="51" rx="6" fill="#eee7fb" stroke="#6540a3" stroke-width="1.6"/>
+<text x="382.5" y="310.71" fill="#6540a3" text-anchor="middle" font-weight="600" font-size="18">否 · 探索</text>
+<rect x="20" y="358" width="460" height="42" rx="6" fill="#d6f3eb" stroke="#006e61" stroke-width="1.6"/>
+<text x="250.0" y="385.21" fill="#006e61" text-anchor="middle" font-weight="600" font-size="18">算法 1：先匹配，再定候选</text>
+</svg>

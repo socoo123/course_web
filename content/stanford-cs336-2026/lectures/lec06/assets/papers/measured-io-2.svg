@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 386" width="460" height="386" role="img" aria-labelledby="name detail">
+<title id="name">2 / 3　再看累计读写</title><desc id="detail">从 40.3 GB 降到 4.4 GB，只剩约 11%。这是累计传输，不是峰值显存占用。</desc>
+<g font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',sans-serif" style="font-variant-numeric:tabular-nums">
+<rect x="0" y="0" width="460" height="386" rx="14" fill="#fafbfd" />
+<text x="20" y="36.05" text-anchor="start" font-size="23" font-weight="700" fill="#192e43">A100 · 前向加后向</text>
+<text x="440" y="33.95" text-anchor="end" font-size="17" font-weight="500" fill="#506579">标准实现 = 1</text>
+<rect x="21" y="58" width="16" height="15" rx="3" fill="#506579" />
+<text x="47" y="70.95" text-anchor="start" font-size="17" font-weight="500" fill="#506579">标准实现</text>
+<rect x="172" y="58" width="16" height="15" rx="3" fill="#006b5e" />
+<text x="199" y="70.95" text-anchor="start" font-size="17" font-weight="500" fill="#006b5e">FlashAttention</text>
+<text x="21" y="116.3" text-anchor="start" font-size="18" font-weight="650" fill="#192e43">运算 · GFLOPs</text>
+<text x="438" y="116.65" text-anchor="end" font-size="19" font-weight="650" fill="#006b5e">66.6   →   75.2</text>
+<rect x="22" y="129" width="350" height="13" rx="3" fill="#506579" />
+<rect x="22" y="147" width="395.2" height="13" rx="3" fill="#006b5e" />
+<text x="21" y="200.3" text-anchor="start" font-size="18" font-weight="650" fill="#192e43">搬运 · GB</text>
+<text x="438" y="200.65" text-anchor="end" font-size="19" font-weight="650" fill="#006b5e">40.3   →   4.4</text>
+<rect x="22" y="213" width="350" height="13" rx="3" fill="#506579" />
+<rect x="22" y="231" width="38.21" height="13" rx="3" fill="#006b5e" />
+<text x="21" y="284.3" text-anchor="start" font-size="18" font-weight="650" fill="#506579">耗时 · ms</text>
+<rect x="22" y="297" width="350" height="13" rx="3" fill="#edf2f6" />
+<rect x="22" y="315" width="350" height="13" rx="3" fill="#edf2f6" />
+<text x="230" y="363.65" text-anchor="middle" font-size="19" font-weight="650" fill="#006b5e">传输只剩约 11%</text>
+</g>
+</svg>

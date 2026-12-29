@@ -1,26 +1,55 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 650" role="img" aria-labelledby="title desc">
-  <title id="title">分页KV的共享尾块与写时复制</title>
-  <desc id="desc">原创例子，每块四个token。A和B最初共享完整物理块P4与只填两个位置的尾块P9。A写入之前把P9复制为P2，P9引用计数降至一。完整块仍共享，两个尾块分别写入，物理块总计三个。图内块号和位置均为自拟。</desc>
-  <style>:root{color-scheme:light dark;--fg:CanvasText;--muted:CanvasText;--border:CanvasText;color:var(--fg)}text{font-family:system-ui,sans-serif;fill:var(--fg,currentColor)}rect,path{stroke:var(--border,currentColor);fill:none;stroke-width:2}</style>
-  <defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8" style="fill:var(--fg,currentColor);stroke:none"/></marker></defs>
-  <text x="24" y="40" font-size="26" font-weight="700">写入前：6 个前缀位置共享</text>
-  <rect x="24" y="66" width="552" height="63" rx="9"/>
-  <text x="300" y="106" text-anchor="middle" font-size="24">A 与 B 的块表都指向：P4 → P9</text>
-  <rect x="24" y="157" width="252" height="100" rx="9"/>
-  <rect x="324" y="157" width="252" height="100" rx="9"/>
-  <text x="150" y="190" text-anchor="middle" font-size="23">P4：完整前缀块</text>
-  <text x="150" y="233" text-anchor="middle" font-size="24">1　2　3　4</text>
-  <text x="450" y="190" text-anchor="middle" font-size="23">P9：共享尾块</text>
-  <text x="450" y="233" text-anchor="middle" font-size="24">5　6　□　□</text>
-  <text x="300" y="294" text-anchor="middle" font-size="23">两块的引用计数都为 2</text>
-  <path d="M300 311V352" marker-end="url(#arrow)"/>
-  <text x="300" y="392" text-anchor="middle" font-size="25" font-weight="700">A 要写：只复制尾块，不复制全前缀</text>
-  <rect x="24" y="419" width="552" height="58" rx="9"/>
-  <text x="300" y="456" text-anchor="middle" font-size="24">P4 仍共享，引用计数仍为 2</text>
-  <rect x="24" y="505" width="252" height="110" rx="9"/>
-  <rect x="324" y="505" width="252" height="110" rx="9"/>
-  <text x="150" y="539" text-anchor="middle" font-size="23">A 独占新 P2</text>
-  <text x="150" y="582" text-anchor="middle" font-size="24">5　6　A　□</text>
-  <text x="450" y="539" text-anchor="middle" font-size="23">B 独占原 P9</text>
-  <text x="450" y="582" text-anchor="middle" font-size="24">5　6　B　□</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="400" viewBox="0 0 480 400" role="img" aria-labelledby="title desc">
+<title id="title">共享尾块的第三格应该给谁？</title><desc id="desc">两条样本最初都用 P4 和 P9。最终 P4 仍有两个引用，A 的尾块是 P2，B 的尾块是 P9。对照第二格，复制必须把原有的 5、6 一起保留。</desc>
+<rect width="480" height="400" fill="#ffffff"/>
+<rect x="1" y="1" width="478" height="398" rx="12" fill="#f6f9fc" stroke="#c7d3df" stroke-width="1.6"/>
+<text x="21" y="36.48" fill="#172f47" text-anchor="start" font-size="22" font-weight="600" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif">共享尾块写入前先分开</text>
+<text x="455" y="34.78" fill="#3a5066" text-anchor="end" font-size="17" font-weight="600" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif">r = 引用数</text>
+<path d="M22 53 L458 53" fill="none" stroke="#bbcad8" stroke-width="1.4" stroke-linecap="round"/>
+<rect x="24" y="69" width="206" height="40" rx="6" fill="#daebff" stroke="#467eb8" stroke-width="1.6"/>
+<text x="127" y="95.46" fill="#124777" text-anchor="middle" font-size="19" font-weight="600" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif">A：P4 → P2</text>
+<path d="M34 112 L34 293" fill="none" stroke="#124777" stroke-width="2.6" stroke-linecap="round"/>
+<path d="M34 293 L60 293" fill="none" stroke="#124777" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M60 293 L53.06 296.98" fill="none" stroke="#124777" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M60 293 L53.06 289.02" fill="none" stroke="#124777" stroke-width="2.5" stroke-linecap="round"/>
+<rect x="248" y="69" width="206" height="40" rx="6" fill="#ffebc5" stroke="#ad6d19" stroke-width="1.6"/>
+<text x="351" y="95.46" fill="#804300" text-anchor="middle" font-size="19" font-weight="600" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif">B：P4 → P9</text>
+<path d="M446 112 L446 229" fill="none" stroke="#804300" stroke-width="2.6" stroke-linecap="round"/>
+<path d="M446 229 L421 229" fill="none" stroke="#804300" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M421 229 L427.94 225.02" fill="none" stroke="#804300" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M421 229 L427.94 232.98" fill="none" stroke="#804300" stroke-width="2.5" stroke-linecap="round"/>
+<text x="240" y="133.78" fill="#3a5066" text-anchor="middle" font-size="17" font-weight="600" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif">逐块看内容与计数</text>
+<text x="89" y="171.46" fill="#3a5066" text-anchor="middle" font-size="19" font-weight="600" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif">P4</text>
+<rect x="119" y="143" width="48" height="43" rx="4" fill="#cdf1e4" stroke="#25866e" stroke-width="1.6"/>
+<text x="143" y="171.3" fill="#075546" text-anchor="middle" font-size="20" font-weight="600" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif">1</text>
+<rect x="172" y="143" width="48" height="43" rx="4" fill="#cdf1e4" stroke="#25866e" stroke-width="1.6"/>
+<text x="196" y="171.3" fill="#075546" text-anchor="middle" font-size="20" font-weight="600" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif">2</text>
+<rect x="225" y="143" width="48" height="43" rx="4" fill="#cdf1e4" stroke="#25866e" stroke-width="1.6"/>
+<text x="249" y="171.3" fill="#075546" text-anchor="middle" font-size="20" font-weight="600" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif">3</text>
+<rect x="278" y="143" width="48" height="43" rx="4" fill="#cdf1e4" stroke="#25866e" stroke-width="1.6"/>
+<text x="302" y="171.3" fill="#075546" text-anchor="middle" font-size="20" font-weight="600" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif">4</text>
+<rect x="337" y="145" width="80" height="39" rx="6" fill="#cdf1e4" stroke="#25866e" stroke-width="1.6"/>
+<text x="377" y="170.62" fill="#075546" text-anchor="middle" font-size="18" font-weight="600" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif">r = 2</text>
+<text x="89" y="235.46" fill="#3a5066" text-anchor="middle" font-size="19" font-weight="600" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif">P9</text>
+<rect x="119" y="207" width="48" height="43" rx="4" fill="#ffebc5" stroke="#ad6d19" stroke-width="1.6"/>
+<text x="143" y="235.3" fill="#804300" text-anchor="middle" font-size="20" font-weight="600" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif">5</text>
+<rect x="172" y="207" width="48" height="43" rx="4" fill="#ffebc5" stroke="#ad6d19" stroke-width="1.6"/>
+<text x="196" y="235.3" fill="#804300" text-anchor="middle" font-size="20" font-weight="600" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif">6</text>
+<rect x="225" y="207" width="48" height="43" rx="4" fill="#ffebc5" stroke="#ad6d19" stroke-width="1.6"/>
+<text x="249" y="235.3" fill="#804300" text-anchor="middle" font-size="20" font-weight="600" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif">西</text>
+<rect x="278" y="207" width="48" height="43" rx="4" fill="#ffffff" stroke="#91a4b6" stroke-width="1.6" stroke-dasharray="5 4"/>
+<rect x="337" y="209" width="80" height="39" rx="6" fill="#ffebc5" stroke="#ad6d19" stroke-width="1.6"/>
+<text x="377" y="234.62" fill="#804300" text-anchor="middle" font-size="18" font-weight="600" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif">r = 1</text>
+<text x="89" y="299.46" fill="#3a5066" text-anchor="middle" font-size="19" font-weight="600" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif">P2</text>
+<rect x="119" y="271" width="48" height="43" rx="4" fill="#daebff" stroke="#467eb8" stroke-width="1.6"/>
+<text x="143" y="299.3" fill="#124777" text-anchor="middle" font-size="20" font-weight="600" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif">5</text>
+<rect x="172" y="271" width="48" height="43" rx="4" fill="#daebff" stroke="#467eb8" stroke-width="1.6"/>
+<text x="196" y="299.3" fill="#124777" text-anchor="middle" font-size="20" font-weight="600" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif">6</text>
+<rect x="225" y="271" width="48" height="43" rx="4" fill="#daebff" stroke="#467eb8" stroke-width="1.6"/>
+<text x="249" y="299.3" fill="#124777" text-anchor="middle" font-size="20" font-weight="600" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif">东</text>
+<rect x="278" y="271" width="48" height="43" rx="4" fill="#ffffff" stroke="#91a4b6" stroke-width="1.6" stroke-dasharray="5 4"/>
+<rect x="337" y="273" width="80" height="39" rx="6" fill="#daebff" stroke="#467eb8" stroke-width="1.6"/>
+<text x="377" y="298.62" fill="#124777" text-anchor="middle" font-size="18" font-weight="600" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif">r = 1</text>
+<rect x="220" y="203" width="58" height="50" rx="6" fill="none" stroke="#ad6d19" stroke-width="2.5"/>
+<rect x="20" y="349" width="440" height="38" rx="7" fill="#daebff" stroke="#467eb8" stroke-width="1.2"/>
+<text x="240" y="374.12" fill="#124777" text-anchor="middle" font-size="18" font-weight="600" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif">P4 共用，P2 和 P9 分开写</text>
 </svg>

@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="408" viewBox="0 0 480 408" role="img" aria-labelledby="title desc" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+<title id="title">给总数留够位置</title>
+<desc id="desc">四张 40000 的小计合计 160000。FP16 写回总数会越过上限；改存 FP32 后可除以 4 得 40000。</desc>
+<rect x="0" y="0" width="480" height="408" rx="0" fill="#f8fbfd" stroke="none" stroke-width="1.6"/>
+<rect x="16" y="17" width="5" height="45" rx="2" fill="#00695f" stroke="none" stroke-width="1.6"/>
+<text x="34" y="34" font-size="22" fill="#162f49" text-anchor="start" font-weight="700">四组云的分数 · 每组 40000</text>
+<text x="34" y="60" font-size="17" fill="#415d73" text-anchor="start" font-weight="500">橙色虚线只标 FP16 最大有限数 65504</text>
+<rect x="40" y="118" width="99" height="34" rx="2" fill="#d8f3ed" stroke="#00695f" stroke-width="1.6"/>
+<text x="90" y="141" font-size="17" fill="#00695f" text-anchor="middle" font-weight="650">40000</text>
+<rect x="140" y="118" width="99" height="34" rx="2" fill="#ffeadb" stroke="#a43f1a" stroke-width="1.6"/>
+<text x="171" y="141" font-size="17" fill="#a43f1a" text-anchor="middle" font-weight="650">40000</text>
+<rect x="240" y="118" width="99" height="34" rx="2" fill="#ffeadb" stroke="#a43f1a" stroke-width="1.6"/>
+<text x="290" y="141" font-size="17" fill="#a43f1a" text-anchor="middle" font-weight="650">40000</text>
+<rect x="340" y="118" width="99" height="34" rx="2" fill="#ffeadb" stroke="#a43f1a" stroke-width="1.6"/>
+<text x="390" y="141" font-size="17" fill="#a43f1a" text-anchor="middle" font-weight="650">40000</text>
+<line x1="203.76" y1="106" x2="203.76" y2="160" stroke="#a43f1a" stroke-width="2.3" stroke-linecap="round" stroke-dasharray="4 4"/>
+<text x="203.76" y="98" font-size="16" fill="#a43f1a" text-anchor="middle" font-weight="500">65504</text>
+<text x="40" y="176" font-size="16" fill="#162f49" text-anchor="middle" font-weight="500">0</text>
+<text x="440" y="176" font-size="16" fill="#162f49" text-anchor="middle" font-weight="500">160000</text>
+<text x="22" y="100" font-size="17" fill="#a43f1a" text-anchor="start" font-weight="650">总数写 FP16</text>
+<text x="240" y="201" font-size="18" fill="#a43f1a" text-anchor="middle" font-weight="500">总数越界，来不及除以 4</text>
+<rect x="40" y="258" width="99" height="34" rx="2" fill="#d8f3ed" stroke="#00695f" stroke-width="1.6"/>
+<text x="90" y="281" font-size="17" fill="#00695f" text-anchor="middle" font-weight="650">40000</text>
+<rect x="140" y="258" width="99" height="34" rx="2" fill="#d8f3ed" stroke="#00695f" stroke-width="1.6"/>
+<text x="171" y="281" font-size="17" fill="#00695f" text-anchor="middle" font-weight="650">40000</text>
+<rect x="240" y="258" width="99" height="34" rx="2" fill="#d8f3ed" stroke="#00695f" stroke-width="1.6"/>
+<text x="290" y="281" font-size="17" fill="#00695f" text-anchor="middle" font-weight="650">40000</text>
+<rect x="340" y="258" width="99" height="34" rx="2" fill="#d8f3ed" stroke="#00695f" stroke-width="1.6"/>
+<text x="390" y="281" font-size="17" fill="#00695f" text-anchor="middle" font-weight="650">40000</text>
+<line x1="203.76" y1="246" x2="203.76" y2="300" stroke="#a43f1a" stroke-width="2.3" stroke-linecap="round" stroke-dasharray="4 4"/>
+<text x="203.76" y="238" font-size="16" fill="#a43f1a" text-anchor="middle" font-weight="500">65504</text>
+<text x="40" y="316" font-size="16" fill="#162f49" text-anchor="middle" font-weight="500">0</text>
+<text x="440" y="316" font-size="16" fill="#162f49" text-anchor="middle" font-weight="500">160000</text>
+<text x="22" y="240" font-size="17" fill="#00695f" text-anchor="start" font-weight="650">总数写 FP32</text>
+<text x="240" y="341" font-size="18" fill="#00695f" text-anchor="middle" font-weight="500">160000 ÷ 4 ＝ 40000</text>
+<rect x="14" y="354" width="452" height="42" rx="7" fill="#e3ecf3" stroke="none" stroke-width="1.6"/>
+<text x="240" y="382" font-size="19" fill="#162f49" text-anchor="middle" font-weight="700">平均值能存下，不代表总数也能存下</text>
+</svg>

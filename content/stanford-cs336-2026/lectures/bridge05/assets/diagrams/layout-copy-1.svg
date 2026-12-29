@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="464" height="414" viewBox="0 0 464 414" role="img" aria-labelledby="name detail">
+<title id="name">原表直接返回</title><desc id="detail">原表连续，再要求连续只返回 A 上的 x，没有第二块数据区。</desc>
+<rect width="464" height="414" fill="#ffffff"/>
+<g font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',sans-serif" style="font-variant-numeric:tabular-nums">
+<text x="18" y="34.59" font-size="22" fill="#182f48" text-anchor="start" font-weight="650">原表直接返回</text>
+<text x="446" y="33.21" font-size="18" fill="#48627b" text-anchor="end" font-weight="550">1 / 4</text>
+<path d="M18 49L446 49" fill="none" stroke="#c1d0df" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/>
+<text x="24" y="84.21" font-size="18" fill="#48627b" text-anchor="start" font-weight="550">每排是一块独立存储，按槽号排列</text>
+<text x="18" y="117.56" font-size="19" fill="#175b94" text-anchor="start" font-weight="550">A　x 与 t 共用</text>
+<text x="445" y="117.21" font-size="18" fill="#48627b" text-anchor="end" font-weight="550">48 字节</text>
+<rect x="25" y="127" width="64" height="38" rx="6" fill="#dbf4ed" stroke="none" stroke-width="1.6"/>
+<text x="57" y="153.25" font-size="21" fill="#086f65" text-anchor="middle" font-weight="650">0</text>
+<rect x="95" y="127" width="64" height="38" rx="6" fill="#dbf4ed" stroke="none" stroke-width="1.6"/>
+<text x="127" y="153.25" font-size="21" fill="#086f65" text-anchor="middle" font-weight="650">1</text>
+<rect x="165" y="127" width="64" height="38" rx="6" fill="#dbf4ed" stroke="none" stroke-width="1.6"/>
+<text x="197" y="153.25" font-size="21" fill="#086f65" text-anchor="middle" font-weight="650">2</text>
+<rect x="235" y="127" width="64" height="38" rx="6" fill="#edeaff" stroke="none" stroke-width="1.6"/>
+<text x="267" y="153.25" font-size="21" fill="#5146ad" text-anchor="middle" font-weight="650">3</text>
+<rect x="305" y="127" width="64" height="38" rx="6" fill="#edeaff" stroke="none" stroke-width="1.6"/>
+<text x="337" y="153.25" font-size="21" fill="#5146ad" text-anchor="middle" font-weight="650">4</text>
+<rect x="375" y="127" width="64" height="38" rx="6" fill="#edeaff" stroke="none" stroke-width="1.6"/>
+<text x="407" y="153.25" font-size="21" fill="#5146ad" text-anchor="middle" font-weight="650">5</text>
+<path d="M26 168L228 168" fill="none" stroke="#175b94" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.2"/>
+<path d="M236 168L438 168" fill="none" stroke="#175b94" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.2"/>
+<rect x="96" y="231" width="272" height="48" rx="6" fill="#e2f1ff" stroke="none" stroke-width="1.6"/>
+<text x="232" y="262.25" font-size="21" fill="#175b94" text-anchor="middle" font-weight="650">x.contiguous()</text>
+<defs><marker id="arrow175b94" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#175b94"/></marker></defs>
+<path d="M232 224L232 181" fill="none" stroke="#175b94" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.8" marker-end="url(#arrow175b94)"/>
+<text x="232" y="319.90" font-size="20" fill="#175b94" text-anchor="middle" font-weight="550">仍是 x 本身</text>
+<rect x="18" y="353" width="428" height="48" rx="6" fill="#dbf4ed" stroke="none" stroke-width="1.6"/>
+<text x="232" y="383.90" font-size="20" fill="#086f65" text-anchor="middle" font-weight="650">A 已经连续，总计 48 字节</text>
+</g>
+</svg>

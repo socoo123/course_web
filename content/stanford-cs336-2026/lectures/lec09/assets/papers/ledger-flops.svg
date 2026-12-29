@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="440" viewBox="0 0 480 440" role="img" aria-labelledby="title desc">
+<title id="title">沿着一段四个位置，把每一笔加到前向总数 · 两端各一次，中间整层算两次</title>
+<desc id="desc">按附录 F 的账本，一段前向共 3,264 次浮点运算。上排从输入走到输出，下排拆开一层。这里一次乘加记两次运算。</desc>
+<rect x="0" y="0" width="480" height="440" rx="0" fill="#FFFFFF"/>
+<rect x="1" y="1" width="478" height="438" rx="12" fill="#FFFFFF" stroke="#BCCFDC" stroke-width="1.5"/>
+<text x="17" y="37.94" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="23" font-weight="600" text-anchor="start" fill="#173148">两端各一次，中间整层算两次</text>
+<rect x="381" y="14.5" width="80" height="31" rx="7" fill="#ECF2F6"/>
+<text x="421" y="36.21" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="18" font-weight="600" text-anchor="middle" fill="#40596E">全图</text>
+<polyline points="15,56 465,56" fill="none" stroke="#BCCFDC" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="240" y="90.56" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="19" font-weight="600" text-anchor="middle" fill="#40596E">一段前向 · 单位为 FLOPs</text>
+<polyline points="113,143 126.2,143" fill="none" stroke="#40596E" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="131,143 125,139.7 125,146.3" fill="#40596E"/>
+<rect x="21" y="108" width="90" height="70" rx="6" fill="#FFEBD5" stroke="#A44513" stroke-width="1.7"/>
+<text x="66" y="134.21" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="18" font-weight="600" text-anchor="middle" fill="#A44513">输入</text>
+<text x="66" y="163.9" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="20" font-weight="600" text-anchor="middle" fill="#A44513">256</text>
+<polyline points="227,143 240.2,143" fill="none" stroke="#40596E" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="245,143 239,139.7 239,146.3" fill="#40596E"/>
+<rect x="135" y="108" width="90" height="70" rx="6" fill="#E0EFFD" stroke="#165A99" stroke-width="1.7"/>
+<text x="180" y="134.21" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="18" font-weight="600" text-anchor="middle" fill="#165A99">层 1</text>
+<text x="180" y="163.9" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="20" font-weight="600" text-anchor="middle" fill="#165A99">1,376</text>
+<polyline points="343,143 356.2,143" fill="none" stroke="#40596E" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="361,143 355,139.7 355,146.3" fill="#40596E"/>
+<rect x="251" y="108" width="90" height="70" rx="6" fill="#E0EFFD" stroke="#165A99" stroke-width="1.7"/>
+<text x="296" y="134.21" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="18" font-weight="600" text-anchor="middle" fill="#165A99">层 2</text>
+<text x="296" y="163.9" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="20" font-weight="600" text-anchor="middle" fill="#165A99">1,376</text>
+<rect x="367" y="108" width="90" height="70" rx="6" fill="#FFEBD5" stroke="#A44513" stroke-width="1.7"/>
+<text x="412" y="134.21" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="18" font-weight="600" text-anchor="middle" fill="#A44513">输出</text>
+<text x="412" y="163.9" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="20" font-weight="600" text-anchor="middle" fill="#A44513">256</text>
+<text x="240" y="215.56" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="19" font-weight="600" text-anchor="middle" fill="#173148">拆开一层 · 注意力 864 ＋ 前馈 512</text>
+<rect x="31" y="234" width="115.65" height="30" rx="2" fill="#165A99"/>
+<rect x="22" y="278" width="128" height="34" rx="7" fill="#E0EFFD"/>
+<text x="86" y="301.21" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="18" font-weight="600" text-anchor="middle" fill="#165A99">QKV 384</text>
+<rect x="147.65" y="234" width="37.88" height="30" rx="2" fill="#046859"/>
+<rect x="164" y="278" width="128" height="34" rx="7" fill="#DAF3E9"/>
+<text x="228" y="301.21" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="18" font-weight="600" text-anchor="middle" fill="#046859">打分 128</text>
+<rect x="186.53" y="234" width="28.16" height="30" rx="2" fill="#63429C"/>
+<rect x="306" y="278" width="128" height="34" rx="7" fill="#EFE9FC"/>
+<text x="370" y="301.21" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="18" font-weight="600" text-anchor="middle" fill="#63429C">归一 96</text>
+<rect x="215.7" y="234" width="37.88" height="30" rx="2" fill="#046859"/>
+<rect x="22" y="322" width="128" height="34" rx="7" fill="#DAF3E9"/>
+<text x="86" y="345.21" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="18" font-weight="600" text-anchor="middle" fill="#046859">取值 128</text>
+<rect x="254.58" y="234" width="37.88" height="30" rx="2" fill="#165A99"/>
+<rect x="164" y="322" width="128" height="34" rx="7" fill="#E0EFFD"/>
+<text x="228" y="345.21" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="18" font-weight="600" text-anchor="middle" fill="#165A99">输出 128</text>
+<rect x="293.47" y="234" width="154.53" height="30" rx="2" fill="#A44513"/>
+<rect x="306" y="322" width="128" height="34" rx="7" fill="#FFEBD5"/>
+<text x="370" y="345.21" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="18" font-weight="600" text-anchor="middle" fill="#A44513">前馈 512</text>
+<rect x="18" y="382.5" width="444" height="45" rx="7" fill="#DAF3E9"/>
+<text x="240" y="412.25" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="21" font-weight="600" text-anchor="middle" fill="#046859">256 + 2 × 1,376 + 256 = 3,264</text>
+</svg>

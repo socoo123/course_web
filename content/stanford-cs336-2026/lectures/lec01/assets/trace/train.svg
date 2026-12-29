@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="242" viewBox="0 0 920 242" role="img" aria-labelledby="title desc">
+<title id="title">训练出问题，先问到底是哪一步动了参数</title>
+<desc id="desc">先初始化，前向产生分数，损失给出学习信号，反向求梯度，优化器按步长更新；MoE 另有负载均衡问题。</desc>
+<g font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif">
+<rect x="0" y="0" width="920" height="242" rx="0" fill="#fcfdfb" stroke="none" stroke-width="0"/>
+<text x="24" y="35" font-size="22" fill="#173449" text-anchor="start" font-weight="600">basics()</text>
+<text x="895" y="35" font-size="18" fill="#476071" text-anchor="end" font-weight="400">事件重绘    /    step 193    /    行 303</text>
+<path d="M24 52 L896 52" fill="none" stroke="#cad8dc" stroke-width="1.5" stroke-linecap="round"/>
+<rect x="23" y="84" width="150.8" height="58" rx="7" fill="#edf2f4" stroke="#b5c8d1" stroke-width="1.6"/>
+<text x="98.4" y="120.14" font-size="21" fill="#2c4d5f" text-anchor="middle" font-weight="600">初始化</text>
+<path d="M177.8 113 L195.3 113" fill="none" stroke="#2c4d5f" stroke-width="2.5" stroke-linecap="round"/>
+<polygon points="199.8,113 190.8,118.04 190.8,107.96" fill="#2c4d5f"/>
+<rect x="203.8" y="84" width="150.8" height="58" rx="7" fill="#e8f2fb" stroke="#6a9fc7" stroke-width="1.6"/>
+<text x="279.2" y="120.14" font-size="21" fill="#185588" text-anchor="middle" font-weight="600">前向计算</text>
+<path d="M358.6 113 L376.1 113" fill="none" stroke="#2c4d5f" stroke-width="2.5" stroke-linecap="round"/>
+<polygon points="380.6,113 371.6,118.04 371.6,107.96" fill="#2c4d5f"/>
+<rect x="384.6" y="84" width="150.8" height="58" rx="7" fill="#e8f2fb" stroke="#6a9fc7" stroke-width="1.6"/>
+<text x="460" y="120.14" font-size="21" fill="#185588" text-anchor="middle" font-weight="600">损失</text>
+<path d="M539.4 113 L556.9 113" fill="none" stroke="#2c4d5f" stroke-width="2.5" stroke-linecap="round"/>
+<polygon points="561.4,113 552.4,118.04 552.4,107.96" fill="#2c4d5f"/>
+<rect x="565.4" y="84" width="150.8" height="58" rx="7" fill="#e8f2fb" stroke="#6a9fc7" stroke-width="1.6"/>
+<text x="640.8" y="120.14" font-size="21" fill="#185588" text-anchor="middle" font-weight="600">梯度</text>
+<path d="M720.2 113 L737.7 113" fill="none" stroke="#2c4d5f" stroke-width="2.5" stroke-linecap="round"/>
+<polygon points="742.2,113 733.2,118.04 733.2,107.96" fill="#2c4d5f"/>
+<rect x="746.2" y="84" width="150.8" height="58" rx="7" fill="#dff4ed" stroke="#4eaa95" stroke-width="1.6"/>
+<text x="821.6" y="120.14" font-size="21" fill="#076351" text-anchor="middle" font-weight="600">参数更新</text>
+<path d="M820 151 L820 202" fill="none" stroke="#076351" stroke-width="2" stroke-linecap="round"/>
+<path d="M820 202 L283 202" fill="none" stroke="#076351" stroke-width="2" stroke-linecap="round"/>
+<path d="M283 202 L283 155.5" fill="none" stroke="#076351" stroke-width="2.5" stroke-linecap="round"/>
+<polygon points="283,151 288.04,160 277.96,160" fill="#076351"/>
+<rect x="346" y="178" width="415" height="48" rx="7" fill="#fcfdfb" stroke="none" stroke-width="1.5"/>
+<text x="554" y="209" font-size="21" fill="#076351" text-anchor="middle" font-weight="400">下一批用更新后的权重</text>
+</g>
+</svg>

@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="400" viewBox="0 0 480 400" role="img" aria-labelledby="title desc" font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif">
+<title id="title">两份库存不同，训练量为什么要相同？ · 先锁定训练配置</title>
+<desc id="desc">两个版本都交给 1.71B 参数的模型，架构、序列长度 2048、分词器相同。若一边连模型也换了，哪一项起作用就难分清。</desc>
+<rect x="0" y="0" width="480" height="400" rx="0" fill="#ffffff" stroke="none" stroke-width="1.6"/>
+<text x="19" y="36.05" font-size="23" font-weight="650" fill="#19384d" text-anchor="start">同一次消融 · 只改数据版本</text>
+<polyline points="19,53 461,53" fill="none" stroke="#acbfca" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="25" y="74" width="205" height="51" rx="7" fill="#e4f0ff" stroke="#195eab" stroke-width="1.7"/>
+<text x="127.5" y="106.5" font-size="20" font-weight="650" fill="#195eab" text-anchor="middle">版本甲  ·  1.71B</text>
+<rect x="250" y="74" width="205" height="51" rx="7" fill="#ddf4ef" stroke="#00756d" stroke-width="1.7"/>
+<text x="352.5" y="106.5" font-size="20" font-weight="650" fill="#00756d" text-anchor="middle">版本乙  ·  1.71B</text>
+<text x="240" y="211.65" font-size="19" font-weight="650" fill="#19384d" text-anchor="middle">同一架构  /  同一分词器  /  序列长 2048</text>
+<rect x="15" y="346" width="450" height="43" rx="8" fill="#ddf4ef" stroke="none" stroke-width="1.6"/>
+<text x="240" y="373.65" font-size="19" font-weight="650" fill="#00756d" text-anchor="middle">参数量固定：每个模型均为 1.71B</text>
+</svg>

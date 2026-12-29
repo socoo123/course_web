@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="500" height="390" viewBox="0 0 500 390" role="img" aria-labelledby="ttl desc">
+<title id="ttl">两个投影，为什么不是同一个 W？ · 先看不配套的两行</title>
+<desc id="desc">图像是 (3, 4, 5)，文字是 (6, 8)。第一行还有第三个数，不能把原始两行直接做点积。</desc>
+<rect width="500" height="390" fill="#ffffff"/>
+<g font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-variant-numeric="tabular-nums">
+<text x="18" y="32.48" font-size="22" text-anchor="start" font-weight="650" fill="#1b354d">先投影，再单位化</text>
+<text x="482" y="30.78" font-size="17" text-anchor="end" font-weight="500" fill="#465d71">两个编码器</text>
+<polyline points="17,49 483,49" fill="none" stroke="#6e879e" stroke-linejoin="round" stroke-linecap="round" stroke-width="1"/>
+<text x="36" y="117.8" font-size="20" text-anchor="middle" font-weight="650" fill="#1b354d">图</text>
+<rect x="62" y="86.5" width="42" height="49" rx="6" fill="#1b354d" stroke="#1b354d" stroke-width="1.5"/>
+<text x="83" y="117.8" font-size="20" text-anchor="middle" font-weight="650" fill="#ffffff">3</text>
+<rect x="109" y="86.5" width="42" height="49" rx="6" fill="#1b354d" stroke="#1b354d" stroke-width="1.5"/>
+<text x="130" y="117.8" font-size="20" text-anchor="middle" font-weight="650" fill="#ffffff">4</text>
+<rect x="156" y="86.5" width="42" height="49" rx="6" fill="#1b354d" stroke="#1b354d" stroke-width="1.5"/>
+<text x="177" y="117.8" font-size="20" text-anchor="middle" font-weight="650" fill="#ffffff">5</text>
+<text x="36" y="225.8" font-size="20" text-anchor="middle" font-weight="650" fill="#473a9e">文</text>
+<rect x="62" y="194.5" width="42" height="49" rx="6" fill="#473a9e" stroke="#473a9e" stroke-width="1.5"/>
+<text x="83" y="225.8" font-size="20" text-anchor="middle" font-weight="650" fill="#ffffff">6</text>
+<rect x="109" y="194.5" width="42" height="49" rx="6" fill="#473a9e" stroke="#473a9e" stroke-width="1.5"/>
+<text x="130" y="225.8" font-size="20" text-anchor="middle" font-weight="650" fill="#ffffff">8</text>
+<rect x="156" y="194.5" width="42" height="49" rx="6" fill="#ffffff" stroke="#93a8bc" stroke-width="1.5" stroke-dasharray="6 5"/>
+<polyline points="168,210 186,228" fill="none" stroke="#bf3f58" stroke-linejoin="round" stroke-linecap="round" stroke-width="3"/>
+<polyline points="168,228 186,210" fill="none" stroke="#bf3f58" stroke-linejoin="round" stroke-linecap="round" stroke-width="3"/>
+<polyline points="235,83 235,249" fill="none" stroke="#bf3f58" stroke-linejoin="round" stroke-linecap="round" stroke-width="2" stroke-dasharray="6 5"/>
+<text x="359" y="138.48" font-size="22" text-anchor="middle" font-weight="650" fill="#96283c">宽度不同</text>
+<text x="359" y="191.12" font-size="18" text-anchor="middle" font-weight="500" fill="#465d71">不能直接点乘</text>
+<text x="252" y="308.48" font-size="22" text-anchor="middle" font-weight="650" fill="#1b354d">3 个数  ≠  2 个数</text>
+<rect x="18" y="339" width="464" height="42" rx="6" fill="#d7f5ed" stroke="#198579" stroke-width="1.5"/>
+<text x="250" y="366.46" font-size="19" text-anchor="middle" font-weight="650" fill="#076961">图有第三项，文字没有</text>
+</g>
+</svg>

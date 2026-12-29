@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 504 448" width="504" height="448" role="img" aria-labelledby="title desc">
+<title id="title">只收回答格的对数概率</title>
+<desc id="desc">换一组有不同长度的示例。上排 W 只有两步，下排 L 有四步。格内上下两行是当前和冻结参考在已有前缀下给目标词元的概率。</desc>
+<rect x="0" y="0" width="504" height="448" rx="0" fill="#FFFFFF"/>
+<rect x="1" y="1" width="502" height="446" rx="13" fill="#FFFFFF" stroke="#BBCFDE" stroke-width="1.6"/>
+<text x="21" y="39.94" text-anchor="start" font-size="23" font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-weight="600" fill="#17334B">只收回答格的对数概率</text>
+<rect x="403" y="15" width="80" height="34" rx="7" fill="#DDEEFF" stroke="#165B9C" stroke-width="1.6"/>
+<text x="443" y="38.21" text-anchor="middle" font-size="18" font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-weight="600" fill="#165B9C">全图</text>
+<line x1="20" y1="61" x2="484" y2="61" stroke="#BBCFDE" stroke-width="1.2" stroke-linecap="round"/>
+<text x="252" y="93.86" text-anchor="middle" font-size="17" font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-weight="600" fill="#485F74">每格：上为当前概率，下为冻结参考</text>
+<rect x="25" y="127" width="61" height="194" rx="7" fill="#EDF3F8" stroke="#485F74" stroke-width="1.6"/>
+<text x="55.5" y="229.87" text-anchor="middle" font-size="17" font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-weight="600" fill="#485F74">提示</text>
+<text x="106" y="165.21" text-anchor="middle" font-size="18" font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-weight="600" fill="#165B9C">W</text>
+<line x1="91" y1="186" x2="118.1" y2="186" stroke="#165B9C" stroke-width="2" stroke-linecap="round"/>
+<polygon points="123,186 116,181.66 116,190.34" fill="#165B9C"/>
+<rect x="125" y="118" width="76" height="96" rx="6" fill="#DDEEFF" stroke="#165B9C" stroke-width="1.6"/>
+<text x="163" y="141.87" text-anchor="middle" font-size="17" font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-weight="600" fill="#165B9C">待查</text>
+<line x1="132" y1="154" x2="194" y2="154" stroke="#165B9C" stroke-width="1.2" stroke-linecap="round"/>
+<text x="163" y="177.21" text-anchor="middle" font-size="18" font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-weight="400" fill="#165B9C">.4</text>
+<text x="163" y="203.21" text-anchor="middle" font-size="18" font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-weight="400" fill="#485F74">.2</text>
+<rect x="216" y="118" width="76" height="96" rx="6" fill="#DDEEFF" stroke="#165B9C" stroke-width="1.6"/>
+<text x="254" y="141.87" text-anchor="middle" font-size="17" font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-weight="600" fill="#165B9C">EOS</text>
+<line x1="223" y1="154" x2="285" y2="154" stroke="#165B9C" stroke-width="1.2" stroke-linecap="round"/>
+<text x="254" y="177.21" text-anchor="middle" font-size="18" font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-weight="400" fill="#165B9C">.5</text>
+<text x="254" y="203.21" text-anchor="middle" font-size="18" font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-weight="400" fill="#485F74">.5</text>
+<line x1="203" y1="166" x2="209.8" y2="166" stroke="#165B9C" stroke-width="1.8" stroke-linecap="round"/>
+<polygon points="214,166 208,162.28 208,169.72" fill="#165B9C"/>
+<rect x="307" y="118" width="76" height="96" rx="6" fill="#EDF3F8" stroke="#485F74" stroke-width="1.6"/>
+<text x="345" y="141.87" text-anchor="middle" font-size="17" font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-weight="600" fill="#485F74">PAD</text>
+<line x1="314" y1="154" x2="376" y2="154" stroke="#485F74" stroke-width="1.2" stroke-linecap="round"/>
+<text x="345" y="177.21" text-anchor="middle" font-size="18" font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-weight="400" fill="#485F74">—</text>
+<text x="345" y="203.21" text-anchor="middle" font-size="18" font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-weight="400" fill="#485F74">—</text>
+<line x1="312" y1="205" x2="377" y2="160" stroke="#63788D" stroke-width="2" stroke-linecap="round"/>
+<rect x="398" y="118" width="76" height="96" rx="6" fill="#EDF3F8" stroke="#485F74" stroke-width="1.6"/>
+<text x="436" y="141.87" text-anchor="middle" font-size="17" font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-weight="600" fill="#485F74">PAD</text>
+<line x1="405" y1="154" x2="467" y2="154" stroke="#485F74" stroke-width="1.2" stroke-linecap="round"/>
+<text x="436" y="177.21" text-anchor="middle" font-size="18" font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-weight="400" fill="#485F74">—</text>
+<text x="436" y="203.21" text-anchor="middle" font-size="18" font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-weight="400" fill="#485F74">—</text>
+<line x1="403" y1="205" x2="468" y2="160" stroke="#63788D" stroke-width="2" stroke-linecap="round"/>
+<text x="106" y="293.21" text-anchor="middle" font-size="18" font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-weight="600" fill="#604393">L</text>
+<line x1="91" y1="314" x2="118.1" y2="314" stroke="#604393" stroke-width="2" stroke-linecap="round"/>
+<polygon points="123,314 116,309.66 116,318.34" fill="#604393"/>
+<rect x="125" y="246" width="76" height="96" rx="6" fill="#F0E8FC" stroke="#604393" stroke-width="1.6"/>
+<text x="163" y="269.87" text-anchor="middle" font-size="17" font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-weight="600" fill="#604393">见</text>
+<line x1="132" y1="282" x2="194" y2="282" stroke="#604393" stroke-width="1.2" stroke-linecap="round"/>
+<text x="163" y="305.21" text-anchor="middle" font-size="18" font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-weight="400" fill="#604393">.4</text>
+<text x="163" y="331.21" text-anchor="middle" font-size="18" font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-weight="400" fill="#485F74">.4</text>
+<rect x="216" y="246" width="76" height="96" rx="6" fill="#F0E8FC" stroke="#604393" stroke-width="1.6"/>
+<text x="254" y="269.87" text-anchor="middle" font-size="17" font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-weight="600" fill="#604393">A17</text>
+<line x1="223" y1="282" x2="285" y2="282" stroke="#604393" stroke-width="1.2" stroke-linecap="round"/>
+<text x="254" y="305.21" text-anchor="middle" font-size="18" font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-weight="400" fill="#604393">.75</text>
+<text x="254" y="331.21" text-anchor="middle" font-size="18" font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-weight="400" fill="#485F74">.5</text>
+<line x1="203" y1="294" x2="209.8" y2="294" stroke="#604393" stroke-width="1.8" stroke-linecap="round"/>
+<polygon points="214,294 208,290.28 208,297.72" fill="#604393"/>
+<rect x="307" y="246" width="76" height="96" rx="6" fill="#F0E8FC" stroke="#604393" stroke-width="1.6"/>
+<text x="345" y="269.87" text-anchor="middle" font-size="17" font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-weight="600" fill="#604393">闭馆</text>
+<line x1="314" y1="282" x2="376" y2="282" stroke="#604393" stroke-width="1.2" stroke-linecap="round"/>
+<text x="345" y="305.21" text-anchor="middle" font-size="18" font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-weight="400" fill="#604393">.8</text>
+<text x="345" y="331.21" text-anchor="middle" font-size="18" font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-weight="400" fill="#485F74">.5</text>
+<line x1="294" y1="294" x2="300.8" y2="294" stroke="#604393" stroke-width="1.8" stroke-linecap="round"/>
+<polygon points="305,294 299,290.28 299,297.72" fill="#604393"/>
+<rect x="398" y="246" width="76" height="96" rx="6" fill="#F0E8FC" stroke="#604393" stroke-width="1.6"/>
+<text x="436" y="269.87" text-anchor="middle" font-size="17" font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-weight="600" fill="#604393">EOS</text>
+<line x1="405" y1="282" x2="467" y2="282" stroke="#604393" stroke-width="1.2" stroke-linecap="round"/>
+<text x="436" y="305.21" text-anchor="middle" font-size="18" font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-weight="400" fill="#604393">.625</text>
+<text x="436" y="331.21" text-anchor="middle" font-size="18" font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-weight="400" fill="#485F74">.5</text>
+<line x1="385" y1="294" x2="391.8" y2="294" stroke="#604393" stroke-width="1.8" stroke-linecap="round"/>
+<polygon points="396,294 390,290.28 390,297.72" fill="#604393"/>
+<text x="130" y="370.87" text-anchor="middle" font-size="17" font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-weight="600" fill="#165B9C">W   0.20 / 0.10</text>
+<text x="375" y="370.87" text-anchor="middle" font-size="17" font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-weight="600" fill="#604393">L   0.15 / 0.05</text>
+<line x1="216" y1="220" x2="291" y2="220" stroke="#056653" stroke-width="3" stroke-linecap="round"/>
+<line x1="398" y1="348" x2="473" y2="348" stroke="#056653" stroke-width="3" stroke-linecap="round"/>
+<rect x="18" y="388" width="468" height="44" rx="7" fill="#D8F3E9"/>
+<rect x="21" y="397" width="4" height="26" rx="2" fill="#056653"/>
+<text x="254" y="416.56" text-anchor="middle" font-size="19" font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-weight="600" fill="#056653">W 两个目标，L 四个；提示和 PAD 不计</text>
+</svg>

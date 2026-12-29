@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="400" viewBox="0 0 480 400" role="img" aria-labelledby="title desc">
+<title id="title">1 / 5　A 的尾块写满，池子也满</title><desc id="desc">A 占 1、2；B 的共块在 3，两个尾在 4 和 5。没有空块。B 后到，按这一版的顺序先抢占 B。</desc>
+<rect width="480" height="400" fill="#ffffff"/>
+<rect x="1" y="1" width="478" height="398" rx="12" fill="#f6f9fc" stroke="#c7d3df" stroke-width="1.6"/>
+<text x="21" y="36.48" fill="#172f47" text-anchor="start" font-size="22" font-weight="600" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif">先到 A，后到 B，C 等候</text>
+<text x="455" y="34.78" fill="#3a5066" text-anchor="end" font-size="17" font-weight="600" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif">GPU 共 5 块</text>
+<path d="M22 53 L458 53" fill="none" stroke="#bbcad8" stroke-width="1.4" stroke-linecap="round"/>
+<text x="25" y="86.12" fill="#172f47" text-anchor="start" font-size="18" font-weight="600" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif">GPU</text>
+<text x="65" y="113.78" fill="#3a5066" text-anchor="middle" font-size="17" font-weight="600" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif">1</text>
+<text x="152" y="113.78" fill="#3a5066" text-anchor="middle" font-size="17" font-weight="600" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif">2</text>
+<text x="239" y="113.78" fill="#3a5066" text-anchor="middle" font-size="17" font-weight="600" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif">3</text>
+<text x="326" y="113.78" fill="#3a5066" text-anchor="middle" font-size="17" font-weight="600" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif">4</text>
+<text x="413" y="113.78" fill="#3a5066" text-anchor="middle" font-size="17" font-weight="600" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif">5</text>
+<rect x="25" y="124" width="80" height="43" rx="4" fill="#e9e3ff" stroke="#7864b1" stroke-width="1.6"/>
+<text x="65" y="151.28" fill="#473783" text-anchor="middle" font-size="17" font-weight="600" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif">A</text>
+<rect x="112" y="124" width="80" height="43" rx="4" fill="#e9e3ff" stroke="#7864b1" stroke-width="1.6"/>
+<text x="152" y="151.28" fill="#473783" text-anchor="middle" font-size="17" font-weight="600" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif">A</text>
+<rect x="199" y="124" width="80" height="43" rx="4" fill="#cdf1e4" stroke="#25866e" stroke-width="1.6"/>
+<text x="239" y="151.28" fill="#075546" text-anchor="middle" font-size="17" font-weight="600" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif">B 共</text>
+<rect x="286" y="124" width="80" height="43" rx="4" fill="#daebff" stroke="#467eb8" stroke-width="1.6"/>
+<text x="326" y="151.28" fill="#124777" text-anchor="middle" font-size="17" font-weight="600" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif">B 甲</text>
+<rect x="373" y="124" width="80" height="43" rx="4" fill="#ffebc5" stroke="#ad6d19" stroke-width="1.6"/>
+<text x="413" y="151.28" fill="#804300" text-anchor="middle" font-size="17" font-weight="600" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif">B 乙</text>
+<text x="25" y="282.12" fill="#172f47" text-anchor="start" font-size="18" font-weight="600" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif">CPU</text>
+<rect x="197" y="253" width="80" height="43" rx="4" fill="#ffffff" stroke="#91a4b6" stroke-width="1.6" stroke-dasharray="5 4"/>
+<rect x="284" y="253" width="80" height="43" rx="4" fill="#ffffff" stroke="#91a4b6" stroke-width="1.6" stroke-dasharray="5 4"/>
+<rect x="371" y="253" width="80" height="43" rx="4" fill="#ffffff" stroke="#91a4b6" stroke-width="1.6" stroke-dasharray="5 4"/>
+<rect x="28" y="190" width="420" height="40" rx="6" fill="#ffded6" stroke="#bf5549" stroke-width="1.6"/>
+<text x="238" y="216.12" fill="#892e25" text-anchor="middle" font-size="18" font-weight="600" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif">A 还想领 1 块，空闲数是 0</text>
+<text x="320" y="324.78" fill="#3a5066" text-anchor="middle" font-size="17" font-weight="600" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif">B 两个分支共用 3</text>
+<rect x="20" y="349" width="440" height="38" rx="7" fill="#daebff" stroke="#467eb8" stroke-width="1.2"/>
+<text x="240" y="374.46" fill="#124777" text-anchor="middle" font-size="19" font-weight="600" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif">后到的 B 先被抢占</text>
+</svg>

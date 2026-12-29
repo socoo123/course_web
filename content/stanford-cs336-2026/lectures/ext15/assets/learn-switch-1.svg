@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="406" viewBox="0 0 480 406" role="img" aria-labelledby="title desc">
+<title id="title">CLIP 从配对得分学习</title>
+<desc id="desc">两条并行支路分别由图、文编码和投影组成，四个模块都有更新箭头，末端汇合成配对表。</desc>
+<rect width="480" height="406" fill="#ffffff"/>
+<g font-family="Arial, 'PingFang SC', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif">
+<rect x="17" y="14" width="6" height="23" rx="3" fill="#006557" stroke="#006557" stroke-width="0"/>
+<text x="33" y="32.656" fill="#142d42" font-size="22" font-weight="700" text-anchor="start">更新箭头接到哪儿？</text>
+<text x="462" y="31.916" fill="#43586b" font-size="17" font-weight="600" text-anchor="end">绿箭头表示可改</text>
+<line x1="18" y1="49" x2="462" y2="49" stroke="#acbdca" stroke-width="1.3" stroke-linecap="round"/>
+<rect x="20" y="76" width="112" height="44" rx="6" fill="#dbf6ec" stroke="#006557" stroke-width="1.6"/>
+<text x="76" y="104.264" fill="#006557" font-size="18" font-weight="700" text-anchor="middle">图像编码</text>
+<line x1="76" y1="156" x2="76" y2="130.85" stroke="#006557" stroke-width="3" stroke-linecap="round"/>
+<polygon points="76,125 80.95,134 71.05,134" fill="#006557"/>
+<text x="76" y="179.916" fill="#006557" font-size="17" font-weight="600" text-anchor="middle">更新</text>
+<line x1="139" y1="98" x2="157.15" y2="98" stroke="#154f8e" stroke-width="2.6" stroke-linecap="round"/>
+<polygon points="163,98 154,102.95 154,93.05" fill="#154f8e"/>
+<rect x="169" y="76" width="114" height="44" rx="6" fill="#dbf6ec" stroke="#006557" stroke-width="1.6"/>
+<text x="226" y="104.264" fill="#006557" font-size="18" font-weight="700" text-anchor="middle">图投影</text>
+<line x1="226" y1="156" x2="226" y2="130.85" stroke="#006557" stroke-width="3" stroke-linecap="round"/>
+<polygon points="226,125 230.95,134 221.05,134" fill="#006557"/>
+<text x="226" y="179.916" fill="#006557" font-size="17" font-weight="600" text-anchor="middle">更新</text>
+<line x1="291" y1="98" x2="346.611" y2="176.232" stroke="#154f8e" stroke-width="2.6" stroke-linecap="round"/>
+<polygon points="350,181 340.751,176.532 348.82,170.797" fill="#154f8e"/>
+<rect x="20" y="215" width="112" height="44" rx="6" fill="#dbf6ec" stroke="#006557" stroke-width="1.6"/>
+<text x="76" y="243.264" fill="#006557" font-size="18" font-weight="700" text-anchor="middle">文本编码</text>
+<line x1="76" y1="295" x2="76" y2="269.85" stroke="#006557" stroke-width="3" stroke-linecap="round"/>
+<polygon points="76,264 80.95,273 71.05,273" fill="#006557"/>
+<text x="76" y="318.916" fill="#006557" font-size="17" font-weight="600" text-anchor="middle">更新</text>
+<line x1="139" y1="237" x2="157.15" y2="237" stroke="#154f8e" stroke-width="2.6" stroke-linecap="round"/>
+<polygon points="163,237 154,241.95 154,232.05" fill="#154f8e"/>
+<rect x="169" y="215" width="114" height="44" rx="6" fill="#dbf6ec" stroke="#006557" stroke-width="1.6"/>
+<text x="226" y="243.264" fill="#006557" font-size="18" font-weight="700" text-anchor="middle">文投影</text>
+<line x1="226" y1="295" x2="226" y2="269.85" stroke="#006557" stroke-width="3" stroke-linecap="round"/>
+<polygon points="226,264 230.95,273 221.05,273" fill="#006557"/>
+<text x="226" y="318.916" fill="#006557" font-size="17" font-weight="600" text-anchor="middle">更新</text>
+<line x1="291" y1="237" x2="344.969" y2="204.985" stroke="#154f8e" stroke-width="2.6" stroke-linecap="round"/>
+<polygon points="350,202 344.785,210.849 339.734,202.335" fill="#154f8e"/>
+<rect x="354" y="154" width="108" height="75" rx="6" fill="#f0eafe" stroke="#614295" stroke-width="1.6"/>
+<text x="408" y="198.112" fill="#614295" font-size="19" font-weight="700" text-anchor="middle">配对表</text>
+<rect x="16" y="354" width="448" height="40" rx="7" fill="#dbf6ec" stroke="none" stroke-width="0"/>
+<text x="240" y="380.264" fill="#006557" font-size="18" font-weight="700" text-anchor="middle">CLIP：两个编码器和两条投影一起学</text>
+</g>
+</svg>

@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="500" height="420" viewBox="0 0 500 420" role="img" aria-labelledby="name detail" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+<title id="name">十兆参数，实际付几次训练费？</title><desc id="detail">以百万 FLOPs 为单位。近似把每个有效参数只前向记 2，带反向记 6。每一格都是同一个 10 M 块的调用。</desc>
+<rect x="0" y="0" width="500" height="420" rx="0" fill="#ffffff" stroke="none" stroke-width="0"/>
+<rect x="1" y="1" width="498" height="418" rx="12" fill="#ffffff" stroke="#c2d1df" stroke-width="1.5"/>
+<text x="22" y="37.59" fill="#162f49" text-anchor="start" font-weight="600" font-size="22">每格是一次调用，长度表示计算量</text>
+<text x="477" y="35.87" fill="#4e6378" text-anchor="end" font-weight="600" font-size="17">全图</text>
+<polyline points="22,56 478,56" fill="none" stroke="#c2d1df" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="24.0" y="76" width="12" height="12" rx="3" fill="#235d9f" stroke="#235d9f" stroke-width="0"/>
+<text x="43.0" y="87.86" fill="#235d9f" text-anchor="start" font-weight="600" font-size="17">只前向 · 20 M</text>
+<rect x="250.0" y="76" width="12" height="12" rx="3" fill="#6540a3" stroke="#6540a3" stroke-width="0"/>
+<text x="269.0" y="87.86" fill="#6540a3" text-anchor="start" font-weight="600" font-size="17">含反向 · 60 M</text>
+<text x="25" y="120.86" fill="#162f49" text-anchor="start" font-weight="600" font-size="17">误按一份权重</text>
+<text x="472" y="120.86" fill="#162f49" text-anchor="end" font-weight="600" font-size="17">60 M / 词元</text>
+<rect x="26" y="136" width="444" height="33" rx="4" fill="#f3f7fa" stroke="#c2d1df" stroke-width="1"/>
+<rect x="26" y="136" width="110.0" height="33" rx="3" fill="#eee7fb" stroke="#6540a3" stroke-width="1.6"/>
+<text x="81.5" y="157.52" fill="#6540a3" text-anchor="middle" font-weight="600" font-size="16">60</text>
+<text x="25" y="202.87" fill="#162f49" text-anchor="start" font-weight="600" font-size="17">四次都反向</text>
+<text x="472" y="202.87" fill="#162f49" text-anchor="end" font-weight="600" font-size="17">240 M / 词元</text>
+<rect x="26" y="218" width="444" height="33" rx="4" fill="#f3f7fa" stroke="#c2d1df" stroke-width="1"/>
+<rect x="26" y="218" width="110.0" height="33" rx="3" fill="#eee7fb" stroke="#6540a3" stroke-width="1.6"/>
+<text x="81.5" y="239.52" fill="#6540a3" text-anchor="middle" font-weight="600" font-size="16">60</text>
+<rect x="137.0" y="218" width="110.0" height="33" rx="3" fill="#eee7fb" stroke="#6540a3" stroke-width="1.6"/>
+<text x="192.5" y="239.52" fill="#6540a3" text-anchor="middle" font-weight="600" font-size="16">60</text>
+<rect x="248.0" y="218" width="110.0" height="33" rx="3" fill="#eee7fb" stroke="#6540a3" stroke-width="1.6"/>
+<text x="303.5" y="239.52" fill="#6540a3" text-anchor="middle" font-weight="600" font-size="16">60</text>
+<rect x="359.0" y="218" width="110.0" height="33" rx="3" fill="#eee7fb" stroke="#6540a3" stroke-width="1.6"/>
+<text x="414.5" y="239.52" fill="#6540a3" text-anchor="middle" font-weight="600" font-size="16">60</text>
+<text x="25" y="284.87" fill="#162f49" text-anchor="start" font-weight="600" font-size="17">只向后传两轮</text>
+<text x="472" y="284.87" fill="#162f49" text-anchor="end" font-weight="600" font-size="17">160 M / 词元</text>
+<rect x="26" y="300" width="444" height="33" rx="4" fill="#f3f7fa" stroke="#c2d1df" stroke-width="1"/>
+<rect x="26" y="300" width="36.0" height="33" rx="3" fill="#e1edfd" stroke="#235d9f" stroke-width="1.6"/>
+<text x="44.5" y="321.52" fill="#235d9f" text-anchor="middle" font-weight="600" font-size="16">20</text>
+<rect x="63.0" y="300" width="36.0" height="33" rx="3" fill="#e1edfd" stroke="#235d9f" stroke-width="1.6"/>
+<text x="81.5" y="321.52" fill="#235d9f" text-anchor="middle" font-weight="600" font-size="16">20</text>
+<rect x="100.0" y="300" width="110.0" height="33" rx="3" fill="#eee7fb" stroke="#6540a3" stroke-width="1.6"/>
+<text x="155.5" y="321.52" fill="#6540a3" text-anchor="middle" font-weight="600" font-size="16">60</text>
+<rect x="211.0" y="300" width="110.0" height="33" rx="3" fill="#eee7fb" stroke="#6540a3" stroke-width="1.6"/>
+<text x="266.5" y="321.52" fill="#6540a3" text-anchor="middle" font-weight="600" font-size="16">60</text>
+<rect x="20" y="358" width="460" height="42" rx="6" fill="#d6f3eb" stroke="#006e61" stroke-width="1.6"/>
+<text x="250.0" y="385.21" fill="#006e61" text-anchor="middle" font-weight="600" font-size="18">有效参数数的是每一次调用</text>
+</svg>

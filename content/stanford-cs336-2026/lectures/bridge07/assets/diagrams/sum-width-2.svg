@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="408" viewBox="0 0 480 408" role="img" aria-labelledby="title desc" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+<title id="title">2 / 5　两张合并，试写 FP16</title>
+<desc id="desc">第二段接到 80000，越过 65504。此时若写成 FP16，结果为正无穷。</desc>
+<rect x="0" y="0" width="480" height="408" rx="0" fill="#f8fbfd" stroke="none" stroke-width="1.6"/>
+<rect x="16" y="17" width="5" height="45" rx="2" fill="#00695f" stroke="none" stroke-width="1.6"/>
+<text x="34" y="34" font-size="22" fill="#162f49" text-anchor="start" font-weight="700">四组云的分数 · 每组 40000</text>
+<text x="34" y="60" font-size="17" fill="#415d73" text-anchor="start" font-weight="500">橙色虚线只标 FP16 最大有限数 65504</text>
+<rect x="40" y="122" width="99" height="34" rx="2" fill="#d8f3ed" stroke="#00695f" stroke-width="1.6"/>
+<text x="90" y="145" font-size="17" fill="#00695f" text-anchor="middle" font-weight="650">40000</text>
+<rect x="140" y="122" width="99" height="34" rx="2" fill="#ffeadb" stroke="#a43f1a" stroke-width="1.6"/>
+<text x="171" y="145" font-size="17" fill="#a43f1a" text-anchor="middle" font-weight="650">40000</text>
+<rect x="240" y="122" width="99" height="34" rx="2" fill="#ffffff" stroke="#9bb0be" stroke-width="1.6"/>
+<rect x="340" y="122" width="99" height="34" rx="2" fill="#ffffff" stroke="#9bb0be" stroke-width="1.6"/>
+<line x1="203.76" y1="110" x2="203.76" y2="164" stroke="#a43f1a" stroke-width="2.3" stroke-linecap="round" stroke-dasharray="4 4"/>
+<text x="203.76" y="102" font-size="16" fill="#a43f1a" text-anchor="middle" font-weight="500">65504</text>
+<text x="40" y="180" font-size="16" fill="#162f49" text-anchor="middle" font-weight="500">0</text>
+<text x="440" y="180" font-size="16" fill="#162f49" text-anchor="middle" font-weight="500">160000</text>
+<polyline points="240,189 240,212.6" stroke="#a43f1a" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<polyline points="235.76,209 240,217 244.24,209 235.76,209" stroke="#a43f1a" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" fill="#a43f1a"/>
+<rect x="149" y="221" width="182" height="41" rx="6" fill="#ffeadb" stroke="#a43f1a" stroke-width="1.6"/>
+<text x="240" y="248.055" font-size="19" fill="#a43f1a" text-anchor="middle" font-weight="650">FP16：+∞</text>
+<text x="240" y="318" font-size="19" fill="#a43f1a" text-anchor="middle" font-weight="500">想写入的是 80000</text>
+<rect x="14" y="354" width="452" height="42" rx="7" fill="#ffeadb" stroke="none" stroke-width="1.6"/>
+<text x="240" y="382" font-size="19" fill="#a43f1a" text-anchor="middle" font-weight="700">40000 × 2 ＝ 80000，写回上溢</text>
+</svg>

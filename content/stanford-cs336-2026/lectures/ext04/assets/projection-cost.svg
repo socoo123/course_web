@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 468 414" width="468" height="414" role="img" aria-labelledby="title desc">
+<title id="title">每次投影与两次核心乘法</title><desc id="desc">普通多头的四次投影各约 2.147 GFLOPs，打分和取值各约 8.590 GFLOPs。</desc>
+<g font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',sans-serif" style="font-variant-numeric:tabular-nums">
+<rect x="0" y="0" width="468" height="414" rx="0" fill="#ffffff" stroke="none" stroke-width="1.5"/>
+<text x="21" y="33" text-anchor="start" font-size="22" font-weight="650" fill="#142f46">两次配对，四次投影</text>
+<text x="447" y="32" text-anchor="end" font-size="17" font-weight="500" fill="#435e71">完整稠密前向</text>
+<path d="M21 48L447 48" stroke="#a3b6c6" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="22" y="79" text-anchor="start" font-size="18" font-weight="550" fill="#435e71">每一整格约 2.147 GFLOPs</text>
+<text x="25" y="120" text-anchor="start" font-size="18" font-weight="550" fill="#142f46">造 Q</text>
+<rect x="95" y="97" width="60" height="30" rx="4" fill="#dfedfc" stroke="#16599b" stroke-width="1.5"/>
+<text x="444" y="119" text-anchor="end" font-size="17" font-weight="550" fill="#16599b">2.147</text>
+<text x="25" y="161" text-anchor="start" font-size="18" font-weight="550" fill="#142f46">造 K</text>
+<rect x="95" y="138" width="60" height="30" rx="4" fill="#dfedfc" stroke="#16599b" stroke-width="1.5"/>
+<text x="444" y="160" text-anchor="end" font-size="17" font-weight="550" fill="#16599b">2.147</text>
+<text x="25" y="202" text-anchor="start" font-size="18" font-weight="550" fill="#142f46">造 V</text>
+<rect x="95" y="179" width="60" height="30" rx="4" fill="#dfedfc" stroke="#16599b" stroke-width="1.5"/>
+<text x="444" y="201" text-anchor="end" font-size="17" font-weight="550" fill="#16599b">2.147</text>
+<text x="25" y="243" text-anchor="start" font-size="18" font-weight="550" fill="#142f46">输出</text>
+<rect x="95" y="220" width="60" height="30" rx="4" fill="#dfedfc" stroke="#16599b" stroke-width="1.5"/>
+<text x="444" y="242" text-anchor="end" font-size="17" font-weight="550" fill="#16599b">2.147</text>
+<text x="25" y="284" text-anchor="start" font-size="18" font-weight="550" fill="#142f46">打分</text>
+<rect x="95" y="261" width="60" height="30" rx="4" fill="#ede7fc" stroke="#573da2" stroke-width="1.5"/>
+<rect x="161" y="261" width="60" height="30" rx="4" fill="#ede7fc" stroke="#573da2" stroke-width="1.5"/>
+<rect x="227" y="261" width="60" height="30" rx="4" fill="#ede7fc" stroke="#573da2" stroke-width="1.5"/>
+<rect x="293" y="261" width="60" height="30" rx="4" fill="#ede7fc" stroke="#573da2" stroke-width="1.5"/>
+<text x="444" y="283" text-anchor="end" font-size="17" font-weight="550" fill="#573da2">8.590</text>
+<text x="25" y="325" text-anchor="start" font-size="18" font-weight="550" fill="#142f46">取值</text>
+<rect x="95" y="302" width="60" height="30" rx="4" fill="#ede7fc" stroke="#573da2" stroke-width="1.5"/>
+<rect x="161" y="302" width="60" height="30" rx="4" fill="#ede7fc" stroke="#573da2" stroke-width="1.5"/>
+<rect x="227" y="302" width="60" height="30" rx="4" fill="#ede7fc" stroke="#573da2" stroke-width="1.5"/>
+<rect x="293" y="302" width="60" height="30" rx="4" fill="#ede7fc" stroke="#573da2" stroke-width="1.5"/>
+<text x="444" y="324" text-anchor="end" font-size="17" font-weight="550" fill="#573da2">8.590</text>
+<path d="M21 255L447 255" stroke="#a3b6c6" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M83 97H78V252H83M83 262H78V333H83" stroke="#086854" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="18" y="354" width="432" height="45" rx="6" fill="#d7f3e9" stroke="none" stroke-width="1.5"/>
+<text x="234" y="382.62" text-anchor="middle" font-size="18" font-weight="650" fill="#086854">8.59 + 17.18 ≈ 25.77 GFLOPs</text>
+</g>
+</svg>

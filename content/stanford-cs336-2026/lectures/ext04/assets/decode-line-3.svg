@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 468 414" width="468" height="414" role="img" aria-labelledby="title desc">
+<title id="title">3 / 4　换成有缓存的单步</title><desc id="desc">旧缓存有 2047 格，加上当前输入的一格，只有一行新查询读取 2048 格。</desc>
+<g font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',sans-serif" style="font-variant-numeric:tabular-nums">
+<rect x="0" y="0" width="468" height="414" rx="0" fill="#ffffff" stroke="none" stroke-width="1.5"/>
+<text x="21" y="33" text-anchor="start" font-size="22" font-weight="650" fill="#142f46">2048 格：整段和末行</text>
+<text x="447" y="32" text-anchor="end" font-size="17" font-weight="500" fill="#435e71">单样本 · 单头</text>
+<path d="M21 48L447 48" stroke="#a3b6c6" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="153" y="78" text-anchor="middle" font-size="18" font-weight="550" fill="#086854">键长 2048</text>
+<rect x="28" y="124" width="195" height="44" rx="6" fill="#dfedfc" stroke="none" stroke-width="1.5"/>
+<text x="125.5" y="152.12" text-anchor="middle" font-size="18" font-weight="650" fill="#16599b">旧 KV：2047 格</text>
+<rect x="234" y="124" width="72" height="44" rx="6" fill="#ede7fc" stroke="none" stroke-width="1.5"/>
+<text x="270" y="152.12" text-anchor="middle" font-size="18" font-weight="650" fill="#573da2">+ 1</text>
+<path d="M149 181L149 220.5" stroke="#573da2" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M149 225L144.5 216L153.5 216Z" stroke="#573da2" stroke-width="1" fill="#573da2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="31" y="236" width="242" height="13" rx="2" fill="#ede7fc" stroke="#573da2" stroke-width="2"/>
+<text x="150" y="286" text-anchor="middle" font-size="19" font-weight="550" fill="#573da2">这次只算一行</text>
+<text x="374" y="135" text-anchor="middle" font-size="19" font-weight="550" fill="#435e71">单步送入</text>
+<text x="374" y="183" text-anchor="middle" font-size="20" font-weight="550" fill="#142f46">1 格</text>
+<text x="374" y="231" text-anchor="middle" font-size="19" font-weight="550" fill="#435e71">有效配对</text>
+<text x="374" y="279" text-anchor="middle" font-size="20" font-weight="550" fill="#142f46">2,048</text>
+<rect x="18" y="354" width="432" height="45" rx="6" fill="#ede7fc" stroke="none" stroke-width="1.5"/>
+<text x="234" y="382.62" text-anchor="middle" font-size="18" font-weight="650" fill="#573da2">有旧缓存时，只为新输入算这一行</text>
+</g>
+</svg>

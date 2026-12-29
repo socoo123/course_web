@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="456" height="422" viewBox="0 0 456 422" role="img" aria-labelledby="ttl desc">
+<title id="ttl">两个输入都没问题，乘出来却越界了</title>
+<desc id="desc">两个 300 相乘等于 90000，超出 fp16 最大有限值 65504。上路回转 fp32 仍是无穷，下路直接用 fp32 算得 90000。</desc>
+<rect x="0" y="0" width="456" height="422" rx="12" fill="#F7FAFC"/>
+<rect x="18" y="18" width="5" height="43" rx="2" fill="#096A63"/>
+<text x="34" y="34.35" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif" font-size="21" font-weight="700" text-anchor="start" fill="#172F42">300 能装下，300 × 300 呢？</text>
+<text x="34" y="58.6" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif" font-size="16" font-weight="500" text-anchor="start" fill="#485F70">假设上排的矩阵乘法要交出 fp16 结果</text>
+<rect x="37.5" y="78" width="173" height="42" rx="7" fill="#096A63"/>
+<text x="124" y="105.65" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif" font-size="19" font-weight="700" text-anchor="middle" fill="#FFFFFF">fp32  ·  300</text>
+<polyline points="124,125 124,144.5" fill="none" stroke="#225D99" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="124,150 118.9,140 129.1,140" fill="#225D99"/>
+<rect x="44" y="154.5" width="160" height="37" rx="7" fill="#DDEDFD" stroke="#225D99" stroke-width="1.5"/>
+<text x="124" y="179.3" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif" font-size="18" font-weight="700" text-anchor="middle" fill="#225D99">fp16  ·  300</text>
+<rect x="240.5" y="78" width="173" height="42" rx="7" fill="#096A63"/>
+<text x="327" y="105.65" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif" font-size="19" font-weight="700" text-anchor="middle" fill="#FFFFFF">fp32  ·  300</text>
+<polyline points="327,125 327,144.5" fill="none" stroke="#225D99" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="327,150 321.9,140 332.1,140" fill="#225D99"/>
+<rect x="247" y="154.5" width="160" height="37" rx="7" fill="#DDEDFD" stroke="#225D99" stroke-width="1.5"/>
+<text x="327" y="179.3" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif" font-size="18" font-weight="700" text-anchor="middle" fill="#225D99">fp16  ·  300</text>
+<text x="225" y="181.4" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif" font-size="24" font-weight="700" text-anchor="middle" fill="#172F42">×</text>
+<polyline points="22,208 432,208" fill="none" stroke="#B4C6D1" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="226,185 226,210.5" fill="none" stroke="#AB3433" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="226,216 220.9,206 231.1,206" fill="#AB3433"/>
+<rect x="24.5" y="221.5" width="233" height="47" rx="7" fill="#AB3433"/>
+<text x="141" y="251.65" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif" font-size="19" font-weight="700" text-anchor="middle" fill="#FFFFFF">fp16    90,000 → ∞</text>
+<polyline points="265,245 295.5,245" fill="none" stroke="#AB3433" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="301,245 291,250.1 291,239.9" fill="#AB3433"/>
+<rect x="308" y="221.5" width="124" height="47" rx="7" fill="#FFE2DC" stroke="#AB3433" stroke-width="1.5"/>
+<text x="370" y="251.65" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif" font-size="19" font-weight="700" text-anchor="middle" fill="#AB3433">fp32   ∞</text>
+<polyline points="32,99 12,99 12,318 30.5,318" fill="none" stroke="#096A63" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="36,318 26,323.1 26,312.9" fill="#096A63"/>
+<polyline points="419,99 444,99 444,318 423.5,318" fill="none" stroke="#096A63" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="418,318 428,312.9 428,323.1" fill="#096A63"/>
+<rect x="42" y="296" width="370" height="44" rx="7" fill="#096A63"/>
+<text x="227" y="324.65" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif" font-size="19" font-weight="700" text-anchor="middle" fill="#FFFFFF">fp32    300 × 300 = 90,000</text>
+<rect x="15" y="366" width="426" height="42" rx="7" fill="#D6F2EB"/>
+<text x="228" y="393.3" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif" font-size="18" font-weight="700" text-anchor="middle" fill="#096A63">保住乘积，要在输出越界前选对精度</text>
+</svg>

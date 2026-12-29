@@ -1,40 +1,46 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 670" role="img" aria-labelledby="title desc">
-  <title id="title">局部槽位不等于逻辑位置</title>
-  <desc id="desc">先处理逻辑位置0到3，再追加一个token。新增token在当前张量中的槽位是0，但逻辑位置是4。对位置1的旧key，正确的key减query位移是负3；只把新增query重置到0会得到正1。共同平移两边才能保持位移。</desc>
-  <style>
-    :root { color-scheme: light dark; }
-    text { font-family: system-ui, -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; fill: var(--fg, currentColor); }
-    .title { font-size: 27px; font-weight: 700; }
-    .heading { font-size: 24px; font-weight: 650; }
-    .label { font-size: 23px; }
-    .detail { font-size: 22px; }
-    .card, .cell { fill: none; stroke: var(--fg, currentColor); stroke-width: 1.6; }
-    .accent { stroke: var(--accent, currentColor); stroke-width: 2.4; stroke-dasharray: 5 3; fill: none; }
-    .rule { stroke: var(--fg, currentColor); stroke-width: 1.4; }
-  </style>
-  <text class="title" x="24" y="40">同一个token，有不同编号</text>
-  <text class="detail" x="24" y="77">示例：已有4个位置，再追加1个token</text>
-  <rect class="card" x="20" y="100" width="520" height="150" rx="12"/>
-  <text class="heading" x="38" y="135">已经处理的前缀</text>
-  <text class="label" x="38" y="187">逻辑位置</text>
-  <rect class="cell" x="172" y="158" width="66" height="44" rx="6"/>
-  <rect class="accent" x="244" y="158" width="66" height="44" rx="6"/>
-  <rect class="cell" x="316" y="158" width="66" height="44" rx="6"/>
-  <rect class="cell" x="388" y="158" width="66" height="44" rx="6"/>
-  <text class="label" x="198" y="188">0</text>
-  <text class="label" x="270" y="188">1</text>
-  <text class="label" x="342" y="188">2</text>
-  <text class="label" x="414" y="188">3</text>
-  <text class="detail" x="38" y="232">取逻辑位置1的旧key作为比较对象</text>
-  <rect class="card" x="20" y="270" width="520" height="158" rx="12"/>
-  <text class="heading" x="38" y="307">当前只输入新增token</text>
-  <text class="label" x="38" y="353">张量槽位：0</text>
-  <text class="label" x="280" y="353">逻辑位置：4</text>
-  <text class="detail" x="38" y="398">缓存存在哪个槽位，不定义它的位置ID</text>
-  <rect class="card" x="20" y="448" width="520" height="150" rx="12"/>
-  <text class="heading" x="38" y="485">检查 key位置 − query位置</text>
-  <text class="label" x="38" y="527">正确：1 − 4 = −3</text>
-  <text class="label" x="38" y="570">只重置query：1 − 0 = 1（不一致）</text>
-  <line class="rule" x1="24" y1="618" x2="536" y2="618"/>
-  <text class="detail" x="24" y="653">两边共同平移才保留相对位移。</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 468 414" width="468" height="414" role="img" aria-labelledby="title desc">
+<title id="title">局部槽和记录里的位置</title><desc id="desc">短前缀甲蓝，长前缀甲蓝乙红。新块都只有槽 0，接回记录则分别占位置 2、4。</desc>
+<g font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',sans-serif" style="font-variant-numeric:tabular-nums">
+<rect x="0" y="0" width="468" height="414" rx="0" fill="#ffffff" stroke="none" stroke-width="1.5"/>
+<text x="21" y="33" text-anchor="start" font-size="22" font-weight="650" fill="#142f46">同一列的两个「问」</text>
+<text x="447" y="32" text-anchor="end" font-size="17" font-weight="500" fill="#435e71">位置从 0 数</text>
+<path d="M21 48L447 48" stroke="#a3b6c6" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="35" y="111" text-anchor="middle" font-size="20" font-weight="550" fill="#142f46">短</text>
+<rect x="56" y="79" width="124" height="54" rx="6" fill="none" stroke="#a3b6c6" stroke-width="1.4" stroke-dasharray="5 4"/>
+<rect x="61" y="85" width="52" height="42" rx="6" fill="#d7f3e9" stroke="none" stroke-width="1.5"/>
+<text x="87" y="112.8" text-anchor="middle" font-size="20" font-weight="650" fill="#086854">甲</text>
+<text x="87" y="151" text-anchor="middle" font-size="18" font-weight="550" fill="#435e71">0</text>
+<rect x="123" y="85" width="52" height="42" rx="6" fill="#dfedfc" stroke="none" stroke-width="1.5"/>
+<text x="149" y="112.8" text-anchor="middle" font-size="20" font-weight="650" fill="#16599b">蓝</text>
+<text x="149" y="151" text-anchor="middle" font-size="18" font-weight="550" fill="#435e71">1</text>
+<rect x="185" y="85" width="52" height="42" rx="6" fill="#ede7fc" stroke="none" stroke-width="1.5"/>
+<text x="211" y="112.8" text-anchor="middle" font-size="20" font-weight="650" fill="#573da2">问</text>
+<text x="211" y="151" text-anchor="middle" font-size="19" font-weight="550" fill="#573da2">2</text>
+<path d="M418 101L246.5 101" stroke="#573da2" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M242 101L251 96.5L251 105.5Z" stroke="#573da2" stroke-width="1" fill="#573da2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="446" y="70" text-anchor="end" font-size="17" font-weight="550" fill="#573da2">新块槽 0</text>
+<text x="35" y="238" text-anchor="middle" font-size="20" font-weight="550" fill="#142f46">长</text>
+<rect x="56" y="206" width="248" height="54" rx="6" fill="none" stroke="#a3b6c6" stroke-width="1.4" stroke-dasharray="5 4"/>
+<rect x="61" y="212" width="52" height="42" rx="6" fill="#d7f3e9" stroke="none" stroke-width="1.5"/>
+<text x="87" y="239.8" text-anchor="middle" font-size="20" font-weight="650" fill="#086854">甲</text>
+<text x="87" y="278" text-anchor="middle" font-size="18" font-weight="550" fill="#435e71">0</text>
+<rect x="123" y="212" width="52" height="42" rx="6" fill="#dfedfc" stroke="none" stroke-width="1.5"/>
+<text x="149" y="239.8" text-anchor="middle" font-size="20" font-weight="650" fill="#16599b">蓝</text>
+<text x="149" y="278" text-anchor="middle" font-size="18" font-weight="550" fill="#435e71">1</text>
+<rect x="185" y="212" width="52" height="42" rx="6" fill="#eff4f8" stroke="none" stroke-width="1.5"/>
+<text x="211" y="239.8" text-anchor="middle" font-size="20" font-weight="650" fill="#142f46">乙</text>
+<text x="211" y="278" text-anchor="middle" font-size="18" font-weight="550" fill="#435e71">2</text>
+<rect x="247" y="212" width="52" height="42" rx="6" fill="#ffebe5" stroke="none" stroke-width="1.5"/>
+<text x="273" y="239.8" text-anchor="middle" font-size="20" font-weight="650" fill="#a43520">红</text>
+<text x="273" y="278" text-anchor="middle" font-size="18" font-weight="550" fill="#435e71">3</text>
+<rect x="309" y="212" width="52" height="42" rx="6" fill="#ede7fc" stroke="none" stroke-width="1.5"/>
+<text x="335" y="239.8" text-anchor="middle" font-size="20" font-weight="650" fill="#573da2">问</text>
+<text x="335" y="278" text-anchor="middle" font-size="19" font-weight="550" fill="#573da2">4</text>
+<path d="M418 228L370.5 228" stroke="#573da2" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M366 228L375 223.5L375 232.5Z" stroke="#573da2" stroke-width="1" fill="#573da2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="446" y="197" text-anchor="end" font-size="17" font-weight="550" fill="#573da2">新块槽 0</text>
+<text x="231" y="314" text-anchor="middle" font-size="19" font-weight="550" fill="#435e71">格下方是各自记录里的位置号</text>
+<rect x="18" y="354" width="432" height="45" rx="6" fill="#ede7fc" stroke="none" stroke-width="1.5"/>
+<text x="234" y="382.96" text-anchor="middle" font-size="19" font-weight="650" fill="#573da2">同一个槽 0，接在位置 2 和 4</text>
+</g>
 </svg>

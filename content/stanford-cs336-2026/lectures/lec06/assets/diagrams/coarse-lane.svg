@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 386" width="460" height="386" role="img" aria-labelledby="name detail">
+<title id="name">上下两半合成一块</title><desc id="detail">固定版 GELU 的一块有 1,024 项。先把每 4 项画成一小格，只放大最左两组和最右一组，省略号中还有同样的组。</desc>
+<g font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',sans-serif" style="font-variant-numeric:tabular-nums">
+<rect x="0" y="0" width="460" height="386" rx="14" fill="#fafbfd" />
+<text x="20" y="36.05" text-anchor="start" font-size="23" font-weight="700" fill="#192e43">同一块的上下两半</text>
+<text x="440" y="33.95" text-anchor="end" font-size="17" font-weight="500" fill="#506579">每格 4 个数</text>
+<text x="20" y="74.3" text-anchor="start" font-size="18" font-weight="500" fill="#506579">线程</text>
+<text x="99" y="74.65" text-anchor="middle" font-size="19" font-weight="650" fill="#192e43">0</text>
+<text x="216" y="74.65" text-anchor="middle" font-size="19" font-weight="650" fill="#192e43">1</text>
+<text x="379" y="74.65" text-anchor="middle" font-size="19" font-weight="650" fill="#192e43">127</text>
+<text x="14" y="129.3" text-anchor="start" font-size="18" font-weight="500" fill="#506579">上</text>
+<rect x="44.5" y="99.5" width="109" height="47" rx="6" fill="#2157a6" />
+<text x="99" y="129.3" text-anchor="middle" font-size="18" font-weight="650" fill="#ffffff">0–3</text>
+<rect x="161.5" y="99.5" width="109" height="47" rx="6" fill="#2157a6" />
+<text x="216" y="129.3" text-anchor="middle" font-size="18" font-weight="650" fill="#ffffff">4–7</text>
+<rect x="321.5" y="99.5" width="115" height="47" rx="6" fill="#2157a6" />
+<text x="379" y="129.3" text-anchor="middle" font-size="18" font-weight="650" fill="#ffffff">508–511</text>
+<text x="298" y="130.35" text-anchor="middle" font-size="21" font-weight="500" fill="#506579">…</text>
+<text x="14" y="233.3" text-anchor="start" font-size="18" font-weight="500" fill="#506579">下</text>
+<rect x="44.5" y="203.5" width="109" height="47" rx="6" fill="#6541a2" />
+<text x="99" y="233.3" text-anchor="middle" font-size="18" font-weight="650" fill="#ffffff">512–515</text>
+<rect x="161.5" y="203.5" width="109" height="47" rx="6" fill="#6541a2" />
+<text x="216" y="233.3" text-anchor="middle" font-size="18" font-weight="650" fill="#ffffff">516–519</text>
+<rect x="321.5" y="203.5" width="115" height="47" rx="6" fill="#6541a2" />
+<text x="379" y="233.3" text-anchor="middle" font-size="18" font-weight="650" fill="#ffffff">1020–1023</text>
+<text x="298" y="234.35" text-anchor="middle" font-size="21" font-weight="500" fill="#506579">…</text>
+<line x1="99" y1="155" x2="99" y2="190" stroke="#006b5e" stroke-width="3" stroke-linecap="round"/>
+<polygon points="99,196 104.7,186 93.3,186" fill="#006b5e"/>
+<line x1="216" y1="155" x2="216" y2="190" stroke="#006b5e" stroke-width="3" stroke-linecap="round"/>
+<polygon points="216,196 221.7,186 210.3,186" fill="#006b5e"/>
+<line x1="379" y1="155" x2="379" y2="190" stroke="#006b5e" stroke-width="3" stroke-linecap="round"/>
+<polygon points="379,196 384.7,186 373.3,186" fill="#006b5e"/>
+<text x="230" y="295.35" text-anchor="middle" font-size="21" font-weight="650" fill="#192e43">128 条线程独立取两组</text>
+<text x="230" y="364" text-anchor="middle" font-size="20" font-weight="650" fill="#006b5e">线程号 × 4，再加 0 或 512</text>
+</g>
+</svg>

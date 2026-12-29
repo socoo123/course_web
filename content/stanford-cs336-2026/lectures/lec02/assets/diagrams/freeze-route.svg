@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="456" height="422" viewBox="0 0 456 422" role="img" aria-labelledby="ttl desc">
+<title id="ttl">不给 q 写梯度，不等于拆掉通往 p 的路</title>
+<desc id="desc">冻结 q 时，梯度仍穿过乘 4 这一步到达 p，值为 8；把整个第二步放进 no_grad 时，结果 24 不能沿此路回传。</desc>
+<rect x="0" y="0" width="456" height="422" rx="12" fill="#F7FAFC"/>
+<rect x="18" y="18" width="5" height="43" rx="2" fill="#096A63"/>
+<text x="34" y="34.35" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif" font-size="21" font-weight="700" text-anchor="start" fill="#172F42">同样得到 24，哪条路能传到 p？</text>
+<text x="34" y="58.6" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif" font-size="16" font-weight="500" text-anchor="start" fill="#485F70">输入固定为 2，要学习 p = 3，不更新 q = 4</text>
+<text x="21" y="92.3" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif" font-size="18" font-weight="700" text-anchor="start" fill="#172F42">只冻结 q</text>
+<text x="433" y="91.6" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif" font-size="16" font-weight="500" text-anchor="end" fill="#485F70">q.grad：空</text>
+<rect x="25" y="108.5" width="68" height="39" rx="7" fill="#D6F2EB" stroke="#096A63" stroke-width="1.5"/>
+<text x="59" y="135.35" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif" font-size="21" font-weight="700" text-anchor="middle" fill="#096A63">2</text>
+<polyline points="100,128 180.5,128" fill="none" stroke="#485F70" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="186,128 176,133.1 176,122.9" fill="#485F70"/>
+<text x="143" y="117.95" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif" font-size="17" font-weight="700" text-anchor="middle" fill="#172F42">× p</text>
+<rect x="193" y="108.5" width="68" height="39" rx="7" fill="#D6F2EB" stroke="#096A63" stroke-width="1.5"/>
+<text x="227" y="135.35" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif" font-size="21" font-weight="700" text-anchor="middle" fill="#096A63">6</text>
+<polyline points="268,128 348.5,128" fill="none" stroke="#485F70" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="354,128 344,133.1 344,122.9" fill="#485F70"/>
+<text x="311" y="117.95" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif" font-size="17" font-weight="700" text-anchor="middle" fill="#172F42">× q</text>
+<rect x="361" y="108.5" width="68" height="39" rx="7" fill="#DDEDFD" stroke="#225D99" stroke-width="1.5"/>
+<text x="395" y="135.35" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif" font-size="21" font-weight="700" text-anchor="middle" fill="#225D99">24</text>
+<polyline points="393,174 257.5,174" fill="none" stroke="#624598" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="252,174 262,168.9 262,179.1" fill="#624598"/>
+<rect x="204.5" y="157" width="45" height="34" rx="7" fill="#624598"/>
+<text x="227" y="180.3" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif" font-size="18" font-weight="700" text-anchor="middle" fill="#FFFFFF">4</text>
+<polyline points="197,174 157.5,174" fill="none" stroke="#624598" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="152,174 162,168.9 162,179.1" fill="#624598"/>
+<rect x="22.5" y="157" width="123" height="34" rx="7" fill="#624598"/>
+<text x="84" y="179.95" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif" font-size="17" font-weight="700" text-anchor="middle" fill="#FFFFFF">p.grad: 8</text>
+<polyline points="22,201 434,201" fill="none" stroke="#B4C6D1" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="21" y="239.3" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif" font-size="18" font-weight="700" text-anchor="start" fill="#172F42">乘 q 时关闭记录</text>
+<text x="433" y="238.6" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif" font-size="16" font-weight="500" text-anchor="end" fill="#485F70">q.grad：空</text>
+<rect x="25" y="255.5" width="68" height="39" rx="7" fill="#D6F2EB" stroke="#096A63" stroke-width="1.5"/>
+<text x="59" y="282.35" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif" font-size="21" font-weight="700" text-anchor="middle" fill="#096A63">2</text>
+<polyline points="100,275 180.5,275" fill="none" stroke="#485F70" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="186,275 176,280.1 176,269.9" fill="#485F70"/>
+<text x="143" y="264.95" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif" font-size="17" font-weight="700" text-anchor="middle" fill="#172F42">× p</text>
+<rect x="193" y="255.5" width="68" height="39" rx="7" fill="#D6F2EB" stroke="#096A63" stroke-width="1.5"/>
+<text x="227" y="282.35" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif" font-size="21" font-weight="700" text-anchor="middle" fill="#096A63">6</text>
+<polyline points="268,275 348.5,275" fill="none" stroke="#485F70" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="354,275 344,280.1 344,269.9" fill="#485F70"/>
+<text x="311" y="264.95" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif" font-size="17" font-weight="700" text-anchor="middle" fill="#172F42">× q</text>
+<rect x="361" y="255.5" width="68" height="39" rx="7" fill="#DDEDFD" stroke="#225D99" stroke-width="1.5"/>
+<text x="395" y="282.35" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif" font-size="21" font-weight="700" text-anchor="middle" fill="#225D99">24</text>
+<polyline points="393,321 233,321" fill="none" stroke="#485F70" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 5"/>
+<polyline points="303,311 323,331" fill="none" stroke="#AB3433" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="323,311 303,331" fill="none" stroke="#AB3433" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="22.5" y="304" width="135" height="34" rx="7" fill="#FFE2DC" stroke="#AB3433" stroke-width="1.5"/>
+<text x="90" y="326.95" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif" font-size="17" font-weight="700" text-anchor="middle" fill="#AB3433">到不了 p</text>
+<rect x="15" y="366" width="426" height="42" rx="7" fill="#D6F2EB"/>
+<text x="228" y="393.3" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif" font-size="18" font-weight="700" text-anchor="middle" fill="#096A63">冻结参数与断开记录不同</text>
+</svg>

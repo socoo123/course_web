@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 406" width="480" height="406" role="img" aria-labelledby="title desc">
+<title id="title">35 毫秒，C 还在等</title>
+<desc id="desc">A、B 共享 P0，分别独占 P2 和 P1，P3 到 P5 空闲。</desc>
+<rect width="480" height="406" fill="#ffffff"/>
+<g font-family="-apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif">
+<text x="18" y="32.7" font-size="22" font-weight="730" fill="#172f49" text-anchor="start">六块池的占用</text>
+<text x="461" y="31.95" font-size="17" font-weight="550" fill="#435972" text-anchor="end">35 ms</text>
+<line x1="18" y1="49" x2="462" y2="49" stroke="#a7b8c9" stroke-width="1.3" stroke-linecap="round"/>
+<text x="39" y="86.3" font-size="18" font-weight="680" fill="#172f49" text-anchor="middle">P0</text>
+<rect x="78" y="64" width="53" height="33" rx="5" fill="#ceddeb" stroke="#50647a" stroke-width="1.4"/>
+<text x="104.5" y="87.15" font-size="19" font-weight="650" fill="#172f49" text-anchor="middle">小</text>
+<rect x="137" y="64" width="53" height="33" rx="5" fill="#ceddeb" stroke="#50647a" stroke-width="1.4"/>
+<text x="163.5" y="87.15" font-size="19" font-weight="650" fill="#172f49" text-anchor="middle">满</text>
+<rect x="196" y="64" width="53" height="33" rx="5" fill="#ceddeb" stroke="#50647a" stroke-width="1.4"/>
+<text x="222.5" y="87.15" font-size="19" font-weight="650" fill="#172f49" text-anchor="middle">要</text>
+<rect x="255" y="64" width="53" height="33" rx="5" fill="#ceddeb" stroke="#50647a" stroke-width="1.4"/>
+<text x="281.5" y="87.15" font-size="19" font-weight="650" fill="#172f49" text-anchor="middle">热</text>
+<text x="330" y="87.3" font-size="18" font-weight="670" fill="#50647a" text-anchor="start">A、B</text>
+<text x="39" y="132.3" font-size="18" font-weight="680" fill="#172f49" text-anchor="middle">P1</text>
+<rect x="78" y="110" width="53" height="33" rx="5" fill="#a9e8d9" stroke="#006a60" stroke-width="1.4"/>
+<text x="104.5" y="133.15" font-size="19" font-weight="650" fill="#172f49" text-anchor="middle">茶</text>
+<rect x="137" y="110" width="53" height="33" rx="5" fill="#a9e8d9" stroke="#006a60" stroke-width="1.4"/>
+<text x="163.5" y="133.15" font-size="19" font-weight="650" fill="#172f49" text-anchor="middle">吗</text>
+<rect x="196" y="110" width="53" height="33" rx="5" fill="#a9e8d9" stroke="#006a60" stroke-width="1.4"/>
+<text x="222.5" y="133.15" font-size="19" font-weight="650" fill="#172f49" text-anchor="middle">不</text>
+<rect x="255" y="110" width="53" height="33" rx="5" fill="#ffffff" stroke="#a7b8c9" stroke-width="1.5" stroke-dasharray="4 3"/>
+<text x="281.5" y="132.45" font-size="17" font-weight="550" fill="#435972" text-anchor="middle">空</text>
+<text x="330" y="133.3" font-size="18" font-weight="670" fill="#006a60" text-anchor="start">B</text>
+<text x="39" y="178.3" font-size="18" font-weight="680" fill="#172f49" text-anchor="middle">P2</text>
+<rect x="78" y="156" width="53" height="33" rx="5" fill="#bbd9ff" stroke="#1d539f" stroke-width="1.4"/>
+<text x="104.5" y="179.15" font-size="19" font-weight="650" fill="#172f49" text-anchor="middle">茶</text>
+<rect x="137" y="156" width="53" height="33" rx="5" fill="#bbd9ff" stroke="#1d539f" stroke-width="1.4"/>
+<text x="163.5" y="179.15" font-size="19" font-weight="650" fill="#172f49" text-anchor="middle">吗</text>
+<rect x="196" y="156" width="53" height="33" rx="5" fill="#bbd9ff" stroke="#1d539f" stroke-width="1.4"/>
+<text x="222.5" y="179.15" font-size="19" font-weight="650" fill="#172f49" text-anchor="middle">她</text>
+<rect x="255" y="156" width="53" height="33" rx="5" fill="#ffffff" stroke="#a7b8c9" stroke-width="1.5" stroke-dasharray="4 3"/>
+<text x="281.5" y="178.45" font-size="17" font-weight="550" fill="#435972" text-anchor="middle">空</text>
+<text x="330" y="179.3" font-size="18" font-weight="670" fill="#1d539f" text-anchor="start">A</text>
+<text x="39" y="224.3" font-size="18" font-weight="680" fill="#172f49" text-anchor="middle">P3</text>
+<rect x="78" y="202" width="230" height="33" rx="5" fill="#ffffff" stroke="#a7b8c9" stroke-width="1.6" stroke-dasharray="5 5"/>
+<text x="330" y="224.95" font-size="17" font-weight="550" fill="#435972" text-anchor="start">空闲块</text>
+<text x="39" y="270.3" font-size="18" font-weight="680" fill="#172f49" text-anchor="middle">P4</text>
+<rect x="78" y="248" width="230" height="33" rx="5" fill="#ffffff" stroke="#a7b8c9" stroke-width="1.6" stroke-dasharray="5 5"/>
+<text x="330" y="270.95" font-size="17" font-weight="550" fill="#435972" text-anchor="start">空闲块</text>
+<text x="39" y="316.3" font-size="18" font-weight="680" fill="#172f49" text-anchor="middle">P5</text>
+<rect x="78" y="294" width="230" height="33" rx="5" fill="#ffffff" stroke="#a7b8c9" stroke-width="1.6" stroke-dasharray="5 5"/>
+<text x="330" y="316.95" font-size="17" font-weight="550" fill="#435972" text-anchor="start">空闲块</text>
+<rect x="15" y="355" width="450" height="40" rx="7" fill="#ede9ff" stroke="none" stroke-width="0"/>
+<text x="240" y="381.65" font-size="19" font-weight="680" fill="#5842a1" text-anchor="middle">填 10 格，空闲 3 块</text>
+</g>
+</svg>

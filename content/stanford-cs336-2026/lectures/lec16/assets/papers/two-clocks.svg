@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 400" width="480" height="400" role="img" aria-labelledby="title desc" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+<title id="title">版本号是编者演示 · Math 的两层循环分别刷新什么？</title><desc id="desc">圆点沿着更新顺序前进。旧策略跟着采样批走，参考策略跟着外层迭代走。这里特意让首批走两步，不是主表实验的设置。</desc>
+<rect x="0" y="0" width="480" height="400" rx="0" fill="#f9fbfd" stroke="#f9fbfd" stroke-width="0"/>
+<rect x="1" y="1" width="478" height="398" rx="12" fill="#f9fbfd" stroke="#a6b9c8" stroke-width="1.5"/>
+<text x="20" y="35.24" font-size="21" font-weight="600" text-anchor="start" fill="#17364d">采样和参照，各在什么时候复制？</text>
+<rect x="386" y="12" width="74" height="31" rx="7" fill="#edf3f7" stroke="#46657a" stroke-width="1.6"/>
+<text x="423.0" y="33.02" font-size="16" font-weight="600" text-anchor="middle" fill="#46657a">全图</text>
+<polyline points="20,54 460,54" stroke="#c8d6e1" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="151" y="84.21" font-size="18" font-weight="600" text-anchor="middle" fill="#08705d">当前</text>
+<text x="270" y="84.21" font-size="18" font-weight="600" text-anchor="middle" fill="#1d639d">old</text>
+<text x="389" y="84.21" font-size="18" font-weight="600" text-anchor="middle" fill="#6948a2">ref</text>
+<text x="54" y="121.86" font-size="17" font-weight="400" text-anchor="middle" fill="#46657a">初始</text>
+<rect x="111" y="99" width="80" height="34" rx="7" fill="#d8f3e9" stroke="#08705d" stroke-width="1.6"/>
+<text x="151.0" y="121.86" font-size="17" font-weight="600" text-anchor="middle" fill="#08705d">0</text>
+<rect x="230" y="99" width="80" height="34" rx="7" fill="#dfedfc" stroke="#1d639d" stroke-width="1.6"/>
+<text x="270.0" y="121.86" font-size="17" font-weight="600" text-anchor="middle" fill="#1d639d">0</text>
+<rect x="349" y="99" width="80" height="34" rx="7" fill="#ede6fb" stroke="#6948a2" stroke-width="1.6"/>
+<text x="389.0" y="121.86" font-size="17" font-weight="600" text-anchor="middle" fill="#6948a2">0</text>
+<text x="54" y="181.87" font-size="17" font-weight="400" text-anchor="middle" fill="#46657a">首批后</text>
+<polyline points="151,134 151.0,150.0" stroke="#08705d" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<polygon points="151,157 155.6,148.0 146.4,148.0" fill="#08705d"/>
+<rect x="111" y="159" width="80" height="34" rx="7" fill="#d8f3e9" stroke="#08705d" stroke-width="1.6"/>
+<text x="151.0" y="181.87" font-size="17" font-weight="600" text-anchor="middle" fill="#08705d">1 → 2</text>
+<polyline points="270,134 270.0,150.0" stroke="#1d639d" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="6 5"/>
+<polygon points="270,157 274.6,148.0 265.4,148.0" fill="#1d639d"/>
+<rect x="230" y="159" width="80" height="34" rx="7" fill="#dfedfc" stroke="#1d639d" stroke-width="1.6"/>
+<text x="270.0" y="181.87" font-size="17" font-weight="600" text-anchor="middle" fill="#1d639d">0</text>
+<polyline points="389,134 389.0,150.0" stroke="#6948a2" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="6 5"/>
+<polygon points="389,157 393.6,148.0 384.4,148.0" fill="#6948a2"/>
+<rect x="349" y="159" width="80" height="34" rx="7" fill="#ede6fb" stroke="#6948a2" stroke-width="1.6"/>
+<text x="389.0" y="181.87" font-size="17" font-weight="600" text-anchor="middle" fill="#6948a2">0</text>
+<text x="54" y="241.87" font-size="17" font-weight="400" text-anchor="middle" fill="#46657a">新批后</text>
+<polyline points="151,194 151.0,210.0" stroke="#08705d" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<polygon points="151,217 155.6,208.0 146.4,208.0" fill="#08705d"/>
+<rect x="111" y="219" width="80" height="34" rx="7" fill="#d8f3e9" stroke="#08705d" stroke-width="1.6"/>
+<text x="151.0" y="241.87" font-size="17" font-weight="600" text-anchor="middle" fill="#08705d">3</text>
+<polyline points="151,194 263.13,215.67" stroke="#1d639d" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<polygon points="270,217 262.04,210.78 260.29,219.81" fill="#1d639d"/>
+<rect x="230" y="219" width="80" height="34" rx="7" fill="#dfedfc" stroke="#1d639d" stroke-width="1.6"/>
+<text x="270.0" y="241.87" font-size="17" font-weight="600" text-anchor="middle" fill="#1d639d">2</text>
+<polyline points="389,194 389.0,210.0" stroke="#6948a2" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="6 5"/>
+<polygon points="389,217 393.6,208.0 384.4,208.0" fill="#6948a2"/>
+<rect x="349" y="219" width="80" height="34" rx="7" fill="#ede6fb" stroke="#6948a2" stroke-width="1.6"/>
+<text x="389.0" y="241.87" font-size="17" font-weight="600" text-anchor="middle" fill="#6948a2">0</text>
+<text x="54" y="301.87" font-size="17" font-weight="400" text-anchor="middle" fill="#46657a">外层换</text>
+<polyline points="151,254 151.0,270.0" stroke="#08705d" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="6 5"/>
+<polygon points="151,277 155.6,268.0 146.4,268.0" fill="#08705d"/>
+<rect x="111" y="279" width="80" height="34" rx="7" fill="#d8f3e9" stroke="#08705d" stroke-width="1.6"/>
+<text x="151.0" y="301.87" font-size="17" font-weight="600" text-anchor="middle" fill="#08705d">3</text>
+<rect x="230" y="279" width="80" height="34" rx="7" fill="#edf3f7" stroke="#46657a" stroke-width="1.6"/>
+<text x="270.0" y="301.87" font-size="17" font-weight="600" text-anchor="middle" fill="#46657a">待采样</text>
+<polyline points="151,254 382.03,276.33" stroke="#6948a2" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<polygon points="389,277 380.48,271.56 379.6,280.71" fill="#6948a2"/>
+<rect x="349" y="279" width="80" height="34" rx="7" fill="#ede6fb" stroke="#6948a2" stroke-width="1.6"/>
+<text x="389.0" y="301.87" font-size="17" font-weight="600" text-anchor="middle" fill="#6948a2">3</text>
+<rect x="18" y="344" width="444" height="40" rx="7" fill="#dfedfc" stroke="#1d639d" stroke-width="1.6"/>
+<text x="240.0" y="370.21" font-size="18" font-weight="600" text-anchor="middle" fill="#1d639d">实线更新或复制　虚线沿用同一份</text>
+</svg>

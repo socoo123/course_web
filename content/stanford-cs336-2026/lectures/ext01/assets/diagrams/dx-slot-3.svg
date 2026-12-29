@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 464 366" width="464" height="366" role="img" aria-labelledby="name detail">
+<title id="name">只留正的那条</title><desc id="detail">删去负支路，q 的值仍为零，梯度变为一。</desc>
+<rect width="464" height="366" fill="#ffffff"/>
+<g font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',sans-serif" style="font-variant-numeric:tabular-nums">
+<text x="20" y="33" font-size="22" fill="#172f49" text-anchor="start" font-weight="670">同一个额外参数 q = 0</text>
+<text x="444" y="33" font-size="16" fill="#435d75" text-anchor="end" font-weight="550">清空后反传一次</text>
+<path d="M20 48 L444 48" stroke="#b4c8d7" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="20" y="64" width="122" height="39" rx="6" fill="#e3effc" stroke="none" stroke-width="1.5"/>
+<text x="81" y="90.3" font-size="20" fill="#235f9d" text-anchor="middle" font-weight="620">q = 0</text>
+<rect x="322" y="64" width="122" height="39" rx="6" fill="#eef3f7" stroke="none" stroke-width="1.5"/>
+<text x="383" y="89.96" font-size="19" fill="#172f49" text-anchor="middle" font-weight="620">损失 ln 2</text>
+<path d="M150 84 L178 84" stroke="#235f9d" stroke-width="2.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M175.13 79.382 L184 84 L175.13 88.618 L175.13 79.382" stroke="#235f9d" stroke-width="1" fill="#235f9d" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="190" y="64" width="84" height="39" rx="6" fill="#e3effc" stroke="none" stroke-width="1.5"/>
+<text x="232" y="89.62" font-size="18" fill="#235f9d" text-anchor="middle" font-weight="620">q</text>
+<path d="M280 84 L308 84" stroke="#235f9d" stroke-width="2.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M305.13 79.382 L314 84 L305.13 88.618 L305.13 79.382" stroke="#235f9d" stroke-width="1" fill="#235f9d" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="20" y="142" font-size="17" fill="#435d75" text-anchor="start" font-weight="550">反向来的贡献</text>
+<path d="M408 172 L122 172" stroke="#235f9d" stroke-width="2.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M124.87 176.618 L116 172 L124.87 167.382 L124.87 176.618" stroke="#235f9d" stroke-width="1" fill="#235f9d" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="197" y="155" width="70" height="34" rx="6" fill="#e3effc" stroke="none" stroke-width="1.5"/>
+<text x="232" y="178.46" font-size="19" fill="#235f9d" text-anchor="middle" font-weight="620">+1</text>
+<path d="M99 172 L99 241" stroke="#235f9d" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M99 241 L99 247.732" stroke="#235f9d" stroke-width="2.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M100.746 246.647 L99 250 L97.254 246.647 L100.746 246.647" stroke="#235f9d" stroke-width="1" fill="#235f9d" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="20" y="255" width="158" height="40" rx="6" fill="#e3effc" stroke="#235f9d" stroke-width="1.5"/>
+<text x="99" y="282.48" font-size="22" fill="#235f9d" text-anchor="middle" font-weight="620">1</text>
+<text x="194" y="282" font-size="19" fill="#435d75" text-anchor="start" font-weight="550">q.grad</text>
+<rect x="18" y="312" width="428" height="40" rx="6" fill="#e3effc" stroke="none" stroke-width="1.5"/>
+<text x="232" y="338.12" font-size="18" fill="#235f9d" text-anchor="middle" font-weight="620">值是零，不妨碍斜率等于一</text>
+</g>
+</svg>

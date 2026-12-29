@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 376" width="480" height="376" role="img" aria-labelledby="name detail">
+<title id="name">先照常做 softmax</title><desc id="detail">原概率为 1/8、2/8、4/8、1/8，四列都参与分母。</desc>
+<rect width="480" height="376" fill="#ffffff"/>
+<g font-family="'PingFang SC', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif" style="font-variant-numeric:tabular-nums">
+<text x="18" y="34" font-size="22" font-weight="700" text-anchor="start" fill="#172f47">先分份额，再抽位置</text>
+<text x="460" y="33" font-size="17" font-weight="550" text-anchor="end" fill="#425d70">每小格是 1/8</text>
+<path d="M18 48L462 48" stroke="#bccddd" stroke-width="1.3" stroke-linecap="round" fill="none"/>
+<text x="16" y="103" font-size="18" font-weight="550" text-anchor="start" fill="#425d70">原来</text>
+<rect x="92" y="83" width="33" height="30" rx="2" fill="#dcecff" stroke="#1b5798" stroke-width="1.5"/>
+<text x="108.5" y="77" font-size="16" font-weight="550" text-anchor="middle" fill="#1b5798">键1</text>
+<rect x="127" y="83" width="33" height="30" rx="2" fill="#dcecff" stroke="#1b5798" stroke-width="1.5"/>
+<rect x="162" y="83" width="33" height="30" rx="2" fill="#dcecff" stroke="#1b5798" stroke-width="1.5"/>
+<text x="161" y="77" font-size="16" font-weight="550" text-anchor="middle" fill="#1b5798">键2</text>
+<rect x="197" y="83" width="33" height="30" rx="2" fill="#d1f1e9" stroke="#006e65" stroke-width="1.5"/>
+<rect x="232" y="83" width="33" height="30" rx="2" fill="#d1f1e9" stroke="#006e65" stroke-width="1.5"/>
+<rect x="267" y="83" width="33" height="30" rx="2" fill="#d1f1e9" stroke="#006e65" stroke-width="1.5"/>
+<rect x="302" y="83" width="33" height="30" rx="2" fill="#d1f1e9" stroke="#006e65" stroke-width="1.5"/>
+<text x="266" y="77" font-size="16" font-weight="550" text-anchor="middle" fill="#006e65">键3</text>
+<rect x="337" y="83" width="33" height="30" rx="2" fill="#d1f1e9" stroke="#006e65" stroke-width="1.5"/>
+<text x="353.5" y="77" font-size="16" font-weight="550" text-anchor="middle" fill="#006e65">键4</text>
+<path d="M371 75L371 122" stroke="#5745a1" stroke-width="2" stroke-linecap="round" stroke-dasharray="4 4" fill="none"/>
+<rect x="70" y="136" width="70" height="38" rx="5" fill="#dcecff" stroke="#1b5798" stroke-width="1.5"/>
+<text x="105" y="161.12" font-size="18" font-weight="650" text-anchor="middle" fill="#1b5798">键 1</text>
+<rect x="170" y="136" width="70" height="38" rx="5" fill="#dcecff" stroke="#1b5798" stroke-width="1.5"/>
+<text x="205" y="161.12" font-size="18" font-weight="650" text-anchor="middle" fill="#1b5798">键 2</text>
+<rect x="270" y="136" width="70" height="38" rx="5" fill="#d1f1e9" stroke="#006e65" stroke-width="1.5"/>
+<text x="305" y="161.12" font-size="18" font-weight="650" text-anchor="middle" fill="#006e65">键 3</text>
+<rect x="370" y="136" width="70" height="38" rx="5" fill="#d1f1e9" stroke="#006e65" stroke-width="1.5"/>
+<text x="405" y="161.12" font-size="18" font-weight="650" text-anchor="middle" fill="#006e65">键 4</text>
+<text x="16" y="231" font-size="18" font-weight="550" text-anchor="start" fill="#425d70">有效</text>
+<rect x="92" y="210" width="33" height="30" rx="2" fill="#dcecff" stroke="#1b5798" stroke-width="1.5"/>
+<text x="108.5" y="204" font-size="16" font-weight="550" text-anchor="middle" fill="#1b5798">键1</text>
+<rect x="127" y="210" width="33" height="30" rx="2" fill="#dcecff" stroke="#1b5798" stroke-width="1.5"/>
+<rect x="162" y="210" width="33" height="30" rx="2" fill="#dcecff" stroke="#1b5798" stroke-width="1.5"/>
+<text x="161" y="204" font-size="16" font-weight="550" text-anchor="middle" fill="#1b5798">键2</text>
+<rect x="197" y="210" width="33" height="30" rx="2" fill="#d1f1e9" stroke="#006e65" stroke-width="1.5"/>
+<rect x="232" y="210" width="33" height="30" rx="2" fill="#d1f1e9" stroke="#006e65" stroke-width="1.5"/>
+<rect x="267" y="210" width="33" height="30" rx="2" fill="#d1f1e9" stroke="#006e65" stroke-width="1.5"/>
+<rect x="302" y="210" width="33" height="30" rx="2" fill="#d1f1e9" stroke="#006e65" stroke-width="1.5"/>
+<text x="266" y="204" font-size="16" font-weight="550" text-anchor="middle" fill="#006e65">键3</text>
+<rect x="337" y="210" width="33" height="30" rx="2" fill="#d1f1e9" stroke="#006e65" stroke-width="1.5"/>
+<text x="353.5" y="204" font-size="16" font-weight="550" text-anchor="middle" fill="#006e65">键4</text>
+<path d="M371 202L371 249" stroke="#5745a1" stroke-width="2" stroke-linecap="round" stroke-dasharray="4 4" fill="none"/>
+<text x="240" y="287" font-size="19" font-weight="550" text-anchor="middle" fill="#425d70">分完的 8 份，合计 1</text>
+<rect x="16" y="321" width="448" height="43" rx="7" fill="#eae6ff" stroke="#5745a1" stroke-width="1.2"/>
+<text x="240" y="349.46" font-size="19" font-weight="650" text-anchor="middle" fill="#5745a1">四个分数都进了分母</text>
+</g>
+</svg>

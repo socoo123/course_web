@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="500" height="420" viewBox="0 0 500 420" role="img" aria-labelledby="name detail" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+<title id="name">少排八毫秒，够不够付交接费？</title><desc id="detail">灰色是排队，蓝色是预填，橙色是传状态，紫色是解码端首步。各段暂不重叠，数值是另一组自拟时间。</desc>
+<rect x="0" y="0" width="500" height="420" rx="0" fill="#ffffff" stroke="none" stroke-width="0"/>
+<rect x="1" y="1" width="498" height="418" rx="12" fill="#ffffff" stroke="#c2d1df" stroke-width="1.5"/>
+<text x="22" y="37.59" fill="#162f49" text-anchor="start" font-weight="600" font-size="22">从提交数到交回第一个词</text>
+<text x="477" y="35.87" fill="#4e6378" text-anchor="end" font-weight="600" font-size="17">全图</text>
+<polyline points="22,56 478,56" fill="none" stroke="#c2d1df" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="24.0" y="76" width="12" height="12" rx="3" fill="#627589" stroke="#627589" stroke-width="0"/>
+<text x="43.0" y="87.86" fill="#627589" text-anchor="start" font-weight="600" font-size="17">排队</text>
+<rect x="137.0" y="76" width="12" height="12" rx="3" fill="#235d9f" stroke="#235d9f" stroke-width="0"/>
+<text x="156.0" y="87.86" fill="#235d9f" text-anchor="start" font-weight="600" font-size="17">预填</text>
+<rect x="250.0" y="76" width="12" height="12" rx="3" fill="#a14408" stroke="#a14408" stroke-width="0"/>
+<text x="269.0" y="87.86" fill="#a14408" text-anchor="start" font-weight="600" font-size="17">交接</text>
+<rect x="363.0" y="76" width="12" height="12" rx="3" fill="#6540a3" stroke="#6540a3" stroke-width="0"/>
+<text x="382.0" y="87.86" fill="#6540a3" text-anchor="start" font-weight="600" font-size="17">首步</text>
+<text x="28" y="121.21" fill="#162f49" text-anchor="start" font-weight="600" font-size="18">同机</text>
+<text x="472" y="120.86" fill="#4e6378" text-anchor="end" font-weight="600" font-size="17">16 ms</text>
+<rect x="28" y="135" width="444" height="36" rx="4" fill="#f3f7fa" stroke="#c2d1df" stroke-width="1"/>
+<rect x="28" y="135" width="221.0" height="36" rx="3" fill="#e6edf2" stroke="#627589" stroke-width="1.6"/>
+<text x="139.0" y="158.87" fill="#627589" text-anchor="middle" font-weight="600" font-size="17">10</text>
+<rect x="250.0" y="135" width="87.8" height="36" rx="3" fill="#e1edfd" stroke="#235d9f" stroke-width="1.6"/>
+<text x="294.4" y="158.87" fill="#235d9f" text-anchor="middle" font-weight="600" font-size="17">4</text>
+<rect x="338.8" y="135" width="43.4" height="36" rx="3" fill="#eee7fb" stroke="#6540a3" stroke-width="1.6"/>
+<text x="361.0" y="158.87" fill="#6540a3" text-anchor="middle" font-weight="600" font-size="17">2</text>
+<text x="28" y="203.21" fill="#162f49" text-anchor="start" font-weight="600" font-size="18">分开 · 慢交接</text>
+<text x="472" y="202.87" fill="#4e6378" text-anchor="end" font-weight="600" font-size="17">18 ms</text>
+<rect x="28" y="217" width="444" height="36" rx="4" fill="#f3f7fa" stroke="#c2d1df" stroke-width="1"/>
+<rect x="28" y="217" width="43.4" height="36" rx="3" fill="#e6edf2" stroke="#627589" stroke-width="1.6"/>
+<text x="50.2" y="240.87" fill="#627589" text-anchor="middle" font-weight="600" font-size="17">2</text>
+<rect x="72.4" y="217" width="87.8" height="36" rx="3" fill="#e1edfd" stroke="#235d9f" stroke-width="1.6"/>
+<text x="116.8" y="240.87" fill="#235d9f" text-anchor="middle" font-weight="600" font-size="17">4</text>
+<rect x="161.2" y="217" width="132.2" height="36" rx="3" fill="#ffe9d4" stroke="#a14408" stroke-width="1.6"/>
+<text x="227.8" y="240.87" fill="#a14408" text-anchor="middle" font-weight="600" font-size="17">6</text>
+<rect x="294.4" y="217" width="87.8" height="36" rx="3" fill="#e6edf2" stroke="#627589" stroke-width="1.6"/>
+<text x="338.8" y="240.87" fill="#627589" text-anchor="middle" font-weight="600" font-size="17">4</text>
+<rect x="383.2" y="217" width="43.4" height="36" rx="3" fill="#eee7fb" stroke="#6540a3" stroke-width="1.6"/>
+<text x="405.4" y="240.87" fill="#6540a3" text-anchor="middle" font-weight="600" font-size="17">2</text>
+<text x="28" y="285.21" fill="#162f49" text-anchor="start" font-weight="600" font-size="18">分开 · 快交接</text>
+<text x="472" y="284.87" fill="#4e6378" text-anchor="end" font-weight="600" font-size="17">13 ms</text>
+<rect x="28" y="299" width="444" height="36" rx="4" fill="#f3f7fa" stroke="#c2d1df" stroke-width="1"/>
+<rect x="28" y="299" width="43.4" height="36" rx="3" fill="#e6edf2" stroke="#627589" stroke-width="1.6"/>
+<text x="50.2" y="322.87" fill="#627589" text-anchor="middle" font-weight="600" font-size="17">2</text>
+<rect x="72.4" y="299" width="87.8" height="36" rx="3" fill="#e1edfd" stroke="#235d9f" stroke-width="1.6"/>
+<text x="116.8" y="322.87" fill="#235d9f" text-anchor="middle" font-weight="600" font-size="17">4</text>
+<rect x="161.2" y="299" width="21.2" height="36" rx="3" fill="#ffe9d4" stroke="#a14408" stroke-width="1.6"/>
+<text x="172.3" y="322.87" fill="#a14408" text-anchor="middle" font-weight="600" font-size="17">1</text>
+<rect x="183.4" y="299" width="87.8" height="36" rx="3" fill="#e6edf2" stroke="#627589" stroke-width="1.6"/>
+<text x="227.8" y="322.87" fill="#627589" text-anchor="middle" font-weight="600" font-size="17">4</text>
+<rect x="272.2" y="299" width="43.4" height="36" rx="3" fill="#eee7fb" stroke="#6540a3" stroke-width="1.6"/>
+<text x="294.4" y="322.87" fill="#6540a3" text-anchor="middle" font-weight="600" font-size="17">2</text>
+<rect x="20" y="358" width="460" height="42" rx="6" fill="#d6f3eb" stroke="#006e61" stroke-width="1.6"/>
+<text x="250.0" y="385.21" fill="#006e61" text-anchor="middle" font-weight="600" font-size="18">条形最右端才是首词时间</text>
+</svg>

@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="500" height="420" viewBox="0 0 500 420" role="img" aria-labelledby="name detail" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+<title id="name">“去查代码”是文字，还是交接信号？</title><desc id="detail">模型只提出调用，真正检索的是外部程序。两条路径开头都能生成一模一样的请求。</desc>
+<rect x="0" y="0" width="500" height="420" rx="0" fill="#ffffff" stroke="none" stroke-width="0"/>
+<rect x="1" y="1" width="498" height="418" rx="12" fill="#ffffff" stroke="#c2d1df" stroke-width="1.5"/>
+<text x="22" y="37.59" fill="#162f49" text-anchor="start" font-weight="600" font-size="22">找从模型通向工具的唯一路口</text>
+<text x="477" y="35.87" fill="#4e6378" text-anchor="end" font-weight="600" font-size="17">全图</text>
+<polyline points="22,56 478,56" fill="none" stroke="#c2d1df" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="25" y="91" width="124" height="50" rx="6" fill="#e1edfd" stroke="#235d9f" stroke-width="1.6"/>
+<text x="87.0" y="122.21" fill="#235d9f" text-anchor="middle" font-weight="600" font-size="18">生成请求</text>
+<rect x="196" y="91" width="112" height="50" rx="6" fill="#eee7fb" stroke="#6540a3" stroke-width="1.6"/>
+<text x="252.0" y="122.21" fill="#6540a3" text-anchor="middle" font-weight="600" font-size="18">协议判断</text>
+<rect x="361" y="91" width="115" height="50" rx="6" fill="#d6f3eb" stroke="#006e61" stroke-width="1.6"/>
+<text x="418.5" y="122.21" fill="#006e61" text-anchor="middle" font-weight="600" font-size="18">检索工具</text>
+<polyline points="149,116 189.0,116.0" fill="none" stroke="#235d9f" stroke-width="2.7" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="195,116 185.0,121.0 185.0,111.0" fill="#235d9f"/>
+<text x="171" y="84.52" fill="#235d9f" text-anchor="middle" font-weight="400" font-size="16">调用</text>
+<polyline points="308,116 354.0,116.0" fill="none" stroke="#006e61" stroke-width="2.7" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="360,116 350.0,121.0 350.0,111.0" fill="#006e61"/>
+<text x="334" y="84.52" fill="#006e61" text-anchor="middle" font-weight="400" font-size="16">让出</text>
+<rect x="361" y="275" width="115" height="48" rx="6" fill="#d6f3eb" stroke="#006e61" stroke-width="1.6"/>
+<text x="418.5" y="305.21" fill="#006e61" text-anchor="middle" font-weight="600" font-size="18">检索结果</text>
+<rect x="25" y="275" width="124" height="48" rx="6" fill="#e1edfd" stroke="#235d9f" stroke-width="1.6"/>
+<text x="87.0" y="305.21" fill="#235d9f" text-anchor="middle" font-weight="600" font-size="18">继续回答</text>
+<polyline points="418,142 418.0,268.0" fill="none" stroke="#006e61" stroke-width="2.7" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="418,274 413.0,264.0 423.0,264.0" fill="#006e61"/>
+<polyline points="360,299 156.0,299.0" fill="none" stroke="#006e61" stroke-width="2.7" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="150,299 160.0,294.0 160.0,304.0" fill="#006e61"/>
+<text x="252" y="285.52" fill="#006e61" text-anchor="middle" font-weight="400" font-size="16">送回新证据</text>
+<polyline points="252,142 252,209 87,209 87.0,148.0" fill="none" stroke="#ae3046" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="87,142 92.0,152.0 82.0,152.0" fill="#ae3046"/>
+<text x="169" y="239.87" fill="#ae3046" text-anchor="middle" font-weight="600" font-size="17">未停止，重复请求</text>
+<rect x="20" y="358" width="460" height="42" rx="6" fill="#d6f3eb" stroke="#006e61" stroke-width="1.6"/>
+<text x="250.0" y="385.21" fill="#006e61" text-anchor="middle" font-weight="600" font-size="18">交给工具，还是又回到生成？</text>
+</svg>

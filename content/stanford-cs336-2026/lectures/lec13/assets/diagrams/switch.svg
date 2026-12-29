@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="500" height="390" viewBox="0 0 500 390" role="img" aria-labelledby="ttl desc">
+<title id="ttl">先去重，还是先查列名？ · 同一对输入，两个出口</title>
+<desc id="desc">先去重的一路留下旧版，随后又因为没列名被删，结果为空。先查列名的一路把新版留下，去重时仍有一份可用。</desc>
+<rect width="500" height="390" fill="#ffffff"/>
+<g font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-variant-numeric="tabular-nums">
+<text x="18" y="32.48" font-size="22" text-anchor="start" font-weight="650" fill="#1b354d">两份近重复，只取先来的</text>
+<text x="482" y="30.78" font-size="17" text-anchor="end" font-weight="500" fill="#465d71">旧版先到</text>
+<polyline points="17,49 483,49" fill="none" stroke="#6e879e" stroke-linejoin="round" stroke-linecap="round" stroke-width="1"/>
+<rect x="48.5" y="67" width="189" height="40" rx="6" fill="#fff0d9" stroke="#c37123" stroke-width="1.5"/>
+<text x="143" y="93.8" font-size="20" text-anchor="middle" font-weight="650" fill="#9a430b">旧版 · 无列名</text>
+<rect x="262.5" y="67" width="189" height="40" rx="6" fill="#d7f5ed" stroke="#198579" stroke-width="1.5"/>
+<text x="357" y="93.8" font-size="20" text-anchor="middle" font-weight="650" fill="#076961">新版 · 有列名</text>
+<text x="250" y="141.12" font-size="18" text-anchor="middle" font-weight="500" fill="#1b354d">同一个近重复组</text>
+<rect x="18" y="172.5" width="116" height="41" rx="6" fill="#e3edf6" stroke="#547898" stroke-width="1.5"/>
+<text x="76" y="199.46" font-size="19" text-anchor="middle" font-weight="650" fill="#1b354d">先去重</text>
+<polyline points="140,193 175,193" fill="none" stroke="#c37123" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.6"/>
+<polygon points="175,193 166.37,198.06 166.37,187.94" fill="#c37123"/>
+<rect x="180" y="172.5" width="86" height="41" rx="6" fill="#9a430b" stroke="#9a430b" stroke-width="1.5"/>
+<text x="223" y="199.46" font-size="19" text-anchor="middle" font-weight="650" fill="#ffffff">旧版</text>
+<polyline points="273,193 365,193" fill="none" stroke="#bf3f58" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.6"/>
+<polygon points="365,193 356.37,198.06 356.37,187.94" fill="#bf3f58"/>
+<text x="318" y="176.78" font-size="17" text-anchor="middle" font-weight="500" fill="#96283c">查列名</text>
+<rect x="377" y="172.5" width="104" height="41" rx="6" fill="#ffffff" stroke="#bf3f58" stroke-width="1.5" stroke-dasharray="6 5"/>
+<text x="429" y="199.8" font-size="20" text-anchor="middle" font-weight="650" fill="#96283c">0 份</text>
+<rect x="18" y="267.5" width="116" height="41" rx="6" fill="#e3edf6" stroke="#547898" stroke-width="1.5"/>
+<text x="76" y="294.46" font-size="19" text-anchor="middle" font-weight="650" fill="#1b354d">先查列名</text>
+<polyline points="140,288 175,288" fill="none" stroke="#198579" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.6"/>
+<polygon points="175,288 166.37,293.06 166.37,282.94" fill="#198579"/>
+<rect x="180" y="267.5" width="86" height="41" rx="6" fill="#076961" stroke="#076961" stroke-width="1.5"/>
+<text x="223" y="294.46" font-size="19" text-anchor="middle" font-weight="650" fill="#ffffff">新版</text>
+<polyline points="273,288 365,288" fill="none" stroke="#198579" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.6"/>
+<polygon points="365,288 356.37,293.06 356.37,282.94" fill="#198579"/>
+<text x="318" y="271.78" font-size="17" text-anchor="middle" font-weight="500" fill="#076961">再去重</text>
+<rect x="377" y="267.5" width="104" height="41" rx="6" fill="#076961" stroke="#076961" stroke-width="1.5"/>
+<text x="429" y="294.8" font-size="20" text-anchor="middle" font-weight="650" fill="#ffffff">1 份</text>
+<rect x="18" y="339" width="464" height="42" rx="6" fill="#e3edf6" stroke="#547898" stroke-width="1.5"/>
+<text x="250" y="366.46" font-size="19" text-anchor="middle" font-weight="650" fill="#1b354d">两路结果相差一份</text>
+</g>
+</svg>

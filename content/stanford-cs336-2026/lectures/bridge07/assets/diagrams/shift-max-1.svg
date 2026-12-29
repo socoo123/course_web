@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="408" viewBox="0 0 480 408" role="img" aria-labelledby="title desc" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+<title id="title">1 / 5　直接取指数，三项都越界</title>
+<desc id="desc">三个原分直接取指数，FP32 结果都为正无穷；无穷除以无穷得 NaN。</desc>
+<rect x="0" y="0" width="480" height="408" rx="0" fill="#f8fbfd" stroke="none" stroke-width="1.6"/>
+<rect x="16" y="17" width="5" height="45" rx="2" fill="#00695f" stroke="none" stroke-width="1.6"/>
+<text x="34" y="34" font-size="22" fill="#162f49" text-anchor="start" font-weight="700">一行分数，分完一整条色带</text>
+<text x="34" y="60" font-size="17" fill="#415d73" text-anchor="start" font-weight="500">错误路径：先算指数，要求结果存进 FP32</text>
+<rect x="20" y="95" width="115" height="37" rx="6" fill="#deedfc" stroke="#235993" stroke-width="1.6"/>
+<text x="77.5" y="119.71" font-size="18" fill="#235993" text-anchor="middle" font-weight="650">云　1000</text>
+<polyline points="136,114 205.6,114" stroke="#a43f1a" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<polyline points="202,118.24 210,114 202,109.76 202,118.24" stroke="#a43f1a" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" fill="#a43f1a"/>
+<text x="173" y="105" font-size="16" fill="#a43f1a" text-anchor="middle" font-weight="500">指数</text>
+<rect x="215" y="95" width="92" height="37" rx="6" fill="#ffe6e9" stroke="#ac3043" stroke-width="1.6"/>
+<text x="261" y="120.4" font-size="20" fill="#ac3043" text-anchor="middle" font-weight="650">+∞</text>
+<polyline points="308,114 333,114 370.317,162.512" stroke="#ac3043" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<polyline points="364.762,162.244 373,166 371.483,157.074 364.762,162.244" stroke="#ac3043" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" fill="#ac3043"/>
+<rect x="20" y="164" width="115" height="37" rx="6" fill="#d8f3ed" stroke="#00695f" stroke-width="1.6"/>
+<text x="77.5" y="188.71" font-size="18" fill="#00695f" text-anchor="middle" font-weight="650">雪　1001</text>
+<polyline points="136,183 205.6,183" stroke="#a43f1a" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<polyline points="202,187.24 210,183 202,178.76 202,187.24" stroke="#a43f1a" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" fill="#a43f1a"/>
+<text x="173" y="174" font-size="16" fill="#a43f1a" text-anchor="middle" font-weight="500">指数</text>
+<rect x="215" y="164" width="92" height="37" rx="6" fill="#ffe6e9" stroke="#ac3043" stroke-width="1.6"/>
+<text x="261" y="189.4" font-size="20" fill="#ac3043" text-anchor="middle" font-weight="650">+∞</text>
+<polyline points="308,183 333,183 368.6,183" stroke="#ac3043" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<polyline points="365,187.24 373,183 365,178.76 365,187.24" stroke="#ac3043" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" fill="#ac3043"/>
+<rect x="20" y="233" width="115" height="37" rx="6" fill="#efe9ff" stroke="#574686" stroke-width="1.6"/>
+<text x="77.5" y="257.71" font-size="18" fill="#574686" text-anchor="middle" font-weight="650">烟　999</text>
+<polyline points="136,252 205.6,252" stroke="#a43f1a" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<polyline points="202,256.24 210,252 202,247.76 202,256.24" stroke="#a43f1a" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" fill="#a43f1a"/>
+<text x="173" y="243" font-size="16" fill="#a43f1a" text-anchor="middle" font-weight="500">指数</text>
+<rect x="215" y="233" width="92" height="37" rx="6" fill="#ffe6e9" stroke="#ac3043" stroke-width="1.6"/>
+<text x="261" y="258.4" font-size="20" fill="#ac3043" text-anchor="middle" font-weight="650">+∞</text>
+<polyline points="308,252 333,252 370.317,203.488" stroke="#ac3043" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<polyline points="371.483,208.926 373,200 364.762,203.756 371.483,208.926" stroke="#ac3043" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" fill="#ac3043"/>
+<rect x="377" y="158" width="80" height="50" rx="6" fill="#ffe6e9" stroke="#ac3043" stroke-width="1.6"/>
+<text x="417" y="189.21" font-size="18" fill="#ac3043" text-anchor="middle" font-weight="650">+∞</text>
+<text x="240" y="334" font-size="18" fill="#ac3043" text-anchor="middle" font-weight="500">分子和分母都已越界</text>
+<rect x="14" y="354" width="452" height="42" rx="7" fill="#ffe6e9" stroke="none" stroke-width="1.6"/>
+<text x="240" y="382" font-size="19" fill="#ac3043" text-anchor="middle" font-weight="700">无穷 ÷ 无穷  →  NaN</text>
+</svg>

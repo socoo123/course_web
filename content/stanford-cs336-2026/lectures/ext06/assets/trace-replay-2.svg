@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 376" width="480" height="376" role="img" aria-labelledby="name detail">
+<title id="name">为归属指标把两路排开</title><desc id="detail">示意把 A、B 两次启动串行化，原来的并发消失。</desc>
+<rect width="480" height="376" fill="#ffffff"/>
+<g font-family="'PingFang SC', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif" style="font-variant-numeric:tabular-nums">
+<text x="18" y="34" font-size="22" font-weight="700" text-anchor="start" fill="#172f47">哪些执行是为了采集？</text>
+<text x="460" y="33" font-size="17" font-weight="550" text-anchor="end" fill="#425d70">示意 · 非时间轴</text>
+<path d="M18 48L462 48" stroke="#bccddd" stroke-width="1.3" stroke-linecap="round" fill="none"/>
+<rect x="27" y="141" width="75" height="51" rx="5" fill="#eef3f6" stroke="#425d70" stroke-width="1.5"/>
+<text x="64.5" y="173.3" font-size="20" font-weight="650" text-anchor="middle" fill="#425d70">开始</text>
+<path d="M106 167L140 167" stroke="#425d70" stroke-width="2.3" stroke-linecap="round" fill="none"/>
+<path d="M140 167L132.941 163.235" stroke="#425d70" stroke-width="2.3" stroke-linecap="round" fill="none"/>
+<path d="M140 167L132.941 170.765" stroke="#425d70" stroke-width="2.3" stroke-linecap="round" fill="none"/>
+<rect x="145" y="141" width="75" height="51" rx="5" fill="#dcecff" stroke="#1b5798" stroke-width="1.5"/>
+<text x="182.5" y="173.3" font-size="20" font-weight="650" text-anchor="middle" fill="#1b5798">A</text>
+<path d="M224 167L258 167" stroke="#425d70" stroke-width="2.3" stroke-linecap="round" fill="none"/>
+<path d="M258 167L250.941 163.235" stroke="#425d70" stroke-width="2.3" stroke-linecap="round" fill="none"/>
+<path d="M258 167L250.941 170.765" stroke="#425d70" stroke-width="2.3" stroke-linecap="round" fill="none"/>
+<rect x="263" y="141" width="75" height="51" rx="5" fill="#d1f1e9" stroke="#006e65" stroke-width="1.5"/>
+<text x="300.5" y="173.3" font-size="20" font-weight="650" text-anchor="middle" fill="#006e65">B</text>
+<path d="M342 167L376 167" stroke="#425d70" stroke-width="2.3" stroke-linecap="round" fill="none"/>
+<path d="M376 167L368.941 163.235" stroke="#425d70" stroke-width="2.3" stroke-linecap="round" fill="none"/>
+<path d="M376 167L368.941 170.765" stroke="#425d70" stroke-width="2.3" stroke-linecap="round" fill="none"/>
+<rect x="381" y="141" width="75" height="51" rx="5" fill="#eae6ff" stroke="#5745a1" stroke-width="1.5"/>
+<text x="418.5" y="173.3" font-size="20" font-weight="650" text-anchor="middle" fill="#5745a1">C</text>
+<path d="M145 212L338 212" stroke="#a63920" stroke-width="2" stroke-linecap="round" fill="none"/>
+<text x="240" y="248" font-size="19" font-weight="550" text-anchor="middle" fill="#a63920">A 和 B 不再同时执行</text>
+<rect x="16" y="321" width="448" height="43" rx="7" fill="#eae6ff" stroke="#5745a1" stroke-width="1.2"/>
+<text x="240" y="349.12" font-size="18" font-weight="650" text-anchor="middle" fill="#5745a1">示意一种串行化次序</text>
+</g>
+</svg>

@@ -1,25 +1,42 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 650" role="img" aria-labelledby="title desc">
-<title id="title">冻结语言模型不等于切断投影器的梯度</title>
-<desc id="desc">前向从冻结视觉编码器的特征经过可训练投影器和冻结语言模型到助手答案损失。反向的梯度穿过语言模型对输入的导数回到投影器，语言模型参数不更新。视觉特征不需要在此阶段反传；把整个语言模型放在无梯度区会切断投影器训练。</desc>
-<style>:root{color-scheme:light dark;--fg:CanvasText;--border:CanvasText;color:var(--fg)}text{fill:var(--fg);font:17px system-ui,-apple-system,"PingFang SC",sans-serif}.h{font-size:21px;font-weight:700}.s{font-size:15px}.box,.arrow,.grad{fill:none;stroke:var(--border);stroke-width:1.8}.grad{stroke-dasharray:6 4}.tip{fill:var(--fg)}</style>
-<text class="h" x="20" y="33">Stage 1：谁更新，谁求导？</text>
-<rect class="box" x="55" y="62" width="310" height="83" rx="10"/>
-<text x="75" y="96">视觉编码器：参数冻结</text>
-<text class="s" x="75" y="126">输出网格 Z；可不保留其反向图</text>
-<path class="arrow" d="M210 145V175"/><path class="tip" d="M205 167L210 178L215 167Z"/>
-<rect class="box" x="55" y="184" width="310" height="76" rx="10"/>
-<text x="75" y="217">投影器 W：参数更新</text>
-<text class="s" x="75" y="246">连续输入 H = ZW</text>
-<path class="arrow" d="M210 260V290"/><path class="tip" d="M205 282L210 293L215 282Z"/>
-<rect class="box" x="55" y="301" width="310" height="91" rx="10"/>
-<text x="75" y="335">语言模型：参数冻结</text>
-<text class="s" x="75" y="366">仍须保留损失对H的导数</text>
-<path class="arrow" d="M210 392V422"/><path class="tip" d="M205 414L210 425L215 414Z"/>
-<rect class="box" x="55" y="433" width="310" height="76" rx="10"/>
-<text x="75" y="466">助手答案／停止符损失</text>
-<text class="s" x="75" y="495">用户与视觉位置不作为目标</text>
-<path class="grad" d="M365 470H389V222H365"/><path class="tip" d="M373 217L362 222L373 227Z"/>
-<text x="25" y="554">虚线：梯度回到W，不更新LM参数。</text>
-<text class="s" x="25" y="587">禁止把冻结误写成整个LM的no_grad。</text>
-<text class="s" x="25" y="620">原创概念图；不含官方作业实现。</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="406" viewBox="0 0 480 406" role="img" aria-labelledby="title desc">
+<title id="title">向前算数，向后传误差</title>
+<desc id="desc">固定视觉输出 3，经 w 等于一的投影和固定乘二得到 6，损失 18。反向依次是负六、负十二、负三十六，只更新投影。</desc>
+<rect width="480" height="406" fill="#ffffff"/>
+<g font-family="Arial, 'PingFang SC', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif">
+<rect x="17" y="14" width="6" height="23" rx="3" fill="#006557" stroke="#006557" stroke-width="0"/>
+<text x="33" y="32.656" fill="#142d42" font-size="22" font-weight="700" text-anchor="start">乘数固定，导数仍经过它</text>
+<text x="462" y="31.916" fill="#43586b" font-size="17" font-weight="600" text-anchor="end">前向与反向</text>
+<line x1="18" y1="49" x2="462" y2="49" stroke="#acbdca" stroke-width="1.3" stroke-linecap="round"/>
+<rect x="18" y="65" width="258" height="45" rx="6" fill="#edf2f6" stroke="#43586b" stroke-width="1.6"/>
+<text x="147" y="93.764" fill="#43586b" font-size="18" font-weight="700" text-anchor="middle">冻结视觉端  z = 3</text>
+<line x1="147" y1="115" x2="147" y2="130.15" stroke="#154f8e" stroke-width="2.7" stroke-linecap="round"/>
+<polygon points="147,136 142.05,127 151.95,127" fill="#154f8e"/>
+<rect x="18" y="141" width="258" height="45" rx="6" fill="#8fe0ca" stroke="#006557" stroke-width="1.6"/>
+<text x="147" y="169.764" fill="#142d42" font-size="18" font-weight="700" text-anchor="middle">投影  h = w × 3 = 3</text>
+<line x1="147" y1="191" x2="147" y2="206.15" stroke="#154f8e" stroke-width="2.7" stroke-linecap="round"/>
+<polygon points="147,212 142.05,203 151.95,203" fill="#154f8e"/>
+<rect x="18" y="217" width="258" height="45" rx="6" fill="#edf2f6" stroke="#43586b" stroke-width="1.6"/>
+<text x="147" y="245.764" fill="#43586b" font-size="18" font-weight="700" text-anchor="middle">冻结 LM  2 × 3 = 6</text>
+<line x1="147" y1="267" x2="147" y2="282.15" stroke="#154f8e" stroke-width="2.7" stroke-linecap="round"/>
+<polygon points="147,288 142.05,279 151.95,279" fill="#154f8e"/>
+<rect x="18" y="293" width="258" height="45" rx="6" fill="#fff0d6" stroke="#91420b" stroke-width="1.6"/>
+<text x="147" y="321.764" fill="#91420b" font-size="18" font-weight="700" text-anchor="middle">损失  ½ × (6 − 12)² = 18</text>
+<text x="315" y="93.264" fill="#91420b" font-size="18" font-weight="600" text-anchor="start">反向求导</text>
+<line x1="289" y1="315" x2="304.8" y2="315" stroke="#91420b" stroke-width="2.7" stroke-linecap="round" stroke-dasharray="5 4"/>
+<polygon points="310,315 302,319.4 302,310.6" fill="#91420b"/>
+<rect x="316" y="294" width="142" height="43" rx="6" fill="#fff0d6" stroke="#91420b" stroke-width="1.6"/>
+<text x="387" y="322.808" fill="#91420b" font-size="21" font-weight="700" text-anchor="middle">−6</text>
+<line x1="387" y1="287" x2="387" y2="272.2" stroke="#91420b" stroke-width="3" stroke-linecap="round" stroke-dasharray="5 4"/>
+<polygon points="387,267 391.4,275 382.6,275" fill="#91420b"/>
+<rect x="316" y="218" width="142" height="43" rx="6" fill="#fff0d6" stroke="#91420b" stroke-width="1.6"/>
+<text x="387" y="246.112" fill="#91420b" font-size="19" font-weight="700" text-anchor="middle">× 2 = −12</text>
+<line x1="387" y1="211" x2="387" y2="196.2" stroke="#91420b" stroke-width="3" stroke-linecap="round" stroke-dasharray="5 4"/>
+<polygon points="387,191 391.4,199 382.6,199" fill="#91420b"/>
+<rect x="316" y="142" width="142" height="43" rx="6" fill="#8fe0ca" stroke="#006557" stroke-width="1.6"/>
+<text x="387" y="170.112" fill="#142d42" font-size="19" font-weight="700" text-anchor="middle">× 3 = −36</text>
+<line x1="310" y1="163" x2="287.2" y2="163" stroke="#006557" stroke-width="3" stroke-linecap="round"/>
+<polygon points="282,163 290,158.6 290,167.4" fill="#006557"/>
+<rect x="16" y="354" width="448" height="40" rx="7" fill="#dbf6ec" stroke="none" stroke-width="0"/>
+<text x="240" y="380.264" fill="#006557" font-size="18" font-weight="700" text-anchor="middle">只更新 w，反向仍要经过固定的乘 2</text>
+</g>
 </svg>

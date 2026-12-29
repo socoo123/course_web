@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 468 414" width="468" height="414" role="img" aria-labelledby="title desc">
+<title id="title">1 / 4　产生三份输入</title><desc id="desc">Q、K、V 三次投影各占一格，共约 6.44 GFLOPs。</desc>
+<g font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',sans-serif" style="font-variant-numeric:tabular-nums">
+<rect x="0" y="0" width="468" height="414" rx="0" fill="#ffffff" stroke="none" stroke-width="1.5"/>
+<text x="21" y="33" text-anchor="start" font-size="22" font-weight="650" fill="#142f46">两次配对，四次投影</text>
+<text x="447" y="32" text-anchor="end" font-size="17" font-weight="500" fill="#435e71">完整稠密前向</text>
+<path d="M21 48L447 48" stroke="#a3b6c6" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="22" y="79" text-anchor="start" font-size="18" font-weight="550" fill="#435e71">每一整格约 2.147 GFLOPs</text>
+<text x="25" y="120" text-anchor="start" font-size="18" font-weight="550" fill="#142f46">造 Q</text>
+<rect x="95" y="97" width="60" height="30" rx="4" fill="#dfedfc" stroke="#16599b" stroke-width="1.5"/>
+<text x="444" y="119" text-anchor="end" font-size="17" font-weight="550" fill="#16599b">2.147</text>
+<text x="25" y="161" text-anchor="start" font-size="18" font-weight="550" fill="#142f46">造 K</text>
+<rect x="95" y="138" width="60" height="30" rx="4" fill="#dfedfc" stroke="#16599b" stroke-width="1.5"/>
+<text x="444" y="160" text-anchor="end" font-size="17" font-weight="550" fill="#16599b">2.147</text>
+<text x="25" y="202" text-anchor="start" font-size="18" font-weight="550" fill="#142f46">造 V</text>
+<rect x="95" y="179" width="60" height="30" rx="4" fill="#dfedfc" stroke="#16599b" stroke-width="1.5"/>
+<text x="444" y="201" text-anchor="end" font-size="17" font-weight="550" fill="#16599b">2.147</text>
+<text x="25" y="243" text-anchor="start" font-size="18" font-weight="550" fill="#142f46">输出</text>
+<path d="M95 235L155 235" stroke="#a3b6c6" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 5"/>
+<text x="25" y="284" text-anchor="start" font-size="18" font-weight="550" fill="#142f46">打分</text>
+<path d="M95 276L353 276" stroke="#a3b6c6" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 5"/>
+<text x="25" y="325" text-anchor="start" font-size="18" font-weight="550" fill="#142f46">取值</text>
+<path d="M95 317L353 317" stroke="#a3b6c6" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 5"/>
+<path d="M21 255L447 255" stroke="#a3b6c6" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="18" y="354" width="432" height="45" rx="6" fill="#d7f3e9" stroke="none" stroke-width="1.5"/>
+<text x="234" y="382.62" text-anchor="middle" font-size="18" font-weight="650" fill="#086854">三次输入投影合计约 6.44 GFLOPs</text>
+</g>
+</svg>

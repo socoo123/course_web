@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title desc" width="496" height="398" viewBox="0 0 496 398">
+<title id="title">再查训练精度</title><desc id="desc">在各自路径上增加 FP16 和 FP32 两个不同节点。</desc>
+<rect width="496" height="398" fill="#ffffff"/>
+<g font-family="Arial, PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="#152e4b" stroke-linejoin="round" stroke-linecap="round">
+<rect x="1" y="1" width="494" height="396" rx="12" fill="#ffffff" stroke="#9aafc2" stroke-width="2"/>
+<rect x="20" y="18" width="6" height="21" rx="2" fill="#205aa9" stroke="#205aa9" stroke-width="0"/>
+<text x="36" y="36" text-anchor="start" font-size="21" font-weight="700" fill="#152e4b">两套训练配方</text>
+<text x="474" y="35" text-anchor="end" font-size="17" font-weight="600" fill="#205aa9">验证损失 ↓</text>
+<text x="130" y="73" text-anchor="middle" font-size="18" font-weight="700" fill="#205aa9">重跑对照</text>
+<rect x="64.5" y="87" width="131" height="36" rx="6" fill="#f0f5fa" stroke="#9aafc2" stroke-width="1.5"/>
+<text x="130" y="111.21" text-anchor="middle" font-size="18" font-weight="600" fill="#152e4b">6.7B</text>
+<polyline points="130,125 130,137.5" stroke="#205aa9" stroke-width="2.5" fill="none"/>
+<polyline points="130,141 133.29,134 126.71,134 130,141" stroke="#205aa9" stroke-width="1" fill="#205aa9"/>
+<rect x="64.5" y="144.5" width="131" height="35" rx="6" fill="#e2efff" stroke="#205aa9" stroke-width="1.5"/>
+<text x="130" y="167.87" text-anchor="middle" font-size="17" font-weight="600" fill="#205aa9">绝对位置</text>
+<polyline points="130,182 130,194.5" stroke="#205aa9" stroke-width="2.5" fill="none"/>
+<polyline points="130,198 133.29,191 126.71,191 130,198" stroke="#205aa9" stroke-width="1" fill="#205aa9"/>
+<rect x="64.5" y="201.5" width="131" height="35" rx="6" fill="#e2efff" stroke="#205aa9" stroke-width="1.5"/>
+<text x="130" y="224.87" text-anchor="middle" font-size="17" font-weight="600" fill="#205aa9">FP16</text>
+<text x="366" y="73" text-anchor="middle" font-size="18" font-weight="700" fill="#006e60">迁移组</text>
+<rect x="300.5" y="87" width="131" height="36" rx="6" fill="#f0f5fa" stroke="#9aafc2" stroke-width="1.5"/>
+<text x="366" y="111.21" text-anchor="middle" font-size="18" font-weight="600" fill="#152e4b">6.7B</text>
+<polyline points="366,125 366,137.5" stroke="#006e60" stroke-width="2.5" fill="none"/>
+<polyline points="366,141 369.29,134 362.71,134 366,141" stroke="#006e60" stroke-width="1" fill="#006e60"/>
+<rect x="300.5" y="144.5" width="131" height="35" rx="6" fill="#d9f5ec" stroke="#006e60" stroke-width="1.5"/>
+<text x="366" y="167.87" text-anchor="middle" font-size="17" font-weight="600" fill="#006e60">相对位置</text>
+<polyline points="366,182 366,194.5" stroke="#006e60" stroke-width="2.5" fill="none"/>
+<polyline points="366,198 369.29,191 362.71,191 366,198" stroke="#006e60" stroke-width="1" fill="#006e60"/>
+<rect x="300.5" y="201.5" width="131" height="35" rx="6" fill="#d9f5ec" stroke="#006e60" stroke-width="1.5"/>
+<text x="366" y="224.87" text-anchor="middle" font-size="17" font-weight="600" fill="#006e60">FP32</text>
+<text x="248" y="111" text-anchor="middle" font-size="16" font-weight="600" fill="#455e75">相同</text>
+<text x="248" y="168" text-anchor="middle" font-size="16" font-weight="600" fill="#a34a0c">不同</text>
+<text x="248" y="225" text-anchor="middle" font-size="16" font-weight="600" fill="#a34a0c">不同</text>
+<rect x="18" y="340" width="460" height="42" rx="7" fill="#f0f5fa" stroke="none" stroke-width="0"/>
+<text x="248" y="368" text-anchor="middle" font-size="19" font-weight="600" fill="#152e4b">训练精度也分开了</text>
+</g>
+</svg>

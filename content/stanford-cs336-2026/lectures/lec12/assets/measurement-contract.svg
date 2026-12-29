@@ -2,15 +2,15 @@
   <title id="title">评测测量合同：目标、协议、分数与结论</title>
   <desc id="desc">从目标人群和用途开始，固定提示、模型、工具及预算，再保存输出并应用评分器，最后按预先定义的权重汇总和报告不确定性。相同模型更换其中任一条件都可能测量不同对象。更多样本只能减少适用假设下的随机误差，不能自动纠正数据污染、评分偏差或目标错配。</desc>
   <style>
-    :root { color-scheme: light dark; --fg: CanvasText; --muted: CanvasText; --border: CanvasText; color: var(--fg); }
-    text { font-family: system-ui, -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; fill: currentColor; font-size: 23px; }
+    text { font-family: "PingFang SC", "Noto Sans CJK SC", "Microsoft YaHei", sans-serif; fill: #19364b; font-size: 23px; }
     .title { font-size: 29px; font-weight: 700; }
-    .head { font-size: 26px; font-weight: 650; }
-    .small { font-size: 22px; }
-    .box { fill: none; stroke: currentColor; stroke-width: 2; }
-    .arrow { fill: none; stroke: currentColor; stroke-width: 2.5; }
-    .boundary { fill: none; stroke: currentColor; stroke-width: 2; stroke-dasharray: 7 5; }
+    .head { font-size: 26px; font-weight: 650; fill: #07665c; }
+    .small { font-size: 22px; fill: #455d73; }
+    .box { fill: #f1faf7; stroke: #297f75; stroke-width: 2; }
+    .arrow { fill: none; stroke: #365671; stroke-width: 2.5; }
+    .boundary { fill: #fff3e4; stroke: #aa5419; stroke-width: 2; stroke-dasharray: 7 5; }
   </style>
+  <rect width="640" height="930" fill="#ffffff"/>
   <text class="title" x="320" y="43" text-anchor="middle">同一个模型，不一定是同一次测量</text>
   <rect class="box" x="28" y="70" width="584" height="125" rx="12"/>
   <text class="head" x="48" y="108">① 目标：为谁，解决什么问题？</text>
@@ -35,5 +35,5 @@
   <text class="head" x="48" y="766">样本变多，哪些问题还在？</text>
   <text x="48" y="806">随机波动可缩小 ≠ 系统偏差被消除</text>
   <text x="48" y="844">污染、目标错配、评分器偏差仍需另查。</text>
-  <text class="small" x="48" y="878">原创概念图；不是课堂截图或实测结果。</text>
+  <text class="small" x="48" y="878">先问协议对不对，再问样本够不够。</text>
 </svg>

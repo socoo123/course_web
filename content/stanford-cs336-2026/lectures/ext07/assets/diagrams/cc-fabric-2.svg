@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="390" viewBox="0 0 480 390" role="img" aria-labelledby="name detail">
+<title id="name">2 / 4　先在各自机器内合并</title><desc id="detail">每台机器做四人归约分片，机内每人留一个 32 MiB 的局部和。</desc>
+<g font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',sans-serif">
+<rect x="0" y="0" width="480" height="390" rx="0" fill="#ffffff" stroke="none" stroke-width="1.6"/>
+<text x="18" y="34" font-size="22" fill="#16314b" text-anchor="start" font-weight="700">只看两台机器的出口</text>
+<text x="460" y="34" font-size="16" fill="#455e73" text-anchor="end" font-weight="540">完整行 128 MiB</text>
+<polyline points="18,50 462,50" stroke="#a5b9c7" fill="none" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="240,57 240,325" stroke="#a5b9c7" fill="none" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="4 5"/>
+<text x="94" y="77" font-size="17" fill="#16314b" text-anchor="middle" font-weight="540">左机</text>
+<text x="386" y="77" font-size="17" fill="#16314b" text-anchor="middle" font-weight="540">右机</text>
+<text x="34" y="118" font-size="16" fill="#455e73" text-anchor="middle" font-weight="540">R0</text>
+<rect x="56" y="94" width="86" height="37" rx="5" fill="#e2effe" stroke="#215b96" stroke-width="1.6"/>
+<text x="99" y="118.11" font-size="17" fill="#215b96" text-anchor="middle" font-weight="650">A 局部</text>
+<text x="356" y="118" font-size="16" fill="#455e73" text-anchor="middle" font-weight="540">R4</text>
+<rect x="378" y="94" width="86" height="37" rx="5" fill="#e2effe" stroke="#215b96" stroke-width="1.6"/>
+<text x="421" y="118.11" font-size="17" fill="#215b96" text-anchor="middle" font-weight="650">A 局部</text>
+<circle cx="152" cy="111" r="3.5" fill="#215b96" stroke="#215b96" stroke-width="1.6"/>
+<circle cx="162" cy="111" r="3.5" fill="#215b96" stroke="#215b96" stroke-width="1.6"/>
+<circle cx="172" cy="111" r="3.5" fill="#215b96" stroke="#215b96" stroke-width="1.6"/>
+<circle cx="182" cy="111" r="3.5" fill="#215b96" stroke="#215b96" stroke-width="1.6"/>
+<circle cx="275" cy="111" r="3.5" fill="#215b96" stroke="#215b96" stroke-width="1.6"/>
+<circle cx="285" cy="111" r="3.5" fill="#215b96" stroke="#215b96" stroke-width="1.6"/>
+<circle cx="295" cy="111" r="3.5" fill="#215b96" stroke="#215b96" stroke-width="1.6"/>
+<circle cx="305" cy="111" r="3.5" fill="#215b96" stroke="#215b96" stroke-width="1.6"/>
+<text x="34" y="174" font-size="16" fill="#455e73" text-anchor="middle" font-weight="540">R1</text>
+<rect x="56" y="150" width="86" height="37" rx="5" fill="#dcf5ed" stroke="#006c60" stroke-width="1.6"/>
+<text x="99" y="174.11" font-size="17" fill="#006c60" text-anchor="middle" font-weight="650">B 局部</text>
+<text x="356" y="174" font-size="16" fill="#455e73" text-anchor="middle" font-weight="540">R5</text>
+<rect x="378" y="150" width="86" height="37" rx="5" fill="#dcf5ed" stroke="#006c60" stroke-width="1.6"/>
+<text x="421" y="174.11" font-size="17" fill="#006c60" text-anchor="middle" font-weight="650">B 局部</text>
+<circle cx="152" cy="167" r="3.5" fill="#006c60" stroke="#006c60" stroke-width="1.6"/>
+<circle cx="162" cy="167" r="3.5" fill="#006c60" stroke="#006c60" stroke-width="1.6"/>
+<circle cx="172" cy="167" r="3.5" fill="#006c60" stroke="#006c60" stroke-width="1.6"/>
+<circle cx="182" cy="167" r="3.5" fill="#006c60" stroke="#006c60" stroke-width="1.6"/>
+<circle cx="275" cy="167" r="3.5" fill="#006c60" stroke="#006c60" stroke-width="1.6"/>
+<circle cx="285" cy="167" r="3.5" fill="#006c60" stroke="#006c60" stroke-width="1.6"/>
+<circle cx="295" cy="167" r="3.5" fill="#006c60" stroke="#006c60" stroke-width="1.6"/>
+<circle cx="305" cy="167" r="3.5" fill="#006c60" stroke="#006c60" stroke-width="1.6"/>
+<text x="34" y="230" font-size="16" fill="#455e73" text-anchor="middle" font-weight="540">R2</text>
+<rect x="56" y="206" width="86" height="37" rx="5" fill="#efe9ff" stroke="#60459c" stroke-width="1.6"/>
+<text x="99" y="230.11" font-size="17" fill="#60459c" text-anchor="middle" font-weight="650">C 10</text>
+<text x="356" y="230" font-size="16" fill="#455e73" text-anchor="middle" font-weight="540">R6</text>
+<rect x="378" y="206" width="86" height="37" rx="5" fill="#efe9ff" stroke="#60459c" stroke-width="1.6"/>
+<text x="421" y="230.11" font-size="17" fill="#60459c" text-anchor="middle" font-weight="650">C 26</text>
+<circle cx="152" cy="223" r="3.5" fill="#60459c" stroke="#60459c" stroke-width="1.6"/>
+<circle cx="162" cy="223" r="3.5" fill="#60459c" stroke="#60459c" stroke-width="1.6"/>
+<circle cx="172" cy="223" r="3.5" fill="#60459c" stroke="#60459c" stroke-width="1.6"/>
+<circle cx="182" cy="223" r="3.5" fill="#60459c" stroke="#60459c" stroke-width="1.6"/>
+<circle cx="275" cy="223" r="3.5" fill="#60459c" stroke="#60459c" stroke-width="1.6"/>
+<circle cx="285" cy="223" r="3.5" fill="#60459c" stroke="#60459c" stroke-width="1.6"/>
+<circle cx="295" cy="223" r="3.5" fill="#60459c" stroke="#60459c" stroke-width="1.6"/>
+<circle cx="305" cy="223" r="3.5" fill="#60459c" stroke="#60459c" stroke-width="1.6"/>
+<text x="34" y="286" font-size="16" fill="#455e73" text-anchor="middle" font-weight="540">R3</text>
+<rect x="56" y="262" width="86" height="37" rx="5" fill="#ffeadf" stroke="#a63d19" stroke-width="1.6"/>
+<text x="99" y="286.11" font-size="17" fill="#a63d19" text-anchor="middle" font-weight="650">D 局部</text>
+<text x="356" y="286" font-size="16" fill="#455e73" text-anchor="middle" font-weight="540">R7</text>
+<rect x="378" y="262" width="86" height="37" rx="5" fill="#ffeadf" stroke="#a63d19" stroke-width="1.6"/>
+<text x="421" y="286.11" font-size="17" fill="#a63d19" text-anchor="middle" font-weight="650">D 局部</text>
+<circle cx="152" cy="279" r="3.5" fill="#a63d19" stroke="#a63d19" stroke-width="1.6"/>
+<circle cx="162" cy="279" r="3.5" fill="#a63d19" stroke="#a63d19" stroke-width="1.6"/>
+<circle cx="172" cy="279" r="3.5" fill="#a63d19" stroke="#a63d19" stroke-width="1.6"/>
+<circle cx="182" cy="279" r="3.5" fill="#a63d19" stroke="#a63d19" stroke-width="1.6"/>
+<circle cx="275" cy="279" r="3.5" fill="#a63d19" stroke="#a63d19" stroke-width="1.6"/>
+<circle cx="285" cy="279" r="3.5" fill="#a63d19" stroke="#a63d19" stroke-width="1.6"/>
+<circle cx="295" cy="279" r="3.5" fill="#a63d19" stroke="#a63d19" stroke-width="1.6"/>
+<circle cx="305" cy="279" r="3.5" fill="#a63d19" stroke="#a63d19" stroke-width="1.6"/>
+<rect x="15" y="334" width="450" height="42" rx="5" fill="#dcf5ed" stroke="none" stroke-width="1.6"/>
+<text x="240" y="360.94" font-size="18" fill="#006c60" text-anchor="middle" font-weight="650">本机各算一段：C 左 10，右 26</text>
+</g>
+</svg>

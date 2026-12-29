@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="440" viewBox="0 0 480 440" role="img" aria-labelledby="title desc">
+<title id="title">偏到阈值外，哪一条惩罚曲线改走直线？ · 把偏差换算为阈值的倍数</title>
+<desc id="desc">横轴是对数残差绝对值除以阈值。纵轴是惩罚除以阈值的平方。蓝色是半平方，橙色是 Huber，阈值内两线重合。</desc>
+<rect x="0" y="0" width="480" height="440" rx="0" fill="#FFFFFF"/>
+<rect x="1" y="1" width="478" height="438" rx="12" fill="#FFFFFF" stroke="#BCCFDC" stroke-width="1.5"/>
+<text x="17" y="37.94" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="23" font-weight="600" text-anchor="start" fill="#173148">把偏差换算为阈值的倍数</text>
+<rect x="381" y="14.5" width="80" height="31" rx="7" fill="#ECF2F6"/>
+<text x="421" y="36.21" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="18" font-weight="600" text-anchor="middle" fill="#40596E">全图</text>
+<polyline points="15,56 465,56" fill="none" stroke="#BCCFDC" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="30,84 53,84" fill="none" stroke="#165A99" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="41.5" cy="84" r="4" fill="#165A99"/>
+<text x="61" y="90.21" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="18" font-weight="600" text-anchor="start" fill="#165A99">半平方惩罚</text>
+<polyline points="263,84 286,84" fill="none" stroke="#A44513" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="274.5" cy="84" r="4" fill="#A44513"/>
+<text x="294" y="90.21" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="18" font-weight="600" text-anchor="start" fill="#A44513">Huber 惩罚</text>
+<polyline points="59,313 438,313" fill="none" stroke="#BCCFDC" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="48" y="318.87" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="17" font-weight="600" text-anchor="end" fill="#40596E">0</text>
+<polyline points="59,252.08 438,252.08" fill="none" stroke="#BCCFDC" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="48" y="257.94" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="17" font-weight="600" text-anchor="end" fill="#40596E">4</text>
+<polyline points="59,191.15 438,191.15" fill="none" stroke="#BCCFDC" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="48" y="197.02" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="17" font-weight="600" text-anchor="end" fill="#40596E">8</text>
+<polyline points="59,130.23 438,130.23" fill="none" stroke="#BCCFDC" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="48" y="136.1" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="17" font-weight="600" text-anchor="end" fill="#40596E">12</text>
+<polyline points="59,110 59,313" fill="none" stroke="#40596E" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="59,313 438,313" fill="none" stroke="#40596E" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="59,313 59,319" fill="none" stroke="#40596E" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="59" y="341.21" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="18" font-weight="600" text-anchor="middle" fill="#173148">0</text>
+<polyline points="134,313 134,319" fill="none" stroke="#40596E" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="134" y="341.21" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="18" font-weight="600" text-anchor="middle" fill="#173148">1</text>
+<polyline points="209,313 209,319" fill="none" stroke="#40596E" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="209" y="341.21" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="18" font-weight="600" text-anchor="middle" fill="#173148">2</text>
+<polyline points="284,313 284,319" fill="none" stroke="#40596E" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="284" y="341.21" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="18" font-weight="600" text-anchor="middle" fill="#173148">3</text>
+<polyline points="359,313 359,319" fill="none" stroke="#40596E" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="359" y="341.21" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="18" font-weight="600" text-anchor="middle" fill="#173148">4</text>
+<polyline points="434,313 434,319" fill="none" stroke="#40596E" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="434" y="341.21" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="18" font-weight="600" text-anchor="middle" fill="#173148">5</text>
+<polyline points="134,119 134,313" fill="none" stroke="#40596E" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="7 6"/>
+<rect x="144" y="121.5" width="78" height="31" rx="7" fill="#ECF2F6"/>
+<text x="183" y="142.87" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="17" font-weight="600" text-anchor="middle" fill="#40596E">阈值</text>
+<polyline points="59,313 62.75,312.98 66.5,312.92 70.25,312.83 74,312.7 77.75,312.52 81.5,312.31 85.25,312.07 89,311.78 92.75,311.46 96.5,311.1 100.25,310.7 104,310.26 107.75,309.78 111.5,309.27 115.25,308.72 119,308.13 122.75,307.5 126.5,306.83 130.25,306.13 134,305.38 137.75,304.6 141.5,303.79 145.25,302.93 149,302.03 152.75,301.1 156.5,300.13 160.25,299.12 164,298.07 167.75,296.99 171.5,295.87 175.25,294.7 179,293.5 182.75,292.27 186.5,290.99 190.25,289.68 194,288.33 197.75,286.94 201.5,285.51 205.25,284.04 209,282.54 212.75,281 216.5,279.42 220.25,277.8 224,276.14 227.75,274.45 231.5,272.71 235.25,270.94 239,269.14 242.75,267.29 246.5,265.4 250.25,263.48 254,261.52 257.75,259.52 261.5,257.48 265.25,255.41 269,253.3 272.75,251.14 276.5,248.95 280.25,246.73 284,244.46 287.75,242.16 291.5,239.82 295.25,237.44 299,235.02 302.75,232.56 306.5,230.07 310.25,227.54 314,224.97 317.75,222.36 321.5,219.71 325.25,217.03 329,214.3 332.75,211.54 336.5,208.75 340.25,205.91 344,203.03 347.75,200.12 351.5,197.17 355.25,194.18 359,191.15 362.75,188.09 366.5,184.99 370.25,181.84 374,178.66 377.75,175.45 381.5,172.19 385.25,168.9 389,165.57 392.75,162.2 396.5,158.79 400.25,155.34 404,151.86 407.75,148.34 411.5,144.78 415.25,141.18 419,137.54 422.75,133.87 426.5,130.15 430.25,126.4 434,122.62" fill="none" stroke="#165A99" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="434" cy="122.62" r="9" fill="#165A99" stroke="#FFFFFF" stroke-width="1.2"/>
+<text x="420" y="113.83" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="18" font-weight="600" text-anchor="end" fill="#165A99">12.5</text>
+<polyline points="59,313 62.75,312.98 66.5,312.92 70.25,312.83 74,312.7 77.75,312.52 81.5,312.31 85.25,312.07 89,311.78 92.75,311.46 96.5,311.1 100.25,310.7 104,310.26 107.75,309.78 111.5,309.27 115.25,308.72 119,308.13 122.75,307.5 126.5,306.83 130.25,306.13 134,305.38 137.75,304.62 141.5,303.86 145.25,303.1 149,302.34 152.75,301.58 156.5,300.82 160.25,300.05 164,299.29 167.75,298.53 171.5,297.77 175.25,297.01 179,296.25 182.75,295.48 186.5,294.72 190.25,293.96 194,293.2 197.75,292.44 201.5,291.68 205.25,290.92 209,290.15 212.75,289.39 216.5,288.63 220.25,287.87 224,287.11 227.75,286.35 231.5,285.58 235.25,284.82 239,284.06 242.75,283.3 246.5,282.54 250.25,281.78 254,281.02 257.75,280.25 261.5,279.49 265.25,278.73 269,277.97 272.75,277.21 276.5,276.45 280.25,275.68 284,274.92 287.75,274.16 291.5,273.4 295.25,272.64 299,271.88 302.75,271.12 306.5,270.35 310.25,269.59 314,268.83 317.75,268.07 321.5,267.31 325.25,266.55 329,265.78 332.75,265.02 336.5,264.26 340.25,263.5 344,262.74 347.75,261.98 351.5,261.22 355.25,260.45 359,259.69 362.75,258.93 366.5,258.17 370.25,257.41 374,256.65 377.75,255.88 381.5,255.12 385.25,254.36 389,253.6 392.75,252.84 396.5,252.08 400.25,251.32 404,250.55 407.75,249.79 411.5,249.03 415.25,248.27 419,247.51 422.75,246.75 426.5,245.98 430.25,245.22 434,244.46" fill="none" stroke="#A44513" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="434" cy="244.46" r="6" fill="#A44513" stroke="#FFFFFF" stroke-width="1.2"/>
+<text x="420" y="235.67" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="18" font-weight="600" text-anchor="end" fill="#A44513">4.5</text>
+<text x="240" y="368.21" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="18" font-weight="600" text-anchor="middle" fill="#40596E">横轴：偏差 ÷ 阈值　纵轴：归一化惩罚</text>
+<rect x="18" y="382.5" width="444" height="45" rx="7" fill="#DAF3E9"/>
+<text x="240" y="412.25" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="21" font-weight="600" text-anchor="middle" fill="#046859">阈值外，橙线斜率不再增大</text>
+</svg>

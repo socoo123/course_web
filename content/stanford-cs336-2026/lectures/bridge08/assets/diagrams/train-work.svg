@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="408" viewBox="0 0 480 408" role="img" aria-labelledby="title desc" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+<title id="title">一趟向前，两趟向后</title>
+<desc id="desc">四层各有前向、求权重梯度、求输入梯度三个方块。每块按相同乘加主项计，完整共十二块。</desc>
+<rect x="0" y="0" width="480" height="408" rx="0" fill="#f8fbfd" stroke="none" stroke-width="1.6"/>
+<rect x="16" y="17" width="5" height="45" rx="2" fill="#00695f" stroke="none" stroke-width="1.6"/>
+<text x="34" y="34" font-size="22" fill="#162f49" text-anchor="start" font-weight="700">一层一列，每块约为半个 ND</text>
+<text x="34" y="60" font-size="17" fill="#415d73" text-anchor="start" font-weight="500">四层等宽 · 只计稠密矩阵乘主项</text>
+<text x="153" y="99" font-size="17" fill="#162f49" text-anchor="middle" font-weight="650">第 1 层</text>
+<text x="238" y="99" font-size="17" fill="#162f49" text-anchor="middle" font-weight="650">第 2 层</text>
+<text x="323" y="99" font-size="17" fill="#162f49" text-anchor="middle" font-weight="650">第 3 层</text>
+<text x="408" y="99" font-size="17" fill="#162f49" text-anchor="middle" font-weight="650">第 4 层</text>
+<text x="17" y="142" font-size="17" fill="#235993" text-anchor="start" font-weight="650">前向</text>
+<rect x="124" y="116" width="58" height="39" rx="4" fill="#deedfc" stroke="#235993" stroke-width="1.6"/>
+<text x="153" y="141" font-size="16" fill="#235993" text-anchor="middle" font-weight="650">½ ND</text>
+<polyline points="185,136 201.7,136" stroke="#235993" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<polyline points="199,139.18 205,136 199,132.82 199,139.18" stroke="#235993" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" fill="#235993"/>
+<rect x="209" y="116" width="58" height="39" rx="4" fill="#deedfc" stroke="#235993" stroke-width="1.6"/>
+<text x="238" y="141" font-size="16" fill="#235993" text-anchor="middle" font-weight="650">½ ND</text>
+<polyline points="270,136 286.7,136" stroke="#235993" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<polyline points="284,139.18 290,136 284,132.82 284,139.18" stroke="#235993" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" fill="#235993"/>
+<rect x="294" y="116" width="58" height="39" rx="4" fill="#deedfc" stroke="#235993" stroke-width="1.6"/>
+<text x="323" y="141" font-size="16" fill="#235993" text-anchor="middle" font-weight="650">½ ND</text>
+<polyline points="355,136 371.7,136" stroke="#235993" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<polyline points="369,139.18 375,136 369,132.82 369,139.18" stroke="#235993" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" fill="#235993"/>
+<rect x="379" y="116" width="58" height="39" rx="4" fill="#deedfc" stroke="#235993" stroke-width="1.6"/>
+<text x="408" y="141" font-size="16" fill="#235993" text-anchor="middle" font-weight="650">½ ND</text>
+<text x="17" y="203" font-size="17" fill="#574686" text-anchor="start" font-weight="650">权重梯度</text>
+<rect x="124" y="177" width="58" height="39" rx="4" fill="#efe9ff" stroke="#574686" stroke-width="1.6"/>
+<text x="153" y="202" font-size="16" fill="#574686" text-anchor="middle" font-weight="650">½ ND</text>
+<polyline points="153,158 153,169.7" stroke="#574686" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<polyline points="149.82,167 153,173 156.18,167 149.82,167" stroke="#574686" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" fill="#574686"/>
+<rect x="209" y="177" width="58" height="39" rx="4" fill="#efe9ff" stroke="#574686" stroke-width="1.6"/>
+<text x="238" y="202" font-size="16" fill="#574686" text-anchor="middle" font-weight="650">½ ND</text>
+<polyline points="238,158 238,169.7" stroke="#574686" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<polyline points="234.82,167 238,173 241.18,167 234.82,167" stroke="#574686" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" fill="#574686"/>
+<rect x="294" y="177" width="58" height="39" rx="4" fill="#efe9ff" stroke="#574686" stroke-width="1.6"/>
+<text x="323" y="202" font-size="16" fill="#574686" text-anchor="middle" font-weight="650">½ ND</text>
+<polyline points="323,158 323,169.7" stroke="#574686" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<polyline points="319.82,167 323,173 326.18,167 319.82,167" stroke="#574686" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" fill="#574686"/>
+<rect x="379" y="177" width="58" height="39" rx="4" fill="#efe9ff" stroke="#574686" stroke-width="1.6"/>
+<text x="408" y="202" font-size="16" fill="#574686" text-anchor="middle" font-weight="650">½ ND</text>
+<polyline points="408,158 408,169.7" stroke="#574686" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<polyline points="404.82,167 408,173 411.18,167 404.82,167" stroke="#574686" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" fill="#574686"/>
+<text x="17" y="264" font-size="17" fill="#00695f" text-anchor="start" font-weight="650">输入梯度</text>
+<rect x="124" y="238" width="58" height="39" rx="4" fill="#d8f3ed" stroke="#00695f" stroke-width="1.6"/>
+<text x="153" y="263" font-size="16" fill="#00695f" text-anchor="middle" font-weight="650">½ ND</text>
+<rect x="209" y="238" width="58" height="39" rx="4" fill="#d8f3ed" stroke="#00695f" stroke-width="1.6"/>
+<text x="238" y="263" font-size="16" fill="#00695f" text-anchor="middle" font-weight="650">½ ND</text>
+<polyline points="206,258 190.3,258" stroke="#00695f" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<polyline points="193,254.82 187,258 193,261.18 193,254.82" stroke="#00695f" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" fill="#00695f"/>
+<rect x="294" y="238" width="58" height="39" rx="4" fill="#d8f3ed" stroke="#00695f" stroke-width="1.6"/>
+<text x="323" y="263" font-size="16" fill="#00695f" text-anchor="middle" font-weight="650">½ ND</text>
+<polyline points="291,258 275.3,258" stroke="#00695f" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<polyline points="278,254.82 272,258 278,261.18 278,254.82" stroke="#00695f" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" fill="#00695f"/>
+<rect x="379" y="238" width="58" height="39" rx="4" fill="#d8f3ed" stroke="#00695f" stroke-width="1.6"/>
+<text x="408" y="263" font-size="16" fill="#00695f" text-anchor="middle" font-weight="650">½ ND</text>
+<polyline points="376,258 360.3,258" stroke="#00695f" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<polyline points="363,254.82 357,258 363,261.18 363,254.82" stroke="#00695f" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" fill="#00695f"/>
+<rect x="31" y="310" width="32" height="22" rx="2" fill="#deedfc" stroke="#235993" stroke-width="1.5"/>
+<rect x="66" y="310" width="32" height="22" rx="2" fill="#deedfc" stroke="#235993" stroke-width="1.5"/>
+<rect x="101" y="310" width="32" height="22" rx="2" fill="#deedfc" stroke="#235993" stroke-width="1.5"/>
+<rect x="136" y="310" width="32" height="22" rx="2" fill="#deedfc" stroke="#235993" stroke-width="1.5"/>
+<rect x="171" y="310" width="32" height="22" rx="2" fill="#efe9ff" stroke="#574686" stroke-width="1.5"/>
+<rect x="206" y="310" width="32" height="22" rx="2" fill="#efe9ff" stroke="#574686" stroke-width="1.5"/>
+<rect x="241" y="310" width="32" height="22" rx="2" fill="#efe9ff" stroke="#574686" stroke-width="1.5"/>
+<rect x="276" y="310" width="32" height="22" rx="2" fill="#efe9ff" stroke="#574686" stroke-width="1.5"/>
+<rect x="311" y="310" width="32" height="22" rx="2" fill="#d8f3ed" stroke="#00695f" stroke-width="1.5"/>
+<rect x="346" y="310" width="32" height="22" rx="2" fill="#d8f3ed" stroke="#00695f" stroke-width="1.5"/>
+<rect x="381" y="310" width="32" height="22" rx="2" fill="#d8f3ed" stroke="#00695f" stroke-width="1.5"/>
+<rect x="416" y="310" width="32" height="22" rx="2" fill="#d8f3ed" stroke="#00695f" stroke-width="1.5"/>
+<rect x="14" y="354" width="452" height="42" rx="7" fill="#d8f3ed" stroke="none" stroke-width="1.6"/>
+<text x="240" y="382" font-size="19" fill="#00695f" text-anchor="middle" font-weight="700">前向 2ND，反向 4ND，合计约 6ND</text>
+</svg>

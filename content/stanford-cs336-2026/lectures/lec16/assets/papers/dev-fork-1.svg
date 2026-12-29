@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 400" width="480" height="400" role="img" aria-labelledby="title desc" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+<title id="title">先有 Zero 的尝试 · 顺着实线找参数，顺着虚线找示范</title><desc id="desc">第一份 Base 做规则强化学习得到 Zero。筛过正确性、格式的轨迹再经 V3 和人整理，提供冷启动材料。</desc>
+<rect x="0" y="0" width="480" height="400" rx="0" fill="#f9fbfd" stroke="#f9fbfd" stroke-width="0"/>
+<rect x="1" y="1" width="478" height="398" rx="12" fill="#f9fbfd" stroke="#a6b9c8" stroke-width="1.5"/>
+<text x="20" y="35.24" font-size="21" font-weight="600" text-anchor="start" fill="#17364d">图 2 · 训练起点与示范流向</text>
+<circle cx="391" cy="28" r="5" stroke="#1d639d" stroke-width="1.5" fill="#1d639d"/>
+<circle cx="409" cy="28" r="5" stroke="#a6b9c8" stroke-width="1.5" fill="#ffffff"/>
+<circle cx="427" cy="28" r="5" stroke="#a6b9c8" stroke-width="1.5" fill="#ffffff"/>
+<circle cx="445" cy="28" r="5" stroke="#a6b9c8" stroke-width="1.5" fill="#ffffff"/>
+<polyline points="20,54 460,54" stroke="#c8d6e1" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<rect x="24" y="70" width="116" height="35" rx="7" fill="#dfedfc" stroke="#1d639d" stroke-width="1.6"/>
+<text x="82.0" y="93.36" font-size="17" font-weight="600" text-anchor="middle" fill="#1d639d">V3-Base</text>
+<rect x="180" y="70" width="116" height="35" rx="7" fill="#dfedfc" stroke="#1d639d" stroke-width="1.6"/>
+<text x="238.0" y="93.36" font-size="17" font-weight="600" text-anchor="middle" fill="#1d639d">V3-Base</text>
+<rect x="340" y="70" width="116" height="35" rx="7" fill="#dfedfc" stroke="#1d639d" stroke-width="1.6"/>
+<text x="398.0" y="93.36" font-size="17" font-weight="600" text-anchor="middle" fill="#1d639d">V3-Base</text>
+<polyline points="82,106 82.0,137.0" stroke="#1d639d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<polygon points="82,144 86.6,135.0 77.4,135.0" fill="#1d639d"/>
+<rect x="29" y="146" width="106" height="35" rx="7" fill="#dfedfc" stroke="#1d639d" stroke-width="1.6"/>
+<text x="82.0" y="169.37" font-size="17" font-weight="600" text-anchor="middle" fill="#1d639d">Zero</text>
+<text x="103" y="129.18" font-size="15" font-weight="400" text-anchor="start" fill="#1d639d">RL</text>
+<polyline points="82,182 82.0,216.0" stroke="#9a570b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="6 5"/>
+<polygon points="82,223 86.6,214.0 77.4,214.0" fill="#9a570b"/>
+<rect x="29" y="225" width="106" height="35" rx="7" fill="#ffedcf" stroke="#9a570b" stroke-width="1.6"/>
+<text x="82.0" y="248.37" font-size="17" font-weight="600" text-anchor="middle" fill="#9a570b">筛选改写</text>
+<polyline points="136,242 158,242 158,163 175.0,163.0" stroke="#9a570b" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="6 5"/>
+<polygon points="182,163 173.0,158.4 173.0,167.6" fill="#9a570b"/>
+<rect x="185" y="146" width="106" height="35" rx="7" fill="#ffedcf" stroke="#9a570b" stroke-width="1.6"/>
+<text x="238.0" y="169.02" font-size="16" font-weight="600" text-anchor="middle" fill="#9a570b">冷启动数据</text>
+<rect x="18" y="344" width="444" height="40" rx="7" fill="#dfedfc" stroke="#1d639d" stroke-width="1.6"/>
+<text x="240.0" y="370.21" font-size="18" font-weight="600" text-anchor="middle" fill="#1d639d">Zero 生成示范，经筛选和改写</text>
+</svg>

@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="500" height="420" viewBox="0 0 500 420" role="img" aria-labelledby="name detail" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+<title id="name">3 / 4　第二次：从远处取到 B</title><desc id="detail">新请求可复用前缀，路由到 B。B 还没有它，要通过 RDMA 从共享层读回，再处理新的后缀。</desc>
+<rect x="0" y="0" width="500" height="420" rx="0" fill="#ffffff" stroke="none" stroke-width="0"/>
+<rect x="1" y="1" width="498" height="418" rx="12" fill="#ffffff" stroke="#c2d1df" stroke-width="1.5"/>
+<text x="22" y="37.59" fill="#162f49" text-anchor="start" font-weight="600" font-size="22">第二次：从远处取到 B</text>
+<text x="477" y="35.87" fill="#4e6378" text-anchor="end" font-weight="600" font-size="17">3 / 4</text>
+<polyline points="22,56 478,56" fill="none" stroke="#c2d1df" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="139" y="75" width="222" height="39" rx="6" fill="#e5eff6" stroke="#162f49" stroke-width="1.6"/>
+<text x="250.0" y="100.71" fill="#162f49" text-anchor="middle" font-weight="600" font-size="18">相同文件的前缀</text>
+<rect x="29" y="163" width="170" height="74" rx="6" fill="#e1edfd" stroke="#235d9f" stroke-width="1.4"/>
+<rect x="301" y="163" width="170" height="74" rx="6" fill="#d6f3eb" stroke="#006e61" stroke-width="1.4"/>
+<text x="46" y="187.21" fill="#235d9f" text-anchor="start" font-weight="600" font-size="18">A · 冷预填</text>
+<text x="318" y="187.21" fill="#006e61" text-anchor="start" font-weight="600" font-size="18">B · 热预填</text>
+<rect x="47" y="202" width="21" height="20" rx="3" fill="#235d9f" stroke="#235d9f" stroke-width="1"/>
+<rect x="75" y="202" width="21" height="20" rx="3" fill="#235d9f" stroke="#235d9f" stroke-width="1"/>
+<rect x="103" y="202" width="21" height="20" rx="3" fill="#235d9f" stroke="#235d9f" stroke-width="1"/>
+<rect x="131" y="202" width="21" height="20" rx="3" fill="#235d9f" stroke="#235d9f" stroke-width="1"/>
+<rect x="159" y="202" width="21" height="20" rx="3" fill="#235d9f" stroke="#235d9f" stroke-width="1"/>
+<rect x="319" y="202" width="21" height="20" rx="3" fill="#006e61" stroke="#006e61" stroke-width="1"/>
+<rect x="347" y="202" width="21" height="20" rx="3" fill="#006e61" stroke="#006e61" stroke-width="1"/>
+<rect x="375" y="202" width="21" height="20" rx="3" fill="#006e61" stroke="#006e61" stroke-width="1"/>
+<rect x="403" y="202" width="21" height="20" rx="3" fill="#006e61" stroke="#006e61" stroke-width="1"/>
+<rect x="431" y="202" width="21" height="20" rx="3" fill="#006e61" stroke="#006e61" stroke-width="1"/>
+<polyline points="315,115 385,115 385.0,156.0" fill="none" stroke="#006e61" stroke-width="2.7" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="385,162 380.0,152.0 390.0,152.0" fill="#006e61"/>
+<text x="437" y="141.52" fill="#006e61" text-anchor="middle" font-weight="400" font-size="16">复用</text>
+<rect x="54" y="284" width="392" height="53" rx="7" fill="#eee7fb" stroke="#6540a3" stroke-width="1.4"/>
+<text x="74" y="317.21" fill="#6540a3" text-anchor="start" font-weight="600" font-size="18">分布式 KV</text>
+<rect x="238" y="300" width="21" height="20" rx="3" fill="#6540a3" stroke="#6540a3" stroke-width="1"/>
+<rect x="266" y="300" width="21" height="20" rx="3" fill="#6540a3" stroke="#6540a3" stroke-width="1"/>
+<rect x="294" y="300" width="21" height="20" rx="3" fill="#6540a3" stroke="#6540a3" stroke-width="1"/>
+<rect x="322" y="300" width="21" height="20" rx="3" fill="#6540a3" stroke="#6540a3" stroke-width="1"/>
+<rect x="350" y="300" width="21" height="20" rx="3" fill="#6540a3" stroke="#6540a3" stroke-width="1"/>
+<polyline points="383,284 383.0,244.0" fill="none" stroke="#6540a3" stroke-width="2.7" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="383,238 388.0,248.0 378.0,248.0" fill="#6540a3"/>
+<text x="370" y="265.52" fill="#6540a3" text-anchor="end" font-weight="400" font-size="16">远取</text>
+<rect x="20" y="358" width="460" height="42" rx="6" fill="#d6f3eb" stroke="#006e61" stroke-width="1.6"/>
+<text x="250.0" y="385.21" fill="#006e61" text-anchor="middle" font-weight="600" font-size="18">B 从共享层读，仍需补后缀</text>
+</svg>

@@ -1,7 +1,15 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 570" role="img" aria-labelledby="title desc">
-<style>:root{color-scheme:light dark;--fg:CanvasText;--muted:CanvasText;--border:CanvasText;color:var(--fg)}</style>
 <title id="title">GPU执行身份与存储作用域</title><desc id="desc">Grid包含多个block，block在SM上执行且可与其他block共驻。一个普通block的线程合作使用该block的shared memory，线程使用寄存器。L2服务全芯片，HBM提供较大的全局存储。图不表示物理面积或实际芯片数量。</desc>
-<style>text{font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;fill:var(--fg,#64748b);font-size:22px}.head{font-size:25px;font-weight:700}.small{font-size:20px}.box{fill:none;stroke:var(--border,#64748b);stroke-width:2}.accent{fill:none;stroke:var(--accent,#64748b);stroke-width:3}.line{stroke:var(--muted,#64748b);stroke-width:2}</style>
+<style>
+text{font-family:"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",system-ui,sans-serif;fill:#192F45;font-size:22px}
+.head{font-size:25px;font-weight:700}
+.small{font-size:20px}
+.box{fill:#FFFFFF;stroke:#53687B;stroke-width:2}
+.accent{fill:#DFF4ED;stroke:#067764;stroke-width:3}
+.line{fill:none;stroke:#53687B;stroke-width:2}
+</style>
+<rect width="600" height="570" fill="#FFFFFF"/>
+<rect x="1" y="1" width="598" height="568" rx="12" fill="none" stroke="#53687B" stroke-width="1.5"/>
 <text class="head" x="25" y="37">逻辑任务，不等于物理核心</text>
 <rect class="box" x="25" y="58" width="550" height="65" rx="10"/><text x="48" y="86">Grid：许多block，不保证同时驻留</text><text class="small" x="48" y="111">HBM：全局数据；L2：全芯片缓存</text>
 <path class="line" d="M300 123V157"/><path class="line" d="M291 148L300 157L309 148" fill="none"/>

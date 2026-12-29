@@ -1,7 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 930" role="img" aria-labelledby="title desc">
 <title id="title">近似去重的四个合同：表示、候选、验证、保留</title>
 <desc id="desc">文档先变为ngram集合，经MinHash签名和LSH分桶产生候选，再以真实集合Jaccard验证边，最后按聚类规则保留代表。底部例子显示A与B、B与C均达到阈值，而A与C不达到，连通分量不是两两相似。</desc>
-<style>:root{color-scheme:light dark;--fg:CanvasText;--border:CanvasText;color:var(--fg)}text{fill:var(--fg);font:22px system-ui,-apple-system,"PingFang SC",sans-serif}.title{font-size:27px;font-weight:700}.small{font-size:20px}.box,.line{fill:none;stroke:var(--border);stroke-width:2}.dash{stroke-dasharray:7 6}.bold{font-weight:700}</style>
+<rect width="640" height="930" fill="#ffffff"/>
+<style>text{fill:#20394f;font:22px system-ui,-apple-system,"PingFang SC",sans-serif}.title{font-size:27px;font-weight:700;fill:#114b63}.small{font-size:20px}.box,.line{stroke:#285d73;stroke-width:2}.box{fill:#f2f8fb}.line{fill:none}.dash{stroke-dasharray:7 6}.bold{font-weight:700}</style>
 <text class="title" x="28" y="42">碰撞只是候选，不是删除判决</text>
 <rect class="box" x="30" y="66" width="580" height="96" rx="10"/>
 <text class="bold" x="52" y="102">1  固定比较对象</text>

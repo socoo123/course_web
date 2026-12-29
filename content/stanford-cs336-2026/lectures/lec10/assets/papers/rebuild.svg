@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="400" viewBox="0 0 480 400" role="img" aria-labelledby="title desc">
+<title id="title">重新计算状态，不重新抽取已交付的词</title><desc id="desc">上面把已有 KV 往返搬一次，下面保留词元记录重算。两条路都得把“门”用作输入，才能从同一个前缀继续。</desc>
+<rect width="480" height="400" fill="#ffffff"/>
+<rect x="1" y="1" width="478" height="398" rx="12" fill="#f6f9fc" stroke="#c7d3df" stroke-width="1.6"/>
+<text x="21" y="36.48" fill="#172f47" text-anchor="start" font-size="22" font-weight="600" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif">已知词元不重新采样</text>
+<text x="455" y="34.78" fill="#3a5066" text-anchor="end" font-size="17" font-weight="600" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif">同一前缀</text>
+<path d="M22 53 L458 53" fill="none" stroke="#bbcad8" stroke-width="1.4" stroke-linecap="round"/>
+<text x="25" y="87.12" fill="#172f47" text-anchor="start" font-size="18" font-weight="600" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif">已交付：走哪 → 东门</text>
+<text x="53" y="143.12" fill="#124777" text-anchor="middle" font-size="18" font-weight="600" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif">交换</text>
+<rect x="109" y="116" width="77" height="42" rx="4" fill="#daebff" stroke="#467eb8" stroke-width="1.6"/>
+<text x="147.5" y="144.14" fill="#124777" text-anchor="middle" font-size="21" font-weight="600" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif">走</text>
+<rect x="195" y="116" width="77" height="42" rx="4" fill="#daebff" stroke="#467eb8" stroke-width="1.6"/>
+<text x="233.5" y="144.14" fill="#124777" text-anchor="middle" font-size="21" font-weight="600" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif">哪</text>
+<rect x="281" y="116" width="77" height="42" rx="4" fill="#daebff" stroke="#467eb8" stroke-width="1.6"/>
+<text x="319.5" y="144.14" fill="#124777" text-anchor="middle" font-size="21" font-weight="600" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif">东</text>
+<rect x="367" y="116" width="77" height="42" rx="4" fill="#ffebc5" stroke="#ad6d19" stroke-width="1.6"/>
+<text x="405.5" y="144.14" fill="#804300" text-anchor="middle" font-size="21" font-weight="600" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif">门</text>
+<text x="276" y="194.12" fill="#124777" text-anchor="middle" font-size="18" font-weight="600" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif">主存往返 3 格，再算 1 格</text>
+<text x="53" y="263.12" fill="#075546" text-anchor="middle" font-size="18" font-weight="600" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif">重算</text>
+<rect x="109" y="236" width="77" height="42" rx="4" fill="#cdf1e4" stroke="#25866e" stroke-width="1.6"/>
+<text x="147.5" y="264.14" fill="#075546" text-anchor="middle" font-size="21" font-weight="600" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif">走</text>
+<rect x="195" y="236" width="77" height="42" rx="4" fill="#cdf1e4" stroke="#25866e" stroke-width="1.6"/>
+<text x="233.5" y="264.14" fill="#075546" text-anchor="middle" font-size="21" font-weight="600" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif">哪</text>
+<rect x="281" y="236" width="77" height="42" rx="4" fill="#cdf1e4" stroke="#25866e" stroke-width="1.6"/>
+<text x="319.5" y="264.14" fill="#075546" text-anchor="middle" font-size="21" font-weight="600" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif">东</text>
+<rect x="367" y="236" width="77" height="42" rx="4" fill="#cdf1e4" stroke="#25866e" stroke-width="1.6"/>
+<text x="405.5" y="264.14" fill="#075546" text-anchor="middle" font-size="21" font-weight="600" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif">门</text>
+<text x="276" y="314.12" fill="#075546" text-anchor="middle" font-size="18" font-weight="600" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif">把 4 个字一起预填</text>
+<rect x="20" y="349" width="440" height="38" rx="7" fill="#daebff" stroke="#467eb8" stroke-width="1.2"/>
+<text x="240" y="374.46" fill="#124777" text-anchor="middle" font-size="19" font-weight="600" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif">恢复同一段历史，再为下一词算分</text>
+</svg>

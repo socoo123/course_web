@@ -1,0 +1,167 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 504 448" width="504" height="448" role="img" aria-labelledby="title desc">
+<title id="title">先看在哪一步付生成费</title>
+<desc id="desc">单轮 HH 对话的起点是用偏好回答微调的 Pythia-2.8B。一边直接改策略，一边在每次请求时挑选。下面一排点是后者这次真的要生成的候选。</desc>
+<rect x="0" y="0" width="504" height="448" rx="0" fill="#FFFFFF"/>
+<rect x="1" y="1" width="502" height="446" rx="13" fill="#FFFFFF" stroke="#BBCFDE" stroke-width="1.6"/>
+<text x="21" y="39.94" text-anchor="start" font-size="23" font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-weight="600" fill="#17334B">先看在哪一步付生成费</text>
+<rect x="403" y="15" width="80" height="34" rx="7" fill="#DDEEFF" stroke="#165B9C" stroke-width="1.6"/>
+<text x="443" y="38.21" text-anchor="middle" font-size="18" font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-weight="600" fill="#165B9C">全图</text>
+<line x1="20" y1="61" x2="484" y2="61" stroke="#BBCFDE" stroke-width="1.2" stroke-linecap="round"/>
+<rect x="93" y="80" width="318" height="38" rx="7" fill="#EAF2F8" stroke="#17334B" stroke-width="1.6"/>
+<text x="252" y="105.21" text-anchor="middle" font-size="18" font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-weight="600" fill="#17334B">偏好回答  →  Preferred-FT</text>
+<polyline points="252,119 252,132 121,132" fill="none" stroke="#165B9C" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<line x1="121" y1="132" x2="121" y2="140.4" stroke="#165B9C" stroke-width="2" stroke-linecap="round"/>
+<polygon points="121,146 125.96,138 116.04,138" fill="#165B9C"/>
+<polyline points="252,119 252,132 366,132" fill="none" stroke="#993F0E" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<line x1="366" y1="132" x2="366" y2="140.4" stroke="#993F0E" stroke-width="2" stroke-linecap="round"/>
+<polygon points="366,146 370.96,138 361.04,138" fill="#993F0E"/>
+<rect x="29" y="149" width="184" height="37" rx="7" fill="#DDEEFF" stroke="#165B9C" stroke-width="1.6"/>
+<text x="121" y="173.37" text-anchor="middle" font-size="17" font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-weight="600" fill="#165B9C">DPO 后生成</text>
+<rect x="257" y="149" width="217" height="37" rx="7" fill="#FFEAD4" stroke="#993F0E" stroke-width="1.6"/>
+<text x="365.5" y="173.37" text-anchor="middle" font-size="17" font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-weight="600" fill="#993F0E">抽样后再挑选</text>
+<line x1="121" y1="189" x2="121" y2="265.4" stroke="#165B9C" stroke-width="2.3" stroke-linecap="round"/>
+<polygon points="121,271 125.96,263 116.04,263" fill="#165B9C"/>
+<circle cx="273" cy="200" r="3.4" fill="#993F0E"/>
+<circle cx="285.4" cy="200" r="3.4" fill="#993F0E"/>
+<circle cx="297.8" cy="200" r="3.4" fill="#993F0E"/>
+<circle cx="310.2" cy="200" r="3.4" fill="#993F0E"/>
+<circle cx="322.6" cy="200" r="3.4" fill="#993F0E"/>
+<circle cx="335" cy="200" r="3.4" fill="#993F0E"/>
+<circle cx="347.4" cy="200" r="3.4" fill="#993F0E"/>
+<circle cx="359.8" cy="200" r="3.4" fill="#993F0E"/>
+<circle cx="372.2" cy="200" r="3.4" fill="#993F0E"/>
+<circle cx="384.6" cy="200" r="3.4" fill="#993F0E"/>
+<circle cx="397" cy="200" r="3.4" fill="#993F0E"/>
+<circle cx="409.4" cy="200" r="3.4" fill="#993F0E"/>
+<circle cx="421.8" cy="200" r="3.4" fill="#993F0E"/>
+<circle cx="434.2" cy="200" r="3.4" fill="#993F0E"/>
+<circle cx="446.6" cy="200" r="3.4" fill="#993F0E"/>
+<circle cx="459" cy="200" r="3.4" fill="#993F0E"/>
+<circle cx="273" cy="210.8" r="3.4" fill="#993F0E"/>
+<circle cx="285.4" cy="210.8" r="3.4" fill="#993F0E"/>
+<circle cx="297.8" cy="210.8" r="3.4" fill="#993F0E"/>
+<circle cx="310.2" cy="210.8" r="3.4" fill="#993F0E"/>
+<circle cx="322.6" cy="210.8" r="3.4" fill="#993F0E"/>
+<circle cx="335" cy="210.8" r="3.4" fill="#993F0E"/>
+<circle cx="347.4" cy="210.8" r="3.4" fill="#993F0E"/>
+<circle cx="359.8" cy="210.8" r="3.4" fill="#993F0E"/>
+<circle cx="372.2" cy="210.8" r="3.4" fill="#993F0E"/>
+<circle cx="384.6" cy="210.8" r="3.4" fill="#993F0E"/>
+<circle cx="397" cy="210.8" r="3.4" fill="#993F0E"/>
+<circle cx="409.4" cy="210.8" r="3.4" fill="#993F0E"/>
+<circle cx="421.8" cy="210.8" r="3.4" fill="#993F0E"/>
+<circle cx="434.2" cy="210.8" r="3.4" fill="#993F0E"/>
+<circle cx="446.6" cy="210.8" r="3.4" fill="#993F0E"/>
+<circle cx="459" cy="210.8" r="3.4" fill="#993F0E"/>
+<circle cx="273" cy="221.6" r="3.4" fill="#993F0E"/>
+<circle cx="285.4" cy="221.6" r="3.4" fill="#993F0E"/>
+<circle cx="297.8" cy="221.6" r="3.4" fill="#993F0E"/>
+<circle cx="310.2" cy="221.6" r="3.4" fill="#993F0E"/>
+<circle cx="322.6" cy="221.6" r="3.4" fill="#993F0E"/>
+<circle cx="335" cy="221.6" r="3.4" fill="#993F0E"/>
+<circle cx="347.4" cy="221.6" r="3.4" fill="#993F0E"/>
+<circle cx="359.8" cy="221.6" r="3.4" fill="#993F0E"/>
+<circle cx="372.2" cy="221.6" r="3.4" fill="#993F0E"/>
+<circle cx="384.6" cy="221.6" r="3.4" fill="#993F0E"/>
+<circle cx="397" cy="221.6" r="3.4" fill="#993F0E"/>
+<circle cx="409.4" cy="221.6" r="3.4" fill="#993F0E"/>
+<circle cx="421.8" cy="221.6" r="3.4" fill="#993F0E"/>
+<circle cx="434.2" cy="221.6" r="3.4" fill="#993F0E"/>
+<circle cx="446.6" cy="221.6" r="3.4" fill="#993F0E"/>
+<circle cx="459" cy="221.6" r="3.4" fill="#993F0E"/>
+<circle cx="273" cy="232.4" r="3.4" fill="#993F0E"/>
+<circle cx="285.4" cy="232.4" r="3.4" fill="#993F0E"/>
+<circle cx="297.8" cy="232.4" r="3.4" fill="#993F0E"/>
+<circle cx="310.2" cy="232.4" r="3.4" fill="#993F0E"/>
+<circle cx="322.6" cy="232.4" r="3.4" fill="#993F0E"/>
+<circle cx="335" cy="232.4" r="3.4" fill="#993F0E"/>
+<circle cx="347.4" cy="232.4" r="3.4" fill="#993F0E"/>
+<circle cx="359.8" cy="232.4" r="3.4" fill="#993F0E"/>
+<circle cx="372.2" cy="232.4" r="3.4" fill="#993F0E"/>
+<circle cx="384.6" cy="232.4" r="3.4" fill="#993F0E"/>
+<circle cx="397" cy="232.4" r="3.4" fill="#993F0E"/>
+<circle cx="409.4" cy="232.4" r="3.4" fill="#993F0E"/>
+<circle cx="421.8" cy="232.4" r="3.4" fill="#993F0E"/>
+<circle cx="434.2" cy="232.4" r="3.4" fill="#993F0E"/>
+<circle cx="446.6" cy="232.4" r="3.4" fill="#993F0E"/>
+<circle cx="459" cy="232.4" r="3.4" fill="#993F0E"/>
+<circle cx="273" cy="243.2" r="3.4" fill="#993F0E"/>
+<circle cx="285.4" cy="243.2" r="3.4" fill="#993F0E"/>
+<circle cx="297.8" cy="243.2" r="3.4" fill="#993F0E"/>
+<circle cx="310.2" cy="243.2" r="3.4" fill="#993F0E"/>
+<circle cx="322.6" cy="243.2" r="3.4" fill="#993F0E"/>
+<circle cx="335" cy="243.2" r="3.4" fill="#993F0E"/>
+<circle cx="347.4" cy="243.2" r="3.4" fill="#993F0E"/>
+<circle cx="359.8" cy="243.2" r="3.4" fill="#993F0E"/>
+<circle cx="372.2" cy="243.2" r="3.4" fill="#993F0E"/>
+<circle cx="384.6" cy="243.2" r="3.4" fill="#993F0E"/>
+<circle cx="397" cy="243.2" r="3.4" fill="#993F0E"/>
+<circle cx="409.4" cy="243.2" r="3.4" fill="#993F0E"/>
+<circle cx="421.8" cy="243.2" r="3.4" fill="#993F0E"/>
+<circle cx="434.2" cy="243.2" r="3.4" fill="#993F0E"/>
+<circle cx="446.6" cy="243.2" r="3.4" fill="#993F0E"/>
+<circle cx="459" cy="243.2" r="3.4" fill="#993F0E"/>
+<circle cx="273" cy="254" r="3.4" fill="#993F0E"/>
+<circle cx="285.4" cy="254" r="3.4" fill="#993F0E"/>
+<circle cx="297.8" cy="254" r="3.4" fill="#993F0E"/>
+<circle cx="310.2" cy="254" r="3.4" fill="#993F0E"/>
+<circle cx="322.6" cy="254" r="3.4" fill="#993F0E"/>
+<circle cx="335" cy="254" r="3.4" fill="#993F0E"/>
+<circle cx="347.4" cy="254" r="3.4" fill="#993F0E"/>
+<circle cx="359.8" cy="254" r="3.4" fill="#993F0E"/>
+<circle cx="372.2" cy="254" r="3.4" fill="#993F0E"/>
+<circle cx="384.6" cy="254" r="4" fill="#056653"/>
+<circle cx="397" cy="254" r="3.4" fill="#993F0E"/>
+<circle cx="409.4" cy="254" r="3.4" fill="#993F0E"/>
+<circle cx="421.8" cy="254" r="3.4" fill="#993F0E"/>
+<circle cx="434.2" cy="254" r="3.4" fill="#993F0E"/>
+<circle cx="446.6" cy="254" r="3.4" fill="#993F0E"/>
+<circle cx="459" cy="254" r="3.4" fill="#993F0E"/>
+<circle cx="273" cy="264.8" r="3.4" fill="#993F0E"/>
+<circle cx="285.4" cy="264.8" r="3.4" fill="#993F0E"/>
+<circle cx="297.8" cy="264.8" r="3.4" fill="#993F0E"/>
+<circle cx="310.2" cy="264.8" r="3.4" fill="#993F0E"/>
+<circle cx="322.6" cy="264.8" r="3.4" fill="#993F0E"/>
+<circle cx="335" cy="264.8" r="3.4" fill="#993F0E"/>
+<circle cx="347.4" cy="264.8" r="3.4" fill="#993F0E"/>
+<circle cx="359.8" cy="264.8" r="3.4" fill="#993F0E"/>
+<circle cx="372.2" cy="264.8" r="3.4" fill="#993F0E"/>
+<circle cx="384.6" cy="264.8" r="3.4" fill="#993F0E"/>
+<circle cx="397" cy="264.8" r="3.4" fill="#993F0E"/>
+<circle cx="409.4" cy="264.8" r="3.4" fill="#993F0E"/>
+<circle cx="421.8" cy="264.8" r="3.4" fill="#993F0E"/>
+<circle cx="434.2" cy="264.8" r="3.4" fill="#993F0E"/>
+<circle cx="446.6" cy="264.8" r="3.4" fill="#993F0E"/>
+<circle cx="459" cy="264.8" r="3.4" fill="#993F0E"/>
+<circle cx="273" cy="275.6" r="3.4" fill="#993F0E"/>
+<circle cx="285.4" cy="275.6" r="3.4" fill="#993F0E"/>
+<circle cx="297.8" cy="275.6" r="3.4" fill="#993F0E"/>
+<circle cx="310.2" cy="275.6" r="3.4" fill="#993F0E"/>
+<circle cx="322.6" cy="275.6" r="3.4" fill="#993F0E"/>
+<circle cx="335" cy="275.6" r="3.4" fill="#993F0E"/>
+<circle cx="347.4" cy="275.6" r="3.4" fill="#993F0E"/>
+<circle cx="359.8" cy="275.6" r="3.4" fill="#993F0E"/>
+<circle cx="372.2" cy="275.6" r="3.4" fill="#993F0E"/>
+<circle cx="384.6" cy="275.6" r="3.4" fill="#993F0E"/>
+<circle cx="397" cy="275.6" r="3.4" fill="#993F0E"/>
+<circle cx="409.4" cy="275.6" r="3.4" fill="#993F0E"/>
+<circle cx="421.8" cy="275.6" r="3.4" fill="#993F0E"/>
+<circle cx="434.2" cy="275.6" r="3.4" fill="#993F0E"/>
+<circle cx="446.6" cy="275.6" r="3.4" fill="#993F0E"/>
+<circle cx="459" cy="275.6" r="3.4" fill="#993F0E"/>
+<circle cx="384.6" cy="254" r="6" fill="none" stroke="#056653" stroke-width="2"/>
+<rect x="44" y="276" width="154" height="35" rx="7" fill="#DDEEFF" stroke="#165B9C" stroke-width="1.6"/>
+<text x="121" y="299.37" text-anchor="middle" font-size="17" font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-weight="600" fill="#165B9C">交付 1 份</text>
+<rect x="271" y="288" width="190" height="30" rx="7" fill="#FFEAD4" stroke="#993F0E" stroke-width="1.6"/>
+<text x="366" y="308.87" text-anchor="middle" font-size="17" font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-weight="600" fill="#993F0E">128 份选 1 份</text>
+<line x1="121" y1="320" x2="121" y2="331.1" stroke="#056653" stroke-width="2" stroke-linecap="round"/>
+<polygon points="121,336 125.34,329 116.66,329" fill="#056653"/>
+<line x1="366" y1="320" x2="366" y2="331.1" stroke="#056653" stroke-width="2" stroke-linecap="round"/>
+<polygon points="366,336 370.34,329 361.66,329" fill="#056653"/>
+<rect x="29" y="339" width="446" height="35" rx="7" fill="#D8F3E9" stroke="#056653" stroke-width="1.6"/>
+<text x="252" y="362.37" text-anchor="middle" font-size="17" font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-weight="600" fill="#056653">GPT-4 评：和测试集的偏好回答比</text>
+<line x1="237" y1="144" x2="237" y2="324" stroke="#BBCFDE" stroke-width="2" stroke-linecap="round" stroke-dasharray="6 5"/>
+<rect x="18" y="388" width="468" height="44" rx="7" fill="#EAF2F8"/>
+<rect x="21" y="397" width="4" height="26" rx="2" fill="#17334B"/>
+<text x="254" y="416.56" text-anchor="middle" font-size="19" font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-weight="600" fill="#17334B">交付都只一份，生成成本却不一样</text>
+</svg>

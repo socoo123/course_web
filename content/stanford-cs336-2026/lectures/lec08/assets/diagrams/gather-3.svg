@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="472" height="416" viewBox="0 0 472 416" role="img" aria-labelledby="t d">
+<title id="t">从前向取回到反向释放，一次只借一个单元 · 反向先回第二单元</title>
+<desc id="d">反向从 C、D 开始，两张卡的梯度片各新增一个结果 C4 或 D5，临时权重用完即退。</desc>
+<g font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,system-ui,sans-serif" font-weight="500">
+<rect x="0" y="0" width="472" height="416" rx="12" fill="#ffffff"/>
+<text x="18" y="33" text-anchor="start" font-size="21" font-weight="650" fill="#19334f">上方常驻，下方临时取用</text>
+<text x="454" y="32" text-anchor="end" font-size="18" font-weight="650" fill="#5244b7">3 / 5</text>
+<line x1="18" y1="49" x2="454" y2="49" stroke="#c7d5e3" stroke-width="1.5" stroke-linecap="round"/>
+<text x="116.5" y="79" text-anchor="middle" font-size="17" font-weight="650" fill="#1c5d96">R0  保管 A、C</text>
+<rect x="17.5" y="90" width="198" height="87" rx="9" fill="#ffffff" stroke="#1c5d96" stroke-width="1.4"/>
+<text x="49" y="113" text-anchor="middle" font-size="16" font-weight="550" fill="#536980">A</text>
+<rect x="30" y="126" width="38" height="36" rx="6" fill="#1c5d96"/>
+<text x="49" y="149.87" text-anchor="middle" font-size="17" font-weight="650" fill="#ffffff">10</text>
+<text x="94" y="113" text-anchor="middle" font-size="16" font-weight="550" fill="#536980">B</text>
+<rect x="75" y="126" width="38" height="36" rx="4" fill="#eef3f8"/>
+<text x="139" y="113" text-anchor="middle" font-size="16" font-weight="550" fill="#536980">C</text>
+<rect x="120" y="126" width="38" height="36" rx="6" fill="#1c5d96"/>
+<text x="139" y="149.87" text-anchor="middle" font-size="17" font-weight="650" fill="#ffffff">30</text>
+<text x="184" y="113" text-anchor="middle" font-size="16" font-weight="550" fill="#536980">D</text>
+<rect x="165" y="126" width="38" height="36" rx="4" fill="#eef3f8"/>
+<text x="354.5" y="79" text-anchor="middle" font-size="17" font-weight="650" fill="#1c5d96">R1  保管 B、D</text>
+<rect x="255.5" y="90" width="198" height="87" rx="9" fill="#ffffff" stroke="#1c5d96" stroke-width="1.4"/>
+<text x="287" y="113" text-anchor="middle" font-size="16" font-weight="550" fill="#536980">A</text>
+<rect x="268" y="126" width="38" height="36" rx="4" fill="#eef3f8"/>
+<text x="332" y="113" text-anchor="middle" font-size="16" font-weight="550" fill="#536980">B</text>
+<rect x="313" y="126" width="38" height="36" rx="6" fill="#1c5d96"/>
+<text x="332" y="149.87" text-anchor="middle" font-size="17" font-weight="650" fill="#ffffff">20</text>
+<text x="377" y="113" text-anchor="middle" font-size="16" font-weight="550" fill="#536980">C</text>
+<rect x="358" y="126" width="38" height="36" rx="4" fill="#eef3f8"/>
+<text x="422" y="113" text-anchor="middle" font-size="16" font-weight="550" fill="#536980">D</text>
+<rect x="403" y="126" width="38" height="36" rx="6" fill="#1c5d96"/>
+<text x="422" y="149.87" text-anchor="middle" font-size="17" font-weight="650" fill="#ffffff">40</text>
+<text x="236" y="202" text-anchor="middle" font-size="18" font-weight="650" fill="#5244b7">反向 · CD</text>
+<rect x="29" y="217" width="40" height="36" rx="5" fill="#ffffff" stroke="#c7d5e3" stroke-width="1.2" stroke-dasharray="5 4"/>
+<rect x="29" y="307" width="40" height="35" rx="5" fill="#eef3f8"/>
+<rect x="74" y="217" width="40" height="36" rx="5" fill="#ffffff" stroke="#c7d5e3" stroke-width="1.2" stroke-dasharray="5 4"/>
+<rect x="74" y="307" width="40" height="35" rx="5" fill="#eef3f8"/>
+<rect x="118" y="217" width="42" height="36" rx="6" fill="#eeebff"/>
+<text x="139" y="240.52" text-anchor="middle" font-size="16" font-weight="650" fill="#5244b7">C30</text>
+<rect x="118" y="307.5" width="42" height="35" rx="6" fill="#ffead3"/>
+<text x="139" y="330.87" text-anchor="middle" font-size="17" font-weight="650" fill="#aa4d0d">C4</text>
+<rect x="163" y="217" width="42" height="36" rx="6" fill="#eeebff"/>
+<text x="184" y="240.52" text-anchor="middle" font-size="16" font-weight="650" fill="#5244b7">D40</text>
+<rect x="164" y="307" width="40" height="35" rx="5" fill="#eef3f8"/>
+<text x="116.5" y="291" text-anchor="middle" font-size="17" font-weight="550" fill="#aa4d0d">已归约的梯度</text>
+<rect x="267" y="217" width="40" height="36" rx="5" fill="#ffffff" stroke="#c7d5e3" stroke-width="1.2" stroke-dasharray="5 4"/>
+<rect x="267" y="307" width="40" height="35" rx="5" fill="#eef3f8"/>
+<rect x="312" y="217" width="40" height="36" rx="5" fill="#ffffff" stroke="#c7d5e3" stroke-width="1.2" stroke-dasharray="5 4"/>
+<rect x="312" y="307" width="40" height="35" rx="5" fill="#eef3f8"/>
+<rect x="356" y="217" width="42" height="36" rx="6" fill="#eeebff"/>
+<text x="377" y="240.52" text-anchor="middle" font-size="16" font-weight="650" fill="#5244b7">C30</text>
+<rect x="357" y="307" width="40" height="35" rx="5" fill="#eef3f8"/>
+<rect x="401" y="217" width="42" height="36" rx="6" fill="#eeebff"/>
+<text x="422" y="240.52" text-anchor="middle" font-size="16" font-weight="650" fill="#5244b7">D40</text>
+<rect x="401" y="307.5" width="42" height="35" rx="6" fill="#ffead3"/>
+<text x="422" y="330.87" text-anchor="middle" font-size="17" font-weight="650" fill="#aa4d0d">D5</text>
+<text x="354.5" y="291" text-anchor="middle" font-size="17" font-weight="550" fill="#aa4d0d">已归约的梯度</text>
+<line x1="210" y1="227" x2="254.03" y2="227" stroke="#1c5d96" stroke-width="2.2" stroke-linecap="round"/>
+<polygon points="262,227 253.03,222.69 253.03,231.31" fill="#1c5d96"/>
+<line x1="262" y1="244" x2="217.97" y2="244" stroke="#1c5d96" stroke-width="2.2" stroke-linecap="round"/>
+<polygon points="210,244 218.97,248.31 218.97,239.69" fill="#1c5d96"/>
+<circle cx="217" cy="183" r="3.3" fill="#006e65"/>
+<circle cx="226" cy="183" r="3.3" fill="#006e65"/>
+<circle cx="235" cy="183" r="3.3" fill="#006e65"/>
+<circle cx="244" cy="183" r="3.3" fill="#c7d5e3"/>
+<circle cx="253" cy="183" r="3.3" fill="#c7d5e3"/>
+<rect x="16" y="360" width="440" height="42" rx="7" fill="#d7f2ee"/>
+<text x="236" y="388" text-anchor="middle" font-size="19.5" font-weight="650" fill="#006e65">C 的 4 留在 R0，D 的 5 留在 R1</text>
+</g>
+</svg>

@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="408" viewBox="0 0 480 408" role="img" aria-labelledby="title desc" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+<title id="title">分叉应该发生在乘字节数之前</title>
+<desc id="desc">上路误用参数的 96 字节作计数，梯度、状态得到 192 和 384；下路从 48 个分别算，得到 96 和 192 字节。</desc>
+<rect x="0" y="0" width="480" height="408" rx="0" fill="#f8fbfd" stroke="none" stroke-width="1.6"/>
+<rect x="16" y="17" width="5" height="45" rx="2" fill="#00695f" stroke="none" stroke-width="1.6"/>
+<text x="34" y="34" font-size="22" fill="#162f49" text-anchor="start" font-weight="700">小账本 · 三张 4 × 4 的权重表</text>
+<text x="34" y="60" font-size="17" fill="#415d73" text-anchor="start" font-weight="500">梯度每个 2 B，一份历史每个 4 B</text>
+<rect x="19" y="116" width="106" height="42" rx="6" fill="#ffeadb" stroke="#a43f1a" stroke-width="1.6"/>
+<text x="72" y="143.555" font-size="19" fill="#a43f1a" text-anchor="middle" font-weight="650">96 字节</text>
+<line x1="126" y1="137" x2="153" y2="137" stroke="#a43f1a" stroke-width="2.5" stroke-linecap="round"/>
+<polyline points="153,137 153,109 178.6,109" stroke="#a43f1a" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<polyline points="175,113.24 183,109 175,104.76 175,113.24" stroke="#a43f1a" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" fill="#a43f1a"/>
+<rect x="187" y="91" width="122" height="36" rx="6" fill="#deedfc" stroke="#235993" stroke-width="1.6"/>
+<text x="248" y="114.865" font-size="17" fill="#235993" text-anchor="middle" font-weight="650">梯度 × 2</text>
+<polyline points="310,109 327.6,109" stroke="#a43f1a" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<polyline points="324,113.24 332,109 324,104.76 324,113.24" stroke="#a43f1a" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" fill="#a43f1a"/>
+<rect x="337" y="91" width="121" height="36" rx="6" fill="#ffeadb" stroke="#a43f1a" stroke-width="1.6"/>
+<text x="397.5" y="115.21" font-size="18" fill="#a43f1a" text-anchor="middle" font-weight="650">192 B</text>
+<polyline points="153,137 153,165 178.6,165" stroke="#a43f1a" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<polyline points="175,169.24 183,165 175,160.76 175,169.24" stroke="#a43f1a" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" fill="#a43f1a"/>
+<rect x="187" y="147" width="122" height="36" rx="6" fill="#efe9ff" stroke="#574686" stroke-width="1.6"/>
+<text x="248" y="170.865" font-size="17" fill="#574686" text-anchor="middle" font-weight="650">历史 × 4</text>
+<polyline points="310,165 327.6,165" stroke="#a43f1a" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<polyline points="324,169.24 332,165 324,160.76 324,169.24" stroke="#a43f1a" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" fill="#a43f1a"/>
+<rect x="337" y="147" width="121" height="36" rx="6" fill="#ffeadb" stroke="#a43f1a" stroke-width="1.6"/>
+<text x="397.5" y="171.21" font-size="18" fill="#a43f1a" text-anchor="middle" font-weight="650">384 B</text>
+<line x1="20" y1="213" x2="460" y2="213" stroke="#9bb0be" stroke-width="2" stroke-linecap="round"/>
+<rect x="19" y="265" width="106" height="42" rx="6" fill="#d8f3ed" stroke="#00695f" stroke-width="1.6"/>
+<text x="72" y="292.555" font-size="19" fill="#00695f" text-anchor="middle" font-weight="650">48 个</text>
+<line x1="126" y1="286" x2="153" y2="286" stroke="#00695f" stroke-width="2.5" stroke-linecap="round"/>
+<polyline points="153,286 153,258 178.6,258" stroke="#00695f" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<polyline points="175,262.24 183,258 175,253.76 175,262.24" stroke="#00695f" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" fill="#00695f"/>
+<rect x="187" y="240" width="122" height="36" rx="6" fill="#deedfc" stroke="#235993" stroke-width="1.6"/>
+<text x="248" y="263.865" font-size="17" fill="#235993" text-anchor="middle" font-weight="650">梯度 × 2</text>
+<polyline points="310,258 327.6,258" stroke="#00695f" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<polyline points="324,262.24 332,258 324,253.76 324,262.24" stroke="#00695f" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" fill="#00695f"/>
+<rect x="337" y="240" width="121" height="36" rx="6" fill="#d8f3ed" stroke="#00695f" stroke-width="1.6"/>
+<text x="397.5" y="264.21" font-size="18" fill="#00695f" text-anchor="middle" font-weight="650">96 B</text>
+<polyline points="153,286 153,314 178.6,314" stroke="#00695f" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<polyline points="175,318.24 183,314 175,309.76 175,318.24" stroke="#00695f" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" fill="#00695f"/>
+<rect x="187" y="296" width="122" height="36" rx="6" fill="#efe9ff" stroke="#574686" stroke-width="1.6"/>
+<text x="248" y="319.865" font-size="17" fill="#574686" text-anchor="middle" font-weight="650">历史 × 4</text>
+<polyline points="310,314 327.6,314" stroke="#00695f" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<polyline points="324,318.24 332,314 324,309.76 324,318.24" stroke="#00695f" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" fill="#00695f"/>
+<rect x="337" y="296" width="121" height="36" rx="6" fill="#d8f3ed" stroke="#00695f" stroke-width="1.6"/>
+<text x="397.5" y="320.21" font-size="18" fill="#00695f" text-anchor="middle" font-weight="650">192 B</text>
+<rect x="14" y="354" width="452" height="42" rx="7" fill="#e3ecf3" stroke="none" stroke-width="1.6"/>
+<text x="240" y="382" font-size="19" fill="#162f49" text-anchor="middle" font-weight="700">从元素个数分叉，不能从已算出的字节分叉</text>
+</svg>

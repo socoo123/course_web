@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 386" width="460" height="386" role="img" aria-labelledby="name detail">
+<title id="name">1 / 4　前向，各写自己的输出</title><desc id="detail">上下两组都读左右两片键值。读同一份不会互相覆盖，输出的行地址也分开。</desc>
+<g font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',sans-serif" style="font-variant-numeric:tabular-nums">
+<rect x="0" y="0" width="460" height="386" rx="14" fill="#fafbfd" />
+<text x="20" y="36.05" text-anchor="start" font-size="23" font-weight="700" fill="#192e43">同一张表 · 两种所有权</text>
+<text x="440" y="33.95" text-anchor="end" font-size="17" font-weight="500" fill="#506579">甲、乙为块</text>
+<rect x="59" y="56" width="94" height="38" rx="6" fill="#ffe7c8" />
+<text x="106" y="80.95" text-anchor="middle" font-size="17" font-weight="650" fill="#9e510b">左 K/V</text>
+<line x1="106" y1="98" x2="106" y2="112.2" stroke="#9e510b" stroke-width="2.5" stroke-linecap="round"/>
+<polygon points="106,117 110.56,109 101.44,109" fill="#9e510b"/>
+<rect x="159" y="56" width="94" height="38" rx="6" fill="#ffe7c8" />
+<text x="206" y="80.95" text-anchor="middle" font-size="17" font-weight="650" fill="#9e510b">右 K/V</text>
+<line x1="206" y1="98" x2="206" y2="112.2" stroke="#9e510b" stroke-width="2.5" stroke-linecap="round"/>
+<polygon points="206,117 210.56,109 201.44,109" fill="#9e510b"/>
+<rect x="59" y="120" width="94" height="94" rx="6" fill="#e2edff" />
+<text x="106" y="173.65" text-anchor="middle" font-size="19" font-weight="650" fill="#2157a6">甲</text>
+<rect x="159" y="120" width="94" height="94" rx="6" fill="#e2edff" />
+<text x="206" y="173.65" text-anchor="middle" font-size="19" font-weight="650" fill="#2157a6">甲</text>
+<rect x="59" y="220" width="94" height="94" rx="6" fill="#eee7ff" />
+<text x="106" y="273.65" text-anchor="middle" font-size="19" font-weight="650" fill="#6541a2">乙</text>
+<rect x="159" y="220" width="94" height="94" rx="6" fill="#eee7ff" />
+<text x="206" y="273.65" text-anchor="middle" font-size="19" font-weight="650" fill="#6541a2">乙</text>
+<line x1="261" y1="167" x2="310.2" y2="167" stroke="#2157a6" stroke-width="2.5" stroke-linecap="round"/>
+<polygon points="315,167 307,162.44 307,171.56" fill="#2157a6"/>
+<rect x="320.5" y="142.5" width="113" height="49" rx="6" fill="#e2edff" />
+<text x="377" y="174" text-anchor="middle" font-size="20" font-weight="650" fill="#2157a6">O 上</text>
+<line x1="261" y1="267" x2="310.2" y2="267" stroke="#6541a2" stroke-width="2.5" stroke-linecap="round"/>
+<polygon points="315,267 307,262.44 307,271.56" fill="#6541a2"/>
+<rect x="320.5" y="242.5" width="113" height="49" rx="6" fill="#eee7ff" />
+<text x="377" y="274" text-anchor="middle" font-size="20" font-weight="650" fill="#6541a2">O 下</text>
+<text x="230" y="363.3" text-anchor="middle" font-size="18" font-weight="650" fill="#006b5e">每个输出地址只有一个写者</text>
+</g>
+</svg>

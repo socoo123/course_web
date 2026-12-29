@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="500" height="390" viewBox="0 0 500 390" role="img" aria-labelledby="ttl desc">
+<title id="ttl">编者图解 · 158K 是怎样数出来的？ · 试两种抽法</title>
+<desc id="desc">按样本均匀抽，类型的期望比例随存量；若先等概率选类型，则三类各占三分之一。原文一句“均匀采样”不够区分这两种实现。</desc>
+<rect width="500" height="390" fill="#ffffff"/>
+<g font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-variant-numeric="tabular-nums">
+<text x="18" y="32.48" font-size="22" text-anchor="start" font-weight="650" fill="#1b354d">三类指令样本</text>
+<text x="482" y="30.78" font-size="17" text-anchor="end" font-weight="500" fill="#465d71">K 表示千条</text>
+<polyline points="17,49 483,49" fill="none" stroke="#6e879e" stroke-linejoin="round" stroke-linecap="round" stroke-width="1"/>
+<rect x="31.5" y="63.5" width="131" height="39" rx="6" fill="#076961" stroke="#076961" stroke-width="1.5"/>
+<text x="97" y="88.78" font-size="17" text-anchor="middle" font-weight="650" fill="#ffffff">对话 58K</text>
+<polyline points="97,109 113.29,152" fill="none" stroke="#198579" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.6"/>
+<polygon points="113.29,152 105.51,145.72 114.96,142.14" fill="#198579"/>
+<rect x="184.5" y="63.5" width="131" height="39" rx="6" fill="#1b354d" stroke="#1b354d" stroke-width="1.5"/>
+<text x="250" y="88.78" font-size="17" text-anchor="middle" font-weight="650" fill="#ffffff">描述 23K</text>
+<polyline points="250,109 224.03,152" fill="none" stroke="#547898" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.6"/>
+<polygon points="224.03,152 224.16,142 232.81,147.23" fill="#547898"/>
+<rect x="337.5" y="63.5" width="131" height="39" rx="6" fill="#473a9e" stroke="#473a9e" stroke-width="1.5"/>
+<text x="403" y="88.78" font-size="17" text-anchor="middle" font-weight="650" fill="#ffffff">推理 77K</text>
+<polyline points="403,109 360.73,152" fill="none" stroke="#7463cf" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.6"/>
+<polygon points="360.73,152 363.18,142.3 370.39,149.39" fill="#7463cf"/>
+<rect x="34" y="158" width="432" height="53" rx="4" fill="#eff3f7" stroke="#93a8bc" stroke-width="1.5"/>
+<rect x="34" y="158" width="158.58" height="53" rx="0" fill="#076961" stroke="#076961" stroke-width="1.1"/>
+<text x="113.29" y="190.28" font-size="17" text-anchor="middle" font-weight="650" fill="#ffffff">36.7%</text>
+<rect x="192.58" y="158" width="62.89" height="53" rx="0" fill="#1b354d" stroke="#1b354d" stroke-width="1.1"/>
+<text x="224.03" y="190.28" font-size="17" text-anchor="middle" font-weight="650" fill="#ffffff">23K</text>
+<rect x="255.47" y="158" width="210.53" height="53" rx="0" fill="#473a9e" stroke="#473a9e" stroke-width="1.1"/>
+<text x="360.73" y="190.28" font-size="17" text-anchor="middle" font-weight="650" fill="#ffffff">48.7%</text>
+<text x="250" y="242.78" font-size="17" text-anchor="middle" font-weight="650" fill="#465d71">若先等概率抽类型</text>
+<rect x="34" y="261.5" width="144" height="49" rx="4" fill="#076961" stroke="#076961" stroke-width="1.1"/>
+<text x="106" y="292.46" font-size="19" text-anchor="middle" font-weight="650" fill="#ffffff">1 / 3</text>
+<rect x="178" y="261.5" width="144" height="49" rx="4" fill="#1b354d" stroke="#1b354d" stroke-width="1.1"/>
+<text x="250" y="292.46" font-size="19" text-anchor="middle" font-weight="650" fill="#ffffff">1 / 3</text>
+<rect x="322" y="261.5" width="144" height="49" rx="4" fill="#473a9e" stroke="#473a9e" stroke-width="1.1"/>
+<text x="394" y="292.46" font-size="19" text-anchor="middle" font-weight="650" fill="#ffffff">1 / 3</text>
+<rect x="18" y="339" width="464" height="42" rx="6" fill="#e3edf6" stroke="#547898" stroke-width="1.5"/>
+<text x="250" y="366.46" font-size="19" text-anchor="middle" font-weight="650" fill="#1b354d">上：按存量　下：每类同权</text>
+</g>
+</svg>

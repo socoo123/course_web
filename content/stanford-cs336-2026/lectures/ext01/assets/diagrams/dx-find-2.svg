@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 464 366" width="464" height="366" role="img" aria-labelledby="name detail">
+<title id="name">只向前追一个接口</title><desc id="detail">两次送进普通 SGD 的梯度长度分别是 5 和 0.05。</desc>
+<rect width="464" height="366" fill="#ffffff"/>
+<g font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',sans-serif" style="font-variant-numeric:tabular-nums">
+<text x="20" y="33" font-size="22" fill="#172f49" text-anchor="start" font-weight="670">从哪一行开始，两次不一样？</text>
+<text x="444" y="33" font-size="16" fill="#435d75" text-anchor="end" font-weight="550">均为范数</text>
+<path d="M20 48 L444 48" stroke="#b4c8d7" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="226" y="75" font-size="17" fill="#087469" text-anchor="middle" font-weight="550">对照</text>
+<text x="373" y="75" font-size="17" fill="#ad421b" text-anchor="middle" font-weight="550">故障</text>
+<text x="20" y="108" font-size="16" fill="#435d75" text-anchor="start" font-weight="550">原始缓冲区</text>
+<path d="M179 103 L273 103" stroke="#b4c8d7" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 5"/>
+<path d="M327 103 L421 103" stroke="#b4c8d7" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 5"/>
+<text x="20" y="152" font-size="16" fill="#435d75" text-anchor="start" font-weight="550">送入裁剪</text>
+<path d="M179 147 L273 147" stroke="#b4c8d7" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 5"/>
+<path d="M327 147 L421 147" stroke="#b4c8d7" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 5"/>
+<text x="20" y="196" font-size="16" fill="#435d75" text-anchor="start" font-weight="550">刚裁完</text>
+<path d="M179 191 L273 191" stroke="#b4c8d7" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 5"/>
+<path d="M327 191 L421 191" stroke="#b4c8d7" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 5"/>
+<text x="20" y="240" font-size="16" fill="#435d75" text-anchor="start" font-weight="550">交给 SGD</text>
+<rect x="161" y="218" width="130" height="30" rx="6" fill="#daf3ec" stroke="none" stroke-width="1.5"/>
+<text x="226" y="238.78" font-size="17" fill="#087469" text-anchor="middle" font-weight="620">5</text>
+<rect x="161" y="248" width="130" height="4" rx="1" fill="#087469" stroke="none" stroke-width="1.5"/>
+<rect x="309" y="218" width="130" height="30" rx="6" fill="#ffebdc" stroke="none" stroke-width="1.5"/>
+<text x="374" y="238.78" font-size="17" fill="#ad421b" text-anchor="middle" font-weight="620">0.05</text>
+<rect x="309" y="248" width="1.3" height="4" rx="0.65" fill="#ad421b" stroke="none" stroke-width="1.5"/>
+<text x="20" y="284" font-size="16" fill="#435d75" text-anchor="start" font-weight="550">实际位移</text>
+<rect x="161" y="262" width="130" height="30" rx="6" fill="#daf3ec" stroke="none" stroke-width="1.5"/>
+<text x="226" y="282.78" font-size="17" fill="#087469" text-anchor="middle" font-weight="620">0.5</text>
+<rect x="161" y="292" width="130" height="4" rx="1" fill="#087469" stroke="none" stroke-width="1.5"/>
+<rect x="309" y="262" width="130" height="30" rx="6" fill="#ffebdc" stroke="none" stroke-width="1.5"/>
+<text x="374" y="282.78" font-size="17" fill="#ad421b" text-anchor="middle" font-weight="620">0.005</text>
+<rect x="309" y="292" width="1.3" height="4" rx="0.65" fill="#ad421b" stroke="none" stroke-width="1.5"/>
+<path d="M124 233 L149 233" stroke="#235f9d" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M146.13 228.382 L155 233 L146.13 237.618 L146.13 228.382" stroke="#235f9d" stroke-width="1" fill="#235f9d" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="18" y="312" width="428" height="40" rx="6" fill="#daf3ec" stroke="none" stroke-width="1.5"/>
+<text x="232" y="338.12" font-size="18" fill="#087469" text-anchor="middle" font-weight="620">学习率相同，传入的长度本来就不同</text>
+</g>
+</svg>

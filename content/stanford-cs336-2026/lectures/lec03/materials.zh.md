@@ -150,11 +150,86 @@ $$
 
 拿两张纸条，上面写输入 `猫 追 球`，下面写目标 `追 球 。`。上下对齐，中间那一列上面是“追”，下面才是“球”。**允许看自己的输入，不等于允许看自己的答案。** 若还要训练第一个字，就给输入最前面加起始符 BOS，用它预测“猫”。这就是论文 Figure 1 里目标序列“右移”的意思。
 
-<figure class="diagram" id="read-mask" title="自拟例子 · 实点可以读，叉号禁止读。先看下半图的“追”这一行。"><img src="assets/papers/read-mask.svg" width="536" height="432" alt="编码器三行都能读三个源词；交叉注意力的两个译文查询也都能读三个源词。因果自注意力里，追这一行只能读猫和追，却要预测球。" /></figure>
+<form class="rag-reel" id="read-mask" tabindex="-1" aria-labelledby="read-mask-title">
+<div class="rag-toolbar">
+<strong id="read-mask-title">右移过了，还要挡住哪一列？</strong>
+<button type="reset" class="btn">全图</button>
+<div class="rag-controls">
+<div class="rag-initial"><button type="button" disabled>上一步</button><label class="rag-action rag-start"><input type="radio" name="seek" value="start" />播放</label><label><input type="radio" name="seek" value="hold-1" />下一步</label></div>
+<div class="rag-keys" style="--at:0s"><button type="button" disabled>上一步</button><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-1" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-1" />继续</label><label><input type="radio" name="seek" value="hold-2" />下一步</label></div>
+<div class="rag-keys" style="--at:5s"><label><input type="radio" name="seek" value="hold-1" />上一步</label><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-2" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-2" />继续</label><label><input type="radio" name="seek" value="hold-3" />下一步</label></div>
+<div class="rag-keys" style="--at:10s"><label><input type="radio" name="seek" value="hold-2" />上一步</label><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-3" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-3" />继续</label><label><input type="radio" name="seek" value="hold-4" />下一步</label></div>
+<div class="rag-keys" style="--at:15s"><label><input type="radio" name="seek" value="hold-3" />上一步</label><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-4" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-4" />继续</label><label><input type="radio" name="seek" value="hold-5" />下一步</label></div>
+<div class="rag-keys" style="--at:20s"><label><input type="radio" name="seek" value="hold-4" />上一步</label><label class="rag-action rag-again"><input type="radio" name="seek" value="again" />重播</label><label class="rag-action rag-repeat"><input type="radio" name="seek" value="repeat" />重播</label><button type="button" disabled>下一步</button></div>
+</div>
+</div>
+<div class="rag-frames">
+<div class="rag-overview">
+<figure class="diagram" id="read-mask-full" title="下半图：点可以读，叉不能读"><img src="assets/papers/read-mask.svg" width="536" height="432" alt="编码器三行都能读三个源词；交叉注意力的两个译文查询也都能读三个源词。因果自注意力里，追这一行只能读猫和追，却要预测球。" /></figure>
+<p><strong>把“追”这一行放大看</strong>竖着对齐输入和目标，横着找能读的键。播放时多放一个起始符 BOS，试试只做右移、只做遮挡各会漏掉什么。</p>
+</div>
+<div class="rag-step" style="--at:0s">
+<figure class="diagram" id="read-mask-1" title="1 / 5　只遮未来，不动输入"><img src="assets/papers/read-mask-1.svg" width="432" height="448" alt="上、下两条都是猫追球句号。第三行能读输入球，目标也正是球。" /></figure>
+<p><strong>先给一个能抄答案的排法</strong>行是查询 Q，列是键 K。右上角都挡住了，可第三行沿对角线读到的“球”，和这一格要猜的字完全一样。</p>
+</div>
+<div class="rag-step" style="--at:5s">
+<figure class="diagram" id="read-mask-2" title="2 / 5　输入往右挪一格"><img src="assets/papers/read-mask-2.svg" width="432" height="448" alt="把目标往右错一格作输入，开头补 BOS。第三列变成上追下球。" /></figure>
+<p><strong>把已经写出的字送到下一格</strong>下排不动。把“猫、追、球”各抄到右上方，开头补 BOS。第三行现在读到的是“追”，它的目标才是“球”。</p>
+</div>
+<div class="rag-step" style="--at:10s">
+<figure class="diagram" id="read-mask-3" title="3 / 5　拿掉遮挡试试"><img src="assets/papers/read-mask-3.svg" width="432" height="448" alt="保持右移，恢复所有连接。追这一行的第四列是球，答案仍可泄漏。" /></figure>
+<p><strong>右移只管本格放什么</strong>训练时四个输入都已摆好。不挡右边，“追”仍能伸到第四列去取“球”。这就是上一个例子里的未来列。</p>
+</div>
+<div class="rag-step" style="--at:15s">
+<figure class="diagram" id="read-mask-4" title="4 / 5　连对角线也挡住"><img src="assets/papers/read-mask-4.svg" width="432" height="448" alt="只保留严格位于对角线下方的点。第一行四个叉，没有键可以参与归一化。" /></figure>
+<p><strong>挡得太多也不行</strong>若只许读左边，BOS 前面一个键也没有。第一行没法分配份额；“追”这一行也失去了自己的值。</p>
+</div>
+<div class="rag-step" style="--at:20s">
+<figure class="diagram" id="read-mask-5" title="5 / 5　留下对角线"><img src="assets/papers/read-mask-5.svg" width="432" height="448" alt="恢复对角线，四行各有一、二、三、四个合法键。第三行不能读第四列。" /></figure>
+<p><strong>右移和遮挡各做一件事</strong>BOS 能读自己；“追”能读 BOS、猫、追。第 1 节的口算只取猫、追两个合法键，没有给 BOS 另算一份。</p>
+</div>
+</div>
+</form>
 
-下半图的对角线是实点。把它全划掉，第一行连一个可读的键都不剩。反过来，若让输入和目标完全一样又允许读自己，模型就有机会直接抄写。[再看输入与损失怎样错开](#/c/stanford-cs336-2026/lec/bridge06?v=notes)
+全图下半部分的对角线是实点。把它全划掉，第一行连一个可读的键都不剩。反过来，若让输入和目标完全一样又允许读自己，模型就有机会直接抄写。[再看输入与损失怎样错开](#/c/stanford-cs336-2026/lec/bridge06?v=notes)
 
-上半图换成翻译任务。**源文**“猫追球”是题目，不是待猜的译文。编码器读源文时，每个源词都能读所有有效源词。解码器写出 `Cat chases` 时，一条路只读已经写下的英文，另一条路可回看完整中文。后一条是**交叉注意力**：两个英文查询，三组中文键值，表格不必是正方形。
+回到全图，上半部分换成翻译任务。**源文**“猫追球”是题目，不是待猜的译文。编码器读源文时，每个源词都能读所有有效源词。解码器写出 `Cat chases` 时，一条路只读已经写下的英文，另一条路可回看完整中文。后一条是**交叉注意力**：两个英文查询，三组中文键值，表格不必是正方形。
+
+<form class="rag-reel" id="cross-read" tabindex="-1" aria-labelledby="cross-read-title">
+<div class="rag-toolbar">
+<strong id="cross-read-title">“球”换到源文一侧，还要挡住吗？</strong>
+<button type="reset" class="btn">全图</button>
+<div class="rag-controls">
+<div class="rag-initial"><button type="button" disabled>上一步</button><label class="rag-action rag-start"><input type="radio" name="seek" value="start" />播放</label><label><input type="radio" name="seek" value="hold-1" />下一步</label></div>
+<div class="rag-keys" style="--at:0s"><button type="button" disabled>上一步</button><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-1" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-1" />继续</label><label><input type="radio" name="seek" value="hold-2" />下一步</label></div>
+<div class="rag-keys" style="--at:5s"><label><input type="radio" name="seek" value="hold-1" />上一步</label><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-2" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-2" />继续</label><label><input type="radio" name="seek" value="hold-3" />下一步</label></div>
+<div class="rag-keys" style="--at:10s"><label><input type="radio" name="seek" value="hold-2" />上一步</label><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-3" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-3" />继续</label><label><input type="radio" name="seek" value="hold-4" />下一步</label></div>
+<div class="rag-keys" style="--at:15s"><label><input type="radio" name="seek" value="hold-3" />上一步</label><label class="rag-action rag-again"><input type="radio" name="seek" value="again" />重播</label><label class="rag-action rag-repeat"><input type="radio" name="seek" value="repeat" />重播</label><button type="button" disabled>下一步</button></div>
+</div>
+</div>
+<div class="rag-frames">
+<div class="rag-overview">
+<figure class="diagram" id="cross-read-full" title="同一个源文，两种查询"><img src="assets/papers/cross-read.svg" width="432" height="448" alt="上面是三个源词间的九个连接，下面是两个译文查询与三个源词之间的六个连接。" /></figure>
+<p><strong>列不动，换掉提问的人</strong>只画两个译文查询。假设编码器给三列的值是 8、4、100，且 chases 给各列同样的分数。错把下表也切成三角形，会少读什么？</p>
+</div>
+<div class="rag-step" style="--at:0s">
+<figure class="diagram" id="cross-read-1" title="1 / 4　先读题目"><img src="assets/papers/cross-read-1.svg" width="432" height="448" alt="源文猫追球的三个查询都可以读取三个源词。下面两行还没有发问。" /></figure>
+<p><strong>源文已经给全了</strong>上表的三行和三列都来自中文。九个实点表示九条允许的连接，不表示每条分到的份额都相同。</p>
+</div>
+<div class="rag-step" style="--at:5s">
+<figure class="diagram" id="cross-read-2" title="2 / 4　换成译文提问"><img src="assets/papers/cross-read-2.svg" width="432" height="448" alt="Cat 这一行接通猫、追、球三个源词，列没有改变。" /></figure>
+<p><strong>键和值仍来自中文</strong>下表换成解码器的查询。即便现在只有 Cat 这一行在发问，它也能读最右边那个中文“球”。</p>
+</div>
+<div class="rag-step" style="--at:10s">
+<figure class="diagram" id="cross-read-3" title="3 / 4　再添一行查询"><img src="assets/papers/cross-read-3.svg" width="432" height="448" alt="chases 也可见三列；给三列相同分数，读到八、四和一百的平均值。" /></figure>
+<p><strong>同一份源文，可以再读</strong>两个查询各分自己的份额。只算 chases 这一行：三个分数相等，取回的数就是 (8 + 4 + 100) ÷ 3。</p>
+</div>
+<div class="rag-step" style="--at:15s">
+<figure class="diagram" id="cross-read-4" title="4 / 4　误把源文当成未来"><img src="assets/papers/cross-read-4.svg" width="432" height="448" alt="把两行三列误切成下三角，chases 只剩第一、第二列，均值从约 37.33 降到 6。" /></figure>
+<p><strong>两条路不能共用这张遮罩</strong>现在 chases 只能直接取 8 和 4。要挡的是还没写出的英文，不是已经给出的中文。源文若有填充格，仍要排除。</p>
+</div>
+</div>
+</form>
 
 2017 年基础模型有编码器、解码器各 6 层，宽度 512。重复的是层结构，不意味着六层绑在同一套参数上。固定的 2026 A1 只保留解码器式的因果读取，没有单独的源文编码器和交叉读取。再看三处差别：
 
@@ -187,7 +262,41 @@ $$
 
 换一个只有两个合法键的例子。一个键有 64 个坐标，两个原始内积相差 8。直接分，赢家几乎独占；除以 64 再分，又快变成对半。原论文在这里除以 **8**，因为 8 是 64 的平方根。
 
-<figure class="diagram" id="score-scale" title="自拟对照 · 同一对分数，深色条是较大项得到的份额。"><img src="assets/papers/score-scale.svg" width="536" height="314" alt="键宽为 64，两项原始内积相差 8。直接比较时较大项占约 99.97%，除以 8 后约占 73.11%，除以 64 后只占 53.12%。" /></figure>
+<form class="rag-reel" id="score-scale" tabindex="-1" aria-labelledby="score-scale-title">
+<div class="rag-toolbar">
+<strong id="score-scale-title">把两个分数一起搬走，能让它们靠近吗？</strong>
+<button type="reset" class="btn">全图</button>
+<div class="rag-controls">
+<div class="rag-initial"><button type="button" disabled>上一步</button><label class="rag-action rag-start"><input type="radio" name="seek" value="start" />播放</label><label><input type="radio" name="seek" value="hold-1" />下一步</label></div>
+<div class="rag-keys" style="--at:0s"><button type="button" disabled>上一步</button><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-1" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-1" />继续</label><label><input type="radio" name="seek" value="hold-2" />下一步</label></div>
+<div class="rag-keys" style="--at:5s"><label><input type="radio" name="seek" value="hold-1" />上一步</label><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-2" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-2" />继续</label><label><input type="radio" name="seek" value="hold-3" />下一步</label></div>
+<div class="rag-keys" style="--at:10s"><label><input type="radio" name="seek" value="hold-2" />上一步</label><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-3" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-3" />继续</label><label><input type="radio" name="seek" value="hold-4" />下一步</label></div>
+<div class="rag-keys" style="--at:15s"><label><input type="radio" name="seek" value="hold-3" />上一步</label><label class="rag-action rag-again"><input type="radio" name="seek" value="again" />重播</label><label class="rag-action rag-repeat"><input type="radio" name="seek" value="repeat" />重播</label><button type="button" disabled>下一步</button></div>
+</div>
+</div>
+<div class="rag-frames">
+<div class="rag-overview">
+<figure class="diagram" id="score-scale-full" title="键宽 64，虚线标出一半"><img src="assets/papers/score-scale.svg" width="536" height="314" alt="键宽为 64，两项原始内积相差 8。直接比较时较大项占约 99.97%，除以 8 后约占 73.11%，除以 64 后只占 53.12%。" /></figure>
+<p><strong>先猜减法能不能救回来</strong>甲得 8 分，乙得 0 分。上方看两点相隔多远，下方看总份额中有多少分给甲。每种除法都从原来那对数出发。</p>
+</div>
+<div class="rag-step" style="--at:0s">
+<figure class="diagram" id="score-scale-1" title="1 / 4　原样分配"><img src="assets/papers/score-scale-1.svg" width="432" height="448" alt="甲在八，乙在零，相差八分。甲约占 99.97%，乙约占 0.03%。" /></figure>
+<p><strong>八分的差距有多大？</strong>甲的份数约是乙的 2,981 倍。乙还有约 0.03%，小到在这条色带上几乎看不见。它没有被遮挡。</p>
+</div>
+<div class="rag-step" style="--at:5s">
+<figure class="diagram" id="score-scale-2" title="2 / 4　一起向左移 8 分"><img src="assets/papers/score-scale-2.svg" width="432" height="448" alt="甲从八移到零，乙从零移到负八。两点间距和色带分界不动。" /></figure>
+<p><strong>只换零点</strong>两项都减最高分。指数不容易溢出了，但相隔仍是 8 格。乙没有因此多分到一点。</p>
+</div>
+<div class="rag-step" style="--at:10s">
+<figure class="diagram" id="score-scale-3" title="3 / 4　原分数都除以 8"><img src="assets/papers/score-scale-3.svg" width="432" height="448" alt="甲落在一，乙在零，间隔缩到一分，甲的份额约 73.11%。" /></figure>
+<p><strong>缩的是两点的间距</strong>把 8 和 0 同除以键宽的平方根 8。甲现在只比乙高 1 分，份数约是乙的 2.72 倍。</p>
+</div>
+<div class="rag-step" style="--at:15s">
+<figure class="diagram" id="score-scale-4" title="4 / 4　原分数都除以 64"><img src="assets/papers/score-scale-4.svg" width="432" height="448" alt="甲在 0.125，乙在零，色带分界退到 53.12%，接近中点。" /></figure>
+<p><strong>多除一次会怎样？</strong>若直接除以键宽，差距只剩八分之一。甲仍然在前，分到的却只比一半多约 3.12 个百分点。</p>
+</div>
+</div>
+</form>
 
 一个内积要把许多项加起来。若这些项各自有正有负、彼此独立，正负会抵消一部分。项数翻到 4 倍，典型的波动幅度只会翻到 2 倍。**除以平方根是为了抵消这种波动的增长**，并不是要让所有查询都按七三开分配。训练后的向量可能彼此相关，长度也会变。
 
@@ -220,13 +329,47 @@ $$
 
 ## 4. 一个头读回 7，另一个头还能有什么用？
 
-把猫和追带着的值仍定为 8、4。第一个头按三比一取，得到 7；第二个头反过来按一比三取，得到 5。若一开始就把两种偏好平均掉，只会得到 6，已经看不出两个头意见不同。
+把猫和追带着的值仍定为 8、4。第一个头[照开头那样按三比一取](#/c/stanford-cs336-2026/lec/lec03?v=materials&section=attention-read)，得到 7；第二个头反过来按一比三取，得到 5。若一开始就把两种偏好平均掉，只会得到 6，已经看不出两个头意见不同。
 
-<figure class="diagram" id="read-heads" title="自拟双头读取 · 粗线带来三份，细线带来一份。为便于对比，故意让两头的值相同。"><img src="assets/papers/read-heads.svg" width="536" height="393" alt="两个头共用数值 8 和 4 以便比较。第一头按三比一读取 7，第二头按一比三读取 5。先拼成两个通道，再经输出投影。" /></figure>
+<form class="rag-reel" id="read-heads" tabindex="-1" aria-labelledby="read-heads-title">
+<div class="rag-toolbar">
+<strong id="read-heads-title">两种读法要是提前平均，还能看出分歧吗？</strong>
+<button type="reset" class="btn">全图</button>
+<div class="rag-controls">
+<div class="rag-initial"><button type="button" disabled>上一步</button><label class="rag-action rag-start"><input type="radio" name="seek" value="start" />播放</label><label><input type="radio" name="seek" value="hold-1" />下一步</label></div>
+<div class="rag-keys" style="--at:0s"><button type="button" disabled>上一步</button><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-1" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-1" />继续</label><label><input type="radio" name="seek" value="hold-2" />下一步</label></div>
+<div class="rag-keys" style="--at:5s"><label><input type="radio" name="seek" value="hold-1" />上一步</label><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-2" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-2" />继续</label><label><input type="radio" name="seek" value="hold-3" />下一步</label></div>
+<div class="rag-keys" style="--at:10s"><label><input type="radio" name="seek" value="hold-2" />上一步</label><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-3" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-3" />继续</label><label><input type="radio" name="seek" value="hold-4" />下一步</label></div>
+<div class="rag-keys" style="--at:15s"><label><input type="radio" name="seek" value="hold-3" />上一步</label><label class="rag-action rag-again"><input type="radio" name="seek" value="again" />重播</label><label class="rag-action rag-repeat"><input type="radio" name="seek" value="repeat" />重播</label><button type="button" disabled>下一步</button></div>
+</div>
+</div>
+<div class="rag-frames">
+<div class="rag-overview">
+<figure class="diagram" id="read-heads-full" title="两头共用示例值，粗线占三份"><img src="assets/papers/read-heads.svg" width="536" height="393" alt="两个头共用数值 8 和 4 以便比较。第一头按三比一读取 7，第二头按一比三读取 5。先拼成两个通道，再经输出投影。" /></figure>
+<p><strong>给输出投影出一道减法题</strong>让输出中的一个数专门取“头 1 减头 2”。先算出两个头再相减，和把两头的份额先平均，会得到同一个数吗？</p>
+</div>
+<div class="rag-step" style="--at:0s">
+<figure class="diagram" id="read-heads-1" title="1 / 4　头 1：三份猫，一份追"><img src="assets/papers/read-heads-1.svg" width="432" height="448" alt="四格依次取二、二、二、一，共七。第二个头还没展示。" /></figure>
+<p><strong>每一格代表四分之一</strong>猫带 8，每份能取 2；追带 4，每份取 1。头 1 把三格分给猫，正好重现前面的 7。</p>
+</div>
+<div class="rag-step" style="--at:5s">
+<figure class="diagram" id="read-heads-2" title="2 / 4　头 2：一份猫，三份追"><img src="assets/papers/read-heads-2.svg" width="432" height="448" alt="右边四格取二、一、一、一，合计五。第一个头的七不变。" /></figure>
+<p><strong>同一个“追”，还可以另问一次</strong>头 2 更偏向追，所以带回 2 + 1 + 1 + 1。两头本可同时算，这里只是分开看。</p>
+</div>
+<div class="rag-step" style="--at:10s">
+<figure class="diagram" id="read-heads-3" title="3 / 4　把两个答案并排放"><img src="assets/papers/read-heads-3.svg" width="432" height="448" alt="两个头的输出七和五分别进入两个位置。取第一项减第二项，差为二。" /></figure>
+<p><strong>拼接先保留两路</strong>若输出投影有一列权重为 1、−1，这一列就会读出 7 − 5。它只是一个自拟的投影，不是模型固定要做的减法。</p>
+</div>
+<div class="rag-step" style="--at:15s">
+<figure class="diagram" id="read-heads-4" title="4 / 4　把偏好提前平均"><img src="assets/papers/read-heads-4.svg" width="432" height="448" alt="两路都改成两份猫、两份追，每路六。相同的输出投影只能得到零。" /></figure>
+<p><strong>平均后，分歧找不回来了</strong>两头都按平均后的二比二读，结果成了 6 和 6。保持输出权重不动，再相减只剩 0。</p>
+</div>
+</div>
+</form>
 
 **多头注意力**允许不同头分别学比较和取值的办法。先并排保留 7 和 5，再通过一次输出投影混合。真实的头连值都可以不同，也未必自动分工成“一个管主语、一个管时态”。[为什么现代模型还会让几个查询头共用键和值？](#/c/stanford-cs336-2026/lec/lec03?v=notes&section=kv-share)
 
-接下来的**前馈网络（FFN）**把“追”这个位置已经拿到的各个数再组合一次。它不直接去取“猫”那一行，但它的输入里已经有猫贡献的 6。说它逐位置工作，并不等于它不知道上下文。[对照门控前馈层的宽度](#/c/stanford-cs336-2026/lec/lec03?v=notes&section=gate-width)
+接下来的**前馈网络**（FFN）把“追”这个位置已经拿到的各个数再组合一次。它不直接去取“猫”那一行，但它的输入里已经有猫贡献的 6。说它逐位置工作，并不等于它不知道上下文。[对照门控前馈层的宽度](#/c/stanford-cs336-2026/lec/lec03?v=notes&section=gate-width)
 
 到模型最后，才给词表里的每个候选词元打分。**第一次 softmax 分给输入位置，最后一次分给词表里的候选答案。** 不能去读未来位置上的“球”，完全不妨碍模型把词表里的“球”排第一。固定 A1 的接口要返回这些尚未归一化的分数（logits），不要因为论文图顶端画了 softmax 就把概率交给要求 logits 的损失函数。[核对 A1 接口](#/c/stanford-cs336-2026/lab/a1-basics?v=guide)
 
@@ -277,16 +420,50 @@ $$
 
 “猫”在“追”前面一格。把它们从第 0、1 格一起搬到第 2、3 格，彼此仍隔一格。想知道分数会不会变，先做一个**只改位置编号**的实验：不加新词，固定内容，不加遮挡，单独检查两个向量的内积。
 
-把向量画成箭头。向右 2、向上 1，就记成 `(2, 1)`。算内积时，先把两支箭头的横坐标相乘，再把纵坐标相乘，最后相加。图里虚线箭头总是水平的，纵坐标为 0，所以只要看横坐标。
+把向量画成箭头。向右 2、向上 1，就记成 `(2, 1)`。算内积时，先把两支箭头的横坐标相乘，再把纵坐标相乘，最后相加。全图的两次比较中，虚线 K 都是水平的。播放到中间一步时，换成实线 Q 水平。只要有一支的纵坐标为 0，就只需乘两个横坐标。
 
-<figure class="diagram" id="addition-shift" title="自拟反例 · 空心点是共同的内容终点。加上位置后，虚线 K 的水平长度从 3 变成了 1。"><img src="assets/papers/addition-shift.svg" width="536" height="388" alt="两段内容都取二、零。位置从零和一同时加二后，两支相加后的箭头从二、一与三、零变成二、负一与一、零。水平分量相乘，内积从六变成二。" /></figure>
+<form class="rag-reel" id="addition-shift" tabindex="-1" aria-labelledby="addition-shift-title">
+<div class="rag-toolbar">
+<strong id="addition-shift-title">把位置加到内容上，哪一格会被抵消？</strong>
+<button type="reset" class="btn">全图</button>
+<div class="rag-controls">
+<div class="rag-initial"><button type="button" disabled>上一步</button><label class="rag-action rag-start"><input type="radio" name="seek" value="start" />播放</label><label><input type="radio" name="seek" value="hold-1" />下一步</label></div>
+<div class="rag-keys" style="--at:0s"><button type="button" disabled>上一步</button><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-1" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-1" />继续</label><label><input type="radio" name="seek" value="hold-2" />下一步</label></div>
+<div class="rag-keys" style="--at:5s"><label><input type="radio" name="seek" value="hold-1" />上一步</label><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-2" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-2" />继续</label><label><input type="radio" name="seek" value="hold-3" />下一步</label></div>
+<div class="rag-keys" style="--at:10s"><label><input type="radio" name="seek" value="hold-2" />上一步</label><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-3" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-3" />继续</label><label><input type="radio" name="seek" value="hold-4" />下一步</label></div>
+<div class="rag-keys" style="--at:15s"><label><input type="radio" name="seek" value="hold-3" />上一步</label><label class="rag-action rag-again"><input type="radio" name="seek" value="again" />重播</label><label class="rag-action rag-repeat"><input type="radio" name="seek" value="repeat" />重播</label><button type="button" disabled>下一步</button></div>
+</div>
+</div>
+<div class="rag-frames">
+<div class="rag-overview">
+<figure class="diagram" id="addition-shift-full" title="空心点不动，比较虚线的长度"><img src="assets/papers/addition-shift.svg" width="536" height="388" alt="两段内容都取二、零。位置从零和一同时加二后，两支相加后的箭头从二、一与三、零变成二、负一与一、零。水平分量相乘，内积从六变成二。" /></figure>
+<p><strong>先盯住向右两格的内容</strong>实线是 Q，虚线是 K。播放时，把橙色短箭头接在空心点上。每次把两个位置一起加一，猜猜哪一步会改变内积。</p>
+</div>
+<div class="rag-step" style="--at:0s">
+<figure class="diagram" id="addition-shift-1" title="1 / 4　两个内容完全一样"><img src="assets/papers/addition-shift-1.svg" width="432" height="448" alt="Q 和 K 都从原点指向右方两格，终点为同一个空心点。" /></figure>
+<p><strong>先别加位置</strong>两个横坐标都是 2，纵坐标都是 0。只比较内容，内积就是 2 × 2 = 4。</p>
+</div>
+<div class="rag-step" style="--at:5s">
+<figure class="diagram" id="addition-shift-2" title="2 / 4　分别加上、加右"><img src="assets/papers/addition-shift-2.svg" width="432" height="448" alt="位置零给 Q 加向上的一格，位置一给 K 加向右的一格。结果为二一、三零。" /></figure>
+<p><strong>先把两个位置放在 0、1</strong>Q 往上添一格，不改变横坐标。K 却从 2 伸到 3。两支短箭头互相垂直，内积多出的 2 来自 K 的位置碰到了 Q 的内容。</p>
+</div>
+<div class="rag-step" style="--at:10s">
+<figure class="diagram" id="addition-shift-3" title="3 / 4　一起前进一格"><img src="assets/papers/addition-shift-3.svg" width="432" height="448" alt="位置一给 Q 加向右的一格，位置二给 K 加向下的一格。横坐标变成三和二。" /></figure>
+<p><strong>哪一支伸长了？</strong>现在是 Q 向右多出一格，K 向下。相乘的顺序调了个头，仍是 6。只试这一次平移，就会误以为内积总不变。</p>
+</div>
+<div class="rag-step" style="--at:15s">
+<figure class="diagram" id="addition-shift-4" title="4 / 4　一起再前进一格"><img src="assets/papers/addition-shift-4.svg" width="432" height="448" alt="Q 在二，加向下的一格；K 在三，加向左的一格。二乘一等于二。" /></figure>
+<p><strong>K 往回缩了一格</strong>从 K 的空心点往左走，终点只剩 1。两支短箭头还是垂直，内容那一项仍是 4，交叉项却从加 2 变成减 2。</p>
+</div>
+</div>
+</form>
 
 2017 论文把位置向量**加到**内容上。为方便看方向，这里让两段内容都向右 2 格，不再额外投影；位置本身是一支长度为 1 的小箭头，按顺时针方向依次指上、右、下、左。每步转 90° 是自拟频率。
 
 - 第一次，Q 加“上”，K 加“右”。两支结果箭头的横坐标分别是 2 和 3，内积 **6**。
 - 两边同时后移两格，Q 加“下”，K 加“左”。横坐标变成 2 和 1，内积 **2**。
 
-两支**位置小箭头**一直垂直。问题出在它们和**内容**加在了一起。第二次，小箭头把向右的内容抵消了一部分。能从一个位置推算下一个位置，不代表混合后的打分只看距离。
+两支**位置小箭头**一直垂直。问题出在它们和**内容**加在了一起。从位置 0、1 一起挪到 2、3 后，K 的位置小箭头把向右的内容抵消了一部分。能从一个位置推算下一个位置，不代表混合后的打分只看距离。 [换成旋转再试同样的平移](#/c/stanford-cs336-2026/lec/lec03?v=materials&section=rope-shift)
 
 <details><summary>读 Attention §3.5｜一步位移怎样由一次矩阵乘法得到？</summary>
 
@@ -465,11 +642,88 @@ $$
 
 把一个头想成一排小表盘，每两根坐标轴组成一只表盘。现在给四个数 `2、3、5、7`，第一只表转 90°，第二只转 180°。转 90° 的办法是**交换两个数，再给新的第一个数变号**；转 180° 就把两个数都变号。
 
-<figure class="diagram" id="pair-layout" title="自拟配对实验 · 顺着连线读数。两只表的角度是为手算选的，非默认频率。"><img src="assets/papers/pair-layout.svg" width="536" height="389" alt="输入二、三、五、七。相邻配对先把二、三旋转九十度，再把五、七旋转一百八十度。按另一种前后半配对但不重排输入，结果完全不同。" /></figure>
+<form class="rag-reel" id="pair-layout" tabindex="-1" aria-labelledby="pair-layout-title">
+<div class="rag-toolbar">
+<strong id="pair-layout-title">2 的搭档是谁？先沿紫线找第一格</strong>
+<button type="reset" class="btn">全图</button>
+<div class="rag-controls">
+<div class="rag-initial"><button type="button" disabled>上一步</button><label class="rag-action rag-start"><input type="radio" name="seek" value="start" />播放</label><label><input type="radio" name="seek" value="hold-1" />下一步</label></div>
+<div class="rag-keys" style="--at:0s"><button type="button" disabled>上一步</button><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-1" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-1" />继续</label><label><input type="radio" name="seek" value="hold-2" />下一步</label></div>
+<div class="rag-keys" style="--at:5s"><label><input type="radio" name="seek" value="hold-1" />上一步</label><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-2" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-2" />继续</label><label><input type="radio" name="seek" value="hold-3" />下一步</label></div>
+<div class="rag-keys" style="--at:10s"><label><input type="radio" name="seek" value="hold-2" />上一步</label><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-3" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-3" />继续</label><label><input type="radio" name="seek" value="hold-4" />下一步</label></div>
+<div class="rag-keys" style="--at:15s"><label><input type="radio" name="seek" value="hold-3" />上一步</label><label class="rag-action rag-again"><input type="radio" name="seek" value="again" />重播</label><label class="rag-action rag-repeat"><input type="radio" name="seek" value="repeat" />重播</label><button type="button" disabled>下一步</button></div>
+</div>
+</div>
+<div class="rag-frames">
+<div class="rag-overview">
+<figure class="diagram" id="pair-layout-full" title="实线转 90°，虚线转 180°"><img src="assets/papers/pair-layout.svg" width="536" height="389" alt="输入二、三、五、七。相邻配对先把二、三旋转九十度，再把五、七旋转一百八十度。按另一种前后半配对但不重排输入，结果完全不同。" /></figure>
+<p><strong>改布局，能不能不改答案？</strong>两种配对都能旋转。盯住 3 和 5：只换连线，和连输入、输出的列序一起换，会发生什么？角度只为手算选取。</p>
+</div>
+<div class="rag-step" style="--at:0s">
+<figure class="diagram" id="pair-layout-1" title="1 / 4　相邻的前两格先转"><img src="assets/papers/pair-layout-1.svg" width="432" height="448" alt="二和三交换，三变为负三；后两格暂存五和七。" /></figure>
+<p><strong>先转四分之一圈</strong>(2, 3) 的横坐标变成原先纵坐标的相反数，纵坐标接过原来的 2。也就是先交换，再给新的第一格变号。</p>
+</div>
+<div class="rag-step" style="--at:5s">
+<figure class="diagram" id="pair-layout-2" title="2 / 4　相邻的后两格再转"><img src="assets/papers/pair-layout-2.svg" width="432" height="448" alt="五和七各自变号，不互换。按原顺序读出负三、二、负五、负七。" /></figure>
+<p><strong>再转半圈</strong>半圈相当于转两次直角。第二对的两个数都变号，次序不变。把这一排留作对照。</p>
+</div>
+<div class="rag-step" style="--at:10s">
+<figure class="diagram" id="pair-layout-3" title="3 / 4　只把连线改成跨半排"><img src="assets/papers/pair-layout-3.svg" width="432" height="448" alt="原输入不动，二和五配成第一对，三和七配成第二对。输出负五、负三、二、负七。" /></figure>
+<p><strong>四个输入都还在，搭档变了</strong>跨半排取搭档，第一格要接第三格的 5，所以写下 −5。现在 3 属于转半圈的那对，留在第二格变成 −3。</p>
+</div>
+<div class="rag-step" style="--at:15s">
+<figure class="diagram" id="pair-layout-4" title="4 / 4　先重排，再还原"><img src="assets/papers/pair-layout-4.svg" width="432" height="448" alt="上排先放二、五、三、七。跨半排旋转得到负三、负五、二、负七。换回中间两列，与相邻配对一致。" /></figure>
+<p><strong>让同一对始终用同一个角度</strong>先交换中间两列，2 又能和 3 配上。按新布局旋转，再把输出的中间两列换回来，四格逐一吻合。</p>
+</div>
+</div>
+</form>
 
 相邻配对时，2 的搭档是 3，第一格输出 −3。改成前后半配对，2 的搭档变成 5，第一格就成了 −5。**两种布局都能用，不能只换配对函数。** 要让已有模型保持等价，必须连投影输出坐标、权重、频率表和缓存中的布局一起对应重排。
 
 同样的错位还会发生在时间轴。旧键在位置 9，新查询在位置 11，旧键比它早 2 格。若新块从数组下标 0 开始，就把查询位置也写成 0，旧键反而会显得晚 9 格。要么继续用逻辑位置 11，要么把两边的坐标系一起平移，并相应处理已经旋转的键。[回到笔记看哪些键值会留在缓存](#/c/stanford-cs336-2026/lec/lec03?v=notes&section=kv-share)
+
+<form class="rag-reel" id="cache-offset" tabindex="-1" aria-labelledby="cache-offset-title">
+<div class="rag-toolbar">
+<strong id="cache-offset-title">新块从 0 开始，旧键的角度怎么办？</strong>
+<button type="reset" class="btn">全图</button>
+<div class="rag-controls">
+<div class="rag-initial"><button type="button" disabled>上一步</button><label class="rag-action rag-start"><input type="radio" name="seek" value="start" />播放</label><label><input type="radio" name="seek" value="hold-1" />下一步</label></div>
+<div class="rag-keys" style="--at:0s"><button type="button" disabled>上一步</button><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-1" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-1" />继续</label><label><input type="radio" name="seek" value="hold-2" />下一步</label></div>
+<div class="rag-keys" style="--at:5s"><label><input type="radio" name="seek" value="hold-1" />上一步</label><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-2" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-2" />继续</label><label><input type="radio" name="seek" value="hold-3" />下一步</label></div>
+<div class="rag-keys" style="--at:10s"><label><input type="radio" name="seek" value="hold-2" />上一步</label><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-3" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-3" />继续</label><label><input type="radio" name="seek" value="hold-4" />下一步</label></div>
+<div class="rag-keys" style="--at:15s"><label><input type="radio" name="seek" value="hold-3" />上一步</label><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-4" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-4" />继续</label><label><input type="radio" name="seek" value="hold-5" />下一步</label></div>
+<div class="rag-keys" style="--at:20s"><label><input type="radio" name="seek" value="hold-4" />上一步</label><label class="rag-action rag-again"><input type="radio" name="seek" value="again" />重播</label><label class="rag-action rag-repeat"><input type="radio" name="seek" value="repeat" />重播</label><button type="button" disabled>下一步</button></div>
+</div>
+</div>
+<div class="rag-frames">
+<div class="rag-overview">
+<figure class="diagram" id="cache-offset-full" title="同一把旧键，三个位置差"><img src="assets/papers/cache-offset.svg" width="432" height="448" alt="位置九的键与十一的查询相差负二。只把查询改为零，差变为九；两边都减九，差恢复为负二。" /></figure>
+<p><strong>新块的第 0 项，是整句的第 11 项</strong>自拟三槽滑窗，含当前位置。Q、K 的内容都朝右，每格逆时针转 90°。只看一对坐标，试着保住旧键和新查询的夹角。</p>
+</div>
+<div class="rag-step" style="--at:0s">
+<figure class="diagram" id="cache-offset-1" title="1 / 5　先写入旧键和值"><img src="assets/papers/cache-offset-1.svg" width="432" height="448" alt="位置九和十分别写入槽零和一。键按位置转过九、十个直角，值八和四不旋转。" /></figure>
+<p><strong>槽号只告诉你写到哪里</strong>按位置除以 3 的余数选槽。位置 9 在槽 0，键却要转 9 格，指向上方。值 8 保持原样。下方虚线是选中的旧键。</p>
+</div>
+<div class="rag-step" style="--at:5s">
+<figure class="diagram" id="cache-offset-2" title="2 / 5　把 11 放进空槽"><img src="assets/papers/cache-offset-2.svg" width="432" height="448" alt="位置十一写入槽二。位置九的旧键向上，新查询在十一向下，相差负二，内积负一。" /></figure>
+<p><strong>现在用 11 提问</strong>新位置的键和值写入槽 2。查询只在下方参与比较，不进缓存。它比旧键晚 2 格，两个直角正好转了半圈。</p>
+</div>
+<div class="rag-step" style="--at:10s">
+<figure class="diagram" id="cache-offset-3" title="3 / 5　误用块内下标 0"><img src="assets/papers/cache-offset-3.svg" width="432" height="448" alt="缓存不变，查询却按零旋转。下方两支箭头垂直，位置差从负二误变为九。" /></figure>
+<p><strong>旧键没动，只有 Q 回到起点</strong>拿数组下标给 Q 定角度，箭头就朝右了。明明是过去的键，看起来却比查询晚 9 格。这里单看打分，不改可见集合。</p>
+</div>
+<div class="rag-step" style="--at:15s">
+<figure class="diagram" id="cache-offset-4" title="4 / 5　改用同一个新原点"><img src="assets/papers/cache-offset-4.svg" width="432" height="448" alt="把原位置九、十、十一都减九。旧键改向右，查询改向左，内积恢复负一。" /></figure>
+<p><strong>两边都减 9 才能对上</strong>也可以一直沿用原编号。若要换原点，已缓存的旋转键也得反转 9 格，再用位置 2 提问。只改标签不行，值不用动。</p>
+</div>
+<div class="rag-step" style="--at:20s">
+<figure class="diagram" id="cache-offset-5" title="5 / 5　窗口滑动，复用槽 0"><img src="assets/papers/cache-offset-5.svg" width="432" height="448" alt="位置十二替换槽零中的九，存入新键和值二。窗口还留十、十一；十的键与十二的查询仍差负二。" /></figure>
+<p><strong>这次才真的丢掉了旧键</strong>三格滑窗只需 10、11、12。覆盖槽 0 时写入的是位置 12 的记录，按新原点转 3 格。若还要全局读取，就不能这样丢弃 9。</p>
+</div>
+</div>
+</form>
+
+[译稿 77:00–79:32 的增量读取](#/c/stanford-cs336-2026/lec/lec03?v=draft&section=p59)里有一处校正：能复用旧计算，不等于缓存了旧查询或整张分数表。这里的三槽轮换是自拟例子。为处理位置 11，开头只保留窗口内还要用的 9 和 10。
 
 <details><summary>读式 (14)–(16)｜一只表盘的证明怎样覆盖整个头？</summary>
 
@@ -529,7 +783,46 @@ p.7 式 (34) 的 $\otimes$ 在这里按对应坐标相乘读，本页用 $\odot$
 
 让 Q、K 只在第一对坐标上有数，其他坐标全写零。两支内容箭头都向右，长度都是 1。现在不再用每步 90° 的教学频率，改用论文默认第一对的转速：**每步 1 弧度，约 57°**。走 3 步，快要指向反方向；走 6 步，却快转回原处了。
 
-<figure class="diagram" id="decay-rebound" title="自拟单频反例 · 点是整数距离的内积，虚线仅引导视线。这不是论文 Figure 2。"><img src="assets/papers/decay-rebound.svg" width="536" height="336" alt="只开默认的第一对坐标，两个内容向量相同且长度为一。按距离取整数，距离三时内积约为负零点九九，距离六时约为正零点九六。" /></figure>
+<form class="rag-reel" id="decay-rebound" tabindex="-1" aria-labelledby="decay-rebound-title">
+<div class="rag-toolbar">
+<strong id="decay-rebound-title">看 K 的影子：走远了，会不会转回来？</strong>
+<button type="reset" class="btn">全图</button>
+<div class="rag-controls">
+<div class="rag-initial"><button type="button" disabled>上一步</button><label class="rag-action rag-start"><input type="radio" name="seek" value="start" />播放</label><label><input type="radio" name="seek" value="hold-1" />下一步</label></div>
+<div class="rag-keys" style="--at:0s"><button type="button" disabled>上一步</button><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-1" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-1" />继续</label><label><input type="radio" name="seek" value="hold-2" />下一步</label></div>
+<div class="rag-keys" style="--at:5s"><label><input type="radio" name="seek" value="hold-1" />上一步</label><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-2" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-2" />继续</label><label><input type="radio" name="seek" value="hold-3" />下一步</label></div>
+<div class="rag-keys" style="--at:10s"><label><input type="radio" name="seek" value="hold-2" />上一步</label><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-3" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-3" />继续</label><label><input type="radio" name="seek" value="hold-4" />下一步</label></div>
+<div class="rag-keys" style="--at:15s"><label><input type="radio" name="seek" value="hold-3" />上一步</label><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-4" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-4" />继续</label><label><input type="radio" name="seek" value="hold-5" />下一步</label></div>
+<div class="rag-keys" style="--at:20s"><label><input type="radio" name="seek" value="hold-4" />上一步</label><label class="rag-action rag-again"><input type="radio" name="seek" value="again" />重播</label><label class="rag-action rag-repeat"><input type="radio" name="seek" value="repeat" />重播</label><button type="button" disabled>下一步</button></div>
+</div>
+</div>
+<div class="rag-frames">
+<div class="rag-overview">
+<figure class="diagram" id="decay-rebound-full" title="单频内积，虚线只连接整数点"><img src="assets/papers/decay-rebound.svg" width="536" height="336" alt="只开默认的第一对坐标，两个内容向量相同且长度为一。按距离取整数，距离三时内积约为负零点九九，距离六时约为正零点九六。" /></figure>
+<p><strong>把“衰减”当成逐步下降，试着找反例</strong>只开第一对坐标，Q 朝右不动。K 每格转 1 弧度。圆盘上的点给出 K 在水平轴上的投影，下面把每个整数距离的读数记下来。</p>
+</div>
+<div class="rag-step" style="--at:0s">
+<figure class="diagram" id="decay-rebound-1" title="1 / 5　从重合开始"><img src="assets/papers/decay-rebound-1.svg" width="432" height="448" alt="两支单位箭头都朝右，水平分量是一，折线从距离零、内积一开始。" /></figure>
+<p><strong>把 Q 固定在位置 0</strong>实线 Q 和虚线 K 叠在一起。Q 的纵坐标是 0，所以 K 的横坐标就是这次内积。</p>
+</div>
+<div class="rag-step" style="--at:5s">
+<figure class="diagram" id="decay-rebound-2" title="2 / 5　向左越过竖直线"><img src="assets/papers/decay-rebound-2.svg" width="432" height="448" alt="K 逆时针转两弧度，指向左上方，投影落在负零点四二附近。" /></figure>
+<p><strong>距离 2，内积已经变负</strong>K 走两步，约转了 115°。看它的端点向下投出的影子，已从原点右边移到了左边。记住它离原点约 0.42。</p>
+</div>
+<div class="rag-step" style="--at:10s">
+<figure class="diagram" id="decay-rebound-3" title="3 / 5　几乎转到最左端"><img src="assets/papers/decay-rebound-3.svg" width="432" height="448" alt="距离三的内积约负零点九九，绝对值从距离二的零点四二升到零点九九。" /></figure>
+<p><strong>只看大小也不是一路变小</strong>第三步接近半圈，内积更负了，影子到原点的距离却更大了。现在连“绝对值总在减小”也被推翻了。</p>
+</div>
+<div class="rag-step" style="--at:15s">
+<figure class="diagram" id="decay-rebound-4" title="4 / 5　转过最低点"><img src="assets/papers/decay-rebound-4.svg" width="432" height="448" alt="K 经左下方转到右下方，距离五的水平分量约正零点二八，内积已经回升。" /></figure>
+<p><strong>再走两步，符号换了回来</strong>在第 3 格停下，容易以为远处只会更差。继续走到第 5 格，横坐标又为正，曲线已从谷底抬起。</p>
+</div>
+<div class="rag-step" style="--at:20s">
+<figure class="diagram" id="decay-rebound-5" title="5 / 5　接近转满一圈"><img src="assets/papers/decay-rebound-5.svg" width="432" height="448" alt="第六格的单位键指向右下方，横坐标约正零点九六，接近起点的正一。" /></figure>
+<p><strong>距离翻倍，打分反弹</strong>从第 3 格到第 6 格，分数由约 −0.99 升到约 +0.96。这是一对向量的内积，不是把一整行分数归一化后的权重。</p>
+</div>
+</div>
+</form>
 
 相距 3 格时内积约 −0.99，相距 6 格时约 +0.96。即使不管正负，只看大小，也会从第 2 格的 0.42 回升到第 3 格的 0.99。**连默认频率都允许反弹。**
 
@@ -568,7 +861,7 @@ $$
 \end{aligned}
 $$
 
-最后一行左边的因子随内容变；右边那一串长度只由频率和位移决定。原图考察后者除以 $r$ 之后的量。即便上界下降，也不要求每个被它约束的数同步下降。这里采用 $h_j-h_{j+1}$ 的次序；原文式 (36) 末端反写了差，去掉绝对值时两者差一个负号，式 (37) 的模长上界不受影响。
+最后一行左边的因子随内容变；右边那一串长度只由频率和位移决定。原图考察后者除以 $r$ 之后的量。即便上界下降，也不要求每个被它约束的数同步下降。注意式 (36) 最后一个求和号**前面有负号**。把它乘进括号，$-(h_{j+1}-h_j)=h_j-h_{j+1}$，正是上面的次序。到式 (37) 取模后，整体的负号才可以直接去掉。
 
 </details>
 
@@ -576,7 +869,46 @@ $$
 
 还是 8 和 4。普通 softmax 的份额非负且加起来等于 1，只要是在做这一步的加权平均，读到的数一定在 **4 和 8 之间**。RoFormer 另谈了一种线性注意力，式 (19) 却可以读出 **2**。
 
-<figure class="diagram" id="signed-read" title="自拟式 (19) 反例 · 单位特征最初都朝右。分子里第二把键转半圈，分母里不转。"><img src="assets/papers/signed-read.svg" width="536" height="378" alt="一个查询与两把键的特征原本同向。只在分子中把第二把键转半圈，分子变成八减四，分母仍是一加一，读出二。" /></figure>
+<form class="rag-reel" id="signed-read" tabindex="-1" aria-labelledby="signed-read-title">
+<div class="rag-toolbar">
+<strong id="signed-read-title">分子转了半圈，分母也要跟着转吗？</strong>
+<button type="reset" class="btn">全图</button>
+<div class="rag-controls">
+<div class="rag-initial"><button type="button" disabled>上一步</button><label class="rag-action rag-start"><input type="radio" name="seek" value="start" />播放</label><label><input type="radio" name="seek" value="hold-1" />下一步</label></div>
+<div class="rag-keys" style="--at:0s"><button type="button" disabled>上一步</button><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-1" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-1" />继续</label><label><input type="radio" name="seek" value="hold-2" />下一步</label></div>
+<div class="rag-keys" style="--at:5s"><label><input type="radio" name="seek" value="hold-1" />上一步</label><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-2" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-2" />继续</label><label><input type="radio" name="seek" value="hold-3" />下一步</label></div>
+<div class="rag-keys" style="--at:10s"><label><input type="radio" name="seek" value="hold-2" />上一步</label><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-3" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-3" />继续</label><label><input type="radio" name="seek" value="hold-4" />下一步</label></div>
+<div class="rag-keys" style="--at:15s"><label><input type="radio" name="seek" value="hold-3" />上一步</label><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-4" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-4" />继续</label><label><input type="radio" name="seek" value="hold-5" />下一步</label></div>
+<div class="rag-keys" style="--at:20s"><label><input type="radio" name="seek" value="hold-4" />上一步</label><label class="rag-action rag-again"><input type="radio" name="seek" value="again" />重播</label><label class="rag-action rag-repeat"><input type="radio" name="seek" value="repeat" />重播</label><button type="button" disabled>下一步</button></div>
+</div>
+</div>
+<div class="rag-frames">
+<div class="rag-overview">
+<figure class="diagram" id="signed-read-full" title="实线 Q、虚线 K；分母用原方向"><img src="assets/papers/signed-read.svg" width="536" height="378" alt="一个查询与两把键的特征原本同向。只在分子中把第二把键转半圈，分子变成八减四，分母仍是一加一，读出二。" /></figure>
+<p><strong>先把 4 和 8 圈成一段</strong>下面绿线是两个值之间的范围。暂不加因果遮挡，两把键都可读。这里先试非负特征，再试式 (19)，最后换回普通 softmax。</p>
+</div>
+<div class="rag-step" style="--at:0s">
+<figure class="diagram" id="signed-read-1" title="1 / 5　从同向的特征出发"><img src="assets/papers/signed-read-1.svg" width="432" height="448" alt="两列中查询和键的单位特征都朝右。两项各有一份，结果是六。" /></figure>
+<p><strong>先按式 (18) 算一次</strong>先不转。两个键和查询同向，内积都是 +1。两项合计 12，分母是 2，读出的 6 正好在绿线中间。</p>
+</div>
+<div class="rag-step" style="--at:5s">
+<figure class="diagram" id="signed-read-2" title="2 / 5　只看式 (19) 的分子"><img src="assets/papers/signed-read-2.svg" width="432" height="448" alt="分子第二列的键掉头，查询不动，原先的加四变成减四。" /></figure>
+<p><strong>值 4 没变，乘数变了</strong>查询和第一把键在 0，第二把键在 1。自拟每格转半圈，第二个内积变成 −1。现在只算出分子，还不能把 4 当答案。</p>
+</div>
+<div class="rag-step" style="--at:10s">
+<figure class="diagram" id="signed-read-3" title="3 / 5　拿原来的方向算分母"><img src="assets/papers/signed-read-3.svg" width="432" height="448" alt="分母里的两把键都向右。分子四除以分母二，读数二落在四至八之外。" /></figure>
+<p><strong>这次不是加权平均</strong>分母不转，所以两项仍是 1 和 1。结果相当于取一半的 8，减一半的 4。两个系数相加是 0，不是 1。</p>
+</div>
+<div class="rag-step" style="--at:15s">
+<figure class="diagram" id="signed-read-4" title="4 / 5　故意把分母也转了"><img src="assets/papers/signed-read-4.svg" width="432" height="448" alt="若分母也使用掉头的第二把键，会得到一减一，分母为零。" /></figure>
+<p><strong>分子不变，却没法读了</strong>下排也转半圈，本来要相加的两项正好抵消。这说明为什么式 (19) 要留着原分母，不保证任意原分母都非零。</p>
+</div>
+<div class="rag-step" style="--at:20s">
+<figure class="diagram" id="signed-read-5" title="5 / 5　换回普通 softmax"><img src="assets/papers/signed-read-5.svg" width="432" height="448" alt="仍用同向、反向的二维单位箭头。缩放并取指数后份数约为二点零三和零点四九，读数约七点二二。" /></figure>
+<p><strong>负分数不等于负份额</strong>把同样的单位箭头当作普通二维 Q、K。内积 +1、−1 各除以根号 2 再取指数，得到的两份都为正。图中份数取近似，读数用未舍入值。</p>
+</div>
+</div>
+</form>
 
 这次把查询和第一把键放在位置 0，第二把键放在位置 1，人为设每格转半圈。分子里同向记 +1，反向记 −1，所以是 8 减 4。分母仍按原方向算，是 1 加 1。得到 **4 除以 2，等于 2**。若连分母也照着转，就成了 1 减 1，没法除。
 
@@ -614,7 +946,46 @@ $$
 
 让第 6 个位置用到第 0 个位置的消息。全局因果注意力可以直接读过去。若每层只看自己和前两个位置，消息就得从 0 到 2，再到 4，最后到 6。这里从 0 开始编号，一共 7 个位置。
 
-<figure class="diagram" id="path-hops" title="自拟最短通路 · 顺箭头看信息怎样传播。滑窗每跳须经过新的一层。"><img src="assets/papers/path-hops.svg" width="536" height="376" alt="七个位置上，全局因果注意力可以从零直达六。含自己的三格滑窗至少要零到二到四到六三跳。单向循环状态要传六次。" /></figure>
+<form class="rag-reel" id="path-hops" tabindex="-1" aria-labelledby="path-hops-title">
+<div class="rag-toolbar">
+<strong id="path-hops-title">从 0 往右传，走到 6 要几层？</strong>
+<button type="reset" class="btn">全图</button>
+<div class="rag-controls">
+<div class="rag-initial"><button type="button" disabled>上一步</button><label class="rag-action rag-start"><input type="radio" name="seek" value="start" />播放</label><label><input type="radio" name="seek" value="hold-1" />下一步</label></div>
+<div class="rag-keys" style="--at:0s"><button type="button" disabled>上一步</button><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-1" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-1" />继续</label><label><input type="radio" name="seek" value="hold-2" />下一步</label></div>
+<div class="rag-keys" style="--at:5s"><label><input type="radio" name="seek" value="hold-1" />上一步</label><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-2" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-2" />继续</label><label><input type="radio" name="seek" value="hold-3" />下一步</label></div>
+<div class="rag-keys" style="--at:10s"><label><input type="radio" name="seek" value="hold-2" />上一步</label><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-3" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-3" />继续</label><label><input type="radio" name="seek" value="hold-4" />下一步</label></div>
+<div class="rag-keys" style="--at:15s"><label><input type="radio" name="seek" value="hold-3" />上一步</label><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-4" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-4" />继续</label><label><input type="radio" name="seek" value="hold-5" />下一步</label></div>
+<div class="rag-keys" style="--at:20s"><label><input type="radio" name="seek" value="hold-4" />上一步</label><label class="rag-action rag-again"><input type="radio" name="seek" value="again" />重播</label><label class="rag-action rag-repeat"><input type="radio" name="seek" value="repeat" />重播</label><button type="button" disabled>下一步</button></div>
+</div>
+</div>
+<div class="rag-frames">
+<div class="rag-overview">
+<figure class="diagram" id="path-hops-full" title="箭头从旧位置指向接收消息的位置"><img src="assets/papers/path-hops.svg" width="536" height="376" alt="七个位置上，全局因果注意力可以从零直达六。含自己的三格滑窗至少要零到二到四到六三跳。单向循环状态要传六次。" /></figure>
+<p><strong>先看通路，再数一层里的格子</strong>上面只追踪 0 的消息。下方两张小表中，每行一个查询，每列一个键。着色一格就是允许一对位置交互，别把它当成走了一跳。</p>
+</div>
+<div class="rag-step" style="--at:0s">
+<figure class="diagram" id="path-hops-1" title="1 / 5　第一层就连通"><img src="assets/papers/path-hops-1.svg" width="432" height="448" alt="全局因果读取让六号可以直接接收零号的消息。左下七行分别有一至七个允许格。" /></figure>
+<p><strong>一条箭头只算一跳</strong>第 6 格在第一层就能读输入 0。若要算出整层七格，下方左表合起来却有 1 + 2 + … + 7 = 28 个位置对。</p>
+</div>
+<div class="rag-step" style="--at:5s">
+<figure class="diagram" id="path-hops-2" title="2 / 5　窗口含自己共三格"><img src="assets/papers/path-hops-2.svg" width="432" height="448" alt="局部第一层的零、一、二可收到输入零的消息。下方右表只留对角线和左边两条带。" /></figure>
+<p><strong>新的一层，最多向右传两格</strong>第 2 格能读 0、1、2；第 3 格已经够不着 0。下方右表有 1 + 2 + 5 × 3 = 18 对。</p>
+</div>
+<div class="rag-step" style="--at:10s">
+<figure class="diagram" id="path-hops-3" title="3 / 5　第二次交给位置 4"><img src="assets/papers/path-hops-3.svg" width="432" height="448" alt="位置二接到消息后，下一层把它传到位置四；五和六还收不到。" /></figure>
+<p><strong>同一层不能连走两跳</strong>第 4 格读的是上一层的 2。不能先更新同一层的 2，再拿更新后的 2 给同一层的 4。那会偷偷多算一层。</p>
+</div>
+<div class="rag-step" style="--at:15s">
+<figure class="diagram" id="path-hops-4" title="4 / 5　第三次才到位置 6"><img src="assets/papers/path-hops-4.svg" width="432" height="448" alt="三条箭头依次经过二、四、六。三个完整滑窗层每层十八对，共五十四对。" /></figure>
+<p><strong>每层省了，凑够距离未必省</strong>按每层七格全算，三层共 3 × 18 = 54 对。它超过了一层全局的 28 对。这里只比接通这条路的开销，不是说两种网络效果相同。</p>
+</div>
+<div class="rag-step" style="--at:20s">
+<figure class="diagram" id="path-hops-5" title="5 / 5　换成一个个传的状态"><img src="assets/papers/path-hops-5.svg" width="432" height="448" alt="循环状态沿零到六传递六次。下面两张表仍只对照全局和局部注意力的一层。" /></figure>
+<p><strong>还有第三种等待</strong>单向循环在同一层里也得等前一个位置的状态。六次传递是串行依赖，不能把下面注意力的 28 对或 18 对当成它的跳数。</p>
+</div>
+</div>
+</form>
 
 **传递走几跳**和**一层要比较多少对**是两笔账。把七行允许读取的格子都数上，全局因果要算 1 到 7 的和，共 28 对。三格窗口只算 1、2，再加五个 3，共 18 对，但一层还传不到最远处。这些是允许交互的对数，不是硬件计时。[换个窗口宽度，消息能走多远？](#/c/stanford-cs336-2026/lec/lec03?v=notes&section=window-reach)
 
@@ -635,7 +1006,41 @@ Attention §4，pp.6–7。设长度 $T$、宽度 $d$，窗口宽度 $r$，卷�
 
 第 2,000 步和第 16,000 步，都是峰值的一半。前者还在爬坡，后者已经下坡很久。把步数翻到 4 倍才会让下降段的学习率减半，所以两边并不对称。
 
-<figure class="diagram" id="warmup" title="按 Attention 式 (3) 自行计算 · 纵轴除以峰值，画到第 16,000 步，不是训练损失曲线。"><img src="assets/papers/warmup.svg" width="536" height="331" alt="纵轴按峰值归一化。第二千步上升到一半，第四千步到峰值；第一万六千步才降回一半。" /></figure>
+<form class="rag-reel" id="warmup" tabindex="-1" aria-labelledby="warmup-title">
+<div class="rag-toolbar">
+<strong id="warmup-title">步数翻倍，学习率就减半吗？</strong>
+<button type="reset" class="btn">全图</button>
+<div class="rag-controls">
+<div class="rag-initial"><button type="button" disabled>上一步</button><label class="rag-action rag-start"><input type="radio" name="seek" value="start" />播放</label><label><input type="radio" name="seek" value="hold-1" />下一步</label></div>
+<div class="rag-keys" style="--at:0s"><button type="button" disabled>上一步</button><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-1" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-1" />继续</label><label><input type="radio" name="seek" value="hold-2" />下一步</label></div>
+<div class="rag-keys" style="--at:5s"><label><input type="radio" name="seek" value="hold-1" />上一步</label><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-2" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-2" />继续</label><label><input type="radio" name="seek" value="hold-3" />下一步</label></div>
+<div class="rag-keys" style="--at:10s"><label><input type="radio" name="seek" value="hold-2" />上一步</label><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-3" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-3" />继续</label><label><input type="radio" name="seek" value="hold-4" />下一步</label></div>
+<div class="rag-keys" style="--at:15s"><label><input type="radio" name="seek" value="hold-3" />上一步</label><label class="rag-action rag-again"><input type="radio" name="seek" value="again" />重播</label><label class="rag-action rag-repeat"><input type="radio" name="seek" value="repeat" />重播</label><button type="button" disabled>下一步</button></div>
+</div>
+</div>
+<div class="rag-frames">
+<div class="rag-overview">
+<figure class="diagram" id="warmup-full" title="式 (3) 的学习率，不是训练损失"><img src="assets/papers/warmup.svg" width="536" height="331" alt="纵轴按峰值归一化。第二千步上升到一半，第四千步到峰值；第一万六千步才降回一半。" /></figure>
+<p><strong>下方两根条，哪根短就用哪根</strong>两项都用峰值作单位。紫条随步数成比例增长，绿条按平方根的倒数缩短。先猜第 8,000 步的读数，再看两个候选值。</p>
+</div>
+<div class="rag-step" style="--at:0s">
+<figure class="diagram" id="warmup-1" title="1 / 4　更新到第 2,000 步"><img src="assets/papers/warmup-1.svg" width="432" height="448" alt="紫条是峰值的一半，绿条约为峰值的 1.414 倍。短条决定当前学习率。" /></figure>
+<p><strong>直线上升的半程</strong>预热总长 4,000 步，已经走了一半。紫条是 0.5，绿条还大于 1，取短的那条，图上的点就落在 50% 线上。</p>
+</div>
+<div class="rag-step" style="--at:5s">
+<figure class="diagram" id="warmup-2" title="2 / 4　两条在第 4,000 步相遇"><img src="assets/papers/warmup-2.svg" width="432" height="448" alt="紫条和绿条同长，都等于一。曲线到达峰值。" /></figure>
+<p><strong>两项恰好同长</strong>早一步，较小的还是上升项；晚一步，较小的变成下降项。所以交点就是最高点，不必另外指定一次切换。</p>
+</div>
+<div class="rag-step" style="--at:10s">
+<figure class="diagram" id="warmup-3" title="3 / 4　步数翻到 8,000"><img src="assets/papers/warmup-3.svg" width="432" height="448" alt="紫条变为二，绿条约为 0.707。当前点高于一半。" /></figure>
+<p><strong>翻倍还不够</strong>4,000 变成 8,000，平方根只变成原来的约 1.414 倍。取倒数，学习率还剩峰值的约 70.71%，不是 50%。</p>
+</div>
+<div class="rag-step" style="--at:15s">
+<figure class="diagram" id="warmup-4" title="4 / 4　再翻到 16,000"><img src="assets/papers/warmup-4.svg" width="432" height="448" alt="直线项是四，反平方根项回到一半。曲线首尾两点落在相同的百分之五十线上。" /></figure>
+<p><strong>要让平方根翻倍，步数得乘四</strong>从第 4,000 步算起，步数变成四倍，绿色短条才缩到 0.5。现在用的是下降项，却和第 2,000 步的上升项等高。</p>
+</div>
+</div>
+</form>
 
 2017 论文先用 4,000 个更新步线性预热，再按步数的平方根倒数下降，优化器用 Adam。固定 A1 §4.3–4.4 改用 **AdamW，预热后余弦下降，到终点后保持最小学习率**。不能把两套方案拼成一个“默认配置”。[对照优化器和学习率的作用](#/c/stanford-cs336-2026/lec/ext02?v=notes)
 
@@ -674,7 +1079,36 @@ $$
 
 回到“猫追球”，只拿出“追”能读的两列。实心小格是匹配份数。**不要动词序，也不要重算查询**，只交换已经算好的数据。甲、乙哪一次仍然读出 7？
 
-<figure class="diagram" id="swap-test" title="自拟自测 · 甲、乙分别从起点出发。按每一列的实心格数去取该列的值。"><img src="assets/papers/swap-test.svg" width="536" height="294" alt="只画两个合法位置。原来猫有三份、值八，追有一份、值四；甲只交换两列的值，乙把键和值一起交换。" /></figure>
+<form class="rag-reel" id="swap-test" tabindex="-1" aria-labelledby="swap-test-title">
+<div class="rag-toolbar">
+<strong id="swap-test-title">先选甲或乙，再播放核算</strong>
+<button type="reset" class="btn">全图</button>
+<div class="rag-controls">
+<div class="rag-initial"><button type="button" disabled>上一步</button><label class="rag-action rag-start"><input type="radio" name="seek" value="start" />播放</label><label><input type="radio" name="seek" value="hold-1" />下一步</label></div>
+<div class="rag-keys" style="--at:0s"><button type="button" disabled>上一步</button><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-1" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-1" />继续</label><label><input type="radio" name="seek" value="hold-2" />下一步</label></div>
+<div class="rag-keys" style="--at:5s"><label><input type="radio" name="seek" value="hold-1" />上一步</label><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-2" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-2" />继续</label><label><input type="radio" name="seek" value="hold-3" />下一步</label></div>
+<div class="rag-keys" style="--at:10s"><label><input type="radio" name="seek" value="hold-2" />上一步</label><label class="rag-action rag-again"><input type="radio" name="seek" value="again" />重播</label><label class="rag-action rag-repeat"><input type="radio" name="seek" value="repeat" />重播</label><button type="button" disabled>下一步</button></div>
+</div>
+</div>
+<div class="rag-frames">
+<div class="rag-overview">
+<figure class="diagram" id="swap-test-full" title="两种交换都从第一行出发"><img src="assets/papers/swap-test.svg" width="536" height="294" alt="只画两个合法位置。原来猫有三份、值八，追有一份、值四；甲只交换两列的值，乙把键和值一起交换。" /></figure>
+<p><strong>先别往下看答案</strong>盯住带着 8 的那条记录。虚线搬键对应的份数，实线搬值。两列都能读，查询不变；哪一种交换保住了原来的配对？</p>
+</div>
+<div class="rag-step" style="--at:0s">
+<figure class="diagram" id="swap-test-1" title="1 / 3　先看两列怎样配对"><img src="assets/papers/swap-test-1.svg" width="432" height="448" alt="起点不移动。左列三份配八，右列一份配四，读回六加一。" /></figure>
+<p><strong>不换任何东西</strong>上排是起点，下排是操作后的两列。实心格一共四个，每个占四分之一。先在左列取 6，再在右列取 1。</p>
+</div>
+<div class="rag-step" style="--at:5s">
+<figure class="diagram" id="swap-test-2" title="2 / 3　甲：只让值换列"><img src="assets/papers/swap-test-2.svg" width="432" height="448" alt="虚线不交叉，值八和四沿实线换位。左列三份配四，右列一份配八。" /></figure>
+<p><strong>份额没跟着 8 走</strong>8 被换到右边，只拿到四分之一。左列变成 3，右列变成 2。虽然总共仍是四份，结果少了 2。</p>
+</div>
+<div class="rag-step" style="--at:10s">
+<figure class="diagram" id="swap-test-3" title="3 / 3　乙：把整对一起搬"><img src="assets/papers/swap-test-3.svg" width="432" height="448" alt="从原始两列重新开始，键和值同时换位。左列一份配四，右列三份配八。" /></figure>
+<p><strong>换的是求和次序</strong>从同一个起点出发，这次 8 和它的三份没有拆开。先加 1 再加 6，和先加 6 再加 1 没有区别。</p>
+</div>
+</div>
+</form>
 
 <details><summary>1．只换值，和把键值一起换，有什么不同？</summary>
 
@@ -762,7 +1196,7 @@ Jianlin Su、Yu Lu、Shengfeng Pan、Ahmed Murtadha、Bo Wen、Yunfeng Liu，202
 - p.3 式 (4) 的正弦、余弦里用了未解释的位置字母 $k$。本页用 $t$ 表示位置，用 $i$ 表示坐标对。
 - p.5 式 (15) 的频率编号从 1 起，后文又用从 0 起的写法。本页统一从 0 数第一对，频率是每步 1 弧度。
 - p.5 式 (16) 最后的展开项漏了第一个 $x$ 的下标 $m$ 和 $W_q$ 的转置。把左边整个查询列向量转置后，应为 $x_m^\top W_q^\top R_{n-m}W_kx_n$。p.7 式 (32) 查询端的投影输入也印成了 $x_n$，这里统一用 $x_m$。
-- p.8 式 (36) 最右侧的相邻系数差与前一项展开相反；本页 §8.1 保留求和过程，区分带符号的等式与取绝对值之后的上界。
+- p.8 式 (36) 的求和号前有一个负号。把它移进括号，相邻两项的次序就与本页 §8.1 一致；式 (37) 比较的是模长。
 
 </details>
 

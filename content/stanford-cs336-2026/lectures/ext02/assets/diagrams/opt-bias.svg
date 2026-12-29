@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 464 366" width="464" height="366" role="img" aria-labelledby="name detail">
+<title id="name">灰色尾巴没有装过梯度</title><desc id="detail">第一步两格已使用权重分别为一半和四分之一；走四步后分别为 0.9375 和约 0.6836。</desc>
+<rect width="464" height="366" fill="#ffffff"/>
+<g font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',sans-serif" style="font-variant-numeric:tabular-nums">
+<text x="20" y="33" font-size="22" fill="#172f49" text-anchor="start" font-weight="670">一整条才是权重 1</text>
+<text x="444" y="33" font-size="16" fill="#435d75" text-anchor="end" font-weight="550">灰色来自初值 0</text>
+<path d="M20 48 L444 48" stroke="#b4c8d7" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="20" y="76" font-size="17" fill="#435d75" text-anchor="start" font-weight="550">每一步已分给梯度的权重</text>
+<text x="20" y="118" font-size="17" fill="#172f49" text-anchor="start" font-weight="550">第 1 步</text>
+<rect x="96" y="97" width="243" height="14" rx="3" fill="#eef3f7" stroke="none" stroke-width="1.5"/>
+<rect x="96" y="97" width="121.5" height="14" rx="3" fill="#087469" stroke="none" stroke-width="1.5"/>
+<text x="440" y="110" font-size="16" fill="#087469" text-anchor="end" font-weight="550">0.5</text>
+<rect x="96" y="116" width="243" height="14" rx="3" fill="#eef3f7" stroke="none" stroke-width="1.5"/>
+<rect x="96" y="116" width="60.75" height="14" rx="3" fill="#5743a3" stroke="none" stroke-width="1.5"/>
+<text x="440" y="129" font-size="16" fill="#5743a3" text-anchor="end" font-weight="550">0.25</text>
+<text x="20" y="171" font-size="17" fill="#172f49" text-anchor="start" font-weight="550">第 2 步</text>
+<rect x="96" y="150" width="243" height="14" rx="3" fill="#eef3f7" stroke="none" stroke-width="1.5"/>
+<rect x="96" y="150" width="182.25" height="14" rx="3" fill="#087469" stroke="none" stroke-width="1.5"/>
+<text x="440" y="163" font-size="16" fill="#087469" text-anchor="end" font-weight="550">0.75</text>
+<rect x="96" y="169" width="243" height="14" rx="3" fill="#eef3f7" stroke="none" stroke-width="1.5"/>
+<rect x="96" y="169" width="106.312" height="14" rx="3" fill="#5743a3" stroke="none" stroke-width="1.5"/>
+<text x="440" y="182" font-size="16" fill="#5743a3" text-anchor="end" font-weight="550">0.4375</text>
+<text x="20" y="224" font-size="17" fill="#172f49" text-anchor="start" font-weight="550">第 3 步</text>
+<rect x="96" y="203" width="243" height="14" rx="3" fill="#eef3f7" stroke="none" stroke-width="1.5"/>
+<rect x="96" y="203" width="212.625" height="14" rx="3" fill="#087469" stroke="none" stroke-width="1.5"/>
+<text x="440" y="216" font-size="16" fill="#087469" text-anchor="end" font-weight="550">0.875</text>
+<rect x="96" y="222" width="243" height="14" rx="3" fill="#eef3f7" stroke="none" stroke-width="1.5"/>
+<rect x="96" y="222" width="140.484" height="14" rx="3" fill="#5743a3" stroke="none" stroke-width="1.5"/>
+<text x="440" y="235" font-size="16" fill="#5743a3" text-anchor="end" font-weight="550">0.5781</text>
+<text x="20" y="277" font-size="17" fill="#172f49" text-anchor="start" font-weight="550">第 4 步</text>
+<rect x="96" y="256" width="243" height="14" rx="3" fill="#eef3f7" stroke="none" stroke-width="1.5"/>
+<rect x="96" y="256" width="227.812" height="14" rx="3" fill="#087469" stroke="none" stroke-width="1.5"/>
+<text x="440" y="269" font-size="16" fill="#087469" text-anchor="end" font-weight="550">0.9375</text>
+<rect x="96" y="275" width="243" height="14" rx="3" fill="#eef3f7" stroke="none" stroke-width="1.5"/>
+<rect x="96" y="275" width="166.113" height="14" rx="3" fill="#5743a3" stroke="none" stroke-width="1.5"/>
+<text x="440" y="288" font-size="16" fill="#5743a3" text-anchor="end" font-weight="550">0.6836</text>
+<rect x="18" y="312" width="428" height="40" rx="6" fill="#daf3ec" stroke="none" stroke-width="1.5"/>
+<text x="232" y="338.12" font-size="18" fill="#087469" text-anchor="middle" font-weight="620">绿条是 m 的权重和，紫条是 v 的权重和</text>
+</g>
+</svg>

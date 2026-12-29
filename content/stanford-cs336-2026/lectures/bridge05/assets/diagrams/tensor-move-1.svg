@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="464" height="414" viewBox="0 0 464 414" role="img" aria-labelledby="name detail">
+<title id="name">先请求当前设备</title><desc id="detail">原表在 CPU，仍要 CPU 上的 int64。箭头回到原来的数据区。</desc>
+<rect width="464" height="414" fill="#ffffff"/>
+<g font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',sans-serif" style="font-variant-numeric:tabular-nums">
+<text x="18" y="34.59" font-size="22" fill="#182f48" text-anchor="start" font-weight="650">先请求当前设备</text>
+<text x="446" y="33.21" font-size="18" fill="#48627b" text-anchor="end" font-weight="550">1 / 4</text>
+<path d="M18 49L446 49" fill="none" stroke="#c1d0df" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/>
+<rect x="18" y="69" width="428" height="151" rx="9" fill="#f0f5fa" stroke="#c1d0df" stroke-width="1.6"/>
+<text x="34" y="99.56" font-size="19" fill="#175b94" text-anchor="start" font-weight="550">CPU　原表 x</text>
+<text x="425" y="99.21" font-size="18" fill="#48627b" text-anchor="end" font-weight="550">int64 · 48 字节</text>
+<rect x="25" y="118.5" width="64" height="41" rx="6" fill="#dbf4ed" stroke="none" stroke-width="1.6"/>
+<text x="57" y="145.90" font-size="20" fill="#086f65" text-anchor="middle" font-weight="650">0</text>
+<rect x="95" y="118.5" width="64" height="41" rx="6" fill="#dbf4ed" stroke="none" stroke-width="1.6"/>
+<text x="127" y="145.90" font-size="20" fill="#086f65" text-anchor="middle" font-weight="650">1</text>
+<rect x="165" y="118.5" width="64" height="41" rx="6" fill="#dbf4ed" stroke="none" stroke-width="1.6"/>
+<text x="197" y="145.90" font-size="20" fill="#086f65" text-anchor="middle" font-weight="650">2</text>
+<rect x="235" y="118.5" width="64" height="41" rx="6" fill="#edeaff" stroke="none" stroke-width="1.6"/>
+<text x="267" y="145.90" font-size="20" fill="#5146ad" text-anchor="middle" font-weight="650">3</text>
+<rect x="305" y="118.5" width="64" height="41" rx="6" fill="#edeaff" stroke="none" stroke-width="1.6"/>
+<text x="337" y="145.90" font-size="20" fill="#5146ad" text-anchor="middle" font-weight="650">4</text>
+<rect x="375" y="118.5" width="64" height="41" rx="6" fill="#edeaff" stroke="none" stroke-width="1.6"/>
+<text x="407" y="145.90" font-size="20" fill="#5146ad" text-anchor="middle" font-weight="650">5</text>
+<defs><marker id="arrow086f65" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#086f65"/></marker></defs>
+<path d="M408 164V194H57V165" fill="none" stroke="#086f65" stroke-linecap="round" stroke-linejoin="round" stroke-width="3" marker-end="url(#arrow086f65)"/>
+<text x="232" y="288.56" font-size="19" fill="#086f65" text-anchor="middle" font-weight="550">同设备、同类型、默认不强制复制</text>
+<rect x="18" y="353" width="428" height="48" rx="6" fill="#dbf4ed" stroke="none" stroke-width="1.6"/>
+<text x="232" y="383.90" font-size="20" fill="#086f65" text-anchor="middle" font-weight="650">返回 x 自身，没有新数据区</text>
+</g>
+</svg>

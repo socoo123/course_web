@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="500" height="420" viewBox="0 0 500 420" role="img" aria-labelledby="name detail" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+<title id="name">600 微秒里，哪一段真的在等权重？</title><desc id="detail">用同一个 600 微秒的框，按报告分项逐段装入。这是时间归类，不表示这些操作实际按图中的顺序串行。</desc>
+<rect x="0" y="0" width="500" height="420" rx="0" fill="#ffffff" stroke="none" stroke-width="0"/>
+<rect x="1" y="1" width="498" height="418" rx="12" fill="#ffffff" stroke="#c2d1df" stroke-width="1.5"/>
+<text x="22" y="37.59" fill="#162f49" text-anchor="start" font-weight="600" font-size="22">只数和别的工作没重叠掉的时间</text>
+<text x="477" y="35.87" fill="#4e6378" text-anchor="end" font-weight="600" font-size="17">全图</text>
+<polyline points="22,56 478,56" fill="none" stroke="#c2d1df" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="42" y="79" width="15" height="15" rx="3" fill="#235d9f" stroke="#235d9f" stroke-width="1.4"/>
+<text x="70" y="91.86" fill="#235d9f" text-anchor="start" font-weight="600" font-size="17">交接激活</text>
+<text x="435" y="91.86" fill="#235d9f" text-anchor="end" font-weight="600" font-size="17">250 μs</text>
+<rect x="185" y="76" width="160.0" height="20" rx="3" fill="#235d9f" stroke="#235d9f" stroke-width="0"/>
+<rect x="42" y="113" width="15" height="15" rx="3" fill="#6540a3" stroke="#6540a3" stroke-width="1.4"/>
+<text x="70" y="125.86" fill="#6540a3" text-anchor="start" font-weight="600" font-size="17">计算</text>
+<text x="435" y="125.86" fill="#6540a3" text-anchor="end" font-weight="600" font-size="17">200 μs</text>
+<rect x="185" y="110" width="128.0" height="20" rx="3" fill="#6540a3" stroke="#6540a3" stroke-width="0"/>
+<rect x="42" y="147" width="15" height="15" rx="3" fill="#a14408" stroke="#a14408" stroke-width="1.4"/>
+<text x="70" y="159.87" fill="#a14408" text-anchor="start" font-weight="600" font-size="17">等权重</text>
+<text x="435" y="159.87" fill="#a14408" text-anchor="end" font-weight="600" font-size="17">30 μs</text>
+<rect x="185" y="144" width="19.2" height="20" rx="3" fill="#a14408" stroke="#a14408" stroke-width="0"/>
+<rect x="42" y="181" width="15" height="15" rx="3" fill="#ae3046" stroke="#ae3046" stroke-width="1.4"/>
+<text x="70" y="193.87" fill="#ae3046" text-anchor="start" font-weight="600" font-size="17">同步</text>
+<text x="435" y="193.87" fill="#ae3046" text-anchor="end" font-weight="600" font-size="17">40 μs</text>
+<rect x="185" y="178" width="25.6" height="20" rx="3" fill="#ae3046" stroke="#ae3046" stroke-width="0"/>
+<rect x="42" y="215" width="15" height="15" rx="3" fill="#627589" stroke="#627589" stroke-width="1.4"/>
+<text x="70" y="227.87" fill="#627589" text-anchor="start" font-weight="600" font-size="17">其他</text>
+<text x="435" y="227.87" fill="#627589" text-anchor="end" font-weight="600" font-size="17">80 μs</text>
+<rect x="185" y="212" width="51.2" height="20" rx="3" fill="#627589" stroke="#627589" stroke-width="0"/>
+<rect x="25" y="265" width="450" height="37" rx="4" fill="#f3f7fa" stroke="#c2d1df" stroke-width="1"/>
+<rect x="25" y="265" width="187.5" height="37" rx="1" fill="#235d9f" stroke="#235d9f" stroke-width="0"/>
+<rect x="212.5" y="265" width="150.0" height="37" rx="1" fill="#6540a3" stroke="#6540a3" stroke-width="0"/>
+<rect x="362.5" y="265" width="22.5" height="37" rx="1" fill="#a14408" stroke="#a14408" stroke-width="0"/>
+<rect x="385.0" y="265" width="30.0" height="37" rx="1" fill="#ae3046" stroke="#ae3046" stroke-width="0"/>
+<rect x="415.0" y="265" width="60.0" height="37" rx="1" fill="#627589" stroke="#627589" stroke-width="0"/>
+<text x="25" y="334.87" fill="#162f49" text-anchor="start" font-weight="600" font-size="17">已计 600 μs</text>
+<text x="475" y="334.87" fill="#4e6378" text-anchor="end" font-weight="400" font-size="17">总框 600 μs</text>
+<rect x="20" y="358" width="460" height="42" rx="6" fill="#d6f3eb" stroke="#006e61" stroke-width="1.6"/>
+<text x="250.0" y="385.21" fill="#006e61" text-anchor="middle" font-weight="600" font-size="18">看的是没能藏住的等待</text>
+</svg>

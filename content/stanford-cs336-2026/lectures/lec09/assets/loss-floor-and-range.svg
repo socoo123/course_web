@@ -1,24 +1,55 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 700" role="img" aria-labelledby="title desc">
-<title id="title">损失下限、观测范围与条件性外推</title>
-<desc id="desc">上图总损失随资源增大接近非零下限。下图扣除正确下限后的超额损失在双对数坐标上才可能近似直线。实线是观测区间内的概念趋势，虚线是没有测量保证的外推。没有真实数据或数值坐标。</desc>
-<style>:root{color-scheme:light dark;--fg:CanvasText;--muted:CanvasText;--border:CanvasText;color:var(--fg)}text{fill:var(--fg);font:22px system-ui,-apple-system,"PingFang SC",sans-serif}.title{font-size:27px;font-weight:700}.small{font-size:19px}.axis,.line{fill:none;stroke:var(--fg);stroke-width:2}.trend{fill:none;stroke:var(--fg);stroke-width:4}.dash{stroke-dasharray:8 7}.soft{opacity:.55}</style>
-<text class="title" x="28" y="40">先定义误差，再解释斜率</text>
-<text x="35" y="82">总损失 L</text>
-<path class="axis" d="M75 100V290H592"/>
-<path class="trend" d="M90 116C145 188 210 230 310 247"/>
-<path class="trend dash" d="M310 247C390 258 488 263 575 265"/>
-<path class="line dash soft" d="M75 270H588"/>
-<text class="small" x="346" y="235">非零下限 L∞</text>
-<text class="small" x="425" y="319">资源增加 →</text>
-<path class="line dash soft" d="M310 102V290"/>
-<text class="small" x="108" y="342">已观察范围</text>
-<text class="small" x="359" y="342">条件性外推</text>
-<text x="35" y="393">log（L − L∞）</text>
-<path class="axis" d="M75 414V588H592"/>
-<path class="trend" d="M95 430L310 500"/>
-<path class="trend dash" d="M310 500L575 570"/>
-<path class="line dash soft" d="M310 414V588"/>
-<text class="small" x="400" y="619">log（资源）→</text>
-<text x="35" y="659">下限估错，直线与外推都会改变。</text>
-<text class="small" x="35" y="686">概念示意；不是测量结果，也不是无限外推保证。</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="440" viewBox="0 0 480 440" role="img" aria-labelledby="title desc">
+<title id="title">同样三个点，试着换掉你扣除的地板 · 看总量，也看还能消掉多少</title>
+<desc id="desc">横轴每一格是数据乘四，纵轴按倍数排。蓝色是总损失，绿色是扣去 2 的余量。虚线那一步还没测。</desc>
+<rect x="0" y="0" width="480" height="440" rx="0" fill="#FFFFFF"/>
+<rect x="1" y="1" width="478" height="438" rx="12" fill="#FFFFFF" stroke="#BCCFDC" stroke-width="1.5"/>
+<text x="17" y="37.94" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="23" font-weight="600" text-anchor="start" fill="#173148">看总量，也看还能消掉多少</text>
+<rect x="381" y="14.5" width="80" height="31" rx="7" fill="#ECF2F6"/>
+<text x="421" y="36.21" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="18" font-weight="600" text-anchor="middle" fill="#40596E">全图</text>
+<polyline points="15,56 465,56" fill="none" stroke="#BCCFDC" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="32,84 55,84" fill="none" stroke="#165A99" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="43.5" cy="84" r="4" fill="#165A99"/>
+<text x="63" y="90.21" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="18" font-weight="600" text-anchor="start" fill="#165A99">总损失</text>
+<polyline points="221,84 244,84" fill="none" stroke="#046859" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="232.5" cy="84" r="4" fill="#046859"/>
+<text x="252" y="90.21" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="18" font-weight="600" text-anchor="start" fill="#046859">扣 2 的余量</text>
+<polyline points="65,293.21 442,293.21" fill="none" stroke="#BCCFDC" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="54" y="299.08" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="17" font-weight="600" text-anchor="end" fill="#40596E">0.5</text>
+<polyline points="65,250.97 442,250.97" fill="none" stroke="#BCCFDC" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="54" y="256.83" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="17" font-weight="600" text-anchor="end" fill="#40596E">1</text>
+<polyline points="65,208.72 442,208.72" fill="none" stroke="#BCCFDC" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="54" y="214.58" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="17" font-weight="600" text-anchor="end" fill="#40596E">2</text>
+<polyline points="65,166.47 442,166.47" fill="none" stroke="#BCCFDC" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="54" y="172.34" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="17" font-weight="600" text-anchor="end" fill="#40596E">4</text>
+<polyline points="65,124.22 442,124.22" fill="none" stroke="#BCCFDC" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="54" y="130.09" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="17" font-weight="600" text-anchor="end" fill="#40596E">8</text>
+<polyline points="65,115 65,308" fill="none" stroke="#40596E" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="65,308 442,308" fill="none" stroke="#40596E" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="88,308 88,314" fill="none" stroke="#40596E" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="88" y="336.21" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="18" font-weight="600" text-anchor="middle" fill="#173148">1</text>
+<polyline points="197,308 197,314" fill="none" stroke="#40596E" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="197" y="336.21" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="18" font-weight="600" text-anchor="middle" fill="#173148">4</text>
+<polyline points="306,308 306,314" fill="none" stroke="#40596E" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="306" y="336.21" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="18" font-weight="600" text-anchor="middle" fill="#173148">16</text>
+<polyline points="415,308 415,314" fill="none" stroke="#40596E" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="415" y="336.21" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="18" font-weight="600" text-anchor="middle" fill="#173148">64</text>
+<polyline points="88,141.76 197,166.47 306,184.01" fill="none" stroke="#165A99" stroke-width="3.4" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="88" cy="141.76" r="5.8" fill="#165A99" stroke="#FFFFFF" stroke-width="1.3"/>
+<circle cx="197" cy="166.47" r="5.8" fill="#165A99" stroke="#FFFFFF" stroke-width="1.3"/>
+<circle cx="306" cy="184.01" r="5.8" fill="#165A99" stroke="#FFFFFF" stroke-width="1.3"/>
+<polyline points="306,184.01 415,195.12" fill="none" stroke="#165A99" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="7 6"/>
+<text x="88" y="128.97" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="18" font-weight="600" text-anchor="middle" fill="#165A99">6</text>
+<text x="197" y="153.68" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="18" font-weight="600" text-anchor="middle" fill="#165A99">4</text>
+<text x="306" y="171.22" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="18" font-weight="600" text-anchor="middle" fill="#165A99">3</text>
+<polyline points="88,166.47 197,208.72 306,250.97" fill="none" stroke="#046859" stroke-width="3.4" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="88" cy="166.47" r="5.8" fill="#046859" stroke="#FFFFFF" stroke-width="1.3"/>
+<circle cx="197" cy="208.72" r="5.8" fill="#046859" stroke="#FFFFFF" stroke-width="1.3"/>
+<circle cx="306" cy="250.97" r="5.8" fill="#046859" stroke="#FFFFFF" stroke-width="1.3"/>
+<polyline points="306,250.97 415,293.21" fill="none" stroke="#046859" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="7 6"/>
+<text x="88" y="192.68" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="18" font-weight="600" text-anchor="middle" fill="#046859">4</text>
+<text x="197" y="234.93" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="18" font-weight="600" text-anchor="middle" fill="#046859">2</text>
+<text x="306" y="277.18" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="18" font-weight="600" text-anchor="middle" fill="#046859">1</text>
+<text x="240" y="368.21" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="18" font-weight="600" text-anchor="middle" fill="#40596E">相对数据量 · 两轴都按倍数排</text>
+<rect x="18" y="382.5" width="444" height="45" rx="7" fill="#DAF3E9"/>
+<text x="240" y="412.25" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="21" font-weight="600" text-anchor="middle" fill="#046859">实测三档  ·  虚线为条件性延长</text>
 </svg>

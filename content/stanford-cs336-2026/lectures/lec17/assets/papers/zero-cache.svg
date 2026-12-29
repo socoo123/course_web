@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="500" height="390" viewBox="0 0 500 390" role="img" aria-labelledby="ttl desc">
+<title id="ttl">一批新照片到了，能省掉哪几次编码？ · 先存权重，再换图片</title>
+<desc id="desc">示范用“车”和“箱”两个类别。文本表示固定时，图像仍须逐张编码，但类名不必为每张图重新算。</desc>
+<rect width="500" height="390" fill="#ffffff"/>
+<g font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-variant-numeric="tabular-nums">
+<text x="18" y="32.48" font-size="22" text-anchor="start" font-weight="650" fill="#1b354d">类名造权重，图像做比较</text>
+<text x="482" y="30.78" font-size="17" text-anchor="end" font-weight="500" fill="#465d71">只换一边</text>
+<polyline points="17,49 483,49" fill="none" stroke="#6e879e" stroke-linejoin="round" stroke-linecap="round" stroke-width="1"/>
+<text x="90" y="90.12" font-size="18" text-anchor="middle" font-weight="650" fill="#1b354d">新图向量</text>
+<rect x="188" y="64" width="96" height="40" rx="6" fill="#473a9e" stroke="#473a9e" stroke-width="1.5"/>
+<text x="236" y="89.78" font-size="17" text-anchor="middle" font-weight="650" fill="#ffffff">车 (1, 0)</text>
+<rect x="296" y="64" width="96" height="40" rx="6" fill="#473a9e" stroke="#473a9e" stroke-width="1.5"/>
+<text x="344" y="89.78" font-size="17" text-anchor="middle" font-weight="650" fill="#ffffff">箱 (0, 1)</text>
+<rect x="23" y="133" width="134" height="44" rx="6" fill="#e3edf6" stroke="#547898" stroke-width="1.5"/>
+<text x="90" y="161.12" font-size="18" text-anchor="middle" font-weight="650" fill="#1b354d">(0.6, 0.8)</text>
+<polyline points="161,155 186,155" fill="none" stroke="#547898" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.6"/>
+<polygon points="186,155 177.37,160.06 177.37,149.94" fill="#547898"/>
+<rect x="193.5" y="132.5" width="85" height="45" rx="6" fill="#eff3f7" stroke="#93a8bc" stroke-width="1.5"/>
+<text x="236" y="161.8" font-size="20" text-anchor="middle" font-weight="650" fill="#465d71">0.6</text>
+<rect x="301.5" y="132.5" width="85" height="45" rx="6" fill="#076961" stroke="#076961" stroke-width="1.5"/>
+<text x="344" y="161.8" font-size="20" text-anchor="middle" font-weight="650" fill="#ffffff">0.8</text>
+<polyline points="392,155 409,155" fill="none" stroke="#198579" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.6"/>
+<polygon points="409,155 400.37,160.06 400.37,149.94" fill="#198579"/>
+<rect x="414.5" y="133" width="69" height="44" rx="6" fill="#d7f5ed" stroke="#198579" stroke-width="1.5"/>
+<text x="449" y="160.78" font-size="17" text-anchor="middle" font-weight="650" fill="#076961">选箱</text>
+<rect x="23" y="206" width="134" height="44" rx="6" fill="#e3edf6" stroke="#547898" stroke-width="1.5"/>
+<text x="90" y="234.12" font-size="18" text-anchor="middle" font-weight="650" fill="#1b354d">(0.8, 0.6)</text>
+<polyline points="161,228 186,228" fill="none" stroke="#547898" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.6"/>
+<polygon points="186,228 177.37,233.06 177.37,222.94" fill="#547898"/>
+<rect x="193.5" y="205.5" width="85" height="45" rx="6" fill="#076961" stroke="#076961" stroke-width="1.5"/>
+<text x="236" y="234.8" font-size="20" text-anchor="middle" font-weight="650" fill="#ffffff">0.8</text>
+<rect x="301.5" y="205.5" width="85" height="45" rx="6" fill="#eff3f7" stroke="#93a8bc" stroke-width="1.5"/>
+<text x="344" y="234.8" font-size="20" text-anchor="middle" font-weight="650" fill="#465d71">0.6</text>
+<polyline points="392,228 409,228" fill="none" stroke="#198579" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.6"/>
+<polygon points="409,228 400.37,233.06 400.37,222.94" fill="#198579"/>
+<rect x="414.5" y="206" width="69" height="44" rx="6" fill="#d7f5ed" stroke="#198579" stroke-width="1.5"/>
+<text x="449" y="233.78" font-size="17" text-anchor="middle" font-weight="650" fill="#076961">选车</text>
+<text x="250" y="305.46" font-size="19" text-anchor="middle" font-weight="650" fill="#473a9e">同两列权重，分别读两张图</text>
+<rect x="18" y="339" width="464" height="42" rx="6" fill="#d7f5ed" stroke="#198579" stroke-width="1.5"/>
+<text x="250" y="366.46" font-size="19" text-anchor="middle" font-weight="650" fill="#076961">换图可复用，换任务要重造权重</text>
+</g>
+</svg>

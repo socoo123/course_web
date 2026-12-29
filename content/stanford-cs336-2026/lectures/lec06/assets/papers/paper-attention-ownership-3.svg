@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 386" width="460" height="386" role="img" aria-labelledby="name detail">
+<title id="name">3 / 4　两个普通写会丢掉一份</title><desc id="detail">另取一个梯度格演示。若两组都先读到旧值 0，各自加 3、5，后写的 5 盖掉了先写的 3。正确结果应是 8。</desc>
+<g font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',sans-serif" style="font-variant-numeric:tabular-nums">
+<rect x="0" y="0" width="460" height="386" rx="14" fill="#fafbfd" />
+<text x="20" y="36.05" text-anchor="start" font-size="23" font-weight="700" fill="#192e43">同一张表 · 两种所有权</text>
+<text x="440" y="33.95" text-anchor="end" font-size="17" font-weight="500" fill="#506579">甲、乙为块</text>
+<rect x="44" y="62.5" width="152" height="43" rx="6" fill="#e2edff" />
+<text x="120" y="91" text-anchor="middle" font-size="20" font-weight="650" fill="#2157a6">甲 · +3</text>
+<line x1="120" y1="112" x2="120" y2="137.2" stroke="#506579" stroke-width="2.5" stroke-linecap="round"/>
+<polygon points="120,142 124.56,134 115.44,134" fill="#506579"/>
+<rect x="43" y="148.5" width="154" height="39" rx="6" fill="#edf2f6" />
+<text x="120" y="174.65" text-anchor="middle" font-size="19" font-weight="650" fill="#506579">读到 0</text>
+<rect x="264" y="62.5" width="152" height="43" rx="6" fill="#eee7ff" />
+<text x="340" y="91" text-anchor="middle" font-size="20" font-weight="650" fill="#6541a2">乙 · +5</text>
+<line x1="340" y1="112" x2="340" y2="137.2" stroke="#506579" stroke-width="2.5" stroke-linecap="round"/>
+<polygon points="340,142 344.56,134 335.44,134" fill="#506579"/>
+<rect x="263" y="148.5" width="154" height="39" rx="6" fill="#edf2f6" />
+<text x="340" y="174.65" text-anchor="middle" font-size="19" font-weight="650" fill="#506579">读到 0</text>
+<line x1="120" y1="195" x2="120" y2="241.2" stroke="#2157a6" stroke-width="3" stroke-linecap="round"/>
+<polygon points="120,246 124.56,238 115.44,238" fill="#2157a6"/>
+<line x1="340" y1="195" x2="340" y2="241.2" stroke="#6541a2" stroke-width="3" stroke-linecap="round"/>
+<polygon points="340,246 344.56,238 335.44,238" fill="#6541a2"/>
+<rect x="44" y="251.5" width="152" height="49" rx="6" fill="#e2edff" />
+<text x="120" y="283" text-anchor="middle" font-size="20" font-weight="650" fill="#2157a6">先写 3</text>
+<line x1="202" y1="276" x2="253.2" y2="276" stroke="#af3144" stroke-width="3" stroke-linecap="round"/>
+<polygon points="258,276 250,271.44 250,280.56" fill="#af3144"/>
+<rect x="264" y="251.5" width="152" height="49" rx="6" fill="#ffe4e6" />
+<text x="340" y="283" text-anchor="middle" font-size="20" font-weight="650" fill="#af3144">被 5 覆盖</text>
+<text x="230" y="364" text-anchor="middle" font-size="20" font-weight="650" fill="#af3144">后写的 5 覆盖了 3</text>
+</g>
+</svg>
