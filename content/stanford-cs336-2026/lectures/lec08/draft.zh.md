@@ -2,7 +2,7 @@
 title: 并行训练（二）· 一台机器之外，怎样用好整座数据中心
 source: Tatsunori Hashimoto · Stanford CS336 Spring 2026 · Lecture 8: Parallelism · 4 月 22 日
 video: Stanford Online · 6-cXp-aOmdg · 80:10
-license: 课堂内容按讲述顺序自主译述，非逐字翻译。英文课件仅供本地个人对照，未核实公开复制授权。
+license: 课程与英文课件归原作者，所引图表归各自权利人。课堂译述和中文读图说明由本站整理。
 status: 讲述据英文字幕，画面据官方预览抽样。小节时间不代表翻页；未核音。时间缺口及疑词见末节。
 ---
 
@@ -17,9 +17,8 @@ main > .max-w-prose:has(.rag-ppt) {max-width:54rem}
 .reading .rag-pair .study-figure {margin:0}
 .reading .rag-pair .figure-open img {width:100%; height:auto; max-height:none; border:1px solid rgb(var(--line)); border-radius:6px}
 .rag-pair .figure-open:focus-visible {outline:2px solid rgb(var(--course)); outline-offset:3px}
-.rag-pair .figure-open > span, .rag-pair .study-figure:has(img[src^="assets/slides.local/"]) {display:none}
-.rag-pair header:has(.figure-open img:not([src^="assets/slides.local/"])) > span {display:none}
-.rag-pair header:has(.figure-open img:not([src^="assets/slides.local/"])) > div::after {content:"点图放大"; margin-left:auto; color:rgb(var(--course))}
+.rag-pair .figure-open > span, .rag-pair header:has(.figure-open) > span {display:none}
+.rag-pair header:has(.figure-open) > div::after {content:"点图放大"; margin-left:auto; color:rgb(var(--course))}
 .reading .rag-pair > div,
 .reading .rag-ppt .slide-copy > :not(.rag-pair) {margin-block:0; padding:.45em 1em; border-inline-start:3px solid rgb(var(--course) / .6); background:rgb(var(--course) / .05)}
 .reading .rag-pair > div {padding-top:.75em}
@@ -42,8 +41,8 @@ main > .max-w-prose:has(.rag-ppt) {max-width:54rem}
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="p01-original" title="英文课件第 1 页 · 从单个算子转向一次完整的训练"><img src="assets/slides.local/p01.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 01：第 8 讲封面，Parallelism basics，Tatsu H" /></figure>
-<span lang="en">Lecture 8 · Parallelism basics</span><div><a href="https://cs336.stanford.edu/lectures/lecture_08.pdf#page=1" title="查看英文课件第 1 页（PDF，新标签页）">PPT 01</a><span>预览约 <time class="recording">00:20</time></span></div></header>
+<figure class="diagram" id="p01-original" title="英文课件第 1 页 · 从单个算子转向一次完整的训练"><img src="assets/slides/cs336-08-p01.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 01：第 8 讲封面，Parallelism basics，Tatsu H" /></figure>
+<span lang="en">Lecture 8 · Parallelism basics</span><div><a href="https://cs336.stanford.edu/lectures/lecture_08.pdf#page=1" title="查看英文课件第 1 页（PDF，新标签页）">PPT 01</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=6-cXp-aOmdg&amp;t=20" title="从 00:20 打开原片（新标签页，原站可能有声音）" aria-label="从 00:20 打开原片（新标签页，原站可能有声音）"><time>00:20</time></a></span></div></header>
 <div>
 <h4 id="p01-title">从单个算子转向一次完整的训练</h4>
 <p>这讲的观察单位从一张卡扩大到一组互连的设备。00:20 的预览是教室远景，投影上能辨认本页；这里展示的是讲义原页。</p>
@@ -60,8 +59,8 @@ main > .max-w-prose:has(.rag-ppt) {max-width:54rem}
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="p02-original" title="英文课件第 2 页 · 从系统限制倒推方案"><img src="assets/slides.local/p02.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 02：三个问题：训练的复杂性、并行方法的组合、大规模训练的实际布局" /></figure>
-<span lang="en">Outline and goals</span><div><a href="https://cs336.stanford.edu/lectures/lecture_08.pdf#page=2" title="查看英文课件第 2 页（PDF，新标签页）">PPT 02</a><span>预览约 <time class="recording">01:10</time></span></div></header>
+<figure class="diagram" id="p02-original" title="英文课件第 2 页 · 从系统限制倒推方案"><img src="assets/slides/cs336-08-p02.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 02：三个问题：训练的复杂性、并行方法的组合、大规模训练的实际布局" /></figure>
+<span lang="en">Outline and goals</span><div><a href="https://cs336.stanford.edu/lectures/lecture_08.pdf#page=2" title="查看英文课件第 2 页（PDF，新标签页）">PPT 02</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=6-cXp-aOmdg&amp;t=70" title="从 01:10 打开原片（新标签页，原站可能有声音）" aria-label="从 01:10 打开原片（新标签页，原站可能有声音）"><time>01:10</time></a></span></div></header>
 <div>
 <h4 id="p02-title">从系统限制倒推方案</h4>
 <p>先找限制，再看一种办法解决什么、给下一种办法留下什么问题。最后拿公开训练配置回来对照，不只认缩写。</p>
@@ -82,8 +81,8 @@ main > .max-w-prose:has(.rag-ppt) {max-width:54rem}
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="p03-original" title="英文课件第 3 页 · 先把网络和算法分开看"><img src="assets/slides.local/p03.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 03：三部分依次是网络基础、并行训练方法和大规模扩展" /></figure>
-<span lang="en">Networks, parallel training, scaling</span><div><a href="https://cs336.stanford.edu/lectures/lecture_08.pdf#page=3" title="查看英文课件第 3 页（PDF，新标签页）">PPT 03</a><span>预览约 <time class="recording">01:20</time></span></div></header>
+<figure class="diagram" id="p03-original" title="英文课件第 3 页 · 先把网络和算法分开看"><img src="assets/slides/cs336-08-p03.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 03：三部分依次是网络基础、并行训练方法和大规模扩展" /></figure>
+<span lang="en">Networks, parallel training, scaling</span><div><a href="https://cs336.stanford.edu/lectures/lecture_08.pdf#page=3" title="查看英文课件第 3 页（PDF，新标签页）">PPT 03</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=6-cXp-aOmdg&amp;t=80" title="从 01:20 打开原片（新标签页，原站可能有声音）" aria-label="从 01:20 打开原片（新标签页，原站可能有声音）"><time>01:20</time></a></span></div></header>
 <div>
 <h4 id="p03-title">先把网络和算法分开看</h4>
 <p>第一部分只回顾后面会用到的通信动作。第二部分换着轴切分，第三部分再把设备和方法配在一起。</p>
@@ -100,8 +99,8 @@ main > .max-w-prose:has(.rag-ppt) {max-width:54rem}
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="p04-original" title="英文课件第 4 页 · 一颗芯片和一套系统不是同一个量级"><img src="assets/slides.local/p04.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 04：左图是芯片计算能力的演进，右图比较超级计算机的性能增长" /></figure>
-<span lang="en">Scaling limits · Compute</span><div><a href="https://cs336.stanford.edu/lectures/lecture_08.pdf#page=4" title="查看英文课件第 4 页（PDF，新标签页）">PPT 04</a><span>预览约 <time class="recording">01:50</time></span></div></header>
+<figure class="diagram" id="p04-original" title="英文课件第 4 页 · 一颗芯片和一套系统不是同一个量级"><img src="assets/slides/cs336-08-p04.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 04：左图是芯片计算能力的演进，右图比较超级计算机的性能增长" /></figure>
+<span lang="en">Scaling limits · Compute</span><div><a href="https://cs336.stanford.edu/lectures/lecture_08.pdf#page=4" title="查看英文课件第 4 页（PDF，新标签页）">PPT 04</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=6-cXp-aOmdg&amp;t=110" title="从 01:50 打开原片（新标签页，原站可能有声音）" aria-label="从 01:50 打开原片（新标签页，原站可能有声音）"><time>01:50</time></a></span></div></header>
 <div>
 <h4 id="p04-title">一颗芯片和一套系统不是同一个量级</h4>
 <p>两边的范围不同。右图纵轴跨过多个数量级，比较系统所能动用的算力；不能从曲线高度直接推出单卡训练速度。</p>
@@ -116,8 +115,8 @@ main > .max-w-prose:has(.rag-ppt) {max-width:54rem}
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="p05-original" title="英文课件第 5 页 · 多等一会儿解决不了装不下的问题"><img src="assets/slides.local/p05.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 05：纵轴以十亿计参数量，横轴按年份标出一系列语言模型" /></figure>
-<span lang="en">Scaling limits · Memory</span><div><a href="https://cs336.stanford.edu/lectures/lecture_08.pdf#page=5" title="查看英文课件第 5 页（PDF，新标签页）">PPT 05</a><span>预览约 <time class="recording">02:00</time></span></div></header>
+<figure class="diagram" id="p05-original" title="英文课件第 5 页 · 多等一会儿解决不了装不下的问题"><img src="assets/slides/cs336-08-p05.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 05：纵轴以十亿计参数量，横轴按年份标出一系列语言模型" /></figure>
+<span lang="en">Scaling limits · Memory</span><div><a href="https://cs336.stanford.edu/lectures/lecture_08.pdf#page=5" title="查看英文课件第 5 页（PDF，新标签页）">PPT 05</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=6-cXp-aOmdg&amp;t=120" title="从 02:00 打开原片（新标签页，原站可能有声音）" aria-label="从 02:00 打开原片（新标签页，原站可能有声音）"><time>02:00</time></a></span></div></header>
 <div>
 <h4 id="p05-title">多等一会儿解决不了装不下的问题</h4>
 <p>这里画的是参数个数增长。每个参数在训练中对应多少存储，要等后面把梯度和优化器也列出来才知道。</p>
@@ -132,8 +131,8 @@ main > .max-w-prose:has(.rag-ppt) {max-width:54rem}
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="p06-original" title="英文课件第 6 页 · 先看一台机器里面，再看它怎样出去"><img src="assets/slides.local/p06.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 06：八张 GPU 下连 NVSwitch，上经 PCIe 等通路连接 CPU 与网络适配器" /></figure>
-<span lang="en">Multiple GPUs and multiple machines</span><div><a href="https://cs336.stanford.edu/lectures/lecture_08.pdf#page=6" title="查看英文课件第 6 页（PDF，新标签页）">PPT 06</a><span>预览约 <time class="recording">02:20</time></span></div></header>
+<figure class="diagram" id="p06-original" title="英文课件第 6 页 · 先看一台机器里面，再看它怎样出去"><img src="assets/slides/cs336-08-p06.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 06：八张 GPU 下连 NVSwitch，上经 PCIe 等通路连接 CPU 与网络适配器" /></figure>
+<span lang="en">Multiple GPUs and multiple machines</span><div><a href="https://cs336.stanford.edu/lectures/lecture_08.pdf#page=6" title="查看英文课件第 6 页（PDF，新标签页）">PPT 06</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=6-cXp-aOmdg&amp;t=140" title="从 02:20 打开原片（新标签页，原站可能有声音）" aria-label="从 02:20 打开原片（新标签页，原站可能有声音）"><time>02:20</time></a></span></div></header>
 <div>
 <h4 id="p06-title">先看一台机器里面，再看它怎样出去</h4>
 <p>沿下排读，卡之间有专用高速互连；沿上方读，网卡、主机连接又是另一条路径。把一组常常要互相等的卡放在哪边，会影响后面每一次同步。</p>
@@ -154,8 +153,8 @@ main > .max-w-prose:has(.rag-ppt) {max-width:54rem}
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="p07-original" title="英文课件第 7 页 · 先看最后谁手里有什么"><img src="assets/slides.local/p07.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 07：四个参与者在全归约、广播、归约、全收集、归约分散前后的数据分布" /></figure>
-<span lang="en">Collective communication</span><div><a href="https://cs336.stanford.edu/lectures/lecture_08.pdf#page=7" title="查看英文课件第 7 页（PDF，新标签页）">PPT 07</a><span>预览约 <time class="recording">03:10</time></span></div></header>
+<figure class="diagram" id="p07-original" title="英文课件第 7 页 · 先看最后谁手里有什么"><img src="assets/slides/cs336-08-p07.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 07：四个参与者在全归约、广播、归约、全收集、归约分散前后的数据分布" /></figure>
+<span lang="en">Collective communication</span><div><a href="https://cs336.stanford.edu/lectures/lecture_08.pdf#page=7" title="查看英文课件第 7 页（PDF，新标签页）">PPT 07</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=6-cXp-aOmdg&amp;t=190" title="从 03:10 打开原片（新标签页，原站可能有声音）" aria-label="从 03:10 打开原片（新标签页，原站可能有声音）"><time>03:10</time></a></span></div></header>
 <div>
 <h4 id="p07-title">先看最后谁手里有什么</h4>
 <p>归约把同位置的数合起来，结果可以只给一方，也可以给所有人。广播把一方的内容发给大家；全收集把各人不同的片拼齐；归约分散则让每人只留下合并结果的一段。</p>
@@ -170,8 +169,8 @@ main > .max-w-prose:has(.rag-ppt) {max-width:54rem}
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="p08-original" title="英文课件第 8 页 · 中间那个对角线状态很有用"><img src="assets/slides.local/p08.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 08：左侧每卡得到完整和；中间四卡各得一段和；右侧把四段拼齐" /></figure>
-<span lang="en">All-reduce = reduce-scatter + all-gather</span><div><a href="https://cs336.stanford.edu/lectures/lecture_08.pdf#page=8" title="查看英文课件第 8 页（PDF，新标签页）">PPT 08</a><span>预览约 <time class="recording">03:20</time></span></div></header>
+<figure class="diagram" id="p08-original" title="英文课件第 8 页 · 中间那个对角线状态很有用"><img src="assets/slides/cs336-08-p08.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 08：左侧每卡得到完整和；中间四卡各得一段和；右侧把四段拼齐" /></figure>
+<span lang="en">All-reduce = reduce-scatter + all-gather</span><div><a href="https://cs336.stanford.edu/lectures/lecture_08.pdf#page=8" title="查看英文课件第 8 页（PDF，新标签页）">PPT 08</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=6-cXp-aOmdg&amp;t=200" title="从 03:20 打开原片（新标签页，原站可能有声音）" aria-label="从 03:20 打开原片（新标签页，原站可能有声音）"><time>03:20</time></a></span></div></header>
 <div>
 <h4 id="p08-title">中间那个对角线状态很有用</h4>
 <p>例如第 0 段先把 A₀、B₀、C₀、D₀ 相加。此时只有一个位置持有这段和。若每张卡都要全向量，再把各段收齐。后面会在两步之间插一次更新。</p>
@@ -211,8 +210,8 @@ main > .max-w-prose:has(.rag-ppt) {max-width:54rem}
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="p09-original" title="英文课件第 9 页 · 扩一圈网格，和再接一组交换机，有什么不同？"><img src="assets/slides.local/p09.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 09：上方红线绕回网格的另一侧；下方比较两代 GPU 集群的交换结构" /></figure>
-<span lang="en">TPU and GPU network designs</span><div><a href="https://cs336.stanford.edu/lectures/lecture_08.pdf#page=9" title="查看英文课件第 9 页（PDF，新标签页）">PPT 09</a><span>预览约 <time class="recording">03:50</time></span></div></header>
+<figure class="diagram" id="p09-original" title="英文课件第 9 页 · 扩一圈网格，和再接一组交换机，有什么不同？"><img src="assets/slides/cs336-08-p09.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 09：上方红线绕回网格的另一侧；下方比较两代 GPU 集群的交换结构" /></figure>
+<span lang="en">TPU and GPU network designs</span><div><a href="https://cs336.stanford.edu/lectures/lecture_08.pdf#page=9" title="查看英文课件第 9 页（PDF，新标签页）">PPT 09</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=6-cXp-aOmdg&amp;t=230" title="从 03:50 打开原片（新标签页，原站可能有声音）" aria-label="从 03:50 打开原片（新标签页，原站可能有声音）"><time>03:50</time></a></span></div></header>
 <div>
 <h4 id="p09-title">扩一圈网格，和再接一组交换机，有什么不同？</h4>
 <p>网格边缘也能接回另一端。增加芯片，单点的邻居数仍可不变。下面的树形和交换结构则用多级链路把多组设备连起来。全体可互达不等于每对芯片都有一根直连线。</p>
@@ -239,8 +238,8 @@ GPU 集群常走另一条路，更强调任意两点都方便通信。可以想�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="p10-original" title="英文课件第 10 页 · 先问流量是否有规律"><img src="assets/slides.local/p10.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 10：对谈摘录以专家路由和局部通信对照不同网络设计" /></figure>
-<span lang="en">Mesh versus tree</span><div><a href="https://cs336.stanford.edu/lectures/lecture_08.pdf#page=10" title="查看英文课件第 10 页（PDF，新标签页）">PPT 10</a><span>预览约 <time class="recording">07:00</time></span></div></header>
+<figure class="diagram" id="p10-original" title="英文课件第 10 页 · 先问流量是否有规律"><img src="assets/slides/cs336-08-p10.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 10：对谈摘录以专家路由和局部通信对照不同网络设计" /></figure>
+<span lang="en">Mesh versus tree</span><div><a href="https://cs336.stanford.edu/lectures/lecture_08.pdf#page=10" title="查看英文课件第 10 页（PDF，新标签页）">PPT 10</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=6-cXp-aOmdg&amp;t=420" title="从 07:00 打开原片（新标签页，原站可能有声音）" aria-label="从 07:00 打开原片（新标签页，原站可能有声音）"><time>07:00</time></a></span></div></header>
 <div>
 <h4 id="p10-title">先问流量是否有规律</h4>
 <p>同样叫「发一份激活」，下一跳固定和下一跳由路由器现选，对网络的要求并不一样。摘录里的比较针对通信模式，不是给两类芯片排总名次。</p>
@@ -255,8 +254,8 @@ GPU 集群常走另一条路，更强调任意两点都方便通信。可以想�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="p11-original" title="英文课件第 11 页 · 同一系列也会换连接办法"><img src="assets/slides.local/p11.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 11：左边显示推理芯片所用的分组连接，右边显示跨机架的 Virgo 交换网络" /></figure>
-<span lang="en">TPU8i and TPU8t</span><div><a href="https://cs336.stanford.edu/lectures/lecture_08.pdf#page=11" title="查看英文课件第 11 页（PDF，新标签页）">PPT 11</a><span>预览约 <time class="recording">08:20</time></span></div></header>
+<figure class="diagram" id="p11-original" title="英文课件第 11 页 · 同一系列也会换连接办法"><img src="assets/slides/cs336-08-p11.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 11：左边显示推理芯片所用的分组连接，右边显示跨机架的 Virgo 交换网络" /></figure>
+<span lang="en">TPU8i and TPU8t</span><div><a href="https://cs336.stanford.edu/lectures/lecture_08.pdf#page=11" title="查看英文课件第 11 页（PDF，新标签页）">PPT 11</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=6-cXp-aOmdg&amp;t=500" title="从 08:20 打开原片（新标签页，原站可能有声音）" aria-label="从 08:20 打开原片（新标签页，原站可能有声音）"><time>08:20</time></a></span></div></header>
 <div>
 <h4 id="p11-title">同一系列也会换连接办法</h4>
 <p>左图强调组内及组间连通；右图往上追一层，才是训练系统跨机架的交换路径。推理侧和训练侧说的是不同层级，不是两张相同的布线图。</p>
@@ -281,8 +280,8 @@ GPU 集群常走另一条路，更强调任意两点都方便通信。可以想�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="p12-original" title="英文课件第 12 页 · 单芯片性能和整套系统开销要分栏看"><img src="assets/slides.local/p12.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 12：上半表比较芯片，下半表比较 GB200 NVL72 与 Ascend 910C Cloud Matrix 384 两套系统" /></figure>
-<span lang="en">Domain size and power</span><div><a href="https://cs336.stanford.edu/lectures/lecture_08.pdf#page=12" title="查看英文课件第 12 页（PDF，新标签页）">PPT 12</a><span>预览约 <time class="recording">09:40</time></span></div></header>
+<figure class="diagram" id="p12-original" title="英文课件第 12 页 · 单芯片性能和整套系统开销要分栏看"><img src="assets/slides/cs336-08-p12.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 12：上半表比较芯片，下半表比较 GB200 NVL72 与 Ascend 910C Cloud Matrix 384 两套系统" /></figure>
+<span lang="en">Domain size and power</span><div><a href="https://cs336.stanford.edu/lectures/lecture_08.pdf#page=12" title="查看英文课件第 12 页（PDF，新标签页）">PPT 12</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=6-cXp-aOmdg&amp;t=580" title="从 09:40 打开原片（新标签页，原站可能有声音）" aria-label="从 09:40 打开原片（新标签页，原站可能有声音）"><time>09:40</time></a></span></div></header>
 <div>
 <h4 id="p12-title">单芯片性能和整套系统开销要分栏看</h4>
 <p>先看单芯片，再看高速互连域里有多少颗：72 对 384。下半表的系统功率约为 145 千瓦和 600 千瓦，含网络、存储等。这个约四倍的比值不是单芯片功耗比，也不是每次训练耗电比。</p>
@@ -307,8 +306,8 @@ GPU 集群常走另一条路，更强调任意两点都方便通信。可以想�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="p13-original" title="英文课件第 13 页 · 两种线性增长是目标，不是现成的保证"><img src="assets/slides.local/p13.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 13：把数据中心作为单位，分别要求可容纳的模型与总算力随卡数增长" /></figure>
-<span lang="en">Part 1 recap</span><div><a href="https://cs336.stanford.edu/lectures/lecture_08.pdf#page=13" title="查看英文课件第 13 页（PDF，新标签页）">PPT 13</a><span>预览约 <time class="recording">10:40</time></span></div></header>
+<figure class="diagram" id="p13-original" title="英文课件第 13 页 · 两种线性增长是目标，不是现成的保证"><img src="assets/slides/cs336-08-p13.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 13：把数据中心作为单位，分别要求可容纳的模型与总算力随卡数增长" /></figure>
+<span lang="en">Part 1 recap</span><div><a href="https://cs336.stanford.edu/lectures/lecture_08.pdf#page=13" title="查看英文课件第 13 页（PDF，新标签页）">PPT 13</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=6-cXp-aOmdg&amp;t=640" title="从 10:40 打开原片（新标签页，原站可能有声音）" aria-label="从 10:40 打开原片（新标签页，原站可能有声音）"><time>10:40</time></a></span></div></header>
 <div>
 <h4 id="p13-title">两种线性增长是目标，不是现成的保证</h4>
 <p>加一倍卡，理想中可承载的参数也加一倍，或者单位时间能做的有效计算加一倍。只提高其中一个，未必就解决了另一个限制。</p>
@@ -323,8 +322,8 @@ GPU 集群常走另一条路，更强调任意两点都方便通信。可以想�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="p14-original" title="英文课件第 14 页 · 分训练样本、分模型，还是分中间结果？"><img src="assets/slides.local/p14.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 14：课件将普通数据并行与 ZeRO、流水线与张量并行、序列并行分成三组" /></figure>
-<span lang="en">Parallelization primitives</span><div><a href="https://cs336.stanford.edu/lectures/lecture_08.pdf#page=14" title="查看英文课件第 14 页（PDF，新标签页）">PPT 14</a><span>预览约 <time class="recording">11:10</time></span></div></header>
+<figure class="diagram" id="p14-original" title="英文课件第 14 页 · 分训练样本、分模型，还是分中间结果？"><img src="assets/slides/cs336-08-p14.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 14：课件将普通数据并行与 ZeRO、流水线与张量并行、序列并行分成三组" /></figure>
+<span lang="en">Parallelization primitives</span><div><a href="https://cs336.stanford.edu/lectures/lecture_08.pdf#page=14" title="查看英文课件第 14 页（PDF，新标签页）">PPT 14</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=6-cXp-aOmdg&amp;t=670" title="从 11:10 打开原片（新标签页，原站可能有声音）" aria-label="从 11:10 打开原片（新标签页，原站可能有声音）"><time>11:10</time></a></span></div></header>
 <div>
 <h4 id="p14-title">分训练样本、分模型，还是分中间结果？</h4>
 <p>把训练数据分给不同副本，是一条思路；把一份模型的计算分给多张卡，是另一条。激活也可以有自己的分布方式。列表不是说这三件事互斥。</p>
@@ -349,8 +348,8 @@ GPU 集群常走另一条路，更强调任意两点都方便通信。可以想�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="p15-original" title="英文课件第 15 页 · 改的是求和的分工"><img src="assets/slides.local/p15.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 15：更新式对 B 个样本的梯度求和，下方比较每卡计算、通信与存储" /></figure>
-<span lang="en">Naïve data parallelism</span><div><a href="https://cs336.stanford.edu/lectures/lecture_08.pdf#page=15" title="查看英文课件第 15 页（PDF，新标签页）">PPT 15</a><span>预览约 <time class="recording">12:20</time></span></div></header>
+<figure class="diagram" id="p15-original" title="英文课件第 15 页 · 改的是求和的分工"><img src="assets/slides/cs336-08-p15.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 15：更新式对 B 个样本的梯度求和，下方比较每卡计算、通信与存储" /></figure>
+<span lang="en">Naïve data parallelism</span><div><a href="https://cs336.stanford.edu/lectures/lecture_08.pdf#page=15" title="查看英文课件第 15 页（PDF，新标签页）">PPT 15</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=6-cXp-aOmdg&amp;t=740" title="从 12:20 打开原片（新标签页，原站可能有声音）" aria-label="从 12:20 打开原片（新标签页，原站可能有声音）"><time>12:20</time></a></span></div></header>
 <div>
 <h4 id="p15-title">改的是求和的分工</h4>
 <p>把求和号下的样本分组，不是每组先各走一步。课件写求和；若目标用均值，归约后的缩放也要跟原目标一致。每步梯度同步的主要通信量按约两份参数长度估算。</p>
@@ -365,8 +364,8 @@ GPU 集群常走另一条路，更强调任意两点都方便通信。可以想�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="p16-original" title="英文课件第 16 页 · 四份输入上方仍是四个模型副本"><img src="assets/slides.local/p16.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 16：同一数据集分出四路，各设备上方各有完整模型" /></figure>
-<span lang="en">Why naïve DP runs out of memory</span><div><a href="https://cs336.stanford.edu/lectures/lecture_08.pdf#page=16" title="查看英文课件第 16 页（PDF，新标签页）">PPT 16</a><span>预览约 <time class="recording">13:30</time></span></div></header>
+<figure class="diagram" id="p16-original" title="英文课件第 16 页 · 四份输入上方仍是四个模型副本"><img src="assets/slides/cs336-08-p16.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 16：同一数据集分出四路，各设备上方各有完整模型" /></figure>
+<span lang="en">Why naïve DP runs out of memory</span><div><a href="https://cs336.stanford.edu/lectures/lecture_08.pdf#page=16" title="查看英文课件第 16 页（PDF，新标签页）">PPT 16</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=6-cXp-aOmdg&amp;t=810" title="从 13:30 打开原片（新标签页，原站可能有声音）" aria-label="从 13:30 打开原片（新标签页，原站可能有声音）"><time>13:30</time></a></span></div></header>
 <div>
 <h4 id="p16-title">四份输入上方仍是四个模型副本</h4>
 <p>在底部做了分流，不等于把顶部的大块存储拆开。即使一张卡只剩一个样本，它也得有能算这个样本的完整模型。</p>
@@ -389,8 +388,8 @@ GPU 集群常走另一条路，更强调任意两点都方便通信。可以想�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="p17-original" title="英文课件第 17 页 · 五份同形的量，不是五份相同的权重"><img src="assets/slides.local/p17.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 17：参数、梯度、主权重、一阶矩、二阶矩依次列出，右侧括号括住最后三项" /></figure>
-<span lang="en">DP memory accounting</span><div><a href="https://cs336.stanford.edu/lectures/lecture_08.pdf#page=17" title="查看英文课件第 17 页（PDF，新标签页）">PPT 17</a><span>预览约 <time class="recording">14:00</time></span></div></header>
+<figure class="diagram" id="p17-original" title="英文课件第 17 页 · 五份同形的量，不是五份相同的权重"><img src="assets/slides/cs336-08-p17.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 17：参数、梯度、主权重、一阶矩、二阶矩依次列出，右侧括号括住最后三项" /></figure>
+<span lang="en">DP memory accounting</span><div><a href="https://cs336.stanford.edu/lectures/lecture_08.pdf#page=17" title="查看英文课件第 17 页（PDF，新标签页）">PPT 17</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=6-cXp-aOmdg&amp;t=840" title="从 14:00 打开原片（新标签页，原站可能有声音）" aria-label="从 14:00 打开原片（新标签页，原站可能有声音）"><time>14:00</time></a></span></div></header>
 <div>
 <h4 id="p17-title">五份同形的量，不是五份相同的权重</h4>
 <p>前两项各 2 字节。保留 FP32 主权重、两份矩也各用 FP32，后三项是 4 加 4 加 4。用低精度矩时要重算，不能只看框里的 16。</p>
@@ -413,8 +412,8 @@ GPU 集群常走另一条路，更强调任意两点都方便通信。可以想�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="p18-original" title="英文课件第 18 页 · 从最长的绿色条开始分"><img src="assets/slides.local/p18.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 18：四行从普通 DP 到分优化器、再分梯度、最后连参数也分，示例为 7.5B 参数和 64 路 DP" /></figure>
-<span lang="en">ZeRO · Removing DP redundancy</span><div><a href="https://cs336.stanford.edu/lectures/lecture_08.pdf#page=18" title="查看英文课件第 18 页（PDF，新标签页）">PPT 18</a><span>预览约 <time class="recording">15:10</time></span></div></header>
+<figure class="diagram" id="p18-original" title="英文课件第 18 页 · 从最长的绿色条开始分"><img src="assets/slides/cs336-08-p18.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 18：四行从普通 DP 到分优化器、再分梯度、最后连参数也分，示例为 7.5B 参数和 64 路 DP" /></figure>
+<span lang="en">ZeRO · Removing DP redundancy</span><div><a href="https://cs336.stanford.edu/lectures/lecture_08.pdf#page=18" title="查看英文课件第 18 页（PDF，新标签页）">PPT 18</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=6-cXp-aOmdg&amp;t=910" title="从 15:10 打开原片（新标签页，原站可能有声音）" aria-label="从 15:10 打开原片（新标签页，原站可能有声音）"><time>15:10</time></a></span></div></header>
 <div>
 <h4 id="p18-title">从最长的绿色条开始分</h4>
 <p>横向看每张卡负责哪一片，纵向看哪种颜色少了副本。蓝色是参数，橙色是梯度，绿色是优化器状态。右栏是每卡的模型状态，四行约为 120、31.4、16.6、1.9 GB，不含激活和临时量。</p>
@@ -437,8 +436,8 @@ GPU 集群常走另一条路，更强调任意两点都方便通信。可以想�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="p19-original" title="英文课件第 19 页 · 要用所有参数，不等于要更新所有参数"><img src="assets/slides.local/p19.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 19：三张示例卡保留同样宽的参数和梯度条，绿色更新状态分别落在不同位置" /></figure>
-<span lang="en">ZeRO stage 1 · Optimizer state</span><div><a href="https://cs336.stanford.edu/lectures/lecture_08.pdf#page=19" title="查看英文课件第 19 页（PDF，新标签页）">PPT 19</a><span>预览约 <time class="recording">17:10</time></span></div></header>
+<figure class="diagram" id="p19-original" title="英文课件第 19 页 · 要用所有参数，不等于要更新所有参数"><img src="assets/slides/cs336-08-p19.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 19：三张示例卡保留同样宽的参数和梯度条，绿色更新状态分别落在不同位置" /></figure>
+<span lang="en">ZeRO stage 1 · Optimizer state</span><div><a href="https://cs336.stanford.edu/lectures/lecture_08.pdf#page=19" title="查看英文课件第 19 页（PDF，新标签页）">PPT 19</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=6-cXp-aOmdg&amp;t=1030" title="从 17:10 打开原片（新标签页，原站可能有声音）" aria-label="从 17:10 打开原片（新标签页，原站可能有声音）"><time>17:10</time></a></span></div></header>
 <div>
 <h4 id="p19-title">要用所有参数，不等于要更新所有参数</h4>
 <p>上、下两行比较普通 DP 和第一阶段。每个更新者只保留自己那段的历史。图沿用上一页的 K＝12，包括主权重，不能只数两个矩。</p>
@@ -453,8 +452,8 @@ GPU 集群常走另一条路，更强调任意两点都方便通信。可以想�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="p20-original" title="英文课件第 20 页 · 在两次集合通信中间更新"><img src="assets/slides.local/p20.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 20：上半把各卡完整局部梯度归约分散，下半收集每人更新好的参数" /></figure>
-<span lang="en">ZeRO stage 1 · One step</span><div><a href="https://cs336.stanford.edu/lectures/lecture_08.pdf#page=20" title="查看英文课件第 20 页（PDF，新标签页）">PPT 20</a><span>预览约 <time class="recording">18:30</time></span></div></header>
+<figure class="diagram" id="p20-original" title="英文课件第 20 页 · 在两次集合通信中间更新"><img src="assets/slides/cs336-08-p20.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 20：上半把各卡完整局部梯度归约分散，下半收集每人更新好的参数" /></figure>
+<span lang="en">ZeRO stage 1 · One step</span><div><a href="https://cs336.stanford.edu/lectures/lecture_08.pdf#page=20" title="查看英文课件第 20 页（PDF，新标签页）">PPT 20</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=6-cXp-aOmdg&amp;t=1110" title="从 18:30 打开原片（新标签页，原站可能有声音）" aria-label="从 18:30 打开原片（新标签页，原站可能有声音）"><time>18:30</time></a></span></div></header>
 <div>
 <h4 id="p20-title">在两次集合通信中间更新</h4>
 <p>上图从各卡收来的是梯度贡献，下图发出去的却是新参数。中间必须先用相应的归约结果和历史完成更新，否则只是在收集旧值。</p>
@@ -471,8 +470,8 @@ GPU 集群常走另一条路，更强调任意两点都方便通信。可以想�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="p21-original" title="英文课件第 21 页 · 消息内容换了，为什么账面上还能一样？"><img src="assets/slides.local/p21.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 21：普通 DP 用一次梯度全归约，第一阶段用梯度归约分散加参数全收集" /></figure>
-<span lang="en">Stage 1 versus naïve DDP</span><div><a href="https://cs336.stanford.edu/lectures/lecture_08.pdf#page=21" title="查看英文课件第 21 页（PDF，新标签页）">PPT 21</a><span>预览约 <time class="recording">19:10</time></span></div></header>
+<figure class="diagram" id="p21-original" title="英文课件第 21 页 · 消息内容换了，为什么账面上还能一样？"><img src="assets/slides/cs336-08-p21.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 21：普通 DP 用一次梯度全归约，第一阶段用梯度归约分散加参数全收集" /></figure>
+<span lang="en">Stage 1 versus naïve DDP</span><div><a href="https://cs336.stanford.edu/lectures/lecture_08.pdf#page=21" title="查看英文课件第 21 页（PDF，新标签页）">PPT 21</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=6-cXp-aOmdg&amp;t=1150" title="从 19:10 打开原片（新标签页，原站可能有声音）" aria-label="从 19:10 打开原片（新标签页，原站可能有声音）"><time>19:10</time></a></span></div></header>
 <div>
 <h4 id="p21-title">消息内容换了，为什么账面上还能一样？</h4>
 <p>带宽主导、梯度和参数线上等宽时，两列都约传两份参数长度。每参数的状态开销却从 4 加 K 降为 4 加 K 除以卡数。这里只把 K 除了卡数。</p>
@@ -493,8 +492,8 @@ GPU 集群常走另一条路，更强调任意两点都方便通信。可以想�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="p22-original" title="英文课件第 22 页 · 每个参数都要算，整条梯度却不能同时摆出来"><img src="assets/slides.local/p22.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 22：第二阶段加上梯度分片，图中参数仍然横贯整行" /></figure>
-<span lang="en">ZeRO stage 2 · Gradient sharding</span><div><a href="https://cs336.stanford.edu/lectures/lecture_08.pdf#page=22" title="查看英文课件第 22 页（PDF，新标签页）">PPT 22</a><span>预览约 <time class="recording">19:20</time></span></div></header>
+<figure class="diagram" id="p22-original" title="英文课件第 22 页 · 每个参数都要算，整条梯度却不能同时摆出来"><img src="assets/slides/cs336-08-p22.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 22：第二阶段加上梯度分片，图中参数仍然横贯整行" /></figure>
+<span lang="en">ZeRO stage 2 · Gradient sharding</span><div><a href="https://cs336.stanford.edu/lectures/lecture_08.pdf#page=22" title="查看英文课件第 22 页（PDF，新标签页）">PPT 22</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=6-cXp-aOmdg&amp;t=1160" title="从 19:20 打开原片（新标签页，原站可能有声音）" aria-label="从 19:20 打开原片（新标签页，原站可能有声音）"><time>19:20</time></a></span></div></header>
 <div>
 <h4 id="p22-title">每个参数都要算，整条梯度却不能同时摆出来</h4>
 <p>难点在「每个」与「同时」的区别。对本地样本求导时没有少算任何一段，但不必等全模型每个位置都有梯度以后才发送。</p>
@@ -509,8 +508,8 @@ GPU 集群常走另一条路，更强调任意两点都方便通信。可以想�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="p23-original" title="英文课件第 23 页 · 沿反向图，算出一段就送一段"><img src="assets/slides.local/p23.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 23：一层的梯度先归到对应更新者，用完即释放；底部仍然是更新后全收集" /></figure>
-<span lang="en">ZeRO stage 2 · Reduce as you go</span><div><a href="https://cs336.stanford.edu/lectures/lecture_08.pdf#page=23" title="查看英文课件第 23 页（PDF，新标签页）">PPT 23</a><span>预览约 <time class="recording">19:50</time></span></div></header>
+<figure class="diagram" id="p23-original" title="英文课件第 23 页 · 沿反向图，算出一段就送一段"><img src="assets/slides/cs336-08-p23.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 23：一层的梯度先归到对应更新者，用完即释放；底部仍然是更新后全收集" /></figure>
+<span lang="en">ZeRO stage 2 · Reduce as you go</span><div><a href="https://cs336.stanford.edu/lectures/lecture_08.pdf#page=23" title="查看英文课件第 23 页（PDF，新标签页）">PPT 23</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=6-cXp-aOmdg&amp;t=1190" title="从 19:50 打开原片（新标签页，原站可能有声音）" aria-label="从 19:50 打开原片（新标签页，原站可能有声音）"><time>19:50</time></a></span></div></header>
 <div>
 <h4 id="p23-title">沿反向图，算出一段就送一段</h4>
 <p>上半是按层重复的步骤。一次只把相应部分规约给负责它的人；下半才是更新和分发。释放指无需再读的临时梯度，不是把更新者还要用的结果丢掉。</p>
@@ -537,8 +536,8 @@ GPU 集群常走另一条路，更强调任意两点都方便通信。可以想�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="p24-original" title="英文课件第 24 页 · 三种状态都有各自的长期归属"><img src="assets/slides.local/p24.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 24：蓝、橙、绿三种条在每张 GPU 上都只剩一个窄片" /></figure>
-<span lang="en">ZeRO stage 3 · Fully sharded DP</span><div><a href="https://cs336.stanford.edu/lectures/lecture_08.pdf#page=24" title="查看英文课件第 24 页（PDF，新标签页）">PPT 24</a><span>预览约 <time class="recording">21:00</time></span></div></header>
+<figure class="diagram" id="p24-original" title="英文课件第 24 页 · 三种状态都有各自的长期归属"><img src="assets/slides/cs336-08-p24.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 24：蓝、橙、绿三种条在每张 GPU 上都只剩一个窄片" /></figure>
+<span lang="en">ZeRO stage 3 · Fully sharded DP</span><div><a href="https://cs336.stanford.edu/lectures/lecture_08.pdf#page=24" title="查看英文课件第 24 页（PDF，新标签页）">PPT 24</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=6-cXp-aOmdg&amp;t=1260" title="从 21:00 打开原片（新标签页，原站可能有声音）" aria-label="从 21:00 打开原片（新标签页，原站可能有声音）"><time>21:00</time></a></span></div></header>
 <div>
 <h4 id="p24-title">三种状态都有各自的长期归属</h4>
 <p>相同的 7.5B 示例，64 路分摊后三类状态合计约 1.9 GB。细条表示平时保留的部分，临时取回一层做计算时并不是只有这一小条。</p>
@@ -559,8 +558,8 @@ GPU 集群常走另一条路，更强调任意两点都方便通信。可以想�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="p25-original" title="英文课件第 25 页 · 沿着同一行读，不要从上面一行跳到下面一行"><img src="assets/slides.local/p25.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 25：两条水平流程分别对应两张卡，前向和反向各收集参数一次，反向后归约分散梯度" /></figure>
-<span lang="en">FSDP · One unit at a time</span><div><a href="https://cs336.stanford.edu/lectures/lecture_08.pdf#page=25" title="查看英文课件第 25 页（PDF，新标签页）">PPT 25</a><span>预览约 <time class="recording">21:30</time></span></div></header>
+<figure class="diagram" id="p25-original" title="英文课件第 25 页 · 沿着同一行读，不要从上面一行跳到下面一行"><img src="assets/slides/cs336-08-p25.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 25：两条水平流程分别对应两张卡，前向和反向各收集参数一次，反向后归约分散梯度" /></figure>
+<span lang="en">FSDP · One unit at a time</span><div><a href="https://cs336.stanford.edu/lectures/lecture_08.pdf#page=25" title="查看英文课件第 25 页（PDF，新标签页）">PPT 25</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=6-cXp-aOmdg&amp;t=1290" title="从 21:30 打开原片（新标签页，原站可能有声音）" aria-label="从 21:30 打开原片（新标签页，原站可能有声音）"><time>21:30</time></a></span></div></header>
 <div>
 <h4 id="p25-title">沿着同一行读，不要从上面一行跳到下面一行</h4>
 <p>两行都从装入本地片开始。前向前拼权重，算完释放完整缓冲；反向前再拼一次，用完后归约分散梯度、释放完整缓冲，最后本地更新。上下排之间的通信不是把下一层交给另一张卡。</p>
@@ -588,8 +587,8 @@ GPU 集群常走另一条路，更强调任意两点都方便通信。可以想�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="p26-original" title="英文课件第 26 页 · 在同一竖线上，通信流与计算流各在做什么？"><img src="assets/slides.local/p26.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 26：上排 CPU 发起操作，中排 GPU 做前后向，底排 GPU 做 AG 与 RS，斜虚线连出依赖" /></figure>
-<span lang="en">FSDP · CPU and GPU streams</span><div><a href="https://cs336.stanford.edu/lectures/lecture_08.pdf#page=26" title="查看英文课件第 26 页（PDF，新标签页）">PPT 26</a><span>预览约 <time class="recording">24:20</time></span></div></header>
+<figure class="diagram" id="p26-original" title="英文课件第 26 页 · 在同一竖线上，通信流与计算流各在做什么？"><img src="assets/slides/cs336-08-p26.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 26：上排 CPU 发起操作，中排 GPU 做前后向，底排 GPU 做 AG 与 RS，斜虚线连出依赖" /></figure>
+<span lang="en">FSDP · CPU and GPU streams</span><div><a href="https://cs336.stanford.edu/lectures/lecture_08.pdf#page=26" title="查看英文课件第 26 页（PDF，新标签页）">PPT 26</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=6-cXp-aOmdg&amp;t=1460" title="从 24:20 打开原片（新标签页，原站可能有声音）" aria-label="从 24:20 打开原片（新标签页，原站可能有声音）"><time>24:20</time></a></span></div></header>
 <div>
 <h4 id="p26-title">在同一竖线上，通信流与计算流各在做什么？</h4>
 <p>AG 是全收集，RS 是归约分散；浅蓝色前向、浅绿色反向、窄黄色条释放参数。看左端：AG0 先完成，FWD0 才能用它；FWD0 的下方已经在做 AG1。</p>
@@ -617,8 +616,8 @@ GPU 集群常走另一条路，更强调任意两点都方便通信。可以想�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="p27-original" title="英文课件第 27 页 · 先数总元素，再看有没有时间把它们送完"><img src="assets/slides.local/p27.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 27：对比 DDP、前两级 ZeRO 的两份载荷与第三阶段的三份载荷" /></figure>
-<span lang="en">What does sharding cost?</span><div><a href="https://cs336.stanford.edu/lectures/lecture_08.pdf#page=27" title="查看英文课件第 27 页（PDF，新标签页）">PPT 27</a><span>预览约 <time class="recording">25:00</time></span></div></header>
+<figure class="diagram" id="p27-original" title="英文课件第 27 页 · 先数总元素，再看有没有时间把它们送完"><img src="assets/slides/cs336-08-p27.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 27：对比 DDP、前两级 ZeRO 的两份载荷与第三阶段的三份载荷" /></figure>
+<span lang="en">What does sharding cost?</span><div><a href="https://cs336.stanford.edu/lectures/lecture_08.pdf#page=27" title="查看英文课件第 27 页（PDF，新标签页）">PPT 27</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=6-cXp-aOmdg&amp;t=1500" title="从 25:00 打开原片（新标签页，原站可能有声音）" aria-label="从 25:00 打开原片（新标签页，原站可能有声音）"><time>25:00</time></a></span></div></header>
 <div>
 <h4 id="p27-title">先数总元素，再看有没有时间把它们送完</h4>
 <p>以一次前后向、前向后放掉完整参数为例。前两级用一遍梯度归约分散和一遍新参数收集；第三级改成两遍按需参数收集和一遍梯度归约分散。等宽、大消息时是原来的约 1.5 倍，不是三倍。</p>
@@ -673,8 +672,8 @@ GPU 集群常走另一条路，更强调任意两点都方便通信。可以想�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="p28-original" title="英文课件第 28 页 · 这里悄悄换成了每参数 12 字节"><img src="assets/slides.local/p28.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 28：八张各 80 GB 的卡，普通 DP 到第三阶段列出的参数个数上限约 6.67B、16B、24.62B、53.33B" /></figure>
-<span lang="en">Will it fit? · Eight A100s</span><div><a href="https://cs336.stanford.edu/lectures/lecture_08.pdf#page=28" title="查看英文课件第 28 页（PDF，新标签页）">PPT 28</a><span>预览约 <time class="recording">28:20</time></span></div></header>
+<figure class="diagram" id="p28-original" title="英文课件第 28 页 · 这里悄悄换成了每参数 12 字节"><img src="assets/slides/cs336-08-p28.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 28：八张各 80 GB 的卡，普通 DP 到第三阶段列出的参数个数上限约 6.67B、16B、24.62B、53.33B" /></figure>
+<span lang="en">Will it fit? · Eight A100s</span><div><a href="https://cs336.stanford.edu/lectures/lecture_08.pdf#page=28" title="查看英文课件第 28 页（PDF，新标签页）">PPT 28</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=6-cXp-aOmdg&amp;t=1700" title="从 28:20 打开原片（新标签页，原站可能有声音）" aria-label="从 28:20 打开原片（新标签页，原站可能有声音）"><time>28:20</time></a></span></div></header>
 <div>
 <h4 id="p28-title">这里悄悄换成了每参数 12 字节</h4>
 <p>页首提到 BF16 与补偿求和。表格另作具体假设：主权重 4 字节，计算权重、梯度、两个矩各 2 字节，合计 12。四行每卡每参数分别是 12、4＋8/8＝5、2＋10/8＝3.25、12/8＝1.5 字节。</p>
@@ -704,8 +703,8 @@ FSDP 这么干净、这么漂亮，我真希望在这儿就讲完了。可我们
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="p29-original" title="英文课件第 29 页 · 多放一个样本进这一步，还是另走一步？"><img src="assets/slides.local/p29.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 29：横轴为 batch 大小相对噪声尺度的比值，训练速度曲线从近似线性逐渐变平" /></figure>
-<span lang="en">DP scaling and critical batch size</span><div><a href="https://cs336.stanford.edu/lectures/lecture_08.pdf#page=29" title="查看英文课件第 29 页（PDF，新标签页）">PPT 29</a><span>预览约 <time class="recording">30:00</time></span></div></header>
+<figure class="diagram" id="p29-original" title="英文课件第 29 页 · 多放一个样本进这一步，还是另走一步？"><img src="assets/slides/cs336-08-p29.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 29：横轴为 batch 大小相对噪声尺度的比值，训练速度曲线从近似线性逐渐变平" /></figure>
+<span lang="en">DP scaling and critical batch size</span><div><a href="https://cs336.stanford.edu/lectures/lecture_08.pdf#page=29" title="查看英文课件第 29 页（PDF，新标签页）">PPT 29</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=6-cXp-aOmdg&amp;t=1800" title="从 30:00 打开原片（新标签页，原站可能有声音）" aria-label="从 30:00 打开原片（新标签页，原站可能有声音）"><time>30:00</time></a></span></div></header>
 <div>
 <h4 id="p29-title">多放一个样本进这一步，还是另走一步？</h4>
 <p>左边多给些样本，收益接近按比例增加；右边再加，边际收益很小。横轴经过归一化，不是在宣告某个通用的 batch 整数上限。</p>
@@ -730,8 +729,8 @@ FSDP 这么干净、这么漂亮，我真希望在这儿就讲完了。可我们
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="p30-original" title="英文课件第 30 页 · 参数可以分，激活未必分"><img src="assets/slides.local/p30.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 30：上方区分 ZeRO 1、2 与 3，下面比较 175B 和 530B 两组实验里的单卡算力" /></figure>
-<span lang="en">Limits of DP · What still does not fit?</span><div><a href="https://cs336.stanford.edu/lectures/lecture_08.pdf#page=30" title="查看英文课件第 30 页（PDF，新标签页）">PPT 30</a><span>预览约 <time class="recording">30:10</time></span></div></header>
+<figure class="diagram" id="p30-original" title="英文课件第 30 页 · 参数可以分，激活未必分"><img src="assets/slides/cs336-08-p30.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 30：上方区分 ZeRO 1、2 与 3，下面比较 175B 和 530B 两组实验里的单卡算力" /></figure>
+<span lang="en">Limits of DP · What still does not fit?</span><div><a href="https://cs336.stanford.edu/lectures/lecture_08.pdf#page=30" title="查看英文课件第 30 页（PDF，新标签页）">PPT 30</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=6-cXp-aOmdg&amp;t=1810" title="从 30:10 打开原片（新标签页，原站可能有声音）" aria-label="从 30:10 打开原片（新标签页，原站可能有声音）"><time>30:10</time></a></span></div></header>
 <div>
 <h4 id="p30-title">参数可以分，激活未必分</h4>
 <p>第一、二阶段省掉了部分状态冗余，但计算权重仍整份复制。第三阶段连参数也分，仍不直接切本地样本的激活。下图的纵轴是每卡每秒的计算量，不是显存容量。</p>
@@ -752,8 +751,8 @@ FSDP 这么干净、这么漂亮，我真希望在这儿就讲完了。可我们
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="p31-original" title="英文课件第 31 页 · 看一份输入需要几张卡来算"><img src="assets/slides.local/p31.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 31：流水线按层分、张量并行分矩阵、专家并行分不同前馈网络；序列并行配合张量并行" /></figure>
-<span lang="en">Beyond DP · Model parallelism</span><div><a href="https://cs336.stanford.edu/lectures/lecture_08.pdf#page=31" title="查看英文课件第 31 页（PDF，新标签页）">PPT 31</a><span>预览约 <time class="recording">30:50</time></span></div></header>
+<figure class="diagram" id="p31-original" title="英文课件第 31 页 · 看一份输入需要几张卡来算"><img src="assets/slides/cs336-08-p31.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 31：流水线按层分、张量并行分矩阵、专家并行分不同前馈网络；序列并行配合张量并行" /></figure>
+<span lang="en">Beyond DP · Model parallelism</span><div><a href="https://cs336.stanford.edu/lectures/lecture_08.pdf#page=31" title="查看英文课件第 31 页（PDF，新标签页）">PPT 31</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=6-cXp-aOmdg&amp;t=1850" title="从 30:50 打开原片（新标签页，原站可能有声音）" aria-label="从 30:50 打开原片（新标签页，原站可能有声音）"><time>30:50</time></a></span></div></header>
 <div>
 <h4 id="p31-title">看一份输入需要几张卡来算</h4>
 <p>一个数据副本内部也可以组织多张卡。把它们串起来或让它们协作，主要传的是计算到一半的结果，而不是把缺的整层权重送到数据所在的地方。</p>
@@ -780,8 +779,8 @@ FSDP 这么干净、这么漂亮，我真希望在这儿就讲完了。可我们
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="p32-original" title="英文课件第 32 页 · 一份输入经过四个地方"><img src="assets/slides.local/p32.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 32：第 0 至 3 层分别放在四张 GPU，红箭头向右，蓝箭头向左" /></figure>
-<span lang="en">Layer-wise parallel</span><div><a href="https://cs336.stanford.edu/lectures/lecture_08.pdf#page=32" title="查看英文课件第 32 页（PDF，新标签页）">PPT 32</a><span>预览约 <time class="recording">32:00</time></span></div></header>
+<figure class="diagram" id="p32-original" title="英文课件第 32 页 · 一份输入经过四个地方"><img src="assets/slides/cs336-08-p32.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 32：第 0 至 3 层分别放在四张 GPU，红箭头向右，蓝箭头向左" /></figure>
+<span lang="en">Layer-wise parallel</span><div><a href="https://cs336.stanford.edu/lectures/lecture_08.pdf#page=32" title="查看英文课件第 32 页（PDF，新标签页）">PPT 32</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=6-cXp-aOmdg&amp;t=1920" title="从 32:00 打开原片（新标签页，原站可能有声音）" aria-label="从 32:00 打开原片（新标签页，原站可能有声音）"><time>32:00</time></a></span></div></header>
 <div>
 <h4 id="p32-title">一份输入经过四个地方</h4>
 <p>向右送下一层要读的激活；向左送损失对这份激活的梯度。后者用来继续求导，不是把整台机器的参数梯度传给邻居。</p>
@@ -796,8 +795,8 @@ FSDP 这么干净、这么漂亮，我真希望在这儿就讲完了。可我们
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="p33-original" title="英文课件第 33 页 · 时间往右走，计算先上楼再下楼"><img src="assets/slides.local/p33.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 33：四行表示四张设备，底行先前向，顶行最先反向，最后一列才更新" /></figure>
-<span lang="en">Layer-wise utilization</span><div><a href="https://cs336.stanford.edu/lectures/lecture_08.pdf#page=33" title="查看英文课件第 33 页（PDF，新标签页）">PPT 33</a><span>预览约 <time class="recording">32:40</time></span></div></header>
+<figure class="diagram" id="p33-original" title="英文课件第 33 页 · 时间往右走，计算先上楼再下楼"><img src="assets/slides/cs336-08-p33.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 33：四行表示四张设备，底行先前向，顶行最先反向，最后一列才更新" /></figure>
+<span lang="en">Layer-wise utilization</span><div><a href="https://cs336.stanford.edu/lectures/lecture_08.pdf#page=33" title="查看英文课件第 33 页（PDF，新标签页）">PPT 33</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=6-cXp-aOmdg&amp;t=1960" title="从 32:40 打开原片（新标签页，原站可能有声音）" aria-label="从 32:40 打开原片（新标签页，原站可能有声音）"><time>32:40</time></a></span></div></header>
 <div>
 <h4 id="p33-title">时间往右走，计算先上楼再下楼</h4>
 <p>只放一份工作进流水线，同一时刻通常只有一级在算。忽略更新、通信且各级均衡，四张卡各忙约四分之一。前向之后留下的长空白要等反向传回来。</p>
@@ -818,8 +817,8 @@ FSDP 这么干净、这么漂亮，我真希望在这儿就讲完了。可我们
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="p34-original" title="英文课件第 34 页 · 第一份刚交出去，第二份就能进来"><img src="assets/slides.local/p34.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 34：四个阶段、四个微批次，前向方块向右上铺开，反向向右下返回" /></figure>
-<span lang="en">Pipeline parallel · Microbatches</span><div><a href="https://cs336.stanford.edu/lectures/lecture_08.pdf#page=34" title="查看英文课件第 34 页（PDF，新标签页）">PPT 34</a><span>预览约 <time class="recording">33:40</time></span></div></header>
+<figure class="diagram" id="p34-original" title="英文课件第 34 页 · 第一份刚交出去，第二份就能进来"><img src="assets/slides/cs336-08-p34.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 34：四个阶段、四个微批次，前向方块向右上铺开，反向向右下返回" /></figure>
+<span lang="en">Pipeline parallel · Microbatches</span><div><a href="https://cs336.stanford.edu/lectures/lecture_08.pdf#page=34" title="查看英文课件第 34 页（PDF，新标签页）">PPT 34</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=6-cXp-aOmdg&amp;t=2020" title="从 33:40 打开原片（新标签页，原站可能有声音）" aria-label="从 33:40 打开原片（新标签页，原站可能有声音）"><time>33:40</time></a></span></div></header>
 <div>
 <h4 id="p34-title">第一份刚交出去，第二份就能进来</h4>
 <p>看最底一行：交出第一份就接着算第二份。空白没有完全消失，前端要填满，后端要排空。页底的分母是有用计算时间；理想条件下气泡与有用时间之比为「阶段数减一」除以「微批次数」。</p>
@@ -846,8 +845,8 @@ FSDP 这么干净、这么漂亮，我真希望在这儿就讲完了。可我们
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="p35-original" title="英文课件第 35 页 · 一条边界，每次只跟邻级交接"><img src="assets/slides.local/p35.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 35：蓝框列出分层带来的存储收益和按激活大小计的点对点传输" /></figure>
-<span lang="en">Why pipeline parallel?</span><div><a href="https://cs336.stanford.edu/lectures/lecture_08.pdf#page=35" title="查看英文课件第 35 页（PDF，新标签页）">PPT 35</a><span>预览约 <time class="recording">35:20</time></span></div></header>
+<figure class="diagram" id="p35-original" title="英文课件第 35 页 · 一条边界，每次只跟邻级交接"><img src="assets/slides/cs336-08-p35.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 35：蓝框列出分层带来的存储收益和按激活大小计的点对点传输" /></figure>
+<span lang="en">Why pipeline parallel?</span><div><a href="https://cs336.stanford.edu/lectures/lecture_08.pdf#page=35" title="查看英文课件第 35 页（PDF，新标签页）">PPT 35</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=6-cXp-aOmdg&amp;t=2120" title="从 35:20 打开原片（新标签页，原站可能有声音）" aria-label="从 35:20 打开原片（新标签页，原站可能有声音）"><time>35:20</time></a></span></div></header>
 <div>
 <h4 id="p35-title">一条边界，每次只跟邻级交接</h4>
 <p>若一个微批次有 b 条序列、每条 s 个位置、每个位置 h 个数，前向跨一个边界的是 b×s×h 个元素。更换阶段内的层数，不会让同一次交接自动变长。</p>
@@ -868,8 +867,8 @@ FSDP 这么干净、这么漂亮，我真希望在这儿就讲完了。可我们
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="p36-original" title="英文课件第 36 页 · 把同样多的阶段交给大小不同的 batch"><img src="assets/slides.local/p36.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 36：横轴流水线级数从 1 到 8，纵轴是每张 GPU 达到的每秒万亿次浮点运算，蓝线 batch 8，橙线 128" /></figure>
-<span lang="en">Pipeline size versus batch size</span><div><a href="https://cs336.stanford.edu/lectures/lecture_08.pdf#page=36" title="查看英文课件第 36 页（PDF，新标签页）">PPT 36</a><span>预览约 <time class="recording">36:10</time></span></div></header>
+<figure class="diagram" id="p36-original" title="英文课件第 36 页 · 把同样多的阶段交给大小不同的 batch"><img src="assets/slides/cs336-08-p36.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 36：横轴流水线级数从 1 到 8，纵轴是每张 GPU 达到的每秒万亿次浮点运算，蓝线 batch 8，橙线 128" /></figure>
+<span lang="en">Pipeline size versus batch size</span><div><a href="https://cs336.stanford.edu/lectures/lecture_08.pdf#page=36" title="查看英文课件第 36 页（PDF，新标签页）">PPT 36</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=6-cXp-aOmdg&amp;t=2170" title="从 36:10 打开原片（新标签页，原站可能有声音）" aria-label="从 36:10 打开原片（新标签页，原站可能有声音）"><time>36:10</time></a></span></div></header>
 <div>
 <h4 id="p36-title">把同样多的阶段交给大小不同的 batch</h4>
 <p>橙线较平，蓝线随级数增加明显下降。这里是在特定实验下比较有效吞吐，不是把每张卡的空闲时间直接画成百分数。</p>
@@ -896,8 +895,8 @@ FSDP 这么干净、这么漂亮，我真希望在这儿就讲完了。可我们
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="p37-original" title="英文课件第 37 页 · 给同一设备安排不止一段层"><img src="assets/slides.local/p37.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 37：两条时间线比较普通和交错调度，蓝色前向，绿色反向，下图有更多细小的交接" /></figure>
-<span lang="en">Utilization versus communication</span><div><a href="https://cs336.stanford.edu/lectures/lecture_08.pdf#page=37" title="查看英文课件第 37 页（PDF，新标签页）">PPT 37</a><span>预览约 <time class="recording">36:50</time></span></div></header>
+<figure class="diagram" id="p37-original" title="英文课件第 37 页 · 给同一设备安排不止一段层"><img src="assets/slides/cs336-08-p37.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 37：两条时间线比较普通和交错调度，蓝色前向，绿色反向，下图有更多细小的交接" /></figure>
+<span lang="en">Utilization versus communication</span><div><a href="https://cs336.stanford.edu/lectures/lecture_08.pdf#page=37" title="查看英文课件第 37 页（PDF，新标签页）">PPT 37</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=6-cXp-aOmdg&amp;t=2210" title="从 36:50 打开原片（新标签页，原站可能有声音）" aria-label="从 36:50 打开原片（新标签页，原站可能有声音）"><time>36:50</time></a></span></div></header>
 <div>
 <h4 id="p37-title">给同一设备安排不止一段层</h4>
 <p>沿一行看，前向和反向轮流进来；再沿同一编号追踪一个微批次。把一张卡上的活拆成更多阶段，能减少灰色空档，也可能增加跨设备交接次数。</p>
@@ -920,8 +919,8 @@ FSDP 这么干净、这么漂亮，我真希望在这儿就讲完了。可我们
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="p38-original" title="英文课件第 38 页 · 把一个反向方块拆成 B 和 W"><img src="assets/slides.local/p38.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 38：左图把反向分成传播激活梯度和求权重梯度，右图比较 1F1B 与两种填空排程" /></figure>
-<span lang="en">Zero-bubble pipelining</span><div><a href="https://cs336.stanford.edu/lectures/lecture_08.pdf#page=38" title="查看英文课件第 38 页（PDF，新标签页）">PPT 38</a><span>预览约 <time class="recording">39:00</time></span></div></header>
+<figure class="diagram" id="p38-original" title="英文课件第 38 页 · 把一个反向方块拆成 B 和 W"><img src="assets/slides/cs336-08-p38.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 38：左图把反向分成传播激活梯度和求权重梯度，右图比较 1F1B 与两种填空排程" /></figure>
+<span lang="en">Zero-bubble pipelining</span><div><a href="https://cs336.stanford.edu/lectures/lecture_08.pdf#page=38" title="查看英文课件第 38 页（PDF，新标签页）">PPT 38</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=6-cXp-aOmdg&amp;t=2340" title="从 39:00 打开原片（新标签页，原站可能有声音）" aria-label="从 39:00 打开原片（新标签页，原站可能有声音）"><time>39:00</time></a></span></div></header>
 <div>
 <h4 id="p38-title">把一个反向方块拆成 B 和 W</h4>
 <p>F 是前向。B 把梯度传给前一个阶段，W 形成此处参数的梯度。下方两种方案用绿色 W 填一些原本的空档。浅黄的更新仍在末端，不能把尚未算出的梯度算进更新。</p>
@@ -950,8 +949,8 @@ FSDP 这么干净、这么漂亮，我真希望在这儿就讲完了。可我们
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="p39-original" title="英文课件第 39 页 · 两边都得到同样形状的小答案，再相加"><img src="assets/slides.local/p39.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 39：矩阵 X 按列拆成两块，A 按相应行拆，两项乘积相加得到 Y" /></figure>
-<span lang="en">Model parallelism along width</span><div><a href="https://cs336.stanford.edu/lectures/lecture_08.pdf#page=39" title="查看英文课件第 39 页（PDF，新标签页）">PPT 39</a><span>预览约 <time class="recording">39:30</time></span></div></header>
+<figure class="diagram" id="p39-original" title="英文课件第 39 页 · 两边都得到同样形状的小答案，再相加"><img src="assets/slides/cs336-08-p39.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 39：矩阵 X 按列拆成两块，A 按相应行拆，两项乘积相加得到 Y" /></figure>
+<span lang="en">Model parallelism along width</span><div><a href="https://cs336.stanford.edu/lectures/lecture_08.pdf#page=39" title="查看英文课件第 39 页（PDF，新标签页）">PPT 39</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=6-cXp-aOmdg&amp;t=2370" title="从 39:30 打开原片（新标签页，原站可能有声音）" aria-label="从 39:30 打开原片（新标签页，原站可能有声音）"><time>39:30</time></a></span></div></header>
 <div>
 <h4 id="p39-title">两边都得到同样形状的小答案，再相加</h4>
 <p>看结果左上角。用第 0、1 列得 0×10＋1×11＝11；用第 2、3 列得 2×12＋3×13＝63。同一个格子收到两份贡献，11＋63＝74。这里是相加，不是拼接两列结果。</p>
@@ -972,8 +971,8 @@ FSDP 这么干净、这么漂亮，我真希望在这儿就讲完了。可我们
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="p40-original" title="英文课件第 40 页 · 沿上、下两条支路各走一次"><img src="assets/slides.local/p40.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 40：输入 X 从左进入，分别与 A 的两组列相乘，局部过 GeLU，再乘 B 的配对行，最后在 g 合并" /></figure>
-<span lang="en">Tensor parallel · Paired matrices</span><div><a href="https://cs336.stanford.edu/lectures/lecture_08.pdf#page=40" title="查看英文课件第 40 页（PDF，新标签页）">PPT 40</a><span>预览约 <time class="recording">40:50</time></span></div></header>
+<figure class="diagram" id="p40-original" title="英文课件第 40 页 · 沿上、下两条支路各走一次"><img src="assets/slides/cs336-08-p40.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 40：输入 X 从左进入，分别与 A 的两组列相乘，局部过 GeLU，再乘 B 的配对行，最后在 g 合并" /></figure>
+<span lang="en">Tensor parallel · Paired matrices</span><div><a href="https://cs336.stanford.edu/lectures/lecture_08.pdf#page=40" title="查看英文课件第 40 页（PDF，新标签页）">PPT 40</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=6-cXp-aOmdg&amp;t=2450" title="从 40:50 打开原片（新标签页，原站可能有声音）" aria-label="从 40:50 打开原片（新标签页，原站可能有声音）"><time>40:50</time></a></span></div></header>
 <div>
 <h4 id="p40-title">沿上、下两条支路各走一次</h4>
 <p>A 是横向拼列，B 是纵向叠行。左边 f 让两支都能读到相同的 X；右边 g 对两份 Z 的贡献作全归约，再经过 dropout。隐藏层两片没有在 GeLU 前做求和。</p>
@@ -999,8 +998,8 @@ FSDP 这么干净、这么漂亮，我真希望在这儿就讲完了。可我们
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="p41-original" title="英文课件第 41 页 · 前馈层和注意力层用了相似的分工"><img src="assets/slides.local/p41.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 41：左边 MLP 先按列后按行，右边把注意力头分开，再用输出投影合并" /></figure>
-<span lang="en">Column and row parallelism</span><div><a href="https://cs336.stanford.edu/lectures/lecture_08.pdf#page=41" title="查看英文课件第 41 页（PDF，新标签页）">PPT 41</a><span>预览约 <time class="recording">42:00</time></span></div></header>
+<figure class="diagram" id="p41-original" title="英文课件第 41 页 · 前馈层和注意力层用了相似的分工"><img src="assets/slides/cs336-08-p41.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 41：左边 MLP 先按列后按行，右边把注意力头分开，再用输出投影合并" /></figure>
+<span lang="en">Column and row parallelism</span><div><a href="https://cs336.stanford.edu/lectures/lecture_08.pdf#page=41" title="查看英文课件第 41 页（PDF，新标签页）">PPT 41</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=6-cXp-aOmdg&amp;t=2520" title="从 42:00 打开原片（新标签页，原站可能有声音）" aria-label="从 42:00 打开原片（新标签页，原站可能有声音）"><time>42:00</time></a></span></div></header>
 <div>
 <h4 id="p41-title">前馈层和注意力层用了相似的分工</h4>
 <p>把 Q、K、V 的输出列按头分开，各组在自己的头上做注意力；输出投影按配对的行拆。前馈层的上投影和下投影也是这个关系。归一化、路由器这类小模块可以复制。</p>
@@ -1023,8 +1022,8 @@ FSDP 这么干净、这么漂亮，我真希望在这儿就讲完了。可我们
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="p42-original" title="英文课件第 42 页 · 别只看卡数，再看什么时候出了机箱"><img src="assets/slides.local/p42.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 42：3B 模型的每卡词元吞吐随 TP 度从 2 增到 32 而降低，8 到 16 之间降幅增大" /></figure>
-<span lang="en">TP degree and interconnects</span><div><a href="https://cs336.stanford.edu/lectures/lecture_08.pdf#page=42" title="查看英文课件第 42 页（PDF，新标签页）">PPT 42</a><span>预览约 <time class="recording">43:00</time></span></div></header>
+<figure class="diagram" id="p42-original" title="英文课件第 42 页 · 别只看卡数，再看什么时候出了机箱"><img src="assets/slides/cs336-08-p42.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 42：3B 模型的每卡词元吞吐随 TP 度从 2 增到 32 而降低，8 到 16 之间降幅增大" /></figure>
+<span lang="en">TP degree and interconnects</span><div><a href="https://cs336.stanford.edu/lectures/lecture_08.pdf#page=42" title="查看英文课件第 42 页（PDF，新标签页）">PPT 42</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=6-cXp-aOmdg&amp;t=2580" title="从 43:00 打开原片（新标签页，原站可能有声音）" aria-label="从 43:00 打开原片（新标签页，原站可能有声音）"><time>43:00</time></a></span></div></header>
 <div>
 <h4 id="p42-title">别只看卡数，再看什么时候出了机箱</h4>
 <p>这套 GPU 系统的一台机器里有八张高速互连的卡。跨出那一组，通信条件改变。纵轴是每张卡每秒处理的词元数，不是整群机器处理的总数。</p>
@@ -1049,8 +1048,8 @@ FSDP 这么干净、这么漂亮，我真希望在这儿就讲完了。可我们
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="p43-original" title="英文课件第 43 页 · 把每个阶段边界和每个块分开计"><img src="assets/slides.local/p43.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 43：优点是不靠长队列填流水线，代价是每层都有激活尺寸的集合通信" /></figure>
-<span lang="en">Tensor versus pipeline parallelism</span><div><a href="https://cs336.stanford.edu/lectures/lecture_08.pdf#page=43" title="查看英文课件第 43 页（PDF，新标签页）">PPT 43</a><span>预览约 <time class="recording">44:10</time></span></div></header>
+<figure class="diagram" id="p43-original" title="英文课件第 43 页 · 把每个阶段边界和每个块分开计"><img src="assets/slides/cs336-08-p43.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 43：优点是不靠长队列填流水线，代价是每层都有激活尺寸的集合通信" /></figure>
+<span lang="en">Tensor versus pipeline parallelism</span><div><a href="https://cs336.stanford.edu/lectures/lecture_08.pdf#page=43" title="查看英文课件第 43 页（PDF，新标签页）">PPT 43</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=6-cXp-aOmdg&amp;t=2650" title="从 44:10 打开原片（新标签页，原站可能有声音）" aria-label="从 44:10 打开原片（新标签页，原站可能有声音）"><time>44:10</time></a></span></div></header>
 <div>
 <h4 id="p43-title">把每个阶段边界和每个块分开计</h4>
 <p>左下的流水线按一个微批次跨一次边界算 bsh 个元素；TP 行给的是每层约 8bsh×(n−1)/n 的归约载荷，n 为 TP 组大小。两行的计数单位不同，不能把 8 当成整网固定倍率。</p>
@@ -1077,8 +1076,8 @@ FSDP 这么干净、这么漂亮，我真希望在这儿就讲完了。可我们
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="p44-original" title="英文课件第 44 页 · 红色山峰最高的时刻，不一定是总量最高的时刻"><img src="assets/slides.local/p44.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 44：堆叠时间图中绿色参数、黄色优化器状态铺在下方，红色激活与蓝色梯度的峰错开" /></figure>
-<span lang="en">Memory changes over time</span><div><a href="https://cs336.stanford.edu/lectures/lecture_08.pdf#page=44" title="查看英文课件第 44 页（PDF，新标签页）">PPT 44</a><span>预览约 <time class="recording">46:00</time></span></div></header>
+<figure class="diagram" id="p44-original" title="英文课件第 44 页 · 红色山峰最高的时刻，不一定是总量最高的时刻"><img src="assets/slides/cs336-08-p44.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 44：堆叠时间图中绿色参数、黄色优化器状态铺在下方，红色激活与蓝色梯度的峰错开" /></figure>
+<span lang="en">Memory changes over time</span><div><a href="https://cs336.stanford.edu/lectures/lecture_08.pdf#page=44" title="查看英文课件第 44 页（PDF，新标签页）">PPT 44</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=6-cXp-aOmdg&amp;t=2760" title="从 46:00 打开原片（新标签页，原站可能有声音）" aria-label="从 46:00 打开原片（新标签页，原站可能有声音）"><time>46:00</time></a></span></div></header>
 <div>
 <h4 id="p44-title">红色山峰最高的时刻，不一定是总量最高的时刻</h4>
 <p>先找红色快到顶的位置，再略往右看。反向已经产出一些蓝色梯度，红色激活还没放完。图例还区分临时量等，顶部标出的已分配与保留内存不是同一个数。</p>
@@ -1095,8 +1094,8 @@ FSDP 这么干净、这么漂亮，我真希望在这儿就讲完了。可我们
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="p45-original" title="英文课件第 45 页 · 先把每对柱子右边那根遮住"><img src="assets/slides.local/p45.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 45：按 22B、175B、530B 和 1T 分组，蓝色为参数和优化器状态，绿色为激活" /></figure>
-<span lang="en">Activation memory at larger scales</span><div><a href="https://cs336.stanford.edu/lectures/lecture_08.pdf#page=45" title="查看英文课件第 45 页（PDF，新标签页）">PPT 45</a><span>预览约 <time class="recording">46:40</time></span></div></header>
+<figure class="diagram" id="p45-original" title="英文课件第 45 页 · 先把每对柱子右边那根遮住"><img src="assets/slides/cs336-08-p45.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 45：按 22B、175B、530B 和 1T 分组，蓝色为参数和优化器状态，绿色为激活" /></figure>
+<span lang="en">Activation memory at larger scales</span><div><a href="https://cs336.stanford.edu/lectures/lecture_08.pdf#page=45" title="查看英文课件第 45 页（PDF，新标签页）">PPT 45</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=6-cXp-aOmdg&amp;t=2800" title="从 46:40 打开原片（新标签页，原站可能有声音）" aria-label="从 46:40 打开原片（新标签页，原站可能有声音）"><time>46:40</time></a></span></div></header>
 <div>
 <h4 id="p45-title">先把每对柱子右边那根遮住</h4>
 <p>只比各组左边的基线。在这套配置下，蓝色部分没有随着总参数量等比例上涨，绿色却越来越大；红色虚线标出 80 GB。右边那些较矮的柱子用了额外节省手段。</p>
@@ -1117,8 +1116,8 @@ FSDP 这么干净、这么漂亮，我真希望在这儿就讲完了。可我们
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="p46-original" title="英文课件第 46 页 · 括号外面的乘数要乘到两项上"><img src="assets/slides.local/p46.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 46：每层保存量近似为 sbh 乘以括号内的 34 加 5as/h，旁边是符号表" /></figure>
-<span lang="en">Activation memory per layer</span><div><a href="https://cs336.stanford.edu/lectures/lecture_08.pdf#page=46" title="查看英文课件第 46 页（PDF，新标签页）">PPT 46</a><span>预览约 <time class="recording">47:10</time></span></div></header>
+<figure class="diagram" id="p46-original" title="英文课件第 46 页 · 括号外面的乘数要乘到两项上"><img src="assets/slides/cs336-08-p46.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 46：每层保存量近似为 sbh 乘以括号内的 34 加 5as/h，旁边是符号表" /></figure>
+<span lang="en">Activation memory per layer</span><div><a href="https://cs336.stanford.edu/lectures/lecture_08.pdf#page=46" title="查看英文课件第 46 页（PDF，新标签页）">PPT 46</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=6-cXp-aOmdg&amp;t=2830" title="从 47:10 打开原片（新标签页，原站可能有声音）" aria-label="从 47:10 打开原片（新标签页，原站可能有声音）"><time>47:10</time></a></span></div></header>
 <div>
 <h4 id="p46-title">括号外面的乘数要乘到两项上</h4>
 <p>s 是序列长度，b 是微批次的序列条数，h 是隐藏宽度，a 是注意力头数。把括号乘开，第二项是 5abs²；固定其他量，把长度翻倍，它会变成四倍。系数已经带着这套保存策略的字节约定。</p>
@@ -1141,8 +1140,8 @@ FSDP 这么干净、这么漂亮，我真希望在这儿就讲完了。可我们
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="p47-original" title="英文课件第 47 页 · 找出没除以 t 的那个 10"><img src="assets/slides.local/p47.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 47：按 TP 度 t 切开后，括号内变成 10 加 24/t 加 5as/(ht)" /></figure>
-<span lang="en">Activation memory with TP</span><div><a href="https://cs336.stanford.edu/lectures/lecture_08.pdf#page=47" title="查看英文课件第 47 页（PDF，新标签页）">PPT 47</a><span>预览约 <time class="recording">48:00</time></span></div></header>
+<figure class="diagram" id="p47-original" title="英文课件第 47 页 · 找出没除以 t 的那个 10"><img src="assets/slides/cs336-08-p47.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 47：按 TP 度 t 切开后，括号内变成 10 加 24/t 加 5as/(ht)" /></figure>
+<span lang="en">Activation memory with TP</span><div><a href="https://cs336.stanford.edu/lectures/lecture_08.pdf#page=47" title="查看英文课件第 47 页（PDF，新标签页）">PPT 47</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=6-cXp-aOmdg&amp;t=2880" title="从 48:00 打开原片（新标签页，原站可能有声音）" aria-label="从 48:00 打开原片（新标签页，原站可能有声音）"><time>48:00</time></a></span></div></header>
 <div>
 <h4 id="p47-title">找出没除以 t 的那个 10</h4>
 <p>注意力和 MLP 的矩阵计算相关保存量可以跟着分。剩余项按本页分账：层归一化 4sbh，dropout 2sbh，注意力和 MLP 的输入 4sbh。三笔相加正好 10sbh。</p>
@@ -1169,8 +1168,8 @@ FSDP 这么干净、这么漂亮，我真希望在这儿就讲完了。可我们
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="p48-original" title="英文课件第 48 页 · 同一个块里交替换两种切法"><img src="assets/slides.local/p48.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 48：归一化、dropout 和残差连接在序列并行区，注意力和前馈矩阵在张量并行区" /></figure>
-<span lang="en">Sequence parallel and tensor parallel</span><div><a href="https://cs336.stanford.edu/lectures/lecture_08.pdf#page=48" title="查看英文课件第 48 页（PDF，新标签页）">PPT 48</a><span>预览约 <time class="recording">49:40</time></span></div></header>
+<figure class="diagram" id="p48-original" title="英文课件第 48 页 · 同一个块里交替换两种切法"><img src="assets/slides/cs336-08-p48.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 48：归一化、dropout 和残差连接在序列并行区，注意力和前馈矩阵在张量并行区" /></figure>
+<span lang="en">Sequence parallel and tensor parallel</span><div><a href="https://cs336.stanford.edu/lectures/lecture_08.pdf#page=48" title="查看英文课件第 48 页（PDF，新标签页）">PPT 48</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=6-cXp-aOmdg&amp;t=2980" title="从 49:40 打开原片（新标签页，原站可能有声音）" aria-label="从 49:40 打开原片（新标签页，原站可能有声音）"><time>49:40</time></a></span></div></header>
 <div>
 <h4 id="p48-title">同一个块里交替换两种切法</h4>
 <p>前向经过 g 时，把分开的位置收集起来；经过带横线的 g 时，按位置把相应的部分和归约分散回去。反向穿过同一边界，两种动作互换。图上方的长弧是残差支路。</p>
@@ -1194,8 +1193,8 @@ FSDP 这么干净、这么漂亮，我真希望在这儿就讲完了。可我们
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="p49-original" title="英文课件第 49 页 · 横着读一行，竖着只换一个条件"><img src="assets/slides.local/p49.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 49：五行按无并行、TP、TP 加 SP、TP 加选择性重算、三者同用比较每层激活" /></figure>
-<span lang="en">Activation memory · Five configurations</span><div><a href="https://cs336.stanford.edu/lectures/lecture_08.pdf#page=49" title="查看英文课件第 49 页（PDF，新标签页）">PPT 49</a><span>预览约 <time class="recording">51:00</time></span></div></header>
+<figure class="diagram" id="p49-original" title="英文课件第 49 页 · 横着读一行，竖着只换一个条件"><img src="assets/slides/cs336-08-p49.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 49：五行按无并行、TP、TP 加 SP、TP 加选择性重算、三者同用比较每层激活" /></figure>
+<span lang="en">Activation memory · Five configurations</span><div><a href="https://cs336.stanford.edu/lectures/lecture_08.pdf#page=49" title="查看英文课件第 49 页（PDF，新标签页）">PPT 49</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=6-cXp-aOmdg&amp;t=3060" title="从 51:00 打开原片（新标签页，原站可能有声音）" aria-label="从 51:00 打开原片（新标签页，原站可能有声音）"><time>51:00</time></a></span></div></header>
 <div>
 <h4 id="p49-title">横着读一行，竖着只换一个条件</h4>
 <p>从第二行到第三行，10 也除以 t，平方项还在。从第二行到第四行，删掉平方项，10 没动。最后一行把两件事叠加，才是 34sbh/t。</p>
@@ -1237,8 +1236,8 @@ FSDP 这么干净、这么漂亮，我真希望在这儿就讲完了。可我们
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="p50-original" title="英文课件第 50 页 · 先找词元出发的地方，再找专家住的地方"><img src="assets/slides.local/p50.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 50：左图是带专家的编码器，右图将前馈专家分到设备，路由后分发再收回" /></figure>
-<span lang="en">Expert parallelism</span><div><a href="https://cs336.stanford.edu/lectures/lecture_08.pdf#page=50" title="查看英文课件第 50 页（PDF，新标签页）">PPT 50</a><span>预览约 <time class="recording">54:00</time></span></div></header>
+<figure class="diagram" id="p50-original" title="英文课件第 50 页 · 先找词元出发的地方，再找专家住的地方"><img src="assets/slides/cs336-08-p50.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 50：左图是带专家的编码器，右图将前馈专家分到设备，路由后分发再收回" /></figure>
+<span lang="en">Expert parallelism</span><div><a href="https://cs336.stanford.edu/lectures/lecture_08.pdf#page=50" title="查看英文课件第 50 页（PDF，新标签页）">PPT 50</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=6-cXp-aOmdg&amp;t=3240" title="从 54:00 打开原片（新标签页，原站可能有声音）" aria-label="从 54:00 打开原片（新标签页，原站可能有声音）"><time>54:00</time></a></span></div></header>
 <div>
 <h4 id="p50-title">先找词元出发的地方，再找专家住的地方</h4>
 <p>注意力下面的输入先在本地，路由决定每个词元去哪里。跨设备先 dispatch，把激活送去选中的专家；再 combine，把结果带回，按原来的词元位置合起来。不是每个词元都去每一台设备。</p>
@@ -1253,8 +1252,8 @@ FSDP 这么干净、这么漂亮，我真希望在这儿就讲完了。可我们
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="p51-original" title="英文课件第 51 页 · 不要把本来就小的乘法切得更小"><img src="assets/slides.local/p51.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 51：Megatron 指南比较专家层的矩阵形状、通信、计算图和词元重排" /></figure>
-<span lang="en">Why prefer EP for expert layers?</span><div><a href="https://cs336.stanford.edu/lectures/lecture_08.pdf#page=51" title="查看英文课件第 51 页（PDF，新标签页）">PPT 51</a><span>预览约 <time class="recording">55:10</time></span></div></header>
+<figure class="diagram" id="p51-original" title="英文课件第 51 页 · 不要把本来就小的乘法切得更小"><img src="assets/slides/cs336-08-p51.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 51：Megatron 指南比较专家层的矩阵形状、通信、计算图和词元重排" /></figure>
+<span lang="en">Why prefer EP for expert layers?</span><div><a href="https://cs336.stanford.edu/lectures/lecture_08.pdf#page=51" title="查看英文课件第 51 页（PDF，新标签页）">PPT 51</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=6-cXp-aOmdg&amp;t=3310" title="从 55:10 打开原片（新标签页，原站可能有声音）" aria-label="从 55:10 打开原片（新标签页，原站可能有声音）"><time>55:10</time></a></span></div></header>
 <div>
 <h4 id="p51-title">不要把本来就小的乘法切得更小</h4>
 <p>图中以八位专家的配置举例，比较八路 EP、不切专家内部矩阵，与四路 EP 再配两路 TP。两边用的卡数可以相同，留下的本地矩阵大小和需要的路由工作却不同。建议针对专家层，不能推成整网禁用 TP。</p>
@@ -1299,8 +1298,8 @@ DeepSeek 在 V3 那一时期做了自己的专家路由和分发库，这件事�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="p52-original" title="英文课件第 52 页 · 同一组卡可以有两种分工"><img src="assets/slides.local/p52.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 52：左图在两个数据副本间分专家，右图对照再配张量或流水线的安排" /></figure>
-<span lang="en">Composing expert and data parallelism</span><div><a href="https://cs336.stanford.edu/lectures/lecture_08.pdf#page=52" title="查看英文课件第 52 页（PDF，新标签页）">PPT 52</a><span>预览约 <time class="recording">58:30</time></span></div></header>
+<figure class="diagram" id="p52-original" title="英文课件第 52 页 · 同一组卡可以有两种分工"><img src="assets/slides/cs336-08-p52.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 52：左图在两个数据副本间分专家，右图对照再配张量或流水线的安排" /></figure>
+<span lang="en">Composing expert and data parallelism</span><div><a href="https://cs336.stanford.edu/lectures/lecture_08.pdf#page=52" title="查看英文课件第 52 页（PDF，新标签页）">PPT 52</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=6-cXp-aOmdg&amp;t=3510" title="从 58:30 打开原片（新标签页，原站可能有声音）" aria-label="从 58:30 打开原片（新标签页，原站可能有声音）"><time>58:30</time></a></span></div></header>
 <div>
 <h4 id="p52-title">同一组卡可以有两种分工</h4>
 <p>固定看两列设备：在注意力处，它们可以各算各的样本；到了专家层，来自两边的词元可以在同一位专家前汇合。再加 TP 或 PP 时，要重新确认哪些卡持有同一份权重、哪些卡持有不同专家。</p>
@@ -1323,8 +1322,8 @@ DeepSeek 在 V3 那一时期做了自己的专家路由和分发库，这件事�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="p53-original" title="英文课件第 53 页 · 同样多的卡，在两类层里重新编组"><img src="assets/slides.local/p53.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 53：上方列出注意力和专家层对 TP 的相反偏好，下表用两套乘积描述相同设备" /></figure>
-<span lang="en">Decoupling attention and expert groups</span><div><a href="https://cs336.stanford.edu/lectures/lecture_08.pdf#page=53" title="查看英文课件第 53 页（PDF，新标签页）">PPT 53</a><span>预览约 <time class="recording">59:20</time></span></div></header>
+<figure class="diagram" id="p53-original" title="英文课件第 53 页 · 同样多的卡，在两类层里重新编组"><img src="assets/slides/cs336-08-p53.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 53：上方列出注意力和专家层对 TP 的相反偏好，下表用两套乘积描述相同设备" /></figure>
+<span lang="en">Decoupling attention and expert groups</span><div><a href="https://cs336.stanford.edu/lectures/lecture_08.pdf#page=53" title="查看英文课件第 53 页（PDF，新标签页）">PPT 53</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=6-cXp-aOmdg&amp;t=3560" title="从 59:20 打开原片（新标签页，原站可能有声音）" aria-label="从 59:20 打开原片（新标签页，原站可能有声音）"><time>59:20</time></a></span></div></header>
 <div>
 <h4 id="p53-title">同样多的卡，在两类层里重新编组</h4>
 <p>注意力一侧用 TP、CP、DP、PP；专家层一侧用专家内张量并行 ETP、专家并行 EP、专家的数据副本 EDP、PP。两列是对同一批设备的两种排法，不是把两列所有数字相乘。</p>
@@ -1347,8 +1346,8 @@ DeepSeek 在 V3 那一时期做了自己的专家路由和分发库，这件事�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="p54-original" title="英文课件第 54 页 · 查询留在本地，键值块经过设备"><img src="assets/slides.local/p54.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 54：两个设备各有查询块，横向箭头表示键值块向相邻设备传递" /></figure>
-<span lang="en">Context parallelism and ring attention</span><div><a href="https://cs336.stanford.edu/lectures/lecture_08.pdf#page=54" title="查看英文课件第 54 页（PDF，新标签页）">PPT 54</a><span>预览约 <time class="recording">61:30</time></span></div></header>
+<figure class="diagram" id="p54-original" title="英文课件第 54 页 · 查询留在本地，键值块经过设备"><img src="assets/slides/cs336-08-p54.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 54：两个设备各有查询块，横向箭头表示键值块向相邻设备传递" /></figure>
+<span lang="en">Context parallelism and ring attention</span><div><a href="https://cs336.stanford.edu/lectures/lecture_08.pdf#page=54" title="查看英文课件第 54 页（PDF，新标签页）">PPT 54</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=6-cXp-aOmdg&amp;t=3690" title="从 61:30 打开原片（新标签页，原站可能有声音）" aria-label="从 61:30 打开原片（新标签页，原站可能有声音）"><time>61:30</time></a></span></div></header>
 <div>
 <h4 id="p54-title">查询留在本地，键值块经过设备</h4>
 <p>每张卡处理长序列中的一段。为了让本地查询仍能看见别段允许访问的内容，图上移动的是键和值。只在各自一段里独立做注意力，依赖关系就变了。</p>
@@ -1369,8 +1368,8 @@ DeepSeek 在 V3 那一时期做了自己的专家路由和分发库，这件事�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="p55-original" title="英文课件第 55 页 · 红字提醒代价，不是给方法打总分"><img src="assets/slides.local/p55.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 55：横向比较通信、每进程参数与激活、带宽、全局批量及使用难度；纵向比较数据、流水线、张量、序列或上下文、专家并行" /></figure>
-<span lang="en">Recap · Parallelism trade-offs</span><div><a href="https://cs336.stanford.edu/lectures/lecture_08.pdf#page=55" title="查看英文课件第 55 页（PDF，新标签页）">PPT 55</a><span>预览约 <time class="recording">63:00</time></span></div></header>
+<figure class="diagram" id="p55-original" title="英文课件第 55 页 · 红字提醒代价，不是给方法打总分"><img src="assets/slides/cs336-08-p55.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 55：横向比较通信、每进程参数与激活、带宽、全局批量及使用难度；纵向比较数据、流水线、张量、序列或上下文、专家并行" /></figure>
+<span lang="en">Recap · Parallelism trade-offs</span><div><a href="https://cs336.stanford.edu/lectures/lecture_08.pdf#page=55" title="查看英文课件第 55 页（PDF，新标签页）">PPT 55</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=6-cXp-aOmdg&amp;t=3780" title="从 63:00 打开原片（新标签页，原站可能有声音）" aria-label="从 63:00 打开原片（新标签页，原站可能有声音）"><time>63:00</time></a></span></div></header>
 <div>
 <h4 id="p55-title">红字提醒代价，不是给方法打总分</h4>
 <p>先固定本地工作量。数据并行用更多样本喂副本；流水线要有可排的微批次；张量并行有频繁的激活通信；专家并行要等路由。把 SP 和 CP 写在一行只说明都涉及序列，不能把两种计算视为相同。</p>
@@ -1408,8 +1407,8 @@ DeepSeek 在 V3 那一时期做了自己的专家路由和分发库，这件事�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="p56-original" title="英文课件第 56 页 · 一条水平虚线，把等通信和有望盖住通信分开"><img src="assets/slides.local/p56.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 56：在 4×4×4 网格上比较纯 FSDP、纯模型并行与混合方案，横轴为全局批量除以芯片总数，纵轴为计算耗时除以通信耗时" /></figure>
-<span lang="en">FSDP versus model parallelism · TPU book</span><div><a href="https://cs336.stanford.edu/lectures/lecture_08.pdf#page=56" title="查看英文课件第 56 页（PDF，新标签页）">PPT 56</a><span>预览约 <time class="recording">65:20</time></span></div></header>
+<figure class="diagram" id="p56-original" title="英文课件第 56 页 · 一条水平虚线，把等通信和有望盖住通信分开"><img src="assets/slides/cs336-08-p56.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 56：在 4×4×4 网格上比较纯 FSDP、纯模型并行与混合方案，横轴为全局批量除以芯片总数，纵轴为计算耗时除以通信耗时" /></figure>
+<span lang="en">FSDP versus model parallelism · TPU book</span><div><a href="https://cs336.stanford.edu/lectures/lecture_08.pdf#page=56" title="查看英文课件第 56 页（PDF，新标签页）">PPT 56</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=6-cXp-aOmdg&amp;t=3920" title="从 65:20 打开原片（新标签页，原站可能有声音）" aria-label="从 65:20 打开原片（新标签页，原站可能有声音）"><time>65:20</time></a></span></div></header>
 <div>
 <h4 id="p56-title">一条水平虚线，把等通信和有望盖住通信分开</h4>
 <p>横轴是 B/N，不要对混合布局一律读成每个数据副本拿到的样本数。蓝线只用 FSDP，橙线只用 MP，绿线合用两者。比值为 1 表示两种时间一样长。</p>
@@ -1437,8 +1436,8 @@ DeepSeek 在 V3 那一时期做了自己的专家路由和分发库，这件事�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="p57-original" title="英文课件第 57 页 · 沿一行是一份模型，上下是不同数据副本"><img src="assets/slides.local/p57.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 57：示意图有两行数据并行副本，每行三段流水线，每段内部还有几张卡合作" /></figure>
-<span lang="en">3D or 4D parallelism</span><div><a href="https://cs336.stanford.edu/lectures/lecture_08.pdf#page=57" title="查看英文课件第 57 页（PDF，新标签页）">PPT 57</a><span>预览约 <time class="recording">66:20</time></span></div></header>
+<figure class="diagram" id="p57-original" title="英文课件第 57 页 · 沿一行是一份模型，上下是不同数据副本"><img src="assets/slides/cs336-08-p57.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 57：示意图有两行数据并行副本，每行三段流水线，每段内部还有几张卡合作" /></figure>
+<span lang="en">3D or 4D parallelism</span><div><a href="https://cs336.stanford.edu/lectures/lecture_08.pdf#page=57" title="查看英文课件第 57 页（PDF，新标签页）">PPT 57</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=6-cXp-aOmdg&amp;t=3980" title="从 66:20 打开原片（新标签页，原站可能有声音）" aria-label="从 66:20 打开原片（新标签页，原站可能有声音）"><time>66:20</time></a></span></div></header>
 <div>
 <h4 id="p57-title">沿一行是一份模型，上下是不同数据副本</h4>
 <p>横向读，层依次分给第 0、1、2 段；段内再拆宽度或专家。纵向读，相同位置处理不同数据。箭头方向不同，传的东西也不同。左侧先解决容量，再用剩余设备扩大数据并行。</p>
@@ -1463,8 +1462,8 @@ DeepSeek 在 V3 那一时期做了自己的专家路由和分发库，这件事�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="p58-original" title="英文课件第 58 页 · 能少拆模型就少拆，要拆时先看高速域"><img src="assets/slides.local/p58.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 58：左栏是减少模型并行、利用 NVLink 域与跨节点流水线，右栏是专家层和长序列的建议" /></figure>
-<span lang="en">Megatron recommendations</span><div><a href="https://cs336.stanford.edu/lectures/lecture_08.pdf#page=58" title="查看英文课件第 58 页（PDF，新标签页）">PPT 58</a><span>预览约 <time class="recording">68:00</time></span></div></header>
+<figure class="diagram" id="p58-original" title="英文课件第 58 页 · 能少拆模型就少拆，要拆时先看高速域"><img src="assets/slides/cs336-08-p58.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 58：左栏是减少模型并行、利用 NVLink 域与跨节点流水线，右栏是专家层和长序列的建议" /></figure>
+<span lang="en">Megatron recommendations</span><div><a href="https://cs336.stanford.edu/lectures/lecture_08.pdf#page=58" title="查看英文课件第 58 页（PDF，新标签页）">PPT 58</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=6-cXp-aOmdg&amp;t=4080" title="从 68:00 打开原片（新标签页，原站可能有声音）" aria-label="从 68:00 打开原片（新标签页，原站可能有声音）"><time>68:00</time></a></span></div></header>
 <div>
 <h4 id="p58-title">能少拆模型就少拆，要拆时先看高速域</h4>
 <p>优先给数据副本留空间，与先拆到模型能放下，是从两端说一件事。指南把高频交换留在快速互连上；右栏另按专家层和长序列的结构给建议。</p>
@@ -1519,8 +1518,8 @@ DeepSeek 在 V3 那一时期做了自己的专家路由和分发库，这件事�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="p59-original" title="英文课件第 59 页 · 顺着 TP、PP 两列往下，再回头算 DP"><img src="assets/slides.local/p59.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 59：Megatron-LM 扩展实验按参数量列出头数、宽度、层数、TP、PP、GPU 和吞吐，右侧补算 DP" /></figure>
-<span lang="en">Scaling strategies · Narayanan et al. 2021</span><div><a href="https://cs336.stanford.edu/lectures/lecture_08.pdf#page=59" title="查看英文课件第 59 页（PDF，新标签页）">PPT 59</a><span>预览约 <time class="recording">70:10</time></span></div></header>
+<figure class="diagram" id="p59-original" title="英文课件第 59 页 · 顺着 TP、PP 两列往下，再回头算 DP"><img src="assets/slides/cs336-08-p59.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 59：Megatron-LM 扩展实验按参数量列出头数、宽度、层数、TP、PP、GPU 和吞吐，右侧补算 DP" /></figure>
+<span lang="en">Scaling strategies · Narayanan et al. 2021</span><div><a href="https://cs336.stanford.edu/lectures/lecture_08.pdf#page=59" title="查看英文课件第 59 页（PDF，新标签页）">PPT 59</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=6-cXp-aOmdg&amp;t=4210" title="从 70:10 打开原片（新标签页，原站可能有声音）" aria-label="从 70:10 打开原片（新标签页，原站可能有声音）"><time>70:10</time></a></span></div></header>
 <div>
 <h4 id="p59-title">顺着 TP、PP 两列往下，再回头算 DP</h4>
 <p>开头 TP 从 1 到 2、4、8，此后停在 8。再向下看，流水线从 1 逐渐加深，最后是 64。最后一行 3072 张卡，除以 8 再除以 64，只剩 6 个数据副本。</p>
@@ -1542,8 +1541,8 @@ DeepSeek 在 V3 那一时期做了自己的专家路由和分发库，这件事�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="p60-original" title="英文课件第 60 页 · 纵轴已经除过卡数"><img src="assets/slides.local/p60.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 60：蓝线为单用 ZeRO-3，橙线为流水线、张量与数据并行组合，实虚线区分两种模型规模" /></figure>
-<span lang="en">Scaling with three parallel dimensions</span><div><a href="https://cs336.stanford.edu/lectures/lecture_08.pdf#page=60" title="查看英文课件第 60 页（PDF，新标签页）">PPT 60</a><span>预览约 <time class="recording">71:00</time></span></div></header>
+<figure class="diagram" id="p60-original" title="英文课件第 60 页 · 纵轴已经除过卡数"><img src="assets/slides/cs336-08-p60.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 60：蓝线为单用 ZeRO-3，橙线为流水线、张量与数据并行组合，实虚线区分两种模型规模" /></figure>
+<span lang="en">Scaling with three parallel dimensions</span><div><a href="https://cs336.stanford.edu/lectures/lecture_08.pdf#page=60" title="查看英文课件第 60 页（PDF，新标签页）">PPT 60</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=6-cXp-aOmdg&amp;t=4260" title="从 71:00 打开原片（新标签页，原站可能有声音）" aria-label="从 71:00 打开原片（新标签页，原站可能有声音）"><time>71:00</time></a></span></div></header>
 <div>
 <h4 id="p60-title">纵轴已经除过卡数</h4>
 <p>第 30 页也见过这组趋势。原图说明全局 batch 固定，比较 175B 与 530B。横轴加卡，若每卡有效算量大致不变，合计才接近线性增加；不是总吞吐不变。</p>
@@ -1564,8 +1563,8 @@ DeepSeek 在 V3 那一时期做了自己的专家路由和分发库，这件事�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="p61-original" title="英文课件第 61 页 · 横轴是一对数，左边 PP，右边 TP"><img src="assets/slides.local/p61.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 61：64 张 A100 训练 162.2B 模型，比较五种流水线与张量并行组合，蓝橙两线分别为 batch 32 与 128" /></figure>
-<span lang="en">Where to stop increasing TP</span><div><a href="https://cs336.stanford.edu/lectures/lecture_08.pdf#page=61" title="查看英文课件第 61 页（PDF，新标签页）">PPT 61</a><span>预览约 <time class="recording">71:20</time></span></div></header>
+<figure class="diagram" id="p61-original" title="英文课件第 61 页 · 横轴是一对数，左边 PP，右边 TP"><img src="assets/slides/cs336-08-p61.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 61：64 张 A100 训练 162.2B 模型，比较五种流水线与张量并行组合，蓝橙两线分别为 batch 32 与 128" /></figure>
+<span lang="en">Where to stop increasing TP</span><div><a href="https://cs336.stanford.edu/lectures/lecture_08.pdf#page=61" title="查看英文课件第 61 页（PDF，新标签页）">PPT 61</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=6-cXp-aOmdg&amp;t=4280" title="从 71:20 打开原片（新标签页，原站可能有声音）" aria-label="从 71:20 打开原片（新标签页，原站可能有声音）"><time>71:20</time></a></span></div></header>
 <div>
 <h4 id="p61-title">横轴是一对数，左边 PP，右边 TP</h4>
 <p>从左向右 PP 由 2 增至 32，TP 由 32 降至 2；两条线在 8 和 8 附近都较高。右端两线拉开，是深流水线对 batch 更敏感。页脚写 machines，原图注给的口径是 64 张 A100 GPU。</p>
@@ -1586,8 +1585,8 @@ DeepSeek 在 V3 那一时期做了自己的专家路由和分发库，这件事�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="p62-original" title="英文课件第 62 页 · 先比同一个 batch，再比各自能到的最右端"><img src="assets/slides.local/p62.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 62：固定 TP 为 8、PP 为 16，蓝线使用重算，一直延伸到比橙线大的 batch" /></figure>
-<span lang="en">Activation recomputation and batch size</span><div><a href="https://cs336.stanford.edu/lectures/lecture_08.pdf#page=62" title="查看英文课件第 62 页（PDF，新标签页）">PPT 62</a><span>预览约 <time class="recording">72:00</time></span></div></header>
+<figure class="diagram" id="p62-original" title="英文课件第 62 页 · 先比同一个 batch，再比各自能到的最右端"><img src="assets/slides/cs336-08-p62.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 62：固定 TP 为 8、PP 为 16，蓝线使用重算，一直延伸到比橙线大的 batch" /></figure>
+<span lang="en">Activation recomputation and batch size</span><div><a href="https://cs336.stanford.edu/lectures/lecture_08.pdf#page=62" title="查看英文课件第 62 页（PDF，新标签页）">PPT 62</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=6-cXp-aOmdg&amp;t=4320" title="从 72:00 打开原片（新标签页，原站可能有声音）" aria-label="从 72:00 打开原片（新标签页，原站可能有声音）"><time>72:00</time></a></span></div></header>
 <div>
 <h4 id="p62-title">先比同一个 batch，再比各自能到的最右端</h4>
 <p>两条线都有点的区域，不重算可能更快。用重算的蓝线能走到更右边，那时每秒处理的序列数反而可以更高。优势来自可用的配置范围改变，不是重算本身变成零开销。</p>
@@ -1610,8 +1609,8 @@ DeepSeek 在 V3 那一时期做了自己的专家路由和分发库，这件事�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="p63-original" title="英文课件第 63 页 · Dolma 是训练数据，模型叫 OLMo"><img src="assets/slides.local/p63.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 63：标题下嵌入分布式训练框架段落，说明经 PyTorch FSDP 分散权重和优化器状态" /></figure>
-<span lang="en">OLMo · Data and model names</span><div><a href="https://cs336.stanford.edu/lectures/lecture_08.pdf#page=63" title="查看英文课件第 63 页（PDF，新标签页）">PPT 63</a><span>预览约 <time class="recording">73:00</time></span></div></header>
+<figure class="diagram" id="p63-original" title="英文课件第 63 页 · Dolma 是训练数据，模型叫 OLMo"><img src="assets/slides/cs336-08-p63.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 63：标题下嵌入分布式训练框架段落，说明经 PyTorch FSDP 分散权重和优化器状态" /></figure>
+<span lang="en">OLMo · Data and model names</span><div><a href="https://cs336.stanford.edu/lectures/lecture_08.pdf#page=63" title="查看英文课件第 63 页（PDF，新标签页）">PPT 63</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=6-cXp-aOmdg&amp;t=4380" title="从 73:00 打开原片（新标签页，原站可能有声音）" aria-label="从 73:00 打开原片（新标签页，原站可能有声音）"><time>73:00</time></a></span></div></header>
 <div>
 <h4 id="p63-title">Dolma 是训练数据，模型叫 OLMo</h4>
 <p>下方短注把 Dolma 当成了模型名，口头已更正。摘录还区分本地长期保存的高精度片、计算用的低精度权重和归约梯度的精度，不能套用前面那张 12 字节容量表。</p>
@@ -1634,8 +1633,8 @@ DeepSeek 在 V3 那一时期做了自己的专家路由和分发库，这件事�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="p64-original" title="英文课件第 64 页 · 同一页在讲两代不同模型"><img src="assets/slides.local/p64.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 64：上部摘录介绍早期训练框架和重叠，下部单独列 V3 的 PP、EP 和 ZeRO 参数" /></figure>
-<span lang="en">DeepSeek · Dense and expert layouts</span><div><a href="https://cs336.stanford.edu/lectures/lecture_08.pdf#page=64" title="查看英文课件第 64 页（PDF，新标签页）">PPT 64</a><span>预览约 <time class="recording">73:30</time></span></div></header>
+<figure class="diagram" id="p64-original" title="英文课件第 64 页 · 同一页在讲两代不同模型"><img src="assets/slides/cs336-08-p64.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 64：上部摘录介绍早期训练框架和重叠，下部单独列 V3 的 PP、EP 和 ZeRO 参数" /></figure>
+<span lang="en">DeepSeek · Dense and expert layouts</span><div><a href="https://cs336.stanford.edu/lectures/lecture_08.pdf#page=64" title="查看英文课件第 64 页（PDF，新标签页）">PPT 64</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=6-cXp-aOmdg&amp;t=4410" title="从 73:30 打开原片（新标签页，原站可能有声音）" aria-label="从 73:30 打开原片（新标签页，原站可能有声音）"><time>73:30</time></a></span></div></header>
 <div>
 <h4 id="p64-title">同一页在讲两代不同模型</h4>
 <p>不要把两块文字合成一份运行配置。上面提到 DP、TP、SP、1F1B 流水线和优化器状态分片；下面给 V3 的注记是 PP 16、EP 64，跨八个节点，另有 ZeRO-1。A2A 是专家分发所需的全到全交换。</p>
@@ -1658,8 +1657,8 @@ DeepSeek 在系统方面很有本事，做了一些特别的安排。早期这�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="p65-original" title="英文课件第 65 页 · 分别读稠密模型与专家模型的说明"><img src="assets/slides.local/p65.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 65：上方摘录谈优化器分片、节点内通信和流水线，下方把 Yi 与后来的专家方案并列" /></figure>
-<span lang="en">Yi and Yi-Lightning</span><div><a href="https://cs336.stanford.edu/lectures/lecture_08.pdf#page=65" title="查看英文课件第 65 页（PDF，新标签页）">PPT 65</a><span>预览约 <time class="recording">74:30</time></span></div></header>
+<figure class="diagram" id="p65-original" title="英文课件第 65 页 · 分别读稠密模型与专家模型的说明"><img src="assets/slides/cs336-08-p65.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 65：上方摘录谈优化器分片、节点内通信和流水线，下方把 Yi 与后来的专家方案并列" /></figure>
+<span lang="en">Yi and Yi-Lightning</span><div><a href="https://cs336.stanford.edu/lectures/lecture_08.pdf#page=65" title="查看英文课件第 65 页（PDF，新标签页）">PPT 65</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=6-cXp-aOmdg&amp;t=4470" title="从 74:30 打开原片（新标签页，原站可能有声音）" aria-label="从 74:30 打开原片（新标签页，原站可能有声音）"><time>74:30</time></a></span></div></header>
 <div>
 <h4 id="p65-title">分别读稠密模型与专家模型的说明</h4>
 <p>Yi 的注记是 ZeRO-1 加 TP、PP。下方另提 Yi-Lightning 时强调用 EP 承担原先一部分 TP 的工作。不要倒推出所有 Yi 版本都一样。</p>
@@ -1682,8 +1681,8 @@ DeepSeek 在系统方面很有本事，做了一些特别的安排。早期这�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="p66-original" title="英文课件第 66 页 · 盯住中、下两行相同的 16,384 张卡"><img src="assets/slides.local/p66.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 66：表格列出三个训练阶段的设备数、TP、CP、PP、DP、序列长度、批量和吞吐" /></figure>
-<span lang="en">Llama 3 405B · Three training phases</span><div><a href="https://cs336.stanford.edu/lectures/lecture_08.pdf#page=66" title="查看英文课件第 66 页（PDF，新标签页）">PPT 66</a><span>预览约 <time class="recording">75:10</time></span></div></header>
+<figure class="diagram" id="p66-original" title="英文课件第 66 页 · 盯住中、下两行相同的 16,384 张卡"><img src="assets/slides/cs336-08-p66.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 66：表格列出三个训练阶段的设备数、TP、CP、PP、DP、序列长度、批量和吞吐" /></figure>
+<span lang="en">Llama 3 405B · Three training phases</span><div><a href="https://cs336.stanford.edu/lectures/lecture_08.pdf#page=66" title="查看英文课件第 66 页（PDF，新标签页）">PPT 66</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=6-cXp-aOmdg&amp;t=4510" title="从 75:10 打开原片（新标签页，原站可能有声音）" aria-label="从 75:10 打开原片（新标签页，原站可能有声音）"><time>75:10</time></a></span></div></header>
 <div>
 <h4 id="p66-title">盯住中、下两行相同的 16,384 张卡</h4>
 <p>中行 TP 8、CP 1、PP 16、DP 128；末行 TP 8、CP 16、PP 16、DP 8。序列从 8,192 拉到 131,072，长度变成 16 倍。上下文分工扩大 16 倍，数据副本恰好只剩原来的十六分之一。</p>
@@ -1707,8 +1706,8 @@ DeepSeek 在系统方面很有本事，做了一些特别的安排。早期这�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="p67-original" title="英文课件第 67 页 · 这里数的是中断事件"><img src="assets/slides.local/p67.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 67：表题为 54 天预训练中意外中断的原因分类，列出设备、显存、软件、网络和主机等" /></figure>
-<span lang="en">Llama 3 405B · Interruptions</span><div><a href="https://cs336.stanford.edu/lectures/lecture_08.pdf#page=67" title="查看英文课件第 67 页（PDF，新标签页）">PPT 67</a><span>预览约 <time class="recording">76:00</time></span></div></header>
+<figure class="diagram" id="p67-original" title="英文课件第 67 页 · 这里数的是中断事件"><img src="assets/slides/cs336-08-p67.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 67：表题为 54 天预训练中意外中断的原因分类，列出设备、显存、软件、网络和主机等" /></figure>
+<span lang="en">Llama 3 405B · Interruptions</span><div><a href="https://cs336.stanford.edu/lectures/lecture_08.pdf#page=67" title="查看英文课件第 67 页（PDF，新标签页）">PPT 67</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=6-cXp-aOmdg&amp;t=4560" title="从 76:00 打开原片（新标签页，原站可能有声音）" aria-label="从 76:00 打开原片（新标签页，原站可能有声音）"><time>76:00</time></a></span></div></header>
 <div>
 <h4 id="p67-title">这里数的是中断事件</h4>
 <p>第一行 Faulty GPU 的中断次数列写 148，显存等故障另列。它不是坏掉的不同 GPU 的台数，也不是所有中断数。表内第一行百分比与其他行推得的分母并不吻合，别拿它反算可靠性。</p>
@@ -1729,8 +1728,8 @@ DeepSeek 在系统方面很有本事，做了一些特别的安排。早期这�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="p68-original" title="英文课件第 68 页 · 放大网格，而不是先增加流水段"><img src="assets/slides.local/p68.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 68：摘录给出 2B、9B、27B 三档模型在 TPU 上的数据副本和模型分片" /></figure>
-<span lang="en">Gemma 2 · TPU configurations</span><div><a href="https://cs336.stanford.edu/lectures/lecture_08.pdf#page=68" title="查看英文课件第 68 页（PDF，新标签页）">PPT 68</a><span>预览约 <time class="recording">77:00</time></span></div></header>
+<figure class="diagram" id="p68-original" title="英文课件第 68 页 · 放大网格，而不是先增加流水段"><img src="assets/slides/cs336-08-p68.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 68：摘录给出 2B、9B、27B 三档模型在 TPU 上的数据副本和模型分片" /></figure>
+<span lang="en">Gemma 2 · TPU configurations</span><div><a href="https://cs336.stanford.edu/lectures/lecture_08.pdf#page=68" title="查看英文课件第 68 页（PDF，新标签页）">PPT 68</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=6-cXp-aOmdg&amp;t=4620" title="从 77:00 打开原片（新标签页，原站可能有声音）" aria-label="从 77:00 打开原片（新标签页，原站可能有声音）"><time>77:00</time></a></span></div></header>
 <div>
 <h4 id="p68-title">放大网格，而不是先增加流水段</h4>
 <p>三档分别为 512×1、1024×4、768×8，对应 512、4096、6144 颗芯片。页左把方法概括为全分片与 TP、SP，摘录说的是类似 ZeRO 的分片技术，不等于指定 PyTorch 的具体封装。</p>
@@ -1757,8 +1756,8 @@ Google 这边的 Gemma 2，讲的是 FSDP 这一路，加上张量并行及配�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="p69-original" title="英文课件第 69 页 · 不要把表外的猜测当作表内实测"><img src="assets/slides.local/p69.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 69：Megatron 摘表比较 Mixtral 8×7B、8×22B 和 DeepSeek-V3 的配置，8×22B 一行用 256 张卡" /></figure>
-<span lang="en">Mixtral 8×22B · Megatron example</span><div><a href="https://cs336.stanford.edu/lectures/lecture_08.pdf#page=69" title="查看英文课件第 69 页（PDF，新标签页）">PPT 69</a><span>预览约 <time class="recording">77:20</time></span></div></header>
+<figure class="diagram" id="p69-original" title="英文课件第 69 页 · 不要把表外的猜测当作表内实测"><img src="assets/slides/cs336-08-p69.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 69：Megatron 摘表比较 Mixtral 8×7B、8×22B 和 DeepSeek-V3 的配置，8×22B 一行用 256 张卡" /></figure>
+<span lang="en">Mixtral 8×22B · Megatron example</span><div><a href="https://cs336.stanford.edu/lectures/lecture_08.pdf#page=69" title="查看英文课件第 69 页（PDF，新标签页）">PPT 69</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=6-cXp-aOmdg&amp;t=4640" title="从 77:20 打开原片（新标签页，原站可能有声音）" aria-label="从 77:20 打开原片（新标签页，原站可能有声音）"><time>77:20</time></a></span></div></header>
 <div>
 <h4 id="p69-title">不要把表外的猜测当作表内实测</h4>
 <p>8×22B 一行列 TP 4、PP 4、CP 1、EP 8。页上另写 DP「可能为 2」，是按特定乘法补的数。若按注意力侧 TP×CP×DP×PP 计，同一批 256 卡的 DP 是 16；若专家内也切四份，专家副本数才是 2。没有组定义时不要把两者互换。</p>
@@ -1781,8 +1780,8 @@ Google 这边的 Gemma 2，讲的是 FSDP 这一路，加上张量并行及配�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="p70-original" title="英文课件第 70 页 · 先看这段出自哪一个训练阶段"><img src="assets/slides.local/p70.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 70：摘录来自长上下文扩展阶段，列出 CP 64、TP 2、EP 64" /></figure>
-<span lang="en">Nemotron 3 Super 120B-A12B</span><div><a href="https://cs336.stanford.edu/lectures/lecture_08.pdf#page=70" title="查看英文课件第 70 页（PDF，新标签页）">PPT 70</a><span>预览约 <time class="recording">78:00</time></span></div></header>
+<figure class="diagram" id="p70-original" title="英文课件第 70 页 · 先看这段出自哪一个训练阶段"><img src="assets/slides/cs336-08-p70.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 70：摘录来自长上下文扩展阶段，列出 CP 64、TP 2、EP 64" /></figure>
+<span lang="en">Nemotron 3 Super 120B-A12B</span><div><a href="https://cs336.stanford.edu/lectures/lecture_08.pdf#page=70" title="查看英文课件第 70 页（PDF，新标签页）">PPT 70</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=6-cXp-aOmdg&amp;t=4680" title="从 78:00 打开原片（新标签页，原站可能有声音）" aria-label="从 78:00 打开原片（新标签页，原站可能有声音）"><time>78:00</time></a></span></div></header>
 <div>
 <h4 id="p70-title">先看这段出自哪一个训练阶段</h4>
 <p>下方速记按 TP、PP、CP、EP 写成 2、0、64、64；摘录没给出一个可作乘数的 PP 度。不能把 0 放进设备数乘积，也不能从这里还原全部阶段。下一张总表把这一项留成问号。</p>
@@ -1803,8 +1802,8 @@ Nemotron 3 Super 也走了类似 DeepSeek-V3 的方向。这里专家并行很�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="p71-original" title="英文课件第 71 页 · 先分清大小两档，再看每档的并行轴"><img src="assets/slides.local/p71.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 71：左表给出预训练、全量微调和参数高效微调的组合，右边另列不同工作负载的配置选项" /></figure>
-<span lang="en">Qwen 3 · Suggested configurations</span><div><a href="https://cs336.stanford.edu/lectures/lecture_08.pdf#page=71" title="查看英文课件第 71 页（PDF，新标签页）">PPT 71</a><span>预览约 <time class="recording">78:10</time></span></div></header>
+<figure class="diagram" id="p71-original" title="英文课件第 71 页 · 先分清大小两档，再看每档的并行轴"><img src="assets/slides/cs336-08-p71.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 71：左表给出预训练、全量微调和参数高效微调的组合，右边另列不同工作负载的配置选项" /></figure>
+<span lang="en">Qwen 3 · Suggested configurations</span><div><a href="https://cs336.stanford.edu/lectures/lecture_08.pdf#page=71" title="查看英文课件第 71 页（PDF，新标签页）">PPT 71</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=6-cXp-aOmdg&amp;t=4690" title="从 78:10 打开原片（新标签页，原站可能有声音）" aria-label="从 78:10 打开原片（新标签页，原站可能有声音）"><time>78:10</time></a></span></div></header>
 <div>
 <h4 id="p71-title">先分清大小两档，再看每档的并行轴</h4>
 <p>小档 30B-A3B 一行 TP 1、PP 1、EP 8；大档表内写 235B-A22B，建议 TP 2、PP 8、EP 32。页眉的 225B 与表内不一致，这里以表格辨识这组数。</p>
@@ -1828,8 +1827,8 @@ NVIDIA 团队对不同模型怎么并行还做了许多基准比较。这里我�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="p72-original" title="英文课件第 72 页 · 问号、没有启用、度数为一，要分开读"><img src="assets/slides.local/p72.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 72：按 DP、TP 或 SP、EP、PP、CP 汇排列举稠密与专家模型，混有训练报告和 Megatron 示例" /></figure>
-<span lang="en">Overview of parallelism choices</span><div><a href="https://cs336.stanford.edu/lectures/lecture_08.pdf#page=72" title="查看英文课件第 72 页（PDF，新标签页）">PPT 72</a><span>预览约 <time class="recording">78:50</time></span></div></header>
+<figure class="diagram" id="p72-original" title="英文课件第 72 页 · 问号、没有启用、度数为一，要分开读"><img src="assets/slides/cs336-08-p72.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 72：按 DP、TP 或 SP、EP、PP、CP 汇排列举稠密与专家模型，混有训练报告和 Megatron 示例" /></figure>
+<span lang="en">Overview of parallelism choices</span><div><a href="https://cs336.stanford.edu/lectures/lecture_08.pdf#page=72" title="查看英文课件第 72 页（PDF，新标签页）">PPT 72</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=6-cXp-aOmdg&amp;t=4730" title="从 78:50 打开原片（新标签页，原站可能有声音）" aria-label="从 78:50 打开原片（新标签页，原站可能有声音）"><time>78:50</time></a></span></div></header>
 <div>
 <h4 id="p72-title">问号、没有启用、度数为一，要分开读</h4>
 <p>横向读前先认清出处和训练阶段。问号表示未给出，0 有时表示该方法不用，1 表示这一轴没有再切。汇总中有些格子是讲者的简记或推测，不能靠逐行相乘复原世界大小。</p>
@@ -1850,8 +1849,8 @@ NVIDIA 团队对不同模型怎么并行还做了许多基准比较。这里我�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="p73-original" title="英文课件第 73 页 · 几种资源没有必要用同一种办法消耗"><img src="assets/slides.local/p73.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 73：结尾列出多机多卡、组合而非单一方法、选择组合的经验规则" /></figure>
-<span lang="en">Recap · Parallelism at scale</span><div><a href="https://cs336.stanford.edu/lectures/lecture_08.pdf#page=73" title="查看英文课件第 73 页（PDF，新标签页）">PPT 73</a><span>预览约 <time class="recording">80:00</time></span></div></header>
+<figure class="diagram" id="p73-original" title="英文课件第 73 页 · 几种资源没有必要用同一种办法消耗"><img src="assets/slides/cs336-08-p73.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 73：结尾列出多机多卡、组合而非单一方法、选择组合的经验规则" /></figure>
+<span lang="en">Recap · Parallelism at scale</span><div><a href="https://cs336.stanford.edu/lectures/lecture_08.pdf#page=73" title="查看英文课件第 73 页（PDF，新标签页）">PPT 73</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=6-cXp-aOmdg&amp;t=4800" title="从 80:00 打开原片（新标签页，原站可能有声音）" aria-label="从 80:00 打开原片（新标签页，原站可能有声音）"><time>80:00</time></a></span></div></header>
 <div>
 <h4 id="p73-title">几种资源没有必要用同一种办法消耗</h4>
 <p>装不下时先找该拆的对象；频繁互相等待的工作往高速域里放；跨慢链路和可用的样本预算再分别安排。能否接近满利用率仍要看具体条件。</p>
@@ -1897,4 +1896,4 @@ NVIDIA 团队对不同模型怎么并行还做了许多基准比较。这里我�
 - **课堂**　Tatsunori Hashimoto，Stanford CS336 Spring 2026，Lecture 8: Parallelism，课表 4 月 22 日；Stanford Online 于 4 月 28 日发布。按单片 80:10 定位，播放列表的时长多一秒。依据本片 1,870 条 en-US 字幕逐段译述，合并口头重复，保留疑词和讲者自改。平台标记为非自动字幕，不等于逐句听校；未核音。
 - **原页**　[斯坦福课程官网 PDF](https://cs336.stanford.edu/lectures/lecture_08.pdf) 与[固定讲义](https://github.com/stanford-cs336/lectures/blob/de53a9f979a6ee35f7d13a5e1aadee5ea1afc58e/lecture_08.pdf)内容一致。按 73 个物理页对照，固定提交是 2026 年 9 月 12 日的学期后快照。讲义中的论文图、报告、库文档及评论归相应作者；课堂引述和推荐配置不作独立实测。ZeRO 的原论文范围、公式与评测界限见[课程资料](#/c/stanford-cs336-2026/lec/lec08?v=materials&section=ledger)。
 - **画面**　预览时间来自本片公开的 320 × 180 预览序列，每 10 秒一个样本。各页选能辨认的一次，不是首次出现或精确换页时刻。封面来自教室投影；EP 另有与固定 PDF 不同的画面，见[分发库一段](#/c/stanford-cs336-2026/lec/lec08?v=draft&section=dispatch)。不是逐帧看过视频。
-- **使用范围**　课堂、字幕、课件及所引图表没有核实公开复制和全文翻译许可。这里是按原讲顺序整理的中文译述，不是逐字译本；图下为编者读图说明。本地阅读时的原页由 PDF 渲染，并非录像截图，不随公开版本分发。没有原图时可按英文短标题、页码和译注对照官网。
+- **课件与译注**　英文课件按页展示，点图放大，点 PPT 页码打开学校的 PDF。原页取自讲义 PDF，并非录像截图。课堂内容按发言顺序自主译述，图下是编者读图说明。

@@ -2,7 +2,7 @@
 title: 缩放规律：大训练之前，能从小模型知道什么？
 source: Tatsunori Hashimoto · Stanford CS336 Spring 2026 · Lecture 9 · Scaling Laws · 4 月 27 日
 video: Stanford Online · Q15rhEWZPQ4 · 77:57
-license: 课堂内容按原顺序自主译述，非逐字翻译；英文课件及所引图表归原权利人，原页仅供本地自学。
+license: 课程与英文课件归原作者，所引图表归各自权利人。课堂译述和中文读图说明由本站整理。
 status: 英文字幕 1,812 条，讲义 57 个物理页。讲述时间依字幕，预览为每 10 秒抽样的代表画面；未核音。空隙和疑词见相应段落及页末。
 ---
 
@@ -17,9 +17,8 @@ main > .max-w-prose:has(.rag-ppt) {max-width:54rem}
 .reading .rag-pair .study-figure {margin:0}
 .reading .rag-pair .figure-open img {width:100%; height:auto; max-height:none; border:1px solid rgb(var(--line)); border-radius:6px}
 .rag-pair .figure-open:focus-visible {outline:2px solid rgb(var(--course)); outline-offset:3px}
-.rag-pair .figure-open > span, .rag-pair .study-figure:has(img[src^="assets/slides.local/"]) {display:none}
-.rag-pair header:has(.figure-open img:not([src^="assets/slides.local/"])) > span {display:none}
-.rag-pair header:has(.figure-open img:not([src^="assets/slides.local/"])) > div::after {content:"点图放大"; margin-left:auto; color:rgb(var(--course))}
+.rag-pair .figure-open > span, .rag-pair header:has(.figure-open) > span {display:none}
+.rag-pair header:has(.figure-open) > div::after {content:"点图放大"; margin-left:auto; color:rgb(var(--course))}
 .reading .rag-pair > div,
 .reading .rag-ppt .slide-copy > :not(.rag-pair) {margin-block:0; padding:.45em 1em; border-inline-start:3px solid rgb(var(--course) / .6); background:rgb(var(--course) / .05)}
 .reading .rag-pair > div {padding-top:.75em}
@@ -40,8 +39,8 @@ main > .max-w-prose:has(.rag-ppt) {max-width:54rem}
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="p01-original" title="英文课件第 1 页 · 先谈基本规律，稍后才是怎么调大模型"><img src="assets/slides.local/p01.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 01：白底标题页写着第 9 讲和缩放规律基础，下署 CS336。" /></figure>
-<span lang="en">Lecture 9 · Scaling laws – basics</span><div><a href="https://cs336.stanford.edu/lectures/lecture_09.pdf#page=1" title="查看英文课件第 1 页（PDF，新标签页）">PPT 01</a><span>预览约 00:10</span></div></header>
+<figure class="diagram" id="p01-original" title="英文课件第 1 页 · 先谈基本规律，稍后才是怎么调大模型"><img src="assets/slides/cs336-09-p01.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 01：白底标题页写着第 9 讲和缩放规律基础，下署 CS336。" /></figure>
+<span lang="en">Lecture 9 · Scaling laws – basics</span><div><a href="https://cs336.stanford.edu/lectures/lecture_09.pdf#page=1" title="查看英文课件第 1 页（PDF，新标签页）">PPT 01</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=Q15rhEWZPQ4&amp;t=10" title="从 00:10 打开原片（新标签页，原站可能有声音）" aria-label="从 00:10 打开原片（新标签页，原站可能有声音）"><time>00:10</time></a></span></div></header>
 <div>
 <h4 id="p01-title">先谈基本规律，稍后才是怎么调大模型</h4>
 <p>这里说的缩放，是把数据、模型或计算放大，看某个结果怎样跟着变。标题里的 basics 说明这只是两讲中的第一讲。</p>
@@ -62,8 +61,8 @@ main > .max-w-prose:has(.rag-ppt) {max-width:54rem}
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="p02-original" title="英文课件第 2 页 · 已有卡、框架和语料，还缺第三个决定"><img src="assets/slides.local/p02.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 02：上方给出一万张 B200、一月的期限，下方列出 A2、A4 和选模型三项。" /></figure>
-<span lang="en">Taking scaling seriously</span><div><a href="https://cs336.stanford.edu/lectures/lecture_09.pdf#page=2" title="查看英文课件第 2 页（PDF，新标签页）">PPT 02</a><span>预览约 01:10</span></div></header>
+<figure class="diagram" id="p02-original" title="英文课件第 2 页 · 已有卡、框架和语料，还缺第三个决定"><img src="assets/slides/cs336-09-p02.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 02：上方给出一万张 B200、一月的期限，下方列出 A2、A4 和选模型三项。" /></figure>
+<span lang="en">Taking scaling seriously</span><div><a href="https://cs336.stanford.edu/lectures/lecture_09.pdf#page=2" title="查看英文课件第 2 页（PDF，新标签页）">PPT 02</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=Q15rhEWZPQ4&amp;t=70" title="从 01:10 打开原片（新标签页，原站可能有声音）" aria-label="从 01:10 打开原片（新标签页，原站可能有声音）"><time>01:10</time></a></span></div></header>
 <div>
 <h4 id="p02-title">已有卡、框架和语料，还缺第三个决定</h4>
 <p>第一行是组建基础设施团队、做好分布式训练框架，第二行是准备预训练数据。箭头指向最后一行：要跑一次大训练，究竟跑哪一个模型？</p>
@@ -78,8 +77,8 @@ main > .max-w-prose:has(.rag-ppt) {max-width:54rem}
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="p03-original" title="英文课件第 3 页 · 从哪一行抄，为什么抄这一行？"><img src="assets/slides.local/p03.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 03：模型名逐行排列，各列以色块标出归一化、非线性和其他架构选项。" /></figure>
-<span lang="en">Scaling isn’t easy</span><div><a href="https://cs336.stanford.edu/lectures/lecture_09.pdf#page=3" title="查看英文课件第 3 页（PDF，新标签页）">PPT 03</a><span>预览约 02:30</span></div></header>
+<figure class="diagram" id="p03-original" title="英文课件第 3 页 · 从哪一行抄，为什么抄这一行？"><img src="assets/slides/cs336-09-p03.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 03：模型名逐行排列，各列以色块标出归一化、非线性和其他架构选项。" /></figure>
+<span lang="en">Scaling isn’t easy</span><div><a href="https://cs336.stanford.edu/lectures/lecture_09.pdf#page=3" title="查看英文课件第 3 页（PDF，新标签页）">PPT 03</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=Q15rhEWZPQ4&amp;t=150" title="从 02:30 打开原片（新标签页，原站可能有声音）" aria-label="从 02:30 打开原片（新标签页，原站可能有声音）"><time>02:30</time></a></span></div></header>
 <div>
 <h4 id="p03-title">从哪一行抄，为什么抄这一行？</h4>
 <p>横着看是一套配方；沿一列向下看，才看得出哪些选择相同、哪些不同。做宽还是堆深、几个头、哪种非线性，现成模型并没有给出唯一答案。</p>
@@ -98,8 +97,8 @@ main > .max-w-prose:has(.rag-ppt) {max-width:54rem}
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="p04-original" title="英文课件第 4 页 · 把两笔花费不同的实验接起来"><img src="assets/slides.local/p04.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 04：左图用不同颜色的训练轨迹对照计算量与验证损失，右图按层数比较参数量与测试损失。" /></figure>
-<span lang="en">Simple, predictive laws for LM behavior</span><div><a href="https://cs336.stanford.edu/lectures/lecture_09.pdf#page=4" title="查看英文课件第 4 页（PDF，新标签页）">PPT 04</a><span>预览约 03:30</span></div></header>
+<figure class="diagram" id="p04-original" title="英文课件第 4 页 · 把两笔花费不同的实验接起来"><img src="assets/slides/cs336-09-p04.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 04：左图用不同颜色的训练轨迹对照计算量与验证损失，右图按层数比较参数量与测试损失。" /></figure>
+<span lang="en">Simple, predictive laws for LM behavior</span><div><a href="https://cs336.stanford.edu/lectures/lecture_09.pdf#page=4" title="查看英文课件第 4 页（PDF，新标签页）">PPT 04</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=Q15rhEWZPQ4&amp;t=210" title="从 03:30 打开原片（新标签页，原站可能有声音）" aria-label="从 03:30 打开原片（新标签页，原站可能有声音）"><time>03:30</time></a></span></div></header>
 <div>
 <h4 id="p04-title">把两笔花费不同的实验接起来</h4>
 <p>左边在同样计算量处向下找，哪条轨迹表现最好？右边沿着各条线向右走，小模型的相对次序还在不在？这两种预测都要求跨规模的关系足够稳定。</p>
@@ -120,8 +119,8 @@ main > .max-w-prose:has(.rag-ppt) {max-width:54rem}
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="p05-original" title="英文课件第 5 页 · 同一问题的两个问法"><img src="assets/slides.local/p05.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 05：提纲先写经验样本复杂度，再写早期神经网络的数据缩放研究。" /></figure>
-<span lang="en">Part 1 · History and background</span><div><a href="https://cs336.stanford.edu/lectures/lecture_09.pdf#page=5" title="查看英文课件第 5 页（PDF，新标签页）">PPT 05</a><span>预览约 04:30</span></div></header>
+<figure class="diagram" id="p05-original" title="英文课件第 5 页 · 同一问题的两个问法"><img src="assets/slides/cs336-09-p05.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 05：提纲先写经验样本复杂度，再写早期神经网络的数据缩放研究。" /></figure>
+<span lang="en">Part 1 · History and background</span><div><a href="https://cs336.stanford.edu/lectures/lecture_09.pdf#page=5" title="查看英文课件第 5 页（PDF，新标签页）">PPT 05</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=Q15rhEWZPQ4&amp;t=270" title="从 04:30 打开原片（新标签页，原站可能有声音）" aria-label="从 04:30 打开原片（新标签页，原站可能有声音）"><time>04:30</time></a></span></div></header>
 <div>
 <h4 id="p05-title">同一问题的两个问法</h4>
 <p>要把误差降到某个水平，得收集多少样本？反过来，收集到这些样本，误差大概有多大？看曲线时可以沿两个方向读。</p>
@@ -136,8 +135,8 @@ main > .max-w-prose:has(.rag-ppt) {max-width:54rem}
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="p06-original" title="英文课件第 6 页 · 根号里的样本数在变，左边未必贴着它走"><img src="assets/slides.local/p06.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 06：上式给出有限假设集的误差界，下式给出平滑密度估计的平方误差界。" /></figure>
-<span lang="en">Sample complexity and rates</span><div><a href="https://cs336.stanford.edu/lectures/lecture_09.pdf#page=6" title="查看英文课件第 6 页（PDF，新标签页）">PPT 06</a><span>预览约 05:00</span></div></header>
+<figure class="diagram" id="p06-original" title="英文课件第 6 页 · 根号里的样本数在变，左边未必贴着它走"><img src="assets/slides/cs336-09-p06.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 06：上式给出有限假设集的误差界，下式给出平滑密度估计的平方误差界。" /></figure>
+<span lang="en">Sample complexity and rates</span><div><a href="https://cs336.stanford.edu/lectures/lecture_09.pdf#page=6" title="查看英文课件第 6 页（PDF，新标签页）">PPT 06</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=Q15rhEWZPQ4&amp;t=300" title="从 05:00 打开原片（新标签页，原站可能有声音）" aria-label="从 05:00 打开原片（新标签页，原站可能有声音）"><time>05:00</time></a></span></div></header>
 <div>
 <h4 id="p06-title">根号里的样本数在变，左边未必贴着它走</h4>
 <p>上式把选出模型的误差与候选中最小的真实误差比较；额外一项随样本数 m 增大而缩小。讲述从训练集表现切入，图里写的比较基准则是类内最优。两式都是不等式。</p>
@@ -156,8 +155,8 @@ main > .max-w-prose:has(.rag-ppt) {max-width:54rem}
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="p07-original" title="英文课件第 7 页 · 别把训练误差和测试误差的方向弄反"><img src="assets/slides.local/p07.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 07：左侧为论文题名与作者，右侧圆点的测试误差下降，三角形的训练误差上升，两条预测曲线逐渐靠近。" /></figure>
-<span lang="en">Learning curves · Bell Labs, 1993</span><div><a href="https://cs336.stanford.edu/lectures/lecture_09.pdf#page=7" title="查看英文课件第 7 页（PDF，新标签页）">PPT 07</a><span>预览约 05:50</span></div></header>
+<figure class="diagram" id="p07-original" title="英文课件第 7 页 · 别把训练误差和测试误差的方向弄反"><img src="assets/slides/cs336-09-p07.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 07：左侧为论文题名与作者，右侧圆点的测试误差下降，三角形的训练误差上升，两条预测曲线逐渐靠近。" /></figure>
+<span lang="en">Learning curves · Bell Labs, 1993</span><div><a href="https://cs336.stanford.edu/lectures/lecture_09.pdf#page=7" title="查看英文课件第 7 页（PDF，新标签页）">PPT 07</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=Q15rhEWZPQ4&amp;t=350" title="从 05:50 打开原片（新标签页，原站可能有声音）" aria-label="从 05:50 打开原片（新标签页，原站可能有声音）"><time>05:50</time></a></span></div></header>
 <div>
 <h4 id="p07-title">别把训练误差和测试误差的方向弄反</h4>
 <p>横轴是训练集大小。拿少量点拟合，再向大样本处延伸，关心的是两条线最后靠近什么水平、靠近得有多快。图中的实测点与预测线不是一回事。</p>
@@ -178,8 +177,8 @@ main > .max-w-prose:has(.rag-ppt) {max-width:54rem}
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="p08-original" title="英文课件第 8 页 · 看的是准确率，所以好成绩在上面"><img src="assets/slides.local/p08.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 08：左图比较四种混淆词消歧系统，横轴为百万词数的对数刻度；右边讨论算法和语料开发的取舍。" /></figure>
-<span lang="en">Data scaling · Banko and Brill, 2001</span><div><a href="https://cs336.stanford.edu/lectures/lecture_09.pdf#page=8" title="查看英文课件第 8 页（PDF，新标签页）">PPT 08</a><span>预览约 07:00</span></div></header>
+<figure class="diagram" id="p08-original" title="英文课件第 8 页 · 看的是准确率，所以好成绩在上面"><img src="assets/slides/cs336-09-p08.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 08：左图比较四种混淆词消歧系统，横轴为百万词数的对数刻度；右边讨论算法和语料开发的取舍。" /></figure>
+<span lang="en">Data scaling · Banko and Brill, 2001</span><div><a href="https://cs336.stanford.edu/lectures/lecture_09.pdf#page=8" title="查看英文课件第 8 页（PDF，新标签页）">PPT 08</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=Q15rhEWZPQ4&amp;t=420" title="从 07:00 打开原片（新标签页，原站可能有声音）" aria-label="从 07:00 打开原片（新标签页，原站可能有声音）"><time>07:00</time></a></span></div></header>
 <div>
 <h4 id="p08-title">看的是准确率，所以好成绩在上面</h4>
 <p>沿一条线向右看，训练文本增加时准确率还在涨。再竖着比较同一语料量下的几条线。多收文本的收益完全可能值得和换算法一起比较。</p>
@@ -194,8 +193,8 @@ Kolachina 等人在 2012 年还专门比较过曲线该写成什么样。这里�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="p09-original" title="英文课件第 9 页 · 小样本段挤在一起，右端已经分家"><img src="assets/slides.local/p09.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 09：左图是 BLEU 随样本量变化的几种拟合，右表列出指数、幂函数和对数等候选族。" /></figure>
-<span lang="en">Which curve fits translation quality?</span><div><a href="https://cs336.stanford.edu/lectures/lecture_09.pdf#page=9" title="查看英文课件第 9 页（PDF，新标签页）">PPT 09</a><span>预览约 08:10</span></div></header>
+<figure class="diagram" id="p09-original" title="英文课件第 9 页 · 小样本段挤在一起，右端已经分家"><img src="assets/slides/cs336-09-p09.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 09：左图是 BLEU 随样本量变化的几种拟合，右表列出指数、幂函数和对数等候选族。" /></figure>
+<span lang="en">Which curve fits translation quality?</span><div><a href="https://cs336.stanford.edu/lectures/lecture_09.pdf#page=9" title="查看英文课件第 9 页（PDF，新标签页）">PPT 09</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=Q15rhEWZPQ4&amp;t=490" title="从 08:10 打开原片（新标签页，原站可能有声音）" aria-label="从 08:10 打开原片（新标签页，原站可能有声音）"><time>08:10</time></a></span></div></header>
 <div>
 <h4 id="p09-title">小样本段挤在一起，右端已经分家</h4>
 <p>不同线在已有点附近很像，伸到右边却停在不同高度。Pow3 和 Pow4 是表中的函数族标签，不是说分数与样本量的三次方或四次方成正比。</p>
@@ -212,8 +211,8 @@ Kolachina 等人在 2012 年还专门比较过曲线该写成什么样。这里�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="p10-original" title="英文课件第 10 页 · 从一条模型曲线，换到各规模的最好结果"><img src="assets/slides.local/p10.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 10：左图给出不同隐层大小的翻译系统，中图组合各数据量下的较好表现，右图示意小数据、幂律和不可约误差三个区域。" /></figure>
-<span lang="en">Hestness et al., 2017</span><div><a href="https://cs336.stanford.edu/lectures/lecture_09.pdf#page=10" title="查看英文课件第 10 页（PDF，新标签页）">PPT 10</a><span>预览约 08:40</span></div></header>
+<figure class="diagram" id="p10-original" title="英文课件第 10 页 · 从一条模型曲线，换到各规模的最好结果"><img src="assets/slides/cs336-09-p10.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 10：左图给出不同隐层大小的翻译系统，中图组合各数据量下的较好表现，右图示意小数据、幂律和不可约误差三个区域。" /></figure>
+<span lang="en">Hestness et al., 2017</span><div><a href="https://cs336.stanford.edu/lectures/lecture_09.pdf#page=10" title="查看英文课件第 10 页（PDF，新标签页）">PPT 10</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=Q15rhEWZPQ4&amp;t=520" title="从 08:40 打开原片（新标签页，原站可能有声音）" aria-label="从 08:40 打开原片（新标签页，原站可能有声音）"><time>08:40</time></a></span></div></header>
 <div>
 <h4 id="p10-title">从一条模型曲线，换到各规模的最好结果</h4>
 <p>别把中间的斜直段延长到两头。数据少到近乎猜测时是一种限制，右端接近误差下限时是另一种限制。拼出中间曲线的模型也可以随数据量改变。</p>
@@ -228,8 +227,8 @@ Kolachina 等人在 2012 年还专门比较过曲线该写成什么样。这里�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="p11-original" title="英文课件第 11 页 · 加速怎样间接变成准确率？"><img src="assets/slides.local/p11.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 11：三段节选分别对应准确率陡变、计算限制，以及性能与准确率的取舍。" /></figure>
-<span lang="en">Hestness II</span><div><a href="https://cs336.stanford.edu/lectures/lecture_09.pdf#page=11" title="查看英文课件第 11 页（PDF，新标签页）">PPT 11</a><span>预览约 09:20</span></div></header>
+<figure class="diagram" id="p11-original" title="英文课件第 11 页 · 加速怎样间接变成准确率？"><img src="assets/slides/cs336-09-p11.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 11：三段节选分别对应准确率陡变、计算限制，以及性能与准确率的取舍。" /></figure>
+<span lang="en">Hestness II</span><div><a href="https://cs336.stanford.edu/lectures/lecture_09.pdf#page=11" title="查看英文课件第 11 页（PDF，新标签页）">PPT 11</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=Q15rhEWZPQ4&amp;t=560" title="从 09:20 打开原片（新标签页，原站可能有声音）" aria-label="从 09:20 打开原片（新标签页，原站可能有声音）"><time>09:20</time></a></span></div></header>
 <div>
 <h4 id="p11-title">加速怎样间接变成准确率？</h4>
 <p>先有数据变多能改善结果的规律，才有把同样时间省出的算力再投入训练的理由。它不是说把同一个已训练模型运行得更快，答案就会变准。</p>
@@ -262,8 +261,8 @@ Kolachina 等人在 2012 年还专门比较过曲线该写成什么样。这里�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="p12-original" title="英文课件第 12 页 · 读图前先选一个要改变的量"><img src="assets/slides.local/p12.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 12：提纲依次列出数据与表现、数据与模型大小、超参数与表现三个问题。" /></figure>
-<span lang="en">Part 2 · Neural scaling behaviors</span><div><a href="https://cs336.stanford.edu/lectures/lecture_09.pdf#page=12" title="查看英文课件第 12 页（PDF，新标签页）">PPT 12</a><span>预览约 10:10</span></div></header>
+<figure class="diagram" id="p12-original" title="英文课件第 12 页 · 读图前先选一个要改变的量"><img src="assets/slides/cs336-09-p12.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 12：提纲依次列出数据与表现、数据与模型大小、超参数与表现三个问题。" /></figure>
+<span lang="en">Part 2 · Neural scaling behaviors</span><div><a href="https://cs336.stanford.edu/lectures/lecture_09.pdf#page=12" title="查看英文课件第 12 页（PDF，新标签页）">PPT 12</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=Q15rhEWZPQ4&amp;t=610" title="从 10:10 打开原片（新标签页，原站可能有声音）" aria-label="从 10:10 打开原片（新标签页，原站可能有声音）"><time>10:10</time></a></span></div></header>
 <div>
 <h4 id="p12-title">读图前先选一个要改变的量</h4>
 <p>单独增加数据、在模型和数据间分配预算、给大模型选设置，是三个实验设计。讲述先从第一项出发，随后先看工程选项，再回到联合分配。</p>
@@ -280,8 +279,8 @@ Kolachina 等人在 2012 年还专门比较过曲线该写成什么样。这里�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="p13-original" title="英文课件第 13 页 · 换了任务，连弯曲方向都可能变"><img src="assets/slides.local/p13.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 13：上排三图横轴为计算量、数据量、非嵌入参数量；下排是两种任务得分和按日期排列的能力记录。" /></figure>
-<span lang="en">Power laws for many factors</span><div><a href="https://cs336.stanford.edu/lectures/lecture_09.pdf#page=13" title="查看英文课件第 13 页（PDF，新标签页）">PPT 13</a><span>预览约 12:20</span></div></header>
+<figure class="diagram" id="p13-original" title="英文课件第 13 页 · 换了任务，连弯曲方向都可能变"><img src="assets/slides/cs336-09-p13.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 13：上排三图横轴为计算量、数据量、非嵌入参数量；下排是两种任务得分和按日期排列的能力记录。" /></figure>
+<span lang="en">Power laws for many factors</span><div><a href="https://cs336.stanford.edu/lectures/lecture_09.pdf#page=13" title="查看英文课件第 13 页（PDF，新标签页）">PPT 13</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=Q15rhEWZPQ4&amp;t=740" title="从 12:20 打开原片（新标签页，原站可能有声音）" aria-label="从 12:20 打开原片（新标签页，原站可能有声音）"><time>12:20</time></a></span></div></header>
 <div>
 <h4 id="p13-title">换了任务，连弯曲方向都可能变</h4>
 <p>先认纵轴。上排看损失，低才好；下排两张小图看得分，可能由慢到快再趋于饱和。最右图按日历时间找当时的最好表现，横轴已经不是一次训练花的算力。</p>
@@ -300,8 +299,8 @@ Kolachina 等人在 2012 年还专门比较过曲线该写成什么样。这里�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="p14-original" title="英文课件第 14 页 · 先离开猜测，再接近噪声下限"><img src="assets/slides.local/p14.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 14：左上虚线标出靠猜能达到的误差，右下虚线标出不可约误差，中间是倾斜的一段。" /></figure>
-<span lang="en">Data vs performance</span><div><a href="https://cs336.stanford.edu/lectures/lecture_09.pdf#page=14" title="查看英文课件第 14 页（PDF，新标签页）">PPT 14</a><span>预览约 14:20</span></div></header>
+<figure class="diagram" id="p14-original" title="英文课件第 14 页 · 先离开猜测，再接近噪声下限"><img src="assets/slides/cs336-09-p14.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 14：左上虚线标出靠猜能达到的误差，右下虚线标出不可约误差，中间是倾斜的一段。" /></figure>
+<span lang="en">Data vs performance</span><div><a href="https://cs336.stanford.edu/lectures/lecture_09.pdf#page=14" title="查看英文课件第 14 页（PDF，新标签页）">PPT 14</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=Q15rhEWZPQ4&amp;t=860" title="从 14:20 打开原片（新标签页，原站可能有声音）" aria-label="从 14:20 打开原片（新标签页，原站可能有声音）"><time>14:20</time></a></span></div></header>
 <div>
 <h4 id="p14-title">先离开猜测，再接近噪声下限</h4>
 <p>左端还没学到多少，右端则是继续增加同类样本也很难改善。曲线中段才是接下来要拿直线近似的地方。形状是示意，并非要求用某条固定的 logistic 函数。</p>
@@ -320,8 +319,8 @@ Kolachina 等人在 2012 年还专门比较过曲线该写成什么样。这里�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="p15-original" title="英文课件第 15 页 · 等距离往右走，是把 token 数乘上同一个倍数"><img src="assets/slides.local/p15.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 15：图中数据量从数千万延伸到十亿以上，蓝点紧贴向右下方的拟合线，标出的指数约为负 0.095。" /></figure>
-<span lang="en">Data scaling for language models</span><div><a href="https://cs336.stanford.edu/lectures/lecture_09.pdf#page=15" title="查看英文课件第 15 页（PDF，新标签页）">PPT 15</a><span>预览约 14:40</span></div></header>
+<figure class="diagram" id="p15-original" title="英文课件第 15 页 · 等距离往右走，是把 token 数乘上同一个倍数"><img src="assets/slides/cs336-09-p15.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 15：图中数据量从数千万延伸到十亿以上，蓝点紧贴向右下方的拟合线，标出的指数约为负 0.095。" /></figure>
+<span lang="en">Data scaling for language models</span><div><a href="https://cs336.stanford.edu/lectures/lecture_09.pdf#page=15" title="查看英文课件第 15 页（PDF，新标签页）">PPT 15</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=Q15rhEWZPQ4&amp;t=880" title="从 14:40 打开原片（新标签页，原站可能有声音）" aria-label="从 14:40 打开原片（新标签页，原站可能有声音）"><time>14:40</time></a></span></div></header>
 <div>
 <h4 id="p15-title">等距离往右走，是把 token 数乘上同一个倍数</h4>
 <p>斜率说的是相对变化。把两轴都取对数后，一条下降的直线对应原坐标上的负幂，而不是每加同样多文本就少掉同样多损失。</p>
@@ -336,8 +335,8 @@ Kolachina 等人在 2012 年还专门比较过曲线该写成什么样。这里�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="p16-original" title="英文课件第 16 页 · 从“会变好”到“会按什么速度变好”"><img src="assets/slides.local/p16.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 16：上面的箭头从单调性指向三段曲线，下方把估计误差的多项式衰减写成带问号的解释。" /></figure>
-<span lang="en">Why a power law?</span><div><a href="https://cs336.stanford.edu/lectures/lecture_09.pdf#page=16" title="查看英文课件第 16 页（PDF，新标签页）">PPT 16</a><span>预览约 15:30</span></div></header>
+<figure class="diagram" id="p16-original" title="英文课件第 16 页 · 从“会变好”到“会按什么速度变好”"><img src="assets/slides/cs336-09-p16.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 16：上面的箭头从单调性指向三段曲线，下方把估计误差的多项式衰减写成带问号的解释。" /></figure>
+<span lang="en">Why a power law?</span><div><a href="https://cs336.stanford.edu/lectures/lecture_09.pdf#page=16" title="查看英文课件第 16 页（PDF，新标签页）">PPT 16</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=Q15rhEWZPQ4&amp;t=930" title="从 15:30 打开原片（新标签页，原站可能有声音）" aria-label="从 15:30 打开原片（新标签页，原站可能有声音）"><time>15:30</time></a></span></div></header>
 <div>
 <h4 id="p16-title">从“会变好”到“会按什么速度变好”</h4>
 <p>单调只给出变化的方向。要解释为什么在对数纸上是直线，需要一个能算出误差速度的例子。这里选的是估计一个平均数。</p>
@@ -354,8 +353,8 @@ Kolachina 等人在 2012 年还专门比较过曲线该写成什么样。这里�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="p17-original" title="英文课件第 17 页 · 把误差写清楚，斜率就出来了"><img src="assets/slides.local/p17.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 17：蓝框写出正态样本和样本均值，下面把均方误差写成方差除以样本数，再取对数。" /></figure>
-<span lang="en">Toy example · Mean estimation</span><div><a href="https://cs336.stanford.edu/lectures/lecture_09.pdf#page=17" title="查看英文课件第 17 页（PDF，新标签页）">PPT 17</a><span>预览约 17:00</span></div></header>
+<figure class="diagram" id="p17-original" title="英文课件第 17 页 · 把误差写清楚，斜率就出来了"><img src="assets/slides/cs336-09-p17.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 17：蓝框写出正态样本和样本均值，下面把均方误差写成方差除以样本数，再取对数。" /></figure>
+<span lang="en">Toy example · Mean estimation</span><div><a href="https://cs336.stanford.edu/lectures/lecture_09.pdf#page=17" title="查看英文课件第 17 页（PDF，新标签页）">PPT 17</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=Q15rhEWZPQ4&amp;t=1020" title="从 17:00 打开原片（新标签页，原站可能有声音）" aria-label="从 17:00 打开原片（新标签页，原站可能有声音）"><time>17:00</time></a></span></div></header>
 <div>
 <h4 id="p17-title">把误差写清楚，斜率就出来了</h4>
 <p>先算估计值和真实均值的差，平方后再取期望。样本方差尺度固定时，横轴 log n 每增加一个单位，纵轴 log MSE 就下降一个单位。</p>
@@ -376,8 +375,8 @@ Kolachina 等人在 2012 年还专门比较过曲线该写成什么样。这里�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="p18-original" title="英文课件第 18 页 · 翻译、语音、语言建模，三条线都比负一缓"><img src="assets/slides.local/p18.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 18：左、中图为 Hestness 等人的翻译和语音实验，右图来自 Kaplan 等人的语言模型实验。" /></figure>
-<span lang="en">Scaling law exponents</span><div><a href="https://cs336.stanford.edu/lectures/lecture_09.pdf#page=18" title="查看英文课件第 18 页（PDF，新标签页）">PPT 18</a><span>预览约 18:00</span></div></header>
+<figure class="diagram" id="p18-original" title="英文课件第 18 页 · 翻译、语音、语言建模，三条线都比负一缓"><img src="assets/slides/cs336-09-p18.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 18：左、中图为 Hestness 等人的翻译和语音实验，右图来自 Kaplan 等人的语言模型实验。" /></figure>
+<span lang="en">Scaling law exponents</span><div><a href="https://cs336.stanford.edu/lectures/lecture_09.pdf#page=18" title="查看英文课件第 18 页（PDF，新标签页）">PPT 18</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=Q15rhEWZPQ4&amp;t=1080" title="从 18:00 打开原片（新标签页，原站可能有声音）" aria-label="从 18:00 打开原片（新标签页，原站可能有声音）"><time>18:00</time></a></span></div></header>
 <div>
 <h4 id="p18-title">翻译、语音、语言建模，三条线都比负一缓</h4>
 <p>读指数而不是拿尺量纸上的角度，各图的坐标跨度不同。右图指数接近负 0.1；按同样倍数增加数据，误差改善远小于均值估计里的那一档。</p>
@@ -398,8 +397,8 @@ Kolachina 等人在 2012 年还专门比较过曲线该写成什么样。这里�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="p19-original" title="英文课件第 19 页 · 每个小格分到的是根号 n 个样本"><img src="assets/slides.local/p19.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 19：蓝框为二维均匀输入和加性标准正态噪声，框下给出格数、每格样本量、误差与平滑项。" /></figure>
-<span lang="en">Nonparametric learning · A detour</span><div><a href="https://cs336.stanford.edu/lectures/lecture_09.pdf#page=19" title="查看英文课件第 19 页（PDF，新标签页）">PPT 19</a><span>预览约 18:50</span></div></header>
+<figure class="diagram" id="p19-original" title="英文课件第 19 页 · 每个小格分到的是根号 n 个样本"><img src="assets/slides/cs336-09-p19.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 19：蓝框为二维均匀输入和加性标准正态噪声，框下给出格数、每格样本量、误差与平滑项。" /></figure>
+<span lang="en">Nonparametric learning · A detour</span><div><a href="https://cs336.stanford.edu/lectures/lecture_09.pdf#page=19" title="查看英文课件第 19 页（PDF，新标签页）">PPT 19</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=Q15rhEWZPQ4&amp;t=1130" title="从 18:50 打开原片（新标签页，原站可能有声音）" aria-label="从 18:50 打开原片（新标签页，原站可能有声音）"><time>18:50</time></a></span></div></header>
 <div>
 <h4 id="p19-title">每个小格分到的是根号 n 个样本</h4>
 <p>每边分成 n 的四次方根那么多段，平方后才是总格数。约有 √n 格，每格平均约 √n 个点。图上的误差还另加平滑性相关项，不能把根号漏掉，也不能把那一项当成零。</p>
@@ -427,8 +426,8 @@ Kolachina 等人在 2012 年还专门比较过曲线该写成什么样。这里�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="p20-original" title="英文课件第 20 页 · 把可测的速率和对速率的解释分开"><img src="assets/slides.local/p20.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 20：散点用不同颜色区分数据集，把维数与缩放指数的函数放在两轴上，图中有两条不同的理论趋势线。" /></figure>
-<span lang="en">Intrinsic dimensionality and scaling</span><div><a href="https://cs336.stanford.edu/lectures/lecture_09.pdf#page=20" title="查看英文课件第 20 页（PDF，新标签页）">PPT 20</a><span>预览约 19:50</span></div></header>
+<figure class="diagram" id="p20-original" title="英文课件第 20 页 · 把可测的速率和对速率的解释分开"><img src="assets/slides/cs336-09-p20.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 20：散点用不同颜色区分数据集，把维数与缩放指数的函数放在两轴上，图中有两条不同的理论趋势线。" /></figure>
+<span lang="en">Intrinsic dimensionality and scaling</span><div><a href="https://cs336.stanford.edu/lectures/lecture_09.pdf#page=20" title="查看英文课件第 20 页（PDF，新标签页）">PPT 20</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=Q15rhEWZPQ4&amp;t=1190" title="从 19:50 打开原片（新标签页，原站可能有声音）" aria-label="从 19:50 打开原片（新标签页，原站可能有声音）"><time>19:50</time></a></span></div></header>
 <div>
 <h4 id="p20-title">把可测的速率和对速率的解释分开</h4>
 <p>“出现了幂律”和“这个指数直接对应内在维数”是两层论断。横轴的维数本身往往也得估，靠近一条趋势线不是严格等式的证明。</p>
@@ -465,8 +464,8 @@ Kolachina 等人在 2012 年还专门比较过曲线该写成什么样。这里�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="p21-original" title="英文课件第 21 页 · 数量之外，还能动哪几个开关？"><img src="assets/slides.local/p21.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 21：三行分别列出小模型选混合比例、是否重复、同时权衡质量和重复次数。" /></figure>
-<span lang="en">Other data scaling laws</span><div><a href="https://cs336.stanford.edu/lectures/lecture_09.pdf#page=21" title="查看英文课件第 21 页（PDF，新标签页）">PPT 21</a><span>预览约 20:40</span></div></header>
+<figure class="diagram" id="p21-original" title="英文课件第 21 页 · 数量之外，还能动哪几个开关？"><img src="assets/slides/cs336-09-p21.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 21：三行分别列出小模型选混合比例、是否重复、同时权衡质量和重复次数。" /></figure>
+<span lang="en">Other data scaling laws</span><div><a href="https://cs336.stanford.edu/lectures/lecture_09.pdf#page=21" title="查看英文课件第 21 页（PDF，新标签页）">PPT 21</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=Q15rhEWZPQ4&amp;t=1240" title="从 20:40 打开原片（新标签页，原站可能有声音）" aria-label="从 20:40 打开原片（新标签页，原站可能有声音）"><time>20:40</time></a></span></div></header>
 <div>
 <h4 id="p21-title">数量之外，还能动哪几个开关？</h4>
 <p>先把每次实际读到的 token 总数想成固定的。配比决定从哪些来源取，重复决定同一份占多少次，收紧筛选又会改变剩下的独特文本有多少。</p>
@@ -483,8 +482,8 @@ Kolachina 等人在 2012 年还专门比较过曲线该写成什么样。这里�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="p22-original" title="英文课件第 22 页 · 左图看斜率，右图专看整条线移了多少"><img src="assets/slides.local/p22.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 22：左图叠放三种配比下的超额误差曲线，右图横轴从零到一，预期误差的截距呈两边高、中间低的形状。" /></figure>
-<span lang="en">Distribution shift · Hashimoto, 2021</span><div><a href="https://cs336.stanford.edu/lectures/lecture_09.pdf#page=22" title="查看英文课件第 22 页（PDF，新标签页）">PPT 22</a><span>预览约 23:20</span></div></header>
+<figure class="diagram" id="p22-original" title="英文课件第 22 页 · 左图看斜率，右图专看整条线移了多少"><img src="assets/slides/cs336-09-p22.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 22：左图叠放三种配比下的超额误差曲线，右图横轴从零到一，预期误差的截距呈两边高、中间低的形状。" /></figure>
+<span lang="en">Distribution shift · Hashimoto, 2021</span><div><a href="https://cs336.stanford.edu/lectures/lecture_09.pdf#page=22" title="查看英文课件第 22 页（PDF，新标签页）">PPT 22</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=Q15rhEWZPQ4&amp;t=1400" title="从 23:20 打开原片（新标签页，原站可能有声音）" aria-label="从 23:20 打开原片（新标签页，原站可能有声音）"><time>23:20</time></a></span></div></header>
 <div>
 <h4 id="p22-title">左图看斜率，右图专看整条线移了多少</h4>
 <p>在这个线性回归示例里，训练样本越来越多时，几条线大致平行。把它们的高度单独画成配比的函数，两端只采一种数据，反而都高于中间的混合方案。</p>
@@ -503,8 +502,8 @@ Kolachina 等人在 2012 年还专门比较过曲线该写成什么样。这里�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="p23-original" title="英文课件第 23 页 · 复杂拟合要赢过哪条简单规则？"><img src="assets/slides.local/p23.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 23：左侧 Data Mixing Laws 示意从小步数、小模型、已见配比逐步预测；右侧 DataDecide 比较小实验对大实验的判断。" /></figure>
-<span lang="en">Data mixture selection</span><div><a href="https://cs336.stanford.edu/lectures/lecture_09.pdf#page=23" title="查看英文课件第 23 页（PDF，新标签页）">PPT 23</a><span>预览约 24:30</span></div></header>
+<figure class="diagram" id="p23-original" title="英文课件第 23 页 · 复杂拟合要赢过哪条简单规则？"><img src="assets/slides/cs336-09-p23.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 23：左侧 Data Mixing Laws 示意从小步数、小模型、已见配比逐步预测；右侧 DataDecide 比较小实验对大实验的判断。" /></figure>
+<span lang="en">Data mixture selection</span><div><a href="https://cs336.stanford.edu/lectures/lecture_09.pdf#page=23" title="查看英文课件第 23 页（PDF，新标签页）">PPT 23</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=Q15rhEWZPQ4&amp;t=1470" title="从 24:30 打开原片（新标签页，原站可能有声音）" aria-label="从 24:30 打开原片（新标签页，原站可能有声音）"><time>24:30</time></a></span></div></header>
 <div>
 <h4 id="p23-title">复杂拟合要赢过哪条简单规则？</h4>
 <p>左边要估的是一整片表现，再从中找最低点。右边可以先问更弱的问题：拿小实验排第一的配方直接放大，选出来的结果差多少？这不要求每一格的损失都预测得准。</p>
@@ -527,8 +526,8 @@ Kolachina 等人在 2012 年还专门比较过曲线该写成什么样。这里�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="p24-original" title="英文课件第 24 页 · 横轴继续向右，新增信息却慢下来了"><img src="assets/slides.local/p24.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 24：左图将重复训练的损失与全是新数据的预测比较，右图在等计算线上标出两种分配点，底部给出有效数据量的饱和式。" /></figure>
-<span lang="en">Scaling laws under data repetition</span><div><a href="https://cs336.stanford.edu/lectures/lecture_09.pdf#page=24" title="查看英文课件第 24 页（PDF，新标签页）">PPT 24</a><span>预览约 25:50</span></div></header>
+<figure class="diagram" id="p24-original" title="英文课件第 24 页 · 横轴继续向右，新增信息却慢下来了"><img src="assets/slides/cs336-09-p24.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 24：左图将重复训练的损失与全是新数据的预测比较，右图在等计算线上标出两种分配点，底部给出有效数据量的饱和式。" /></figure>
+<span lang="en">Scaling laws under data repetition</span><div><a href="https://cs336.stanford.edu/lectures/lecture_09.pdf#page=24" title="查看英文课件第 24 页（PDF，新标签页）">PPT 24</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=Q15rhEWZPQ4&amp;t=1550" title="从 25:50 打开原片（新标签页，原站可能有声音）" aria-label="从 25:50 打开原片（新标签页，原站可能有声音）"><time>25:50</time></a></span></div></header>
 <div>
 <h4 id="p24-title">横轴继续向右，新增信息却慢下来了</h4>
 <p>先看左图约四轮处，实线和理想趋势开始分开。下式把独特 token 数记作 U，额外重复贡献越来越少；右图的两颗星说明改了数据价值，原来的参数和数据搭配也要重算。</p>
@@ -547,8 +546,8 @@ Kolachina 等人在 2012 年还专门比较过曲线该写成什么样。这里�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="p25-original" title="英文课件第 25 页 · 轮数、模型大小和新文本量是三个不同实验"><img src="assets/slides.local/p25.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 25：左图把轮数从 1 扫到 128，中图增大参数量，右图对照原始、正则化和集成三条趋势。" /></figure>
-<span lang="en">Scaling laws in compute-unbounded settings</span><div><a href="https://cs336.stanford.edu/lectures/lecture_09.pdf#page=25" title="查看英文课件第 25 页（PDF，新标签页）">PPT 25</a><span>预览约 26:20 · 教室投影</span></div></header>
+<figure class="diagram" id="p25-original" title="英文课件第 25 页 · 轮数、模型大小和新文本量是三个不同实验"><img src="assets/slides/cs336-09-p25.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 25：左图把轮数从 1 扫到 128，中图增大参数量，右图对照原始、正则化和集成三条趋势。" /></figure>
+<span lang="en">Scaling laws in compute-unbounded settings</span><div><a href="https://cs336.stanford.edu/lectures/lecture_09.pdf#page=25" title="查看英文课件第 25 页（PDF，新标签页）">PPT 25</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=Q15rhEWZPQ4&amp;t=1580" title="从 26:20 打开原片（新标签页，原站可能有声音）" aria-label="从 26:20 打开原片（新标签页，原站可能有声音）"><time>26:20</time></a> · 教室投影</span></div></header>
 <div>
 <h4 id="p25-title">轮数、模型大小和新文本量是三个不同实验</h4>
 <p>左图先降，约八轮以后又上升；中图很快变平。右图另换横轴，看独特起始文本量从约 209M 逐次翻倍到 1.67B。换配方能把线压低，几条线的倾斜程度却很接近。</p>
@@ -571,8 +570,8 @@ Kolachina 等人在 2012 年还专门比较过曲线该写成什么样。这里�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="p26-original" title="英文课件第 26 页 · 同一桶优质数据，到第三遍还值多少？"><img src="assets/slides.local/p26.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 26：左图由深到浅排出数据池，并把重复轮次的收益画淡；右图按总样本数比较不同筛选强度的错误率。" /></figure>
-<span lang="en">Data selection and finiteness</span><div><a href="https://cs336.stanford.edu/lectures/lecture_09.pdf#page=26" title="查看英文课件第 26 页（PDF，新标签页）">PPT 26</a><span>预览约 27:30</span></div></header>
+<figure class="diagram" id="p26-original" title="英文课件第 26 页 · 同一桶优质数据，到第三遍还值多少？"><img src="assets/slides/cs336-09-p26.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 26：左图由深到浅排出数据池，并把重复轮次的收益画淡；右图按总样本数比较不同筛选强度的错误率。" /></figure>
+<span lang="en">Data selection and finiteness</span><div><a href="https://cs336.stanford.edu/lectures/lecture_09.pdf#page=26" title="查看英文课件第 26 页（PDF，新标签页）">PPT 26</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=Q15rhEWZPQ4&amp;t=1650" title="从 27:30 打开原片（新标签页，原站可能有声音）" aria-label="从 27:30 打开原片（新标签页，原站可能有声音）"><time>27:30</time></a></span></div></header>
 <div>
 <h4 id="p26-title">同一桶优质数据，到第三遍还值多少？</h4>
 <p>小预算下只取最好的 E 桶；预算增加，图中改用 E 加 D，再加 C。右边的例子看的是 ImageNet-X 估计错误率，不是给语言模型规定固定筛选阈值。</p>
@@ -591,8 +590,8 @@ Kolachina 等人在 2012 年还专门比较过曲线该写成什么样。这里�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="p27-original" title="英文课件第 27 页 · 数据曲线有两种用途"><img src="assets/slides.local/p27.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 27：框内依次列出对数关系、跨领域观察、均值估计的直觉和数据收集与整理。" /></figure>
-<span lang="en">Recap · Data scaling laws</span><div><a href="https://cs336.stanford.edu/lectures/lecture_09.pdf#page=27" title="查看英文课件第 27 页（PDF，新标签页）">PPT 27</a><span>预览约 29:00</span></div></header>
+<figure class="diagram" id="p27-original" title="英文课件第 27 页 · 数据曲线有两种用途"><img src="assets/slides/cs336-09-p27.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 27：框内依次列出对数关系、跨领域观察、均值估计的直觉和数据收集与整理。" /></figure>
+<span lang="en">Recap · Data scaling laws</span><div><a href="https://cs336.stanford.edu/lectures/lecture_09.pdf#page=27" title="查看英文课件第 27 页（PDF，新标签页）">PPT 27</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=Q15rhEWZPQ4&amp;t=1740" title="从 29:00 打开原片（新标签页，原站可能有声音）" aria-label="从 29:00 打开原片（新标签页，原站可能有声音）"><time>29:00</time></a></span></div></header>
 <div>
 <h4 id="p27-title">数据曲线有两种用途</h4>
 <p>纵轴相对下降的速度可以用来预报；不同配方的曲线比较，则能帮你决定收什么、筛掉什么。第二种用法还需要知道预算和重复情况。</p>
@@ -623,8 +622,8 @@ Kolachina 等人在 2012 年还专门比较过曲线该写成什么样。这里�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="p28-original" title="英文课件第 28 页 · 一类问题是选方法，另一类是怎么花钱"><img src="assets/slides.local/p28.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 28：上框比较 LSTM 与 Transformer、Adam 与 SGD；下框比较多练与做大、收数据与买 GPU。" /></figure>
-<span lang="en">Scaling laws for model engineering</span><div><a href="https://cs336.stanford.edu/lectures/lecture_09.pdf#page=28" title="查看英文课件第 28 页（PDF，新标签页）">PPT 28</a><span>预览约 31:00</span></div></header>
+<figure class="diagram" id="p28-original" title="英文课件第 28 页 · 一类问题是选方法，另一类是怎么花钱"><img src="assets/slides/cs336-09-p28.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 28：上框比较 LSTM 与 Transformer、Adam 与 SGD；下框比较多练与做大、收数据与买 GPU。" /></figure>
+<span lang="en">Scaling laws for model engineering</span><div><a href="https://cs336.stanford.edu/lectures/lecture_09.pdf#page=28" title="查看英文课件第 28 页（PDF，新标签页）">PPT 28</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=Q15rhEWZPQ4&amp;t=1860" title="从 31:00 打开原片（新标签页，原站可能有声音）" aria-label="从 31:00 打开原片（新标签页，原站可能有声音）"><time>31:00</time></a></span></div></header>
 <div>
 <h4 id="p28-title">一类问题是选方法，另一类是怎么花钱</h4>
 <p>比较架构时要指定在哪种资源约束下比；比较资源时又要问哪种训练配方能把资源用好。缩放图的用处在于能给这些取舍估个量。</p>
@@ -639,8 +638,8 @@ Kolachina 等人在 2012 年还专门比较过曲线该写成什么样。这里�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="p29-original" title="英文课件第 29 页 · 给每个候选一整组小实验"><img src="assets/slides.local/p29.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 29：蓝框列出架构、优化器、宽度和层数的比例，以及批次大小。" /></figure>
-<span lang="en">Hyperparameter questions</span><div><a href="https://cs336.stanford.edu/lectures/lecture_09.pdf#page=29" title="查看英文课件第 29 页（PDF，新标签页）">PPT 29</a><span>预览约 31:30</span></div></header>
+<figure class="diagram" id="p29-original" title="英文课件第 29 页 · 给每个候选一整组小实验"><img src="assets/slides/cs336-09-p29.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 29：蓝框列出架构、优化器、宽度和层数的比例，以及批次大小。" /></figure>
+<span lang="en">Hyperparameter questions</span><div><a href="https://cs336.stanford.edu/lectures/lecture_09.pdf#page=29" title="查看英文课件第 29 页（PDF，新标签页）">PPT 29</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=Q15rhEWZPQ4&amp;t=1890" title="从 31:30 打开原片（新标签页，原站可能有声音）" aria-label="从 31:30 打开原片（新标签页，原站可能有声音）"><time>31:30</time></a></span></div></header>
 <div>
 <h4 id="p29-title">给每个候选一整组小实验</h4>
 <p>下面有时比较几条趋势，有时要看同一参数的最佳取值会不会随规模漂移。后者只靠在一个小模型上选优还不够。</p>
@@ -657,8 +656,8 @@ Transformer 真的比 LSTM 好吗？后者也能拟合分布；Mamba 这样的�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="p30-original" title="英文课件第 30 页 · 越往右，两种模型的损失差在哪儿？"><img src="assets/slides.local/p30.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 30：蓝线为 Transformer，红色一组为一、二、四层 LSTM，横轴是非嵌入参数量，纵轴是测试损失。" /></figure>
-<span lang="en">Transformers vs LSTMs</span><div><a href="https://cs336.stanford.edu/lectures/lecture_09.pdf#page=30" title="查看英文课件第 30 页（PDF，新标签页）">PPT 30</a><span>预览约 32:40</span></div></header>
+<figure class="diagram" id="p30-original" title="英文课件第 30 页 · 越往右，两种模型的损失差在哪儿？"><img src="assets/slides/cs336-09-p30.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 30：蓝线为 Transformer，红色一组为一、二、四层 LSTM，横轴是非嵌入参数量，纵轴是测试损失。" /></figure>
+<span lang="en">Transformers vs LSTMs</span><div><a href="https://cs336.stanford.edu/lectures/lecture_09.pdf#page=30" title="查看英文课件第 30 页（PDF，新标签页）">PPT 30</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=Q15rhEWZPQ4&amp;t=1960" title="从 32:40 打开原片（新标签页，原站可能有声音）" aria-label="从 32:40 打开原片（新标签页，原站可能有声音）"><time>32:40</time></a></span></div></header>
 <div>
 <h4 id="p30-title">越往右，两种模型的损失差在哪儿？</h4>
 <p>固定横坐标向上读，蓝线更低，差距在图的右边更显眼。讲者把实验概括为跨计算规模比较，但这张图实际画的是非嵌入参数量，不是实测时间或 FLOPs。</p>
@@ -677,8 +676,8 @@ Transformer 真的比 LSTM 好吗？后者也能拟合分布；Mamba 这样的�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="p31-original" title="英文课件第 31 页 · 先看纵轴前面的负号，再看红绿两条线"><img src="assets/slides.local/p31.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 31：左图把各种架构放在同一张算力图上，右边十一张小图分别给出改动和基线，含 GLU、MoS、Performer 与 Switch。" /></figure>
-<span lang="en">Cross-architecture scaling · Tay et al.</span><div><a href="https://cs336.stanford.edu/lectures/lecture_09.pdf#page=31" title="查看英文课件第 31 页（PDF，新标签页）">PPT 31</a><span>预览约 33:10</span></div></header>
+<figure class="diagram" id="p31-original" title="英文课件第 31 页 · 先看纵轴前面的负号，再看红绿两条线"><img src="assets/slides/cs336-09-p31.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 31：左图把各种架构放在同一张算力图上，右边十一张小图分别给出改动和基线，含 GLU、MoS、Performer 与 Switch。" /></figure>
+<span lang="en">Cross-architecture scaling · Tay et al.</span><div><a href="https://cs336.stanford.edu/lectures/lecture_09.pdf#page=31" title="查看英文课件第 31 页（PDF，新标签页）">PPT 31</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=Q15rhEWZPQ4&amp;t=1990" title="从 33:10 打开原片（新标签页，原站可能有声音）" aria-label="从 33:10 打开原片（新标签页，原站可能有声音）"><time>33:10</time></a></span></div></header>
 <div>
 <h4 id="p31-title">先看纵轴前面的负号，再看红绿两条线</h4>
 <p>此处纵轴是负的对数困惑度，位置越高越好。左图挤满了点，可以到右边一次只比一种改动。尤其留意右下方 Performer 和 Switch 两张图在大规模端的走势。</p>
@@ -701,8 +700,8 @@ Transformer 真的比 LSTM 好吗？后者也能拟合分布；Mamba 这样的�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="p32-original" title="英文课件第 32 页 · 实线是训练结果，虚线才是要比的指数"><img src="assets/slides.local/p32.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 32：横轴为训练字符数，纵轴为最低验证损失，图例区分十层 RHN 的两种优化器和各自趋势。" /></figure>
-<span lang="en">Optimizer choice · Adam vs SGD</span><div><a href="https://cs336.stanford.edu/lectures/lecture_09.pdf#page=32" title="查看英文课件第 32 页（PDF，新标签页）">PPT 32</a><span>预览约 35:10</span></div></header>
+<figure class="diagram" id="p32-original" title="英文课件第 32 页 · 实线是训练结果，虚线才是要比的指数"><img src="assets/slides/cs336-09-p32.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 32：横轴为训练字符数，纵轴为最低验证损失，图例区分十层 RHN 的两种优化器和各自趋势。" /></figure>
+<span lang="en">Optimizer choice · Adam vs SGD</span><div><a href="https://cs336.stanford.edu/lectures/lecture_09.pdf#page=32" title="查看英文课件第 32 页（PDF，新标签页）">PPT 32</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=Q15rhEWZPQ4&amp;t=2110" title="从 35:10 打开原片（新标签页，原站可能有声音）" aria-label="从 35:10 打开原片（新标签页，原站可能有声音）"><time>35:10</time></a></span></div></header>
 <div>
 <h4 id="p32-title">实线是训练结果，虚线才是要比的指数</h4>
 <p>图中两条趋势的幂次约为负 0.094 和负 0.095，位置却不同。橙色实线没有画到蓝色实线的最右端；右下方的延长段不能当成额外的实测点。</p>
@@ -723,8 +722,8 @@ Transformer 真的比 LSTM 好吗？后者也能拟合分布；Mamba 这样的�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="p33-original" title="英文课件第 33 页 · 先把一层那条线单独拎出来"><img src="assets/slides.local/p33.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 33：图中一层到六层以上用不同颜色，横轴为非嵌入参数量，纵轴是测试损失。" /></figure>
-<span lang="en">Depth and width · Number of layers</span><div><a href="https://cs336.stanford.edu/lectures/lecture_09.pdf#page=33" title="查看英文课件第 33 页（PDF，新标签页）">PPT 33</a><span>预览约 36:20</span></div></header>
+<figure class="diagram" id="p33-original" title="英文课件第 33 页 · 先把一层那条线单独拎出来"><img src="assets/slides/cs336-09-p33.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 33：图中一层到六层以上用不同颜色，横轴为非嵌入参数量，纵轴是测试损失。" /></figure>
+<span lang="en">Depth and width · Number of layers</span><div><a href="https://cs336.stanford.edu/lectures/lecture_09.pdf#page=33" title="查看英文课件第 33 页（PDF，新标签页）">PPT 33</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=Q15rhEWZPQ4&amp;t=2180" title="从 36:20 打开原片（新标签页，原站可能有声音）" aria-label="从 36:20 打开原片（新标签页，原站可能有声音）"><time>36:20</time></a></span></div></header>
 <div>
 <h4 id="p33-title">先把一层那条线单独拎出来</h4>
 <p>在可比的范围里，一层与两层拉开了距离；进入多层后，几条线挤得更近。页下注明的是一千万参数以下继续加层的收益递减，不是把一千万定为所有架构的分界线。</p>
@@ -743,8 +742,8 @@ Transformer 真的比 LSTM 好吗？后者也能拟合分布；Mamba 这样的�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="p34-original" title="英文课件第 34 页 · 看谷底在哪里，也看谷底有多宽"><img src="assets/slides.local/p34.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 34：三张图分别扫描前馈宽度比、模型宽度除以层数、每头维数；纵轴是损失相对增幅。" /></figure>
-<span lang="en">Aspect ratio and other Transformer settings</span><div><a href="https://cs336.stanford.edu/lectures/lecture_09.pdf#page=34" title="查看英文课件第 34 页（PDF，新标签页）">PPT 34</a><span>预览约 37:20</span></div></header>
+<figure class="diagram" id="p34-original" title="英文课件第 34 页 · 看谷底在哪里，也看谷底有多宽"><img src="assets/slides/cs336-09-p34.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 34：三张图分别扫描前馈宽度比、模型宽度除以层数、每头维数；纵轴是损失相对增幅。" /></figure>
+<span lang="en">Aspect ratio and other Transformer settings</span><div><a href="https://cs336.stanford.edu/lectures/lecture_09.pdf#page=34" title="查看英文课件第 34 页（PDF，新标签页）">PPT 34</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=Q15rhEWZPQ4&amp;t=2240" title="从 37:20 打开原片（新标签页，原站可能有声音）" aria-label="从 37:20 打开原片（新标签页，原站可能有声音）"><time>37:20</time></a></span></div></header>
 <div>
 <h4 id="p34-title">看谷底在哪里，也看谷底有多宽</h4>
 <p>中图不同大小模型的低谷大幅重叠。比例挪一段，损失有时没升多少。因此即使最低点不是同一格，固定一个落在共同低谷里的比例也可能合算。</p>
@@ -767,8 +766,8 @@ Transformer 真的比 LSTM 好吗？后者也能拟合分布；Mamba 这样的�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="p35-original" title="英文课件第 35 页 · 同一批结果，只改变横坐标"><img src="assets/slides.local/p35.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 35：左图横轴计入嵌入参数，含一条零层曲线；右图只计非嵌入参数，若干条线向左移动并靠拢。" /></figure>
-<span lang="en">Not all parameters are equal</span><div><a href="https://cs336.stanford.edu/lectures/lecture_09.pdf#page=35" title="查看英文课件第 35 页（PDF，新标签页）">PPT 35</a><span>预览约 38:50</span></div></header>
+<figure class="diagram" id="p35-original" title="英文课件第 35 页 · 同一批结果，只改变横坐标"><img src="assets/slides/cs336-09-p35.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 35：左图横轴计入嵌入参数，含一条零层曲线；右图只计非嵌入参数，若干条线向左移动并靠拢。" /></figure>
+<span lang="en">Not all parameters are equal</span><div><a href="https://cs336.stanford.edu/lectures/lecture_09.pdf#page=35" title="查看英文课件第 35 页（PDF，新标签页）">PPT 35</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=Q15rhEWZPQ4&amp;t=2330" title="从 38:50 打开原片（新标签页，原站可能有声音）" aria-label="从 38:50 打开原片（新标签页，原站可能有声音）"><time>38:50</time></a></span></div></header>
 <div>
 <h4 id="p35-title">同一批结果，只改变横坐标</h4>
 <p>嵌入占比在各模型上不一样，扣掉它并不是整张图统一平移。零层模型若没有剩余主体参数，就无法作为正数放到右图的对数横轴上。</p>
@@ -789,8 +788,8 @@ Percy 很喜欢强调，可预测性要靠人设计出来。横轴得选对，�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="p36-original" title="英文课件第 36 页 · 同一个最低点，换个横轴就往另一边走"><img src="assets/slides.local/p36.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 36：左图按总参数量排，中图按激活参数量排，星号标出不同稀疏度的低谷；右图把激活量、稀疏度和损失合成一个面。" /></figure>
-<span lang="en">Value of parameters · MoE sparsity</span><div><a href="https://cs336.stanford.edu/lectures/lecture_09.pdf#page=36" title="查看英文课件第 36 页（PDF，新标签页）">PPT 36</a><span>预览约 40:10</span></div></header>
+<figure class="diagram" id="p36-original" title="英文课件第 36 页 · 同一个最低点，换个横轴就往另一边走"><img src="assets/slides/cs336-09-p36.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 36：左图按总参数量排，中图按激活参数量排，星号标出不同稀疏度的低谷；右图把激活量、稀疏度和损失合成一个面。" /></figure>
+<span lang="en">Value of parameters · MoE sparsity</span><div><a href="https://cs336.stanford.edu/lectures/lecture_09.pdf#page=36" title="查看英文课件第 36 页（PDF，新标签页）">PPT 36</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=Q15rhEWZPQ4&amp;t=2410" title="从 40:10 打开原片（新标签页，原站可能有声音）" aria-label="从 40:10 打开原片（新标签页，原站可能有声音）"><time>40:10</time></a></span></div></header>
 <div>
 <h4 id="p36-title">同一个最低点，换个横轴就往另一边走</h4>
 <p>颜色越深，稀疏度越高。跟着星号看，稀疏度上升时，左图的最优总量往右走，中图的最优激活量却能往左走。右图是固定算力下的切面，不是显存或通信成本图。</p>
@@ -817,8 +816,8 @@ Apple 和 MIT 的这组分析做得很清楚。你想在总量越来越大的区
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="p37-original" title="英文课件第 37 页 · 左边看方向的散布，右边看多加一份样本的好处"><img src="assets/slides.local/p37.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 37：左图同一个黑点发出红蓝两束方向，背景为目标函数等高线；右图横轴为批次与噪声尺度的比值，速度曲线逐渐转平。" /></figure>
-<span lang="en">Critical batch size</span><div><a href="https://cs336.stanford.edu/lectures/lecture_09.pdf#page=37" title="查看英文课件第 37 页（PDF，新标签页）">PPT 37</a><span>预览约 41:40</span></div></header>
+<figure class="diagram" id="p37-original" title="英文课件第 37 页 · 左边看方向的散布，右边看多加一份样本的好处"><img src="assets/slides/cs336-09-p37.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 37：左图同一个黑点发出红蓝两束方向，背景为目标函数等高线；右图横轴为批次与噪声尺度的比值，速度曲线逐渐转平。" /></figure>
+<span lang="en">Critical batch size</span><div><a href="https://cs336.stanford.edu/lectures/lecture_09.pdf#page=37" title="查看英文课件第 37 页（PDF，新标签页）">PPT 37</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=Q15rhEWZPQ4&amp;t=2500" title="从 41:40 打开原片（新标签页，原站可能有声音）" aria-label="从 41:40 打开原片（新标签页，原站可能有声音）"><time>41:40</time></a></span></div></header>
 <div>
 <h4 id="p37-title">左边看方向的散布，右边看多加一份样本的好处</h4>
 <p>小批次估的方向比较散。多取样本后，蓝束收窄，但它仍只是当前位置附近的方向。右图左段接近理想加速，虚线附近开始转弯，右端再加样本也难换来同样的速度收益。</p>
@@ -849,8 +848,8 @@ Apple 和 MIT 的这组分析做得很清楚。你想在总量越来越大的区
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="p38-original" title="英文课件第 38 页 · 两个最小值，来自曲线的不同端"><img src="assets/slides.local/p38.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 38：中央把归一化步数减一写成归一化样本数减一的倒数；下方给出临界批次等于极限样本数除以极限步数。" /></figure>
-<span lang="en">Estimating the critical batch</span><div><a href="https://cs336.stanford.edu/lectures/lecture_09.pdf#page=38" title="查看英文课件第 38 页（PDF，新标签页）">PPT 38</a><span>预览约 44:30</span></div></header>
+<figure class="diagram" id="p38-original" title="英文课件第 38 页 · 两个最小值，来自曲线的不同端"><img src="assets/slides/cs336-09-p38.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 38：中央把归一化步数减一写成归一化样本数减一的倒数；下方给出临界批次等于极限样本数除以极限步数。" /></figure>
+<span lang="en">Estimating the critical batch</span><div><a href="https://cs336.stanford.edu/lectures/lecture_09.pdf#page=38" title="查看英文课件第 38 页（PDF，新标签页）">PPT 38</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=Q15rhEWZPQ4&amp;t=2670" title="从 44:30 打开原片（新标签页，原站可能有声音）" aria-label="从 44:30 打开原片（新标签页，原站可能有声音）"><time>44:30</time></a></span></div></header>
 <div>
 <h4 id="p38-title">两个最小值，来自曲线的不同端</h4>
 <p>把不同批量达到同一目标的点放在一起，拟合两端的极限。两边多付的相对代价相等时，各自比极限多一份，也就是都用到约两倍。批次单位是样本每步。</p>
@@ -875,8 +874,8 @@ OpenAI 的研究者经由一番计算，提出了这么一个近似关系。先�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="p39-original" title="英文课件第 39 页 · 横轴往右，损失反而更小"><img src="assets/slides.local/p39.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 39：横轴 WebText2 训练损失从约 10 降到约 3，纵轴为临界批次的 token 数；蓝橙两线对应 3M 和 85M，绿点为噪声尺度测量。" /></figure>
-<span lang="en">Critical batch size vs performance</span><div><a href="https://cs336.stanford.edu/lectures/lecture_09.pdf#page=39" title="查看英文课件第 39 页（PDF，新标签页）">PPT 39</a><span>预览约 47:00</span></div></header>
+<figure class="diagram" id="p39-original" title="英文课件第 39 页 · 横轴往右，损失反而更小"><img src="assets/slides/cs336-09-p39.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 39：横轴 WebText2 训练损失从约 10 降到约 3，纵轴为临界批次的 token 数；蓝橙两线对应 3M 和 85M，绿点为噪声尺度测量。" /></figure>
+<span lang="en">Critical batch size vs performance</span><div><a href="https://cs336.stanford.edu/lectures/lecture_09.pdf#page=39" title="查看英文课件第 39 页（PDF，新标签页）">PPT 39</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=Q15rhEWZPQ4&amp;t=2820" title="从 47:00 打开原片（新标签页，原站可能有声音）" aria-label="从 47:00 打开原片（新标签页，原站可能有声音）"><time>47:00</time></a></span></div></header>
 <div>
 <h4 id="p39-title">横轴往右，损失反而更小</h4>
 <p>图例的虚线拟合把批次写成约 2.1 亿个 token 乘损失的负 4.8 次方。线向右上，不是说损失越大批次越大。下方还用实际批次与临界批次的比值估算额外计算代价。</p>
@@ -895,8 +894,8 @@ OpenAI 的研究者经由一番计算，提出了这么一个近似关系。先�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="p40-original" title="英文课件第 40 页 · 横轴是学习率，不是模型大小"><img src="assets/slides.local/p40.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 40：左图把各宽度的训练损失对学习率作图，最低点散开；中图改参数化后低谷靠拢；右表按参数类别列初始化、步长、输出倍率。" /></figure>
-<span lang="en">Learning rates · μP and scale-aware choices</span><div><a href="https://cs336.stanford.edu/lectures/lecture_09.pdf#page=40" title="查看英文课件第 40 页（PDF，新标签页）">PPT 40</a><span>预览约 48:50</span></div></header>
+<figure class="diagram" id="p40-original" title="英文课件第 40 页 · 横轴是学习率，不是模型大小"><img src="assets/slides/cs336-09-p40.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 40：左图把各宽度的训练损失对学习率作图，最低点散开；中图改参数化后低谷靠拢；右表按参数类别列初始化、步长、输出倍率。" /></figure>
+<span lang="en">Learning rates · μP and scale-aware choices</span><div><a href="https://cs336.stanford.edu/lectures/lecture_09.pdf#page=40" title="查看英文课件第 40 页（PDF，新标签页）">PPT 40</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=Q15rhEWZPQ4&amp;t=2930" title="从 48:50 打开原片（新标签页，原站可能有声音）" aria-label="从 48:50 打开原片（新标签页，原站可能有声音）"><time>48:50</time></a></span></div></header>
 <div>
 <h4 id="p40-title">横轴是学习率，不是模型大小</h4>
 <p>第一种策略量出最低点怎么漂，再向更宽的模型预测。第二种策略改变内部尺度，让同一个外部旋钮在不同宽度上都好用。右表中矩阵类和其他参数并不是一律同调。</p>
@@ -919,8 +918,8 @@ OpenAI 的研究者经由一番计算，提出了这么一个近似关系。先�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="p41-original" title="英文课件第 41 页 · 别沿着右端去找右图最高的点"><img src="assets/slides.local/p41.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 41：左图纵轴是负对数困惑度，NL12 在右上附近；右图改为 SuperGLUE 准确率，最高的是 NL32-XL。" /></figure>
-<span lang="en">Upstream and downstream performance</span><div><a href="https://cs336.stanford.edu/lectures/lecture_09.pdf#page=41" title="查看英文课件第 41 页（PDF，新标签页）">PPT 41</a><span>预览约 51:00</span></div></header>
+<figure class="diagram" id="p41-original" title="英文课件第 41 页 · 别沿着右端去找右图最高的点"><img src="assets/slides/cs336-09-p41.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 41：左图纵轴是负对数困惑度，NL12 在右上附近；右图改为 SuperGLUE 准确率，最高的是 NL32-XL。" /></figure>
+<span lang="en">Upstream and downstream performance</span><div><a href="https://cs336.stanford.edu/lectures/lecture_09.pdf#page=41" title="查看英文课件第 41 页（PDF，新标签页）">PPT 41</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=Q15rhEWZPQ4&amp;t=3060" title="从 51:00 打开原片（新标签页，原站可能有声音）" aria-label="从 51:00 打开原片（新标签页，原站可能有声音）"><time>51:00</time></a></span></div></header>
 <div>
 <h4 id="p41-title">别沿着右端去找右图最高的点</h4>
 <p>在左边找到 NL32-XL，它的预训练指标并不拔尖。转到右边再找同一个标签，就能看见名次翻转。两张图的横轴都是参数量，换的是评估目标。</p>
@@ -941,8 +940,8 @@ OpenAI 的研究者经由一番计算，提出了这么一个近似关系。先�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="p42-original" title="英文课件第 42 页 · 先预测差距，再决定用谁"><img src="assets/slides.local/p42.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 42：上框列出优化器、深度和架构三类可预测的影响；下面从小模型实验走到拟合，再到选取设置。" /></figure>
-<span lang="en">Design with scaling laws</span><div><a href="https://cs336.stanford.edu/lectures/lecture_09.pdf#page=42" title="查看英文课件第 42 页（PDF，新标签页）">PPT 42</a><span>预览约 53:10</span></div></header>
+<figure class="diagram" id="p42-original" title="英文课件第 42 页 · 先预测差距，再决定用谁"><img src="assets/slides/cs336-09-p42.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 42：上框列出优化器、深度和架构三类可预测的影响；下面从小模型实验走到拟合，再到选取设置。" /></figure>
+<span lang="en">Design with scaling laws</span><div><a href="https://cs336.stanford.edu/lectures/lecture_09.pdf#page=42" title="查看英文课件第 42 页（PDF，新标签页）">PPT 42</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=Q15rhEWZPQ4&amp;t=3190" title="从 53:10 打开原片（新标签页，原站可能有声音）" aria-label="从 53:10 打开原片（新标签页，原站可能有声音）"><time>53:10</time></a></span></div></header>
 <div>
 <h4 id="p42-title">先预测差距，再决定用谁</h4>
 <p>不只预测某条线的高度，还要看两条线在目标规模会差多少。连方向都没把握的差距，不宜拿来支持一次不可轻易重来的大训练。</p>
@@ -1005,8 +1004,8 @@ OpenAI 的研究者经由一番计算，提出了这么一个近似关系。先�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="p43-original" title="英文课件第 43 页 · 右上那条紫线，为什么早早就横过来了？"><img src="assets/slides.local/p43.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 43：上图把多种模型的损失对数据量作图，右下为 Wiki103 的联合误差面，左边列出 Rosenfeld 和 Kaplan 两个候选式。" /></figure>
-<span lang="en">Joint model–data scaling</span><div><a href="https://cs336.stanford.edu/lectures/lecture_09.pdf#page=43" title="查看英文课件第 43 页（PDF，新标签页）">PPT 43</a><span>预览约 58:20</span></div></header>
+<figure class="diagram" id="p43-original" title="英文课件第 43 页 · 右上那条紫线，为什么早早就横过来了？"><img src="assets/slides/cs336-09-p43.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 43：上图把多种模型的损失对数据量作图，右下为 Wiki103 的联合误差面，左边列出 Rosenfeld 和 Kaplan 两个候选式。" /></figure>
+<span lang="en">Joint model–data scaling</span><div><a href="https://cs336.stanford.edu/lectures/lecture_09.pdf#page=43" title="查看英文课件第 43 页（PDF，新标签页）">PPT 43</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=Q15rhEWZPQ4&amp;t=3500" title="从 58:20 打开原片（新标签页，原站可能有声音）" aria-label="从 58:20 打开原片（新标签页，原站可能有声音）"><time>58:20</time></a></span></div></header>
 <div>
 <h4 id="p43-title">右上那条紫线，为什么早早就横过来了？</h4>
 <p>紫线对应很小的模型，加很多文本后仍停在较高处；黄色大模型还在下降。下面的曲面把两类横轴放在一起。左式末尾的 C 是加性常数，别和后面代表训练 FLOPs 的 C 混用。</p>
@@ -1029,8 +1028,8 @@ OpenAI 的研究者经由一番计算，提出了这么一个近似关系。先�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="p44-original" title="英文课件第 44 页 · 判断外推，先问哪些点没有参与拟合"><img src="assets/slides.local/p44.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 44：左图绿色区位于小模型、小数据一角，红点位于更大规模；中图和右图分别对照 ImageNet、WikiText-103 的预测与实测。" /></figure>
-<span lang="en">Predict the rest from small models</span><div><a href="https://cs336.stanford.edu/lectures/lecture_09.pdf#page=44" title="查看英文课件第 44 页（PDF，新标签页）">PPT 44</a><span>预览约 59:50</span></div></header>
+<figure class="diagram" id="p44-original" title="英文课件第 44 页 · 判断外推，先问哪些点没有参与拟合"><img src="assets/slides/cs336-09-p44.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 44：左图绿色区位于小模型、小数据一角，红点位于更大规模；中图和右图分别对照 ImageNet、WikiText-103 的预测与实测。" /></figure>
+<span lang="en">Predict the rest from small models</span><div><a href="https://cs336.stanford.edu/lectures/lecture_09.pdf#page=44" title="查看英文课件第 44 页（PDF，新标签页）">PPT 44</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=Q15rhEWZPQ4&amp;t=3590" title="从 59:50 打开原片（新标签页，原站可能有声音）" aria-label="从 59:50 打开原片（新标签页，原站可能有声音）"><time>59:50</time></a></span></div></header>
 <div>
 <h4 id="p44-title">判断外推，先问哪些点没有参与拟合</h4>
 <p>在后两图里，横向读实际误差或损失，纵向读估计值。落在对角线上才表示两者相等。绿色点贴线说明拟合，红色点也贴线才提供跨尺度检验。</p>
@@ -1049,8 +1048,8 @@ OpenAI 的研究者经由一番计算，提出了这么一个近似关系。先�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="p45-original" title="英文课件第 45 页 · 照更正后的符号读：参数长得更快"><img src="assets/slides.local/p45.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 45：上方写出 Kaplan 的两个指数；下方虚线与三条较平缓的预测线逐渐分开，星号标出四个已训练的模型。" /></figure>
-<span lang="en">Optimal compute and data trade-offs</span><div><a href="https://cs336.stanford.edu/lectures/lecture_09.pdf#page=45" title="查看英文课件第 45 页（PDF，新标签页）">PPT 45</a><span>预览约 61:00</span></div></header>
+<figure class="diagram" id="p45-original" title="英文课件第 45 页 · 照更正后的符号读：参数长得更快"><img src="assets/slides/cs336-09-p45.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 45：上方写出 Kaplan 的两个指数；下方虚线与三条较平缓的预测线逐渐分开，星号标出四个已训练的模型。" /></figure>
+<span lang="en">Optimal compute and data trade-offs</span><div><a href="https://cs336.stanford.edu/lectures/lecture_09.pdf#page=45" title="查看英文课件第 45 页（PDF，新标签页）">PPT 45</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=Q15rhEWZPQ4&amp;t=3660" title="从 61:00 打开原片（新标签页，原站可能有声音）" aria-label="从 61:00 打开原片（新标签页，原站可能有声音）"><time>61:00</time></a></span></div></header>
 <div>
 <h4 id="p45-title">照更正后的符号读：参数长得更快</h4>
 <p>旧预测是参数量随计算的 0.73 次方增长，训练 token 数随 0.27 次方增长。所以计算越多，平均每个参数分到的 token 反而越少。右侧青绿色星号代表较小的 Chinchilla。</p>
@@ -1077,8 +1076,8 @@ OpenAI 的研究者经由一番计算，提出了这么一个近似关系。先�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="p46-original" title="英文课件第 46 页 · 先看每行左右两列是不是接近"><img src="assets/slides.local/p46.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 46：表中前三行是训练曲线最低处、等计算剖面和参数化损失，最后一行是 Kaplan；两列为参数和数据相对计算的指数。" /></figure>
-<span lang="en">Chinchilla · Three methods</span><div><a href="https://cs336.stanford.edu/lectures/lecture_09.pdf#page=46" title="查看英文课件第 46 页（PDF，新标签页）">PPT 46</a><span>预览约 62:30</span></div></header>
+<figure class="diagram" id="p46-original" title="英文课件第 46 页 · 先看每行左右两列是不是接近"><img src="assets/slides/cs336-09-p46.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 46：表中前三行是训练曲线最低处、等计算剖面和参数化损失，最后一行是 Kaplan；两列为参数和数据相对计算的指数。" /></figure>
+<span lang="en">Chinchilla · Three methods</span><div><a href="https://cs336.stanford.edu/lectures/lecture_09.pdf#page=46" title="查看英文课件第 46 页（PDF，新标签页）">PPT 46</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=Q15rhEWZPQ4&amp;t=3750" title="从 62:30 打开原片（新标签页，原站可能有声音）" aria-label="从 62:30 打开原片（新标签页，原站可能有声音）"><time>62:30</time></a></span></div></header>
 <div>
 <h4 id="p46-title">先看每行左右两列是不是接近</h4>
 <p>第一行两边各 0.50，第二行 0.49 和 0.51，第三行 0.46 和 0.54。最后一行的差距最大。指数描述预算放大后的变化速度，不是预算金额的百分比分成。</p>
@@ -1097,8 +1096,8 @@ OpenAI 的研究者经由一番计算，提出了这么一个近似关系。先�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="p47-original" title="英文课件第 47 页 · 在左图竖着切，再把胜者的身份带到右边"><img src="assets/slides.local/p47.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 47：左图是不同参数量和训练时域的损失轨迹，中图按计算量标出获胜模型大小，右图标出对应 token 数。" /></figure>
-<span lang="en">Method 1 · Minimum over runs</span><div><a href="https://cs336.stanford.edu/lectures/lecture_09.pdf#page=47" title="查看英文课件第 47 页（PDF，新标签页）">PPT 47</a><span>预览约 63:30</span></div></header>
+<figure class="diagram" id="p47-original" title="英文课件第 47 页 · 在左图竖着切，再把胜者的身份带到右边"><img src="assets/slides/cs336-09-p47.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 47：左图是不同参数量和训练时域的损失轨迹，中图按计算量标出获胜模型大小，右图标出对应 token 数。" /></figure>
+<span lang="en">Method 1 · Minimum over runs</span><div><a href="https://cs336.stanford.edu/lectures/lecture_09.pdf#page=47" title="查看英文课件第 47 页（PDF，新标签页）">PPT 47</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=Q15rhEWZPQ4&amp;t=3810" title="从 63:30 打开原片（新标签页，原站可能有声音）" aria-label="从 63:30 打开原片（新标签页，原站可能有声音）"><time>63:30</time></a></span></div></header>
 <div>
 <h4 id="p47-title">在左图竖着切，再把胜者的身份带到右边</h4>
 <p>给定横轴的一个 FLOPs 值，顺着竖线找到最低的交点。记下这条线属于哪个模型、它走到这里读了多少 token。后两图的点来自这些记录，绿色辅助线是往大预算的预测。</p>
@@ -1119,8 +1118,8 @@ OpenAI 的研究者经由一番计算，提出了这么一个近似关系。先�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="p48-original" title="英文课件第 48 页 · 一条同色的弯线，不是一次训练的全过程"><img src="assets/slides.local/p48.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 48：左边九组同色点各代表一档计算预算下多个模型的终点，中图和右图把各组谷底对应的参数量与 token 数对计算作图。" /></figure>
-<span lang="en">Method 2 · IsoFLOPs</span><div><a href="https://cs336.stanford.edu/lectures/lecture_09.pdf#page=48" title="查看英文课件第 48 页（PDF，新标签页）">PPT 48</a><span>预览约 64:30 · 教室投影</span></div></header>
+<figure class="diagram" id="p48-original" title="英文课件第 48 页 · 一条同色的弯线，不是一次训练的全过程"><img src="assets/slides/cs336-09-p48.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 48：左边九组同色点各代表一档计算预算下多个模型的终点，中图和右图把各组谷底对应的参数量与 token 数对计算作图。" /></figure>
+<span lang="en">Method 2 · IsoFLOPs</span><div><a href="https://cs336.stanford.edu/lectures/lecture_09.pdf#page=48" title="查看英文课件第 48 页（PDF，新标签页）">PPT 48</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=Q15rhEWZPQ4&amp;t=3870" title="从 64:30 打开原片（新标签页，原站可能有声音）" aria-label="从 64:30 打开原片（新标签页，原站可能有声音）"><time>64:30</time></a> · 教室投影</span></div></header>
 <div>
 <h4 id="p48-title">一条同色的弯线，不是一次训练的全过程</h4>
 <p>同预算下向右移动，是模型变大、能读的 token 变少。太小和太大都吃亏，中间才可能有低谷。约 64:30 可从教室投影辨认这一页；64:50 讲者指向左图。</p>
@@ -1143,8 +1142,8 @@ OpenAI 的研究者经由一番计算，提出了这么一个近似关系。先�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="p49-original" title="英文课件第 49 页 · 左边是一张面，右边是从它切下来的曲线"><img src="assets/slides.local/p49.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 49：左图黑色等损失线叠在计算量和模型大小的平面上，蓝线为有效前沿；右图按固定计算量画出拟合切片及实验点。" /></figure>
-<span lang="en">Method 3 · Joint fits</span><div><a href="https://cs336.stanford.edu/lectures/lecture_09.pdf#page=49" title="查看英文课件第 49 页（PDF，新标签页）">PPT 49</a><span>预览约 66:20</span></div></header>
+<figure class="diagram" id="p49-original" title="英文课件第 49 页 · 左边是一张面，右边是从它切下来的曲线"><img src="assets/slides/cs336-09-p49.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 49：左图黑色等损失线叠在计算量和模型大小的平面上，蓝线为有效前沿；右图按固定计算量画出拟合切片及实验点。" /></figure>
+<span lang="en">Method 3 · Joint fits</span><div><a href="https://cs336.stanford.edu/lectures/lecture_09.pdf#page=49" title="查看英文课件第 49 页（PDF，新标签页）">PPT 49</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=Q15rhEWZPQ4&amp;t=3980" title="从 66:20 打开原片（新标签页，原站可能有声音）" aria-label="从 66:20 打开原片（新标签页，原站可能有声音）"><time>66:20</time></a></span></div></header>
 <div>
 <h4 id="p49-title">左边是一张面，右边是从它切下来的曲线</h4>
 <p>沿着同一条等损失线找最靠左的位置，就是达到这种损失最省算力的配置。图注在 Gopher 预算处投影到 40B。右边的虚线来自统一的拟合式，不是各档分别拟合的抛物线。</p>
@@ -1167,8 +1166,8 @@ OpenAI 的研究者经由一番计算，提出了这么一个近似关系。先�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="p50-original" title="英文课件第 50 页 · 小预算处挨得近，远处能差出多大？"><img src="assets/slides.local/p50.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 50：上面重列参数和数据的 0.73、0.27，下面把历史模型的星号和四条趋势叠在同一张图里。" /></figure>
-<span lang="en">Why such a large difference?</span><div><a href="https://cs336.stanford.edu/lectures/lecture_09.pdf#page=50" title="查看英文课件第 50 页（PDF，新标签页）">PPT 50</a><span>预览约 67:20</span></div></header>
+<figure class="diagram" id="p50-original" title="英文课件第 50 页 · 小预算处挨得近，远处能差出多大？"><img src="assets/slides/cs336-09-p50.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 50：上面重列参数和数据的 0.73、0.27，下面把历史模型的星号和四条趋势叠在同一张图里。" /></figure>
+<span lang="en">Why such a large difference?</span><div><a href="https://cs336.stanford.edu/lectures/lecture_09.pdf#page=50" title="查看英文课件第 50 页（PDF，新标签页）">PPT 50</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=Q15rhEWZPQ4&amp;t=4040" title="从 67:20 打开原片（新标签页，原站可能有声音）" aria-label="从 67:20 打开原片（新标签页，原站可能有声音）"><time>67:20</time></a></span></div></header>
 <div>
 <h4 id="p50-title">小预算处挨得近，远处能差出多大？</h4>
 <p>纵轴是最优参数量，不是损失。小尺度上几条线穿过相近区域，向右延伸时，斜率差会不断积累。问题由“选哪条线”转成“哪些实验决定了斜率”。</p>
@@ -1187,8 +1186,8 @@ OpenAI 的研究者经由一番计算，提出了这么一个近似关系。先�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="p51-original" title="英文课件第 51 页 · 顶排连续改两次，底排是两条分支"><img src="assets/slides.local/p51.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 51：上排先复现旧设置，再计入末层 FLOPs，再调整预热；下排分别比较调优化器而不用衰减、用余弦衰减而不另调参。" /></figure>
-<span lang="en">Resolving Discrepancies in Compute-Optimal Scaling of Language Models</span><div><a href="https://cs336.stanford.edu/lectures/lecture_09.pdf#page=51" title="查看英文课件第 51 页（PDF，新标签页）">PPT 51</a><span>预览约 68:40</span></div></header>
+<figure class="diagram" id="p51-original" title="英文课件第 51 页 · 顶排连续改两次，底排是两条分支"><img src="assets/slides/cs336-09-p51.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 51：上排先复现旧设置，再计入末层 FLOPs，再调整预热；下排分别比较调优化器而不用衰减、用余弦衰减而不另调参。" /></figure>
+<span lang="en">Resolving Discrepancies in Compute-Optimal Scaling of Language Models</span><div><a href="https://cs336.stanford.edu/lectures/lecture_09.pdf#page=51" title="查看英文课件第 51 页（PDF，新标签页）">PPT 51</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=Q15rhEWZPQ4&amp;t=4120" title="从 68:40 打开原片（新标签页，原站可能有声音）" aria-label="从 68:40 打开原片（新标签页，原站可能有声音）"><time>68:40</time></a></span></div></header>
 <div>
 <h4 id="p51-title">顶排连续改两次，底排是两条分支</h4>
 <p>沿箭头读，参数指数从约 0.835 变成 0.706、0.602。下面两条路分别得到约 0.497 和 0.571。它们不是同一条线继续连续改两步。右上题名下可读到 Yair Carmon。</p>
@@ -1223,8 +1222,8 @@ Pearce 和 Song 做了另一件很巧的事，根本没训练模型。他们从 
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="p52-original" title="英文课件第 52 页 · 同一批模拟曲线，分两路记账"><img src="assets/slides.local/p52.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 52：左边由拟合式模拟从小到大的训练曲线；上路用总参数与相应计算口径，下路用非嵌入参数；右图比较两段局部趋势。" /></figure>
-<span lang="en">Reconciling Kaplan and Chinchilla scaling laws</span><div><a href="https://cs336.stanford.edu/lectures/lecture_09.pdf#page=52" title="查看英文课件第 52 页（PDF，新标签页）">PPT 52</a><span>预览约 71:40</span></div></header>
+<figure class="diagram" id="p52-original" title="英文课件第 52 页 · 同一批模拟曲线，分两路记账"><img src="assets/slides/cs336-09-p52.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 52：左边由拟合式模拟从小到大的训练曲线；上路用总参数与相应计算口径，下路用非嵌入参数；右图比较两段局部趋势。" /></figure>
+<span lang="en">Reconciling Kaplan and Chinchilla scaling laws</span><div><a href="https://cs336.stanford.edu/lectures/lecture_09.pdf#page=52" title="查看英文课件第 52 页（PDF，新标签页）">PPT 52</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=Q15rhEWZPQ4&amp;t=4300" title="从 71:40 打开原片（新标签页，原站可能有声音）" aria-label="从 71:40 打开原片（新标签页，原站可能有声音）"><time>71:40</time></a></span></div></header>
 <div>
 <h4 id="p52-title">同一批模拟曲线，分两路记账</h4>
 <p>上路拟合指数约 0.51，下路在小尺度附近约 0.78。右图两条直线是在同一条略弯的关系上取不同区间。这里的模拟起点是这项后续研究自己的设定，不是 Chinchilla v1 附录系数表。</p>
@@ -1247,8 +1246,8 @@ Pearce 和 Song 做了另一件很巧的事，根本没训练模型。他们从 
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="p53-original" title="英文课件第 53 页 · 左边看残差，右边看每个参数配多少 token"><img src="assets/slides.local/p53.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 53：左图比较两次拟合的残差分布，右图绿色趋势显著向上，蓝色重拟合趋势带有向外变宽的区间，虚线标出 D/N 约为 20。" /></figure>
-<span lang="en">Revisiting Chinchilla method 3</span><div><a href="https://cs336.stanford.edu/lectures/lecture_09.pdf#page=53" title="查看英文课件第 53 页（PDF，新标签页）">PPT 53</a><span>预览约 72:30</span></div></header>
+<figure class="diagram" id="p53-original" title="英文课件第 53 页 · 左边看残差，右边看每个参数配多少 token"><img src="assets/slides/cs336-09-p53.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 53：左图比较两次拟合的残差分布，右图绿色趋势显著向上，蓝色重拟合趋势带有向外变宽的区间，虚线标出 D/N 约为 20。" /></figure>
+<span lang="en">Revisiting Chinchilla method 3</span><div><a href="https://cs336.stanford.edu/lectures/lecture_09.pdf#page=53" title="查看英文课件第 53 页（PDF，新标签页）">PPT 53</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=Q15rhEWZPQ4&amp;t=4350" title="从 72:30 打开原片（新标签页，原站可能有声音）" aria-label="从 72:30 打开原片（新标签页，原站可能有声音）"><time>72:30</time></a></span></div></header>
 <div>
 <h4 id="p53-title">左边看残差，右边看每个参数配多少 token</h4>
 <p>残差更贴近零说的是对已有点的解释。右图黑点是实际的 Chinchilla 模型。蓝线在附近接近二十，不是所有预算上都水平；向图外推，区间也在扩大。页脚署 Besiroglu 等，2024。</p>
@@ -1277,8 +1276,8 @@ Chinchilla 的故事可以讲到这里。不过你实际要的，可能并不是
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="p54-original" title="英文课件第 54 页 · 服务次数越多，越要看每次能省多少"><img src="assets/slides.local/p54.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 54：页上列出 GPT-3、Chinchilla、LLaMA 65B、Llama 2 70B、Mistral 7B、Llama 3 70B 的训练 token 与参数比。" /></figure>
-<span lang="en">Train-optimal may not be what you want</span><div><a href="https://cs336.stanford.edu/lectures/lecture_09.pdf#page=54" title="查看英文课件第 54 页（PDF，新标签页）">PPT 54</a><span>预览约 74:40</span></div></header>
+<figure class="diagram" id="p54-original" title="英文课件第 54 页 · 服务次数越多，越要看每次能省多少"><img src="assets/slides/cs336-09-p54.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 54：页上列出 GPT-3、Chinchilla、LLaMA 65B、Llama 2 70B、Mistral 7B、Llama 3 70B 的训练 token 与参数比。" /></figure>
+<span lang="en">Train-optimal may not be what you want</span><div><a href="https://cs336.stanford.edu/lectures/lecture_09.pdf#page=54" title="查看英文课件第 54 页（PDF，新标签页）">PPT 54</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=Q15rhEWZPQ4&amp;t=4480" title="从 74:40 打开原片（新标签页，原站可能有声音）" aria-label="从 74:40 打开原片（新标签页，原站可能有声音）"><time>74:40</time></a></span></div></header>
 <div>
 <h4 id="p54-title">服务次数越多，越要看每次能省多少</h4>
 <p>按课件依次为 2、20、22、29、110、215。它们是讲者用来说明选择变化的例子，不是一组控制架构和数据后测得的最优点。底部强调的是预期使用量与前期投入的关系。</p>
@@ -1303,8 +1302,8 @@ Chinchilla 很重要，并不是因为二十比一是什么黄金比例。研究
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="p55-original" title="英文课件第 55 页 · 守住一根预算轴，自由度却可以换"><img src="assets/slides.local/p55.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 55：上排是自回归与扩散模型的等计算切片及前沿，下排是 MoE 稀疏度分别与总量、激活量构成的两张面。" /></figure>
-<span lang="en">IsoFLOPs everywhere</span><div><a href="https://cs336.stanford.edu/lectures/lecture_09.pdf#page=55" title="查看英文课件第 55 页（PDF，新标签页）">PPT 55</a><span>预览约 76:20</span></div></header>
+<figure class="diagram" id="p55-original" title="英文课件第 55 页 · 守住一根预算轴，自由度却可以换"><img src="assets/slides/cs336-09-p55.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 55：上排是自回归与扩散模型的等计算切片及前沿，下排是 MoE 稀疏度分别与总量、激活量构成的两张面。" /></figure>
+<span lang="en">IsoFLOPs everywhere</span><div><a href="https://cs336.stanford.edu/lectures/lecture_09.pdf#page=55" title="查看英文课件第 55 页（PDF，新标签页）">PPT 55</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=Q15rhEWZPQ4&amp;t=4580" title="从 76:20 打开原片（新标签页，原站可能有声音）" aria-label="从 76:20 打开原片（新标签页，原站可能有声音）"><time>76:20</time></a></span></div></header>
 <div>
 <h4 id="p55-title">守住一根预算轴，自由度却可以换</h4>
 <p>上排看同样计算量下哪种模型大小更合适；下排多了稀疏度，可以沿两个方向找低点。图注分别指向 Gulrajani 等（2023）和 Abnar 等（2025）。</p>
@@ -1323,8 +1322,8 @@ Chinchilla 很重要，并不是因为二十比一是什么黄金比例。研究
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="p56-original" title="英文课件第 56 页 · 先选怎么练，再问练多大"><img src="assets/slides.local/p56.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 56：上下两个框分别写着从小实验选优化器、架构和规模，以及在大模型与更多数据间取舍。" /></figure>
-<span lang="en">Scaling laws for models and compute</span><div><a href="https://cs336.stanford.edu/lectures/lecture_09.pdf#page=56" title="查看英文课件第 56 页（PDF，新标签页）">PPT 56</a><span>预览约 76:50</span></div></header>
+<figure class="diagram" id="p56-original" title="英文课件第 56 页 · 先选怎么练，再问练多大"><img src="assets/slides/cs336-09-p56.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 56：上下两个框分别写着从小实验选优化器、架构和规模，以及在大模型与更多数据间取舍。" /></figure>
+<span lang="en">Scaling laws for models and compute</span><div><a href="https://cs336.stanford.edu/lectures/lecture_09.pdf#page=56" title="查看英文课件第 56 页（PDF，新标签页）">PPT 56</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=Q15rhEWZPQ4&amp;t=4610" title="从 76:50 打开原片（新标签页，原站可能有声音）" aria-label="从 76:50 打开原片（新标签页，原站可能有声音）"><time>76:50</time></a></span></div></header>
 <div>
 <h4 id="p56-title">先选怎么练，再问练多大</h4>
 <p>一边是比较候选训练方案，另一边是约束下的资源分配。共同的好处，是不必为每个决定都完整训练一次大模型。</p>
@@ -1339,8 +1338,8 @@ Chinchilla 很重要，并不是因为二十比一是什么黄金比例。研究
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="p57-original" title="英文课件第 57 页 · 带走三个不同的问题"><img src="assets/slides.local/p57.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 57：最后的框里分列数据缩放、模型缩放、把缩放作为预测。" /></figure>
-<span lang="en">Recap · Scaling as prediction</span><div><a href="https://cs336.stanford.edu/lectures/lecture_09.pdf#page=57" title="查看英文课件第 57 页（PDF，新标签页）">PPT 57</a><span>预览约 77:20</span></div></header>
+<figure class="diagram" id="p57-original" title="英文课件第 57 页 · 带走三个不同的问题"><img src="assets/slides/cs336-09-p57.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 57：最后的框里分列数据缩放、模型缩放、把缩放作为预测。" /></figure>
+<span lang="en">Recap · Scaling as prediction</span><div><a href="https://cs336.stanford.edu/lectures/lecture_09.pdf#page=57" title="查看英文课件第 57 页（PDF，新标签页）">PPT 57</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=Q15rhEWZPQ4&amp;t=4640" title="从 77:20 打开原片（新标签页，原站可能有声音）" aria-label="从 77:20 打开原片（新标签页，原站可能有声音）"><time>77:20</time></a></span></div></header>
 <div>
 <h4 id="p57-title">带走三个不同的问题</h4>
 <p>数据量改变时能学多快？缩小试验后能否低成本地选模型？面对一个新问题，继续砸资源有希望解决吗？最后一个问题也要说明预测对应哪种配方和哪段范围。</p>
@@ -1389,4 +1388,4 @@ Chinchilla 很重要，并不是因为二十比一是什么黄金比例。研究
 - **课堂**　[Stanford CS336 Spring 2026 课表](https://cs336.stanford.edu/)，4 月 27 日第 9 讲，Tatsunori Hashimoto。Stanford Online 于 4 月 30 日发布 *Stanford CS336 Language Modeling from Scratch · Spring 2026 · Lecture 9: Scaling Laws*，单片编号 Q15rhEWZPQ4，77:57。依据本片 1,812 条 en-US 字幕按讲述顺序自主译述，合并口头重复。平台归类为非自动识别字幕，不代表逐句听校。
 - **课件**　[学校 PDF](https://cs336.stanford.edu/lectures/lecture_09.pdf) 与[课程仓库固定版](https://github.com/stanford-cs336/lectures/blob/de53a9f979a6ee35f7d13a5e1aadee5ea1afc58e/lecture_09.pdf)字节一致。固定版是 2026 年 9 月 12 日的学期后快照，不保证细节与上课当日一致。页码按 PDF 的 57 个物理页；英文短标题用于辨认，图下小字和明确标注的辨析为编者说明。第 51–53 页是课堂对后续研究的介绍，非 [Chinchilla v1 独立精读](#/c/stanford-cs336-2026/lec/lec09?v=materials)的原版结论。
 - **画面**　对照 YouTube 官方公开预览，320 × 180、间隔 10 秒，片长内 468 个采样位置。57 页均有可辨认的对应画面，其中第 25、48 页依据教室投影辨认，其余有直接课件视图。抽样不能确定每次换页时间、停留时长或全部手势；回翻不重放原图。未核音。页内图是 PDF 渲染，不是视频截图。
-- **权利边界**　未核实录像、字幕、课件及所引原图的公开复制与全文翻译授权。原页仅限本地个人学习，不随公开内容分发；没有原图时可读标题和译注，按页码打开学校原件。本文不是逐字翻译。
+- **课件与译注**　英文课件按页展示，点图放大，点 PPT 页码打开学校的 PDF。正文为课堂译述，图下为中文读图说明，不是逐字译本。

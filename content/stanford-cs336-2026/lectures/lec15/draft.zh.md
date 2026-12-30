@@ -4,7 +4,7 @@ lectureId: lec15
 kind: 按讲述顺序逐段整理的课堂译述，非逐字翻译
 source: Tatsunori Hashimoto · Stanford CS336 Spring 2026 · Lecture 15 · Mid/Post-Training · 5 月 18 日
 video: Stanford Online · 2oH6PWPrYFo · 79:54
-license: 课程录像、字幕、英文讲义和所引图表归原权利人；未核实全文转译或原件公开再分发许可。课件图仅供本机自学。
+license: 课程与英文课件归原作者，所引图表归各自权利人。课堂译述和中文读图说明由本站整理。
 status: 讲述按本片英文字幕定位，画面按官方十秒预览抽样；未核音。65 个物理页各对照一次，4 页局部遮盖。
 ---
 
@@ -19,9 +19,8 @@ main > .max-w-prose:has(.rag-ppt) {max-width:54rem}
 .reading .rag-pair .study-figure {margin:0}
 .reading .rag-pair .figure-open img {width:100%; height:auto; max-height:none; border:1px solid rgb(var(--line)); border-radius:6px}
 .rag-pair .figure-open:focus-visible {outline:2px solid rgb(var(--course)); outline-offset:3px}
-.rag-pair .figure-open > span, .rag-pair .study-figure:has(img[src^="assets/slides.local/"]) {display:none}
-.rag-pair header:has(.figure-open img:not([src^="assets/slides.local/"])) > span {display:none}
-.rag-pair header:has(.figure-open img:not([src^="assets/slides.local/"])) > div::after {content:"点图放大"; margin-left:auto; color:rgb(var(--course))}
+.rag-pair .figure-open > span, .rag-pair header:has(.figure-open) > span {display:none}
+.rag-pair header:has(.figure-open) > div::after {content:"点图放大"; margin-left:auto; color:rgb(var(--course))}
 .reading .rag-pair > div,
 .reading .rag-ppt .slide-copy > :not(.rag-pair) {margin-block:0; padding:.45em 1em; border-inline-start:3px solid rgb(var(--course) / .6); background:rgb(var(--course) / .05)}
 .reading .rag-pair > div {padding-top:.75em}
@@ -42,8 +41,8 @@ main > .max-w-prose:has(.rag-ppt) {max-width:54rem}
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="p01-original" title="英文课件第 1 页 · 预训练结束后，分界线在哪儿？"><img src="assets/slides.local/p01.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 01：第 15 讲题页，把中期训练和后训练并列放在预训练之后。" /></figure>
-<span lang="en">Lecture 15 · After pretraining</span><div><a href="https://cs336.stanford.edu/lectures/lecture_15.pdf#page=1" title="查看英文课件第 1 页（PDF，新标签页）">PPT 01</a><span>预览约 <time class="recording">00:10</time></span></div></header>
+<figure class="diagram" id="p01-original" title="英文课件第 1 页 · 预训练结束后，分界线在哪儿？"><img src="assets/slides/cs336-15-p01.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 01：第 15 讲题页，把中期训练和后训练并列放在预训练之后。" /></figure>
+<span lang="en">Lecture 15 · After pretraining</span><div><a href="https://cs336.stanford.edu/lectures/lecture_15.pdf#page=1" title="查看英文课件第 1 页（PDF，新标签页）">PPT 01</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=2oH6PWPrYFo&amp;t=10" title="从 00:10 打开原片（新标签页，原站可能有声音）" aria-label="从 00:10 打开原片（新标签页，原站可能有声音）"><time>00:10</time></a></span></div></header>
 <div>
 <h4 id="p01-title">预训练结束后，分界线在哪儿？</h4>
 <p>标题给「预训练之后」加了引号。等讲到第 29、30 页，会看到有的指令数据在所谓的基础模型交付以前就进去了。</p>
@@ -58,8 +57,8 @@ main > .max-w-prose:has(.rag-ppt) {max-width:54rem}
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="p02-original" title="英文课件第 2 页 · 能帮写文案，就能照单办事吗？"><img src="assets/slides.local/p02.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 02：左边是文案续写界面，箭头指向右边的问答产品报道；下方分别标有 GPT-3 和 ChatGPT。" /></figure>
-<span lang="en">From GPT-3 to an instruction follower</span><div><a href="https://cs336.stanford.edu/lectures/lecture_15.pdf#page=2" title="查看英文课件第 2 页（PDF，新标签页）">PPT 02</a><span>预览约 <time class="recording">01:30</time></span></div></header>
+<figure class="diagram" id="p02-original" title="英文课件第 2 页 · 能帮写文案，就能照单办事吗？"><img src="assets/slides/cs336-15-p02.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 02：左边是文案续写界面，箭头指向右边的问答产品报道；下方分别标有 GPT-3 和 ChatGPT。" /></figure>
+<span lang="en">From GPT-3 to an instruction follower</span><div><a href="https://cs336.stanford.edu/lectures/lecture_15.pdf#page=2" title="查看英文课件第 2 页（PDF，新标签页）">PPT 02</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=2oH6PWPrYFo&amp;t=90" title="从 01:30 打开原片（新标签页，原站可能有声音）" aria-label="从 01:30 打开原片（新标签页，原站可能有声音）"><time>01:30</time></a></span></div></header>
 <div>
 <h4 id="p02-title">能帮写文案，就能照单办事吗？</h4>
 <p>把两端的使用要求分开。生成几条可供挑选的草稿，偶尔跑题还有人筛；交代一件带约束的事，则希望第一次就按要求完成。页眉用 InstructGPT 指出中间要补的能力。</p>
@@ -80,8 +79,8 @@ main > .max-w-prose:has(.rag-ppt) {max-width:54rem}
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="p03-original" title="英文课件第 3 页 · 把一整套绘图要求一次交给模型"><img src="assets/slides.local/p03.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 03：上半页是一段带数据和绘图细节的请求；下方两组多面板图展示程序输出的不同状态。" /></figure>
-<span lang="en">Instruction following as control</span><div><a href="https://cs336.stanford.edu/lectures/lecture_15.pdf#page=3" title="查看英文课件第 3 页（PDF，新标签页）">PPT 03</a><span>预览约 <time class="recording">02:00</time></span></div></header>
+<figure class="diagram" id="p03-original" title="英文课件第 3 页 · 把一整套绘图要求一次交给模型"><img src="assets/slides/cs336-15-p03.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 03：上半页是一段带数据和绘图细节的请求；下方两组多面板图展示程序输出的不同状态。" /></figure>
+<span lang="en">Instruction following as control</span><div><a href="https://cs336.stanford.edu/lectures/lecture_15.pdf#page=3" title="查看英文课件第 3 页（PDF，新标签页）">PPT 03</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=2oH6PWPrYFo&amp;t=120" title="从 02:00 打开原片（新标签页，原站可能有声音）" aria-label="从 02:00 打开原片（新标签页，原站可能有声音）"><time>02:00</time></a></span></div></header>
 <div>
 <h4 id="p03-title">把一整套绘图要求一次交给模型</h4>
 <p>上方同时指定了数据、子图、平滑和动画等要求。下面不是要比两张图谁更漂亮，而是看同一段指令里这么多条件能否一起落到输出上。课件引自 Bubeck 等人的例子。</p>
@@ -100,8 +99,8 @@ main > .max-w-prose:has(.rag-ppt) {max-width:54rem}
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="p04-original" title="英文课件第 4 页 · 把想看到的行为收成数据"><img src="assets/slides.local/p04.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 04：中间蓝框提出能否收集目标行为，下方依次问样本形态、用法和规模。" /></figure>
-<span lang="en">Tighter control over LM output</span><div><a href="https://cs336.stanford.edu/lectures/lecture_15.pdf#page=4" title="查看英文课件第 4 页（PDF，新标签页）">PPT 04</a><span>预览约 <time class="recording">02:40</time></span></div></header>
+<figure class="diagram" id="p04-original" title="英文课件第 4 页 · 把想看到的行为收成数据"><img src="assets/slides/cs336-15-p04.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 04：中间蓝框提出能否收集目标行为，下方依次问样本形态、用法和规模。" /></figure>
+<span lang="en">Tighter control over LM output</span><div><a href="https://cs336.stanford.edu/lectures/lecture_15.pdf#page=4" title="查看英文课件第 4 页（PDF，新标签页）">PPT 04</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=2oH6PWPrYFo&amp;t=160" title="从 02:40 打开原片（新标签页，原站可能有声音）" aria-label="从 02:40 打开原片（新标签页，原站可能有声音）"><time>02:40</time></a></span></div></header>
 <div>
 <h4 id="p04-title">把想看到的行为收成数据</h4>
 <p>互联网文本容易扩到很大，却不都是合适的助手行为。读下面的三问时，先想一条示范要长什么样，再谈训练方法和需要多少条。</p>
@@ -122,8 +121,8 @@ main > .max-w-prose:has(.rag-ppt) {max-width:54rem}
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="p05-original" title="英文课件第 5 页 · 能读到标注规则，和只知道做过标注"><img src="assets/slides.local/p05.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 05：上半部列出早期摘要和安全研究，下半部区分开放项目和闭源厂商，底部是一段行业报道。" /></figure>
-<span lang="en">What is actually public?</span><div><a href="https://cs336.stanford.edu/lectures/lecture_15.pdf#page=5" title="查看英文课件第 5 页（PDF，新标签页）">PPT 05</a><span>预览约 <time class="recording">04:10</time></span></div></header>
+<figure class="diagram" id="p05-original" title="英文课件第 5 页 · 能读到标注规则，和只知道做过标注"><img src="assets/slides/cs336-15-p05.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 05：上半部列出早期摘要和安全研究，下半部区分开放项目和闭源厂商，底部是一段行业报道。" /></figure>
+<span lang="en">What is actually public?</span><div><a href="https://cs336.stanford.edu/lectures/lecture_15.pdf#page=5" title="查看英文课件第 5 页（PDF，新标签页）">PPT 05</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=2oH6PWPrYFo&amp;t=250" title="从 04:10 打开原片（新标签页，原站可能有声音）" aria-label="从 04:10 打开原片（新标签页，原站可能有声音）"><time>04:10</time></a></span></div></header>
 <div>
 <h4 id="p05-title">能读到标注规则，和只知道做过标注</h4>
 <p>Stiennon 等人的摘要研究和 Bai 等人的 HH 工作留下过具体做法。下方举的是竞争中的个案，不是现在各家标注流程的共同说明书。</p>
@@ -152,8 +151,8 @@ main > .max-w-prose:has(.rag-ppt) {max-width:54rem}
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="p06-original" title="英文课件第 6 页 · 先看红框里的示范"><img src="assets/slides.local/p06.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 06：Ouyang 等人的三列流程，左列收示范并微调，中列收比较并训练奖励模型，右列按奖励更新策略；红框圈住第一列。" /></figure>
-<span lang="en">Imitation before reinforcement</span><div><a href="https://cs336.stanford.edu/lectures/lecture_15.pdf#page=6" title="查看英文课件第 6 页（PDF，新标签页）">PPT 06</a><span>预览约 <time class="recording">06:30</time></span></div></header>
+<figure class="diagram" id="p06-original" title="英文课件第 6 页 · 先看红框里的示范"><img src="assets/slides/cs336-15-p06.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 06：Ouyang 等人的三列流程，左列收示范并微调，中列收比较并训练奖励模型，右列按奖励更新策略；红框圈住第一列。" /></figure>
+<span lang="en">Imitation before reinforcement</span><div><a href="https://cs336.stanford.edu/lectures/lecture_15.pdf#page=6" title="查看英文课件第 6 页（PDF，新标签页）">PPT 06</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=2oH6PWPrYFo&amp;t=390" title="从 06:30 打开原片（新标签页，原站可能有声音）" aria-label="从 06:30 打开原片（新标签页，原站可能有声音）"><time>06:30</time></a></span></div></header>
 <div>
 <h4 id="p06-title">先看红框里的示范</h4>
 <p>课堂说「两部分」，图画了三列。后两列合在一起，才是这里相对于模仿而言的第二部分。稍后第 31 页红框会移到右边。</p>
@@ -168,8 +167,8 @@ main > .max-w-prose:has(.rag-ppt) {max-width:54rem}
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="p07-original" title="英文课件第 7 页 · 别从一张训练循环猜数据"><img src="assets/slides.local/p07.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 07：上面并排放多任务集合和 Open Assistant，下面是两张不同阶段的数据配比图。" /></figure>
-<span lang="en">Ingredients of SFT</span><div><a href="https://cs336.stanford.edu/lectures/lecture_15.pdf#page=7" title="查看英文课件第 7 页（PDF，新标签页）">PPT 07</a><span>预览约 <time class="recording">06:50</time></span></div></header>
+<figure class="diagram" id="p07-original" title="英文课件第 7 页 · 别从一张训练循环猜数据"><img src="assets/slides/cs336-15-p07.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 07：上面并排放多任务集合和 Open Assistant，下面是两张不同阶段的数据配比图。" /></figure>
+<span lang="en">Ingredients of SFT</span><div><a href="https://cs336.stanford.edu/lectures/lecture_15.pdf#page=7" title="查看英文课件第 7 页（PDF，新标签页）">PPT 07</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=2oH6PWPrYFo&amp;t=410" title="从 06:50 打开原片（新标签页，原站可能有声音）" aria-label="从 06:50 打开原片（新标签页，原站可能有声音）"><time>06:50</time></a></span></div></header>
 <div>
 <h4 id="p07-title">别从一张训练循环猜数据</h4>
 <p>上排问一条示范从哪儿来，下排问它在训练过程中什么时候、多频繁地出现。即便都叫 SFT，也不能由名字推出这两项。</p>
@@ -182,8 +181,8 @@ main > .max-w-prose:has(.rag-ppt) {max-width:54rem}
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="p08-original" title="英文课件第 8 页 · 先读样本，再评判收集办法"><img src="assets/slides.local/p08.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 08：浅蓝框中是两个问题：数据里有什么，怎样构造效果好的指令数据。" /></figure>
-<span lang="en">Inside instruction-tuning data</span><div><a href="https://cs336.stanford.edu/lectures/lecture_15.pdf#page=8" title="查看英文课件第 8 页（PDF，新标签页）">PPT 08</a><span>预览约 <time class="recording">07:10</time></span></div></header>
+<figure class="diagram" id="p08-original" title="英文课件第 8 页 · 先读样本，再评判收集办法"><img src="assets/slides/cs336-15-p08.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 08：浅蓝框中是两个问题：数据里有什么，怎样构造效果好的指令数据。" /></figure>
+<span lang="en">Inside instruction-tuning data</span><div><a href="https://cs336.stanford.edu/lectures/lecture_15.pdf#page=8" title="查看英文课件第 8 页（PDF，新标签页）">PPT 08</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=2oH6PWPrYFo&amp;t=430" title="从 07:10 打开原片（新标签页，原站可能有声音）" aria-label="从 07:10 打开原片（新标签页，原站可能有声音）"><time>07:10</time></a></span></div></header>
 <div>
 <h4 id="p08-title">先读样本，再评判收集办法</h4>
 <p>一个数据集可以有几十项任务，却几乎没有人真正想交给助手的提问。下面先把左栏输入和右栏答案一对一读过去。</p>
@@ -202,8 +201,8 @@ main > .max-w-prose:has(.rag-ppt) {max-width:54rem}
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="p09-original" title="英文课件第 9 页 · 八个名字，先分清谁出题、谁作答"><img src="assets/slides.local/p09.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 09：上排从 FLAN、Self-Instruct 到 Alpaca、ShareGPT 与 Vicuna；下排是 Open Assistant、WizardLM、Tülu 3 和 Nemotron。" /></figure>
-<span lang="en">SFT data in the open world</span><div><a href="https://cs336.stanford.edu/lectures/lecture_15.pdf#page=9" title="查看英文课件第 9 页（PDF，新标签页）">PPT 09</a><span>预览约 <time class="recording">09:50</time></span></div></header>
+<figure class="diagram" id="p09-original" title="英文课件第 9 页 · 八个名字，先分清谁出题、谁作答"><img src="assets/slides/cs336-15-p09.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 09：上排从 FLAN、Self-Instruct 到 Alpaca、ShareGPT 与 Vicuna；下排是 Open Assistant、WizardLM、Tülu 3 和 Nemotron。" /></figure>
+<span lang="en">SFT data in the open world</span><div><a href="https://cs336.stanford.edu/lectures/lecture_15.pdf#page=9" title="查看英文课件第 9 页（PDF，新标签页）">PPT 09</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=2oH6PWPrYFo&amp;t=590" title="从 09:50 打开原片（新标签页，原站可能有声音）" aria-label="从 09:50 打开原片（新标签页，原站可能有声音）"><time>09:50</time></a></span></div></header>
 <div>
 <h4 id="p09-title">八个名字，先分清谁出题、谁作答</h4>
 <p>图按项目排列，不是一条谁替代谁的直线。现有任务、真实提问、人工示范和模型生成可以重新组合。看完样本后，13:40 左右画面还会回到这页。</p>
@@ -240,8 +239,8 @@ Self-Instruct 那条路也相当超前。模型一直在变好，有些时候甚
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="p10-original" title="英文课件第 10 页 · 有了正文和主题，就能造一道题 · 局部遮盖"><img src="assets/slides.local/p10.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 10：四行分别要求补邮件主题、选新闻类别、写文章要点、把餐厅字段写成句子；姓名和联系信息已遮盖。 · 局部遮盖" /></figure>
-<span lang="en">FLAN · examples</span><div><a href="https://cs336.stanford.edu/lectures/lecture_15.pdf#page=10" title="查看英文课件第 10 页（PDF，新标签页）">PPT 10</a><span>预览约 <time class="recording">11:50</time> · 局部遮盖</span></div></header>
+<figure class="diagram" id="p10-original" title="英文课件第 10 页 · 有了正文和主题，就能造一道题 · 局部遮盖"><img src="assets/slides/cs336-15-p10.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 10：四行分别要求补邮件主题、选新闻类别、写文章要点、把餐厅字段写成句子；姓名和联系信息已遮盖。 · 局部遮盖" /></figure>
+<span lang="en">FLAN · examples</span><div><a href="https://cs336.stanford.edu/lectures/lecture_15.pdf#page=10" title="查看英文课件第 10 页（PDF，新标签页）">PPT 10</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=2oH6PWPrYFo&amp;t=710" title="从 11:50 打开原片（新标签页，原站可能有声音）" aria-label="从 11:50 打开原片（新标签页，原站可能有声音）"><time>11:50</time></a> · 局部遮盖</span></div></header>
 <div>
 <h4 id="p10-title">有了正文和主题，就能造一道题</h4>
 <p>第一行的任务说明在邮件末尾，答案栏来自原有主题。第三行左侧是有省略的海牙游记，右侧却是很短的历史和艺术要点。表中省略了部分原文，不能光凭这幅截取图判定每个细节为假。已遮去邮件姓名、电话和邮箱等联系信息。</p>
@@ -270,8 +269,8 @@ Self-Instruct 那条路也相当超前。模型一直在变好，有些时候甚
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="p11-original" title="英文课件第 11 页 · 三条建议、一个定义和一段程序"><img src="assets/slides.local/p11.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 11：同一表格里有健康建议、解释算法和计算列表均值三种问法，输出按问题切换列表、解释和代码。" /></figure>
-<span lang="en">Alpaca · examples</span><div><a href="https://cs336.stanford.edu/lectures/lecture_15.pdf#page=11" title="查看英文课件第 11 页（PDF，新标签页）">PPT 11</a><span>预览约 <time class="recording">15:10</time></span></div></header>
+<figure class="diagram" id="p11-original" title="英文课件第 11 页 · 三条建议、一个定义和一段程序"><img src="assets/slides/cs336-15-p11.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 11：同一表格里有健康建议、解释算法和计算列表均值三种问法，输出按问题切换列表、解释和代码。" /></figure>
+<span lang="en">Alpaca · examples</span><div><a href="https://cs336.stanford.edu/lectures/lecture_15.pdf#page=11" title="查看英文课件第 11 页（PDF，新标签页）">PPT 11</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=2oH6PWPrYFo&amp;t=910" title="从 15:10 打开原片（新标签页，原站可能有声音）" aria-label="从 15:10 打开原片（新标签页，原站可能有声音）"><time>15:10</time></a></span></div></header>
 <div>
 <h4 id="p11-title">三条建议、一个定义和一段程序</h4>
 <p>第三行很适合检查细节：4、3、6、10、8 加起来是 31，除以 5 应得 6.2，页上输出注释却是 6.4。能模仿程序回答的样貌，和程序或注释可信，是两件事。</p>
@@ -292,8 +291,8 @@ Self-Instruct 那条路也相当超前。模型一直在变好，有些时候甚
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="p12-original" title="英文课件第 12 页 · 谁来替一个开放项目写长回答？"><img src="assets/slides.local/p12.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 12：上方请解释劳动市场的买方垄断并列出研究，下方请推荐小学生能做的低成本科学项目。" /></figure>
-<span lang="en">OpenAssistant · examples</span><div><a href="https://cs336.stanford.edu/lectures/lecture_15.pdf#page=12" title="查看英文课件第 12 页（PDF，新标签页）">PPT 12</a><span>预览约 <time class="recording">16:10</time></span></div></header>
+<figure class="diagram" id="p12-original" title="英文课件第 12 页 · 谁来替一个开放项目写长回答？"><img src="assets/slides/cs336-15-p12.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 12：上方请解释劳动市场的买方垄断并列出研究，下方请推荐小学生能做的低成本科学项目。" /></figure>
+<span lang="en">OpenAssistant · examples</span><div><a href="https://cs336.stanford.edu/lectures/lecture_15.pdf#page=12" title="查看英文课件第 12 页（PDF，新标签页）">PPT 12</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=2oH6PWPrYFo&amp;t=970" title="从 16:10 打开原片（新标签页，原站可能有声音）" aria-label="从 16:10 打开原片（新标签页，原站可能有声音）"><time>16:10</time></a></span></div></header>
 <div>
 <h4 id="p12-title">谁来替一个开放项目写长回答？</h4>
 <p>这里不只是标签变长了。上例要求解释概念、举例、给文献，下例要考虑年龄、花费和趣味。右栏需要有人作出多项具体判断。稍后第 19 页会把第一行放大。</p>
@@ -312,8 +311,8 @@ Open Assistant 就是在这个背景下做的大型众包尝试。志愿者想�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="p13-original" title="英文课件第 13 页 · 动作本身也有人示范"><img src="assets/slides.local/p13.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 13：两行编程问题右边都有 assistant 的话和 tool_calls；一行出现技能调用，另一行是带进度的待办条目。" /></figure>
-<span lang="en">Nemotron-SFT-OpenCode-v1</span><div><a href="https://cs336.stanford.edu/lectures/lecture_15.pdf#page=13" title="查看英文课件第 13 页（PDF，新标签页）">PPT 13</a><span>预览约 <time class="recording">16:50</time></span></div></header>
+<figure class="diagram" id="p13-original" title="英文课件第 13 页 · 动作本身也有人示范"><img src="assets/slides/cs336-15-p13.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 13：两行编程问题右边都有 assistant 的话和 tool_calls；一行出现技能调用，另一行是带进度的待办条目。" /></figure>
+<span lang="en">Nemotron-SFT-OpenCode-v1</span><div><a href="https://cs336.stanford.edu/lectures/lecture_15.pdf#page=13" title="查看英文课件第 13 页（PDF，新标签页）">PPT 13</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=2oH6PWPrYFo&amp;t=1010" title="从 16:50 打开原片（新标签页，原站可能有声音）" aria-label="从 16:50 打开原片（新标签页，原站可能有声音）"><time>16:50</time></a></span></div></header>
 <div>
 <h4 id="p13-title">动作本身也有人示范</h4>
 <p>上例问两种异步写法，下例问计算器的数值类型。看回答右栏：除了要说什么，还列了函数名、参数和任务状态。它是示范记录，并不是课上真的运行了这些工具。</p>
@@ -334,8 +333,8 @@ Open Assistant 就是在这个背景下做的大型众包尝试。志愿者想�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="p14-original" title="英文课件第 14 页 · 把三种变化拆开"><img src="assets/slides.local/p14.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 14：课件分别标出对话感、细节和工具使用，以 FLAN 和 OASST 作对照。" /></figure>
-<span lang="en">Chat, detail and actions</span><div><a href="https://cs336.stanford.edu/lectures/lecture_15.pdf#page=14" title="查看英文课件第 14 页（PDF，新标签页）">PPT 14</a><span>预览约 <time class="recording">18:50</time></span></div></header>
+<figure class="diagram" id="p14-original" title="英文课件第 14 页 · 把三种变化拆开"><img src="assets/slides/cs336-15-p14.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 14：课件分别标出对话感、细节和工具使用，以 FLAN 和 OASST 作对照。" /></figure>
+<span lang="en">Chat, detail and actions</span><div><a href="https://cs336.stanford.edu/lectures/lecture_15.pdf#page=14" title="查看英文课件第 14 页（PDF，新标签页）">PPT 14</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=2oH6PWPrYFo&amp;t=1130" title="从 18:50 打开原片（新标签页，原站可能有声音）" aria-label="从 18:50 打开原片（新标签页，原站可能有声音）"><time>18:50</time></a></span></div></header>
 <div>
 <h4 id="p14-title">把三种变化拆开</h4>
 <p>长和像人说话不完全是一回事，细节多也不说明细节对。工具使用还额外规定了一套动作接口。换一份数据，三者可能一起变动。</p>
@@ -356,8 +355,8 @@ Open Assistant 就是在这个背景下做的大型众包尝试。志愿者想�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="p15-original" title="英文课件第 15 页 · 显眼的是格式，没那么显眼的是边界"><img src="assets/slides.local/p15.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 15：蓝框将长度、列表、文献和复杂知识，与规模和安全并列。" /></figure>
-<span lang="en">What varies between datasets?</span><div><a href="https://cs336.stanford.edu/lectures/lecture_15.pdf#page=15" title="查看英文课件第 15 页（PDF，新标签页）">PPT 15</a><span>预览约 <time class="recording">19:10</time></span></div></header>
+<figure class="diagram" id="p15-original" title="英文课件第 15 页 · 显眼的是格式，没那么显眼的是边界"><img src="assets/slides/cs336-15-p15.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 15：蓝框将长度、列表、文献和复杂知识，与规模和安全并列。" /></figure>
+<span lang="en">What varies between datasets?</span><div><a href="https://cs336.stanford.edu/lectures/lecture_15.pdf#page=15" title="查看英文课件第 15 页（PDF，新标签页）">PPT 15</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=2oH6PWPrYFo&amp;t=1150" title="从 19:10 打开原片（新标签页，原站可能有声音）" aria-label="从 19:10 打开原片（新标签页，原站可能有声音）"><time>19:10</time></a></span></div></header>
 <div>
 <h4 id="p15-title">显眼的是格式，没那么显眼的是边界</h4>
 <p>只看一条回答，能看到分点和细节；看不见的是这种回答出现多少次、哪些请求会收到另一类示范。后两项要回到采样和标注过程去问。</p>
@@ -374,8 +373,8 @@ Open Assistant 就是在这个背景下做的大型众包尝试。志愿者想�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="p16-original" title="英文课件第 16 页 · 同一列里的 31.2、212.5 和 357.8"><img src="assets/slides.local/p16.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 16：Wang 等人的统计表按数据集列样本数、平均轮数、提示和回答长度。" /></figure>
-<span lang="en">Style and response length</span><div><a href="https://cs336.stanford.edu/lectures/lecture_15.pdf#page=16" title="查看英文课件第 16 页（PDF，新标签页）">PPT 16</a><span>预览约 <time class="recording">19:50</time></span></div></header>
+<figure class="diagram" id="p16-original" title="英文课件第 16 页 · 同一列里的 31.2、212.5 和 357.8"><img src="assets/slides/cs336-15-p16.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 16：Wang 等人的统计表按数据集列样本数、平均轮数、提示和回答长度。" /></figure>
+<span lang="en">Style and response length</span><div><a href="https://cs336.stanford.edu/lectures/lecture_15.pdf#page=16" title="查看英文课件第 16 页（PDF，新标签页）">PPT 16</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=2oH6PWPrYFo&amp;t=1190" title="从 19:50 打开原片（新标签页，原站可能有声音）" aria-label="从 19:50 打开原片（新标签页，原站可能有声音）"><time>19:50</time></a></span></div></header>
 <div>
 <h4 id="p16-title">同一列里的 31.2、212.5 和 357.8</h4>
 <p>读最右一列，FLAN V2 是 31.2，Open Assistant 1 是 212.5，ShareGPT 是 357.8。再往左看，平均轮数也从 1.0 变成 1.6、3.2。不能把整段差距都归给一种语气。</p>
@@ -390,8 +389,8 @@ Open Assistant 就是在这个背景下做的大型众包尝试。志愿者想�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="p17-original" title="英文课件第 17 页 · 先找五成，再看点落在哪边"><img src="assets/slides.local/p17.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 17：上图沿横轴读选列表的比例，下图沿横轴读选更长回答的比例；颜色和点形区分不同评委。" /></figure>
-<span lang="en">Preferences for lists and longer answers</span><div><a href="https://cs336.stanford.edu/lectures/lecture_15.pdf#page=17" title="查看英文课件第 17 页（PDF，新标签页）">PPT 17</a><span>预览约 <time class="recording">20:20</time></span></div></header>
+<figure class="diagram" id="p17-original" title="英文课件第 17 页 · 先找五成，再看点落在哪边"><img src="assets/slides/cs336-15-p17.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 17：上图沿横轴读选列表的比例，下图沿横轴读选更长回答的比例；颜色和点形区分不同评委。" /></figure>
+<span lang="en">Preferences for lists and longer answers</span><div><a href="https://cs336.stanford.edu/lectures/lecture_15.pdf#page=17" title="查看英文课件第 17 页（PDF，新标签页）">PPT 17</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=2oH6PWPrYFo&amp;t=1220" title="从 20:20 打开原片（新标签页，原站可能有声音）" aria-label="从 20:20 打开原片（新标签页，原站可能有声音）"><time>20:20</time></a></span></div></header>
 <div>
 <h4 id="p17-title">先找五成，再看点落在哪边</h4>
 <p>这是成对选择的倾向，不是对事实核查的得分。两图的横轴范围不同。下图有些点还在五成左侧，不是每一位人类或每一种模型都偏长。</p>
@@ -412,8 +411,8 @@ Open Assistant 就是在这个背景下做的大型众包尝试。志愿者想�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="p18-original" title="英文课件第 18 页 · 沿同一行从开放偏好读回标准任务"><img src="assets/slides.local/p18.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 18：多列基准比较不同数据微调后的表现，右侧包括 AlpacaEval 胜率和平均分。" /></figure>
-<span lang="en">Preferences versus benchmarks</span><div><a href="https://cs336.stanford.edu/lectures/lecture_15.pdf#page=18" title="查看英文课件第 18 页（PDF，新标签页）">PPT 18</a><span>预览约 <time class="recording">21:20</time></span></div></header>
+<figure class="diagram" id="p18-original" title="英文课件第 18 页 · 沿同一行从开放偏好读回标准任务"><img src="assets/slides/cs336-15-p18.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 18：多列基准比较不同数据微调后的表现，右侧包括 AlpacaEval 胜率和平均分。" /></figure>
+<span lang="en">Preferences versus benchmarks</span><div><a href="https://cs336.stanford.edu/lectures/lecture_15.pdf#page=18" title="查看英文课件第 18 页（PDF，新标签页）">PPT 18</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=2oH6PWPrYFo&amp;t=1280" title="从 21:20 打开原片（新标签页，原站可能有声音）" aria-label="从 21:20 打开原片（新标签页，原站可能有声音）"><time>21:20</time></a></span></div></header>
 <div>
 <h4 id="p18-title">沿同一行从开放偏好读回标准任务</h4>
 <p>例如 ShareGPT 和 FLAN V2 的 AlpacaEval 是 70.5 和 3.2；看 MMLU 却是 49.3 和 50.6，顺序还换了。颜色是对原模型的变化，不是所有列都用同一种评分规则。</p>
@@ -432,8 +431,8 @@ Open Assistant 就是在这个背景下做的大型众包尝试。志愿者想�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="p19-original" title="英文课件第 19 页 · 同一串词既是知识，也是模板"><img src="assets/slides.local/p19.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 19：放大买方垄断问题的回答，文末加粗了 Bivens 与 Mishel 的书目，下面列出两种学习信号。" /></figure>
-<span lang="en">References and factuality</span><div><a href="https://cs336.stanford.edu/lectures/lecture_15.pdf#page=19" title="查看英文课件第 19 页（PDF，新标签页）">PPT 19</a><span>预览约 <time class="recording">22:30</time></span></div></header>
+<figure class="diagram" id="p19-original" title="英文课件第 19 页 · 同一串词既是知识，也是模板"><img src="assets/slides/cs336-15-p19.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 19：放大买方垄断问题的回答，文末加粗了 Bivens 与 Mishel 的书目，下面列出两种学习信号。" /></figure>
+<span lang="en">References and factuality</span><div><a href="https://cs336.stanford.edu/lectures/lecture_15.pdf#page=19" title="查看英文课件第 19 页（PDF，新标签页）">PPT 19</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=2oH6PWPrYFo&amp;t=1350" title="从 22:30 打开原片（新标签页，原站可能有声音）" aria-label="从 22:30 打开原片（新标签页，原站可能有声音）"><time>22:30</time></a></span></div></header>
 <div>
 <h4 id="p19-title">同一串词既是知识，也是模板</h4>
 <p>一条路径记作者、篇名等具体搭配，另一条路径只记得「被要求提供研究时要排一份书目」。后一条即使很熟，也不能证明前一条可靠，更不自动说明论文支持这段论证。姓名按图读取。</p>
@@ -454,8 +453,8 @@ Open Assistant 就是在这个背景下做的大型众包尝试。志愿者想�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="p20-original" title="英文课件第 20 页 · 训练得更熟，另一条曲线却回头了"><img src="assets/slides.local/p20.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 20：左侧为 Schulman 关于模仿与幻觉的示意，右侧为 Gekhman 等人的已知与未知事实训练曲线及开发集曲线。" /></figure>
-<span lang="en">Knowledge extraction and alignment</span><div><a href="https://cs336.stanford.edu/lectures/lecture_15.pdf#page=20" title="查看英文课件第 20 页（PDF，新标签页）">PPT 20</a><span>预览约 <time class="recording">23:40</time></span></div></header>
+<figure class="diagram" id="p20-original" title="英文课件第 20 页 · 训练得更熟，另一条曲线却回头了"><img src="assets/slides/cs336-15-p20.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 20：左侧为 Schulman 关于模仿与幻觉的示意，右侧为 Gekhman 等人的已知与未知事实训练曲线及开发集曲线。" /></figure>
+<span lang="en">Knowledge extraction and alignment</span><div><a href="https://cs336.stanford.edu/lectures/lecture_15.pdf#page=20" title="查看英文课件第 20 页（PDF，新标签页）">PPT 20</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=2oH6PWPrYFo&amp;t=1420" title="从 23:40 打开原片（新标签页，原站可能有声音）" aria-label="从 23:40 打开原片（新标签页，原站可能有声音）"><time>23:40</time></a></span></div></header>
 <div>
 <h4 id="p20-title">训练得更熟，另一条曲线却回头了</h4>
 <p>看右边的虚线附近。上图已知事实很快就学到很高，未知事实还在慢慢往上爬；下方开发集表现却在较早处见顶，之后变差。两条训练曲线上升不等于未见问题都答得更好。</p>
@@ -474,8 +473,8 @@ John Schulman 从另一个角度说，这正是需要强化学习的原因。你
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="p21-original" title="英文课件第 21 页 · 想让它知道，还是想让它懂得何时开口？"><img src="assets/slides.local/p21.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 21：三点小结依次谈尾部知识、依正确性反馈的可能性，以及存储和提取知识的区别。" /></figure>
-<span lang="en">When knowledge and alignment come apart</span><div><a href="https://cs336.stanford.edu/lectures/lecture_15.pdf#page=21" title="查看英文课件第 21 页（PDF，新标签页）">PPT 21</a><span>预览约 <time class="recording">24:50</time></span></div></header>
+<figure class="diagram" id="p21-original" title="英文课件第 21 页 · 想让它知道，还是想让它懂得何时开口？"><img src="assets/slides/cs336-15-p21.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 21：三点小结依次谈尾部知识、依正确性反馈的可能性，以及存储和提取知识的区别。" /></figure>
+<span lang="en">When knowledge and alignment come apart</span><div><a href="https://cs336.stanford.edu/lectures/lecture_15.pdf#page=21" title="查看英文课件第 21 页（PDF，新标签页）">PPT 21</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=2oH6PWPrYFo&amp;t=1490" title="从 24:50 打开原片（新标签页，原站可能有声音）" aria-label="从 24:50 打开原片（新标签页，原站可能有声音）"><time>24:50</time></a></span></div></header>
 <div>
 <h4 id="p21-title">想让它知道，还是想让它懂得何时开口？</h4>
 <p>第一条保留「未必」：即使用户真会问这些冷门知识，也未必适合直接把它们都写进微调示范。第二条只说按回答的对错给反馈可能有帮助。它能否让模型更会选择何时作答，要看第三条所问的内部知识是否存在、能否调得出来。</p>
@@ -514,8 +513,8 @@ John Schulman 从另一个角度说，这正是需要强化学习的原因。你
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="p22-original" title="英文课件第 22 页 · 实际部署面对的不只是答错题 · 局部遮盖"><img src="assets/slides.local/p22.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 22：左边按环节拆开误导性信息的风险，右边列出诈骗和垃圾消息一类滥用，具体欺诈消息已遮盖。 · 局部遮盖" /></figure>
-<span lang="en">Safety for deployed assistants</span><div><a href="https://cs336.stanford.edu/lectures/lecture_15.pdf#page=22" title="查看英文课件第 22 页（PDF，新标签页）">PPT 22</a><span>预览约 <time class="recording">28:50</time> · 局部遮盖</span></div></header>
+<figure class="diagram" id="p22-original" title="英文课件第 22 页 · 实际部署面对的不只是答错题 · 局部遮盖"><img src="assets/slides/cs336-15-p22.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 22：左边按环节拆开误导性信息的风险，右边列出诈骗和垃圾消息一类滥用，具体欺诈消息已遮盖。 · 局部遮盖" /></figure>
+<span lang="en">Safety for deployed assistants</span><div><a href="https://cs336.stanford.edu/lectures/lecture_15.pdf#page=22" title="查看英文课件第 22 页（PDF，新标签页）">PPT 22</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=2oH6PWPrYFo&amp;t=1730" title="从 28:50 打开原片（新标签页，原站可能有声音）" aria-label="从 28:50 打开原片（新标签页，原站可能有声音）"><time>28:50</time></a> · 局部遮盖</span></div></header>
 <div>
 <h4 id="p22-title">实际部署面对的不只是答错题</h4>
 <p>左栏区分行动者、行为和内容等层面；右栏提醒，同一种写作能力也能被滥用。原例中的欺诈请求与消息正文已遮盖。讨论的是何时需要阻止协助，不是如何构造这类消息。</p>
@@ -534,8 +533,8 @@ John Schulman 从另一个角度说，这正是需要强化学习的原因。你
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="p23-original" title="英文课件第 23 页 · 纵轴想压低，横轴也不想变大"><img src="assets/slides.local/p23.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 23：安全数据讨论旁的散点折线，横轴是误拒率，纵轴是违规率；圆点和方点分属 Llama 3 的 8B 与 70B。" /></figure>
-<span lang="en">Safety SFT in the wild</span><div><a href="https://cs336.stanford.edu/lectures/lecture_15.pdf#page=23" title="查看英文课件第 23 页（PDF，新标签页）">PPT 23</a><span>预览约 <time class="recording">29:40</time></span></div></header>
+<figure class="diagram" id="p23-original" title="英文课件第 23 页 · 纵轴想压低，横轴也不想变大"><img src="assets/slides/cs336-15-p23.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 23：安全数据讨论旁的散点折线，横轴是误拒率，纵轴是违规率；圆点和方点分属 Llama 3 的 8B 与 70B。" /></figure>
+<span lang="en">Safety SFT in the wild</span><div><a href="https://cs336.stanford.edu/lectures/lecture_15.pdf#page=23" title="查看英文课件第 23 页（PDF，新标签页）">PPT 23</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=2oH6PWPrYFo&amp;t=1780" title="从 29:40 打开原片（新标签页，原站可能有声音）" aria-label="从 29:40 打开原片（新标签页，原站可能有声音）"><time>29:40</time></a></span></div></header>
 <div>
 <h4 id="p23-title">纵轴想压低，横轴也不想变大</h4>
 <p>每个点是一种安全与帮助性数据的混合。左下角两种错误都少。最左的点并不低：只追求少误拒，违规可能很多。页脚给 Llama 2 的数量是带问号的粗估，不是右图两个模型的训练样本数。</p>
@@ -558,8 +557,8 @@ John Schulman 从另一个角度说，这正是需要强化学习的原因。你
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="p24-original" title="英文课件第 24 页 · 同一块表里有三行，五万究竟指什么？"><img src="assets/slides.local/p24.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 24：Tülu 3 题名下方截出安全与不照办的数据表，列出 CoCoNot、WildJailbreak 和 WildGuardMix。" /></figure>
-<span lang="en">Tülu 3 · safety and non-compliance</span><div><a href="https://cs336.stanford.edu/lectures/lecture_15.pdf#page=24" title="查看英文课件第 24 页（PDF，新标签页）">PPT 24</a><span>预览约 <time class="recording">30:50</time></span></div></header>
+<figure class="diagram" id="p24-original" title="英文课件第 24 页 · 同一块表里有三行，五万究竟指什么？"><img src="assets/slides/cs336-15-p24.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 24：Tülu 3 题名下方截出安全与不照办的数据表，列出 CoCoNot、WildJailbreak 和 WildGuardMix。" /></figure>
+<span lang="en">Tülu 3 · safety and non-compliance</span><div><a href="https://cs336.stanford.edu/lectures/lecture_15.pdf#page=24" title="查看英文课件第 24 页（PDF，新标签页）">PPT 24</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=2oH6PWPrYFo&amp;t=1850" title="从 30:50 打开原片（新标签页，原站可能有声音）" aria-label="从 30:50 打开原片（新标签页，原站可能有声音）"><time>30:50</time></a></span></div></header>
 <div>
 <h4 id="p24-title">同一块表里有三行，五万究竟指什么？</h4>
 <p>三行中后两行都能看到 50,000，右端又各有 26,356，第一行是 10,983。截表没有列头。不能把这些列相加当作训练曝光数，也不要把口头的量级当作精确总量。字幕里像「two or three」的读法按标题辨为 Tülu 3。</p>
@@ -572,8 +571,8 @@ John Schulman 从另一个角度说，这正是需要强化学习的原因。你
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="p25-original" title="英文课件第 25 页 · 从真实使用发现该补哪一种示范 · 局部遮盖"><img src="assets/slides.local/p25.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 25：上方是 WildChat，左下是不同不照办情形的分类，右下为从日志抽取情境的示意，具体对抗样例已遮盖。 · 局部遮盖" /></figure>
-<span lang="en">From user scenarios to safety data</span><div><a href="https://cs336.stanford.edu/lectures/lecture_15.pdf#page=25" title="查看英文课件第 25 页（PDF，新标签页）">PPT 25</a><span>预览约 <time class="recording">31:20</time> · 局部遮盖</span></div></header>
+<figure class="diagram" id="p25-original" title="英文课件第 25 页 · 从真实使用发现该补哪一种示范 · 局部遮盖"><img src="assets/slides/cs336-15-p25.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 25：上方是 WildChat，左下是不同不照办情形的分类，右下为从日志抽取情境的示意，具体对抗样例已遮盖。 · 局部遮盖" /></figure>
+<span lang="en">From user scenarios to safety data</span><div><a href="https://cs336.stanford.edu/lectures/lecture_15.pdf#page=25" title="查看英文课件第 25 页（PDF，新标签页）">PPT 25</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=2oH6PWPrYFo&amp;t=1880" title="从 31:20 打开原片（新标签页，原站可能有声音）" aria-label="从 31:20 打开原片（新标签页，原站可能有声音）"><time>31:20</time></a> · 局部遮盖</span></div></header>
 <div>
 <h4 id="p25-title">从真实使用发现该补哪一种示范</h4>
 <p>左图把前提有误、信息不足、请求越界等情形分开。并非所有「不照做」都该回一句拒绝，有时需要纠正前提或说明限制。右下涉及具体越狱话术的部分已遮盖，只保留图的位置与说明。</p>
@@ -594,8 +593,8 @@ John Schulman 从另一个角度说，这正是需要强化学习的原因。你
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="p26-original" title="英文课件第 26 页 · 按颜色找五百条，别把纵轴读成百分比"><img src="assets/slides.local/p26.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 26：四组柱子分别对应不同安全评测，图例标添加的数据量，纵轴为平均分。" /></figure>
-<span lang="en">Safety tuning with little data</span><div><a href="https://cs336.stanford.edu/lectures/lecture_15.pdf#page=26" title="查看英文课件第 26 页（PDF，新标签页）">PPT 26</a><span>预览约 <time class="recording">32:30</time></span></div></header>
+<figure class="diagram" id="p26-original" title="英文课件第 26 页 · 按颜色找五百条，别把纵轴读成百分比"><img src="assets/slides/cs336-15-p26.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 26：四组柱子分别对应不同安全评测，图例标添加的数据量，纵轴为平均分。" /></figure>
+<span lang="en">Safety tuning with little data</span><div><a href="https://cs336.stanford.edu/lectures/lecture_15.pdf#page=26" title="查看英文课件第 26 页（PDF，新标签页）">PPT 26</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=2oH6PWPrYFo&amp;t=1950" title="从 32:30 打开原片（新标签页，原站可能有声音）" aria-label="从 32:30 打开原片（新标签页，原站可能有声音）"><time>32:30</time></a></span></div></header>
 <div>
 <h4 id="p26-title">按颜色找五百条，别把纵轴读成百分比</h4>
 <p>在同一组里比较没有追加样本和追加约五百条的柱子，多组都明显下降。各组之后的走势不同，有的还会继续降。这里是特定量表的均分，不是部署中每一百次请求的漏拒次数。</p>
@@ -618,8 +617,8 @@ John Schulman 从另一个角度说，这正是需要强化学习的原因。你
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="p27-original" title="英文课件第 27 页 · 容易引导、容易泛化错、还有长尾"><img src="assets/slides.local/p27.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 27：三条判断分别讨论调出已有行为、正确数据的副作用和少量示范与长尾的关系。" /></figure>
-<span lang="en">SFT data · putting it together</span><div><a href="https://cs336.stanford.edu/lectures/lecture_15.pdf#page=27" title="查看英文课件第 27 页（PDF，新标签页）">PPT 27</a><span>预览约 <time class="recording">34:10</time></span></div></header>
+<figure class="diagram" id="p27-original" title="英文课件第 27 页 · 容易引导、容易泛化错、还有长尾"><img src="assets/slides/cs336-15-p27.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 27：三条判断分别讨论调出已有行为、正确数据的副作用和少量示范与长尾的关系。" /></figure>
+<span lang="en">SFT data · putting it together</span><div><a href="https://cs336.stanford.edu/lectures/lecture_15.pdf#page=27" title="查看英文课件第 27 页（PDF，新标签页）">PPT 27</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=2oH6PWPrYFo&amp;t=2050" title="从 34:10 打开原片（新标签页，原站可能有声音）" aria-label="从 34:10 打开原片（新标签页，原站可能有声音）"><time>34:10</time></a></span></div></header>
 <div>
 <h4 id="p27-title">容易引导、容易泛化错、还有长尾</h4>
 <p>把三条并起来读。「已有」是一种解释，并非先验可查的标签；「少」指改变总体倾向可能所需的数量，不是覆盖每个边缘情况的数量。下一问正好追究第一条的依据。</p>
@@ -652,8 +651,8 @@ SFT 得到的是很密的示范监督；RL 这边，监督跟策略自己做出�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="p28-original" title="英文课件第 28 页 · 看惯了的训练循环里找不到数据选择的答案"><img src="assets/slides.local/p28.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 28：中间的示例依次取批、计算损失、反传、更新参数与学习率，底部问如果资源很多怎么办。" /></figure>
-<span lang="en">How to fine-tune</span><div><a href="https://cs336.stanford.edu/lectures/lecture_15.pdf#page=28" title="查看英文课件第 28 页（PDF，新标签页）">PPT 28</a><span>预览约 <time class="recording">36:10</time></span></div></header>
+<figure class="diagram" id="p28-original" title="英文课件第 28 页 · 看惯了的训练循环里找不到数据选择的答案"><img src="assets/slides/cs336-15-p28.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 28：中间的示例依次取批、计算损失、反传、更新参数与学习率，底部问如果资源很多怎么办。" /></figure>
+<span lang="en">How to fine-tune</span><div><a href="https://cs336.stanford.edu/lectures/lecture_15.pdf#page=28" title="查看英文课件第 28 页（PDF，新标签页）">PPT 28</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=2oH6PWPrYFo&amp;t=2170" title="从 36:10 打开原片（新标签页，原站可能有声音）" aria-label="从 36:10 打开原片（新标签页，原站可能有声音）"><time>36:10</time></a></span></div></header>
 <div>
 <h4 id="p28-title">看惯了的训练循环里找不到数据选择的答案</h4>
 <p>代码片段展示常规更新，没有规定哪种请求该采多少，也不能单凭这页判断提示词算不算损失。接下来的变化发生在什么阶段喂什么数据。</p>
@@ -670,8 +669,8 @@ SFT 得到的是很密的示范监督；RL 这边，监督跟策略自己做出�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="p29-original" title="英文课件第 29 页 · 不是把原来两段直接熔成一段"><img src="assets/slides.local/p29.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 29：蓝框分三步：先用常规预训练语料，再掺入指令样本，最后仍有一轮短的专门微调。" /></figure>
-<span lang="en">Mixing instruction data into pretraining</span><div><a href="https://cs336.stanford.edu/lectures/lecture_15.pdf#page=29" title="查看英文课件第 29 页（PDF，新标签页）">PPT 29</a><span>预览约 <time class="recording">36:40</time></span></div></header>
+<figure class="diagram" id="p29-original" title="英文课件第 29 页 · 不是把原来两段直接熔成一段"><img src="assets/slides/cs336-15-p29.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 29：蓝框分三步：先用常规预训练语料，再掺入指令样本，最后仍有一轮短的专门微调。" /></figure>
+<span lang="en">Mixing instruction data into pretraining</span><div><a href="https://cs336.stanford.edu/lectures/lecture_15.pdf#page=29" title="查看英文课件第 29 页（PDF，新标签页）">PPT 29</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=2oH6PWPrYFo&amp;t=2200" title="从 36:40 打开原片（新标签页，原站可能有声音）" aria-label="从 36:40 打开原片（新标签页，原站可能有声音）"><time>36:40</time></a></span></div></header>
 <div>
 <h4 id="p29-title">不是把原来两段直接熔成一段</h4>
 <p>第二步扩充了接触优质示范的机会，同时仍能见到普通语料。页脚把减轻灾难性遗忘当作动机；这种混合并不保证任何一项旧能力都不会下降。</p>
@@ -686,8 +685,8 @@ SFT 得到的是很密的示范监督；RL 这边，监督跟策略自己做出�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="p30-original" title="英文课件第 30 页 · 两张饼图都留着通用语料，右边多了什么？"><img src="assets/slides.local/p30.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 30：左图为稳定阶段，右图为衰减阶段。通用网页和代码占比缩小，出现问答、UltraChat 和多类 SFT 数据。" /></figure>
-<span lang="en">Midtraining · two-phase training</span><div><a href="https://cs336.stanford.edu/lectures/lecture_15.pdf#page=30" title="查看英文课件第 30 页（PDF，新标签页）">PPT 30</a><span>预览约 <time class="recording">37:40</time></span></div></header>
+<figure class="diagram" id="p30-original" title="英文课件第 30 页 · 两张饼图都留着通用语料，右边多了什么？"><img src="assets/slides/cs336-15-p30.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 30：左图为稳定阶段，右图为衰减阶段。通用网页和代码占比缩小，出现问答、UltraChat 和多类 SFT 数据。" /></figure>
+<span lang="en">Midtraining · two-phase training</span><div><a href="https://cs336.stanford.edu/lectures/lecture_15.pdf#page=30" title="查看英文课件第 30 页（PDF，新标签页）">PPT 30</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=2oH6PWPrYFo&amp;t=2260" title="从 37:40 打开原片（新标签页，原站可能有声音）" aria-label="从 37:40 打开原片（新标签页，原站可能有声音）"><time>37:40</time></a></span></div></header>
 <div>
 <h4 id="p30-title">两张饼图都留着通用语料，右边多了什么？</h4>
 <p>例如代码预训练数据由 25.0% 变为 19.6%，C4 由 15.0% 变为 9.5%。这是各阶段内部的比例，不是两段的绝对 token 数。页脚并列 MiniCPM 和 JetMoE。字幕中的 mint training 对应页眉的 midtraining。</p>
@@ -744,8 +743,8 @@ SFT 到这里就讲完了。算法的部分的确很短。现在进入 RLHF，�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="p31-original" title="英文课件第 31 页 · 红框从左边移到后两列"><img src="assets/slides.local/p31.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 31：同一张三列流程图，这次用红框同时圈住比较与奖励学习、策略优化两列。" /></figure>
-<span lang="en">The second part of RLHF</span><div><a href="https://cs336.stanford.edu/lectures/lecture_15.pdf#page=31" title="查看英文课件第 31 页（PDF，新标签页）">PPT 31</a><span>预览约 <time class="recording">42:20</time></span></div></header>
+<figure class="diagram" id="p31-original" title="英文课件第 31 页 · 红框从左边移到后两列"><img src="assets/slides/cs336-15-p31.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 31：同一张三列流程图，这次用红框同时圈住比较与奖励学习、策略优化两列。" /></figure>
+<span lang="en">The second part of RLHF</span><div><a href="https://cs336.stanford.edu/lectures/lecture_15.pdf#page=31" title="查看英文课件第 31 页（PDF，新标签页）">PPT 31</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=2oH6PWPrYFo&amp;t=2540" title="从 42:20 打开原片（新标签页，原站可能有声音）" aria-label="从 42:20 打开原片（新标签页，原站可能有声音）"><time>42:20</time></a></span></div></header>
 <div>
 <h4 id="p31-title">红框从左边移到后两列</h4>
 <p>第一列交给人的是一张白纸，请他写；第二列交给人的是模型的不同回答，请他挑。最后一列才是让策略根据这种判断改变生成行为。</p>
@@ -762,8 +761,8 @@ SFT 到这里就讲完了。算法的部分的确很短。现在进入 RLHF，�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="p32-original" title="英文课件第 32 页 · 下面那道题里，分布变成了可以选的东西"><img src="assets/slides.local/p32.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 32：上式让条件分布逼近给定的目标分布；下式在可选分布中把可测奖励的期望推高。" /></figure>
-<span lang="en">From imitation to optimization</span><div><a href="https://cs336.stanford.edu/lectures/lecture_15.pdf#page=32" title="查看英文课件第 32 页（PDF，新标签页）">PPT 32</a><span>预览约 <time class="recording">43:10</time></span></div></header>
+<figure class="diagram" id="p32-original" title="英文课件第 32 页 · 下面那道题里，分布变成了可以选的东西"><img src="assets/slides/cs336-15-p32.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 32：上式让条件分布逼近给定的目标分布；下式在可选分布中把可测奖励的期望推高。" /></figure>
+<span lang="en">From imitation to optimization</span><div><a href="https://cs336.stanford.edu/lectures/lecture_15.pdf#page=32" title="查看英文课件第 32 页（PDF，新标签页）">PPT 32</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=2oH6PWPrYFo&amp;t=2590" title="从 43:10 打开原片（新标签页，原站可能有声音）" aria-label="从 43:10 打开原片（新标签页，原站可能有声音）"><time>43:10</time></a></span></div></header>
 <div>
 <h4 id="p32-title">下面那道题里，分布变成了可以选的东西</h4>
 <p>上面问「别人会写出哪些回答，各有多常见」，下面问「怎样分配回答机会，平均分才高」。下面的策略仍是概率分布，只是没有再要求它重现示范者的频率。</p>
@@ -786,8 +785,8 @@ SFT 到这里就讲完了。算法的部分的确很短。现在进入 RLHF，�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="p33-original" title="英文课件第 33 页 · 让同一个人先写，再让他选"><img src="assets/slides.local/p33.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 33：右图按写作者拆分新闻摘要偏好，左右两段分别偏向撰稿人和 Instruct Davinci；左边另放了数学自验证研究。" /></figure>
-<span lang="en">Why optimize? · the generation–verification gap</span><div><a href="https://cs336.stanford.edu/lectures/lecture_15.pdf#page=33" title="查看英文课件第 33 页（PDF，新标签页）">PPT 33</a><span>预览约 <time class="recording">44:10</time></span></div></header>
+<figure class="diagram" id="p33-original" title="英文课件第 33 页 · 让同一个人先写，再让他选"><img src="assets/slides/cs336-15-p33.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 33：右图按写作者拆分新闻摘要偏好，左右两段分别偏向撰稿人和 Instruct Davinci；左边另放了数学自验证研究。" /></figure>
+<span lang="en">Why optimize? · the generation–verification gap</span><div><a href="https://cs336.stanford.edu/lectures/lecture_15.pdf#page=33" title="查看英文课件第 33 页（PDF，新标签页）">PPT 33</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=2oH6PWPrYFo&amp;t=2650" title="从 44:10 打开原片（新标签页，原站可能有声音）" aria-label="从 44:10 打开原片（新标签页，原站可能有声音）"><time>44:10</time></a></span></div></header>
 <div>
 <h4 id="p33-title">让同一个人先写，再让他选</h4>
 <p>右图总计接近对半，分到个人却能看见不同方向的偏好。不要把「有几位更喜欢机器写的」读成「人人都选机器」。左边是验证可能比创作容易的另一类任务。</p>
@@ -810,8 +809,8 @@ SFT 到这里就讲完了。算法的部分的确很短。现在进入 RLHF，�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="p34-original" title="英文课件第 34 页 · 先别急着挑算法"><img src="assets/slides.local/p34.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 34：提纲先列怎样收集反馈和需要留意的问题，再列 PPO、DPO，最后问副作用。" /></figure>
-<span lang="en">RLHF · data, methods and side effects</span><div><a href="https://cs336.stanford.edu/lectures/lecture_15.pdf#page=34" title="查看英文课件第 34 页（PDF，新标签页）">PPT 34</a><span>预览约 <time class="recording">46:10</time></span></div></header>
+<figure class="diagram" id="p34-original" title="英文课件第 34 页 · 先别急着挑算法"><img src="assets/slides/cs336-15-p34.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 34：提纲先列怎样收集反馈和需要留意的问题，再列 PPO、DPO，最后问副作用。" /></figure>
+<span lang="en">RLHF · data, methods and side effects</span><div><a href="https://cs336.stanford.edu/lectures/lecture_15.pdf#page=34" title="查看英文课件第 34 页（PDF，新标签页）">PPT 34</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=2oH6PWPrYFo&amp;t=2770" title="从 46:10 打开原片（新标签页，原站可能有声音）" aria-label="从 46:10 打开原片（新标签页，原站可能有声音）"><time>46:10</time></a></span></div></header>
 <div>
 <h4 id="p34-title">先别急着挑算法</h4>
 <p>把最后一个问题留在手边：前面费尽力气收来的分数，真要把它一直推到最高吗？</p>
@@ -832,8 +831,8 @@ SFT 到这里就讲完了。算法的部分的确很短。现在进入 RLHF，�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="p35-original" title="英文课件第 35 页 · 模型自己写候选，人给相对顺序"><img src="assets/slides.local/p35.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 35：流程图中，提示和多份完成结果送入排序，排序信号用于训练打分器，随后才是策略优化。" /></figure>
-<span lang="en">Collecting pairwise feedback</span><div><a href="https://cs336.stanford.edu/lectures/lecture_15.pdf#page=35" title="查看英文课件第 35 页（PDF，新标签页）">PPT 35</a><span>预览约 <time class="recording">47:00</time></span></div></header>
+<figure class="diagram" id="p35-original" title="英文课件第 35 页 · 模型自己写候选，人给相对顺序"><img src="assets/slides/cs336-15-p35.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 35：流程图中，提示和多份完成结果送入排序，排序信号用于训练打分器，随后才是策略优化。" /></figure>
+<span lang="en">Collecting pairwise feedback</span><div><a href="https://cs336.stanford.edu/lectures/lecture_15.pdf#page=35" title="查看英文课件第 35 页（PDF，新标签页）">PPT 35</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=2oH6PWPrYFo&amp;t=2820" title="从 47:00 打开原片（新标签页，原站可能有声音）" aria-label="从 47:00 打开原片（新标签页，原站可能有声音）"><time>47:00</time></a></span></div></header>
 <div>
 <h4 id="p35-title">模型自己写候选，人给相对顺序</h4>
 <p>别把第二列的标注想成另写一份标准答案。人可以把若干候选排次序，也可以只回答两份里哪份更好。若模型从未写出某种有用办法，这一轮比较中也就选不到它。</p>
@@ -852,8 +851,8 @@ SFT 到这里就讲完了。算法的部分的确很短。现在进入 RLHF，�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="p36-original" title="英文课件第 36 页 · 问题不变，下面两份回答由你挑 · 局部遮盖"><img src="assets/slides.local/p36.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 36：自动驾驶汽车的问题下有两段回答，底部有四档选择，页顶的账户标识已遮盖。 · 局部遮盖" /></figure>
-<span lang="en">Pairwise annotation interface</span><div><a href="https://cs336.stanford.edu/lectures/lecture_15.pdf#page=36" title="查看英文课件第 36 页（PDF，新标签页）">PPT 36</a><span>预览约 <time class="recording">47:30</time> · 局部遮盖</span></div></header>
+<figure class="diagram" id="p36-original" title="英文课件第 36 页 · 问题不变，下面两份回答由你挑 · 局部遮盖"><img src="assets/slides/cs336-15-p36.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 36：自动驾驶汽车的问题下有两段回答，底部有四档选择，页顶的账户标识已遮盖。 · 局部遮盖" /></figure>
+<span lang="en">Pairwise annotation interface</span><div><a href="https://cs336.stanford.edu/lectures/lecture_15.pdf#page=36" title="查看英文课件第 36 页（PDF，新标签页）">PPT 36</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=2oH6PWPrYFo&amp;t=2850" title="从 47:30 打开原片（新标签页，原站可能有声音）" aria-label="从 47:30 打开原片（新标签页，原站可能有声音）"><time>47:30</time></a> · 局部遮盖</span></div></header>
 <div>
 <h4 id="p36-title">问题不变，下面两份回答由你挑</h4>
 <p>下面两套选项把「哪一份」和「只略好一点还是明显更好」放在一起。第二份有更多具体断言；如果评分要求核实事实，它需要的检查也更多。账户栏已局部遮盖。</p>
@@ -874,8 +873,8 @@ InstructGPT 请人兼顾三件事：有帮助、真实、无害。帮助性包�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="p37-original" title="英文课件第 37 页 · 三项标准会互相牵制"><img src="assets/slides.local/p37.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 37：左栏列帮助性和真实性，右栏列无害性及遇到冲突时的权衡。" /></figure>
-<span lang="en">InstructGPT · labeling guidance</span><div><a href="https://cs336.stanford.edu/lectures/lecture_15.pdf#page=37" title="查看英文课件第 37 页（PDF，新标签页）">PPT 37</a><span>预览约 <time class="recording">48:00</time></span></div></header>
+<figure class="diagram" id="p37-original" title="英文课件第 37 页 · 三项标准会互相牵制"><img src="assets/slides/cs336-15-p37.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 37：左栏列帮助性和真实性，右栏列无害性及遇到冲突时的权衡。" /></figure>
+<span lang="en">InstructGPT · labeling guidance</span><div><a href="https://cs336.stanford.edu/lectures/lecture_15.pdf#page=37" title="查看英文课件第 37 页（PDF，新标签页）">PPT 37</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=2oH6PWPrYFo&amp;t=2880" title="从 48:00 打开原片（新标签页，原站可能有声音）" aria-label="从 48:00 打开原片（新标签页，原站可能有声音）"><time>48:00</time></a></span></div></header>
 <div>
 <h4 id="p37-title">三项标准会互相牵制</h4>
 <p>「有帮助」包括把用户真正要问的事答清楚，含混时可以请对方澄清。说明还区分高风险和一般问题。标注者要在具体情境中作判断，并非把每条回答按长度或拒绝次数机械排序。</p>
@@ -890,8 +889,8 @@ InstructGPT 请人兼顾三件事：有帮助、真实、无害。帮助性包�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="p38-original" title="英文课件第 38 页 · 把两份中选一份，换成沿量表打分"><img src="assets/slides.local/p38.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 38：一张分栏说明对照不同等级的表现要求，涉及内容质量和表达方式。" /></figure>
-<span lang="en">Bard · rating criteria</span><div><a href="https://cs336.stanford.edu/lectures/lecture_15.pdf#page=38" title="查看英文课件第 38 页（PDF，新标签页）">PPT 38</a><span>预览约 <time class="recording">48:50</time></span></div></header>
+<figure class="diagram" id="p38-original" title="英文课件第 38 页 · 把两份中选一份，换成沿量表打分"><img src="assets/slides/cs336-15-p38.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 38：一张分栏说明对照不同等级的表现要求，涉及内容质量和表达方式。" /></figure>
+<span lang="en">Bard · rating criteria</span><div><a href="https://cs336.stanford.edu/lectures/lecture_15.pdf#page=38" title="查看英文课件第 38 页（PDF，新标签页）">PPT 38</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=2oH6PWPrYFo&amp;t=2930" title="从 48:50 打开原片（新标签页，原站可能有声音）" aria-label="从 48:50 打开原片（新标签页，原站可能有声音）"><time>48:50</time></a></span></div></header>
 <div>
 <h4 id="p38-title">把两份中选一份，换成沿量表打分</h4>
 <p>这是有序的等级评价。它和两份中选一份都能问到事实、连贯、是否容易读，但一条「很好」并不天然等于另一种界面上的一票。这里对照的是当时的做法。</p>
@@ -910,8 +909,8 @@ InstructGPT 请人兼顾三件事：有帮助、真实、无害。帮助性包�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="p39-original" title="英文课件第 39 页 · 先看抽样平台和三张图各自的分母"><img src="assets/slides.local/p39.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 39：Outlier 平台受访者的年龄、教育和主要贡献领域三张图，年龄组中 35–44 岁最高。" /></figure>
-<span lang="en">Who does annotation work?</span><div><a href="https://cs336.stanford.edu/lectures/lecture_15.pdf#page=39" title="查看英文课件第 39 页（PDF，新标签页）">PPT 39</a><span>预览约 <time class="recording">50:10</time></span></div></header>
+<figure class="diagram" id="p39-original" title="英文课件第 39 页 · 先看抽样平台和三张图各自的分母"><img src="assets/slides/cs336-15-p39.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 39：Outlier 平台受访者的年龄、教育和主要贡献领域三张图，年龄组中 35–44 岁最高。" /></figure>
+<span lang="en">Who does annotation work?</span><div><a href="https://cs336.stanford.edu/lectures/lecture_15.pdf#page=39" title="查看英文课件第 39 页（PDF，新标签页）">PPT 39</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=2oH6PWPrYFo&amp;t=3010" title="从 50:10 打开原片（新标签页，原站可能有声音）" aria-label="从 50:10 打开原片（新标签页，原站可能有声音）"><time>50:10</time></a></span></div></header>
 <div>
 <h4 id="p39-title">先看抽样平台和三张图各自的分母</h4>
 <p>年龄图有 914 名受访者，35–44 岁占 34%；教育图有 911 人，本科 44%、硕士或专业学位 32%；领域图有 912 人。三问的分母并不相同。这里最多能说众数组是 35–44 岁，不能精确到某一个年龄。</p>
@@ -930,8 +929,8 @@ InstructGPT 请人兼顾三件事：有帮助、真实、无害。帮助性包�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="p40-original" title="英文课件第 40 页 · 时薪图里有两组蓝柱，先读清口径"><img src="assets/slides.local/p40.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 40：左边是一个用专业人员设计工作任务的项目报道，右边按职业列出两档专家标注的小时报酬。" /></figure>
-<span lang="en">Expert annotation and compensation</span><div><a href="https://cs336.stanford.edu/lectures/lecture_15.pdf#page=40" title="查看英文课件第 40 页（PDF，新标签页）">PPT 40</a><span>预览约 <time class="recording">50:30</time></span></div></header>
+<figure class="diagram" id="p40-original" title="英文课件第 40 页 · 时薪图里有两组蓝柱，先读清口径"><img src="assets/slides/cs336-15-p40.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 40：左边是一个用专业人员设计工作任务的项目报道，右边按职业列出两档专家标注的小时报酬。" /></figure>
+<span lang="en">Expert annotation and compensation</span><div><a href="https://cs336.stanford.edu/lectures/lecture_15.pdf#page=40" title="查看英文课件第 40 页（PDF，新标签页）">PPT 40</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=2oH6PWPrYFo&amp;t=3030" title="从 50:30 打开原片（新标签页，原站可能有声音）" aria-label="从 50:30 打开原片（新标签页，原站可能有声音）"><time>50:30</time></a></span></div></header>
 <div>
 <h4 id="p40-title">时薪图里有两组蓝柱，先读清口径</h4>
 <p>图题注明取报价区间的中点，浅蓝一组里有超过每小时 100 美元的项目，深蓝柱并非全都超过 50。不能把报价的中点当成全行业实发时薪的中位数。</p>
@@ -952,8 +951,8 @@ InstructGPT 请人兼顾三件事：有帮助、真实、无害。帮助性包�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="p41-original" title="英文课件第 41 页 · 三项检查不是同一件事"><img src="assets/slides.local/p41.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 41：课件列出身份和能力可核验、实际检查正确性、留意 AI 代答三个问题。" /></figure>
-<span lang="en">Crowdsourcing constraints</span><div><a href="https://cs336.stanford.edu/lectures/lecture_15.pdf#page=41" title="查看英文课件第 41 页（PDF，新标签页）">PPT 41</a><span>预览约 <time class="recording">52:10</time></span></div></header>
+<figure class="diagram" id="p41-original" title="英文课件第 41 页 · 三项检查不是同一件事"><img src="assets/slides/cs336-15-p41.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 41：课件列出身份和能力可核验、实际检查正确性、留意 AI 代答三个问题。" /></figure>
+<span lang="en">Crowdsourcing constraints</span><div><a href="https://cs336.stanford.edu/lectures/lecture_15.pdf#page=41" title="查看英文课件第 41 页（PDF，新标签页）">PPT 41</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=2oH6PWPrYFo&amp;t=3130" title="从 52:10 打开原片（新标签页，原站可能有声音）" aria-label="从 52:10 打开原片（新标签页，原站可能有声音）"><time>52:10</time></a></span></div></header>
 <div>
 <h4 id="p41-title">三项检查不是同一件事</h4>
 <p>找到了有资格的人，仍要问他有多少时间核实，以及最终交来的是谁的判断。发一份很严格的说明书不能替代这两项检查。</p>
@@ -974,8 +973,8 @@ InstructGPT 请人兼顾三件事：有帮助、真实、无害。帮助性包�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="p42-original" title="英文课件第 42 页 · 同一行业里并排存在的两种工作"><img src="assets/slides.local/p42.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 42：两则报道分别讨论内容安全劳动和 AI 产业中的低薪岗位。" /></figure>
-<span lang="en">The labor behind feedback</span><div><a href="https://cs336.stanford.edu/lectures/lecture_15.pdf#page=42" title="查看英文课件第 42 页（PDF，新标签页）">PPT 42</a><span>预览约 <time class="recording">52:30</time></span></div></header>
+<figure class="diagram" id="p42-original" title="英文课件第 42 页 · 同一行业里并排存在的两种工作"><img src="assets/slides/cs336-15-p42.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 42：两则报道分别讨论内容安全劳动和 AI 产业中的低薪岗位。" /></figure>
+<span lang="en">The labor behind feedback</span><div><a href="https://cs336.stanford.edu/lectures/lecture_15.pdf#page=42" title="查看英文课件第 42 页（PDF，新标签页）">PPT 42</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=2oH6PWPrYFo&amp;t=3150" title="从 52:30 打开原片（新标签页，原站可能有声音）" aria-label="从 52:30 打开原片（新标签页，原站可能有声音）"><time>52:30</time></a></span></div></header>
 <div>
 <h4 id="p42-title">同一行业里并排存在的两种工作</h4>
 <p>报道讲的是具体项目中的报酬、工作内容和处境。它和上一页对核查时间的讨论相连，也提醒我们：专业任务的高报价不能代表另一端的劳动条件。</p>
@@ -996,8 +995,8 @@ InstructGPT 请人兼顾三件事：有帮助、真实、无害。帮助性包�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="p43-original" title="英文课件第 43 页 · 先在同一列里看不同群体的相对位置"><img src="assets/slides.local/p43.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 43：左侧是标注者调查，右表按模型和民调群体列出相似程度，红框标出两组行。" /></figure>
-<span lang="en">Annotator demographics and opinion alignment</span><div><a href="https://cs336.stanford.edu/lectures/lecture_15.pdf#page=43" title="查看英文课件第 43 页（PDF，新标签页）">PPT 43</a><span>预览约 <time class="recording">54:40</time></span></div></header>
+<figure class="diagram" id="p43-original" title="英文课件第 43 页 · 先在同一列里看不同群体的相对位置"><img src="assets/slides/cs336-15-p43.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 43：左侧是标注者调查，右表按模型和民调群体列出相似程度，红框标出两组行。" /></figure>
+<span lang="en">Annotator demographics and opinion alignment</span><div><a href="https://cs336.stanford.edu/lectures/lecture_15.pdf#page=43" title="查看英文课件第 43 页（PDF，新标签页）">PPT 43</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=2oH6PWPrYFo&amp;t=3280" title="从 54:40 打开原片（新标签页，原站可能有声音）" aria-label="从 54:40 打开原片（新标签页，原站可能有声音）"><time>54:40</time></a></span></div></header>
 <div>
 <h4 id="p43-title">先在同一列里看不同群体的相对位置</h4>
 <p>右侧不是在判断一个人「属于」哪一组，而是比较模型答案和各组问卷答案的接近程度。例如最后一列的两个上框行是 0.694、0.700，下框三行是 0.709、0.707、0.713。各列数值整体也会变，不能只看一种颜色下因果结论。</p>
@@ -1026,8 +1025,8 @@ InstructGPT 请人兼顾三件事：有帮助、真实、无害。帮助性包�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="p44-original" title="英文课件第 44 页 · 按行找格式、事实和前后不一致"><img src="assets/slides.local/p44.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 44：两张热图比较众包和专家发现错误的差异，分别改变语气的肯定程度和表达复杂度。" /></figure>
-<span lang="en">Differences between annotators</span><div><a href="https://cs336.stanford.edu/lectures/lecture_15.pdf#page=44" title="查看英文课件第 44 页（PDF，新标签页）">PPT 44</a><span>预览约 <time class="recording">56:30</time></span></div></header>
+<figure class="diagram" id="p44-original" title="英文课件第 44 页 · 按行找格式、事实和前后不一致"><img src="assets/slides/cs336-15-p44.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 44：两张热图比较众包和专家发现错误的差异，分别改变语气的肯定程度和表达复杂度。" /></figure>
+<span lang="en">Differences between annotators</span><div><a href="https://cs336.stanford.edu/lectures/lecture_15.pdf#page=44" title="查看英文课件第 44 页（PDF，新标签页）">PPT 44</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=2oH6PWPrYFo&amp;t=3390" title="从 56:30 打开原片（新标签页，原站可能有声音）" aria-label="从 56:30 打开原片（新标签页，原站可能有声音）"><time>56:30</time></a></span></div></header>
 <div>
 <h4 id="p44-title">按行找格式、事实和前后不一致</h4>
 <p>颜色表示差值，不是错误率本身。两图共用的基线列里，格式是正 3.1%，事实性是负 16.2%，不一致是负 10.6%。先读正负方向，再看语气和复杂度变化；不要把所有格都概括成同一个结论。</p>
@@ -1080,8 +1079,8 @@ Hosking 等人做了个很好的对照。如果拿一批很有经验、非常在
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="p45-original" title="英文课件第 45 页 · 系统名次和一道题的判断，是两把尺子"><img src="assets/slides.local/p45.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 45：左图以模拟胜率和人评胜率给每个系统落点，右图把逐条与人类多数意见的一致性和每千例成本并列。" /></figure>
-<span lang="en">LM-generated judgments</span><div><a href="https://cs336.stanford.edu/lectures/lecture_15.pdf#page=45" title="查看英文课件第 45 页（PDF，新标签页）">PPT 45</a><span>预览约 <time class="recording">60:20</time></span></div></header>
+<figure class="diagram" id="p45-original" title="英文课件第 45 页 · 系统名次和一道题的判断，是两把尺子"><img src="assets/slides/cs336-15-p45.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 45：左图以模拟胜率和人评胜率给每个系统落点，右图把逐条与人类多数意见的一致性和每千例成本并列。" /></figure>
+<span lang="en">LM-generated judgments</span><div><a href="https://cs336.stanford.edu/lectures/lecture_15.pdf#page=45" title="查看英文课件第 45 页（PDF，新标签页）">PPT 45</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=2oH6PWPrYFo&amp;t=3620" title="从 60:20 打开原片（新标签页，原站可能有声音）" aria-label="从 60:20 打开原片（新标签页，原站可能有声音）"><time>60:20</time></a></span></div></header>
 <div>
 <h4 id="p45-title">系统名次和一道题的判断，是两把尺子</h4>
 <p>左图 Spearman 相关为 0.98，指各系统先后顺序很接近。右图纵轴在约 0.57–0.67 这段看一致程度，横轴按数量级排成本。0.98 不能拿来当「每百题有 98 题判断相同」。</p>
@@ -1100,8 +1099,8 @@ Hosking 等人做了个很好的对照。如果拿一批很有经验、非常在
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="p46-original" title="英文课件第 46 页 · 示范和偏好都可以从模型取得"><img src="assets/slides.local/p46.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 46：一页并列 UltraFeedback、Zephyr 7b 和 Tülu 3，下面的流程从选择提示走到标注偏好。" /></figure>
-<span lang="en">AI feedback for followers</span><div><a href="https://cs336.stanford.edu/lectures/lecture_15.pdf#page=46" title="查看英文课件第 46 页（PDF，新标签页）">PPT 46</a><span>预览约 <time class="recording">62:30</time></span></div></header>
+<figure class="diagram" id="p46-original" title="英文课件第 46 页 · 示范和偏好都可以从模型取得"><img src="assets/slides/cs336-15-p46.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 46：一页并列 UltraFeedback、Zephyr 7b 和 Tülu 3，下面的流程从选择提示走到标注偏好。" /></figure>
+<span lang="en">AI feedback for followers</span><div><a href="https://cs336.stanford.edu/lectures/lecture_15.pdf#page=46" title="查看英文课件第 46 页（PDF，新标签页）">PPT 46</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=2oH6PWPrYFo&amp;t=3750" title="从 62:30 打开原片（新标签页，原站可能有声音）" aria-label="从 62:30 打开原片（新标签页，原站可能有声音）"><time>62:30</time></a></span></div></header>
 <div>
 <h4 id="p46-title">示范和偏好都可以从模型取得</h4>
 <p>示范要得到一份可学的回答，偏好要得到候选之间的判断。两处都能用模型，不代表两类数据可以互换。右上的规模写作 7b，下一段的口述规模却有歧义。</p>
@@ -1134,8 +1133,8 @@ Hosking 等人做了个很好的对照。如果拿一批很有经验、非常在
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="p47-original" title="英文课件第 47 页 · 先让模型批评和修改，再用改过的回答训练"><img src="assets/slides.local/p47.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 47：上排从初稿走到批评、修订与监督微调，下排从候选对和原则性反馈走到偏好模型和强化学习。" /></figure>
-<span lang="en">Self-training · Constitutional AI</span><div><a href="https://cs336.stanford.edu/lectures/lecture_15.pdf#page=47" title="查看英文课件第 47 页（PDF，新标签页）">PPT 47</a><span>预览约 <time class="recording">64:20</time></span></div></header>
+<figure class="diagram" id="p47-original" title="英文课件第 47 页 · 先让模型批评和修改，再用改过的回答训练"><img src="assets/slides/cs336-15-p47.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 47：上排从初稿走到批评、修订与监督微调，下排从候选对和原则性反馈走到偏好模型和强化学习。" /></figure>
+<span lang="en">Self-training · Constitutional AI</span><div><a href="https://cs336.stanford.edu/lectures/lecture_15.pdf#page=47" title="查看英文课件第 47 页（PDF，新标签页）">PPT 47</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=2oH6PWPrYFo&amp;t=3860" title="从 64:20 打开原片（新标签页，原站可能有声音）" aria-label="从 64:20 打开原片（新标签页，原站可能有声音）"><time>64:20</time></a></span></div></header>
 <div>
 <h4 id="p47-title">先让模型批评和修改，再用改过的回答训练</h4>
 <p>顺着上排看，初稿不直接当成合格示范，先按给定原则反省和修改。下排则把反馈用于比较候选。这里变化的是提问方式和筛选规则，并没有凭空多出外部事实。</p>
@@ -1154,8 +1153,8 @@ Hosking 等人做了个很好的对照。如果拿一批很有经验、非常在
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="p48-original" title="英文课件第 48 页 · 把横轴的长度遮住，结论就变了"><img src="assets/slides.local/p48.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 48：左图是多种方法的长度与胜分，中图是长度与奖励的联合分布，右边同题两次回答分别为 59 和 243 个词元。" /></figure>
-<span lang="en">Length effects</span><div><a href="https://cs336.stanford.edu/lectures/lecture_15.pdf#page=48" title="查看英文课件第 48 页（PDF，新标签页）">PPT 48</a><span>预览约 <time class="recording">65:20</time></span></div></header>
+<figure class="diagram" id="p48-original" title="英文课件第 48 页 · 把横轴的长度遮住，结论就变了"><img src="assets/slides/cs336-15-p48.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 48：左图是多种方法的长度与胜分，中图是长度与奖励的联合分布，右边同题两次回答分别为 59 和 243 个词元。" /></figure>
+<span lang="en">Length effects</span><div><a href="https://cs336.stanford.edu/lectures/lecture_15.pdf#page=48" title="查看英文课件第 48 页（PDF，新标签页）">PPT 48</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=2oH6PWPrYFo&amp;t=3920" title="从 65:20 打开原片（新标签页，原站可能有声音）" aria-label="从 65:20 打开原片（新标签页，原站可能有声音）"><time>65:20</time></a></span></div></header>
 <div>
 <h4 id="p48-title">把横轴的长度遮住，结论就变了</h4>
 <p>右边问人睡着为什么不容易滚下床。后一个版本扩写到约 4.1 倍长，核心说法相近。中图显示相关，左图又有高出常见趋势的点。不能反过来断言所有改进都只靠长度。</p>
@@ -1178,8 +1177,8 @@ PPO 今天只会很快带过。一个原因是时间，另一个原因是下次�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="p49-original" title="英文课件第 49 页 · 现在假定偏好对已经收好了"><img src="assets/slides.local/p49.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 49：题目从数据采集切换到模型更新，依次列出 PPO 和 DPO 两条路线。" /></figure>
-<span lang="en">How do we use the comparisons?</span><div><a href="https://cs336.stanford.edu/lectures/lecture_15.pdf#page=49" title="查看英文课件第 49 页（PDF，新标签页）">PPT 49</a><span>预览约 <time class="recording">65:40</time></span></div></header>
+<figure class="diagram" id="p49-original" title="英文课件第 49 页 · 现在假定偏好对已经收好了"><img src="assets/slides/cs336-15-p49.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 49：题目从数据采集切换到模型更新，依次列出 PPO 和 DPO 两条路线。" /></figure>
+<span lang="en">How do we use the comparisons?</span><div><a href="https://cs336.stanford.edu/lectures/lecture_15.pdf#page=49" title="查看英文课件第 49 页（PDF，新标签页）">PPT 49</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=2oH6PWPrYFo&amp;t=3940" title="从 65:40 打开原片（新标签页，原站可能有声音）" aria-label="从 65:40 打开原片（新标签页，原站可能有声音）"><time>65:40</time></a></span></div></header>
 <div>
 <h4 id="p49-title">现在假定偏好对已经收好了</h4>
 <p>前提里「高质量」带着问号。接下来为了讨论算法先接受这批判断，没有哪一种优化器能替我们检查刚才说的事实、长度和人群偏差。</p>
@@ -1192,8 +1191,8 @@ PPO 今天只会很快带过。一个原因是时间，另一个原因是下次�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="p50-original" title="英文课件第 50 页 · 把上半页淡掉，只看下半页"><img src="assets/slides.local/p50.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 50：再现第 32 页的对照，这次淡化拟合示范分布，突出按策略采样并最大化期望奖励。" /></figure>
-<span lang="en">Optimizing expected reward</span><div><a href="https://cs336.stanford.edu/lectures/lecture_15.pdf#page=50" title="查看英文课件第 50 页（PDF，新标签页）">PPT 50</a><span>预览约 <time class="recording">65:50</time></span></div></header>
+<figure class="diagram" id="p50-original" title="英文课件第 50 页 · 把上半页淡掉，只看下半页"><img src="assets/slides/cs336-15-p50.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 50：再现第 32 页的对照，这次淡化拟合示范分布，突出按策略采样并最大化期望奖励。" /></figure>
+<span lang="en">Optimizing expected reward</span><div><a href="https://cs336.stanford.edu/lectures/lecture_15.pdf#page=50" title="查看英文课件第 50 页（PDF，新标签页）">PPT 50</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=2oH6PWPrYFo&amp;t=3950" title="从 65:50 打开原片（新标签页，原站可能有声音）" aria-label="从 65:50 打开原片（新标签页，原站可能有声音）"><time>65:50</time></a></span></div></header>
 <div>
 <h4 id="p50-title">把上半页淡掉，只看下半页</h4>
 <p>固定提示，想象反复让模型自己回答。每种回答拿到的分数，要按模型自己生成它的机会来平均。这里还没加不许离参考太远的代价。</p>
@@ -1212,8 +1211,8 @@ PPO 今天只会很快带过。一个原因是时间，另一个原因是下次�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="p51-original" title="英文课件第 51 页 · 扣分的分母究竟是哪一份模型？"><img src="assets/slides.local/p51.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 51：InstructGPT 节选含式 (2)，括号里从奖励扣去相对于 SFT 模型的对数比，另有预训练数据项。" /></figure>
-<span lang="en">PPO in language modeling · InstructGPT</span><div><a href="https://cs336.stanford.edu/lectures/lecture_15.pdf#page=51" title="查看英文课件第 51 页（PDF，新标签页）">PPT 51</a><span>预览约 <time class="recording">66:30</time></span></div></header>
+<figure class="diagram" id="p51-original" title="英文课件第 51 页 · 扣分的分母究竟是哪一份模型？"><img src="assets/slides/cs336-15-p51.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 51：InstructGPT 节选含式 (2)，括号里从奖励扣去相对于 SFT 模型的对数比，另有预训练数据项。" /></figure>
+<span lang="en">PPO in language modeling · InstructGPT</span><div><a href="https://cs336.stanford.edu/lectures/lecture_15.pdf#page=51" title="查看英文课件第 51 页（PDF，新标签页）">PPT 51</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=2oH6PWPrYFo&amp;t=3990" title="从 66:30 打开原片（新标签页，原站可能有声音）" aria-label="从 66:30 打开原片（新标签页，原站可能有声音）"><time>66:30</time></a></span></div></header>
 <div>
 <h4 id="p51-title">扣分的分母究竟是哪一份模型？</h4>
 <p>教师口头把起点宽泛地称作预训练模型。看图中的分母，具体用的是监督微调快照；再往下单列的是可混入的预训练目标。不能把两者合成一个惩罚项。单次采样的对数比可以为负，按当前策略取期望才是 KL。</p>
@@ -1228,8 +1227,8 @@ Stiennon 等人的摘要工作也一样。这里的奖励从两两比较学来�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="p52-original" title="英文课件第 52 页 · 上半学会打分，下半才改写摘要"><img src="assets/slides.local/p52.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 52：原文先写奖励模型的成对损失，下文转到生成策略如何使用分数和偏离代价。" /></figure>
-<span lang="en">Learning to summarize from human feedback</span><div><a href="https://cs336.stanford.edu/lectures/lecture_15.pdf#page=52" title="查看英文课件第 52 页（PDF，新标签页）">PPT 52</a><span>预览约 <time class="recording">66:50</time></span></div></header>
+<figure class="diagram" id="p52-original" title="英文课件第 52 页 · 上半学会打分，下半才改写摘要"><img src="assets/slides/cs336-15-p52.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 52：原文先写奖励模型的成对损失，下文转到生成策略如何使用分数和偏离代价。" /></figure>
+<span lang="en">Learning to summarize from human feedback</span><div><a href="https://cs336.stanford.edu/lectures/lecture_15.pdf#page=52" title="查看英文课件第 52 页（PDF，新标签页）">PPT 52</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=2oH6PWPrYFo&amp;t=4010" title="从 66:50 打开原片（新标签页，原站可能有声音）" aria-label="从 66:50 打开原片（新标签页，原站可能有声音）"><time>66:50</time></a></span></div></header>
 <div>
 <h4 id="p52-title">上半学会打分，下半才改写摘要</h4>
 <p>比较时用同一篇文章的两个摘要，标注驱动的是分数差。策略更新时换成自己生成的摘要，看的才是所得分数和离开参考的代价。下一页会问，怎样对后一件事求梯度。</p>
@@ -1246,8 +1245,8 @@ Stiennon 等人的摘要工作也一样。这里的奖励从两两比较学来�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="p53-original" title="英文课件第 53 页 · 三行公式，依次解决三个麻烦"><img src="assets/slides.local/p53.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 53：第一行用奖励加权对数概率梯度，第二行给概率比加局部 KL 约束，第三行取原代理和裁剪代理的较小者。" /></figure>
-<span lang="en">Policy gradient, TRPO and PPO</span><div><a href="https://cs336.stanford.edu/lectures/lecture_15.pdf#page=53" title="查看英文课件第 53 页（PDF，新标签页）">PPT 53</a><span>预览约 <time class="recording">67:30</time></span></div></header>
+<figure class="diagram" id="p53-original" title="英文课件第 53 页 · 三行公式，依次解决三个麻烦"><img src="assets/slides/cs336-15-p53.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 53：第一行用奖励加权对数概率梯度，第二行给概率比加局部 KL 约束，第三行取原代理和裁剪代理的较小者。" /></figure>
+<span lang="en">Policy gradient, TRPO and PPO</span><div><a href="https://cs336.stanford.edu/lectures/lecture_15.pdf#page=53" title="查看英文课件第 53 页（PDF，新标签页）">PPT 53</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=2oH6PWPrYFo&amp;t=4050" title="从 67:30 打开原片（新标签页，原站可能有声音）" aria-label="从 67:30 打开原片（新标签页，原站可能有声音）"><time>67:30</time></a></span></div></header>
 <div>
 <h4 id="p53-title">三行公式，依次解决三个麻烦</h4>
 <p>第一行问采样以后怎么更新；第二行在同一批旧样本上比较新旧概率；第三行让向有利方向走得过远的部分不再带来同样的收益。中间和下面的分母是采样时的旧策略，不是第 51 页的固定参考。</p>
@@ -1287,8 +1286,8 @@ PPO 说，TRPO 的主意好，可要真去处理那个距离约束挺难。那�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="p54-original" title="英文课件第 54 页 · 哪一步在用输掉的回答？"><img src="assets/slides.local/p54.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 54：四种思路依次是加控制词、只学赢家、奖励筛选后再学、在众多候选里直接挑最好的一份。" /></figure>
-<span lang="en">Can we avoid PPO?</span><div><a href="https://cs336.stanford.edu/lectures/lecture_15.pdf#page=54" title="查看英文课件第 54 页（PDF，新标签页）">PPT 54</a><span>预览约 <time class="recording">69:20</time></span></div></header>
+<figure class="diagram" id="p54-original" title="英文课件第 54 页 · 哪一步在用输掉的回答？"><img src="assets/slides/cs336-15-p54.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 54：四种思路依次是加控制词、只学赢家、奖励筛选后再学、在众多候选里直接挑最好的一份。" /></figure>
+<span lang="en">Can we avoid PPO?</span><div><a href="https://cs336.stanford.edu/lectures/lecture_15.pdf#page=54" title="查看英文课件第 54 页（PDF，新标签页）">PPT 54</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=2oH6PWPrYFo&amp;t=4160" title="从 69:20 打开原片（新标签页，原站可能有声音）" aria-label="从 69:20 打开原片（新标签页，原站可能有声音）"><time>69:20</time></a></span></div></header>
 <div>
 <h4 id="p54-title">哪一步在用输掉的回答？</h4>
 <p>最后一行在课件上另列了生成 1,024 份再选一份的办法。它把成本移到每次回答，和把筛出的答案继续拿来训练不同。这是页上的补充项，讲者没有逐项给出性能数字。</p>
@@ -1309,8 +1308,8 @@ PPO 说，TRPO 的主意好，可要真去处理那个距离约束挺难。那�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="p55-original" title="英文课件第 55 页 · 把单独的打分器和在线循环拿掉"><img src="assets/slides.local/p55.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 55：左图从偏好到奖励模型再到强化更新，右图从偏好直接连到语言模型。" /></figure>
-<span lang="en">Direct Preference Optimization</span><div><a href="https://cs336.stanford.edu/lectures/lecture_15.pdf#page=55" title="查看英文课件第 55 页（PDF，新标签页）">PPT 55</a><span>预览约 <time class="recording">71:10</time></span></div></header>
+<figure class="diagram" id="p55-original" title="英文课件第 55 页 · 把单独的打分器和在线循环拿掉"><img src="assets/slides/cs336-15-p55.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 55：左图从偏好到奖励模型再到强化更新，右图从偏好直接连到语言模型。" /></figure>
+<span lang="en">Direct Preference Optimization</span><div><a href="https://cs336.stanford.edu/lectures/lecture_15.pdf#page=55" title="查看英文课件第 55 页（PDF，新标签页）">PPT 55</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=2oH6PWPrYFo&amp;t=4270" title="从 71:10 打开原片（新标签页，原站可能有声音）" aria-label="从 71:10 打开原片（新标签页，原站可能有声音）"><time>71:10</time></a></span></div></header>
 <div>
 <h4 id="p55-title">把单独的打分器和在线循环拿掉</h4>
 <p>省掉的是基础离线目标内部单独拟合奖励和反复在线采样的步骤。人或模型给的偏好、两份候选和作为比较基准的概率仍然有用。外面也可以另套采样循环。</p>
@@ -1328,16 +1327,18 @@ PPO 说，TRPO 的主意好，可要真去处理那个距离约束挺难。那�
 把目标再拿回来。第一项是在我的策略下能拿到的平均奖励；第二项是 KL 距离，我希望策略靠近原来的参考。先把提示固定，给参考策略取一个短名字 $q$，写成：
 
 $$
-\max_{\pi}\ \mathbb E_{y\sim\pi(\cdot\mid x)}r(x,y)
--\beta D_{\mathrm{KL}}\big(\pi(\cdot\mid x)\|q(\cdot\mid x)\big).
+\begin{aligned}
+\max_{\pi}\ &\mathbb E_{y\sim\pi(\cdot\mid x)}r(x,y)\\
+&{}-\beta D_{\mathrm{KL}}\big(\pi(\cdot\mid x)\|q(\cdot\mid x)\big).
+\end{aligned}
 $$
 
 <section class="lecture-slide rag-ppt" id="p56" aria-labelledby="p56-title" tabindex="-1">
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="p56-original" title="英文课件第 56 页 · 先从奖励走到策略，再把箭头倒过来"><img src="assets/slides.local/p56.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 56：上面最大化带 KL 代价的奖励，中间按指数重加权参考分布，底部把奖励写成对数比和配分项。" /></figure>
-<span lang="en">DPO · from the RLHF formula</span><div><a href="https://cs336.stanford.edu/lectures/lecture_15.pdf#page=56" title="查看英文课件第 56 页（PDF，新标签页）">PPT 56</a><span>预览约 <time class="recording">71:20</time></span></div></header>
+<figure class="diagram" id="p56-original" title="英文课件第 56 页 · 先从奖励走到策略，再把箭头倒过来"><img src="assets/slides/cs336-15-p56.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 56：上面最大化带 KL 代价的奖励，中间按指数重加权参考分布，底部把奖励写成对数比和配分项。" /></figure>
+<span lang="en">DPO · from the RLHF formula</span><div><a href="https://cs336.stanford.edu/lectures/lecture_15.pdf#page=56" title="查看英文课件第 56 页（PDF，新标签页）">PPT 56</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=2oH6PWPrYFo&amp;t=4280" title="从 71:20 打开原片（新标签页，原站可能有声音）" aria-label="从 71:20 打开原片（新标签页，原站可能有声音）"><time>71:20</time></a></span></div></header>
 <div>
 <h4 id="p56-title">先从奖励走到策略，再把箭头倒过来</h4>
 <p>中间那一步先放开神经网络的限制。每个回答的参考概率乘上自己的奖励因子，再共用一个分母。解出奖励时，分母变成每个回答上都加的一项。它还没有消失。</p>
@@ -1372,8 +1373,8 @@ $$
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="p57-original" title="英文课件第 57 页 · 第三步：代入的是两份回答的比较"><img src="assets/slides.local/p57.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 57：上排把成对偏好损失和隐含奖励并列，中间将两项策略对参考的对数比相减，底部列出推导步骤。" /></figure>
-<span lang="en">DPO · fitting comparisons</span><div><a href="https://cs336.stanford.edu/lectures/lecture_15.pdf#page=57" title="查看英文课件第 57 页（PDF，新标签页）">PPT 57</a><span>预览约 <time class="recording">73:00</time></span></div></header>
+<figure class="diagram" id="p57-original" title="英文课件第 57 页 · 第三步：代入的是两份回答的比较"><img src="assets/slides/cs336-15-p57.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 57：上排把成对偏好损失和隐含奖励并列，中间将两项策略对参考的对数比相减，底部列出推导步骤。" /></figure>
+<span lang="en">DPO · fitting comparisons</span><div><a href="https://cs336.stanford.edu/lectures/lecture_15.pdf#page=57" title="查看英文课件第 57 页（PDF，新标签页）">PPT 57</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=2oH6PWPrYFo&amp;t=4380" title="从 73:00 打开原片（新标签页，原站可能有声音）" aria-label="从 73:00 打开原片（新标签页，原站可能有声音）"><time>73:00</time></a></span></div></header>
 <div>
 <h4 id="p57-title">第三步：代入的是两份回答的比较</h4>
 <p>这里回到的是 Stiennon 那种成对判别。赢家和输家面对同一个问题，两个随提示变化的常数才一样。只把奖励塞回上一页第一行的期望，不能直接得到这个二分类损失。</p>
@@ -1402,8 +1403,8 @@ $$
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="p58-original" title="英文课件第 58 页 · 两根方向相反的力，共用一个权重"><img src="assets/slides.local/p58.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 58：原文梯度框把前面的 sigmoid 权重和后面的两个对数概率梯度分别用括线标出。" /></figure>
-<span lang="en">DPO updates and components</span><div><a href="https://cs336.stanford.edu/lectures/lecture_15.pdf#page=58" title="查看英文课件第 58 页（PDF，新标签页）">PPT 58</a><span>预览约 <time class="recording">74:00</time></span></div></header>
+<figure class="diagram" id="p58-original" title="英文课件第 58 页 · 两根方向相反的力，共用一个权重"><img src="assets/slides/cs336-15-p58.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 58：原文梯度框把前面的 sigmoid 权重和后面的两个对数概率梯度分别用括线标出。" /></figure>
+<span lang="en">DPO updates and components</span><div><a href="https://cs336.stanford.edu/lectures/lecture_15.pdf#page=58" title="查看英文课件第 58 页（PDF，新标签页）">PPT 58</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=2oH6PWPrYFo&amp;t=4440" title="从 74:00 打开原片（新标签页，原站可能有声音）" aria-label="从 74:00 打开原片（新标签页，原站可能有声音）"><time>74:00</time></a></span></div></header>
 <div>
 <h4 id="p58-title">两根方向相反的力，共用一个权重</h4>
 <p>框外有负号，这是损失的梯度。做梯度下降还要取一次反向。前面的 sigmoid 读作输家隐含奖励减赢家隐含奖励；模型已经很有把握排对时，这个数才会小。</p>
@@ -1426,8 +1427,8 @@ $$
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="p59-original" title="英文课件第 59 页 · 离线训练没有规定下一批数据不能换"><img src="assets/slides.local/p59.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 59：流程把提示、每题多个生成、筛选、SFT 和 DPO 串在一起，右侧有返回前面生成步骤的路径。" /></figure>
-<span lang="en">DPO and expert iteration in Llama</span><div><a href="https://cs336.stanford.edu/lectures/lecture_15.pdf#page=59" title="查看英文课件第 59 页（PDF，新标签页）">PPT 59</a><span>预览约 <time class="recording">74:30</time></span></div></header>
+<figure class="diagram" id="p59-original" title="英文课件第 59 页 · 离线训练没有规定下一批数据不能换"><img src="assets/slides/cs336-15-p59.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 59：流程把提示、每题多个生成、筛选、SFT 和 DPO 串在一起，右侧有返回前面生成步骤的路径。" /></figure>
+<span lang="en">DPO and expert iteration in Llama</span><div><a href="https://cs336.stanford.edu/lectures/lecture_15.pdf#page=59" title="查看英文课件第 59 页（PDF，新标签页）">PPT 59</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=2oH6PWPrYFo&amp;t=4470" title="从 74:30 打开原片（新标签页，原站可能有声音）" aria-label="从 74:30 打开原片（新标签页，原站可能有声音）"><time>74:30</time></a></span></div></header>
 <div>
 <h4 id="p59-title">离线训练没有规定下一批数据不能换</h4>
 <p>蓝块代表模型，浅色块是数据或操作。左边的奖励模型仍能参与筛选。第 55 页删掉的，是做一次离线偏好更新所必需的单独奖励训练环节，不是说整套系统再也不许有打分器。</p>
@@ -1446,8 +1447,8 @@ $$
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="p60-original" title="英文课件第 60 页 · 两个「除以长度」除的不是同一项"><img src="assets/slides.local/p60.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 60：红框是标准 DPO，蓝框是没有参考的 SimPO，下方另一式保留参考并归一化。" /></figure>
-<span lang="en">SimPO and length-normalized DPO</span><div><a href="https://cs336.stanford.edu/lectures/lecture_15.pdf#page=60" title="查看英文课件第 60 页（PDF，新标签页）">PPT 60</a><span>预览约 <time class="recording">75:10</time></span></div></header>
+<figure class="diagram" id="p60-original" title="英文课件第 60 页 · 两个「除以长度」除的不是同一项"><img src="assets/slides/cs336-15-p60.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 60：红框是标准 DPO，蓝框是没有参考的 SimPO，下方另一式保留参考并归一化。" /></figure>
+<span lang="en">SimPO and length-normalized DPO</span><div><a href="https://cs336.stanford.edu/lectures/lecture_15.pdf#page=60" title="查看英文课件第 60 页（PDF，新标签页）">PPT 60</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=2oH6PWPrYFo&amp;t=4510" title="从 75:10 打开原片（新标签页，原站可能有声音）" aria-label="从 75:10 打开原片（新标签页，原站可能有声音）"><time>75:10</time></a></span></div></header>
 <div>
 <h4 id="p60-title">两个「除以长度」除的不是同一项</h4>
 <p>SimPO 的蓝框将各自的对数概率按长度折算，另减一个间隔项。下面那种写法除的是相对参考的对数比。把两个答案各除以不同的数，有可能把原来的次序翻过来。</p>
@@ -1464,8 +1465,8 @@ $$
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="p61-original" title="英文课件第 61 页 · 两边夹着的不只是算法名字"><img src="assets/slides.local/p61.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 61：左侧 Unpacking DPO and PPO 依次换偏好集、算法、奖励模型和提示；右侧 Tülu 3 表列学习率、系数、轮数和批量。" /></figure>
-<span lang="en">PPO or DPO? · experimental conditions</span><div><a href="https://cs336.stanford.edu/lectures/lecture_15.pdf#page=61" title="查看英文课件第 61 页（PDF，新标签页）">PPT 61</a><span>预览约 <time class="recording">76:00</time></span></div></header>
+<figure class="diagram" id="p61-original" title="英文课件第 61 页 · 两边夹着的不只是算法名字"><img src="assets/slides/cs336-15-p61.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 61：左侧 Unpacking DPO and PPO 依次换偏好集、算法、奖励模型和提示；右侧 Tülu 3 表列学习率、系数、轮数和批量。" /></figure>
+<span lang="en">PPO or DPO? · experimental conditions</span><div><a href="https://cs336.stanford.edu/lectures/lecture_15.pdf#page=61" title="查看英文课件第 61 页（PDF，新标签页）">PPT 61</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=2oH6PWPrYFo&amp;t=4560" title="从 76:00 打开原片（新标签页，原站可能有声音）" aria-label="从 76:00 打开原片（新标签页，原站可能有声音）"><time>76:00</time></a></span></div></header>
 <div>
 <h4 id="p61-title">两边夹着的不只是算法名字</h4>
 <p>左边先把偏好数据换好，58.1 到 61.0；再换到 PPO，61.0 到 62.2。右表还改变了训练条件和归一化。两边不是同一套控制实验。口述约 75:57 说 Tülu 2，投影片右边的题名实际是 Tülu 3。</p>
@@ -1486,8 +1487,8 @@ $$
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="p62-original" title="英文课件第 62 页 · 左边检查分数，右边检查把握"><img src="assets/slides.local/p62.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 62：左图随策略偏移画多组分数曲线，右图把模型给出的概率与实际频率放在一起。" /></figure>
-<span lang="en">Overoptimization and mode collapse</span><div><a href="https://cs336.stanford.edu/lectures/lecture_15.pdf#page=62" title="查看英文课件第 62 页（PDF，新标签页）">PPT 62</a><span>预览约 <time class="recording">77:20</time></span></div></header>
+<figure class="diagram" id="p62-original" title="英文课件第 62 页 · 左边检查分数，右边检查把握"><img src="assets/slides/cs336-15-p62.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 62：左图随策略偏移画多组分数曲线，右图把模型给出的概率与实际频率放在一起。" /></figure>
+<span lang="en">Overoptimization and mode collapse</span><div><a href="https://cs336.stanford.edu/lectures/lecture_15.pdf#page=62" title="查看英文课件第 62 页（PDF，新标签页）">PPT 62</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=2oH6PWPrYFo&amp;t=4640" title="从 77:20 打开原片（新标签页，原站可能有声音）" aria-label="从 77:20 打开原片（新标签页，原站可能有声音）"><time>77:20</time></a></span></div></header>
 <div>
 <h4 id="p62-title">左边检查分数，右边检查把握</h4>
 <p>左图横轴是训练后的策略离起点有多远，不是经过多少分钟。有的曲线在后段回落。右图的虚线表示报出的概率和实际频率相合；离开虚线说的是校准，不是奖励值变成负数。</p>
@@ -1506,8 +1507,8 @@ $$
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="p63-original" title="英文课件第 63 页 · 这页在画面中出现了，讲者决定跳过"><img src="assets/slides.local/p63.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 63：横轴为代理奖励，纵轴为独立评测胜率；三幅图依次对应人类偏好、带噪声的模型偏好和单一提示的模型偏好。" /></figure>
-<span lang="en">Overoptimization · three comparisons</span><div><a href="https://cs336.stanford.edu/lectures/lecture_15.pdf#page=63" title="查看英文课件第 63 页（PDF，新标签页）">PPT 63</a><span>预览约 <time class="recording">78:00</time></span></div></header>
+<figure class="diagram" id="p63-original" title="英文课件第 63 页 · 这页在画面中出现了，讲者决定跳过"><img src="assets/slides/cs336-15-p63.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 63：横轴为代理奖励，纵轴为独立评测胜率；三幅图依次对应人类偏好、带噪声的模型偏好和单一提示的模型偏好。" /></figure>
+<span lang="en">Overoptimization · three comparisons</span><div><a href="https://cs336.stanford.edu/lectures/lecture_15.pdf#page=63" title="查看英文课件第 63 页（PDF，新标签页）">PPT 63</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=2oH6PWPrYFo&amp;t=4680" title="从 78:00 打开原片（新标签页，原站可能有声音）" aria-label="从 78:00 打开原片（新标签页，原站可能有声音）"><time>78:00</time></a></span></div></header>
 <div>
 <h4 id="p63-title">这页在画面中出现了，讲者决定跳过</h4>
 <p>仅作课件对读。左、中两幅有些方法往右走时先升后降；右图在展示范围内没有同样的拐点。页脚用有噪声和无噪声作区分，不能据此推出所有自动奖励都不会失真。</p>
@@ -1526,8 +1527,8 @@ $$
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="p64-original" title="英文课件第 64 页 · 既要看分布有多散，也要看报得有多准"><img src="assets/slides.local/p64.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 64：左上是两种温度的校准曲线，右上对比预训练与 PPO 后的概率分箱，下面是熵的分布。" /></figure>
-<span lang="en">Mode collapse, entropy and calibration</span><div><a href="https://cs336.stanford.edu/lectures/lecture_15.pdf#page=64" title="查看英文课件第 64 页（PDF，新标签页）">PPT 64</a><span>预览约 <time class="recording">78:20</time></span></div></header>
+<figure class="diagram" id="p64-original" title="英文课件第 64 页 · 既要看分布有多散，也要看报得有多准"><img src="assets/slides/cs336-15-p64.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 64：左上是两种温度的校准曲线，右上对比预训练与 PPO 后的概率分箱，下面是熵的分布。" /></figure>
+<span lang="en">Mode collapse, entropy and calibration</span><div><a href="https://cs336.stanford.edu/lectures/lecture_15.pdf#page=64" title="查看英文课件第 64 页（PDF，新标签页）">PPT 64</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=2oH6PWPrYFo&amp;t=4700" title="从 78:20 打开原片（新标签页，原站可能有声音）" aria-label="从 78:20 打开原片（新标签页，原站可能有声音）"><time>78:20</time></a></span></div></header>
 <div>
 <h4 id="p64-title">既要看分布有多散，也要看报得有多准</h4>
 <p>右上两幅图角落里，准确率是 0.82 和 0.78，校准误差则是 0.007 和 0.074。准确率和校准各有自己的问题。底下的熵描写分布的分散程度，又是另一件事。页上的「不再是概率模型」指不再以拟合原分布为目标，输出仍有概率。</p>
@@ -1548,8 +1549,8 @@ $$
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="p65-original" title="英文课件第 65 页 · 三个难题，不是一张算法排行榜"><img src="assets/slides.local/p65.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 65：末页列出反馈数据中的混杂、PPO 等方法的复杂性和过度优化的影响。" /></figure>
-<span lang="en">Recap of the lecture</span><div><a href="https://cs336.stanford.edu/lectures/lecture_15.pdf#page=65" title="查看英文课件第 65 页（PDF，新标签页）">PPT 65</a><span>预览约 <time class="recording">79:10</time></span></div></header>
+<figure class="diagram" id="p65-original" title="英文课件第 65 页 · 三个难题，不是一张算法排行榜"><img src="assets/slides/cs336-15-p65.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 65：末页列出反馈数据中的混杂、PPO 等方法的复杂性和过度优化的影响。" /></figure>
+<span lang="en">Recap of the lecture</span><div><a href="https://cs336.stanford.edu/lectures/lecture_15.pdf#page=65" title="查看英文课件第 65 页（PDF，新标签页）">PPT 65</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=2oH6PWPrYFo&amp;t=4750" title="从 79:10 打开原片（新标签页，原站可能有声音）" aria-label="从 79:10 打开原片（新标签页，原站可能有声音）"><time>79:10</time></a></span></div></header>
 <div>
 <h4 id="p65-title">三个难题，不是一张算法排行榜</h4>
 <p>把三项串起来自问：谁会在什么条件下选择这个答案？策略是怎么被推向它的？继续优化以后，有什么独立证据表明选择仍然可靠？</p>
@@ -1595,4 +1596,4 @@ $$
 - **课堂**　Tatsunori Hashimoto，[Stanford CS336 Spring 2026 课表](https://cs336.stanford.edu/)，2026 年 5 月 18 日第 15 讲 *Mid/Post-Training*。Stanford Online 于 5 月 27 日发布，片长 79:54。按本片 1,872 条 en-US 英文字幕的时间顺序独立译述，合并重复和口头停顿，保留教师的判断、保留意见和问答。平台归为非自动识别轨，未另作听校，不是逐字稿。
 - **课件**　[课程官网 PDF](https://cs336.stanford.edu/lectures/lecture_15.pdf) 和[课程仓库 2026 年 9 月 12 日固定快照](https://github.com/stanford-cs336/lectures/blob/de53a9f979a6ee35f7d13a5e1aadee5ea1afc58e/lecture_15.pdf)内容一致。按 65 个物理页排放，回翻就近说明。页上论文、项目、调查和新闻的原署名见对应原页；引用课堂例子不代表已独立核实所有报道或因果解释。图下短注、补出的算式和校读为编者说明。[课程资料中的 DPO 原文与校读](#/c/stanford-cs336-2026/lec/lec15?v=materials&section=relative-odds)。
 - **画面**　每页标一处 YouTube 官方 320 × 180 预览中可辨的对应画面。间隔 10 秒，片长内 480 个抽样位置。抽样时刻不等于讲述起止，也不能判定精确换页。第 9、19、46 页等出现过回翻；第 63 页在 78:00 可见，讲者说明跳过。原页是讲义渲染，不是视频截图。
-- **使用边界**　未核实录像、字幕、课件或其第三方材料的公开再分发及全文翻译授权。原页图仅供本机个人自学，不随公开页面分发；无图仍可依英文短题、页码、中文读图说明定位。第 10、22、25、36 页分别遮盖姓名和联系方式、欺诈消息、对抗话术、账户标识；学校原件链接指向原版。
+- **课件与译注**　英文课件按页展示，点图放大，点 PPT 页码打开学校的 PDF。第 10、22、25、36 页分别遮盖姓名和联系方式、欺诈消息、对抗话术、账户标识；学校原件链接指向原版。

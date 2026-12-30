@@ -9,10 +9,10 @@
     "state": "all_batches_accepted",
     "acceptedBatches": ["B01", "B02", "B03", "B04", "B05", "B06", "B07", "B08"],
     "acceptance": {
-      "B01": {"pages": 12, "reels": 81, "steps": 338, "classroomPanels": 226, "privateOriginals": 194, "exampleChecks": 84, "evidence": "sources/visual-rebuild/B01/acceptance.json"},
-      "B02": {"pages": 12, "reels": 104, "steps": 421, "classroomPanels": 233, "privateOriginals": 233, "exampleChecks": 87, "evidence": "sources/visual-rebuild/B02/acceptance.json"},
-      "B03": {"pages": 12, "reels": 117, "steps": 451, "classroomPanels": 261, "privateOriginals": 261, "exampleChecks": 115, "evidence": "sources/visual-rebuild/B03/acceptance.json"},
-      "B04": {"pages": 12, "reels": 141, "steps": 564, "classroomPanels": 298, "privateOriginals": 298, "exampleChecks": 123, "evidence": "sources/visual-rebuild/B04/acceptance.json"},
+      "B01": {"pages": 12, "reels": 81, "steps": 338, "classroomPanels": 226, "publicPdfPages": 127, "privateOriginals": 67, "exampleChecks": 84, "evidence": "sources/visual-rebuild/B01/acceptance.json"},
+      "B02": {"pages": 12, "reels": 104, "steps": 421, "classroomPanels": 233, "publicPdfPages": 128, "privateOriginals": 105, "exampleChecks": 87, "evidence": "sources/visual-rebuild/B02/acceptance.json"},
+      "B03": {"pages": 12, "reels": 117, "steps": 451, "classroomPanels": 261, "publicPdfPages": 115, "privateOriginals": 146, "exampleChecks": 115, "evidence": "sources/visual-rebuild/B03/acceptance.json"},
+      "B04": {"pages": 12, "reels": 141, "steps": 564, "classroomPanels": 298, "publicPdfPages": 126, "privateOriginals": 172, "exampleChecks": 123, "evidence": "sources/visual-rebuild/B04/acceptance.json"},
       "B05": {"pages": 10, "reels": 111, "steps": 447, "classroomPanels": 156, "privateOriginals": 156, "exampleChecks": 130, "evidence": "sources/visual-rebuild/B05/acceptance.json"},
       "B06": {"pages": 8, "reels": 92, "steps": 371, "classroomPanels": 0, "privateOriginals": 0, "exampleChecks": 110, "evidence": "sources/visual-rebuild/B06/acceptance.json"},
       "B07": {"pages": 8, "reels": 124, "steps": 507, "classroomPanels": 0, "privateOriginals": 0, "exampleChecks": 129, "evidence": "sources/visual-rebuild/B07/acceptance.json"},
@@ -28,14 +28,16 @@
       "reels": 864,
       "steps": 3475,
       "classroomPanels": 1174,
-      "privateOriginals": 1142,
+      "publicPdfPages": 496,
+      "privateOriginals": 646,
       "exampleChecks": 901,
       "stepSequenceChecks": 11251,
       "timedReelsAndZoom": 32
     },
-    "scope": "18 讲三页、8 篇先修、16 篇专题及 ext11 独立资料；不含公共资料和原有实验。L03 笔记与译稿保留样章。第 18 讲仅保留官方日程与已核实的缺口。",
+    "scope": "18 讲三页、8 篇先修、16 篇专题及 ext11 独立资料；不含公共资料和原有实验。L03 保留样章笔记与译稿正文。第 18 讲仅保留官方日程与已核实的缺口。",
     "dispatch": "OMP 原生四会话，逐批显式匹配主模型与思考强度",
     "localEvidence": "sources/visual-rebuild/",
+    "slidePublication": "sources/visual-rebuild/ppt-publication/acceptance.json",
     "previousEdition": "P8_complete_with_documented_gaps"
   },
   "plan": "sources/production-plan.json",
@@ -132,7 +134,7 @@
   "sourceCoverage": {
     "officialHomepage": "Spring 2026 schedule: 19 classes. Official playlist: 18 recordings, ending with Dan Fu (L19). No L18 recording identified in the official list or targeted recheck. No guest handouts in the schedule or fixed repository tree. See visual-rebuild/guest-recheck.json.",
     "videos": "L01–L17 and L19: 18 recordings, 86,987 seconds of single-video metadata, 29,279 caption cues and 383 internal gaps over 2s. The complete tracks were read and matched to source timing and text. Desktop and mobile headers verified for all 18. L19: 71:40, 69 sections, 94 preview cards. Sampled visuals; not audio-verified or a frame-by-frame review.",
-    "handouts": "L01–L17: 8 PDFs and 9 executable handouts. The 10 archived traces include both L02 versions. The transcripts pair 496 physical PDF pages and 584 event cards with speech, plus 94 timed previews for L19. Of 1,174 cards, 32 L01 diagrams are original; 1,142 private originals are omitted from the public build. Titles, Chinese annotations and official links remain. See visual-rebuild/classroom-coverage.json.",
+    "handouts": "L01–L17: 8 PDFs and 9 executable handouts. The 10 archived traces include both L02 versions. The transcripts pair 496 physical PDF pages and 584 event cards with speech, plus 94 timed previews for L19. The public transcripts show 496 full-width, zoomable PDF page images in L03, L04, L05, L08, L09, L11, L15 and L16, plus 32 original diagrams in L01. L15 retains the localized redactions on pp. 10, 22, 25 and 36. The 552 private trace images and 94 L19 video previews are not distributed; their titles, annotations and links remain.",
     "papers": "The 16 fixed editions retain their designated reading sections and single material homes. PagedAttention, FineWeb, DataComp-LM, QLoRA, DPO and LLaVA retain attributed CC BY 4.0 translations of selected sections. The other 10 are independent readings. This is not full-paper coverage. Additional readings are identified separately. See reading-map.json and visual-rebuild/B01–B08.",
     "assignments": "A1–A5, the optional A5 supplement and the editorial capstone retain their existing instructions and conceptual guides. The visual rebuild did not modify labs, implement solutions or run assignments.",
     "experiments": "901 independent checks of examples across eight batches, including arithmetic, finite differences, enumeration and small CPU demonstrations. No training, GPU benchmarks, production inference, official assignment runs, model downloads or paid compute. These checks do not reproduce the papers' experiments."
@@ -235,10 +237,10 @@
         "kind": "official",
         "metadata": "source_checked",
         "notes": "accepted_sample_unchanged",
-        "draft": "accepted_sample_unchanged_67_PDF_pages",
+        "draft": "accepted_sample_text_and_67_PDF_pages",
         "materials": "B01_paper01_paper02_scoped_reading_14_reels_62_steps",
         "video": "verified_header_accepted_captions_fully_read_not_audio_verified",
-        "page": "B01_three_tabs_desktop_mobile_header_no_originals_fallback_checked",
+        "page": "B01_three_tabs_desktop_mobile_header_public_PDF_images",
         "sourceRead": "2020 cues; preview samples on pp.2–67, not p.1. Rechecked paper equations including RoFormer (36). See visual-rebuild/B01/C/review.txt."
       },
       "ext01": {
@@ -266,7 +268,7 @@
         "draft": "chronological_paraphrase_and_60_PDF_pages",
         "materials": "editorial_Gated_Delta_Networks_Switch_Transformers_and_DeepSeek_V3",
         "video": "verified_header_accepted_captions_fully_read_not_audio_verified",
-        "page": "B01_three_tabs_desktop_mobile_header_no_originals_fallback_checked",
+        "page": "B01_three_tabs_desktop_mobile_header_public_PDF_images",
         "sourceRead": "1938 cues, 52 speech intervals; all 60 pages with representative previews. MoE slide conflicts checked against V3 v2. See visual-rebuild/B01/D/review.txt."
       },
       "ext03": {
@@ -285,7 +287,7 @@
         "draft": "chronological_paraphrase_and_55_PDF_pages",
         "materials": "editorial_CUDA_13.5_NVIDIA_precision_and_TPU_architectures",
         "video": "verified_header_accepted_captions_fully_read_not_audio_verified",
-        "page": "B02_three_tabs_desktop_mobile_header_no_originals_fallback_checked",
+        "page": "B02_three_tabs_desktop_mobile_header_public_PDF_images",
         "sourceRead": "1925 cues, 49 speech intervals. 55 pages with representative previews; distinguish MXFP4 and NVFP4. See visual-rebuild/B02/A/review.txt."
       },
       "lec06": {
@@ -333,7 +335,7 @@
         "draft": "chronological_paraphrase_and_73_PDF_pages",
         "materials": "paper05_scoped_reading_ZeRO_ownership_transfer_and_peak_usage",
         "video": "verified_header_accepted_captions_fully_read_not_audio_verified",
-        "page": "B02_three_tabs_desktop_mobile_header_no_originals_fallback_checked",
+        "page": "B02_three_tabs_desktop_mobile_header_public_PDF_images",
         "sourceRead": "1870 cues, 67 speech intervals. 73 pages with previews; additional EP views not present in the fixed PDF. See visual-rebuild/B02/D/review.txt."
       },
       "ext07": {
@@ -370,7 +372,7 @@
         "draft": "chronological_paraphrase_and_57_PDF_pages",
         "materials": "paper06_Chinchilla_v1_scoped_reading_budget_fits_and_deployment",
         "video": "verified_header_accepted_captions_fully_read_not_audio_verified",
-        "page": "B03_three_tabs_desktop_mobile_header_no_originals_fallback_checked",
+        "page": "B03_three_tabs_desktop_mobile_header_public_PDF_images",
         "sourceRead": "1812 cues, 57 speech intervals. All 57 pages with sampled views. Preserve N/D reversal and correction. See visual-rebuild/B03/A/review.txt."
       },
       "lec10": {
@@ -408,7 +410,7 @@
         "draft": "chronological_paraphrase_and_58_PDF_pages",
         "materials": "editorial_Haegele_cooldown_v3_and_Yang_Tensor_Programs_V_v2",
         "video": "verified_header_accepted_captions_fully_read_not_audio_verified",
-        "page": "B03_three_tabs_desktop_mobile_header_no_originals_fallback_checked",
+        "page": "B03_three_tabs_desktop_mobile_header_public_PDF_images",
         "sourceRead": "1808 cues, 54 speech intervals. All 58 pages and representative samples, distinguish muted words and caption gaps. See visual-rebuild/B03/C/review.txt."
       },
       "ext12": {
@@ -466,7 +468,7 @@
         "draft": "chronological_paraphrase_and_65_pdf_pages",
         "materials": "DPO_v3_licensed_core_translation_and_diagrams",
         "video": "verified_header_accepted_captions_fully_read_not_audio_verified",
-        "page": "B04_three_tabs_desktop_mobile_header_no_originals_fallback_checked",
+        "page": "B04_three_tabs_desktop_mobile_header_public_PDF_images",
         "sourceRead": "1872 cues; 6 internal gaps over 2s; 65 physical pages incl. the skipped p63. DPO main sign checked against A.4 and B. See visual-rebuild/B04/C/review.txt and lec15-translation-ordered.json."
       },
       "ext11": {
@@ -485,7 +487,7 @@
         "draft": "chronological_paraphrase_and_61_pdf_pages",
         "materials": "DeepSeekMath_v3_and_DeepSeek_R1_2026_v2_independent_reading_and_diagrams",
         "video": "verified_header_accepted_captions_fully_read_not_audio_verified",
-        "page": "B04_three_tabs_desktop_mobile_header_no_originals_fallback_checked",
+        "page": "B04_three_tabs_desktop_mobile_header_public_PDF_images",
         "sourceRead": "1687 cues; 9 internal gaps over 2s; 61 physical pages. No unambiguous preview match for p10. Verified loss denominators, R1 stages and sampling conventions. See visual-rebuild/B04/D/review.txt."
       },
       "ext14": {
@@ -669,7 +671,7 @@
     },
     {
       "id": "source-backup-boundary",
-      "detail": "原件、字幕、课堂预览和本机审阅证据不随本次公开提交发布。新克隆可读自绘图与译注、使用页底原始链接，不能把站点当作课程原件的离线镜像。",
+      "detail": "公开版随译稿提供 8 讲的 496 张 PPT 页图。原始 PDF、程序讲义原图、字幕、录像预览及审阅记录不随站点发布。",
       "evidence": "P1-REVIEW.txt"
     }
   ],

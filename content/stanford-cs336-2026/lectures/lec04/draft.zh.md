@@ -4,7 +4,7 @@ lectureId: lec04
 kind: 逐段整理译稿，按课堂顺序自主译述，非逐字翻译
 source: Tatsunori Hashimoto · Stanford CS336 Spring 2026 · Lecture 4 · 2026-04-08
 video: Stanford Online · cKSwj_qZ8Jg · 1:26:20
-license: 录像、字幕及课件的公开复制与全文翻译许可未核实。英文原图仅供本地自学，图下中文为编者读图说明。
+license: 课程与英文课件归原作者，所引图表归各自权利人。课堂译述和中文读图说明由本站整理。
 status: 1,938 条英文字幕，60 个 PDF 物理页。讲述时间按字幕分段，画面时间取自每 10 秒一次的官方预览，未核音，非逐帧记录。
 ---
 
@@ -19,9 +19,8 @@ main > .max-w-prose:has(.rag-ppt) {max-width:54rem}
 .reading .rag-pair .study-figure {margin:0}
 .reading .rag-pair .figure-open img {width:100%; height:auto; max-height:none; border:1px solid rgb(var(--line)); border-radius:6px}
 .rag-pair .figure-open:focus-visible {outline:2px solid rgb(var(--course)); outline-offset:3px}
-.rag-pair .figure-open > span, .rag-pair .study-figure:has(img[src^="assets/slides.local/"]) {display:none}
-.rag-pair header:has(.figure-open img:not([src^="assets/slides.local/"])) > span {display:none}
-.rag-pair header:has(.figure-open img:not([src^="assets/slides.local/"])) > div::after {content:"点图放大"; margin-left:auto; color:rgb(var(--course))}
+.rag-pair .figure-open > span, .rag-pair header:has(.figure-open) > span {display:none}
+.rag-pair header:has(.figure-open) > div::after {content:"点图放大"; margin-left:auto; color:rgb(var(--course))}
 .reading .rag-pair > div,
 .reading .rag-ppt .slide-copy > :not(.rag-pair) {margin-block:0; padding:.45em 1em; border-inline-start:3px solid rgb(var(--course) / .6); background:rgb(var(--course) / .05)}
 .reading .rag-pair > div {padding-top:.75em}
@@ -40,8 +39,8 @@ main > .max-w-prose:has(.rag-ppt) {max-width:54rem}
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="p01-original" title="英文课件第 1 页 · 把一个块分成两部分看"><img src="assets/slides.local/p01.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 01：封面列出注意力替代方案和混合专家两项主题，下署 CS336、Tatsu H。" /></figure>
-<span lang="en">Lecture 4 · Attention Alternatives and Mixtures of Experts</span><div><a href="https://cs336.stanford.edu/lectures/lecture_04.pdf#page=1" title="查看英文课件第 1 页（PDF，新标签页）">PPT 01</a><span>预览约 <time class="recording">00:50</time></span></div></header>
+<figure class="diagram" id="p01-original" title="英文课件第 1 页 · 把一个块分成两部分看"><img src="assets/slides/cs336-04-p01.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 01：封面列出注意力替代方案和混合专家两项主题，下署 CS336、Tatsu H。" /></figure>
+<span lang="en">Lecture 4 · Attention Alternatives and Mixtures of Experts</span><div><a href="https://cs336.stanford.edu/lectures/lecture_04.pdf#page=1" title="查看英文课件第 1 页（PDF，新标签页）">PPT 01</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=cKSwj_qZ8Jg&amp;t=50" title="从 00:50 打开原片（新标签页，原站可能有声音）" aria-label="从 00:50 打开原片（新标签页，原站可能有声音）"><time>00:50</time></a></span></div></header>
 <div>
 <h4 id="p01-title">把一个块分成两部分看</h4>
 <p>先看一个词元怎么从别的位置取信息，再看它拿到这些信息以后要经过哪几组参数。两处都能做选择，选择的对象却不同。</p>
@@ -64,8 +63,8 @@ main > .max-w-prose:has(.rag-ppt) {max-width:54rem}
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="p02-original" title="英文课件第 2 页 · 把两幅图的横轴分开读"><img src="assets/slides.local/p02.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 02：左侧为不同时间推出的模型及上下文窗口；右侧堆叠图中橙色注意力越往右越厚。" /></figure>
-<span lang="en">Attention alternatives</span><div><a href="https://cs336.stanford.edu/lectures/lecture_04.pdf#page=2" title="查看英文课件第 2 页（PDF，新标签页）">PPT 02</a><span>预览约 <time class="recording">02:10</time></span></div></header>
+<figure class="diagram" id="p02-original" title="英文课件第 2 页 · 把两幅图的横轴分开读"><img src="assets/slides/cs336-04-p02.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 02：左侧为不同时间推出的模型及上下文窗口；右侧堆叠图中橙色注意力越往右越厚。" /></figure>
+<span lang="en">Attention alternatives</span><div><a href="https://cs336.stanford.edu/lectures/lecture_04.pdf#page=2" title="查看英文课件第 2 页（PDF，新标签页）">PPT 02</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=cKSwj_qZ8Jg&amp;t=130" title="从 02:10 打开原片（新标签页，原站可能有声音）" aria-label="从 02:10 打开原片（新标签页，原站可能有声音）"><time>02:10</time></a></span></div></header>
 <div>
 <h4 id="p02-title">把两幅图的横轴分开读</h4>
 <p>左边问厂商让模型最多读多长；右边固定模型，把一次输入拿得越来越长。蓝色前馈部分近似沿直线长，橙色注意力部分越长越快。右边画的是堆叠量，不是一条比率曲线。</p>
@@ -84,8 +83,8 @@ main > .max-w-prose:has(.rag-ppt) {max-width:54rem}
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="p03-original" title="英文课件第 3 页 · 横着看能读谁，竖着看能算多快"><img src="assets/slides.local/p03.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 03：左上是多种局部和稀疏连线，左下是交替结构；右图比较 A100 上注意力前向与反向的吞吐。" /></figure>
-<span lang="en">The basic toolkit</span><div><a href="https://cs336.stanford.edu/lectures/lecture_04.pdf#page=3" title="查看英文课件第 3 页（PDF，新标签页）">PPT 03</a><span>预览约 <time class="recording">05:10</time></span></div></header>
+<figure class="diagram" id="p03-original" title="英文课件第 3 页 · 横着看能读谁，竖着看能算多快"><img src="assets/slides/cs336-04-p03.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 03：左上是多种局部和稀疏连线，左下是交替结构；右图比较 A100 上注意力前向与反向的吞吐。" /></figure>
+<span lang="en">The basic toolkit</span><div><a href="https://cs336.stanford.edu/lectures/lecture_04.pdf#page=3" title="查看英文课件第 3 页（PDF，新标签页）">PPT 03</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=cKSwj_qZ8Jg&amp;t=310" title="从 05:10 打开原片（新标签页，原站可能有声音）" aria-label="从 05:10 打开原片（新标签页，原站可能有声音）"><time>05:10</time></a></span></div></header>
 <div>
 <h4 id="p03-title">横着看能读谁，竖着看能算多快</h4>
 <p>左边改变哪些位置相连。右边同一组柱子里，底下写同一个序列长度，蓝色是 PyTorch；纵轴是每秒完成的浮点运算，越高越好。某个长度没了蓝柱，不能当成耗时为零。</p>
@@ -112,8 +111,8 @@ main > .max-w-prose:has(.rag-ppt) {max-width:54rem}
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="p04-original" title="英文课件第 4 页 · 移括号之前，先看 ρ 还在不在"><img src="assets/slides.local/p04.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 04：上方有包住查询与键乘积的 ρ，下方蓝框对照两种不同的矩阵乘法顺序。" /></figure>
-<span lang="en">Linear attention</span><div><a href="https://cs336.stanford.edu/lectures/lecture_04.pdf#page=4" title="查看英文课件第 4 页（PDF，新标签页）">PPT 04</a><span>预览约 <time class="recording">06:40</time></span></div></header>
+<figure class="diagram" id="p04-original" title="英文课件第 4 页 · 移括号之前，先看 ρ 还在不在"><img src="assets/slides/cs336-04-p04.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 04：上方有包住查询与键乘积的 ρ，下方蓝框对照两种不同的矩阵乘法顺序。" /></figure>
+<span lang="en">Linear attention</span><div><a href="https://cs336.stanford.edu/lectures/lecture_04.pdf#page=4" title="查看英文课件第 4 页（PDF，新标签页）">PPT 04</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=cKSwj_qZ8Jg&amp;t=400" title="从 06:40 打开原片（新标签页，原站可能有声音）" aria-label="从 06:40 打开原片（新标签页，原站可能有声音）"><time>06:40</time></a></span></div></header>
 <div>
 <h4 id="p04-title">移括号之前，先看 ρ 还在不在</h4>
 <p>Q 和 K 都有 n 行、每行 dₖ 个数，V 有 n 行、每行 dᵥ 个数。先让位置两两相遇，会得到 n 行 n 列。先把同一位置的键和值配好，再跨位置求和，留下的只有 dₖ 行 dᵥ 列。</p>
@@ -144,8 +143,8 @@ main > .max-w-prose:has(.rag-ppt) {max-width:54rem}
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="p05-original" title="英文课件第 5 页 · 每次只添一项，再用当前查询读"><img src="assets/slides.local/p05.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 05：上方再次出现两个括号；中间的递推从旧状态加上键值外积，右边从新状态读出。" /></figure>
-<span lang="en">Recurrent form of linear attention</span><div><a href="https://cs336.stanford.edu/lectures/lecture_04.pdf#page=5" title="查看英文课件第 5 页（PDF，新标签页）">PPT 05</a><span>预览约 <time class="recording">09:50</time></span></div></header>
+<figure class="diagram" id="p05-original" title="英文课件第 5 页 · 每次只添一项，再用当前查询读"><img src="assets/slides/cs336-04-p05.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 05：上方再次出现两个括号；中间的递推从旧状态加上键值外积，右边从新状态读出。" /></figure>
+<span lang="en">Recurrent form of linear attention</span><div><a href="https://cs336.stanford.edu/lectures/lecture_04.pdf#page=5" title="查看英文课件第 5 页（PDF，新标签页）">PPT 05</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=cKSwj_qZ8Jg&amp;t=590" title="从 09:50 打开原片（新标签页，原站可能有声音）" aria-label="从 09:50 打开原片（新标签页，原站可能有声音）"><time>09:50</time></a></span></div></header>
 <div>
 <h4 id="p05-title">每次只添一项，再用当前查询读</h4>
 <p>顺着下标读：上一时刻的表 S 加上本次写入，才轮到本次查询。若给旧表再乘一个固定的衰减数，就接近页脚提到的 RetNet 形式。上方整矩阵写法省略了因果限制。</p>
@@ -170,8 +169,8 @@ main > .max-w-prose:has(.rag-ppt) {max-width:54rem}
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="p06-original" title="英文课件第 6 页 · 别把七比一看成八层全线性"><img src="assets/slides.local/p06.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 06：左侧分任务比较成绩，中间画随上下文增长的成本，右侧展开交替层的内部结构。" /></figure>
-<span lang="en">MiniMax M1</span><div><a href="https://cs336.stanford.edu/lectures/lecture_04.pdf#page=6" title="查看英文课件第 6 页（PDF，新标签页）">PPT 06</a><span>预览约 <time class="recording">10:30</time></span></div></header>
+<figure class="diagram" id="p06-original" title="英文课件第 6 页 · 别把七比一看成八层全线性"><img src="assets/slides/cs336-04-p06.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 06：左侧分任务比较成绩，中间画随上下文增长的成本，右侧展开交替层的内部结构。" /></figure>
+<span lang="en">MiniMax M1</span><div><a href="https://cs336.stanford.edu/lectures/lecture_04.pdf#page=6" title="查看英文课件第 6 页（PDF，新标签页）">PPT 06</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=cKSwj_qZ8Jg&amp;t=630" title="从 10:30 打开原片（新标签页，原站可能有声音）" aria-label="从 10:30 打开原片（新标签页，原站可能有声音）"><time>10:30</time></a></span></div></header>
 <div>
 <h4 id="p06-title">别把七比一看成八层全线性</h4>
 <p>七比一数的是层，不是用时之比。看中间的增长曲线时，再回右边找那一层完整注意力。页底把趋势简写成线性，讲述特意留下了这个例外。</p>
@@ -192,8 +191,8 @@ main > .max-w-prose:has(.rag-ppt) {max-width:54rem}
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="p07-original" title="英文课件第 7 页 · 两处红字，分别管记忆和输出"><img src="assets/slides.local/p07.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 07：上排是累加，下排在旧状态前插入 γ，在输出端另接当前值和 D；下方小图比较两种块。" /></figure>
-<span lang="en">From linear attention to Mamba-2</span><div><a href="https://cs336.stanford.edu/lectures/lecture_04.pdf#page=7" title="查看英文课件第 7 页（PDF，新标签页）">PPT 07</a><span>预览约 <time class="recording">12:30</time></span></div></header>
+<figure class="diagram" id="p07-original" title="英文课件第 7 页 · 两处红字，分别管记忆和输出"><img src="assets/slides/cs336-04-p07.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 07：上排是累加，下排在旧状态前插入 γ，在输出端另接当前值和 D；下方小图比较两种块。" /></figure>
+<span lang="en">From linear attention to Mamba-2</span><div><a href="https://cs336.stanford.edu/lectures/lecture_04.pdf#page=7" title="查看英文课件第 7 页（PDF，新标签页）">PPT 07</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=cKSwj_qZ8Jg&amp;t=750" title="从 12:30 打开原片（新标签页，原站可能有声音）" aria-label="从 12:30 打开原片（新标签页，原站可能有声音）"><time>12:30</time></a></span></div></header>
 <div>
 <h4 id="p07-title">两处红字，分别管记忆和输出</h4>
 <p>先只比较等号右边的第一项。旧表前的 γ 取决于当前输入 x，决定还带走多少历史。输出后面另加的 v 与 D 不会沿这条捷径写回表里。两处红字分别在 15:33 和 21:45 左右得到补充说明。</p>
@@ -214,8 +213,8 @@ main > .max-w-prose:has(.rag-ppt) {max-width:54rem}
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="p08-original" title="英文课件第 8 页 · 最右边那一组换了单位"><img src="assets/slides.local/p08.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 08：上面是 Nemotron-3-Nano-30B-A3B 的分块排列，下面右端把吞吐单独隔开。" /></figure>
-<span lang="en">Nemotron 3</span><div><a href="https://cs336.stanford.edu/lectures/lecture_04.pdf#page=8" title="查看英文课件第 8 页（PDF，新标签页）">PPT 08</a><span>预览约 <time class="recording">14:20</time></span></div></header>
+<figure class="diagram" id="p08-original" title="英文课件第 8 页 · 最右边那一组换了单位"><img src="assets/slides/cs336-04-p08.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 08：上面是 Nemotron-3-Nano-30B-A3B 的分块排列，下面右端把吞吐单独隔开。" /></figure>
+<span lang="en">Nemotron 3</span><div><a href="https://cs336.stanford.edu/lectures/lecture_04.pdf#page=8" title="查看英文课件第 8 页（PDF，新标签页）">PPT 08</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=cKSwj_qZ8Jg&amp;t=860" title="从 14:20 打开原片（新标签页，原站可能有声音）" aria-label="从 14:20 打开原片（新标签页，原站可能有声音）"><time>14:20</time></a></span></div></header>
 <div>
 <h4 id="p08-title">最右边那一组换了单位</h4>
 <p>上图小框有不同的重复次数，页脚的三比一只是概括。下图虚线左边按任务比准确率，右边按每块 GPU 每秒输出量比相对吞吐；右边的 3.3、1.0、1.5 要在图示 8k 输入、16k 输出条件下读。</p>
@@ -232,8 +231,8 @@ main > .max-w-prose:has(.rag-ppt) {max-width:54rem}
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="p09-original" title="英文课件第 9 页 · 先看旧表前的括号，再看本次写入前的同一个 β"><img src="assets/slides.local/p09.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 09：上式是带衰减和直通项的 Mamba-2；蓝框内，新式把 β 同时放在沿键校正和写入处。" /></figure>
-<span lang="en">Gated DeltaNet</span><div><a href="https://cs336.stanford.edu/lectures/lecture_04.pdf#page=9" title="查看英文课件第 9 页（PDF，新标签页）">PPT 09</a><span>预览约 <time class="recording">18:00</time></span></div></header>
+<figure class="diagram" id="p09-original" title="英文课件第 9 页 · 先看旧表前的括号，再看本次写入前的同一个 β"><img src="assets/slides/cs336-04-p09.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 09：上式是带衰减和直通项的 Mamba-2；蓝框内，新式把 β 同时放在沿键校正和写入处。" /></figure>
+<span lang="en">Gated DeltaNet</span><div><a href="https://cs336.stanford.edu/lectures/lecture_04.pdf#page=9" title="查看英文课件第 9 页（PDF，新标签页）">PPT 09</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=cKSwj_qZ8Jg&amp;t=1080" title="从 18:00 打开原片（新标签页，原站可能有声音）" aria-label="从 18:00 打开原片（新标签页，原站可能有声音）"><time>18:00</time></a></span></div></header>
 <div>
 <h4 id="p09-title">先看旧表前的括号，再看本次写入前的同一个 β</h4>
 <p>若 β 取零，括号退回单位矩阵，新写入也消失；旧表前仍有 γ。若只是想改一条记录，注意蓝色的 k 及其转置如何挑方向。讲义把输出直通项留在上式，不要接到下面的新状态里。</p>
@@ -262,8 +261,8 @@ Gated DeltaNet 加了第二道门 β。我把它想成一个允许“这次什�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="p10-original" title="英文课件第 10 页 · 一张看能力，一张看解码"><img src="assets/slides.local/p10.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 10：左侧有两种注意力的混合块，中间分任务对照，右侧是相对解码吞吐曲线。" /></figure>
-<span lang="en">Qwen 3.5 / Qwen Next</span><div><a href="https://cs336.stanford.edu/lectures/lecture_04.pdf#page=10" title="查看英文课件第 10 页（PDF，新标签页）">PPT 10</a><span>预览约 <time class="recording">18:50</time></span></div></header>
+<figure class="diagram" id="p10-original" title="英文课件第 10 页 · 一张看能力，一张看解码"><img src="assets/slides/cs336-04-p10.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 10：左侧有两种注意力的混合块，中间分任务对照，右侧是相对解码吞吐曲线。" /></figure>
+<span lang="en">Qwen 3.5 / Qwen Next</span><div><a href="https://cs336.stanford.edu/lectures/lecture_04.pdf#page=10" title="查看英文课件第 10 页（PDF，新标签页）">PPT 10</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=cKSwj_qZ8Jg&amp;t=1130" title="从 18:50 打开原片（新标签页，原站可能有声音）" aria-label="从 18:50 打开原片（新标签页，原站可能有声音）"><time>18:50</time></a></span></div></header>
 <div>
 <h4 id="p10-title">一张看能力，一张看解码</h4>
 <p>先找右图接近水平的基线，再看另一条线相对它上升。这说明相对差距在变化，不能推出模型自己的绝对速度会随着输入变长而提高。跨模型成绩也不能单独归因给一种层。</p>
@@ -278,8 +277,8 @@ Gated DeltaNet 加了第二道门 β。我把它想成一个允许“这次什�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="p11-original" title="英文课件第 11 页 · 从三比一一直读到纯循环"><img src="assets/slides.local/p11.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 11：左下四个分任务小图，右下是平均召回；横轴是线性层与完整注意力层的比例。" /></figure>
-<span lang="en">Hybrid performance</span><div><a href="https://cs336.stanford.edu/lectures/lecture_04.pdf#page=11" title="查看英文课件第 11 页（PDF，新标签页）">PPT 11</a><span>预览约 <time class="recording">20:50</time></span></div></header>
+<figure class="diagram" id="p11-original" title="英文课件第 11 页 · 从三比一一直读到纯循环"><img src="assets/slides/cs336-04-p11.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 11：左下四个分任务小图，右下是平均召回；横轴是线性层与完整注意力层的比例。" /></figure>
+<span lang="en">Hybrid performance</span><div><a href="https://cs336.stanford.edu/lectures/lecture_04.pdf#page=11" title="查看英文课件第 11 页（PDF，新标签页）">PPT 11</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=cKSwj_qZ8Jg&amp;t=1250" title="从 20:50 打开原片（新标签页，原站可能有声音）" aria-label="从 20:50 打开原片（新标签页，原站可能有声音）"><time>20:50</time></a></span></div></header>
 <div>
 <h4 id="p11-title">从三比一一直读到纯循环</h4>
 <p>横轴从 3:1、6:1、12:1、24:1 到 pure。向右是完整注意力越来越少。虚线是对照，不是所有实线都贴着它；看完平均值，再对照单键、多键和问答，别把一种题的走势套给另一种题。</p>
@@ -318,8 +317,8 @@ Gated DeltaNet 加了第二道门 β。我把它想成一个允许“这次什�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="p12-original" title="英文课件第 12 页 · 名单由索引器开，读值仍由注意力做"><img src="assets/slides.local/p12.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 12：中间摘录有两条公式：先按索引头合并分数，再按每个查询的前 k 名取键值。" /></figure>
-<span lang="en">Sparse adaptation · DSA</span><div><a href="https://cs336.stanford.edu/lectures/lecture_04.pdf#page=12" title="查看英文课件第 12 页（PDF，新标签页）">PPT 12</a><span>预览约 <time class="recording">23:10</time></span></div></header>
+<figure class="diagram" id="p12-original" title="英文课件第 12 页 · 名单由索引器开，读值仍由注意力做"><img src="assets/slides/cs336-04-p12.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 12：中间摘录有两条公式：先按索引头合并分数，再按每个查询的前 k 名取键值。" /></figure>
+<span lang="en">Sparse adaptation · DSA</span><div><a href="https://cs336.stanford.edu/lectures/lecture_04.pdf#page=12" title="查看英文课件第 12 页（PDF，新标签页）">PPT 12</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=cKSwj_qZ8Jg&amp;t=1390" title="从 23:10 打开原片（新标签页，原站可能有声音）" aria-label="从 23:10 打开原片（新标签页，原站可能有声音）"><time>23:10</time></a></span></div></header>
 <div>
 <h4 id="p12-title">名单由索引器开，读值仍由注意力做</h4>
 <p>第一式里，当前查询位置 t 给出各索引头的查询和权重 w；候选位置 s 给出索引键。每头先做内积，把负值截成零，乘本头权重再相加。第二式才按这行分数取前 k 个位置的键值，做正式注意力。</p>
@@ -343,8 +342,8 @@ Gated DeltaNet 加了第二道门 β。我把它想成一个允许“这次什�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="p13-original" title="英文课件第 13 页 · 大图看模型，小表才是切换方案的实验"><img src="assets/slides.local/p13.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 13：左下是预填与解码的成本曲线；右上比较模型，右下列出 GLM-4.7-Flash 在不同长度的 RULER 结果。" /></figure>
-<span lang="en">DeepSeek Sparse Attention · V3.2 and GLM-5</span><div><a href="https://cs336.stanford.edu/lectures/lecture_04.pdf#page=13" title="查看英文课件第 13 页（PDF，新标签页）">PPT 13</a><span>预览约 <time class="recording">26:00</time></span></div></header>
+<figure class="diagram" id="p13-original" title="英文课件第 13 页 · 大图看模型，小表才是切换方案的实验"><img src="assets/slides/cs336-04-p13.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 13：左下是预填与解码的成本曲线；右上比较模型，右下列出 GLM-4.7-Flash 在不同长度的 RULER 结果。" /></figure>
+<span lang="en">DeepSeek Sparse Attention · V3.2 and GLM-5</span><div><a href="https://cs336.stanford.edu/lectures/lecture_04.pdf#page=13" title="查看英文课件第 13 页（PDF，新标签页）">PPT 13</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=cKSwj_qZ8Jg&amp;t=1560" title="从 26:00 打开原片（新标签页，原站可能有声音）" aria-label="从 26:00 打开原片（新标签页，原站可能有声音）"><time>26:00</time></a></span></div></header>
 <div>
 <h4 id="p13-title">大图看模型，小表才是切换方案的实验</h4>
 <p>右下实验用的是 GLM-4.7-Flash，不是把右上 GLM-5 的成绩直接搬下来。128K 一列，原模型 79.21，只预热索引器 71.35，完整 DSA 训练 78.86。先看冻结了谁，再说差距多大。</p>
@@ -425,8 +424,8 @@ Gated DeltaNet 加了第二道门 β。我把它想成一个允许“这次什�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="p14-original" title="英文课件第 14 页 · 把问号和已经写进报告的设计分开"><img src="assets/slides.local/p14.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 14：模型发布材料、论文标题与标有 GPT4 问号的图并排，列出 Mixtral、Grok、DeepSeek、OLMoE 和 Llama 4 等。" /></figure>
-<span lang="en">Mixture of experts</span><div><a href="https://cs336.stanford.edu/lectures/lecture_04.pdf#page=14" title="查看英文课件第 14 页（PDF，新标签页）">PPT 14</a><span>预览约 <time class="recording">34:40</time></span></div></header>
+<figure class="diagram" id="p14-original" title="英文课件第 14 页 · 把问号和已经写进报告的设计分开"><img src="assets/slides/cs336-04-p14.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 14：模型发布材料、论文标题与标有 GPT4 问号的图并排，列出 Mixtral、Grok、DeepSeek、OLMoE 和 Llama 4 等。" /></figure>
+<span lang="en">Mixture of experts</span><div><a href="https://cs336.stanford.edu/lectures/lecture_04.pdf#page=14" title="查看英文课件第 14 页（PDF，新标签页）">PPT 14</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=cKSwj_qZ8Jg&amp;t=2080" title="从 34:40 打开原片（新标签页，原站可能有声音）" aria-label="从 34:40 打开原片（新标签页，原站可能有声音）"><time>34:40</time></a></span></div></header>
 <div>
 <h4 id="p14-title">把问号和已经写进报告的设计分开</h4>
 <p>这页用发布实例说明采用范围。左上角的问号也要一起读：关于闭源模型内部结构的猜测，不能跟作者明确给出的配置放在同一栏。</p>
@@ -445,8 +444,8 @@ Gated DeltaNet 加了第二道门 β。我把它想成一个允许“这次什�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="p15-original" title="英文课件第 15 页 · 先看实线去向，再找虚线上的数"><img src="assets/slides.local/p15.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 15：稠密块中间是一个前馈网络；稀疏块里有四个并列的 FFN，两个词各走一支。" /></figure>
-<span lang="en">What’s a MoE?</span><div><a href="https://cs336.stanford.edu/lectures/lecture_04.pdf#page=15" title="查看英文课件第 15 页（PDF，新标签页）">PPT 15</a><span>预览约 <time class="recording">35:30</time></span></div></header>
+<figure class="diagram" id="p15-original" title="英文课件第 15 页 · 先看实线去向，再找虚线上的数"><img src="assets/slides/cs336-04-p15.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 15：稠密块中间是一个前馈网络；稀疏块里有四个并列的 FFN，两个词各走一支。" /></figure>
+<span lang="en">What’s a MoE?</span><div><a href="https://cs336.stanford.edu/lectures/lecture_04.pdf#page=15" title="查看英文课件第 15 页（PDF，新标签页）">PPT 15</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=cKSwj_qZ8Jg&amp;t=2130" title="从 35:30 打开原片（新标签页，原站可能有声音）" aria-label="从 35:30 打开原片（新标签页，原站可能有声音）"><time>35:30</time></a></span></div></header>
 <div>
 <h4 id="p15-title">先看实线去向，再找虚线上的数</h4>
 <p>沿一个词的实线，只经过四者中的一个。虚线给出该分支的权重。四份参数都要保管，同一次选择却不用算四份结果。这里换的是前馈层，注意力和主路上的加法还在。</p>
@@ -469,8 +468,8 @@ Gated DeltaNet 加了第二道门 β。我把它想成一个允许“这次什�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="p16-original" title="英文课件第 16 页 · 左图往下看，右图往上看"><img src="assets/slides.local/p16.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 16：左边从 1 个专家排到 256 个，测试损失下降；右图按训练步数对照不同规模的 Switch 与 T5。" /></figure>
-<span lang="en">Same FLOPs, more parameters</span><div><a href="https://cs336.stanford.edu/lectures/lecture_04.pdf#page=16" title="查看英文课件第 16 页（PDF，新标签页）">PPT 16</a><span>预览约 <time class="recording">38:10</time></span></div></header>
+<figure class="diagram" id="p16-original" title="英文课件第 16 页 · 左图往下看，右图往上看"><img src="assets/slides/cs336-04-p16.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 16：左边从 1 个专家排到 256 个，测试损失下降；右图按训练步数对照不同规模的 Switch 与 T5。" /></figure>
+<span lang="en">Same FLOPs, more parameters</span><div><a href="https://cs336.stanford.edu/lectures/lecture_04.pdf#page=16" title="查看英文课件第 16 页（PDF，新标签页）">PPT 16</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=cKSwj_qZ8Jg&amp;t=2290" title="从 38:10 打开原片（新标签页，原站可能有声音）" aria-label="从 38:10 打开原片（新标签页，原站可能有声音）"><time>38:10</time></a></span></div></header>
 <div>
 <h4 id="p16-title">左图往下看，右图往上看</h4>
 <p>左边横轴是稀疏参数，纵轴是损失。右边纵轴换成负的对数困惑度，越高越好；横轴标的是步数。要把同步数说成同运算量，还得检查每步花多少计算。</p>
@@ -487,8 +486,8 @@ Gated DeltaNet 加了第二道门 β。我把它想成一个允许“这次什�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="p17-original" title="英文课件第 17 页 · 画一条水平线，看谁先到"><img src="assets/slides.local/p17.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 17：左图给出达到同一质量的训练时间差，右图从训练损失、验证损失和 HellaSwag 比较 OLMoE 与稠密模型。" /></figure>
-<span lang="en">Faster to train MoEs</span><div><a href="https://cs336.stanford.edu/lectures/lecture_04.pdf#page=17" title="查看英文课件第 17 页（PDF，新标签页）">PPT 17</a><span>预览约 <time class="recording">38:50</time></span></div></header>
+<figure class="diagram" id="p17-original" title="英文课件第 17 页 · 画一条水平线，看谁先到"><img src="assets/slides/cs336-04-p17.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 17：左图给出达到同一质量的训练时间差，右图从训练损失、验证损失和 HellaSwag 比较 OLMoE 与稠密模型。" /></figure>
+<span lang="en">Faster to train MoEs</span><div><a href="https://cs336.stanford.edu/lectures/lecture_04.pdf#page=17" title="查看英文课件第 17 页（PDF，新标签页）">PPT 17</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=cKSwj_qZ8Jg&amp;t=2330" title="从 38:50 打开原片（新标签页，原站可能有声音）" aria-label="从 38:50 打开原片（新标签页，原站可能有声音）"><time>38:50</time></a></span></div></header>
 <div>
 <h4 id="p17-title">画一条水平线，看谁先到</h4>
 <p>左边横轴已换成时间，箭头标出那组 Switch 对照的 7 倍。右边上排按读过的词量、下排按时长比较；讲者口中的“大约两倍”指另一组比较。不要拿两幅图的倍数相乘。</p>
@@ -507,8 +506,8 @@ Gated DeltaNet 加了第二道门 β。我把它想成一个允许“这次什�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="p18-original" title="英文课件第 18 页 · 向左找少激活，向上找高分"><img src="assets/slides.local/p18.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 18：散点图横轴为激活参数的十亿数，纵轴为 MMLU，红星标示 DeepSeek-V2。" /></figure>
-<span lang="en">Competitive vs. dense equivalents</span><div><a href="https://cs336.stanford.edu/lectures/lecture_04.pdf#page=18" title="查看英文课件第 18 页（PDF，新标签页）">PPT 18</a><span>预览约 <time class="recording">39:40</time></span></div></header>
+<figure class="diagram" id="p18-original" title="英文课件第 18 页 · 向左找少激活，向上找高分"><img src="assets/slides/cs336-04-p18.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 18：散点图横轴为激活参数的十亿数，纵轴为 MMLU，红星标示 DeepSeek-V2。" /></figure>
+<span lang="en">Competitive vs. dense equivalents</span><div><a href="https://cs336.stanford.edu/lectures/lecture_04.pdf#page=18" title="查看英文课件第 18 页（PDF，新标签页）">PPT 18</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=cKSwj_qZ8Jg&amp;t=2380" title="从 39:40 打开原片（新标签页，原站可能有声音）" aria-label="从 39:40 打开原片（新标签页，原站可能有声音）"><time>39:40</time></a></span></div></header>
 <div>
 <h4 id="p18-title">向左找少激活，向上找高分</h4>
 <p>一颗点靠左上，说明在这项评测里用较少激活参数拿到了较高分。横轴既不是总参数，也不是部署延迟。数据、训练步数等没有在这张图里配平。</p>
@@ -525,8 +524,8 @@ Gated DeltaNet 加了第二道门 β。我把它想成一个允许“这次什�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="p19-original" title="英文课件第 19 页 · 追着一次输入看它在哪儿换设备"><img src="assets/slides.local/p19.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 19：三列模型层之间，路由器与不同设备上的专家由横向连线相接。" /></figure>
-<span lang="en">Parallelizable to many devices</span><div><a href="https://cs336.stanford.edu/lectures/lecture_04.pdf#page=19" title="查看英文课件第 19 页（PDF，新标签页）">PPT 19</a><span>预览约 <time class="recording">39:50</time></span></div></header>
+<figure class="diagram" id="p19-original" title="英文课件第 19 页 · 追着一次输入看它在哪儿换设备"><img src="assets/slides/cs336-04-p19.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 19：三列模型层之间，路由器与不同设备上的专家由横向连线相接。" /></figure>
+<span lang="en">Parallelizable to many devices</span><div><a href="https://cs336.stanford.edu/lectures/lecture_04.pdf#page=19" title="查看英文课件第 19 页（PDF，新标签页）">PPT 19</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=cKSwj_qZ8Jg&amp;t=2390" title="从 39:50 打开原片（新标签页，原站可能有声音）" aria-label="从 39:50 打开原片（新标签页，原站可能有声音）"><time>39:50</time></a></span></div></header>
 <div>
 <h4 id="p19-title">追着一次输入看它在哪儿换设备</h4>
 <p>本地拿到一个词元的表示，不表示本地恰好有它要用的专家。要把这排数送到持有权重的地方，计算完再汇回。多了分工，也多了两次传输。</p>
@@ -545,8 +544,8 @@ Gated DeltaNet 加了第二道门 β。我把它想成一个允许“这次什�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="p20-original" title="英文课件第 20 页 · 一边写规格，一边列任务表现"><img src="assets/slides.local/p20.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 20：左侧比较模型的激活和总参数等规格，右侧深色柱图比较任务表现。" /></figure>
-<span lang="en">Some MoE results · Llama and GPT-OSS</span><div><a href="https://cs336.stanford.edu/lectures/lecture_04.pdf#page=20" title="查看英文课件第 20 页（PDF，新标签页）">PPT 20</a><span>预览约 <time class="recording">40:50</time></span></div></header>
+<figure class="diagram" id="p20-original" title="英文课件第 20 页 · 一边写规格，一边列任务表现"><img src="assets/slides/cs336-04-p20.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 20：左侧比较模型的激活和总参数等规格，右侧深色柱图比较任务表现。" /></figure>
+<span lang="en">Some MoE results · Llama and GPT-OSS</span><div><a href="https://cs336.stanford.edu/lectures/lecture_04.pdf#page=20" title="查看英文课件第 20 页（PDF，新标签页）">PPT 20</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=cKSwj_qZ8Jg&amp;t=2450" title="从 40:50 打开原片（新标签页，原站可能有声音）" aria-label="从 40:50 打开原片（新标签页，原站可能有声音）"><time>40:50</time></a></span></div></header>
 <div>
 <h4 id="p20-title">一边写规格，一边列任务表现</h4>
 <p>参数表先看列名，别把一整套参数当成每次都调用的数量。再看右边的测试项目，它回答的是在特定题上做得如何，本身没有测每词延迟。</p>
@@ -561,8 +560,8 @@ Gated DeltaNet 加了第二道门 β。我把它想成一个允许“这次什�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="p21-original" title="英文课件第 21 页 · 看清 2.7B 写在哪一栏"><img src="assets/slides.local/p21.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 21：两张表左边列任务，右边把总参数和激活参数分列，末行为 Qwen1.5-MoE-A2.7B。" /></figure>
-<span lang="en">Earlier results · Qwen</span><div><a href="https://cs336.stanford.edu/lectures/lecture_04.pdf#page=21" title="查看英文课件第 21 页（PDF，新标签页）">PPT 21</a><span>预览约 <time class="recording">41:20</time></span></div></header>
+<figure class="diagram" id="p21-original" title="英文课件第 21 页 · 看清 2.7B 写在哪一栏"><img src="assets/slides/cs336-04-p21.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 21：两张表左边列任务，右边把总参数和激活参数分列，末行为 Qwen1.5-MoE-A2.7B。" /></figure>
+<span lang="en">Earlier results · Qwen</span><div><a href="https://cs336.stanford.edu/lectures/lecture_04.pdf#page=21" title="查看英文课件第 21 页（PDF，新标签页）">PPT 21</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=cKSwj_qZ8Jg&amp;t=2480" title="从 41:20 打开原片（新标签页，原站可能有声音）" aria-label="从 41:20 打开原片（新标签页，原站可能有声音）"><time>41:20</time></a></span></div></header>
 <div>
 <h4 id="p21-title">看清 2.7B 写在哪一栏</h4>
 <p>先在右表定位总计 14.3B、激活 2.7B，再横读左表的任务分数。比如 GSM8K 与 MMLU 并不是同一个名次；不能读成“每一项都赢过每个 7B”。</p>
@@ -601,8 +600,8 @@ Gated DeltaNet 加了第二道门 β。我把它想成一个允许“这次什�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="p22-original" title="英文课件第 22 页 · 把算力一行和损失一行对起来"><img src="assets/slides.local/p22.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 22：表格三列分别为 Dense、Hash Layer、Switch，先给参数、运算与训练词数，再给损失和任务结果。" /></figure>
-<span lang="en">Earlier results · DeepSeek</span><div><a href="https://cs336.stanford.edu/lectures/lecture_04.pdf#page=22" title="查看英文课件第 22 页（PDF，新标签页）">PPT 22</a><span>预览约 <time class="recording">44:30</time></span></div></header>
+<figure class="diagram" id="p22-original" title="英文课件第 22 页 · 把算力一行和损失一行对起来"><img src="assets/slides/cs336-04-p22.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 22：表格三列分别为 Dense、Hash Layer、Switch，先给参数、运算与训练词数，再给损失和任务结果。" /></figure>
+<span lang="en">Earlier results · DeepSeek</span><div><a href="https://cs336.stanford.edu/lectures/lecture_04.pdf#page=22" title="查看英文课件第 22 页（PDF，新标签页）">PPT 22</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=cKSwj_qZ8Jg&amp;t=2670" title="从 44:30 打开原片（新标签页，原站可能有声音）" aria-label="从 44:30 打开原片（新标签页，原站可能有声音）"><time>44:30</time></a></span></div></header>
 <div>
 <h4 id="p22-title">把算力一行和损失一行对起来</h4>
 <p>三列都写每 2K 词元约 2.9T FLOPs、训练 100B 词元；总参数却不同。Pile 损失从 2.060 到 1.932 再到 1.881。固定映射也可能有收益，它给可学习路由提供了一个有用的比较对象。</p>
@@ -617,8 +616,8 @@ Gated DeltaNet 加了第二道门 β。我把它想成一个允许“这次什�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="p23-original" title="英文课件第 23 页 · 分清每组柱子在考什么"><img src="assets/slides.local/p23.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 23：蓝色斜纹为 DeepSeek-V3，对照组跨越知识、问答、数学、编程等测试。" /></figure>
-<span lang="en">DeepSeek-V3 results</span><div><a href="https://cs336.stanford.edu/lectures/lecture_04.pdf#page=23" title="查看英文课件第 23 页（PDF，新标签页）">PPT 23</a><span>预览约 <time class="recording">45:20</time></span></div></header>
+<figure class="diagram" id="p23-original" title="英文课件第 23 页 · 分清每组柱子在考什么"><img src="assets/slides/cs336-04-p23.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 23：蓝色斜纹为 DeepSeek-V3，对照组跨越知识、问答、数学、编程等测试。" /></figure>
+<span lang="en">DeepSeek-V3 results</span><div><a href="https://cs336.stanford.edu/lectures/lecture_04.pdf#page=23" title="查看英文课件第 23 页（PDF，新标签页）">PPT 23</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=cKSwj_qZ8Jg&amp;t=2720" title="从 45:20 打开原片（新标签页，原站可能有声音）" aria-label="从 45:20 打开原片（新标签页，原站可能有声音）"><time>45:20</time></a></span></div></header>
 <div>
 <h4 id="p23-title">分清每组柱子在考什么</h4>
 <p>看同一组内的差距。MATH 500、AIME 2024、Codeforces 和 SWE-bench Verified 等所量的本领不一样。前一页比较的是路由方案，这一页换成不同完整模型，不能倒过来替某一项设计做消融。</p>
@@ -633,8 +632,8 @@ Gated DeltaNet 加了第二道门 β。我把它想成一个允许“这次什�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="p24-original" title="英文课件第 24 页 · 上面讲装不装得下，下面讲训不训得完"><img src="assets/slides.local/p24.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 24：上框讨论多设备条件，下面一组训练曲线中有一路突然失稳。" /></figure>
-<span lang="en">Why haven’t MoEs been more popular?</span><div><a href="https://cs336.stanford.edu/lectures/lecture_04.pdf#page=24" title="查看英文课件第 24 页（PDF，新标签页）">PPT 24</a><span>预览约 <time class="recording">45:50</time></span></div></header>
+<figure class="diagram" id="p24-original" title="英文课件第 24 页 · 上面讲装不装得下，下面讲训不训得完"><img src="assets/slides/cs336-04-p24.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 24：上框讨论多设备条件，下面一组训练曲线中有一路突然失稳。" /></figure>
+<span lang="en">Why haven’t MoEs been more popular?</span><div><a href="https://cs336.stanford.edu/lectures/lecture_04.pdf#page=24" title="查看英文课件第 24 页（PDF，新标签页）">PPT 24</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=cKSwj_qZ8Jg&amp;t=2750" title="从 45:50 打开原片（新标签页，原站可能有声音）" aria-label="从 45:50 打开原片（新标签页，原站可能有声音）"><time>45:50</time></a></span></div></header>
 <div>
 <h4 id="p24-title">上面讲装不装得下，下面讲训不训得完</h4>
 <p>总参数大，得先有地方存；即使装下，路由偏斜也会让一些设备空等。下方的尖峰是另一道门槛：原本一路在学习的模型可能突然失去可用的训练轨迹。</p>
@@ -651,8 +650,8 @@ Gated DeltaNet 加了第二道门 β。我把它想成一个允许“这次什�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="p25-original" title="英文课件第 25 页 · 辨认到底是哪一块在接受选择"><img src="assets/slides.local/p25.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 25：左图只把前馈层换成专家，右图在注意力头附近也画了路由器，列出 ModuleFormer 和 JetMoE。" /></figure>
-<span lang="en">MoE in a Transformer block</span><div><a href="https://cs336.stanford.edu/lectures/lecture_04.pdf#page=25" title="查看英文课件第 25 页（PDF，新标签页）">PPT 25</a><span>预览约 <time class="recording">47:10</time></span></div></header>
+<figure class="diagram" id="p25-original" title="英文课件第 25 页 · 辨认到底是哪一块在接受选择"><img src="assets/slides/cs336-04-p25.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 25：左图只把前馈层换成专家，右图在注意力头附近也画了路由器，列出 ModuleFormer 和 JetMoE。" /></figure>
+<span lang="en">MoE in a Transformer block</span><div><a href="https://cs336.stanford.edu/lectures/lecture_04.pdf#page=25" title="查看英文课件第 25 页（PDF，新标签页）">PPT 25</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=cKSwj_qZ8Jg&amp;t=2830" title="从 47:10 打开原片（新标签页，原站可能有声音）" aria-label="从 47:10 打开原片（新标签页，原站可能有声音）"><time>47:10</time></a></span></div></header>
 <div>
 <h4 id="p25-title">辨认到底是哪一块在接受选择</h4>
 <p>先找两个 Router 出现的位置。把同一次计算切开交给几块设备，和根据输入只运行几条分支，不是同一件事。后者才是这一页讨论的选择。</p>
@@ -671,8 +670,8 @@ Gated DeltaNet 加了第二道门 β。我把它想成一个允许“这次什�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="p26-original" title="英文课件第 26 页 · 先把三个旋钮拆开"><img src="assets/slides.local/p26.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 26：三行依次写着路由函数、专家大小和训练目标。" /></figure>
-<span lang="en">MoE · What varies?</span><div><a href="https://cs336.stanford.edu/lectures/lecture_04.pdf#page=26" title="查看英文课件第 26 页（PDF，新标签页）">PPT 26</a><span>预览约 <time class="recording">47:40</time></span></div></header>
+<figure class="diagram" id="p26-original" title="英文课件第 26 页 · 先把三个旋钮拆开"><img src="assets/slides/cs336-04-p26.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 26：三行依次写着路由函数、专家大小和训练目标。" /></figure>
+<span lang="en">MoE · What varies?</span><div><a href="https://cs336.stanford.edu/lectures/lecture_04.pdf#page=26" title="查看英文课件第 26 页（PDF，新标签页）">PPT 26</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=cKSwj_qZ8Jg&amp;t=2860" title="从 47:40 打开原片（新标签页，原站可能有声音）" aria-label="从 47:40 打开原片（新标签页，原站可能有声音）"><time>47:40</time></a></span></div></header>
 <div>
 <h4 id="p26-title">先把三个旋钮拆开</h4>
 <p>即使都叫 top-k，选择者、每个被选分支的大小、训练时另加的约束也可能都不一样。做对照时，至少先说清其他两项有没有动。</p>
@@ -689,8 +688,8 @@ Gated DeltaNet 加了第二道门 β。我把它想成一个允许“这次什�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="p27-original" title="英文课件第 27 页 · 横轴是词，纵轴是专家"><img src="assets/slides.local/p27.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 27：三张相同的打分表分别框住一列、一行和全表。" /></figure>
-<span lang="en">Routing function · Overview</span><div><a href="https://cs336.stanford.edu/lectures/lecture_04.pdf#page=27" title="查看英文课件第 27 页（PDF，新标签页）">PPT 27</a><span>预览约 <time class="recording">48:50</time></span></div></header>
+<figure class="diagram" id="p27-original" title="英文课件第 27 页 · 横轴是词，纵轴是专家"><img src="assets/slides/cs336-04-p27.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 27：三张相同的打分表分别框住一列、一行和全表。" /></figure>
+<span lang="en">Routing function · Overview</span><div><a href="https://cs336.stanford.edu/lectures/lecture_04.pdf#page=27" title="查看英文课件第 27 页（PDF，新标签页）">PPT 27</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=cKSwj_qZ8Jg&amp;t=2930" title="从 48:50 打开原片（新标签页，原站可能有声音）" aria-label="从 48:50 打开原片（新标签页，原站可能有声音）"><time>48:50</time></a></span></div></header>
 <div>
 <h4 id="p27-title">横轴是词，纵轴是专家</h4>
 <p>这张图把一个词画成一列。竖着给每个词取 k 个，专家收到的数目可能很不一样；横着给每个专家取 k 个，有的词可能入选好几次，有的没入选。整表匹配还要先写清容量等约束。</p>
@@ -705,8 +704,8 @@ Gated DeltaNet 加了第二道门 β。我把它想成一个允许“这次什�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="p28-original" title="英文课件第 28 页 · 先认 TC 与 EC，再看四个纵轴"><img src="assets/slides.local/p28.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 28：对照曲线从左到右是训练、验证、HellaSwag 及 MMLU 的变化。" /></figure>
-<span lang="en">Routing type · TC versus EC</span><div><a href="https://cs336.stanford.edu/lectures/lecture_04.pdf#page=28" title="查看英文课件第 28 页（PDF，新标签页）">PPT 28</a><span>预览约 <time class="recording">49:20</time></span></div></header>
+<figure class="diagram" id="p28-original" title="英文课件第 28 页 · 先认 TC 与 EC，再看四个纵轴"><img src="assets/slides/cs336-04-p28.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 28：对照曲线从左到右是训练、验证、HellaSwag 及 MMLU 的变化。" /></figure>
+<span lang="en">Routing type · TC versus EC</span><div><a href="https://cs336.stanford.edu/lectures/lecture_04.pdf#page=28" title="查看英文课件第 28 页（PDF，新标签页）">PPT 28</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=cKSwj_qZ8Jg&amp;t=2960" title="从 49:20 打开原片（新标签页，原站可能有声音）" aria-label="从 49:20 打开原片（新标签页，原站可能有声音）"><time>49:20</time></a></span></div></header>
 <div>
 <h4 id="p28-title">先认 TC 与 EC，再看四个纵轴</h4>
 <p>TC 是词选专家，EC 是专家选词。前两图希望损失低，后两图希望成绩高。右端曲线有波动，不能拿一段曲线就宣布另一种办法不可能工作。</p>
@@ -725,8 +724,8 @@ Gated DeltaNet 加了第二道门 β。我把它想成一个允许“这次什�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="p29-original" title="英文课件第 29 页 · 两条路径都能省去未选专家的计算"><img src="assets/slides.local/p29.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 29：上图有学习出来的路由分数，右边列出不同 k；下图按哈希固定分派。" /></figure>
-<span lang="en">Top-k and hashing</span><div><a href="https://cs336.stanford.edu/lectures/lecture_04.pdf#page=29" title="查看英文课件第 29 页（PDF，新标签页）">PPT 29</a><span>预览约 <time class="recording">50:00</time></span></div></header>
+<figure class="diagram" id="p29-original" title="英文课件第 29 页 · 两条路径都能省去未选专家的计算"><img src="assets/slides/cs336-04-p29.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 29：上图有学习出来的路由分数，右边列出不同 k；下图按哈希固定分派。" /></figure>
+<span lang="en">Top-k and hashing</span><div><a href="https://cs336.stanford.edu/lectures/lecture_04.pdf#page=29" title="查看英文课件第 29 页（PDF，新标签页）">PPT 29</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=cKSwj_qZ8Jg&amp;t=3000" title="从 50:00 打开原片（新标签页，原站可能有声音）" aria-label="从 50:00 打开原片（新标签页，原站可能有声音）"><time>50:00</time></a></span></div></header>
 <div>
 <h4 id="p29-title">两条路径都能省去未选专家的计算</h4>
 <p>上图 Switch 每词挑一个，GShard 举的是两个。下图即使没有学出来的排序，也不会把全部专家跑一遍。右侧 DeepSeek 没有标代际，不能把旁边的数当成后面 V3 表里的配置。</p>
@@ -745,8 +744,8 @@ Gated DeltaNet 加了第二道门 β。我把它想成一个允许“这次什�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="p30-original" title="英文课件第 30 页 · 学一个决策规则，或解一次分配问题"><img src="assets/slides.local/p30.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 30：上图通过策略选择分支，下图把词和专家的分数交给线性指派。" /></figure>
-<span lang="en">Policy learning and matching</span><div><a href="https://cs336.stanford.edu/lectures/lecture_04.pdf#page=30" title="查看英文课件第 30 页（PDF，新标签页）">PPT 30</a><span>预览约 <time class="recording">51:50</time></span></div></header>
+<figure class="diagram" id="p30-original" title="英文课件第 30 页 · 学一个决策规则，或解一次分配问题"><img src="assets/slides/cs336-04-p30.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 30：上图通过策略选择分支，下图把词和专家的分数交给线性指派。" /></figure>
+<span lang="en">Policy learning and matching</span><div><a href="https://cs336.stanford.edu/lectures/lecture_04.pdf#page=30" title="查看英文课件第 30 页（PDF，新标签页）">PPT 30</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=cKSwj_qZ8Jg&amp;t=3110" title="从 51:50 打开原片（新标签页，原站可能有声音）" aria-label="从 51:50 打开原片（新标签页，原站可能有声音）"><time>51:50</time></a></span></div></header>
 <div>
 <h4 id="p30-title">学一个决策规则，或解一次分配问题</h4>
 <p>上面问怎样根据收到的回报改变下次选择。下面先给当前整批配对打分，在指定约束下找总分好的分派。求解器至多能优化给它的评分，不知道未运行专家的真实任务损失。</p>
@@ -767,8 +766,8 @@ Gated DeltaNet 加了第二道门 β。我把它想成一个允许“这次什�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="p31-original" title="英文课件第 31 页 · 一个分数怎么接到一个前馈网络上？"><img src="assets/slides.local/p31.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 31：从底部的输入与专家向量内积，往上到门的分段式，最后是加权和与残差。" /></figure>
-<span lang="en">Top-k routing in detail</span><div><a href="https://cs336.stanford.edu/lectures/lecture_04.pdf#page=31" title="查看英文课件第 31 页（PDF，新标签页）">PPT 31</a><span>预览约 <time class="recording">53:10</time></span></div></header>
+<figure class="diagram" id="p31-original" title="英文课件第 31 页 · 一个分数怎么接到一个前馈网络上？"><img src="assets/slides/cs336-04-p31.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 31：从底部的输入与专家向量内积，往上到门的分段式，最后是加权和与残差。" /></figure>
+<span lang="en">Top-k routing in detail</span><div><a href="https://cs336.stanford.edu/lectures/lecture_04.pdf#page=31" title="查看英文课件第 31 页（PDF，新标签页）">PPT 31</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=cKSwj_qZ8Jg&amp;t=3190" title="从 53:10 打开原片（新标签页，原站可能有声音）" aria-label="从 53:10 打开原片（新标签页，原站可能有声音）"><time>53:10</time></a></span></div></header>
 <div>
 <h4 id="p31-title">一个分数怎么接到一个前馈网络上？</h4>
 <p>从下往上，先在专家之间做 softmax；进前 k 的门保留该分数，其余为零。最上面每个门乘的是对应 FFN 的输出，最右端还要加输入。这里只展开入选项就能算总和。</p>
@@ -790,8 +789,8 @@ Gated DeltaNet 加了第二道门 β。我把它想成一个允许“这次什�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="p32-original" title="英文课件第 32 页 · 把同一笔加工预算重新切分"><img src="assets/slides.local/p32.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 32：从左到右，原来选两个大块，拆开后选四个小块，再固定其中一个为绿色共享分支。" /></figure>
-<span lang="en">Fine-grained and shared experts</span><div><a href="https://cs336.stanford.edu/lectures/lecture_04.pdf#page=32" title="查看英文课件第 32 页（PDF，新标签页）">PPT 32</a><span>预览约 <time class="recording">54:30</time></span></div></header>
+<figure class="diagram" id="p32-original" title="英文课件第 32 页 · 把同一笔加工预算重新切分"><img src="assets/slides/cs336-04-p32.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 32：从左到右，原来选两个大块，拆开后选四个小块，再固定其中一个为绿色共享分支。" /></figure>
+<span lang="en">Fine-grained and shared experts</span><div><a href="https://cs336.stanford.edu/lectures/lecture_04.pdf#page=32" title="查看英文课件第 32 页（PDF，新标签页）">PPT 32</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=cKSwj_qZ8Jg&amp;t=3270" title="从 54:30 打开原片（新标签页，原站可能有声音）" aria-label="从 54:30 打开原片（新标签页，原站可能有声音）"><time>54:30</time></a></span></div></header>
 <div>
 <h4 id="p32-title">把同一笔加工预算重新切分</h4>
 <p>中图在 2N 个小块里选四个。右图有一个绕开路由器，另从 2N−1 个里挑三个。数一数，三种方案的激活宽度可以一样；最后一种不是在四个之外又白加一个。</p>
@@ -810,8 +809,8 @@ DeepSeekMoE 的办法是先把专家切得更细，再把其中一部分设成�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="p33-original" title="英文课件第 33 页 · 先比蓝黄，再比黄绿橙"><img src="assets/slides.local/p33.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 33：六组任务柱图，蓝为无共享的十六选二，黄色固定一块，绿色和橙色继续细分。" /></figure>
-<span lang="en">DeepSeekMoE ablations</span><div><a href="https://cs336.stanford.edu/lectures/lecture_04.pdf#page=33" title="查看英文课件第 33 页（PDF，新标签页）">PPT 33</a><span>预览约 <time class="recording">56:00</time></span></div></header>
+<figure class="diagram" id="p33-original" title="英文课件第 33 页 · 先比蓝黄，再比黄绿橙"><img src="assets/slides/cs336-04-p33.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 33：六组任务柱图，蓝为无共享的十六选二，黄色固定一块，绿色和橙色继续细分。" /></figure>
+<span lang="en">DeepSeekMoE ablations</span><div><a href="https://cs336.stanford.edu/lectures/lecture_04.pdf#page=33" title="查看英文课件第 33 页（PDF，新标签页）">PPT 33</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=cKSwj_qZ8Jg&amp;t=3360" title="从 56:00 打开原片（新标签页，原站可能有声音）" aria-label="从 56:00 打开原片（新标签页，原站可能有声音）"><time>56:00</time></a></span></div></header>
 <div>
 <h4 id="p33-title">先比蓝黄，再比黄绿橙</h4>
 <p>蓝换黄：由十六选二改成一个共享加十五选一。黄、绿、橙分别是一个共享加十五选一、三十一选三、六十三选七。各任务用各自的最好结果归一化，柱高 1 不等于准确率 100%。</p>
@@ -826,8 +825,8 @@ DeepSeekMoE 的办法是先把专家切得更细，再把其中一部分设成�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="p34-original" title="英文课件第 34 页 · 别把上排和下排当成同一次干预"><img src="assets/slides.local/p34.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 34：上排 32 个路由专家对照 31 个路由加 1 个共享；下排比较不同专家数。" /></figure>
-<span lang="en">OLMoE ablations</span><div><a href="https://cs336.stanford.edu/lectures/lecture_04.pdf#page=34" title="查看英文课件第 34 页（PDF，新标签页）">PPT 34</a><span>预览约 <time class="recording">56:50</time></span></div></header>
+<figure class="diagram" id="p34-original" title="英文课件第 34 页 · 别把上排和下排当成同一次干预"><img src="assets/slides/cs336-04-p34.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 34：上排 32 个路由专家对照 31 个路由加 1 个共享；下排比较不同专家数。" /></figure>
+<span lang="en">OLMoE ablations</span><div><a href="https://cs336.stanford.edu/lectures/lecture_04.pdf#page=34" title="查看英文课件第 34 页（PDF，新标签页）">PPT 34</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=cKSwj_qZ8Jg&amp;t=3410" title="从 56:50 打开原片（新标签页，原站可能有声音）" aria-label="从 56:50 打开原片（新标签页，原站可能有声音）"><time>56:50</time></a></span></div></header>
 <div>
 <h4 id="p34-title">别把上排和下排当成同一次干预</h4>
 <p>上排曲线相近，只能说在这个设置中没看出明显共享收益。下排才是在变粒度。读差距时还得把损失和任务得分的好坏方向倒过来。</p>
@@ -844,8 +843,8 @@ DeepSeekMoE 的办法是先把专家切得更细，再把其中一部分设成�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="p35-original" title="英文课件第 35 页 · 实际调用几块，不能只抄 Active 那一列"><img src="assets/slides.local/p35.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 35：表头依次为模型、候选路由专家、激活路由专家、共享专家和相对粒度；V3 一行是 256、8、1、1/14。" /></figure>
-<span lang="en">Expert routing setups</span><div><a href="https://cs336.stanford.edu/lectures/lecture_04.pdf#page=35" title="查看英文课件第 35 页（PDF，新标签页）">PPT 35</a><span>预览约 <time class="recording">57:50</time></span></div></header>
+<figure class="diagram" id="p35-original" title="英文课件第 35 页 · 实际调用几块，不能只抄 Active 那一列"><img src="assets/slides/cs336-04-p35.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 35：表头依次为模型、候选路由专家、激活路由专家、共享专家和相对粒度；V3 一行是 256、8、1、1/14。" /></figure>
+<span lang="en">Expert routing setups</span><div><a href="https://cs336.stanford.edu/lectures/lecture_04.pdf#page=35" title="查看英文课件第 35 页（PDF，新标签页）">PPT 35</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=cKSwj_qZ8Jg&amp;t=3470" title="从 57:50 打开原片（新标签页，原站可能有声音）" aria-label="从 57:50 打开原片（新标签页，原站可能有声音）"><time>57:50</time></a></span></div></header>
 <div>
 <h4 id="p35-title">实际调用几块，不能只抄 Active 那一列</h4>
 <p>在 V3 的一个专家层里，常开的 1 个在路由选择之外，加起来是 8＋1。不要拿 256 直接乘一整个稠密 FFN，也不能把 1/14 当作被选概率。第 56 页的候选数跟这里冲突，后面会核对。</p>
@@ -874,8 +873,8 @@ DeepSeekMoE 的办法是先把专家切得更细，再把其中一部分设成�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="p36-original" title="英文课件第 36 页 · 把“选了谁”和“选得好不好”分开"><img src="assets/slides.local/p36.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 36：上面并列训练要稀疏和离散选择不可微的困难，下方列出强化学习、随机扰动和启发式均衡。" /></figure>
-<span lang="en">How do we train MoEs?</span><div><a href="https://cs336.stanford.edu/lectures/lecture_04.pdf#page=36" title="查看英文课件第 36 页（PDF，新标签页）">PPT 36</a><span>预览约 <time class="recording">59:00</time></span></div></header>
+<figure class="diagram" id="p36-original" title="英文课件第 36 页 · 把“选了谁”和“选得好不好”分开"><img src="assets/slides/cs336-04-p36.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 36：上面并列训练要稀疏和离散选择不可微的困难，下方列出强化学习、随机扰动和启发式均衡。" /></figure>
+<span lang="en">How do we train MoEs?</span><div><a href="https://cs336.stanford.edu/lectures/lecture_04.pdf#page=36" title="查看英文课件第 36 页（PDF，新标签页）">PPT 36</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=cKSwj_qZ8Jg&amp;t=3540" title="从 59:00 打开原片（新标签页，原站可能有声音）" aria-label="从 59:00 打开原片（新标签页，原站可能有声音）"><time>59:00</time></a></span></div></header>
 <div>
 <h4 id="p36-title">把“选了谁”和“选得好不好”分开</h4>
 <p>没被选的专家没有这次任务的试做结果；已经执行的专家仍算出了输出，也可以乘连续变化的权重。选择名单这一环不光滑，不等于每一条梯度都断了。</p>
@@ -894,8 +893,8 @@ DeepSeekMoE 的办法是先把专家切得更细，再把其中一部分设成�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="p37-original" title="英文课件第 37 页 · 同一专家数下，先横向比方法"><img src="assets/slides.local/p37.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 37：多幅小图横轴为专家数量，纵轴为验证损失；右侧把不同路由方法叠在一起。" /></figure>
-<span lang="en">RL for MoEs</span><div><a href="https://cs336.stanford.edu/lectures/lecture_04.pdf#page=37" title="查看英文课件第 37 页（PDF，新标签页）">PPT 37</a><span>预览约 <time class="recording">60:30</time></span></div></header>
+<figure class="diagram" id="p37-original" title="英文课件第 37 页 · 同一专家数下，先横向比方法"><img src="assets/slides/cs336-04-p37.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 37：多幅小图横轴为专家数量，纵轴为验证损失；右侧把不同路由方法叠在一起。" /></figure>
+<span lang="en">RL for MoEs</span><div><a href="https://cs336.stanford.edu/lectures/lecture_04.pdf#page=37" title="查看英文课件第 37 页（PDF，新标签页）">PPT 37</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=cKSwj_qZ8Jg&amp;t=3630" title="从 60:30 打开原片（新标签页，原站可能有声音）" aria-label="从 60:30 打开原片（新标签页，原站可能有声音）"><time>60:30</time></a></span></div></header>
 <div>
 <h4 id="p37-title">同一专家数下，先横向比方法</h4>
 <p>先固定横坐标，再在同一规模的一组线上找低点。某种办法增加专家后损失也能降，并不等于用它学路由比其他办法更好。讲义将这组比较标作 Clark 等；这里按图说明，不从课堂简称补版本。</p>
@@ -912,8 +911,8 @@ DeepSeekMoE 的办法是先把专家切得更细，再把其中一部分设成�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="p38-original" title="英文课件第 38 页 · 噪声在截断名单以前加入"><img src="assets/slides.local/p38.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 38：框里 H 有内积和高斯噪声两部分，KeepTopK 把其他位置设成负无穷，外面再做 softmax。" /></figure>
-<span lang="en">Noisy top-k</span><div><a href="https://cs336.stanford.edu/lectures/lecture_04.pdf#page=38" title="查看英文课件第 38 页（PDF，新标签页）">PPT 38</a><span>预览约 <time class="recording">61:40</time></span></div></header>
+<figure class="diagram" id="p38-original" title="英文课件第 38 页 · 噪声在截断名单以前加入"><img src="assets/slides/cs336-04-p38.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 38：框里 H 有内积和高斯噪声两部分，KeepTopK 把其他位置设成负无穷，外面再做 softmax。" /></figure>
+<span lang="en">Noisy top-k</span><div><a href="https://cs336.stanford.edu/lectures/lecture_04.pdf#page=38" title="查看英文课件第 38 页（PDF，新标签页）">PPT 38</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=cKSwj_qZ8Jg&amp;t=3700" title="从 61:40 打开原片（新标签页，原站可能有声音）" aria-label="从 61:40 打开原片（新标签页，原站可能有声音）"><time>61:40</time></a></span></div></header>
 <div>
 <h4 id="p38-title">噪声在截断名单以前加入</h4>
 <p>先看中间的加号。标准正态噪声乘一个由输入算出的正尺度，可能改变临界处的名次。再砍掉前 k 之外的位置，最后才把剩余分数变成份额。这与第 31 页先分完再挑不同。</p>
@@ -935,8 +934,8 @@ Fedus 等人在 2022 年用了个很相近的办法。这里讲的是乘上一�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="p39-original" title="英文课件第 39 页 · 先看扰动加在哪里，再看稳定了几次"><img src="assets/slides.local/p39.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 39：上方伪代码在 softmax 前改路由分数并转换精度；下方表格分开列稳定轮次和质量。" /></figure>
-<span lang="en">Jitter and ablation</span><div><a href="https://cs336.stanford.edu/lectures/lecture_04.pdf#page=39" title="查看英文课件第 39 页（PDF，新标签页）">PPT 39</a><span>预览约 <time class="recording">62:50</time></span></div></header>
+<figure class="diagram" id="p39-original" title="英文课件第 39 页 · 先看扰动加在哪里，再看稳定了几次"><img src="assets/slides/cs336-04-p39.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 39：上方伪代码在 softmax 前改路由分数并转换精度；下方表格分开列稳定轮次和质量。" /></figure>
+<span lang="en">Jitter and ablation</span><div><a href="https://cs336.stanford.edu/lectures/lecture_04.pdf#page=39" title="查看英文课件第 39 页（PDF，新标签页）">PPT 39</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=cKSwj_qZ8Jg&amp;t=3770" title="从 62:50 打开原片（新标签页，原站可能有声音）" aria-label="从 62:50 打开原片（新标签页，原站可能有声音）"><time>62:50</time></a></span></div></header>
 <div>
 <h4 id="p39-title">先看扰动加在哪里，再看稳定了几次</h4>
 <p>这张表基线稳定 4/6，输入抖动和 dropout 各 3/3；基线的平均质量一栏反而更高。试验次数少，不能由这张表推出“拿掉噪声必然更稳”。</p>
@@ -964,8 +963,8 @@ Fedus 等人在 2022 年用了个很相近的办法。这里讲的是乘上一�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="p40-original" title="英文课件第 40 页 · 同一批词，数两次"><img src="assets/slides.local/p40.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 40：式 (4) 把 f 与 P 逐项相乘再求和；式 (5) 数每行赢家，式 (6) 累加整列概率。" /></figure>
-<span lang="en">Switch · Load balancing loss</span><div><a href="https://cs336.stanford.edu/lectures/lecture_04.pdf#page=40" title="查看英文课件第 40 页（PDF，新标签页）">PPT 40</a><span>预览约 <time class="recording">63:30</time></span></div></header>
+<figure class="diagram" id="p40-original" title="英文课件第 40 页 · 同一批词，数两次"><img src="assets/slides/cs336-04-p40.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 40：式 (4) 把 f 与 P 逐项相乘再求和；式 (5) 数每行赢家，式 (6) 累加整列概率。" /></figure>
+<span lang="en">Switch · Load balancing loss</span><div><a href="https://cs336.stanford.edu/lectures/lecture_04.pdf#page=40" title="查看英文课件第 40 页（PDF，新标签页）">PPT 40</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=cKSwj_qZ8Jg&amp;t=3810" title="从 63:30 打开原片（新标签页，原站可能有声音）" aria-label="从 63:30 打开原片（新标签页，原站可能有声音）"><time>63:30</time></a></span></div></header>
 <div>
 <h4 id="p40-title">同一批词，数两次</h4>
 <p>给每个词圈一个赢家，每列圈数除以词数就是 f。先不管圈，直接把每列的概率求平均，就是 P。前者是实际选择统计，后者保留着每次选择有多接近，反向传播走的是后者。</p>
@@ -988,8 +987,8 @@ f 是实际派给这个专家的词占多大比例。P 是它的软版本，不�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="p41-original" title="英文课件第 41 页 · 给同一张分派表换一个分组方法"><img src="assets/slides.local/p41.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 41：上框按专家写损失，下框先把同一设备上的专家合成一组，再写设备级目标。" /></figure>
-<span lang="en">DeepSeek v1–2 · Experts and devices</span><div><a href="https://cs336.stanford.edu/lectures/lecture_04.pdf#page=41" title="查看英文课件第 41 页（PDF，新标签页）">PPT 41</a><span>预览约 <time class="recording">66:20</time></span></div></header>
+<figure class="diagram" id="p41-original" title="英文课件第 41 页 · 给同一张分派表换一个分组方法"><img src="assets/slides/cs336-04-p41.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 41：上框按专家写损失，下框先把同一设备上的专家合成一组，再写设备级目标。" /></figure>
+<span lang="en">DeepSeek v1–2 · Experts and devices</span><div><a href="https://cs336.stanford.edu/lectures/lecture_04.pdf#page=41" title="查看英文课件第 41 页（PDF，新标签页）">PPT 41</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=cKSwj_qZ8Jg&amp;t=3980" title="从 66:20 打开原片（新标签页，原站可能有声音）" aria-label="从 66:20 打开原片（新标签页，原站可能有声音）"><time>66:20</time></a></span></div></header>
 <div>
 <h4 id="p41-title">给同一张分派表换一个分组方法</h4>
 <p>看清上框还有选中数与专家数的缩放，不是把 top-1 的分母照搬过来。下面数的是整台设备的忙闲；一台机器上的某位很忙、另一位很闲，可以有完全相同的设备总负载。</p>
@@ -1008,8 +1007,8 @@ DeepSeek 做系统的人很在意硬件。比如我这台机器上放四个专�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="p42-original" title="英文课件第 42 页 · 看清不等式和返回值里有没有偏置"><img src="assets/slides.local/p42.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 42：上框用带偏置的分数判断入选，返回原始分数；下框标明还有序列级辅助损失。" /></figure>
-<span lang="en">DeepSeek-V3 · Bias for selection</span><div><a href="https://cs336.stanford.edu/lectures/lecture_04.pdf#page=42" title="查看英文课件第 42 页（PDF，新标签页）">PPT 42</a><span>预览约 <time class="recording">67:20</time></span></div></header>
+<figure class="diagram" id="p42-original" title="英文课件第 42 页 · 看清不等式和返回值里有没有偏置"><img src="assets/slides/cs336-04-p42.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 42：上框用带偏置的分数判断入选，返回原始分数；下框标明还有序列级辅助损失。" /></figure>
+<span lang="en">DeepSeek-V3 · Bias for selection</span><div><a href="https://cs336.stanford.edu/lectures/lecture_04.pdf#page=42" title="查看英文课件第 42 页（PDF，新标签页）">PPT 42</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=cKSwj_qZ8Jg&amp;t=4040" title="从 67:20 打开原片（新标签页，原站可能有声音）" aria-label="从 67:20 打开原片（新标签页，原站可能有声音）"><time>67:20</time></a></span></div></header>
 <div>
 <h4 id="p42-title">看清不等式和返回值里有没有偏置</h4>
 <p>读上面的分段式，条件里有 b，左边真正留下的数没有 b。下面换成单条序列的统计，防止一整条序列过分拥挤。说某一种均衡办法不用额外损失，不是说整个目标函数只有语言建模一项。</p>
@@ -1030,8 +1029,8 @@ DeepSeek 做系统的人很在意硬件。比如我这台机器上放四个专�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="p43-original" title="英文课件第 43 页 · 先看损失，再看每种颜色收到几个词"><img src="assets/slides.local/p43.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 43：上排列出训练、均衡和验证指标；下排左边无均衡时黄、粉两色占据大部分，右边多条曲线接近。" /></figure>
-<span lang="en">Removing the balancing loss</span><div><a href="https://cs336.stanford.edu/lectures/lecture_04.pdf#page=43" title="查看英文课件第 43 页（PDF，新标签页）">PPT 43</a><span>预览约 <time class="recording">69:00</time></span></div></header>
+<figure class="diagram" id="p43-original" title="英文课件第 43 页 · 先看损失，再看每种颜色收到几个词"><img src="assets/slides/cs336-04-p43.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 43：上排列出训练、均衡和验证指标；下排左边无均衡时黄、粉两色占据大部分，右边多条曲线接近。" /></figure>
+<span lang="en">Removing the balancing loss</span><div><a href="https://cs336.stanford.edu/lectures/lecture_04.pdf#page=43" title="查看英文课件第 43 页（PDF，新标签页）">PPT 43</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=cKSwj_qZ8Jg&amp;t=4140" title="从 69:00 打开原片（新标签页，原站可能有声音）" aria-label="从 69:00 打开原片（新标签页，原站可能有声音）"><time>69:00</time></a></span></div></header>
 <div>
 <h4 id="p43-title">先看损失，再看每种颜色收到几个词</h4>
 <p>在下排固定一个训练时刻竖着读。左边两条高线接走了几乎整批，其他几条贴近零；右边多位专家都分到了工作。曲线颜色只在各自的图例中解释，别把上排的“有均衡”当成下排的某个专家。</p>
@@ -1068,8 +1067,8 @@ DeepSeek 做系统的人很在意硬件。比如我这台机器上放四个专�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="p44-original" title="英文课件第 44 页 · 沿同一列，先看权重再看输入"><img src="assets/slides.local/p44.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 44：左图有跨设备的专家路径；右边两排对照不同并行方式下，权重和数据怎样铺到计算核上。" /></figure>
-<span lang="en">Parallel axes for MoEs</span><div><a href="https://cs336.stanford.edu/lectures/lecture_04.pdf#page=44" title="查看英文课件第 44 页（PDF，新标签页）">PPT 44</a><span>预览约 <time class="recording">72:30</time></span></div></header>
+<figure class="diagram" id="p44-original" title="英文课件第 44 页 · 沿同一列，先看权重再看输入"><img src="assets/slides/cs336-04-p44.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 44：左图有跨设备的专家路径；右边两排对照不同并行方式下，权重和数据怎样铺到计算核上。" /></figure>
+<span lang="en">Parallel axes for MoEs</span><div><a href="https://cs336.stanford.edu/lectures/lecture_04.pdf#page=44" title="查看英文课件第 44 页（PDF，新标签页）">PPT 44</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=cKSwj_qZ8Jg&amp;t=4350" title="从 72:30 打开原片（新标签页，原站可能有声音）" aria-label="从 72:30 打开原片（新标签页，原站可能有声音）"><time>72:30</time></a></span></div></header>
 <div>
 <h4 id="p44-title">沿同一列，先看权重再看输入</h4>
 <p>上排同色块关乎各处拿哪些权重，下排关乎各处处理哪些输入。专家并行给权重多添了一种天然的切分单位；一个词需要哪一块，仍取决于这次路由。</p>
@@ -1089,8 +1088,8 @@ DeepSeek 做系统的人很在意硬件。比如我这台机器上放四个专�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="p45-original" title="英文课件第 45 页 · 紫色块之外，哪些乘法根本没必要做？"><img src="assets/slides.local/p45.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 45：三幅示意从多次独立乘法，到块对角，再到更细的块稀疏乘法。" /></figure>
-<span lang="en">Batched, block diagonal and block sparse</span><div><a href="https://cs336.stanford.edu/lectures/lecture_04.pdf#page=45" title="查看英文课件第 45 页（PDF，新标签页）">PPT 45</a><span>预览约 <time class="recording">72:50</time></span></div></header>
+<figure class="diagram" id="p45-original" title="英文课件第 45 页 · 紫色块之外，哪些乘法根本没必要做？"><img src="assets/slides/cs336-04-p45.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 45：三幅示意从多次独立乘法，到块对角，再到更细的块稀疏乘法。" /></figure>
+<span lang="en">Batched, block diagonal and block sparse</span><div><a href="https://cs336.stanford.edu/lectures/lecture_04.pdf#page=45" title="查看英文课件第 45 页（PDF，新标签页）">PPT 45</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=cKSwj_qZ8Jg&amp;t=4370" title="从 72:50 打开原片（新标签页，原站可能有声音）" aria-label="从 72:50 打开原片（新标签页，原站可能有声音）"><time>72:50</time></a></span></div></header>
 <div>
 <h4 id="p45-title">紫色块之外，哪些乘法根本没必要做？</h4>
 <p>把同去一位专家的输入排到一起，只让这一组乘自己的权重。整张表中跨专家的空白不需要真的补成稠密的零再相乘。右图进一步切块，适应各组不同的行数。</p>
@@ -1109,8 +1108,8 @@ DeepSeek 做系统的人很在意硬件。比如我这台机器上放四个专�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="p46-original" title="英文课件第 46 页 · 找到发送之前和汇回之后的两个绿色块"><img src="assets/slides.local/p46.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 46：左侧为普通 MoE，右侧在路由专家的通信两端插入向下和向上投影，共享旁支绕行。" /></figure>
-<span lang="en">LatentMoE and communication</span><div><a href="https://cs336.stanford.edu/lectures/lecture_04.pdf#page=46" title="查看英文课件第 46 页（PDF，新标签页）">PPT 46</a><span>预览约 <time class="recording">74:00</time></span></div></header>
+<figure class="diagram" id="p46-original" title="英文课件第 46 页 · 找到发送之前和汇回之后的两个绿色块"><img src="assets/slides/cs336-04-p46.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 46：左侧为普通 MoE，右侧在路由专家的通信两端插入向下和向上投影，共享旁支绕行。" /></figure>
+<span lang="en">LatentMoE and communication</span><div><a href="https://cs336.stanford.edu/lectures/lecture_04.pdf#page=46" title="查看英文课件第 46 页（PDF，新标签页）">PPT 46</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=cKSwj_qZ8Jg&amp;t=4440" title="从 74:00 打开原片（新标签页，原站可能有声音）" aria-label="从 74:00 打开原片（新标签页，原站可能有声音）"><time>74:00</time></a></span></div></header>
 <div>
 <h4 id="p46-title">找到发送之前和汇回之后的两个绿色块</h4>
 <p>沿右图从底往上，先把要发出去的表示投影到较少的坐标，再分发，收到结果后升回去。共享支路如果就地计算，可以保持原来的宽度。这里缩的是设备之间传的每个词，不是历史缓存。</p>
@@ -1129,8 +1128,8 @@ DeepSeek 做系统的人很在意硬件。比如我这台机器上放四个专�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="p47-original" title="英文课件第 47 页 · 红叉挡住的是一次计算，不是原文中的一个词"><img src="assets/slides.local/p47.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 47：从路由到重排、专家计算和复位，一条请求在重排时被红叉截住，其他箭头继续。" /></figure>
-<span lang="en">When a routing queue overflows</span><div><a href="https://cs336.stanford.edu/lectures/lecture_04.pdf#page=47" title="查看英文课件第 47 页（PDF，新标签页）">PPT 47</a><span>预览约 <time class="recording">76:00</time></span></div></header>
+<figure class="diagram" id="p47-original" title="英文课件第 47 页 · 红叉挡住的是一次计算，不是原文中的一个词"><img src="assets/slides/cs336-04-p47.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 47：从路由到重排、专家计算和复位，一条请求在重排时被红叉截住，其他箭头继续。" /></figure>
+<span lang="en">When a routing queue overflows</span><div><a href="https://cs336.stanford.edu/lectures/lecture_04.pdf#page=47" title="查看英文课件第 47 页（PDF，新标签页）">PPT 47</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=cKSwj_qZ8Jg&amp;t=4560" title="从 76:00 打开原片（新标签页，原站可能有声音）" aria-label="从 76:00 打开原片（新标签页，原站可能有声音）"><time>76:00</time></a></span></div></header>
 <div>
 <h4 id="p47-title">红叉挡住的是一次计算，不是原文中的一个词</h4>
 <p>同一批词按目的地排队。某个专家的槽位满了，溢出的那一份不产生这条分支的贡献，原来的残差路径还在。换掉同批其他请求，落在容量线哪边也可能改变。</p>
@@ -1153,8 +1152,8 @@ MoE 设计方面还有个问题，稳定性。上次聊架构时我怎么说的�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="p48-original" title="英文课件第 48 页 · 把精度花在最敏感的那一小段"><img src="assets/slides.local/p48.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 48：页上提示指数对输入误差的放大，下方为路由器使用较高精度与 z-loss 的式子。" /></figure>
-<span lang="en">MoE stability</span><div><a href="https://cs336.stanford.edu/lectures/lecture_04.pdf#page=48" title="查看英文课件第 48 页（PDF，新标签页）">PPT 48</a><span>预览约 <time class="recording">77:10</time></span></div></header>
+<figure class="diagram" id="p48-original" title="英文课件第 48 页 · 把精度花在最敏感的那一小段"><img src="assets/slides/cs336-04-p48.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 48：页上提示指数对输入误差的放大，下方为路由器使用较高精度与 z-loss 的式子。" /></figure>
+<span lang="en">MoE stability</span><div><a href="https://cs336.stanford.edu/lectures/lecture_04.pdf#page=48" title="查看英文课件第 48 页（PDF，新标签页）">PPT 48</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=cKSwj_qZ8Jg&amp;t=4630" title="从 77:10 打开原片（新标签页，原站可能有声音）" aria-label="从 77:10 打开原片（新标签页，原站可能有声音）"><time>77:10</time></a></span></div></header>
 <div>
 <h4 id="p48-title">把精度花在最敏感的那一小段</h4>
 <p>先给分数取指数，求和，取对数，最后才平方。这里针对的是选专家的那排分数，不是词表里每个候选答案的分数。只把路由局部转到 32 位，也不要求把跨设备传输全改成 32 位。</p>
@@ -1171,8 +1170,8 @@ Google 早年做 MoE，Barret Zoph 等人有一整篇工作讲稳定性。这就
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="p49-original" title="英文课件第 49 页 · 别只看曲线最后落到哪儿"><img src="assets/slides.local/p49.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 49：四幅曲线比较有无路由 z-loss 的训练损失、验证损失和下游表现。" /></figure>
-<span lang="en">Router z-loss ablation</span><div><a href="https://cs336.stanford.edu/lectures/lecture_04.pdf#page=49" title="查看英文课件第 49 页（PDF，新标签页）">PPT 49</a><span>预览约 <time class="recording">77:50</time></span></div></header>
+<figure class="diagram" id="p49-original" title="英文课件第 49 页 · 别只看曲线最后落到哪儿"><img src="assets/slides/cs336-04-p49.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 49：四幅曲线比较有无路由 z-loss 的训练损失、验证损失和下游表现。" /></figure>
+<span lang="en">Router z-loss ablation</span><div><a href="https://cs336.stanford.edu/lectures/lecture_04.pdf#page=49" title="查看英文课件第 49 页（PDF，新标签页）">PPT 49</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=cKSwj_qZ8Jg&amp;t=4670" title="从 77:50 打开原片（新标签页，原站可能有声音）" aria-label="从 77:50 打开原片（新标签页，原站可能有声音）"><time>77:50</time></a></span></div></header>
 <div>
 <h4 id="p49-title">别只看曲线最后落到哪儿</h4>
 <p>第一幅浅蓝色是没有 z-loss 的那组，频繁冲高。顺着相同训练词数对到右边看。尖峰是不是变少，和专家各自接到了多少词，要用不同的量判断。</p>
@@ -1189,8 +1188,8 @@ Google 早年做 MoE，Barret Zoph 等人有一整篇工作讲稳定性。这就
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="p50-original" title="英文课件第 50 页 · 把同一种模型的训练线和验证线配起来"><img src="assets/slides.local/p50.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 50：上图题为 SuperGLUE CB，左下比较不同更新范围，右下摘录写有 1.4M 训练样例。" /></figure>
-<span lang="en">Fine-tuning sparse models</span><div><a href="https://cs336.stanford.edu/lectures/lecture_04.pdf#page=50" title="查看英文课件第 50 页（PDF，新标签页）">PPT 50</a><span>预览约 <time class="recording">78:50</time></span></div></header>
+<figure class="diagram" id="p50-original" title="英文课件第 50 页 · 把同一种模型的训练线和验证线配起来"><img src="assets/slides/cs336-04-p50.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 50：上图题为 SuperGLUE CB，左下比较不同更新范围，右下摘录写有 1.4M 训练样例。" /></figure>
+<span lang="en">Fine-tuning sparse models</span><div><a href="https://cs336.stanford.edu/lectures/lecture_04.pdf#page=50" title="查看英文课件第 50 页（PDF，新标签页）">PPT 50</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=cKSwj_qZ8Jg&amp;t=4730" title="从 78:50 打开原片（新标签页，原站可能有声音）" aria-label="从 78:50 打开原片（新标签页，原站可能有声音）"><time>78:50</time></a></span></div></header>
 <div>
 <h4 id="p50-title">把同一种模型的训练线和验证线配起来</h4>
 <p>蓝色训练线很快逼近顶部，橙色验证线却留在较低处。先看同模型两条线的距离，再看左下只更新部分参数的比较。上图明确写的是 SuperGLUE 的 CB；右下 140 万是另一份材料里的例子，不是 CB 的样本数。</p>
@@ -1213,8 +1212,8 @@ Google 早年做 MoE，Barret Zoph 等人有一整篇工作讲稳定性。这就
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="p51-original" title="英文课件第 51 页 · 把已经学会的前馈层复制出去"><img src="assets/slides.local/p51.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 51：左图从已有稠密块连到带多份 MLP 和新路由器的块；右图比较追加预训练时间与验证表现。" /></figure>
-<span lang="en">Upcycling</span><div><a href="https://cs336.stanford.edu/lectures/lecture_04.pdf#page=51" title="查看英文课件第 51 页（PDF，新标签页）">PPT 51</a><span>预览约 <time class="recording">80:00</time></span></div></header>
+<figure class="diagram" id="p51-original" title="英文课件第 51 页 · 把已经学会的前馈层复制出去"><img src="assets/slides/cs336-04-p51.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 51：左图从已有稠密块连到带多份 MLP 和新路由器的块；右图比较追加预训练时间与验证表现。" /></figure>
+<span lang="en">Upcycling</span><div><a href="https://cs336.stanford.edu/lectures/lecture_04.pdf#page=51" title="查看英文课件第 51 页（PDF，新标签页）">PPT 51</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=cKSwj_qZ8Jg&amp;t=4800" title="从 80:00 打开原片（新标签页，原站可能有声音）" aria-label="从 80:00 打开原片（新标签页，原站可能有声音）"><time>80:00</time></a></span></div></header>
 <div>
 <h4 id="p51-title">把已经学会的前馈层复制出去</h4>
 <p>共用的部分沿用旧权重，专家以旧前馈层为起点，路由器是新加的。右图横轴从“还要再训练多久”读，不能把复制那一刻当成曲线终点。</p>
@@ -1235,8 +1234,8 @@ Google 早年做 MoE，Barret Zoph 等人有一整篇工作讲稳定性。这就
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="p52-original" title="英文课件第 52 页 · 别漏掉表下的继续训练量"><img src="assets/slides.local/p52.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 52：页顶标明八选二、约 4B 激活，表底并列 MiniCPM-2.4B 与 MiniCPM-MoE，页脚写约 520B 训练词元。" /></figure>
-<span lang="en">Upcycling · MiniCPM</span><div><a href="https://cs336.stanford.edu/lectures/lecture_04.pdf#page=52" title="查看英文课件第 52 页（PDF，新标签页）">PPT 52</a><span>预览约 <time class="recording">81:00</time></span></div></header>
+<figure class="diagram" id="p52-original" title="英文课件第 52 页 · 别漏掉表下的继续训练量"><img src="assets/slides/cs336-04-p52.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 52：页顶标明八选二、约 4B 激活，表底并列 MiniCPM-2.4B 与 MiniCPM-MoE，页脚写约 520B 训练词元。" /></figure>
+<span lang="en">Upcycling · MiniCPM</span><div><a href="https://cs336.stanford.edu/lectures/lecture_04.pdf#page=52" title="查看英文课件第 52 页（PDF，新标签页）">PPT 52</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=cKSwj_qZ8Jg&amp;t=4860" title="从 81:00 打开原片（新标签页，原站可能有声音）" aria-label="从 81:00 打开原片（新标签页，原站可能有声音）"><time>81:00</time></a></span></div></header>
 <div>
 <h4 id="p52-title">别漏掉表下的继续训练量</h4>
 <p>表中 MMLU 从 53.46 到 58.90，GSM8K 从 53.83 到 61.56。看这些列的同时别忘了还花了约 520B 词元的训练。约 4B 是激活数，不是整个模型的大小。</p>
@@ -1252,8 +1251,8 @@ Qwen 做早期 MoE 时，也拿原来的 1.8B Qwen 初始化，做出 Qwen1.5 �
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="p53-original" title="英文课件第 53 页 · 1.8B、2.7B 和 14.3B 各指哪一件事？"><img src="assets/slides.local/p53.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 53：页顶注明以 Qwen 1.8B 初始化，路由六十选四，另有四个共享；表末列出总参数与激活参数。" /></figure>
-<span lang="en">Upcycling · Qwen MoE</span><div><a href="https://cs336.stanford.edu/lectures/lecture_04.pdf#page=53" title="查看英文课件第 53 页（PDF，新标签页）">PPT 53</a><span>预览约 <time class="recording">81:50</time></span></div></header>
+<figure class="diagram" id="p53-original" title="英文课件第 53 页 · 1.8B、2.7B 和 14.3B 各指哪一件事？"><img src="assets/slides/cs336-04-p53.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 53：页顶注明以 Qwen 1.8B 初始化，路由六十选四，另有四个共享；表末列出总参数与激活参数。" /></figure>
+<span lang="en">Upcycling · Qwen MoE</span><div><a href="https://cs336.stanford.edu/lectures/lecture_04.pdf#page=53" title="查看英文课件第 53 页（PDF，新标签页）">PPT 53</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=cKSwj_qZ8Jg&amp;t=4910" title="从 81:50 打开原片（新标签页，原站可能有声音）" aria-label="从 81:50 打开原片（新标签页，原站可能有声音）"><time>81:50</time></a></span></div></header>
 <div>
 <h4 id="p53-title">1.8B、2.7B 和 14.3B 各指哪一件事？</h4>
 <p>1.8B 是起点。按表末行 Qwen1.5-MoE-A2.7B 读，14.3B 是转换后的总量，2.7B 是每词激活量。字幕里的版本名有断裂，不把它另立为一个模型。</p>
@@ -1274,8 +1273,8 @@ Qwen 做早期 MoE 时，也拿原来的 1.8B Qwen 初始化，做出 Qwen1.5 �
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="p54-original" title="英文课件第 54 页 · 第一代已经有了后来常见的几块"><img src="assets/slides.local/p54.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 54：上方标总量 16B、激活 2.8B，中间画两种专家，下方左右分别是路由与均衡项。" /></figure>
-<span lang="en">DeepSeekMoE v1</span><div><a href="https://cs336.stanford.edu/lectures/lecture_04.pdf#page=54" title="查看英文课件第 54 页（PDF，新标签页）">PPT 54</a><span>预览约 <time class="recording">82:30</time></span></div></header>
+<figure class="diagram" id="p54-original" title="英文课件第 54 页 · 第一代已经有了后来常见的几块"><img src="assets/slides/cs336-04-p54.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 54：上方标总量 16B、激活 2.8B，中间画两种专家，下方左右分别是路由与均衡项。" /></figure>
+<span lang="en">DeepSeekMoE v1</span><div><a href="https://cs336.stanford.edu/lectures/lecture_04.pdf#page=54" title="查看英文课件第 54 页（PDF，新标签页）">PPT 54</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=cKSwj_qZ8Jg&amp;t=4950" title="从 82:30 打开原片（新标签页，原站可能有声音）" aria-label="从 82:30 打开原片（新标签页，原站可能有声音）"><time>82:30</time></a></span></div></header>
 <div>
 <h4 id="p54-title">第一代已经有了后来常见的几块</h4>
 <p>按讲义这代的叫法，两个共享，另从 64 个路由专家中选六个。先沿直通的共享路，再走有门的条件路。右边还要分别统计专家与设备的负载。</p>
@@ -1292,8 +1291,8 @@ v1 那个 DeepSeekMoE，已经很像后来许多模型的原型了。共享、�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="p55-original" title="英文课件第 55 页 · 选哪些设备，和设备收到多少流量"><img src="assets/slides.local/p55.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 55：页上列 236B 总计、21B 激活，两个共享及 160 个路由专家中选六个；页下分列设备限制与通信均衡。" /></figure>
-<span lang="en">DeepSeekMoE V2</span><div><a href="https://cs336.stanford.edu/lectures/lecture_04.pdf#page=55" title="查看英文课件第 55 页（PDF，新标签页）">PPT 55</a><span>预览约 <time class="recording">83:20</time></span></div></header>
+<figure class="diagram" id="p55-original" title="英文课件第 55 页 · 选哪些设备，和设备收到多少流量"><img src="assets/slides/cs336-04-p55.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 55：页上列 236B 总计、21B 激活，两个共享及 160 个路由专家中选六个；页下分列设备限制与通信均衡。" /></figure>
+<span lang="en">DeepSeekMoE V2</span><div><a href="https://cs336.stanford.edu/lectures/lecture_04.pdf#page=55" title="查看英文课件第 55 页（PDF，新标签页）">PPT 55</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=cKSwj_qZ8Jg&amp;t=5000" title="从 83:20 打开原片（新标签页，原站可能有声音）" aria-label="从 83:20 打开原片（新标签页，原站可能有声音）"><time>83:20</time></a></span></div></header>
 <div>
 <h4 id="p55-title">选哪些设备，和设备收到多少流量</h4>
 <p>左边先限制一次路由能涉及哪些设备；右边再管不同方向的通信负担。口述把两者概括为面向系统的额外约束。限制候选集合是路由规则，不等同于在损失上再加一项。</p>
@@ -1308,8 +1307,8 @@ V3 还是保留共享和细粒度，不过换了做均衡的办法。刚刚说�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="p56-original" title="英文课件第 56 页 · 同一页有三个地方不能照着抄"><img src="assets/slides.local/p56.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 56：页标题写 V3，下面一行却是 V2；中间写共享 1、细粒度 258、激活 8，左下有 sigmoid 与求和分母。" /></figure>
-<span lang="en">DeepSeekMoE V3</span><div><a href="https://cs336.stanford.edu/lectures/lecture_04.pdf#page=56" title="查看英文课件第 56 页（PDF，新标签页）">PPT 56</a><span>预览约 <time class="recording">83:30</time></span></div></header>
+<figure class="diagram" id="p56-original" title="英文课件第 56 页 · 同一页有三个地方不能照着抄"><img src="assets/slides/cs336-04-p56.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 56：页标题写 V3，下面一行却是 V2；中间写共享 1、细粒度 258、激活 8，左下有 sigmoid 与求和分母。" /></figure>
+<span lang="en">DeepSeekMoE V3</span><div><a href="https://cs336.stanford.edu/lectures/lecture_04.pdf#page=56" title="查看英文课件第 56 页（PDF，新标签页）">PPT 56</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=cKSwj_qZ8Jg&amp;t=5010" title="从 83:30 打开原片（新标签页，原站可能有声音）" aria-label="从 83:30 打开原片（新标签页，原站可能有声音）"><time>83:30</time></a></span></div></header>
 <div>
 <h4 id="p56-title">同一页有三个地方不能照着抄</h4>
 <p>先看标题和 671B 总量、每词 37B 激活。副行误标 V2；候选又写成 258，和第 35 页的 256 不同。左下虽标 Sigmoid+Softmax，式子实际把入选的 sigmoid 分数相加作分母，没有再取一次指数。</p>
@@ -1327,8 +1326,8 @@ V3 还是保留共享和细粒度，不过换了做均衡的办法。刚刚说�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="p57-original" title="英文课件第 57 页 · 找到虚线框里哪两份东西要留下"><img src="assets/slides.local/p57.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 57：左边定位注意力子层，右边分开画查询和键值两条压缩路径，带阴影的小标记表示生成时缓存。" /></figure>
-<span lang="en">Multi-head Latent Attention</span><div><a href="https://cs336.stanford.edu/lectures/lecture_04.pdf#page=57" title="查看英文课件第 57 页（PDF，新标签页）">PPT 57</a><span>预览约 <time class="recording">84:00</time></span></div></header>
+<figure class="diagram" id="p57-original" title="英文课件第 57 页 · 找到虚线框里哪两份东西要留下"><img src="assets/slides/cs336-04-p57.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 57：左边定位注意力子层，右边分开画查询和键值两条压缩路径，带阴影的小标记表示生成时缓存。" /></figure>
+<span lang="en">Multi-head Latent Attention</span><div><a href="https://cs336.stanford.edu/lectures/lecture_04.pdf#page=57" title="查看英文课件第 57 页（PDF，新标签页）">PPT 57</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=cKSwj_qZ8Jg&amp;t=5040" title="从 84:00 打开原片（新标签页，原站可能有声音）" aria-label="从 84:00 打开原片（新标签页，原站可能有声音）"><time>84:00</time></a></span></div></header>
 <div>
 <h4 id="p57-title">找到虚线框里哪两份东西要留下</h4>
 <p>从下面的输入往上走。查询先压到自己的 c，再生成多个头；键和值共用另一份 c。查询支路服务本次提问，历史键值这边才有要留给下一步的记录。不能把两个 c 当成同一个向量。</p>
@@ -1343,8 +1342,8 @@ V3 还是保留共享和细粒度，不过换了做均衡的办法。刚刚说�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="p58-original" title="英文课件第 58 页 · 内容可以合并投影，位置还要单列"><img src="assets/slides.local/p58.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 58：上方从压缩的 KV 向量生成内容键值，下面对照没有和有旋转时内积中间的矩阵。" /></figure>
-<span lang="en">MLA · KV cache and decoupled position</span><div><a href="https://cs336.stanford.edu/lectures/lecture_04.pdf#page=58" title="查看英文课件第 58 页（PDF，新标签页）">PPT 58</a><span>预览约 <time class="recording">84:50</time></span></div></header>
+<figure class="diagram" id="p58-original" title="英文课件第 58 页 · 内容可以合并投影，位置还要单列"><img src="assets/slides/cs336-04-p58.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 58：上方从压缩的 KV 向量生成内容键值，下面对照没有和有旋转时内积中间的矩阵。" /></figure>
+<span lang="en">MLA · KV cache and decoupled position</span><div><a href="https://cs336.stanford.edu/lectures/lecture_04.pdf#page=58" title="查看英文课件第 58 页（PDF，新标签页）">PPT 58</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=cKSwj_qZ8Jg&amp;t=5090" title="从 84:50 打开原片（新标签页，原站可能有声音）" aria-label="从 84:50 打开原片（新标签页，原站可能有声音）"><time>84:50</time></a></span></div></header>
 <div>
 <h4 id="p58-title">内容可以合并投影，位置还要单列</h4>
 <p>不随位置变化的键上投影，可以移到查询一边先算。若中间夹着随两位置变化的旋转，就不再是一张对所有历史通用的矩阵。底行提示让少量维度另负担位置。</p>
@@ -1366,8 +1365,8 @@ V3 还是保留共享和细粒度，不过换了做均衡的办法。刚刚说�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="p59-original" title="英文课件第 59 页 · 数额外的预测深度，不要把示意图全算进去"><img src="assets/slides.local/p59.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 59：左侧画主模型和串接的 MTP 模块，图注说实际只加一步，右侧另放 EAGLE 结构对照。" /></figure>
-<span lang="en">Multi-Token Prediction</span><div><a href="https://cs336.stanford.edu/lectures/lecture_04.pdf#page=59" title="查看英文课件第 59 页（PDF，新标签页）">PPT 59</a><span>预览约 <time class="recording">85:10</time></span></div></header>
+<figure class="diagram" id="p59-original" title="英文课件第 59 页 · 数额外的预测深度，不要把示意图全算进去"><img src="assets/slides/cs336-04-p59.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 59：左侧画主模型和串接的 MTP 模块，图注说实际只加一步，右侧另放 EAGLE 结构对照。" /></figure>
+<span lang="en">Multi-Token Prediction</span><div><a href="https://cs336.stanford.edu/lectures/lecture_04.pdf#page=59" title="查看英文课件第 59 页（PDF，新标签页）">PPT 59</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=cKSwj_qZ8Jg&amp;t=5110" title="从 85:10 打开原片（新标签页，原站可能有声音）" aria-label="从 85:10 打开原片（新标签页，原站可能有声音）"><time>85:10</time></a></span></div></header>
 <div>
 <h4 id="p59-title">数额外的预测深度，不要把示意图全算进去</h4>
 <p>主干已经预测下一词。“再多一步”是额外预测下下个词。左图能画出多级，V3 实际额外深度为一。右图用来联系推测解码，并不把 EAGLE 直接算进 V3 的训练模块。</p>
@@ -1388,8 +1387,8 @@ V3 还是保留共享和细粒度，不过换了做均衡的办法。刚刚说�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="p60-original" title="英文课件第 60 页 · 只付部分计算，仍能用大参数库"><img src="assets/slides.local/p60.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 60：末页三点依次是稀疏、离散选择和已有的效果与成本证据。" /></figure>
-<span lang="en">MoE summary</span><div><a href="https://cs336.stanford.edu/lectures/lecture_04.pdf#page=60" title="查看英文课件第 60 页（PDF，新标签页）">PPT 60</a><span>预览约 <time class="recording">86:10</time></span></div></header>
+<figure class="diagram" id="p60-original" title="英文课件第 60 页 · 只付部分计算，仍能用大参数库"><img src="assets/slides/cs336-04-p60.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 60：末页三点依次是稀疏、离散选择和已有的效果与成本证据。" /></figure>
+<span lang="en">MoE summary</span><div><a href="https://cs336.stanford.edu/lectures/lecture_04.pdf#page=60" title="查看英文课件第 60 页（PDF，新标签页）">PPT 60</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=cKSwj_qZ8Jg&amp;t=5170" title="从 86:10 打开原片（新标签页，原站可能有声音）" aria-label="从 86:10 打开原片（新标签页，原站可能有声音）"><time>86:10</time></a></span></div></header>
 <div>
 <h4 id="p60-title">只付部分计算，仍能用大参数库</h4>
 <p>第一点说不是每个输入都要运行整个模型；第二点说简单的选择办法可以学起来；最后才是经验效果。把它们合在一起，也没有说任何硬件、任何批量都一定更快。</p>
@@ -1450,4 +1449,4 @@ V3 还是保留共享和细粒度，不过换了做均衡的办法。刚刚说�
 - **课件**　[学校原 PDF](https://cs336.stanford.edu/lectures/lecture_04.pdf) 与[课程仓库固定件](https://github.com/stanford-cs336/lectures/blob/de53a9f979a6ee35f7d13a5e1aadee5ea1afc58e/lecture_04.pdf)内容一致，共 60 个物理页。固定提交日期 2026 年 9 月 12 日，晚于授课，不等于录像当天的源文件。第三方图表署名见原页。
 - **定位**　从官方播放器 320 × 180、每 10 秒一个样本的预览序列中，为各物理页选一帧相符的代表时间。比对的是画面内容，不是逐帧翻页记录。回翻、指图和逐项显示时，讲述、预览、定稿可能不在同一步。原图由 PDF 渲染，非录像截图；未核音。
 - **辨析**　课件第 9、39、40、42、50、56–59 页的编者校读另对照 [Gated Delta Networks v3](https://arxiv.org/pdf/2412.06464v3#page=6) §3.4、[Switch Transformers v3](https://arxiv.org/pdf/2101.03961v3#page=29) 附录 C、图 15 和 §2.2、[DeepSeek-V3 Technical Report v2](https://arxiv.org/pdf/2412.19437v2#page=7) §§2、4.2、4.5、5.1 开头。作者、范围和许可见[课程资料](#/c/stanford-cs336-2026/lec/lec04?v=materials)。这些校读、图下说明和折叠算例不是课堂增补发言。
-- **使用范围**　录像、字幕、英文课件和外引图表归各自权利人。未核实公开复制与全文翻译许可。本站公开文字是按讲述顺序的中文整理与独立解说，不是原文逐句翻译。英文页图仅在本地自学时显示，不随公开内容分发；没有本地图仍可按短标题和页码查看官网原件。
+- **课件与译注**　英文课件按页展示，点图放大，点 PPT 页码打开学校的 PDF。正文按讲述顺序用中文整理，图下的说明是编者解读，不是原文逐句翻译。

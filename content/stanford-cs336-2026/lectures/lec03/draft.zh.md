@@ -6,7 +6,7 @@ source: "Tatsunori Hashimoto · Stanford CS336 · Spring 2026 · Lecture 3: Arch
 videoId: lVynu4bo1rY
 duration: "89:14"
 sourceVersion: "固定讲义 de53a9f979a6ee35f7d13a5e1aadee5ea1afc58e，2026-09-12 学期后快照。"
-license: "仅供本地自学。录像、字幕与英文课件未核实公开复制及全文翻译授权。"
+license: 课程与英文课件归原作者，所引图表归各自权利人。课堂译述和中文读图说明由本站整理。
 status: "对应英文字幕 2020 条及讲义 67 页。讲述时间据字幕，画面时间据 10 秒间隔的官方预览抽样。未核音，未逐帧核对。"
 ---
 
@@ -21,9 +21,8 @@ main > .max-w-prose:has(.rag-ppt) {max-width:54rem}
 .reading .rag-pair .study-figure {margin:0}
 .reading .rag-pair .figure-open img {width:100%; height:auto; max-height:none; border:1px solid rgb(var(--line)); border-radius:6px}
 .rag-pair .figure-open:focus-visible {outline:2px solid rgb(var(--course)); outline-offset:3px}
-.rag-pair .figure-open > span, .rag-pair .study-figure:has(img[src^="assets/slides.local/"]) {display:none}
-.rag-pair header:has(.figure-open img:not([src^="assets/slides.local/"])) > span {display:none}
-.rag-pair header:has(.figure-open img:not([src^="assets/slides.local/"])) > div::after {content:"点图放大"; margin-left:auto; color:rgb(var(--course))}
+.rag-pair .figure-open > span, .rag-pair header:has(.figure-open) > span {display:none}
+.rag-pair header:has(.figure-open) > div::after {content:"点图放大"; margin-left:auto; color:rgb(var(--course))}
 .reading .rag-pair > div,
 .reading .rag-ppt .slide-copy > :not(.rag-pair) {margin-block:0; padding:.45em 1em; border-inline-start:3px solid rgb(var(--course) / .6); background:rgb(var(--course) / .05)}
 .reading .rag-pair > div {padding-top:.75em}
@@ -44,7 +43,7 @@ main > .max-w-prose:has(.rag-ppt) {max-width:54rem}
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="p01-original" title="英文课件第 1 页 · 一讲里要做两类决定"><img src="assets/slides.local/p01.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 01：第 3 讲标题页，蓝色副标题点出语言模型架构与超参数，下署 CS336、Tatsu H。" /></figure>
+<figure class="diagram" id="p01-original" title="英文课件第 1 页 · 一讲里要做两类决定"><img src="assets/slides/cs336-03-p01.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 01：第 3 讲标题页，蓝色副标题点出语言模型架构与超参数，下署 CS336、Tatsu H。" /></figure>
 <span lang="en">Lecture 3 · LM architecture and hyperparameters</span><div><a href="https://cs336.stanford.edu/lectures/lecture_03.pdf#page=1" title="查看英文课件第 1 页（PDF，新标签页）">PPT 01</a><span>标题页 · 预览未见</span></div></header>
 <div>
 <h4 id="p01-title">一讲里要做两类决定</h4>
@@ -62,8 +61,8 @@ main > .max-w-prose:has(.rag-ppt) {max-width:54rem}
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="p02-original" title="英文课件第 2 页 · 把共同点和分歧分开看"><img src="assets/slides.local/p02.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 02：提纲依次列出现代 Transformer、大模型的共同点与架构和训练变体。" /></figure>
-<span lang="en">Outline and goals</span><div><a href="https://cs336.stanford.edu/lectures/lecture_03.pdf#page=2" title="查看英文课件第 2 页（PDF，新标签页）">PPT 02</a><span>预览约 <time class="recording">01:40</time></span></div></header>
+<figure class="diagram" id="p02-original" title="英文课件第 2 页 · 把共同点和分歧分开看"><img src="assets/slides/cs336-03-p02.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 02：提纲依次列出现代 Transformer、大模型的共同点与架构和训练变体。" /></figure>
+<span lang="en">Outline and goals</span><div><a href="https://cs336.stanford.edu/lectures/lecture_03.pdf#page=2" title="查看英文课件第 2 页（PDF，新标签页）">PPT 02</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=lVynu4bo1rY&amp;t=100" title="从 01:40 打开原片（新标签页，原站可能有声音）" aria-label="从 01:40 打开原片（新标签页，原站可能有声音）"><time>01:40</time></a></span></div></header>
 <div>
 <h4 id="p02-title">把共同点和分歧分开看</h4>
 <p>先认出自己要实现的模型，再去找两类选择：各家几乎都一样的，以及改来改去仍能训练出好模型的。最下面的加粗句把亲手实验排在读报告之前。</p>
@@ -82,8 +81,8 @@ main > .max-w-prose:has(.rag-ppt) {max-width:54rem}
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="p03-original" title="英文课件第 3 页 · 顺着解码器一侧往上读"><img src="assets/slides.local/p03.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 03：原始编码器、解码器并列；底部加位置编码，注意力和前馈层上方标有 Add &amp; Norm。" /></figure>
-<span lang="en">The original Transformer</span><div><a href="https://cs336.stanford.edu/lectures/lecture_03.pdf#page=3" title="查看英文课件第 3 页（PDF，新标签页）">PPT 03</a><span>预览约 <time class="recording">02:10</time></span></div></header>
+<figure class="diagram" id="p03-original" title="英文课件第 3 页 · 顺着解码器一侧往上读"><img src="assets/slides/cs336-03-p03.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 03：原始编码器、解码器并列；底部加位置编码，注意力和前馈层上方标有 Add &amp; Norm。" /></figure>
+<span lang="en">The original Transformer</span><div><a href="https://cs336.stanford.edu/lectures/lecture_03.pdf#page=3" title="查看英文课件第 3 页（PDF，新标签页）">PPT 03</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=lVynu4bo1rY&amp;t=130" title="从 02:10 打开原片（新标签页，原站可能有声音）" aria-label="从 02:10 打开原片（新标签页，原站可能有声音）"><time>02:10</time></a></span></div></header>
 <div>
 <h4 id="p03-title">顺着解码器一侧往上读</h4>
 <p>在右边找到底部的加号，再往上找黄色的 <strong>Add &amp; Norm</strong>。第一次加法把位置添进输入；后面的加法把分支的结果写回原信号，接着才做归一化。</p>
@@ -98,8 +97,8 @@ main > .max-w-prose:has(.rag-ppt) {max-width:54rem}
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="p04-original" title="英文课件第 4 页 · 把一个重复块拆开"><img src="assets/slides.local/p04.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 04：左为从 token 嵌入到输出的模型，右为带 RoPE、两处 Norm 和两条跳连的因果解码块。" /></figure>
-<span lang="en">A simple, modern variant</span><div><a href="https://cs336.stanford.edu/lectures/lecture_03.pdf#page=4" title="查看英文课件第 4 页（PDF，新标签页）">PPT 04</a><span>预览约 <time class="recording">02:50</time></span></div></header>
+<figure class="diagram" id="p04-original" title="英文课件第 4 页 · 把一个重复块拆开"><img src="assets/slides/cs336-03-p04.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 04：左为从 token 嵌入到输出的模型，右为带 RoPE、两处 Norm 和两条跳连的因果解码块。" /></figure>
+<span lang="en">A simple, modern variant</span><div><a href="https://cs336.stanford.edu/lectures/lecture_03.pdf#page=4" title="查看英文课件第 4 页（PDF，新标签页）">PPT 04</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=lVynu4bo1rY&amp;t=170" title="从 02:50 打开原片（新标签页，原站可能有声音）" aria-label="从 02:50 打开原片（新标签页，原站可能有声音）"><time>02:50</time></a></span></div></header>
 <div>
 <h4 id="p04-title">把一个重复块拆开</h4>
 <p>右图从下往上，先看分出去的支路：读了一次 Norm，才进注意力；下一条支路同样先归一化，再进前馈层。留在左边的直线只经过加法。清单还列出 RoPE、SwiGLU 和去掉偏置。</p>
@@ -119,8 +118,8 @@ Percy 老拿这件事打趣：我每年备这堂课都想把新模型看一遍�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="p05-original" title="英文课件第 5 页 · 同叫稠密模型，改动可能很小"><img src="assets/slides.local/p05.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 05：多篇技术报告的首页叠在一起，包括 Llama 3、Falcon2、Nemotron-4 和 Reka。" /></figure>
-<span lang="en">How should we think about architectures?</span><div><a href="https://cs336.stanford.edu/lectures/lecture_03.pdf#page=5" title="查看英文课件第 5 页（PDF，新标签页）">PPT 05</a><span>预览约 <time class="recording">03:30</time></span></div></header>
+<figure class="diagram" id="p05-original" title="英文课件第 5 页 · 同叫稠密模型，改动可能很小"><img src="assets/slides/cs336-03-p05.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 05：多篇技术报告的首页叠在一起，包括 Llama 3、Falcon2、Nemotron-4 和 Reka。" /></figure>
+<span lang="en">How should we think about architectures?</span><div><a href="https://cs336.stanford.edu/lectures/lecture_03.pdf#page=5" title="查看英文课件第 5 页（PDF，新标签页）">PPT 05</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=lVynu4bo1rY&amp;t=210" title="从 03:30 打开原片（新标签页，原站可能有声音）" aria-label="从 03:30 打开原片（新标签页，原站可能有声音）"><time>03:30</time></a></span></div></header>
 <div>
 <h4 id="p05-title">同叫稠密模型，改动可能很小</h4>
 <p>看中间横条上的 <strong>dense</strong>。这里数的还是每次都用到整套稠密前馈计算的模型。报告首页各不相同，翻到架构部分，变化可能只落在一两行。</p>
@@ -137,8 +136,8 @@ Percy 老拿这件事打趣：我每年备这堂课都想把新模型看一遍�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="p06-original" title="英文课件第 6 页 · 换一年，报告又铺满了屏幕"><img src="assets/slides.local/p06.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 06：拼图包括 Llama 4、gpt-oss、DeepSeek-V3.2、Kimi K2 和 MiniMax 等发布材料。" /></figure>
-<span lang="en">This year’s model releases</span><div><a href="https://cs336.stanford.edu/lectures/lecture_03.pdf#page=6" title="查看英文课件第 6 页（PDF，新标签页）">PPT 06</a><span>预览约 <time class="recording">04:10</time></span></div></header>
+<figure class="diagram" id="p06-original" title="英文课件第 6 页 · 换一年，报告又铺满了屏幕"><img src="assets/slides/cs336-03-p06.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 06：拼图包括 Llama 4、gpt-oss、DeepSeek-V3.2、Kimi K2 和 MiniMax 等发布材料。" /></figure>
+<span lang="en">This year’s model releases</span><div><a href="https://cs336.stanford.edu/lectures/lecture_03.pdf#page=6" title="查看英文课件第 6 页（PDF，新标签页）">PPT 06</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=lVynu4bo1rY&amp;t=250" title="从 04:10 打开原片（新标签页，原站可能有声音）" aria-label="从 04:10 打开原片（新标签页，原站可能有声音）"><time>04:10</time></a></span></div></header>
 <div>
 <h4 id="p06-title">换一年，报告又铺满了屏幕</h4>
 <p>和上一页对照，这次的拼图里有不少混合专家模型（MoE）。它们会为不同输入选用不同专家。不能把整页都计入新增稠密模型。</p>
@@ -156,8 +155,8 @@ Percy 老拿这件事打趣：我每年备这堂课都想把新模型看一遍�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="p07-original" title="英文课件第 7 页 · 先挑一列，不必背每一行"><img src="assets/slides.local/p07.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 07：黑底对照表按模型排成多行，多列用彩色标签区分设计选项，右侧列有三个问题。" /></figure>
-<span lang="en">Data on dense architectures</span><div><a href="https://cs336.stanford.edu/lectures/lecture_03.pdf#page=7" title="查看英文课件第 7 页（PDF，新标签页）">PPT 07</a><span>预览约 <time class="recording">04:50</time></span></div></header>
+<figure class="diagram" id="p07-original" title="英文课件第 7 页 · 先挑一列，不必背每一行"><img src="assets/slides/cs336-03-p07.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 07：黑底对照表按模型排成多行，多列用彩色标签区分设计选项，右侧列有三个问题。" /></figure>
+<span lang="en">Data on dense architectures</span><div><a href="https://cs336.stanford.edu/lectures/lecture_03.pdf#page=7" title="查看英文课件第 7 页（PDF，新标签页）">PPT 07</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=lVynu4bo1rY&amp;t=290" title="从 04:50 打开原片（新标签页，原站可能有声音）" aria-label="从 04:50 打开原片（新标签页，原站可能有声音）"><time>04:50</time></a></span></div></header>
 <div>
 <h4 id="p07-title">先挑一列，不必背每一行</h4>
 <p>按行读，是一个模型的配方。按列读，才看得出共识：哪些列往下几乎只有一种标签？哪些列一直换？再回去查不同模型的实验能否解释这个现象。</p>
@@ -176,8 +175,8 @@ Percy 老拿这件事打趣：我每年备这堂课都想把新模型看一遍�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="p08-original" title="英文课件第 8 页 · 选部件、定尺寸、稳住训练"><img src="assets/slides.local/p08.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 08：提纲列出激活与前馈、注意力和位置表示，又问前馈宽度、多头总宽和词表大小。" /></figure>
-<span lang="en">What are we going to cover?</span><div><a href="https://cs336.stanford.edu/lectures/lecture_03.pdf#page=8" title="查看英文课件第 8 页（PDF，新标签页）">PPT 08</a><span>预览约 <time class="recording">05:30</time></span></div></header>
+<figure class="diagram" id="p08-original" title="英文课件第 8 页 · 选部件、定尺寸、稳住训练"><img src="assets/slides/cs336-03-p08.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 08：提纲列出激活与前馈、注意力和位置表示，又问前馈宽度、多头总宽和词表大小。" /></figure>
+<span lang="en">What are we going to cover?</span><div><a href="https://cs336.stanford.edu/lectures/lecture_03.pdf#page=8" title="查看英文课件第 8 页（PDF，新标签页）">PPT 08</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=lVynu4bo1rY&amp;t=330" title="从 05:30 打开原片（新标签页，原站可能有声音）" aria-label="从 05:30 打开原片（新标签页，原站可能有声音）"><time>05:30</time></a></span></div></header>
 <div>
 <h4 id="p08-title">选部件、定尺寸、稳住训练</h4>
 <p>把同一条前馈支路问三遍：它怎么算？中间容纳多少个数？层数增加之后，信号的大小还控制得住吗？这三个问题分别对应本页的三组条目。</p>
@@ -192,8 +191,8 @@ Percy 老拿这件事打趣：我每年备这堂课都想把新模型看一遍�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="p09-original" title="英文课件第 9 页 · 一眼看出哪些设计后来又变了"><img src="assets/slides.local/p09.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 09：稠密模型表旁标出 LLaMA-like、QK-norm、Hybrid attention 两组历史线索。" /></figure>
-<span lang="en">Architecture variations</span><div><a href="https://cs336.stanford.edu/lectures/lecture_03.pdf#page=9" title="查看英文课件第 9 页（PDF，新标签页）">PPT 09</a><span>预览约 <time class="recording">06:40</time></span></div></header>
+<figure class="diagram" id="p09-original" title="英文课件第 9 页 · 一眼看出哪些设计后来又变了"><img src="assets/slides/cs336-03-p09.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 09：稠密模型表旁标出 LLaMA-like、QK-norm、Hybrid attention 两组历史线索。" /></figure>
+<span lang="en">Architecture variations</span><div><a href="https://cs336.stanford.edu/lectures/lecture_03.pdf#page=9" title="查看英文课件第 9 页（PDF，新标签页）">PPT 09</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=lVynu4bo1rY&amp;t=400" title="从 06:40 打开原片（新标签页，原站可能有声音）" aria-label="从 06:40 打开原片（新标签页，原站可能有声音）"><time>06:40</time></a></span></div></header>
 <div>
 <h4 id="p09-title">一眼看出哪些设计后来又变了</h4>
 <p>先在表中找一段连续相似的配置，再看靠后的模型多出了哪些做法。QK 归一化要管住注意力打分的尺度，混合注意力要降低读长文本的成本。</p>
@@ -216,8 +215,8 @@ Percy 老拿这件事打趣：我每年备这堂课都想把新模型看一遍�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="p10-original" title="英文课件第 10 页 · 只把送去加工的那一份归一化"><img src="assets/slides.local/p10.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 10：左图绿色 Layer Norm 堵在灰色主路上；右图绿色块移到注意力和前馈分支的入口。" /></figure>
-<span lang="en">Pre- vs. post-norm</span><div><a href="https://cs336.stanford.edu/lectures/lecture_03.pdf#page=10" title="查看英文课件第 10 页（PDF，新标签页）">PPT 10</a><span>预览约 <time class="recording">07:40</time></span></div></header>
+<figure class="diagram" id="p10-original" title="英文课件第 10 页 · 只把送去加工的那一份归一化"><img src="assets/slides/cs336-03-p10.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 10：左图绿色 Layer Norm 堵在灰色主路上；右图绿色块移到注意力和前馈分支的入口。" /></figure>
+<span lang="en">Pre- vs. post-norm</span><div><a href="https://cs336.stanford.edu/lectures/lecture_03.pdf#page=10" title="查看英文课件第 10 页（PDF，新标签页）">PPT 10</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=lVynu4bo1rY&amp;t=460" title="从 07:40 打开原片（新标签页，原站可能有声音）" aria-label="从 07:40 打开原片（新标签页，原站可能有声音）"><time>07:40</time></a></span></div></header>
 <div>
 <h4 id="p10-title">只把送去加工的那一份归一化</h4>
 <p>先用手遮住右图两条彩色支路。灰色箭头从底到顶只穿过两个加号，这就是 pre-norm 的直通路径。再遮左图，原来的 x 每次相加后还得穿过一个绿色块。</p>
@@ -238,8 +237,8 @@ Percy 老拿这件事打趣：我每年备这堂课都想把新模型看一遍�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="p11-original" title="英文课件第 11 页 · 相同训练进度下，哪条线收敛得好？"><img src="assets/slides.local/p11.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 11：左图比较英越翻译开发集 BLEU，右侧为 IWSLT 的损失和 BLEU 以及 BERT 的验证损失。" /></figure>
-<span lang="en">Pre- vs. post-norm: the data</span><div><a href="https://cs336.stanford.edu/lectures/lecture_03.pdf#page=11" title="查看英文课件第 11 页（PDF，新标签页）">PPT 11</a><span>预览约 <time class="recording">10:30</time></span></div></header>
+<figure class="diagram" id="p11-original" title="英文课件第 11 页 · 相同训练进度下，哪条线收敛得好？"><img src="assets/slides/cs336-03-p11.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 11：左图比较英越翻译开发集 BLEU，右侧为 IWSLT 的损失和 BLEU 以及 BERT 的验证损失。" /></figure>
+<span lang="en">Pre- vs. post-norm: the data</span><div><a href="https://cs336.stanford.edu/lectures/lecture_03.pdf#page=11" title="查看英文课件第 11 页（PDF，新标签页）">PPT 11</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=lVynu4bo1rY&amp;t=630" title="从 10:30 打开原片（新标签页，原站可能有声音）" aria-label="从 10:30 打开原片（新标签页，原站可能有声音）"><time>10:30</time></a></span></div></header>
 <div>
 <h4 id="p11-title">相同训练进度下，哪条线收敛得好？</h4>
 <p>左图看紫色虚线 PostNorm + LayerNorm，BLEU 越高越好。右边换成验证损失时要往低处看。不同小图的任务和优化设置不同，别把线上数字跨图相减。</p>
@@ -256,8 +255,8 @@ Percy 老拿这件事打趣：我每年备这堂课都想把新模型看一遍�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="p12-original" title="英文课件第 12 页 · 一张看层间差距，一张看训练尖峰"><img src="assets/slides.local/p12.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 12：左图按层比较前馈权重梯度，蓝柱相近、橙柱逐层变高；右图按迭代次数画全局梯度范数。" /></figure>
-<span lang="en">Why does norm placement matter?</span><div><a href="https://cs336.stanford.edu/lectures/lecture_03.pdf#page=12" title="查看英文课件第 12 页（PDF，新标签页）">PPT 12</a><span>预览约 <time class="recording">10:50</time></span></div></header>
+<figure class="diagram" id="p12-original" title="英文课件第 12 页 · 一张看层间差距，一张看训练尖峰"><img src="assets/slides/cs336-03-p12.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 12：左图按层比较前馈权重梯度，蓝柱相近、橙柱逐层变高；右图按迭代次数画全局梯度范数。" /></figure>
+<span lang="en">Why does norm placement matter?</span><div><a href="https://cs336.stanford.edu/lectures/lecture_03.pdf#page=12" title="查看英文课件第 12 页（PDF，新标签页）">PPT 12</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=lVynu4bo1rY&amp;t=650" title="从 10:50 打开原片（新标签页，原站可能有声音）" aria-label="从 10:50 打开原片（新标签页，原站可能有声音）"><time>10:50</time></a></span></div></header>
 <div>
 <h4 id="p12-title">一张看层间差距，一张看训练尖峰</h4>
 <p>左边是初始化等不同状态下各层的梯度。蓝柱较平，橙柱从浅层到深层差距很大。右边看的是同一次训练中偶尔蹿起的峰。横轴一个是层号，一个是训练进度。</p>
@@ -278,8 +277,8 @@ Percy 老拿这件事打趣：我每年备这堂课都想把新模型看一遍�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="p13-original" title="英文课件第 13 页 · 同样叫“后置”，看它在加号哪一边"><img src="assets/slides.local/p13.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 13：左侧为主路 post-norm，右侧注意力和前馈计算各夹在两个绿色归一化块之间。" /></figure>
-<span lang="en">Double norm or non-residual post-norm</span><div><a href="https://cs336.stanford.edu/lectures/lecture_03.pdf#page=13" title="查看英文课件第 13 页（PDF，新标签页）">PPT 13</a><span>预览约 <time class="recording">13:50</time></span></div></header>
+<figure class="diagram" id="p13-original" title="英文课件第 13 页 · 同样叫“后置”，看它在加号哪一边"><img src="assets/slides/cs336-03-p13.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 13：左侧为主路 post-norm，右侧注意力和前馈计算各夹在两个绿色归一化块之间。" /></figure>
+<span lang="en">Double norm or non-residual post-norm</span><div><a href="https://cs336.stanford.edu/lectures/lecture_03.pdf#page=13" title="查看英文课件第 13 页（PDF，新标签页）">PPT 13</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=lVynu4bo1rY&amp;t=830" title="从 13:50 打开原片（新标签页，原站可能有声音）" aria-label="从 13:50 打开原片（新标签页，原站可能有声音）"><time>13:50</time></a></span></div></header>
 <div>
 <h4 id="p13-title">同样叫“后置”，看它在加号哪一边</h4>
 <p>右图是双归一化。顺着黄色注意力块向上，先经过绿色块才进加号。若只留分支出口这一处，就是课件所说 OLMo 2 的分支后置；它与左图加完再归一化不同。</p>
@@ -300,8 +299,8 @@ Grok、Gemma 2、OLMo 2 这些模型里能见到这类变化。还有人干脆�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="p14-original" title="英文课件第 14 页 · 一排数，先不先把中心移到零？"><img src="assets/slides.local/p14.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 14：上行 LayerNorm 有减均值和末尾的 β，下行 RMSNorm 只保留按尺度相除和乘 γ。" /></figure>
-<span lang="en">LayerNorm vs. RMSNorm</span><div><a href="https://cs336.stanford.edu/lectures/lecture_03.pdf#page=14" title="查看英文课件第 14 页（PDF，新标签页）">PPT 14</a><span>预览约 <time class="recording">14:30</time></span></div></header>
+<figure class="diagram" id="p14-original" title="英文课件第 14 页 · 一排数，先不先把中心移到零？"><img src="assets/slides/cs336-03-p14.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 14：上行 LayerNorm 有减均值和末尾的 β，下行 RMSNorm 只保留按尺度相除和乘 γ。" /></figure>
+<span lang="en">LayerNorm vs. RMSNorm</span><div><a href="https://cs336.stanford.edu/lectures/lecture_03.pdf#page=14" title="查看英文课件第 14 页（PDF，新标签页）">PPT 14</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=lVynu4bo1rY&amp;t=870" title="从 14:30 打开原片（新标签页，原站可能有声音）" aria-label="从 14:30 打开原片（新标签页，原站可能有声音）"><time>14:30</time></a></span></div></header>
 <div>
 <h4 id="p14-title">一排数，先不先把中心移到零？</h4>
 <p>每次只看一个位置的那排特征。上面先问“每个数离平均值多远”，下面直接问“这排数本身多大”。右边两组模型展示了这两种设计都能用。</p>
@@ -336,8 +335,8 @@ $$
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="p15-original" title="英文课件第 15 页 · 算得少的操作，值得优化吗？"><img src="assets/slides.local/p15.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 15：表中张量收缩占浮点运算的 99.80%，统计归一化占 0.17%，逐元素运算占 0.03%。" /></figure>
-<span lang="en">Why RMSNorm?</span><div><a href="https://cs336.stanford.edu/lectures/lecture_03.pdf#page=15" title="查看英文课件第 15 页（PDF，新标签页）">PPT 15</a><span>预览约 <time class="recording">15:40</time></span></div></header>
+<figure class="diagram" id="p15-original" title="英文课件第 15 页 · 算得少的操作，值得优化吗？"><img src="assets/slides/cs336-03-p15.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 15：表中张量收缩占浮点运算的 99.80%，统计归一化占 0.17%，逐元素运算占 0.03%。" /></figure>
+<span lang="en">Why RMSNorm?</span><div><a href="https://cs336.stanford.edu/lectures/lecture_03.pdf#page=15" title="查看英文课件第 15 页（PDF，新标签页）">PPT 15</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=lVynu4bo1rY&amp;t=940" title="从 15:40 打开原片（新标签页，原站可能有声音）" aria-label="从 15:40 打开原片（新标签页，原站可能有声音）"><time>15:40</time></a></span></div></header>
 <div>
 <h4 id="p15-title">算得少的操作，值得优化吗？</h4>
 <p>只看这张表，优化归一化几乎不值得。即使把统计归一化的算术全省了，也只抹掉 0.17% 的浮点运算。注意表头只问算了多少次，没有问等了多久。</p>
@@ -352,8 +351,8 @@ $$
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="p16-original" title="英文课件第 16 页 · 0.17% 和 25.5% 说的是同一行"><img src="assets/slides.local/p16.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 16：统计归一化在运算量、时间两列分别为 0.17 和 25.5；流程图标出多头注意力与 LayerNorm 的运算和搬运之比。" /></figure>
-<span lang="en">Why RMSNorm? Runtime</span><div><a href="https://cs336.stanford.edu/lectures/lecture_03.pdf#page=16" title="查看英文课件第 16 页（PDF，新标签页）">PPT 16</a><span>预览约 <time class="recording">16:20</time></span></div></header>
+<figure class="diagram" id="p16-original" title="英文课件第 16 页 · 0.17% 和 25.5% 说的是同一行"><img src="assets/slides/cs336-03-p16.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 16：统计归一化在运算量、时间两列分别为 0.17 和 25.5；流程图标出多头注意力与 LayerNorm 的运算和搬运之比。" /></figure>
+<span lang="en">Why RMSNorm? Runtime</span><div><a href="https://cs336.stanford.edu/lectures/lecture_03.pdf#page=16" title="查看英文课件第 16 页（PDF，新标签页）">PPT 16</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=lVynu4bo1rY&amp;t=980" title="从 16:20 打开原片（新标签页，原站可能有声音）" aria-label="从 16:20 打开原片（新标签页，原站可能有声音）"><time>16:20</time></a></span></div></header>
 <div>
 <h4 id="p16-title">0.17% 和 25.5% 说的是同一行</h4>
 <p>左表新增的运行时间列里，统计归一化占了约四分之一。右图黑底数字是运算量，白底数字看每次搬运能换来多少计算：注意力是 153，LayerNorm 只有 3.5。这是特定实验。</p>
@@ -374,8 +373,8 @@ $$
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="p17-original" title="英文课件第 17 页 · 把吞吐和效果分成两次读"><img src="assets/slides.local/p17.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 17：Narang 等的表中 Vanilla Transformer 和 RMS Norm 两行参数均约 223M，每秒步数分别为 3.50 和 3.68。" /></figure>
-<span lang="en">RMSNorm: validation</span><div><a href="https://cs336.stanford.edu/lectures/lecture_03.pdf#page=17" title="查看英文课件第 17 页（PDF，新标签页）">PPT 17</a><span>预览约 <time class="recording">18:00</time></span></div></header>
+<figure class="diagram" id="p17-original" title="英文课件第 17 页 · 把吞吐和效果分成两次读"><img src="assets/slides/cs336-03-p17.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 17：Narang 等的表中 Vanilla Transformer 和 RMS Norm 两行参数均约 223M，每秒步数分别为 3.50 和 3.68。" /></figure>
+<span lang="en">RMSNorm: validation</span><div><a href="https://cs336.stanford.edu/lectures/lecture_03.pdf#page=17" title="查看英文课件第 17 页（PDF，新标签页）">PPT 17</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=lVynu4bo1rY&amp;t=1080" title="从 18:00 打开原片（新标签页，原站可能有声音）" aria-label="从 18:00 打开原片（新标签页，原站可能有声音）"><time>18:00</time></a></span></div></header>
 <div>
 <h4 id="p17-title">把吞吐和效果分成两次读</h4>
 <p>沿着最上面两行读，先看 Step/s，从 3.50 到 3.68；再看 Final loss，从 1.838 到 1.821。前者是每秒多走了几步，后者才是这一轮里模型学得怎么样。</p>
@@ -394,8 +393,8 @@ Narang 他们还做过一组架构替换实验。就这么个两亿多参数的�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="p18-original" title="英文课件第 18 页 · 把两处加法从前馈层里拿掉"><img src="assets/slides.local/p18.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 18：上式两次矩阵乘法后各有偏置 b₁ 和 b₂，下式没有这两个加数。" /></figure>
-<span lang="en">Dropping bias terms</span><div><a href="https://cs336.stanford.edu/lectures/lecture_03.pdf#page=18" title="查看英文课件第 18 页（PDF，新标签页）">PPT 18</a><span>预览约 <time class="recording">18:10</time></span></div></header>
+<figure class="diagram" id="p18-original" title="英文课件第 18 页 · 把两处加法从前馈层里拿掉"><img src="assets/slides/cs336-03-p18.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 18：上式两次矩阵乘法后各有偏置 b₁ 和 b₂，下式没有这两个加数。" /></figure>
+<span lang="en">Dropping bias terms</span><div><a href="https://cs336.stanford.edu/lectures/lecture_03.pdf#page=18" title="查看英文课件第 18 页（PDF，新标签页）">PPT 18</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=lVynu4bo1rY&amp;t=1090" title="从 18:10 打开原片（新标签页，原站可能有声音）" aria-label="从 18:10 打开原片（新标签页，原站可能有声音）"><time>18:10</time></a></span></div></header>
 <div>
 <h4 id="p18-title">把两处加法从前馈层里拿掉</h4>
 <p>只找上式的两个 b：一个在激活之前，一个在输出端。下式保留两张权重矩阵和中间的非线性。这里说的是线性层的常数偏置，与稍后注意力里的相对位置偏置不同。</p>
@@ -412,8 +411,8 @@ Narang 他们还做过一组架构替换实验。就这么个两亿多参数的�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="p19-original" title="英文课件第 19 页 · 改位置与改算法，解决的是两件事"><img src="assets/slides.local/p19.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 19：回顾列出移出残差主路、分支加第二次归一化、采用 RMSNorm 和减少偏置。" /></figure>
-<span lang="en">LayerNorm recap</span><div><a href="https://cs336.stanford.edu/lectures/lecture_03.pdf#page=19" title="查看英文课件第 19 页（PDF，新标签页）">PPT 19</a><span>预览约 <time class="recording">19:30</time></span></div></header>
+<figure class="diagram" id="p19-original" title="英文课件第 19 页 · 改位置与改算法，解决的是两件事"><img src="assets/slides/cs336-03-p19.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 19：回顾列出移出残差主路、分支加第二次归一化、采用 RMSNorm 和减少偏置。" /></figure>
+<span lang="en">LayerNorm recap</span><div><a href="https://cs336.stanford.edu/lectures/lecture_03.pdf#page=19" title="查看英文课件第 19 页（PDF，新标签页）">PPT 19</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=lVynu4bo1rY&amp;t=1170" title="从 19:30 打开原片（新标签页，原站可能有声音）" aria-label="从 19:30 打开原片（新标签页，原站可能有声音）"><time>19:30</time></a></span></div></header>
 <div>
 <h4 id="p19-title">改位置与改算法，解决的是两件事</h4>
 <p>先沿残差路径检查，梯度回来时能否直通；再看每次进入分支，归一化要读写多少数据。前一问帮你选位置，后一问帮你选算法。</p>
@@ -434,8 +433,8 @@ ReLU、GeLU、Swish、ELU、GeGLU、SeLU、SwiGLU、LiGLU……我早年受的�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="p20-original" title="英文课件第 20 页 · 把名字从末尾往前读"><img src="assets/slides.local/p20.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 20：一长排激活函数名称从 ReLU 排到 LiGLU，下方追问用什么以及是否重要。" /></figure>
-<span lang="en">Activations</span><div><a href="https://cs336.stanford.edu/lectures/lecture_03.pdf#page=20" title="查看英文课件第 20 页（PDF，新标签页）">PPT 20</a><span>预览约 <time class="recording">20:20</time></span></div></header>
+<figure class="diagram" id="p20-original" title="英文课件第 20 页 · 把名字从末尾往前读"><img src="assets/slides/cs336-03-p20.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 20：一长排激活函数名称从 ReLU 排到 LiGLU，下方追问用什么以及是否重要。" /></figure>
+<span lang="en">Activations</span><div><a href="https://cs336.stanford.edu/lectures/lecture_03.pdf#page=20" title="查看英文课件第 20 页（PDF，新标签页）">PPT 20</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=lVynu4bo1rY&amp;t=1220" title="从 20:20 打开原片（新标签页，原站可能有声音）" aria-label="从 20:20 打开原片（新标签页，原站可能有声音）"><time>20:20</time></a></span></div></header>
 <div>
 <h4 id="p20-title">把名字从末尾往前读</h4>
 <p>先把以 GLU 结尾的一组圈出来。它们多了一条与原分支逐项相乘的路。再看前半截，才是其中一条路上用的激活函数。</p>
@@ -450,8 +449,8 @@ ReLU、GeLU、Swish、ELU、GeGLU、SeLU、SwiGLU、LiGLU……我早年受的�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="p21-original" title="英文课件第 21 页 · 两条曲线，先看零的左边"><img src="assets/slides.local/p21.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 21：上方 ReLU 曲线在零处折起，下方 GeLU 平滑地从零以下弯过来；右边列有模型例子。" /></figure>
-<span lang="en">Common activations</span><div><a href="https://cs336.stanford.edu/lectures/lecture_03.pdf#page=21" title="查看英文课件第 21 页（PDF，新标签页）">PPT 21</a><span>预览约 <time class="recording">21:10</time></span></div></header>
+<figure class="diagram" id="p21-original" title="英文课件第 21 页 · 两条曲线，先看零的左边"><img src="assets/slides/cs336-03-p21.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 21：上方 ReLU 曲线在零处折起，下方 GeLU 平滑地从零以下弯过来；右边列有模型例子。" /></figure>
+<span lang="en">Common activations</span><div><a href="https://cs336.stanford.edu/lectures/lecture_03.pdf#page=21" title="查看英文课件第 21 页（PDF，新标签页）">PPT 21</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=lVynu4bo1rY&amp;t=1270" title="从 21:10 打开原片（新标签页，原站可能有声音）" aria-label="从 21:10 打开原片（新标签页，原站可能有声音）"><time>21:10</time></a></span></div></header>
 <div>
 <h4 id="p21-title">两条曲线，先看零的左边</h4>
 <p>ReLU 把负输入全截成零。GeLU 让靠近零的一些负值通过，转折也更平滑。最下面的 SwiGLU 和 GeGLU 要用下一页的两条支路来理解。</p>
@@ -472,8 +471,8 @@ ReLU、GeLU、Swish、ELU、GeGLU、SeLU、SwiGLU、LiGLU……我早年受的�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="p22-original" title="英文课件第 22 页 · 新矩阵 V 算出第二排数"><img src="assets/slides.local/p22.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 22：上方红色的 ReLU 部分在中行多乘了一支 xV，底行把逐元素乘积送进 W₂。" /></figure>
-<span lang="en">Gated activations</span><div><a href="https://cs336.stanford.edu/lectures/lecture_03.pdf#page=22" title="查看英文课件第 22 页（PDF，新标签页）">PPT 22</a><span>预览约 <time class="recording">21:50</time></span></div></header>
+<figure class="diagram" id="p22-original" title="英文课件第 22 页 · 新矩阵 V 算出第二排数"><img src="assets/slides/cs336-03-p22.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 22：上方红色的 ReLU 部分在中行多乘了一支 xV，底行把逐元素乘积送进 W₂。" /></figure>
+<span lang="en">Gated activations</span><div><a href="https://cs336.stanford.edu/lectures/lecture_03.pdf#page=22" title="查看英文课件第 22 页（PDF，新标签页）">PPT 22</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=lVynu4bo1rY&amp;t=1310" title="从 21:50 打开原片（新标签页，原站可能有声音）" aria-label="从 21:50 打开原片（新标签页，原站可能有声音）"><time>21:50</time></a></span></div></header>
 <div>
 <h4 id="p22-title">新矩阵 V 算出第二排数</h4>
 <p>从红字往下追。原来第一张矩阵的输出经过 ReLU 就能往下走，现在还得与 xV 对位相乘。图里的圈乘号在这里表示逐元素乘，不把两排数加总成一个分数。</p>
@@ -488,8 +487,8 @@ ReLU、GeLU、Swish、ELU、GeGLU、SeLU、SwiGLU、LiGLU……我早年受的�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="p23-original" title="英文课件第 23 页 · 看清 Swish 和 SwiGLU 的分界"><img src="assets/slides.local/p23.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 23：两式都有 xV 和最后的 W₂，区别是另一支用 GeLU 还是 Swish；页底提示要调整中间宽度。" /></figure>
-<span lang="en">Gated variants of FF layers</span><div><a href="https://cs336.stanford.edu/lectures/lecture_03.pdf#page=23" title="查看英文课件第 23 页（PDF，新标签页）">PPT 23</a><span>预览约 <time class="recording">24:50</time></span></div></header>
+<figure class="diagram" id="p23-original" title="英文课件第 23 页 · 看清 Swish 和 SwiGLU 的分界"><img src="assets/slides/cs336-03-p23.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 23：两式都有 xV 和最后的 W₂，区别是另一支用 GeLU 还是 Swish；页底提示要调整中间宽度。" /></figure>
+<span lang="en">Gated variants of FF layers</span><div><a href="https://cs336.stanford.edu/lectures/lecture_03.pdf#page=23" title="查看英文课件第 23 页（PDF，新标签页）">PPT 23</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=lVynu4bo1rY&amp;t=1490" title="从 24:50 打开原片（新标签页，原站可能有声音）" aria-label="从 24:50 打开原片（新标签页，原站可能有声音）"><time>24:50</time></a></span></div></header>
 <div>
 <h4 id="p23-title">看清 Swish 和 SwiGLU 的分界</h4>
 <p>Swish 在这里是让一个数乘上自己的 sigmoid，也叫 SiLU。做完这一步，还要把结果和另一路相乘，再投影回来。右边列了 Gemma 系列和 Llama 系列等例子。</p>
@@ -522,8 +521,8 @@ Shazeer 最初那篇论文里，差距其实很小。我挺欣赏他的一点是
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="p24-original" title="英文课件第 24 页 · 先看平均分，再看波动和单项"><img src="assets/slides.local/p24.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 24：Shazeer 的比较表按激活分行，列出平均分、CoLA、SST-2，底部另列参考结果和标准差。" /></figure>
-<span lang="en">Do gated linear units work?</span><div><a href="https://cs336.stanford.edu/lectures/lecture_03.pdf#page=24" title="查看英文课件第 24 页（PDF，新标签页）">PPT 24</a><span>预览约 <time class="recording">25:30</time></span></div></header>
+<figure class="diagram" id="p24-original" title="英文课件第 24 页 · 先看平均分，再看波动和单项"><img src="assets/slides/cs336-03-p24.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 24：Shazeer 的比较表按激活分行，列出平均分、CoLA、SST-2，底部另列参考结果和标准差。" /></figure>
+<span lang="en">Do gated linear units work?</span><div><a href="https://cs336.stanford.edu/lectures/lecture_03.pdf#page=24" title="查看英文课件第 24 页（PDF，新标签页）">PPT 24</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=lVynu4bo1rY&amp;t=1530" title="从 25:30 打开原片（新标签页，原站可能有声音）" aria-label="从 25:30 打开原片（新标签页，原站可能有声音）"><time>25:30</time></a></span></div></header>
 <div>
 <h4 id="p24-title">先看平均分，再看波动和单项</h4>
 <p>看平均分一列，ReLU 为 83.80，ReGLU 为 84.67。再看单项，所有门控并没有在每列都赢。末行是表中参考结果的标准差，不能给每个候选都套上同一条误差棒。</p>
@@ -538,8 +537,8 @@ Shazeer 最初那篇论文里，差距其实很小。我挺欣赏他的一点是
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="p25-original" title="英文课件第 25 页 · 换一组实验，结论还能重复吗？"><img src="assets/slides.local/p25.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 25：多种激活在同一张表里对比参数、算量、每秒步数、损失和下游任务分数。" /></figure>
-<span lang="en">Other comparisons of GLUs</span><div><a href="https://cs336.stanford.edu/lectures/lecture_03.pdf#page=25" title="查看英文课件第 25 页（PDF，新标签页）">PPT 25</a><span>预览约 <time class="recording">26:20</time></span></div></header>
+<figure class="diagram" id="p25-original" title="英文课件第 25 页 · 换一组实验，结论还能重复吗？"><img src="assets/slides/cs336-03-p25.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 25：多种激活在同一张表里对比参数、算量、每秒步数、损失和下游任务分数。" /></figure>
+<span lang="en">Other comparisons of GLUs</span><div><a href="https://cs336.stanford.edu/lectures/lecture_03.pdf#page=25" title="查看英文课件第 25 页（PDF，新标签页）">PPT 25</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=lVynu4bo1rY&amp;t=1580" title="从 26:20 打开原片（新标签页，原站可能有声音）" aria-label="从 26:20 打开原片（新标签页，原站可能有声音）"><time>26:20</time></a></span></div></header>
 <div>
 <h4 id="p25-title">换一组实验，结论还能重复吗？</h4>
 <p>先确认 Params 和 Ops 两列接近，再找 Final loss：基线 1.838，GeGLU 1.792，SwiGLU 1.789。右侧还有各项任务得分。不能把这一列的细小差距当成所有任务的排名。</p>
@@ -554,8 +553,8 @@ Shazeer 最初那篇论文里，差距其实很小。我挺欣赏他的一点是
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="p26-original" title="英文课件第 26 页 · “经常更好”和“非它不可”差多远？"><img src="assets/slides.local/p26.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 26：小结用 GPT-3 和使用平方 ReLU 的 Nemotron 340B 举反例，末行总结门控的收益。" /></figure>
-<span lang="en">Gating and activations</span><div><a href="https://cs336.stanford.edu/lectures/lecture_03.pdf#page=26" title="查看英文课件第 26 页（PDF，新标签页）">PPT 26</a><span>预览约 <time class="recording">27:00</time></span></div></header>
+<figure class="diagram" id="p26-original" title="英文课件第 26 页 · “经常更好”和“非它不可”差多远？"><img src="assets/slides/cs336-03-p26.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 26：小结用 GPT-3 和使用平方 ReLU 的 Nemotron 340B 举反例，末行总结门控的收益。" /></figure>
+<span lang="en">Gating and activations</span><div><a href="https://cs336.stanford.edu/lectures/lecture_03.pdf#page=26" title="查看英文课件第 26 页（PDF，新标签页）">PPT 26</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=lVynu4bo1rY&amp;t=1620" title="从 27:00 打开原片（新标签页，原站可能有声音）" aria-label="从 27:00 打开原片（新标签页，原站可能有声音）"><time>27:00</time></a></span></div></header>
 <div>
 <h4 id="p26-title">“经常更好”和“非它不可”差多远？</h4>
 <p>平方 ReLU 是把截断后的结果平方。它也有乘法，却没有让另一张独立矩阵从同一输入算出一排门值。一个能工作的例外，足够否定“必须用门控”。</p>
@@ -576,8 +575,8 @@ GPT-3 就没用这一套。Nemotron 340B 更有意思，它用了平方 ReLU，�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="p27-original" title="英文课件第 27 页 · 串行块里，第二步读的是新结果"><img src="assets/slides.local/p27.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 27：从底部的 Norm 到因果注意力、第一次残差相加，再到第二个 Norm 和逐位置前馈层。" /></figure>
-<span lang="en">Serial vs. parallel layers</span><div><a href="https://cs336.stanford.edu/lectures/lecture_03.pdf#page=27" title="查看英文课件第 27 页（PDF，新标签页）">PPT 27</a><span>预览约 <time class="recording">27:20</time></span></div></header>
+<figure class="diagram" id="p27-original" title="英文课件第 27 页 · 串行块里，第二步读的是新结果"><img src="assets/slides/cs336-03-p27.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 27：从底部的 Norm 到因果注意力、第一次残差相加，再到第二个 Norm 和逐位置前馈层。" /></figure>
+<span lang="en">Serial vs. parallel layers</span><div><a href="https://cs336.stanford.edu/lectures/lecture_03.pdf#page=27" title="查看英文课件第 27 页（PDF，新标签页）">PPT 27</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=lVynu4bo1rY&amp;t=1640" title="从 27:20 打开原片（新标签页，原站可能有声音）" aria-label="从 27:20 打开原片（新标签页，原站可能有声音）"><time>27:20</time></a></span></div></header>
 <div>
 <h4 id="p27-title">串行块里，第二步读的是新结果</h4>
 <p>从下往上找到中间的绿色 Add。过了这个加号，当前位置的表示里已经有了注意力刚从别处取回的信息。上面的前馈层能立刻拿这份新表示做计算。</p>
@@ -594,8 +593,8 @@ GPT-J 是个开源复现 GPT-3 的尝试，结果还把一些新点子带火了�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="p28-original" title="英文课件第 28 页 · 共享输入，换取合并计算的机会"><img src="assets/slides.local/p28.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 28：PaLM 报告摘录上下对照嵌套与并列两式，下面列出 Command A、Falcon 2 等模型。" /></figure>
-<span lang="en">Parallel layers</span><div><a href="https://cs336.stanford.edu/lectures/lecture_03.pdf#page=28" title="查看英文课件第 28 页（PDF，新标签页）">PPT 28</a><span>预览约 <time class="recording">29:20</time></span></div></header>
+<figure class="diagram" id="p28-original" title="英文课件第 28 页 · 共享输入，换取合并计算的机会"><img src="assets/slides/cs336-03-p28.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 28：PaLM 报告摘录上下对照嵌套与并列两式，下面列出 Command A、Falcon 2 等模型。" /></figure>
+<span lang="en">Parallel layers</span><div><a href="https://cs336.stanford.edu/lectures/lecture_03.pdf#page=28" title="查看英文课件第 28 页（PDF，新标签页）">PPT 28</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=lVynu4bo1rY&amp;t=1760" title="从 29:20 打开原片（新标签页，原站可能有声音）" aria-label="从 29:20 打开原片（新标签页，原站可能有声音）"><time>29:20</time></a></span></div></header>
 <div>
 <h4 id="p28-title">共享输入，换取合并计算的机会</h4>
 <p>下式里两支都读 LayerNorm(x)，MLP 不用等注意力。代价也在这里：这一层的 MLP 看不到同层注意力刚取回的东西，得等后面的层再加工。</p>
@@ -617,8 +616,8 @@ Cohere 等团队也用过，不过最近两年少多了。我猜，一方面串�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="p29-original" title="英文课件第 29 页 · 回到模型表，按四列读变化"><img src="assets/slides.local/p29.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 29：左侧复盘归一化位置、RMSNorm、门控和串并行，右侧用不同色块标出各模型的选择。" /></figure>
-<span lang="en">Summary: architectures</span><div><a href="https://cs336.stanford.edu/lectures/lecture_03.pdf#page=29" title="查看英文课件第 29 页（PDF，新标签页）">PPT 29</a><span>预览约 <time class="recording">29:30</time></span></div></header>
+<figure class="diagram" id="p29-original" title="英文课件第 29 页 · 回到模型表，按四列读变化"><img src="assets/slides/cs336-03-p29.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 29：左侧复盘归一化位置、RMSNorm、门控和串并行，右侧用不同色块标出各模型的选择。" /></figure>
+<span lang="en">Summary: architectures</span><div><a href="https://cs336.stanford.edu/lectures/lecture_03.pdf#page=29" title="查看英文课件第 29 页（PDF，新标签页）">PPT 29</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=lVynu4bo1rY&amp;t=1770" title="从 29:30 打开原片（新标签页，原站可能有声音）" aria-label="从 29:30 打开原片（新标签页，原站可能有声音）"><time>29:30</time></a></span></div></header>
 <div>
 <h4 id="p29-title">回到模型表，按四列读变化</h4>
 <p>颜色要在同一列里读。归一化类型一列的蓝色指 RMSNorm，串并行一列的蓝色却指并行。有些标了 post-norm 的还同时做了 pre-norm，别只凭一个标签推断完整接法。</p>
@@ -641,8 +640,8 @@ Cohere 等团队也用过，不过最近两年少多了。我猜，一方面串�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="p30-original" title="英文课件第 30 页 · 位置究竟在哪里进模型？"><img src="assets/slides.local/p30.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 30：四行对照正弦位置、可学习的绝对位置、注意力内的相对位置与 RoPE，并列示例模型。" /></figure>
-<span lang="en">Variations in position embeddings</span><div><a href="https://cs336.stanford.edu/lectures/lecture_03.pdf#page=30" title="查看英文课件第 30 页（PDF，新标签页）">PPT 30</a><span>预览约 <time class="recording">32:10</time></span></div></header>
+<figure class="diagram" id="p30-original" title="英文课件第 30 页 · 位置究竟在哪里进模型？"><img src="assets/slides/cs336-03-p30.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 30：四行对照正弦位置、可学习的绝对位置、注意力内的相对位置与 RoPE，并列示例模型。" /></figure>
+<span lang="en">Variations in position embeddings</span><div><a href="https://cs336.stanford.edu/lectures/lecture_03.pdf#page=30" title="查看英文课件第 30 页（PDF，新标签页）">PPT 30</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=lVynu4bo1rY&amp;t=1930" title="从 32:10 打开原片（新标签页，原站可能有声音）" aria-label="从 32:10 打开原片（新标签页，原站可能有声音）"><time>32:10</time></a></span></div></header>
 <div>
 <h4 id="p30-title">位置究竟在哪里进模型？</h4>
 <p>先找加号。前两行把位置向量加给词向量，一种靠公式生成，一种按位置查表。第三行到两两打分时才引入位置关系。最后一行的 RoPE 则改动拿来做内积的向量。</p>
@@ -663,8 +662,8 @@ Cohere 等团队也用过，不过最近两年少多了。我猜，一方面串�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="p31-original" title="英文课件第 31 页 · 两边各算各的，合起来只看位移"><img src="assets/slides.local/p31.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 31：页顶用两个独立位置向量的内积表示内容与位置差的函数，下面比较加法编码的交叉项和成对的偏置。" /></figure>
-<span lang="en">RoPE: the relative-position constraint</span><div><a href="https://cs336.stanford.edu/lectures/lecture_03.pdf#page=31" title="查看英文课件第 31 页（PDF，新标签页）">PPT 31</a><span>预览约 <time class="recording">33:10</time></span></div></header>
+<figure class="diagram" id="p31-original" title="英文课件第 31 页 · 两边各算各的，合起来只看位移"><img src="assets/slides/cs336-03-p31.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 31：页顶用两个独立位置向量的内积表示内容与位置差的函数，下面比较加法编码的交叉项和成对的偏置。" /></figure>
+<span lang="en">RoPE: the relative-position constraint</span><div><a href="https://cs336.stanford.edu/lectures/lecture_03.pdf#page=31" title="查看英文课件第 31 页（PDF，新标签页）">PPT 31</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=lVynu4bo1rY&amp;t=1990" title="从 33:10 打开原片（新标签页，原站可能有声音）" aria-label="从 33:10 打开原片（新标签页，原站可能有声音）"><time>33:10</time></a></span></div></header>
 <div>
 <h4 id="p31-title">两边各算各的，合起来只看位移</h4>
 <p>固定两个内容向量，再把两个位置同时往后挪。页顶等式要求分数不变。下方的相对项可以直接依赖一对位置，但未必已经写成两端各自计算的向量。</p>
@@ -681,8 +680,8 @@ Cohere 等团队也用过，不过最近两年少多了。我猜，一方面串�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="p32-original" title="英文课件第 32 页 · 从 we know 到 of course we know"><img src="assets/slides.local/p32.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 32：三幅箭头图从未加位置的 we、know 开始，分别演示位置 0、1 与位置 2、3 的两组旋转。" /></figure>
-<span lang="en">RoPE: rotate the pair</span><div><a href="https://cs336.stanford.edu/lectures/lecture_03.pdf#page=32" title="查看英文课件第 32 页（PDF，新标签页）">PPT 32</a><span>预览约 <time class="recording">35:00</time></span></div></header>
+<figure class="diagram" id="p32-original" title="英文课件第 32 页 · 从 we know 到 of course we know"><img src="assets/slides/cs336-03-p32.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 32：三幅箭头图从未加位置的 we、know 开始，分别演示位置 0、1 与位置 2、3 的两组旋转。" /></figure>
+<span lang="en">RoPE: rotate the pair</span><div><a href="https://cs336.stanford.edu/lectures/lecture_03.pdf#page=32" title="查看英文课件第 32 页（PDF，新标签页）">PPT 32</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=lVynu4bo1rY&amp;t=2100" title="从 35:00 打开原片（新标签页，原站可能有声音）" aria-label="从 35:00 打开原片（新标签页，原站可能有声音）"><time>35:00</time></a></span></div></header>
 <div>
 <h4 id="p32-title">从 we know 到 of course we know</h4>
 <p>中图里 we 不转，know 转一步。右图里 we 转两步，know 转三步。把中图两支深色箭头一起转两步，就到右图。始终相差一步的是<strong>位置额外加上的转角</strong>。</p>
@@ -703,8 +702,8 @@ Cohere 等团队也用过，不过最近两年少多了。我猜，一方面串�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="p33-original" title="英文课件第 33 页 · 给每一对坐标配一个转速"><img src="assets/slides.local/p33.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 33：上部坐标轴展示一对数如何旋转，下方彩色小格按对分组，右侧另画部分旋转的示意。" /></figure>
-<span lang="en">RoPE: pair the coordinates</span><div><a href="https://cs336.stanford.edu/lectures/lecture_03.pdf#page=33" title="查看英文课件第 33 页（PDF，新标签页）">PPT 33</a><span>预览约 <time class="recording">36:20</time></span></div></header>
+<figure class="diagram" id="p33-original" title="英文课件第 33 页 · 给每一对坐标配一个转速"><img src="assets/slides/cs336-03-p33.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 33：上部坐标轴展示一对数如何旋转，下方彩色小格按对分组，右侧另画部分旋转的示意。" /></figure>
+<span lang="en">RoPE: pair the coordinates</span><div><a href="https://cs336.stanford.edu/lectures/lecture_03.pdf#page=33" title="查看英文课件第 33 页（PDF，新标签页）">PPT 33</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=lVynu4bo1rY&amp;t=2180" title="从 36:20 打开原片（新标签页，原站可能有声音）" aria-label="从 36:20 打开原片（新标签页，原站可能有声音）"><time>36:20</time></a></span></div></header>
 <div>
 <h4 id="p33-title">给每一对坐标配一个转速</h4>
 <p>一行是一处位置，同一行的不同色组用不同转速。竖着看同一组，随位置改变而改变角度。右图只把部分坐标拿来转，另外一些保留原值。</p>
@@ -721,8 +720,8 @@ Cohere 等团队也用过，不过最近两年少多了。我猜，一方面串�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="p34-original" title="英文课件第 34 页 · 大矩阵里只有一串小方块在工作"><img src="assets/slides.local/p34.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 34：旋转矩阵非零元素按二乘二小块沿主对角线排列，块内是带正负号的正弦和余弦。" /></figure>
-<span lang="en">The actual RoPE math</span><div><a href="https://cs336.stanford.edu/lectures/lecture_03.pdf#page=34" title="查看英文课件第 34 页（PDF，新标签页）">PPT 34</a><span>预览约 <time class="recording">38:00</time></span></div></header>
+<figure class="diagram" id="p34-original" title="英文课件第 34 页 · 大矩阵里只有一串小方块在工作"><img src="assets/slides/cs336-03-p34.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 34：旋转矩阵非零元素按二乘二小块沿主对角线排列，块内是带正负号的正弦和余弦。" /></figure>
+<span lang="en">The actual RoPE math</span><div><a href="https://cs336.stanford.edu/lectures/lecture_03.pdf#page=34" title="查看英文课件第 34 页（PDF，新标签页）">PPT 34</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=lVynu4bo1rY&amp;t=2280" title="从 38:00 打开原片（新标签页，原站可能有声音）" aria-label="从 38:00 打开原片（新标签页，原站可能有声音）"><time>38:00</time></a></span></div></header>
 <div>
 <h4 id="p34-title">大矩阵里只有一串小方块在工作</h4>
 <p>盯住左上角的两行两列。旋转后的头两个数只用旧的头两个数，旁边全是零。下一对重复同样的动作，只换转速。实现时不用真的把空白处都存成零。</p>
@@ -754,8 +753,8 @@ $$
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="p35-original" title="英文课件第 35 页 · 先投影，再转 Q 和 K，最后打分"><img src="assets/slides.local/p35.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 35：代码中 q_proj、k_proj、v_proj 之后取得 cos、sin，再由 apply_rotary_pos_emb 返回 query_states、key_states。" /></figure>
-<span lang="en">Implementation and code for RoPE</span><div><a href="https://cs336.stanford.edu/lectures/lecture_03.pdf#page=35" title="查看英文课件第 35 页（PDF，新标签页）">PPT 35</a><span>预览约 <time class="recording">38:30</time></span></div></header>
+<figure class="diagram" id="p35-original" title="英文课件第 35 页 · 先投影，再转 Q 和 K，最后打分"><img src="assets/slides/cs336-03-p35.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 35：代码中 q_proj、k_proj、v_proj 之后取得 cos、sin，再由 apply_rotary_pos_emb 返回 query_states、key_states。" /></figure>
+<span lang="en">Implementation and code for RoPE</span><div><a href="https://cs336.stanford.edu/lectures/lecture_03.pdf#page=35" title="查看英文课件第 35 页（PDF，新标签页）">PPT 35</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=lVynu4bo1rY&amp;t=2310" title="从 38:30 打开原片（新标签页，原站可能有声音）" aria-label="从 38:30 打开原片（新标签页，原站可能有声音）"><time>38:30</time></a></span></div></header>
 <div>
 <h4 id="p35-title">先投影，再转 Q 和 K，最后打分</h4>
 <p>别看见生成角度那行用了 value_states 就以为 V 也转了。往下看真正做旋转的调用，接收和返回的是 Q、K。后面才接通常的多头自注意力计算。</p>
@@ -810,8 +809,8 @@ $$
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="p36-original" title="英文课件第 36 页 · 先把每个数字对应到一个部件"><img src="assets/slides.local/p36.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 36：提纲把前馈大小、头数和词表列为一组，再追问正则化与深宽选择。" /></figure>
-<span lang="en">Hyperparameters</span><div><a href="https://cs336.stanford.edu/lectures/lecture_03.pdf#page=36" title="查看英文课件第 36 页（PDF，新标签页）">PPT 36</a><span>预览约 <time class="recording">44:20</time></span></div></header>
+<figure class="diagram" id="p36-original" title="英文课件第 36 页 · 先把每个数字对应到一个部件"><img src="assets/slides/cs336-03-p36.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 36：提纲把前馈大小、头数和词表列为一组，再追问正则化与深宽选择。" /></figure>
+<span lang="en">Hyperparameters</span><div><a href="https://cs336.stanford.edu/lectures/lecture_03.pdf#page=36" title="查看英文课件第 36 页（PDF，新标签页）">PPT 36</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=lVynu4bo1rY&amp;t=2660" title="从 44:20 打开原片（新标签页，原站可能有声音）" aria-label="从 44:20 打开原片（新标签页，原站可能有声音）"><time>44:20</time></a></span></div></header>
 <div>
 <h4 id="p36-title">先把每个数字对应到一个部件</h4>
 <p>有些数决定张量形状，比如前馈宽度。有些数决定训练时怎么更新参数，比如权重衰减。前一种会影响模型能不能接起来，后一种要结合训练过程看。</p>
@@ -830,8 +829,8 @@ $$
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="p37-original" title="英文课件第 37 页 · 普通前馈层先试四倍"><img src="assets/slides.local/p37.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 37：前馈公式下面把中间维度与模型维度分列，中央给出前者为后者四倍的经验起点。" /></figure>
-<span lang="en">Feedforward to model dimension</span><div><a href="https://cs336.stanford.edu/lectures/lecture_03.pdf#page=37" title="查看英文课件第 37 页（PDF，新标签页）">PPT 37</a><span>预览约 <time class="recording">45:10</time></span></div></header>
+<figure class="diagram" id="p37-original" title="英文课件第 37 页 · 普通前馈层先试四倍"><img src="assets/slides/cs336-03-p37.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 37：前馈公式下面把中间维度与模型维度分列，中央给出前者为后者四倍的经验起点。" /></figure>
+<span lang="en">Feedforward to model dimension</span><div><a href="https://cs336.stanford.edu/lectures/lecture_03.pdf#page=37" title="查看英文课件第 37 页（PDF，新标签页）">PPT 37</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=lVynu4bo1rY&amp;t=2710" title="从 45:10 打开原片（新标签页，原站可能有声音）" aria-label="从 45:10 打开原片（新标签页，原站可能有声音）"><time>45:10</time></a></span></div></header>
 <div>
 <h4 id="p37-title">普通前馈层先试四倍</h4>
 <p>找 W₁ 和 W₂ 之间那一段。若一份输入原有 96 个数，按四倍规则，这里会临时展开成 384 个数，最后仍收回 96 个。变宽的是支路内部。</p>
@@ -846,8 +845,8 @@ $$
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="p38-original" title="英文课件第 38 页 · 三张矩阵平分原来的预算"><img src="assets/slides.local/p38.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 38：表中 T5 v1.1 为 2.5，Qwen 14B 为 2.67，Mistral 7B 和 Llama 2 70B 为 3.5，PaLM 为 4。" /></figure>
-<span lang="en">Exception 1: GLU variants</span><div><a href="https://cs336.stanford.edu/lectures/lecture_03.pdf#page=38" title="查看英文课件第 38 页（PDF，新标签页）">PPT 38</a><span>预览约 <time class="recording">46:30</time></span></div></header>
+<figure class="diagram" id="p38-original" title="英文课件第 38 页 · 三张矩阵平分原来的预算"><img src="assets/slides/cs336-03-p38.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 38：表中 T5 v1.1 为 2.5，Qwen 14B 为 2.67，Mistral 7B 和 Llama 2 70B 为 3.5，PaLM 为 4。" /></figure>
+<span lang="en">Exception 1: GLU variants</span><div><a href="https://cs336.stanford.edu/lectures/lecture_03.pdf#page=38" title="查看英文课件第 38 页（PDF，新标签页）">PPT 38</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=lVynu4bo1rY&amp;t=2790" title="从 46:30 打开原片（新标签页，原站可能有声音）" aria-label="从 46:30 打开原片（新标签页，原站可能有声音）"><time>46:30</time></a></span></div></header>
 <div>
 <h4 id="p38-title">三张矩阵平分原来的预算</h4>
 <p>四倍再乘三分之二，得到约 2.67 倍。刚才展开的 384 个数，在两条门控支路上就各改成 256 个。表的上半段还有一批比这更宽的模型。</p>
@@ -868,8 +867,8 @@ $$
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="p39-original" title="英文课件第 39 页 · 把 1,024 个数展开成 65,536 个"><img src="assets/slides.local/p39.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 39：T5 11B 的前馈宽度 65,536 与模型宽度 1,024 并列，下方引用报告关于加速器的说明。" /></figure>
-<span lang="en">Exception 2: T5</span><div><a href="https://cs336.stanford.edu/lectures/lecture_03.pdf#page=39" title="查看英文课件第 39 页（PDF，新标签页）">PPT 39</a><span>预览约 <time class="recording">46:50</time></span></div></header>
+<figure class="diagram" id="p39-original" title="英文课件第 39 页 · 把 1,024 个数展开成 65,536 个"><img src="assets/slides/cs336-03-p39.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 39：T5 11B 的前馈宽度 65,536 与模型宽度 1,024 并列，下方引用报告关于加速器的说明。" /></figure>
+<span lang="en">Exception 2: T5</span><div><a href="https://cs336.stanford.edu/lectures/lecture_03.pdf#page=39" title="查看英文课件第 39 页（PDF，新标签页）">PPT 39</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=lVynu4bo1rY&amp;t=2810" title="从 46:50 打开原片（新标签页，原站可能有声音）" aria-label="从 46:50 打开原片（新标签页，原站可能有声音）"><time>46:50</time></a></span></div></header>
 <div>
 <h4 id="p39-title">把 1,024 个数展开成 65,536 个</h4>
 <p>两个数一除正好是 64。框里给的是硬件理由：大块稠密矩阵乘法可能更适合 TPU。页脚还列出较宽的 Gemma 等例子，但和 64 倍仍差得远。</p>
@@ -886,8 +885,8 @@ $$
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="p40-original" title="英文课件第 40 页 · 不必把谷底找准到小数点"><img src="assets/slides.local/p40.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 40：五千万参数实验的横轴是前馈宽度比，纵轴是损失相对增加的百分比，两条折线右端上升。" /></figure>
-<span lang="en">Why this range of multipliers?</span><div><a href="https://cs336.stanford.edu/lectures/lecture_03.pdf#page=40" title="查看英文课件第 40 页（PDF，新标签页）">PPT 40</a><span>预览约 <time class="recording">48:10</time></span></div></header>
+<figure class="diagram" id="p40-original" title="英文课件第 40 页 · 不必把谷底找准到小数点"><img src="assets/slides/cs336-03-p40.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 40：五千万参数实验的横轴是前馈宽度比，纵轴是损失相对增加的百分比，两条折线右端上升。" /></figure>
+<span lang="en">Why this range of multipliers?</span><div><a href="https://cs336.stanford.edu/lectures/lecture_03.pdf#page=40" title="查看英文课件第 40 页（PDF，新标签页）">PPT 40</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=lVynu4bo1rY&amp;t=2890" title="从 48:10 打开原片（新标签页，原站可能有声音）" aria-label="从 48:10 打开原片（新标签页，原站可能有声音）"><time>48:10</time></a></span></div></header>
 <div>
 <h4 id="p40-title">不必把谷底找准到小数点</h4>
 <p>纵轴是比最好结果多损失了多少。沿横轴往右，曲线先贴着底部，再明显抬头。课堂把约 1 至 10 叫作宽容区，图上各点并非一样好，更不能直接外推到任意规模。</p>
@@ -902,8 +901,8 @@ $$
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="p41-original" title="英文课件第 41 页 · 能训好，不等于算力花得最值"><img src="assets/slides.local/p41.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 41：小结并列普通层四倍、门控约 2.66 倍、T5 六十四倍，以及 T5 v1.1 的 GeGLU 2.5 倍。" /></figure>
-<span lang="en">Lessons from the feedforward ratio</span><div><a href="https://cs336.stanford.edu/lectures/lecture_03.pdf#page=41" title="查看英文课件第 41 页（PDF，新标签页）">PPT 41</a><span>预览约 <time class="recording">49:10</time></span></div></header>
+<figure class="diagram" id="p41-original" title="英文课件第 41 页 · 能训好，不等于算力花得最值"><img src="assets/slides/cs336-03-p41.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 41：小结并列普通层四倍、门控约 2.66 倍、T5 六十四倍，以及 T5 v1.1 的 GeGLU 2.5 倍。" /></figure>
+<span lang="en">Lessons from the feedforward ratio</span><div><a href="https://cs336.stanford.edu/lectures/lecture_03.pdf#page=41" title="查看英文课件第 41 页（PDF，新标签页）">PPT 41</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=lVynu4bo1rY&amp;t=2950" title="从 49:10 打开原片（新标签页，原站可能有声音）" aria-label="从 49:10 打开原片（新标签页，原站可能有声音）"><time>49:10</time></a></span></div></header>
 <div>
 <h4 id="p41-title">能训好，不等于算力花得最值</h4>
 <p>把最后两条连起来看。旧 T5 证明极端取值也能工作，新版本却回到常见范围。版本间还换了门控等设置，不能把这当成只改变宽度的一次对照。</p>
@@ -922,8 +921,8 @@ $$
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="p42-original" title="英文课件第 42 页 · “分成几份”和“先投影多宽”要分开"><img src="assets/slides.local/p42.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 42：CS224N 摘录展示把投影结果从序列乘总宽改排成多头张量，再把头轴移到前面。" /></figure>
-<span lang="en">Head dimension × number of heads</span><div><a href="https://cs336.stanford.edu/lectures/lecture_03.pdf#page=42" title="查看英文课件第 42 页（PDF，新标签页）">PPT 42</a><span>预览约 <time class="recording">50:40</time></span></div></header>
+<figure class="diagram" id="p42-original" title="英文课件第 42 页 · “分成几份”和“先投影多宽”要分开"><img src="assets/slides/cs336-03-p42.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 42：CS224N 摘录展示把投影结果从序列乘总宽改排成多头张量，再把头轴移到前面。" /></figure>
+<span lang="en">Head dimension × number of heads</span><div><a href="https://cs336.stanford.edu/lectures/lecture_03.pdf#page=42" title="查看英文课件第 42 页（PDF，新标签页）">PPT 42</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=lVynu4bo1rY&amp;t=3040" title="从 50:40 打开原片（新标签页，原站可能有声音）" aria-label="从 50:40 打开原片（新标签页，原站可能有声音）"><time>50:40</time></a></span></div></header>
 <div>
 <h4 id="p42-title">“分成几份”和“先投影多宽”要分开</h4>
 <p>已经有一排 96 个数，若平分给 6 个头，每头只能拿 16 个。但投影本身可以先算出另一种总宽，再均分给 6 个头。重排要守住元素总数，投影没有这条限制。</p>
@@ -938,8 +937,8 @@ $$
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="p43-original" title="英文课件第 43 页 · 在表里自己算一次末列"><img src="assets/slides.local/p43.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 43：GPT-3 用 96 个头、每头 128、模型宽度 12,288；T5 和 LaMDA 对应的比值高于 1。" /></figure>
-<span lang="en">How many heads?</span><div><a href="https://cs336.stanford.edu/lectures/lecture_03.pdf#page=43" title="查看英文课件第 43 页（PDF，新标签页）">PPT 43</a><span>预览约 <time class="recording">51:00</time></span></div></header>
+<figure class="diagram" id="p43-original" title="英文课件第 43 页 · 在表里自己算一次末列"><img src="assets/slides/cs336-03-p43.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 43：GPT-3 用 96 个头、每头 128、模型宽度 12,288；T5 和 LaMDA 对应的比值高于 1。" /></figure>
+<span lang="en">How many heads?</span><div><a href="https://cs336.stanford.edu/lectures/lecture_03.pdf#page=43" title="查看英文课件第 43 页（PDF，新标签页）">PPT 43</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=lVynu4bo1rY&amp;t=3060" title="从 51:00 打开原片（新标签页，原站可能有声音）" aria-label="从 51:00 打开原片（新标签页，原站可能有声音）"><time>51:00</time></a></span></div></header>
 <div>
 <h4 id="p43-title">在表里自己算一次末列</h4>
 <p>用头数乘每头宽度，再除以模型宽度。GPT-3 是 1；T5 的 128 个头各有 128 维，合计 16,384，除以 1,024 是 16。末行 Qwen 3.5 的比值是 1.2。</p>
@@ -961,8 +960,8 @@ T5 又是个例外，LaMDA 也不太一样。关于这个倍数，细致的消�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="p44-original" title="英文课件第 44 页 · 先弄清谁除以谁"><img src="assets/slides.local/p44.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 44：表头为模型宽度除以层数，BLOOM 205、GPT-3 等 128、Llama 约 102、Gemma 4 为 61、T5 11B 为 33。" /></figure>
-<span lang="en">Aspect ratios</span><div><a href="https://cs336.stanford.edu/lectures/lecture_03.pdf#page=44" title="查看英文课件第 44 页（PDF，新标签页）">PPT 44</a><span>预览约 <time class="recording">52:40</time></span></div></header>
+<figure class="diagram" id="p44-original" title="英文课件第 44 页 · 先弄清谁除以谁"><img src="assets/slides/cs336-03-p44.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 44：表头为模型宽度除以层数，BLOOM 205、GPT-3 等 128、Llama 约 102、Gemma 4 为 61、T5 11B 为 33。" /></figure>
+<span lang="en">Aspect ratios</span><div><a href="https://cs336.stanford.edu/lectures/lecture_03.pdf#page=44" title="查看英文课件第 44 页（PDF，新标签页）">PPT 44</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=lVynu4bo1rY&amp;t=3160" title="从 52:40 打开原片（新标签页，原站可能有声音）" aria-label="从 52:40 打开原片（新标签页，原站可能有声音）"><time>52:40</time></a></span></div></header>
 <div>
 <h4 id="p44-title">先弄清谁除以谁</h4>
 <p>这里用宽度除以层数。若有 32 层、每层宽 3,200，比值就是 100。相同宽度下，层数翻倍，这个数会减半。表中 100 左右是一片区域，不是一条硬边界。</p>
@@ -977,8 +976,8 @@ GPT-3、Llama 大致都在一百这个量级。为什么不拼命堆深？假设
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="p45-original" title="英文课件第 45 页 · 四张卡一起干活，为什么还得等？"><img src="assets/slides.local/p45.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 45：第 0 至 3 层各放在一块 GPU 上，红色前向箭头依次向右，蓝色反向箭头依次向左。" /></figure>
-<span lang="en">Depth, parallelism and latency</span><div><a href="https://cs336.stanford.edu/lectures/lecture_03.pdf#page=45" title="查看英文课件第 45 页（PDF，新标签页）">PPT 45</a><span>预览约 <time class="recording">52:50</time></span></div></header>
+<figure class="diagram" id="p45-original" title="英文课件第 45 页 · 四张卡一起干活，为什么还得等？"><img src="assets/slides/cs336-03-p45.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 45：第 0 至 3 层各放在一块 GPU 上，红色前向箭头依次向右，蓝色反向箭头依次向左。" /></figure>
+<span lang="en">Depth, parallelism and latency</span><div><a href="https://cs336.stanford.edu/lectures/lecture_03.pdf#page=45" title="查看英文课件第 45 页（PDF，新标签页）">PPT 45</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=lVynu4bo1rY&amp;t=3170" title="从 52:50 打开原片（新标签页，原站可能有声音）" aria-label="从 52:50 打开原片（新标签页，原站可能有声音）"><time>52:50</time></a></span></div></header>
 <div>
 <h4 id="p45-title">四张卡一起干活，为什么还得等？</h4>
 <p>跟着同一个输入走，GPU 2 得等 GPU 1 把前面的结果送过来，反传时又得反向等。可以让不同小批次错开前进，但同一批数据的前后依赖仍然在。</p>
@@ -995,8 +994,8 @@ GPT-3、Llama 大致都在一百这个量级。为什么不拼命堆深？假设
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="p46-original" title="英文课件第 46 页 · 先在同一条线上比，再换模型规模"><img src="assets/slides.local/p46.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 46：左图三条不同模型规模的曲线中段较平；右边四幅散点图以 FLOPs 为横轴，圆圈标记不同模型。" /></figure>
-<span lang="en">Evidence on aspect ratio scaling</span><div><a href="https://cs336.stanford.edu/lectures/lecture_03.pdf#page=46" title="查看英文课件第 46 页（PDF，新标签页）">PPT 46</a><span>预览约 <time class="recording">54:10</time></span></div></header>
+<figure class="diagram" id="p46-original" title="英文课件第 46 页 · 先在同一条线上比，再换模型规模"><img src="assets/slides/cs336-03-p46.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 46：左图三条不同模型规模的曲线中段较平；右边四幅散点图以 FLOPs 为横轴，圆圈标记不同模型。" /></figure>
+<span lang="en">Evidence on aspect ratio scaling</span><div><a href="https://cs336.stanford.edu/lectures/lecture_03.pdf#page=46" title="查看英文课件第 46 页（PDF，新标签页）">PPT 46</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=lVynu4bo1rY&amp;t=3250" title="从 54:10 打开原片（新标签页，原站可能有声音）" aria-label="从 54:10 打开原片（新标签页，原站可能有声音）"><time>54:10</time></a></span></div></header>
 <div>
 <h4 id="p46-title">先在同一条线上比，再换模型规模</h4>
 <p>左图看各条线的低谷落在什么位置。右图换个问题，把各种深宽组合按计算量排开后，效果是不是随计算量一起变好？两组实验都没有说深宽比毫无影响。</p>
@@ -1019,8 +1018,8 @@ GPT-3、Llama 大致都在一百这个量级。为什么不拼命堆深？假设
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="p47-original" title="英文课件第 47 页 · 这里数的是可选的词元，不是读过多少词"><img src="assets/slides.local/p47.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 47：左表单语模型多为三万到五万项，右表多语和生产模型有十万以上的例子，也列出 Yi 的六万四千项。" /></figure>
-<span lang="en">Typical vocabulary sizes</span><div><a href="https://cs336.stanford.edu/lectures/lecture_03.pdf#page=47" title="查看英文课件第 47 页（PDF，新标签页）">PPT 47</a><span>预览约 <time class="recording">56:30</time></span></div></header>
+<figure class="diagram" id="p47-original" title="英文课件第 47 页 · 这里数的是可选的词元，不是读过多少词"><img src="assets/slides/cs336-03-p47.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 47：左表单语模型多为三万到五万项，右表多语和生产模型有十万以上的例子，也列出 Yi 的六万四千项。" /></figure>
+<span lang="en">Typical vocabulary sizes</span><div><a href="https://cs336.stanford.edu/lectures/lecture_03.pdf#page=47" title="查看英文课件第 47 页（PDF，新标签页）">PPT 47</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=lVynu4bo1rY&amp;t=3390" title="从 56:30 打开原片（新标签页，原站可能有声音）" aria-label="从 56:30 打开原片（新标签页，原站可能有声音）"><time>56:30</time></a></span></div></header>
 <div>
 <h4 id="p47-title">这里数的是可选的词元，不是读过多少词</h4>
 <p>先比较左表 Llama 的 32,000 和右表 mT5 的 250,000。表头 Token count 在这里指词表里不同编号的数量，不是训练语料长度，也不是上下文窗口。</p>
@@ -1069,8 +1068,8 @@ GPT-3、Llama 大致都在一百这个量级。为什么不拼命堆深？假设
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="p48-original" title="英文课件第 48 页 · 如果很少反复看同一份数据呢？"><img src="assets/slides.local/p48.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 48：页上列出万亿级 token 和单遍随机梯度训练两条理由，再问实际中是否使用正则化。" /></figure>
-<span lang="en">Dropout and regularization</span><div><a href="https://cs336.stanford.edu/lectures/lecture_03.pdf#page=48" title="查看英文课件第 48 页（PDF，新标签页）">PPT 48</a><span>预览约 <time class="recording">60:40</time></span></div></header>
+<figure class="diagram" id="p48-original" title="英文课件第 48 页 · 如果很少反复看同一份数据呢？"><img src="assets/slides/cs336-03-p48.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 48：页上列出万亿级 token 和单遍随机梯度训练两条理由，再问实际中是否使用正则化。" /></figure>
+<span lang="en">Dropout and regularization</span><div><a href="https://cs336.stanford.edu/lectures/lecture_03.pdf#page=48" title="查看英文课件第 48 页（PDF，新标签页）">PPT 48</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=lVynu4bo1rY&amp;t=3640" title="从 60:40 打开原片（新标签页，原站可能有声音）" aria-label="从 60:40 打开原片（新标签页，原站可能有声音）"><time>60:40</time></a></span></div></header>
 <div>
 <h4 id="p48-title">如果很少反复看同一份数据呢？</h4>
 <p>经典的顾虑是反复练同一批例子，训练集上越来越好，换一批数据却更差。这里的前提是数据充足、算力有限、很少重复遍历。先看这个前提，才能理解下一页的反差。</p>
@@ -1089,8 +1088,8 @@ GPT-3、Llama 大致都在一百这个量级。为什么不拼命堆深？假设
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="p49-original" title="英文课件第 49 页 · 把两列分开读，会看到不同的去留"><img src="assets/slides.local/p49.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 49：配置表按模型列 dropout 和权重衰减，GPT-3 两项都有，Llama 前一项为零、后一项为 0.1。" /></figure>
-<span lang="en">Dropout and weight decay</span><div><a href="https://cs336.stanford.edu/lectures/lecture_03.pdf#page=49" title="查看英文课件第 49 页（PDF，新标签页）">PPT 49</a><span>预览约 <time class="recording">61:20</time></span></div></header>
+<figure class="diagram" id="p49-original" title="英文课件第 49 页 · 把两列分开读，会看到不同的去留"><img src="assets/slides/cs336-03-p49.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 49：配置表按模型列 dropout 和权重衰减，GPT-3 两项都有，Llama 前一项为零、后一项为 0.1。" /></figure>
+<span lang="en">Dropout and weight decay</span><div><a href="https://cs336.stanford.edu/lectures/lecture_03.pdf#page=49" title="查看英文课件第 49 页（PDF，新标签页）">PPT 49</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=lVynu4bo1rY&amp;t=3680" title="从 61:20 打开原片（新标签页，原站可能有声音）" aria-label="从 61:20 打开原片（新标签页，原站可能有声音）"><time>61:20</time></a></span></div></header>
 <div>
 <h4 id="p49-title">把两列分开读，会看到不同的去留</h4>
 <p>dropout 在训练时随机屏蔽一部分信号；权重衰减把参数往零拉一点。两列可以独立选择。页底星号提醒：报告没提 dropout，尤其是闭源模型，不等于确认取零。</p>
@@ -1109,8 +1108,8 @@ GPT-3、Llama 大致都在一百这个量级。为什么不拼命堆深？假设
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="p50-original" title="英文课件第 50 页 · 左图看泛化差距，右边两图看训练过程"><img src="assets/slides.local/p50.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 50：左侧散点沿对角线分布，中图使用余弦学习率衰减，右图保持常数学习率，曲线颜色代表不同权重衰减强度。" /></figure>
-<span lang="en">Why weight decay?</span><div><a href="https://cs336.stanford.edu/lectures/lecture_03.pdf#page=50" title="查看英文课件第 50 页（PDF，新标签页）">PPT 50</a><span>预览约 <time class="recording">61:40</time></span></div></header>
+<figure class="diagram" id="p50-original" title="英文课件第 50 页 · 左图看泛化差距，右边两图看训练过程"><img src="assets/slides/cs336-03-p50.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 50：左侧散点沿对角线分布，中图使用余弦学习率衰减，右图保持常数学习率，曲线颜色代表不同权重衰减强度。" /></figure>
+<span lang="en">Why weight decay?</span><div><a href="https://cs336.stanford.edu/lectures/lecture_03.pdf#page=50" title="查看英文课件第 50 页（PDF，新标签页）">PPT 50</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=lVynu4bo1rY&amp;t=3700" title="从 61:40 打开原片（新标签页，原站可能有声音）" aria-label="从 61:40 打开原片（新标签页，原站可能有声音）"><time>61:40</time></a></span></div></header>
 <div>
 <h4 id="p50-title">左图看泛化差距，右边两图看训练过程</h4>
 <p>先别跨图比颜色。左图问同样训练损失下，验证损失有没有单独变好。中图和右图问同样训练步数下，哪组训练损失更低。把学习率计划换掉，排序也会变。</p>
@@ -1127,8 +1126,8 @@ GPT-3、Llama 大致都在一百这个量级。为什么不拼命堆深？假设
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="p51-original" title="英文课件第 51 页 · 哪些数字可以先定，哪些要成对试？"><img src="assets/slides.local/p51.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 51：左侧分别列出前馈宽度、头维度、深宽比和正则化，右侧回到跨模型配置表。" /></figure>
-<span lang="en">Summary: hyperparameters</span><div><a href="https://cs336.stanford.edu/lectures/lecture_03.pdf#page=51" title="查看英文课件第 51 页（PDF，新标签页）">PPT 51</a><span>预览约 <time class="recording">64:00</time></span></div></header>
+<figure class="diagram" id="p51-original" title="英文课件第 51 页 · 哪些数字可以先定，哪些要成对试？"><img src="assets/slides/cs336-03-p51.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 51：左侧分别列出前馈宽度、头维度、深宽比和正则化，右侧回到跨模型配置表。" /></figure>
+<span lang="en">Summary: hyperparameters</span><div><a href="https://cs336.stanford.edu/lectures/lecture_03.pdf#page=51" title="查看英文课件第 51 页（PDF，新标签页）">PPT 51</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=lVynu4bo1rY&amp;t=3840" title="从 64:00 打开原片（新标签页，原站可能有声音）" aria-label="从 64:00 打开原片（新标签页，原站可能有声音）"><time>64:00</time></a></span></div></header>
 <div>
 <h4 id="p51-title">哪些数字可以先定，哪些要成对试？</h4>
 <p>普通前馈先试四倍，门控先试 8/3 倍，约为 2.67 倍；多头总宽先取模型宽度；深宽比可先看一百附近。头宽约定的直接实验证据较少。正则化要连着优化器一起看。</p>
@@ -1161,8 +1160,8 @@ GPT-3、Llama 大致都在一百这个量级。为什么不拼命堆深？假设
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="p52-original" title="英文课件第 52 页 · 上面看损失，下面看一次次尖峰"><img src="assets/slides.local/p52.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 52：OLMo 两次训练的对照，上图蓝色损失曲线总体较低，下图蓝色梯度范数却反复出现高峰。" /></figure>
-<span lang="en">Stability tricks</span><div><a href="https://cs336.stanford.edu/lectures/lecture_03.pdf#page=52" title="查看英文课件第 52 页（PDF，新标签页）">PPT 52</a><span>预览约 <time class="recording">65:40</time></span></div></header>
+<figure class="diagram" id="p52-original" title="英文课件第 52 页 · 上面看损失，下面看一次次尖峰"><img src="assets/slides/cs336-03-p52.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 52：OLMo 两次训练的对照，上图蓝色损失曲线总体较低，下图蓝色梯度范数却反复出现高峰。" /></figure>
+<span lang="en">Stability tricks</span><div><a href="https://cs336.stanford.edu/lectures/lecture_03.pdf#page=52" title="查看英文课件第 52 页（PDF，新标签页）">PPT 52</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=lVynu4bo1rY&amp;t=3940" title="从 65:40 打开原片（新标签页，原站可能有声音）" aria-label="从 65:40 打开原片（新标签页，原站可能有声音）"><time>65:40</time></a></span></div></header>
 <div>
 <h4 id="p52-title">上面看损失，下面看一次次尖峰</h4>
 <p>上图蓝线整体更低，但不时突然冲高。对齐横轴往下看，蓝色梯度范数的峰密集得多。只凭某一步的损失高低，就会漏掉另一条对训练很重要的线索。</p>
@@ -1181,8 +1180,8 @@ GPT-3、Llama 大致都在一百这个量级。为什么不拼命堆深？假设
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="p53-original" title="英文课件第 53 页 · 同一个运算，要分两处查"><img src="assets/slides.local/p53.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 53：左图输出头顶端有 Softmax，右图放大 Transformer 块，第二处 softmax 在因果多头自注意力内部。" /></figure>
-<span lang="en">Beware of softmaxes</span><div><a href="https://cs336.stanford.edu/lectures/lecture_03.pdf#page=53" title="查看英文课件第 53 页（PDF，新标签页）">PPT 53</a><span>预览约 <time class="recording">66:20</time></span></div></header>
+<figure class="diagram" id="p53-original" title="英文课件第 53 页 · 同一个运算，要分两处查"><img src="assets/slides/cs336-03-p53.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 53：左图输出头顶端有 Softmax，右图放大 Transformer 块，第二处 softmax 在因果多头自注意力内部。" /></figure>
+<span lang="en">Beware of softmaxes</span><div><a href="https://cs336.stanford.edu/lectures/lecture_03.pdf#page=53" title="查看英文课件第 53 页（PDF，新标签页）">PPT 53</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=lVynu4bo1rY&amp;t=3980" title="从 66:20 打开原片（新标签页，原站可能有声音）" aria-label="从 66:20 打开原片（新标签页，原站可能有声音）"><time>66:20</time></a></span></div></header>
 <div>
 <h4 id="p53-title">同一个运算，要分两处查</h4>
 <p>输出端在一整张词表里分配概率；注意力里则给当前查询可见的各个位置分配权重。两处都是把一排分数变成和为 1 的一排权重，分配的对象不同。</p>
@@ -1203,8 +1202,8 @@ GPT-3、Llama 大致都在一百这个量级。为什么不拼命堆深？假设
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="p54-original" title="英文课件第 54 页 · 把可自由平移的那部分管起来"><img src="assets/slides.local/p54.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 54：左框把对数概率拆为目标分数减 log Z，右框在对数似然中减去平方项，下方摘录 PaLM 的辅助损失。" /></figure>
-<span lang="en">Output softmax: z-loss</span><div><a href="https://cs336.stanford.edu/lectures/lecture_03.pdf#page=54" title="查看英文课件第 54 页（PDF，新标签页）">PPT 54</a><span>预览约 <time class="recording">69:10</time></span></div></header>
+<figure class="diagram" id="p54-original" title="英文课件第 54 页 · 把可自由平移的那部分管起来"><img src="assets/slides/cs336-03-p54.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 54：左框把对数概率拆为目标分数减 log Z，右框在对数似然中减去平方项，下方摘录 PaLM 的辅助损失。" /></figure>
+<span lang="en">Output softmax: z-loss</span><div><a href="https://cs336.stanford.edu/lectures/lecture_03.pdf#page=54" title="查看英文课件第 54 页（PDF，新标签页）">PPT 54</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=lVynu4bo1rY&amp;t=4150" title="从 69:10 打开原片（新标签页，原站可能有声音）" aria-label="从 69:10 打开原片（新标签页，原站可能有声音）"><time>69:10</time></a></span></div></header>
 <div>
 <h4 id="p54-title">把可自由平移的那部分管起来</h4>
 <p>想象词表里每个候选都加 5 分。分数差没变，概率也没变，但 log Z 会跟着加 5。右边的平方项给这个原本可以随意移动的整体高度定了一个偏好的位置。</p>
@@ -1241,8 +1240,8 @@ $$
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="p55-original" title="英文课件第 55 页 · 把第二道归一化放到投影之后"><img src="assets/slides.local/p55.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 55：多头注意力图中央叠着一幅再加归一化层的漫画，底部列举 DCLM、OLMo、Gemma、Qwen 等模型。" /></figure>
-<span lang="en">Attention softmax: QK norm</span><div><a href="https://cs336.stanford.edu/lectures/lecture_03.pdf#page=55" title="查看英文课件第 55 页（PDF，新标签页）">PPT 55</a><span>预览约 <time class="recording">71:50</time></span></div></header>
+<figure class="diagram" id="p55-original" title="英文课件第 55 页 · 把第二道归一化放到投影之后"><img src="assets/slides/cs336-03-p55.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 55：多头注意力图中央叠着一幅再加归一化层的漫画，底部列举 DCLM、OLMo、Gemma、Qwen 等模型。" /></figure>
+<span lang="en">Attention softmax: QK norm</span><div><a href="https://cs336.stanford.edu/lectures/lecture_03.pdf#page=55" title="查看英文课件第 55 页（PDF，新标签页）">PPT 55</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=lVynu4bo1rY&amp;t=4310" title="从 71:50 打开原片（新标签页，原站可能有声音）" aria-label="从 71:50 打开原片（新标签页，原站可能有声音）"><time>71:50</time></a></span></div></header>
 <div>
 <h4 id="p55-title">把第二道归一化放到投影之后</h4>
 <p>漫画挡住了部分连线。按讲述找插入点：分支入口的归一化管住投影前的输入，QK norm 管住投影后的查询与键。两边即使读同一份输入，也会经过不同的权重矩阵。</p>
@@ -1266,8 +1265,8 @@ $$
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="p56-original" title="英文课件第 56 页 · 平滑地压向上下界，也会付出代价"><img src="assets/slides.local/p56.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 56：上方摘录用 tanh 压缩分数，示例为自注意力层 50、最终层 30；下表比较基线、软封顶和 QK 归一化等方法的困惑度。" /></figure>
-<span lang="en">Logit soft-capping</span><div><a href="https://cs336.stanford.edu/lectures/lecture_03.pdf#page=56" title="查看英文课件第 56 页（PDF，新标签页）">PPT 56</a><span>预览约 <time class="recording">72:00</time></span></div></header>
+<figure class="diagram" id="p56-original" title="英文课件第 56 页 · 平滑地压向上下界，也会付出代价"><img src="assets/slides/cs336-03-p56.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 56：上方摘录用 tanh 压缩分数，示例为自注意力层 50、最终层 30；下表比较基线、软封顶和 QK 归一化等方法的困惑度。" /></figure>
+<span lang="en">Logit soft-capping</span><div><a href="https://cs336.stanford.edu/lectures/lecture_03.pdf#page=56" title="查看英文课件第 56 页（PDF，新标签页）">PPT 56</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=lVynu4bo1rY&amp;t=4320" title="从 72:00 打开原片（新标签页，原站可能有声音）" aria-label="从 72:00 打开原片（新标签页，原站可能有声音）"><time>72:00</time></a></span></div></header>
 <div>
 <h4 id="p56-title">平滑地压向上下界，也会付出代价</h4>
 <p>想象一条两端渐渐变平的曲线。小分数近似原样通过；再大的分数也只能逼近上限。下表看困惑度，越低越好。单独做 soft-cap 的结果略高于基线，QK norm 在这组比较里较低。</p>
@@ -1299,8 +1298,8 @@ $$
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="p57-original" title="英文课件第 57 页 · 两种节省，减的是不同的东西"><img src="assets/slides.local/p57.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 57：第一行 GQA、MQA 指向推理开销；第二行列稀疏和滑窗注意力；第三行把状态空间模型留到下讲。" /></figure>
-<span lang="en">Attention heads</span><div><a href="https://cs336.stanford.edu/lectures/lecture_03.pdf#page=57" title="查看英文课件第 57 页（PDF，新标签页）">PPT 57</a><span>预览约 <time class="recording">73:50</time></span></div></header>
+<figure class="diagram" id="p57-original" title="英文课件第 57 页 · 两种节省，减的是不同的东西"><img src="assets/slides/cs336-03-p57.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 57：第一行 GQA、MQA 指向推理开销；第二行列稀疏和滑窗注意力；第三行把状态空间模型留到下讲。" /></figure>
+<span lang="en">Attention heads</span><div><a href="https://cs336.stanford.edu/lectures/lecture_03.pdf#page=57" title="查看英文课件第 57 页（PDF，新标签页）">PPT 57</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=lVynu4bo1rY&amp;t=4430" title="从 73:50 打开原片（新标签页，原站可能有声音）" aria-label="从 73:50 打开原片（新标签页，原站可能有声音）"><time>73:50</time></a></span></div></header>
 <div>
 <h4 id="p57-title">两种节省，减的是不同的东西</h4>
 <p>先问同一个历史位置要存几套 K、V，再问新来的查询能看多少个历史位置。共享键值不必缩短可见历史；缩小窗口也不必减少查询头。</p>
@@ -1317,8 +1316,8 @@ $$
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="p58-original" title="英文课件第 58 页 · 已知整段输入，权重可以一次供很多位置用"><img src="assets/slides.local/p58.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 58：粉色查询与黄色键相乘，得到按头堆叠的位置分数方阵，再用归一化权重组合值；右侧注明 n 小于 d。" /></figure>
-<span lang="en">Attention cost: training and prefill</span><div><a href="https://cs336.stanford.edu/lectures/lecture_03.pdf#page=58" title="查看英文课件第 58 页（PDF，新标签页）">PPT 58</a><span>预览约 <time class="recording">75:40</time></span></div></header>
+<figure class="diagram" id="p58-original" title="英文课件第 58 页 · 已知整段输入，权重可以一次供很多位置用"><img src="assets/slides/cs336-03-p58.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 58：粉色查询与黄色键相乘，得到按头堆叠的位置分数方阵，再用归一化权重组合值；右侧注明 n 小于 d。" /></figure>
+<span lang="en">Attention cost: training and prefill</span><div><a href="https://cs336.stanford.edu/lectures/lecture_03.pdf#page=58" title="查看英文课件第 58 页（PDF，新标签页）">PPT 58</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=lVynu4bo1rY&amp;t=4540" title="从 75:40 打开原片（新标签页，原站可能有声音）" aria-label="从 75:40 打开原片（新标签页，原站可能有声音）"><time>75:40</time></a></span></div></header>
 <div>
 <h4 id="p58-title">已知整段输入，权重可以一次供很多位置用</h4>
 <p>灰色方阵的一行是一个查询对各位置的分数，一张方阵对应一个头。整批位置一起投影，读进来的权重可以反复用。右边的 k 是每个头有多少维，h 才是头数。</p>
@@ -1349,8 +1348,8 @@ $$
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="p59-original" title="英文课件第 59 页 · 新来一个查询，旧位置留下什么？"><img src="assets/slides.local/p59.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 59：PDF 保留了缓存动画的第一步静态图，上下两行对照不使用缓存与使用缓存时的 Q、K、分数和 V。" /></figure>
-<span lang="en">Attention cost: incremental generation</span><div><a href="https://cs336.stanford.edu/lectures/lecture_03.pdf#page=59" title="查看英文课件第 59 页（PDF，新标签页）">PPT 59</a><span>预览约 <time class="recording">77:30</time></span></div></header>
+<figure class="diagram" id="p59-original" title="英文课件第 59 页 · 新来一个查询，旧位置留下什么？"><img src="assets/slides/cs336-03-p59.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 59：PDF 保留了缓存动画的第一步静态图，上下两行对照不使用缓存与使用缓存时的 Q、K、分数和 V。" /></figure>
+<span lang="en">Attention cost: incremental generation</span><div><a href="https://cs336.stanford.edu/lectures/lecture_03.pdf#page=59" title="查看英文课件第 59 页（PDF，新标签页）">PPT 59</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=lVynu4bo1rY&amp;t=4650" title="从 77:30 打开原片（新标签页，原站可能有声音）" aria-label="从 77:30 打开原片（新标签页，原站可能有声音）"><time>77:30</time></a></span></div></header>
 <div>
 <h4 id="p59-title">新来一个查询，旧位置留下什么？</h4>
 <p>第一步还没有历史，所以上下看起来一样。到下一步，新查询拿历史 K 算相关性，再用所得权重读历史 V。旧位置已经投影好的 K、V 可以复用，每层都有自己的缓存。</p>
@@ -1366,8 +1365,8 @@ $$
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="p60-original" title="英文课件第 60 页 · 把生成过程中每次读取的历史长度加起来"><img src="assets/slides.local/p60.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 60：页中分列历史 K、V 的累计读取与多步投影读权重两项，并标出长度除以宽度和批量倒数的影响。" /></figure>
-<span lang="en">Incremental arithmetic intensity</span><div><a href="https://cs336.stanford.edu/lectures/lecture_03.pdf#page=60" title="查看英文课件第 60 页（PDF，新标签页）">PPT 60</a><span>预览约 <time class="recording">78:50</time></span></div></header>
+<figure class="diagram" id="p60-original" title="英文课件第 60 页 · 把生成过程中每次读取的历史长度加起来"><img src="assets/slides/cs336-03-p60.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 60：页中分列历史 K、V 的累计读取与多步投影读权重两项，并标出长度除以宽度和批量倒数的影响。" /></figure>
+<span lang="en">Incremental arithmetic intensity</span><div><a href="https://cs336.stanford.edu/lectures/lecture_03.pdf#page=60" title="查看英文课件第 60 页（PDF，新标签页）">PPT 60</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=lVynu4bo1rY&amp;t=4730" title="从 78:50 打开原片（新标签页，原站可能有声音）" aria-label="从 78:50 打开原片（新标签页，原站可能有声音）"><time>78:50</time></a></span></div></header>
 <div>
 <h4 id="p60-title">把生成过程中每次读取的历史长度加起来</h4>
 <p>第一次只看很短的历史，后来越读越长。把每一步加起来，读历史的总量会按长度的平方增长。投影权重也从整批复用一次，变成每步都有一笔。这一页算的是整段，不是某一步。</p>
@@ -1401,8 +1400,8 @@ $$
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="p61-original" title="英文课件第 61 页 · 图上仍有一叠查询，缓存却只剩一对"><img src="assets/slides.local/p61.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 61：左侧粉色 K Cache、V Cache 沿绿色广播线连到右边多份逐头注意力，顶部黄色查询仍按头分开。" /></figure>
-<span lang="en">Multi-query attention</span><div><a href="https://cs336.stanford.edu/lectures/lecture_03.pdf#page=61" title="查看英文课件第 61 页（PDF，新标签页）">PPT 61</a><span>预览约 <time class="recording">80:30</time></span></div></header>
+<figure class="diagram" id="p61-original" title="英文课件第 61 页 · 图上仍有一叠查询，缓存却只剩一对"><img src="assets/slides/cs336-03-p61.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 61：左侧粉色 K Cache、V Cache 沿绿色广播线连到右边多份逐头注意力，顶部黄色查询仍按头分开。" /></figure>
+<span lang="en">Multi-query attention</span><div><a href="https://cs336.stanford.edu/lectures/lecture_03.pdf#page=61" title="查看英文课件第 61 页（PDF，新标签页）">PPT 61</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=lVynu4bo1rY&amp;t=4830" title="从 80:30 打开原片（新标签页，原站可能有声音）" aria-label="从 80:30 打开原片（新标签页，原站可能有声音）"><time>80:30</time></a></span></div></header>
 <div>
 <h4 id="p61-title">图上仍有一叠查询，缓存却只剩一对</h4>
 <p>沿绿色虚线看，同一份 K、V 被许多查询使用。各个查询仍能给相同的历史位置打出不同分数。页上说的“一个维度”指一组 KV 头，每个键和值仍然是一整个向量。</p>
@@ -1425,8 +1424,8 @@ $$
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="p62-original" title="英文课件第 62 页 · 先数蓝色查询，再数红色键与黄色值"><img src="assets/slides.local/p62.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 62：三幅图都画了八个查询头，从左到右分别对应八组、四组和一组键值。" /></figure>
-<span lang="en">Grouped-query attention</span><div><a href="https://cs336.stanford.edu/lectures/lecture_03.pdf#page=62" title="查看英文课件第 62 页（PDF，新标签页）">PPT 62</a><span>预览约 <time class="recording">81:40</time></span></div></header>
+<figure class="diagram" id="p62-original" title="英文课件第 62 页 · 先数蓝色查询，再数红色键与黄色值"><img src="assets/slides/cs336-03-p62.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 62：三幅图都画了八个查询头，从左到右分别对应八组、四组和一组键值。" /></figure>
+<span lang="en">Grouped-query attention</span><div><a href="https://cs336.stanford.edu/lectures/lecture_03.pdf#page=62" title="查看英文课件第 62 页（PDF，新标签页）">PPT 62</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=lVynu4bo1rY&amp;t=4900" title="从 81:40 打开原片（新标签页，原站可能有声音）" aria-label="从 81:40 打开原片（新标签页，原站可能有声音）"><time>81:40</time></a></span></div></header>
 <div>
 <h4 id="p62-title">先数蓝色查询，再数红色键与黄色值</h4>
 <p>左边一对一，中间两个查询共用一组，右边八个查询全共用。若每头宽度、层数、历史长度和精度都固定，中图的 KV 缓存是左图的一半，右图是左图的八分之一。</p>
@@ -1445,8 +1444,8 @@ $$
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="p63-original" title="英文课件第 63 页 · 横着读速度，竖着读效果"><img src="assets/slides.local/p63.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 63：左侧开发集困惑度表比较 MHA 与 MQA；右上散点比较每样本耗时和效果，右下曲线比较不同 GQA 组数的耗时。" /></figure>
-<span lang="en">Does MQA hurt?</span><div><a href="https://cs336.stanford.edu/lectures/lecture_03.pdf#page=63" title="查看英文课件第 63 页（PDF，新标签页）">PPT 63</a><span>预览约 <time class="recording">82:50</time></span></div></header>
+<figure class="diagram" id="p63-original" title="英文课件第 63 页 · 横着读速度，竖着读效果"><img src="assets/slides/cs336-03-p63.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 63：左侧开发集困惑度表比较 MHA 与 MQA；右上散点比较每样本耗时和效果，右下曲线比较不同 GQA 组数的耗时。" /></figure>
+<span lang="en">Does MQA hurt?</span><div><a href="https://cs336.stanford.edu/lectures/lecture_03.pdf#page=63" title="查看英文课件第 63 页（PDF，新标签页）">PPT 63</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=lVynu4bo1rY&amp;t=4970" title="从 82:50 打开原片（新标签页，原站可能有声音）" aria-label="从 82:50 打开原片（新标签页，原站可能有声音）"><time>82:50</time></a></span></div></header>
 <div>
 <h4 id="p63-title">横着读速度，竖着读效果</h4>
 <p>左表从多头到单组共享，困惑度由 29.9 升到 30.2，越低越好。右上图则希望点靠左上，GQA 靠近多头的表现，耗时更接近 MQA。右下图把组数推到最多时，耗时也接近多头。</p>
@@ -1485,8 +1484,8 @@ $$
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="p64-original" title="英文课件第 64 页 · 看同一行，哪些格子还有颜色？"><img src="assets/slides.local/p64.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 64：下方三张位置矩阵由完整因果三角形，变为带状加跨步连接、局部块加固定远端连接。" /></figure>
-<span lang="en">Sparse and sliding window attention</span><div><a href="https://cs336.stanford.edu/lectures/lecture_03.pdf#page=64" title="查看英文课件第 64 页（PDF，新标签页）">PPT 64</a><span>预览约 <time class="recording">85:30</time></span></div></header>
+<figure class="diagram" id="p64-original" title="英文课件第 64 页 · 看同一行，哪些格子还有颜色？"><img src="assets/slides/cs336-03-p64.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 64：下方三张位置矩阵由完整因果三角形，变为带状加跨步连接、局部块加固定远端连接。" /></figure>
+<span lang="en">Sparse and sliding window attention</span><div><a href="https://cs336.stanford.edu/lectures/lecture_03.pdf#page=64" title="查看英文课件第 64 页（PDF，新标签页）">PPT 64</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=lVynu4bo1rY&amp;t=5130" title="从 85:30 打开原片（新标签页，原站可能有声音）" aria-label="从 85:30 打开原片（新标签页，原站可能有声音）"><time>85:30</time></a></span></div></header>
 <div>
 <h4 id="p64-title">看同一行，哪些格子还有颜色？</h4>
 <p>一行代表一个查询位置，蓝色是允许访问的范围。左图把过去全涂上，中、右两图在近处留连续区域，远处只留部分连接。这里展示多种稀疏模式，并非每张图都是纯滑窗。</p>
@@ -1503,8 +1502,8 @@ OpenAI 早年就研究过各种这样的图案。最近一年，这个想法又�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="p65-original" title="英文课件第 65 页 · 三层看近处，一层看全局"><img src="assets/slides.local/p65.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 65：Command A 图从顶部的分词器和输入嵌入向下展开，三层局部注意力之后是完整注意力，右侧放大两类块。" /></figure>
-<span lang="en">Interleaving local and full attention</span><div><a href="https://cs336.stanford.edu/lectures/lecture_03.pdf#page=65" title="查看英文课件第 65 页（PDF，新标签页）">PPT 65</a><span>预览约 <time class="recording">86:50</time></span></div></header>
+<figure class="diagram" id="p65-original" title="英文课件第 65 页 · 三层看近处，一层看全局"><img src="assets/slides/cs336-03-p65.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 65：Command A 图从顶部的分词器和输入嵌入向下展开，三层局部注意力之后是完整注意力，右侧放大两类块。" /></figure>
+<span lang="en">Interleaving local and full attention</span><div><a href="https://cs336.stanford.edu/lectures/lecture_03.pdf#page=65" title="查看英文课件第 65 页（PDF，新标签页）">PPT 65</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=lVynu4bo1rY&amp;t=5210" title="从 86:50 打开原片（新标签页，原站可能有声音）" aria-label="从 86:50 打开原片（新标签页，原站可能有声音）"><time>86:50</time></a></span></div></header>
 <div>
 <h4 id="p65-title">三层看近处，一层看全局</h4>
 <p>顺着左图从上往下读。局部层用带 RoPE 的滑窗注意力，完整层用 NoPE，即这一处不再显式加位置编码。下一层即使又只读附近，也能读到上一层已经汇入的远处信息。</p>
@@ -1525,8 +1524,8 @@ OpenAI 早年就研究过各种这样的图案。最近一年，这个想法又�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="p66-original" title="英文课件第 66 页 · 相同的交替思路，便宜的那几层可以换"><img src="assets/slides.local/p66.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 66：左为 Gemma 4 的局部与全局注意力块，中间是 OLMo 3 配置摘录，右为 Qwen 3.5 和 Qwen3-Next 的混合层结构。" /></figure>
-<span lang="en">Other interleaved architectures</span><div><a href="https://cs336.stanford.edu/lectures/lecture_03.pdf#page=66" title="查看英文课件第 66 页（PDF，新标签页）">PPT 66</a><span>预览约 <time class="recording">88:20</time></span></div></header>
+<figure class="diagram" id="p66-original" title="英文课件第 66 页 · 相同的交替思路，便宜的那几层可以换"><img src="assets/slides/cs336-03-p66.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 66：左为 Gemma 4 的局部与全局注意力块，中间是 OLMo 3 配置摘录，右为 Qwen 3.5 和 Qwen3-Next 的混合层结构。" /></figure>
+<span lang="en">Other interleaved architectures</span><div><a href="https://cs336.stanford.edu/lectures/lecture_03.pdf#page=66" title="查看英文课件第 66 页（PDF，新标签页）">PPT 66</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=lVynu4bo1rY&amp;t=5300" title="从 88:20 打开原片（新标签页，原站可能有声音）" aria-label="从 88:20 打开原片（新标签页，原站可能有声音）"><time>88:20</time></a></span></div></header>
 <div>
 <h4 id="p66-title">相同的交替思路，便宜的那几层可以换</h4>
 <p>先找左图的 Local 和 Global，再看中间表里的窗口与 RoPE 设置。右图换了搭档：完整注意力之间用的是 Gated DeltaNet。不能把三种模型都画成完全相同的三层滑窗加一层全局。</p>
@@ -1552,8 +1551,8 @@ OpenAI 早年就研究过各种这样的图案。最近一年，这个想法又�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="p67-original" title="英文课件第 67 页 · 用开头的表，挑下一次想做的实验"><img src="assets/slides.local/p67.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 67：开头的跨模型对照表再次铺满页面，表下点出位置表示、激活函数和分词的差异。" /></figure>
-<span lang="en">Recap and conclusion</span><div><a href="https://cs336.stanford.edu/lectures/lecture_03.pdf#page=67" title="查看英文课件第 67 页（PDF，新标签页）">PPT 67</a><span>预览约 <time class="recording">88:50</time></span></div></header>
+<figure class="diagram" id="p67-original" title="英文课件第 67 页 · 用开头的表，挑下一次想做的实验"><img src="assets/slides/cs336-03-p67.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 67：开头的跨模型对照表再次铺满页面，表下点出位置表示、激活函数和分词的差异。" /></figure>
+<span lang="en">Recap and conclusion</span><div><a href="https://cs336.stanford.edu/lectures/lecture_03.pdf#page=67" title="查看英文课件第 67 页（PDF，新标签页）">PPT 67</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=lVynu4bo1rY&amp;t=5330" title="从 88:50 打开原片（新标签页，原站可能有声音）" aria-label="从 88:50 打开原片（新标签页，原站可能有声音）"><time>88:50</time></a></span></div></header>
 <div>
 <h4 id="p67-title">用开头的表，挑下一次想做的实验</h4>
 <p>按列再读一次。面对经常相同的配置，可以先沿用；遇到分歧，就问它改的是计算、搬运、训练稳定性，还是能看到的上下文。带着这个问题，才知道下次实验该固定什么。</p>
@@ -1604,4 +1603,4 @@ OpenAI 早年就研究过各种这样的图案。最近一年，这个想法又�
 - **课堂**　Stanford CS336 · Spring 2026，第 3 讲 *Architectures*。课表列主讲 Tatsunori Hashimoto，授课日 2026 年 4 月 6 日。Stanford Online 于 4 月 15 日发布录像（lVynu4bo1rY，89:14）。使用本片 en-US 字幕逐段整理，合并口头重复，保留问答与当堂更正。平台将其归为非自动识别字幕，不代表已经逐句听校；本页未核音。
 - **讲义**　各页按顺序对应[斯坦福课程官网原件](https://cs336.stanford.edu/lectures/lecture_03.pdf)的 67 个物理页。所用 PDF 与[课程仓库固定版本](https://github.com/stanford-cs336/lectures/blob/de53a9f979a6ee35f7d13a5e1aadee5ea1afc58e/lecture_03.pdf)的 SHA-256 一致。后者是 2026 年 9 月 12 日的学期后快照。图表和论文摘录的原出处见各页署名，图下为中文读图说明，折叠推导与 96 维算例为编者补充。
 - **画面**　“预览约”取自 YouTube 官方 320 × 180 视频预览序列，每 10 秒抽样一次，按画面与讲义比对。第 2–67 页均能找到对应抽样，第 1 页未见，不能断定课堂跳过了标题。时间指一张可辨的代表性预览，并非首次出现或精确翻页时刻；分步叠加、回翻与切到讲台都可能使画面和当前话题错开。没有逐帧核对，PDF 渲染图也不是录像截图。
-- **使用范围**　录像、字幕、英文课件及所引图表归各自权利人。单视频元数据没有给出可核实的许可，亦未核实课件公开复制或全文翻译授权。本地原页仅供个人自学和审阅，不随公开内容分发。无本地图时，仍可按英文短标题和页码打开官方 PDF。本文按时间顺序译述课堂内容，并非逐字全文翻译。
+- **课件与译注**　英文课件按页展示，点图放大，点 PPT 页码打开学校的 PDF。单片元数据未给出可核实的开放许可。正文按课堂顺序自主译述，不是逐字译本。

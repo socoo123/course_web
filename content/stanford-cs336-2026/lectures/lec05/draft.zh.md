@@ -1,7 +1,7 @@
 ---
 source: Tatsunori Hashimoto · Stanford CS336 · Spring 2026 · Lecture 5: GPUs, TPUs · 4 月 13 日
 video: Stanford Online · izZba4UA7iY · 78:39
-license: 课堂及图表归原权利人。逐段中文译述，非逐字翻译；课件原页只供本地学习，不随公开页分发。
+license: 课程与英文课件归原作者，所引图表归各自权利人。课堂译述和中文读图说明由本站整理。
 status: 按 1,925 条英文字幕整理。55 页讲义均对照过官方抽样预览，讲述与预览分别标时；未核音。
 ---
 
@@ -16,9 +16,8 @@ main > .max-w-prose:has(.rag-ppt) {max-width:54rem}
 .reading .rag-pair .study-figure {margin:0}
 .reading .rag-pair .figure-open img {width:100%; height:auto; max-height:none; border:1px solid rgb(var(--line)); border-radius:6px}
 .rag-pair .figure-open:focus-visible {outline:2px solid rgb(var(--course)); outline-offset:3px}
-.rag-pair .figure-open > span, .rag-pair .study-figure:has(img[src^="assets/slides.local/"]) {display:none}
-.rag-pair header:has(.figure-open img:not([src^="assets/slides.local/"])) > span {display:none}
-.rag-pair header:has(.figure-open img:not([src^="assets/slides.local/"])) > div::after {content:"点图放大"; margin-left:auto; color:rgb(var(--course))}
+.rag-pair .figure-open > span, .rag-pair header:has(.figure-open) > span {display:none}
+.rag-pair header:has(.figure-open) > div::after {content:"点图放大"; margin-left:auto; color:rgb(var(--course))}
 .reading .rag-pair > div,
 .reading .rag-ppt .slide-copy > :not(.rag-pair) {margin-block:0; padding:.45em 1em; border-inline-start:3px solid rgb(var(--course) / .6); background:rgb(var(--course) / .05)}
 .reading .rag-pair > div {padding-top:.75em}
@@ -37,8 +36,8 @@ main > .max-w-prose:has(.rag-ppt) {max-width:54rem}
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="p01-original" title="英文课件第 1 页 · 从网络转向运行网络的机器"><img src="assets/slides.local/p01.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 01：封面中央写着第 5 讲和 GPUs，下方是 CS336 与 Tatsu H，页底有蓝条。" /></figure>
-<span lang="en">Lecture 5 · GPUs</span><div><a href="https://cs336.stanford.edu/lectures/lecture_05.pdf#page=1" title="查看英文课件第 1 页（PDF，新标签页）">PPT 01</a><span>预览约 00:10</span></div></header>
+<figure class="diagram" id="p01-original" title="英文课件第 1 页 · 从网络转向运行网络的机器"><img src="assets/slides/cs336-05-p01.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 01：封面中央写着第 5 讲和 GPUs，下方是 CS336 与 Tatsu H，页底有蓝条。" /></figure>
+<span lang="en">Lecture 5 · GPUs</span><div><a href="https://cs336.stanford.edu/lectures/lecture_05.pdf#page=1" title="查看英文课件第 1 页（PDF，新标签页）">PPT 01</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=izZba4UA7iY&amp;t=10" title="从 00:10 打开原片（新标签页，原站可能有声音）" aria-label="从 00:10 打开原片（新标签页，原站可能有声音）"><time>00:10</time></a></span></div></header>
 <div>
 <h4 id="p01-title">从网络转向运行网络的机器</h4>
 <p>标题只写了 GPU。中间会拿两页比较 TPU，主要问题是：给定一件计算任务，怎样让硬件有事可做？</p>
@@ -53,8 +52,8 @@ main > .max-w-prose:has(.rag-ppt) {max-width:54rem}
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="p02-original" title="英文课件第 2 页 · 从一张吞吐图走到一个快算法"><img src="assets/slides.local/p02.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 02：左侧是方阵边长与吞吐的多条曲线，标出上升、分层和周期性低谷；右侧是注意力的分块图与时间柱。" /></figure>
-<span lang="en">Outline and goals</span><div><a href="https://cs336.stanford.edu/lectures/lecture_05.pdf#page=2" title="查看英文课件第 2 页（PDF，新标签页）">PPT 02</a><span>预览约 01:20</span></div></header>
+<figure class="diagram" id="p02-original" title="英文课件第 2 页 · 从一张吞吐图走到一个快算法"><img src="assets/slides/cs336-05-p02.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 02：左侧是方阵边长与吞吐的多条曲线，标出上升、分层和周期性低谷；右侧是注意力的分块图与时间柱。" /></figure>
+<span lang="en">Outline and goals</span><div><a href="https://cs336.stanford.edu/lectures/lecture_05.pdf#page=2" title="查看英文课件第 2 页（PDF，新标签页）">PPT 02</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=izZba4UA7iY&amp;t=80" title="从 01:20 打开原片（新标签页，原站可能有声音）" aria-label="从 01:20 打开原片（新标签页，原站可能有声音）"><time>01:20</time></a></span></div></header>
 <div>
 <h4 id="p02-title">从一张吞吐图走到一个快算法</h4>
 <p>左图往右是矩阵变大，往上是每秒做的运算变多。右图的高柱分成好几截，矮柱只剩一个融合的核。左图要解释哪里慢，右图要解释怎样把几段工作接起来。</p>
@@ -77,8 +76,8 @@ main > .max-w-prose:has(.rag-ppt) {max-width:54rem}
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="p03-original" title="英文课件第 3 页 · 博客、讨论组和一本能动手做题的书"><img src="assets/slides.local/p03.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 03：左边是 Horace He 的博客，中间是 CUDA MODE 页面，右边是 How To Scale Your Model。" /></figure>
-<span lang="en">Before we start</span><div><a href="https://cs336.stanford.edu/lectures/lecture_05.pdf#page=3" title="查看英文课件第 3 页（PDF，新标签页）">PPT 03</a><span>预览约 02:30</span></div></header>
+<figure class="diagram" id="p03-original" title="英文课件第 3 页 · 博客、讨论组和一本能动手做题的书"><img src="assets/slides/cs336-05-p03.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 03：左边是 Horace He 的博客，中间是 CUDA MODE 页面，右边是 How To Scale Your Model。" /></figure>
+<span lang="en">Before we start</span><div><a href="https://cs336.stanford.edu/lectures/lecture_05.pdf#page=3" title="查看英文课件第 3 页（PDF，新标签页）">PPT 03</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=izZba4UA7iY&amp;t=150" title="从 02:30 打开原片（新标签页，原站可能有声音）" aria-label="从 02:30 打开原片（新标签页，原站可能有声音）"><time>02:30</time></a></span></div></header>
 <div>
 <h4 id="p03-title">博客、讨论组和一本能动手做题的书</h4>
 <p>从左到右，分别适合找一篇从头解释的文章、听人拆解具体的核、跟着整章练习。右边这本书从 TPU 讲起，后来也有了专谈 GPU 的部分。</p>
@@ -93,8 +92,8 @@ Horace He 写过一些非常棒的 GPU 讲解。还有一群特别喜欢聊 CUDA
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="p04-original" title="英文课件第 4 页 · 先看机器，再改程序，最后拆一个成品"><img src="assets/slides.local/p04.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 04：三行提纲依次列出 GPU 内部结构、GPU 性能和 FlashAttention。" /></figure>
-<span lang="en">Organization today</span><div><a href="https://cs336.stanford.edu/lectures/lecture_05.pdf#page=4" title="查看英文课件第 4 页（PDF，新标签页）">PPT 04</a><span>预览约 03:30</span></div></header>
+<figure class="diagram" id="p04-original" title="英文课件第 4 页 · 先看机器，再改程序，最后拆一个成品"><img src="assets/slides/cs336-05-p04.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 04：三行提纲依次列出 GPU 内部结构、GPU 性能和 FlashAttention。" /></figure>
+<span lang="en">Organization today</span><div><a href="https://cs336.stanford.edu/lectures/lecture_05.pdf#page=4" title="查看英文课件第 4 页（PDF，新标签页）">PPT 04</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=izZba4UA7iY&amp;t=210" title="从 03:30 打开原片（新标签页，原站可能有声音）" aria-label="从 03:30 打开原片（新标签页，原站可能有声音）"><time>03:30</time></a></span></div></header>
 <div>
 <h4 id="p04-title">先看机器，再改程序，最后拆一个成品</h4>
 <p>先弄清计算和存储各在哪里，再看程序可以改变哪些流动。最后一个例子会同时用到几种改法。</p>
@@ -113,8 +112,8 @@ Horace He 写过一些非常棒的 GPU 讲解。还有一群特别喜欢聊 CUDA
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="p05-original" title="英文课件第 5 页 · 同一笔计算预算，有不同花法"><img src="assets/slides.local/p05.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 05：多条不同颜色的损失曲线随计算量向右延展，下沿形成一条斜线。" /></figure>
-<span lang="en">Compute and predictable performance</span><div><a href="https://cs336.stanford.edu/lectures/lecture_05.pdf#page=5" title="查看英文课件第 5 页（PDF，新标签页）">PPT 05</a><span>预览约 04:20</span></div></header>
+<figure class="diagram" id="p05-original" title="英文课件第 5 页 · 同一笔计算预算，有不同花法"><img src="assets/slides/cs336-05-p05.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 05：多条不同颜色的损失曲线随计算量向右延展，下沿形成一条斜线。" /></figure>
+<span lang="en">Compute and predictable performance</span><div><a href="https://cs336.stanford.edu/lectures/lecture_05.pdf#page=5" title="查看英文课件第 5 页（PDF，新标签页）">PPT 05</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=izZba4UA7iY&amp;t=260" title="从 04:20 打开原片（新标签页，原站可能有声音）" aria-label="从 04:20 打开原片（新标签页，原站可能有声音）"><time>04:20</time></a></span></div></header>
 <div>
 <h4 id="p05-title">同一笔计算预算，有不同花法</h4>
 <p>颜色对应不同参数量，横轴是计算投入，纵轴是验证损失。沿着这些曲线的下沿看，才是在问给定投入能做到哪里。别把其中任一条都读成永远按同样速度下降。</p>
@@ -131,8 +130,8 @@ Horace He 写过一些非常棒的 GPU 讲解。还有一群特别喜欢聊 CUDA
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="p06-original" title="英文课件第 6 页 · 晶体管还在增加，频率却没跟着走"><img src="assets/slides.local/p06.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 06：处理器历年数据中，橙色晶体管数量继续上升，绿色频率在二千年代后趋平，下方又出现更多核心。" /></figure>
-<span lang="en">Dennard scaling</span><div><a href="https://cs336.stanford.edu/lectures/lecture_05.pdf#page=6" title="查看英文课件第 6 页（PDF，新标签页）">PPT 06</a><span>预览约 05:30</span></div></header>
+<figure class="diagram" id="p06-original" title="英文课件第 6 页 · 晶体管还在增加，频率却没跟着走"><img src="assets/slides/cs336-05-p06.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 06：处理器历年数据中，橙色晶体管数量继续上升，绿色频率在二千年代后趋平，下方又出现更多核心。" /></figure>
+<span lang="en">Dennard scaling</span><div><a href="https://cs336.stanford.edu/lectures/lecture_05.pdf#page=6" title="查看英文课件第 6 页（PDF，新标签页）">PPT 06</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=izZba4UA7iY&amp;t=330" title="从 05:30 打开原片（新标签页，原站可能有声音）" aria-label="从 05:30 打开原片（新标签页，原站可能有声音）"><time>05:30</time></a></span></div></header>
 <div>
 <h4 id="p06-title">晶体管还在增加，频率却没跟着走</h4>
 <p>比较两条趋势何时分开。小晶体管曾让功耗密度大致可控，频率也有提高的余地。缩小器件和把时钟继续加快，后来不再是同一件事。</p>
@@ -151,8 +150,8 @@ Horace He 写过一些非常棒的 GPU 讲解。还有一群特别喜欢聊 CUDA
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="p07-original" title="英文课件第 7 页 · 哪几件事把曲线推陡了？"><img src="assets/slides.local/p07.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 07：Bill Dally 报告中的单芯片推理性能曲线，左边把数字表示、复杂指令、工艺和稀疏分开列出。" /></figure>
-<span lang="en">Parallel scaling continues</span><div><a href="https://cs336.stanford.edu/lectures/lecture_05.pdf#page=7" title="查看英文课件第 7 页（PDF，新标签页）">PPT 07</a><span>预览约 06:30</span></div></header>
+<figure class="diagram" id="p07-original" title="英文课件第 7 页 · 哪几件事把曲线推陡了？"><img src="assets/slides/cs336-05-p07.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 07：Bill Dally 报告中的单芯片推理性能曲线，左边把数字表示、复杂指令、工艺和稀疏分开列出。" /></figure>
+<span lang="en">Parallel scaling continues</span><div><a href="https://cs336.stanford.edu/lectures/lecture_05.pdf#page=7" title="查看英文课件第 7 页（PDF，新标签页）">PPT 07</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=izZba4UA7iY&amp;t=390" title="从 06:30 打开原片（新标签页，原站可能有声音）" aria-label="从 06:30 打开原片（新标签页，原站可能有声音）"><time>06:30</time></a></span></div></header>
 <div>
 <h4 id="p07-title">哪几件事把曲线推陡了？</h4>
 <p>从 K20、M40 往右找 P100、V100，再看专用指令和数字格式是在哪些点加入的。页底的十年千倍量级是这张图的报告口径，并非同一段任意程序的提速倍数。</p>
@@ -177,8 +176,8 @@ Horace He 写过一些非常棒的 GPU 讲解。还有一群特别喜欢聊 CUDA
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="p08-original" title="英文课件第 8 页 · 一项先交，还是一批多交？"><img src="assets/slides.local/p08.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 08：左图对比 CPU 的大控制区、缓存与 GPU 密集的绿色运算格；右图用横条画不同任务的计算和等待。" /></figure>
-<span lang="en">How is a GPU different from a CPU?</span><div><a href="https://cs336.stanford.edu/lectures/lecture_05.pdf#page=8" title="查看英文课件第 8 页（PDF，新标签页）">PPT 08</a><span>预览约 07:50</span></div></header>
+<figure class="diagram" id="p08-original" title="英文课件第 8 页 · 一项先交，还是一批多交？"><img src="assets/slides/cs336-05-p08.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 08：左图对比 CPU 的大控制区、缓存与 GPU 密集的绿色运算格；右图用横条画不同任务的计算和等待。" /></figure>
+<span lang="en">How is a GPU different from a CPU?</span><div><a href="https://cs336.stanford.edu/lectures/lecture_05.pdf#page=8" title="查看英文课件第 8 页（PDF，新标签页）">PPT 08</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=izZba4UA7iY&amp;t=470" title="从 07:50 打开原片（新标签页，原站可能有声音）" aria-label="从 07:50 打开原片（新标签页，原站可能有声音）"><time>07:50</time></a></span></div></header>
 <div>
 <h4 id="p08-title">一项先交，还是一批多交？</h4>
 <p>左图是面积如何分配的示意。右图横向看单个任务何时结束，纵向看同一时段内有几件事在做。个别任务拖得久，总产量仍可以很高。</p>
@@ -197,8 +196,8 @@ GPU 要的是吞吐。把一件事派下去，可能等了很久才完成。做�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="p09-original" title="英文课件第 9 页 · 从一小块 SM 放回整片 GA100"><img src="assets/slides.local/p09.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 09：左边放大一个 SM，右边是完整 GA100 布局，红线标出它所在的位置；右图下方标有 128 个 SM。" /></figure>
-<span lang="en">Anatomy of a GPU · execution units</span><div><a href="https://cs336.stanford.edu/lectures/lecture_05.pdf#page=9" title="查看英文课件第 9 页（PDF，新标签页）">PPT 09</a><span>预览约 09:20</span></div></header>
+<figure class="diagram" id="p09-original" title="英文课件第 9 页 · 从一小块 SM 放回整片 GA100"><img src="assets/slides/cs336-05-p09.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 09：左边放大一个 SM，右边是完整 GA100 布局，红线标出它所在的位置；右图下方标有 128 个 SM。" /></figure>
+<span lang="en">Anatomy of a GPU · execution units</span><div><a href="https://cs336.stanford.edu/lectures/lecture_05.pdf#page=9" title="查看英文课件第 9 页（PDF，新标签页）">PPT 09</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=izZba4UA7iY&amp;t=560" title="从 09:20 打开原片（新标签页，原站可能有声音）" aria-label="从 09:20 打开原片（新标签页，原站可能有声音）"><time>09:20</time></a></span></div></header>
 <div>
 <h4 id="p09-title">从一小块 SM 放回整片 GA100</h4>
 <p>两层并行：很多 SM 能分头接不同的工作块，一个 SM 内又有许多执行单元。注意右图写的是完整芯片布局，不是某一款出货产品启用的 SM 数。</p>
@@ -221,8 +220,8 @@ SM 可不是只有一个运算器，里面还有许多能让不同线程并行�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="p10-original" title="英文课件第 10 页 · 把延迟表里的每一行放回芯片上"><img src="assets/slides.local/p10.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 10：左上延迟表列出全局存储、L2、L1 和共享存储；右边是带彩色标记的芯片照片，左下是板卡。" /></figure>
-<span lang="en">Anatomy of a GPU · memory</span><div><a href="https://cs336.stanford.edu/lectures/lecture_05.pdf#page=10" title="查看英文课件第 10 页（PDF，新标签页）">PPT 10</a><span>预览约 10:20</span></div></header>
+<figure class="diagram" id="p10-original" title="英文课件第 10 页 · 把延迟表里的每一行放回芯片上"><img src="assets/slides/cs336-05-p10.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 10：左上延迟表列出全局存储、L2、L1 和共享存储；右边是带彩色标记的芯片照片，左下是板卡。" /></figure>
+<span lang="en">Anatomy of a GPU · memory</span><div><a href="https://cs336.stanford.edu/lectures/lecture_05.pdf#page=10" title="查看英文课件第 10 页（PDF，新标签页）">PPT 10</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=izZba4UA7iY&amp;t=620" title="从 10:20 打开原片（新标签页，原站可能有声音）" aria-label="从 10:20 打开原片（新标签页，原站可能有声音）"><time>10:20</time></a></span></div></header>
 <div>
 <h4 id="p10-title">把延迟表里的每一行放回芯片上</h4>
 <p>表里全局存储为 290 周期、L2 为 200、L1 为 33；这是图中测试的读数。右边绿色区域反复出现，L1 更靠近执行部件，较大的 L2 由多个 SM 使用。别把表里的周期当成每台设备的保证。</p>
@@ -249,8 +248,8 @@ SM 可不是只有一个运算器，里面还有许多能让不同线程并行�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="p11-original" title="英文课件第 11 页 · 把“合住”和“一起发指令”分开"><img src="assets/slides.local/p11.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 11：左侧展示程序的许多线程块如何落到 SM；中间把块分成 warp，右边是多组调度器与执行单元。" /></figure>
-<span lang="en">Execution model of a GPU</span><div><a href="https://cs336.stanford.edu/lectures/lecture_05.pdf#page=11" title="查看英文课件第 11 页（PDF，新标签页）">PPT 11</a><span>预览约 14:20</span></div></header>
+<figure class="diagram" id="p11-original" title="英文课件第 11 页 · 把“合住”和“一起发指令”分开"><img src="assets/slides/cs336-05-p11.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 11：左侧展示程序的许多线程块如何落到 SM；中间把块分成 warp，右边是多组调度器与执行单元。" /></figure>
+<span lang="en">Execution model of a GPU</span><div><a href="https://cs336.stanford.edu/lectures/lecture_05.pdf#page=11" title="查看英文课件第 11 页（PDF，新标签页）">PPT 11</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=izZba4UA7iY&amp;t=860" title="从 14:20 打开原片（新标签页，原站可能有声音）" aria-label="从 14:20 打开原片（新标签页，原站可能有声音）"><time>14:20</time></a></span></div></header>
 <div>
 <h4 id="p11-title">把“合住”和“一起发指令”分开</h4>
 <p>块划定能借用同一份共享存储的伙伴。块内按线性编号每 32 个线程组成一个 warp。图中出现的线程块大小、调度器数只是例子，不是这三个名词的定义。</p>
@@ -279,8 +278,8 @@ SM 可不是只有一个运算器，里面还有许多能让不同线程并行�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="p12-original" title="英文课件第 12 页 · 谁能看到我手里的数？"><img src="assets/slides.local/p12.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 12：两个黄色线程块各有一栏共享存储，块内线程各有寄存器；下方是全局与常量空间，左边连着主机。" /></figure>
-<span lang="en">Memory model of a GPU</span><div><a href="https://cs336.stanford.edu/lectures/lecture_05.pdf#page=12" title="查看英文课件第 12 页（PDF，新标签页）">PPT 12</a><span>预览约 15:50</span></div></header>
+<figure class="diagram" id="p12-original" title="英文课件第 12 页 · 谁能看到我手里的数？"><img src="assets/slides/cs336-05-p12.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 12：两个黄色线程块各有一栏共享存储，块内线程各有寄存器；下方是全局与常量空间，左边连着主机。" /></figure>
+<span lang="en">Memory model of a GPU</span><div><a href="https://cs336.stanford.edu/lectures/lecture_05.pdf#page=12" title="查看英文课件第 12 页（PDF，新标签页）">PPT 12</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=izZba4UA7iY&amp;t=950" title="从 15:50 打开原片（新标签页，原站可能有声音）" aria-label="从 15:50 打开原片（新标签页，原站可能有声音）"><time>15:50</time></a></span></div></header>
 <div>
 <h4 id="p12-title">谁能看到我手里的数？</h4>
 <p>顺一条线程往外找：私有变量、同块交换区、全局地址。两块下面的长条画成相通，表示地址可见，不表示另一块已经写完，也不保证下次访问一定走到显存芯片。</p>
@@ -305,8 +304,8 @@ SM 可不是只有一个运算器，里面还有许多能让不同线程并行�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="p13-original" title="英文课件第 13 页 · 沿着数据通路找乘法器"><img src="assets/slides.local/p13.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 13：左侧方框内有标量、向量、矩阵三类单元和本地存储，右边的蓝色高柱是 HBM。" /></figure>
-<span lang="en">What about TPUs? · components</span><div><a href="https://cs336.stanford.edu/lectures/lecture_05.pdf#page=13" title="查看英文课件第 13 页（PDF，新标签页）">PPT 13</a><span>预览约 19:00</span></div></header>
+<figure class="diagram" id="p13-original" title="英文课件第 13 页 · 沿着数据通路找乘法器"><img src="assets/slides/cs336-05-p13.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 13：左侧方框内有标量、向量、矩阵三类单元和本地存储，右边的蓝色高柱是 HBM。" /></figure>
+<span lang="en">What about TPUs? · components</span><div><a href="https://cs336.stanford.edu/lectures/lecture_05.pdf#page=13" title="查看英文课件第 13 页（PDF，新标签页）">PPT 13</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=izZba4UA7iY&amp;t=1140" title="从 19:00 打开原片（新标签页，原站可能有声音）" aria-label="从 19:00 打开原片（新标签页，原站可能有声音）"><time>19:00</time></a></span></div></header>
 <div>
 <h4 id="p13-title">沿着数据通路找乘法器</h4>
 <p>下方大块 MXU 负责矩阵乘加，向量单元处理逐元素等工作，标量单元做控制。图中向量工作区标为 VMEM。HBM 的名字里虽有“高带宽”，仍要和更近的工作区比较。</p>
@@ -327,8 +326,8 @@ SM 可不是只有一个运算器，里面还有许多能让不同线程并行�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="p14-original" title="英文课件第 14 页 · 同一个名字，指向不同层级"><img src="assets/slides.local/p14.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 14：上方黑表把 GPU 的 SM 和 Tensor Core 分别连到 TPU 的 TensorCore 和 MXU；下表的数值列是 H100 和 TPU v5p。" /></figure>
-<span lang="en">What about TPUs? · GPU and TPU terms</span><div><a href="https://cs336.stanford.edu/lectures/lecture_05.pdf#page=14" title="查看英文课件第 14 页（PDF，新标签页）">PPT 14</a><span>预览约 20:30</span></div></header>
+<figure class="diagram" id="p14-original" title="英文课件第 14 页 · 同一个名字，指向不同层级"><img src="assets/slides/cs336-05-p14.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 14：上方黑表把 GPU 的 SM 和 Tensor Core 分别连到 TPU 的 TensorCore 和 MXU；下表的数值列是 H100 和 TPU v5p。" /></figure>
+<span lang="en">What about TPUs? · GPU and TPU terms</span><div><a href="https://cs336.stanford.edu/lectures/lecture_05.pdf#page=14" title="查看英文课件第 14 页（PDF，新标签页）">PPT 14</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=izZba4UA7iY&amp;t=1230" title="从 20:30 打开原片（新标签页，原站可能有声音）" aria-label="从 20:30 打开原片（新标签页，原站可能有声音）"><time>20:30</time></a></span></div></header>
 <div>
 <h4 id="p14-title">同一个名字，指向不同层级</h4>
 <p>先读第一行再跳到最后一行。H100 一列为 132 个 SM、528 个矩阵单元；TPU v5p 一列为 2 个 TensorCore、8 个 MXU。表是按功能找近似对应，不要求每行都有相同的编程接口。</p>
@@ -359,8 +358,8 @@ JAX 那本书里有一节专门教人把一边的概念映射到另一边。比�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="p15-original" title="英文课件第 15 页 · 切走等待的工作，别让运算器也等"><img src="assets/slides.local/p15.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 15：上面是 warp 调度与多组执行通道，下面用多行任务标出计算、等待数据和准备就绪。" /></figure>
-<span lang="en">Strengths of the GPU model</span><div><a href="https://cs336.stanford.edu/lectures/lecture_05.pdf#page=15" title="查看英文课件第 15 页（PDF，新标签页）">PPT 15</a><span>预览约 23:10</span></div></header>
+<figure class="diagram" id="p15-original" title="英文课件第 15 页 · 切走等待的工作，别让运算器也等"><img src="assets/slides/cs336-05-p15.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 15：上面是 warp 调度与多组执行通道，下面用多行任务标出计算、等待数据和准备就绪。" /></figure>
+<span lang="en">Strengths of the GPU model</span><div><a href="https://cs336.stanford.edu/lectures/lecture_05.pdf#page=15" title="查看英文课件第 15 页（PDF，新标签页）">PPT 15</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=izZba4UA7iY&amp;t=1390" title="从 23:10 打开原片（新标签页，原站可能有声音）" aria-label="从 23:10 打开原片（新标签页，原站可能有声音）"><time>23:10</time></a></span></div></header>
 <div>
 <h4 id="p15-title">切走等待的工作，别让运算器也等</h4>
 <p>盯住一行，会看到它在等；再纵着看同一列，另一行可能已有事可做。这里需要能上场的别组工作，不是把第一组的访存时间缩短了。</p>
@@ -381,8 +380,8 @@ GPU 为什么这么成功？像矩阵乘这种工作，只要带宽跟得上，�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="p16-original" title="英文课件第 16 页 · 没有矩阵专用单元时，人们怎样借用显卡？"><img src="assets/slides.local/p16.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 16：早期论文 Fast Matrix Multiplies using Graphics Hardware 的标题页与实现说明并排。" /></figure>
-<span lang="en">GPUs as fast matrix multipliers</span><div><a href="https://cs336.stanford.edu/lectures/lecture_05.pdf#page=16" title="查看英文课件第 16 页（PDF，新标签页）">PPT 16</a><span>预览约 24:00</span></div></header>
+<figure class="diagram" id="p16-original" title="英文课件第 16 页 · 没有矩阵专用单元时，人们怎样借用显卡？"><img src="assets/slides/cs336-05-p16.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 16：早期论文 Fast Matrix Multiplies using Graphics Hardware 的标题页与实现说明并排。" /></figure>
+<span lang="en">GPUs as fast matrix multipliers</span><div><a href="https://cs336.stanford.edu/lectures/lecture_05.pdf#page=16" title="查看英文课件第 16 页（PDF，新标签页）">PPT 16</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=izZba4UA7iY&amp;t=1440" title="从 24:00 打开原片（新标签页，原站可能有声音）" aria-label="从 24:00 打开原片（新标签页，原站可能有声音）"><time>24:00</time></a></span></div></header>
 <div>
 <h4 id="p16-title">没有矩阵专用单元时，人们怎样借用显卡？</h4>
 <p>注意右边还在讨论图形渲染的实现选择。这时利用的是图形处理已有的并行能力，不是调用后来出现的专用矩阵单元。</p>
@@ -397,8 +396,8 @@ GPU 为什么这么成功？像矩阵乘这种工作，只要带宽跟得上，�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="p17-original" title="英文课件第 17 页 · 两条线从哪一代开始分开？"><img src="assets/slides.local/p17.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 17：横轴从 K80 到 H100，矩阵乘的橙线和其他运算的蓝线先贴近，过 P100 后明显分开。" /></figure>
-<span lang="en">Specialized matrix multiplication</span><div><a href="https://cs336.stanford.edu/lectures/lecture_05.pdf#page=17" title="查看英文课件第 17 页（PDF，新标签页）">PPT 17</a><span>预览约 25:30</span></div></header>
+<figure class="diagram" id="p17-original" title="英文课件第 17 页 · 两条线从哪一代开始分开？"><img src="assets/slides/cs336-05-p17.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 17：横轴从 K80 到 H100，矩阵乘的橙线和其他运算的蓝线先贴近，过 P100 后明显分开。" /></figure>
+<span lang="en">Specialized matrix multiplication</span><div><a href="https://cs336.stanford.edu/lectures/lecture_05.pdf#page=17" title="查看英文课件第 17 页（PDF，新标签页）">PPT 17</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=izZba4UA7iY&amp;t=1530" title="从 25:30 打开原片（新标签页，原站可能有声音）" aria-label="从 25:30 打开原片（新标签页，原站可能有声音）"><time>25:30</time></a></span></div></header>
 <div>
 <h4 id="p17-title">两条线从哪一代开始分开？</h4>
 <p>纵轴是每秒浮点运算量，采用对数刻度。比较同一代的两条线，能看出专用硬件改变了不同运算之间的相对成本。图中峰值差不是整网运行时间之比。</p>
@@ -415,8 +414,8 @@ GPU 为什么这么成功？像矩阵乘这种工作，只要带宽跟得上，�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="p18-original" title="英文课件第 18 页 · 三条线的斜率不同"><img src="assets/slides.local/p18.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 18：按年份画出的硬件峰值、DRAM 带宽和互连带宽，黑灰色算力线比绿色与蓝色线陡。" /></figure>
-<span lang="en">Compute and memory scaling</span><div><a href="https://cs336.stanford.edu/lectures/lecture_05.pdf#page=18" title="查看英文课件第 18 页（PDF，新标签页）">PPT 18</a><span>预览约 25:50</span></div></header>
+<figure class="diagram" id="p18-original" title="英文课件第 18 页 · 三条线的斜率不同"><img src="assets/slides/cs336-05-p18.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 18：按年份画出的硬件峰值、DRAM 带宽和互连带宽，黑灰色算力线比绿色与蓝色线陡。" /></figure>
+<span lang="en">Compute and memory scaling</span><div><a href="https://cs336.stanford.edu/lectures/lecture_05.pdf#page=18" title="查看英文课件第 18 页（PDF，新标签页）">PPT 18</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=izZba4UA7iY&amp;t=1550" title="从 25:50 打开原片（新标签页，原站可能有声音）" aria-label="从 25:50 打开原片（新标签页，原站可能有声音）"><time>25:50</time></a></span></div></header>
 <div>
 <h4 id="p18-title">三条线的斜率不同</h4>
 <p>先在左边比较三种资源，再看右边拉开的距离。即使绿色和蓝色都在上升，每单位计算能分到的搬运能力也可能越来越少。</p>
@@ -433,8 +432,8 @@ GPU 为什么这么成功？像矩阵乘这种工作，只要带宽跟得上，�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="p19-original" title="英文课件第 19 页 · 把刚才三幅图接起来"><img src="assets/slides.local/p19.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 19：右上是集成许多 SM 的芯片，中间是算力与带宽趋势，右下是访问延迟表。" /></figure>
-<span lang="en">GPU hardware recap</span><div><a href="https://cs336.stanford.edu/lectures/lecture_05.pdf#page=19" title="查看英文课件第 19 页（PDF，新标签页）">PPT 19</a><span>预览约 27:30</span></div></header>
+<figure class="diagram" id="p19-original" title="英文课件第 19 页 · 把刚才三幅图接起来"><img src="assets/slides/cs336-05-p19.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 19：右上是集成许多 SM 的芯片，中间是算力与带宽趋势，右下是访问延迟表。" /></figure>
+<span lang="en">GPU hardware recap</span><div><a href="https://cs336.stanford.edu/lectures/lecture_05.pdf#page=19" title="查看英文课件第 19 页（PDF，新标签页）">PPT 19</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=izZba4UA7iY&amp;t=1650" title="从 27:30 打开原片（新标签页，原站可能有声音）" aria-label="从 27:30 打开原片（新标签页，原站可能有声音）"><time>27:30</time></a></span></div></header>
 <div>
 <h4 id="p19-title">把刚才三幅图接起来</h4>
 <p>先问同时有多少组人要数据，再问数据能多快送到，最后看能否让一次远处取回的数据在近处多用几次。</p>
@@ -485,8 +484,8 @@ GPU 为什么这么成功？像矩阵乘这种工作，只要带宽跟得上，�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="p20-original" title="英文课件第 20 页 · 同一台机器，同一类运算，为什么不止一条曲线？"><img src="assets/slides.local/p20.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 20：方阵乘法图的横轴是边长，纵轴是每秒万亿次浮点运算。粉色、黄色、绿色手写标注各指一类形状。" /></figure>
-<span lang="en">Making ML workloads fast on a GPU</span><div><a href="https://cs336.stanford.edu/lectures/lecture_05.pdf#page=20" title="查看英文课件第 20 页（PDF，新标签页）">PPT 20</a><span>预览约 31:20</span></div></header>
+<figure class="diagram" id="p20-original" title="英文课件第 20 页 · 同一台机器，同一类运算，为什么不止一条曲线？"><img src="assets/slides/cs336-05-p20.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 20：方阵乘法图的横轴是边长，纵轴是每秒万亿次浮点运算。粉色、黄色、绿色手写标注各指一类形状。" /></figure>
+<span lang="en">Making ML workloads fast on a GPU</span><div><a href="https://cs336.stanford.edu/lectures/lecture_05.pdf#page=20" title="查看英文课件第 20 页（PDF，新标签页）">PPT 20</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=izZba4UA7iY&amp;t=1880" title="从 31:20 打开原片（新标签页，原站可能有声音）" aria-label="从 31:20 打开原片（新标签页，原站可能有声音）"><time>31:20</time></a></span></div></header>
 <div>
 <h4 id="p20-title">同一台机器，同一类运算，为什么不止一条曲线？</h4>
 <p>试着遮掉颜色，只看所有点的上边界；再看差不多大的矩阵，点分成了几层；最后沿单独一条线找突然掉下去的缺口。这需要三个层次的解释。</p>
@@ -505,8 +504,8 @@ Percy 提过的屋顶线模型，跟刚才那张图看起来有点像：一段�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="p21-original" title="英文课件第 21 页 · 横轴换了：每搬一个字节，做多少运算？"><img src="assets/slides.local/p21.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 21：图中各级带宽画成斜线，处理器运算吞吐画成水平线，蓝色标记表示稠密和稀疏矩阵乘。" /></figure>
-<span lang="en">The roofline model</span><div><a href="https://cs336.stanford.edu/lectures/lecture_05.pdf#page=21" title="查看英文课件第 21 页（PDF，新标签页）">PPT 21</a><span>预览约 32:30</span></div></header>
+<figure class="diagram" id="p21-original" title="英文课件第 21 页 · 横轴换了：每搬一个字节，做多少运算？"><img src="assets/slides/cs336-05-p21.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 21：图中各级带宽画成斜线，处理器运算吞吐画成水平线，蓝色标记表示稠密和稀疏矩阵乘。" /></figure>
+<span lang="en">The roofline model</span><div><a href="https://cs336.stanford.edu/lectures/lecture_05.pdf#page=21" title="查看英文课件第 21 页（PDF，新标签页）">PPT 21</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=izZba4UA7iY&amp;t=1950" title="从 32:30 打开原片（新标签页，原站可能有声音）" aria-label="从 32:30 打开原片（新标签页，原站可能有声音）"><time>32:30</time></a></span></div></header>
 <div>
 <h4 id="p21-title">横轴换了：每搬一个字节，做多少运算？</h4>
 <p>上一张图的横轴是矩阵边长，这里是运算次数除以字节数。斜线和水平线谁低，谁给出更紧的限制。加快搬运能抬高斜线，不会把运算器本身变快。</p>
@@ -525,8 +524,8 @@ Percy 提过的屋顶线模型，跟刚才那张图看起来有点像：一段�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="p22-original" title="英文课件第 22 页 · 六个问题，只有第一个不从存储入手"><img src="assets/slides.local/p22.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 22：列表从控制分歧开始，随后是低精度、融合、重算、合并访存和分块。" /></figure>
-<span lang="en">How do we make GPUs go fast?</span><div><a href="https://cs336.stanford.edu/lectures/lecture_05.pdf#page=22" title="查看英文课件第 22 页（PDF，新标签页）">PPT 22</a><span>预览约 32:50</span></div></header>
+<figure class="diagram" id="p22-original" title="英文课件第 22 页 · 六个问题，只有第一个不从存储入手"><img src="assets/slides/cs336-05-p22.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 22：列表从控制分歧开始，随后是低精度、融合、重算、合并访存和分块。" /></figure>
+<span lang="en">How do we make GPUs go fast?</span><div><a href="https://cs336.stanford.edu/lectures/lecture_05.pdf#page=22" title="查看英文课件第 22 页（PDF，新标签页）">PPT 22</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=izZba4UA7iY&amp;t=1970" title="从 32:50 打开原片（新标签页，原站可能有声音）" aria-label="从 32:50 打开原片（新标签页，原站可能有声音）"><time>32:50</time></a></span></div></header>
 <div>
 <h4 id="p22-title">六个问题，只有第一个不从存储入手</h4>
 <p>第一个问发出指令后有多少线程能参与。接下来的五个问每个数多大、中间值是否落地、以后是否重算、一次请求能利用多少、取回来能用几次。后续课件从低精度重新编号。</p>
@@ -545,8 +544,8 @@ Percy 提过的屋顶线模型，跟刚才那张图看起来有点像：一段�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="p23-original" title="英文课件第 23 页 · 沿时间箭头找谁在空等"><img src="assets/slides.local/p23.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 23：分支条件是块内 x 坐标小于 4；下方把不同线程的 A、B 或 X、Y 路径与公共尾部 Z 画在时间轴上。" /></figure>
-<span lang="en">Control divergence</span><div><a href="https://cs336.stanford.edu/lectures/lecture_05.pdf#page=23" title="查看英文课件第 23 页（PDF，新标签页）">PPT 23</a><span>预览约 33:20</span></div></header>
+<figure class="diagram" id="p23-original" title="英文课件第 23 页 · 沿时间箭头找谁在空等"><img src="assets/slides/cs336-05-p23.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 23：分支条件是块内 x 坐标小于 4；下方把不同线程的 A、B 或 X、Y 路径与公共尾部 Z 画在时间轴上。" /></figure>
+<span lang="en">Control divergence</span><div><a href="https://cs336.stanford.edu/lectures/lecture_05.pdf#page=23" title="查看英文课件第 23 页（PDF，新标签页）">PPT 23</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=izZba4UA7iY&amp;t=2000" title="从 33:20 打开原片（新标签页，原站可能有声音）" aria-label="从 33:20 打开原片（新标签页，原站可能有声音）"><time>33:20</time></a></span></div></header>
 <div>
 <h4 id="p23-title">沿时间箭头找谁在空等</h4>
 <p>看中间错开的两排。发到某条路径的指令只让选中那条路的线程做事，另一批被遮住。到公共部分，示意图把两排重新合到一起。图上画的上下先后不是程序应依赖的顺序。</p>
@@ -571,8 +570,8 @@ Percy 提过的屋顶线模型，跟刚才那张图看起来有点像：一段�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="p24-original" title="英文课件第 24 页 · 同样一个数，能不能少运几位？"><img src="assets/slides.local/p24.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 24：单芯片推理性能图再次出现，左侧的增益清单把数字表示放在最前面。" /></figure>
-<span lang="en">Low precision computation</span><div><a href="https://cs336.stanford.edu/lectures/lecture_05.pdf#page=24" title="查看英文课件第 24 页（PDF，新标签页）">PPT 24</a><span>预览约 34:50</span></div></header>
+<figure class="diagram" id="p24-original" title="英文课件第 24 页 · 同样一个数，能不能少运几位？"><img src="assets/slides/cs336-05-p24.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 24：单芯片推理性能图再次出现，左侧的增益清单把数字表示放在最前面。" /></figure>
+<span lang="en">Low precision computation</span><div><a href="https://cs336.stanford.edu/lectures/lecture_05.pdf#page=24" title="查看英文课件第 24 页（PDF，新标签页）">PPT 24</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=izZba4UA7iY&amp;t=2090" title="从 34:50 打开原片（新标签页，原站可能有声音）" aria-label="从 34:50 打开原片（新标签页，原站可能有声音）"><time>34:50</time></a></span></div></header>
 <div>
 <h4 id="p24-title">同样一个数，能不能少运几位？</h4>
 <p>读这一页时先盯住表示位数。对固定数量的同类元素，位数减半，纯数据载荷就减半。图里的总增益还含指令、工艺和稀疏等变化。</p>
@@ -587,8 +586,8 @@ Percy 提过的屋顶线模型，跟刚才那张图看起来有点像：一段�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="p25-original" title="英文课件第 25 页 · 八字节换一次比较，还是四字节？"><img src="assets/slides.local/p25.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 25：向量逐元素 ReLU 的上下两组算式分别按 32 位、16 位计数；末行写的是每次运算搬多少字节。" /></figure>
-<span lang="en">Low precision and arithmetic intensity</span><div><a href="https://cs336.stanford.edu/lectures/lecture_05.pdf#page=25" title="查看英文课件第 25 页（PDF，新标签页）">PPT 25</a><span>预览约 35:40</span></div></header>
+<figure class="diagram" id="p25-original" title="英文课件第 25 页 · 八字节换一次比较，还是四字节？"><img src="assets/slides/cs336-05-p25.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 25：向量逐元素 ReLU 的上下两组算式分别按 32 位、16 位计数；末行写的是每次运算搬多少字节。" /></figure>
+<span lang="en">Low precision and arithmetic intensity</span><div><a href="https://cs336.stanford.edu/lectures/lecture_05.pdf#page=25" title="查看英文课件第 25 页（PDF，新标签页）">PPT 25</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=izZba4UA7iY&amp;t=2140" title="从 35:40 打开原片（新标签页，原站可能有声音）" aria-label="从 35:40 打开原片（新标签页，原站可能有声音）"><time>35:40</time></a></span></div></header>
 <div>
 <h4 id="p25-title">八字节换一次比较，还是四字节？</h4>
 <p>按每个数读一次、写完整输出一次算，FP32 读 4 字节又写 4 字节，FP16 各 2 字节。原页把字节除以运算数标为强度，随后讲者当场更正。括注“仅负数写”属于另一种写入假设。</p>
@@ -611,8 +610,8 @@ Percy 提过的屋顶线模型，跟刚才那张图看起来有点像：一段�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="p26-original" title="英文课件第 26 页 · 小数相乘，往更宽的累加器里加"><img src="assets/slides.local/p26.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 26：左侧两条 16 位输入送往乘号，结果进入带 FP32 累加器的加号；右边按精度和范围列出不同操作。" /></figure>
-<span lang="en">Mixed precision on Tensor Cores</span><div><a href="https://cs336.stanford.edu/lectures/lecture_05.pdf#page=26" title="查看英文课件第 26 页（PDF，新标签页）">PPT 26</a><span>预览约 36:20</span></div></header>
+<figure class="diagram" id="p26-original" title="英文课件第 26 页 · 小数相乘，往更宽的累加器里加"><img src="assets/slides/cs336-05-p26.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 26：左侧两条 16 位输入送往乘号，结果进入带 FP32 累加器的加号；右边按精度和范围列出不同操作。" /></figure>
+<span lang="en">Mixed precision on Tensor Cores</span><div><a href="https://cs336.stanford.edu/lectures/lecture_05.pdf#page=26" title="查看英文课件第 26 页（PDF，新标签页）">PPT 26</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=izZba4UA7iY&amp;t=2180" title="从 36:20 打开原片（新标签页，原站可能有声音）" aria-label="从 36:20 打开原片（新标签页，原站可能有声音）"><time>36:20</time></a></span></div></header>
 <div>
 <h4 id="p26-title">小数相乘，往更宽的累加器里加</h4>
 <p>顺着箭头读，不要把最左边的位数抄到每个框。输入、乘积、累加和最后写出的数可以采用不同表示。大量小项加进已经很大的部分和，低位尤其容易丢失。</p>
@@ -633,8 +632,8 @@ Percy 提过的屋顶线模型，跟刚才那张图看起来有点像：一段�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="p27-original" title="英文课件第 27 页 · 每一块颜色，配哪一个刻度？"><img src="assets/slides.local/p27.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 27：左边对比指数和尾数各占的位数；右边把单一缩放因子换成与小块同色的一列因子，下面还有两个方向的量化。" /></figure>
-<span lang="en">FP8 and MXFP8</span><div><a href="https://cs336.stanford.edu/lectures/lecture_05.pdf#page=27" title="查看英文课件第 27 页（PDF，新标签页）">PPT 27</a><span>预览约 38:40</span></div></header>
+<figure class="diagram" id="p27-original" title="英文课件第 27 页 · 每一块颜色，配哪一个刻度？"><img src="assets/slides/cs336-05-p27.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 27：左边对比指数和尾数各占的位数；右边把单一缩放因子换成与小块同色的一列因子，下面还有两个方向的量化。" /></figure>
+<span lang="en">FP8 and MXFP8</span><div><a href="https://cs336.stanford.edu/lectures/lecture_05.pdf#page=27" title="查看英文课件第 27 页（PDF，新标签页）">PPT 27</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=izZba4UA7iY&amp;t=2320" title="从 38:40 打开原片（新标签页，原站可能有声音）" aria-label="从 38:40 打开原片（新标签页，原站可能有声音）"><time>38:40</time></a></span></div></header>
 <div>
 <h4 id="p27-title">每一块颜色，配哪一个刻度？</h4>
 <p>E4M3 把 4 位留给指数、3 位给尾数，E5M2 多一位指数而少一位尾数。颜色按小矩阵画，实际这里讲的 MXFP8 是 32 个连续数共用一个 E8M0 比例。看下方第二条路径转了哪个方向。</p>
@@ -671,8 +670,8 @@ Percy 提过的屋顶线模型，跟刚才那张图看起来有点像：一段�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="p28-original" title="英文课件第 28 页 · 前向、输入梯度、权重梯度各走哪条线？"><img src="assets/slides.local/p28.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 28：上方网络中 Q、K、V 投影、输出投影和两个全连接层为绿色；下方有 FPROP、DGRAD、WGRAD 三条路径。" /></figure>
-<span lang="en">MXFP8 training in practice</span><div><a href="https://cs336.stanford.edu/lectures/lecture_05.pdf#page=28" title="查看英文课件第 28 页（PDF，新标签页）">PPT 28</a><span>预览约 42:20</span></div></header>
+<figure class="diagram" id="p28-original" title="英文课件第 28 页 · 前向、输入梯度、权重梯度各走哪条线？"><img src="assets/slides/cs336-05-p28.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 28：上方网络中 Q、K、V 投影、输出投影和两个全连接层为绿色；下方有 FPROP、DGRAD、WGRAD 三条路径。" /></figure>
+<span lang="en">MXFP8 training in practice</span><div><a href="https://cs336.stanford.edu/lectures/lecture_05.pdf#page=28" title="查看英文课件第 28 页（PDF，新标签页）">PPT 28</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=izZba4UA7iY&amp;t=2540" title="从 42:20 打开原片（新标签页，原站可能有声音）" aria-label="从 42:20 打开原片（新标签页，原站可能有声音）"><time>42:20</time></a></span></div></header>
 <div>
 <h4 id="p28-title">前向、输入梯度、权重梯度各走哪条线？</h4>
 <p>分别顺着橙色权重、蓝色激活、绿色梯度走。前向有直接量化，反向某些输入需要换方向再量化。归一化、softmax 等框并未都涂绿，更新主权重的路径还标出了 FP32。</p>
@@ -697,8 +696,8 @@ Percy 提过的屋顶线模型，跟刚才那张图看起来有点像：一段�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="p29-original" title="英文课件第 29 页 · 四位编码表和缩放方案是两件事"><img src="assets/slides.local/p29.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 29：页面写有 MXFP4，两列位串分别列出正负数，从零到绝对值 6；底部写每 16 个值配 E4M3。" /></figure>
-<span lang="en">Frontiers in low precision · FP4</span><div><a href="https://cs336.stanford.edu/lectures/lecture_05.pdf#page=29" title="查看英文课件第 29 页（PDF，新标签页）">PPT 29</a><span>预览约 44:00</span></div></header>
+<figure class="diagram" id="p29-original" title="英文课件第 29 页 · 四位编码表和缩放方案是两件事"><img src="assets/slides/cs336-05-p29.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 29：页面写有 MXFP4，两列位串分别列出正负数，从零到绝对值 6；底部写每 16 个值配 E4M3。" /></figure>
+<span lang="en">Frontiers in low precision · FP4</span><div><a href="https://cs336.stanford.edu/lectures/lecture_05.pdf#page=29" title="查看英文课件第 29 页（PDF，新标签页）">PPT 29</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=izZba4UA7iY&amp;t=2640" title="从 44:00 打开原片（新标签页，原站可能有声音）" aria-label="从 44:00 打开原片（新标签页，原站可能有声音）"><time>44:00</time></a></span></div></header>
 <div>
 <h4 id="p29-title">四位编码表和缩放方案是两件事</h4>
 <p>一位符号、两位指数、一位尾数。先不乘比例，能读到的绝对值是 0、0.5、1、1.5、2、3、4、6。两种零编码不代表两个不同实数。底部的分组说明不能由这张编码表推出。</p>
@@ -767,8 +766,8 @@ Percy 提过的屋顶线模型，跟刚才那张图看起来有点像：一段�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="p30-original" title="英文课件第 30 页 · 多开一间厂房，传送带并没有变宽"><img src="assets/slides.local/p30.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 30：两幅手绘图左边都是存储仓库，右边是计算工厂；第二幅多了厂房，来回运输的通道宽度没变。" /></figure>
-<span lang="en">Operator fusion · factory and warehouse</span><div><a href="https://cs336.stanford.edu/lectures/lecture_05.pdf#page=30" title="查看英文课件第 30 页（PDF，新标签页）">PPT 30</a><span>预览约 48:00</span></div></header>
+<figure class="diagram" id="p30-original" title="英文课件第 30 页 · 多开一间厂房，传送带并没有变宽"><img src="assets/slides/cs336-05-p30.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 30：两幅手绘图左边都是存储仓库，右边是计算工厂；第二幅多了厂房，来回运输的通道宽度没变。" /></figure>
+<span lang="en">Operator fusion · factory and warehouse</span><div><a href="https://cs336.stanford.edu/lectures/lecture_05.pdf#page=30" title="查看英文课件第 30 页（PDF，新标签页）">PPT 30</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=izZba4UA7iY&amp;t=2880" title="从 48:00 打开原片（新标签页，原站可能有声音）" aria-label="从 48:00 打开原片（新标签页，原站可能有声音）"><time>48:00</time></a></span></div></header>
 <div>
 <h4 id="p30-title">多开一间厂房，传送带并没有变宽</h4>
 <p>把仓库想成较远的全局存储。增加计算部件，不会自动增加每秒能送达的原料。接下来看看每道工序之间究竟有没有必要回仓库。</p>
@@ -783,8 +782,8 @@ Percy 提过的屋顶线模型，跟刚才那张图看起来有点像：一段�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="p31-original" title="英文课件第 31 页 · 沿着形状变化，数一数几次出入库"><img src="assets/slides.local/p31.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 31：左图每变一次形状就沿箭头回仓库，右图只在开头送入方块、末尾送回成品。" /></figure>
-<span lang="en">Naïve and fused kernels</span><div><a href="https://cs336.stanford.edu/lectures/lecture_05.pdf#page=31" title="查看英文课件第 31 页（PDF，新标签页）">PPT 31</a><span>预览约 48:20</span></div></header>
+<figure class="diagram" id="p31-original" title="英文课件第 31 页 · 沿着形状变化，数一数几次出入库"><img src="assets/slides/cs336-05-p31.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 31：左图每变一次形状就沿箭头回仓库，右图只在开头送入方块、末尾送回成品。" /></figure>
+<span lang="en">Naïve and fused kernels</span><div><a href="https://cs336.stanford.edu/lectures/lecture_05.pdf#page=31" title="查看英文课件第 31 页（PDF，新标签页）">PPT 31</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=izZba4UA7iY&amp;t=2900" title="从 48:20 打开原片（新标签页，原站可能有声音）" aria-label="从 48:20 打开原片（新标签页，原站可能有声音）"><time>48:20</time></a></span></div></header>
 <div>
 <h4 id="p31-title">沿着形状变化，数一数几次出入库</h4>
 <p>中间的三角、圆等加工结果仍然要算。右图把连续几步留在厂里，只让第一份输入和最后的输出穿过仓库边界。</p>
@@ -803,8 +802,8 @@ Percy 提过的屋顶线模型，跟刚才那张图看起来有点像：一段�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="p32-original" title="英文课件第 32 页 · 从 x 分两路，最后再相加"><img src="assets/slides.local/p32.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 32：左侧是框架的图表示，右侧从 x 分到正弦、余弦，两路各自平方，再汇到加法和输出。" /></figure>
-<span lang="en">Example · sines and cosines</span><div><a href="https://cs336.stanford.edu/lectures/lecture_05.pdf#page=32" title="查看英文课件第 32 页（PDF，新标签页）">PPT 32</a><span>预览约 49:40</span></div></header>
+<figure class="diagram" id="p32-original" title="英文课件第 32 页 · 从 x 分两路，最后再相加"><img src="assets/slides/cs336-05-p32.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 32：左侧是框架的图表示，右侧从 x 分到正弦、余弦，两路各自平方，再汇到加法和输出。" /></figure>
+<span lang="en">Example · sines and cosines</span><div><a href="https://cs336.stanford.edu/lectures/lecture_05.pdf#page=32" title="查看英文课件第 32 页（PDF，新标签页）">PPT 32</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=izZba4UA7iY&amp;t=2980" title="从 49:40 打开原片（新标签页，原站可能有声音）" aria-label="从 49:40 打开原片（新标签页，原站可能有声音）"><time>49:40</time></a></span></div></header>
 <div>
 <h4 id="p32-title">从 x 分两路，最后再相加</h4>
 <p>沿着图数算子：两次三角函数，两次平方，一次求和。若每个节点各起一个核，就有五次启动。这个例子讨论怎样执行这张图，不要求编译器认出三角恒等式。</p>
@@ -819,8 +818,8 @@ Percy 提过的屋顶线模型，跟刚才那张图看起来有点像：一段�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="p33-original" title="英文课件第 33 页 · 图被压扁了，算术并没消失"><img src="assets/slides.local/p33.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 33：左边红框包住分叉和汇合的多个节点，右边缩成 TorchInductor 生成的一个计算节点。" /></figure>
-<span lang="en">Fusion example</span><div><a href="https://cs336.stanford.edu/lectures/lecture_05.pdf#page=33" title="查看英文课件第 33 页（PDF，新标签页）">PPT 33</a><span>预览约 49:50</span></div></header>
+<figure class="diagram" id="p33-original" title="英文课件第 33 页 · 图被压扁了，算术并没消失"><img src="assets/slides/cs336-05-p33.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 33：左边红框包住分叉和汇合的多个节点，右边缩成 TorchInductor 生成的一个计算节点。" /></figure>
+<span lang="en">Fusion example</span><div><a href="https://cs336.stanford.edu/lectures/lecture_05.pdf#page=33" title="查看英文课件第 33 页（PDF，新标签页）">PPT 33</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=izZba4UA7iY&amp;t=2990" title="从 49:50 打开原片（新标签页，原站可能有声音）" aria-label="从 49:50 打开原片（新标签页，原站可能有声音）"><time>49:50</time></a></span></div></header>
 <div>
 <h4 id="p33-title">图被压扁了，算术并没消失</h4>
 <p>一个线程得到自己的输入后，可以就地沿两条分支算下去，最后只交一份结果。右边少的是这些中间数组跨核交接的机会。</p>
@@ -841,8 +840,8 @@ Percy 提过的屋顶线模型，跟刚才那张图看起来有点像：一段�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="p34-original" title="英文课件第 34 页 · 这次不求导，先找哪些量得等到反向"><img src="assets/slides.local/p34.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 34：左边计算树从输入到损失，节点边标出前向数值和反向信号，右边区分两遍计算。" /></figure>
-<span lang="en">Recomputation and backpropagation</span><div><a href="https://cs336.stanford.edu/lectures/lecture_05.pdf#page=34" title="查看英文课件第 34 页（PDF，新标签页）">PPT 34</a><span>预览约 50:20</span></div></header>
+<figure class="diagram" id="p34-original" title="英文课件第 34 页 · 这次不求导，先找哪些量得等到反向"><img src="assets/slides/cs336-05-p34.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 34：左边计算树从输入到损失，节点边标出前向数值和反向信号，右边区分两遍计算。" /></figure>
+<span lang="en">Recomputation and backpropagation</span><div><a href="https://cs336.stanford.edu/lectures/lecture_05.pdf#page=34" title="查看英文课件第 34 页（PDF，新标签页）">PPT 34</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=izZba4UA7iY&amp;t=3020" title="从 50:20 打开原片（新标签页，原站可能有声音）" aria-label="从 50:20 打开原片（新标签页，原站可能有声音）"><time>50:20</time></a></span></div></header>
 <div>
 <h4 id="p34-title">这次不求导，先找哪些量得等到反向</h4>
 <p>先假设某个中间结果产生后很久才会再用。如果它不能一直留在快存储里，就要选择：现在送远，还是以后再做一次？</p>
@@ -857,8 +856,8 @@ Percy 提过的屋顶线模型，跟刚才那张图看起来有点像：一段�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="p35-original" title="英文课件第 35 页 · 三层 sigmoid 的八笔账"><img src="assets/slides.local/p35.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 35：旧前向从 x 经过三次 sigmoid 到 out，另留 s2、s1；旧反向的三个入口是 s2、s1 和 dout，出口是 dx。" /></figure>
-<span lang="en">Saving and retrieving activations</span><div><a href="https://cs336.stanford.edu/lectures/lecture_05.pdf#page=35" title="查看英文课件第 35 页（PDF，新标签页）">PPT 35</a><span>预览约 50:50</span></div></header>
+<figure class="diagram" id="p35-original" title="英文课件第 35 页 · 三层 sigmoid 的八笔账"><img src="assets/slides/cs336-05-p35.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 35：旧前向从 x 经过三次 sigmoid 到 out，另留 s2、s1；旧反向的三个入口是 s2、s1 和 dout，出口是 dx。" /></figure>
+<span lang="en">Saving and retrieving activations</span><div><a href="https://cs336.stanford.edu/lectures/lecture_05.pdf#page=35" title="查看英文课件第 35 页（PDF，新标签页）">PPT 35</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=izZba4UA7iY&amp;t=3050" title="从 50:50 打开原片（新标签页，原站可能有声音）" aria-label="从 50:50 打开原片（新标签页，原站可能有声音）"><time>50:50</time></a></span></div></header>
 <div>
 <h4 id="p35-title">三层 sigmoid 的八笔账</h4>
 <p>按图中划定的边界，前向读 x，写 s2、s1、out；反向读 s2、s1、dout，写 dx。两边各四笔。这张图在数给定计算图的跨界张量，不是在说明任意一串 sigmoid 的完整求导接口。</p>
@@ -879,8 +878,8 @@ Percy 提过的屋顶线模型，跟刚才那张图看起来有点像：一段�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="p36-original" title="英文课件第 36 页 · 反向多画了一串运算，却少了三笔交接"><img src="assets/slides.local/p36.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 36：新前向只从 x 到 out；新反向重新引入 x，旁边的蓝色 sigmoid 链就地把所需的值送进反向图，另一个入口为 dout。" /></figure>
-<span lang="en">Recompute the activations</span><div><a href="https://cs336.stanford.edu/lectures/lecture_05.pdf#page=36" title="查看英文课件第 36 页（PDF，新标签页）">PPT 36</a><span>预览约 52:10</span></div></header>
+<figure class="diagram" id="p36-original" title="英文课件第 36 页 · 反向多画了一串运算，却少了三笔交接"><img src="assets/slides/cs336-05-p36.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 36：新前向只从 x 到 out；新反向重新引入 x，旁边的蓝色 sigmoid 链就地把所需的值送进反向图，另一个入口为 dout。" /></figure>
+<span lang="en">Recompute the activations</span><div><a href="https://cs336.stanford.edu/lectures/lecture_05.pdf#page=36" title="查看英文课件第 36 页（PDF，新标签页）">PPT 36</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=izZba4UA7iY&amp;t=3130" title="从 52:10 打开原片（新标签页，原站可能有声音）" aria-label="从 52:10 打开原片（新标签页，原站可能有声音）"><time>52:10</time></a></span></div></header>
 <div>
 <h4 id="p36-title">反向多画了一串运算，却少了三笔交接</h4>
 <p>前向读 x、写 out，两笔。反向读 x 和 dout，写 dx，三笔。加起来是原图的 5/8。旧、新图都省略了边界之外的工作，不能由箭头数直接推出耗时比。</p>
@@ -905,8 +904,8 @@ Percy 提过的屋顶线模型，跟刚才那张图看起来有点像：一段�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="p37-original" title="英文课件第 37 页 · 先看有颜色的地址段，再看存储单元"><img src="assets/slides.local/p37.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 37：上面把 0 到 15 分成黄、红、蓝、绿四段；左下是存储阵列和读出放大器的示意。" /></figure>
-<span lang="en">Memory coalescing and DRAM</span><div><a href="https://cs336.stanford.edu/lectures/lecture_05.pdf#page=37" title="查看英文课件第 37 页（PDF，新标签页）">PPT 37</a><span>预览约 53:40</span></div></header>
+<figure class="diagram" id="p37-original" title="英文课件第 37 页 · 先看有颜色的地址段，再看存储单元"><img src="assets/slides/cs336-05-p37.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 37：上面把 0 到 15 分成黄、红、蓝、绿四段；左下是存储阵列和读出放大器的示意。" /></figure>
+<span lang="en">Memory coalescing and DRAM</span><div><a href="https://cs336.stanford.edu/lectures/lecture_05.pdf#page=37" title="查看英文课件第 37 页（PDF，新标签页）">PPT 37</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=izZba4UA7iY&amp;t=3220" title="从 53:40 打开原片（新标签页，原站可能有声音）" aria-label="从 53:40 打开原片（新标签页，原站可能有声音）"><time>53:40</time></a></span></div></header>
 <div>
 <h4 id="p37-title">先看有颜色的地址段，再看存储单元</h4>
 <p>上方是个缩小的例子，0、1、2、3 同属黄色一段。为访问其中一个位置已经付出一部分代价，若还能用到同段的其余数据，这笔代价就摊开了。小图不表示真实显卡每段只有四个数。</p>
@@ -925,8 +924,8 @@ Percy 提过的屋顶线模型，跟刚才那张图看起来有点像：一段�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="p38-original" title="英文课件第 38 页 · 画四条线，看它们落在几段颜色里"><img src="assets/slides.local/p38.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 38：黄色 0–3 和蓝色 8–11 上方各有四个线程的读请求，下方小图提醒访问是在 warp 内发生的。" /></figure>
-<span lang="en">Memory coalescing</span><div><a href="https://cs336.stanford.edu/lectures/lecture_05.pdf#page=38" title="查看英文课件第 38 页（PDF，新标签页）">PPT 38</a><span>预览约 54:30</span></div></header>
+<figure class="diagram" id="p38-original" title="英文课件第 38 页 · 画四条线，看它们落在几段颜色里"><img src="assets/slides/cs336-05-p38.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 38：黄色 0–3 和蓝色 8–11 上方各有四个线程的读请求，下方小图提醒访问是在 warp 内发生的。" /></figure>
+<span lang="en">Memory coalescing</span><div><a href="https://cs336.stanford.edu/lectures/lecture_05.pdf#page=38" title="查看英文课件第 38 页（PDF，新标签页）">PPT 38</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=izZba4UA7iY&amp;t=3270" title="从 54:30 打开原片（新标签页，原站可能有声音）" aria-label="从 54:30 打开原片（新标签页，原站可能有声音）"><time>54:30</time></a></span></div></header>
 <div>
 <h4 id="p38-title">画四条线，看它们落在几段颜色里</h4>
 <p>图里一组四根箭头是缩小的示意。要数的是同一轮访问碰到的不同对齐段，不是这个线程在整个循环内先后走过多远。真实访问即使需要几段，也仍可能已经充分合并。</p>
@@ -967,8 +966,8 @@ Percy 提过的屋顶线模型，跟刚才那张图看起来有点像：一段�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="p39-original" title="英文课件第 39 页 · 横向走的是时间，还是同一拍的线程？"><img src="assets/slides.local/p39.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 39：左侧两幅绿图画各线程前进的方向；右边把四乘四矩阵按黄、红、蓝、绿四行摊成一条地址带，并标出两轮加载。" /></figure>
-<span lang="en">Coalescing for matrix multiplication</span><div><a href="https://cs336.stanford.edu/lectures/lecture_05.pdf#page=39" title="查看英文课件第 39 页（PDF，新标签页）">PPT 39</a><span>预览约 55:00</span></div></header>
+<figure class="diagram" id="p39-original" title="英文课件第 39 页 · 横向走的是时间，还是同一拍的线程？"><img src="assets/slides/cs336-05-p39.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 39：左侧两幅绿图画各线程前进的方向；右边把四乘四矩阵按黄、红、蓝、绿四行摊成一条地址带，并标出两轮加载。" /></figure>
+<span lang="en">Coalescing for matrix multiplication</span><div><a href="https://cs336.stanford.edu/lectures/lecture_05.pdf#page=39" title="查看英文课件第 39 页（PDF，新标签页）">PPT 39</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=izZba4UA7iY&amp;t=3300" title="从 55:00 打开原片（新标签页，原站可能有声音）" aria-label="从 55:00 打开原片（新标签页，原站可能有声音）"><time>55:00</time></a></span></div></header>
 <div>
 <h4 id="p39-title">横向走的是时间，还是同一拍的线程？</h4>
 <p>在左图，每条线程沿自己的一行走；同一拍却是几条线程各从不同行拿一个数。右下角第一轮的箭头就散在四段里。若让同时行动的线程在同一行各取一列，它们的地址反倒连续。</p>
@@ -991,8 +990,8 @@ Percy 提过的屋顶线模型，跟刚才那张图看起来有点像：一段�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="p40-original" title="英文课件第 40 页 · 从两份输出回头找同一份输入"><img src="assets/slides.local/p40.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 40：左边、上边是两个输入，右下是输出；右表按访问次序列出四条线程做的乘法，彩框圈出重复的输入。" /></figure>
-<span lang="en">Tiling · repeated reads</span><div><a href="https://cs336.stanford.edu/lectures/lecture_05.pdf#page=40" title="查看英文课件第 40 页（PDF，新标签页）">PPT 40</a><span>预览约 58:40</span></div></header>
+<figure class="diagram" id="p40-original" title="英文课件第 40 页 · 从两份输出回头找同一份输入"><img src="assets/slides/cs336-05-p40.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 40：左边、上边是两个输入，右下是输出；右表按访问次序列出四条线程做的乘法，彩框圈出重复的输入。" /></figure>
+<span lang="en">Tiling · repeated reads</span><div><a href="https://cs336.stanford.edu/lectures/lecture_05.pdf#page=40" title="查看英文课件第 40 页（PDF，新标签页）">PPT 40</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=izZba4UA7iY&amp;t=3520" title="从 58:40 打开原片（新标签页，原站可能有声音）" aria-label="从 58:40 打开原片（新标签页，原站可能有声音）"><time>58:40</time></a></span></div></header>
 <div>
 <h4 id="p40-title">从两份输出回头找同一份输入</h4>
 <p>挑第一行的两个输出。它们乘的是右矩阵的不同列，却都要左矩阵同一行。再挑同一列的两个输出，又能找出它们共用的右矩阵元素。各自去远处取，重复就发生了。</p>
@@ -1009,8 +1008,8 @@ Percy 提过的屋顶线模型，跟刚才那张图看起来有点像：一段�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="p41-original" title="英文课件第 41 页 · 输出块不动，两块输入一起换"><img src="assets/slides.local/p41.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 41：示意图把两个四阶输入切成二乘二小块，先用左上两块产生右下输出矩阵的一块部分和，右边列分阶段步骤。" /></figure>
-<span lang="en">Tiling · shared memory and phases</span><div><a href="https://cs336.stanford.edu/lectures/lecture_05.pdf#page=41" title="查看英文课件第 41 页（PDF，新标签页）">PPT 41</a><span>预览约 59:40</span></div></header>
+<figure class="diagram" id="p41-original" title="英文课件第 41 页 · 输出块不动，两块输入一起换"><img src="assets/slides/cs336-05-p41.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 41：示意图把两个四阶输入切成二乘二小块，先用左上两块产生右下输出矩阵的一块部分和，右边列分阶段步骤。" /></figure>
+<span lang="en">Tiling · shared memory and phases</span><div><a href="https://cs336.stanford.edu/lectures/lecture_05.pdf#page=41" title="查看英文课件第 41 页（PDF，新标签页）">PPT 41</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=izZba4UA7iY&amp;t=3580" title="从 59:40 打开原片（新标签页，原站可能有声音）" aria-label="从 59:40 打开原片（新标签页，原站可能有声音）"><time>59:40</time></a></span></div></header>
 <div>
 <h4 id="p41-title">输出块不动，两块输入一起换</h4>
 <p>固定输出左上块。第一阶段拿左矩阵左上块和右矩阵左上块；第二阶段左矩阵向右移，右矩阵向下移。右侧第 3 步仍印着 M₀,₀，按左图以元素起点标块，此处应配 M₀,₂ 和 N₂,₀。</p>
@@ -1029,8 +1028,8 @@ Percy 提过的屋顶线模型，跟刚才那张图看起来有点像：一段�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="p42-original" title="英文课件第 42 页 · 同一个数被用 N 次，不等于远处也读 N 次"><img src="assets/slides.local/p42.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 42：左图给 A 画横向块带，右图给 B 画竖向块带，绿色小格指出当前元素，橙色输出块保留部分和。" /></figure>
-<span lang="en">Tiling math</span><div><a href="https://cs336.stanford.edu/lectures/lecture_05.pdf#page=42" title="查看英文课件第 42 页（PDF，新标签页）">PPT 42</a><span>预览约 60:40</span></div></header>
+<figure class="diagram" id="p42-original" title="英文课件第 42 页 · 同一个数被用 N 次，不等于远处也读 N 次"><img src="assets/slides/cs336-05-p42.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 42：左图给 A 画横向块带，右图给 B 画竖向块带，绿色小格指出当前元素，橙色输出块保留部分和。" /></figure>
+<span lang="en">Tiling math</span><div><a href="https://cs336.stanford.edu/lectures/lecture_05.pdf#page=42" title="查看英文课件第 42 页（PDF，新标签页）">PPT 42</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=izZba4UA7iY&amp;t=3640" title="从 60:40 打开原片（新标签页，原站可能有声音）" aria-label="从 60:40 打开原片（新标签页，原站可能有声音）"><time>60:40</time></a></span></div></header>
 <div>
 <h4 id="p42-title">同一个数被用 N 次，不等于远处也读 N 次</h4>
 <p>同一输入进入一个目标块后，可为这个方向的 T 个输出服务。假设整除、块之间不共享这份读入，一共有 N/T 组这样的输出；把近处的使用和远处的装入分开数。</p>
@@ -1077,8 +1076,8 @@ Percy 提过的屋顶线模型，跟刚才那张图看起来有点像：一段�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="p43-original" title="英文课件第 43 页 · 这里只改变宽度：四块变六块"><img src="assets/slides.local/p43.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 43：左右两图高度均为 256，宽度从 256 变成 257，右边最后一列的两个 128 宽的框各只用一列。" /></figure>
-<span lang="en">Tile sizes and utilization</span><div><a href="https://cs336.stanford.edu/lectures/lecture_05.pdf#page=43" title="查看英文课件第 43 页（PDF，新标签页）">PPT 43</a><span>预览约 63:20</span></div></header>
+<figure class="diagram" id="p43-original" title="英文课件第 43 页 · 这里只改变宽度：四块变六块"><img src="assets/slides/cs336-05-p43.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 43：左右两图高度均为 256，宽度从 256 变成 257，右边最后一列的两个 128 宽的框各只用一列。" /></figure>
+<span lang="en">Tile sizes and utilization</span><div><a href="https://cs336.stanford.edu/lectures/lecture_05.pdf#page=43" title="查看英文课件第 43 页（PDF，新标签页）">PPT 43</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=izZba4UA7iY&amp;t=3800" title="从 63:20 打开原片（新标签页，原站可能有声音）" aria-label="从 63:20 打开原片（新标签页，原站可能有声音）"><time>63:20</time></a></span></div></header>
 <div>
 <h4 id="p43-title">这里只改变宽度：四块变六块</h4>
 <p>虚线是分配给整个块的范围，灰色才是有用输出。宽度超过 256 后，每排需要第三块。全高仍是两排，因而共有六块。若高也变成 257，才会有三排、九块。</p>
@@ -1097,8 +1096,8 @@ Percy 提过的屋顶线模型，跟刚才那张图看起来有点像：一段�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="p44-original" title="英文课件第 44 页 · 黑框相同，四条色带却不再对齐"><img src="assets/slides.local/p44.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 44：左图四条色带在同一竖线起头，一个黑框整齐盖住；右图行首逐行错开，两个框有画斜线的空角。" /></figure>
-<span lang="en">Memory alignment</span><div><a href="https://cs336.stanford.edu/lectures/lecture_05.pdf#page=44" title="查看英文课件第 44 页（PDF，新标签页）">PPT 44</a><span>预览约 64:10</span></div></header>
+<figure class="diagram" id="p44-original" title="英文课件第 44 页 · 黑框相同，四条色带却不再对齐"><img src="assets/slides/cs336-05-p44.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 44：左图四条色带在同一竖线起头，一个黑框整齐盖住；右图行首逐行错开，两个框有画斜线的空角。" /></figure>
+<span lang="en">Memory alignment</span><div><a href="https://cs336.stanford.edu/lectures/lecture_05.pdf#page=44" title="查看英文课件第 44 页（PDF，新标签页）">PPT 44</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=izZba4UA7iY&amp;t=3850" title="从 64:10 打开原片（新标签页，原站可能有声音）" aria-label="从 64:10 打开原片（新标签页，原站可能有声音）"><time>64:10</time></a></span></div></header>
 <div>
 <h4 id="p44-title">黑框相同，四条色带却不再对齐</h4>
 <p>同一个矩形放到一维存储上，下一行从哪儿开始取决于实际行距。右图有的行横跨两个传输段，斜线处跟着取到却用不上。补的是存储布局，不一定要给问题本身加新答案。</p>
@@ -1117,8 +1116,8 @@ Percy 提过的屋顶线模型，跟刚才那张图看起来有点像：一段�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="p45-original" title="英文课件第 45 页 · 多算 47 个位置，换了一条内核路径"><img src="assets/slides.local/p45.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 45：一条关于 nanoGPT 的帖子说把词表从 50,257 补到 50,304，报告约四分之一的提速，并提到另一个内核路径。" /></figure>
-<span lang="en">Understanding a matrix mystery</span><div><a href="https://cs336.stanford.edu/lectures/lecture_05.pdf#page=45" title="查看英文课件第 45 页（PDF，新标签页）">PPT 45</a><span>预览约 65:20</span></div></header>
+<figure class="diagram" id="p45-original" title="英文课件第 45 页 · 多算 47 个位置，换了一条内核路径"><img src="assets/slides/cs336-05-p45.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 45：一条关于 nanoGPT 的帖子说把词表从 50,257 补到 50,304，报告约四分之一的提速，并提到另一个内核路径。" /></figure>
+<span lang="en">Understanding a matrix mystery</span><div><a href="https://cs336.stanford.edu/lectures/lecture_05.pdf#page=45" title="查看英文课件第 45 页（PDF，新标签页）">PPT 45</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=izZba4UA7iY&amp;t=3920" title="从 65:20 打开原片（新标签页，原站可能有声音）" aria-label="从 65:20 打开原片（新标签页，原站可能有声音）"><time>65:20</time></a></span></div></header>
 <div>
 <h4 id="p45-title">多算 47 个位置，换了一条内核路径</h4>
 <p>50,304 是 64 的倍数。帖子特别提到无用维度也会被计算，但走到占用情况不同的实现。它给了一个性能现象，不是单凭一个数字就能确定快在访存哪一级。</p>
@@ -1141,8 +1140,8 @@ Percy 提过的屋顶线模型，跟刚才那张图看起来有点像：一段�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="p46-original" title="英文课件第 46 页 · 先从左下角往右上角读"><img src="assets/slides.local/p46.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 46：开头的方阵吞吐图再次出现，左下上升处、上下分层处和局部锯齿都被不同颜色标记。" /></figure>
-<span lang="en">Matrix mystery</span><div><a href="https://cs336.stanford.edu/lectures/lecture_05.pdf#page=46" title="查看英文课件第 46 页（PDF，新标签页）">PPT 46</a><span>预览约 66:20</span></div></header>
+<figure class="diagram" id="p46-original" title="英文课件第 46 页 · 先从左下角往右上角读"><img src="assets/slides/cs336-05-p46.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 46：开头的方阵吞吐图再次出现，左下上升处、上下分层处和局部锯齿都被不同颜色标记。" /></figure>
+<span lang="en">Matrix mystery</span><div><a href="https://cs336.stanford.edu/lectures/lecture_05.pdf#page=46" title="查看英文课件第 46 页（PDF，新标签页）">PPT 46</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=izZba4UA7iY&amp;t=3980" title="从 66:20 打开原片（新标签页，原站可能有声音）" aria-label="从 66:20 打开原片（新标签页，原站可能有声音）"><time>66:20</time></a></span></div></header>
 <div>
 <h4 id="p46-title">先从左下角往右上角读</h4>
 <p>左端先看总的坡度。边长增大时，一次搬进来的输入能参与更多乘加，有机会把计算单元喂饱。这个解释还不够分开同一边长附近的几条带。</p>
@@ -1157,8 +1156,8 @@ Percy 提过的屋顶线模型，跟刚才那张图看起来有点像：一段�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="p47-original" title="英文课件第 47 页 · 相近的尺寸，按整除关系分层"><img src="assets/slides.local/p47.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 47：左边给不同整除条件的方阵吞吐点上色，右边重新画出对齐和错位的两种布局。" /></figure>
-<span lang="en">Part 1 · tiling and alignment</span><div><a href="https://cs336.stanford.edu/lectures/lecture_05.pdf#page=47" title="查看英文课件第 47 页（PDF，新标签页）">PPT 47</a><span>预览约 66:40</span></div></header>
+<figure class="diagram" id="p47-original" title="英文课件第 47 页 · 相近的尺寸，按整除关系分层"><img src="assets/slides/cs336-05-p47.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 47：左边给不同整除条件的方阵吞吐点上色，右边重新画出对齐和错位的两种布局。" /></figure>
+<span lang="en">Part 1 · tiling and alignment</span><div><a href="https://cs336.stanford.edu/lectures/lecture_05.pdf#page=47" title="查看英文课件第 47 页（PDF，新标签页）">PPT 47</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=izZba4UA7iY&amp;t=4000" title="从 66:40 打开原片（新标签页，原站可能有声音）" aria-label="从 66:40 打开原片（新标签页，原站可能有声音）"><time>66:40</time></a></span></div></header>
 <div>
 <h4 id="p47-title">相近的尺寸，按整除关系分层</h4>
 <p>先比较最下面蓝色和橙色的带，再看上面几组点。图例用 K 标被考察的除数，这里不要把它误当成一条单独变化的矩阵内积轴。横轴是两个方阵共同的边长。</p>
@@ -1179,8 +1178,8 @@ Percy 提过的屋顶线模型，跟刚才那张图看起来有点像：一段�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="p48-original" title="英文课件第 48 页 · 98 个块能一次排下，120 个呢？"><img src="assets/slides.local/p48.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 48：左边是 1536 到 2048 附近的局部低谷，右边以 256 乘 128 的输出块把 1792、1793 两种边长分别分成 98 和 120 块。" /></figure>
-<span lang="en">Part 2 · wave quantization</span><div><a href="https://cs336.stanford.edu/lectures/lecture_05.pdf#page=48" title="查看英文课件第 48 页（PDF，新标签页）">PPT 48</a><span>预览约 68:50</span></div></header>
+<figure class="diagram" id="p48-original" title="英文课件第 48 页 · 98 个块能一次排下，120 个呢？"><img src="assets/slides/cs336-05-p48.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 48：左边是 1536 到 2048 附近的局部低谷，右边以 256 乘 128 的输出块把 1792、1793 两种边长分别分成 98 和 120 块。" /></figure>
+<span lang="en">Part 2 · wave quantization</span><div><a href="https://cs336.stanford.edu/lectures/lecture_05.pdf#page=48" title="查看英文课件第 48 页（PDF，新标签页）">PPT 48</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=izZba4UA7iY&amp;t=4130" title="从 68:50 打开原片（新标签页，原站可能有声音）" aria-label="从 68:50 打开原片（新标签页，原站可能有声音）"><time>68:50</time></a></span></div></header>
 <div>
 <h4 id="p48-title">98 个块能一次排下，120 个呢？</h4>
 <p>先固定块形状。边长 1792 时是 7 排、每排 14 块；增加到 1793，两个方向都多出一组，变成 8 排、每排 15 块。按本例一次放 108 块，剩下的 12 块要等位置。</p>
@@ -1201,8 +1200,8 @@ A100 在这个例子里有 108 个 SM。98 块可以一起上，120 块却塞不
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="p49-original" title="英文课件第 49 页 · 把五个访存办法重新分成三组"><img src="assets/slides.local/p49.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 49：左侧按少访问、放近处和用别的资源交换分组；右侧分别配地址段、矩阵块与重算图。" /></figure>
-<span lang="en">Making ML workloads fast · recap</span><div><a href="https://cs336.stanford.edu/lectures/lecture_05.pdf#page=49" title="查看英文课件第 49 页（PDF，新标签页）">PPT 49</a><span>预览约 70:10</span></div></header>
+<figure class="diagram" id="p49-original" title="英文课件第 49 页 · 把五个访存办法重新分成三组"><img src="assets/slides/cs336-05-p49.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 49：左侧按少访问、放近处和用别的资源交换分组；右侧分别配地址段、矩阵块与重算图。" /></figure>
+<span lang="en">Making ML workloads fast · recap</span><div><a href="https://cs336.stanford.edu/lectures/lecture_05.pdf#page=49" title="查看英文课件第 49 页（PDF，新标签页）">PPT 49</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=izZba4UA7iY&amp;t=4210" title="从 70:10 打开原片（新标签页，原站可能有声音）" aria-label="从 70:10 打开原片（新标签页，原站可能有声音）"><time>70:10</time></a></span></div></header>
 <div>
 <h4 id="p49-title">把五个访存办法重新分成三组</h4>
 <p>合并让一批请求少带无用数据，融合少交接中间值；分块让取来的值在近处多用。数字变短会牺牲表示能力，重算会多花算术。控制分歧没有列在这一页的存储分类里。</p>
@@ -1247,8 +1246,8 @@ A100 在这个例子里有 108 个 SM。98 块可以一起上，120 块却塞不
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="p50-original" title="英文课件第 50 页 · 先看中间的表：运算多了一点，时间却短了"><img src="assets/slides.local/p50.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 50：左侧把分开的 PyTorch 操作与融合核作比较；中表并列运算量、HBM 读写和时间；右侧是块大小的影响。" /></figure>
-<span lang="en">Putting it together · FlashAttention</span><div><a href="https://cs336.stanford.edu/lectures/lecture_05.pdf#page=50" title="查看英文课件第 50 页（PDF，新标签页）">PPT 50</a><span>预览约 72:30</span></div></header>
+<figure class="diagram" id="p50-original" title="英文课件第 50 页 · 先看中间的表：运算多了一点，时间却短了"><img src="assets/slides/cs336-05-p50.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 50：左侧把分开的 PyTorch 操作与融合核作比较；中表并列运算量、HBM 读写和时间；右侧是块大小的影响。" /></figure>
+<span lang="en">Putting it together · FlashAttention</span><div><a href="https://cs336.stanford.edu/lectures/lecture_05.pdf#page=50" title="查看英文课件第 50 页（PDF，新标签页）">PPT 50</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=izZba4UA7iY&amp;t=4350" title="从 72:30 打开原片（新标签页，原站可能有声音）" aria-label="从 72:30 打开原片（新标签页，原站可能有声音）"><time>72:30</time></a></span></div></header>
 <div>
 <h4 id="p50-title">先看中间的表：运算多了一点，时间却短了</h4>
 <p>原页转引的一组对照里，运算量从 66.6 到 75.2 GFLOP，HBM 读写从 40.3 到 4.4 GB，时间从 41.7 到 7.3 毫秒。左边的柱和中表各有自己的实验口径，不要拿一边的高度给另一边算倍数。</p>
@@ -1271,8 +1270,8 @@ A100 在这个例子里有 108 个 SM。98 块可以一起上，120 块却塞不
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="p51-original" title="英文课件第 51 页 · 从左到右区分投影、打分和汇总"><img src="assets/slides.local/p51.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 51：上半部把查询、键投影相乘形成各头的分数矩阵，下半部先做 softmax，再用结果加权值，最后还有混合投影。" /></figure>
-<span lang="en">Attention computation</span><div><a href="https://cs336.stanford.edu/lectures/lecture_05.pdf#page=51" title="查看英文课件第 51 页（PDF，新标签页）">PPT 51</a><span>预览约 73:10</span></div></header>
+<figure class="diagram" id="p51-original" title="英文课件第 51 页 · 从左到右区分投影、打分和汇总"><img src="assets/slides/cs336-05-p51.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 51：上半部把查询、键投影相乘形成各头的分数矩阵，下半部先做 softmax，再用结果加权值，最后还有混合投影。" /></figure>
+<span lang="en">Attention computation</span><div><a href="https://cs336.stanford.edu/lectures/lecture_05.pdf#page=51" title="查看英文课件第 51 页（PDF，新标签页）">PPT 51</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=izZba4UA7iY&amp;t=4390" title="从 73:10 打开原片（新标签页，原站可能有声音）" aria-label="从 73:10 打开原片（新标签页，原站可能有声音）"><time>73:10</time></a></span></div></header>
 <div>
 <h4 id="p51-title">从左到右区分投影、打分和汇总</h4>
 <p>图中能看到三组输入投影，还能看到多个头。若 Q、K、V 已经给好，注意力核心只有查询乘键的转置、概率乘值这两次矩阵乘。投影和末端混合要另外记账。</p>
@@ -1287,8 +1286,8 @@ A100 在这个例子里有 108 个 SM。98 块可以一起上，120 块却塞不
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="p52-original" title="英文课件第 52 页 · 把两边的矩阵切小，中间怎么办？"><img src="assets/slides.local/p52.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 52：左边三角图列出存储层级，右边以不同循环搬入键值块和查询块，在片上算局部结果。" /></figure>
-<span lang="en">Tiling the matrix products</span><div><a href="https://cs336.stanford.edu/lectures/lecture_05.pdf#page=52" title="查看英文课件第 52 页（PDF，新标签页）">PPT 52</a><span>预览约 73:40</span></div></header>
+<figure class="diagram" id="p52-original" title="英文课件第 52 页 · 把两边的矩阵切小，中间怎么办？"><img src="assets/slides/cs336-05-p52.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 52：左边三角图列出存储层级，右边以不同循环搬入键值块和查询块，在片上算局部结果。" /></figure>
+<span lang="en">Tiling the matrix products</span><div><a href="https://cs336.stanford.edu/lectures/lecture_05.pdf#page=52" title="查看英文课件第 52 页（PDF，新标签页）">PPT 52</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=izZba4UA7iY&amp;t=4420" title="从 73:40 打开原片（新标签页，原站可能有声音）" aria-label="从 73:40 打开原片（新标签页，原站可能有声音）"><time>73:40</time></a></span></div></header>
 <div>
 <h4 id="p52-title">把两边的矩阵切小，中间怎么办？</h4>
 <p>只看矩阵乘，可以按块读取、计算、累加。问题是同一行的分数散落在不同块里，左边那块还不知道右边有多大的数。</p>
@@ -1305,8 +1304,8 @@ A100 在这个例子里有 108 个 SM。98 块可以一起上，120 块却塞不
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="p53-original" title="英文课件第 53 页 · 旧的和要换到新的刻度上"><img src="assets/slides.local/p53.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 53：左侧稳定 softmax 分开求最大值与指数和，右侧在循环中同时更新最大值和归一化分母，最后才得到各项比例。" /></figure>
-<span lang="en">Incremental softmax</span><div><a href="https://cs336.stanford.edu/lectures/lecture_05.pdf#page=53" title="查看英文课件第 53 页（PDF，新标签页）">PPT 53</a><span>预览约 74:30</span></div></header>
+<figure class="diagram" id="p53-original" title="英文课件第 53 页 · 旧的和要换到新的刻度上"><img src="assets/slides/cs336-05-p53.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 53：左侧稳定 softmax 分开求最大值与指数和，右侧在循环中同时更新最大值和归一化分母，最后才得到各项比例。" /></figure>
+<span lang="en">Incremental softmax</span><div><a href="https://cs336.stanford.edu/lectures/lecture_05.pdf#page=53" title="查看英文课件第 53 页（PDF，新标签页）">PPT 53</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=izZba4UA7iY&amp;t=4470" title="从 74:30 打开原片（新标签页，原站可能有声音）" aria-label="从 74:30 打开原片（新标签页，原站可能有声音）"><time>74:30</time></a></span></div></header>
 <div>
 <h4 id="p53-title">旧的和要换到新的刻度上</h4>
 <p>比较右侧更新分母的那一行：旧和前面多了一个因子。最高分没变，因子就是一；最高分变大，就把旧和缩到新的基准上，再添入当前贡献。最后一段循环仍使用最终的分母。</p>
@@ -1329,8 +1328,8 @@ A100 在这个例子里有 108 个 SM。98 块可以一起上，120 块却塞不
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="p54-original" title="英文课件第 54 页 · 旧块已经乘过 V，分母变了怎么办？"><img src="assets/slides.local/p54.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 54：查询在左，两组键在上方；虚线框里算分数和指数，右边两块值连到同一个输出，箭头指向旧结果的重缩放。" /></figure>
-<span lang="en">A tiled forward pass</span><div><a href="https://cs336.stanford.edu/lectures/lecture_05.pdf#page=54" title="查看英文课件第 54 页（PDF，新标签页）">PPT 54</a><span>预览约 76:20</span></div></header>
+<figure class="diagram" id="p54-original" title="英文课件第 54 页 · 旧块已经乘过 V，分母变了怎么办？"><img src="assets/slides/cs336-05-p54.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 54：查询在左，两组键在上方；虚线框里算分数和指数，右边两块值连到同一个输出，箭头指向旧结果的重缩放。" /></figure>
+<span lang="en">A tiled forward pass</span><div><a href="https://cs336.stanford.edu/lectures/lecture_05.pdf#page=54" title="查看英文课件第 54 页（PDF，新标签页）">PPT 54</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=izZba4UA7iY&amp;t=4580" title="从 76:20 打开原片（新标签页，原站可能有声音）" aria-label="从 76:20 打开原片（新标签页，原站可能有声音）"><time>76:20</time></a></span></div></header>
 <div>
 <h4 id="p54-title">旧块已经乘过 V，分母变了怎么办？</h4>
 <p>看最右边第二行，新的分母不仅作用于刚来的值块，也要调整前一块的贡献。图下注为 Dao 2023。这里在画分母的合并，第 53 页的最大值校正是稳定计算时还要满足的条件。</p>
@@ -1351,8 +1350,8 @@ A100 在这个例子里有 108 个 SM。98 块可以一起上，120 块却塞不
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="p55-original" title="英文课件第 55 页 · 把专用算力、存储差距和算法放到一起"><img src="assets/slides.local/p55.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 55：右侧由上到下依次是矩阵与非矩阵峰值、算力与带宽趋势，以及分块注意力的路径。" /></figure>
-<span lang="en">Lecture recap</span><div><a href="https://cs336.stanford.edu/lectures/lecture_05.pdf#page=55" title="查看英文课件第 55 页（PDF，新标签页）">PPT 55</a><span>预览约 77:30</span></div></header>
+<figure class="diagram" id="p55-original" title="英文课件第 55 页 · 把专用算力、存储差距和算法放到一起"><img src="assets/slides/cs336-05-p55.webp" width="1920" height="1081" alt="Stanford CS336 · PPT 55：右侧由上到下依次是矩阵与非矩阵峰值、算力与带宽趋势，以及分块注意力的路径。" /></figure>
+<span lang="en">Lecture recap</span><div><a href="https://cs336.stanford.edu/lectures/lecture_05.pdf#page=55" title="查看英文课件第 55 页（PDF，新标签页）">PPT 55</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=izZba4UA7iY&amp;t=4650" title="从 77:30 打开原片（新标签页，原站可能有声音）" aria-label="从 77:30 打开原片（新标签页，原站可能有声音）"><time>77:30</time></a></span></div></header>
 <div>
 <h4 id="p55-title">把专用算力、存储差距和算法放到一起</h4>
 <p>上面问哪种运算做得最快，中间问数据供不供得上，下面问怎样安排计算，让不得不搬的数据值得这一趟。三幅图分别对应硬件、瓶颈和算法。</p>
@@ -1411,4 +1410,4 @@ A100 在这个例子里有 108 个 SM。98 块可以一起上，120 块却塞不
 - **课件**　[学校 PDF](https://cs336.stanford.edu/lectures/lecture_05.pdf) 共 55 个物理页，与[课程仓库固定版](https://raw.githubusercontent.com/stanford-cs336/lectures/de53a9f979a6ee35f7d13a5e1aadee5ea1afc58e/lecture_05.pdf)逐字节相同。固定版是 2026 年 9 月 12 日的学期后快照，不能据此认定录制当日完全一样。页内引用的博客、论文、图表归各自作者，具体署名和链接见课件。图下中文说明及标明的校读是编者补充。
 - **预览**　按原站公开的 320 × 180 预览序列每 10 秒抽样。每页所标的都是可辨认的一次代表性画面，有些是教室投影，有些是课件全屏。第 2 页有渐次出现的内容，问答时多处回翻。原页只列一次；原件图不是录像截图，预览时间也不是第一次出现或切换的精确时刻。
 - **补充核对**　[本讲课程资料](#/c/stanford-cs336-2026/lec/lec05?v=materials)列有 CUDA 13.5 文档的适用条件、NVIDIA 对低精度格式的定义及 TPU 的代际差别。这些用来校读课堂，不属于原讲逐字内容。
-- **使用范围**　未确认录像、英文字幕和课件的公开全文翻译或再分发许可。本页为自主中文译述，非逐字替代稿。本地课件原页仅供个人学习，公开页保留可读短标题、学校页码和独立中文读图说明。
+- **课件与译注**　英文课件按页展示，点图放大，点 PPT 页码打开学校的 PDF。中文讲述与图下说明由本站整理，未转载英文字幕。
