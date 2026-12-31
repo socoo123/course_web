@@ -1,7 +1,7 @@
 {
   "courseId": "stanford-cs336-2026",
   "plannedAt": "2026-11-14",
-  "updatedAt": "2026-12-30",
+  "updatedAt": "2026-12-31",
   "phase": "visual_rebuild_complete_with_documented_gaps",
   "visualRebuild": {
     "localPlan": "GOAL.txt",
@@ -9,11 +9,11 @@
     "state": "all_batches_accepted",
     "acceptedBatches": ["B01", "B02", "B03", "B04", "B05", "B06", "B07", "B08"],
     "acceptance": {
-      "B01": {"pages": 12, "reels": 81, "steps": 338, "classroomPanels": 226, "publicPdfPages": 127, "privateOriginals": 67, "exampleChecks": 84, "evidence": "sources/visual-rebuild/B01/acceptance.json"},
-      "B02": {"pages": 12, "reels": 104, "steps": 421, "classroomPanels": 233, "publicPdfPages": 128, "privateOriginals": 105, "exampleChecks": 87, "evidence": "sources/visual-rebuild/B02/acceptance.json"},
-      "B03": {"pages": 12, "reels": 117, "steps": 451, "classroomPanels": 261, "publicPdfPages": 115, "privateOriginals": 146, "exampleChecks": 115, "evidence": "sources/visual-rebuild/B03/acceptance.json"},
-      "B04": {"pages": 12, "reels": 141, "steps": 564, "classroomPanels": 298, "publicPdfPages": 126, "privateOriginals": 172, "exampleChecks": 123, "evidence": "sources/visual-rebuild/B04/acceptance.json"},
-      "B05": {"pages": 10, "reels": 111, "steps": 447, "classroomPanels": 156, "privateOriginals": 156, "exampleChecks": 130, "evidence": "sources/visual-rebuild/B05/acceptance.json"},
+      "B01": {"pages": 12, "reels": 81, "steps": 338, "classroomPanels": 234, "publicPdfPages": 127, "publicTraceImages": 67, "publicTraceRedraws": 32, "publicVideoFrames": 8, "privateOriginals": 0, "exampleChecks": 84, "evidence": "sources/visual-rebuild/B01/acceptance.json"},
+      "B02": {"pages": 12, "reels": 104, "steps": 421, "classroomPanels": 240, "publicPdfPages": 128, "publicTraceImages": 105, "publicTraceRedraws": 0, "publicVideoFrames": 7, "privateOriginals": 0, "exampleChecks": 87, "evidence": "sources/visual-rebuild/B02/acceptance.json"},
+      "B03": {"pages": 12, "reels": 117, "steps": 451, "classroomPanels": 274, "publicPdfPages": 115, "publicTraceImages": 146, "publicTraceRedraws": 0, "publicVideoFrames": 13, "privateOriginals": 0, "exampleChecks": 115, "evidence": "sources/visual-rebuild/B03/acceptance.json"},
+      "B04": {"pages": 12, "reels": 141, "steps": 564, "classroomPanels": 303, "publicPdfPages": 126, "publicTraceImages": 172, "publicTraceRedraws": 0, "publicVideoFrames": 5, "privateOriginals": 0, "exampleChecks": 123, "evidence": "sources/visual-rebuild/B04/acceptance.json"},
+      "B05": {"pages": 10, "reels": 111, "steps": 447, "classroomPanels": 161, "publicTraceImages": 62, "publicTraceRedraws": 0, "publicVideoFrames": 99, "privateOriginals": 0, "exampleChecks": 130, "evidence": "sources/visual-rebuild/B05/acceptance.json"},
       "B06": {"pages": 8, "reels": 92, "steps": 371, "classroomPanels": 0, "privateOriginals": 0, "exampleChecks": 110, "evidence": "sources/visual-rebuild/B06/acceptance.json"},
       "B07": {"pages": 8, "reels": 124, "steps": 507, "classroomPanels": 0, "privateOriginals": 0, "exampleChecks": 129, "evidence": "sources/visual-rebuild/B07/acceptance.json"},
       "B08": {"pages": 5, "reels": 94, "steps": 376, "classroomPanels": 0, "privateOriginals": 0, "exampleChecks": 123, "evidence": "sources/visual-rebuild/B08/acceptance.json"}
@@ -27,9 +27,12 @@
       "lectureSvg": 4389,
       "reels": 864,
       "steps": 3475,
-      "classroomPanels": 1174,
+      "classroomPanels": 1212,
       "publicPdfPages": 496,
-      "privateOriginals": 646,
+      "publicTraceImages": 552,
+      "publicTraceRedraws": 32,
+      "publicVideoFrames": 132,
+      "privateOriginals": 0,
       "exampleChecks": 901,
       "stepSequenceChecks": 11251,
       "timedReelsAndZoom": 32
@@ -38,6 +41,7 @@
     "dispatch": "OMP 原生四会话，逐批显式匹配主模型与思考强度",
     "localEvidence": "sources/visual-rebuild/",
     "slidePublication": "sources/visual-rebuild/ppt-publication/acceptance.json",
+    "classroomPublication": "sources/visual-rebuild/classroom-publication/acceptance.json",
     "previousEdition": "P8_complete_with_documented_gaps"
   },
   "plan": "sources/production-plan.json",
@@ -133,8 +137,8 @@
   },
   "sourceCoverage": {
     "officialHomepage": "Spring 2026 schedule: 19 classes. Official playlist: 18 recordings, ending with Dan Fu (L19). No L18 recording identified in the official list or targeted recheck. No guest handouts in the schedule or fixed repository tree. See visual-rebuild/guest-recheck.json.",
-    "videos": "L01–L17 and L19: 18 recordings, 86,987 seconds of single-video metadata, 29,279 caption cues and 383 internal gaps over 2s. The complete tracks were read and matched to source timing and text. Desktop and mobile headers verified for all 18. L19: 71:40, 69 sections, 94 preview cards. Sampled visuals; not audio-verified or a frame-by-frame review.",
-    "handouts": "L01–L17: 8 PDFs and 9 executable handouts. The 10 archived traces include both L02 versions. The transcripts pair 496 physical PDF pages and 584 event cards with speech, plus 94 timed previews for L19. The public transcripts show 496 full-width, zoomable PDF page images in L03, L04, L05, L08, L09, L11, L15 and L16, plus 32 original diagrams in L01. L15 retains the localized redactions on pp. 10, 22, 25 and 36. The 552 private trace images and 94 L19 video previews are not distributed; their titles, annotations and links remain.",
+    "videos": "L01–L17 and L19: 18 recordings, 86,987 seconds of single-video metadata, 29,279 caption cues and 383 internal gaps over 2s. The complete tracks were read and matched to source timing and text. Desktop and mobile headers verified for all 18. L19: 71:40, 69 sections, 98 full-resolution classroom screenshots. The nine executable-handout lectures include another 34 screenshots of classroom demonstrations. Sampled visuals; not audio-verified or a frame-by-frame review.",
+    "handouts": "L01–L17: 8 PDFs and 9 executable handouts. The 10 archived traces include both L02 versions; L02 links to lecture_02_recording. The public transcripts show 496 PDF pages, 552 handout illustrations or code/output panels and 32 L01 redraws. Each has an official page or event link. The 132 additional video frames are time-linked classroom screenshots, not PDF pages. Sensitive material remains obscured on L12 steps 177, 180, 238, L13 step 72 and L15 pp. 10, 22, 25, 36. Raw sources and preview thumbnails are excluded.",
     "papers": "The 16 fixed editions retain their designated reading sections and single material homes. PagedAttention, FineWeb, DataComp-LM, QLoRA, DPO and LLaVA retain attributed CC BY 4.0 translations of selected sections. The other 10 are independent readings. This is not full-paper coverage. Additional readings are identified separately. See reading-map.json and visual-rebuild/B01–B08.",
     "assignments": "A1–A5, the optional A5 supplement and the editorial capstone retain their existing instructions and conceptual guides. The visual rebuild did not modify labs, implement solutions or run assignments.",
     "experiments": "901 independent checks of examples across eight batches, including arithmetic, finite differences, enumeration and small CPU demonstrations. No training, GPU benchmarks, production inference, official assignment runs, model downloads or paid compute. These checks do not reproduce the papers' experiments."
@@ -166,8 +170,8 @@
         "draft": "chronological_paraphrase_and_46_trace_panels",
         "materials": "editorial_RFC3629_Sennrich2016_tiktoken_0.12.0",
         "video": "verified_header_accepted_captions_fully_read_not_audio_verified",
-        "page": "B01_three_tabs_desktop_mobile_header_no_originals_fallback_checked",
-        "sourceRead": "1509 cues, 617 trace events, 52 speech intervals. 14 private handout images and 32 original state diagrams. See visual-rebuild/B01/A/review.txt."
+        "page": "B01_three_tabs_desktop_mobile_header_public_trace_images_and_screenshots",
+        "sourceRead": "1509 cues, 617 trace events, 52 speech intervals. 14 public handout images and 32 original state diagrams. See visual-rebuild/B01/A/review.txt. 6 classroom screenshots from the official recording."
       },
       "bridge01": {
         "kind": "editorial_bridge",
@@ -212,8 +216,8 @@
         "draft": "chronological_paraphrase_and_53_recording_trace_panels",
         "materials": "editorial_einops_0.8.2_and_PyTorch_2.15",
         "video": "verified_header_accepted_captions_fully_read_not_audio_verified",
-        "page": "B01_three_tabs_desktop_mobile_header_no_originals_fallback_checked",
-        "sourceRead": "1425 cues, 49 speech intervals. Recording trace (992 events), embedded 881-line source, selected variable values and original illustrations. See visual-rebuild/B01/B/review.txt."
+        "page": "B01_three_tabs_desktop_mobile_header_public_trace_images_and_screenshots",
+        "sourceRead": "1425 cues, 49 speech intervals. Recording trace (992 events), embedded 881-line source, selected variable values and original illustrations. See visual-rebuild/B01/B/review.txt. 2 classroom screenshots from the official recording."
       },
       "bridge03": {
         "kind": "editorial_bridge",
@@ -297,8 +301,8 @@
         "draft": "chronological_paraphrase_and_51_trace_panels",
         "materials": "paper03_paper04_scoped_reading_online_state_IO_and_work_partitioning",
         "video": "verified_header_accepted_captions_fully_read_not_audio_verified",
-        "page": "B02_three_tabs_desktop_mobile_header_no_originals_fallback_checked",
-        "sourceRead": "1552 cues, 32 speech intervals, 442 events. Classroom vs post-term bandwidth and timing changes separated. See visual-rebuild/B02/B/review.txt."
+        "page": "B02_three_tabs_desktop_mobile_header_public_trace_images_and_screenshots",
+        "sourceRead": "1552 cues, 32 speech intervals, 442 events. Classroom vs post-term bandwidth and timing changes separated. See visual-rebuild/B02/B/review.txt. 5 classroom screenshots from the official recording."
       },
       "ext05": {
         "kind": "editorial_extension",
@@ -325,8 +329,8 @@
         "draft": "chronological_paraphrase_and_54_trace_panels",
         "materials": "editorial_PyTorch_2.9_DDP_NCCL_2.32.3",
         "video": "verified_header_accepted_captions_fully_read_not_audio_verified",
-        "page": "B02_three_tabs_desktop_mobile_header_no_originals_fallback_checked",
-        "sourceRead": "1312 cues, 53 speech intervals; 633 events distinguished from multi-rank stdout. No matching preview for 5 panels. See visual-rebuild/B02/C/review.txt."
+        "page": "B02_three_tabs_desktop_mobile_header_public_trace_images_and_screenshots",
+        "sourceRead": "1312 cues, 53 speech intervals; 633 events distinguished from multi-rank stdout. No matching preview for 5 panels. See visual-rebuild/B02/C/review.txt. 2 classroom screenshots from the official recording."
       },
       "lec08": {
         "kind": "official",
@@ -382,8 +386,8 @@
         "draft": "chronological_paraphrase_and_70_trace_panels",
         "materials": "paper07_PagedAttention_v1_CC_BY_4.0_selected_sections_retained_with_editorial_diagrams",
         "video": "verified_header_accepted_captions_fully_read_not_audio_verified",
-        "page": "B03_three_tabs_desktop_mobile_header_no_originals_fallback_checked",
-        "sourceRead": "1509 cues, 72 speech intervals, 437 events. Steps 12 and 48 differ from 2026-04-29; no matching preview details for four panels. See visual-rebuild/B03/B/review.txt."
+        "page": "B03_three_tabs_desktop_mobile_header_public_trace_images_and_screenshots",
+        "sourceRead": "1509 cues, 72 speech intervals, 437 events. Steps 12 and 48 differ from 2026-04-29; no matching preview for steps 262, 265 and 267. The formula at step 294 is visible at 64:57, not the output values. See visual-rebuild/B03/B/review.txt. 5 classroom screenshots from the official recording."
       },
       "ext04": {
         "kind": "editorial_extension",
@@ -429,8 +433,8 @@
         "draft": "chronological_paraphrase_and_76_trace_panels",
         "materials": "editorial_HELM_MT_Bench_position_calibration_contamination_and_agent_benchmarks",
         "video": "verified_header_accepted_captions_fully_read_not_audio_verified",
-        "page": "B03_three_tabs_desktop_mobile_header_no_originals_fallback_checked",
-        "sourceRead": "1376 cues, 55 speech intervals, 313 events. Step 48 and 54 notation checked, sensitive details obscured in local plates. See visual-rebuild/B03/D/review.txt."
+        "page": "B03_three_tabs_desktop_mobile_header_public_trace_images_and_screenshots",
+        "sourceRead": "1376 cues, 55 speech intervals, 313 events. Step 48 and 54 notation checked, sensitive details obscured in published panels. See visual-rebuild/B03/D/review.txt. 8 classroom screenshots from the official recording."
       },
       "lec13": {
         "kind": "official",
@@ -439,8 +443,8 @@
         "draft": "chronological_paraphrase_and_90_trace_panels",
         "materials": "editorial_Common_Crawl_WARC_1_1_and_Gopher_v2",
         "video": "verified_header_accepted_captions_fully_read_not_audio_verified",
-        "page": "B04_three_tabs_desktop_mobile_header_no_originals_fallback_checked",
-        "sourceRead": "1419 cues; 21 internal gaps over 2s; 489 events, 18 pictures across 17 events. April 2026 archive compared with classroom and handout. See visual-rebuild/B04/A/review.txt."
+        "page": "B04_three_tabs_desktop_mobile_header_public_trace_images_and_screenshots",
+        "sourceRead": "1419 cues; 21 internal gaps over 2s; 489 events, 18 pictures across 17 events. April 2026 archive compared with classroom and handout. See visual-rebuild/B04/A/review.txt. 2 classroom screenshots from the official recording."
       },
       "lec14": {
         "kind": "official",
@@ -449,8 +453,8 @@
         "draft": "chronological_paraphrase_and_82_trace_panels",
         "materials": "FineWeb_v2_and_DCLM_v4_licensed_core_translations_and_diagrams",
         "video": "verified_header_new_tab_and_captions_fully_read_not_audio_verified",
-        "page": "B04_three_tabs_desktop_mobile_header_no_originals_fallback_checked",
-        "sourceRead": "1448 cues; 36 internal gaps over 2s; 406 events. Core translations retained in order. See visual-rebuild/B04/B/review.txt and lec14-translation-ordered.json."
+        "page": "B04_three_tabs_desktop_mobile_header_public_trace_images_and_screenshots",
+        "sourceRead": "1448 cues; 36 internal gaps over 2s; 406 events. Core translations retained in order. See visual-rebuild/B04/B/review.txt and lec14-translation-ordered.json. 3 classroom screenshots from the official recording."
       },
       "ext13": {
         "kind": "editorial_extension",
@@ -515,8 +519,8 @@
         "draft": "chronological_paraphrase_and_62_trace_cards",
         "materials": "CLIP_v1_independent_core_and_LLaVA_v2_authorized_core_translation_retained",
         "video": "verified_header_accepted_captions_fully_read_not_audio_verified",
-        "page": "B05_three_tabs_desktop_mobile_header_no_originals_fallback_checked",
-        "sourceRead": "1264 cues, 72 sections, 29 internal gaps over 2s. 235 trace events including 32 image events. LLaVA v2 Tables 2 and 14 and Qwen2-VL v2 section 2.1 checked. See visual-rebuild/B05/A/review.txt."
+        "page": "B05_three_tabs_desktop_mobile_header_public_trace_images_and_screenshots",
+        "sourceRead": "1264 cues, 72 sections, 29 internal gaps over 2s. 235 trace events including 32 image events. LLaVA v2 Tables 2 and 14 and Qwen2-VL v2 section 2.1 checked. See visual-rebuild/B05/A/review.txt. 1 classroom screenshot from the official recording."
       },
       "ext15": {
         "kind": "editorial_extension",
@@ -529,23 +533,23 @@
       },
       "lec18": {
         "kind": "official_guest",
-        "metadata": "2026-12-30_official_source_recheck_completed",
+        "metadata": "2026-12-31_official_source_recheck_completed",
         "notes": "not_created_missing_classroom_source",
         "draft": "not_created_missing_classroom_source",
         "materials": "no_reliable_guest_reading_identified",
         "video": "no_verified_Spring_2026_recording",
         "page": "no_unverified_video_header_or_placeholder_body",
-        "sourceRead": "2026-12-30: checked all 19 course rows, 425 paths in the complete official tree, all 18 Stanford Online entries and the Dan Fu watch page. See sources/visual-rebuild/guest-recheck.json."
+        "sourceRead": "2026-12-31: rechecked the course schedule, the unchanged official lecture tree and all 18 rendered Stanford Online playlist entries. No verified Spring 2026 recording or handout for Daniel Selsam. See sources/visual-rebuild/guest-recheck.json and sources/visual-rebuild/classroom-publication/playlist.json."
       },
       "lec19": {
         "kind": "official_guest",
         "metadata": "official_identity_and_full_caption_topic_checked",
         "notes": "visual_rebuild_B05_accepted",
-        "draft": "chronological_paraphrase_and_94_timed_classroom_previews_no_official_handout",
+        "draft": "chronological_paraphrase_and_98_timed_classroom_screenshots_no_official_handout",
         "materials": "editorial_CPD_Preble_v2_Megakernel_and_Parcae_v1_readings",
         "video": "verified_header_71:40_actual_new_tab_accepted_captions_fully_read_not_audio_verified",
-        "page": "B05_three_tabs_desktop_mobile_header_no_originals_fallback_checked",
-        "sourceRead": "1533 cues, 69 sections, 19 internal gaps over 2s. Main independently sampled 481 cues and checked all 94 chosen previews against the official video at nominal sample times. Parcae v1 and injection code checked, no model run. See visual-rebuild/B05/B/review.txt."
+        "page": "B05_three_tabs_desktop_mobile_header_public_classroom_screenshots",
+        "sourceRead": "1533 cues, 69 sections, 19 internal gaps over 2s. All 94 preview positions matched to decoded 1920 × 1080 frames; 4 additional frames show short intermediate states. Screen annotations distinguish the CPD chart and Parcae slides from the reports and paper. See visual-rebuild/B05/B/review.txt and visual-rebuild/classroom-publication/acceptance.json."
       }
     },
     "labs": {
@@ -615,8 +619,8 @@
     {
       "id": "lec18-recording",
       "scope": "lec18",
-      "detail": "2026-12-30 当季课表第 18 讲只列 Daniel Selsam 和日期。Stanford Online 的 18 条公开视频为 L01–17 及 Dan Fu 的 L19；定向补查也未找到对应课堂。主题、ID、时长和字幕未知，不用其他讲次或年份替代。",
-      "evidence": "visual-rebuild/guest-recheck.json"
+      "detail": "2026-12-31 当季课表第 18 讲只列 Daniel Selsam 和日期。Stanford Online 的 18 条公开视频为 L01–17 及 Dan Fu 的 L19；定向补查也未找到对应课堂。主题、ID、时长和字幕未知，不用其他讲次或年份替代。",
+      "evidence": "visual-rebuild/guest-recheck.json;visual-rebuild/classroom-publication/playlist.json"
     },
     {
       "id": "guest-handouts",
@@ -631,8 +635,8 @@
     },
     {
       "id": "reading-and-assets",
-      "detail": "18 条已发布录像的字幕按时序核读；画面取自正式讲义或当季原站的抽样预览，不等于逐帧通看或逐句听校。抽样之间的切换时间未知，无字幕处不推断静音。16 篇论文按登记的核心范围与选读处理，不称整篇精读。未取得公开授权的课件与预览、模型和数据不随站点发布。",
-      "evidence": "visual-rebuild/classroom-coverage.json;visual-rebuild/B05/lec19-preview-pairs.json;reading-map.json"
+      "detail": "18 条已发布录像的字幕按时序核读；讲义图按官方页码或程序事件定位，课堂截图取自当季原片。仅抽样核对画面，未逐帧通看或逐句听校。画面时间不等于首次切换时间，无字幕处不推断静音。16 篇论文按登记范围阅读，不称全部全文精读。",
+      "evidence": "visual-rebuild/classroom-coverage.json;visual-rebuild/B05/lec19-preview-pairs.json;reading-map.json;visual-rebuild/classroom-publication/acceptance.json"
     },
     {
       "id": "post-term-lecture-revision",
@@ -671,8 +675,8 @@
     },
     {
       "id": "source-backup-boundary",
-      "detail": "公开版随译稿提供 8 讲的 496 张 PPT 页图。原始 PDF、程序讲义原图、字幕、录像预览及审阅记录不随站点发布。",
-      "evidence": "P1-REVIEW.txt"
+      "detail": "公开译稿含 496 张课件页、552 张程序讲义图、32 张据事件重绘的图与 132 张原片截图。原始 PDF、执行记录文件、整部录像、字幕、预览缩略图、模型、数据和本机审阅材料不随站点发布。",
+      "evidence": "P1-REVIEW.txt;visual-rebuild/ppt-publication/acceptance.json;visual-rebuild/classroom-publication/acceptance.json"
     }
   ],
   "p8Verification": {

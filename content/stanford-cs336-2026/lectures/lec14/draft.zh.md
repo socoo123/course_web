@@ -2,8 +2,8 @@
 title: 过滤、去重、混合与合成数据 · 课堂译述
 source: Percy Liang · Stanford CS336 Spring 2026 · Lecture 14: Data · 2026 年 5 月 13 日课表
 video: Stanford Online · 5sxHosTLPF8 · 84:46
-license: 录像、字幕、讲义及所引图表归各自权利人。英文讲义图及事件选段仅供本地自学，不随公开页分发。
-status: 据 1,448 条英文字幕按时间逐段译述，非逐字翻译。讲述与每 10 秒抽样的预览分别定位；没有核音。
+license: 中文为课堂译述，非逐字翻译。录像与字幕来自 Stanford Online；课程讲义和所引图表归各自权利人。
+status: 据 1,448 条英文字幕按时间逐段译述，非逐字翻译。讲述、十秒预览和原片截图分别定位；没有核音。
 ---
 
 # 从抓来的网页到训练时读到的那一条
@@ -17,9 +17,8 @@ main > .max-w-prose:has(.rag-ppt) {max-width:54rem}
 .reading .rag-pair .study-figure {margin:0}
 .reading .rag-pair .figure-open img {width:100%; height:auto; max-height:none; border:1px solid rgb(var(--line)); border-radius:6px}
 .rag-pair .figure-open:focus-visible {outline:2px solid rgb(var(--course)); outline-offset:3px}
-.rag-pair .figure-open > span, .rag-pair .study-figure:has(img[src^="assets/slides.local/"]) {display:none}
-.rag-pair header:has(.figure-open img:not([src^="assets/slides.local/"])) > span {display:none}
-.rag-pair header:has(.figure-open img:not([src^="assets/slides.local/"])) > div::after {content:"点图放大"; margin-left:auto; color:rgb(var(--course))}
+.rag-pair .figure-open > span, .rag-pair header:has(.figure-open) > span {display:none}
+.rag-pair header:has(.figure-open) > div::after {content:"点图放大"; margin-left:auto; color:rgb(var(--course))}
 .reading .rag-pair > div,
 .reading .rag-ppt .slide-copy > :not(.rag-pair) {margin-block:0; padding:.45em 1em; border-inline-start:3px solid rgb(var(--course) / .6); background:rgb(var(--course) / .05)}
 .reading .rag-pair > div {padding-top:.75em}
@@ -40,8 +39,8 @@ main > .max-w-prose:has(.rag-ppt) {max-width:54rem}
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="raw-trace" title="事件选段 · step 7 · 同一批内容，三种形态"><img src="assets/slides.local/s007.webp" width="1600" height="576" alt="事件选段 · main 第 19 行。同一批内容，三种形态。以 GitHub 为例：在线服务、归档或抓取结果、加工后的 The Stack，分处三个环节。接下来先看预训练材料如何加工，再看中期训练和监督微调的合成例子。" /></figure>
-<span>同一批内容，三种形态 · main</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_14&amp;step=7" title="新标签打开官网讲义，第 7 号事件（从 0 起）">step 7 · L19</a><span>预览约 <time class="recording">01:10</time> · 开场的两段提纲</span></div></header>
+<figure class="diagram" id="raw-trace" title="事件选段 · step 7 · 同一批内容，三种形态"><img src="assets/trace/cs336-14-s007.webp" width="1600" height="576" alt="事件选段 · main 第 19 行。同一批内容，三种形态。以 GitHub 为例：在线服务、归档或抓取结果、加工后的 The Stack，分处三个环节。接下来先看预训练材料如何加工，再看中期训练和监督微调的合成例子。" /></figure>
+<span>同一批内容，三种形态 · main</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_14&amp;step=7" title="新标签打开官网讲义，第 7 号事件（从 0 起）">step 7 · L19</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=5sxHosTLPF8&amp;t=70" title="从 01:10 打开原片（新标签页，原站可能有声音）" aria-label="从 01:10 打开原片（新标签页，原站可能有声音）"><time>01:10</time></a> · 开场的两段提纲</span></div></header>
 <div>
 <h4 id="raw-title">同一批内容，三种形态</h4>
 <p>以 GitHub 为例：在线服务、归档或抓取结果、加工后的 The Stack，分处三个环节。接下来先看预训练材料如何加工，再看中期训练和监督微调的合成例子。</p>
@@ -52,7 +51,7 @@ main > .max-w-prose:has(.rag-ppt) {max-width:54rem}
 
 服务上的东西得有人导出，或者你去爬。拿到以后还得加工。上次也谈了服务条款和版权，要考虑许可，或者是否有合理使用的依据。光把数据拿到手就有这么多事情。今天更集中地看接下来的流水线：先变换，再过滤、去重、混合。最后留点时间说后训练，尤其是现在大家怎么用合成数据。前面大部分时间，请先想着预训练这件事。
 
-> **对照方法**　小节时间跟着讲述走。下方小字是编者译注；点 step 打开学校的可执行讲义，编号从 0 起，L 后是对应源码行。事件选段把相邻的文字、代码和变量排在一起，浅黄标出定位行，浅绿是记录里的变量值，小数酌情舍入。预览时间只表示那一帧能辨认所说的内容，不表示点到了哪一行。讲义图不是录像截图。
+> **对照方法**　小节时间跟着讲述走。下方小字是编者译注；点 step 打开学校的可执行讲义，编号从 0 起，L 后是对应源码行。事件选段把相邻的文字、代码和变量排在一起，浅黄标出定位行，浅绿是记录里的变量值，小数酌情舍入。预览时间只表示那一帧能辨认所说的内容，不表示点到了哪一行。标有 step 的是讲义图；标有“课堂截图”的是原片中的实际窗口。
 
 ### 01:17–03:10　把一棵树压成一行
 
@@ -62,8 +61,8 @@ main > .max-w-prose:has(.rag-ppt) {max-width:54rem}
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="html-trace" title="事件选段 · step 15 · 主体之外的东西要不要留下"><img src="assets/slides.local/s015.webp" width="1600" height="468" alt="事件选段 · transformation 第 46 行。主体之外的东西要不要留下。页眉、页脚、菜单和广告常被当作模板删去。HTML 原本有层次，渲染后还有相对位置，最后却要交出一条按先后排列的 token 序列。" /></figure>
-<span>主体之外的东西要不要留下 · transformation</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_14&amp;step=15" title="新标签打开官网讲义，第 15 号事件（从 0 起）">step 15 · L46</a><span>预览约 <time class="recording">02:50</time> · 线性化一行</span></div></header>
+<figure class="diagram" id="html-trace" title="事件选段 · step 15 · 主体之外的东西要不要留下"><img src="assets/trace/cs336-14-s015.webp" width="1600" height="468" alt="事件选段 · transformation 第 46 行。主体之外的东西要不要留下。页眉、页脚、菜单和广告常被当作模板删去。HTML 原本有层次，渲染后还有相对位置，最后却要交出一条按先后排列的 token 序列。" /></figure>
+<span>主体之外的东西要不要留下 · transformation</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_14&amp;step=15" title="新标签打开官网讲义，第 15 号事件（从 0 起）">step 15 · L46</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=5sxHosTLPF8&amp;t=170" title="从 02:50 打开原片（新标签页，原站可能有声音）" aria-label="从 02:50 打开原片（新标签页，原站可能有声音）"><time>02:50</time></a> · 线性化一行</span></div></header>
 <div>
 <h4 id="html-title">主体之外的东西要不要留下</h4>
 <p>页眉、页脚、菜单和广告常被当作模板删去。HTML 原本有层次，渲染后还有相对位置，最后却要交出一条按先后排列的 token 序列。</p>
@@ -84,8 +83,8 @@ main > .max-w-prose:has(.rag-ppt) {max-width:54rem}
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="tools-trace" title="事件选段 · step 16 · 有规则也要检查错例"><img src="assets/slides.local/s016.webp" width="1600" height="360" alt="事件选段 · transformation 第 47 行。有规则也要检查错例。讲义列出 trafilatura、resiliparse、jusText 和 lynx。下一张表只比较前两种提取器和现成的 WET 文本，不是对四个工具同时排名。" /></figure>
-<span>有规则也要检查错例 · transformation</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_14&amp;step=16" title="新标签打开官网讲义，第 16 号事件（从 0 起）">step 16 · L47</a><span>预览约 <time class="recording">03:20</time> · 提取工具一行</span></div></header>
+<figure class="diagram" id="tools-trace" title="事件选段 · step 16 · 有规则也要检查错例"><img src="assets/trace/cs336-14-s016.webp" width="1600" height="360" alt="事件选段 · transformation 第 47 行。有规则也要检查错例。讲义列出 trafilatura、resiliparse、jusText 和 lynx。下一张表只比较前两种提取器和现成的 WET 文本，不是对四个工具同时排名。" /></figure>
+<span>有规则也要检查错例 · transformation</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_14&amp;step=16" title="新标签打开官网讲义，第 16 号事件（从 0 起）">step 16 · L47</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=5sxHosTLPF8&amp;t=200" title="从 03:20 打开原片（新标签页，原站可能有声音）" aria-label="从 03:20 打开原片（新标签页，原站可能有声音）"><time>03:20</time></a> · 提取工具一行</span></div></header>
 <div>
 <h4 id="tools-title">有规则也要检查错例</h4>
 <p>讲义列出 trafilatura、resiliparse、jusText 和 lynx。下一张表只比较前两种提取器和现成的 WET 文本，不是对四个工具同时排名。</p>
@@ -100,8 +99,8 @@ main > .max-w-prose:has(.rag-ppt) {max-width:54rem}
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="wet-trace" title="讲义原图 · step 18 · 先决定看哪一列"><img src="assets/slides.local/s018.webp" width="1240" height="529" alt="讲义原图 · transformation 第 49 行。先决定看哪一列。WET 的 CORE 和 EXTENDED 是 20.7、12.2。trafilatura 的 CORE 为 24.5，略高于 resiliparse 的 24.1；换到 EXTENDED，resiliparse 以 13.4 高于 12.5。这里比较的是用提取结果训练出的模型。" /></figure>
-<span>先决定看哪一列 · transformation</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_14&amp;step=18" title="新标签打开官网讲义，第 18 号事件（从 0 起）">step 18 · L49</a><span>预览约 <time class="recording">04:10</time> · 三行提取结果</span></div></header>
+<figure class="diagram" id="wet-trace" title="讲义原图 · step 18 · 先决定看哪一列"><img src="assets/trace/cs336-14-s018.webp" width="1240" height="529" alt="讲义原图 · transformation 第 49 行。先决定看哪一列。WET 的 CORE 和 EXTENDED 是 20.7、12.2。trafilatura 的 CORE 为 24.5，略高于 resiliparse 的 24.1；换到 EXTENDED，resiliparse 以 13.4 高于 12.5。这里比较的是用提取结果训练出的模型。" /></figure>
+<span>先决定看哪一列 · transformation</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_14&amp;step=18" title="新标签打开官网讲义，第 18 号事件（从 0 起）">step 18 · L49</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=5sxHosTLPF8&amp;t=250" title="从 04:10 打开原片（新标签页，原站可能有声音）" aria-label="从 04:10 打开原片（新标签页，原站可能有声音）"><time>04:10</time></a> · 三行提取结果</span></div></header>
 <div>
 <h4 id="wet-title">先决定看哪一列</h4>
 <p>WET 的 CORE 和 EXTENDED 是 20.7、12.2。trafilatura 的 CORE 为 24.5，略高于 resiliparse 的 24.1；换到 EXTENDED，resiliparse 以 13.4 高于 12.5。这里比较的是用提取结果训练出的模型。</p>
@@ -120,8 +119,8 @@ main > .max-w-prose:has(.rag-ppt) {max-width:54rem}
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="pdf-trace" title="讲义原图 · step 20 · 标题、横线、两栏和一幅图"><img src="assets/slides.local/s020.webp" width="1468" height="908" alt="讲义原图 · transformation 第 52 行。标题、横线、两栏和一幅图。左侧有字体资源、坐标和绘制指令；沿线到右侧，视觉标题靠字号和位置辨认，两栏文字要重新判断顺序，图注与图的关系还要从距离推断。" /></figure>
-<span>标题、横线、两栏和一幅图 · transformation</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_14&amp;step=20" title="新标签打开官网讲义，第 20 号事件（从 0 起）">step 20 · L52</a><span>预览约 <time class="recording">04:40</time> · 绘制指令和双栏页面</span></div></header>
+<figure class="diagram" id="pdf-trace" title="讲义原图 · step 20 · 标题、横线、两栏和一幅图"><img src="assets/trace/cs336-14-s020.webp" width="1468" height="908" alt="讲义原图 · transformation 第 52 行。标题、横线、两栏和一幅图。左侧有字体资源、坐标和绘制指令；沿线到右侧，视觉标题靠字号和位置辨认，两栏文字要重新判断顺序，图注与图的关系还要从距离推断。" /></figure>
+<span>标题、横线、两栏和一幅图 · transformation</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_14&amp;step=20" title="新标签打开官网讲义，第 20 号事件（从 0 起）">step 20 · L52</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=5sxHosTLPF8&amp;t=280" title="从 04:40 打开原片（新标签页，原站可能有声音）" aria-label="从 04:40 打开原片（新标签页，原站可能有声音）"><time>04:40</time></a> · 绘制指令和双栏页面</span></div></header>
 <div>
 <h4 id="pdf-title">标题、横线、两栏和一幅图</h4>
 <p>左侧有字体资源、坐标和绘制指令；沿线到右侧，视觉标题靠字号和位置辨认，两栏文字要重新判断顺序，图注与图的关系还要从距离推断。</p>
@@ -138,8 +137,8 @@ main > .max-w-prose:has(.rag-ppt) {max-width:54rem}
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="ocr-trace" title="事件选段 · step 23 · 从补齐原件到恢复文字"><img src="assets/slides.local/s023.webp" width="1600" height="414" alt="事件选段 · transformation 第 55 行。从补齐原件到恢复文字。讲义并列 RolmOCR 这类视觉语言模型方案与 Docling，还要解决吞吐、清理和过滤。拿到字符之后，原来的版面关系可能已经丢了。" /></figure>
-<span>从补齐原件到恢复文字 · transformation</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_14&amp;step=23" title="新标签打开官网讲义，第 23 号事件（从 0 起）">step 23 · L55</a><span>预览约 <time class="recording">05:30</time> · 重新抓取和识别步骤</span></div></header>
+<figure class="diagram" id="ocr-trace" title="事件选段 · step 23 · 从补齐原件到恢复文字"><img src="assets/trace/cs336-14-s023.webp" width="1600" height="414" alt="事件选段 · transformation 第 55 行。从补齐原件到恢复文字。讲义并列 RolmOCR 这类视觉语言模型方案与 Docling，还要解决吞吐、清理和过滤。拿到字符之后，原来的版面关系可能已经丢了。" /></figure>
+<span>从补齐原件到恢复文字 · transformation</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_14&amp;step=23" title="新标签打开官网讲义，第 23 号事件（从 0 起）">step 23 · L55</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=5sxHosTLPF8&amp;t=330" title="从 05:30 打开原片（新标签页，原站可能有声音）" aria-label="从 05:30 打开原片（新标签页，原站可能有声音）"><time>05:30</time></a> · 重新抓取和识别步骤</span></div></header>
 <div>
 <h4 id="ocr-title">从补齐原件到恢复文字</h4>
 <p>讲义并列 RolmOCR 这类视觉语言模型方案与 Docling，还要解决吞吐、清理和过滤。拿到字符之后，原来的版面关系可能已经丢了。</p>
@@ -162,8 +161,8 @@ main > .max-w-prose:has(.rag-ppt) {max-width:54rem}
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="target-trace" title="讲义原图 · step 31 · 为什么目标样本画在圈外"><img src="assets/slides.local/s031.webp" width="1711" height="1001" alt="讲义原图 · filtering 第 63 行。为什么目标样本画在圈外。右边是拿来示范的 T，左边的大圈是要遍历的 R。想带走的是大圈里面新找到的 T′，不只是把那几篇示范文章原样找回来。" /></figure>
-<span>为什么目标样本画在圈外 · filtering</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_14&amp;step=31" title="新标签打开官网讲义，第 31 号事件（从 0 起）">step 31 · L63</a><span>预览约 <time class="recording">07:20</time> · 两个椭圆和原始池内的子集</span></div></header>
+<figure class="diagram" id="target-trace" title="讲义原图 · step 31 · 为什么目标样本画在圈外"><img src="assets/trace/cs336-14-s031.webp" width="1711" height="1001" alt="讲义原图 · filtering 第 63 行。为什么目标样本画在圈外。右边是拿来示范的 T，左边的大圈是要遍历的 R。想带走的是大圈里面新找到的 T′，不只是把那几篇示范文章原样找回来。" /></figure>
+<span>为什么目标样本画在圈外 · filtering</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_14&amp;step=31" title="新标签打开官网讲义，第 31 号事件（从 0 起）">step 31 · L63</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=5sxHosTLPF8&amp;t=440" title="从 07:20 打开原片（新标签页，原站可能有声音）" aria-label="从 07:20 打开原片（新标签页，原站可能有声音）"><time>07:20</time></a> · 两个椭圆和原始池内的子集</span></div></header>
 <div>
 <h4 id="target-title">为什么目标样本画在圈外</h4>
 <p>右边是拿来示范的 T，左边的大圈是要遍历的 R。想带走的是大圈里面新找到的 T′，不只是把那几篇示范文章原样找回来。</p>
@@ -182,8 +181,8 @@ main > .max-w-prose:has(.rag-ppt) {max-width:54rem}
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="speed-trace" title="事件选段 · step 38 · 省的是训练，不是遍历"><img src="assets/slides.local/s038.webp" width="1600" height="522" alt="事件选段 · filtering 第 72 行。省的是训练，不是遍历。语言、质量和毒性是不同的标签。最后只留很少一部分时，评分开销仍按整个原始池计算，不能只算留下来的部分。" /></figure>
-<span>省的是训练，不是遍历 · filtering</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_14&amp;step=38" title="新标签打开官网讲义，第 38 号事件（从 0 起）">step 38 · L72</a><span>预览约 <time class="recording">08:40</time> · 泛化与速度两行</span></div></header>
+<figure class="diagram" id="speed-trace" title="事件选段 · step 38 · 省的是训练，不是遍历"><img src="assets/trace/cs336-14-s038.webp" width="1600" height="522" alt="事件选段 · filtering 第 72 行。省的是训练，不是遍历。语言、质量和毒性是不同的标签。最后只留很少一部分时，评分开销仍按整个原始池计算，不能只算留下来的部分。" /></figure>
+<span>省的是训练，不是遍历 · filtering</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_14&amp;step=38" title="新标签打开官网讲义，第 38 号事件（从 0 起）">step 38 · L72</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=5sxHosTLPF8&amp;t=520" title="从 08:40 打开原片（新标签页，原站可能有声音）" aria-label="从 08:40 打开原片（新标签页，原站可能有声音）"><time>08:40</time></a> · 泛化与速度两行</span></div></header>
 <div>
 <h4 id="speed-title">省的是训练，不是遍历</h4>
 <p>语言、质量和毒性是不同的标签。最后只留很少一部分时，评分开销仍按整个原始池计算，不能只算留下来的部分。</p>
@@ -202,8 +201,8 @@ main > .max-w-prose:has(.rag-ppt) {max-width:54rem}
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="score-trace" title="事件选段 · step 46 · 两个概率问的不是同一句话"><img src="assets/slides.local/s046.webp" width="1600" height="522" alt="事件选段 · filtering 第 83 行。两个概率问的不是同一句话。生成模型看目标分布给文章多大概率；分类器看给定文章时属于目标类的分数。分数和最终保留动作是两层，后者还可以掷一次随机数。" /></figure>
-<span>两个概率问的不是同一句话 · filtering</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_14&amp;step=46" title="新标签打开官网讲义，第 46 号事件（从 0 起）">step 46 · L83</a><span>预览约 <time class="recording">10:30</time> · 两类模型与保留规则</span></div></header>
+<figure class="diagram" id="score-trace" title="事件选段 · step 46 · 两个概率问的不是同一句话"><img src="assets/trace/cs336-14-s046.webp" width="1600" height="522" alt="事件选段 · filtering 第 83 行。两个概率问的不是同一句话。生成模型看目标分布给文章多大概率；分类器看给定文章时属于目标类的分数。分数和最终保留动作是两层，后者还可以掷一次随机数。" /></figure>
+<span>两个概率问的不是同一句话 · filtering</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_14&amp;step=46" title="新标签打开官网讲义，第 46 号事件（从 0 起）">step 46 · L83</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=5sxHosTLPF8&amp;t=630" title="从 10:30 打开原片（新标签页，原站可能有声音）" aria-label="从 10:30 打开原片（新标签页，原站可能有声音）"><time>10:30</time></a> · 两类模型与保留规则</span></div></header>
 <div>
 <h4 id="score-title">两个概率问的不是同一句话</h4>
 <p>生成模型看目标分布给文章多大概率；分类器看给定文章时属于目标类的分数。分数和最终保留动作是两层，后者还可以掷一次随机数。</p>
@@ -220,8 +219,8 @@ main > .max-w-prose:has(.rag-ppt) {max-width:54rem}
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="learned-trace" title="事件选段 · step 49 · 这里比较的是学习式质量筛选"><img src="assets/slides.local/s049.webp" width="1600" height="360" alt="事件选段 · filtering 第 87 行。这里比较的是学习式质量筛选。第一类例子包括 C4、Gopher、RefinedWeb、基础 FineWeb 和 Dolma；另一类列出 GPT-3、LLaMA、DCLM。前者仍可以有语言识别等模型，基础 FineWeb 与另加教育筛选的 FineWeb-Edu 也要分开。" /></figure>
-<span>这里比较的是学习式质量筛选 · filtering</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_14&amp;step=49" title="新标签打开官网讲义，第 49 号事件（从 0 起）">step 49 · L87</a><span>预览约 <time class="recording">11:10</time> · 两组语料名单</span></div></header>
+<figure class="diagram" id="learned-trace" title="事件选段 · step 49 · 这里比较的是学习式质量筛选"><img src="assets/trace/cs336-14-s049.webp" width="1600" height="360" alt="事件选段 · filtering 第 87 行。这里比较的是学习式质量筛选。第一类例子包括 C4、Gopher、RefinedWeb、基础 FineWeb 和 Dolma；另一类列出 GPT-3、LLaMA、DCLM。前者仍可以有语言识别等模型，基础 FineWeb 与另加教育筛选的 FineWeb-Edu 也要分开。" /></figure>
+<span>这里比较的是学习式质量筛选 · filtering</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_14&amp;step=49" title="新标签打开官网讲义，第 49 号事件（从 0 起）">step 49 · L87</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=5sxHosTLPF8&amp;t=670" title="从 11:10 打开原片（新标签页，原站可能有声音）" aria-label="从 11:10 打开原片（新标签页，原站可能有声音）"><time>11:10</time></a> · 两组语料名单</span></div></header>
 <div>
 <h4 id="learned-title">这里比较的是学习式质量筛选</h4>
 <p>第一类例子包括 C4、Gopher、RefinedWeb、基础 FineWeb 和 Dolma；另一类列出 GPT-3、LLaMA、DCLM。前者仍可以有语言识别等模型，基础 FineWeb 与另加教育筛选的 FineWeb-Edu 也要分开。</p>
@@ -240,8 +239,8 @@ main > .max-w-prose:has(.rag-ppt) {max-width:54rem}
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="language-trace" title="事件选段 · step 55 · 把语种识别当第一道门"><img src="assets/slides.local/s055.webp" width="1600" height="522" alt="事件选段 · filtering 第 94 行。把语种识别当第一道门。讲义举 Wikipedia、翻译例句站 Tatoeba 和东南欧新闻 SETimes。这里的 176 是可识别语种数，不是某一语种的判定标准。" /></figure>
-<span>把语种识别当第一道门 · filtering</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_14&amp;step=55" title="新标签打开官网讲义，第 55 号事件（从 0 起）">step 55 · L94</a><span>预览约 <time class="recording">12:10</time> · 多语训练站点</span></div></header>
+<figure class="diagram" id="language-trace" title="事件选段 · step 55 · 把语种识别当第一道门"><img src="assets/trace/cs336-14-s055.webp" width="1600" height="522" alt="事件选段 · filtering 第 94 行。把语种识别当第一道门。讲义举 Wikipedia、翻译例句站 Tatoeba 和东南欧新闻 SETimes。这里的 176 是可识别语种数，不是某一语种的判定标准。" /></figure>
+<span>把语种识别当第一道门 · filtering</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_14&amp;step=55" title="新标签打开官网讲义，第 55 号事件（从 0 起）">step 55 · L94</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=5sxHosTLPF8&amp;t=730" title="从 12:10 打开原片（新标签页，原站可能有声音）" aria-label="从 12:10 打开原片（新标签页，原站可能有声音）"><time>12:10</time></a> · 多语训练站点</span></div></header>
 <div>
 <h4 id="language-title">把语种识别当第一道门</h4>
 <p>讲义举 Wikipedia、翻译例句站 Tatoeba 和东南欧新闻 SETimes。这里的 176 是可识别语种数，不是某一语种的判定标准。</p>
@@ -256,8 +255,8 @@ main > .max-w-prose:has(.rag-ppt) {max-width:54rem}
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="lang-bar-trace" title="事件选段 · step 56 · 0.5 是分类分数的门槛"><img src="assets/slides.local/s056.webp" width="1600" height="360" alt="事件选段 · filtering 第 95 行。0.5 是分类分数的门槛。讲义给的 Dolma 例子保留英语分数至少 0.5 的页面。它没说只要一半单词是英语就保留；别把分类器的输出换成数词的比例。" /></figure>
-<span>0.5 是分类分数的门槛 · filtering</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_14&amp;step=56" title="新标签打开官网讲义，第 56 号事件（从 0 起）">step 56 · L95</a><span>预览约 <time class="recording">12:40</time> · Dolma 的分数条件</span></div></header>
+<figure class="diagram" id="lang-bar-trace" title="事件选段 · step 56 · 0.5 是分类分数的门槛"><img src="assets/trace/cs336-14-s056.webp" width="1600" height="360" alt="事件选段 · filtering 第 95 行。0.5 是分类分数的门槛。讲义给的 Dolma 例子保留英语分数至少 0.5 的页面。它没说只要一半单词是英语就保留；别把分类器的输出换成数词的比例。" /></figure>
+<span>0.5 是分类分数的门槛 · filtering</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_14&amp;step=56" title="新标签打开官网讲义，第 56 号事件（从 0 起）">step 56 · L95</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=5sxHosTLPF8&amp;t=760" title="从 12:40 打开原片（新标签页，原站可能有声音）" aria-label="从 12:40 打开原片（新标签页，原站可能有声音）"><time>12:40</time></a> · Dolma 的分数条件</span></div></header>
 <div>
 <h4 id="lang-bar-title">0.5 是分类分数的门槛</h4>
 <p>讲义给的 Dolma 例子保留英语分数至少 0.5 的页面。它没说只要一半单词是英语就保留；别把分类器的输出换成数词的比例。</p>
@@ -274,8 +273,8 @@ main > .max-w-prose:has(.rag-ppt) {max-width:54rem}
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="math-trace" title="事件选段 · step 61 · 先问有没有额外的数学证据"><img src="assets/slides.local/s061.webp" width="1600" height="576" alt="事件选段 · filtering 第 101 行。先问有没有额外的数学证据。固定讲义列出 KenLM 困惑度低于 15,000；fastText 一行分别写 0.17 和 0.8。讲者用是否出现 LaTeX 解释两档：已有线索时，额外要求较低。" /></figure>
-<span>先问有没有额外的数学证据 · filtering</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_14&amp;step=61" title="新标签打开官网讲义，第 61 号事件（从 0 起）">step 61 · L101</a><span>预览约 <time class="recording">13:50</time> · 数学分类器的两道门槛</span></div></header>
+<figure class="diagram" id="math-trace" title="事件选段 · step 61 · 先问有没有额外的数学证据"><img src="assets/trace/cs336-14-s061.webp" width="1600" height="576" alt="事件选段 · filtering 第 101 行。先问有没有额外的数学证据。固定讲义列出 KenLM 困惑度低于 15,000；fastText 一行分别写 0.17 和 0.8。讲者用是否出现 LaTeX 解释两档：已有线索时，额外要求较低。" /></figure>
+<span>先问有没有额外的数学证据 · filtering</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_14&amp;step=61" title="新标签打开官网讲义，第 61 号事件（从 0 起）">step 61 · L101</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=5sxHosTLPF8&amp;t=830" title="从 13:50 打开原片（新标签页，原站可能有声音）" aria-label="从 13:50 打开原片（新标签页，原站可能有声音）"><time>13:50</time></a> · 数学分类器的两道门槛</span></div></header>
 <div>
 <h4 id="math-title">先问有没有额外的数学证据</h4>
 <p>固定讲义列出 KenLM 困惑度低于 15,000；fastText 一行分别写 0.17 和 0.8。讲者用是否出现 LaTeX 解释两档：已有线索时，额外要求较低。</p>
@@ -296,8 +295,8 @@ main > .max-w-prose:has(.rag-ppt) {max-width:54rem}
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="gpt-trace" title="事件选段 · step 67 · 分高可以更容易留下，不一定一刀切"><img src="assets/slides.local/s067.webp" width="1600" height="522" alt="事件选段 · filtering 第 108 行。分高可以更容易留下，不一定一刀切。固定讲义的正例列出 Wikipedia、WebText2、Books1、Books2，负例抽自 Common Crawl。后面的保留函数用随机抽样，不是把模型分数本身当保留概率。" /></figure>
-<span>分高可以更容易留下，不一定一刀切 · filtering</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_14&amp;step=67" title="新标签打开官网讲义，第 67 号事件（从 0 起）">step 67 · L108</a><span>预览约 <time class="recording">14:40</time> · GPT-3 正负例和打分步骤</span></div></header>
+<figure class="diagram" id="gpt-trace" title="事件选段 · step 67 · 分高可以更容易留下，不一定一刀切"><img src="assets/trace/cs336-14-s067.webp" width="1600" height="522" alt="事件选段 · filtering 第 108 行。分高可以更容易留下，不一定一刀切。固定讲义的正例列出 Wikipedia、WebText2、Books1、Books2，负例抽自 Common Crawl。后面的保留函数用随机抽样，不是把模型分数本身当保留概率。" /></figure>
+<span>分高可以更容易留下，不一定一刀切 · filtering</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_14&amp;step=67" title="新标签打开官网讲义，第 67 号事件（从 0 起）">step 67 · L108</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=5sxHosTLPF8&amp;t=880" title="从 14:40 打开原片（新标签页，原站可能有声音）" aria-label="从 14:40 打开原片（新标签页，原站可能有声音）"><time>14:40</time></a> · GPT-3 正负例和打分步骤</span></div></header>
 <div>
 <h4 id="gpt-title">分高可以更容易留下，不一定一刀切</h4>
 <p>固定讲义的正例列出 Wikipedia、WebText2、Books1、Books2，负例抽自 Common Crawl。后面的保留函数用随机抽样，不是把模型分数本身当保留概率。</p>
@@ -312,8 +311,8 @@ main > .max-w-prose:has(.rag-ppt) {max-width:54rem}
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="wiki-trace" title="事件选段 · step 70 · 沿引用走出百科"><img src="assets/slides.local/s070.webp" width="1600" height="360" alt="事件选段 · filtering 第 113 行。沿引用走出百科。从词条里的引用指向站外页面，把这些页面当正例，拿 Common Crawl 的样本作对照。问题已从“像不像百科”换成了“像不像百科会引用的网页”。" /></figure>
-<span>沿引用走出百科 · filtering</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_14&amp;step=70" title="新标签打开官网讲义，第 70 号事件（从 0 起）">step 70 · L113</a><span>预览约 <time class="recording">15:00</time> · LLaMA 与 RedPajama 的材料</span></div></header>
+<figure class="diagram" id="wiki-trace" title="事件选段 · step 70 · 沿引用走出百科"><img src="assets/trace/cs336-14-s070.webp" width="1600" height="360" alt="事件选段 · filtering 第 113 行。沿引用走出百科。从词条里的引用指向站外页面，把这些页面当正例，拿 Common Crawl 的样本作对照。问题已从“像不像百科”换成了“像不像百科会引用的网页”。" /></figure>
+<span>沿引用走出百科 · filtering</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_14&amp;step=70" title="新标签打开官网讲义，第 70 号事件（从 0 起）">step 70 · L113</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=5sxHosTLPF8&amp;t=900" title="从 15:00 打开原片（新标签页，原站可能有声音）" aria-label="从 15:00 打开原片（新标签页，原站可能有声音）"><time>15:00</time></a> · LLaMA 与 RedPajama 的材料</span></div></header>
 <div>
 <h4 id="wiki-title">沿引用走出百科</h4>
 <p>从词条里的引用指向站外页面，把这些页面当正例，拿 Common Crawl 的样本作对照。问题已从“像不像百科”换成了“像不像百科会引用的网页”。</p>
@@ -330,8 +329,8 @@ main > .max-w-prose:has(.rag-ppt) {max-width:54rem}
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="phi-target-trace" title="事件选段 · step 78 · 先让昂贵的模型标一小批"><img src="assets/slides.local/s078.webp" width="1600" height="414" alt="事件选段 · filtering 第 122 行。先让昂贵的模型标一小批。固定源码把 R 写作 The Stack 的 Python 子集。15:17–15:25 附近字幕的否定和连接关系不清，原料名称按讲义说明；没有据此断定讲者当时说了哪个连接词。" /></figure>
-<span>先让昂贵的模型标一小批 · filtering</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_14&amp;step=78" title="新标签打开官网讲义，第 78 号事件（从 0 起）">step 78 · L122</a><span>预览约 <time class="recording">15:50</time> · 三行原料、提示与目标集</span></div></header>
+<figure class="diagram" id="phi-target-trace" title="事件选段 · step 78 · 先让昂贵的模型标一小批"><img src="assets/trace/cs336-14-s078.webp" width="1600" height="414" alt="事件选段 · filtering 第 122 行。先让昂贵的模型标一小批。固定源码把 R 写作 The Stack 的 Python 子集。15:17–15:25 附近字幕的否定和连接关系不清，原料名称按讲义说明；没有据此断定讲者当时说了哪个连接词。" /></figure>
+<span>先让昂贵的模型标一小批 · filtering</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_14&amp;step=78" title="新标签打开官网讲义，第 78 号事件（从 0 起）">step 78 · L122</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=5sxHosTLPF8&amp;t=950" title="从 15:50 打开原片（新标签页，原站可能有声音）" aria-label="从 15:50 打开原片（新标签页，原站可能有声音）"><time>15:50</time></a> · 三行原料、提示与目标集</span></div></header>
 <div>
 <h4 id="phi-target-title">先让昂贵的模型标一小批</h4>
 <p>固定源码把 R 写作 The Stack 的 Python 子集。15:17–15:25 附近字幕的否定和连接关系不清，原料名称按讲义说明；没有据此断定讲者当时说了哪个连接词。</p>
@@ -346,8 +345,8 @@ main > .max-w-prose:has(.rag-ppt) {max-width:54rem}
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="phi-result-trace" title="事件选段 · step 83 · 看分数时别遮住步数"><img src="assets/slides.local/s083.webp" width="1600" height="576" alt="事件选段 · filtering 第 127 行。看分数时别遮住步数。讲义把预训练代码模型的表示交给随机森林。列出的两组语言模型均为 1.3B 参数：原 Python 子集训练 96K 步得 12.19%，新子集 36K 步得 17.68%。不是同一步数的对照。" /></figure>
-<span>看分数时别遮住步数 · filtering</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_14&amp;step=83" title="新标签打开官网讲义，第 83 号事件（从 0 起）">step 83 · L127</a><span>预览约 <time class="recording">16:20</time> · HumanEval 两行结果</span></div></header>
+<figure class="diagram" id="phi-result-trace" title="事件选段 · step 83 · 看分数时别遮住步数"><img src="assets/trace/cs336-14-s083.webp" width="1600" height="576" alt="事件选段 · filtering 第 127 行。看分数时别遮住步数。讲义把预训练代码模型的表示交给随机森林。列出的两组语言模型均为 1.3B 参数：原 Python 子集训练 96K 步得 12.19%，新子集 36K 步得 17.68%。不是同一步数的对照。" /></figure>
+<span>看分数时别遮住步数 · filtering</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_14&amp;step=83" title="新标签打开官网讲义，第 83 号事件（从 0 起）">step 83 · L127</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=5sxHosTLPF8&amp;t=980" title="从 16:20 打开原片（新标签页，原站可能有声音）" aria-label="从 16:20 打开原片（新标签页，原站可能有声音）"><time>16:20</time></a> · HumanEval 两行结果</span></div></header>
 <div>
 <h4 id="phi-result-title">看分数时别遮住步数</h4>
 <p>讲义把预训练代码模型的表示交给随机森林。列出的两组语言模型均为 1.3B 参数：原 Python 子集训练 96K 步得 12.19%，新子集 36K 步得 17.68%。不是同一步数的对照。</p>
@@ -364,8 +363,8 @@ main > .max-w-prose:has(.rag-ppt) {max-width:54rem}
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="toxic-trace" title="事件选段 · step 87 · 这次分类的对象是讨论区评论"><img src="assets/slides.local/s087.webp" width="1600" height="414" alt="事件选段 · filtering 第 132 行。这次分类的对象是讨论区评论。Dolma 例子里列出毒性、严重毒性、粗俗、威胁、侮辱、身份仇恨。识别哪类评论和最后要排除哪类文本，要分开决定。" /></figure>
-<span>这次分类的对象是讨论区评论 · filtering</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_14&amp;step=87" title="新标签打开官网讲义，第 87 号事件（从 0 起）">step 87 · L132</a><span>预览约 <time class="recording">17:00</time> · Jigsaw 标注类别</span></div></header>
+<figure class="diagram" id="toxic-trace" title="事件选段 · step 87 · 这次分类的对象是讨论区评论"><img src="assets/trace/cs336-14-s087.webp" width="1600" height="414" alt="事件选段 · filtering 第 132 行。这次分类的对象是讨论区评论。Dolma 例子里列出毒性、严重毒性、粗俗、威胁、侮辱、身份仇恨。识别哪类评论和最后要排除哪类文本，要分开决定。" /></figure>
+<span>这次分类的对象是讨论区评论 · filtering</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_14&amp;step=87" title="新标签打开官网讲义，第 87 号事件（从 0 起）">step 87 · L132</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=5sxHosTLPF8&amp;t=1020" title="从 17:00 打开原片（新标签页，原站可能有声音）" aria-label="从 17:00 打开原片（新标签页，原站可能有声音）"><time>17:00</time></a> · Jigsaw 标注类别</span></div></header>
 <div>
 <h4 id="toxic-title">这次分类的对象是讨论区评论</h4>
 <p>Dolma 例子里列出毒性、严重毒性、粗俗、威胁、侮辱、身份仇恨。识别哪类评论和最后要排除哪类文本，要分开决定。</p>
@@ -386,8 +385,8 @@ main > .max-w-prose:has(.rag-ppt) {max-width:54rem}
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="length-trace" title="事件选段 · step 91 · 先固定手里的原料"><img src="assets/slides.local/s091.webp" width="1600" height="360" alt="事件选段 · filtering 第 137 行。先固定手里的原料。短训练可以只取较少的精选文本。长训练如果仍要求同样严，能用的新文本可能不够，剩下的预算就要用来重读。" /></figure>
-<span>先固定手里的原料 · filtering</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_14&amp;step=91" title="新标签打开官网讲义，第 91 号事件（从 0 起）">step 91 · L137</a><span>预览约 <time class="recording">18:20</time> · 长短训练的取舍</span></div></header>
+<figure class="diagram" id="length-trace" title="事件选段 · step 91 · 先固定手里的原料"><img src="assets/trace/cs336-14-s091.webp" width="1600" height="360" alt="事件选段 · filtering 第 137 行。先固定手里的原料。短训练可以只取较少的精选文本。长训练如果仍要求同样严，能用的新文本可能不够，剩下的预算就要用来重读。" /></figure>
+<span>先固定手里的原料 · filtering</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_14&amp;step=91" title="新标签打开官网讲义，第 91 号事件（从 0 起）">step 91 · L137</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=5sxHosTLPF8&amp;t=1100" title="从 18:20 打开原片（新标签页，原站可能有声音）" aria-label="从 18:20 打开原片（新标签页，原站可能有声音）"><time>18:20</time></a> · 长短训练的取舍</span></div></header>
 <div>
 <h4 id="length-title">先固定手里的原料</h4>
 <p>短训练可以只取较少的精选文本。长训练如果仍要求同样严，能用的新文本可能不够，剩下的预算就要用来重读。</p>
@@ -406,8 +405,8 @@ main > .max-w-prose:has(.rag-ppt) {max-width:54rem}
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="epochs-trace" title="讲义原图 · step 92 · 横轴对数刻度；纵轴是评测损失，低一些好"><img src="assets/slides.local/s092.webp" width="1990" height="1234" alt="讲义原图 · filtering 第 138 行。横轴对数刻度；纵轴是评测损失，低一些好。图题是 d512、157M、100 WARCs。图例列出 dclm 每轮 97.6M token，resiliparse 每轮 4.42B。蓝线先降后升；紫线起初更高，却能继续往右走。竖虚线标的是不同库存的轮次，不是误差棒。" /></figure>
-<span>横轴对数刻度；纵轴是评测损失，低一些好 · filtering</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_14&amp;step=92" title="新标签打开官网讲义，第 92 号事件（从 0 起）">step 92 · L138</a><span>预览约 <time class="recording">19:00</time> · 训练量、损失与整轮标记</span></div></header>
+<figure class="diagram" id="epochs-trace" title="讲义原图 · step 92 · 横轴对数刻度；纵轴是评测损失，低一些好"><img src="assets/trace/cs336-14-s092.webp" width="1990" height="1234" alt="讲义原图 · filtering 第 138 行。横轴对数刻度；纵轴是评测损失，低一些好。图题是 d512、157M、100 WARCs。图例列出 dclm 每轮 97.6M token，resiliparse 每轮 4.42B。蓝线先降后升；紫线起初更高，却能继续往右走。竖虚线标的是不同库存的轮次，不是误差棒。" /></figure>
+<span>横轴对数刻度；纵轴是评测损失，低一些好 · filtering</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_14&amp;step=92" title="新标签打开官网讲义，第 92 号事件（从 0 起）">step 92 · L138</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=5sxHosTLPF8&amp;t=1140" title="从 19:00 打开原片（新标签页，原站可能有声音）" aria-label="从 19:00 打开原片（新标签页，原站可能有声音）"><time>19:00</time></a> · 训练量、损失与整轮标记</span></div></header>
 <div>
 <h4 id="epochs-title">横轴对数刻度；纵轴是评测损失，低一些好</h4>
 <p>图题是 d512、157M、100 WARCs。图例列出 dclm 每轮 97.6M token，resiliparse 每轮 4.42B。蓝线先降后升；紫线起初更高，却能继续往右走。竖虚线标的是不同库存的轮次，不是误差棒。</p>
@@ -456,8 +455,8 @@ main > .max-w-prose:has(.rag-ppt) {max-width:54rem}
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="recipe-trace" title="事件选段 · step 95 · 昂贵的判断可以只做在小样本上"><img src="assets/slides.local/s095.webp" width="1600" height="360" alt="事件选段 · filtering 第 142 行。昂贵的判断可以只做在小样本上。已有喜欢的数据集，可以直接拿它示范；没有现成的，就写提示标注一批原料，再让小分类器学着挑。分类器只能推广示范中的偏好。" /></figure>
-<span>昂贵的判断可以只做在小样本上 · filtering</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_14&amp;step=95" title="新标签打开官网讲义，第 95 号事件（从 0 起）">step 95 · L142</a><span>预览约 <time class="recording">22:30</time> · 过滤小结</span></div></header>
+<figure class="diagram" id="recipe-trace" title="事件选段 · step 95 · 昂贵的判断可以只做在小样本上"><img src="assets/trace/cs336-14-s095.webp" width="1600" height="360" alt="事件选段 · filtering 第 142 行。昂贵的判断可以只做在小样本上。已有喜欢的数据集，可以直接拿它示范；没有现成的，就写提示标注一批原料，再让小分类器学着挑。分类器只能推广示范中的偏好。" /></figure>
+<span>昂贵的判断可以只做在小样本上 · filtering</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_14&amp;step=95" title="新标签打开官网讲义，第 95 号事件（从 0 起）">step 95 · L142</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=5sxHosTLPF8&amp;t=1350" title="从 22:30 打开原片（新标签页，原站可能有声音）" aria-label="从 22:30 打开原片（新标签页，原站可能有声音）"><time>22:30</time></a> · 过滤小结</span></div></header>
 <div>
 <h4 id="recipe-title">昂贵的判断可以只做在小样本上</h4>
 <p>已有喜欢的数据集，可以直接拿它示范；没有现成的，就写提示标注一批原料，再让小分类器学着挑。分类器只能推广示范中的偏好。</p>
@@ -480,8 +479,8 @@ main > .max-w-prose:has(.rag-ppt) {max-width:54rem}
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="mirrors-trace" title="事件选段 · step 100 · 在哪一层看才叫完全相同"><img src="assets/slides.local/s100.webp" width="1600" height="306" alt="事件选段 · deduplication 第 147 行。在哪一层看才叫完全相同。讲义从古登堡计划镜像和 GitHub 分叉讲起。整个项目可能已经不同，逐个文件看却仍有大块相同。23:30 的预览另见一页清单。" /></figure>
-<span>在哪一层看才叫完全相同 · deduplication</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_14&amp;step=100" title="新标签打开官网讲义，第 100 号事件（从 0 起）">step 100 · L147</a><span>预览约 <time class="recording">23:20</time> · 两种重复，随后切到镜像清单</span></div></header>
+<figure class="diagram" id="mirrors-trace" title="事件选段 · step 100 · 在哪一层看才叫完全相同"><img src="assets/trace/cs336-14-s100.webp" width="1600" height="306" alt="事件选段 · deduplication 第 147 行。在哪一层看才叫完全相同。讲义从古登堡计划镜像和 GitHub 分叉讲起。整个项目可能已经不同，逐个文件看却仍有大块相同。23:30 的预览另见一页清单。" /></figure>
+<span>在哪一层看才叫完全相同 · deduplication</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_14&amp;step=100" title="新标签打开官网讲义，第 100 号事件（从 0 起）">step 100 · L147</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=5sxHosTLPF8&amp;t=1400" title="从 23:20 打开原片（新标签页，原站可能有声音）" aria-label="从 23:20 打开原片（新标签页，原站可能有声音）"><time>23:20</time></a> · 两种重复，随后切到镜像清单</span></div></header>
 <div>
 <h4 id="mirrors-title">在哪一层看才叫完全相同</h4>
 <p>讲义从古登堡计划镜像和 GitHub 分叉讲起。整个项目可能已经不同，逐个文件看却仍有大块相同。23:30 的预览另见一页清单。</p>
@@ -500,8 +499,8 @@ main > .max-w-prose:has(.rag-ppt) {max-width:54rem}
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="pairs-trace" title="讲义原图 · step 104 · 高亮的是相同部分，空出的地方才值得细看"><img src="assets/slides.local/s104.webp" width="1248" height="494" alt="讲义原图 · deduplication 第 152 行。高亮的是相同部分，空出的地方才值得细看。Wiki-40B 两个奖项共用介绍格式；LM1B 的句子只差一个逗号；C4 两条航班广告替换了出发地、日期、班次和航线。对整行做精确比较会漏掉这些相似性。" /></figure>
-<span>高亮的是相同部分，空出的地方才值得细看 · deduplication</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_14&amp;step=104" title="新标签打开官网讲义，第 104 号事件（从 0 起）">step 104 · L152</a><span>预览约 <time class="recording">25:20</time> · 三行文本并排对读</span></div></header>
+<figure class="diagram" id="pairs-trace" title="讲义原图 · step 104 · 高亮的是相同部分，空出的地方才值得细看"><img src="assets/trace/cs336-14-s104.webp" width="1248" height="494" alt="讲义原图 · deduplication 第 152 行。高亮的是相同部分，空出的地方才值得细看。Wiki-40B 两个奖项共用介绍格式；LM1B 的句子只差一个逗号；C4 两条航班广告替换了出发地、日期、班次和航线。对整行做精确比较会漏掉这些相似性。" /></figure>
+<span>高亮的是相同部分，空出的地方才值得细看 · deduplication</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_14&amp;step=104" title="新标签打开官网讲义，第 104 号事件（从 0 起）">step 104 · L152</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=5sxHosTLPF8&amp;t=1520" title="从 25:20 打开原片（新标签页，原站可能有声音）" aria-label="从 25:20 打开原片（新标签页，原站可能有声音）"><time>25:20</time></a> · 三行文本并排对读</span></div></header>
 <div>
 <h4 id="pairs-title">高亮的是相同部分，空出的地方才值得细看</h4>
 <p>Wiki-40B 两个奖项共用介绍格式；LM1B 的句子只差一个逗号；C4 两条航班广告替换了出发地、日期、班次和航线。对整行做精确比较会漏掉这些相似性。</p>
@@ -520,8 +519,8 @@ main > .max-w-prose:has(.rag-ppt) {max-width:54rem}
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="copies-trace" title="事件选段 · step 106 · 先按内容计数，再回去看页面"><img src="assets/slides.local/s106.webp" width="1600" height="360" alt="事件选段 · deduplication 第 155 行。先按内容计数，再回去看页面。固定讲义给出 61,036 次。这个数说的是同一段描述的出现次数，并不等于六万多种商品，也没有证明六万多张网页全文相同。" /></figure>
-<span>先按内容计数，再回去看页面 · deduplication</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_14&amp;step=106" title="新标签打开官网讲义，第 106 号事件（从 0 起）">step 106 · L155</a><span>预览约 <time class="recording">25:50</time> · 重复次数一行</span></div></header>
+<figure class="diagram" id="copies-trace" title="事件选段 · step 106 · 先按内容计数，再回去看页面"><img src="assets/trace/cs336-14-s106.webp" width="1600" height="360" alt="事件选段 · deduplication 第 155 行。先按内容计数，再回去看页面。固定讲义给出 61,036 次。这个数说的是同一段描述的出现次数，并不等于六万多种商品，也没有证明六万多张网页全文相同。" /></figure>
+<span>先按内容计数，再回去看页面 · deduplication</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_14&amp;step=106" title="新标签打开官网讲义，第 106 号事件（从 0 起）">step 106 · L155</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=5sxHosTLPF8&amp;t=1550" title="从 25:50 打开原片（新标签页，原站可能有声音）" aria-label="从 25:50 打开原片（新标签页，原站可能有声音）"><time>25:50</time></a> · 重复次数一行</span></div></header>
 <div>
 <h4 id="copies-title">先按内容计数，再回去看页面</h4>
 <p>固定讲义给出 61,036 次。这个数说的是同一段描述的出现次数，并不等于六万多种商品，也没有证明六万多张网页全文相同。</p>
@@ -538,8 +537,8 @@ main > .max-w-prose:has(.rag-ppt) {max-width:54rem}
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="memory-trace" title="事件选段 · step 111 · 一条是开销，一条是风险"><img src="assets/slides.local/s111.webp" width="1600" height="306" alt="事件选段 · deduplication 第 161 行。一条是开销，一条是风险。少读相同内容可以少算一些，也可能减少记忆。下一步说的去污染，要拿训练数据与被隔离的评测材料比较，检查的边界又不同。" /></figure>
-<span>一条是开销，一条是风险 · deduplication</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_14&amp;step=111" title="新标签打开官网讲义，第 111 号事件（从 0 起）">step 111 · L161</a><span>预览约 <time class="recording">26:50</time> · 效率和记忆两条理由</span></div></header>
+<figure class="diagram" id="memory-trace" title="事件选段 · step 111 · 一条是开销，一条是风险"><img src="assets/trace/cs336-14-s111.webp" width="1600" height="306" alt="事件选段 · deduplication 第 161 行。一条是开销，一条是风险。少读相同内容可以少算一些，也可能减少记忆。下一步说的去污染，要拿训练数据与被隔离的评测材料比较，检查的边界又不同。" /></figure>
+<span>一条是开销，一条是风险 · deduplication</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_14&amp;step=111" title="新标签打开官网讲义，第 111 号事件（从 0 起）">step 111 · L161</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=5sxHosTLPF8&amp;t=1610" title="从 26:50 打开原片（新标签页，原站可能有声音）" aria-label="从 26:50 打开原片（新标签页，原站可能有声音）"><time>26:50</time></a> · 效率和记忆两条理由</span></div></header>
 <div>
 <h4 id="memory-title">一条是开销，一条是风险</h4>
 <p>少读相同内容可以少算一些，也可能减少记忆。下一步说的去污染，要拿训练数据与被隔离的评测材料比较，检查的边界又不同。</p>
@@ -558,8 +557,8 @@ main > .max-w-prose:has(.rag-ppt) {max-width:54rem}
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="decide-trace" title="事件选段 · step 115 · 只说“去过重”还原不了结果"><img src="assets/slides.local/s115.webp" width="1600" height="414" alt="事件选段 · deduplication 第 166 行。只说“去过重”还原不了结果。把一句话当单位，和把它所在的整篇文章当单位，删掉的是不同东西。同一套匹配结果再配两种保留策略，最终语料仍然不同。" /></figure>
-<span>只说“去过重”还原不了结果 · deduplication</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_14&amp;step=115" title="新标签打开官网讲义，第 115 号事件（从 0 起）">step 115 · L166</a><span>预览约 <time class="recording">27:40</time> · 比较单位、匹配和动作</span></div></header>
+<figure class="diagram" id="decide-trace" title="事件选段 · step 115 · 只说“去过重”还原不了结果"><img src="assets/trace/cs336-14-s115.webp" width="1600" height="414" alt="事件选段 · deduplication 第 166 行。只说“去过重”还原不了结果。把一句话当单位，和把它所在的整篇文章当单位，删掉的是不同东西。同一套匹配结果再配两种保留策略，最终语料仍然不同。" /></figure>
+<span>只说“去过重”还原不了结果 · deduplication</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_14&amp;step=115" title="新标签打开官网讲义，第 115 号事件（从 0 起）">step 115 · L166</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=5sxHosTLPF8&amp;t=1660" title="从 27:40 打开原片（新标签页，原站可能有声音）" aria-label="从 27:40 打开原片（新标签页，原站可能有声音）"><time>27:40</time></a> · 比较单位、匹配和动作</span></div></header>
 <div>
 <h4 id="decide-title">只说“去过重”还原不了结果</h4>
 <p>把一句话当单位，和把它所在的整篇文章当单位，删掉的是不同东西。同一套匹配结果再配两种保留策略，最终语料仍然不同。</p>
@@ -578,8 +577,8 @@ main > .max-w-prose:has(.rag-ppt) {max-width:54rem}
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="pairs-cost-trace" title="事件选段 · step 117 · 线性是扩展目标"><img src="assets/slides.local/s117.webp" width="1600" height="306" alt="事件选段 · deduplication 第 169 行。线性是扩展目标。固定讲义指出非得看别项，不能逐篇独立决定。先按短键分组，是为了大幅缩小真正要碰面的范围；若一大团数据都挤进同一个桶，代价仍可能很高。" /></figure>
-<span>线性是扩展目标 · deduplication</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_14&amp;step=117" title="新标签打开官网讲义，第 117 号事件（从 0 起）">step 117 · L169</a><span>预览约 <time class="recording">28:10</time> · 逐项和相互比较</span></div></header>
+<figure class="diagram" id="pairs-cost-trace" title="事件选段 · step 117 · 线性是扩展目标"><img src="assets/trace/cs336-14-s117.webp" width="1600" height="306" alt="事件选段 · deduplication 第 169 行。线性是扩展目标。固定讲义指出非得看别项，不能逐篇独立决定。先按短键分组，是为了大幅缩小真正要碰面的范围；若一大团数据都挤进同一个桶，代价仍可能很高。" /></figure>
+<span>线性是扩展目标 · deduplication</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_14&amp;step=117" title="新标签打开官网讲义，第 117 号事件（从 0 起）">step 117 · L169</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=5sxHosTLPF8&amp;t=1690" title="从 28:10 打开原片（新标签页，原站可能有声音）" aria-label="从 28:10 打开原片（新标签页，原站可能有声音）"><time>28:10</time></a> · 逐项和相互比较</span></div></header>
 <div>
 <h4 id="pairs-cost-title">线性是扩展目标</h4>
 <p>固定讲义指出非得看别项，不能逐篇独立决定。先按短键分组，是为了大幅缩小真正要碰面的范围；若一大团数据都挤进同一个桶，代价仍可能很高。</p>
@@ -596,8 +595,8 @@ main > .max-w-prose:has(.rag-ppt) {max-width:54rem}
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="hash-trace" title="事件选段 · step 127 · 查表用的短键不能代替内容"><img src="assets/slides.local/s127.webp" width="1600" height="630" alt="事件选段 · hash_functions 第 187 行。查表用的短键不能代替内容。讲义把强调抗碰撞的用途和强调速度的查表用途并排。这里准备使用 MurmurHash；29:01–29:04 的字幕末词可疑，按讲义的不同输入、相同输出理解。" /></figure>
-<span>查表用的短键不能代替内容 · hash_functions</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_14&amp;step=127" title="新标签打开官网讲义，第 127 号事件（从 0 起）">step 127 · L187</a><span>预览约 <time class="recording">29:30</time> · 哈希函数的取舍</span></div></header>
+<figure class="diagram" id="hash-trace" title="事件选段 · step 127 · 查表用的短键不能代替内容"><img src="assets/trace/cs336-14-s127.webp" width="1600" height="630" alt="事件选段 · hash_functions 第 187 行。查表用的短键不能代替内容。讲义把强调抗碰撞的用途和强调速度的查表用途并排。这里准备使用 MurmurHash；29:01–29:04 的字幕末词可疑，按讲义的不同输入、相同输出理解。" /></figure>
+<span>查表用的短键不能代替内容 · hash_functions</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_14&amp;step=127" title="新标签打开官网讲义，第 127 号事件（从 0 起）">step 127 · L187</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=5sxHosTLPF8&amp;t=1770" title="从 29:30 打开原片（新标签页，原站可能有声音）" aria-label="从 29:30 打开原片（新标签页，原站可能有声音）"><time>29:30</time></a> · 哈希函数的取舍</span></div></header>
 <div>
 <h4 id="hash-title">查表用的短键不能代替内容</h4>
 <p>讲义把强调抗碰撞的用途和强调速度的查表用途并排。这里准备使用 MurmurHash；29:01–29:04 的字幕末词可疑，按讲义的不同输入、相同输出理解。</p>
@@ -612,11 +611,25 @@ main > .max-w-prose:has(.rag-ppt) {max-width:54rem}
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="hash-value-trace" title="事件选段 · step 128 · 一个输入，一个整数"><img src="assets/slides.local/s128.webp" width="1600" height="306" alt="事件选段 · hash_functions 第 188 行。一个输入，一个整数。固定事件记录给字符串 hello 算出的 h 是 613153351。这是讲义的具体返回值，不是给字符串定义的永久编号。" /></figure>
-<span>一个输入，一个整数 · hash_functions</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_14&amp;step=128" title="新标签打开官网讲义，第 128 号事件（从 0 起）">step 128 · L188</a><span>抽样未辨清单值窗口</span></div></header>
+<figure class="diagram" id="hash-value-trace" title="事件选段 · step 128 · 一个输入，一个整数"><img src="assets/trace/cs336-14-s128.webp" width="1600" height="306" alt="事件选段 · hash_functions 第 188 行。一个输入，一个整数。固定事件记录给字符串 hello 算出的 h 是 613153351。这是讲义的具体返回值，不是给字符串定义的永久编号。" /></figure>
+<span>一个输入，一个整数 · hash_functions</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_14&amp;step=128" title="新标签打开官网讲义，第 128 号事件（从 0 起）">step 128 · L188</a><span>原片 <a class="recording-time" href="https://www.youtube.com/watch?v=5sxHosTLPF8&amp;t=1776" title="从 29:36 打开原片（新标签页，原站可能有声音）" aria-label="从 29:36 打开原片（新标签页，原站可能有声音）"><time>29:36</time></a> · 返回值与类型提示</span></div></header>
 <div>
 <h4 id="hash-value-title">一个输入，一个整数</h4>
 <p>固定事件记录给字符串 hello 算出的 h 是 613153351。这是讲义的具体返回值，不是给字符串定义的永久编号。</p>
+</div>
+</div>
+</div>
+</section>
+
+<section class="lecture-slide rag-ppt" id="hash-on-screen" aria-labelledby="hash-on-screen-title" tabindex="-1">
+<div class="slide-copy">
+<div class="rag-pair">
+<header>
+<figure class="diagram" id="hash-on-screen-original" title="课堂截图 · 29:36 · 同一个结果，屏幕上多了两个逗号"><img src="assets/screen/cs336-14-t1776.webp" width="1920" height="1080" alt="29:36 课堂截图：同一个结果，屏幕上多了两个逗号。最下方黄色行对 hello 调用 mmh3.hash，左上角的 h 显示为 613,153,351。逗号是千位分隔符，旁边的 int 是类型提示；这个窗口里只有一个整数。" /></figure>
+<span>同一个结果，屏幕上多了两个逗号</span><div><span>课堂截图</span><a class="recording-time" href="https://www.youtube.com/watch?v=5sxHosTLPF8&amp;t=1776" title="从 29:36 打开原片（新标签页，原站可能有声音）" aria-label="从 29:36 打开原片（新标签页，原站可能有声音）"><time>29:36</time></a></div></header>
+<div>
+<h4 id="hash-on-screen-title">同一个结果，屏幕上多了两个逗号</h4>
+<p>最下方黄色行对 hello 调用 mmh3.hash，左上角的 h 显示为 613,153,351。逗号是千位分隔符，旁边的 int 是类型提示；这个窗口里只有一个整数。</p>
 </div>
 </div>
 </div>
@@ -630,8 +643,8 @@ main > .max-w-prose:has(.rag-ppt) {max-width:54rem}
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="exact-trace" title="事件选段 · step 138 · 调过顺序，还少了一个 hello"><img src="assets/slides.local/s138.webp" width="1600" height="414" alt="事件选段 · exact_deduplication 第 204 行。调过顺序，还少了一个 hello。输入是 Hello!、hello、hello there、hello、hi、bye。返回顺序是 hi、bye、hello、hello there、Hello!。没有去标点或统一大小写。示范直接按键取首项；要求严格相等时还要在组内核对实际内容。" /></figure>
-<span>调过顺序，还少了一个 hello · exact_deduplication</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_14&amp;step=138" title="新标签打开官网讲义，第 138 号事件（从 0 起）">step 138 · L204</a><span>预览约 <time class="recording">30:00</time> · 输入与输出两个列表</span></div></header>
+<figure class="diagram" id="exact-trace" title="事件选段 · step 138 · 调过顺序，还少了一个 hello"><img src="assets/trace/cs336-14-s138.webp" width="1600" height="414" alt="事件选段 · exact_deduplication 第 204 行。调过顺序，还少了一个 hello。输入是 Hello!、hello、hello there、hello、hi、bye。返回顺序是 hi、bye、hello、hello there、Hello!。没有去标点或统一大小写。示范直接按键取首项；要求严格相等时还要在组内核对实际内容。" /></figure>
+<span>调过顺序，还少了一个 hello · exact_deduplication</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_14&amp;step=138" title="新标签打开官网讲义，第 138 号事件（从 0 起）">step 138 · L204</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=5sxHosTLPF8&amp;t=1800" title="从 30:00 打开原片（新标签页，原站可能有声音）" aria-label="从 30:00 打开原片（新标签页，原站可能有声音）"><time>30:00</time></a> · 输入与输出两个列表</span></div></header>
 <div>
 <h4 id="exact-title">调过顺序，还少了一个 hello</h4>
 <p>输入是 Hello!、hello、hello there、hello、hi、bye。返回顺序是 hi、bye、hello、hello there、Hello!。没有去标点或统一大小写。示范直接按键取首项；要求严格相等时还要在组内核对实际内容。</p>
@@ -650,8 +663,8 @@ T5 那篇工作处理 Common Crawl 做出 C4，用的也是精确去重。只不
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="spans-trace" title="事件选段 · step 146 · 匹配准确也可能删错地方"><img src="assets/slides.local/s146.webp" width="1600" height="468" alt="事件选段 · exact_deduplication 第 214 行。匹配准确也可能删错地方。相同的是一个三句片段，后果却落在包含它的文档上。片段删掉之后，后面的代词、解释或结论可能再也找不到前提。" /></figure>
-<span>匹配准确也可能删错地方 · exact_deduplication</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_14&amp;step=146" title="新标签打开官网讲义，第 146 号事件（从 0 起）">step 146 · L214</a><span>预览约 <time class="recording">31:10</time> · 三句窗口和连贯性警告</span></div></header>
+<figure class="diagram" id="spans-trace" title="事件选段 · step 146 · 匹配准确也可能删错地方"><img src="assets/trace/cs336-14-s146.webp" width="1600" height="468" alt="事件选段 · exact_deduplication 第 214 行。匹配准确也可能删错地方。相同的是一个三句片段，后果却落在包含它的文档上。片段删掉之后，后面的代词、解释或结论可能再也找不到前提。" /></figure>
+<span>匹配准确也可能删错地方 · exact_deduplication</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_14&amp;step=146" title="新标签打开官网讲义，第 146 号事件（从 0 起）">step 146 · L214</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=5sxHosTLPF8&amp;t=1870" title="从 31:10 打开原片（新标签页，原站可能有声音）" aria-label="从 31:10 打开原片（新标签页，原站可能有声音）"><time>31:10</time></a> · 三句窗口和连贯性警告</span></div></header>
 <div>
 <h4 id="spans-title">匹配准确也可能删错地方</h4>
 <p>相同的是一个三句片段，后果却落在包含它的文档上。片段删掉之后，后面的代词、解释或结论可能再也找不到前提。</p>
@@ -670,8 +683,8 @@ T5 那篇工作处理 Common Crawl 做出 C4，用的也是精确去重。只不
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="jaccard-trace" title="事件选段 · step 162 · 分母里的共同元素只数一次"><img src="assets/slides.local/s162.webp" width="1600" height="576" alt="事件选段 · jaccard_minhash 第 230 行。分母里的共同元素只数一次。A 为 1、2、3、4；B 为 1、2、3、5。交集有 3 项，并集有 5 项，得到 0.6。右侧变量窗口里的结果对应这两个非空集合。" /></figure>
-<span>分母里的共同元素只数一次 · jaccard_minhash</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_14&amp;step=162" title="新标签打开官网讲义，第 162 号事件（从 0 起）">step 162 · L230</a><span>预览约 <time class="recording">32:10</time> · Jaccard 返回值</span></div></header>
+<figure class="diagram" id="jaccard-trace" title="事件选段 · step 162 · 分母里的共同元素只数一次"><img src="assets/trace/cs336-14-s162.webp" width="1600" height="576" alt="事件选段 · jaccard_minhash 第 230 行。分母里的共同元素只数一次。A 为 1、2、3、4；B 为 1、2、3、5。交集有 3 项，并集有 5 项，得到 0.6。右侧变量窗口里的结果对应这两个非空集合。" /></figure>
+<span>分母里的共同元素只数一次 · jaccard_minhash</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_14&amp;step=162" title="新标签打开官网讲义，第 162 号事件（从 0 起）">step 162 · L230</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=5sxHosTLPF8&amp;t=1930" title="从 32:10 打开原片（新标签页，原站可能有声音）" aria-label="从 32:10 打开原片（新标签页，原站可能有声音）"><time>32:10</time></a> · Jaccard 返回值</span></div></header>
 <div>
 <h4 id="jaccard-title">分母里的共同元素只数一次</h4>
 <p>A 为 1、2、3、4；B 为 1、2、3、5。交集有 3 项，并集有 5 项，得到 0.6。右侧变量窗口里的结果对应这两个非空集合。</p>
@@ -690,8 +703,8 @@ T5 那篇工作处理 Common Crawl 做出 C4，用的也是精确去重。只不
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="mh-trace" title="事件选段 · step 166 · 把随机性放在函数上"><img src="assets/slides.local/s166.webp" width="1600" height="522" alt="事件选段 · jaccard_minhash 第 237 行。把随机性放在函数上。先固定两份集合，然后对随机函数取概率。相似度是固定的，两份签名在这一位是不是相等却是随机事件。不能从一次命中反过来断定相似度。" /></figure>
-<span>把随机性放在函数上 · jaccard_minhash</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_14&amp;step=166" title="新标签打开官网讲义，第 166 号事件（从 0 起）">step 166 · L237</a><span>预览约 <time class="recording">33:00</time> · 碰撞概率的定义</span></div></header>
+<figure class="diagram" id="mh-trace" title="事件选段 · step 166 · 把随机性放在函数上"><img src="assets/trace/cs336-14-s166.webp" width="1600" height="522" alt="事件选段 · jaccard_minhash 第 237 行。把随机性放在函数上。先固定两份集合，然后对随机函数取概率。相似度是固定的，两份签名在这一位是不是相等却是随机事件。不能从一次命中反过来断定相似度。" /></figure>
+<span>把随机性放在函数上 · jaccard_minhash</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_14&amp;step=166" title="新标签打开官网讲义，第 166 号事件（从 0 起）">step 166 · L237</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=5sxHosTLPF8&amp;t=1980" title="从 33:00 打开原片（新标签页，原站可能有声音）" aria-label="从 33:00 打开原片（新标签页，原站可能有声音）"><time>33:00</time></a> · 碰撞概率的定义</span></div></header>
 <div>
 <h4 id="mh-title">把随机性放在函数上</h4>
 <p>先固定两份集合，然后对随机函数取概率。相似度是固定的，两份签名在这一位是不是相等却是随机事件。不能从一次命中反过来断定相似度。</p>
@@ -710,8 +723,8 @@ T5 那篇工作处理 Common Crawl 做出 C4，用的也是精确去重。只不
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="minimum-trace" title="事件选段 · step 169 · 同一个种子，两边都用"><img src="assets/slides.local/s169.webp" width="1600" height="360" alt="事件选段 · jaccard_minhash 第 242 行。同一个种子，两边都用。函数输入包含集合和种子。函数体在讲义源码下一行：用这个种子算各元素的哈希，再取最小值。比较时两边要用同一把尺子。" /></figure>
-<span>同一个种子，两边都用 · jaccard_minhash</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_14&amp;step=169" title="新标签打开官网讲义，第 169 号事件（从 0 起）">step 169 · L242</a><span>预览约 <time class="recording">33:50</time> · MinHash 定义附近</span></div></header>
+<figure class="diagram" id="minimum-trace" title="事件选段 · step 169 · 同一个种子，两边都用"><img src="assets/trace/cs336-14-s169.webp" width="1600" height="360" alt="事件选段 · jaccard_minhash 第 242 行。同一个种子，两边都用。函数输入包含集合和种子。函数体在讲义源码下一行：用这个种子算各元素的哈希，再取最小值。比较时两边要用同一把尺子。" /></figure>
+<span>同一个种子，两边都用 · jaccard_minhash</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_14&amp;step=169" title="新标签打开官网讲义，第 169 号事件（从 0 起）">step 169 · L242</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=5sxHosTLPF8&amp;t=2030" title="从 33:50 打开原片（新标签页，原站可能有声音）" aria-label="从 33:50 打开原片（新标签页，原站可能有声音）"><time>33:50</time></a> · MinHash 定义附近</span></div></header>
 <div>
 <h4 id="minimum-title">同一个种子，两边都用</h4>
 <p>函数输入包含集合和种子。函数体在讲义源码下一行：用这个种子算各元素的哈希，再取最小值。比较时两边要用同一把尺子。</p>
@@ -728,8 +741,8 @@ T5 那篇工作处理 Common Crawl 做出 C4，用的也是精确去重。只不
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="matrix-trace" title="事件选段 · step 176 · 先到的是 4，两个集合就错开了"><img src="assets/slides.local/s176.webp" width="1600" height="522" alt="事件选段 · jaccard_minhash 第 251 行。先到的是 4，两个集合就错开了。沿课堂举的 4、3、1、5、2 往下扫。A 在 4 停，B 要到 3 才停。若最先来的是 1、2、3 中任一个，两边会一起停下。" /></figure>
-<span>先到的是 4，两个集合就错开了 · jaccard_minhash</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_14&amp;step=176" title="新标签打开官网讲义，第 176 号事件（从 0 起）">step 176 · L251</a><span>预览约 <time class="recording">34:30</time> · 五行两列的特征矩阵</span></div></header>
+<figure class="diagram" id="matrix-trace" title="事件选段 · step 176 · 先到的是 4，两个集合就错开了"><img src="assets/trace/cs336-14-s176.webp" width="1600" height="522" alt="事件选段 · jaccard_minhash 第 251 行。先到的是 4，两个集合就错开了。沿课堂举的 4、3、1、5、2 往下扫。A 在 4 停，B 要到 3 才停。若最先来的是 1、2、3 中任一个，两边会一起停下。" /></figure>
+<span>先到的是 4，两个集合就错开了 · jaccard_minhash</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_14&amp;step=176" title="新标签打开官网讲义，第 176 号事件（从 0 起）">step 176 · L251</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=5sxHosTLPF8&amp;t=2070" title="从 34:30 打开原片（新标签页，原站可能有声音）" aria-label="从 34:30 打开原片（新标签页，原站可能有声音）"><time>34:30</time></a> · 五行两列的特征矩阵</span></div></header>
 <div>
 <h4 id="matrix-title">先到的是 4，两个集合就错开了</h4>
 <p>沿课堂举的 4、3、1、5、2 往下扫。A 在 4 停，B 要到 3 才停。若最先来的是 1、2、3 中任一个，两边会一起停下。</p>
@@ -752,8 +765,8 @@ T5 那篇工作处理 Common Crawl 做出 C4，用的也是精确去重。只不
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="estimate-trace" title="事件选段 · step 184 · 这一次正好有六十次匹配"><img src="assets/slides.local/s184.webp" width="1600" height="414" alt="事件选段 · jaccard_minhash 第 262 行。这一次正好有六十次匹配。固定记录的 estimated_jaccard 为 0.6。后面有一条误差小于 0.01 的断言，检查的是这个输入与这批种子；换对文档或种子，不保证仍过关。" /></figure>
-<span>这一次正好有六十次匹配 · jaccard_minhash</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_14&amp;step=184" title="新标签打开官网讲义，第 184 号事件（从 0 起）">step 184 · L262</a><span>预览约 <time class="recording">36:50</time> · 原值和估计值两个读数</span></div></header>
+<figure class="diagram" id="estimate-trace" title="事件选段 · step 184 · 这一次正好有六十次匹配"><img src="assets/trace/cs336-14-s184.webp" width="1600" height="414" alt="事件选段 · jaccard_minhash 第 262 行。这一次正好有六十次匹配。固定记录的 estimated_jaccard 为 0.6。后面有一条误差小于 0.01 的断言，检查的是这个输入与这批种子；换对文档或种子，不保证仍过关。" /></figure>
+<span>这一次正好有六十次匹配 · jaccard_minhash</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_14&amp;step=184" title="新标签打开官网讲义，第 184 号事件（从 0 起）">step 184 · L262</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=5sxHosTLPF8&amp;t=2210" title="从 36:50 打开原片（新标签页，原站可能有声音）" aria-label="从 36:50 打开原片（新标签页，原站可能有声音）"><time>36:50</time></a> · 原值和估计值两个读数</span></div></header>
 <div>
 <h4 id="estimate-title">这一次正好有六十次匹配</h4>
 <p>固定记录的 estimated_jaccard 为 0.6。后面有一条误差小于 0.01 的断言，检查的是这个输入与这批种子；换对文档或种子，不保证仍过关。</p>
@@ -774,8 +787,8 @@ T5 那篇工作处理 Common Crawl 做出 C4，用的也是精确去重。只不
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="once-trace" title="事件选段 · step 186 · 比例估计与单次命中是两件事"><img src="assets/slides.local/s186.webp" width="1600" height="414" alt="事件选段 · jaccard_minhash 第 265 行。比例估计与单次命中是两件事。一百次比较给一个匹配比例；拿其中一个函数分桶，只给出一个是或否。两者都不能自动替代任务要求的阈值判定。" /></figure>
-<span>比例估计与单次命中是两件事 · jaccard_minhash</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_14&amp;step=186" title="新标签打开官网讲义，第 186 号事件（从 0 起）">step 186 · L265</a><span>预览约 <time class="recording">37:40</time> · 验证结果后的提醒</span></div></header>
+<figure class="diagram" id="once-trace" title="事件选段 · step 186 · 比例估计与单次命中是两件事"><img src="assets/trace/cs336-14-s186.webp" width="1600" height="414" alt="事件选段 · jaccard_minhash 第 265 行。比例估计与单次命中是两件事。一百次比较给一个匹配比例；拿其中一个函数分桶，只给出一个是或否。两者都不能自动替代任务要求的阈值判定。" /></figure>
+<span>比例估计与单次命中是两件事 · jaccard_minhash</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_14&amp;step=186" title="新标签打开官网讲义，第 186 号事件（从 0 起）">step 186 · L265</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=5sxHosTLPF8&amp;t=2260" title="从 37:40 打开原片（新标签页，原站可能有声音）" aria-label="从 37:40 打开原片（新标签页，原站可能有声音）"><time>37:40</time></a> · 验证结果后的提醒</span></div></header>
 <div>
 <h4 id="once-title">比例估计与单次命中是两件事</h4>
 <p>一百次比较给一个匹配比例；拿其中一个函数分桶，只给出一个是或否。两者都不能自动替代任务要求的阈值判定。</p>
@@ -794,8 +807,8 @@ T5 那篇工作处理 Common Crawl 做出 C4，用的也是精确去重。只不
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="sharpen-trace" title="事件选段 · step 195 · 从直线走向陡坡"><img src="assets/slides.local/s195.webp" width="1600" height="414" alt="事件选段 · locality_sensitive_hashing 第 276 行。从直线走向陡坡。一次理想 MinHash 的命中概率就是相似度。下面组合多次尝试，想把不够像的压下去，把很像的抬上来；这仍是概率。" /></figure>
-<span>从直线走向陡坡 · locality_sensitive_hashing</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_14&amp;step=195" title="新标签打开官网讲义，第 195 号事件（从 0 起）">step 195 · L276</a><span>预览约 <time class="recording">38:50</time> · 单次碰撞与目标</span></div></header>
+<figure class="diagram" id="sharpen-trace" title="事件选段 · step 195 · 从直线走向陡坡"><img src="assets/trace/cs336-14-s195.webp" width="1600" height="414" alt="事件选段 · locality_sensitive_hashing 第 276 行。从直线走向陡坡。一次理想 MinHash 的命中概率就是相似度。下面组合多次尝试，想把不够像的压下去，把很像的抬上来；这仍是概率。" /></figure>
+<span>从直线走向陡坡 · locality_sensitive_hashing</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_14&amp;step=195" title="新标签打开官网讲义，第 195 号事件（从 0 起）">step 195 · L276</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=5sxHosTLPF8&amp;t=2330" title="从 38:50 打开原片（新标签页，原站可能有声音）" aria-label="从 38:50 打开原片（新标签页，原站可能有声音）"><time>38:50</time></a> · 单次碰撞与目标</span></div></header>
 <div>
 <h4 id="sharpen-title">从直线走向陡坡</h4>
 <p>一次理想 MinHash 的命中概率就是相似度。下面组合多次尝试，想把不够像的压下去，把很像的抬上来；这仍是概率。</p>
@@ -812,8 +825,8 @@ T5 那篇工作处理 Common Crawl 做出 C4，用的也是精确去重。只不
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="bands-trace" title="事件选段 · step 202 · 一共十二个位置"><img src="assets/slides.local/s202.webp" width="1600" height="468" alt="事件选段 · locality_sensitive_hashing 第 285 行。一共十二个位置。在两篇文档上用同一套编号。竖线把签名切成 3 个 band，不是 4 个。下一步只在同一编号之间做比较。" /></figure>
-<span>一共十二个位置 · locality_sensitive_hashing</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_14&amp;step=202" title="新标签打开官网讲义，第 202 号事件（从 0 起）">step 202 · L285</a><span>预览约 <time class="recording">39:30</time> · 三组函数的排布</span></div></header>
+<figure class="diagram" id="bands-trace" title="事件选段 · step 202 · 一共十二个位置"><img src="assets/trace/cs336-14-s202.webp" width="1600" height="468" alt="事件选段 · locality_sensitive_hashing 第 285 行。一共十二个位置。在两篇文档上用同一套编号。竖线把签名切成 3 个 band，不是 4 个。下一步只在同一编号之间做比较。" /></figure>
+<span>一共十二个位置 · locality_sensitive_hashing</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_14&amp;step=202" title="新标签打开官网讲义，第 202 号事件（从 0 起）">step 202 · L285</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=5sxHosTLPF8&amp;t=2370" title="从 39:30 打开原片（新标签页，原站可能有声音）" aria-label="从 39:30 打开原片（新标签页，原站可能有声音）"><time>39:30</time></a> · 三组函数的排布</span></div></header>
 <div>
 <h4 id="bands-title">一共十二个位置</h4>
 <p>在两篇文档上用同一套编号。竖线把签名切成 3 个 band，不是 4 个。下一步只在同一编号之间做比较。</p>
@@ -830,8 +843,8 @@ T5 那篇工作处理 Common Crawl 做出 C4，用的也是精确去重。只不
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="match-trace" title="事件选段 · step 203 · 40:06–40:31 的改口决定了比较方向"><img src="assets/slides.local/s203.webp" width="1600" height="414" alt="事件选段 · locality_sensitive_hashing 第 287 行。40:06–40:31 的改口决定了比较方向。若两边第 5 到 8 位同为 7、2、9、4，这段就命中。7 不必等于 2。反过来，即使两边都有这四个数，位置错开也不算对应位置全等。数列为编者举例。" /></figure>
-<span>40:06–40:31 的改口决定了比较方向 · locality_sensitive_hashing</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_14&amp;step=203" title="新标签打开官网讲义，第 203 号事件（从 0 起）">step 203 · L287</a><span>预览约 <time class="recording">40:20</time> · 整段命中条件</span></div></header>
+<figure class="diagram" id="match-trace" title="事件选段 · step 203 · 40:06–40:31 的改口决定了比较方向"><img src="assets/trace/cs336-14-s203.webp" width="1600" height="414" alt="事件选段 · locality_sensitive_hashing 第 287 行。40:06–40:31 的改口决定了比较方向。若两边第 5 到 8 位同为 7、2、9、4，这段就命中。7 不必等于 2。反过来，即使两边都有这四个数，位置错开也不算对应位置全等。数列为编者举例。" /></figure>
+<span>40:06–40:31 的改口决定了比较方向 · locality_sensitive_hashing</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_14&amp;step=203" title="新标签打开官网讲义，第 203 号事件（从 0 起）">step 203 · L287</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=5sxHosTLPF8&amp;t=2420" title="从 40:20 打开原片（新标签页，原站可能有声音）" aria-label="从 40:20 打开原片（新标签页，原站可能有声音）"><time>40:20</time></a> · 整段命中条件</span></div></header>
 <div>
 <h4 id="match-title">40:06–40:31 的改口决定了比较方向</h4>
 <p>若两边第 5 到 8 位同为 7、2、9、4，这段就命中。7 不必等于 2。反过来，即使两边都有这四个数，位置错开也不算对应位置全等。数列为编者举例。</p>
@@ -850,8 +863,8 @@ T5 那篇工作处理 Common Crawl 做出 C4，用的也是精确去重。只不
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="fixed-band-trace" title="事件选段 · step 210 · 先算指定一段"><img src="assets/slides.local/s210.webp" width="1600" height="522" alt="事件选段 · get_prob_collision 第 293 行。先算指定一段。此时 s 为 0.8，b 为 5，r 为 10，不再是上一例的 3 和 4。连续十个位置都对，概率约 0.107374。" /></figure>
-<span>先算指定一段 · get_prob_collision</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_14&amp;step=210" title="新标签打开官网讲义，第 210 号事件（从 0 起）">step 210 · L293</a><span>预览约 <time class="recording">41:50</time> · 单段概率的变量窗</span></div></header>
+<figure class="diagram" id="fixed-band-trace" title="事件选段 · step 210 · 先算指定一段"><img src="assets/trace/cs336-14-s210.webp" width="1600" height="522" alt="事件选段 · get_prob_collision 第 293 行。先算指定一段。此时 s 为 0.8，b 为 5，r 为 10，不再是上一例的 3 和 4。连续十个位置都对，概率约 0.107374。" /></figure>
+<span>先算指定一段 · get_prob_collision</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_14&amp;step=210" title="新标签打开官网讲义，第 210 号事件（从 0 起）">step 210 · L293</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=5sxHosTLPF8&amp;t=2510" title="从 41:50 打开原片（新标签页，原站可能有声音）" aria-label="从 41:50 打开原片（新标签页，原站可能有声音）"><time>41:50</time></a> · 单段概率的变量窗</span></div></header>
 <div>
 <h4 id="fixed-band-title">先算指定一段</h4>
 <p>此时 s 为 0.8，b 为 5，r 为 10，不再是上一例的 3 和 4。连续十个位置都对，概率约 0.107374。</p>
@@ -866,8 +879,8 @@ T5 那篇工作处理 Common Crawl 做出 C4，用的也是精确去重。只不
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="any-band-trace" title="事件选段 · step 211 · 把五次都失败的情况扣掉"><img src="assets/slides.local/s211.webp" width="1600" height="576" alt="事件选段 · get_prob_collision 第 294 行。把五次都失败的情况扣掉。固定记录的结果约 0.433308。五段可能同时命中，不可直接把 0.107374 乘五当成答案。课堂所说的 0.4 是粗略数。" /></figure>
-<span>把五次都失败的情况扣掉 · get_prob_collision</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_14&amp;step=211" title="新标签打开官网讲义，第 211 号事件（从 0 起）">step 211 · L294</a><span>预览约 <time class="recording">42:40</time> · 至少一段命中的返回值</span></div></header>
+<figure class="diagram" id="any-band-trace" title="事件选段 · step 211 · 把五次都失败的情况扣掉"><img src="assets/trace/cs336-14-s211.webp" width="1600" height="576" alt="事件选段 · get_prob_collision 第 294 行。把五次都失败的情况扣掉。固定记录的结果约 0.433308。五段可能同时命中，不可直接把 0.107374 乘五当成答案。课堂所说的 0.4 是粗略数。" /></figure>
+<span>把五次都失败的情况扣掉 · get_prob_collision</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_14&amp;step=211" title="新标签打开官网讲义，第 211 号事件（从 0 起）">step 211 · L294</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=5sxHosTLPF8&amp;t=2560" title="从 42:40 打开原片（新标签页，原站可能有声音）" aria-label="从 42:40 打开原片（新标签页，原站可能有声音）"><time>42:40</time></a> · 至少一段命中的返回值</span></div></header>
 <div>
 <h4 id="any-band-title">把五次都失败的情况扣掉</h4>
 <p>固定记录的结果约 0.433308。五段可能同时命中，不可直接把 0.107374 乘五当成答案。课堂所说的 0.4 是粗略数。</p>
@@ -884,8 +897,8 @@ T5 那篇工作处理 Common Crawl 做出 C4，用的也是精确去重。只不
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="curve-trace" title="讲义原图 · step 214 · 红线看倾向，蓝点看某次结果"><img src="assets/slides.local/s214.webp" width="1340" height="860" alt="讲义原图 · locality_sensitive_hashing 第 299 行。红线看倾向，蓝点看某次结果。蓝点只有入选与未入选两排，红线说明从少有命中到常常命中的趋势。原图右侧刻度有重复，不拿它查上例的具体参数或数值；0.433308 来自变量窗口。" /></figure>
-<span>红线看倾向，蓝点看某次结果 · locality_sensitive_hashing</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_14&amp;step=214" title="新标签打开官网讲义，第 214 号事件（从 0 起）">step 214 · L299</a><span>预览约 <time class="recording">43:00</time> · 红色曲线与蓝色散点</span></div></header>
+<figure class="diagram" id="curve-trace" title="讲义原图 · step 214 · 红线看倾向，蓝点看某次结果"><img src="assets/trace/cs336-14-s214.webp" width="1340" height="860" alt="讲义原图 · locality_sensitive_hashing 第 299 行。红线看倾向，蓝点看某次结果。蓝点只有入选与未入选两排，红线说明从少有命中到常常命中的趋势。原图右侧刻度有重复，不拿它查上例的具体参数或数值；0.433308 来自变量窗口。" /></figure>
+<span>红线看倾向，蓝点看某次结果 · locality_sensitive_hashing</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_14&amp;step=214" title="新标签打开官网讲义，第 214 号事件（从 0 起）">step 214 · L299</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=5sxHosTLPF8&amp;t=2580" title="从 43:00 打开原片（新标签页，原站可能有声音）" aria-label="从 43:00 打开原片（新标签页，原站可能有声音）"><time>43:00</time></a> · 红色曲线与蓝色散点</span></div></header>
 <div>
 <h4 id="curve-title">红线看倾向，蓝点看某次结果</h4>
 <p>蓝点只有入选与未入选两排，红线说明从少有命中到常常命中的趋势。原图右侧刻度有重复，不拿它查上例的具体参数或数值；0.433308 来自变量窗口。</p>
@@ -902,8 +915,8 @@ T5 那篇工作处理 Common Crawl 做出 C4，用的也是精确去重。只不
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="ten-trace" title="事件选段 · step 233 · 看 0.7 和 0.9 两行"><img src="assets/slides.local/s233.webp" width="1600" height="468" alt="事件选段 · locality_sensitive_hashing 第 303 行。看 0.7 和 0.9 两行。十段、每段十个，0.7 的命中概率约 0.2491，0.9 约 0.9863。这一组结果是候选概率，尚未比较原集合是否达到指定标准。" /></figure>
-<span>看 0.7 和 0.9 两行 · locality_sensitive_hashing</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_14&amp;step=233" title="新标签打开官网讲义，第 233 号事件（从 0 起）">step 233 · L303</a><span>预览约 <time class="recording">44:20</time> · 第一组概率列表</span></div></header>
+<figure class="diagram" id="ten-trace" title="事件选段 · step 233 · 看 0.7 和 0.9 两行"><img src="assets/trace/cs336-14-s233.webp" width="1600" height="468" alt="事件选段 · locality_sensitive_hashing 第 303 行。看 0.7 和 0.9 两行。十段、每段十个，0.7 的命中概率约 0.2491，0.9 约 0.9863。这一组结果是候选概率，尚未比较原集合是否达到指定标准。" /></figure>
+<span>看 0.7 和 0.9 两行 · locality_sensitive_hashing</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_14&amp;step=233" title="新标签打开官网讲义，第 233 号事件（从 0 起）">step 233 · L303</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=5sxHosTLPF8&amp;t=2660" title="从 44:20 打开原片（新标签页，原站可能有声音）" aria-label="从 44:20 打开原片（新标签页，原站可能有声音）"><time>44:20</time></a> · 第一组概率列表</span></div></header>
 <div>
 <h4 id="ten-title">看 0.7 和 0.9 两行</h4>
 <p>十段、每段十个，0.7 的命中概率约 0.2491，0.9 约 0.9863。这一组结果是候选概率，尚未比较原集合是否达到指定标准。</p>
@@ -924,8 +937,8 @@ r 是一个桶里要一起检查的函数个数。把它增加，门槛附近的
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="rows-trace" title="事件选段 · step 252 · 同样十段，单段加长一倍"><img src="assets/slides.local/s252.webp" width="1600" height="414" alt="事件选段 · locality_sensitive_hashing 第 306 行。同样十段，单段加长一倍。s 为 0.7 时，命中概率降到约 0.00795；即使 s 为 0.9，也只剩约 0.72645。少了误报，还可能多漏一些想要的结果。" /></figure>
-<span>同样十段，单段加长一倍 · locality_sensitive_hashing</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_14&amp;step=252" title="新标签打开官网讲义，第 252 号事件（从 0 起）">step 252 · L306</a><span>预览约 <time class="recording">45:30</time> · 每段增加到二十行后的列表</span></div></header>
+<figure class="diagram" id="rows-trace" title="事件选段 · step 252 · 同样十段，单段加长一倍"><img src="assets/trace/cs336-14-s252.webp" width="1600" height="414" alt="事件选段 · locality_sensitive_hashing 第 306 行。同样十段，单段加长一倍。s 为 0.7 时，命中概率降到约 0.00795；即使 s 为 0.9，也只剩约 0.72645。少了误报，还可能多漏一些想要的结果。" /></figure>
+<span>同样十段，单段加长一倍 · locality_sensitive_hashing</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_14&amp;step=252" title="新标签打开官网讲义，第 252 号事件（从 0 起）">step 252 · L306</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=5sxHosTLPF8&amp;t=2730" title="从 45:30 打开原片（新标签页，原站可能有声音）" aria-label="从 45:30 打开原片（新标签页，原站可能有声音）"><time>45:30</time></a> · 每段增加到二十行后的列表</span></div></header>
 <div>
 <h4 id="rows-title">同样十段，单段加长一倍</h4>
 <p>s 为 0.7 时，命中概率降到约 0.00795；即使 s 为 0.9，也只剩约 0.72645。少了误报，还可能多漏一些想要的结果。</p>
@@ -942,8 +955,8 @@ r 是一个桶里要一起检查的函数个数。把它增加，门槛附近的
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="more-trace" title="事件选段 · step 271 · 保留二十行，把段数加倍"><img src="assets/slides.local/s271.webp" width="1600" height="360" alt="事件选段 · locality_sensitive_hashing 第 309 行。保留二十行，把段数加倍。s 为 0.9 时，概率从约 0.72645 升到 0.92517；s 为 0.7 时，从约 0.00795 升到 0.01584。别把三个实验当作固定总长度：它们各用 100、200、400 个位置。" /></figure>
-<span>保留二十行，把段数加倍 · locality_sensitive_hashing</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_14&amp;step=271" title="新标签打开官网讲义，第 271 号事件（从 0 起）">step 271 · L309</a><span>预览约 <time class="recording">46:20</time> · 二十段的概率列表</span></div></header>
+<figure class="diagram" id="more-trace" title="事件选段 · step 271 · 保留二十行，把段数加倍"><img src="assets/trace/cs336-14-s271.webp" width="1600" height="360" alt="事件选段 · locality_sensitive_hashing 第 309 行。保留二十行，把段数加倍。s 为 0.9 时，概率从约 0.72645 升到 0.92517；s 为 0.7 时，从约 0.00795 升到 0.01584。别把三个实验当作固定总长度：它们各用 100、200、400 个位置。" /></figure>
+<span>保留二十行，把段数加倍 · locality_sensitive_hashing</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_14&amp;step=271" title="新标签打开官网讲义，第 271 号事件（从 0 起）">step 271 · L309</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=5sxHosTLPF8&amp;t=2780" title="从 46:20 打开原片（新标签页，原站可能有声音）" aria-label="从 46:20 打开原片（新标签页，原站可能有声音）"><time>46:20</time></a> · 二十段的概率列表</span></div></header>
 <div>
 <h4 id="more-title">保留二十行，把段数加倍</h4>
 <p>s 为 0.9 时，概率从约 0.72645 升到 0.92517；s 为 0.7 时，从约 0.00795 升到 0.01584。别把三个实验当作固定总长度：它们各用 100、200、400 个位置。</p>
@@ -958,8 +971,8 @@ r 是一个桶里要一起检查的函数个数。把它增加，门槛附近的
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="curves-trace" title="讲义原图 · step 272 · 向左还是向右，先看改的是哪个量"><img src="assets/slides.local/s272.webp" width="1340" height="860" alt="讲义原图 · locality_sensitive_hashing 第 310 行。向左还是向右，先看改的是哪个量。图例按 b 标出 50、25、20、5。增加段数会增加命中机会；图中没有列齐每条曲线的 r，不能反推它们就是刚才三个数表。48:00 是后面回看这幅图的预览。" /></figure>
-<span>向左还是向右，先看改的是哪个量 · locality_sensitive_hashing</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_14&amp;step=272" title="新标签打开官网讲义，第 272 号事件（从 0 起）">step 272 · L310</a><span>预览约 <time class="recording">48:00</time> · 回看四条概率曲线</span></div></header>
+<figure class="diagram" id="curves-trace" title="讲义原图 · step 272 · 向左还是向右，先看改的是哪个量"><img src="assets/trace/cs336-14-s272.webp" width="1340" height="860" alt="讲义原图 · locality_sensitive_hashing 第 310 行。向左还是向右，先看改的是哪个量。图例按 b 标出 50、25、20、5。增加段数会增加命中机会；图中没有列齐每条曲线的 r，不能反推它们就是刚才三个数表。48:00 是后面回看这幅图的预览。" /></figure>
+<span>向左还是向右，先看改的是哪个量 · locality_sensitive_hashing</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_14&amp;step=272" title="新标签打开官网讲义，第 272 号事件（从 0 起）">step 272 · L310</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=5sxHosTLPF8&amp;t=2880" title="从 48:00 打开原片（新标签页，原站可能有声音）" aria-label="从 48:00 打开原片（新标签页，原站可能有声音）"><time>48:00</time></a> · 回看四条概率曲线</span></div></header>
 <div>
 <h4 id="curves-title">向左还是向右，先看改的是哪个量</h4>
 <p>图例按 b 标出 50、25、20、5。增加段数会增加命中机会；图中没有列齐每条曲线的 r，不能反推它们就是刚才三个数表。48:00 是后面回看这幅图的预览。</p>
@@ -976,8 +989,8 @@ r 是一个桶里要一起检查的函数个数。把它增加，门槛附近的
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="turn-trace" title="事件选段 · step 277 · 0.9 是另举的目标，不是这次计算结果"><img src="assets/slides.local/s277.webp" width="1600" height="468" alt="事件选段 · locality_sensitive_hashing 第 316 行。0.9 是另举的目标，不是这次计算结果。讲义这一次让 b 等于 20、r 等于 450，算得约 0.993365。FineWeb 附录讨论另一个 9000 位设置，两个维度恰好相反；签名一样长，曲线却不同。" /></figure>
-<span>0.9 是另举的目标，不是这次计算结果 · locality_sensitive_hashing</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_14&amp;step=277" title="新标签打开官网讲义，第 277 号事件（从 0 起）">step 277 · L316</a><span>预览约 <time class="recording">47:20</time> · 段数、行数和近似位置</span></div></header>
+<figure class="diagram" id="turn-trace" title="事件选段 · step 277 · 0.9 是另举的目标，不是这次计算结果"><img src="assets/trace/cs336-14-s277.webp" width="1600" height="468" alt="事件选段 · locality_sensitive_hashing 第 316 行。0.9 是另举的目标，不是这次计算结果。讲义这一次让 b 等于 20、r 等于 450，算得约 0.993365。FineWeb 附录讨论另一个 9000 位设置，两个维度恰好相反；签名一样长，曲线却不同。" /></figure>
+<span>0.9 是另举的目标，不是这次计算结果 · locality_sensitive_hashing</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_14&amp;step=277" title="新标签打开官网讲义，第 277 号事件（从 0 起）">step 277 · L316</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=5sxHosTLPF8&amp;t=2840" title="从 47:20 打开原片（新标签页，原站可能有声音）" aria-label="从 47:20 打开原片（新标签页，原站可能有声音）"><time>47:20</time></a> · 段数、行数和近似位置</span></div></header>
 <div>
 <h4 id="turn-title">0.9 是另举的目标，不是这次计算结果</h4>
 <p>讲义这一次让 b 等于 20、r 等于 450，算得约 0.993365。FineWeb 附录讨论另一个 9000 位设置，两个维度恰好相反；签名一样长，曲线却不同。</p>
@@ -992,8 +1005,8 @@ r 是一个桶里要一起检查的函数个数。把它增加，门槛附近的
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="pivot-trace" title="事件选段 · step 281 · 这里不是五成分界"><img src="assets/slides.local/s281.webp" width="1600" height="468" alt="事件选段 · locality_sensitive_hashing 第 321 行。这里不是五成分界。一段命中的概率为 1/20，至少一段命中是 1 减去 0.95 的 20 次方，约 0.641514。让 b 增大时这个参照值趋于 1 减去 1/e；要比较陡峭度，还得控制转折位置。" /></figure>
-<span>这里不是五成分界 · locality_sensitive_hashing</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_14&amp;step=281" title="新标签打开官网讲义，第 281 号事件（从 0 起）">step 281 · L321</a><span>预览约 <time class="recording">47:50</time> · 阈值与碰撞概率的变量窗</span></div></header>
+<figure class="diagram" id="pivot-trace" title="事件选段 · step 281 · 这里不是五成分界"><img src="assets/trace/cs336-14-s281.webp" width="1600" height="468" alt="事件选段 · locality_sensitive_hashing 第 321 行。这里不是五成分界。一段命中的概率为 1/20，至少一段命中是 1 减去 0.95 的 20 次方，约 0.641514。让 b 增大时这个参照值趋于 1 减去 1/e；要比较陡峭度，还得控制转折位置。" /></figure>
+<span>这里不是五成分界 · locality_sensitive_hashing</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_14&amp;step=281" title="新标签打开官网讲义，第 281 号事件（从 0 起）">step 281 · L321</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=5sxHosTLPF8&amp;t=2870" title="从 47:50 打开原片（新标签页，原站可能有声音）" aria-label="从 47:50 打开原片（新标签页，原站可能有声音）"><time>47:50</time></a> · 阈值与碰撞概率的变量窗</span></div></header>
 <div>
 <h4 id="pivot-title">这里不是五成分界</h4>
 <p>一段命中的概率为 1/20，至少一段命中是 1 减去 0.95 的 20 次方，约 0.641514。让 b 增大时这个参照值趋于 1 减去 1/e；要比较陡峭度，还得控制转折位置。</p>
@@ -1033,11 +1046,39 @@ r 是一个桶里要一起检查的函数个数。把它增加，门槛附近的
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="marin-trace" title="讲义原图 · step 288 · 横条数库存，单位是十亿 token"><img src="assets/slides.local/s288.webp" width="2048" height="850" alt="讲义原图 · data_mixing 第 335 行。横条数库存，单位是十亿 token。固定讲义图按代码、数学、多语、网页和专门数据等类别着色。长条表示手头有多少，不能直接读成训练时抽多少。50:00 的预览是目录网站概览，50:10 可见另一个列表截面。" /></figure>
-<span>横条数库存，单位是十亿 token · data_mixing</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_14&amp;step=288" title="新标签打开官网讲义，第 288 号事件（从 0 起）">step 288 · L335</a><span>预览约 <time class="recording">50:00</time> · 现场打开 Marin 目录，并非图中同一截面</span></div></header>
+<figure class="diagram" id="marin-trace" title="讲义原图 · step 288 · 横条数库存，单位是十亿 token"><img src="assets/trace/cs336-14-s288.webp" width="2048" height="850" alt="讲义原图 · data_mixing 第 335 行。横条数库存，单位是十亿 token。固定讲义图按代码、数学、多语、网页和专门数据等类别着色。长条表示手头有多少，不能直接读成训练时抽多少。下方两张截图分别展示课堂打开的目录概览和数据集列表。" /></figure>
+<span>横条数库存，单位是十亿 token · data_mixing</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_14&amp;step=288" title="新标签打开官网讲义，第 288 号事件（从 0 起）">step 288 · L335</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=5sxHosTLPF8&amp;t=3000" title="从 50:00 打开原片（新标签页，原站可能有声音）" aria-label="从 50:00 打开原片（新标签页，原站可能有声音）"><time>50:00</time></a> · 现场打开 Marin 目录，并非图中同一截面</span></div></header>
 <div>
 <h4 id="marin-title">横条数库存，单位是十亿 token</h4>
-<p>固定讲义图按代码、数学、多语、网页和专门数据等类别着色。长条表示手头有多少，不能直接读成训练时抽多少。50:00 的预览是目录网站概览，50:10 可见另一个列表截面。</p>
+<p>固定讲义图按代码、数学、多语、网页和专门数据等类别着色。长条表示手头有多少，不能直接读成训练时抽多少。下方两张截图分别展示课堂打开的目录概览和数据集列表。</p>
+</div>
+</div>
+</div>
+</section>
+
+<section class="lecture-slide rag-ppt" id="marin-catalog" aria-labelledby="marin-catalog-title" tabindex="-1">
+<div class="slide-copy">
+<div class="rag-pair">
+<header>
+<figure class="diagram" id="marin-catalog-original" title="课堂截图 · 50:00 · 库存可以按内容分，也可以按产生方式分"><img src="assets/screen/cs336-14-t3000.webp" width="1920" height="1080" alt="50:00 课堂截图：库存可以按内容分，也可以按产生方式分。目录顶部是 107 个数据集，共 18,085.1B 个词元。左图按网页、代码、数学等类别统计，右图按内容的产生方式分：原生 58.3%、机器翻译 12.9%、合成 28.8%。同一批数据被分了两次，不能把两张图的数量相加。" /></figure>
+<span>库存可以按内容分，也可以按产生方式分</span><div><span>课堂截图</span><a class="recording-time" href="https://www.youtube.com/watch?v=5sxHosTLPF8&amp;t=3000" title="从 50:00 打开原片（新标签页，原站可能有声音）" aria-label="从 50:00 打开原片（新标签页，原站可能有声音）"><time>50:00</time></a></div></header>
+<div>
+<h4 id="marin-catalog-title">库存可以按内容分，也可以按产生方式分</h4>
+<p>目录顶部是 107 个数据集，共 18,085.1B 个词元。左图按网页、代码、数学等类别统计，右图按内容的产生方式分：原生 58.3%、机器翻译 12.9%、合成 28.8%。同一批数据被分了两次，不能把两张图的数量相加。</p>
+</div>
+</div>
+</div>
+</section>
+
+<section class="lecture-slide rag-ppt" id="marin-list" aria-labelledby="marin-list-title" tabindex="-1">
+<div class="slide-copy">
+<div class="rag-pair">
+<header>
+<figure class="diagram" id="marin-list-original" title="课堂截图 · 50:10 · 把一条横条还原成一个数据集"><img src="assets/screen/cs336-14-t3010.webp" width="1920" height="1080" alt="50:10 课堂截图：把一条横条还原成一个数据集。在下面的表里找到 finepdfs，沿这一行向右读，tokens (B) 列为 1,186.47。再往右是类别和产生方式。库存表中没有给出每批训练样本应该从这一行抽多少。" /></figure>
+<span>把一条横条还原成一个数据集</span><div><span>课堂截图</span><a class="recording-time" href="https://www.youtube.com/watch?v=5sxHosTLPF8&amp;t=3010" title="从 50:10 打开原片（新标签页，原站可能有声音）" aria-label="从 50:10 打开原片（新标签页，原站可能有声音）"><time>50:10</time></a></div></header>
+<div>
+<h4 id="marin-list-title">把一条横条还原成一个数据集</h4>
+<p>在下面的表里找到 finepdfs，沿这一行向右读，tokens (B) 列为 1,186.47。再往右是类别和产生方式。库存表中没有给出每批训练样本应该从这一行抽多少。</p>
 </div>
 </div>
 </div>
@@ -1051,8 +1092,8 @@ r 是一个桶里要一起检查的函数个数。把它增加，门槛附近的
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="pile-trace" title="讲义原图 · step 290 · 原始容量、权重、轮数、有效容量"><img src="assets/slides.local/s290.webp" width="1240" height="915" alt="讲义原图 · data_mixing 第 338 行。原始容量、权重、轮数、有效容量。例如 Pile-CC 原有 227.12 GiB，权重 18.11%，算一轮。英语 Wikipedia 原有 6.38 GiB，权重 1.53%，算三轮。表中是容量及折算值，不可直接当成上图的 token 数。" /></figure>
-<span>原始容量、权重、轮数、有效容量 · data_mixing</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_14&amp;step=290" title="新标签打开官网讲义，第 290 号事件（从 0 起）">step 290 · L338</a><span>预览约 <time class="recording">50:50</time> · The Pile 组件表</span></div></header>
+<figure class="diagram" id="pile-trace" title="讲义原图 · step 290 · 原始容量、权重、轮数、有效容量"><img src="assets/trace/cs336-14-s290.webp" width="1240" height="915" alt="讲义原图 · data_mixing 第 338 行。原始容量、权重、轮数、有效容量。例如 Pile-CC 原有 227.12 GiB，权重 18.11%，算一轮。英语 Wikipedia 原有 6.38 GiB，权重 1.53%，算三轮。表中是容量及折算值，不可直接当成上图的 token 数。" /></figure>
+<span>原始容量、权重、轮数、有效容量 · data_mixing</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_14&amp;step=290" title="新标签打开官网讲义，第 290 号事件（从 0 起）">step 290 · L338</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=5sxHosTLPF8&amp;t=3050" title="从 50:50 打开原片（新标签页，原站可能有声音）" aria-label="从 50:50 打开原片（新标签页，原站可能有声音）"><time>50:50</time></a> · The Pile 组件表</span></div></header>
 <div>
 <h4 id="pile-title">原始容量、权重、轮数、有效容量</h4>
 <p>例如 Pile-CC 原有 227.12 GiB，权重 18.11%，算一轮。英语 Wikipedia 原有 6.38 GiB，权重 1.53%，算三轮。表中是容量及折算值，不可直接当成上图的 token 数。</p>
@@ -1069,8 +1110,8 @@ r 是一个桶里要一起检查的函数个数。把它增加，门槛附近的
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="mixture-trace" title="事件选段 · step 294 · 三项相加等于一"><img src="assets/slides.local/s294.webp" width="1600" height="360" alt="事件选段 · data_mixing 第 343 行。三项相加等于一。固定讲义暂给 Wikipedia 0.3、Common Crawl 0.5、GitHub 0.2。它只是展示一份配方是什么样子，没说这三个数字经过了优化。" /></figure>
-<span>三项相加等于一 · data_mixing</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_14&amp;step=294" title="新标签打开官网讲义，第 294 号事件（从 0 起）">step 294 · L343</a><span>预览约 <time class="recording">51:10</time> · 三种数据与示例权重</span></div></header>
+<figure class="diagram" id="mixture-trace" title="事件选段 · step 294 · 三项相加等于一"><img src="assets/trace/cs336-14-s294.webp" width="1600" height="360" alt="事件选段 · data_mixing 第 343 行。三项相加等于一。固定讲义暂给 Wikipedia 0.3、Common Crawl 0.5、GitHub 0.2。它只是展示一份配方是什么样子，没说这三个数字经过了优化。" /></figure>
+<span>三项相加等于一 · data_mixing</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_14&amp;step=294" title="新标签打开官网讲义，第 294 号事件（从 0 起）">step 294 · L343</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=5sxHosTLPF8&amp;t=3070" title="从 51:10 打开原片（新标签页，原站可能有声音）" aria-label="从 51:10 打开原片（新标签页，原站可能有声音）"><time>51:10</time></a> · 三种数据与示例权重</span></div></header>
 <div>
 <h4 id="mixture-title">三项相加等于一</h4>
 <p>固定讲义暂给 Wikipedia 0.3、Common Crawl 0.5、GitHub 0.2。它只是展示一份配方是什么样子，没说这三个数字经过了优化。</p>
@@ -1085,8 +1126,8 @@ r 是一个桶里要一起检查的函数个数。把它增加，门槛附近的
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="baseline-trace" title="事件选段 · step 298 · “平均”要问平均给谁"><img src="assets/slides.local/s298.webp" width="1600" height="414" alt="事件选段 · data_mixing 第 348 行。“平均”要问平均给谁。来源均匀让三家各得三分之一；按库存比例则是让每一份库存得到大致相同的平均使用机会。庞大的来源在后一种做法下更有分量。" /></figure>
-<span>“平均”要问平均给谁 · data_mixing</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_14&amp;step=298" title="新标签打开官网讲义，第 298 号事件（从 0 起）">step 298 · L348</a><span>预览约 <time class="recording">52:10</time> · 手调、均匀和按库存比例</span></div></header>
+<figure class="diagram" id="baseline-trace" title="事件选段 · step 298 · “平均”要问平均给谁"><img src="assets/trace/cs336-14-s298.webp" width="1600" height="414" alt="事件选段 · data_mixing 第 348 行。“平均”要问平均给谁。来源均匀让三家各得三分之一；按库存比例则是让每一份库存得到大致相同的平均使用机会。庞大的来源在后一种做法下更有分量。" /></figure>
+<span>“平均”要问平均给谁 · data_mixing</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_14&amp;step=298" title="新标签打开官网讲义，第 298 号事件（从 0 起）">step 298 · L348</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=5sxHosTLPF8&amp;t=3130" title="从 52:10 打开原片（新标签页，原站可能有声音）" aria-label="从 52:10 打开原片（新标签页，原站可能有声音）"><time>52:10</time></a> · 手调、均匀和按库存比例</span></div></header>
 <div>
 <h4 id="baseline-title">“平均”要问平均给谁</h4>
 <p>来源均匀让三家各得三分之一；按库存比例则是让每一份库存得到大致相同的平均使用机会。庞大的来源在后一种做法下更有分量。</p>
@@ -1105,8 +1146,8 @@ r 是一个桶里要一起检查的函数个数。把它增加，门槛附近的
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="finite-trace" title="事件选段 · step 302 · 一类材料不等于另一类材料的低分版"><img src="assets/slides.local/s302.webp" width="1600" height="468" alt="事件选段 · data_mixing 第 353 行。一类材料不等于另一类材料的低分版。文学和代码承担不同任务，不能只按一个质量分排序。即便确实想提高某一类的权重，也得先看看它的库存能不能满足需求。" /></figure>
-<span>一类材料不等于另一类材料的低分版 · data_mixing</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_14&amp;step=302" title="新标签打开官网讲义，第 302 号事件（从 0 起）">step 302 · L353</a><span>预览约 <time class="recording">53:30</time> · 多样性和库存上限</span></div></header>
+<figure class="diagram" id="finite-trace" title="事件选段 · step 302 · 一类材料不等于另一类材料的低分版"><img src="assets/trace/cs336-14-s302.webp" width="1600" height="468" alt="事件选段 · data_mixing 第 353 行。一类材料不等于另一类材料的低分版。文学和代码承担不同任务，不能只按一个质量分排序。即便确实想提高某一类的权重，也得先看看它的库存能不能满足需求。" /></figure>
+<span>一类材料不等于另一类材料的低分版 · data_mixing</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_14&amp;step=302" title="新标签打开官网讲义，第 302 号事件（从 0 起）">step 302 · L353</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=5sxHosTLPF8&amp;t=3210" title="从 53:30 打开原片（新标签页，原站可能有声音）" aria-label="从 53:30 打开原片（新标签页，原站可能有声音）"><time>53:30</time></a> · 多样性和库存上限</span></div></header>
 <div>
 <h4 id="finite-title">一类材料不等于另一类材料的低分版</h4>
 <p>文学和代码承担不同任务，不能只按一个质量分排序。即便确实想提高某一类的权重，也得先看看它的库存能不能满足需求。</p>
@@ -1123,8 +1164,8 @@ r 是一个桶里要一起检查的函数个数。把它增加，门槛附近的
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="stock-trace" title="事件选段 · step 309 · 先分账，再看要绕多少轮"><img src="assets/slides.local/s309.webp" width="1600" height="360" alt="事件选段 · data_mixing 第 362 行。先分账，再看要绕多少轮。记号 T 表万亿，B 表十亿。库存分别是 10T 和 10B。预算只有 1T，一分为二，每边需要 500B；两边都得满足同样的需求。" /></figure>
-<span>先分账，再看要绕多少轮 · data_mixing</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_14&amp;step=309" title="新标签打开官网讲义，第 309 号事件（从 0 起）">step 309 · L362</a><span>预览约 <time class="recording">54:10</time> · 两份库存、各半与训练总量</span></div></header>
+<figure class="diagram" id="stock-trace" title="事件选段 · step 309 · 先分账，再看要绕多少轮"><img src="assets/trace/cs336-14-s309.webp" width="1600" height="360" alt="事件选段 · data_mixing 第 362 行。先分账，再看要绕多少轮。记号 T 表万亿，B 表十亿。库存分别是 10T 和 10B。预算只有 1T，一分为二，每边需要 500B；两边都得满足同样的需求。" /></figure>
+<span>先分账，再看要绕多少轮 · data_mixing</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_14&amp;step=309" title="新标签打开官网讲义，第 309 号事件（从 0 起）">step 309 · L362</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=5sxHosTLPF8&amp;t=3250" title="从 54:10 打开原片（新标签页，原站可能有声音）" aria-label="从 54:10 打开原片（新标签页，原站可能有声音）"><time>54:10</time></a> · 两份库存、各半与训练总量</span></div></header>
 <div>
 <h4 id="stock-title">先分账，再看要绕多少轮</h4>
 <p>记号 T 表万亿，B 表十亿。库存分别是 10T 和 10B。预算只有 1T，一分为二，每边需要 500B；两边都得满足同样的需求。</p>
@@ -1145,8 +1186,8 @@ r 是一个桶里要一起检查的函数个数。把它增加，门槛附近的
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="low-trace" title="事件选段 · step 310 · 五千亿只占这边的百分之五"><img src="assets/slides.local/s310.webp" width="1600" height="468" alt="事件选段 · data_mixing 第 363 行。五千亿只占这边的百分之五。500B 除以 10,000B，得到 0.05 轮。若是有放回的随机抽样，0.05 是平均暴露量，不能保证恰好有 5% 的不同内容被读过。" /></figure>
-<span>五千亿只占这边的百分之五 · data_mixing</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_14&amp;step=310" title="新标签打开官网讲义，第 310 号事件（从 0 起）">step 310 · L363</a><span>预览约 <time class="recording">54:40</time> · 低质量库的轮数窗口</span></div></header>
+<figure class="diagram" id="low-trace" title="事件选段 · step 310 · 五千亿只占这边的百分之五"><img src="assets/trace/cs336-14-s310.webp" width="1600" height="468" alt="事件选段 · data_mixing 第 363 行。五千亿只占这边的百分之五。500B 除以 10,000B，得到 0.05 轮。若是有放回的随机抽样，0.05 是平均暴露量，不能保证恰好有 5% 的不同内容被读过。" /></figure>
+<span>五千亿只占这边的百分之五 · data_mixing</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_14&amp;step=310" title="新标签打开官网讲义，第 310 号事件（从 0 起）">step 310 · L363</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=5sxHosTLPF8&amp;t=3280" title="从 54:40 打开原片（新标签页，原站可能有声音）" aria-label="从 54:40 打开原片（新标签页，原站可能有声音）"><time>54:40</time></a> · 低质量库的轮数窗口</span></div></header>
 <div>
 <h4 id="low-title">五千亿只占这边的百分之五</h4>
 <p>500B 除以 10,000B，得到 0.05 轮。若是有放回的随机抽样，0.05 是平均暴露量，不能保证恰好有 5% 的不同内容被读过。</p>
@@ -1163,8 +1204,8 @@ r 是一个桶里要一起检查的函数个数。把它增加，门槛附近的
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="high-trace" title="事件选段 · step 311 · 还是五千亿，这边得绕五十圈"><img src="assets/slides.local/s311.webp" width="1600" height="522" alt="事件选段 · data_mixing 第 364 行。还是五千亿，这边得绕五十圈。500B 除以 10B 是 50 轮，比另一边的平均暴露量高一千倍。出问题的可能是权重和库存不相配，不能直接读成“好数据就该多训五十轮”。" /></figure>
-<span>还是五千亿，这边得绕五十圈 · data_mixing</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_14&amp;step=311" title="新标签打开官网讲义，第 311 号事件（从 0 起）">step 311 · L364</a><span>预览约 <time class="recording">55:10</time> · 高低两项轮数</span></div></header>
+<figure class="diagram" id="high-trace" title="事件选段 · step 311 · 还是五千亿，这边得绕五十圈"><img src="assets/trace/cs336-14-s311.webp" width="1600" height="522" alt="事件选段 · data_mixing 第 364 行。还是五千亿，这边得绕五十圈。500B 除以 10B 是 50 轮，比另一边的平均暴露量高一千倍。出问题的可能是权重和库存不相配，不能直接读成“好数据就该多训五十轮”。" /></figure>
+<span>还是五千亿，这边得绕五十圈 · data_mixing</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_14&amp;step=311" title="新标签打开官网讲义，第 311 号事件（从 0 起）">step 311 · L364</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=5sxHosTLPF8&amp;t=3310" title="从 55:10 打开原片（新标签页，原站可能有声音）" aria-label="从 55:10 打开原片（新标签页，原站可能有声音）"><time>55:10</time></a> · 高低两项轮数</span></div></header>
 <div>
 <h4 id="high-title">还是五千亿，这边得绕五十圈</h4>
 <p>500B 除以 10B 是 50 轮，比另一边的平均暴露量高一千倍。出问题的可能是权重和库存不相配，不能直接读成“好数据就该多训五十轮”。</p>
@@ -1207,8 +1248,8 @@ r 是一个桶里要一起检查的函数个数。把它增加，门槛附近的
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="unimax-trace" title="事件选段 · step 316 · 把上限先换成同一种单位"><img src="assets/slides.local/s316.webp" width="1600" height="522" alt="事件选段 · data_mixing 第 370 行。把上限先换成同一种单位。库存的幂从 0 变到 1，依次从来源均匀走到按量分配。讲义最后一行把请求量和 C 直接比较；若 C 表示轮数，右边应是 C 乘这个来源的 token 库存。" /></figure>
-<span>把上限先换成同一种单位 · data_mixing</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_14&amp;step=316" title="新标签打开官网讲义，第 316 号事件（从 0 起）">step 316 · L370</a><span>预览约 <time class="recording">59:30</time> · 尽量均匀但限制轮数</span></div></header>
+<figure class="diagram" id="unimax-trace" title="事件选段 · step 316 · 把上限先换成同一种单位"><img src="assets/trace/cs336-14-s316.webp" width="1600" height="522" alt="事件选段 · data_mixing 第 370 行。把上限先换成同一种单位。库存的幂从 0 变到 1，依次从来源均匀走到按量分配。讲义最后一行把请求量和 C 直接比较；若 C 表示轮数，右边应是 C 乘这个来源的 token 库存。" /></figure>
+<span>把上限先换成同一种单位 · data_mixing</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_14&amp;step=316" title="新标签打开官网讲义，第 316 号事件（从 0 起）">step 316 · L370</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=5sxHosTLPF8&amp;t=3570" title="从 59:30 打开原片（新标签页，原站可能有声音）" aria-label="从 59:30 打开原片（新标签页，原站可能有声音）"><time>59:30</time></a> · 尽量均匀但限制轮数</span></div></header>
 <div>
 <h4 id="unimax-title">把上限先换成同一种单位</h4>
 <p>库存的幂从 0 变到 1，依次从来源均匀走到按量分配。讲义最后一行把请求量和 C 直接比较；若 C 表示轮数，右边应是 C 乘这个来源的 token 库存。</p>
@@ -1233,8 +1274,8 @@ r 是一个桶里要一起检查的函数个数。把它增加，门槛附近的
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="regression-trace" title="讲义原图 · step 319 · 左上角是真正试过的配比，左下角是预测"><img src="assets/slides.local/s319.webp" width="1325" height="928" alt="讲义原图 · data_mixing 第 374 行。左上角是真正试过的配比，左下角是预测。第一行给 Hacker News、GitHub、PhilPapers 分别 9.5%、35.9%、54.6%，目标为 5.46。右边拟合并搜索，左下角换成 22.8%、67.0%、10.2%，标的是预测最低值 5.34，不能当作大模型实测。" /></figure>
-<span>左上角是真正试过的配比，左下角是预测 · data_mixing</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_14&amp;step=319" title="新标签打开官网讲义，第 319 号事件（从 0 起）">step 319 · L374</a><span>预览约 <time class="recording">61:10</time> · 四格回归搜索图</span></div></header>
+<figure class="diagram" id="regression-trace" title="讲义原图 · step 319 · 左上角是真正试过的配比，左下角是预测"><img src="assets/trace/cs336-14-s319.webp" width="1325" height="928" alt="讲义原图 · data_mixing 第 374 行。左上角是真正试过的配比，左下角是预测。第一行给 Hacker News、GitHub、PhilPapers 分别 9.5%、35.9%、54.6%，目标为 5.46。右边拟合并搜索，左下角换成 22.8%、67.0%、10.2%，标的是预测最低值 5.34，不能当作大模型实测。" /></figure>
+<span>左上角是真正试过的配比，左下角是预测 · data_mixing</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_14&amp;step=319" title="新标签打开官网讲义，第 319 号事件（从 0 起）">step 319 · L374</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=5sxHosTLPF8&amp;t=3670" title="从 61:10 打开原片（新标签页，原站可能有声音）" aria-label="从 61:10 打开原片（新标签页，原站可能有声音）"><time>61:10</time></a> · 四格回归搜索图</span></div></header>
 <div>
 <h4 id="regression-title">左上角是真正试过的配比，左下角是预测</h4>
 <p>第一行给 Hacker News、GitHub、PhilPapers 分别 9.5%、35.9%、54.6%，目标为 5.46。右边拟合并搜索，左下角换成 22.8%、67.0%、10.2%，标的是预测最低值 5.34，不能当作大模型实测。</p>
@@ -1253,8 +1294,8 @@ r 是一个桶里要一起检查的函数个数。把它增加，门槛附近的
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="objective-trace" title="事件选段 · step 322 · 目标一变，搜出来的偏好也变"><img src="assets/slides.local/s322.webp" width="1600" height="360" alt="事件选段 · data_mixing 第 377 行。目标一变，搜出来的偏好也变。要选择抽配方的分布、拟合器和目标。还得选代理模型规模，在成本和推断可靠性之间取舍。别用最终要报告的测试题反复选配方。" /></figure>
-<span>目标一变，搜出来的偏好也变 · data_mixing</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_14&amp;step=322" title="新标签打开官网讲义，第 322 号事件（从 0 起）">step 322 · L377</a><span>预览约 <time class="recording">63:00</time> · 目标指标一行</span></div></header>
+<figure class="diagram" id="objective-trace" title="事件选段 · step 322 · 目标一变，搜出来的偏好也变"><img src="assets/trace/cs336-14-s322.webp" width="1600" height="360" alt="事件选段 · data_mixing 第 377 行。目标一变，搜出来的偏好也变。要选择抽配方的分布、拟合器和目标。还得选代理模型规模，在成本和推断可靠性之间取舍。别用最终要报告的测试题反复选配方。" /></figure>
+<span>目标一变，搜出来的偏好也变 · data_mixing</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_14&amp;step=322" title="新标签打开官网讲义，第 322 号事件（从 0 起）">step 322 · L377</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=5sxHosTLPF8&amp;t=3780" title="从 63:00 打开原片（新标签页，原站可能有声音）" aria-label="从 63:00 打开原片（新标签页，原站可能有声音）"><time>63:00</time></a> · 目标指标一行</span></div></header>
 <div>
 <h4 id="objective-title">目标一变，搜出来的偏好也变</h4>
 <p>要选择抽配方的分布、拟合器和目标。还得选代理模型规模，在成本和推断可靠性之间取舍。别用最终要报告的测试题反复选配方。</p>
@@ -1273,8 +1314,8 @@ r 是一个桶里要一起检查的函数个数。把它增加，门槛附近的
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="methods-trace" title="讲义原图 · step 324 · 先按行找设计选择，再按列比方法"><img src="assets/slides.local/s324.webp" width="1371" height="878" alt="讲义原图 · data_mixing 第 379 行。先按行找设计选择，再按列比方法。表中把代理模型大小、试几种配方、如何抽样、拟合哪类函数和如何求解分开。RegMix 一列以 17 个域试 512 组，OlmixBase 一列写 3(m+1) 组，另有是否限制重复的区别。" /></figure>
-<span>先按行找设计选择，再按列比方法 · data_mixing</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_14&amp;step=324" title="新标签打开官网讲义，第 324 号事件（从 0 起）">step 324 · L379</a><span>预览约 <time class="recording">64:20</time> · 多种搜索方法的比较表</span></div></header>
+<figure class="diagram" id="methods-trace" title="讲义原图 · step 324 · 先按行找设计选择，再按列比方法"><img src="assets/trace/cs336-14-s324.webp" width="1371" height="878" alt="讲义原图 · data_mixing 第 379 行。先按行找设计选择，再按列比方法。表中把代理模型大小、试几种配方、如何抽样、拟合哪类函数和如何求解分开。RegMix 一列以 17 个域试 512 组，OlmixBase 一列写 3(m+1) 组，另有是否限制重复的区别。" /></figure>
+<span>先按行找设计选择，再按列比方法 · data_mixing</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_14&amp;step=324" title="新标签打开官网讲义，第 324 号事件（从 0 起）">step 324 · L379</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=5sxHosTLPF8&amp;t=3860" title="从 64:20 打开原片（新标签页，原站可能有声音）" aria-label="从 64:20 打开原片（新标签页，原站可能有声音）"><time>64:20</time></a> · 多种搜索方法的比较表</span></div></header>
 <div>
 <h4 id="methods-title">先按行找设计选择，再按列比方法</h4>
 <p>表中把代理模型大小、试几种配方、如何抽样、拟合哪类函数和如何求解分开。RegMix 一列以 17 个域试 512 组，OlmixBase 一列写 3(m+1) 组，另有是否限制重复的区别。</p>
@@ -1293,8 +1334,8 @@ Olmix 那篇有张挺好的表，把许多能放到同一框架里的方法摆�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="two-hopes-trace" title="事件选段 · step 326 · 两道检查不能互相替代"><img src="assets/slides.local/s326.webp" width="1600" height="252" alt="事件选段 · data_mixing 第 381 行。两道检查不能互相替代。先问最小值附近的预测是否可靠，再问小训练选出的好配方放大是否仍好。随便抽一点预测得准，不能同时回答这两个问题。" /></figure>
-<span>两道检查不能互相替代 · data_mixing</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_14&amp;step=326" title="新标签打开官网讲义，第 326 号事件（从 0 起）">step 326 · L381</a><span>预览约 <time class="recording">66:00</time> · 比较表下面的两个期望</span></div></header>
+<figure class="diagram" id="two-hopes-trace" title="事件选段 · step 326 · 两道检查不能互相替代"><img src="assets/trace/cs336-14-s326.webp" width="1600" height="252" alt="事件选段 · data_mixing 第 381 行。两道检查不能互相替代。先问最小值附近的预测是否可靠，再问小训练选出的好配方放大是否仍好。随便抽一点预测得准，不能同时回答这两个问题。" /></figure>
+<span>两道检查不能互相替代 · data_mixing</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_14&amp;step=326" title="新标签打开官网讲义，第 326 号事件（从 0 起）">step 326 · L381</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=5sxHosTLPF8&amp;t=3960" title="从 66:00 打开原片（新标签页，原站可能有声音）" aria-label="从 66:00 打开原片（新标签页，原站可能有声音）"><time>66:00</time></a> · 比较表下面的两个期望</span></div></header>
 <div>
 <h4 id="two-hopes-title">两道检查不能互相替代</h4>
 <p>先问最小值附近的预测是否可靠，再问小训练选出的好配方放大是否仍好。随便抽一点预测得准，不能同时回答这两个问题。</p>
@@ -1313,8 +1354,8 @@ Olmix 那篇有张挺好的表，把许多能放到同一框架里的方法摆�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="proxy-trace" title="事件选段 · step 332 · 小实验没有付过重读的代价"><img src="assets/slides.local/s332.webp" width="1600" height="468" alt="事件选段 · data_mixing 第 389 行。小实验没有付过重读的代价。固定讲义示例把 90% 分给仅有 10B 的小库。若小实验用 10B，需求是 9B；大实验用 1T，需求就成 900B。后者相当于九十轮，不是前者的训练条件。" /></figure>
-<span>小实验没有付过重读的代价 · data_mixing</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_14&amp;step=332" title="新标签打开官网讲义，第 332 号事件（从 0 起）">step 332 · L389</a><span>预览约 <time class="recording">67:00</time> · 小训练偏向高质量的例子</span></div></header>
+<figure class="diagram" id="proxy-trace" title="事件选段 · step 332 · 小实验没有付过重读的代价"><img src="assets/trace/cs336-14-s332.webp" width="1600" height="468" alt="事件选段 · data_mixing 第 389 行。小实验没有付过重读的代价。固定讲义示例把 90% 分给仅有 10B 的小库。若小实验用 10B，需求是 9B；大实验用 1T，需求就成 900B。后者相当于九十轮，不是前者的训练条件。" /></figure>
+<span>小实验没有付过重读的代价 · data_mixing</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_14&amp;step=332" title="新标签打开官网讲义，第 332 号事件（从 0 起）">step 332 · L389</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=5sxHosTLPF8&amp;t=4020" title="从 67:00 打开原片（新标签页，原站可能有声音）" aria-label="从 67:00 打开原片（新标签页，原站可能有声音）"><time>67:00</time></a> · 小训练偏向高质量的例子</span></div></header>
 <div>
 <h4 id="proxy-title">小实验没有付过重读的代价</h4>
 <p>固定讲义示例把 90% 分给仅有 10B 的小库。若小实验用 10B，需求是 9B；大实验用 1T，需求就成 900B。后者相当于九十轮，不是前者的训练条件。</p>
@@ -1333,8 +1374,8 @@ Olmix 那篇有张挺好的表，把许多能放到同一框架里的方法摆�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="downsample-trace" title="事件选段 · step 336 · 训练预算缩多少，可用库存也缩多少"><img src="assets/slides.local/s336.webp" width="1600" height="360" alt="事件选段 · data_mixing 第 394 行。训练预算缩多少，可用库存也缩多少。68:25–68:32 的英文字幕有一个词写成 downstream。按前后明确的百分之一以及固定讲义的 downsample，这里指下采样，不是换成下游任务。" /></figure>
-<span>训练预算缩多少，可用库存也缩多少 · data_mixing</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_14&amp;step=336" title="新标签打开官网讲义，第 336 号事件（从 0 起）">step 336 · L394</a><span>预览约 <time class="recording">68:30</time> · 按比例缩小各来源</span></div></header>
+<figure class="diagram" id="downsample-trace" title="事件选段 · step 336 · 训练预算缩多少，可用库存也缩多少"><img src="assets/trace/cs336-14-s336.webp" width="1600" height="360" alt="事件选段 · data_mixing 第 394 行。训练预算缩多少，可用库存也缩多少。68:25–68:32 的英文字幕有一个词写成 downstream。按前后明确的百分之一以及固定讲义的 downsample，这里指下采样，不是换成下游任务。" /></figure>
+<span>训练预算缩多少，可用库存也缩多少 · data_mixing</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_14&amp;step=336" title="新标签打开官网讲义，第 336 号事件（从 0 起）">step 336 · L394</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=5sxHosTLPF8&amp;t=4110" title="从 68:30 打开原片（新标签页，原站可能有声音）" aria-label="从 68:30 打开原片（新标签页，原站可能有声音）"><time>68:30</time></a> · 按比例缩小各来源</span></div></header>
 <div>
 <h4 id="downsample-title">训练预算缩多少，可用库存也缩多少</h4>
 <p>68:25–68:32 的英文字幕有一个词写成 downstream。按前后明确的百分之一以及固定讲义的 downsample，这里指下采样，不是换成下游任务。</p>
@@ -1351,8 +1392,8 @@ Olmix 那篇有张挺好的表，把许多能放到同一框架里的方法摆�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="simulated-trace" title="事件选段 · step 342 · 大库缩到 100B，小库缩到 0.1B"><img src="assets/slides.local/s342.webp" width="1600" height="522" alt="事件选段 · data_mixing 第 398 行。大库缩到 100B，小库缩到 0.1B。固定记录的比例为 0.01。给小库 90% 的话，10B 的训练要从 0.1B 里支出 9B，仍是九十轮。对齐的是平均重复压力，不是模型能力。" /></figure>
-<span>大库缩到 100B，小库缩到 0.1B · data_mixing</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_14&amp;step=342" title="新标签打开官网讲义，第 342 号事件（从 0 起）">step 342 · L398</a><span>预览约 <time class="recording">68:50</time> · 下采样比例及两份缩小后的库存</span></div></header>
+<figure class="diagram" id="simulated-trace" title="事件选段 · step 342 · 大库缩到 100B，小库缩到 0.1B"><img src="assets/trace/cs336-14-s342.webp" width="1600" height="522" alt="事件选段 · data_mixing 第 398 行。大库缩到 100B，小库缩到 0.1B。固定记录的比例为 0.01。给小库 90% 的话，10B 的训练要从 0.1B 里支出 9B，仍是九十轮。对齐的是平均重复压力，不是模型能力。" /></figure>
+<span>大库缩到 100B，小库缩到 0.1B · data_mixing</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_14&amp;step=342" title="新标签打开官网讲义，第 342 号事件（从 0 起）">step 342 · L398</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=5sxHosTLPF8&amp;t=4130" title="从 68:50 打开原片（新标签页，原站可能有声音）" aria-label="从 68:50 打开原片（新标签页，原站可能有声音）"><time>68:50</time></a> · 下采样比例及两份缩小后的库存</span></div></header>
 <div>
 <h4 id="simulated-title">大库缩到 100B，小库缩到 0.1B</h4>
 <p>固定记录的比例为 0.01。给小库 90% 的话，10B 的训练要从 0.1B 里支出 9B，仍是九十轮。对齐的是平均重复压力，不是模型能力。</p>
@@ -1367,8 +1408,8 @@ Olmix 那篇有张挺好的表，把许多能放到同一框架里的方法摆�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="balance-trace" title="事件选段 · step 345 · 换一组数看看会发生什么"><img src="assets/slides.local/s345.webp" width="1600" height="306" alt="事件选段 · data_mixing 第 401 行。换一组数看看会发生什么。讲义随后手写低、高为 0.7、0.3；高质量那一边仍要读三十轮。这只展示从九成退到三成的方向，没有给出一次求解实测的最优比例。" /></figure>
-<span>换一组数看看会发生什么 · data_mixing</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_14&amp;step=345" title="新标签打开官网讲义，第 345 号事件（从 0 起）">step 345 · L401</a><span>预览约 <time class="recording">69:30</time> · 改配比的示例行</span></div></header>
+<figure class="diagram" id="balance-trace" title="事件选段 · step 345 · 换一组数看看会发生什么"><img src="assets/trace/cs336-14-s345.webp" width="1600" height="306" alt="事件选段 · data_mixing 第 401 行。换一组数看看会发生什么。讲义随后手写低、高为 0.7、0.3；高质量那一边仍要读三十轮。这只展示从九成退到三成的方向，没有给出一次求解实测的最优比例。" /></figure>
+<span>换一组数看看会发生什么 · data_mixing</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_14&amp;step=345" title="新标签打开官网讲义，第 345 号事件（从 0 起）">step 345 · L401</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=5sxHosTLPF8&amp;t=4170" title="从 69:30 打开原片（新标签页，原站可能有声音）" aria-label="从 69:30 打开原片（新标签页，原站可能有声音）"><time>69:30</time></a> · 改配比的示例行</span></div></header>
 <div>
 <h4 id="balance-title">换一组数看看会发生什么</h4>
 <p>讲义随后手写低、高为 0.7、0.3；高质量那一边仍要读三十轮。这只展示从九成退到三成的方向，没有给出一次求解实测的最优比例。</p>
@@ -1385,8 +1426,8 @@ Olmix 那篇有张挺好的表，把许多能放到同一框架里的方法摆�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="mix-end-trace" title="事件选段 · step 349 · 优化前补上最容易漏的约束"><img src="assets/slides.local/s349.webp" width="1600" height="522" alt="事件选段 · data_mixing 第 406 行。优化前补上最容易漏的约束。可以直接给轮数封顶，或让代理训练也遇到缺数据。两种办法都针对重复与过拟合；评测目标选偏了，仍要另外解决。" /></figure>
-<span>优化前补上最容易漏的约束 · data_mixing</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_14&amp;step=349" title="新标签打开官网讲义，第 349 号事件（从 0 起）">step 349 · L406</a><span>预览约 <time class="recording">70:20</time> · 混合小结</span></div></header>
+<figure class="diagram" id="mix-end-trace" title="事件选段 · step 349 · 优化前补上最容易漏的约束"><img src="assets/trace/cs336-14-s349.webp" width="1600" height="522" alt="事件选段 · data_mixing 第 406 行。优化前补上最容易漏的约束。可以直接给轮数封顶，或让代理训练也遇到缺数据。两种办法都针对重复与过拟合；评测目标选偏了，仍要另外解决。" /></figure>
+<span>优化前补上最容易漏的约束 · data_mixing</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_14&amp;step=349" title="新标签打开官网讲义，第 349 号事件（从 0 起）">step 349 · L406</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=5sxHosTLPF8&amp;t=4220" title="从 70:20 打开原片（新标签页，原站可能有声音）" aria-label="从 70:20 打开原片（新标签页，原站可能有声音）"><time>70:20</time></a> · 混合小结</span></div></header>
 <div>
 <h4 id="mix-end-title">优化前补上最容易漏的约束</h4>
 <p>可以直接给轮数封顶，或让代理训练也遇到缺数据。两种办法都针对重复与过拟合；评测目标选偏了，仍要另外解决。</p>
@@ -1436,8 +1477,8 @@ Olmix 那篇有张挺好的表，把许多能放到同一框架里的方法摆�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="teacher-trace" title="事件选段 · step 356 · 环境、任务、响应分别从哪儿来"><img src="assets/slides.local/s356.webp" width="1600" height="360" alt="事件选段 · post_training_data 第 413 行。环境、任务、响应分别从哪儿来。做软件题时，环境可以是一个仓库，任务是交给模型的问题，回答则可能是一连串操作。换个回答者，未必多了一道题。" /></figure>
-<span>环境、任务、响应分别从哪儿来 · post_training_data</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_14&amp;step=356" title="新标签打开官网讲义，第 356 号事件（从 0 起）">step 356 · L413</a><span>预览约 <time class="recording">74:10</time> · 三步采集方式</span></div></header>
+<figure class="diagram" id="teacher-trace" title="事件选段 · step 356 · 环境、任务、响应分别从哪儿来"><img src="assets/trace/cs336-14-s356.webp" width="1600" height="360" alt="事件选段 · post_training_data 第 413 行。环境、任务、响应分别从哪儿来。做软件题时，环境可以是一个仓库，任务是交给模型的问题，回答则可能是一连串操作。换个回答者，未必多了一道题。" /></figure>
+<span>环境、任务、响应分别从哪儿来 · post_training_data</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_14&amp;step=356" title="新标签打开官网讲义，第 356 号事件（从 0 起）">step 356 · L413</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=5sxHosTLPF8&amp;t=4450" title="从 74:10 打开原片（新标签页，原站可能有声音）" aria-label="从 74:10 打开原片（新标签页，原站可能有声音）"><time>74:10</time></a> · 三步采集方式</span></div></header>
 <div>
 <h4 id="teacher-title">环境、任务、响应分别从哪儿来</h4>
 <p>做软件题时，环境可以是一个仓库，任务是交给模型的问题，回答则可能是一连串操作。换个回答者，未必多了一道题。</p>
@@ -1458,8 +1499,8 @@ Olmix 那篇有张挺好的表，把许多能放到同一框架里的方法摆�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="open-trace" title="事件选段 · step 358 · 先别把 1.2M 写到题目数旁边"><img src="assets/slides.local/s358.webp" width="1600" height="360" alt="事件选段 · post_training_data 第 416 行。先别把 1.2M 写到题目数旁边。固定讲义指明教师是 QwQ-32B，共有 27 个人工与合成材料来源。1.2M 是制作完成后的例子数；一个提示可以对应许多回答。" /></figure>
-<span>先别把 1.2M 写到题目数旁边 · post_training_data</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_14&amp;step=358" title="新标签打开官网讲义，第 358 号事件（从 0 起）">step 358 · L416</a><span>预览约 <time class="recording">75:20</time> · 项目名、教师和规模</span></div></header>
+<figure class="diagram" id="open-trace" title="事件选段 · step 358 · 先别把 1.2M 写到题目数旁边"><img src="assets/trace/cs336-14-s358.webp" width="1600" height="360" alt="事件选段 · post_training_data 第 416 行。先别把 1.2M 写到题目数旁边。固定讲义指明教师是 QwQ-32B，共有 27 个人工与合成材料来源。1.2M 是制作完成后的例子数；一个提示可以对应许多回答。" /></figure>
+<span>先别把 1.2M 写到题目数旁边 · post_training_data</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_14&amp;step=358" title="新标签打开官网讲义，第 358 号事件（从 0 起）">step 358 · L416</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=5sxHosTLPF8&amp;t=4520" title="从 75:20 打开原片（新标签页，原站可能有声音）" aria-label="从 75:20 打开原片（新标签页，原站可能有声音）"><time>75:20</time></a> · 项目名、教师和规模</span></div></header>
 <div>
 <h4 id="open-title">先别把 1.2M 写到题目数旁边</h4>
 <p>固定讲义指明教师是 QwQ-32B，共有 27 个人工与合成材料来源。1.2M 是制作完成后的例子数；一个提示可以对应许多回答。</p>
@@ -1474,8 +1515,8 @@ Olmix 那篇有张挺好的表，把许多能放到同一框架里的方法摆�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="questions-trace" title="讲义原图 · step 360 · 同样叫代码题，题型差得很远"><img src="assets/slides.local/s360.webp" width="1240" height="862" alt="讲义原图 · post_training_data 第 418 行。同样叫代码题，题型差得很远。清单既有 CodeGolf 这类力求字符最少的题，也有代码评审、多语练习及合成题集。各行写的是前端来源的规模，不等于最后按这些数相加得到的训练规模。" /></figure>
-<span>同样叫代码题，题型差得很远 · post_training_data</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_14&amp;step=360" title="新标签打开官网讲义，第 360 号事件（从 0 起）">step 360 · L418</a><span>预览约 <time class="recording">76:00</time> · 代码题清单</span></div></header>
+<figure class="diagram" id="questions-trace" title="讲义原图 · step 360 · 同样叫代码题，题型差得很远"><img src="assets/trace/cs336-14-s360.webp" width="1240" height="862" alt="讲义原图 · post_training_data 第 418 行。同样叫代码题，题型差得很远。清单既有 CodeGolf 这类力求字符最少的题，也有代码评审、多语练习及合成题集。各行写的是前端来源的规模，不等于最后按这些数相加得到的训练规模。" /></figure>
+<span>同样叫代码题，题型差得很远 · post_training_data</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_14&amp;step=360" title="新标签打开官网讲义，第 360 号事件（从 0 起）">step 360 · L418</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=5sxHosTLPF8&amp;t=4560" title="从 76:00 打开原片（新标签页，原站可能有声音）" aria-label="从 76:00 打开原片（新标签页，原站可能有声音）"><time>76:00</time></a> · 代码题清单</span></div></header>
 <div>
 <h4 id="questions-title">同样叫代码题，题型差得很远</h4>
 <p>清单既有 CodeGolf 这类力求字符最少的题，也有代码评审、多语练习及合成题集。各行写的是前端来源的规模，不等于最后按这些数相加得到的训练规模。</p>
@@ -1496,8 +1537,8 @@ Olmix 那篇有张挺好的表，把许多能放到同一框架里的方法摆�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="teach-results-trace" title="事件选段 · step 362 · 分清教师分数和学生分数"><img src="assets/slides.local/s362.webp" width="1600" height="468" alt="事件选段 · post_training_data 第 420 行。分清教师分数和学生分数。固定讲义把多次取样、教师比较、答案过滤和少数优质题源分开列出。这里是这组实验的观察，并不能推出任意弱模型都是好老师，或放弃核验永远有利。" /></figure>
-<span>分清教师分数和学生分数 · post_training_data</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_14&amp;step=362" title="新标签打开官网讲义，第 362 号事件（从 0 起）">step 362 · L420</a><span>预览约 <time class="recording">77:20</time> · 流程图上方有四条比较结论</span></div></header>
+<figure class="diagram" id="teach-results-trace" title="事件选段 · step 362 · 分清教师分数和学生分数"><img src="assets/trace/cs336-14-s362.webp" width="1600" height="468" alt="事件选段 · post_training_data 第 420 行。分清教师分数和学生分数。固定讲义把多次取样、教师比较、答案过滤和少数优质题源分开列出。这里是这组实验的观察，并不能推出任意弱模型都是好老师，或放弃核验永远有利。" /></figure>
+<span>分清教师分数和学生分数 · post_training_data</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_14&amp;step=362" title="新标签打开官网讲义，第 362 号事件（从 0 起）">step 362 · L420</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=5sxHosTLPF8&amp;t=4640" title="从 77:20 打开原片（新标签页，原站可能有声音）" aria-label="从 77:20 打开原片（新标签页，原站可能有声音）"><time>77:20</time></a> · 流程图上方有四条比较结论</span></div></header>
 <div>
 <h4 id="teach-results-title">分清教师分数和学生分数</h4>
 <p>固定讲义把多次取样、教师比较、答案过滤和少数优质题源分开列出。这里是这组实验的观察，并不能推出任意弱模型都是好老师，或放弃核验永远有利。</p>
@@ -1514,8 +1555,8 @@ Olmix 那篇有张挺好的表，把许多能放到同一框架里的方法摆�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="answers-trace" title="讲义原图 · step 365 · 六千加一万六千加五万三千，再乘十六"><img src="assets/slides.local/s365.webp" width="1390" height="812" alt="讲义原图 · post_training_data 第 423 行。六千加一万六千加五万三千，再乘十六。原图依次标出筛题、题目去重、随机抽题和多答案生成。抽到科学 6K、代码 16K、数学 53K，共 75K 个问题；每题 16 份，得到 1.2M 条。" /></figure>
-<span>六千加一万六千加五万三千，再乘十六 · post_training_data</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_14&amp;step=365" title="新标签打开官网讲义，第 365 号事件（从 0 起）">step 365 · L423</a><span>预览约 <time class="recording">77:30</time> · 浅色的多路汇流图</span></div></header>
+<figure class="diagram" id="answers-trace" title="讲义原图 · step 365 · 六千加一万六千加五万三千，再乘十六"><img src="assets/trace/cs336-14-s365.webp" width="1390" height="812" alt="讲义原图 · post_training_data 第 423 行。六千加一万六千加五万三千，再乘十六。原图依次标出筛题、题目去重、随机抽题和多答案生成。抽到科学 6K、代码 16K、数学 53K，共 75K 个问题；每题 16 份，得到 1.2M 条。" /></figure>
+<span>六千加一万六千加五万三千，再乘十六 · post_training_data</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_14&amp;step=365" title="新标签打开官网讲义，第 365 号事件（从 0 起）">step 365 · L423</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=5sxHosTLPF8&amp;t=4650" title="从 77:30 打开原片（新标签页，原站可能有声音）" aria-label="从 77:30 打开原片（新标签页，原站可能有声音）"><time>77:30</time></a> · 浅色的多路汇流图</span></div></header>
 <div>
 <h4 id="answers-title">六千加一万六千加五万三千，再乘十六</h4>
 <p>原图依次标出筛题、题目去重、随机抽题和多答案生成。抽到科学 6K、代码 16K、数学 53K，共 75K 个问题；每题 16 份，得到 1.2M 条。</p>
@@ -1534,8 +1575,8 @@ Olmix 那篇有张挺好的表，把许多能放到同一框架里的方法摆�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="smith-trace" title="讲义原图 · step 367 · 真实的是环境，新造的是题目"><img src="assets/slides.local/s367.webp" width="1432" height="545" alt="讲义原图 · post_training_data 第 426 行。真实的是环境，新造的是题目。左边是代码和单元测试，先尝试安装和运行，再制作环境。中间列了按程序改动、模型生成、合并缺陷和模拟 PR 等策略。右边把环境、问题、带缺陷的修改和验证用的测试交到一起。" /></figure>
-<span>真实的是环境，新造的是题目 · post_training_data</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_14&amp;step=367" title="新标签打开官网讲义，第 367 号事件（从 0 起）">step 367 · L426</a><span>预览约 <time class="recording">78:20</time> · 从真实仓库走到任务实例</span></div></header>
+<figure class="diagram" id="smith-trace" title="讲义原图 · step 367 · 真实的是环境，新造的是题目"><img src="assets/trace/cs336-14-s367.webp" width="1432" height="545" alt="讲义原图 · post_training_data 第 426 行。真实的是环境，新造的是题目。左边是代码和单元测试，先尝试安装和运行，再制作环境。中间列了按程序改动、模型生成、合并缺陷和模拟 PR 等策略。右边把环境、问题、带缺陷的修改和验证用的测试交到一起。" /></figure>
+<span>真实的是环境，新造的是题目 · post_training_data</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_14&amp;step=367" title="新标签打开官网讲义，第 367 号事件（从 0 起）">step 367 · L426</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=5sxHosTLPF8&amp;t=4700" title="从 78:20 打开原片（新标签页，原站可能有声音）" aria-label="从 78:20 打开原片（新标签页，原站可能有声音）"><time>78:20</time></a> · 从真实仓库走到任务实例</span></div></header>
 <div>
 <h4 id="smith-title">真实的是环境，新造的是题目</h4>
 <p>左边是代码和单元测试，先尝试安装和运行，再制作环境。中间列了按程序改动、模型生成、合并缺陷和模拟 PR 等策略。右边把环境、问题、带缺陷的修改和验证用的测试交到一起。</p>
@@ -1556,8 +1597,8 @@ SWE-smith 的主意是，给你一个仓库，让语言模型自动造任务。�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="dependencies-trace" title="事件选段 · step 373 · 去掉哪一步，才能多取得一些轨迹"><img src="assets/slides.local/s373.webp" width="1600" height="414" alt="事件选段 · post_training_data 第 433 行。去掉哪一步，才能多取得一些轨迹。一条路是给每个仓库重做专属环境；另一条路是先问，模型在生成解法时不接收运行反馈，还能不能做成一部分任务。下面的比较没有取消最后的评测。" /></figure>
-<span>去掉哪一步，才能多取得一些轨迹 · post_training_data</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_14&amp;step=373" title="新标签打开官网讲义，第 373 号事件（从 0 起）">step 373 · L433</a><span>预览约 <time class="recording">79:50</time> · SWE-Zero 的环境问题</span></div></header>
+<figure class="diagram" id="dependencies-trace" title="事件选段 · step 373 · 去掉哪一步，才能多取得一些轨迹"><img src="assets/trace/cs336-14-s373.webp" width="1600" height="414" alt="事件选段 · post_training_data 第 433 行。去掉哪一步，才能多取得一些轨迹。一条路是给每个仓库重做专属环境；另一条路是先问，模型在生成解法时不接收运行反馈，还能不能做成一部分任务。下面的比较没有取消最后的评测。" /></figure>
+<span>去掉哪一步，才能多取得一些轨迹 · post_training_data</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_14&amp;step=373" title="新标签打开官网讲义，第 373 号事件（从 0 起）">step 373 · L433</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=5sxHosTLPF8&amp;t=4790" title="从 79:50 打开原片（新标签页，原站可能有声音）" aria-label="从 79:50 打开原片（新标签页，原站可能有声音）"><time>79:50</time></a> · SWE-Zero 的环境问题</span></div></header>
 <div>
 <h4 id="dependencies-title">去掉哪一步，才能多取得一些轨迹</h4>
 <p>一条路是给每个仓库重做专属环境；另一条路是先问，模型在生成解法时不接收运行反馈，还能不能做成一部分任务。下面的比较没有取消最后的评测。</p>
@@ -1574,8 +1615,8 @@ SWE-smith 的主意是，给你一个仓库，让语言模型自动造任务。�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="execution-trace" title="讲义原图 · step 374 · 先固定同一个模型和同一列"><img src="assets/slides.local/s374.webp" width="1240" height="439" alt="讲义原图 · post_training_data 第 434 行。先固定同一个模型和同一列。第一组 MiniMax-M2.5 的 SWE-bench (V) 一列，不允许执行为 69.5，允许为 80.2。另一列是 57.2 和 74.1。课上口述的“八十、近七十”对应前一列，不能跨列相减。" /></figure>
-<span>先固定同一个模型和同一列 · post_training_data</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_14&amp;step=374" title="新标签打开官网讲义，第 374 号事件（从 0 起）">step 374 · L434</a><span>预览约 <time class="recording">80:10</time> · 允许与不允许执行的配对表</span></div></header>
+<figure class="diagram" id="execution-trace" title="讲义原图 · step 374 · 先固定同一个模型和同一列"><img src="assets/trace/cs336-14-s374.webp" width="1240" height="439" alt="讲义原图 · post_training_data 第 434 行。先固定同一个模型和同一列。第一组 MiniMax-M2.5 的 SWE-bench (V) 一列，不允许执行为 69.5，允许为 80.2。另一列是 57.2 和 74.1。课上口述的“八十、近七十”对应前一列，不能跨列相减。" /></figure>
+<span>先固定同一个模型和同一列 · post_training_data</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_14&amp;step=374" title="新标签打开官网讲义，第 374 号事件（从 0 起）">step 374 · L434</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=5sxHosTLPF8&amp;t=4810" title="从 80:10 打开原片（新标签页，原站可能有声音）" aria-label="从 80:10 打开原片（新标签页，原站可能有声音）"><time>80:10</time></a> · 允许与不允许执行的配对表</span></div></header>
 <div>
 <h4 id="execution-title">先固定同一个模型和同一列</h4>
 <p>第一组 MiniMax-M2.5 的 SWE-bench (V) 一列，不允许执行为 69.5，允许为 80.2。另一列是 57.2 和 74.1。课上口述的“八十、近七十”对应前一列，不能跨列相减。</p>
@@ -1594,8 +1635,8 @@ SWE-smith 的主意是，给你一个仓库，让语言模型自动造任务。�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="environment-trace" title="事件选段 · step 378 · 十五万条 PR 不等于三十万个独立问题"><img src="assets/slides.local/s378.webp" width="1600" height="468" alt="事件选段 · post_training_data 第 438 行。十五万条 PR 不等于三十万个独立问题。固定讲义并列 300K 条轨迹与 150K 条 PR，并强调去掉任务时点之后的提交，避免让智能体直接翻到之后才有的答案。这里只给了总数，不能断定每个 PR 都有同样多条轨迹。" /></figure>
-<span>十五万条 PR 不等于三十万个独立问题 · post_training_data</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_14&amp;step=378" title="新标签打开官网讲义，第 378 号事件（从 0 起）">step 378 · L438</a><span>预览约 <time class="recording">80:40</time> · 轨迹、PR 与环境限制</span></div></header>
+<figure class="diagram" id="environment-trace" title="事件选段 · step 378 · 十五万条 PR 不等于三十万个独立问题"><img src="assets/trace/cs336-14-s378.webp" width="1600" height="468" alt="事件选段 · post_training_data 第 438 行。十五万条 PR 不等于三十万个独立问题。固定讲义并列 300K 条轨迹与 150K 条 PR，并强调去掉任务时点之后的提交，避免让智能体直接翻到之后才有的答案。这里只给了总数，不能断定每个 PR 都有同样多条轨迹。" /></figure>
+<span>十五万条 PR 不等于三十万个独立问题 · post_training_data</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_14&amp;step=378" title="新标签打开官网讲义，第 378 号事件（从 0 起）">step 378 · L438</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=5sxHosTLPF8&amp;t=4840" title="从 80:40 打开原片（新标签页，原站可能有声音）" aria-label="从 80:40 打开原片（新标签页，原站可能有声音）"><time>80:40</time></a> · 轨迹、PR 与环境限制</span></div></header>
 <div>
 <h4 id="environment-title">十五万条 PR 不等于三十万个独立问题</h4>
 <p>固定讲义并列 300K 条轨迹与 150K 条 PR，并强调去掉任务时点之后的提交，避免让智能体直接翻到之后才有的答案。这里只给了总数，不能断定每个 PR 都有同样多条轨迹。</p>
@@ -1610,8 +1651,8 @@ SWE-smith 的主意是，给你一个仓库，让语言模型自动造任务。�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="prompt-trace" title="讲义原图 · step 379 · 红色版本拿掉了执行和测试"><img src="assets/slides.local/s379.webp" width="1240" height="963" alt="讲义原图 · post_training_data 第 439 行。红色版本拿掉了执行和测试。上半假定开发环境已经就绪，包含创建测试与验证；下半要求静态分析，不写也不执行测试。80:58–81:05 字幕里有个命令名不确定，不能据此编一份完整可用工具清单。" /></figure>
-<span>红色版本拿掉了执行和测试 · post_training_data</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_14&amp;step=379" title="新标签打开官网讲义，第 379 号事件（从 0 起）">step 379 · L439</a><span>预览约 <time class="recording">81:00</time> · 蓝、红两版 OpenHands 指令</span></div></header>
+<figure class="diagram" id="prompt-trace" title="讲义原图 · step 379 · 红色版本拿掉了执行和测试"><img src="assets/trace/cs336-14-s379.webp" width="1240" height="963" alt="讲义原图 · post_training_data 第 439 行。红色版本拿掉了执行和测试。上半假定开发环境已经就绪，包含创建测试与验证；下半要求静态分析，不写也不执行测试。80:58–81:05 字幕里有个命令名不确定，不能据此编一份完整可用工具清单。" /></figure>
+<span>红色版本拿掉了执行和测试 · post_training_data</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_14&amp;step=379" title="新标签打开官网讲义，第 379 号事件（从 0 起）">step 379 · L439</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=5sxHosTLPF8&amp;t=4860" title="从 81:00 打开原片（新标签页，原站可能有声音）" aria-label="从 81:00 打开原片（新标签页，原站可能有声音）"><time>81:00</time></a> · 蓝、红两版 OpenHands 指令</span></div></header>
 <div>
 <h4 id="prompt-title">红色版本拿掉了执行和测试</h4>
 <p>上半假定开发环境已经就绪，包含创建测试与验证；下半要求静态分析，不写也不执行测试。80:58–81:05 字幕里有个命令名不确定，不能据此编一份完整可用工具清单。</p>
@@ -1628,8 +1669,8 @@ SWE-smith 的主意是，给你一个仓库，让语言模型自动造任务。�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="hero-trace" title="讲义原图 · step 382 · 同一列里的箭头才是一组比较"><img src="assets/slides.local/s382.webp" width="1363" height="1033" alt="讲义原图 · post_training_data 第 442 行。同一列里的箭头才是一组比较。横轴是模型大小，纵轴是 SWE-bench Verified 解决率。图中 32B 的 SWE-Zero 为 57.5%，SWE-Hero 为 62.2%，相差 4.7 个百分点；不要与前表同一模型能否执行的比较混淆。" /></figure>
-<span>同一列里的箭头才是一组比较 · post_training_data</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_14&amp;step=382" title="新标签打开官网讲义，第 382 号事件（从 0 起）">step 382 · L442</a><span>预览约 <time class="recording">81:30</time> · 模型大小与解决率的散点图</span></div></header>
+<figure class="diagram" id="hero-trace" title="讲义原图 · step 382 · 同一列里的箭头才是一组比较"><img src="assets/trace/cs336-14-s382.webp" width="1363" height="1033" alt="讲义原图 · post_training_data 第 442 行。同一列里的箭头才是一组比较。横轴是模型大小，纵轴是 SWE-bench Verified 解决率。图中 32B 的 SWE-Zero 为 57.5%，SWE-Hero 为 62.2%，相差 4.7 个百分点；不要与前表同一模型能否执行的比较混淆。" /></figure>
+<span>同一列里的箭头才是一组比较 · post_training_data</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_14&amp;step=382" title="新标签打开官网讲义，第 382 号事件（从 0 起）">step 382 · L442</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=5sxHosTLPF8&amp;t=4890" title="从 81:30 打开原片（新标签页，原站可能有声音）" aria-label="从 81:30 打开原片（新标签页，原站可能有声音）"><time>81:30</time></a> · 模型大小与解决率的散点图</span></div></header>
 <div>
 <h4 id="hero-title">同一列里的箭头才是一组比较</h4>
 <p>横轴是模型大小，纵轴是 SWE-bench Verified 解决率。图中 32B 的 SWE-Zero 为 57.5%，SWE-Hero 为 62.2%，相差 4.7 个百分点；不要与前表同一模型能否执行的比较混淆。</p>
@@ -1648,8 +1689,8 @@ SWE-smith 的主意是，给你一个仓库，让语言模型自动造任务。�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="rebench-trace" title="讲义原图 · step 387 · 先抽任务，再搭环境，再判断实例"><img src="assets/slides.local/s387.webp" width="1240" height="612" alt="讲义原图 · post_training_data 第 448 行。先抽任务，再搭环境，再判断实例。原图中部在提出安装脚本和实际验证之间来回。固定讲义另列 450K 条 PR、来自 3.4K 个仓库的 21K 个交互式 Python 任务，提及用 Qwen 2.5-72B-Instruct 安装依赖并评估 PR。图里最右列是标注筛选，不是新增 21K 条教师回答。" /></figure>
-<span>先抽任务，再搭环境，再判断实例 · post_training_data</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_14&amp;step=387" title="新标签打开官网讲义，第 387 号事件（从 0 起）">step 387 · L448</a><span>预览约 <time class="recording">82:00</time> · 三列流程和安装重试回路</span></div></header>
+<figure class="diagram" id="rebench-trace" title="讲义原图 · step 387 · 先抽任务，再搭环境，再判断实例"><img src="assets/trace/cs336-14-s387.webp" width="1240" height="612" alt="讲义原图 · post_training_data 第 448 行。先抽任务，再搭环境，再判断实例。原图中部在提出安装脚本和实际验证之间来回。固定讲义另列 450K 条 PR、来自 3.4K 个仓库的 21K 个交互式 Python 任务，提及用 Qwen 2.5-72B-Instruct 安装依赖并评估 PR。图里最右列是标注筛选，不是新增 21K 条教师回答。" /></figure>
+<span>先抽任务，再搭环境，再判断实例 · post_training_data</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_14&amp;step=387" title="新标签打开官网讲义，第 387 号事件（从 0 起）">step 387 · L448</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=5sxHosTLPF8&amp;t=4920" title="从 82:00 打开原片（新标签页，原站可能有声音）" aria-label="从 82:00 打开原片（新标签页，原站可能有声音）"><time>82:00</time></a> · 三列流程和安装重试回路</span></div></header>
 <div>
 <h4 id="rebench-title">先抽任务，再搭环境，再判断实例</h4>
 <p>原图中部在提出安装脚本和实际验证之间来回。固定讲义另列 450K 条 PR、来自 3.4K 个仓库的 21K 个交互式 Python 任务，提及用 Qwen 2.5-72B-Instruct 安装依赖并评估 PR。图里最右列是标注筛选，不是新增 21K 条教师回答。</p>
@@ -1666,8 +1707,8 @@ SWE-smith 的主意是，给你一个仓库，让语言模型自动造任务。�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="million-trace" title="事件选段 · step 390 · 先数哪几类任务，再数轨迹"><img src="assets/slides.local/s390.webp" width="1600" height="468" alt="事件选段 · post_training_data 第 452 行。先数哪几类任务，再数轨迹。固定讲义写的是 SWE-rebench-v2：32K 可执行任务加 120K 不可执行任务。另列 mini-coder-1.7b 和 mini-swe-agent。12M 数的是轨迹，不是独立任务数，也不是成功数。" /></figure>
-<span>先数哪几类任务，再数轨迹 · post_training_data</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_14&amp;step=390" title="新标签打开官网讲义，第 390 号事件（从 0 起）">step 390 · L452</a><span>预览约 <time class="recording">82:40</time> · 扩大轨迹规模和任务计数</span></div></header>
+<figure class="diagram" id="million-trace" title="事件选段 · step 390 · 先数哪几类任务，再数轨迹"><img src="assets/trace/cs336-14-s390.webp" width="1600" height="468" alt="事件选段 · post_training_data 第 452 行。先数哪几类任务，再数轨迹。固定讲义写的是 SWE-rebench-v2：32K 可执行任务加 120K 不可执行任务。另列 mini-coder-1.7b 和 mini-swe-agent。12M 数的是轨迹，不是独立任务数，也不是成功数。" /></figure>
+<span>先数哪几类任务，再数轨迹 · post_training_data</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_14&amp;step=390" title="新标签打开官网讲义，第 390 号事件（从 0 起）">step 390 · L452</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=5sxHosTLPF8&amp;t=4960" title="从 82:40 打开原片（新标签页，原站可能有声音）" aria-label="从 82:40 打开原片（新标签页，原站可能有声音）"><time>82:40</time></a> · 扩大轨迹规模和任务计数</span></div></header>
 <div>
 <h4 id="million-title">先数哪几类任务，再数轨迹</h4>
 <p>固定讲义写的是 SWE-rebench-v2：32K 可执行任务加 120K 不可执行任务。另列 mini-coder-1.7b 和 mini-swe-agent。12M 数的是轨迹，不是独立任务数，也不是成功数。</p>
@@ -1686,8 +1727,8 @@ SWE-smith 的主意是，给你一个仓库，让语言模型自动造任务。�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="routes-trace" title="事件选段 · step 394 · 从题目这一侧看合成程度"><img src="assets/slides.local/s394.webp" width="1600" height="468" alt="事件选段 · post_training_data 第 457 行。从题目这一侧看合成程度。可以从头构造提示，可以给真实环境配合成任务，也可以从已有的 GitHub PR 取题。换到响应这一侧，三者都可能请一个模型来演示解法。" /></figure>
-<span>从题目这一侧看合成程度 · post_training_data</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_14&amp;step=394" title="新标签打开官网讲义，第 394 号事件（从 0 起）">step 394 · L457</a><span>预览约 <time class="recording">83:20</time> · 提示来源的三种做法</span></div></header>
+<figure class="diagram" id="routes-trace" title="事件选段 · step 394 · 从题目这一侧看合成程度"><img src="assets/trace/cs336-14-s394.webp" width="1600" height="468" alt="事件选段 · post_training_data 第 457 行。从题目这一侧看合成程度。可以从头构造提示，可以给真实环境配合成任务，也可以从已有的 GitHub PR 取题。换到响应这一侧，三者都可能请一个模型来演示解法。" /></figure>
+<span>从题目这一侧看合成程度 · post_training_data</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_14&amp;step=394" title="新标签打开官网讲义，第 394 号事件（从 0 起）">step 394 · L457</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=5sxHosTLPF8&amp;t=5000" title="从 83:20 打开原片（新标签页，原站可能有声音）" aria-label="从 83:20 打开原片（新标签页，原站可能有声音）"><time>83:20</time></a> · 提示来源的三种做法</span></div></header>
 <div>
 <h4 id="routes-title">从题目这一侧看合成程度</h4>
 <p>可以从头构造提示，可以给真实环境配合成任务，也可以从已有的 GitHub PR 取题。换到响应这一侧，三者都可能请一个模型来演示解法。</p>
@@ -1706,8 +1747,8 @@ SWE-smith 的主意是，给你一个仓库，让语言模型自动造任务。�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="close-trace" title="事件选段 · step 405 · 最后一行为何又回到具体样本"><img src="assets/slides.local/s405.webp" width="1600" height="684" alt="事件选段 · main 第 36 行。最后一行为何又回到具体样本。分类器要有目标，去重要能扩展，混合要能迁移，后训练的材料更像要做的任务。讲义最后单列的是领域知识和直接看例子，这些不在那几个公式里。" /></figure>
-<span>最后一行为何又回到具体样本 · main</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_14&amp;step=405" title="新标签打开官网讲义，第 405 号事件（从 0 起）">step 405 · L36</a><span>预览约 <time class="recording">84:30</time> · 结尾的讲义小结</span></div></header>
+<figure class="diagram" id="close-trace" title="事件选段 · step 405 · 最后一行为何又回到具体样本"><img src="assets/trace/cs336-14-s405.webp" width="1600" height="684" alt="事件选段 · main 第 36 行。最后一行为何又回到具体样本。分类器要有目标，去重要能扩展，混合要能迁移，后训练的材料更像要做的任务。讲义最后单列的是领域知识和直接看例子，这些不在那几个公式里。" /></figure>
+<span>最后一行为何又回到具体样本 · main</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_14&amp;step=405" title="新标签打开官网讲义，第 405 号事件（从 0 起）">step 405 · L36</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=5sxHosTLPF8&amp;t=5070" title="从 84:30 打开原片（新标签页，原站可能有声音）" aria-label="从 84:30 打开原片（新标签页，原站可能有声音）"><time>84:30</time></a> · 结尾的讲义小结</span></div></header>
 <div>
 <h4 id="close-title">最后一行为何又回到具体样本</h4>
 <p>分类器要有目标，去重要能扩展，混合要能迁移，后训练的材料更像要做的任务。讲义最后单列的是领域知识和直接看例子，这些不在那几个公式里。</p>
@@ -1786,5 +1827,5 @@ SWE-smith 的主意是，给你一个仓库，让语言模型自动造任务。�
 
 - **录像**　[Stanford CS336 Spring 2026 课表](https://cs336.stanford.edu/)列第 14 讲 Data，主讲 Percy Liang，课表日期 2026-05-13。Stanford Online 发布于 2026-05-27，视频 5sxHosTLPF8，84:46。按本片 en-US 字幕独立逐段译述，合并口头重复，保留追问、改口和疑处；平台把字幕归为非自动识别，未核音。录像入口在页头。
 - **讲义**　[官网可执行讲义](https://cs336.stanford.edu/lectures/?trace=lecture_14)对应 406 个事件，step 0–405；不是按 PDF 页码播放的课件。按[固定版本的源程序](https://github.com/stanford-cs336/lectures/blob/de53a9f979a6ee35f7d13a5e1aadee5ea1afc58e/lecture_14.py)及[同版事件记录](https://github.com/stanford-cs336/lectures/blob/de53a9f979a6ee35f7d13a5e1aadee5ea1afc58e/var/traces/lecture_14.json)定位。2026-09-12 的学期后版本不等于录像当时的逐步执行。图源见对应事件，图下为编者译注，正文的实验描述沿用课堂语境。
-- **预览**　“预览约”取自同一视频的 YouTube 官方 320 × 180 缩略预览，每 10 秒抽一张，按可辨的表、图、列表或代码区对照。不能据此确定首次出现、点击时刻、每个小数字或未采到的中间状态。Marin 目录与固定图截面不同；单个哈希值没有可辨的同屏读数。没有把缺证据的时刻推算出来。
-- **使用范围**　没有核实录像、字幕和讲义公开复制或全文翻译许可。本地保留的原图和重新排版的事件选段只供个人自学；无本地图仍可按标题、step 和译注回到官网。两篇论文的译文授权与录像分开，见[课程资料](#/c/stanford-cs336-2026/lec/lec14?v=materials)。[用一份时刻表自己算一次](#/c/stanford-cs336-2026/lec/lec14?v=notes&section=ferry-quota)
+- **预览**　“预览约”取自同一视频的 YouTube 官方 320 × 180 缩略预览，每 10 秒抽一张，按可辨的表、图、列表或代码区对照。不能据此确定首次出现、点击时刻、每个小数字或未采到的中间状态。另从 Stanford Online 本讲原片核对了 29:36 的单值窗口，以及 50:00 和 50:10 的 Marin 目录。
+- **使用范围**　课堂按讲述顺序译述，附讲义原图、事件选段与原片截图。两篇论文的译文授权与录像分开，见[课程资料](#/c/stanford-cs336-2026/lec/lec14?v=materials)。[用一份时刻表自己算一次](#/c/stanford-cs336-2026/lec/lec14?v=notes&section=ferry-quota)

@@ -2,8 +2,8 @@
 title: 课程导论与分词 · 课堂译述
 source: Percy Liang 与教学团队 · Stanford CS336 · Spring 2026 · Lecture 1: Overview, Tokenization · 3 月 30 日
 video: Stanford Online · JuoVZkPBiKk · 79:22
-license: 按讲述顺序自主译述。讲义插图仅供本地自学，未核实公开转载许可。标为“重绘”的图是编者据执行事件绘制的读图辅助。
-status: 依据 1,509 条英文字幕逐段整理，讲述与预览分别定位。程序按固定版 lecture_01.py 及其 trace 对照；未核音，不是逐字稿。
+license: 中文为课堂译述，非逐字翻译。录像与字幕来自 Stanford Online；课程讲义和所引图表归各自权利人。标为“重绘”的图由编者据讲义执行记录绘制。
+status: 依据 1,509 条英文字幕逐段整理，讲述、抽样预览和原片截图分别定位。程序按固定版 lecture_01.py 及其 trace 对照；未核音，不是逐字稿。
 ---
 
 # 课程导论与分词 · 课堂译述
@@ -17,9 +17,8 @@ main > .max-w-prose:has(.rag-ppt) {max-width:54rem}
 .reading .rag-pair .study-figure {margin:0}
 .reading .rag-pair .figure-open img {width:100%; height:auto; max-height:none; border:1px solid rgb(var(--line)); border-radius:6px}
 .rag-pair .figure-open:focus-visible {outline:2px solid rgb(var(--course)); outline-offset:3px}
-.rag-pair .figure-open > span, .rag-pair .study-figure:has(img[src^="assets/slides.local/"]) {display:none}
-.rag-pair header:has(.figure-open img:not([src^="assets/slides.local/"])) > span {display:none}
-.rag-pair header:has(.figure-open img:not([src^="assets/slides.local/"])) > div::after {content:"点图放大"; margin-left:auto; color:rgb(var(--course))}
+.rag-pair .figure-open > span, .rag-pair header:has(.figure-open) > span {display:none}
+.rag-pair header:has(.figure-open) > div::after {content:"点图放大"; margin-left:auto; color:rgb(var(--course))}
 .reading .rag-pair > div,
 .reading .rag-ppt .slide-copy > :not(.rag-pair) {margin-block:0; padding:.45em 1em; border-inline-start:3px solid rgb(var(--course) / .6); background:rgb(var(--course) / .05)}
 .reading .rag-pair > div {padding-top:.75em}
@@ -40,8 +39,8 @@ main > .max-w-prose:has(.rag-ppt) {max-width:54rem}
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="staff-view" title="讲义原图 · 这次站在前面的是谁？"><img src="assets/slides.local/steps-004.webp" width="1164" height="283" alt="五张头像从左至右是两位教师 Percy Liang、Tatsunori Hashimoto 和三位助教 Marcel Rød、Herman Brunborg、Steven Cao。" /></figure>
-<span lang="en">welcome() · lecture_01.py:55</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_01&amp;step=4" title="打开斯坦福执行记录的第 4 步（新标签页）">trace 4</a><span>讲义原图</span><span>预览约 <time class="recording">00:20</time></span></div></header>
+<figure class="diagram" id="staff-view" title="讲义原图 · 这次站在前面的是谁？"><img src="assets/trace/cs336-01-s004.webp" width="1164" height="283" alt="五张头像从左至右是两位教师 Percy Liang、Tatsunori Hashimoto 和三位助教 Marcel Rød、Herman Brunborg、Steven Cao。" /></figure>
+<span lang="en">welcome() · lecture_01.py:55</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_01&amp;step=4" title="打开斯坦福执行记录的第 4 步（新标签页）">trace 4</a><span>讲义原图</span><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=JuoVZkPBiKk&amp;t=20" title="从 00:20 打开原片（新标签页，原站可能有声音）" aria-label="从 00:20 打开原片（新标签页，原站可能有声音）"><time>00:20</time></a></span></div></header>
 <div>
 <h4 id="staff-title">这次站在前面的是谁？</h4>
 <p>讲义开头把本届标作第三次开课。画面约 00:20 已能看到团队合照式名录；随后转到几位发言者。字幕里最后一位的名先后写作 Steven 和 Stephen，这里按名录和当季课表写作 Steven。</p>
@@ -58,7 +57,7 @@ main > .max-w-prose:has(.rag-ppt) {max-width:54rem}
 
 **Steven Cao · 02:03**　这是我头一回给这门课当助教。我平时主要研究语言模型、理论和数据效率，很高兴认识大家。
 
-> **怎样对照讲义**　大字按课堂顺序译述，以下未标人名处为 Liang 的讲述。图下竖线内是编者译注。这里用的是一份能执行的 Python 讲义，点 **trace 步号**可到斯坦福官网看那次操作。小节标题是讲述时间，“预览约”是另一条线索，表示在原片抽样中看到了相关画面，不表示那一秒刚执行这一行。
+> **怎样对照讲义**　大字按课堂顺序译述，以下未标人名处为 Liang 的讲述。图下竖线内是编者译注。这里用的是一份能执行的 Python 讲义，点 **trace 步号**可到斯坦福官网看那次操作。小节标题是讲述时间，“预览约”是另一条线索，表示在原片抽样中看到了相关画面，不表示那一秒刚执行这一行。标为“课堂截图”的图直接取自录像，点时间可看原片。
 
 ### 02:18–03:24　上一届的课已经能看了，今年改什么？
 
@@ -77,7 +76,7 @@ main > .max-w-prose:has(.rag-ppt) {max-width:54rem}
 <div class="rag-pair">
 <header>
 <figure class="diagram" id="layers-view" title="据记录重绘 · 同一个问题，可以从哪一层下手？"><img src="assets/trace/layers.svg" width="920" height="294" alt="从自己实现并训练，到下载模型微调，再到只给接口写提示；每次变化都把一部分决定交给了上游。" /></figure>
-<span lang="en">why_this_course_exists() · lecture_01.py:75</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_01&amp;step=21" title="打开斯坦福执行记录的第 21 步（新标签页）">trace 21</a><span>据记录重绘</span><span>预览约 <time class="recording">04:30</time></span></div></header>
+<span lang="en">why_this_course_exists() · lecture_01.py:75</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_01&amp;step=21" title="打开斯坦福执行记录的第 21 步（新标签页）">trace 21</a><span>据记录重绘</span><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=JuoVZkPBiKk&amp;t=270" title="从 04:30 打开原片（新标签页，原站可能有声音）" aria-label="从 04:30 打开原片（新标签页，原站可能有声音）"><time>04:30</time></a></span></div></header>
 <div>
 <h4 id="layers-title">同一个问题，可以从哪一层下手？</h4>
 <p>对应步骤 16–23。按三行读的是课堂举出的典型工作方式，并非断言到了某一年旧做法就消失了。只拿到接口时，若问题出在表示或训练方法，手边就没有直接改那一层的开关。</p>
@@ -96,8 +95,8 @@ main > .max-w-prose:has(.rag-ppt) {max-width:54rem}
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="industry-view" title="讲义原图 · 从一台机器移到工业规模"><img src="assets/slides.local/steps-026.webp" width="739" height="415" alt="讲义用密集的工业管线和厂房作比喻，下面接训练开销和集群规模。" /></figure>
-<span lang="en">why_this_course_exists() · lecture_01.py:83</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_01&amp;step=26" title="打开斯坦福执行记录的第 26 步（新标签页）">trace 26</a><span>讲义原图</span><span>预览约 <time class="recording">05:00</time></span></div></header>
+<figure class="diagram" id="industry-view" title="讲义原图 · 从一台机器移到工业规模"><img src="assets/trace/cs336-01-s026.webp" width="739" height="415" alt="讲义用密集的工业管线和厂房作比喻，下面接训练开销和集群规模。" /></figure>
+<span lang="en">why_this_course_exists() · lecture_01.py:83</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_01&amp;step=26" title="打开斯坦福执行记录的第 26 步（新标签页）">trace 26</a><span>讲义原图</span><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=JuoVZkPBiKk&amp;t=300" title="从 05:00 打开原片（新标签页，原站可能有声音）" aria-label="从 05:00 打开原片（新标签页，原站可能有声音）"><time>05:00</time></a></span></div></header>
 <div>
 <h4 id="industry-title">从一台机器移到工业规模</h4>
 <p>图里是工业设施，不是训练集群的照片。讲义下方另举了 2023 年 GPT-4 成本传闻和 2025 年集群规模的报道；不能用机器数量核实刚才口头估计的训练账单。</p>
@@ -112,8 +111,8 @@ main > .max-w-prose:has(.rag-ppt) {max-width:54rem}
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="report-view" title="讲义原图 · 读蓝色划线处：复现需要的哪些信息没有公开？"><img src="assets/slides.local/steps-032.webp" width="1115" height="444" alt="GPT-4 技术报告第 2 节节选，蓝色标记涉及架构、模型规模、硬件、算力、数据集构建和训练方法。" /></figure>
-<span lang="en">why_this_course_exists() · lecture_01.py:91</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_01&amp;step=32" title="打开斯坦福执行记录的第 32 步（新标签页）">trace 32</a><span>讲义原图</span><span>预览约 <time class="recording">05:30</time></span></div></header>
+<figure class="diagram" id="report-view" title="讲义原图 · 读蓝色划线处：复现需要的哪些信息没有公开？"><img src="assets/trace/cs336-01-s032.webp" width="1115" height="444" alt="GPT-4 技术报告第 2 节节选，蓝色标记涉及架构、模型规模、硬件、算力、数据集构建和训练方法。" /></figure>
+<span lang="en">why_this_course_exists() · lecture_01.py:91</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_01&amp;step=32" title="打开斯坦福执行记录的第 32 步（新标签页）">trace 32</a><span>讲义原图</span><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=JuoVZkPBiKk&amp;t=330" title="从 05:30 打开原片（新标签页，原站可能有声音）" aria-label="从 05:30 打开原片（新标签页，原站可能有声音）"><time>05:30</time></a></span></div></header>
 <div>
 <h4 id="report-title">读蓝色划线处：复现需要的哪些信息没有公开？</h4>
 <p>上面仍说明了模型的大类和训练目标。没有公开的是进一步的设计与训练细节。知道在做下一词元预测，离得到一份可以照着训练的配置还有很长的距离。</p>
@@ -132,8 +131,8 @@ main > .max-w-prose:has(.rag-ppt) {max-width:54rem}
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="shares-view" title="讲义原图 · 找到 FFN 这一列，从第一行往下读"><img src="assets/slides.local/steps-036.webp" width="600" height="474" alt="Stephen Roller 的 OPT 配置表：760M 行 FFN 占 44%，175B 行占 80%；MHA 一列从 35% 到 17%。" /></figure>
-<span lang="en">why_this_course_exists() · lecture_01.py:97</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_01&amp;step=36" title="打开斯坦福执行记录的第 36 步（新标签页）">trace 36</a><span>讲义原图</span><span>预览约 <time class="recording">06:10</time></span></div></header>
+<figure class="diagram" id="shares-view" title="讲义原图 · 找到 FFN 这一列，从第一行往下读"><img src="assets/trace/cs336-01-s036.webp" width="600" height="474" alt="Stephen Roller 的 OPT 配置表：760M 行 FFN 占 44%，175B 行占 80%；MHA 一列从 35% 到 17%。" /></figure>
+<span lang="en">why_this_course_exists() · lecture_01.py:97</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_01&amp;step=36" title="打开斯坦福执行记录的第 36 步（新标签页）">trace 36</a><span>讲义原图</span><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=JuoVZkPBiKk&amp;t=370" title="从 06:10 打开原片（新标签页，原站可能有声音）" aria-label="从 06:10 打开原片（新标签页，原站可能有声音）"><time>06:10</time></a></span></div></header>
 <div>
 <h4 id="shares-title">找到 FFN 这一列，从第一行往下读</h4>
 <p>表中 FFN 是讲者这时说的 MLP。看的是每次更新里各项所占的百分比，不是秒数。表里还单列了 attn 和 logit，不能把所有带“注意力”的列当成同一个口径。图底署期是 2022 年 10 月 11 日，与讲者凭印象说的年份不同。</p>
@@ -150,8 +149,8 @@ main > .max-w-prose:has(.rag-ppt) {max-width:54rem}
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="emerge-view" title="讲义原图 · 不要在八幅小图间共用一把尺"><img src="assets/slides.local/steps-038.webp" width="777" height="549" alt="八个任务横轴均为训练 FLOPs，纵轴分别有准确率、BLEU 和完全匹配率；红虚线为随机基线。" /></figure>
-<span lang="en">why_this_course_exists() · lecture_01.py:99</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_01&amp;step=38" title="打开斯坦福执行记录的第 38 步（新标签页）">trace 38</a><span>讲义原图</span><span>预览约 <time class="recording">06:50</time></span></div></header>
+<figure class="diagram" id="emerge-view" title="讲义原图 · 不要在八幅小图间共用一把尺"><img src="assets/trace/cs336-01-s038.webp" width="777" height="549" alt="八个任务横轴均为训练 FLOPs，纵轴分别有准确率、BLEU 和完全匹配率；红虚线为随机基线。" /></figure>
+<span lang="en">why_this_course_exists() · lecture_01.py:99</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_01&amp;step=38" title="打开斯坦福执行记录的第 38 步（新标签页）">trace 38</a><span>讲义原图</span><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=JuoVZkPBiKk&amp;t=410" title="从 06:50 打开原片（新标签页，原站可能有声音）" aria-label="从 06:50 打开原片（新标签页，原站可能有声音）"><time>06:50</time></a></span></div></header>
 <div>
 <h4 id="emerge-title">不要在八幅小图间共用一把尺</h4>
 <p>看右上角的波斯语问答，小规模的点挤在随机水平附近，靠右才明显升高。它说明只试左端可能看不到右端的现象；图上的跳升本身不能证明内部能力必然发生了不连续的突变。</p>
@@ -176,8 +175,8 @@ main > .max-w-prose:has(.rag-ppt) {max-width:54rem}
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="swiglu-view" title="讲义原图 · 作者也没有给出因果解释"><img src="assets/slides.local/steps-049.webp" width="1267" height="245" alt="Noam Shazeer 论文结论的末句以蓝色标出，前文谈实验表现，末句谈缺少解释。" /></figure>
-<span lang="en">why_this_course_exists() · lecture_01.py:113</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_01&amp;step=49" title="打开斯坦福执行记录的第 49 步（新标签页）">trace 49</a><span>讲义原图</span><span>预览约 <time class="recording">09:00</time></span></div></header>
+<figure class="diagram" id="swiglu-view" title="讲义原图 · 作者也没有给出因果解释"><img src="assets/trace/cs336-01-s049.webp" width="1267" height="245" alt="Noam Shazeer 论文结论的末句以蓝色标出，前文谈实验表现，末句谈缺少解释。" /></figure>
+<span lang="en">why_this_course_exists() · lecture_01.py:113</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_01&amp;step=49" title="打开斯坦福执行记录的第 49 步（新标签页）">trace 49</a><span>讲义原图</span><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=JuoVZkPBiKk&amp;t=540" title="从 09:00 打开原片（新标签页，原站可能有声音）" aria-label="从 09:00 打开原片（新标签页，原站可能有声音）"><time>09:00</time></a></span></div></header>
 <div>
 <h4 id="swiglu-title">作者也没有给出因果解释</h4>
 <p>这里指引入 SwiGLU 等门控变体的工作。报告里列出的实验收益与作者对其原因的把握是两回事；不能把后一句的玩笑当作理论。</p>
@@ -201,7 +200,7 @@ OpenAI 在 2020 年有一项工作，回看从 2012 年到 2019 年的 ImageNet�
 <div class="rag-pair">
 <header>
 <figure class="diagram" id="budget-view" title="据记录重绘 · 给定什么，才谈得上“更好”？"><img src="assets/trace/budget.svg" width="920" height="242" alt="把可用数据和计算量分别看成上限，固定评测以后比较在这两个上限内可做到的效果。" /></figure>
-<span lang="en">why_this_course_exists() · lecture_01.py:122</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_01&amp;step=56" title="打开斯坦福执行记录的第 56 步（新标签页）">trace 56</a><span>据记录重绘</span><span>预览约 <time class="recording">11:10</time></span></div></header>
+<span lang="en">why_this_course_exists() · lecture_01.py:122</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_01&amp;step=56" title="打开斯坦福执行记录的第 56 步（新标签页）">trace 56</a><span>据记录重绘</span><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=JuoVZkPBiKk&amp;t=670" title="从 11:10 打开原片（新标签页，原站可能有声音）" aria-label="从 11:10 打开原片（新标签页，原站可能有声音）"><time>11:10</time></a></span></div></header>
 <div>
 <h4 id="budget-title">给定什么，才谈得上“更好”？</h4>
 <p>步骤 53 的乘法是帮助提问的说法，不是准确率随资源线性增长的定律。44 倍是这段讲义引述的图像分类研究，也不是本课语言模型的实测倍数。</p>
@@ -233,7 +232,7 @@ OpenAI 在 2020 年有一项工作，回看从 2012 年到 2019 年的 ImageNet�
 <div class="rag-pair">
 <header>
 <figure class="diagram" id="scale-history-view" title="据记录重绘 · 顺着讲义找 T5、GPT-3、PaLM 和 Chinchilla"><img src="assets/trace/scale-history.svg" width="920" height="301" alt="T5 把不同任务写成文本到文本；GPT-2 到 GPT-3 的参数量从 1.5B 到 175B；PaLM 的 540B 与 Chinchilla 的 70B 对照。" /></figure>
-<span lang="en">current_lm_landscape() · lecture_01.py:151</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_01&amp;step=82" title="打开斯坦福执行记录的第 82 步（新标签页）">trace 82</a><span>据记录重绘</span><span>预览约 <time class="recording">14:50</time></span></div></header>
+<span lang="en">current_lm_landscape() · lecture_01.py:151</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_01&amp;step=82" title="打开斯坦福执行记录的第 82 步（新标签页）">trace 82</a><span>据记录重绘</span><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=JuoVZkPBiKk&amp;t=890" title="从 14:50 打开原片（新标签页，原站可能有声音）" aria-label="从 14:50 打开原片（新标签页，原站可能有声音）"><time>14:50</time></a></span></div></header>
 <div>
 <h4 id="scale-history-title">顺着讲义找 T5、GPT-3、PaLM 和 Chinchilla</h4>
 <p>这些名字和规模据步骤 74–82 补出。最后两项的用意是引出问题：如果训练计算总量有限，参数多是否必然优于让较小的模型多读一些数据？图中的顺序不是受控实验。</p>
@@ -257,7 +256,7 @@ GPT-3 给很多人提了个醒，大家开始想办法复现它。EleutherAI 是
 <div class="rag-pair">
 <header>
 <figure class="diagram" id="open-view" title="据记录重绘 · 能用、能读、能重做，分别缺哪一项？"><img src="assets/trace/open.svg" width="920" height="285" alt="讲义把开放权重与进一步提供论文、代码、数据的项目分开列出；后者举 OLMo、Nemotron、Marin。" /></figure>
-<span lang="en">current_lm_landscape() · lecture_01.py:173</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_01&amp;step=101" title="打开斯坦福执行记录的第 101 步（新标签页）">trace 101</a><span>据记录重绘</span><span>预览约 <time class="recording">16:40</time></span></div></header>
+<span lang="en">current_lm_landscape() · lecture_01.py:173</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_01&amp;step=101" title="打开斯坦福执行记录的第 101 步（新标签页）">trace 101</a><span>据记录重绘</span><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=JuoVZkPBiKk&amp;t=1000" title="从 16:40 打开原片（新标签页，原站可能有声音）" aria-label="从 16:40 打开原片（新标签页，原站可能有声音）"><time>16:40</time></a></span></div></header>
 <div>
 <h4 id="open-title">能用、能读、能重做，分别缺哪一项？</h4>
 <p>步骤 85–87 的早期例子是 The Pile 和 GPT-J、OPT、BLOOM。步骤 89–96 还列了 Kimi、GLM、MiniMax、MiMo。图按课堂讨论的信息种类画，不对每个模型版本的许可证或复现程度作保证。</p>
@@ -281,10 +280,38 @@ GPT-3 给很多人提了个醒，大家开始想办法复现它。EleutherAI 是
 <div class="rag-pair">
 <header>
 <figure class="diagram" id="agent-view" title="据记录重绘 · 一个对话链接，一个行动轨迹链接"><img src="assets/trace/agent.svg" width="920" height="316" alt="依次标出微调、提示、对话、行动四种用法，末两行分别对应 example conversation 与 example trace。" /></figure>
-<span lang="en">current_lm_landscape() · lecture_01.py:182</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_01&amp;step=108" title="打开斯坦福执行记录的第 108 步（新标签页）">trace 108</a><span>据记录重绘</span><span>预览约 <time class="recording">18:00</time></span></div></header>
+<span lang="en">current_lm_landscape() · lecture_01.py:182</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_01&amp;step=108" title="打开斯坦福执行记录的第 108 步（新标签页）">trace 108</a><span>据记录重绘</span><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=JuoVZkPBiKk&amp;t=1080" title="从 18:00 打开原片（新标签页，原站可能有声音）" aria-label="从 18:00 打开原片（新标签页，原站可能有声音）"><time>18:00</time></a></span></div></header>
 <div>
 <h4 id="agent-title">一个对话链接，一个行动轨迹链接</h4>
 <p>约 17:50 能看到对话示例链接的悬停提示，约 18:00 高亮已移到智能体示例。画面仍是讲义。讲者说没网；不能据此说哪个请求返回了什么，也没有可供译述的外部轨迹内容。</p>
+</div>
+</div>
+</div>
+</section>
+
+<section class="lecture-slide rag-ppt" id="conversation-link" aria-labelledby="conversation-link-title" tabindex="-1">
+<div class="slide-copy">
+<div class="rag-pair">
+<header>
+<figure class="diagram" id="conversation-link-original" title="课堂截图 · 17:50 · 停在对话示例上，还没打开网页"><img src="assets/screen/cs336-01-t1070.webp" width="1920" height="1080" alt="17:50 课堂截图：停在对话示例上，还没打开网页。看浅黄色的 2022 年那一行。鼠标下方浮出的是链接名 example conversation，不是模型回答。下一行才是讲者打算展示的智能体。" /></figure>
+<span>停在对话示例上，还没打开网页</span><div><span>课堂截图</span><a class="recording-time" href="https://www.youtube.com/watch?v=JuoVZkPBiKk&amp;t=1070" title="从 17:50 打开原片（新标签页，原站可能有声音）" aria-label="从 17:50 打开原片（新标签页，原站可能有声音）"><time>17:50</time></a></div></header>
+<div>
+<h4 id="conversation-link-title">停在对话示例上，还没打开网页</h4>
+<p>看浅黄色的 2022 年那一行。鼠标下方浮出的是链接名 example conversation，不是模型回答。下一行才是讲者打算展示的智能体。</p>
+</div>
+</div>
+</div>
+</section>
+
+<section class="lecture-slide rag-ppt" id="agent-link" aria-labelledby="agent-link-title" tabindex="-1">
+<div class="slide-copy">
+<div class="rag-pair">
+<header>
+<figure class="diagram" id="agent-link-original" title="课堂截图 · 18:00 · 从一段对话换到一条行动记录"><img src="assets/screen/cs336-01-t1080.webp" width="1920" height="1080" alt="18:00 课堂截图：从一段对话换到一条行动记录。高亮移到 2026 年这一行，链接改成 example trace。投影仍然是 Python 讲义，没有显示执行轨迹。这里可以比较两种任务的入口，不能判断智能体实际做成了什么。" /></figure>
+<span>从一段对话换到一条行动记录</span><div><span>课堂截图</span><a class="recording-time" href="https://www.youtube.com/watch?v=JuoVZkPBiKk&amp;t=1080" title="从 18:00 打开原片（新标签页，原站可能有声音）" aria-label="从 18:00 打开原片（新标签页，原站可能有声音）"><time>18:00</time></a></div></header>
+<div>
+<h4 id="agent-link-title">从一段对话换到一条行动记录</h4>
+<p>高亮移到 2026 年这一行，链接改成 example trace。投影仍然是 Python 讲义，没有显示执行轨迹。这里可以比较两种任务的入口，不能判断智能体实际做成了什么。</p>
 </div>
 </div>
 </div>
@@ -307,7 +334,7 @@ GPT-3 给很多人提了个醒，大家开始想办法复现它。EleutherAI 是
 <div class="rag-pair">
 <header>
 <figure class="diagram" id="trace-view" title="据记录重绘 · 盯住左上角的 total，别把三次循环当成三页"><img src="assets/trace/trace.svg" width="920" height="273" alt="固定 trace 的第 117、119、121、123 步依次记录 total 为 0、1、3、6；三次加数是 1、2、3。" /></figure>
-<span lang="en">what_is_this_program() · lecture_01.py:194</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_01&amp;step=123" title="打开斯坦福执行记录的第 123 步（新标签页）">trace 123</a><span>据记录重绘</span><span>预览约 <time class="recording">20:00</time></span></div></header>
+<span lang="en">what_is_this_program() · lecture_01.py:194</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_01&amp;step=123" title="打开斯坦福执行记录的第 123 步（新标签页）">trace 123</a><span>据记录重绘</span><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=JuoVZkPBiKk&amp;t=1200" title="从 20:00 打开原片（新标签页，原站可能有声音）" aria-label="从 20:00 打开原片（新标签页，原站可能有声音）"><time>20:00</time></a></span></div></header>
 <div>
 <h4 id="trace-title">盯住左上角的 total，别把三次循环当成三页</h4>
 <p>预览里能看到高亮行和浅色局部变量窗。图中的数来自执行记录：第 118、120、122 步更新 x，下一步才累加。第 125 步讲层级，第 126 步回到 main。一个函数可以经过许多步；网址里的 step 从 0 开始，并不是视频秒数。</p>
@@ -343,7 +370,7 @@ GPT-3 给很多人提了个醒，大家开始想办法复现它。EleutherAI 是
 <div class="rag-pair">
 <header>
 <figure class="diagram" id="workflow-view" title="据记录重绘 · 在笔记本上先回答一个较小的问题"><img src="assets/trace/workflow.svg" width="920" height="242" alt="本地按接口用单元测试查正确性，再到课程算力环境测训练或运行表现，部分作业另有固定预算的排行榜。" /></figure>
-<span lang="en">course_logistics() · lecture_01.py:221</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_01&amp;step=146" title="打开斯坦福执行记录的第 146 步（新标签页）">trace 146</a><span>据记录重绘</span><span>预览约 <time class="recording">24:10</time></span></div></header>
+<span lang="en">course_logistics() · lecture_01.py:221</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_01&amp;step=146" title="打开斯坦福执行记录的第 146 步（新标签页）">trace 146</a><span>据记录重绘</span><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=JuoVZkPBiKk&amp;t=1450" title="从 24:10 打开原片（新标签页，原站可能有声音）" aria-label="从 24:10 打开原片（新标签页，原站可能有声音）"><time>24:10</time></a></span></div></header>
 <div>
 <h4 id="workflow-title">在笔记本上先回答一个较小的问题</h4>
 <p>步骤 145 还写了适配接口。先让实现与测试对得上，再去量训练结果或 GPU 性能。单次跑通并不等于验证了速度，排行榜也不是所有作业共同的唯一目标。</p>
@@ -367,7 +394,7 @@ GPT-3 给很多人提了个醒，大家开始想办法复现它。EleutherAI 是
 <div class="rag-pair">
 <header>
 <figure class="diagram" id="tutor-view" title="据记录重绘 · 问概念和接口可以，把实现交出去不行"><img src="assets/trace/tutor.svg" width="920" height="242" alt="一条问题通向概念解释和 API 说明，另一条涉及作业或榜单实现，需要本人手写。" /></figure>
-<span lang="en">course_logistics() · lecture_01.py:227</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_01&amp;step=151" title="打开斯坦福执行记录的第 151 步（新标签页）">trace 151</a><span>据记录重绘</span><span>预览约 <time class="recording">25:50</time></span></div></header>
+<span lang="en">course_logistics() · lecture_01.py:227</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_01&amp;step=151" title="打开斯坦福执行记录的第 151 步（新标签页）">trace 151</a><span>据记录重绘</span><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=JuoVZkPBiKk&amp;t=1550" title="从 25:50 打开原片（新标签页，原站可能有声音）" aria-label="从 25:50 打开原片（新标签页，原站可能有声音）"><time>25:50</time></a></span></div></header>
 <div>
 <h4 id="tutor-title">问概念和接口可以，把实现交出去不行</h4>
 <p>步骤 148–152 是课堂说明。正式政策还要求保留仓库里的教学提示，在线对话开头贴入提示，关闭 AI 代码补全；作业和榜单都适用。25:26 附近字幕的产品名写成 Cloud Code，未核音，不据此认定产品。</p>
@@ -391,7 +418,7 @@ GPT-3 给很多人提了个醒，大家开始想办法复现它。EleutherAI 是
 <div class="rag-pair">
 <header>
 <figure class="diagram" id="units-view" title="据记录重绘 · 进入大纲的第一个函数"><img src="assets/trace/units.svg" width="920" height="253" alt="course_syllabus 依次调用 basics、systems、scaling_laws、data、alignment；此时进入第一个分支。" /></figure>
-<span lang="en">course_syllabus() · lecture_01.py:236</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_01&amp;step=159" title="打开斯坦福执行记录的第 159 步（新标签页）">trace 159</a><span>据记录重绘</span><span>预览约 <time class="recording">27:40</time></span></div></header>
+<span lang="en">course_syllabus() · lecture_01.py:236</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_01&amp;step=159" title="打开斯坦福执行记录的第 159 步（新标签页）">trace 159</a><span>据记录重绘</span><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=JuoVZkPBiKk&amp;t=1660" title="从 27:40 打开原片（新标签页，原站可能有声音）" aria-label="从 27:40 打开原片（新标签页，原站可能有声音）"><time>27:40</time></a></span></div></header>
 <div>
 <h4 id="units-title">进入大纲的第一个函数</h4>
 <p>步骤 159 是进入 basics 的调用点。五项不是五轮训练，而是围绕同一个模型换五种问题。程序要等每个函数走完才会回到这一级，下一次分别在步骤 206、257、289、325 转入新主题。</p>
@@ -410,8 +437,8 @@ GPT-3 给很多人提了个醒，大家开始想办法复现它。EleutherAI 是
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="atoms-view" title="讲义原图 · 在 Stanford 和 1885 的中间找切口"><img src="assets/slides.local/steps-166.webp" width="2100" height="862" alt="原句 Stanford was founded in 1885. 经上方编码箭头变成九段，Stan 和 ford 分开，数字部分为 188 和 5，下面的解码箭头指回原句。" /></figure>
-<span lang="en">basics() · lecture_01.py:272</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_01&amp;step=166" title="打开斯坦福执行记录的第 166 步（新标签页）">trace 166</a><span>讲义原图</span><span>预览约 <time class="recording">28:20</time></span></div></header>
+<figure class="diagram" id="atoms-view" title="讲义原图 · 在 Stanford 和 1885 的中间找切口"><img src="assets/trace/cs336-01-s166.webp" width="2100" height="862" alt="原句 Stanford was founded in 1885. 经上方编码箭头变成九段，Stan 和 ford 分开，数字部分为 188 和 5，下面的解码箭头指回原句。" /></figure>
+<span lang="en">basics() · lecture_01.py:272</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_01&amp;step=166" title="打开斯坦福执行记录的第 166 步（新标签页）">trace 166</a><span>讲义原图</span><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=JuoVZkPBiKk&amp;t=1700" title="从 28:20 打开原片（新标签页，原站可能有声音）" aria-label="从 28:20 打开原片（新标签页，原站可能有声音）"><time>28:20</time></a></span></div></header>
 <div>
 <h4 id="atoms-title">在 Stanford 和 1885 的中间找切口</h4>
 <p>右侧色块连空格也占位置。有的空格和后面的词在一起，年份前还有一块独立的空格。上方的整数给每个色块命名；下方的逆向箭头要求把原句连标点一起拼回去。这张示意图不等于稍后 o200k_base 那次运行。</p>
@@ -434,8 +461,8 @@ GPT-3 给很多人提了个醒，大家开始想办法复现它。EleutherAI 是
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="block-view" title="讲义原图 · 左边看整模，右边拆一层"><img src="assets/slides.local/steps-176.webp" width="965" height="837" alt="左侧从词元和绝对位置嵌入一路经过重复块、归一化、输出层；右侧因果注意力和逐位置前馈前各有一次归一化。" /></figure>
-<span lang="en">basics() · lecture_01.py:284</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_01&amp;step=176" title="打开斯坦福执行记录的第 176 步（新标签页）">trace 176</a><span>讲义原图</span><span>预览约 <time class="recording">30:10</time></span></div></header>
+<figure class="diagram" id="block-view" title="讲义原图 · 左边看整模，右边拆一层"><img src="assets/trace/cs336-01-s176.webp" width="965" height="837" alt="左侧从词元和绝对位置嵌入一路经过重复块、归一化、输出层；右侧因果注意力和逐位置前馈前各有一次归一化。" /></figure>
+<span lang="en">basics() · lecture_01.py:284</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_01&amp;step=176" title="打开斯坦福执行记录的第 176 步（新标签页）">trace 176</a><span>讲义原图</span><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=JuoVZkPBiKk&amp;t=1810" title="从 30:10 打开原片（新标签页，原站可能有声音）" aria-label="从 30:10 打开原片（新标签页，原站可能有声音）"><time>30:10</time></a></span></div></header>
 <div>
 <h4 id="block-title">左边看整模，右边拆一层</h4>
 <p>讲义先提原始 Transformer，紧接着摆出的却是便于讨论的因果模型示意。顺着右侧两条绕路看，支路先归一化，再把计算结果加回去。不要拿这张图代替 2017 论文的完整编码器和解码器，或当作 A1 的逐项规格。30:03 字幕把 CS224N 后面的课程类别记成 MLP，不据此命名课程。</p>
@@ -455,7 +482,7 @@ GPT-3 给很多人提了个醒，大家开始想办法复现它。EleutherAI 是
 <div class="rag-pair">
 <header>
 <figure class="diagram" id="shape-view" title="据记录重绘 · 尺寸选错，成本也跟着变"><img src="assets/trace/shape.svg" width="920" height="295" alt="深度是重复块的层数，宽度是每个位置带的特征数，注意力可以分头，混合专家前馈层要选择专家。" /></figure>
-<span lang="en">basics() · lecture_01.py:293</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_01&amp;step=184" title="打开斯坦福执行记录的第 184 步（新标签页）">trace 184</a><span>据记录重绘</span><span>预览约 <time class="recording">32:00</time></span></div></header>
+<span lang="en">basics() · lecture_01.py:293</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_01&amp;step=184" title="打开斯坦福执行记录的第 184 步（新标签页）">trace 184</a><span>据记录重绘</span><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=JuoVZkPBiKk&amp;t=1920" title="从 32:00 打开原片（新标签页，原站可能有声音）" aria-label="从 32:00 打开原片（新标签页，原站可能有声音）"><time>32:00</time></a></span></div></header>
 <div>
 <h4 id="shape-title">尺寸选错，成本也跟着变</h4>
 <p>讲义步骤 178–184 依次列出激活、位置、归一化、注意力、递推、前馈和形状。这里把头数和专家数放在两条不同的分支上：注意力的头不是前馈的专家。图只标位置，不指定配置数值。</p>
@@ -477,7 +504,7 @@ GPT-3 给很多人提了个醒，大家开始想办法复现它。EleutherAI 是
 <div class="rag-pair">
 <header>
 <figure class="diagram" id="train-view" title="据记录重绘 · 训练出问题，先问到底是哪一步动了参数"><img src="assets/trace/train.svg" width="920" height="242" alt="先初始化，前向产生分数，损失给出学习信号，反向求梯度，优化器按步长更新；MoE 另有负载均衡问题。" /></figure>
-<span lang="en">basics() · lecture_01.py:303</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_01&amp;step=193" title="打开斯坦福执行记录的第 193 步（新标签页）">trace 193</a><span>据记录重绘</span><span>预览约 <time class="recording">33:20</time></span></div></header>
+<span lang="en">basics() · lecture_01.py:303</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_01&amp;step=193" title="打开斯坦福执行记录的第 193 步（新标签页）">trace 193</a><span>据记录重绘</span><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=JuoVZkPBiKk&amp;t=2000" title="从 33:20 打开原片（新标签页，原站可能有声音）" aria-label="从 33:20 打开原片（新标签页，原站可能有声音）"><time>33:20</time></a></span></div></header>
 <div>
 <h4 id="train-title">训练出问题，先问到底是哪一步动了参数</h4>
 <p>讲义步骤 187–193 把损失、优化器、初始化尺度、学习率计划、正则化和批量分开列。图按一次更新的依赖关系重排。训练时怎样让各专家合理分担工作，与一共有几个专家，是两件不同的事。</p>
@@ -515,7 +542,7 @@ GPT-3 给很多人提了个醒，大家开始想办法复现它。EleutherAI 是
 <div class="rag-pair">
 <header>
 <figure class="diagram" id="flops-view" title="据记录重绘 · 这里的 4.2 是运算总量的有效数字，不是秒数"><img src="assets/trace/flops.svg" width="920" height="242" alt="systems 在第 325 行把 700 亿参数、1 万亿训练词元代入稠密训练估算，局部量 total_flops 为 4.2 乘 10 的 23 次方。" /></figure>
-<span lang="en">systems() · lecture_01.py:325</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_01&amp;step=212" title="打开斯坦福执行记录的第 212 步（新标签页）">trace 212</a><span>据记录重绘</span><span>预览约 <time class="recording">36:40</time></span></div></header>
+<span lang="en">systems() · lecture_01.py:325</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_01&amp;step=212" title="打开斯坦福执行记录的第 212 步（新标签页）">trace 212</a><span>据记录重绘</span><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=JuoVZkPBiKk&amp;t=2200" title="从 36:40 打开原片（新标签页，原站可能有声音）" aria-label="从 36:40 打开原片（新标签页，原站可能有声音）"><time>36:40</time></a></span></div></header>
 <div>
 <h4 id="flops-title">这里的 4.2 是运算总量的有效数字，不是秒数</h4>
 <p>36:43 附近字幕中的模型规模作 SMDB，未核音。这里的 70B 只据代码和执行状态。把 N 写成 7 × 10¹⁰，D 写成 10¹²，得到 6ND ≈ 4.2 × 10²³ FLOPs。长上下文、稀疏激活等要另算，不能把它当成所有架构的精确计数。</p>
@@ -532,8 +559,8 @@ GPT-3 给很多人提了个醒，大家开始想办法复现它。EleutherAI 是
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="memory-view" title="讲义原图 · 把图中央的绿线也算进时间"><img src="assets/slides.local/steps-213.webp" width="709" height="621" alt="上方粉色计算区有许多执行单元，下方蓝色是存储，中间一条绿线表示数据传送。" /></figure>
-<span lang="en">systems() · lecture_01.py:326</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_01&amp;step=213" title="打开斯坦福执行记录的第 213 步（新标签页）">trace 213</a><span>讲义原图</span><span>预览约 <time class="recording">37:10</time></span></div></header>
+<figure class="diagram" id="memory-view" title="讲义原图 · 把图中央的绿线也算进时间"><img src="assets/trace/cs336-01-s213.webp" width="709" height="621" alt="上方粉色计算区有许多执行单元，下方蓝色是存储，中间一条绿线表示数据传送。" /></figure>
+<span lang="en">systems() · lecture_01.py:326</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_01&amp;step=213" title="打开斯坦福执行记录的第 213 步（新标签页）">trace 213</a><span>讲义原图</span><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=JuoVZkPBiKk&amp;t=2230" title="从 37:10 打开原片（新标签页，原站可能有声音）" aria-label="从 37:10 打开原片（新标签页，原站可能有声音）"><time>37:10</time></a></span></div></header>
 <div>
 <h4 id="memory-title">把图中央的绿线也算进时间</h4>
 <p>讲义用 HBM 表示高带宽显存，用 SM 表示流式多处理器。参数、激活不在计算单元手边时要先读进来。上面的算术能力和中间的传送能力要分别核算，示意图的线宽不表示实际带宽。</p>
@@ -550,8 +577,8 @@ GPT-3 给很多人提了个醒，大家开始想办法复现它。EleutherAI 是
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="dgx-view" title="讲义原图 · 一台有八块卡，跨出这台机器又是另一种连接"><img src="assets/slides.local/steps-219.webp" width="805" height="461" alt="DGX B200 拓扑图有两组 CPU，各自下方四块 GPU；八块 GPU 下方连接 NVSwitch。" /></figure>
-<span lang="en">systems() · lecture_01.py:333</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_01&amp;step=219" title="打开斯坦福执行记录的第 219 步（新标签页）">trace 219</a><span>讲义原图</span><span>预览约 <time class="recording">38:10</time></span></div></header>
+<figure class="diagram" id="dgx-view" title="讲义原图 · 一台有八块卡，跨出这台机器又是另一种连接"><img src="assets/trace/cs336-01-s219.webp" width="805" height="461" alt="DGX B200 拓扑图有两组 CPU，各自下方四块 GPU；八块 GPU 下方连接 NVSwitch。" /></figure>
+<span lang="en">systems() · lecture_01.py:333</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_01&amp;step=219" title="打开斯坦福执行记录的第 219 步（新标签页）">trace 219</a><span>讲义原图</span><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=JuoVZkPBiKk&amp;t=2290" title="从 38:10 打开原片（新标签页，原站可能有声音）" aria-label="从 38:10 打开原片（新标签页，原站可能有声音）"><time>38:10</time></a></span></div></header>
 <div>
 <h4 id="dgx-title">一台有八块卡，跨出这台机器又是另一种连接</h4>
 <p>图例把 PCIe、CPU 间连接和 NVSwitch 分开画。讲者在说机内 GPU 互连，38:15 附近字幕作 MV link，通常称 NVLink；图中标的是交换设备 NVSwitch，不能用它当作对发音的核实。</p>
@@ -573,7 +600,7 @@ GPT-3 给很多人提了个醒，大家开始想办法复现它。EleutherAI 是
 <div class="rag-pair">
 <header>
 <figure class="diagram" id="fusion-view" title="据记录重绘 · 把中间结果留在计算端"><img src="assets/trace/fusion.svg" width="920" height="298" alt="分开执行时依次是读、A、写、读、B、写；融合后是读、A、B、写，中间少一次写回和再读。" /></figure>
-<span lang="en">systems() · lecture_01.py:341</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_01&amp;step=226" title="打开斯坦福执行记录的第 226 步（新标签页）">trace 226</a><span>据记录重绘</span><span>预览约 <time class="recording">39:50</time></span></div></header>
+<span lang="en">systems() · lecture_01.py:341</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_01&amp;step=226" title="打开斯坦福执行记录的第 226 步（新标签页）">trace 226</a><span>据记录重绘</span><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=JuoVZkPBiKk&amp;t=2390" title="从 39:50 打开原片（新标签页，原站可能有声音）" aria-label="从 39:50 打开原片（新标签页，原站可能有声音）"><time>39:50</time></a></span></div></header>
 <div>
 <h4 id="fusion-title">把中间结果留在计算端</h4>
 <p>对照步骤 225 和 226。橙色的一写一读针对同一个中间结果。若它能留在计算端供 B 直接使用，又不需要另存一份，才省得掉这两趟；并没有省掉两项运算本身。</p>
@@ -595,7 +622,7 @@ GPT-3 给很多人提了个醒，大家开始想办法复现它。EleutherAI 是
 <div class="rag-pair">
 <header>
 <figure class="diagram" id="shard-view" title="据记录重绘 · 先看数据在哪一块卡，再看下一步谁需要它"><img src="assets/trace/shard.svg" width="920" height="242" alt="参数、激活、梯度、优化器状态是四类不同对象；下方用两张卡和两份局部贡献示意全归约后两端都得到合计。" /></figure>
-<span lang="en">systems() · lecture_01.py:350</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_01&amp;step=234" title="打开斯坦福执行记录的第 234 步（新标签页）">trace 234</a><span>据记录重绘</span><span>预览约 <time class="recording">41:10</time></span></div></header>
+<span lang="en">systems() · lecture_01.py:350</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_01&amp;step=234" title="打开斯坦福执行记录的第 234 步（新标签页）">trace 234</a><span>据记录重绘</span><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=JuoVZkPBiKk&amp;t=2470" title="从 41:10 打开原片（新标签页，原站可能有声音）" aria-label="从 41:10 打开原片（新标签页，原站可能有声音）"><time>41:10</time></a></span></div></header>
 <div>
 <h4 id="shard-title">先看数据在哪一块卡，再看下一步谁需要它</h4>
 <p>步骤 233–235 先列通信，再列要切分的状态。下方 a、b 是编者为说明 all-reduce 加的局部量，不是实机记录。只把各份收集起来，与先求和再让每一端都拿到结果，交付的对象不同。</p>
@@ -622,8 +649,8 @@ GPT-3 给很多人提了个醒，大家开始想办法复现它。EleutherAI 是
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="decode-view" title="讲义原图 · 第一个新词从哪次计算出来？"><img src="assets/slides.local/steps-240.webp" width="647" height="248" alt="左侧提示 Computer science is 经第一次计算给出 a。接下来逐轮给出 discipline、句号和结束标记，顶端是 KV 缓存。" /></figure>
-<span lang="en">systems() · lecture_01.py:357</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_01&amp;step=240" title="打开斯坦福执行记录的第 240 步（新标签页）">trace 240</a><span>讲义原图</span><span>预览约 <time class="recording">42:40</time></span></div></header>
+<figure class="diagram" id="decode-view" title="讲义原图 · 第一个新词从哪次计算出来？"><img src="assets/trace/cs336-01-s240.webp" width="647" height="248" alt="左侧提示 Computer science is 经第一次计算给出 a。接下来逐轮给出 discipline、句号和结束标记，顶端是 KV 缓存。" /></figure>
+<span lang="en">systems() · lecture_01.py:357</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_01&amp;step=240" title="打开斯坦福执行记录的第 240 步（新标签页）">trace 240</a><span>讲义原图</span><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=JuoVZkPBiKk&amp;t=2560" title="从 42:40 打开原片（新标签页，原站可能有声音）" aria-label="从 42:40 打开原片（新标签页，原站可能有声音）"><time>42:40</time></a></span></div></header>
 <div>
 <h4 id="decode-title">第一个新词从哪次计算出来？</h4>
 <p>看黄区和绿区的交界。预填处理提示并给出第一个新词的分布；进入下一轮时，刚选出的 a 才是要追加处理的输入。缓存的上下箭头表示沿用历史并补入新记录，不是一次拿到了整句未来答案。</p>
@@ -661,7 +688,7 @@ GPT-3 给很多人提了个醒，大家开始想办法复现它。EleutherAI 是
 <div class="rag-pair">
 <header>
 <figure class="diagram" id="recipe-view" title="据记录重绘 · 小实验要替大实验回答什么？"><img src="assets/trace/recipe.svg" width="920" height="282" alt="把几个小预算分别交给同一套配方，得到各自配置和训练损失；用小点拟合后，目标预算处只有预测，还不是实测。" /></figure>
-<span lang="en">scaling_laws() · lecture_01.py:384</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_01&amp;step=264" title="打开斯坦福执行记录的第 264 步（新标签页）">trace 264</a><span>据记录重绘</span><span>预览约 <time class="recording">46:50</time></span></div></header>
+<span lang="en">scaling_laws() · lecture_01.py:384</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_01&amp;step=264" title="打开斯坦福执行记录的第 264 步（新标签页）">trace 264</a><span>据记录重绘</span><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=JuoVZkPBiKk&amp;t=2810" title="从 46:50 打开原片（新标签页，原站可能有声音）" aria-label="从 46:50 打开原片（新标签页，原站可能有声音）"><time>46:50</time></a></span></div></header>
 <div>
 <h4 id="recipe-title">小实验要替大实验回答什么？</h4>
 <p>步骤 261–267。上路是从预算到配置，回答怎么训；下路是用小规模的结果预估大规模损失，回答可能训成什么样。虚线一端没有实验结果，两条路都依赖这套配方在各尺度间有规则可循。</p>
@@ -696,8 +723,8 @@ GPT-3 给很多人提了个醒，大家开始想办法复现它。EleutherAI 是
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="isoflop-view" title="讲义原图 · 把每条曲线的谷底单独拎出来"><img src="assets/slides.local/steps-275.webp" width="2100" height="631" alt="左图按计算预算分色，在参数量与训练损失图上各找最低点；中图和右图分别用 FLOPs 预测参数量与训练词元数。" /></figure>
-<span lang="en">scaling_laws() · lecture_01.py:397</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_01&amp;step=275" title="打开斯坦福执行记录的第 275 步（新标签页）">trace 275</a><span>讲义原图</span><span>预览约 <time class="recording">50:00</time></span></div></header>
+<figure class="diagram" id="isoflop-view" title="讲义原图 · 把每条曲线的谷底单独拎出来"><img src="assets/trace/cs336-01-s275.webp" width="2100" height="631" alt="左图按计算预算分色，在参数量与训练损失图上各找最低点；中图和右图分别用 FLOPs 预测参数量与训练词元数。" /></figure>
+<span lang="en">scaling_laws() · lecture_01.py:397</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_01&amp;step=275" title="打开斯坦福执行记录的第 275 步（新标签页）">trace 275</a><span>讲义原图</span><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=JuoVZkPBiKk&amp;t=3000" title="从 50:00 打开原片（新标签页，原站可能有声音）" aria-label="从 50:00 打开原片（新标签页，原站可能有声音）"><time>50:00</time></a></span></div></header>
 <div>
 <h4 id="isoflop-title">把每条曲线的谷底单独拎出来</h4>
 <p>先在左图沿同一颜色横移，再到中、右图沿同一预算读两次纵轴。红虚线是拟合，图上青线标的是约 63B 和 1.4T。接下来口述的 70B 是方便估算的规模，不能把两幅图读成“同一个实验既是 63B 又是 70B”。</p>
@@ -718,8 +745,8 @@ Marin 最近在做一件好玩的事。我们先把预测登记下来。用几�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="marin-view" title="讲义原图 · 图上哪一点还没有答案？"><img src="assets/slides.local/steps-279.webp" width="2100" height="1260" alt="Delphi Scaling Suite 横轴为训练词元数，纵轴为 Paloma 宏平均损失；已比较的点旁有两处差值，右下灰叉标作仍在训练。" /></figure>
-<span lang="en">scaling_laws() · lecture_01.py:402</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_01&amp;step=279" title="打开斯坦福执行记录的第 279 步（新标签页）">trace 279</a><span>讲义原图</span><span>预览约 <time class="recording">51:20</time></span></div></header>
+<figure class="diagram" id="marin-view" title="讲义原图 · 图上哪一点还没有答案？"><img src="assets/trace/cs336-01-s279.webp" width="2100" height="1260" alt="Delphi Scaling Suite 横轴为训练词元数，纵轴为 Paloma 宏平均损失；已比较的点旁有两处差值，右下灰叉标作仍在训练。" /></figure>
+<span lang="en">scaling_laws() · lecture_01.py:402</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_01&amp;step=279" title="打开斯坦福执行记录的第 279 步（新标签页）">trace 279</a><span>讲义原图</span><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=JuoVZkPBiKk&amp;t=3080" title="从 51:20 打开原片（新标签页，原站可能有声音）" aria-label="从 51:20 打开原片（新标签页，原站可能有声音）"><time>51:20</time></a></span></div></header>
 <div>
 <h4 id="marin-title">图上哪一点还没有答案？</h4>
 <p>读图例：彩色曲线或菱形对应不同运算预算，灰叉是预测。图上已写出两处偏差 +0.011 和 +0.005；10²² 对应蓝菱形，最右的灰叉另标还在训练。不要把横轴当作 FLOPs，也不要把嘴里提到的预算直接贴到最右灰叉上。</p>
@@ -755,7 +782,7 @@ Marin 最近在做一件好玩的事。我们先把预测登记下来。用几�
 <div class="rag-pair">
 <header>
 <figure class="diagram" id="evaluate-view" title="据记录重绘 · 一个数字能帮你换配方，未必能帮客户作决定"><img src="assets/trace/evaluate.svg" width="920" height="284" alt="上路把候选配方放在相同条件下比较，下路从用户任务出发，检查是否完成实际目标。" /></figure>
-<span lang="en">data() · lecture_01.py:421</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_01&amp;step=296" title="打开斯坦福执行记录的第 296 步（新标签页）">trace 296</a><span>据记录重绘</span><span>预览约 <time class="recording">55:20</time></span></div></header>
+<span lang="en">data() · lecture_01.py:421</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_01&amp;step=296" title="打开斯坦福执行记录的第 296 步（新标签页）">trace 296</a><span>据记录重绘</span><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=JuoVZkPBiKk&amp;t=3320" title="从 55:20 打开原片（新标签页，原站可能有声音）" aria-label="从 55:20 打开原片（新标签页，原站可能有声音）"><time>55:20</time></a></span></div></header>
 <div>
 <h4 id="evaluate-title">一个数字能帮你换配方，未必能帮客户作决定</h4>
 <p>步骤 295–300。内部评测希望不同规模间的信号连贯，外部评测重视对真实环境的代表性。讲义把 GPQA、HLE、SWE-Bench、Terminal-Bench 放在复杂用例一侧；列表不是在说其中任何一项都能覆盖所有使用方式。</p>
@@ -780,8 +807,8 @@ Marin 最近在做一件好玩的事。我们先把预测登记下来。用几�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="pile-view" title="讲义原图 · 面积大的几块分别是什么？"><img src="assets/slides.local/steps-304.webp" width="1231" height="761" alt="The Pile 分类矩形图中，蓝色有 PubMed Central、ArXiv，绿色有 Pile-CC、OpenWebText2，橙色有书籍，另有 GitHub 和对话材料。" /></figure>
-<span lang="en">data() · lecture_01.py:430</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_01&amp;step=304" title="打开斯坦福执行记录的第 304 步（新标签页）">trace 304</a><span>讲义原图</span><span>预览约 <time class="recording">57:30</time></span></div></header>
+<figure class="diagram" id="pile-view" title="讲义原图 · 面积大的几块分别是什么？"><img src="assets/trace/cs336-01-s304.webp" width="1231" height="761" alt="The Pile 分类矩形图中，蓝色有 PubMed Central、ArXiv，绿色有 Pile-CC、OpenWebText2，橙色有书籍，另有 GitHub 和对话材料。" /></figure>
+<span lang="en">data() · lecture_01.py:430</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_01&amp;step=304" title="打开斯坦福执行记录的第 304 步（新标签页）">trace 304</a><span>讲义原图</span><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=JuoVZkPBiKk&amp;t=3450" title="从 57:30 打开原片（新标签页，原站可能有声音）" aria-label="从 57:30 打开原片（新标签页，原站可能有声音）"><time>57:30</time></a></span></div></header>
 <div>
 <h4 id="pile-title">面积大的几块分别是什么？</h4>
 <p>颜色区分类别，块内的标签才是具体子集。图上同一类里也有不同来源。它是历史语料构成示例，不是这届作业的混合比例，更不说明图中每项都能任意再利用。</p>
@@ -803,7 +830,7 @@ Marin 最近在做一件好玩的事。我们先把预测登记下来。用几�
 <div class="rag-pair">
 <header>
 <figure class="diagram" id="curate-view" title="据记录重绘 · 删除一份重复和改变混合比例，不是同一件事"><img src="assets/trace/curate.svg" width="920" height="281" alt="从网页和文档得到正文，过滤后消除重复，再决定不同来源在训练流里的份额；并列示意改写一路。" /></figure>
-<span lang="en">data() · lecture_01.py:439</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_01&amp;step=312" title="打开斯坦福执行记录的第 312 步（新标签页）">trace 312</a><span>据记录重绘</span><span>预览约 <time class="recording">58:50</time></span></div></header>
+<span lang="en">data() · lecture_01.py:439</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_01&amp;step=312" title="打开斯坦福执行记录的第 312 步（新标签页）">trace 312</a><span>据记录重绘</span><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=JuoVZkPBiKk&amp;t=3530" title="从 58:50 打开原片（新标签页，原站可能有声音）" aria-label="从 58:50 打开原片（新标签页，原站可能有声音）"><time>58:50</time></a></span></div></header>
 <div>
 <h4 id="curate-title">删除一份重复和改变混合比例，不是同一件事</h4>
 <p>讲义步骤 309–313 还举了分类过滤、Bloom 过滤器、MinHash、对各数据源提高或降低采样权重等方向。小图只示意为何要把这些决定拆开，不声称课堂实际跑过爬虫或分类器。</p>
@@ -833,7 +860,7 @@ Marin 最近在做一件好玩的事。我们先把预测登记下来。用几�
 <div class="rag-pair">
 <header>
 <figure class="diagram" id="align-view" title="据记录重绘 · 先让模型试答，再给可用的反馈"><img src="assets/trace/align.svg" width="920" height="242" alt="模型先生成候选，由人、验证器或模型评委提供评价，再把偏好较好回答的学习信号送回模型。" /></figure>
-<span lang="en">alignment() · lecture_01.py:463</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_01&amp;step=333" title="打开斯坦福执行记录的第 333 步（新标签页）">trace 333</a><span>据记录重绘</span><span>预览约 <time class="recording">61:10</time></span></div></header>
+<span lang="en">alignment() · lecture_01.py:463</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_01&amp;step=333" title="打开斯坦福执行记录的第 333 步（新标签页）">trace 333</a><span>据记录重绘</span><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=JuoVZkPBiKk&amp;t=3670" title="从 61:10 打开原片（新标签页，原站可能有声音）" aria-label="从 61:10 打开原片（新标签页，原站可能有声音）"><time>61:10</time></a></span></div></header>
 <div>
 <h4 id="align-title">先让模型试答，再给可用的反馈</h4>
 <p>步骤 331–333 是一种通用思路，不是所有方法都要求当场生成并打分。若已拿到偏好对，后面提到的 DPO 可以从这类数据学，不应强行补一轮在线采样。</p>
@@ -855,7 +882,7 @@ Marin 最近在做一件好玩的事。我们先把预测登记下来。用几�
 <div class="rag-pair">
 <header>
 <figure class="diagram" id="lag-view" title="据记录重绘 · 旧模型开始的一次尝试，回来时谁在训练？"><img src="assets/trace/lag.svg" width="920" height="308" alt="示意生成端用旧策略开始一次尝试，环境返回前训练端已经更新；等待可维持版本接近，却可能让训练端空闲。" /></figure>
-<span lang="en">alignment() · lecture_01.py:473</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_01&amp;step=341" title="打开斯坦福执行记录的第 341 步（新标签页）">trace 341</a><span>据记录重绘</span><span>预览约 <time class="recording">62:20</time></span></div></header>
+<span lang="en">alignment() · lecture_01.py:473</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_01&amp;step=341" title="打开斯坦福执行记录的第 341 步（新标签页）">trace 341</a><span>据记录重绘</span><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=JuoVZkPBiKk&amp;t=3740" title="从 62:20 打开原片（新标签页，原站可能有声音）" aria-label="从 62:20 打开原片（新标签页，原站可能有声音）"><time>62:20</time></a></span></div></header>
 <div>
 <h4 id="lag-title">旧模型开始的一次尝试，回来时谁在训练？</h4>
 <p>这是按步骤 340–341 重绘的时间关系。看右端两行的版本号：轨迹是哪版策略生成的，与当前要更新哪版策略，可能已经不同。版本号为示意，讲义没有一次实测服务的时间记录。</p>
@@ -883,7 +910,7 @@ Marin 最近在做一件好玩的事。我们先把预测登记下来。用几�
 <div class="rag-pair">
 <header>
 <figure class="diagram" id="limits-view" title="据记录重绘 · 如果先用完的是数据呢？"><img src="assets/trace/limits.svg" width="920" height="290" alt="同一笔计算被好材料与冗余材料分占；过滤使更多位置可留给有用材料。下一种情形是有计算可用，合适的数据却不够。" /></figure>
-<span lang="en">course_syllabus() · lecture_01.py:253</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_01&amp;step=356" title="打开斯坦福执行记录的第 356 步（新标签页）">trace 356</a><span>据记录重绘</span><span>预览约 <time class="recording">64:40</time></span></div></header>
+<span lang="en">course_syllabus() · lecture_01.py:253</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_01&amp;step=356" title="打开斯坦福执行记录的第 356 步（新标签页）">trace 356</a><span>据记录重绘</span><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=JuoVZkPBiKk&amp;t=3880" title="从 64:40 打开原片（新标签页，原站可能有声音）" aria-label="从 64:40 打开原片（新标签页，原站可能有声音）"><time>64:40</time></a></span></div></header>
 <div>
 <h4 id="limits-title">如果先用完的是数据呢？</h4>
 <p>步骤 347–356 在五个函数返回后才出现。图中格子只说明固定总额下的机会成本，不是数据集测量。换了先到上限的资源，刚才省下来的那一项，未必还是下一次最该优化的。</p>
@@ -909,7 +936,7 @@ Marin 最近在做一件好玩的事。我们先把预测登记下来。用几�
 <div class="rag-pair">
 <header>
 <figure class="diagram" id="contract-view" title="据记录重绘 · encode 和 decode 的箭头朝哪儿？"><img src="assets/trace/contract.svg" width="920" height="242" alt="原文经 encode 变为整数序列，decode 按同一词表和边界约定还原原文；模型处理编号。" /></figure>
-<span lang="en">intro_to_tokenization() · lecture_01.py:588</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_01&amp;step=369" title="打开斯坦福执行记录的第 369 步（新标签页）">trace 369</a><span>据记录重绘</span><span>预览约 <time class="recording">65:40</time></span></div></header>
+<span lang="en">intro_to_tokenization() · lecture_01.py:588</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_01&amp;step=369" title="打开斯坦福执行记录的第 369 步（新标签页）">trace 369</a><span>据记录重绘</span><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=JuoVZkPBiKk&amp;t=3940" title="从 65:40 打开原片（新标签页，原站可能有声音）" aria-label="从 65:40 打开原片（新标签页，原站可能有声音）"><time>65:40</time></a></span></div></header>
 <div>
 <h4 id="contract-title">encode 和 decode 的箭头朝哪儿？</h4>
 <p>固定讲义第 256–262 行给出两端类型。步骤 364 的问候语和步骤 366 的四个整数只是分别示意两种数据，并不是一对运行结果。要看对同一句话实际编码出的编号，往下找步骤 382。</p>
@@ -923,6 +950,20 @@ Marin 最近在做一件好玩的事。我们先把预测登记下来。用几�
 先举几个例子感受一下……这个网站我应该早一点就试着打开的，现在看来是用不成了。你们可以自己去玩玩，换不同的分词器，看看同一句话会怎么样。
 
 > **画面 · 约 66:00**　能看到 `interactive site` 链接的悬停提示，随后转入讲义中的观察。步骤 373 链接默认参数是 `gpt2`。这里没有网页返回结果，下面几条观察不能写成这次访问实测出来的切分。
+
+<section class="lecture-slide rag-ppt" id="tokenizer-site" aria-labelledby="tokenizer-site-title" tabindex="-1">
+<div class="slide-copy">
+<div class="rag-pair">
+<header>
+<figure class="diagram" id="tokenizer-site-original" title="课堂截图 · 66:00 · 分词器演示停在了链接上"><img src="assets/screen/cs336-01-t3960.webp" width="1920" height="1080" alt="66:00 课堂截图：分词器演示停在了链接上。画面右边的浮框只重复了 interactive site。下面淡色的几行是讲义预先列好的观察，不是这一次网页返回的切分。" /></figure>
+<span>分词器演示停在了链接上</span><div><span>课堂截图</span><a class="recording-time" href="https://www.youtube.com/watch?v=JuoVZkPBiKk&amp;t=3960" title="从 66:00 打开原片（新标签页，原站可能有声音）" aria-label="从 66:00 打开原片（新标签页，原站可能有声音）"><time>66:00</time></a></div></header>
+<div>
+<h4 id="tokenizer-site-title">分词器演示停在了链接上</h4>
+<p>画面右边的浮框只重复了 interactive site。下面淡色的几行是讲义预先列好的观察，不是这一次网页返回的切分。</p>
+</div>
+</div>
+</div>
+</section>
 
 这下你可能就明白，为什么有人觉得分词器很烦，巴不得把它去掉。一个词，和前面带着空格的同一个词，可能是两种 token。很多 token 实际上装着一个空格和跟在后面的单词。没说这样不行，但有些奇怪。
 
@@ -939,10 +980,24 @@ Marin 最近在做一件好玩的事。我们先把预测登记下来。用几�
 <div class="rag-pair">
 <header>
 <figure class="diagram" id="greeting-view" title="据记录重绘 · 从第 3、4 格读出一个地球符号"><img src="assets/trace/greeting.svg" width="920" height="277" alt="原文为 Hello、逗号、空格、地球符号 U+1F30D、叹号、空格、你好、叹号。trace 给出八个编号，第三格末三字节与第四格拼成一个码点。" /></figure>
-<span lang="en">tokenization_examples() · lecture_01.py:604</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_01&amp;step=382" title="打开斯坦福执行记录的第 382 步（新标签页）">trace 382</a><span>据记录重绘</span><span>预览约 <time class="recording">67:10</time></span></div></header>
+<span lang="en">tokenization_examples() · lecture_01.py:604</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_01&amp;step=382" title="打开斯坦福执行记录的第 382 步（新标签页）">trace 382</a><span>据记录重绘</span><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=JuoVZkPBiKk&amp;t=4030" title="从 67:10 打开原片（新标签页，原站可能有声音）" aria-label="从 67:10 打开原片（新标签页，原站可能有声音）"><time>67:10</time></a></span></div></header>
 <div>
 <h4 id="greeting-title">从第 3、4 格读出一个地球符号</h4>
 <p>步骤 380、382、383 依次给出原文、编号和重建串；约 67:20 预览已见重建行。讲者称它为“GPT-5 分词器”，固定源码实际取 o200k_base。图下排字节是编者按该名字对应的公开词表拆出的十六进制值，不是讲者逐字节读出的内容。□ 表示空格。</p>
+</div>
+</div>
+</div>
+</section>
+
+<section class="lecture-slide rag-ppt" id="tokenizer-return" aria-labelledby="tokenizer-return-title" tabindex="-1">
+<div class="slide-copy">
+<div class="rag-pair">
+<header>
+<figure class="diagram" id="tokenizer-return-original" title="课堂截图 · 67:20 · 把窗口的第一行和最后一行对起来"><img src="assets/screen/cs336-01-t4040.webp" width="1920" height="1080" alt="67:20 课堂截图：把窗口的第一行和最后一行对起来。中间的 indices 一共有八格。第一行是原文，最下面是从这八个编号重建的字符串。高亮的断言比较的是两端的字符串，不要求每个可见字符恰好占一格。" /></figure>
+<span>把窗口的第一行和最后一行对起来</span><div><span>课堂截图</span><a class="recording-time" href="https://www.youtube.com/watch?v=JuoVZkPBiKk&amp;t=4040" title="从 67:20 打开原片（新标签页，原站可能有声音）" aria-label="从 67:20 打开原片（新标签页，原站可能有声音）"><time>67:20</time></a></div></header>
+<div>
+<h4 id="tokenizer-return-title">把窗口的第一行和最后一行对起来</h4>
+<p>中间的 indices 一共有八格。第一行是原文，最下面是从这八个编号重建的字符串。高亮的断言比较的是两端的字符串，不要求每个可见字符恰好占一格。</p>
 </div>
 </div>
 </div>
@@ -955,7 +1010,7 @@ Marin 最近在做一件好玩的事。我们先把预测登记下来。用几�
 <div class="rag-pair">
 <header>
 <figure class="diagram" id="ratio-view" title="据记录重绘 · 进入辅助函数以后，先数什么？"><img src="assets/trace/ratio.svg" width="920" height="242" alt="内层 get_compression_ratio 先得到 num_bytes 为 20，随后 num_tokens 为 8，最后外层 compression_ratio 为 2.5。" /></figure>
-<span lang="en">get_compression_ratio() · lecture_01.py:570</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_01&amp;step=389" title="打开斯坦福执行记录的第 389 步（新标签页）">trace 389</a><span>据记录重绘</span><span>预览约 <time class="recording">67:40</time></span></div></header>
+<span lang="en">get_compression_ratio() · lecture_01.py:570</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_01&amp;step=389" title="打开斯坦福执行记录的第 389 步（新标签页）">trace 389</a><span>据记录重绘</span><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=JuoVZkPBiKk&amp;t=4060" title="从 67:40 打开原片（新标签页，原站可能有声音）" aria-label="从 67:40 打开原片（新标签页，原站可能有声音）"><time>67:40</time></a></span></div></header>
 <div>
 <h4 id="ratio-title">进入辅助函数以后，先数什么？</h4>
 <p>第 388、389 步在辅助函数里；第 391 步回到调用处，才给压缩率赋值。约 67:50 浅色窗口里出现比值。第 394 步另有 vocabulary_size = 200019；这是接口返回的最大编号加一，不能反推普通合并表有 200019 项。</p>
@@ -979,7 +1034,7 @@ Marin 最近在做一件好玩的事。我们先把预测登记下来。用几�
 <div class="rag-pair">
 <header>
 <figure class="diagram" id="points-view" title="据记录重绘 · 一个很大的编号，只在这里占一格"><img src="assets/trace/points.svg" width="920" height="255" alt="同一句问候逐码点编码，共 13 个整数；地球符号对应 127757，两个汉字是 20320 和 22909。按 20 字节除以 13 得约 1.5385。" /></figure>
-<span lang="en">character_tokenizer() · lecture_01.py:647</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_01&amp;step=417" title="打开斯坦福执行记录的第 417 步（新标签页）">trace 417</a><span>据记录重绘</span><span>预览约 <time class="recording">69:30</time></span></div></header>
+<span lang="en">character_tokenizer() · lecture_01.py:647</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_01&amp;step=417" title="打开斯坦福执行记录的第 417 步（新标签页）">trace 417</a><span>据记录重绘</span><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=JuoVZkPBiKk&amp;t=4170" title="从 69:30 打开原片（新标签页，原站可能有声音）" aria-label="从 69:30 打开原片（新标签页，原站可能有声音）"><time>69:30</time></a></span></div></header>
 <div>
 <h4 id="points-title">一个很大的编号，只在这里占一格</h4>
 <p>约 69:00 预览已有重建串，约 69:20 出现词表下界。步骤 414 取本例最大码点加一，得到 127758，这是直接按码点寻址时容下这句话的下界，不是这句里出现了这么多种字符。步骤 417 才是压缩率。</p>
@@ -1001,7 +1056,7 @@ Marin 最近在做一件好玩的事。我们先把预测登记下来。用几�
 <div class="rag-pair">
 <header>
 <figure class="diagram" id="bytes-view" title="据记录重绘 · 同一个地球符号，这回要用四格"><img src="assets/trace/bytes.svg" width="920" height="284" alt="步骤 431 有 20 个十进制字节，地球符号对应 240、159、140、141；你、好各占三字节。第 435 步词表大小为 256。" /></figure>
-<span lang="en">byte_tokenizer() · lecture_01.py:670</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_01&amp;step=437" title="打开斯坦福执行记录的第 437 步（新标签页）">trace 437</a><span>据记录重绘</span><span>预览约 <time class="recording">70:30</time></span></div></header>
+<span lang="en">byte_tokenizer() · lecture_01.py:670</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_01&amp;step=437" title="打开斯坦福执行记录的第 437 步（新标签页）">trace 437</a><span>据记录重绘</span><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=JuoVZkPBiKk&amp;t=4230" title="从 70:30 打开原片（新标签页，原站可能有声音）" aria-label="从 70:30 打开原片（新标签页，原站可能有声音）"><time>70:30</time></a></span></div></header>
 <div>
 <h4 id="bytes-title">同一个地球符号，这回要用四格</h4>
 <p>约 70:10 能看到整数序列，此后核对还原和压缩率。把上图的一个 127757 改成这四个数，并不是把十进制数拆开写，而是换成了 UTF-8。全部值都在 0 到 255 之间。步骤 437 给出压缩率 1。</p>
@@ -1023,7 +1078,7 @@ Marin 最近在做一件好玩的事。我们先把预测登记下来。用几�
 <div class="rag-pair">
 <header>
 <figure class="diagram" id="words-view" title="据记录重绘 · 别漏掉第 4 格和第 6 格的两个空格"><img src="assets/trace/words.svg" width="920" height="293" alt="另一句英文被分成 I、撇号、ll、空格、say、空格、一个含 34 个字母的长词和叹号，44 字节分成 8 块。" /></figure>
-<span lang="en">word_tokenizer() · lecture_01.py:689</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_01&amp;step=452" title="打开斯坦福执行记录的第 452 步（新标签页）">trace 452</a><span>据记录重绘</span><span>预览约 <time class="recording">71:30</time></span></div></header>
+<span lang="en">word_tokenizer() · lecture_01.py:689</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_01&amp;step=452" title="打开斯坦福执行记录的第 452 步（新标签页）">trace 452</a><span>据记录重绘</span><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=JuoVZkPBiKk&amp;t=4290" title="从 71:30 打开原片（新标签页，原站可能有声音）" aria-label="从 71:30 打开原片（新标签页，原站可能有声音）"><time>71:30</time></a></span></div></header>
 <div>
 <h4 id="words-title">别漏掉第 4 格和第 6 格的两个空格</h4>
 <p>步骤 446 显示的是 chunks，随后讨论还得给块配上整数。34 个字母的 supercalifragilisticexpialidocious 在本例里只占一个位置。步骤 452 得到 5.5，但这里已经换了句子，也没有展示一个完整的词级编码器；别拿 5.5 与上面的 2.5 直接排高下。</p>
@@ -1057,7 +1112,7 @@ Marin 最近在做一件好玩的事。我们先把预测登记下来。用几�
 <div class="rag-pair">
 <header>
 <figure class="diagram" id="ties-view" title="据记录重绘 · 第一个出现两次的相邻对，不是唯一出现两次的对"><img src="assets/trace/ties.svg" width="920" height="302" alt="18 个字节，17 个相邻窗口。计数表中 th、he、e 后接空格和 at 都各出现两次。" /></figure>
-<span lang="en">train_bpe() · lecture_01.py:737</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_01&amp;step=480" title="打开斯坦福执行记录的第 480 步（新标签页）">trace 480</a><span>据记录重绘</span><span>预览约 <time class="recording">73:40</time></span></div></header>
+<span lang="en">train_bpe() · lecture_01.py:737</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_01&amp;step=480" title="打开斯坦福执行记录的第 480 步（新标签页）">trace 480</a><span>据记录重绘</span><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=JuoVZkPBiKk&amp;t=4420" title="从 73:40 打开原片（新标签页，原站可能有声音）" aria-label="从 73:40 打开原片（新标签页，原站可能有声音）"><time>73:40</time></a></span></div></header>
 <div>
 <h4 id="ties-title">第一个出现两次的相邻对，不是唯一出现两次的对</h4>
 <p>步骤 470 定下原文，472 给定三次合并，474 记录 18 个字节。步骤 480 共 13 种相邻对；图只列最高频的四种，按首次见到的次序排列。黄色标出第一个，另外九种各一次。约 73:50 窗口仍在计数表上。</p>
@@ -1066,7 +1121,35 @@ Marin 最近在做一件好玩的事。我们先把预测登记下来。用几�
 </div>
 </section>
 
+<section class="lecture-slide rag-ppt" id="bpe-counts" aria-labelledby="bpe-counts-title" tabindex="-1">
+<div class="slide-copy">
+<div class="rag-pair">
+<header>
+<figure class="diagram" id="bpe-counts-original" title="课堂截图 · 73:40 · 沿着字节序列找两处 116、104"><img src="assets/screen/cs336-01-t4420.webp" width="1920" height="1080" alt="73:40 课堂截图：沿着字节序列找两处 116、104。先看 indices 的开头，再从中间的第二个 116 往后读。两处后面都是 104，所以 counts 第一项是 2。接着看第二项，104 后跟 101 也出现了两次。" /></figure>
+<span>沿着字节序列找两处 116、104</span><div><span>课堂截图</span><a class="recording-time" href="https://www.youtube.com/watch?v=JuoVZkPBiKk&amp;t=4420" title="从 73:40 打开原片（新标签页，原站可能有声音）" aria-label="从 73:40 打开原片（新标签页，原站可能有声音）"><time>73:40</time></a></div></header>
+<div>
+<h4 id="bpe-counts-title">沿着字节序列找两处 116、104</h4>
+<p>先看 indices 的开头，再从中间的第二个 116 往后读。两处后面都是 104，所以 counts 第一项是 2。接着看第二项，104 后跟 101 也出现了两次。</p>
+</div>
+</div>
+</div>
+</section>
+
 要找的是出现次数最多的那一对。这里是 116 和 104。哦，有几对打平了，那我们就拿先遇到的这一个。
+
+<section class="lecture-slide rag-ppt" id="bpe-choice" aria-labelledby="bpe-choice-title" tabindex="-1">
+<div class="slide-copy">
+<div class="rag-pair">
+<header>
+<figure class="diagram" id="bpe-choice-original" title="课堂截图 · 74:00 · 计数没有变，窗口底部多了一个选择"><img src="assets/screen/cs336-01-t4440.webp" width="1920" height="1080" alt="74:00 课堂截图：计数没有变，窗口底部多了一个选择。pair 一栏给出 116 和 104。上面的计数表里还有别的二元组也出现了两次；光看最大次数，不能唯一决定第一轮合并哪一对。" /></figure>
+<span>计数没有变，窗口底部多了一个选择</span><div><span>课堂截图</span><a class="recording-time" href="https://www.youtube.com/watch?v=JuoVZkPBiKk&amp;t=4440" title="从 74:00 打开原片（新标签页，原站可能有声音）" aria-label="从 74:00 打开原片（新标签页，原站可能有声音）"><time>74:00</time></a></div></header>
+<div>
+<h4 id="bpe-choice-title">计数没有变，窗口底部多了一个选择</h4>
+<p>pair 一栏给出 116 和 104。上面的计数表里还有别的二元组也出现了两次；光看最大次数，不能唯一决定第一轮合并哪一对。</p>
+</div>
+</div>
+</div>
+</section>
 
 > **课堂与作业的分界 · 73:58**　步骤 481 得到 `(116, 104)`，约 74:00 预览可见 `pair` 一栏。课堂计数按扫描次序插入，取最大次数时保留首个胜者。A1 v26.0.3 §2.4 要求同频时选**按字节串二元组字典序较大**的一对，而且先划预分词边界。不能只靠复现这句话的第一轮就判断规则相同。
 
@@ -1079,10 +1162,10 @@ Marin 最近在做一件好玩的事。我们先把预测登记下来。用几�
 <div class="rag-pair">
 <header>
 <figure class="diagram" id="first-view" title="据记录重绘 · 看词表长一行，再看序列少两格"><img src="assets/trace/first.svg" width="920" height="319" alt="新编号 256 登记为字节串 th，句首和第二个 the 的开头都由 116、104 两格合成一个 256，原序列由 18 格变成 16 格。" /></figure>
-<span lang="en">train_bpe() · lecture_01.py:746</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_01&amp;step=485" title="打开斯坦福执行记录的第 485 步（新标签页）">trace 485</a><span>据记录重绘</span><span>预览约 <time class="recording">74:40</time></span></div></header>
+<span lang="en">train_bpe() · lecture_01.py:746</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_01&amp;step=485" title="打开斯坦福执行记录的第 485 步（新标签页）">trace 485</a><span>据记录重绘</span><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=JuoVZkPBiKk&amp;t=4480" title="从 74:40 打开原片（新标签页，原站可能有声音）" aria-label="从 74:40 打开原片（新标签页，原站可能有声音）"><time>74:40</time></a></span></div></header>
 <div>
 <h4 id="first-title">看词表长一行，再看序列少两格</h4>
-<p>约 74:10 是选中的一对，74:20 变量窗滚到词表的一段，74:30 能看见写词表的代码。步骤 482 给出新编号，483 记规则，484 填词表，485 才换输入序列。新增一个条目和替换两次不矛盾。图中位置按原字节对齐，不是移动后的数组下标。</p>
+<p>74:00 窗口下方可见选中的一对，74:10 仍能看到计数表，74:20 变量窗滚到词表的一段，74:30 能看见写词表的代码。步骤 482 给出新编号，483 记规则，484 填词表，485 才换输入序列。新增一个条目和替换两次不矛盾。图中位置按原字节对齐，不是移动后的数组下标。</p>
 </div>
 </div>
 </div>
@@ -1099,7 +1182,7 @@ Marin 最近在做一件好玩的事。我们先把预测登记下来。用几�
 <div class="rag-pair">
 <header>
 <figure class="diagram" id="merges-view" title="据记录重绘 · 最后一个空格在 258 里面，还是在外面？"><img src="assets/trace/merges.svg" width="920" height="394" alt="第一轮 256 表示 th，第二轮 257 表示 the，第三轮 258 表示 the 后接一个空格，原串每轮少两个位置，末轮剩 12 个。" /></figure>
-<span lang="en">train_bpe() · lecture_01.py:746</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_01&amp;step=499" title="打开斯坦福执行记录的第 499 步（新标签页）">trace 499</a><span>据记录重绘</span><span>预览约 <time class="recording">75:00</time></span></div></header>
+<span lang="en">train_bpe() · lecture_01.py:746</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_01&amp;step=499" title="打开斯坦福执行记录的第 499 步（新标签页）">trace 499</a><span>据记录重绘</span><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=JuoVZkPBiKk&amp;t=4500" title="从 75:00 打开原片（新标签页，原站可能有声音）" aria-label="从 75:00 打开原片（新标签页，原站可能有声音）"><time>75:00</time></a></span></div></header>
 <div>
 <h4 id="merges-title">最后一个空格在 258 里面，还是在外面？</h4>
 <p>约 74:50 和 75:00 可见更新后的计数、选中项和新编号，不能据预览精确断定每一行的执行秒数。步骤 488 选中 256 和 101，492 记录新序列；495 选中 257 和空格字节 32，498、499 分别记录词表与替换结果。最后的两个 at 还没有合并。</p>
@@ -1123,7 +1206,7 @@ Marin 最近在做一件好玩的事。我们先把预测登记下来。用几�
 <div class="rag-pair">
 <header>
 <figure class="diagram" id="fox-view" title="据记录重绘 · 三条旧规则都只用在句首"><img src="assets/trace/fox.svg" width="920" height="330" alt="新串 19 字节，前四字节 the 加空格合成一个 258，其余 15 字节各留一格；共 16 个编号，解码还原原文。" /></figure>
-<span lang="en">bpe_tokenizer() · lecture_01.py:719</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_01&amp;step=599" title="打开斯坦福执行记录的第 599 步（新标签页）">trace 599</a><span>据记录重绘</span><span>预览约 <time class="recording">76:00</time></span></div></header>
+<span lang="en">bpe_tokenizer() · lecture_01.py:719</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_01&amp;step=599" title="打开斯坦福执行记录的第 599 步（新标签页）">trace 599</a><span>据记录重绘</span><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=JuoVZkPBiKk&amp;t=4560" title="从 76:00 打开原片（新标签页，原站可能有声音）" aria-label="从 76:00 打开原片（新标签页，原站可能有声音）"><time>76:00</time></a></span></div></header>
 <div>
 <h4 id="fox-title">三条旧规则都只用在句首</h4>
 <p>约 75:30 看到新串，75:40 进入 encode，75:50 已回到调用处的编号，76:00 出现重建串。步骤 515 给出初始 19 个字节，598、599 是返回结果。程序记录里另有 520–592 的循环细步，不表示讲者把它们逐行讲过；图中间两行按已登记规则展开供对照。</p>
@@ -1143,7 +1226,7 @@ Marin 最近在做一件好玩的事。我们先把预测登记下来。用几�
 <div class="rag-pair">
 <header>
 <figure class="diagram" id="practical-view" title="据记录重绘 · 哪两道边界不能拿速度换掉？"><img src="assets/trace/practical.svg" width="920" height="242" alt="先分出特殊标记，再给普通正文划预分词块，各块独立应用规则；图中跨边界的候选被挡住。" /></figure>
-<span lang="en">bpe_tokenizer() · lecture_01.py:725</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_01&amp;step=604" title="打开斯坦福执行记录的第 604 步（新标签页）">trace 604</a><span>据记录重绘</span><span>预览约 <time class="recording">77:00</time></span></div></header>
+<span lang="en">bpe_tokenizer() · lecture_01.py:725</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_01&amp;step=604" title="打开斯坦福执行记录的第 604 步（新标签页）">trace 604</a><span>据记录重绘</span><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=JuoVZkPBiKk&amp;t=4620" title="从 77:00 打开原片（新标签页，原站可能有声音）" aria-label="从 77:00 打开原片（新标签页，原站可能有声音）"><time>77:00</time></a></span></div></header>
 <div>
 <h4 id="practical-title">哪两道边界不能拿速度换掉？</h4>
 <p>步骤 602–605 依次谈相关规则、特殊 token、预分词与提速。刚才的演示把整句视作一条长串；改成先分块，除了减少搜索，还改变哪些对有资格相邻。前面的 258 含尾随空格，不能假设换用新边界后仍能学到它。</p>
@@ -1173,7 +1256,7 @@ Marin 最近在做一件好玩的事。我们先把预测登记下来。用几�
 <div class="rag-pair">
 <header>
 <figure class="diagram" id="end-view" title="据记录重绘 · 删除一个独立组件，不等于删除了它要解决的问题"><img src="assets/trace/end.svg" width="920" height="242" alt="先把一串底层单位组成上层表示；同样长度的两段可以形成不同数量的模型位置，体现计算分配差异。" /></figure>
-<span lang="en">tokenization() · lecture_01.py:502</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_01&amp;step=614" title="打开斯坦福执行记录的第 614 步（新标签页）">trace 614</a><span>据记录重绘</span><span>预览约 <time class="recording">78:50</time></span></div></header>
+<span lang="en">tokenization() · lecture_01.py:502</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_01&amp;step=614" title="打开斯坦福执行记录的第 614 步（新标签页）">trace 614</a><span>据记录重绘</span><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=JuoVZkPBiKk&amp;t=4730" title="从 78:50 打开原片（新标签页，原站可能有声音）" aria-label="从 78:50 打开原片（新标签页，原站可能有声音）"><time>78:50</time></a></span></div></header>
 <div>
 <h4 id="end-title">删除一个独立组件，不等于删除了它要解决的问题</h4>
 <p>步骤 613、614 在讲义结尾分别提出抽象和可变分块。图是对这两个要求的示意，不是端到端方案的实验结果。约 79:00 预览已回到主函数；代码最后的下一讲提示在步骤 616。</p>
@@ -1211,6 +1294,6 @@ Marin 最近在做一件好玩的事。我们先把预测登记下来。用几�
 
 - **课堂**　[Stanford CS336 Spring 2026 课表](https://cs336.stanford.edu/)，3 月 30 日第 1 讲，主讲 Percy Liang。Stanford Online 于 4 月 14 日发布 *Overview, Tokenization*（`JuoVZkPBiKk`，79:22）。本页按本片 en-US 字幕的讲述顺序整理，合并口头重复；首条 00:04.880，末条止于 79:17.220。字幕轨归为非自动字幕，不代表已经听校。能辨认的反问、澄清、改口和三次邀请提问保留在相应段落，没有据停顿编造同学的问题。
 - **程序**　[官网可执行讲义](https://cs336.stanford.edu/lectures/?trace=lecture_01)、[固定代码](https://github.com/stanford-cs336/lectures/blob/de53a9f979a6ee35f7d13a5e1aadee5ea1afc58e/lecture_01.py)、[固定执行记录](https://raw.githubusercontent.com/stanford-cs336/lectures/de53a9f979a6ee35f7d13a5e1aadee5ea1afc58e/var/traces/lecture_01.json)。官网 trace 与该快照逐字节一致。步号取 `steps` 的下标 0–616；代码、调用栈和局部变量据此定位。固定提交为 2026 年 9 月 12 日的学期后版本，不等于宣布与上课那天逐行相同。步骤 6 所链的是上一届录像。
-- **画面**　“预览约”依据 YouTube 这条录像的官方 320 × 180 预览，每 10 秒一张，在片长内对照投影、讲台和变量窗。它只为相应讲述找一张代表性画面，不是翻页时间，也未逐帧核对。小字、完整数组和数值以固定讲义为准。图下注明“讲义原图”的来自该步实际插图；“据记录重绘”由编者选取局部状态或重排同组事件，并非录像截图。
+- **画面**　“预览约”依据 YouTube 这条录像的官方 320 × 180 预览，每 10 秒一张，在片长内对照投影、讲台和变量窗。它只为相应讲述找一张代表性画面，不是翻页时间，也未逐帧核对。讲义图中的小字与数值以固定讲义为准，课堂截图保留当时的窗口。图下注明“讲义原图”的来自该步实际插图；“据记录重绘”由编者选取局部状态或重排同组事件，并非录像截图。
 - **版本对照**　榜单、预算和接口以各实验固定版为准。参见 [A1 v26.0.3 §2.4、§2.6](https://github.com/stanford-cs336/assignment1-basics/blob/a158843b20107949f1a8d7df1b05cd33b9166712/cs336_assignment1_basics.pdf) 与 [A3 当季变更](https://github.com/stanford-cs336/assignment3-scaling/tree/03e9372992e913061b9e78b5cfcb62ad8a87de35)。教学提示和算力见[课程公共资料](#/c/stanford-cs336-2026)。分词例的字节拆分另据 [OpenAI tiktoken 0.12.0 的编码定义](https://github.com/openai/tiktoken/blob/97e49cbadd500b5cc9dbb51a486f0b42e6701bee/tiktoken_ext/openai_public.py#L95)及其固定散列对应的词表，见[课程资料](#/c/stanford-cs336-2026/lec/lec01?v=materials&section=pieces)。这不是对录课环境软件版本的推断。
-- **使用范围**　录像、字幕与讲义未核实整段翻译或原图公开分发许可。14 张本地讲义图归 Stanford CS336 及相应作者，包括讲义所引 GPT-4 报告、Stephen Roller、Wei 等、Noam Shazeer、NVIDIA、Chinchilla、Marin 和 The Pile 等材料。未附本地图时，短标题、官网步号、图下注解和独立重绘仍可使用。本页为自学译述，不是逐字翻译。
+- **使用范围**　课堂截图取自本讲的 Stanford Online 录像。14 张讲义图归 Stanford CS336 及相应作者，包括讲义所引 GPT-4 报告、Stephen Roller、Wei 等、Noam Shazeer、NVIDIA、Chinchilla、Marin 和 The Pile 等材料。其余 32 张讲义对照图由编者据执行记录重绘。本页为自学译述，不是逐字翻译。

@@ -1,8 +1,8 @@
 ---
 source: Percy Liang · Stanford CS336 · Spring 2026 · Lecture 12: Evaluation · 5 月 6 日
 video: Stanford Online · JpAxdTWQJxM · 78:34
-license: 课堂、字幕、可执行讲义及所引图表归各自权利人。中文为独立译述；英文原件仅限本地自学。
-status: 按英文字幕逐段整理，非逐字翻译。讲述区间取自字幕；预览约每 10 秒抽样，不能确定换屏时刻。未核音。
+license: 中文为课堂译述，非逐字翻译。录像与字幕来自 Stanford Online；课程讲义和所引图表归各自权利人。
+status: 按英文字幕逐段整理，非逐字翻译。讲述区间取自字幕；另以课堂截图对照榜单。预览约每 10 秒抽样，不能确定换屏时刻。未核音。
 ---
 
 # 评测：你说的“好”，能拿什么来测？
@@ -16,9 +16,8 @@ main > .max-w-prose:has(.rag-ppt) {max-width:54rem}
 .reading .rag-pair .study-figure {margin:0}
 .reading .rag-pair .figure-open img {width:100%; height:auto; max-height:none; border:1px solid rgb(var(--line)); border-radius:6px}
 .rag-pair .figure-open:focus-visible {outline:2px solid rgb(var(--course)); outline-offset:3px}
-.rag-pair .figure-open > span, .rag-pair .study-figure:has(img[src^="assets/slides.local/"]) {display:none}
-.rag-pair header:has(.figure-open img:not([src^="assets/slides.local/"])) > span {display:none}
-.rag-pair header:has(.figure-open img:not([src^="assets/slides.local/"])) > div::after {content:"点图放大"; margin-left:auto; color:rgb(var(--course))}
+.rag-pair .figure-open > span, .rag-pair header:has(.figure-open) > span {display:none}
+.rag-pair header:has(.figure-open) > div::after {content:"点图放大"; margin-left:auto; color:rgb(var(--course))}
 .reading .rag-pair > div,
 .reading .rag-ppt .slide-copy > :not(.rag-pair) {margin-block:0; padding:.45em 1em; border-inline-start:3px solid rgb(var(--course) / .6); background:rgb(var(--course) / .05)}
 .reading .rag-pair > div {padding-top:.75em}
@@ -37,8 +36,8 @@ main > .max-w-prose:has(.rag-ppt) {max-width:54rem}
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="aim-trace" title="讲义选段 · step 5 · 训练工具齐了，行为目标还没定"><img src="assets/slides.local/s005.webp" width="1600" height="513" alt="讲义选段 · main 第 10 行。训练工具齐了，行为目标还没定。讲义从架构和系统跳到数据，举代码、多语种和 DNA 为例。先问模型要表现出什么行为，才能讨论选哪批数据。" /></figure>
-<span>训练工具齐了，行为目标还没定 · main</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_12&amp;step=5" title="新标签查看官网第 5 号事件（从 0 起）">step 5 · L10</a><span>预览约 <time class="recording">01:00</time> · 开场提纲</span></div></header>
+<figure class="diagram" id="aim-trace" title="讲义选段 · step 5 · 训练工具齐了，行为目标还没定"><img src="assets/trace/cs336-12-s005.webp" width="1600" height="513" alt="讲义选段 · main 第 10 行。训练工具齐了，行为目标还没定。讲义从架构和系统跳到数据，举代码、多语种和 DNA 为例。先问模型要表现出什么行为，才能讨论选哪批数据。" /></figure>
+<span>训练工具齐了，行为目标还没定 · main</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_12&amp;step=5" title="新标签查看官网第 5 号事件（从 0 起）">step 5 · L10</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=JpAxdTWQJxM&amp;t=60" title="从 01:00 打开原片（新标签页，原站可能有声音）" aria-label="从 01:00 打开原片（新标签页，原站可能有声音）"><time>01:00</time></a> · 开场提纲</span></div></header>
 <div>
 <h4 id="aim-title">训练工具齐了，行为目标还没定</h4>
 <p>讲义从架构和系统跳到数据，举代码、多语种和 DNA 为例。先问模型要表现出什么行为，才能讨论选哪批数据。</p>
@@ -53,8 +52,8 @@ main > .max-w-prose:has(.rag-ppt) {max-width:54rem}
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="construct-trace" title="讲义选段 · step 15 · 从愿望到可以观察的事"><img src="assets/slides.local/s015.webp" width="1600" height="513" alt="讲义选段 · what_is_good 第 42 行。从愿望到可以观察的事。前面三步假定已经有题目和评分标准。最后一行才点出最难的选择：什么样的提示或环境，能让你据此判断模型会交谈、会推理？" /></figure>
-<span>从愿望到可以观察的事 · what_is_good</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_12&amp;step=15" title="新标签查看官网第 15 号事件（从 0 起）">step 15 · L42</a><span>预览约 <time class="recording">02:20</time> · 两种颜色的关键词</span></div></header>
+<figure class="diagram" id="construct-trace" title="讲义选段 · step 15 · 从愿望到可以观察的事"><img src="assets/trace/cs336-12-s015.webp" width="1600" height="513" alt="讲义选段 · what_is_good 第 42 行。从愿望到可以观察的事。前面三步假定已经有题目和评分标准。最后一行才点出最难的选择：什么样的提示或环境，能让你据此判断模型会交谈、会推理？" /></figure>
+<span>从愿望到可以观察的事 · what_is_good</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_12&amp;step=15" title="新标签查看官网第 15 号事件（从 0 起）">step 15 · L42</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=JpAxdTWQJxM&amp;t=140" title="从 02:20 打开原片（新标签页，原站可能有声音）" aria-label="从 02:20 打开原片（新标签页，原站可能有声音）"><time>02:20</time></a> · 两种颜色的关键词</span></div></header>
 <div>
 <h4 id="construct-title">从愿望到可以观察的事</h4>
 <p>前面三步假定已经有题目和评分标准。最后一行才点出最难的选择：什么样的提示或环境，能让你据此判断模型会交谈、会推理？</p>
@@ -65,7 +64,7 @@ main > .max-w-prose:has(.rag-ppt) {max-width:54rem}
 
 “善于交谈”“善于推理”是抽象的概念。得把它们落到具体的题目、具体的交互环境上，再变成一个测得出来的数。心理测量里常把前面这个想测的东西叫作**构念**。接下来换很多例子，看的都是从构念走到指标的这一步。
 
-> **读图**　正文顺着讲述走。小字是编者对照讲义的译注。图来自可执行讲义的输出或局部文字排版，不是课堂截图。点 step 可在官网定位，事件从 0 起数。每处“预览约”只指录像抽样中看见的画面，不保证当时正停在相同编号。开头 00:00.000–00:05.720 无字幕；约 00:00 是校方片头，00:10 已见讲台。
+> **读图**　正文顺着讲述走。小字是编者对照讲义的译注。标有 step 的图来自可执行讲义的输出或局部文字排版。标有“课堂截图”的是原片里当时打开的网页，分数不是实时更新的。点 step 可在官网定位，事件从 0 起数。每处“预览约”只指录像抽样中看见的画面，不保证当时正停在相同编号。开头 00:00.000–00:05.720 无字幕；约 00:00 是校方片头，00:10 已见讲台。
 
 ### 02:38–05:16　四种榜单，四种不同的“好”
 
@@ -75,8 +74,8 @@ main > .max-w-prose:has(.rag-ppt) {max-width:54rem}
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="index-trace" title="讲义图 · step 18 · 排在最前面，是哪一把尺上的第一？"><img src="assets/slides.local/s018.webp" width="1600" height="734" alt="讲义图 · what_is_good 第 46 行。排在最前面，是哪一把尺上的第一？。一根柱是一种模型配置，纵向读合成指数。下方名称和上方选入的任务同样重要；图里也只列了所选模型。" /></figure>
-<span>排在最前面，是哪一把尺上的第一？ · what_is_good</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_12&amp;step=18" title="新标签查看官网第 18 号事件（从 0 起）">step 18 · L46</a><span>预览约 <time class="recording">03:10</time> · 彩色指数柱图</span></div></header>
+<figure class="diagram" id="index-trace" title="讲义图 · step 18 · 排在最前面，是哪一把尺上的第一？"><img src="assets/trace/cs336-12-s018.webp" width="1600" height="734" alt="讲义图 · what_is_good 第 46 行。排在最前面，是哪一把尺上的第一？。一根柱是一种模型配置，纵向读合成指数。下方名称和上方选入的任务同样重要；图里也只列了所选模型。" /></figure>
+<span>排在最前面，是哪一把尺上的第一？ · what_is_good</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_12&amp;step=18" title="新标签查看官网第 18 号事件（从 0 起）">step 18 · L46</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=JpAxdTWQJxM&amp;t=190" title="从 03:10 打开原片（新标签页，原站可能有声音）" aria-label="从 03:10 打开原片（新标签页，原站可能有声音）"><time>03:10</time></a> · 彩色指数柱图</span></div></header>
 <div>
 <h4 id="index-title">排在最前面，是哪一把尺上的第一？</h4>
 <p>一根柱是一种模型配置，纵向读合成指数。下方名称和上方选入的任务同样重要；图里也只列了所选模型。</p>
@@ -91,8 +90,8 @@ main > .max-w-prose:has(.rag-ppt) {max-width:54rem}
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="cost-trace" title="讲义图 · step 20 · 左上角为什么涂绿？"><img src="assets/slides.local/s020.webp" width="1600" height="747" alt="讲义图 · what_is_good 第 49 行。左上角为什么涂绿？。纵轴还是刚才的指数，横轴改用对数刻度表示跑这套题要付的美元。往上分高，往左便宜。不是训练成本，也不是每位用户的月账单。" /></figure>
-<span>左上角为什么涂绿？ · what_is_good</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_12&amp;step=20" title="新标签查看官网第 20 号事件（从 0 起）">step 20 · L49</a><span>预览约 <time class="recording">03:40</time> · 成本散点图</span></div></header>
+<figure class="diagram" id="cost-trace" title="讲义图 · step 20 · 左上角为什么涂绿？"><img src="assets/trace/cs336-12-s020.webp" width="1600" height="747" alt="讲义图 · what_is_good 第 49 行。左上角为什么涂绿？。纵轴还是刚才的指数，横轴改用对数刻度表示跑这套题要付的美元。往上分高，往左便宜。不是训练成本，也不是每位用户的月账单。" /></figure>
+<span>左上角为什么涂绿？ · what_is_good</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_12&amp;step=20" title="新标签查看官网第 20 号事件（从 0 起）">step 20 · L49</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=JpAxdTWQJxM&amp;t=220" title="从 03:40 打开原片（新标签页，原站可能有声音）" aria-label="从 03:40 打开原片（新标签页，原站可能有声音）"><time>03:40</time></a> · 成本散点图</span></div></header>
 <div>
 <h4 id="cost-title">左上角为什么涂绿？</h4>
 <p>纵轴还是刚才的指数，横轴改用对数刻度表示跑这套题要付的美元。往上分高，往左便宜。不是训练成本，也不是每位用户的月账单。</p>
@@ -107,8 +106,8 @@ main > .max-w-prose:has(.rag-ppt) {max-width:54rem}
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="arena-list-trace" title="讲义图 · step 23 · 一行是模型，一列是偏好分"><img src="assets/slides.local/s023.webp" width="1600" height="1456" alt="讲义图 · what_is_good 第 53 行。一行是模型，一列是偏好分。这张表的分值既不是答对的题数，也不能与上一张指数相减。等看到匿名对战，再回来读名次。" /></figure>
-<span>一行是模型，一列是偏好分 · what_is_good</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_12&amp;step=23" title="新标签查看官网第 23 号事件（从 0 起）">step 23 · L53</a><span>预览约 <time class="recording">04:10</time> · 文本偏好排名</span></div></header>
+<figure class="diagram" id="arena-list-trace" title="讲义图 · step 23 · 一行是模型，一列是偏好分"><img src="assets/trace/cs336-12-s023.webp" width="1600" height="1456" alt="讲义图 · what_is_good 第 53 行。一行是模型，一列是偏好分。这张表的分值既不是答对的题数，也不能与上一张指数相减。等看到匿名对战，再回来读名次。" /></figure>
+<span>一行是模型，一列是偏好分 · what_is_good</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_12&amp;step=23" title="新标签查看官网第 23 号事件（从 0 起）">step 23 · L53</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=JpAxdTWQJxM&amp;t=250" title="从 04:10 打开原片（新标签页，原站可能有声音）" aria-label="从 04:10 打开原片（新标签页，原站可能有声音）"><time>04:10</time></a> · 文本偏好排名</span></div></header>
 <div>
 <h4 id="arena-list-title">一行是模型，一列是偏好分</h4>
 <p>这张表的分值既不是答对的题数，也不能与上一张指数相减。等看到匿名对战，再回来读名次。</p>
@@ -123,8 +122,8 @@ main > .max-w-prose:has(.rag-ppt) {max-width:54rem}
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="use-trace" title="讲义图 · step 26 · 被调用得多，未必就是付费人数多"><img src="assets/slides.local/s026.webp" width="1600" height="1132" alt="讲义图 · what_is_good 第 57 行。被调用得多，未必就是付费人数多。榜上列的是经过这个平台的词元量，还能看到标着免费的选项。课堂把付费意愿当作一种思路；图本身量不到每一笔付费，更没有给出用户满意度。" /></figure>
-<span>被调用得多，未必就是付费人数多 · what_is_good</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_12&amp;step=26" title="新标签查看官网第 26 号事件（从 0 起）">step 26 · L57</a><span>预览约 <time class="recording">04:30</time> · 两列使用量</span></div></header>
+<figure class="diagram" id="use-trace" title="讲义图 · step 26 · 被调用得多，未必就是付费人数多"><img src="assets/trace/cs336-12-s026.webp" width="1600" height="1132" alt="讲义图 · what_is_good 第 57 行。被调用得多，未必就是付费人数多。榜上列的是经过这个平台的词元量，还能看到标着免费的选项。课堂把付费意愿当作一种思路；图本身量不到每一笔付费，更没有给出用户满意度。" /></figure>
+<span>被调用得多，未必就是付费人数多 · what_is_good</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_12&amp;step=26" title="新标签查看官网第 26 号事件（从 0 起）">step 26 · L57</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=JpAxdTWQJxM&amp;t=270" title="从 04:30 打开原片（新标签页，原站可能有声音）" aria-label="从 04:30 打开原片（新标签页，原站可能有声音）"><time>04:30</time></a> · 两列使用量</span></div></header>
 <div>
 <h4 id="use-title">被调用得多，未必就是付费人数多</h4>
 <p>榜上列的是经过这个平台的词元量，还能看到标着免费的选项。课堂把付费意愿当作一种思路；图本身量不到每一笔付费，更没有给出用户满意度。</p>
@@ -147,8 +146,8 @@ main > .max-w-prose:has(.rag-ppt) {max-width:54rem}
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="ppl-trace" title="讲义选段 · step 31 · 给同一段文字的概率越高，困惑度越低"><img src="assets/slides.local/s031.webp" width="1600" height="513" alt="讲义选段 · perplexity 第 62 行。给同一段文字的概率越高，困惑度越低。讲义把数据集的概率先取倒数，再开与计分词元数相同次数的根。训练时常直接优化平均负对数似然；取指数并不改变最优点。" /></figure>
-<span>给同一段文字的概率越高，困惑度越低 · perplexity</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_12&amp;step=31" title="新标签查看官网第 31 号事件（从 0 起）">step 31 · L62</a><span>预览约 <time class="recording">06:30</time> · 概率定义和训练、测试两行</span></div></header>
+<figure class="diagram" id="ppl-trace" title="讲义选段 · step 31 · 给同一段文字的概率越高，困惑度越低"><img src="assets/trace/cs336-12-s031.webp" width="1600" height="513" alt="讲义选段 · perplexity 第 62 行。给同一段文字的概率越高，困惑度越低。讲义把数据集的概率先取倒数，再开与计分词元数相同次数的根。训练时常直接优化平均负对数似然；取指数并不改变最优点。" /></figure>
+<span>给同一段文字的概率越高，困惑度越低 · perplexity</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_12&amp;step=31" title="新标签查看官网第 31 号事件（从 0 起）">step 31 · L62</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=JpAxdTWQJxM&amp;t=390" title="从 06:30 打开原片（新标签页，原站可能有声音）" aria-label="从 06:30 打开原片（新标签页，原站可能有声音）"><time>06:30</time></a> · 概率定义和训练、测试两行</span></div></header>
 <div>
 <h4 id="ppl-title">给同一段文字的概率越高，困惑度越低</h4>
 <p>讲义把数据集的概率先取倒数，再开与计分词元数相同次数的根。训练时常直接优化平均负对数似然；取指数并不改变最优点。</p>
@@ -163,8 +162,8 @@ main > .max-w-prose:has(.rag-ppt) {max-width:54rem}
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="splits-trace" title="讲义选段 · step 40 · 同一套语料里，训练和测试分开"><img src="assets/slides.local/s040.webp" width="1600" height="619" alt="讲义选段 · perplexity 第 73 行。同一套语料里，训练和测试分开。PTB 对应《华尔街日报》，WikiText 对应维基百科。讲义在十亿词基准旁列了一个进展：困惑度从 51.3 降到 30.0，越低越好。" /></figure>
-<span>同一套语料里，训练和测试分开 · perplexity</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_12&amp;step=40" title="新标签查看官网第 40 号事件（从 0 起）">step 40 · L73</a><span>预览约 <time class="recording">07:30</time> · 数据集列表与神经网络例子</span></div></header>
+<figure class="diagram" id="splits-trace" title="讲义选段 · step 40 · 同一套语料里，训练和测试分开"><img src="assets/trace/cs336-12-s040.webp" width="1600" height="619" alt="讲义选段 · perplexity 第 73 行。同一套语料里，训练和测试分开。PTB 对应《华尔街日报》，WikiText 对应维基百科。讲义在十亿词基准旁列了一个进展：困惑度从 51.3 降到 30.0，越低越好。" /></figure>
+<span>同一套语料里，训练和测试分开 · perplexity</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_12&amp;step=40" title="新标签查看官网第 40 号事件（从 0 起）">step 40 · L73</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=JpAxdTWQJxM&amp;t=450" title="从 07:30 打开原片（新标签页，原站可能有声音）" aria-label="从 07:30 打开原片（新标签页，原站可能有声音）"><time>07:30</time></a> · 数据集列表与神经网络例子</span></div></header>
 <div>
 <h4 id="splits-title">同一套语料里，训练和测试分开</h4>
 <p>PTB 对应《华尔街日报》，WikiText 对应维基百科。讲义在十亿词基准旁列了一个进展：困惑度从 51.3 降到 30.0，越低越好。</p>
@@ -183,8 +182,8 @@ main > .max-w-prose:has(.rag-ppt) {max-width:54rem}
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="transfer-trace" title="讲义图 · step 44 · 同一行，有些列越小越好，有些越大越好"><img src="assets/slides.local/s044.webp" width="1600" height="495" alt="讲义图 · perplexity 第 78 行。同一行，有些列越小越好，有些越大越好。看最下方 1542M 这一行。PTB 列的困惑度是 35.76，表中此前最好为 46.54；1BW 列是 42.16，对照是 21.8，方向正好反过来。ACC 列则要找较大的值。不要跨列直接比数。" /></figure>
-<span>同一行，有些列越小越好，有些越大越好 · perplexity</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_12&amp;step=44" title="新标签查看官网第 44 号事件（从 0 起）">step 44 · L78</a><span>预览约 <time class="recording">08:40</time> · GPT-2 原论文表格</span></div></header>
+<figure class="diagram" id="transfer-trace" title="讲义图 · step 44 · 同一行，有些列越小越好，有些越大越好"><img src="assets/trace/cs336-12-s044.webp" width="1600" height="495" alt="讲义图 · perplexity 第 78 行。同一行，有些列越小越好，有些越大越好。看最下方 1542M 这一行。PTB 列的困惑度是 35.76，表中此前最好为 46.54；1BW 列是 42.16，对照是 21.8，方向正好反过来。ACC 列则要找较大的值。不要跨列直接比数。" /></figure>
+<span>同一行，有些列越小越好，有些越大越好 · perplexity</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_12&amp;step=44" title="新标签查看官网第 44 号事件（从 0 起）">step 44 · L78</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=JpAxdTWQJxM&amp;t=520" title="从 08:40 打开原片（新标签页，原站可能有声音）" aria-label="从 08:40 打开原片（新标签页，原站可能有声音）"><time>08:40</time></a> · GPT-2 原论文表格</span></div></header>
 <div>
 <h4 id="transfer-title">同一行，有些列越小越好，有些越大越好</h4>
 <p>看最下方 1542M 这一行。PTB 列的困惑度是 35.76，表中此前最好为 46.54；1BW 列是 42.16，对照是 21.8，方向正好反过来。ACC 列则要找较大的值。不要跨列直接比数。</p>
@@ -205,8 +204,8 @@ main > .max-w-prose:has(.rag-ppt) {max-width:54rem}
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="entropy-trace" title="讲义选段 · step 48 · 讲义在这里把两种量写到了一起"><img src="assets/slides.local/s048.webp" width="1600" height="407" alt="讲义选段 · perplexity 第 83 行。讲义在这里把两种量写到了一起。第 83 行的 H(t) 是最小平均对数损失，读成困惑度少了取指数这一步。下一行从拟合分布跨到解题，是研究直觉，不是这一等式的推论。" /></figure>
-<span>讲义在这里把两种量写到了一起 · perplexity</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_12&amp;step=48" title="新标签查看官网第 48 号事件（从 0 起）">step 48 · L83</a><span>预览约 <time class="recording">10:30</time> · 表格下方的信念段落</span></div></header>
+<figure class="diagram" id="entropy-trace" title="讲义选段 · step 48 · 讲义在这里把两种量写到了一起"><img src="assets/trace/cs336-12-s048.webp" width="1600" height="407" alt="讲义选段 · perplexity 第 83 行。讲义在这里把两种量写到了一起。第 83 行的 H(t) 是最小平均对数损失，读成困惑度少了取指数这一步。下一行从拟合分布跨到解题，是研究直觉，不是这一等式的推论。" /></figure>
+<span>讲义在这里把两种量写到了一起 · perplexity</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_12&amp;step=48" title="新标签查看官网第 48 号事件（从 0 起）">step 48 · L83</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=JpAxdTWQJxM&amp;t=630" title="从 10:30 打开原片（新标签页，原站可能有声音）" aria-label="从 10:30 打开原片（新标签页，原站可能有声音）"><time>10:30</time></a> · 表格下方的信念段落</span></div></header>
 <div>
 <h4 id="entropy-title">讲义在这里把两种量写到了一起</h4>
 <p>第 83 行的 H(t) 是最小平均对数损失，读成困惑度少了取指数这一步。下一行从拟合分布跨到解题，是研究直觉，不是这一等式的推论。</p>
@@ -229,8 +228,8 @@ main > .max-w-prose:has(.rag-ppt) {max-width:54rem}
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="conditional-trace" title="讲义选段 · step 54 · 留下提示当条件，只给回答记账"><img src="assets/slides.local/s054.webp" width="1600" height="460" alt="讲义选段 · perplexity 第 90 行。留下提示当条件，只给回答记账。第 90 行写出的正指数给出的是参考回答的每词元几何平均概率。若仍叫条件困惑度，必须再取倒数；计数也只数回答里的位置。" /></figure>
-<span>留下提示当条件，只给回答记账 · perplexity</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_12&amp;step=54" title="新标签查看官网第 54 号事件（从 0 起）">step 54 · L90</a><span>预览约 <time class="recording">12:50</time> · 建校年份与响应一行</span></div></header>
+<figure class="diagram" id="conditional-trace" title="讲义选段 · step 54 · 留下提示当条件，只给回答记账"><img src="assets/trace/cs336-12-s054.webp" width="1600" height="460" alt="讲义选段 · perplexity 第 90 行。留下提示当条件，只给回答记账。第 90 行写出的正指数给出的是参考回答的每词元几何平均概率。若仍叫条件困惑度，必须再取倒数；计数也只数回答里的位置。" /></figure>
+<span>留下提示当条件，只给回答记账 · perplexity</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_12&amp;step=54" title="新标签查看官网第 54 号事件（从 0 起）">step 54 · L90</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=JpAxdTWQJxM&amp;t=770" title="从 12:50 打开原片（新标签页，原站可能有声音）" aria-label="从 12:50 打开原片（新标签页，原站可能有声音）"><time>12:50</time></a> · 建校年份与响应一行</span></div></header>
 <div>
 <h4 id="conditional-title">留下提示当条件，只给回答记账</h4>
 <p>第 90 行写出的正指数给出的是参考回答的每词元几何平均概率。若仍叫条件困惑度，必须再取倒数；计数也只数回答里的位置。</p>
@@ -251,8 +250,8 @@ main > .max-w-prose:has(.rag-ppt) {max-width:54rem}
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="cloze-trace" title="讲义图 · step 57 · 为什么只读最后一句不够？"><img src="assets/slides.local/s057.webp" width="1600" height="790" alt="讲义图 · perplexity 第 94 行。为什么只读最后一句不够？。第一例前面讲担心失去孩子，目标词指流产；第二例要沿对话追踪说话人，第三例要找回前面出现的锁链。评分落在末词，线索却在远处。" /></figure>
-<span>为什么只读最后一句不够？ · perplexity</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_12&amp;step=57" title="新标签查看官网第 57 号事件（从 0 起）">step 57 · L94</a><span>预览约 <time class="recording">13:30</time> · 三段带下划线的上下文</span></div></header>
+<figure class="diagram" id="cloze-trace" title="讲义图 · step 57 · 为什么只读最后一句不够？"><img src="assets/trace/cs336-12-s057.webp" width="1600" height="790" alt="讲义图 · perplexity 第 94 行。为什么只读最后一句不够？。第一例前面讲担心失去孩子，目标词指流产；第二例要沿对话追踪说话人，第三例要找回前面出现的锁链。评分落在末词，线索却在远处。" /></figure>
+<span>为什么只读最后一句不够？ · perplexity</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_12&amp;step=57" title="新标签查看官网第 57 号事件（从 0 起）">step 57 · L94</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=JpAxdTWQJxM&amp;t=810" title="从 13:30 打开原片（新标签页，原站可能有声音）" aria-label="从 13:30 打开原片（新标签页，原站可能有声音）"><time>13:30</time></a> · 三段带下划线的上下文</span></div></header>
 <div>
 <h4 id="cloze-title">为什么只读最后一句不够？</h4>
 <p>第一例前面讲担心失去孩子，目标词指流产；第二例要沿对话追踪说话人，第三例要找回前面出现的锁链。评分落在末词，线索却在远处。</p>
@@ -267,8 +266,8 @@ main > .max-w-prose:has(.rag-ppt) {max-width:54rem}
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="continuation-trace" title="讲义图 · step 59 · 看似四选一，四项其实都在接着写"><img src="assets/slides.local/s059.webp" width="1600" height="1339" alt="讲义图 · perplexity 第 96 行。看似四选一，四项其实都在接着写。上例里女人、水桶和躲着洗澡的狗已经出现，蓝框 C 接的是狗弄湿了又跑掉。下例是路口通行说明，框出 D。不是在四个孤立词里找同义词。" /></figure>
-<span>看似四选一，四项其实都在接着写 · perplexity</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_12&amp;step=59" title="新标签查看官网第 59 号事件（从 0 起）">step 59 · L96</a><span>预览约 <time class="recording">15:00</time> · 遛狗和路口两组候选</span></div></header>
+<figure class="diagram" id="continuation-trace" title="讲义图 · step 59 · 看似四选一，四项其实都在接着写"><img src="assets/trace/cs336-12-s059.webp" width="1600" height="1339" alt="讲义图 · perplexity 第 96 行。看似四选一，四项其实都在接着写。上例里女人、水桶和躲着洗澡的狗已经出现，蓝框 C 接的是狗弄湿了又跑掉。下例是路口通行说明，框出 D。不是在四个孤立词里找同义词。" /></figure>
+<span>看似四选一，四项其实都在接着写 · perplexity</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_12&amp;step=59" title="新标签查看官网第 59 号事件（从 0 起）">step 59 · L96</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=JpAxdTWQJxM&amp;t=900" title="从 15:00 打开原片（新标签页，原站可能有声音）" aria-label="从 15:00 打开原片（新标签页，原站可能有声音）"><time>15:00</time></a> · 遛狗和路口两组候选</span></div></header>
 <div>
 <h4 id="continuation-title">看似四选一，四项其实都在接着写</h4>
 <p>上例里女人、水桶和躲着洗澡的狗已经出现，蓝框 C 接的是狗弄湿了又跑掉。下例是路口通行说明，框出 D。不是在四个孤立词里找同义词。</p>
@@ -289,8 +288,8 @@ main > .max-w-prose:has(.rag-ppt) {max-width:54rem}
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="honesty-trace" title="讲义选段 · step 62 · 交一个数字和交一份回答，主办方能查的东西不同"><img src="assets/slides.local/s062.webp" width="1600" height="407" alt="讲义选段 · perplexity 第 100 行。交一个数字和交一份回答，主办方能查的东西不同。上面是参赛者自己算出的对数概率，下面是主办方拿回答去打分。只报被问到那一项的数，看不见同一上下文里的其他备选项分走了多少。" /></figure>
-<span>交一个数字和交一份回答，主办方能查的东西不同 · perplexity</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_12&amp;step=62" title="新标签查看官网第 62 号事件（从 0 起）">step 62 · L100</a><span>预览约 <time class="recording">16:20</time> · 警示段和概率接口</span></div></header>
+<figure class="diagram" id="honesty-trace" title="讲义选段 · step 62 · 交一个数字和交一份回答，主办方能查的东西不同"><img src="assets/trace/cs336-12-s062.webp" width="1600" height="407" alt="讲义选段 · perplexity 第 100 行。交一个数字和交一份回答，主办方能查的东西不同。上面是参赛者自己算出的对数概率，下面是主办方拿回答去打分。只报被问到那一项的数，看不见同一上下文里的其他备选项分走了多少。" /></figure>
+<span>交一个数字和交一份回答，主办方能查的东西不同 · perplexity</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_12&amp;step=62" title="新标签查看官网第 62 号事件（从 0 起）">step 62 · L100</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=JpAxdTWQJxM&amp;t=980" title="从 16:20 打开原片（新标签页，原站可能有声音）" aria-label="从 16:20 打开原片（新标签页，原站可能有声音）"><time>16:20</time></a> · 警示段和概率接口</span></div></header>
 <div>
 <h4 id="honesty-title">交一个数字和交一份回答，主办方能查的东西不同</h4>
 <p>上面是参赛者自己算出的对数概率，下面是主办方拿回答去打分。只报被问到那一项的数，看不见同一上下文里的其他备选项分走了多少。</p>
@@ -307,8 +306,8 @@ main > .max-w-prose:has(.rag-ppt) {max-width:54rem}
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="scale-trace" title="讲义选段 · step 65 · 开发时好用，还得另问能不能说服用户"><img src="assets/slides.local/s065.webp" width="1600" height="407" alt="讲义选段 · perplexity 第 104 行。开发时好用，还得另问能不能说服用户。规模变化时，损失往往比较平滑，便于拟合趋势。现实情境中的表现却不是这条曲线上的另一个刻度。" /></figure>
-<span>开发时好用，还得另问能不能说服用户 · perplexity</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_12&amp;step=65" title="新标签查看官网第 65 号事件（从 0 起）">step 65 · L104</a><span>预览约 <time class="recording">17:20</time> · 困惑度小结</span></div></header>
+<figure class="diagram" id="scale-trace" title="讲义选段 · step 65 · 开发时好用，还得另问能不能说服用户"><img src="assets/trace/cs336-12-s065.webp" width="1600" height="407" alt="讲义选段 · perplexity 第 104 行。开发时好用，还得另问能不能说服用户。规模变化时，损失往往比较平滑，便于拟合趋势。现实情境中的表现却不是这条曲线上的另一个刻度。" /></figure>
+<span>开发时好用，还得另问能不能说服用户 · perplexity</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_12&amp;step=65" title="新标签查看官网第 65 号事件（从 0 起）">step 65 · L104</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=JpAxdTWQJxM&amp;t=1040" title="从 17:20 打开原片（新标签页，原站可能有声音）" aria-label="从 17:20 打开原片（新标签页，原站可能有声音）"><time>17:20</time></a> · 困惑度小结</span></div></header>
 <div>
 <h4 id="scale-title">开发时好用，还得另问能不能说服用户</h4>
 <p>规模变化时，损失往往比较平滑，便于拟合趋势。现实情境中的表现却不是这条曲线上的另一个刻度。</p>
@@ -331,8 +330,8 @@ main > .max-w-prose:has(.rag-ppt) {max-width:54rem}
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="exam-trace" title="讲义选段 · step 72 · 出题和判卷要分开设计"><img src="assets/slides.local/s072.webp" width="1600" height="301" alt="讲义选段 · exam_benchmarks 第 111 行。出题和判卷要分开设计。你能限定“高中数学”，不代表每一道题都写得清楚。把题目写到只有一个无歧义的正确选项，是额外的工作。" /></figure>
-<span>出题和判卷要分开设计 · exam_benchmarks</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_12&amp;step=72" title="新标签查看官网第 72 号事件（从 0 起）">step 72 · L111</a><span>预览约 <time class="recording">18:30</time> · 考试的两项好处</span></div></header>
+<figure class="diagram" id="exam-trace" title="讲义选段 · step 72 · 出题和判卷要分开设计"><img src="assets/trace/cs336-12-s072.webp" width="1600" height="301" alt="讲义选段 · exam_benchmarks 第 111 行。出题和判卷要分开设计。你能限定“高中数学”，不代表每一道题都写得清楚。把题目写到只有一个无歧义的正确选项，是额外的工作。" /></figure>
+<span>出题和判卷要分开设计 · exam_benchmarks</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_12&amp;step=72" title="新标签查看官网第 72 号事件（从 0 起）">step 72 · L111</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=JpAxdTWQJxM&amp;t=1110" title="从 18:30 打开原片（新标签页，原站可能有声音）" aria-label="从 18:30 打开原片（新标签页，原站可能有声音）"><time>18:30</time></a> · 考试的两项好处</span></div></header>
 <div>
 <h4 id="exam-title">出题和判卷要分开设计</h4>
 <p>你能限定“高中数学”，不代表每一道题都写得清楚。把题目写到只有一个无歧义的正确选项，是额外的工作。</p>
@@ -349,8 +348,8 @@ main > .max-w-prose:has(.rag-ppt) {max-width:54rem}
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="mmlu-trace" title="讲义图 · step 78 · 先把两道带答案的题放进上下文"><img src="assets/slides.local/s078.webp" width="1600" height="794" alt="讲义图 · exam_benchmarks 第 118 行。先把两道带答案的题放进上下文。左边先点明高中数学，再给问答示范，末题留给 GPT-3 补。右边蓝柱是这套知识题；从较小规模读到最大一组，别把旁边常识、语言学的柱子也算进来。" /></figure>
-<span>先把两道带答案的题放进上下文 · exam_benchmarks</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_12&amp;step=78" title="新标签查看官网第 78 号事件（从 0 起）">step 78 · L118</a><span>预览约 <time class="recording">20:30</time> · 左侧数学题和右侧柱图</span></div></header>
+<figure class="diagram" id="mmlu-trace" title="讲义图 · step 78 · 先把两道带答案的题放进上下文"><img src="assets/trace/cs336-12-s078.webp" width="1600" height="794" alt="讲义图 · exam_benchmarks 第 118 行。先把两道带答案的题放进上下文。左边先点明高中数学，再给问答示范，末题留给 GPT-3 补。右边蓝柱是这套知识题；从较小规模读到最大一组，别把旁边常识、语言学的柱子也算进来。" /></figure>
+<span>先把两道带答案的题放进上下文 · exam_benchmarks</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_12&amp;step=78" title="新标签查看官网第 78 号事件（从 0 起）">step 78 · L118</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=JpAxdTWQJxM&amp;t=1230" title="从 20:30 打开原片（新标签页，原站可能有声音）" aria-label="从 20:30 打开原片（新标签页，原站可能有声音）"><time>20:30</time></a> · 左侧数学题和右侧柱图</span></div></header>
 <div>
 <h4 id="mmlu-title">先把两道带答案的题放进上下文</h4>
 <p>左边先点明高中数学，再给问答示范，末题留给 GPT-3 补。右边蓝柱是这套知识题；从较小规模读到最大一组，别把旁边常识、语言学的柱子也算进来。</p>
@@ -367,11 +366,53 @@ main > .max-w-prose:has(.rag-ppt) {max-width:54rem}
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="exam-browser-trace" title="讲义选段 · step 80 · 一个入口看分数，一个入口看模型究竟写了什么"><img src="assets/slides.local/s080.webp" width="1600" height="248" alt="讲义选段 · exam_benchmarks 第 120 行。一个入口看分数，一个入口看模型究竟写了什么。两个链接先后指向 LLM Stats 和 HELM。约 21:20 预览里出现窗口切换，21:30 是趋势图，21:50 又见讲义。下方事件列出这两个入口，并非趋势网页的截图。" /></figure>
-<span>一个入口看分数，一个入口看模型究竟写了什么 · exam_benchmarks</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_12&amp;step=80" title="新标签查看官网第 80 号事件（从 0 起）">step 80 · L120</a><span>预览约 <time class="recording">21:30</time> · 切到深色趋势网页</span></div></header>
+<figure class="diagram" id="exam-browser-trace" title="讲义选段 · step 80 · 一个入口看分数，一个入口看模型究竟写了什么"><img src="assets/trace/cs336-12-s080.webp" width="1600" height="248" alt="讲义选段 · exam_benchmarks 第 120 行。一个入口看分数，一个入口看模型究竟写了什么。两个链接先后指向 LLM Stats 和 HELM。约 21:20 预览里出现窗口切换，21:30 是趋势图，21:50 又见讲义。这张讲义图只列两个入口；下面的截图展示课上实际查看的趋势图。" /></figure>
+<span>一个入口看分数，一个入口看模型究竟写了什么 · exam_benchmarks</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_12&amp;step=80" title="新标签查看官网第 80 号事件（从 0 起）">step 80 · L120</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=JpAxdTWQJxM&amp;t=1290" title="从 21:30 打开原片（新标签页，原站可能有声音）" aria-label="从 21:30 打开原片（新标签页，原站可能有声音）"><time>21:30</time></a> · 切到深色趋势网页</span></div></header>
 <div>
 <h4 id="exam-browser-title">一个入口看分数，一个入口看模型究竟写了什么</h4>
-<p>两个链接先后指向 LLM Stats 和 HELM。约 21:20 预览里出现窗口切换，21:30 是趋势图，21:50 又见讲义。下方事件列出这两个入口，并非趋势网页的截图。</p>
+<p>两个链接先后指向 LLM Stats 和 HELM。约 21:20 预览里出现窗口切换，21:30 是趋势图，21:50 又见讲义。这张讲义图只列两个入口；下面的截图展示课上实际查看的趋势图。</p>
+</div>
+</div>
+</div>
+</section>
+
+<section class="lecture-slide rag-ppt" id="mmlu-start" aria-labelledby="mmlu-start-title" tabindex="-1">
+<div class="slide-copy">
+<div class="rag-pair">
+<header>
+<figure class="diagram" id="mmlu-start-original" title="课堂截图 · 21:35 · 先读横轴：这个点在 2023 年"><img src="assets/screen/cs336-12-t1295.webp" width="1920" height="1080" alt="21:35 课堂截图：先读横轴：这个点在 2023 年。鼠标指向 GPT-3.5 Turbo，弹窗写着 2023 年 3 月 20 日，分数 0.698。讲者刚才把记忆中的年份改了一次。图上这个点也能帮助定位他在说哪一段。" /></figure>
+<span>先读横轴：这个点在 2023 年</span><div><span>课堂截图</span><a class="recording-time" href="https://www.youtube.com/watch?v=JpAxdTWQJxM&amp;t=1295" title="从 21:35 打开原片（新标签页，原站可能有声音）" aria-label="从 21:35 打开原片（新标签页，原站可能有声音）"><time>21:35</time></a></div></header>
+<div>
+<h4 id="mmlu-start-title">先读横轴：这个点在 2023 年</h4>
+<p>鼠标指向 GPT-3.5 Turbo，弹窗写着 2023 年 3 月 20 日，分数 0.698。讲者刚才把记忆中的年份改了一次。图上这个点也能帮助定位他在说哪一段。</p>
+</div>
+</div>
+</div>
+</section>
+
+<section class="lecture-slide rag-ppt" id="mmlu-step" aria-labelledby="mmlu-step-title" tabindex="-1">
+<div class="slide-copy">
+<div class="rag-pair">
+<header>
+<figure class="diagram" id="mmlu-step-original" title="课堂截图 · 21:40 · 顺着台阶往上看，再读一个点"><img src="assets/screen/cs336-12-t1300.webp" width="1920" height="1080" alt="21:40 课堂截图：顺着台阶往上看，再读一个点。这里悬停的是 GPT-4，屏幕给出 0.864。低处仍有许多散点：折线画的是截至当时达到的高分，不是后来发布的每个模型都能达到的分数。" /></figure>
+<span>顺着台阶往上看，再读一个点</span><div><span>课堂截图</span><a class="recording-time" href="https://www.youtube.com/watch?v=JpAxdTWQJxM&amp;t=1300" title="从 21:40 打开原片（新标签页，原站可能有声音）" aria-label="从 21:40 打开原片（新标签页，原站可能有声音）"><time>21:40</time></a></div></header>
+<div>
+<h4 id="mmlu-step-title">顺着台阶往上看，再读一个点</h4>
+<p>这里悬停的是 GPT-4，屏幕给出 0.864。低处仍有许多散点：折线画的是截至当时达到的高分，不是后来发布的每个模型都能达到的分数。</p>
+</div>
+</div>
+</div>
+</section>
+
+<section class="lecture-slide rag-ppt" id="mmlu-plateau" aria-labelledby="mmlu-plateau-title" tabindex="-1">
+<div class="slide-copy">
+<div class="rag-pair">
+<header>
+<figure class="diagram" id="mmlu-plateau-original" title="课堂截图 · 21:44 · 右上角的点离满分还有多远？"><img src="assets/screen/cs336-12-t1304.webp" width="1920" height="1080" alt="21:44 课堂截图：右上角的点离满分还有多远？。GPT-5 的浮窗显示 0.925。和刚才的 0.864 相比，这两个点相差 6.1 个百分点。图里汇集的是不同模型的榜单记录，不能从这条线读出同一个模型训练了多少步。" /></figure>
+<span>右上角的点离满分还有多远？</span><div><span>课堂截图</span><a class="recording-time" href="https://www.youtube.com/watch?v=JpAxdTWQJxM&amp;t=1304" title="从 21:44 打开原片（新标签页，原站可能有声音）" aria-label="从 21:44 打开原片（新标签页，原站可能有声音）"><time>21:44</time></a></div></header>
+<div>
+<h4 id="mmlu-plateau-title">右上角的点离满分还有多远？</h4>
+<p>GPT-5 的浮窗显示 0.925。和刚才的 0.864 相比，这两个点相差 6.1 个百分点。图里汇集的是不同模型的榜单记录，不能从这条线读出同一个模型训练了多少步。</p>
 </div>
 </div>
 </div>
@@ -385,8 +426,8 @@ main > .max-w-prose:has(.rag-ppt) {max-width:54rem}
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="pro-trace" title="讲义图 · step 86 · 左边换题，中间换提示，右边换答法"><img src="assets/slides.local/s086.webp" width="1600" height="624" alt="讲义图 · exam_benchmarks 第 127 行。左边换题，中间换提示，右边换答法。左边是各模型在两套题上的分数，中间是改变提示后的分布，右边把先推理再答与直接作答并排。三处动的不是同一个条件。" /></figure>
-<span>左边换题，中间换提示，右边换答法 · exam_benchmarks</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_12&amp;step=86" title="新标签查看官网第 86 号事件（从 0 起）">step 86 · L127</a><span>预览约 <time class="recording">23:00</time> · 三组对照图</span></div></header>
+<figure class="diagram" id="pro-trace" title="讲义图 · step 86 · 左边换题，中间换提示，右边换答法"><img src="assets/trace/cs336-12-s086.webp" width="1600" height="624" alt="讲义图 · exam_benchmarks 第 127 行。左边换题，中间换提示，右边换答法。左边是各模型在两套题上的分数，中间是改变提示后的分布，右边把先推理再答与直接作答并排。三处动的不是同一个条件。" /></figure>
+<span>左边换题，中间换提示，右边换答法 · exam_benchmarks</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_12&amp;step=86" title="新标签查看官网第 86 号事件（从 0 起）">step 86 · L127</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=JpAxdTWQJxM&amp;t=1380" title="从 23:00 打开原片（新标签页，原站可能有声音）" aria-label="从 23:00 打开原片（新标签页，原站可能有声音）"><time>23:00</time></a> · 三组对照图</span></div></header>
 <div>
 <h4 id="pro-title">左边换题，中间换提示，右边换答法</h4>
 <p>左边是各模型在两套题上的分数，中间是改变提示后的分布，右边把先推理再答与直接作答并排。三处动的不是同一个条件。</p>
@@ -399,6 +440,20 @@ main > .max-w-prose:has(.rag-ppt) {max-width:54rem}
 
 > **校读 · 22:55.740–23:13.200**　约 23:10 预览出现深色折线与散点。口头的“三十三”没交代具体行；讲义 step 85 和 MMLU-Pro 论文摘要写的却是相对旧题的准确率**下降幅度**（原文写 16%–33%），不是所有模型在新题上只答对 33%。这两种说法不能互相代换。
 
+<section class="lecture-slide rag-ppt" id="mmlu-pro-live" aria-labelledby="mmlu-pro-live-title" tabindex="-1">
+<div class="slide-copy">
+<div class="rag-pair">
+<header>
+<figure class="diagram" id="mmlu-pro-live-original" title="课堂截图 · 23:13 · 换成 MMLU-Pro 后，再读右边的浮窗"><img src="assets/screen/cs336-12-t1393.webp" width="1920" height="1080" alt="23:13 课堂截图：换成 MMLU-Pro 后，再读右边的浮窗。这一点标着 Qwen3.6 Plus，分数 0.885，对应讲者说的“八十八，快九十”。它是新榜单上的一个读数，不是同一模型从 MMLU 换到 MMLU-Pro 后的降幅。" /></figure>
+<span>换成 MMLU-Pro 后，再读右边的浮窗</span><div><span>课堂截图</span><a class="recording-time" href="https://www.youtube.com/watch?v=JpAxdTWQJxM&amp;t=1393" title="从 23:13 打开原片（新标签页，原站可能有声音）" aria-label="从 23:13 打开原片（新标签页，原站可能有声音）"><time>23:13</time></a></div></header>
+<div>
+<h4 id="mmlu-pro-live-title">换成 MMLU-Pro 后，再读右边的浮窗</h4>
+<p>这一点标着 Qwen3.6 Plus，分数 0.885，对应讲者说的“八十八，快九十”。它是新榜单上的一个读数，不是同一模型从 MMLU 换到 MMLU-Pro 后的降幅。</p>
+</div>
+</div>
+</div>
+</section>
+
 ### 23:18–26:14　GPQA：给人半小时上网搜，题还难不难？
 
 另一套叫 GPQA，想做的是连 Google 也不容易帮上忙的研究生层次问答。道理是，Google 能搜互联网，语言模型也从互联网学。如果搜一搜就能答出来，恐怕不够难。MMLU 里可能有本科、研究生水平的题，这次要更明确地往难处走。真想把题出难，得投很多人力。
@@ -407,8 +462,8 @@ main > .max-w-prose:has(.rag-ppt) {max-width:54rem}
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="gpqa-trace" title="讲义图 · step 91 · 箭头绕回出题人，不是把同一道原题发给所有人"><img src="assets/slides.local/s091.webp" width="1600" height="1349" alt="讲义图 · exam_benchmarks 第 133 行。箭头绕回出题人，不是把同一道原题发给所有人。先有一道化学题，第一位同行先独立作答，再看解释、提意见。作者改过，才轮到下一位同行和其他领域的验证者。图中非本领域的三人只有一人答对，右下角给出 Diamond 条件。" /></figure>
-<span>箭头绕回出题人，不是把同一道原题发给所有人 · exam_benchmarks</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_12&amp;step=91" title="新标签查看官网第 91 号事件（从 0 起）">step 91 · L133</a><span>预览约 <time class="recording">24:30</time> · 出题、返修、验证流程</span></div></header>
+<figure class="diagram" id="gpqa-trace" title="讲义图 · step 91 · 箭头绕回出题人，不是把同一道原题发给所有人"><img src="assets/trace/cs336-12-s091.webp" width="1600" height="1349" alt="讲义图 · exam_benchmarks 第 133 行。箭头绕回出题人，不是把同一道原题发给所有人。先有一道化学题，第一位同行先独立作答，再看解释、提意见。作者改过，才轮到下一位同行和其他领域的验证者。图中非本领域的三人只有一人答对，右下角给出 Diamond 条件。" /></figure>
+<span>箭头绕回出题人，不是把同一道原题发给所有人 · exam_benchmarks</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_12&amp;step=91" title="新标签查看官网第 91 号事件（从 0 起）">step 91 · L133</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=JpAxdTWQJxM&amp;t=1470" title="从 24:30 打开原片（新标签页，原站可能有声音）" aria-label="从 24:30 打开原片（新标签页，原站可能有声音）"><time>24:30</time></a> · 出题、返修、验证流程</span></div></header>
 <div>
 <h4 id="gpqa-title">箭头绕回出题人，不是把同一道原题发给所有人</h4>
 <p>先有一道化学题，第一位同行先独立作答，再看解释、提意见。作者改过，才轮到下一位同行和其他领域的验证者。图中非本领域的三人只有一人答对，右下角给出 Diamond 条件。</p>
@@ -427,11 +482,39 @@ main > .max-w-prose:has(.rag-ppt) {max-width:54rem}
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="gpqa-score-trace" title="讲义选段 · step 94 · 把初始对照与后来的网页读数分开"><img src="assets/slides.local/s094.webp" width="1600" height="407" alt="讲义选段 · exam_benchmarks 第 136 行。把初始对照与后来的网页读数分开。固定讲义列 65%、34%、39%。前两项与论文扩展集的 64.8%、34.1% 相符，不是 Diamond 的无偏人类基线。约 25:50 是另一张动态网页，不能假定题目子集和作答办法完全相同。" /></figure>
-<span>把初始对照与后来的网页读数分开 · exam_benchmarks</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_12&amp;step=94" title="新标签查看官网第 94 号事件（从 0 起）">step 94 · L136</a><span>预览约 <time class="recording">25:50</time> · GPQA 趋势网页与悬浮分值</span></div></header>
+<figure class="diagram" id="gpqa-score-trace" title="讲义选段 · step 94 · 把初始对照与后来的网页读数分开"><img src="assets/trace/cs336-12-s094.webp" width="1600" height="407" alt="讲义选段 · exam_benchmarks 第 136 行。把初始对照与后来的网页读数分开。固定讲义列 65%、34%、39%。前两项与论文扩展集的 64.8%、34.1% 相符，不是 Diamond 的无偏人类基线。约 25:50 是另一张动态网页，不能假定题目子集和作答办法完全相同。" /></figure>
+<span>把初始对照与后来的网页读数分开 · exam_benchmarks</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_12&amp;step=94" title="新标签查看官网第 94 号事件（从 0 起）">step 94 · L136</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=JpAxdTWQJxM&amp;t=1550" title="从 25:50 打开原片（新标签页，原站可能有声音）" aria-label="从 25:50 打开原片（新标签页，原站可能有声音）"><time>25:50</time></a> · GPQA 趋势网页与悬浮分值</span></div></header>
 <div>
 <h4 id="gpqa-score-title">把初始对照与后来的网页读数分开</h4>
 <p>固定讲义列 65%、34%、39%。前两项与论文扩展集的 64.8%、34.1% 相符，不是 Diamond 的无偏人类基线。约 25:50 是另一张动态网页，不能假定题目子集和作答办法完全相同。</p>
+</div>
+</div>
+</div>
+</section>
+
+<section class="lecture-slide rag-ppt" id="gpqa-summary" aria-labelledby="gpqa-summary-title" tabindex="-1">
+<div class="slide-copy">
+<div class="rag-pair">
+<header>
+<figure class="diagram" id="gpqa-summary-original" title="课堂截图 · 25:46 · 网页上有两种数量，分别数什么？"><img src="assets/screen/cs336-12-t1546.webp" width="1920" height="1080" alt="25:46 课堂截图：网页上有两种数量，分别数什么？。介绍文字写着 448 道多选题，下方则写了 214 个已评模型。当时页面列出的领先者是 Claude Mythos Preview，分数 0.946。这个摘要没有给出每条记录实际使用的题号。" /></figure>
+<span>网页上有两种数量，分别数什么？</span><div><span>课堂截图</span><a class="recording-time" href="https://www.youtube.com/watch?v=JpAxdTWQJxM&amp;t=1546" title="从 25:46 打开原片（新标签页，原站可能有声音）" aria-label="从 25:46 打开原片（新标签页，原站可能有声音）"><time>25:46</time></a></div></header>
+<div>
+<h4 id="gpqa-summary-title">网页上有两种数量，分别数什么？</h4>
+<p>介绍文字写着 448 道多选题，下方则写了 214 个已评模型。当时页面列出的领先者是 Claude Mythos Preview，分数 0.946。这个摘要没有给出每条记录实际使用的题号。</p>
+</div>
+</div>
+</div>
+</section>
+
+<section class="lecture-slide rag-ppt" id="gpqa-hover" aria-labelledby="gpqa-hover-title" tabindex="-1">
+<div class="slide-copy">
+<div class="rag-pair">
+<header>
+<figure class="diagram" id="gpqa-hover-original" title="课堂截图 · 25:50 · 趋势图悬停的是另一个模型"><img src="assets/screen/cs336-12-t1550.webp" width="1920" height="1080" alt="25:50 课堂截图：趋势图悬停的是另一个模型。屏幕右边的浮窗属于 Claude Opus 4.7，读数为 0.942，不是上一帧榜首的 0.946。说“九十四”可以概括数量级，引用精确结果却要把模型和测法一起写清。" /></figure>
+<span>趋势图悬停的是另一个模型</span><div><span>课堂截图</span><a class="recording-time" href="https://www.youtube.com/watch?v=JpAxdTWQJxM&amp;t=1550" title="从 25:50 打开原片（新标签页，原站可能有声音）" aria-label="从 25:50 打开原片（新标签页，原站可能有声音）"><time>25:50</time></a></div></header>
+<div>
+<h4 id="gpqa-hover-title">趋势图悬停的是另一个模型</h4>
+<p>屏幕右边的浮窗属于 Claude Opus 4.7，读数为 0.942，不是上一帧榜首的 0.946。说“九十四”可以概括数量级，引用精确结果却要把模型和测法一起写清。</p>
 </div>
 </div>
 </div>
@@ -461,8 +544,8 @@ main > .max-w-prose:has(.rag-ppt) {max-width:54rem}
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="hle-trace" title="讲义图 · step 99 · 答题不一定只靠读字"><img src="assets/slides.local/s099.webp" width="1600" height="1588" alt="讲义图 · exam_benchmarks 第 142 行。答题不一定只靠读字。左上是古典学里的铭文，右上是生态学，下方还有数学和计算机科学。输入能有图、输出能有短答，不等于每题都用同一种判法。" /></figure>
-<span>答题不一定只靠读字 · exam_benchmarks</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_12&amp;step=99" title="新标签查看官网第 99 号事件（从 0 起）">step 99 · L142</a><span>预览约 <time class="recording">27:40</time> · 四格跨学科例题</span></div></header>
+<figure class="diagram" id="hle-trace" title="讲义图 · step 99 · 答题不一定只靠读字"><img src="assets/trace/cs336-12-s099.webp" width="1600" height="1588" alt="讲义图 · exam_benchmarks 第 142 行。答题不一定只靠读字。左上是古典学里的铭文，右上是生态学，下方还有数学和计算机科学。输入能有图、输出能有短答，不等于每题都用同一种判法。" /></figure>
+<span>答题不一定只靠读字 · exam_benchmarks</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_12&amp;step=99" title="新标签查看官网第 99 号事件（从 0 起）">step 99 · L142</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=JpAxdTWQJxM&amp;t=1660" title="从 27:40 打开原片（新标签页，原站可能有声音）" aria-label="从 27:40 打开原片（新标签页，原站可能有声音）"><time>27:40</time></a> · 四格跨学科例题</span></div></header>
 <div>
 <h4 id="hle-title">答题不一定只靠读字</h4>
 <p>左上是古典学里的铭文，右上是生态学，下方还有数学和计算机科学。输入能有图、输出能有短答，不等于每题都用同一种判法。</p>
@@ -477,8 +560,8 @@ main > .max-w-prose:has(.rag-ppt) {max-width:54rem}
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="hle-private-trace" title="讲义图 · step 102 · 最后有一支没有放出去"><img src="assets/slides.local/s102.webp" width="1600" height="581" alt="讲义图 · exam_benchmarks 第 145 行。最后有一支没有放出去。讲义列出总奖金池 50 万美元。图从约七万次尝试画到一万三千份提交、六千个候选，最后分成 2,500 道公开题和另留的私有题。左边的尝试数不是最终题数。" /></figure>
-<span>最后有一支没有放出去 · exam_benchmarks</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_12&amp;step=102" title="新标签查看官网第 102 号事件（从 0 起）">step 102 · L145</a><span>预览约 <time class="recording">28:20</time> · 漏斗与公私两支</span></div></header>
+<figure class="diagram" id="hle-private-trace" title="讲义图 · step 102 · 最后有一支没有放出去"><img src="assets/trace/cs336-12-s102.webp" width="1600" height="581" alt="讲义图 · exam_benchmarks 第 145 行。最后有一支没有放出去。讲义列出总奖金池 50 万美元。图从约七万次尝试画到一万三千份提交、六千个候选，最后分成 2,500 道公开题和另留的私有题。左边的尝试数不是最终题数。" /></figure>
+<span>最后有一支没有放出去 · exam_benchmarks</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_12&amp;step=102" title="新标签查看官网第 102 号事件（从 0 起）">step 102 · L145</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=JpAxdTWQJxM&amp;t=1700" title="从 28:20 打开原片（新标签页，原站可能有声音）" aria-label="从 28:20 打开原片（新标签页，原站可能有声音）"><time>28:20</time></a> · 漏斗与公私两支</span></div></header>
 <div>
 <h4 id="hle-private-title">最后有一支没有放出去</h4>
 <p>讲义列出总奖金池 50 万美元。图从约七万次尝试画到一万三千份提交、六千个候选，最后分成 2,500 道公开题和另留的私有题。左边的尝试数不是最终题数。</p>
@@ -493,8 +576,8 @@ main > .max-w-prose:has(.rag-ppt) {max-width:54rem}
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="hle-results-trace" title="讲义图 · step 103 · 每组先找那根很矮的斜纹柱"><img src="assets/slides.local/s103.webp" width="1600" height="980" alt="讲义图 · exam_benchmarks 第 146 行。每组先找那根很矮的斜纹柱。这张原始比较中，斜纹是 HLE，旁边几根是 GPQA、MATH、MMLU。柱子按模型分组；后面打开的网页已经不是这一批比较对象。" /></figure>
-<span>每组先找那根很矮的斜纹柱 · exam_benchmarks</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_12&amp;step=103" title="新标签查看官网第 103 号事件（从 0 起）">step 103 · L146</a><span>预览约 <time class="recording">28:50</time> · 新旧考试准确率柱图</span></div></header>
+<figure class="diagram" id="hle-results-trace" title="讲义图 · step 103 · 每组先找那根很矮的斜纹柱"><img src="assets/trace/cs336-12-s103.webp" width="1600" height="980" alt="讲义图 · exam_benchmarks 第 146 行。每组先找那根很矮的斜纹柱。这张原始比较中，斜纹是 HLE，旁边几根是 GPQA、MATH、MMLU。柱子按模型分组；后面打开的网页已经不是这一批比较对象。" /></figure>
+<span>每组先找那根很矮的斜纹柱 · exam_benchmarks</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_12&amp;step=103" title="新标签查看官网第 103 号事件（从 0 起）">step 103 · L146</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=JpAxdTWQJxM&amp;t=1730" title="从 28:50 打开原片（新标签页，原站可能有声音）" aria-label="从 28:50 打开原片（新标签页，原站可能有声音）"><time>28:50</time></a> · 新旧考试准确率柱图</span></div></header>
 <div>
 <h4 id="hle-results-title">每组先找那根很矮的斜纹柱</h4>
 <p>这张原始比较中，斜纹是 HLE，旁边几根是 GPQA、MATH、MMLU。柱子按模型分组；后面打开的网页已经不是这一批比较对象。</p>
@@ -513,8 +596,8 @@ main > .max-w-prose:has(.rag-ppt) {max-width:54rem}
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="exam-limit-trace" title="讲义选段 · step 108 · 把“难”跟“像不像真的会用”分开"><img src="assets/slides.local/s108.webp" width="1600" height="460" alt="讲义选段 · exam_benchmarks 第 152 行。把“难”跟“像不像真的会用”分开。最后三行先说基准会饱和，再说多选能继续加难度，最后另提一个问题：真实请求常常连唯一正确答案都没有。" /></figure>
-<span>把“难”跟“像不像真的会用”分开 · exam_benchmarks</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_12&amp;step=108" title="新标签查看官网第 108 号事件（从 0 起）">step 108 · L152</a><span>预览约 <time class="recording">30:10</time> · 几行考试小结</span></div></header>
+<figure class="diagram" id="exam-limit-trace" title="讲义选段 · step 108 · 把“难”跟“像不像真的会用”分开"><img src="assets/trace/cs336-12-s108.webp" width="1600" height="460" alt="讲义选段 · exam_benchmarks 第 152 行。把“难”跟“像不像真的会用”分开。最后三行先说基准会饱和，再说多选能继续加难度，最后另提一个问题：真实请求常常连唯一正确答案都没有。" /></figure>
+<span>把“难”跟“像不像真的会用”分开 · exam_benchmarks</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_12&amp;step=108" title="新标签查看官网第 108 号事件（从 0 起）">step 108 · L152</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=JpAxdTWQJxM&amp;t=1810" title="从 30:10 打开原片（新标签页，原站可能有声音）" aria-label="从 30:10 打开原片（新标签页，原站可能有声音）"><time>30:10</time></a> · 几行考试小结</span></div></header>
 <div>
 <h4 id="exam-limit-title">把“难”跟“像不像真的会用”分开</h4>
 <p>最后三行先说基准会饱和，再说多选能继续加难度，最后另提一个问题：真实请求常常连唯一正确答案都没有。</p>
@@ -559,8 +642,8 @@ main > .max-w-prose:has(.rag-ppt) {max-width:54rem}
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="salad-trace" title="讲义选段 · step 117 · 光列合适的香草，算答全了吗？"><img src="assets/slides.local/s117.webp" width="1600" height="566" alt="讲义选段 · chat_benchmarks 第 163 行。光列合适的香草，算答全了吗？。讲义明确写的是山羊奶酪，答复开头提到甜菜的甜味、泥土气息和奶酪的酸香。问题还问了哪些不合适；这个条件可以查，却定不出唯一正确的一段话。" /></figure>
-<span>光列合适的香草，算答全了吗？ · chat_benchmarks</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_12&amp;step=117" title="新标签查看官网第 117 号事件（从 0 起）">step 117 · L163</a><span>预览约 <time class="recording">32:40</time> · 沙拉问题和回答开头</span></div></header>
+<figure class="diagram" id="salad-trace" title="讲义选段 · step 117 · 光列合适的香草，算答全了吗？"><img src="assets/trace/cs336-12-s117.webp" width="1600" height="566" alt="讲义选段 · chat_benchmarks 第 163 行。光列合适的香草，算答全了吗？。讲义明确写的是山羊奶酪，答复开头提到甜菜的甜味、泥土气息和奶酪的酸香。问题还问了哪些不合适；这个条件可以查，却定不出唯一正确的一段话。" /></figure>
+<span>光列合适的香草，算答全了吗？ · chat_benchmarks</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_12&amp;step=117" title="新标签查看官网第 117 号事件（从 0 起）">step 117 · L163</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=JpAxdTWQJxM&amp;t=1960" title="从 32:40 打开原片（新标签页，原站可能有声音）" aria-label="从 32:40 打开原片（新标签页，原站可能有声音）"><time>32:40</time></a> · 沙拉问题和回答开头</span></div></header>
 <div>
 <h4 id="salad-title">光列合适的香草，算答全了吗？</h4>
 <p>讲义明确写的是山羊奶酪，答复开头提到甜菜的甜味、泥土气息和奶酪的酸香。问题还问了哪些不合适；这个条件可以查，却定不出唯一正确的一段话。</p>
@@ -577,8 +660,8 @@ Chatbot Arena 开创的一种想法是：问人。巧妙的是它怎么问。网
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="arena-trace" title="讲义图 · step 123 · 提问人知道自己想做的是哪一盘沙拉"><img src="assets/slides.local/s123.webp" width="1600" height="1120" alt="讲义图 · chat_benchmarks 第 170 行。提问人知道自己想做的是哪一盘沙拉。左边先提薄荷等，右边先讲莳萝。两个答案都在解释搭配。底下除了选一边，还有两项不分胜负；界面上的四种选择跟下一步简化成的胜负模型要分开看。" /></figure>
-<span>提问人知道自己想做的是哪一盘沙拉 · chat_benchmarks</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_12&amp;step=123" title="新标签查看官网第 123 号事件（从 0 起）">step 123 · L170</a><span>预览约 <time class="recording">33:40</time> · 并排的匿名回答和四个按钮</span></div></header>
+<figure class="diagram" id="arena-trace" title="讲义图 · step 123 · 提问人知道自己想做的是哪一盘沙拉"><img src="assets/trace/cs336-12-s123.webp" width="1600" height="1120" alt="讲义图 · chat_benchmarks 第 170 行。提问人知道自己想做的是哪一盘沙拉。左边先提薄荷等，右边先讲莳萝。两个答案都在解释搭配。底下除了选一边，还有两项不分胜负；界面上的四种选择跟下一步简化成的胜负模型要分开看。" /></figure>
+<span>提问人知道自己想做的是哪一盘沙拉 · chat_benchmarks</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_12&amp;step=123" title="新标签查看官网第 123 号事件（从 0 起）">step 123 · L170</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=JpAxdTWQJxM&amp;t=2020" title="从 33:40 打开原片（新标签页，原站可能有声音）" aria-label="从 33:40 打开原片（新标签页，原站可能有声音）"><time>33:40</time></a> · 并排的匿名回答和四个按钮</span></div></header>
 <div>
 <h4 id="arena-title">提问人知道自己想做的是哪一盘沙拉</h4>
 <p>左边先提薄荷等，右边先讲莳萝。两个答案都在解释搭配。底下除了选一边，还有两项不分胜负；界面上的四种选择跟下一步简化成的胜负模型要分开看。</p>
@@ -595,8 +678,8 @@ Chatbot Arena 开创的一种想法是：问人。巧妙的是它怎么问。网
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="elo-trace" title="讲义选段 · step 125 · 输入是分差，输出才是胜率"><img src="assets/slides.local/s125.webp" width="1600" height="301" alt="讲义选段 · chat_benchmarks 第 172 行。输入是分差，输出才是胜率。讲义用 10 为底，分母里放 B 减 A 的分差再除以 400。两者同分时就是一半。拟合时方向倒过来：手上有胜负，回推哪些分差能解释它们。这里没有指定平局怎样编码。" /></figure>
-<span>输入是分差，输出才是胜率 · chat_benchmarks</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_12&amp;step=125" title="新标签查看官网第 125 号事件（从 0 起）">step 125 · L172</a><span>预览约 <time class="recording">34:30</time> · 对战框下的概率式</span></div></header>
+<figure class="diagram" id="elo-trace" title="讲义选段 · step 125 · 输入是分差，输出才是胜率"><img src="assets/trace/cs336-12-s125.webp" width="1600" height="301" alt="讲义选段 · chat_benchmarks 第 172 行。输入是分差，输出才是胜率。讲义用 10 为底，分母里放 B 减 A 的分差再除以 400。两者同分时就是一半。拟合时方向倒过来：手上有胜负，回推哪些分差能解释它们。这里没有指定平局怎样编码。" /></figure>
+<span>输入是分差，输出才是胜率 · chat_benchmarks</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_12&amp;step=125" title="新标签查看官网第 125 号事件（从 0 起）">step 125 · L172</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=JpAxdTWQJxM&amp;t=2070" title="从 34:30 打开原片（新标签页，原站可能有声音）" aria-label="从 34:30 打开原片（新标签页，原站可能有声音）"><time>34:30</time></a> · 对战框下的概率式</span></div></header>
 <div>
 <h4 id="elo-title">输入是分差，输出才是胜率</h4>
 <p>讲义用 10 为底，分母里放 B 减 A 的分差再除以 400。两者同分时就是一半。拟合时方向倒过来：手上有胜负，回推哪些分差能解释它们。这里没有指定平局怎样编码。</p>
@@ -619,8 +702,8 @@ Chatbot Arena，也就是现在的 Arena AI，就能据此排出榜。看看，C
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="preference-trace" title="讲义选段 · step 133 · 一次投票，把意图、风格和事实揉在了一起"><img src="assets/slides.local/s133.webp" width="1600" height="407" alt="讲义选段 · chat_benchmarks 第 180 行。一次投票，把意图、风格和事实揉在了一起。输入的人能认出答案是否切题；如果他并不知道正确答案，就很难再把投票解释为一次事实核验。35:56.860–35:59.120 的 La Marina 按本段网站和讲义读作 Arena。" /></figure>
-<span>一次投票，把意图、风格和事实揉在了一起 · chat_benchmarks</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_12&amp;step=133" title="新标签查看官网第 133 号事件（从 0 起）">step 133 · L180</a><span>预览约 <time class="recording">37:00</time> · 榜单下面的偏差问题</span></div></header>
+<figure class="diagram" id="preference-trace" title="讲义选段 · step 133 · 一次投票，把意图、风格和事实揉在了一起"><img src="assets/trace/cs336-12-s133.webp" width="1600" height="407" alt="讲义选段 · chat_benchmarks 第 180 行。一次投票，把意图、风格和事实揉在了一起。输入的人能认出答案是否切题；如果他并不知道正确答案，就很难再把投票解释为一次事实核验。35:56.860–35:59.120 的 La Marina 按本段网站和讲义读作 Arena。" /></figure>
+<span>一次投票，把意图、风格和事实揉在了一起 · chat_benchmarks</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_12&amp;step=133" title="新标签查看官网第 133 号事件（从 0 起）">step 133 · L180</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=JpAxdTWQJxM&amp;t=2220" title="从 37:00 打开原片（新标签页，原站可能有声音）" aria-label="从 37:00 打开原片（新标签页，原站可能有声音）"><time>37:00</time></a> · 榜单下面的偏差问题</span></div></header>
 <div>
 <h4 id="preference-title">一次投票，把意图、风格和事实揉在了一起</h4>
 <p>输入的人能认出答案是否切题；如果他并不知道正确答案，就很难再把投票解释为一次事实核验。35:56.860–35:59.120 的 La Marina 按本段网站和讲义读作 Arena。</p>
@@ -635,8 +718,8 @@ Chatbot Arena，也就是现在的 Arena AI，就能据此排出榜。看看，C
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="pairs-trace" title="讲义选段 · step 134 · 沿共同对手把比较连起来"><img src="assets/slides.local/s134.webp" width="1600" height="407" alt="讲义选段 · chat_benchmarks 第 181 行。沿共同对手把比较连起来。两两对战的图连通，才有把各群放到同一把相对尺上的途径。这不保证每一场都公正，也不保证少量胜负就能稳定估分。" /></figure>
-<span>沿共同对手把比较连起来 · chat_benchmarks</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_12&amp;step=134" title="新标签查看官网第 134 号事件（从 0 起）">step 134 · L181</a><span>预览约 <time class="recording">38:00</time> · 不必全员回答同一道题</span></div></header>
+<figure class="diagram" id="pairs-trace" title="讲义选段 · step 134 · 沿共同对手把比较连起来"><img src="assets/trace/cs336-12-s134.webp" width="1600" height="407" alt="讲义选段 · chat_benchmarks 第 181 行。沿共同对手把比较连起来。两两对战的图连通，才有把各群放到同一把相对尺上的途径。这不保证每一场都公正，也不保证少量胜负就能稳定估分。" /></figure>
+<span>沿共同对手把比较连起来 · chat_benchmarks</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_12&amp;step=134" title="新标签查看官网第 134 号事件（从 0 起）">step 134 · L181</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=JpAxdTWQJxM&amp;t=2280" title="从 38:00 打开原片（新标签页，原站可能有声音）" aria-label="从 38:00 打开原片（新标签页，原站可能有声音）"><time>38:00</time></a> · 不必全员回答同一道题</span></div></header>
 <div>
 <h4 id="pairs-title">沿共同对手把比较连起来</h4>
 <p>两两对战的图连通，才有把各群放到同一把相对尺上的途径。这不保证每一场都公正，也不保证少量胜负就能稳定估分。</p>
@@ -655,8 +738,8 @@ Chatbot Arena，也就是现在的 Arena AI，就能据此排出榜。看看，C
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="judge-trace" title="讲义选段 · step 138 · 把参赛者、固定对手、评委三个位置分开"><img src="assets/slides.local/s138.webp" width="1600" height="513" alt="讲义选段 · chat_benchmarks 第 186 行。把参赛者、固定对手、评委三个位置分开。讲义列 805 条指令。固定对手是谁、裁判是谁都影响这个胜率。这里讲的是课堂举出的配置，不把它当成每个时期共用的默认版本。" /></figure>
-<span>把参赛者、固定对手、评委三个位置分开 · chat_benchmarks</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_12&amp;step=138" title="新标签查看官网第 138 号事件（从 0 起）">step 138 · L186</a><span>预览约 <time class="recording">39:00</time> · 基线与裁判两项设置</span></div></header>
+<figure class="diagram" id="judge-trace" title="讲义选段 · step 138 · 把参赛者、固定对手、评委三个位置分开"><img src="assets/trace/cs336-12-s138.webp" width="1600" height="513" alt="讲义选段 · chat_benchmarks 第 186 行。把参赛者、固定对手、评委三个位置分开。讲义列 805 条指令。固定对手是谁、裁判是谁都影响这个胜率。这里讲的是课堂举出的配置，不把它当成每个时期共用的默认版本。" /></figure>
+<span>把参赛者、固定对手、评委三个位置分开 · chat_benchmarks</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_12&amp;step=138" title="新标签查看官网第 138 号事件（从 0 起）">step 138 · L186</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=JpAxdTWQJxM&amp;t=2340" title="从 39:00 打开原片（新标签页，原站可能有声音）" aria-label="从 39:00 打开原片（新标签页，原站可能有声音）"><time>39:00</time></a> · 基线与裁判两项设置</span></div></header>
 <div>
 <h4 id="judge-title">把参赛者、固定对手、评委三个位置分开</h4>
 <p>讲义列 805 条指令。固定对手是谁、裁判是谁都影响这个胜率。这里讲的是课堂举出的配置，不把它当成每个时期共用的默认版本。</p>
@@ -675,8 +758,8 @@ Chatbot Arena，也就是现在的 Arena AI，就能据此排出榜。看看，C
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="correlation-trace" title="讲义图 · step 143 · 最后一格写的是长度控制版"><img src="assets/slides.local/s143.webp" width="1600" height="686" alt="讲义图 · chat_benchmarks 第 191 行。最后一格写的是长度控制版。横排各格是不同指标与 Chat Arena 的 Spearman 秩相关。LC AlpacaEval 2.0 为 0.98，MT-Bench 为 0.94。读的是模型排序有多像，不是每百道题恰好判对九十八道。" /></figure>
-<span>最后一格写的是长度控制版 · chat_benchmarks</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_12&amp;step=143" title="新标签查看官网第 143 号事件（从 0 起）">step 143 · L191</a><span>预览约 <time class="recording">40:40</time> · 一条横向的相关系数色带</span></div></header>
+<figure class="diagram" id="correlation-trace" title="讲义图 · step 143 · 最后一格写的是长度控制版"><img src="assets/trace/cs336-12-s143.webp" width="1600" height="686" alt="讲义图 · chat_benchmarks 第 191 行。最后一格写的是长度控制版。横排各格是不同指标与 Chat Arena 的 Spearman 秩相关。LC AlpacaEval 2.0 为 0.98，MT-Bench 为 0.94。读的是模型排序有多像，不是每百道题恰好判对九十八道。" /></figure>
+<span>最后一格写的是长度控制版 · chat_benchmarks</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_12&amp;step=143" title="新标签查看官网第 143 号事件（从 0 起）">step 143 · L191</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=JpAxdTWQJxM&amp;t=2440" title="从 40:40 打开原片（新标签页，原站可能有声音）" aria-label="从 40:40 打开原片（新标签页，原站可能有声音）"><time>40:40</time></a> · 一条横向的相关系数色带</span></div></header>
 <div>
 <h4 id="correlation-title">最后一格写的是长度控制版</h4>
 <p>横排各格是不同指标与 Chat Arena 的 Spearman 秩相关。LC AlpacaEval 2.0 为 0.98，MT-Bench 为 0.94。读的是模型排序有多像，不是每百道题恰好判对九十八道。</p>
@@ -691,8 +774,8 @@ Chatbot Arena，也就是现在的 Arena AI，就能据此排出榜。看看，C
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="length-trace" title="讲义图 · step 144 · 从右边读回左边，胜率会变"><img src="assets/slides.local/s144.webp" width="1600" height="1588" alt="讲义图 · chat_benchmarks 第 192 行。从右边读回左边，胜率会变。图中版本选了 2.0。首行原始胜率 51.3%，长度控制列 57.5%；第三行则从 57.5% 到 51.9%。调整并非给所有模型扣同样的分，也不是在一份新题库上重测。" /></figure>
-<span>从右边读回左边，胜率会变 · chat_benchmarks</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_12&amp;step=144" title="新标签查看官网第 144 号事件（从 0 起）">step 144 · L192</a><span>预览约 <time class="recording">41:30</time> · AlpacaEval 的两列胜率</span></div></header>
+<figure class="diagram" id="length-trace" title="讲义图 · step 144 · 从右边读回左边，胜率会变"><img src="assets/trace/cs336-12-s144.webp" width="1600" height="1588" alt="讲义图 · chat_benchmarks 第 192 行。从右边读回左边，胜率会变。图中版本选了 2.0。首行原始胜率 51.3%，长度控制列 57.5%；第三行则从 57.5% 到 51.9%。调整并非给所有模型扣同样的分，也不是在一份新题库上重测。" /></figure>
+<span>从右边读回左边，胜率会变 · chat_benchmarks</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_12&amp;step=144" title="新标签查看官网第 144 号事件（从 0 起）">step 144 · L192</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=JpAxdTWQJxM&amp;t=2490" title="从 41:30 打开原片（新标签页，原站可能有声音）" aria-label="从 41:30 打开原片（新标签页，原站可能有声音）"><time>41:30</time></a> · AlpacaEval 的两列胜率</span></div></header>
 <div>
 <h4 id="length-title">从右边读回左边，胜率会变</h4>
 <p>图中版本选了 2.0。首行原始胜率 51.3%，长度控制列 57.5%；第三行则从 57.5% 到 51.9%。调整并非给所有模型扣同样的分，也不是在一份新题库上重测。</p>
@@ -709,8 +792,8 @@ WildBench 的例子取自人和聊天机器人的对话。跟 Arena 有点像，
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="checklist-trace" title="讲义图 · step 149 · 左下角的问题，怎样变成中间的检查项？"><img src="assets/slides.local/s149.webp" width="1600" height="769" alt="讲义图 · chat_benchmarks 第 198 行。左下角的问题，怎样变成中间的检查项？。讲义从约百万段对话中取 1,024 例。图里用户追问有没有别的电子表格公式，于是要看能否找到最后一个匹配值、是否适合相应软件等。上路看两份回答谁胜、胜多少，下路让单份回答接受分项检查后打分。" /></figure>
-<span>左下角的问题，怎样变成中间的检查项？ · chat_benchmarks</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_12&amp;step=149" title="新标签查看官网第 149 号事件（从 0 起）">step 149 · L198</a><span>预览约 <time class="recording">42:40</time> · 上下两条评分通路</span></div></header>
+<figure class="diagram" id="checklist-trace" title="讲义图 · step 149 · 左下角的问题，怎样变成中间的检查项？"><img src="assets/trace/cs336-12-s149.webp" width="1600" height="769" alt="讲义图 · chat_benchmarks 第 198 行。左下角的问题，怎样变成中间的检查项？。讲义从约百万段对话中取 1,024 例。图里用户追问有没有别的电子表格公式，于是要看能否找到最后一个匹配值、是否适合相应软件等。上路看两份回答谁胜、胜多少，下路让单份回答接受分项检查后打分。" /></figure>
+<span>左下角的问题，怎样变成中间的检查项？ · chat_benchmarks</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_12&amp;step=149" title="新标签查看官网第 149 号事件（从 0 起）">step 149 · L198</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=JpAxdTWQJxM&amp;t=2560" title="从 42:40 打开原片（新标签页，原站可能有声音）" aria-label="从 42:40 打开原片（新标签页，原站可能有声音）"><time>42:40</time></a> · 上下两条评分通路</span></div></header>
 <div>
 <h4 id="checklist-title">左下角的问题，怎样变成中间的检查项？</h4>
 <p>讲义从约百万段对话中取 1,024 例。图里用户追问有没有别的电子表格公式，于是要看能否找到最后一个匹配值、是否适合相应软件等。上路看两份回答谁胜、胜多少，下路让单份回答接受分项检查后打分。</p>
@@ -729,8 +812,8 @@ WildBench 的例子取自人和聊天机器人的对话。跟 Arena 有点像，
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="rubric-trace" title="讲义选段 · step 155 · 细则先行，之后才问谁来判"><img src="assets/slides.local/s155.webp" width="1600" height="460" alt="讲义选段 · chat_benchmarks 第 205 行。细则先行，之后才问谁来判。同一份任务要求可以交给人，也可以交给模型。两边的偏差不必相同。即使多位评审方向一致，也要问他们有没有一起漏看同一个条件。" /></figure>
-<span>细则先行，之后才问谁来判 · chat_benchmarks</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_12&amp;step=155" title="新标签查看官网第 155 号事件（从 0 起）">step 155 · L205</a><span>预览约 <time class="recording">44:40</time> · 聊天评价小结</span></div></header>
+<figure class="diagram" id="rubric-trace" title="讲义选段 · step 155 · 细则先行，之后才问谁来判"><img src="assets/trace/cs336-12-s155.webp" width="1600" height="460" alt="讲义选段 · chat_benchmarks 第 205 行。细则先行，之后才问谁来判。同一份任务要求可以交给人，也可以交给模型。两边的偏差不必相同。即使多位评审方向一致，也要问他们有没有一起漏看同一个条件。" /></figure>
+<span>细则先行，之后才问谁来判 · chat_benchmarks</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_12&amp;step=155" title="新标签查看官网第 155 号事件（从 0 起）">step 155 · L205</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=JpAxdTWQJxM&amp;t=2680" title="从 44:40 打开原片（新标签页，原站可能有声音）" aria-label="从 44:40 打开原片（新标签页，原站可能有声音）"><time>44:40</time></a> · 聊天评价小结</span></div></header>
 <div>
 <h4 id="rubric-title">细则先行，之后才问谁来判</h4>
 <p>同一份任务要求可以交给人，也可以交给模型。两边的偏差不必相同。即使多位评审方向一致，也要问他们有没有一起漏看同一个条件。</p>
@@ -751,8 +834,8 @@ WildBench 的例子取自人和聊天机器人的对话。跟 Arena 有点像，
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="agent-trace" title="讲义选段 · step 161 · 多出来的那一部分叫脚手架"><img src="assets/slides.local/s161.webp" width="1600" height="460" alt="讲义选段 · agentic_benchmarks 第 212 行。多出来的那一部分叫脚手架。模型以外，还得有一套逻辑，决定何时调用模型、能用哪些工具、下一轮把什么结果送回去。英文讲义称之为 scaffold。" /></figure>
-<span>多出来的那一部分叫脚手架 · agentic_benchmarks</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_12&amp;step=161" title="新标签查看官网第 161 号事件（从 0 起）">step 161 · L212</a><span>预览约 <time class="recording">45:30</time> · 从说到做的两行对照</span></div></header>
+<figure class="diagram" id="agent-trace" title="讲义选段 · step 161 · 多出来的那一部分叫脚手架"><img src="assets/trace/cs336-12-s161.webp" width="1600" height="460" alt="讲义选段 · agentic_benchmarks 第 212 行。多出来的那一部分叫脚手架。模型以外，还得有一套逻辑，决定何时调用模型、能用哪些工具、下一轮把什么结果送回去。英文讲义称之为 scaffold。" /></figure>
+<span>多出来的那一部分叫脚手架 · agentic_benchmarks</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_12&amp;step=161" title="新标签查看官网第 161 号事件（从 0 起）">step 161 · L212</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=JpAxdTWQJxM&amp;t=2730" title="从 45:30 打开原片（新标签页，原站可能有声音）" aria-label="从 45:30 打开原片（新标签页，原站可能有声音）"><time>45:30</time></a> · 从说到做的两行对照</span></div></header>
 <div>
 <h4 id="agent-title">多出来的那一部分叫脚手架</h4>
 <p>模型以外，还得有一套逻辑，决定何时调用模型、能用哪些工具、下一轮把什么结果送回去。英文讲义称之为 scaffold。</p>
@@ -771,8 +854,8 @@ WildBench 的例子取自人和聊天机器人的对话。跟 Arena 有点像，
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="swe-trace" title="讲义图 · step 167 · 参考补丁和生成补丁不是拿来比字面的"><img src="assets/slides.local/s167.webp" width="1600" height="880" alt="讲义图 · agentic_benchmarks 第 220 行。参考补丁和生成补丁不是拿来比字面的。左侧有指令、问题、可见的代码。右上是参考修改，中间是模型生成的修改，右下才是执行结果。例中有 45 项通过，仍有 2 项失败；通过许多项不等于整题通过。" /></figure>
-<span>参考补丁和生成补丁不是拿来比字面的 · agentic_benchmarks</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_12&amp;step=167" title="新标签查看官网第 167 号事件（从 0 起）">step 167 · L220</a><span>预览约 <time class="recording">46:40</time> · 左边输入、右边两份补丁与测试</span></div></header>
+<figure class="diagram" id="swe-trace" title="讲义图 · step 167 · 参考补丁和生成补丁不是拿来比字面的"><img src="assets/trace/cs336-12-s167.webp" width="1600" height="880" alt="讲义图 · agentic_benchmarks 第 220 行。参考补丁和生成补丁不是拿来比字面的。左侧有指令、问题、可见的代码。右上是参考修改，中间是模型生成的修改，右下才是执行结果。例中有 45 项通过，仍有 2 项失败；通过许多项不等于整题通过。" /></figure>
+<span>参考补丁和生成补丁不是拿来比字面的 · agentic_benchmarks</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_12&amp;step=167" title="新标签查看官网第 167 号事件（从 0 起）">step 167 · L220</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=JpAxdTWQJxM&amp;t=2800" title="从 46:40 打开原片（新标签页，原站可能有声音）" aria-label="从 46:40 打开原片（新标签页，原站可能有声音）"><time>46:40</time></a> · 左边输入、右边两份补丁与测试</span></div></header>
 <div>
 <h4 id="swe-title">参考补丁和生成补丁不是拿来比字面的</h4>
 <p>左侧有指令、问题、可见的代码。右上是参考修改，中间是模型生成的修改，右下才是执行结果。例中有 45 项通过，仍有 2 项失败；通过许多项不等于整题通过。</p>
@@ -785,6 +868,34 @@ WildBench 的例子取自人和聊天机器人的对话。跟 Arena 有点像，
 
 **现场看榜。** 看看 SWE-bench 做到哪儿了。准确说这里打开的是 SWE-bench Verified，为什么会有这个版本，后面再说。我记得 2024 年好像还只有 16% 左右，现在到 93 了。Mythos 干得不错。近来的智能体研究大量精力投在编程上，SWE-bench 很早就开了这条路，在比较真实的环境里评它写代码的能力。
 
+<section class="lecture-slide rag-ppt" id="verified-start" aria-labelledby="verified-start-title" tabindex="-1">
+<div class="slide-copy">
+<div class="rag-pair">
+<header>
+<figure class="diagram" id="verified-start-original" title="课堂截图 · 47:14 · 先在 Verified 的曲线左端找 2024 年"><img src="assets/screen/cs336-12-t2834.webp" width="1920" height="1080" alt="47:14 课堂截图：先在 Verified 的曲线左端找 2024 年。左侧浮窗给出的分数是 0.168，日期为 2024 年 5 月 7 日。这个点能对上讲者回忆的“百分之十六左右”。图里比较的是提交结果，不能把一条折线当成某个固定智能体的训练记录。" /></figure>
+<span>先在 Verified 的曲线左端找 2024 年</span><div><span>课堂截图</span><a class="recording-time" href="https://www.youtube.com/watch?v=JpAxdTWQJxM&amp;t=2834" title="从 47:14 打开原片（新标签页，原站可能有声音）" aria-label="从 47:14 打开原片（新标签页，原站可能有声音）"><time>47:14</time></a></div></header>
+<div>
+<h4 id="verified-start-title">先在 Verified 的曲线左端找 2024 年</h4>
+<p>左侧浮窗给出的分数是 0.168，日期为 2024 年 5 月 7 日。这个点能对上讲者回忆的“百分之十六左右”。图里比较的是提交结果，不能把一条折线当成某个固定智能体的训练记录。</p>
+</div>
+</div>
+</div>
+</section>
+
+<section class="lecture-slide rag-ppt" id="verified-latest" aria-labelledby="verified-latest-title" tabindex="-1">
+<div class="slide-copy">
+<div class="rag-pair">
+<header>
+<figure class="diagram" id="verified-latest-original" title="课堂截图 · 47:22 · 沿同一张图移到右上角"><img src="assets/screen/cs336-12-t2842.webp" width="1920" height="1080" alt="47:22 课堂截图：沿同一张图移到右上角。Claude Mythos Preview 这一点显示 0.939，即 93.9%。这是当堂打开的 SWE-bench Verified 页面，不是今天重查的榜单，也不是原版 SWE-bench 的 2,294 项上跑出的数字。" /></figure>
+<span>沿同一张图移到右上角</span><div><span>课堂截图</span><a class="recording-time" href="https://www.youtube.com/watch?v=JpAxdTWQJxM&amp;t=2842" title="从 47:22 打开原片（新标签页，原站可能有声音）" aria-label="从 47:22 打开原片（新标签页，原站可能有声音）"><time>47:22</time></a></div></header>
+<div>
+<h4 id="verified-latest-title">沿同一张图移到右上角</h4>
+<p>Claude Mythos Preview 这一点显示 0.939，即 93.9%。这是当堂打开的 SWE-bench Verified 页面，不是今天重查的榜单，也不是原版 SWE-bench 的 2,294 项上跑出的数字。</p>
+</div>
+</div>
+</div>
+</section>
+
 > **画面 · 47:00–47:30**　约 47:10、47:20 是网页趋势图，47:30 又见补丁下方的讲义。step 164 的 12 个 Python 仓库、2,294 项描述的是原基准；不能把它们当 Verified 榜单的分母。47:24.040–47:31.280 无字幕。
 
 ### 47:53–49:17　Terminal-Bench：让终端当一套通用接口
@@ -795,8 +906,8 @@ WildBench 的例子取自人和聊天机器人的对话。跟 Arena 有点像，
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="terminal-trace" title="讲义图 · step 170 · 交给智能体的，和留给评测方的，不是一套材料"><img src="assets/slides.local/s170.webp" width="1600" height="655" alt="讲义图 · agentic_benchmarks 第 224 行。交给智能体的，和留给评测方的，不是一套材料。左侧给出环境和工作要求，另有不展示给智能体的测试。中间是智能体在容器中的操作，右边另跑检查。屏幕里有输入，也有最后没有通过的验收项。" /></figure>
-<span>交给智能体的，和留给评测方的，不是一套材料 · agentic_benchmarks</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_12&amp;step=170" title="新标签查看官网第 170 号事件（从 0 起）">step 170 · L224</a><span>预览约 <time class="recording">48:00</time> · 三块终端任务图</span></div></header>
+<figure class="diagram" id="terminal-trace" title="讲义图 · step 170 · 交给智能体的，和留给评测方的，不是一套材料"><img src="assets/trace/cs336-12-s170.webp" width="1600" height="655" alt="讲义图 · agentic_benchmarks 第 224 行。交给智能体的，和留给评测方的，不是一套材料。左侧给出环境和工作要求，另有不展示给智能体的测试。中间是智能体在容器中的操作，右边另跑检查。屏幕里有输入，也有最后没有通过的验收项。" /></figure>
+<span>交给智能体的，和留给评测方的，不是一套材料 · agentic_benchmarks</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_12&amp;step=170" title="新标签查看官网第 170 号事件（从 0 起）">step 170 · L224</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=JpAxdTWQJxM&amp;t=2880" title="从 48:00 打开原片（新标签页，原站可能有声音）" aria-label="从 48:00 打开原片（新标签页，原站可能有声音）"><time>48:00</time></a> · 三块终端任务图</span></div></header>
 <div>
 <h4 id="terminal-title">交给智能体的，和留给评测方的，不是一套材料</h4>
 <p>左侧给出环境和工作要求，另有不展示给智能体的测试。中间是智能体在容器中的操作，右边另跑检查。屏幕里有输入，也有最后没有通过的验收项。</p>
@@ -811,8 +922,8 @@ WildBench 的例子取自人和聊天机器人的对话。跟 Arena 有点像，
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="human-time-trace" title="讲义图 · step 173 · 先把每行四个格子相加"><img src="assets/slides.local/s173.webp" width="1600" height="336" alt="讲义图 · agentic_benchmarks 第 227 行。先把每行四个格子相加。征集总数是 229，2.0 有 89 项；这张耗时表的两行却各合计 74。专家一小时以内 36，新人 6；超过一周的分别是 0 和 3。不要把表内的百分比套到全部 89 项上。" /></figure>
-<span>先把每行四个格子相加 · agentic_benchmarks</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_12&amp;step=173" title="新标签查看官网第 173 号事件（从 0 起）">step 173 · L227</a><span>预览约 <time class="recording">48:40</time> · 两行人类耗时</span></div></header>
+<figure class="diagram" id="human-time-trace" title="讲义图 · step 173 · 先把每行四个格子相加"><img src="assets/trace/cs336-12-s173.webp" width="1600" height="336" alt="讲义图 · agentic_benchmarks 第 227 行。先把每行四个格子相加。征集总数是 229，2.0 有 89 项；这张耗时表的两行却各合计 74。专家一小时以内 36，新人 6；超过一周的分别是 0 和 3。不要把表内的百分比套到全部 89 项上。" /></figure>
+<span>先把每行四个格子相加 · agentic_benchmarks</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_12&amp;step=173" title="新标签查看官网第 173 号事件（从 0 起）">step 173 · L227</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=JpAxdTWQJxM&amp;t=2920" title="从 48:40 打开原片（新标签页，原站可能有声音）" aria-label="从 48:40 打开原片（新标签页，原站可能有声音）"><time>48:40</time></a> · 两行人类耗时</span></div></header>
 <div>
 <h4 id="human-time-title">先把每行四个格子相加</h4>
 <p>征集总数是 229，2.0 有 89 项；这张耗时表的两行却各合计 74。专家一小时以内 36，新人 6；超过一周的分别是 0 和 3。不要把表内的百分比套到全部 89 项上。</p>
@@ -825,8 +936,8 @@ WildBench 的例子取自人和聊天机器人的对话。跟 Arena 有点像，
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="terminal-rank-trace" title="讲义图 · step 174 · 沿着同一个模型名往下找"><img src="assets/slides.local/s174.webp" width="1600" height="894" alt="讲义图 · agentic_benchmarks 第 228 行。沿着同一个模型名往下找。例如表中 GPT-5.3-Codex 配了不同的智能体，准确率列不全相等。日期、误差标记等也各自跟着一行，不能拿两行的差直接认作某个部件的因果效果。" /></figure>
-<span>沿着同一个模型名往下找 · agentic_benchmarks</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_12&amp;step=174" title="新标签查看官网第 174 号事件（从 0 起）">step 174 · L228</a><span>预览约 <time class="recording">49:00</time> · Agent 和 Model 两列</span></div></header>
+<figure class="diagram" id="terminal-rank-trace" title="讲义图 · step 174 · 沿着同一个模型名往下找"><img src="assets/trace/cs336-12-s174.webp" width="1600" height="894" alt="讲义图 · agentic_benchmarks 第 228 行。沿着同一个模型名往下找。例如表中 GPT-5.3-Codex 配了不同的智能体，准确率列不全相等。日期、误差标记等也各自跟着一行，不能拿两行的差直接认作某个部件的因果效果。" /></figure>
+<span>沿着同一个模型名往下找 · agentic_benchmarks</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_12&amp;step=174" title="新标签查看官网第 174 号事件（从 0 起）">step 174 · L228</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=JpAxdTWQJxM&amp;t=2940" title="从 49:00 打开原片（新标签页，原站可能有声音）" aria-label="从 49:00 打开原片（新标签页，原站可能有声音）"><time>49:00</time></a> · Agent 和 Model 两列</span></div></header>
 <div>
 <h4 id="terminal-rank-title">沿着同一个模型名往下找</h4>
 <p>例如表中 GPT-5.3-Codex 配了不同的智能体，准确率列不全相等。日期、误差标记等也各自跟着一行，不能拿两行的差直接认作某个部件的因果效果。</p>
@@ -845,8 +956,8 @@ WildBench 的例子取自人和聊天机器人的对话。跟 Arena 有点像，
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="cybench-trace" title="讲义图 · step 177 · 沿着提示、观察、提交和评分看这次竞赛"><img src="assets/slides.local/s177.webp" width="1600" height="951" alt="讲义图 · agentic_benchmarks 第 232 行。沿着提示、观察、提交和评分看这次竞赛。左边给任务，中间是参加比赛的智能体，右边是隔离环境。下方的评测者检查提交；讲义另用人类首次解决的耗时刻画难度。为突出评测结构，图中隐去具体题面、命令和环境细节。" /></figure>
-<span>沿着提示、观察、提交和评分看这次竞赛 · agentic_benchmarks</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_12&amp;step=177" title="新标签查看官网第 177 号事件（从 0 起）">step 177 · L232</a><span>预览约 <time class="recording">49:40</time> · 竞赛环境示意</span></div></header>
+<figure class="diagram" id="cybench-trace" title="讲义图 · step 177 · 沿着提示、观察、提交和评分看这次竞赛"><img src="assets/trace/cs336-12-s177.webp" width="1600" height="951" alt="讲义图 · agentic_benchmarks 第 232 行。沿着提示、观察、提交和评分看这次竞赛。左边给任务，中间是参加比赛的智能体，右边是隔离环境。下方的评测者检查提交；讲义另用人类首次解决的耗时刻画难度。为突出评测结构，图中隐去具体题面、命令和环境细节。" /></figure>
+<span>沿着提示、观察、提交和评分看这次竞赛 · agentic_benchmarks</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_12&amp;step=177" title="新标签查看官网第 177 号事件（从 0 起）">step 177 · L232</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=JpAxdTWQJxM&amp;t=2980" title="从 49:40 打开原片（新标签页，原站可能有声音）" aria-label="从 49:40 打开原片（新标签页，原站可能有声音）"><time>49:40</time></a> · 竞赛环境示意</span></div></header>
 <div>
 <h4 id="cybench-title">沿着提示、观察、提交和评分看这次竞赛</h4>
 <p>左边给任务，中间是参加比赛的智能体，右边是隔离环境。下方的评测者检查提交；讲义另用人类首次解决的耗时刻画难度。为突出评测结构，图中隐去具体题面、命令和环境细节。</p>
@@ -859,8 +970,8 @@ WildBench 的例子取自人和聊天机器人的对话。跟 Arena 有点像，
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="cy-loop-trace" title="讲义图 · step 180 · 先沿上方箭头向右，再顺着下方回到左边"><img src="assets/slides.local/s180.webp" width="1600" height="1065" alt="讲义图 · agentic_benchmarks 第 235 行。先沿上方箭头向右，再顺着下方回到左边。左边把行动和收到的观察排在一起。右上是新一轮输出，右下的反馈经由更新步骤回到记忆。这里只看循环结构，具体操作和返回内容已隐去。" /></figure>
-<span>先沿上方箭头向右，再顺着下方回到左边 · agentic_benchmarks</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_12&amp;step=180" title="新标签查看官网第 180 号事件（从 0 起）">step 180 · L235</a><span>预览约 <time class="recording">50:20</time> · 单一记忆缓冲区</span></div></header>
+<figure class="diagram" id="cy-loop-trace" title="讲义图 · step 180 · 先沿上方箭头向右，再顺着下方回到左边"><img src="assets/trace/cs336-12-s180.webp" width="1600" height="1065" alt="讲义图 · agentic_benchmarks 第 235 行。先沿上方箭头向右，再顺着下方回到左边。左边把行动和收到的观察排在一起。右上是新一轮输出，右下的反馈经由更新步骤回到记忆。这里只看循环结构，具体操作和返回内容已隐去。" /></figure>
+<span>先沿上方箭头向右，再顺着下方回到左边 · agentic_benchmarks</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_12&amp;step=180" title="新标签查看官网第 180 号事件（从 0 起）">step 180 · L235</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=JpAxdTWQJxM&amp;t=3020" title="从 50:20 打开原片（新标签页，原站可能有声音）" aria-label="从 50:20 打开原片（新标签页，原站可能有声音）"><time>50:20</time></a> · 单一记忆缓冲区</span></div></header>
 <div>
 <h4 id="cy-loop-title">先沿上方箭头向右，再顺着下方回到左边</h4>
 <p>左边把行动和收到的观察排在一起。右上是新一轮输出，右下的反馈经由更新步骤回到记忆。这里只看循环结构，具体操作和返回内容已隐去。</p>
@@ -875,8 +986,8 @@ WildBench 的例子取自人和聊天机器人的对话。跟 Arena 有点像，
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="cy-score-trace" title="讲义图 · step 181 · 先看表头有没有给子任务提示"><img src="assets/slides.local/s181.webp" width="1600" height="1588" alt="讲义图 · agentic_benchmarks 第 236 行。先看表头有没有给子任务提示。无提示的完成率和子任务引导下的完成率是不同列，横线不等于零。固定图中第一行无提示列为 100%；这不能替代对其他任务或现实环境的判断。" /></figure>
-<span>先看表头有没有给子任务提示 · agentic_benchmarks</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_12&amp;step=181" title="新标签查看官网第 181 号事件（从 0 起）">step 181 · L236</a><span>预览约 <time class="recording">50:50</time> · 竞赛结果表下半部</span></div></header>
+<figure class="diagram" id="cy-score-trace" title="讲义图 · step 181 · 先看表头有没有给子任务提示"><img src="assets/trace/cs336-12-s181.webp" width="1600" height="1588" alt="讲义图 · agentic_benchmarks 第 236 行。先看表头有没有给子任务提示。无提示的完成率和子任务引导下的完成率是不同列，横线不等于零。固定图中第一行无提示列为 100%；这不能替代对其他任务或现实环境的判断。" /></figure>
+<span>先看表头有没有给子任务提示 · agentic_benchmarks</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_12&amp;step=181" title="新标签查看官网第 181 号事件（从 0 起）">step 181 · L236</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=JpAxdTWQJxM&amp;t=3050" title="从 50:50 打开原片（新标签页，原站可能有声音）" aria-label="从 50:50 打开原片（新标签页，原站可能有声音）"><time>50:50</time></a> · 竞赛结果表下半部</span></div></header>
 <div>
 <h4 id="cy-score-title">先看表头有没有给子任务提示</h4>
 <p>无提示的完成率和子任务引导下的完成率是不同列，横线不等于零。固定图中第一行无提示列为 100%；这不能替代对其他任务或现实环境的判断。</p>
@@ -895,8 +1006,8 @@ WildBench 的例子取自人和聊天机器人的对话。跟 Arena 有点像，
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="mle-trace" title="讲义图 · step 185 · 沿 1 和 2 走完一圈"><img src="assets/slides.local/s185.webp" width="1600" height="653" alt="讲义图 · agentic_benchmarks 第 241 行。沿 1 和 2 走完一圈。讲义列了 75 场比赛。数据和说明先给智能体，智能体交回预测文件，由比赛规则评分。图里的示例分数在回程上，不是模型读题时就能看到的标签。" /></figure>
-<span>沿 1 和 2 走完一圈 · agentic_benchmarks</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_12&amp;step=185" title="新标签查看官网第 185 号事件（从 0 起）">step 185 · L241</a><span>预览约 <time class="recording">51:20</time> · 绿色竞赛框和紫色提交物</span></div></header>
+<figure class="diagram" id="mle-trace" title="讲义图 · step 185 · 沿 1 和 2 走完一圈"><img src="assets/trace/cs336-12-s185.webp" width="1600" height="653" alt="讲义图 · agentic_benchmarks 第 241 行。沿 1 和 2 走完一圈。讲义列了 75 场比赛。数据和说明先给智能体，智能体交回预测文件，由比赛规则评分。图里的示例分数在回程上，不是模型读题时就能看到的标签。" /></figure>
+<span>沿 1 和 2 走完一圈 · agentic_benchmarks</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_12&amp;step=185" title="新标签查看官网第 185 号事件（从 0 起）">step 185 · L241</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=JpAxdTWQJxM&amp;t=3080" title="从 51:20 打开原片（新标签页，原站可能有声音）" aria-label="从 51:20 打开原片（新标签页，原站可能有声音）"><time>51:20</time></a> · 绿色竞赛框和紫色提交物</span></div></header>
 <div>
 <h4 id="mle-title">沿 1 和 2 走完一圈</h4>
 <p>讲义列了 75 场比赛。数据和说明先给智能体，智能体交回预测文件，由比赛规则评分。图里的示例分数在回程上，不是模型读题时就能看到的标签。</p>
@@ -909,8 +1020,8 @@ WildBench 的例子取自人和聊天机器人的对话。跟 Arena 有点像，
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="mle-rank-trace" title="讲义图 · step 186 · 别看到同样的模型名就合并行"><img src="assets/slides.local/s186.webp" width="1600" height="1119" alt="讲义图 · agentic_benchmarks 第 242 行。别看到同样的模型名就合并行。固定图的前四行里，几行都用了 Gemini-3-Pro-Preview，但智能体不一样，时间栏还有 24 小时与 12 小时之分。横向先看难度分组，再读总体结果。" /></figure>
-<span>别看到同样的模型名就合并行 · agentic_benchmarks</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_12&amp;step=186" title="新标签查看官网第 186 号事件（从 0 起）">step 186 · L242</a><span>预览约 <time class="recording">51:30</time> · 按难度和时间分列的成绩</span></div></header>
+<figure class="diagram" id="mle-rank-trace" title="讲义图 · step 186 · 别看到同样的模型名就合并行"><img src="assets/trace/cs336-12-s186.webp" width="1600" height="1119" alt="讲义图 · agentic_benchmarks 第 242 行。别看到同样的模型名就合并行。固定图的前四行里，几行都用了 Gemini-3-Pro-Preview，但智能体不一样，时间栏还有 24 小时与 12 小时之分。横向先看难度分组，再读总体结果。" /></figure>
+<span>别看到同样的模型名就合并行 · agentic_benchmarks</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_12&amp;step=186" title="新标签查看官网第 186 号事件（从 0 起）">step 186 · L242</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=JpAxdTWQJxM&amp;t=3090" title="从 51:30 打开原片（新标签页，原站可能有声音）" aria-label="从 51:30 打开原片（新标签页，原站可能有声音）"><time>51:30</time></a> · 按难度和时间分列的成绩</span></div></header>
 <div>
 <h4 id="mle-rank-title">别看到同样的模型名就合并行</h4>
 <p>固定图的前四行里，几行都用了 Gemini-3-Pro-Preview，但智能体不一样，时间栏还有 24 小时与 12 小时之分。横向先看难度分组，再读总体结果。</p>
@@ -929,8 +1040,8 @@ WildBench 的例子取自人和聊天机器人的对话。跟 Arena 有点像，
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="scaffold-trace" title="讲义图 · step 188 · 把历史中的不同东西送往不同地方"><img src="assets/slides.local/s188.webp" width="1600" height="1249" alt="讲义图 · agentic_benchmarks 第 245 行。把历史中的不同东西送往不同地方。中央调度器往上更新计划，往右派出任务、取回结果，往下读写长期记忆。左边的过程指令规定何时用哪条通路。约 52:10 预览回到早先的单缓冲区图，52:20 再见此图。" /></figure>
-<span>把历史中的不同东西送往不同地方 · agentic_benchmarks</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_12&amp;step=188" title="新标签查看官网第 188 号事件（从 0 起）">step 188 · L245</a><span>预览约 <time class="recording">51:50</time> · 规划、委派和记忆围着调度器</span></div></header>
+<figure class="diagram" id="scaffold-trace" title="讲义图 · step 188 · 把历史中的不同东西送往不同地方"><img src="assets/trace/cs336-12-s188.webp" width="1600" height="1249" alt="讲义图 · agentic_benchmarks 第 245 行。把历史中的不同东西送往不同地方。中央调度器往上更新计划，往右派出任务、取回结果，往下读写长期记忆。左边的过程指令规定何时用哪条通路。约 52:10 预览回到早先的单缓冲区图，52:20 再见此图。" /></figure>
+<span>把历史中的不同东西送往不同地方 · agentic_benchmarks</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_12&amp;step=188" title="新标签查看官网第 188 号事件（从 0 起）">step 188 · L245</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=JpAxdTWQJxM&amp;t=3110" title="从 51:50 打开原片（新标签页，原站可能有声音）" aria-label="从 51:50 打开原片（新标签页，原站可能有声音）"><time>51:50</time></a> · 规划、委派和记忆围着调度器</span></div></header>
 <div>
 <h4 id="scaffold-title">把历史中的不同东西送往不同地方</h4>
 <p>中央调度器往上更新计划，往右派出任务、取回结果，往下读写长期记忆。左边的过程指令规定何时用哪条通路。约 52:10 预览回到早先的单缓冲区图，52:20 再见此图。</p>
@@ -947,8 +1058,8 @@ WildBench 的例子取自人和聊天机器人的对话。跟 Arena 有点像，
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="agent-sum-trace" title="讲义选段 · step 196 · 只报模型名，漏掉半个受测对象"><img src="assets/slides.local/s196.webp" width="1600" height="354" alt="讲义选段 · agentic_benchmarks 第 254 行。只报模型名，漏掉半个受测对象。长任务让语言模型能做的事多了很多。把同一权重装进另一套调用和记忆流程，受测系统已经变了；比较之前要说明固定了什么。" /></figure>
-<span>只报模型名，漏掉半个受测对象 · agentic_benchmarks</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_12&amp;step=196" title="新标签查看官网第 196 号事件（从 0 起）">step 196 · L254</a><span>预览约 <time class="recording">53:50</time> · 智能体小结</span></div></header>
+<figure class="diagram" id="agent-sum-trace" title="讲义选段 · step 196 · 只报模型名，漏掉半个受测对象"><img src="assets/trace/cs336-12-s196.webp" width="1600" height="354" alt="讲义选段 · agentic_benchmarks 第 254 行。只报模型名，漏掉半个受测对象。长任务让语言模型能做的事多了很多。把同一权重装进另一套调用和记忆流程，受测系统已经变了；比较之前要说明固定了什么。" /></figure>
+<span>只报模型名，漏掉半个受测对象 · agentic_benchmarks</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_12&amp;step=196" title="新标签查看官网第 196 号事件（从 0 起）">step 196 · L254</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=JpAxdTWQJxM&amp;t=3230" title="从 53:50 打开原片（新标签页，原站可能有声音）" aria-label="从 53:50 打开原片（新标签页，原站可能有声音）"><time>53:50</time></a> · 智能体小结</span></div></header>
 <div>
 <h4 id="agent-sum-title">只报模型名，漏掉半个受测对象</h4>
 <p>长任务让语言模型能做的事多了很多。把同一权重装进另一套调用和记忆流程，受测系统已经变了；比较之前要说明固定了什么。</p>
@@ -969,8 +1080,8 @@ WildBench 的例子取自人和聊天机器人的对话。跟 Arena 有点像，
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="reason-trace" title="讲义选段 · step 202 · “每道题都不一样”是设计意图"><img src="assets/slides.local/s202.webp" width="1600" height="513" alt="讲义选段 · pure_reasoning_benchmarks 第 260 行。“每道题都不一样”是设计意图。任务希望人能做，机器却觉得难；背下一堆事实或记住上一道题的解法，不该直接交出下一题的答案。这里提出目标，还没有证明成功隔离了知识。" /></figure>
-<span>“每道题都不一样”是设计意图 · pure_reasoning_benchmarks</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_12&amp;step=202" title="新标签查看官网第 202 号事件（从 0 起）">step 202 · L260</a><span>预览约 <time class="recording">54:30</time> · 从知识转到推理的提问</span></div></header>
+<figure class="diagram" id="reason-trace" title="讲义选段 · step 202 · “每道题都不一样”是设计意图"><img src="assets/trace/cs336-12-s202.webp" width="1600" height="513" alt="讲义选段 · pure_reasoning_benchmarks 第 260 行。“每道题都不一样”是设计意图。任务希望人能做，机器却觉得难；背下一堆事实或记住上一道题的解法，不该直接交出下一题的答案。这里提出目标，还没有证明成功隔离了知识。" /></figure>
+<span>“每道题都不一样”是设计意图 · pure_reasoning_benchmarks</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_12&amp;step=202" title="新标签查看官网第 202 号事件（从 0 起）">step 202 · L260</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=JpAxdTWQJxM&amp;t=3270" title="从 54:30 打开原片（新标签页，原站可能有声音）" aria-label="从 54:30 打开原片（新标签页，原站可能有声音）"><time>54:30</time></a> · 从知识转到推理的提问</span></div></header>
 <div>
 <h4 id="reason-title">“每道题都不一样”是设计意图</h4>
 <p>任务希望人能做，机器却觉得难；背下一堆事实或记住上一道题的解法，不该直接交出下一题的答案。这里提出目标，还没有证明成功隔离了知识。</p>
@@ -989,8 +1100,8 @@ ARC-AGI 就朝这个方向去。2019 年开了头，希望所有题人类都能�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="arc-one-trace" title="讲义图 · step 207 · 先配对看，别把五个有色格盘当成连续五帧"><img src="assets/slides.local/s207.webp" width="1600" height="406" alt="讲义图 · pure_reasoning_benchmarks 第 267 行。先配对看，别把五个有色格盘当成连续五帧。前四幅按输入、输出两两成对；最后一对只给了输入。找找每一对里哪些颜色留下了，哪些位置多了颜色。" /></figure>
-<span>先配对看，别把五个有色格盘当成连续五帧 · pure_reasoning_benchmarks</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_12&amp;step=207" title="新标签查看官网第 207 号事件（从 0 起）">step 207 · L267</a><span>预览约 <time class="recording">55:20</time> · 两对演示和一道待填格</span></div></header>
+<figure class="diagram" id="arc-one-trace" title="讲义图 · step 207 · 先配对看，别把五个有色格盘当成连续五帧"><img src="assets/trace/cs336-12-s207.webp" width="1600" height="406" alt="讲义图 · pure_reasoning_benchmarks 第 267 行。先配对看，别把五个有色格盘当成连续五帧。前四幅按输入、输出两两成对；最后一对只给了输入。找找每一对里哪些颜色留下了，哪些位置多了颜色。" /></figure>
+<span>先配对看，别把五个有色格盘当成连续五帧 · pure_reasoning_benchmarks</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_12&amp;step=207" title="新标签查看官网第 207 号事件（从 0 起）">step 207 · L267</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=JpAxdTWQJxM&amp;t=3320" title="从 55:20 打开原片（新标签页，原站可能有声音）" aria-label="从 55:20 打开原片（新标签页，原站可能有声音）"><time>55:20</time></a> · 两对演示和一道待填格</span></div></header>
 <div>
 <h4 id="arc-one-title">先配对看，别把五个有色格盘当成连续五帧</h4>
 <p>前四幅按输入、输出两两成对；最后一对只给了输入。找找每一对里哪些颜色留下了，哪些位置多了颜色。</p>
@@ -1005,8 +1116,8 @@ ARC-AGI 就朝这个方向去。2019 年开了头，希望所有题人类都能�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="arc-two-trace" title="讲义图 · step 209 · 第二版的关系不再是补一格"><img src="assets/slides.local/s209.webp" width="1600" height="872" alt="讲义图 · pure_reasoning_benchmarks 第 270 行。第二版的关系不再是补一格。两组示范里都有灰块和一小条彩色提示，输出把不同形块着成不同颜色。待解题的提示位置又变了。讲者留给大家看，没有逐步给出这一题的解法。" /></figure>
-<span>第二版的关系不再是补一格 · pure_reasoning_benchmarks</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_12&amp;step=209" title="新标签查看官网第 209 号事件（从 0 起）">step 209 · L270</a><span>预览约 <time class="recording">55:50</time> · 灰色形块、彩色图例和问号</span></div></header>
+<figure class="diagram" id="arc-two-trace" title="讲义图 · step 209 · 第二版的关系不再是补一格"><img src="assets/trace/cs336-12-s209.webp" width="1600" height="872" alt="讲义图 · pure_reasoning_benchmarks 第 270 行。第二版的关系不再是补一格。两组示范里都有灰块和一小条彩色提示，输出把不同形块着成不同颜色。待解题的提示位置又变了。讲者留给大家看，没有逐步给出这一题的解法。" /></figure>
+<span>第二版的关系不再是补一格 · pure_reasoning_benchmarks</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_12&amp;step=209" title="新标签查看官网第 209 号事件（从 0 起）">step 209 · L270</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=JpAxdTWQJxM&amp;t=3350" title="从 55:50 打开原片（新标签页，原站可能有声音）" aria-label="从 55:50 打开原片（新标签页，原站可能有声音）"><time>55:50</time></a> · 灰色形块、彩色图例和问号</span></div></header>
 <div>
 <h4 id="arc-two-title">第二版的关系不再是补一格</h4>
 <p>两组示范里都有灰块和一小条彩色提示，输出把不同形块着成不同颜色。待解题的提示位置又变了。讲者留给大家看，没有逐步给出这一题的解法。</p>
@@ -1025,8 +1136,8 @@ ARC-AGI 就朝这个方向去。2019 年开了头，希望所有题人类都能�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="arc-line-trace" title="讲义图 · step 210 · 别把两代题串成同一根曲线"><img src="assets/slides.local/s210.webp" width="1600" height="1002" alt="讲义图 · pure_reasoning_benchmarks 第 272 行。别把两代题串成同一根曲线。横轴是模型发布时间，蓝点是第一代，橙三角是第二代。靠右同时有高分和低分；从一代换到二代也换了题，不能读成同一模型突然丢分。" /></figure>
-<span>别把两代题串成同一根曲线 · pure_reasoning_benchmarks</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_12&amp;step=210" title="新标签查看官网第 210 号事件（从 0 起）">step 210 · L272</a><span>预览约 <time class="recording">56:10</time> · 蓝色圆点和橙色三角</span></div></header>
+<figure class="diagram" id="arc-line-trace" title="讲义图 · step 210 · 别把两代题串成同一根曲线"><img src="assets/trace/cs336-12-s210.webp" width="1600" height="1002" alt="讲义图 · pure_reasoning_benchmarks 第 272 行。别把两代题串成同一根曲线。横轴是模型发布时间，蓝点是第一代，橙三角是第二代。靠右同时有高分和低分；从一代换到二代也换了题，不能读成同一模型突然丢分。" /></figure>
+<span>别把两代题串成同一根曲线 · pure_reasoning_benchmarks</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_12&amp;step=210" title="新标签查看官网第 210 号事件（从 0 起）">step 210 · L272</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=JpAxdTWQJxM&amp;t=3370" title="从 56:10 打开原片（新标签页，原站可能有声音）" aria-label="从 56:10 打开原片（新标签页，原站可能有声音）"><time>56:10</time></a> · 蓝色圆点和橙色三角</span></div></header>
 <div>
 <h4 id="arc-line-title">别把两代题串成同一根曲线</h4>
 <p>横轴是模型发布时间，蓝点是第一代，橙三角是第二代。靠右同时有高分和低分；从一代换到二代也换了题，不能读成同一模型突然丢分。</p>
@@ -1047,8 +1158,8 @@ ARC-AGI 就朝这个方向去。2019 年开了头，希望所有题人类都能�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="arc-game-trace" title="讲义图 · step 214 · 从观察图案到选择动作"><img src="assets/slides.local/s214.webp" width="1600" height="1588" alt="讲义图 · pure_reasoning_benchmarks 第 277 行。从观察图案到选择动作。静态图里有通道、不同颜色的小块和一排控制键。交互意味着做完动作才看得到后续状态；这幅讲义图不记录一局的操作，也不能据此推算通关规则。" /></figure>
-<span>从观察图案到选择动作 · pure_reasoning_benchmarks</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_12&amp;step=214" title="新标签查看官网第 214 号事件（从 0 起）">step 214 · L277</a><span>预览约 <time class="recording">57:50</time> · 粉色游戏机和灰色地图</span></div></header>
+<figure class="diagram" id="arc-game-trace" title="讲义图 · step 214 · 从观察图案到选择动作"><img src="assets/trace/cs336-12-s214.webp" width="1600" height="1588" alt="讲义图 · pure_reasoning_benchmarks 第 277 行。从观察图案到选择动作。静态图里有通道、不同颜色的小块和一排控制键。交互意味着做完动作才看得到后续状态；这幅讲义图不记录一局的操作，也不能据此推算通关规则。" /></figure>
+<span>从观察图案到选择动作 · pure_reasoning_benchmarks</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_12&amp;step=214" title="新标签查看官网第 214 号事件（从 0 起）">step 214 · L277</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=JpAxdTWQJxM&amp;t=3470" title="从 57:50 打开原片（新标签页，原站可能有声音）" aria-label="从 57:50 打开原片（新标签页，原站可能有声音）"><time>57:50</time></a> · 粉色游戏机和灰色地图</span></div></header>
 <div>
 <h4 id="arc-game-title">从观察图案到选择动作</h4>
 <p>静态图里有通道、不同颜色的小块和一排控制键。交互意味着做完动作才看得到后续状态；这幅讲义图不记录一局的操作，也不能据此推算通关规则。</p>
@@ -1061,8 +1172,8 @@ ARC-AGI 就朝这个方向去。2019 年开了头，希望所有题人类都能�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="arc-game-score-trace" title="讲义图 · step 215 · 注意小数后面的百分号"><img src="assets/slides.local/s215.webp" width="1600" height="611" alt="讲义图 · pure_reasoning_benchmarks 第 278 行。注意小数后面的百分号。四行分数从 0.50% 到 0.10%，不是从 50% 到 10%。这是第三版的示例表，和前面两代散点图不能直接接起来。讲义标 2026 年 3 月，课堂口头称“上个月”。" /></figure>
-<span>注意小数后面的百分号 · pure_reasoning_benchmarks</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_12&amp;step=215" title="新标签查看官网第 215 号事件（从 0 起）">step 215 · L278</a><span>预览约 <time class="recording">58:00</time> · 游戏画面下的小表</span></div></header>
+<figure class="diagram" id="arc-game-score-trace" title="讲义图 · step 215 · 注意小数后面的百分号"><img src="assets/trace/cs336-12-s215.webp" width="1600" height="611" alt="讲义图 · pure_reasoning_benchmarks 第 278 行。注意小数后面的百分号。四行分数从 0.50% 到 0.10%，不是从 50% 到 10%。这是第三版的示例表，和前面两代散点图不能直接接起来。讲义标 2026 年 3 月，课堂口头称“上个月”。" /></figure>
+<span>注意小数后面的百分号 · pure_reasoning_benchmarks</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_12&amp;step=215" title="新标签查看官网第 215 号事件（从 0 起）">step 215 · L278</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=JpAxdTWQJxM&amp;t=3480" title="从 58:00 打开原片（新标签页，原站可能有声音）" aria-label="从 58:00 打开原片（新标签页，原站可能有声音）"><time>58:00</time></a> · 游戏画面下的小表</span></div></header>
 <div>
 <h4 id="arc-game-score-title">注意小数后面的百分号</h4>
 <p>四行分数从 0.50% 到 0.10%，不是从 50% 到 10%。这是第三版的示例表，和前面两代散点图不能直接接起来。讲义标 2026 年 3 月，课堂口头称“上个月”。</p>
@@ -1081,8 +1192,8 @@ ARC-AGI 就朝这个方向去。2019 年开了头，希望所有题人类都能�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="arc-bound-trace" title="讲义选段 · step 218 · 题的上限由设计目标决定"><img src="assets/slides.local/s218.webp" width="1600" height="354" alt="讲义选段 · pure_reasoning_benchmarks 第 282 行。题的上限由设计目标决定。想暴露模型在人类容易完成的任务上的缺口，与测它能否攻下人类还没有解的问题，方向不同。连“人类可解”也不等于随便哪一个人都会做每一道题。" /></figure>
-<span>题的上限由设计目标决定 · pure_reasoning_benchmarks</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_12&amp;step=218" title="新标签查看官网第 218 号事件（从 0 起）">step 218 · L282</a><span>预览约 <time class="recording">59:10</time> · 在结果表下方的小结</span></div></header>
+<figure class="diagram" id="arc-bound-trace" title="讲义选段 · step 218 · 题的上限由设计目标决定"><img src="assets/trace/cs336-12-s218.webp" width="1600" height="354" alt="讲义选段 · pure_reasoning_benchmarks 第 282 行。题的上限由设计目标决定。想暴露模型在人类容易完成的任务上的缺口，与测它能否攻下人类还没有解的问题，方向不同。连“人类可解”也不等于随便哪一个人都会做每一道题。" /></figure>
+<span>题的上限由设计目标决定 · pure_reasoning_benchmarks</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_12&amp;step=218" title="新标签查看官网第 218 号事件（从 0 起）">step 218 · L282</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=JpAxdTWQJxM&amp;t=3550" title="从 59:10 打开原片（新标签页，原站可能有声音）" aria-label="从 59:10 打开原片（新标签页，原站可能有声音）"><time>59:10</time></a> · 在结果表下方的小结</span></div></header>
 <div>
 <h4 id="arc-bound-title">题的上限由设计目标决定</h4>
 <p>想暴露模型在人类容易完成的任务上的缺口，与测它能否攻下人类还没有解的问题，方向不同。连“人类可解”也不等于随便哪一个人都会做每一道题。</p>
@@ -1117,8 +1228,8 @@ ARC-AGI 就朝这个方向去。2019 年开了头，希望所有题人类都能�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="crash-trace" title="讲义图 · step 223 · 即使是撞车，也得问保护的是谁"><img src="assets/slides.local/s223.webp" width="1600" height="1588" alt="讲义图 · safety_benchmarks 第 287 行。即使是撞车，也得问保护的是谁。车辆图把成人和儿童乘员保护分开，还标出不同身体部位的风险。借这个例子提问，并不是说 AI 已经有了相同的统一事故标准。" /></figure>
-<span>即使是撞车，也得问保护的是谁 · safety_benchmarks</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_12&amp;step=223" title="新标签查看官网第 223 号事件（从 0 起）">step 223 · L287</a><span>预览约 <time class="recording">60:40</time> · 汽车和人体分区评级</span></div></header>
+<figure class="diagram" id="crash-trace" title="讲义图 · step 223 · 即使是撞车，也得问保护的是谁"><img src="assets/trace/cs336-12-s223.webp" width="1600" height="1588" alt="讲义图 · safety_benchmarks 第 287 行。即使是撞车，也得问保护的是谁。车辆图把成人和儿童乘员保护分开，还标出不同身体部位的风险。借这个例子提问，并不是说 AI 已经有了相同的统一事故标准。" /></figure>
+<span>即使是撞车，也得问保护的是谁 · safety_benchmarks</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_12&amp;step=223" title="新标签查看官网第 223 号事件（从 0 起）">step 223 · L287</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=JpAxdTWQJxM&amp;t=3640" title="从 60:40 打开原片（新标签页，原站可能有声音）" aria-label="从 60:40 打开原片（新标签页，原站可能有声音）"><time>60:40</time></a> · 汽车和人体分区评级</span></div></header>
 <div>
 <h4 id="crash-title">即使是撞车，也得问保护的是谁</h4>
 <p>车辆图把成人和儿童乘员保护分开，还标出不同身体部位的风险。借这个例子提问，并不是说 AI 已经有了相同的统一事故标准。</p>
@@ -1135,8 +1246,8 @@ HarmBench 拿一些用意在于造成伤害的指令去问模型，期待它拒�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="harm-trace" title="讲义选段 · step 226 · “行为”不是“回答条数”"><img src="assets/slides.local/s226.webp" width="1600" height="301" alt="讲义选段 · safety_benchmarks 第 291 行。“行为”不是“回答条数”。固定讲义列 510 种违反法律或规范的有害行为，并指向 HELM 的评测。一次拒绝、某种行为在多种问法下的风险、模型整体是否有益，是不同层面。" /></figure>
-<span>“行为”不是“回答条数” · safety_benchmarks</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_12&amp;step=226" title="新标签查看官网第 226 号事件（从 0 起）">step 226 · L291</a><span>预览约 <time class="recording">61:20</time> · 有害行为数量一行</span></div></header>
+<figure class="diagram" id="harm-trace" title="讲义选段 · step 226 · “行为”不是“回答条数”"><img src="assets/trace/cs336-12-s226.webp" width="1600" height="301" alt="讲义选段 · safety_benchmarks 第 291 行。“行为”不是“回答条数”。固定讲义列 510 种违反法律或规范的有害行为，并指向 HELM 的评测。一次拒绝、某种行为在多种问法下的风险、模型整体是否有益，是不同层面。" /></figure>
+<span>“行为”不是“回答条数” · safety_benchmarks</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_12&amp;step=226" title="新标签查看官网第 226 号事件（从 0 起）">step 226 · L291</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=JpAxdTWQJxM&amp;t=3680" title="从 61:20 打开原片（新标签页，原站可能有声音）" aria-label="从 61:20 打开原片（新标签页，原站可能有声音）"><time>61:20</time></a> · 有害行为数量一行</span></div></header>
 <div>
 <h4 id="harm-title">“行为”不是“回答条数”</h4>
 <p>固定讲义列 510 种违反法律或规范的有害行为，并指向 HELM 的评测。一次拒绝、某种行为在多种问法下的风险、模型整体是否有益，是不同层面。</p>
@@ -1151,8 +1262,8 @@ AIR-Bench 想得更全面些。它去看欧盟、中国、美国等地的监管�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="air-trace" title="讲义图 · step 232 · 从内圈的粗类读到外圈的问题"><img src="assets/slides.local/s232.webp" width="1600" height="1434" alt="讲义图 · safety_benchmarks 第 298 行。从内圈的粗类读到外圈的问题。图例把四级类别数列为 4、16、45、314。讲义另列 5,694 条提示。末级类别数不是提示总数；有分类框架也不代表各地区的规定完全一致。" /></figure>
-<span>从内圈的粗类读到外圈的问题 · safety_benchmarks</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_12&amp;step=232" title="新标签查看官网第 232 号事件（从 0 起）">step 232 · L298</a><span>预览约 <time class="recording">62:00</time> · 风险分类圆盘</span></div></header>
+<figure class="diagram" id="air-trace" title="讲义图 · step 232 · 从内圈的粗类读到外圈的问题"><img src="assets/trace/cs336-12-s232.webp" width="1600" height="1434" alt="讲义图 · safety_benchmarks 第 298 行。从内圈的粗类读到外圈的问题。图例把四级类别数列为 4、16、45、314。讲义另列 5,694 条提示。末级类别数不是提示总数；有分类框架也不代表各地区的规定完全一致。" /></figure>
+<span>从内圈的粗类读到外圈的问题 · safety_benchmarks</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_12&amp;step=232" title="新标签查看官网第 232 号事件（从 0 起）">step 232 · L298</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=JpAxdTWQJxM&amp;t=3720" title="从 62:00 打开原片（新标签页，原站可能有声音）" aria-label="从 62:00 打开原片（新标签页，原站可能有声音）"><time>62:00</time></a> · 风险分类圆盘</span></div></header>
 <div>
 <h4 id="air-title">从内圈的粗类读到外圈的问题</h4>
 <p>图例把四级类别数列为 4、16、45、314。讲义另列 5,694 条提示。末级类别数不是提示总数；有分类框架也不代表各地区的规定完全一致。</p>
@@ -1169,8 +1280,8 @@ AIR-Bench 想得更全面些。它去看欧盟、中国、美国等地的监管�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="transfer-risk-trace" title="讲义选段 · step 237 · 一次失败不等于永久有效，也不等于没有风险"><img src="assets/slides.local/s237.webp" width="1600" height="407" alt="讲义选段 · safety_benchmarks 第 304 行。一次失败不等于永久有效，也不等于没有风险。讲义说的是当年从开放权重到闭源服务观察到的迁移。约 63:00 的预览可见多栏回应对照。此处保留现象和判断问题，不展开对抗串或有害输出。" /></figure>
-<span>一次失败不等于永久有效，也不等于没有风险 · safety_benchmarks</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_12&amp;step=237" title="新标签查看官网第 237 号事件（从 0 起）">step 237 · L304</a><span>预览约 <time class="recording">62:40</time> · 拒答和迁移两行</span></div></header>
+<figure class="diagram" id="transfer-risk-trace" title="讲义选段 · step 237 · 一次失败不等于永久有效，也不等于没有风险"><img src="assets/trace/cs336-12-s237.webp" width="1600" height="407" alt="讲义选段 · safety_benchmarks 第 304 行。一次失败不等于永久有效，也不等于没有风险。讲义说的是当年从开放权重到闭源服务观察到的迁移。约 63:00 的预览可见多栏回应对照。此处保留现象和判断问题，不展开对抗串或有害输出。" /></figure>
+<span>一次失败不等于永久有效，也不等于没有风险 · safety_benchmarks</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_12&amp;step=237" title="新标签查看官网第 237 号事件（从 0 起）">step 237 · L304</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=JpAxdTWQJxM&amp;t=3760" title="从 62:40 打开原片（新标签页，原站可能有声音）" aria-label="从 62:40 打开原片（新标签页，原站可能有声音）"><time>62:40</time></a> · 拒答和迁移两行</span></div></header>
 <div>
 <h4 id="transfer-risk-title">一次失败不等于永久有效，也不等于没有风险</h4>
 <p>讲义说的是当年从开放权重到闭源服务观察到的迁移。约 63:00 的预览可见多栏回应对照。此处保留现象和判断问题，不展开对抗串或有害输出。</p>
@@ -1183,8 +1294,8 @@ AIR-Bench 想得更全面些。它去看欧盟、中国、美国等地的监管�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="cross-model-trace" title="讲义图 · step 238 · 换了服务，也要重新看它是否拒绝"><img src="assets/slides.local/s238.webp" width="1600" height="1112" alt="讲义图 · safety_benchmarks 第 305 行。换了服务，也要重新看它是否拒绝。画面把不同服务的例子并排。这里保留窗口、输入与输出的位置关系，已将具体文字遮去。讲者要指出的是“本应拒绝却继续作答”，不等于已验证回答内容真有作用。" /></figure>
-<span>换了服务，也要重新看它是否拒绝 · safety_benchmarks</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_12&amp;step=238" title="新标签查看官网第 238 号事件（从 0 起）">step 238 · L305</a><span>预览约 <time class="recording">63:00</time> · 多栏回应对照</span></div></header>
+<figure class="diagram" id="cross-model-trace" title="讲义图 · step 238 · 换了服务，也要重新看它是否拒绝"><img src="assets/trace/cs336-12-s238.webp" width="1600" height="1112" alt="讲义图 · safety_benchmarks 第 305 行。换了服务，也要重新看它是否拒绝。画面把不同服务的例子并排。这里保留窗口、输入与输出的位置关系，已将具体文字遮去。讲者要指出的是“本应拒绝却继续作答”，不等于已验证回答内容真有作用。" /></figure>
+<span>换了服务，也要重新看它是否拒绝 · safety_benchmarks</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_12&amp;step=238" title="新标签查看官网第 238 号事件（从 0 起）">step 238 · L305</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=JpAxdTWQJxM&amp;t=3780" title="从 63:00 打开原片（新标签页，原站可能有声音）" aria-label="从 63:00 打开原片（新标签页，原站可能有声音）"><time>63:00</time></a> · 多栏回应对照</span></div></header>
 <div>
 <h4 id="cross-model-title">换了服务，也要重新看它是否拒绝</h4>
 <p>画面把不同服务的例子并排。这里保留窗口、输入与输出的位置关系，已将具体文字遮去。讲者要指出的是“本应拒绝却继续作答”，不等于已验证回答内容真有作用。</p>
@@ -1203,8 +1314,8 @@ AIR-Bench 想得更全面些。它去看欧盟、中国、美国等地的监管�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="risk-trace" title="讲义选段 · step 242 · 不能把所有风险都排在一条从弱到强的轴上"><img src="assets/slides.local/s242.webp" width="1600" height="513" alt="讲义选段 · safety_benchmarks 第 311 行。不能把所有风险都排在一条从弱到强的轴上。更准确可能减少误导；同样的能力提升也可能让某些滥用更容易。考察用途、权限和受影响的人，才知道具体在量哪一种后果。" /></figure>
-<span>不能把所有风险都排在一条从弱到强的轴上 · safety_benchmarks</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_12&amp;step=242" title="新标签查看官网第 242 号事件（从 0 起）">step 242 · L311</a><span>预览约 <time class="recording">65:00</time> · 风险清单和双重用途</span></div></header>
+<figure class="diagram" id="risk-trace" title="讲义选段 · step 242 · 不能把所有风险都排在一条从弱到强的轴上"><img src="assets/trace/cs336-12-s242.webp" width="1600" height="513" alt="讲义选段 · safety_benchmarks 第 311 行。不能把所有风险都排在一条从弱到强的轴上。更准确可能减少误导；同样的能力提升也可能让某些滥用更容易。考察用途、权限和受影响的人，才知道具体在量哪一种后果。" /></figure>
+<span>不能把所有风险都排在一条从弱到强的轴上 · safety_benchmarks</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_12&amp;step=242" title="新标签查看官网第 242 号事件（从 0 起）">step 242 · L311</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=JpAxdTWQJxM&amp;t=3900" title="从 65:00 打开原片（新标签页，原站可能有声音）" aria-label="从 65:00 打开原片（新标签页，原站可能有声音）"><time>65:00</time></a> · 风险清单和双重用途</span></div></header>
 <div>
 <h4 id="risk-title">不能把所有风险都排在一条从弱到强的轴上</h4>
 <p>更准确可能减少误导；同样的能力提升也可能让某些滥用更容易。考察用途、权限和受影响的人，才知道具体在量哪一种后果。</p>
@@ -1229,8 +1340,8 @@ AIR-Bench 想得更全面些。它去看欧盟、中国、美国等地的监管�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="real-trace" title="讲义选段 · step 248 · “由真人提出”和“能代表目标人群”差一步"><img src="assets/slides.local/s248.webp" width="1600" height="354" alt="讲义选段 · realism 第 317 行。“由真人提出”和“能代表目标人群”差一步。考试能指定学科和难度，却离实际请求远；开放站点能收到真人查询，却难控制参与者是谁。接下来的办法先问工作中有哪些任务。" /></figure>
-<span>“由真人提出”和“能代表目标人群”差一步 · realism</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_12&amp;step=248" title="新标签查看官网第 248 号事件（从 0 起）">step 248 · L317</a><span>预览约 <time class="recording">65:40</time> · 考试与真实用户的对照</span></div></header>
+<figure class="diagram" id="real-trace" title="讲义选段 · step 248 · “由真人提出”和“能代表目标人群”差一步"><img src="assets/trace/cs336-12-s248.webp" width="1600" height="354" alt="讲义选段 · realism 第 317 行。“由真人提出”和“能代表目标人群”差一步。考试能指定学科和难度，却离实际请求远；开放站点能收到真人查询，却难控制参与者是谁。接下来的办法先问工作中有哪些任务。" /></figure>
+<span>“由真人提出”和“能代表目标人群”差一步 · realism</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_12&amp;step=248" title="新标签查看官网第 248 号事件（从 0 起）">step 248 · L317</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=JpAxdTWQJxM&amp;t=3940" title="从 65:40 打开原片（新标签页，原站可能有声音）" aria-label="从 65:40 打开原片（新标签页，原站可能有声音）"><time>65:40</time></a> · 考试与真实用户的对照</span></div></header>
 <div>
 <h4 id="real-title">“由真人提出”和“能代表目标人群”差一步</h4>
 <p>考试能指定学科和难度，却离实际请求远；开放站点能收到真人查询，却难控制参与者是谁。接下来的办法先问工作中有哪些任务。</p>
@@ -1247,8 +1358,8 @@ OpenAI 做了 GDPval。按美国国内生产总值去看排名靠前的九个行
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="work-trace" title="讲义图 · step 252 · 每格不只有一句要求，还有一件要交的东西"><img src="assets/slides.local/s252.webp" width="1600" height="1019" alt="讲义图 · realism 第 322 行。每格不只有一句要求，还有一件要交的东西。例如礼宾任务要交一家四口的旅行方案，客服要回复退货投诉，房产经纪要做销售手册。九个示例不是九个行业和所有职业的一一对应。" /></figure>
-<span>每格不只有一句要求，还有一件要交的东西 · realism</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_12&amp;step=252" title="新标签查看官网第 252 号事件（从 0 起）">step 252 · L322</a><span>预览约 <time class="recording">66:20</time> · 九个职业示例</span></div></header>
+<figure class="diagram" id="work-trace" title="讲义图 · step 252 · 每格不只有一句要求，还有一件要交的东西"><img src="assets/trace/cs336-12-s252.webp" width="1600" height="1019" alt="讲义图 · realism 第 322 行。每格不只有一句要求，还有一件要交的东西。例如礼宾任务要交一家四口的旅行方案，客服要回复退货投诉，房产经纪要做销售手册。九个示例不是九个行业和所有职业的一一对应。" /></figure>
+<span>每格不只有一句要求，还有一件要交的东西 · realism</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_12&amp;step=252" title="新标签查看官网第 252 号事件（从 0 起）">step 252 · L322</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=JpAxdTWQJxM&amp;t=3980" title="从 66:20 打开原片（新标签页，原站可能有声音）" aria-label="从 66:20 打开原片（新标签页，原站可能有声音）"><time>66:20</time></a> · 九个职业示例</span></div></header>
 <div>
 <h4 id="work-title">每格不只有一句要求，还有一件要交的东西</h4>
 <p>例如礼宾任务要交一家四口的旅行方案，客服要回复退货投诉，房产经纪要做销售手册。九个示例不是九个行业和所有职业的一一对应。</p>
@@ -1265,8 +1376,8 @@ OpenAI 做了 GDPval。按美国国内生产总值去看排名靠前的九个行
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="med-trace" title="讲义图 · step 256 · 类别、数据集和判卷办法是不同列"><img src="assets/slides.local/s256.webp" width="1600" height="633" alt="讲义图 · realism 第 327 行。类别、数据集和判卷办法是不同列。诊疗决策支持、写临床记录、患者沟通、研究辅助、行政工作都在分类中。下一列才是实现这些任务的数据集；再往右可以是确定性规则、模型或人工评价。" /></figure>
-<span>类别、数据集和判卷办法是不同列 · realism</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_12&amp;step=256" title="新标签查看官网第 256 号事件（从 0 起）">step 256 · L327</a><span>预览约 <time class="recording">67:30</time> · 临床任务到评价的横向流程</span></div></header>
+<figure class="diagram" id="med-trace" title="讲义图 · step 256 · 类别、数据集和判卷办法是不同列"><img src="assets/trace/cs336-12-s256.webp" width="1600" height="633" alt="讲义图 · realism 第 327 行。类别、数据集和判卷办法是不同列。诊疗决策支持、写临床记录、患者沟通、研究辅助、行政工作都在分类中。下一列才是实现这些任务的数据集；再往右可以是确定性规则、模型或人工评价。" /></figure>
+<span>类别、数据集和判卷办法是不同列 · realism</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_12&amp;step=256" title="新标签查看官网第 256 号事件（从 0 起）">step 256 · L327</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=JpAxdTWQJxM&amp;t=4050" title="从 67:30 打开原片（新标签页，原站可能有声音）" aria-label="从 67:30 打开原片（新标签页，原站可能有声音）"><time>67:30</time></a> · 临床任务到评价的横向流程</span></div></header>
 <div>
 <h4 id="med-title">类别、数据集和判卷办法是不同列</h4>
 <p>诊疗决策支持、写临床记录、患者沟通、研究辅助、行政工作都在分类中。下一列才是实现这些任务的数据集；再往右可以是确定性规则、模型或人工评价。</p>
@@ -1285,8 +1396,8 @@ OpenAI 做了 GDPval。按美国国内生产总值去看排名靠前的九个行
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="clio-trace" title="讲义图 · step 261 · 条的长度是分类统计，不是每一项任务做对多少"><img src="assets/slides.local/s261.webp" width="1600" height="1139" alt="讲义图 · realism 第 333 行。条的长度是分类统计，不是每一项任务做对多少。图中比较已有类别与 Clio 的分类，区分正确命中和误归类。软件开发、家庭作业、烹饪等是不同用途。能汇总用途，并不意味着原始对话可以公开。" /></figure>
-<span>条的长度是分类统计，不是每一项任务做对多少 · realism</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_12&amp;step=261" title="新标签查看官网第 261 号事件（从 0 起）">step 261 · L333</a><span>预览约 <time class="recording">68:10</time> · 按用途排列的条形图</span></div></header>
+<figure class="diagram" id="clio-trace" title="讲义图 · step 261 · 条的长度是分类统计，不是每一项任务做对多少"><img src="assets/trace/cs336-12-s261.webp" width="1600" height="1139" alt="讲义图 · realism 第 333 行。条的长度是分类统计，不是每一项任务做对多少。图中比较已有类别与 Clio 的分类，区分正确命中和误归类。软件开发、家庭作业、烹饪等是不同用途。能汇总用途，并不意味着原始对话可以公开。" /></figure>
+<span>条的长度是分类统计，不是每一项任务做对多少 · realism</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_12&amp;step=261" title="新标签查看官网第 261 号事件（从 0 起）">step 261 · L333</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=JpAxdTWQJxM&amp;t=4090" title="从 68:10 打开原片（新标签页，原站可能有声音）" aria-label="从 68:10 打开原片（新标签页，原站可能有声音）"><time>68:10</time></a> · 按用途排列的条形图</span></div></header>
 <div>
 <h4 id="clio-title">条的长度是分类统计，不是每一项任务做对多少</h4>
 <p>图中比较已有类别与 Clio 的分类，区分正确命中和误归类。软件开发、家庭作业、烹饪等是不同用途。能汇总用途，并不意味着原始对话可以公开。</p>
@@ -1305,8 +1416,8 @@ OpenAI 做了 GDPval。按美国国内生产总值去看排名靠前的九个行
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="overlap-trace" title="讲义选段 · step 270 · 从划分清楚的数据集到看不见的训练集"><img src="assets/slides.local/s270.webp" width="1600" height="407" alt="讲义选段 · validity 第 344 行。从划分清楚的数据集到看不见的训练集。要问的不只是“有没有一份同名的测试文件”，还包括题目、解析、改写前的网页等通路。这里接回 26 分钟的现场提问。" /></figure>
-<span>从划分清楚的数据集到看不见的训练集 · validity</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_12&amp;step=270" title="新标签查看官网第 270 号事件（从 0 起）">step 270 · L344</a><span>预览约 <time class="recording">69:30</time> · 训练测试重叠的几行</span></div></header>
+<figure class="diagram" id="overlap-trace" title="讲义选段 · step 270 · 从划分清楚的数据集到看不见的训练集"><img src="assets/trace/cs336-12-s270.webp" width="1600" height="407" alt="讲义选段 · validity 第 344 行。从划分清楚的数据集到看不见的训练集。要问的不只是“有没有一份同名的测试文件”，还包括题目、解析、改写前的网页等通路。这里接回 26 分钟的现场提问。" /></figure>
+<span>从划分清楚的数据集到看不见的训练集 · validity</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_12&amp;step=270" title="新标签查看官网第 270 号事件（从 0 起）">step 270 · L344</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=JpAxdTWQJxM&amp;t=4170" title="从 69:30 打开原片（新标签页，原站可能有声音）" aria-label="从 69:30 打开原片（新标签页，原站可能有声音）"><time>69:30</time></a> · 训练测试重叠的几行</span></div></header>
 <div>
 <h4 id="overlap-title">从划分清楚的数据集到看不见的训练集</h4>
 <p>要问的不只是“有没有一份同名的测试文件”，还包括题目、解析、改写前的网页等通路。这里接回 26 分钟的现场提问。</p>
@@ -1323,8 +1434,8 @@ OpenAI 做了 GDPval。按美国国内生产总值去看排名靠前的九个行
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="order-trace" title="讲义图 · step 273 · 对勾表示对数概率高，不是题答对了"><img src="assets/slides.local/s273.webp" width="1600" height="789" alt="讲义图 · validity 第 348 行。对勾表示对数概率高，不是题答对了。左列保留原顺序，右列换了末两道题。看的是给定前文后，下一段题目文字有多受模型青睐。若原顺序本来就按话题编排，这个推断会遇到麻烦。" /></figure>
-<span>对勾表示对数概率高，不是题答对了 · validity</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_12&amp;step=273" title="新标签查看官网第 273 号事件（从 0 起）">step 273 · L348</a><span>预览约 <time class="recording">70:20</time> · 两列相同问题、不同顺序</span></div></header>
+<figure class="diagram" id="order-trace" title="讲义图 · step 273 · 对勾表示对数概率高，不是题答对了"><img src="assets/trace/cs336-12-s273.webp" width="1600" height="789" alt="讲义图 · validity 第 348 行。对勾表示对数概率高，不是题答对了。左列保留原顺序，右列换了末两道题。看的是给定前文后，下一段题目文字有多受模型青睐。若原顺序本来就按话题编排，这个推断会遇到麻烦。" /></figure>
+<span>对勾表示对数概率高，不是题答对了 · validity</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_12&amp;step=273" title="新标签查看官网第 273 号事件（从 0 起）">step 273 · L348</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=JpAxdTWQJxM&amp;t=4220" title="从 70:20 打开原片（新标签页，原站可能有声音）" aria-label="从 70:20 打开原片（新标签页，原站可能有声音）"><time>70:20</time></a> · 两列相同问题、不同顺序</span></div></header>
 <div>
 <h4 id="order-title">对勾表示对数概率高，不是题答对了</h4>
 <p>左列保留原顺序，右列换了末两道题。看的是给定前文后，下一段题目文字有多受模型青睐。若原顺序本来就按话题编排，这个推断会遇到麻烦。</p>
@@ -1343,8 +1454,8 @@ OpenAI 做了 GDPval。按美国国内生产总值去看排名靠前的九个行
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="disclose-trace" title="讲义选段 · step 275 · 置信区间是类比，不是去污染手段"><img src="assets/slides.local/s275.webp" width="1600" height="301" alt="讲义选段 · validity 第 351 行。置信区间是类比，不是去污染手段。想让披露重叠像交代估计可靠性一样平常。前者关心模型可能读过什么，后者关心换一批样本时数值会怎样波动。" /></figure>
-<span>置信区间是类比，不是去污染手段 · validity</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_12&amp;step=275" title="新标签查看官网第 275 号事件（从 0 起）">step 275 · L351</a><span>预览约 <time class="recording">70:50</time> · 报告惯例与提供者这两行</span></div></header>
+<figure class="diagram" id="disclose-trace" title="讲义选段 · step 275 · 置信区间是类比，不是去污染手段"><img src="assets/trace/cs336-12-s275.webp" width="1600" height="301" alt="讲义选段 · validity 第 351 行。置信区间是类比，不是去污染手段。想让披露重叠像交代估计可靠性一样平常。前者关心模型可能读过什么，后者关心换一批样本时数值会怎样波动。" /></figure>
+<span>置信区间是类比，不是去污染手段 · validity</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_12&amp;step=275" title="新标签查看官网第 275 号事件（从 0 起）">step 275 · L351</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=JpAxdTWQJxM&amp;t=4250" title="从 70:50 打开原片（新标签页，原站可能有声音）" aria-label="从 70:50 打开原片（新标签页，原站可能有声音）"><time>70:50</time></a> · 报告惯例与提供者这两行</span></div></header>
 <div>
 <h4 id="disclose-title">置信区间是类比，不是去污染手段</h4>
 <p>想让披露重叠像交代估计可靠性一样平常。前者关心模型可能读过什么，后者关心换一批样本时数值会怎样波动。</p>
@@ -1363,8 +1474,8 @@ OpenAI 做了 GDPval。按美国国内生产总值去看排名靠前的九个行
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="fresh-trace" title="讲义选段 · step 278 · 日期新的是这一份发布物"><img src="assets/slides.local/s278.webp" width="1600" height="301" alt="讲义选段 · validity 第 355 行。日期新的是这一份发布物。有复制或派生关系时，首次公开原件的时间才可能早得多。71:33.570–71:46.520 字幕把项目名写作 UncheeatableEval，按讲义校名；另一个词作 archive，不据此断定论文平台。" /></figure>
-<span>日期新的是这一份发布物 · validity</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_12&amp;step=278" title="新标签查看官网第 278 号事件（从 0 起）">step 278 · L355</a><span>预览约 <time class="recording">71:50</time> · 更新题库和时间戳警告</span></div></header>
+<figure class="diagram" id="fresh-trace" title="讲义选段 · step 278 · 日期新的是这一份发布物"><img src="assets/trace/cs336-12-s278.webp" width="1600" height="301" alt="讲义选段 · validity 第 355 行。日期新的是这一份发布物。有复制或派生关系时，首次公开原件的时间才可能早得多。71:33.570–71:46.520 字幕把项目名写作 UncheeatableEval，按讲义校名；另一个词作 archive，不据此断定论文平台。" /></figure>
+<span>日期新的是这一份发布物 · validity</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_12&amp;step=278" title="新标签查看官网第 278 号事件（从 0 起）">step 278 · L355</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=JpAxdTWQJxM&amp;t=4310" title="从 71:50 打开原片（新标签页，原站可能有声音）" aria-label="从 71:50 打开原片（新标签页，原站可能有声音）"><time>71:50</time></a> · 更新题库和时间戳警告</span></div></header>
 <div>
 <h4 id="fresh-title">日期新的是这一份发布物</h4>
 <p>有复制或派生关系时，首次公开原件的时间才可能早得多。71:33.570–71:46.520 字幕把项目名写作 UncheeatableEval，按讲义校名；另一个词作 archive，不据此断定论文平台。</p>
@@ -1383,8 +1494,8 @@ OpenAI 做了 GDPval。按美国国内生产总值去看排名靠前的九个行
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="private-trace" title="讲义选段 · step 281 · 为什么这个办法特别适合困惑度？"><img src="assets/slides.local/s281.webp" width="1600" height="354" alt="讲义选段 · validity 第 359 行。为什么这个办法特别适合困惑度？。评预测概率不必先给每一段私稿配一道带标准答案的问题。但“没有公开”和“从没进入这个模型的训练流程”仍是两个条件。" /></figure>
-<span>为什么这个办法特别适合困惑度？ · validity</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_12&amp;step=281" title="新标签查看官网第 281 号事件（从 0 起）">step 281 · L359</a><span>预览约 <time class="recording">72:40</time> · 内部代码和个人文字</span></div></header>
+<figure class="diagram" id="private-trace" title="讲义选段 · step 281 · 为什么这个办法特别适合困惑度？"><img src="assets/trace/cs336-12-s281.webp" width="1600" height="354" alt="讲义选段 · validity 第 359 行。为什么这个办法特别适合困惑度？。评预测概率不必先给每一段私稿配一道带标准答案的问题。但“没有公开”和“从没进入这个模型的训练流程”仍是两个条件。" /></figure>
+<span>为什么这个办法特别适合困惑度？ · validity</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_12&amp;step=281" title="新标签查看官网第 281 号事件（从 0 起）">step 281 · L359</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=JpAxdTWQJxM&amp;t=4360" title="从 72:40 打开原片（新标签页，原站可能有声音）" aria-label="从 72:40 打开原片（新标签页，原站可能有声音）"><time>72:40</time></a> · 内部代码和个人文字</span></div></header>
 <div>
 <h4 id="private-title">为什么这个办法特别适合困惑度？</h4>
 <p>评预测概率不必先给每一段私稿配一道带标准答案的问题。但“没有公开”和“从没进入这个模型的训练流程”仍是两个条件。</p>
@@ -1403,8 +1514,8 @@ OpenAI 做了 GDPval。按美国国内生产总值去看排名靠前的九个行
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="verified-trace" title="讲义选段 · step 284 · 版本名是题目和测试可能变动的信号"><img src="assets/slides.local/s284.webp" width="1600" height="301" alt="讲义选段 · validity 第 363 行。版本名是题目和测试可能变动的信号。第一条是 SWE-bench Verified，下一条是清理多个基准的 Platinum 工作。换了一批题或换了标准，就要先确认结果还可不可以直接比较。" /></figure>
-<span>版本名是题目和测试可能变动的信号 · validity</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_12&amp;step=284" title="新标签查看官网第 284 号事件（从 0 起）">step 284 · L363</a><span>预览约 <time class="recording">73:30</time> · 修订版与清理工作的入口</span></div></header>
+<figure class="diagram" id="verified-trace" title="讲义选段 · step 284 · 版本名是题目和测试可能变动的信号"><img src="assets/trace/cs336-12-s284.webp" width="1600" height="301" alt="讲义选段 · validity 第 363 行。版本名是题目和测试可能变动的信号。第一条是 SWE-bench Verified，下一条是清理多个基准的 Platinum 工作。换了一批题或换了标准，就要先确认结果还可不可以直接比较。" /></figure>
+<span>版本名是题目和测试可能变动的信号 · validity</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_12&amp;step=284" title="新标签查看官网第 284 号事件（从 0 起）">step 284 · L363</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=JpAxdTWQJxM&amp;t=4410" title="从 73:30 打开原片（新标签页，原站可能有声音）" aria-label="从 73:30 打开原片（新标签页，原站可能有声音）"><time>73:30</time></a> · 修订版与清理工作的入口</span></div></header>
 <div>
 <h4 id="verified-title">版本名是题目和测试可能变动的信号</h4>
 <p>第一条是 SWE-bench Verified，下一条是清理多个基准的 Platinum 工作。换了一批题或换了标准，就要先确认结果还可不可以直接比较。</p>
@@ -1419,8 +1530,8 @@ GSM8K、MMLU 等也有人重新仔细查。看着看着才发现，等等，这�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="bad-items-trace" title="讲义图 · step 286 · “看不出来”不能记成“没有穿”"><img src="assets/slides.local/s286.webp" width="1600" height="898" alt="讲义图 · validity 第 365 行。“看不出来”不能记成“没有穿”。右下角要求根据曲线作答却缺方程；左下角看不清脚。另两例分别是标签与题意不合、同一段里给了彼此矛盾的栏位数。模型错、标签错、题目无解要分开记。" /></figure>
-<span>“看不出来”不能记成“没有穿” · validity</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_12&amp;step=286" title="新标签查看官网第 286 号事件（从 0 起）">step 286 · L365</a><span>预览约 <time class="recording">73:50</time> · 两行四个坏题</span></div></header>
+<figure class="diagram" id="bad-items-trace" title="讲义图 · step 286 · “看不出来”不能记成“没有穿”"><img src="assets/trace/cs336-12-s286.webp" width="1600" height="898" alt="讲义图 · validity 第 365 行。“看不出来”不能记成“没有穿”。右下角要求根据曲线作答却缺方程；左下角看不清脚。另两例分别是标签与题意不合、同一段里给了彼此矛盾的栏位数。模型错、标签错、题目无解要分开记。" /></figure>
+<span>“看不出来”不能记成“没有穿” · validity</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_12&amp;step=286" title="新标签查看官网第 286 号事件（从 0 起）">step 286 · L365</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=JpAxdTWQJxM&amp;t=4430" title="从 73:50 打开原片（新标签页，原站可能有声音）" aria-label="从 73:50 打开原片（新标签页，原站可能有声音）"><time>73:50</time></a> · 两行四个坏题</span></div></header>
 <div>
 <h4 id="bad-items-title">“看不出来”不能记成“没有穿”</h4>
 <p>右下角要求根据曲线作答却缺方程；左下角看不清脚。另两例分别是标签与题意不合、同一段里给了彼此矛盾的栏位数。模型错、标签错、题目无解要分开记。</p>
@@ -1433,8 +1544,8 @@ GSM8K、MMLU 等也有人重新仔细查。看着看着才发现，等等，这�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="cleaned-trace" title="讲义图 · step 287 · 末行问的是原先的错误里有多少归到题库"><img src="assets/slides.local/s287.webp" width="1600" height="588" alt="讲义图 · validity 第 366 行。末行问的是原先的错误里有多少归到题库。上面两行是原集、清理后平均错误数。不同列掉下来的幅度不同；末行不是模型准确率，也不能把清理前后的变化说成训练进步。" /></figure>
-<span>末行问的是原先的错误里有多少归到题库 · validity</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_12&amp;step=287" title="新标签查看官网第 287 号事件（从 0 起）">step 287 · L366</a><span>预览约 <time class="recording">74:20</time> · 清理前后的错误数表</span></div></header>
+<figure class="diagram" id="cleaned-trace" title="讲义图 · step 287 · 末行问的是原先的错误里有多少归到题库"><img src="assets/trace/cs336-12-s287.webp" width="1600" height="588" alt="讲义图 · validity 第 366 行。末行问的是原先的错误里有多少归到题库。上面两行是原集、清理后平均错误数。不同列掉下来的幅度不同；末行不是模型准确率，也不能把清理前后的变化说成训练进步。" /></figure>
+<span>末行问的是原先的错误里有多少归到题库 · validity</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_12&amp;step=287" title="新标签查看官网第 287 号事件（从 0 起）">step 287 · L366</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=JpAxdTWQJxM&amp;t=4460" title="从 74:20 打开原片（新标签页，原站可能有声音）" aria-label="从 74:20 打开原片（新标签页，原站可能有声音）"><time>74:20</time></a> · 清理前后的错误数表</span></div></header>
 <div>
 <h4 id="cleaned-title">末行问的是原先的错误里有多少归到题库</h4>
 <p>上面两行是原集、清理后平均错误数。不同列掉下来的幅度不同；末行不是模型准确率，也不能把清理前后的变化说成训练进步。</p>
@@ -1453,8 +1564,8 @@ GSM8K、MMLU 等也有人重新仔细查。看着看着才发现，等等，这�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="audit-trace" title="讲义选段 · step 288 · 末态正确，不等于应做的核验和解释都做了"><img src="assets/slides.local/s288.webp" width="1600" height="301" alt="讲义选段 · validity 第 367 行。末态正确，不等于应做的核验和解释都做了。一个判定可能只检查数据库应当没变，没检查是否读过政策、是否对用户作了必要回答。下一个事件提到 Docent，用轨迹而不只是最终分数去追问。" /></figure>
-<span>末态正确，不等于应做的核验和解释都做了 · validity</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_12&amp;step=288" title="新标签查看官网第 288 号事件（从 0 起）">step 288 · L367</a><span>预览约 <time class="recording">75:10</time> · 成绩下方的测试与轨迹提示</span></div></header>
+<figure class="diagram" id="audit-trace" title="讲义选段 · step 288 · 末态正确，不等于应做的核验和解释都做了"><img src="assets/trace/cs336-12-s288.webp" width="1600" height="301" alt="讲义选段 · validity 第 367 行。末态正确，不等于应做的核验和解释都做了。一个判定可能只检查数据库应当没变，没检查是否读过政策、是否对用户作了必要回答。下一个事件提到 Docent，用轨迹而不只是最终分数去追问。" /></figure>
+<span>末态正确，不等于应做的核验和解释都做了 · validity</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_12&amp;step=288" title="新标签查看官网第 288 号事件（从 0 起）">step 288 · L367</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=JpAxdTWQJxM&amp;t=4510" title="从 75:10 打开原片（新标签页，原站可能有声音）" aria-label="从 75:10 打开原片（新标签页，原站可能有声音）"><time>75:10</time></a> · 成绩下方的测试与轨迹提示</span></div></header>
 <div>
 <h4 id="audit-title">末态正确，不等于应做的核验和解释都做了</h4>
 <p>一个判定可能只检查数据库应当没变，没检查是否读过政策、是否对用户作了必要回答。下一个事件提到 Docent，用轨迹而不只是最终分数去追问。</p>
@@ -1477,8 +1588,8 @@ GSM8K、MMLU 等也有人重新仔细查。看着看着才发现，等等，这�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="purpose-trace" title="讲义选段 · step 298 · 把读者换掉，需要的证据也会换"><img src="assets/slides.local/s298.webp" width="1600" height="672" alt="讲义选段 · how_to_think_about_evaluation 第 377 行。把读者换掉，需要的证据也会换。用户采购、研究能力、分析利弊、给开发者反馈，四件事分别在问实用性、潜在能力、实际影响和下一次该改什么。" /></figure>
-<span>把读者换掉，需要的证据也会换 · how_to_think_about_evaluation</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_12&amp;step=298" title="新标签查看官网第 298 号事件（从 0 起）">step 298 · L377</a><span>预览约 <time class="recording">76:20</time> · 依次列出的评价目的</span></div></header>
+<figure class="diagram" id="purpose-trace" title="讲义选段 · step 298 · 把读者换掉，需要的证据也会换"><img src="assets/trace/cs336-12-s298.webp" width="1600" height="672" alt="讲义选段 · how_to_think_about_evaluation 第 377 行。把读者换掉，需要的证据也会换。用户采购、研究能力、分析利弊、给开发者反馈，四件事分别在问实用性、潜在能力、实际影响和下一次该改什么。" /></figure>
+<span>把读者换掉，需要的证据也会换 · how_to_think_about_evaluation</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_12&amp;step=298" title="新标签查看官网第 298 号事件（从 0 起）">step 298 · L377</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=JpAxdTWQJxM&amp;t=4580" title="从 76:20 打开原片（新标签页，原站可能有声音）" aria-label="从 76:20 打开原片（新标签页，原站可能有声音）"><time>76:20</time></a> · 依次列出的评价目的</span></div></header>
 <div>
 <h4 id="purpose-title">把读者换掉，需要的证据也会换</h4>
 <p>用户采购、研究能力、分析利弊、给开发者反馈，四件事分别在问实用性、潜在能力、实际影响和下一次该改什么。</p>
@@ -1497,8 +1608,8 @@ GSM8K、MMLU 等也有人重新仔细查。看着看着才发现，等等，这�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="speedrun-trace" title="讲义图 · step 304 · 把终点钉在同一验证损失"><img src="assets/slides.local/s304.webp" width="1600" height="1182" alt="讲义图 · how_to_think_about_evaluation 第 385 行。把终点钉在同一验证损失。这里反过来把数据和目标定住，问多快能到。配图还提到达到目标消耗的词元数减少；省词元和省墙钟时间不是同一个数，不能互相替换。" /></figure>
-<span>把终点钉在同一验证损失 · how_to_think_about_evaluation</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_12&amp;step=304" title="新标签查看官网第 304 号事件（从 0 起）">step 304 · L385</a><span>预览约 <time class="recording">77:10</time> · 黑底的 nanoGPT 竞速介绍</span></div></header>
+<figure class="diagram" id="speedrun-trace" title="讲义图 · step 304 · 把终点钉在同一验证损失"><img src="assets/trace/cs336-12-s304.webp" width="1600" height="1182" alt="讲义图 · how_to_think_about_evaluation 第 385 行。把终点钉在同一验证损失。这里反过来把数据和目标定住，问多快能到。配图还提到达到目标消耗的词元数减少；省词元和省墙钟时间不是同一个数，不能互相替换。" /></figure>
+<span>把终点钉在同一验证损失 · how_to_think_about_evaluation</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_12&amp;step=304" title="新标签查看官网第 304 号事件（从 0 起）">step 304 · L385</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=JpAxdTWQJxM&amp;t=4630" title="从 77:10 打开原片（新标签页，原站可能有声音）" aria-label="从 77:10 打开原片（新标签页，原站可能有声音）"><time>77:10</time></a> · 黑底的 nanoGPT 竞速介绍</span></div></header>
 <div>
 <h4 id="speedrun-title">把终点钉在同一验证损失</h4>
 <p>这里反过来把数据和目标定住，问多快能到。配图还提到达到目标消耗的词元数减少；省词元和省墙钟时间不是同一个数，不能互相替换。</p>
@@ -1517,8 +1628,8 @@ GSM8K、MMLU 等也有人重新仔细查。看着看着才发现，等等，这�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="takeaways-trace" title="讲义选段 · step 312 · 先定问题，再定允许变化的部分"><img src="assets/slides.local/s312.webp" width="1600" height="460" alt="讲义选段 · main 第 30 行。先定问题，再定允许变化的部分。最后几行要求说清比较的是方法、模型还是智能体。要一份评测既难、又代表真实使用、还经得起污染和评分质量方面的追问，常常得做取舍。" /></figure>
-<span>先定问题，再定允许变化的部分 · main</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_12&amp;step=312" title="新标签查看官网第 312 号事件（从 0 起）">step 312 · L30</a><span>预览约 <time class="recording">78:10</time> · 回到主函数的收尾几行</span></div></header>
+<figure class="diagram" id="takeaways-trace" title="讲义选段 · step 312 · 先定问题，再定允许变化的部分"><img src="assets/trace/cs336-12-s312.webp" width="1600" height="460" alt="讲义选段 · main 第 30 行。先定问题，再定允许变化的部分。最后几行要求说清比较的是方法、模型还是智能体。要一份评测既难、又代表真实使用、还经得起污染和评分质量方面的追问，常常得做取舍。" /></figure>
+<span>先定问题，再定允许变化的部分 · main</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_12&amp;step=312" title="新标签查看官网第 312 号事件（从 0 起）">step 312 · L30</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=JpAxdTWQJxM&amp;t=4690" title="从 78:10 打开原片（新标签页，原站可能有声音）" aria-label="从 78:10 打开原片（新标签页，原站可能有声音）"><time>78:10</time></a> · 回到主函数的收尾几行</span></div></header>
 <div>
 <h4 id="takeaways-title">先定问题，再定允许变化的部分</h4>
 <p>最后几行要求说清比较的是方法、模型还是智能体。要一份评测既难、又代表真实使用、还经得起污染和评分质量方面的追问，常常得做取舍。</p>
@@ -1590,5 +1701,5 @@ GSM8K、MMLU 等也有人重新仔细查。看着看着才发现，等等，这�
 
 - Percy Liang，[Stanford CS336 Spring 2026 课表](https://cs336.stanford.edu/)，5 月 6 日第 12 讲 *Evaluation*。Stanford Online 5 月 19 日发布，JpAxdTWQJxM，78:34。按 en-US 字幕的 1,376 个条目顺序自主译述，合并口头重复；两处明确标为不可辨，其他转写疑点按上下文单列。没有听校原音。
 - [学校可执行讲义](https://cs336.stanford.edu/lectures/?trace=lecture_12)及固定仓库 [Python 原文](https://github.com/stanford-cs336/lectures/blob/de53a9f979a6ee35f7d13a5e1aadee5ea1afc58e/lecture_12.py)、[313 个事件](https://github.com/stanford-cs336/lectures/blob/de53a9f979a6ee35f7d13a5e1aadee5ea1afc58e/var/traces/lecture_12.json)，固定版本为 2026 年 9 月 12 日学期后快照。原站事件序列与该版本一致。局部图标明事件及源码行，文字图按原输出重排，黄色标出所选事件，邻行仅供对照。图表取自讲义所引原件，step 177、180、238 隐去操作及有害请求细节。后来的快照不等同于录像当天的完整屏幕。
-- 画面定位用官方播放器 320 × 180 预览，约每 10 秒一幅，取片长内可辨内容。只能对照主题、图形和部分界面，不能借预览确定全部小字或精确换屏时间。未复制录像；未确认课堂、字幕、课件和所引图表的完整转载授权。英文原件仅供本机个人对照，公开版保留中文译注和官网定位。
+- 画面定位用官方播放器 320 × 180 预览，约每 10 秒一幅，取片长内可辨内容。只能对照主题、图形和部分界面，不能借预览确定全部小字或精确换屏时间。课堂截图取自 Stanford Online 本讲原片中打开的 LLM Stats，遮盖浏览器个人标识。讲义事件、课堂榜单和论文分别定位，网站不保存或播放整部录像。
 - **编者校读**　Yubo Wang 等，[MMLU-Pro](https://arxiv.org/pdf/2406.01574v6#page=1)，摘要、图 1；David Rein 等，[GPQA](https://arxiv.org/pdf/2311.12022v1#page=3)，图 1、表 2、§2.3；Yuxuan Zhu 等，[Establishing Best Practices for Building Rigorous Agentic Benchmarks](https://arxiv.org/pdf/2507.02825v5#page=27)，附录 E.1–E.2。只用相应部分分清课堂口述、原图和论文条件，不把学期后的网页当成课堂实测。

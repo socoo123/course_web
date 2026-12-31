@@ -2,8 +2,8 @@
 title: 并行训练（一）· 课堂译述
 source: Percy Liang · Stanford CS336 · Spring 2026 · Lecture 7 Parallelism · 4 月 20 日
 video: Stanford Online · SzpOcwdIL0Y · 81:02
-license: 课堂、字幕和讲义未确认公开复制或全文翻译授权。中文按讲述次序自主译述，原件图仅供本地自学。
-status: 逐段整理译稿，非逐字翻译。讲述按 1,312 条英文字幕定位，另有每 10 秒一次的公开视频预览。未核音。
+license: 中文为课堂译述，非逐字翻译。录像与字幕来自 Stanford Online；课程讲义和所引图表归各自权利人。
+status: 逐段整理译稿，非逐字翻译。讲述按 1,312 条英文字幕定位，另有每 10 秒一次的公开视频预览与原片输出截图。未核音。
 ---
 
 # 并行训练（一）· 课堂译述
@@ -17,9 +17,8 @@ main > .max-w-prose:has(.rag-ppt) {max-width:54rem}
 .reading .rag-pair .study-figure {margin:0}
 .reading .rag-pair .figure-open img {width:100%; height:auto; max-height:none; border:1px solid rgb(var(--line)); border-radius:6px}
 .rag-pair .figure-open:focus-visible {outline:2px solid rgb(var(--course)); outline-offset:3px}
-.rag-pair .figure-open > span, .rag-pair .study-figure:has(img[src^="assets/slides.local/"]) {display:none}
-.rag-pair header:has(.figure-open img:not([src^="assets/slides.local/"])) > span {display:none}
-.rag-pair header:has(.figure-open img:not([src^="assets/slides.local/"])) > div::after {content:"点图放大"; margin-left:auto; color:rgb(var(--course))}
+.rag-pair .figure-open > span, .rag-pair header:has(.figure-open) > span {display:none}
+.rag-pair header:has(.figure-open) > div::after {content:"点图放大"; margin-left:auto; color:rgb(var(--course))}
 .reading .rag-pair > div,
 .reading .rag-ppt .slide-copy > :not(.rag-pair) {margin-block:0; padding:.45em 1em; border-inline-start:3px solid rgb(var(--course) / .6); background:rgb(var(--course) / .05)}
 .reading .rag-pair > div {padding-top:.75em}
@@ -40,8 +39,8 @@ main > .max-w-prose:has(.rag-ppt) {max-width:54rem}
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="node-trace" title="Trace 4 · 别只看一个紫框，顺着粉色线走出去"><img src="assets/slides.local/s004.webp" width="1600" height="1003" alt="第 4 号事件，main 第 23 行。别只看一个紫框，顺着粉色线走出去。每一列都是一张卡。SM 旁边有寄存器和片上存储，几组 SM 共用下面的 L2 和显存。卡底下接 NVLink，经过 NVSwitch 才通到别的卡。图上画四列是示意，不是每台机器的规格。" /></figure>
-<span>别只看一个紫框，顺着粉色线走出去 · main</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_07&amp;step=4" title="在新标签打开斯坦福讲义的零基事件 4">Trace 4 · L23</a><span>预览约 <time class="recording">00:40</time> · 节点全图</span></div></header>
+<figure class="diagram" id="node-trace" title="Trace 4 · 别只看一个紫框，顺着粉色线走出去"><img src="assets/trace/cs336-07-s004.webp" width="1600" height="1003" alt="第 4 号事件，main 第 23 行。别只看一个紫框，顺着粉色线走出去。每一列都是一张卡。SM 旁边有寄存器和片上存储，几组 SM 共用下面的 L2 和显存。卡底下接 NVLink，经过 NVSwitch 才通到别的卡。图上画四列是示意，不是每台机器的规格。" /></figure>
+<span>别只看一个紫框，顺着粉色线走出去 · main</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_07&amp;step=4" title="在新标签打开斯坦福讲义的零基事件 4">Trace 4 · L23</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=SzpOcwdIL0Y&amp;t=40" title="从 00:40 打开原片（新标签页，原站可能有声音）" aria-label="从 00:40 打开原片（新标签页，原站可能有声音）"><time>00:40</time></a> · 节点全图</span></div></header>
 <div>
 <h4 id="node-title">别只看一个紫框，顺着粉色线走出去</h4>
 <p>每一列都是一张卡。SM 旁边有寄存器和片上存储，几组 SM 共用下面的 L2 和显存。卡底下接 NVLink，经过 NVSwitch 才通到别的卡。图上画四列是示意，不是每台机器的规格。</p>
@@ -50,7 +49,7 @@ main > .max-w-prose:has(.rag-ppt) {max-width:54rem}
 </div>
 </section>
 
-> **读图**　下文沿 Liang 的讲述译述。小节时间对应发言；“预览约”只表示那一帧看得见同一张图、同一段程序或输出窗口，不表示恰好执行了黄色行。点 Trace 编号可到学校的可单步讲义，编号从 0 数。大图按讲义原图、源码行与事件记录排印，不是录像截图；图下小字和标为编者注的段落是补充说明。
+> **读图**　下文沿 Liang 的讲述译述。小节时间对应发言；“预览约”只表示那一帧看得见同一张图、同一段程序或输出窗口，不表示恰好执行了黄色行。点 Trace 编号可到学校的可单步讲义，编号从 0 数。有 Trace 号的图按讲义原图、源码行与事件记录排印；“课堂截图”保留了当时的输出窗口。图下小字和标为编者注的段落是补充说明。
 
 ### 01:12–03:17　算术单元等的究竟是什么？
 
@@ -62,8 +61,8 @@ main > .max-w-prose:has(.rag-ppt) {max-width:54rem}
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="distance-trace" title="Trace 11 · 同一张卡、同一台机器、不同机器"><img src="assets/slides.local/s011.webp" width="1600" height="404" alt="第 11 号事件，main 第 32 行。同一张卡、同一台机器、不同机器。从上到下扩大的是取数据的范围。列表把不同系统画成一条层次，是用来问“这个值现在离谁最远”，不能由层次名推出某一台机器的实际吞吐。" /></figure>
-<span>同一张卡、同一台机器、不同机器 · main</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_07&amp;step=11" title="在新标签打开斯坦福讲义的零基事件 11">Trace 11 · L32</a><span>预览约 <time class="recording">02:40</time> · 层次列表</span></div></header>
+<figure class="diagram" id="distance-trace" title="Trace 11 · 同一张卡、同一台机器、不同机器"><img src="assets/trace/cs336-07-s011.webp" width="1600" height="404" alt="第 11 号事件，main 第 32 行。同一张卡、同一台机器、不同机器。从上到下扩大的是取数据的范围。列表把不同系统画成一条层次，是用来问“这个值现在离谁最远”，不能由层次名推出某一台机器的实际吞吐。" /></figure>
+<span>同一张卡、同一台机器、不同机器 · main</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_07&amp;step=11" title="在新标签打开斯坦福讲义的零基事件 11">Trace 11 · L32</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=SzpOcwdIL0Y&amp;t=160" title="从 02:40 打开原片（新标签页，原站可能有声音）" aria-label="从 02:40 打开原片（新标签页，原站可能有声音）"><time>02:40</time></a> · 层次列表</span></div></header>
 <div>
 <h4 id="distance-title">同一张卡、同一台机器、不同机器</h4>
 <p>从上到下扩大的是取数据的范围。列表把不同系统画成一条层次，是用来问“这个值现在离谁最远”，不能由层次名推出某一台机器的实际吞吐。</p>
@@ -84,8 +83,8 @@ main > .max-w-prose:has(.rag-ppt) {max-width:54rem}
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="capacity-trace" title="Trace 16 · 容量不足和计算不足是两种限制"><img src="assets/slides.local/s016.webp" width="1600" height="404" alt="第 16 号事件，main 第 39 行。容量不足和计算不足是两种限制。只切输入批次，通常能分摊前后向，却仍可能让每卡存一份完整模型。先判断装不下的是哪一项，才能知道这样切有没有用。" /></figure>
-<span>容量不足和计算不足是两种限制 · main</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_07&amp;step=16" title="在新标签打开斯坦福讲义的零基事件 16">Trace 16 · L39</a><span>预览约 <time class="recording">03:50</time> · 两个动机</span></div></header>
+<figure class="diagram" id="capacity-trace" title="Trace 16 · 容量不足和计算不足是两种限制"><img src="assets/trace/cs336-07-s016.webp" width="1600" height="404" alt="第 16 号事件，main 第 39 行。容量不足和计算不足是两种限制。只切输入批次，通常能分摊前后向，却仍可能让每卡存一份完整模型。先判断装不下的是哪一项，才能知道这样切有没有用。" /></figure>
+<span>容量不足和计算不足是两种限制 · main</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_07&amp;step=16" title="在新标签打开斯坦福讲义的零基事件 16">Trace 16 · L39</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=SzpOcwdIL0Y&amp;t=230" title="从 03:50 打开原片（新标签页，原站可能有声音）" aria-label="从 03:50 打开原片（新标签页，原站可能有声音）"><time>03:50</time></a> · 两个动机</span></div></header>
 <div>
 <h4 id="capacity-title">容量不足和计算不足是两种限制</h4>
 <p>只切输入批次，通常能分摊前后向，却仍可能让每卡存一份完整模型。先判断装不下的是哪一项，才能知道这样切有没有用。</p>
@@ -104,8 +103,8 @@ main > .max-w-prose:has(.rag-ppt) {max-width:54rem}
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="two-runs-trace" title="Trace 17 · 左边看控制流，另开一份输出看各 rank"><img src="assets/slides.local/s017.webp" width="1600" height="404" alt="第 17 号事件，main 第 43 行。左边看控制流，另开一份输出看各 rank。链接通向另外一次执行保存的 stdout。单步路径只调用 rank 0，并临时把分布式函数换成空操作。下文绿栏的 inspect 才是事件记录；标有 stdout 的绿栏始终来自另一份多进程输出。" /></figure>
-<span>左边看控制流，另开一份输出看各 rank · main</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_07&amp;step=17" title="在新标签打开斯坦福讲义的零基事件 17">Trace 17 · L43</a><span>预览约 <time class="recording">04:40</time> · 输出入口</span></div></header>
+<figure class="diagram" id="two-runs-trace" title="Trace 17 · 左边看控制流，另开一份输出看各 rank"><img src="assets/trace/cs336-07-s017.webp" width="1600" height="404" alt="第 17 号事件，main 第 43 行。左边看控制流，另开一份输出看各 rank。链接通向另外一次执行保存的 stdout。单步路径只调用 rank 0，并临时把分布式函数换成空操作。下文绿栏的 inspect 才是事件记录；标有 stdout 的绿栏始终来自另一份多进程输出。" /></figure>
+<span>左边看控制流，另开一份输出看各 rank · main</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_07&amp;step=17" title="在新标签打开斯坦福讲义的零基事件 17">Trace 17 · L43</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=SzpOcwdIL0Y&amp;t=280" title="从 04:40 打开原片（新标签页，原站可能有声音）" aria-label="从 04:40 打开原片（新标签页，原站可能有声音）"><time>04:40</time></a> · 输出入口</span></div></header>
 <div>
 <h4 id="two-runs-title">左边看控制流，另开一份输出看各 rank</h4>
 <p>链接通向另外一次执行保存的 stdout。单步路径只调用 rank 0，并临时把分布式函数换成空操作。下文绿栏的 inspect 才是事件记录；标有 stdout 的绿栏始终来自另一份多进程输出。</p>
@@ -128,8 +127,8 @@ main > .max-w-prose:has(.rag-ppt) {max-width:54rem}
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="rank-trace" title="Trace 26 · 四个编号从 0 开始，世界大小却是 4"><img src="assets/slides.local/s026.webp" width="1600" height="374" alt="第 26 号事件，collective_operations 第 82 行。四个编号从 0 开始，世界大小却是 4。这里采用一进程一张卡的约定。更一般地，rank 是进程在通信组里的位置，不是机箱插槽号；给硬件重新分配进程，不会改变某个组内编号的含义。" /></figure>
-<span>四个编号从 0 开始，世界大小却是 4 · collective_operations</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_07&amp;step=26" title="在新标签打开斯坦福讲义的零基事件 26">Trace 26 · L82</a><span>预览约 <time class="recording">06:50</time> · 四个蓝框</span></div></header>
+<figure class="diagram" id="rank-trace" title="Trace 26 · 四个编号从 0 开始，世界大小却是 4"><img src="assets/trace/cs336-07-s026.webp" width="1600" height="374" alt="第 26 号事件，collective_operations 第 82 行。四个编号从 0 开始，世界大小却是 4。这里采用一进程一张卡的约定。更一般地，rank 是进程在通信组里的位置，不是机箱插槽号；给硬件重新分配进程，不会改变某个组内编号的含义。" /></figure>
+<span>四个编号从 0 开始，世界大小却是 4 · collective_operations</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_07&amp;step=26" title="在新标签打开斯坦福讲义的零基事件 26">Trace 26 · L82</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=SzpOcwdIL0Y&amp;t=410" title="从 06:50 打开原片（新标签页，原站可能有声音）" aria-label="从 06:50 打开原片（新标签页，原站可能有声音）"><time>06:50</time></a> · 四个蓝框</span></div></header>
 <div>
 <h4 id="rank-title">四个编号从 0 开始，世界大小却是 4</h4>
 <p>这里采用一进程一张卡的约定。更一般地，rank 是进程在通信组里的位置，不是机箱插槽号；给硬件重新分配进程，不会改变某个组内编号的含义。</p>
@@ -148,8 +147,8 @@ main > .max-w-prose:has(.rag-ppt) {max-width:54rem}
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="broadcast-trace" title="Trace 38 · 发出去的是整行"><img src="assets/slides.local/s038.webp" width="1600" height="560" alt="第 38 号事件，collective_operations 第 99 行。发出去的是整行。最上面只有 rank 0 提供输入。下面四行的每一行仍然有四个数，连源自己也保留这一行。在这个例子里，复制并没有减少任何一个接收者所需的存储。" /></figure>
-<span>发出去的是整行 · collective_operations</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_07&amp;step=38" title="在新标签打开斯坦福讲义的零基事件 38">Trace 38 · L99</a><span>预览约 <time class="recording">08:50</time> · 四份相同的输出</span></div></header>
+<figure class="diagram" id="broadcast-trace" title="Trace 38 · 发出去的是整行"><img src="assets/trace/cs336-07-s038.webp" width="1600" height="560" alt="第 38 号事件，collective_operations 第 99 行。发出去的是整行。最上面只有 rank 0 提供输入。下面四行的每一行仍然有四个数，连源自己也保留这一行。在这个例子里，复制并没有减少任何一个接收者所需的存储。" /></figure>
+<span>发出去的是整行 · collective_operations</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_07&amp;step=38" title="在新标签打开斯坦福讲义的零基事件 38">Trace 38 · L99</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=SzpOcwdIL0Y&amp;t=530" title="从 08:50 打开原片（新标签页，原站可能有声音）" aria-label="从 08:50 打开原片（新标签页，原站可能有声音）"><time>08:50</time></a> · 四份相同的输出</span></div></header>
 <div>
 <h4 id="broadcast-title">发出去的是整行</h4>
 <p>最上面只有 rank 0 提供输入。下面四行的每一行仍然有四个数，连源自己也保留这一行。在这个例子里，复制并没有减少任何一个接收者所需的存储。</p>
@@ -164,8 +163,8 @@ main > .max-w-prose:has(.rag-ppt) {max-width:54rem}
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="scatter-trace" title="Trace 45 · 同一个起点，片长从四变成一"><img src="assets/slides.local/s045.webp" width="1600" height="560" alt="第 45 号事件，collective_operations 第 111 行。同一个起点，片长从四变成一。这里切成四个单元素片。编号和数据恰好一样只是为了演示；若原来是 7、5、2、9，rank 1 取得的就是 5，并不由自己的编号生成值。" /></figure>
-<span>同一个起点，片长从四变成一 · collective_operations</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_07&amp;step=45" title="在新标签打开斯坦福讲义的零基事件 45">Trace 45 · L111</a><span>预览约 <time class="recording">09:40</time> · 分发后的四行</span></div></header>
+<figure class="diagram" id="scatter-trace" title="Trace 45 · 同一个起点，片长从四变成一"><img src="assets/trace/cs336-07-s045.webp" width="1600" height="560" alt="第 45 号事件，collective_operations 第 111 行。同一个起点，片长从四变成一。这里切成四个单元素片。编号和数据恰好一样只是为了演示；若原来是 7、5、2、9，rank 1 取得的就是 5，并不由自己的编号生成值。" /></figure>
+<span>同一个起点，片长从四变成一 · collective_operations</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_07&amp;step=45" title="在新标签打开斯坦福讲义的零基事件 45">Trace 45 · L111</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=SzpOcwdIL0Y&amp;t=580" title="从 09:40 打开原片（新标签页，原站可能有声音）" aria-label="从 09:40 打开原片（新标签页，原站可能有声音）"><time>09:40</time></a> · 分发后的四行</span></div></header>
 <div>
 <h4 id="scatter-title">同一个起点，片长从四变成一</h4>
 <p>这里切成四个单元素片。编号和数据恰好一样只是为了演示；若原来是 7、5、2、9，rank 1 取得的就是 5，并不由自己的编号生成值。</p>
@@ -182,8 +181,8 @@ main > .max-w-prose:has(.rag-ppt) {max-width:54rem}
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="gather-trace" title="Trace 52 · 只在指定的终点拼接"><img src="assets/slides.local/s052.webp" width="1600" height="560" alt="第 52 号事件，collective_operations 第 123 行。只在指定的终点拼接。上面是四个输入，下面是 rank 0 的结果。保留了每个数字，也保留了它们的位置。讲义这里没有给其他三个 rank 指定同样的输出。" /></figure>
-<span>只在指定的终点拼接 · collective_operations</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_07&amp;step=52" title="在新标签打开斯坦福讲义的零基事件 52">Trace 52 · L123</a><span>预览约 <time class="recording">10:40</time> · 拼回整行</span></div></header>
+<figure class="diagram" id="gather-trace" title="Trace 52 · 只在指定的终点拼接"><img src="assets/trace/cs336-07-s052.webp" width="1600" height="560" alt="第 52 号事件，collective_operations 第 123 行。只在指定的终点拼接。上面是四个输入，下面是 rank 0 的结果。保留了每个数字，也保留了它们的位置。讲义这里没有给其他三个 rank 指定同样的输出。" /></figure>
+<span>只在指定的终点拼接 · collective_operations</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_07&amp;step=52" title="在新标签打开斯坦福讲义的零基事件 52">Trace 52 · L123</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=SzpOcwdIL0Y&amp;t=640" title="从 10:40 打开原片（新标签页，原站可能有声音）" aria-label="从 10:40 打开原片（新标签页，原站可能有声音）"><time>10:40</time></a> · 拼回整行</span></div></header>
 <div>
 <h4 id="gather-title">只在指定的终点拼接</h4>
 <p>上面是四个输入，下面是 rank 0 的结果。保留了每个数字，也保留了它们的位置。讲义这里没有给其他三个 rank 指定同样的输出。</p>
@@ -200,8 +199,8 @@ main > .max-w-prose:has(.rag-ppt) {max-width:54rem}
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="reduce-trace" title="Trace 59 · 没有把 6 接在原列表后面"><img src="assets/slides.local/s059.webp" width="1600" height="612" alt="第 59 号事件，collective_operations 第 135 行。没有把 6 接在原列表后面。每人给一个数，四个数被合成一个数，只有目标拿到它。拼接得保持顺序，不能照搬交换律来实现；这里的类比只说明都把贡献收向一处。" /></figure>
-<span>没有把 6 接在原列表后面 · collective_operations</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_07&amp;step=59" title="在新标签打开斯坦福讲义的零基事件 59">Trace 59 · L135</a><span>预览约 <time class="recording">11:20</time> · 求和行</span></div></header>
+<figure class="diagram" id="reduce-trace" title="Trace 59 · 没有把 6 接在原列表后面"><img src="assets/trace/cs336-07-s059.webp" width="1600" height="612" alt="第 59 号事件，collective_operations 第 135 行。没有把 6 接在原列表后面。每人给一个数，四个数被合成一个数，只有目标拿到它。拼接得保持顺序，不能照搬交换律来实现；这里的类比只说明都把贡献收向一处。" /></figure>
+<span>没有把 6 接在原列表后面 · collective_operations</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_07&amp;step=59" title="在新标签打开斯坦福讲义的零基事件 59">Trace 59 · L135</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=SzpOcwdIL0Y&amp;t=680" title="从 11:20 打开原片（新标签页，原站可能有声音）" aria-label="从 11:20 打开原片（新标签页，原站可能有声音）"><time>11:20</time></a> · 求和行</span></div></header>
 <div>
 <h4 id="reduce-title">没有把 6 接在原列表后面</h4>
 <p>每人给一个数，四个数被合成一个数，只有目标拿到它。拼接得保持顺序，不能照搬交换律来实现；这里的类比只说明都把贡献收向一处。</p>
@@ -224,8 +223,8 @@ main > .max-w-prose:has(.rag-ppt) {max-width:54rem}
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="all-gather-trace" title="Trace 69 · 各交一个不同的位置，人人拿到相同的顺序"><img src="assets/slides.local/s069.webp" width="1600" height="716" alt="第 69 号事件，collective_operations 第 150 行。各交一个不同的位置，人人拿到相同的顺序。对照上一个 gather，输入没换。输出从一行变成四行，每行都是 0、1、2、3。即使 rank 3 最早发完，它贡献的 3 仍排在末位。" /></figure>
-<span>各交一个不同的位置，人人拿到相同的顺序 · collective_operations</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_07&amp;step=69" title="在新标签打开斯坦福讲义的零基事件 69">Trace 69 · L150</a><span>预览约 <time class="recording">13:10</time> · 每一行都有四个数</span></div></header>
+<figure class="diagram" id="all-gather-trace" title="Trace 69 · 各交一个不同的位置，人人拿到相同的顺序"><img src="assets/trace/cs336-07-s069.webp" width="1600" height="716" alt="第 69 号事件，collective_operations 第 150 行。各交一个不同的位置，人人拿到相同的顺序。对照上一个 gather，输入没换。输出从一行变成四行，每行都是 0、1、2、3。即使 rank 3 最早发完，它贡献的 3 仍排在末位。" /></figure>
+<span>各交一个不同的位置，人人拿到相同的顺序 · collective_operations</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_07&amp;step=69" title="在新标签打开斯坦福讲义的零基事件 69">Trace 69 · L150</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=SzpOcwdIL0Y&amp;t=790" title="从 13:10 打开原片（新标签页，原站可能有声音）" aria-label="从 13:10 打开原片（新标签页，原站可能有声音）"><time>13:10</time></a> · 每一行都有四个数</span></div></header>
 <div>
 <h4 id="all-gather-title">各交一个不同的位置，人人拿到相同的顺序</h4>
 <p>对照上一个 gather，输入没换。输出从一行变成四行，每行都是 0、1、2、3。即使 rank 3 最早发完，它贡献的 3 仍排在末位。</p>
@@ -244,8 +243,8 @@ main > .max-w-prose:has(.rag-ppt) {max-width:54rem}
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="reduce-scatter-trace" title="Trace 79 · 从上向下加，从左向右分"><img src="assets/slides.local/s079.webp" width="1600" height="716" alt="第 79 号事件，collective_operations 第 165 行。从上向下加，从左向右分。第一列 0＋1＋2＋3 得 6，归 rank 0；第二列 1＋2＋3＋4 得 10，归 rank 1。余下两列得 14、18，分别归 rank 2、3。每个结果只保留一份，但算它用到了四个输入。" /></figure>
-<span>从上向下加，从左向右分 · collective_operations</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_07&amp;step=79" title="在新标签打开斯坦福讲义的零基事件 79">Trace 79 · L165</a><span>预览约 <time class="recording">14:40</time> · 四列分别相加</span></div></header>
+<figure class="diagram" id="reduce-scatter-trace" title="Trace 79 · 从上向下加，从左向右分"><img src="assets/trace/cs336-07-s079.webp" width="1600" height="716" alt="第 79 号事件，collective_operations 第 165 行。从上向下加，从左向右分。第一列 0＋1＋2＋3 得 6，归 rank 0；第二列 1＋2＋3＋4 得 10，归 rank 1。余下两列得 14、18，分别归 rank 2、3。每个结果只保留一份，但算它用到了四个输入。" /></figure>
+<span>从上向下加，从左向右分 · collective_operations</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_07&amp;step=79" title="在新标签打开斯坦福讲义的零基事件 79">Trace 79 · L165</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=SzpOcwdIL0Y&amp;t=880" title="从 14:40 打开原片（新标签页，原站可能有声音）" aria-label="从 14:40 打开原片（新标签页，原站可能有声音）"><time>14:40</time></a> · 四列分别相加</span></div></header>
 <div>
 <h4 id="reduce-scatter-title">从上向下加，从左向右分</h4>
 <p>第一列 0＋1＋2＋3 得 6，归 rank 0；第二列 1＋2＋3＋4 得 10，归 rank 1。余下两列得 14、18，分别归 rank 2、3。每个结果只保留一份，但算它用到了四个输入。</p>
@@ -264,8 +263,8 @@ main > .max-w-prose:has(.rag-ppt) {max-width:54rem}
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="all-reduce-trace" title="Trace 89 · 变化的是存放位置，不是再加一次"><img src="assets/slides.local/s089.webp" width="1600" height="716" alt="第 89 号事件，collective_operations 第 180 行。变化的是存放位置，不是再加一次。看每行第二格，都是 10，而不是 40。第二段只收集每个所有者的一片。这里说两种写法结果相同，并未规定库内部只能按这两次调用执行。" /></figure>
-<span>变化的是存放位置，不是再加一次 · collective_operations</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_07&amp;step=89" title="在新标签打开斯坦福讲义的零基事件 89">Trace 89 · L180</a><span>预览约 <time class="recording">16:00</time> · 四份列和</span></div></header>
+<figure class="diagram" id="all-reduce-trace" title="Trace 89 · 变化的是存放位置，不是再加一次"><img src="assets/trace/cs336-07-s089.webp" width="1600" height="716" alt="第 89 号事件，collective_operations 第 180 行。变化的是存放位置，不是再加一次。看每行第二格，都是 10，而不是 40。第二段只收集每个所有者的一片。这里说两种写法结果相同，并未规定库内部只能按这两次调用执行。" /></figure>
+<span>变化的是存放位置，不是再加一次 · collective_operations</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_07&amp;step=89" title="在新标签打开斯坦福讲义的零基事件 89">Trace 89 · L180</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=SzpOcwdIL0Y&amp;t=960" title="从 16:00 打开原片（新标签页，原站可能有声音）" aria-label="从 16:00 打开原片（新标签页，原站可能有声音）"><time>16:00</time></a> · 四份列和</span></div></header>
 <div>
 <h4 id="all-reduce-title">变化的是存放位置，不是再加一次</h4>
 <p>看每行第二格，都是 10，而不是 40。第二段只收集每个所有者的一片。这里说两种写法结果相同，并未规定库内部只能按这两次调用执行。</p>
@@ -286,8 +285,8 @@ main > .max-w-prose:has(.rag-ppt) {max-width:54rem}
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="transpose-trace" title="Trace 100 · 寄出时的位置表示目的地，收回时的位置表示发件人"><img src="assets/slides.local/s100.webp" width="1600" height="924" alt="第 100 号事件，collective_operations 第 196 行。寄出时的位置表示目的地，收回时的位置表示发件人。四个输入行是 0 到 15 连续排开的四段。rank 0 收到第 0 列的 0、4、8、12；rank 1 收到 1、5、9、13。看数字 6：它从第 1 行第 2 列，去到第 2 行第 1 列。没有求和。" /></figure>
-<span>寄出时的位置表示目的地，收回时的位置表示发件人 · collective_operations</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_07&amp;step=100" title="在新标签打开斯坦福讲义的零基事件 100">Trace 100 · L196</a><span>预览约 <time class="recording">18:00</time> · 按目的地取列</span></div></header>
+<figure class="diagram" id="transpose-trace" title="Trace 100 · 寄出时的位置表示目的地，收回时的位置表示发件人"><img src="assets/trace/cs336-07-s100.webp" width="1600" height="924" alt="第 100 号事件，collective_operations 第 196 行。寄出时的位置表示目的地，收回时的位置表示发件人。四个输入行是 0 到 15 连续排开的四段。rank 0 收到第 0 列的 0、4、8、12；rank 1 收到 1、5、9、13。看数字 6：它从第 1 行第 2 列，去到第 2 行第 1 列。没有求和。" /></figure>
+<span>寄出时的位置表示目的地，收回时的位置表示发件人 · collective_operations</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_07&amp;step=100" title="在新标签打开斯坦福讲义的零基事件 100">Trace 100 · L196</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=SzpOcwdIL0Y&amp;t=1080" title="从 18:00 打开原片（新标签页，原站可能有声音）" aria-label="从 18:00 打开原片（新标签页，原站可能有声音）"><time>18:00</time></a> · 按目的地取列</span></div></header>
 <div>
 <h4 id="transpose-title">寄出时的位置表示目的地，收回时的位置表示发件人</h4>
 <p>四个输入行是 0 到 15 连续排开的四段。rank 0 收到第 0 列的 0、4、8、12；rank 1 收到 1、5、9、13。看数字 6：它从第 1 行第 2 列，去到第 2 行第 1 列。没有求和。</p>
@@ -306,8 +305,8 @@ main > .max-w-prose:has(.rag-ppt) {max-width:54rem}
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="experts-trace" title="Trace 104 · 转置只是最整齐的一种分法"><img src="assets/slides.local/s104.webp" width="1600" height="456" alt="第 104 号事件，collective_operations 第 201 行。转置只是最整齐的一种分法。一个格子也可以是一包向量。如果每对收发者之间的包等长，把包当元素就像转置。包长不同则需要收发双方约好各段的长度。操作名不替路由器分配负载。" /></figure>
-<span>转置只是最整齐的一种分法 · collective_operations</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_07&amp;step=104" title="在新标签打开斯坦福讲义的零基事件 104">Trace 104 · L201</a><span>预览约 <time class="recording">19:10</time> · 均分和不均分</span></div></header>
+<figure class="diagram" id="experts-trace" title="Trace 104 · 转置只是最整齐的一种分法"><img src="assets/trace/cs336-07-s104.webp" width="1600" height="456" alt="第 104 号事件，collective_operations 第 201 行。转置只是最整齐的一种分法。一个格子也可以是一包向量。如果每对收发者之间的包等长，把包当元素就像转置。包长不同则需要收发双方约好各段的长度。操作名不替路由器分配负载。" /></figure>
+<span>转置只是最整齐的一种分法 · collective_operations</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_07&amp;step=104" title="在新标签打开斯坦福讲义的零基事件 104">Trace 104 · L201</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=SzpOcwdIL0Y&amp;t=1150" title="从 19:10 打开原片（新标签页，原站可能有声音）" aria-label="从 19:10 打开原片（新标签页，原站可能有声音）"><time>19:10</time></a> · 均分和不均分</span></div></header>
 <div>
 <h4 id="experts-title">转置只是最整齐的一种分法</h4>
 <p>一个格子也可以是一包向量。如果每对收发者之间的包等长，把包当元素就像转置。包长不同则需要收发双方约好各段的长度。操作名不替路由器分配负载。</p>
@@ -344,8 +343,8 @@ main > .max-w-prose:has(.rag-ppt) {max-width:54rem}
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="classic-trace" title="Trace 113 · 同机看下面的总线，跨机看上面的横线"><img src="assets/slides.local/s113.webp" width="1600" height="926" alt="第 113 号事件，hardware 第 211 行。同机看下面的总线，跨机看上面的横线。左右各是一台服务器，CPU 和内存在中间，绿色的卡挂在各自的 PCIe 下面。要从左边的卡去右边，得走出本机。图内设备个数与前面四个 rank 的玩具例子无关。" /></figure>
-<span>同机看下面的总线，跨机看上面的横线 · hardware</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_07&amp;step=113" title="在新标签打开斯坦福讲义的零基事件 113">Trace 113 · L211</a><span>预览约 <time class="recording">22:20</time> · 两台服务器</span></div></header>
+<figure class="diagram" id="classic-trace" title="Trace 113 · 同机看下面的总线，跨机看上面的横线"><img src="assets/trace/cs336-07-s113.webp" width="1600" height="926" alt="第 113 号事件，hardware 第 211 行。同机看下面的总线，跨机看上面的横线。左右各是一台服务器，CPU 和内存在中间，绿色的卡挂在各自的 PCIe 下面。要从左边的卡去右边，得走出本机。图内设备个数与前面四个 rank 的玩具例子无关。" /></figure>
+<span>同机看下面的总线，跨机看上面的横线 · hardware</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_07&amp;step=113" title="在新标签打开斯坦福讲义的零基事件 113">Trace 113 · L211</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=SzpOcwdIL0Y&amp;t=1340" title="从 22:20 打开原片（新标签页，原站可能有声音）" aria-label="从 22:20 打开原片（新标签页，原站可能有声音）"><time>22:20</time></a> · 两台服务器</span></div></header>
 <div>
 <h4 id="classic-title">同机看下面的总线，跨机看上面的横线</h4>
 <p>左右各是一台服务器，CPU 和内存在中间，绿色的卡挂在各自的 PCIe 下面。要从左边的卡去右边，得走出本机。图内设备个数与前面四个 rank 的玩具例子无关。</p>
@@ -364,8 +363,8 @@ main > .max-w-prose:has(.rag-ppt) {max-width:54rem}
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="fabric-trace" title="Trace 119 · 先分清“到交换机”和“到显存”"><img src="assets/slides.local/s119.webp" width="1600" height="456" alt="第 119 号事件，hardware 第 219 行。先分清“到交换机”和“到显存”。图回到开头那组连接。讲义举 NVLink 5 的总带宽 1.8 TB/s 和 B200 HBM 的 8 TB/s 作量级比较；节点间示例又降到约 0.05 TB/s。三行不是对同一对端、同一方向所做的测速。" /></figure>
-<span>先分清“到交换机”和“到显存” · hardware</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_07&amp;step=119" title="在新标签打开斯坦福讲义的零基事件 119">Trace 119 · L219</a><span>预览约 <time class="recording">24:40</time> · 节点图与带宽行</span></div></header>
+<figure class="diagram" id="fabric-trace" title="Trace 119 · 先分清“到交换机”和“到显存”"><img src="assets/trace/cs336-07-s119.webp" width="1600" height="456" alt="第 119 号事件，hardware 第 219 行。先分清“到交换机”和“到显存”。图回到开头那组连接。讲义举 NVLink 5 的总带宽 1.8 TB/s 和 B200 HBM 的 8 TB/s 作量级比较；节点间示例又降到约 0.05 TB/s。三行不是对同一对端、同一方向所做的测速。" /></figure>
+<span>先分清“到交换机”和“到显存” · hardware</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_07&amp;step=119" title="在新标签打开斯坦福讲义的零基事件 119">Trace 119 · L219</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=SzpOcwdIL0Y&amp;t=1480" title="从 24:40 打开原片（新标签页，原站可能有声音）" aria-label="从 24:40 打开原片（新标签页，原站可能有声音）"><time>24:40</time></a> · 节点图与带宽行</span></div></header>
 <div>
 <h4 id="fabric-title">先分清“到交换机”和“到显存”</h4>
 <p>图回到开头那组连接。讲义举 NVLink 5 的总带宽 1.8 TB/s 和 B200 HBM 的 8 TB/s 作量级比较；节点间示例又降到约 0.05 TB/s。三行不是对同一对端、同一方向所做的测速。</p>
@@ -390,8 +389,8 @@ main > .max-w-prose:has(.rag-ppt) {max-width:54rem}
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="rdma-trace" title="Trace 125 · 把大块载荷直接送到设备内存"><img src="assets/slides.local/s125.webp" width="1600" height="456" alt="第 125 号事件，hardware 第 226 行。把大块载荷直接送到设备内存。要缩短的是数据逐次绕经主机内存与网络栈的路径。建立连接、登记内存、安排传输还有控制工作。能直达并不等于整个程序不需要 CPU，也不是插上任意一张网卡就行。" /></figure>
-<span>把大块载荷直接送到设备内存 · hardware</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_07&amp;step=125" title="在新标签打开斯坦福讲义的零基事件 125">Trace 125 · L226</a><span>预览约 <time class="recording">27:30</time> · 绕开 CPU 的数据路径</span></div></header>
+<figure class="diagram" id="rdma-trace" title="Trace 125 · 把大块载荷直接送到设备内存"><img src="assets/trace/cs336-07-s125.webp" width="1600" height="456" alt="第 125 号事件，hardware 第 226 行。把大块载荷直接送到设备内存。要缩短的是数据逐次绕经主机内存与网络栈的路径。建立连接、登记内存、安排传输还有控制工作。能直达并不等于整个程序不需要 CPU，也不是插上任意一张网卡就行。" /></figure>
+<span>把大块载荷直接送到设备内存 · hardware</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_07&amp;step=125" title="在新标签打开斯坦福讲义的零基事件 125">Trace 125 · L226</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=SzpOcwdIL0Y&amp;t=1650" title="从 27:30 打开原片（新标签页，原站可能有声音）" aria-label="从 27:30 打开原片（新标签页，原站可能有声音）"><time>27:30</time></a> · 绕开 CPU 的数据路径</span></div></header>
 <div>
 <h4 id="rdma-title">把大块载荷直接送到设备内存</h4>
 <p>要缩短的是数据逐次绕经主机内存与网络栈的路径。建立连接、登记内存、安排传输还有控制工作。能直达并不等于整个程序不需要 CPU，也不是插上任意一张网卡就行。</p>
@@ -412,8 +411,8 @@ main > .max-w-prose:has(.rag-ppt) {max-width:54rem}
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="rack-trace" title="Trace 127 · 看总数，更要看哪一类托盘在装 GPU"><img src="assets/slides.local/s127.webp" width="1600" height="404" alt="第 127 号事件，hardware 第 229 行。看总数，更要看哪一类托盘在装 GPU。讲义这行的分组与 NVIDIA 的 DGX GB200 / GB300 NVL72 硬件手册不同。手册列出 18 个计算托盘，每个装 2 个 Grace CPU、4 个 GPU，另有 9 个 NVLink 交换托盘。18 × 4 仍是 72，不能把交换托盘当计算托盘数。" /></figure>
-<span>看总数，更要看哪一类托盘在装 GPU · hardware</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_07&amp;step=127" title="在新标签打开斯坦福讲义的零基事件 127">Trace 127 · L229</a><span>预览约 <time class="recording">28:10</time> · NVL72 和 RoCE</span></div></header>
+<figure class="diagram" id="rack-trace" title="Trace 127 · 看总数，更要看哪一类托盘在装 GPU"><img src="assets/trace/cs336-07-s127.webp" width="1600" height="404" alt="第 127 号事件，hardware 第 229 行。看总数，更要看哪一类托盘在装 GPU。讲义这行的分组与 NVIDIA 的 DGX GB200 / GB300 NVL72 硬件手册不同。手册列出 18 个计算托盘，每个装 2 个 Grace CPU、4 个 GPU，另有 9 个 NVLink 交换托盘。18 × 4 仍是 72，不能把交换托盘当计算托盘数。" /></figure>
+<span>看总数，更要看哪一类托盘在装 GPU · hardware</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_07&amp;step=127" title="在新标签打开斯坦福讲义的零基事件 127">Trace 127 · L229</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=SzpOcwdIL0Y&amp;t=1690" title="从 28:10 打开原片（新标签页，原站可能有声音）" aria-label="从 28:10 打开原片（新标签页，原站可能有声音）"><time>28:10</time></a> · NVL72 和 RoCE</span></div></header>
 <div>
 <h4 id="rack-title">看总数，更要看哪一类托盘在装 GPU</h4>
 <p>讲义这行的分组与 NVIDIA 的 DGX GB200 / GB300 NVL72 硬件手册不同。手册列出 18 个计算托盘，每个装 2 个 Grace CPU、4 个 GPU，另有 9 个 NVLink 交换托盘。18 × 4 仍是 72，不能把交换托盘当计算托盘数。</p>
@@ -434,8 +433,8 @@ main > .max-w-prose:has(.rag-ppt) {max-width:54rem}
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="nccl-trace" title="Trace 133 · 认识拓扑、选路、发起工作"><img src="assets/slides.local/s133.webp" width="1600" height="508" alt="第 133 号事件，hardware 第 236 行。认识拓扑、选路、发起工作。先辨认节点和交换机、卡之间能走 NVLink 还是 PCIe，再决定传输路径。最后一行提醒你，通信也会用到 GPU kernel，不能假定它和计算毫无资源竞争。" /></figure>
-<span>认识拓扑、选路、发起工作 · hardware</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_07&amp;step=133" title="在新标签打开斯坦福讲义的零基事件 133">Trace 133 · L236</a><span>预览约 <time class="recording">30:40</time> · NCCL 三项工作</span></div></header>
+<figure class="diagram" id="nccl-trace" title="Trace 133 · 认识拓扑、选路、发起工作"><img src="assets/trace/cs336-07-s133.webp" width="1600" height="508" alt="第 133 号事件，hardware 第 236 行。认识拓扑、选路、发起工作。先辨认节点和交换机、卡之间能走 NVLink 还是 PCIe，再决定传输路径。最后一行提醒你，通信也会用到 GPU kernel，不能假定它和计算毫无资源竞争。" /></figure>
+<span>认识拓扑、选路、发起工作 · hardware</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_07&amp;step=133" title="在新标签打开斯坦福讲义的零基事件 133">Trace 133 · L236</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=SzpOcwdIL0Y&amp;t=1840" title="从 30:40 打开原片（新标签页，原站可能有声音）" aria-label="从 30:40 打开原片（新标签页，原站可能有声音）"><time>30:40</time></a> · NCCL 三项工作</span></div></header>
 <div>
 <h4 id="nccl-title">认识拓扑、选路、发起工作</h4>
 <p>先辨认节点和交换机、卡之间能走 NVLink 还是 PCIe，再决定传输路径。最后一行提醒你，通信也会用到 GPU kernel，不能假定它和计算毫无资源竞争。</p>
@@ -484,8 +483,8 @@ main > .max-w-prose:has(.rag-ppt) {max-width:54rem}
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="backend-trace" title="Trace 139 · 先看操作名，再看谁执行它"><img src="assets/slides.local/s139.webp" width="1600" height="456" alt="第 139 号事件，torch_distributed 第 242 行。先看操作名，再看谁执行它。上层可以要求收齐各人的片段。使用哪种设备、哪种后端，决定具体调用和运算是否受支持；不能因为名称相同，就认定 CPU 上也能跑通每个 GPU 示例。" /></figure>
-<span>先看操作名，再看谁执行它 · torch_distributed</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_07&amp;step=139" title="在新标签打开斯坦福讲义的零基事件 139">Trace 139 · L242</a><span>预览约 <time class="recording">36:50</time> · 两种后端</span></div></header>
+<figure class="diagram" id="backend-trace" title="Trace 139 · 先看操作名，再看谁执行它"><img src="assets/trace/cs336-07-s139.webp" width="1600" height="456" alt="第 139 号事件，torch_distributed 第 242 行。先看操作名，再看谁执行它。上层可以要求收齐各人的片段。使用哪种设备、哪种后端，决定具体调用和运算是否受支持；不能因为名称相同，就认定 CPU 上也能跑通每个 GPU 示例。" /></figure>
+<span>先看操作名，再看谁执行它 · torch_distributed</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_07&amp;step=139" title="在新标签打开斯坦福讲义的零基事件 139">Trace 139 · L242</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=SzpOcwdIL0Y&amp;t=2210" title="从 36:50 打开原片（新标签页，原站可能有声音）" aria-label="从 36:50 打开原片（新标签页，原站可能有声音）"><time>36:50</time></a> · 两种后端</span></div></header>
 <div>
 <h4 id="backend-title">先看操作名，再看谁执行它</h4>
 <p>上层可以要求收齐各人的片段。使用哪种设备、哪种后端，决定具体调用和运算是否受支持；不能因为名称相同，就认定 CPU 上也能跑通每个 GPU 示例。</p>
@@ -506,8 +505,8 @@ main > .max-w-prose:has(.rag-ppt) {max-width:54rem}
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="spawn-trace" title="Trace 145 · 上支真的派生进程，下支只传入 0"><img src="assets/slides.local/s145.webp" width="1600" height="664" alt="第 145 号事件，spawn 第 589 行。上支真的派生进程，下支只传入 0。上面把同一个入口交给多个进程；下面自己添入 rank 0，直接调一次。黄色行进入临时禁用通信的环境。看到循环执行或打印了一行，不能据此认定有四个进程到齐。" /></figure>
-<span>上支真的派生进程，下支只传入 0 · spawn</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_07&amp;step=145" title="在新标签打开斯坦福讲义的零基事件 145">Trace 145 · L589</a><span>预览约 <time class="recording">37:40</time> · 两条启动分支</span></div></header>
+<figure class="diagram" id="spawn-trace" title="Trace 145 · 上支真的派生进程，下支只传入 0"><img src="assets/trace/cs336-07-s145.webp" width="1600" height="664" alt="第 145 号事件，spawn 第 589 行。上支真的派生进程，下支只传入 0。上面把同一个入口交给多个进程；下面自己添入 rank 0，直接调一次。黄色行进入临时禁用通信的环境。看到循环执行或打印了一行，不能据此认定有四个进程到齐。" /></figure>
+<span>上支真的派生进程，下支只传入 0 · spawn</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_07&amp;step=145" title="在新标签打开斯坦福讲义的零基事件 145">Trace 145 · L589</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=SzpOcwdIL0Y&amp;t=2260" title="从 37:40 打开原片（新标签页，原站可能有声音）" aria-label="从 37:40 打开原片（新标签页，原站可能有声音）"><time>37:40</time></a> · 两条启动分支</span></div></header>
 <div>
 <h4 id="spawn-title">上支真的派生进程，下支只传入 0</h4>
 <p>上面把同一个入口交给多个进程；下面自己添入 rank 0，直接调一次。黄色行进入临时禁用通信的环境。看到循环执行或打印了一行，不能据此认定有四个进程到齐。</p>
@@ -522,8 +521,8 @@ main > .max-w-prose:has(.rag-ppt) {max-width:54rem}
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="worker-trace" title="Trace 148 · 这里是 0，组的大小是 4"><img src="assets/slides.local/s148.webp" width="1600" height="508" alt="第 148 号事件，collective_operations_main 第 249 行。这里是 0，组的大小是 4。绿栏这两个值来自同一个事件。它们说的是调用这个函数时传入什么，不是实际活跃进程的计数。别把 world size 是 4 当成单步器里另有三个执行窗口。" /></figure>
-<span>这里是 0，组的大小是 4 · collective_operations_main</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_07&amp;step=148" title="在新标签打开斯坦福讲义的零基事件 148">Trace 148 · L249</a><span>预览约 <time class="recording">38:20</time> · 变量小窗</span></div></header>
+<figure class="diagram" id="worker-trace" title="Trace 148 · 这里是 0，组的大小是 4"><img src="assets/trace/cs336-07-s148.webp" width="1600" height="508" alt="第 148 号事件，collective_operations_main 第 249 行。这里是 0，组的大小是 4。绿栏这两个值来自同一个事件。它们说的是调用这个函数时传入什么，不是实际活跃进程的计数。别把 world size 是 4 当成单步器里另有三个执行窗口。" /></figure>
+<span>这里是 0，组的大小是 4 · collective_operations_main</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_07&amp;step=148" title="在新标签打开斯坦福讲义的零基事件 148">Trace 148 · L249</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=SzpOcwdIL0Y&amp;t=2300" title="从 38:20 打开原片（新标签页，原站可能有声音）" aria-label="从 38:20 打开原片（新标签页，原站可能有声音）"><time>38:20</time></a> · 变量小窗</span></div></header>
 <div>
 <h4 id="worker-title">这里是 0，组的大小是 4</h4>
 <p>绿栏这两个值来自同一个事件。它们说的是调用这个函数时传入什么，不是实际活跃进程的计数。别把 world size 是 4 当成单步器里另有三个执行窗口。</p>
@@ -540,8 +539,8 @@ main > .max-w-prose:has(.rag-ppt) {max-width:54rem}
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="setup-trace" title="Trace 154 · 找同伴的地址不等于张量的传输路线"><img src="assets/slides.local/s154.webp" width="1600" height="456" alt="第 154 号事件，setup 第 549 行。找同伴的地址不等于张量的传输路线。这里的 localhost 假设都在本机。第 549 行是单步路径落到的 Gloo 调用点；分布式函数此时已被替换。另一个窗口保存的是带 CUDA 设备编号的运行输出，两者不能拼成一次执行。" /></figure>
-<span>找同伴的地址不等于张量的传输路线 · setup</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_07&amp;step=154" title="在新标签打开斯坦福讲义的零基事件 154">Trace 154 · L549</a><span>预览约 <time class="recording">39:00</time> · 组初始化</span></div></header>
+<figure class="diagram" id="setup-trace" title="Trace 154 · 找同伴的地址不等于张量的传输路线"><img src="assets/trace/cs336-07-s154.webp" width="1600" height="456" alt="第 154 号事件，setup 第 549 行。找同伴的地址不等于张量的传输路线。这里的 localhost 假设都在本机。第 549 行是单步路径落到的 Gloo 调用点；分布式函数此时已被替换。另一个窗口保存的是带 CUDA 设备编号的运行输出，两者不能拼成一次执行。" /></figure>
+<span>找同伴的地址不等于张量的传输路线 · setup</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_07&amp;step=154" title="在新标签打开斯坦福讲义的零基事件 154">Trace 154 · L549</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=SzpOcwdIL0Y&amp;t=2340" title="从 39:00 打开原片（新标签页，原站可能有声音）" aria-label="从 39:00 打开原片（新标签页，原站可能有声音）"><time>39:00</time></a> · 组初始化</span></div></header>
 <div>
 <h4 id="setup-title">找同伴的地址不等于张量的传输路线</h4>
 <p>这里的 localhost 假设都在本机。第 549 行是单步路径落到的 Gloo 调用点；分布式函数此时已被替换。另一个窗口保存的是带 CUDA 设备编号的运行输出，两者不能拼成一次执行。</p>
@@ -556,8 +555,8 @@ main > .max-w-prose:has(.rag-ppt) {max-width:54rem}
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="barrier-trace" title="Trace 156 · 把四个进程拢到同一个程序点"><img src="assets/slides.local/s156.webp" width="1600" height="508" alt="第 156 号事件，collective_operations_main 第 254 行。把四个进程拢到同一个程序点。这一处是为了让打印分段。放行后，四个人仍可以按任意先后打印。屏障没有排出 0、1、2、3 的次序，也没有逐个检查每张卡的所有流。" /></figure>
-<span>把四个进程拢到同一个程序点 · collective_operations_main</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_07&amp;step=156" title="在新标签打开斯坦福讲义的零基事件 156">Trace 156 · L254</a><span>预览约 <time class="recording">39:30</time> · 第一处屏障</span></div></header>
+<figure class="diagram" id="barrier-trace" title="Trace 156 · 把四个进程拢到同一个程序点"><img src="assets/trace/cs336-07-s156.webp" width="1600" height="508" alt="第 156 号事件，collective_operations_main 第 254 行。把四个进程拢到同一个程序点。这一处是为了让打印分段。放行后，四个人仍可以按任意先后打印。屏障没有排出 0、1、2、3 的次序，也没有逐个检查每张卡的所有流。" /></figure>
+<span>把四个进程拢到同一个程序点 · collective_operations_main</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_07&amp;step=156" title="在新标签打开斯坦福讲义的零基事件 156">Trace 156 · L254</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=SzpOcwdIL0Y&amp;t=2370" title="从 39:30 打开原片（新标签页，原站可能有声音）" aria-label="从 39:30 打开原片（新标签页，原站可能有声音）"><time>39:30</time></a> · 第一处屏障</span></div></header>
 <div>
 <h4 id="barrier-title">把四个进程拢到同一个程序点</h4>
 <p>这一处是为了让打印分段。放行后，四个人仍可以按任意先后打印。屏障没有排出 0、1、2、3 的次序，也没有逐个检查每张卡的所有流。</p>
@@ -574,11 +573,25 @@ main > .max-w-prose:has(.rag-ppt) {max-width:54rem}
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="before-sum-trace" title="Trace 158 · 先找行首的编号，再读里面的向量"><img src="assets/slides.local/s158.webp" width="1600" height="560" alt="第 158 号事件，collective_operations_main 第 258 行。先找行首的编号，再读里面的向量。这份单独输出里先出现 3，接着是 1、2、0。把行按 rank 放回去，四行一个没少。打印的前后不能代替张量内的位置，更不能说明哪个进程会最先完成整个训练。" /></figure>
-<span>先找行首的编号，再读里面的向量 · collective_operations_main</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_07&amp;step=158" title="在新标签打开斯坦福讲义的零基事件 158">Trace 158 · L258</a><span>预览约 <time class="recording">40:40</time> · 多进程输出</span></div></header>
+<figure class="diagram" id="before-sum-trace" title="Trace 158 · 先找行首的编号，再读里面的向量"><img src="assets/trace/cs336-07-s158.webp" width="1600" height="560" alt="第 158 号事件，collective_operations_main 第 258 行。先找行首的编号，再读里面的向量。这份单独输出里先出现 3，接着是 1、2、0。把行按 rank 放回去，四行一个没少。打印的前后不能代替张量内的位置，更不能说明哪个进程会最先完成整个训练。" /></figure>
+<span>先找行首的编号，再读里面的向量 · collective_operations_main</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_07&amp;step=158" title="在新标签打开斯坦福讲义的零基事件 158">Trace 158 · L258</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=SzpOcwdIL0Y&amp;t=2440" title="从 40:40 打开原片（新标签页，原站可能有声音）" aria-label="从 40:40 打开原片（新标签页，原站可能有声音）"><time>40:40</time></a> · 多进程输出</span></div></header>
 <div>
 <h4 id="before-sum-title">先找行首的编号，再读里面的向量</h4>
 <p>这份单独输出里先出现 3，接着是 1、2、0。把行按 rank 放回去，四行一个没少。打印的前后不能代替张量内的位置，更不能说明哪个进程会最先完成整个训练。</p>
+</div>
+</div>
+</div>
+</section>
+
+<section class="lecture-slide rag-ppt" id="rank-output" aria-labelledby="rank-output-title" tabindex="-1">
+<div class="slide-copy">
+<div class="rag-pair">
+<header>
+<figure class="diagram" id="rank-output-original" title="课堂截图 · 40:45 · 同一个进程在打印队列里会换位置"><img src="assets/screen/cs336-07-t2445.webp" width="1920" height="1080" alt="40:45 课堂截图：同一个进程在打印队列里会换位置。选中的四行是求和前的输入，按 3、1、2、0 打印。下面四行却按 0、3、1、2 出现。盯住 rank 0：输入从 0、1、2、3 开始，输出变成 6、10、14、18，和其余三个进程一样。" /></figure>
+<span>同一个进程在打印队列里会换位置</span><div><span>课堂截图</span><a class="recording-time" href="https://www.youtube.com/watch?v=SzpOcwdIL0Y&amp;t=2445" title="从 40:45 打开原片（新标签页，原站可能有声音）" aria-label="从 40:45 打开原片（新标签页，原站可能有声音）"><time>40:45</time></a></div></header>
+<div>
+<h4 id="rank-output-title">同一个进程在打印队列里会换位置</h4>
+<p>选中的四行是求和前的输入，按 3、1、2、0 打印。下面四行却按 0、3、1、2 出现。盯住 rank 0：输入从 0、1、2、3 开始，输出变成 6、10、14、18，和其余三个进程一样。</p>
 </div>
 </div>
 </div>
@@ -594,8 +607,8 @@ main > .max-w-prose:has(.rag-ppt) {max-width:54rem}
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="in-place-trace" title="Trace 159 · 输入和输出都叫 data"><img src="assets/slides.local/s159.webp" width="1600" height="716" alt="第 159 号事件，collective_operations_main 第 259 行。输入和输出都叫 data。黄色行只给一个数据张量。看下方另一次执行的四行输出：每一行都是 6、10、14、18。比较前后的 data，要看调用两侧的值，不能事后把同一个缓冲区当成两份独立记录。" /></figure>
-<span>输入和输出都叫 data · collective_operations_main</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_07&amp;step=159" title="在新标签打开斯坦福讲义的零基事件 159">Trace 159 · L259</a><span>预览约 <time class="recording">41:10</time> · 原地求和调用</span></div></header>
+<figure class="diagram" id="in-place-trace" title="Trace 159 · 输入和输出都叫 data"><img src="assets/trace/cs336-07-s159.webp" width="1600" height="716" alt="第 159 号事件，collective_operations_main 第 259 行。输入和输出都叫 data。黄色行只给一个数据张量。看下方另一次执行的四行输出：每一行都是 6、10、14、18。比较前后的 data，要看调用两侧的值，不能事后把同一个缓冲区当成两份独立记录。" /></figure>
+<span>输入和输出都叫 data · collective_operations_main</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_07&amp;step=159" title="在新标签打开斯坦福讲义的零基事件 159">Trace 159 · L259</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=SzpOcwdIL0Y&amp;t=2470" title="从 41:10 打开原片（新标签页，原站可能有声音）" aria-label="从 41:10 打开原片（新标签页，原站可能有声音）"><time>41:10</time></a> · 原地求和调用</span></div></header>
 <div>
 <h4 id="in-place-title">输入和输出都叫 data</h4>
 <p>黄色行只给一个数据张量。看下方另一次执行的四行输出：每一行都是 6、10、14、18。比较前后的 data，要看调用两侧的值，不能事后把同一个缓冲区当成两份独立记录。</p>
@@ -618,8 +631,8 @@ main > .max-w-prose:has(.rag-ppt) {max-width:54rem}
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="empty-trace" title="Trace 163 · 四个输入位置，只留一个输出位置"><img src="assets/slides.local/s163.webp" width="1600" height="716" alt="第 163 号事件，collective_operations_main 第 266 行。四个输入位置，只留一个输出位置。分配的是没有指定初值的空间。下面取保存输出里的首尾两行作对照。两个零并不是刚做了求和，也不保证下次还能看到零。讲到分配时的几个预览样本仍在讲台，稍后才见这段代码。" /></figure>
-<span>四个输入位置，只留一个输出位置 · collective_operations_main</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_07&amp;step=163" title="在新标签打开斯坦福讲义的零基事件 163">Trace 163 · L266</a><span>预览约 <time class="recording">43:40</time> · 输入和输出两个缓冲区</span></div></header>
+<figure class="diagram" id="empty-trace" title="Trace 163 · 四个输入位置，只留一个输出位置"><img src="assets/trace/cs336-07-s163.webp" width="1600" height="716" alt="第 163 号事件，collective_operations_main 第 266 行。四个输入位置，只留一个输出位置。分配的是没有指定初值的空间。下面取保存输出里的首尾两行作对照。两个零并不是刚做了求和，也不保证下次还能看到零。讲到分配时的几个预览样本仍在讲台，稍后才见这段代码。" /></figure>
+<span>四个输入位置，只留一个输出位置 · collective_operations_main</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_07&amp;step=163" title="在新标签打开斯坦福讲义的零基事件 163">Trace 163 · L266</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=SzpOcwdIL0Y&amp;t=2620" title="从 43:40 打开原片（新标签页，原站可能有声音）" aria-label="从 43:40 打开原片（新标签页，原站可能有声音）"><time>43:40</time></a> · 输入和输出两个缓冲区</span></div></header>
 <div>
 <h4 id="empty-title">四个输入位置，只留一个输出位置</h4>
 <p>分配的是没有指定初值的空间。下面取保存输出里的首尾两行作对照。两个零并不是刚做了求和，也不保证下次还能看到零。讲到分配时的几个预览样本仍在讲台，稍后才见这段代码。</p>
@@ -634,8 +647,8 @@ main > .max-w-prose:has(.rag-ppt) {max-width:54rem}
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="piece-trace" title="Trace 165 · 按行首找各自负责的列"><img src="assets/slides.local/s165.webp" width="1600" height="716" alt="第 165 号事件，collective_operations_main 第 269 行。按行首找各自负责的列。挑 rank 1 和 rank 3 看。rank 1 那一整行仍是 1、2、3、4，另外一个格子才是 10。rank 3 同理得到 18。不是每张卡只把自己那一行横着加一遍。" /></figure>
-<span>按行首找各自负责的列 · collective_operations_main</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_07&amp;step=165" title="在新标签打开斯坦福讲义的零基事件 165">Trace 165 · L269</a><span>预览约 <time class="recording">43:50</time> · 归约并分发的代码区</span></div></header>
+<figure class="diagram" id="piece-trace" title="Trace 165 · 按行首找各自负责的列"><img src="assets/trace/cs336-07-s165.webp" width="1600" height="716" alt="第 165 号事件，collective_operations_main 第 269 行。按行首找各自负责的列。挑 rank 1 和 rank 3 看。rank 1 那一整行仍是 1、2、3、4，另外一个格子才是 10。rank 3 同理得到 18。不是每张卡只把自己那一行横着加一遍。" /></figure>
+<span>按行首找各自负责的列 · collective_operations_main</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_07&amp;step=165" title="在新标签打开斯坦福讲义的零基事件 165">Trace 165 · L269</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=SzpOcwdIL0Y&amp;t=2630" title="从 43:50 打开原片（新标签页，原站可能有声音）" aria-label="从 43:50 打开原片（新标签页，原站可能有声音）"><time>43:50</time></a> · 归约并分发的代码区</span></div></header>
 <div>
 <h4 id="piece-title">按行首找各自负责的列</h4>
 <p>挑 rank 1 和 rank 3 看。rank 1 那一整行仍是 1、2、3、4，另外一个格子才是 10。rank 3 同理得到 18。不是每张卡只把自己那一行横着加一遍。</p>
@@ -662,8 +675,8 @@ main > .max-w-prose:has(.rag-ppt) {max-width:54rem}
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="reuse-trace" title="Trace 169 · 这一次 input 是上一轮的 output"><img src="assets/slides.local/s169.webp" width="1600" height="716" alt="第 169 号事件，collective_operations_main 第 276 行。这一次 input 是上一轮的 output。rank 0 手里的 6 是有效输入。新分配的四格里碰巧已有 0、10、14、18，看起来像是对了三格，却一格都不能提前依赖。rank 2 的旧数看起来又像原来的输入行。" /></figure>
-<span>这一次 input 是上一轮的 output · collective_operations_main</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_07&amp;step=169" title="在新标签打开斯坦福讲义的零基事件 169">Trace 169 · L276</a><span>预览约 <time class="recording">45:30</time> · 输出窗口</span></div></header>
+<figure class="diagram" id="reuse-trace" title="Trace 169 · 这一次 input 是上一轮的 output"><img src="assets/trace/cs336-07-s169.webp" width="1600" height="716" alt="第 169 号事件，collective_operations_main 第 276 行。这一次 input 是上一轮的 output。rank 0 手里的 6 是有效输入。新分配的四格里碰巧已有 0、10、14、18，看起来像是对了三格，却一格都不能提前依赖。rank 2 的旧数看起来又像原来的输入行。" /></figure>
+<span>这一次 input 是上一轮的 output · collective_operations_main</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_07&amp;step=169" title="在新标签打开斯坦福讲义的零基事件 169">Trace 169 · L276</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=SzpOcwdIL0Y&amp;t=2730" title="从 45:30 打开原片（新标签页，原站可能有声音）" aria-label="从 45:30 打开原片（新标签页，原站可能有声音）"><time>45:30</time></a> · 输出窗口</span></div></header>
 <div>
 <h4 id="reuse-title">这一次 input 是上一轮的 output</h4>
 <p>rank 0 手里的 6 是有效输入。新分配的四格里碰巧已有 0、10、14、18，看起来像是对了三格，却一格都不能提前依赖。rank 2 的旧数看起来又像原来的输入行。</p>
@@ -678,11 +691,25 @@ main > .max-w-prose:has(.rag-ppt) {max-width:54rem}
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="rejoin-trace" title="Trace 171 · 6 和 14 留在各自输入，两个输出却一样"><img src="assets/slides.local/s171.webp" width="1600" height="820" alt="第 171 号事件，collective_operations_main 第 279 行。6 和 14 留在各自输入，两个输出却一样。对照前面原地求和的向量。先求列和再分开、最后拼回，得到的是同一个值和布局。这里没有比较两种实现用了多少次传输、花了多少时间。" /></figure>
-<span>6 和 14 留在各自输入，两个输出却一样 · collective_operations_main</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_07&amp;step=171" title="在新标签打开斯坦福讲义的零基事件 171">Trace 171 · L279</a><span>预览约 <time class="recording">45:50</time> · 四行收集结果</span></div></header>
+<figure class="diagram" id="rejoin-trace" title="Trace 171 · 6 和 14 留在各自输入，两个输出却一样"><img src="assets/trace/cs336-07-s171.webp" width="1600" height="820" alt="第 171 号事件，collective_operations_main 第 279 行。6 和 14 留在各自输入，两个输出却一样。对照前面原地求和的向量。先求列和再分开、最后拼回，得到的是同一个值和布局。这里没有比较两种实现用了多少次传输、花了多少时间。" /></figure>
+<span>6 和 14 留在各自输入，两个输出却一样 · collective_operations_main</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_07&amp;step=171" title="在新标签打开斯坦福讲义的零基事件 171">Trace 171 · L279</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=SzpOcwdIL0Y&amp;t=2750" title="从 45:50 打开原片（新标签页，原站可能有声音）" aria-label="从 45:50 打开原片（新标签页，原站可能有声音）"><time>45:50</time></a> · 四行收集结果</span></div></header>
 <div>
 <h4 id="rejoin-title">6 和 14 留在各自输入，两个输出却一样</h4>
 <p>对照前面原地求和的向量。先求列和再分开、最后拼回，得到的是同一个值和布局。这里没有比较两种实现用了多少次传输、花了多少时间。</p>
+</div>
+</div>
+</div>
+</section>
+
+<section class="lecture-slide rag-ppt" id="gather-output" aria-labelledby="gather-output-title" tabindex="-1">
+<div class="slide-copy">
+<div class="rag-pair">
+<header>
+<figure class="diagram" id="gather-output-original" title="课堂截图 · 45:50 · 按 rank 把单个数接回原来的向量"><img src="assets/screen/cs336-07-t2750.webp" width="1920" height="1080" alt="45:50 课堂截图：按 rank 把单个数接回原来的向量。先找 before all-gather，每个进程的 input 只有一个数。按 rank 0 到 3 排列就是 6、10、14、18。再看 after all-gather，各行的 output 都按这个次序拼接，而不是按日志行出现的顺序。" /></figure>
+<span>按 rank 把单个数接回原来的向量</span><div><span>课堂截图</span><a class="recording-time" href="https://www.youtube.com/watch?v=SzpOcwdIL0Y&amp;t=2750" title="从 45:50 打开原片（新标签页，原站可能有声音）" aria-label="从 45:50 打开原片（新标签页，原站可能有声音）"><time>45:50</time></a></div></header>
+<div>
+<h4 id="gather-output-title">按 rank 把单个数接回原来的向量</h4>
+<p>先找 before all-gather，每个进程的 input 只有一个数。按 rank 0 到 3 排列就是 6、10、14、18。再看 after all-gather，各行的 output 都按这个次序拼接，而不是按日志行出现的顺序。</p>
 </div>
 </div>
 </div>
@@ -700,8 +727,8 @@ main > .max-w-prose:has(.rag-ppt) {max-width:54rem}
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="warm-trace" title="Trace 329 · 预热用的是同一份 data"><img src="assets/slides.local/s329.webp" width="1600" height="404" alt="第 329 号事件，all_reduce 第 310 行。预热用的是同一份 data。预热先做一次原地归约，随后两行分别等 CUDA 工作、等进程碰头。正式计时再对这块已被改写的内存做归约；这是量时间，不是用第二次结果核对第一次的和。" /></figure>
-<span>预热用的是同一份 data · all_reduce</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_07&amp;step=329" title="在新标签打开斯坦福讲义的零基事件 329">Trace 329 · L310</a><span>预览约 <time class="recording">47:30</time> · 预热段</span></div></header>
+<figure class="diagram" id="warm-trace" title="Trace 329 · 预热用的是同一份 data"><img src="assets/trace/cs336-07-s329.webp" width="1600" height="404" alt="第 329 号事件，all_reduce 第 310 行。预热用的是同一份 data。预热先做一次原地归约，随后两行分别等 CUDA 工作、等进程碰头。正式计时再对这块已被改写的内存做归约；这是量时间，不是用第二次结果核对第一次的和。" /></figure>
+<span>预热用的是同一份 data · all_reduce</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_07&amp;step=329" title="在新标签打开斯坦福讲义的零基事件 329">Trace 329 · L310</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=SzpOcwdIL0Y&amp;t=2850" title="从 47:30 打开原片（新标签页，原站可能有声音）" aria-label="从 47:30 打开原片（新标签页，原站可能有声音）"><time>47:30</time></a> · 预热段</span></div></header>
 <div>
 <h4 id="warm-title">预热用的是同一份 data</h4>
 <p>预热先做一次原地归约，随后两行分别等 CUDA 工作、等进程碰头。正式计时再对这块已被改写的内存做归约；这是量时间，不是用第二次结果核对第一次的和。</p>
@@ -722,8 +749,8 @@ main > .max-w-prose:has(.rag-ppt) {max-width:54rem}
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="stopwatch-trace" title="Trace 334 · 结束屏障也在表内"><img src="assets/slides.local/s334.webp" width="1600" height="924" alt="第 334 号事件，all_reduce 第 317 行。结束屏障也在表内。从各进程自己的开始到结束量墙钟时间。按保存输出的行序分别是 1.60、1.38、1.50、1.38 毫秒。开始读表不一定同一瞬间，结束前的设备等待、进程等待和调度也在区间内，不是只计网络传数据的时间。" /></figure>
-<span>结束屏障也在表内 · all_reduce</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_07&amp;step=334" title="在新标签打开斯坦福讲义的零基事件 334">Trace 334 · L317</a><span>预览约 <time class="recording">48:10</time> · 四个计时值</span></div></header>
+<figure class="diagram" id="stopwatch-trace" title="Trace 334 · 结束屏障也在表内"><img src="assets/trace/cs336-07-s334.webp" width="1600" height="924" alt="第 334 号事件，all_reduce 第 317 行。结束屏障也在表内。从各进程自己的开始到结束量墙钟时间。按保存输出的行序分别是 1.60、1.38、1.50、1.38 毫秒。开始读表不一定同一瞬间，结束前的设备等待、进程等待和调度也在区间内，不是只计网络传数据的时间。" /></figure>
+<span>结束屏障也在表内 · all_reduce</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_07&amp;step=334" title="在新标签打开斯坦福讲义的零基事件 334">Trace 334 · L317</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=SzpOcwdIL0Y&amp;t=2890" title="从 48:10 打开原片（新标签页，原站可能有声音）" aria-label="从 48:10 打开原片（新标签页，原站可能有声音）"><time>48:10</time></a> · 四个计时值</span></div></header>
 <div>
 <h4 id="stopwatch-title">结束屏障也在表内</h4>
 <p>从各进程自己的开始到结束量墙钟时间。按保存输出的行序分别是 1.60、1.38、1.50、1.38 毫秒。开始读表不一定同一瞬间，结束前的设备等待、进程等待和调度也在区间内，不是只计网络传数据的时间。</p>
@@ -744,8 +771,8 @@ main > .max-w-prose:has(.rag-ppt) {max-width:54rem}
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="bytes-trace" title="Trace 342 · 别把总载荷、每人的份额和单位混为一行"><img src="assets/slides.local/s342.webp" width="1600" height="664" alt="第 342 号事件，all_reduce 第 328 行。别把总载荷、每人的份额和单位混为一行。四卡时，整个式子等于每卡完整输入字节数乘 1.5，再除本卡计时。输出写 GB/s，代码却除以 1024³，量纲应读 GiB/s。下面两行是 rank 2 和 rank 0 的显示数，不是所有物理链路的计数器。" /></figure>
-<span>别把总载荷、每人的份额和单位混为一行 · all_reduce</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_07&amp;step=342" title="在新标签打开斯坦福讲义的零基事件 342">Trace 342 · L328</a><span>预览约 <time class="recording">50:20</time> · 字节与时间的比值</span></div></header>
+<figure class="diagram" id="bytes-trace" title="Trace 342 · 别把总载荷、每人的份额和单位混为一行"><img src="assets/trace/cs336-07-s342.webp" width="1600" height="664" alt="第 342 号事件，all_reduce 第 328 行。别把总载荷、每人的份额和单位混为一行。四卡时，整个式子等于每卡完整输入字节数乘 1.5，再除本卡计时。输出写 GB/s，代码却除以 1024³，量纲应读 GiB/s。下面两行是 rank 2 和 rank 0 的显示数，不是所有物理链路的计数器。" /></figure>
+<span>别把总载荷、每人的份额和单位混为一行 · all_reduce</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_07&amp;step=342" title="在新标签打开斯坦福讲义的零基事件 342">Trace 342 · L328</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=SzpOcwdIL0Y&amp;t=3020" title="从 50:20 打开原片（新标签页，原站可能有声音）" aria-label="从 50:20 打开原片（新标签页，原站可能有声音）"><time>50:20</time></a> · 字节与时间的比值</span></div></header>
 <div>
 <h4 id="bytes-title">别把总载荷、每人的份额和单位混为一行</h4>
 <p>四卡时，整个式子等于每卡完整输入字节数乘 1.5，再除本卡计时。输出写 GB/s，代码却除以 1024³，量纲应读 GiB/s。下面两行是 rank 2 和 rank 0 的显示数，不是所有物理链路的计数器。</p>
@@ -770,8 +797,8 @@ main > .max-w-prose:has(.rag-ppt) {max-width:54rem}
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="rs-size-trace" title="Trace 355 · 传给随机张量的第一个维度没有消失"><img src="assets/slides.local/s355.webp" width="1600" height="560" alt="第 355 号事件，reduce_scatter 第 342 行。传给随机张量的第一个维度没有消失。all-reduce 那里每人一个长向量；这里每人的输入是四行，每行都有同样多的元素，输出才是一行。两个例子打印的元素参数相同，并不表示输入一样大。" /></figure>
-<span>传给随机张量的第一个维度没有消失 · reduce_scatter</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_07&amp;step=355" title="在新标签打开斯坦福讲义的零基事件 355">Trace 355 · L342</a><span>预览约 <time class="recording">51:50</time> · 第二个计时程序</span></div></header>
+<figure class="diagram" id="rs-size-trace" title="Trace 355 · 传给随机张量的第一个维度没有消失"><img src="assets/trace/cs336-07-s355.webp" width="1600" height="560" alt="第 355 号事件，reduce_scatter 第 342 行。传给随机张量的第一个维度没有消失。all-reduce 那里每人一个长向量；这里每人的输入是四行，每行都有同样多的元素，输出才是一行。两个例子打印的元素参数相同，并不表示输入一样大。" /></figure>
+<span>传给随机张量的第一个维度没有消失 · reduce_scatter</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_07&amp;step=355" title="在新标签打开斯坦福讲义的零基事件 355">Trace 355 · L342</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=SzpOcwdIL0Y&amp;t=3110" title="从 51:50 打开原片（新标签页，原站可能有声音）" aria-label="从 51:50 打开原片（新标签页，原站可能有声音）"><time>51:50</time></a> · 第二个计时程序</span></div></header>
 <div>
 <h4 id="rs-size-title">传给随机张量的第一个维度没有消失</h4>
 <p>all-reduce 那里每人一个长向量；这里每人的输入是四行，每行都有同样多的元素，输出才是一行。两个例子打印的元素参数相同，并不表示输入一样大。</p>
@@ -786,8 +813,8 @@ main > .max-w-prose:has(.rag-ppt) {max-width:54rem}
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="rs-rate-trace" title="Trace 372 · 同样一个数字参数，别忘记输入多出四行"><img src="assets/slides.local/s372.webp" width="1600" height="768" alt="第 372 号事件，reduce_scatter 第 366 行。同样一个数字参数，别忘记输入多出四行。这里只乘三再除四。另一次输出中 rank 0 的 reduce-scatter 用 2.61 ms，显示 450。对照前面 1.60 ms 和 366，绝不是前一个耗时恰好是后一个两倍。" /></figure>
-<span>同样一个数字参数，别忘记输入多出四行 · reduce_scatter</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_07&amp;step=372" title="在新标签打开斯坦福讲义的零基事件 372">Trace 372 · L366</a><span>预览约 <time class="recording">52:20</time> · 第二段带宽式</span></div></header>
+<figure class="diagram" id="rs-rate-trace" title="Trace 372 · 同样一个数字参数，别忘记输入多出四行"><img src="assets/trace/cs336-07-s372.webp" width="1600" height="768" alt="第 372 号事件，reduce_scatter 第 366 行。同样一个数字参数，别忘记输入多出四行。这里只乘三再除四。另一次输出中 rank 0 的 reduce-scatter 用 2.61 ms，显示 450。对照前面 1.60 ms 和 366，绝不是前一个耗时恰好是后一个两倍。" /></figure>
+<span>同样一个数字参数，别忘记输入多出四行 · reduce_scatter</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_07&amp;step=372" title="在新标签打开斯坦福讲义的零基事件 372">Trace 372 · L366</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=SzpOcwdIL0Y&amp;t=3140" title="从 52:20 打开原片（新标签页，原站可能有声音）" aria-label="从 52:20 打开原片（新标签页，原站可能有声音）"><time>52:20</time></a> · 第二段带宽式</span></div></header>
 <div>
 <h4 id="rs-rate-title">同样一个数字参数，别忘记输入多出四行</h4>
 <p>这里只乘三再除四。另一次输出中 rank 0 的 reduce-scatter 用 2.61 ms，显示 450。对照前面 1.60 ms 和 366，绝不是前一个耗时恰好是后一个两倍。</p>
@@ -828,8 +855,8 @@ main > .max-w-prose:has(.rag-ppt) {max-width:54rem}
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="dp-trace" title="Trace 386 · 上面四层都保持完整"><img src="assets/slides.local/s386.webp" width="1600" height="1014" alt="第 386 号事件，data_parallelism 第 376 行。上面四层都保持完整。橙线穿过底部的 Data，没有穿过上面的权重。每个人处理的行可以不同，但每个人都要把这几层走完。图上的一刀只表示切分方向，不是在数分成几片。" /></figure>
-<span>上面四层都保持完整 · data_parallelism</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_07&amp;step=386" title="在新标签打开斯坦福讲义的零基事件 386">Trace 386 · L376</a><span>预览约 <time class="recording">55:50</time> · 横线在数据上</span></div></header>
+<figure class="diagram" id="dp-trace" title="Trace 386 · 上面四层都保持完整"><img src="assets/trace/cs336-07-s386.webp" width="1600" height="1014" alt="第 386 号事件，data_parallelism 第 376 行。上面四层都保持完整。橙线穿过底部的 Data，没有穿过上面的权重。每个人处理的行可以不同，但每个人都要把这几层走完。图上的一刀只表示切分方向，不是在数分成几片。" /></figure>
+<span>上面四层都保持完整 · data_parallelism</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_07&amp;step=386" title="在新标签打开斯坦福讲义的零基事件 386">Trace 386 · L376</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=SzpOcwdIL0Y&amp;t=3350" title="从 55:50 打开原片（新标签页，原站可能有声音）" aria-label="从 55:50 打开原片（新标签页，原站可能有声音）"><time>55:50</time></a> · 横线在数据上</span></div></header>
 <div>
 <h4 id="dp-title">上面四层都保持完整</h4>
 <p>橙线穿过底部的 Data，没有穿过上面的权重。每个人处理的行可以不同，但每个人都要把这几层走完。图上的一刀只表示切分方向，不是在数分成几片。</p>
@@ -846,8 +873,8 @@ main > .max-w-prose:has(.rag-ppt) {max-width:54rem}
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="rows-trace" title="Trace 408 · 0 到 32 之间，末端不包含 32"><img src="assets/slides.local/s408.webp" width="1600" height="768" alt="第 408 号事件，data_parallelism_main 第 410 行。0 到 32 之间，末端不包含 32。事件小窗对应 rank 0：128 行、宽 1,024，本地 32 行，切片从 0 开始、到 32 之前为止。按同一个式子推，rank 2 取 64 到 95；后者是按规则算的，不是当前小窗里的值。" /></figure>
-<span>0 到 32 之间，末端不包含 32 · data_parallelism_main</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_07&amp;step=408" title="在新标签打开斯坦福讲义的零基事件 408">Trace 408 · L410</a><span>预览约 <time class="recording">57:40</time> · 起止下标小窗</span></div></header>
+<figure class="diagram" id="rows-trace" title="Trace 408 · 0 到 32 之间，末端不包含 32"><img src="assets/trace/cs336-07-s408.webp" width="1600" height="768" alt="第 408 号事件，data_parallelism_main 第 410 行。0 到 32 之间，末端不包含 32。事件小窗对应 rank 0：128 行、宽 1,024，本地 32 行，切片从 0 开始、到 32 之前为止。按同一个式子推，rank 2 取 64 到 95；后者是按规则算的，不是当前小窗里的值。" /></figure>
+<span>0 到 32 之间，末端不包含 32 · data_parallelism_main</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_07&amp;step=408" title="在新标签打开斯坦福讲义的零基事件 408">Trace 408 · L410</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=SzpOcwdIL0Y&amp;t=3460" title="从 57:40 打开原片（新标签页，原站可能有声音）" aria-label="从 57:40 打开原片（新标签页，原站可能有声音）"><time>57:40</time></a> · 起止下标小窗</span></div></header>
 <div>
 <h4 id="rows-title">0 到 32 之间，末端不包含 32</h4>
 <p>事件小窗对应 rank 0：128 行、宽 1,024，本地 32 行，切片从 0 开始、到 32 之前为止。按同一个式子推，rank 2 取 64 到 95；后者是按规则算的，不是当前小窗里的值。</p>
@@ -866,8 +893,8 @@ main > .max-w-prose:has(.rag-ppt) {max-width:54rem}
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="local-loss-trace" title="Trace 440 · 一片数据走完四层，才产生这片的梯度"><img src="assets/slides.local/s440.webp" width="1600" height="820" alt="第 440 号事件，data_parallelism_main 第 425 行。一片数据走完四层，才产生这片的梯度。每层是矩阵乘再接逐元素 GELU。这里为教学把最后输出逐项平方再取平均，没有标签或词表交叉熵。四个优化器各有自己的状态；这时梯度仍然只来自本地 32 行。" /></figure>
-<span>一片数据走完四层，才产生这片的梯度 · data_parallelism_main</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_07&amp;step=440" title="在新标签打开斯坦福讲义的零基事件 440">Trace 440 · L425</a><span>预览约 <time class="recording">59:10</time> · 局部损失与反传</span></div></header>
+<figure class="diagram" id="local-loss-trace" title="Trace 440 · 一片数据走完四层，才产生这片的梯度"><img src="assets/trace/cs336-07-s440.webp" width="1600" height="820" alt="第 440 号事件，data_parallelism_main 第 425 行。一片数据走完四层，才产生这片的梯度。每层是矩阵乘再接逐元素 GELU。这里为教学把最后输出逐项平方再取平均，没有标签或词表交叉熵。四个优化器各有自己的状态；这时梯度仍然只来自本地 32 行。" /></figure>
+<span>一片数据走完四层，才产生这片的梯度 · data_parallelism_main</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_07&amp;step=440" title="在新标签打开斯坦福讲义的零基事件 440">Trace 440 · L425</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=SzpOcwdIL0Y&amp;t=3550" title="从 59:10 打开原片（新标签页，原站可能有声音）" aria-label="从 59:10 打开原片（新标签页，原站可能有声音）"><time>59:10</time></a> · 局部损失与反传</span></div></header>
 <div>
 <h4 id="local-loss-title">一片数据走完四层，才产生这片的梯度</h4>
 <p>每层是矩阵乘再接逐元素 GELU。这里为教学把最后输出逐项平方再取平均，没有标签或词表交叉熵。四个优化器各有自己的状态；这时梯度仍然只来自本地 32 行。</p>
@@ -886,8 +913,8 @@ main > .max-w-prose:has(.rag-ppt) {max-width:54rem}
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="grad-trace" title="Trace 442 · 通信的对象有一个 grad 后缀"><img src="assets/slides.local/s442.webp" width="1600" height="456" alt="第 442 号事件，data_parallelism_main 第 429 行。通信的对象有一个 grad 后缀。课堂用 AVG，不是前面演示列和的 SUM。一个参数一份梯度，依次归约。固定记录中这一行对应事件 442、444、446、448，之后事件 450 才是更新。单步经过并不表示 AVG 在这里真的执行了。" /></figure>
-<span>通信的对象有一个 grad 后缀 · data_parallelism_main</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_07&amp;step=442" title="在新标签打开斯坦福讲义的零基事件 442">Trace 442 · L429</a><span>预览约 <time class="recording">59:40</time> · 遍历各参数的梯度</span></div></header>
+<figure class="diagram" id="grad-trace" title="Trace 442 · 通信的对象有一个 grad 后缀"><img src="assets/trace/cs336-07-s442.webp" width="1600" height="456" alt="第 442 号事件，data_parallelism_main 第 429 行。通信的对象有一个 grad 后缀。课堂用 AVG，不是前面演示列和的 SUM。一个参数一份梯度，依次归约。固定记录中这一行对应事件 442、444、446、448，之后事件 450 才是更新。单步经过并不表示 AVG 在这里真的执行了。" /></figure>
+<span>通信的对象有一个 grad 后缀 · data_parallelism_main</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_07&amp;step=442" title="在新标签打开斯坦福讲义的零基事件 442">Trace 442 · L429</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=SzpOcwdIL0Y&amp;t=3580" title="从 59:40 打开原片（新标签页，原站可能有声音）" aria-label="从 59:40 打开原片（新标签页，原站可能有声音）"><time>59:40</time></a> · 遍历各参数的梯度</span></div></header>
 <div>
 <h4 id="grad-title">通信的对象有一个 grad 后缀</h4>
 <p>课堂用 AVG，不是前面演示列和的 SUM。一个参数一份梯度，依次归约。固定记录中这一行对应事件 442、444、446、448，之后事件 450 才是更新。单步经过并不表示 AVG 在这里真的执行了。</p>
@@ -926,11 +953,11 @@ main > .max-w-prose:has(.rag-ppt) {max-width:54rem}
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="dp-check-trace" title="Trace 460 · 输出只打印了每层一个数的摘要"><img src="assets/slides.local/s460.webp" width="1600" height="716" alt="第 460 号事件，data_parallelism 第 385 行。输出只打印了每层一个数的摘要。以另一次输出里的两个进程为例，局部损失一大一小，四个矩阵各自显示的首元素却对应相同。屏幕能看到这种对照；它没有把两个矩阵的每个元素、每个优化器状态逐位比过。" /></figure>
-<span>输出只打印了每层一个数的摘要 · data_parallelism</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_07&amp;step=460" title="在新标签打开斯坦福讲义的零基事件 460">Trace 460 · L385</a><span>预览约 <time class="recording">62:30</time> · 三条小结</span></div></header>
+<figure class="diagram" id="dp-check-trace" title="Trace 460 · 输出只打印了每层一个数的摘要"><img src="assets/trace/cs336-07-s460.webp" width="1600" height="716" alt="第 460 号事件，data_parallelism 第 385 行。输出只打印了每层一个数的摘要。以另一次输出里的两个进程为例，局部损失一大一小，四个矩阵各自显示的首元素却对应相同。62:30 的屏幕列出三条结论；具体数值见讲义配套输出。检查首元素不等于逐位比较所有参数和优化器状态。" /></figure>
+<span>输出只打印了每层一个数的摘要 · data_parallelism</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_07&amp;step=460" title="在新标签打开斯坦福讲义的零基事件 460">Trace 460 · L385</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=SzpOcwdIL0Y&amp;t=3750" title="从 62:30 打开原片（新标签页，原站可能有声音）" aria-label="从 62:30 打开原片（新标签页，原站可能有声音）"><time>62:30</time></a> · 三条小结</span></div></header>
 <div>
 <h4 id="dp-check-title">输出只打印了每层一个数的摘要</h4>
-<p>以另一次输出里的两个进程为例，局部损失一大一小，四个矩阵各自显示的首元素却对应相同。屏幕能看到这种对照；它没有把两个矩阵的每个元素、每个优化器状态逐位比过。</p>
+<p>以另一次输出里的两个进程为例，局部损失一大一小，四个矩阵各自显示的首元素却对应相同。62:30 的屏幕列出三条结论；具体数值见讲义配套输出。检查首元素不等于逐位比较所有参数和优化器状态。</p>
 </div>
 </div>
 </div>
@@ -946,8 +973,8 @@ main > .max-w-prose:has(.rag-ppt) {max-width:54rem}
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="tp-trace" title="Trace 465 · 这里竖切的是输出宽度"><img src="assets/slides.local/s465.webp" width="1600" height="1014" alt="第 465 号事件，tensor_parallelism 第 440 行。这里竖切的是输出宽度。四层都被切到，底部数据没有切。与上图对照：不是“第 1 层归我”，而是“从第 0 层到第 3 层，每层这些列归我”。" /></figure>
-<span>这里竖切的是输出宽度 · tensor_parallelism</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_07&amp;step=465" title="在新标签打开斯坦福讲义的零基事件 465">Trace 465 · L440</a><span>预览约 <time class="recording">63:10</time> · 竖线穿过四层</span></div></header>
+<figure class="diagram" id="tp-trace" title="Trace 465 · 这里竖切的是输出宽度"><img src="assets/trace/cs336-07-s465.webp" width="1600" height="1014" alt="第 465 号事件，tensor_parallelism 第 440 行。这里竖切的是输出宽度。四层都被切到，底部数据没有切。与上图对照：不是“第 1 层归我”，而是“从第 0 层到第 3 层，每层这些列归我”。" /></figure>
+<span>这里竖切的是输出宽度 · tensor_parallelism</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_07&amp;step=465" title="在新标签打开斯坦福讲义的零基事件 465">Trace 465 · L440</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=SzpOcwdIL0Y&amp;t=3790" title="从 63:10 打开原片（新标签页，原站可能有声音）" aria-label="从 63:10 打开原片（新标签页，原站可能有声音）"><time>63:10</time></a> · 竖线穿过四层</span></div></header>
 <div>
 <h4 id="tp-title">这里竖切的是输出宽度</h4>
 <p>四层都被切到，底部数据没有切。与上图对照：不是“第 1 层归我”，而是“从第 0 层到第 3 层，每层这些列归我”。</p>
@@ -962,8 +989,8 @@ main > .max-w-prose:has(.rag-ppt) {max-width:54rem}
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="columns-trace" title="Trace 485 · 1,024 列分四份，各 256 列"><img src="assets/slides.local/s485.webp" width="1600" height="664" alt="第 485 号事件，tensor_parallelism_main 第 453 行。1,024 列分四份，各 256 列。inspect 记下整个批量仍是 128，输入宽度仍是 1,024。改变的是参数矩阵负责输出的列数。每块权重是 1,024 × 256，不是 256 × 256。" /></figure>
-<span>1,024 列分四份，各 256 列 · tensor_parallelism_main</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_07&amp;step=485" title="在新标签打开斯坦福讲义的零基事件 485">Trace 485 · L453</a><span>预览约 <time class="recording">64:00</time> · 局部宽度的计算</span></div></header>
+<figure class="diagram" id="columns-trace" title="Trace 485 · 1,024 列分四份，各 256 列"><img src="assets/trace/cs336-07-s485.webp" width="1600" height="664" alt="第 485 号事件，tensor_parallelism_main 第 453 行。1,024 列分四份，各 256 列。inspect 记下整个批量仍是 128，输入宽度仍是 1,024。改变的是参数矩阵负责输出的列数。每块权重是 1,024 × 256，不是 256 × 256。" /></figure>
+<span>1,024 列分四份，各 256 列 · tensor_parallelism_main</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_07&amp;step=485" title="在新标签打开斯坦福讲义的零基事件 485">Trace 485 · L453</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=SzpOcwdIL0Y&amp;t=3840" title="从 64:00 打开原片（新标签页，原站可能有声音）" aria-label="从 64:00 打开原片（新标签页，原站可能有声音）"><time>64:00</time></a> · 局部宽度的计算</span></div></header>
 <div>
 <h4 id="columns-title">1,024 列分四份，各 256 列</h4>
 <p>inspect 记下整个批量仍是 128，输入宽度仍是 1,024。改变的是参数矩阵负责输出的列数。每块权重是 1,024 × 256，不是 256 × 256。</p>
@@ -982,8 +1009,8 @@ main > .max-w-prose:has(.rag-ppt) {max-width:54rem}
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="multiply-trace" title="Trace 503 · 有了这一片权重，就能得到这一片输出"><img src="assets/slides.local/s503.webp" width="1600" height="560" alt="第 503 号事件，tensor_parallelism_main 第 466 行。有了这一片权重，就能得到这一片输出。输入的每一行仍有 1,024 个数，乘上本地 256 列，得到 128 × 256。GELU 对每个数单独作用。若后面的运算要同时看所有列，这个“先各算各的”就要另行判断。" /></figure>
-<span>有了这一片权重，就能得到这一片输出 · tensor_parallelism_main</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_07&amp;step=503" title="在新标签打开斯坦福讲义的零基事件 503">Trace 503 · L466</a><span>预览约 <time class="recording">65:20</time> · 按列做乘法与激活</span></div></header>
+<figure class="diagram" id="multiply-trace" title="Trace 503 · 有了这一片权重，就能得到这一片输出"><img src="assets/trace/cs336-07-s503.webp" width="1600" height="560" alt="第 503 号事件，tensor_parallelism_main 第 466 行。有了这一片权重，就能得到这一片输出。输入的每一行仍有 1,024 个数，乘上本地 256 列，得到 128 × 256。GELU 对每个数单独作用。若后面的运算要同时看所有列，这个“先各算各的”就要另行判断。" /></figure>
+<span>有了这一片权重，就能得到这一片输出 · tensor_parallelism_main</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_07&amp;step=503" title="在新标签打开斯坦福讲义的零基事件 503">Trace 503 · L466</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=SzpOcwdIL0Y&amp;t=3920" title="从 65:20 打开原片（新标签页，原站可能有声音）" aria-label="从 65:20 打开原片（新标签页，原站可能有声音）"><time>65:20</time></a> · 按列做乘法与激活</span></div></header>
 <div>
 <h4 id="multiply-title">有了这一片权重，就能得到这一片输出</h4>
 <p>输入的每一行仍有 1,024 个数，乘上本地 256 列，得到 128 × 256。GELU 对每个数单独作用。若后面的运算要同时看所有列，这个“先各算各的”就要另行判断。</p>
@@ -1002,8 +1029,8 @@ main > .max-w-prose:has(.rag-ppt) {max-width:54rem}
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="slots-trace" title="Trace 504 · 看清 x 和 activations 两个名字"><img src="assets/slides.local/s504.webp" width="1600" height="508" alt="第 504 号事件，tensor_parallelism_main 第 469 行。看清 x 和 activations 两个名字。x 是一块有值的 128 × 256；列表有四块同样形状的接收空间。光分配完，列表里并没有四个 rank 的有效结果。这里的纠正对应约 66:20 的讲述。" /></figure>
-<span>看清 x 和 activations 两个名字 · tensor_parallelism_main</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_07&amp;step=504" title="在新标签打开斯坦福讲义的零基事件 504">Trace 504 · L469</a><span>预览约 <time class="recording">66:10</time> · 分配列表与收集</span></div></header>
+<figure class="diagram" id="slots-trace" title="Trace 504 · 看清 x 和 activations 两个名字"><img src="assets/trace/cs336-07-s504.webp" width="1600" height="508" alt="第 504 号事件，tensor_parallelism_main 第 469 行。看清 x 和 activations 两个名字。x 是一块有值的 128 × 256；列表有四块同样形状的接收空间。光分配完，列表里并没有四个 rank 的有效结果。这里的纠正对应约 66:20 的讲述。" /></figure>
+<span>看清 x 和 activations 两个名字 · tensor_parallelism_main</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_07&amp;step=504" title="在新标签打开斯坦福讲义的零基事件 504">Trace 504 · L469</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=SzpOcwdIL0Y&amp;t=3970" title="从 66:10 打开原片（新标签页，原站可能有声音）" aria-label="从 66:10 打开原片（新标签页，原站可能有声音）"><time>66:10</time></a> · 分配列表与收集</span></div></header>
 <div>
 <h4 id="slots-title">看清 x 和 activations 两个名字</h4>
 <p>x 是一块有值的 128 × 256；列表有四块同样形状的接收空间。光分配完，列表里并没有四个 rank 的有效结果。这里的纠正对应约 66:20 的讲述。</p>
@@ -1018,8 +1045,8 @@ main > .max-w-prose:has(.rag-ppt) {max-width:54rem}
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="cat-trace" title="Trace 506 · 最后一步沿维度 1 拼，不是沿批次拼"><img src="assets/slides.local/s506.webp" width="1600" height="612" alt="第 506 号事件，tensor_parallelism_main 第 475 行。最后一步沿维度 1 拼，不是沿批次拼。四块各有 128 行，横着接起来才是 128 × 1,024。若竖着摞，就会变成 512 × 256。另一次输出只展示完整形状和第一个元素，不能从这个摘要推出完整的数值对比。" /></figure>
-<span>最后一步沿维度 1 拼，不是沿批次拼 · tensor_parallelism_main</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_07&amp;step=506" title="在新标签打开斯坦福讲义的零基事件 506">Trace 506 · L475</a><span>预览约 <time class="recording">67:00</time> · 按列拼接</span></div></header>
+<figure class="diagram" id="cat-trace" title="Trace 506 · 最后一步沿维度 1 拼，不是沿批次拼"><img src="assets/trace/cs336-07-s506.webp" width="1600" height="612" alt="第 506 号事件，tensor_parallelism_main 第 475 行。最后一步沿维度 1 拼，不是沿批次拼。四块各有 128 行，横着接起来才是 128 × 1,024。若竖着摞，就会变成 512 × 256。另一次输出只展示完整形状和第一个元素，不能从这个摘要推出完整的数值对比。" /></figure>
+<span>最后一步沿维度 1 拼，不是沿批次拼 · tensor_parallelism_main</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_07&amp;step=506" title="在新标签打开斯坦福讲义的零基事件 506">Trace 506 · L475</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=SzpOcwdIL0Y&amp;t=4020" title="从 67:00 打开原片（新标签页，原站可能有声音）" aria-label="从 67:00 打开原片（新标签页，原站可能有声音）"><time>67:00</time></a> · 按列拼接</span></div></header>
 <div>
 <h4 id="cat-title">最后一步沿维度 1 拼，不是沿批次拼</h4>
 <p>四块各有 128 行，横着接起来才是 128 × 1,024。若竖着摞，就会变成 512 × 256。另一次输出只展示完整形状和第一个元素，不能从这个摘要推出完整的数值对比。</p>
@@ -1054,7 +1081,7 @@ main > .max-w-prose:has(.rag-ppt) {max-width:54rem}
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="pp-trace" title="Trace 534 · 切口在第 1 层和第 2 层之间"><img src="assets/slides.local/s534.webp" width="1600" height="1014" alt="第 534 号事件，pipeline_parallelism 第 485 行。切口在第 1 层和第 2 层之间。橙线不再切开任何一层。第一个阶段有 0、1 层，第二个阶段有 2、3 层。两边要交接的是第 1 层输出的整行激活。此图来自学校讲义，不是从讲台预览提取的画面。" /></figure>
+<figure class="diagram" id="pp-trace" title="Trace 534 · 切口在第 1 层和第 2 层之间"><img src="assets/trace/cs336-07-s534.webp" width="1600" height="1014" alt="第 534 号事件，pipeline_parallelism 第 485 行。切口在第 1 层和第 2 层之间。橙线不再切开任何一层。第一个阶段有 0、1 层，第二个阶段有 2、3 层。两边要交接的是第 1 层输出的整行激活。此图来自学校讲义，不是从讲台预览提取的画面。" /></figure>
 <span>切口在第 1 层和第 2 层之间 · pipeline_parallelism</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_07&amp;step=534" title="在新标签打开斯坦福讲义的零基事件 534">Trace 534 · L485</a><span>预览未见此处 · 这一段抽样只见讲台</span></div></header>
 <div>
 <h4 id="pp-title">切口在第 1 层和第 2 层之间</h4>
@@ -1070,7 +1097,7 @@ main > .max-w-prose:has(.rag-ppt) {max-width:54rem}
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="stages-trace" title="Trace 554 · 这次四层给两位，不再是四位"><img src="assets/slides.local/s554.webp" width="1600" height="612" alt="第 554 号事件，pipeline_parallelism_main 第 501 行。这次四层给两位，不再是四位。讲义这里启动两个 rank，本地层数是 2。两层各有完整的 1,024 × 1,024 权重。示例函数把数据移到设备的做法很简化；在这条链路上真正从原始输入切批的是首段。" /></figure>
+<figure class="diagram" id="stages-trace" title="Trace 554 · 这次四层给两位，不再是四位"><img src="assets/trace/cs336-07-s554.webp" width="1600" height="612" alt="第 554 号事件，pipeline_parallelism_main 第 501 行。这次四层给两位，不再是四位。讲义这里启动两个 rank，本地层数是 2。两层各有完整的 1,024 × 1,024 权重。示例函数把数据移到设备的做法很简化；在这条链路上真正从原始输入切批的是首段。" /></figure>
 <span>这次四层给两位，不再是四位 · pipeline_parallelism_main</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_07&amp;step=554" title="在新标签打开斯坦福讲义的零基事件 554">Trace 554 · L501</a><span>预览未见此处 · 未见变量窗</span></div></header>
 <div>
 <h4 id="stages-title">这次四层给两位，不再是四位</h4>
@@ -1088,7 +1115,7 @@ main > .max-w-prose:has(.rag-ppt) {max-width:54rem}
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="micro-trace" title="Trace 558 · 每一块都要走完整条流水线"><img src="assets/slides.local/s558.webp" width="1600" height="664" alt="第 558 号事件，pipeline_parallelism_main 第 512 行。每一块都要走完整条流水线。128 行分成 4 个微批，每块 32 行；第二阶段每次接收的东西也是 32 × 1,024。下方 else 是源码中给非首段留接收空间的分支，不是本次 rank 0 单步走过的行。" /></figure>
+<figure class="diagram" id="micro-trace" title="Trace 558 · 每一块都要走完整条流水线"><img src="assets/trace/cs336-07-s558.webp" width="1600" height="664" alt="第 558 号事件，pipeline_parallelism_main 第 512 行。每一块都要走完整条流水线。128 行分成 4 个微批，每块 32 行；第二阶段每次接收的东西也是 32 × 1,024。下方 else 是源码中给非首段留接收空间的分支，不是本次 rank 0 单步走过的行。" /></figure>
 <span>每一块都要走完整条流水线 · pipeline_parallelism_main</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_07&amp;step=558" title="在新标签打开斯坦福讲义的零基事件 558">Trace 558 · L512</a><span>预览未见此处 · 未见分批代码</span></div></header>
 <div>
 <h4 id="micro-title">每一块都要走完整条流水线</h4>
@@ -1104,7 +1131,7 @@ main > .max-w-prose:has(.rag-ppt) {max-width:54rem}
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="handoff-trace" title="Trace 570 · 首段没有上家，末段没有下家"><img src="assets/slides.local/s570.webp" width="1600" height="1028" alt="第 570 号事件，pipeline_parallelism_main 第 530 行。首段没有上家，末段没有下家。固定单步只走 rank 0，不满足接收条件。四次到达 send 所在行，事件号是 570、585、597、612。下方是另存的四条发送摘要，不能把它当成接收方也完成了反向的证据。" /></figure>
+<figure class="diagram" id="handoff-trace" title="Trace 570 · 首段没有上家，末段没有下家"><img src="assets/trace/cs336-07-s570.webp" width="1600" height="1028" alt="第 570 号事件，pipeline_parallelism_main 第 530 行。首段没有上家，末段没有下家。固定单步只走 rank 0，不满足接收条件。四次到达 send 所在行，事件号是 570、585、597、612。下方是另存的四条发送摘要，不能把它当成接收方也完成了反向的证据。" /></figure>
 <span>首段没有上家，末段没有下家 · pipeline_parallelism_main</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_07&amp;step=570" title="在新标签打开斯坦福讲义的零基事件 570">Trace 570 · L530</a><span>预览未见此处 · 未见收发代码</span></div></header>
 <div>
 <h4 id="handoff-title">首段没有上家，末段没有下家</h4>
@@ -1130,7 +1157,7 @@ main > .max-w-prose:has(.rag-ppt) {max-width:54rem}
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="bubble-trace" title="Trace 614 · 没有展示完整流水训练"><img src="assets/slides.local/s614.webp" width="1600" height="508" alt="第 614 号事件，pipeline_parallelism_main 第 532 行。没有展示完整流水训练。讲义末尾明确留下重叠问题，后向也未实现。异步发送尚在读一块内存时，下一批不能直接把那块内存改写掉。只换一个函数名不负责替你保住这份激活。" /></figure>
+<figure class="diagram" id="bubble-trace" title="Trace 614 · 没有展示完整流水训练"><img src="assets/trace/cs336-07-s614.webp" width="1600" height="508" alt="第 614 号事件，pipeline_parallelism_main 第 532 行。没有展示完整流水训练。讲义末尾明确留下重叠问题，后向也未实现。异步发送尚在读一块内存时，下一批不能直接把那块内存改写掉。只换一个函数名不负责替你保住这份激活。" /></figure>
 <span>没有展示完整流水训练 · pipeline_parallelism_main</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_07&amp;step=614" title="在新标签打开斯坦福讲义的零基事件 614">Trace 614 · L532</a><span>预览未见此处 · 未见程序尾部</span></div></header>
 <div>
 <h4 id="bubble-title">没有展示完整流水训练</h4>
@@ -1158,8 +1185,8 @@ main > .max-w-prose:has(.rag-ppt) {max-width:54rem}
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="other-trace" title="Trace 623 · 长度、专家和混合切分是预告"><img src="assets/slides.local/s623.webp" width="1600" height="404" alt="第 623 号事件，main 第 62 行。长度、专家和混合切分是预告。这里用 sequence parallelism 泛指沿序列方向分担工作，未指定跨片注意力的算法。下一讲会把与张量并行配合的序列切分和长上下文切分进一步区分。约 76:50 才在预览中看到这一组列表。" /></figure>
-<span>长度、专家和混合切分是预告 · main</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_07&amp;step=623" title="在新标签打开斯坦福讲义的零基事件 623">Trace 623 · L62</a><span>预览约 <time class="recording">76:50</time> · 未展开的切法</span></div></header>
+<figure class="diagram" id="other-trace" title="Trace 623 · 长度、专家和混合切分是预告"><img src="assets/trace/cs336-07-s623.webp" width="1600" height="404" alt="第 623 号事件，main 第 62 行。长度、专家和混合切分是预告。这里用 sequence parallelism 泛指沿序列方向分担工作，未指定跨片注意力的算法。下一讲会把与张量并行配合的序列切分和长上下文切分进一步区分。约 76:50 才在预览中看到这一组列表。" /></figure>
+<span>长度、专家和混合切分是预告 · main</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_07&amp;step=623" title="在新标签打开斯坦福讲义的零基事件 623">Trace 623 · L62</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=SzpOcwdIL0Y&amp;t=4610" title="从 76:50 打开原片（新标签页，原站可能有声音）" aria-label="从 76:50 打开原片（新标签页，原站可能有声音）"><time>76:50</time></a> · 未展开的切法</span></div></header>
 <div>
 <h4 id="other-title">长度、专家和混合切分是预告</h4>
 <p>这里用 sequence parallelism 泛指沿序列方向分担工作，未指定跨片注意力的算法。下一讲会把与张量并行配合的序列切分和长上下文切分进一步区分。约 76:50 才在预览中看到这一组列表。</p>
@@ -1184,8 +1211,8 @@ main > .max-w-prose:has(.rag-ppt) {max-width:54rem}
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="compiler-trace" title="Trace 624 · 一个描述“放在哪”，一个亲自写“怎么搬”"><img src="assets/slides.local/s624.webp" width="1600" height="352" alt="第 624 号事件，main 第 63 行。一个描述“放在哪”，一个亲自写“怎么搬”。讲义这里举 JAX 和 TPU 的例子。编译器能代为安排行动，不等于数据不用移动。课堂故意把集合通信摊开来看，前面三个例子并不是完整编译方案的性能对照。" /></figure>
-<span>一个描述“放在哪”，一个亲自写“怎么搬” · main</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_07&amp;step=624" title="在新标签打开斯坦福讲义的零基事件 624">Trace 624 · L63</a><span>预览约 <time class="recording">78:30</time> · 编译器分片提示</span></div></header>
+<figure class="diagram" id="compiler-trace" title="Trace 624 · 一个描述“放在哪”，一个亲自写“怎么搬”"><img src="assets/trace/cs336-07-s624.webp" width="1600" height="352" alt="第 624 号事件，main 第 63 行。一个描述“放在哪”，一个亲自写“怎么搬”。讲义这里举 JAX 和 TPU 的例子。编译器能代为安排行动，不等于数据不用移动。课堂故意把集合通信摊开来看，前面三个例子并不是完整编译方案的性能对照。" /></figure>
+<span>一个描述“放在哪”，一个亲自写“怎么搬” · main</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_07&amp;step=624" title="在新标签打开斯坦福讲义的零基事件 624">Trace 624 · L63</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=SzpOcwdIL0Y&amp;t=4710" title="从 78:30 打开原片（新标签页，原站可能有声音）" aria-label="从 78:30 打开原片（新标签页，原站可能有声音）"><time>78:30</time></a> · 编译器分片提示</span></div></header>
 <div>
 <h4 id="compiler-title">一个描述“放在哪”，一个亲自写“怎么搬”</h4>
 <p>讲义这里举 JAX 和 TPU 的例子。编译器能代为安排行动，不等于数据不用移动。课堂故意把集合通信摊开来看，前面三个例子并不是完整编译方案的性能对照。</p>
@@ -1206,8 +1233,8 @@ main > .max-w-prose:has(.rag-ppt) {max-width:54rem}
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="choices-trace" title="Trace 630 · 不是卡越多越要用某一种方法"><img src="assets/slides.local/s630.webp" width="1600" height="560" alt="第 630 号事件，main 第 70 行。不是卡越多越要用某一种方法。逐层交换和只在阶段边界交接，次数与依赖不一样。要看哪些传输在下一步计算之前非完成不可，以及那一段链路有多快。图中的主张是取舍，不是固定的卡数上限。" /></figure>
-<span>不是卡越多越要用某一种方法 · main</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_07&amp;step=630" title="在新标签打开斯坦福讲义的零基事件 630">Trace 630 · L70</a><span>预览约 <time class="recording">79:40</time> · 切分方式小结</span></div></header>
+<figure class="diagram" id="choices-trace" title="Trace 630 · 不是卡越多越要用某一种方法"><img src="assets/trace/cs336-07-s630.webp" width="1600" height="560" alt="第 630 号事件，main 第 70 行。不是卡越多越要用某一种方法。逐层交换和只在阶段边界交接，次数与依赖不一样。要看哪些传输在下一步计算之前非完成不可，以及那一段链路有多快。图中的主张是取舍，不是固定的卡数上限。" /></figure>
+<span>不是卡越多越要用某一种方法 · main</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_07&amp;step=630" title="在新标签打开斯坦福讲义的零基事件 630">Trace 630 · L70</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=SzpOcwdIL0Y&amp;t=4780" title="从 79:40 打开原片（新标签页，原站可能有声音）" aria-label="从 79:40 打开原片（新标签页，原站可能有声音）"><time>79:40</time></a> · 切分方式小结</span></div></header>
 <div>
 <h4 id="choices-title">不是卡越多越要用某一种方法</h4>
 <p>逐层交换和只在阶段边界交接，次数与依赖不一样。要看哪些传输在下一步计算之前非完成不可，以及那一段链路有多快。图中的主张是取舍，不是固定的卡数上限。</p>
@@ -1222,8 +1249,8 @@ main > .max-w-prose:has(.rag-ppt) {max-width:54rem}
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="residence-trace" title="Trace 632 · 为什么数据并行甘愿重复做更新？"><img src="assets/slides.local/s632.webp" width="1600" height="352" alt="第 632 号事件，main 第 72 行。为什么数据并行甘愿重复做更新？。每人都存着参数和优化器状态，看起来做了重复工作。换来的好处是，只要共同梯度到位，每个人就能就地完成更新，不必每一步把整份优化器状态搬来搬去。" /></figure>
-<span>为什么数据并行甘愿重复做更新？ · main</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_07&amp;step=632" title="在新标签打开斯坦福讲义的零基事件 632">Trace 632 · L72</a><span>预览约 <time class="recording">80:40</time> · 三种选择与最后一行</span></div></header>
+<figure class="diagram" id="residence-trace" title="Trace 632 · 为什么数据并行甘愿重复做更新？"><img src="assets/trace/cs336-07-s632.webp" width="1600" height="352" alt="第 632 号事件，main 第 72 行。为什么数据并行甘愿重复做更新？。每人都存着参数和优化器状态，看起来做了重复工作。换来的好处是，只要共同梯度到位，每个人就能就地完成更新，不必每一步把整份优化器状态搬来搬去。" /></figure>
+<span>为什么数据并行甘愿重复做更新？ · main</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_07&amp;step=632" title="在新标签打开斯坦福讲义的零基事件 632">Trace 632 · L72</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=SzpOcwdIL0Y&amp;t=4840" title="从 80:40 打开原片（新标签页，原站可能有声音）" aria-label="从 80:40 打开原片（新标签页，原站可能有声音）"><time>80:40</time></a> · 三种选择与最后一行</span></div></header>
 <div>
 <h4 id="residence-title">为什么数据并行甘愿重复做更新？</h4>
 <p>每人都存着参数和优化器状态，看起来做了重复工作。换来的好处是，只要共同梯度到位，每个人就能就地完成更新，不必每一步把整份优化器状态搬来搬去。</p>
@@ -1308,6 +1335,6 @@ main > .max-w-prose:has(.rag-ppt) {max-width:54rem}
 
 - **讲述**　Percy Liang，Stanford CS336 Spring 2026，第 7 讲 *Parallelism*，课表日期 4 月 20 日。Stanford Online 4 月 28 日发布，单视频 SzpOcwdIL0Y 的时长为 81:02，播放列表平铺条目多一秒。按本片 en-US 字幕整理，合并重复说法；平台标为非自动字幕，不代表已逐句听校。疑问处依据可辨回应和讲义区分，不以推测补听。
 - **讲义**　斯坦福[官方单步讲义](https://cs336.stanford.edu/lectures/?trace=lecture_07)共 633 个事件，链接的 `step` 是 0–632 的下标，L 表示源码行。官网数据与课程仓库 2026 年 9 月 12 日的[固定记录](https://github.com/stanford-cs336/lectures/blob/de53a9f979a6ee35f7d13a5e1aadee5ea1afc58e/var/traces/lecture_07.json)一致；[对应源码](https://github.com/stanford-cs336/lectures/blob/de53a9f979a6ee35f7d13a5e1aadee5ea1afc58e/lecture_07.py)和[另一次运行输出](https://cs336.stanford.edu/lectures/var/traces/lecture_07_stdout.txt)分别用于读控制流和看多进程数据。快照晚于学期，不据此认定每行都与录像当天完全一致。事件 113 的服务器图来自讲义所引的[原文图 1](https://doi.org/10.1186/s42774-021-00098-3)。
-- **画面**　官方公开视频预览每 10 秒一张，片内 00:00–81:00 共 487 个抽样。代码区域、讲台和多进程输出常有切换；看见同题内容不能确定某一行高亮的秒数。未连续观看或核音。图中数值取固定讲义或配套输出，不根据模糊预览猜字，不是本站运行结果。
+- **画面**　官方公开视频预览每 10 秒一张，片内 00:00–81:00 共 487 个抽样。代码区域、讲台和多进程输出常有切换；看见同题内容不能确定某一行高亮的秒数。未连续观看或核音。讲义图中的数值来自固定讲义或配套输出，课堂截图来自 Stanford Online 本讲原片，都不是本站运行结果。
 - **技术校读**　NVIDIA，[DGX GB Rack Scale Systems User Guide · Rack Configuration 与 Compute Trays](https://docs.nvidia.com/dgx/dgxgb200-user-guide/hardware.html#rack-configuration)、[GPUDirect RDMA 13.5 · Overview](https://docs.nvidia.com/cuda/gpudirect-rdma/index.html)、[nccl-tests · Performance](https://github.com/NVIDIA/nccl-tests/blob/master/doc/PERFORMANCE.md#allreduce)；PyTorch 2.9 [CUDA 设备同步](https://docs.pytorch.org/docs/2.9/generated/torch.cuda.synchronize.html)。SDK 语义和独立反例见[集合通信读图](#/c/stanford-cs336-2026/lec/lec07?v=materials&section=sum-shared)。
-- **许可**　课堂、英文讲义及其图像归各自权利人。未核实公开复制或全文翻译授权，本地原件排印只供个人学习；不附原件时，可按每幅的短标题、事件链接和中文译注阅读。
+- **许可**　课堂、英文讲义及其图像归各自权利人。本页按课堂次序译述，保留讲义事件链接与原片时间。

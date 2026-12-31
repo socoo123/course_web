@@ -5,8 +5,8 @@ kind: 按讲述顺序的逐段整理译稿，非逐字翻译
 source: Percy Liang · Stanford CS336 · Spring 2026 · Lecture 2 · 4 月 1 日
 video: Stanford Online · kuYAsz7zspQ · 77:25
 sourceVersion: lecture_02_recording.json · de53a9f979a6ee35f7d13a5e1aadee5ea1afc58e · 2026-09-12 课后快照
-license: 课程录像、字幕、源码及原图未确认公开再分发许可。原件局部图仅供本地学习，正文为自主译述。
-status: 按 1,425 条英文字幕整理。讲义图是 recording 事件局部排印，不是视频截帧；画面另据官方 10 秒间隔预览，未核音。
+license: 中文为课堂译述，非逐字翻译。录像与字幕来自 Stanford Online；课程讲义和所引图表归各自权利人。
+status: 按 1,425 条英文字幕整理。讲义图是 recording 事件局部排印，不是视频截帧；另用原站预览定位，并从原片截取现场窗口，未核音。
 ---
 
 # PyTorch、einops 与资源核算 · 课堂译述
@@ -20,9 +20,8 @@ main > .max-w-prose:has(.rag-ppt) {max-width:54rem}
 .reading .rag-pair .study-figure {margin:0}
 .reading .rag-pair .figure-open img {width:100%; height:auto; max-height:none; border:1px solid rgb(var(--line)); border-radius:6px}
 .rag-pair .figure-open:focus-visible {outline:2px solid rgb(var(--course)); outline-offset:3px}
-.rag-pair .figure-open > span, .rag-pair .study-figure:has(img[src^="assets/slides.local/"]) {display:none}
-.rag-pair header:has(.figure-open img:not([src^="assets/slides.local/"])) > span {display:none}
-.rag-pair header:has(.figure-open img:not([src^="assets/slides.local/"])) > div::after {content:"点图放大"; margin-left:auto; color:rgb(var(--course))}
+.rag-pair .figure-open > span, .rag-pair header:has(.figure-open) > span {display:none}
+.rag-pair header:has(.figure-open) > div::after {content:"点图放大"; margin-left:auto; color:rgb(var(--course))}
 .reading .rag-pair > div,
 .reading .rag-ppt .slide-copy > :not(.rag-pair) {margin-block:0; padding:.45em 1em; border-inline-start:3px solid rgb(var(--course) / .6); background:rgb(var(--course) / .05)}
 .reading .rag-pair > div {padding-top:.75em}
@@ -41,8 +40,8 @@ main > .max-w-prose:has(.rag-ppt) {max-width:54rem}
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="marin-trace" title="Trace 7 · 先找谷底，再看右下角的叉号"><img src="assets/slides.local/s007.webp" width="1600" height="1050" alt="Delphi 图上，每种颜色对应同一份算力预算，虚线沿低点向右下延伸，远端有两枚灰色预测叉。" /></figure>
-<span>先找谷底，再看右下角的叉号 · main</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_02_recording&amp;step=7" title="查看斯坦福 recording 原件第 7 号事件（新标签页）">Trace 7 · L24</a><span>预览约 <time class="recording">00:30</time> · 等算力曲线</span></div></header>
+<figure class="diagram" id="marin-trace" title="Trace 7 · 先找谷底，再看右下角的叉号"><img src="assets/trace/cs336-02-s007.webp" width="1600" height="1050" alt="Delphi 图上，每种颜色对应同一份算力预算，虚线沿低点向右下延伸，远端有两枚灰色预测叉。" /></figure>
+<span>先找谷底，再看右下角的叉号 · main</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_02_recording&amp;step=7" title="查看斯坦福 recording 原件第 7 号事件（新标签页）">Trace 7 · L24</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=kuYAsz7zspQ&amp;t=30" title="从 00:30 打开原片（新标签页，原站可能有声音）" aria-label="从 00:30 打开原片（新标签页，原站可能有声音）"><time>00:30</time></a> · 等算力曲线</span></div></header>
 <div>
 <h4 id="marin-title">先找谷底，再看右下角的叉号</h4>
 <p>横轴是训练词元数，纵轴是 Paloma 宏平均损失。紫色菱形对应 10²³ 这次运行，旁注 Δloss = +0.005；更右边标 Marin 32B 与 GPT-5 等算力的灰叉是外推位置，不能读成两次都跑完了。</p>
@@ -55,7 +54,7 @@ main > .max-w-prose:has(.rag-ppt) {max-width:54rem}
 
 照这条线，还能往 GPT-5 那个量级继续推，读出一个损失预测。当然，推那么远准不准，要看这个规律到底靠不靠得住。开场先报这么一个消息。
 
-> **读图**　小节时间定位讲述；“预览约”只记在官方抽样中看见相应内容的时刻，不是切换时间。点 Trace 编号可到斯坦福的录像版讲义。图中深色栏给出事件号和源码行，黄底是定位行，浅绿栏按事件号列出当时记录的值；不是按说话时间重跑的程序。图上 +0.005 落在口述的 0.05 以内，不把两者改成相同精度。
+> **读图**　小节时间定位讲述；“预览约”只记在官方抽样中看见相应内容的时刻，不是切换时间。点 Trace 编号可到斯坦福的录像版讲义。标为“课堂截图”的图来自原片，点时间可回看。图中深色栏给出事件号和源码行，黄底是定位行，浅绿栏按事件号列出当时记录的值；不是按说话时间重跑的程序。图上 +0.005 落在口述的 0.05 以内，不把两者改成相同精度。
 
 ### 01:01–03:54　一道题算时间，另一道反过来算容量
 
@@ -67,8 +66,8 @@ main > .max-w-prose:has(.rag-ppt) {max-width:54rem}
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="days-trace" title="Trace 20 · 先把型号改对，再除以每天的工作量"><img src="assets/slides.local/s020.webp" width="1600" height="693" alt="题面写 B100，下方使用 H100 的稠密峰值与 0.5 的利用率，记录的 days 为 143.92659。" /></figure>
-<span>先把型号改对，再除以每天的工作量 · motivating_questions</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_02_recording&amp;step=20" title="查看斯坦福 recording 原件第 20 号事件（新标签页）">Trace 20 · L77</a><span>预览约 <time class="recording">02:50</time> · 天数结果框</span></div></header>
+<figure class="diagram" id="days-trace" title="Trace 20 · 先把型号改对，再除以每天的工作量"><img src="assets/trace/cs336-02-s020.webp" width="1600" height="693" alt="题面写 B100，下方使用 H100 的稠密峰值与 0.5 的利用率，记录的 days 为 143.92659。" /></figure>
+<span>先把型号改对，再除以每天的工作量 · motivating_questions</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_02_recording&amp;step=20" title="查看斯坦福 recording 原件第 20 号事件（新标签页）">Trace 20 · L77</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=kuYAsz7zspQ&amp;t=170" title="从 02:50 打开原片（新标签页，原站可能有声音）" aria-label="从 02:50 打开原片（新标签页，原站可能有声音）"><time>02:50</time></a> · 天数结果框</span></div></header>
 <div>
 <h4 id="days-title">先把型号改对，再除以每天的工作量</h4>
 <p>第 72 行还写 B100，02:12–02:16 讲者已改口。总工作量 6.3 × 10²⁴，按给定利用率每天约 4.377 × 10²²。第 20 号事件保留了小数，约为 143.93 天。</p>
@@ -85,8 +84,8 @@ main > .max-w-prose:has(.rag-ppt) {max-width:54rem}
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="capacity-trace" title="Trace 24 · 一个参数为什么要让出四个位置？"><img src="assets/slides.local/s024.webp" width="1600" height="743" alt="每卡 800 亿字节，按每个参数共 12 字节，八卡相加可分到约 533 亿个参数。" /></figure>
-<span>一个参数为什么要让出四个位置？ · motivating_questions</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_02_recording&amp;step=24" title="查看斯坦福 recording 原件第 24 号事件（新标签页）">Trace 24 · L82</a><span>预览约 <time class="recording">03:30</time> · 八卡容量与限制</span></div></header>
+<figure class="diagram" id="capacity-trace" title="Trace 24 · 一个参数为什么要让出四个位置？"><img src="assets/trace/cs336-02-s024.webp" width="1600" height="743" alt="每卡 800 亿字节，按每个参数共 12 字节，八卡相加可分到约 533 亿个参数。" /></figure>
+<span>一个参数为什么要让出四个位置？ · motivating_questions</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_02_recording&amp;step=24" title="查看斯坦福 recording 原件第 24 号事件（新标签页）">Trace 24 · L82</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=kuYAsz7zspQ&amp;t=210" title="从 03:30 打开原片（新标签页，原站可能有声音）" aria-label="从 03:30 打开原片（新标签页，原站可能有声音）"><time>03:30</time></a> · 八卡容量与限制</span></div></header>
 <div>
 <h4 id="capacity-title">一个参数为什么要让出四个位置？</h4>
 <p>先留出参数本身和梯度各 2 字节，再给两项历史统计各 4 字节。八卡容量合计 640 GB，除以 12 约为 533 亿。这里假定可以理想分摊，不是说每卡复制全模型也装得下。</p>
@@ -111,8 +110,8 @@ main > .max-w-prose:has(.rag-ppt) {max-width:54rem}
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="tensors-trace" title="Trace 40 · 注释写了三维，形状里有几项？"><img src="assets/slides.local/s040.webp" width="1600" height="527" alt="第一次创建四个零，后两行都是四行八列；第三条注释称三阶，但记录仍是二维。" /></figure>
-<span>注释写了三维，形状里有几项？ · tensors_basics</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_02_recording&amp;step=40" title="查看斯坦福 recording 原件第 40 号事件（新标签页）">Trace 40 · L97</a><span>预览约 <time class="recording">05:30</time> · 零张量与形状</span></div></header>
+<figure class="diagram" id="tensors-trace" title="Trace 40 · 注释写了三维，形状里有几项？"><img src="assets/trace/cs336-02-s040.webp" width="1600" height="527" alt="第一次创建四个零，后两行都是四行八列；第三条注释称三阶，但记录仍是二维。" /></figure>
+<span>注释写了三维，形状里有几项？ · tensors_basics</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_02_recording&amp;step=40" title="查看斯坦福 recording 原件第 40 号事件（新标签页）">Trace 40 · L97</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=kuYAsz7zspQ&amp;t=330" title="从 05:30 打开原片（新标签页，原站可能有声音）" aria-label="从 05:30 打开原片（新标签页，原站可能有声音）"><time>05:30</time></a> · 零张量与形状</span></div></header>
 <div>
 <h4 id="tensors-title">注释写了三维，形状里有几项？</h4>
 <p>05:10 的抽样可见模型文件列表，回到讲义后是这三个构造。先看括号再看注释：第 97 行和上一行一样只传了两个尺寸，事件 40 的实际形状仍为 4 × 8。</p>
@@ -129,8 +128,8 @@ main > .max-w-prose:has(.rag-ppt) {max-width:54rem}
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="fp32-trace" title="Trace 47 · 从符号位向右数八个绿格"><img src="assets/slides.local/s047.webp" width="1600" height="335" alt="原图从左到右是 1 位符号、8 位指数、23 位小数域。" /></figure>
-<span>从符号位向右数八个绿格 · tensors_memory</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_02_recording&amp;step=47" title="查看斯坦福 recording 原件第 47 号事件（新标签页）">Trace 47 · L105</a><span>预览约 <time class="recording">06:20</time> · 单精度位图</span></div></header>
+<figure class="diagram" id="fp32-trace" title="Trace 47 · 从符号位向右数八个绿格"><img src="assets/trace/cs336-02-s047.webp" width="1600" height="335" alt="原图从左到右是 1 位符号、8 位指数、23 位小数域。" /></figure>
+<span>从符号位向右数八个绿格 · tensors_memory</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_02_recording&amp;step=47" title="查看斯坦福 recording 原件第 47 号事件（新标签页）">Trace 47 · L105</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=kuYAsz7zspQ&amp;t=380" title="从 06:20 打开原片（新标签页，原站可能有声音）" aria-label="从 06:20 打开原片（新标签页，原站可能有声音）"><time>06:20</time></a> · 单精度位图</span></div></header>
 <div>
 <h4 id="fp32-title">从符号位向右数八个绿格</h4>
 <p>从位编号 31 读到 0：最左一个符号位，绿色指数占 30 到 23，粉色小数域占 22 到 0。三段合计 32 位，即 4 字节。颜色只按这张图读。</p>
@@ -149,8 +148,8 @@ main > .max-w-prose:has(.rag-ppt) {max-width:54rem}
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="payload-trace" title="Trace 60 · 数格子和量格子宽度是两步"><img src="assets/slides.local/s060.webp" width="1600" height="617" alt="4 乘 8 的零张量，元素大小为 4 字节；辅助函数返回 numel 与 element_size 的乘积。" /></figure>
-<span>数格子和量格子宽度是两步 · tensors_memory</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_02_recording&amp;step=60" title="查看斯坦福 recording 原件第 60 号事件（新标签页）">Trace 60 · L116</a><span>预览约 <time class="recording">07:30</time> · 4 × 8 的断言</span></div></header>
+<figure class="diagram" id="payload-trace" title="Trace 60 · 数格子和量格子宽度是两步"><img src="assets/trace/cs336-02-s060.webp" width="1600" height="617" alt="4 乘 8 的零张量，元素大小为 4 字节；辅助函数返回 numel 与 element_size 的乘积。" /></figure>
+<span>数格子和量格子宽度是两步 · tensors_memory</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_02_recording&amp;step=60" title="查看斯坦福 recording 原件第 60 号事件（新标签页）">Trace 60 · L116</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=kuYAsz7zspQ&amp;t=450" title="从 07:30 打开原片（新标签页，原站可能有声音）" aria-label="从 07:30 打开原片（新标签页，原站可能有声音）"><time>07:30</time></a> · 4 × 8 的断言</span></div></header>
 <div>
 <h4 id="payload-title">数格子和量格子宽度是两步</h4>
 <p>第 819 行是被调用的辅助函数；07:40 的抽样能看到跳进函数，回来再检查 128。这里只算张量中的数，不是整个 Python 对象或进程占用。</p>
@@ -173,8 +172,8 @@ main > .max-w-prose:has(.rag-ppt) {max-width:54rem}
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="fp16-trace" title="Trace 65 · 先看五个指数位，别只数总宽"><img src="assets/slides.local/s065.webp" width="1600" height="536" alt="半精度位图把 16 位分成 1、5、10；指数只有五格。" /></figure>
-<span>先看五个指数位，别只数总宽 · tensors_memory</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_02_recording&amp;step=65" title="查看斯坦福 recording 原件第 65 号事件（新标签页）">Trace 65 · L123</a><span>预览约 <time class="recording">09:10</time> · 半精度位图</span></div></header>
+<figure class="diagram" id="fp16-trace" title="Trace 65 · 先看五个指数位，别只数总宽"><img src="assets/trace/cs336-02-s065.webp" width="1600" height="536" alt="半精度位图把 16 位分成 1、5、10；指数只有五格。" /></figure>
+<span>先看五个指数位，别只数总宽 · tensors_memory</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_02_recording&amp;step=65" title="查看斯坦福 recording 原件第 65 号事件（新标签页）">Trace 65 · L123</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=kuYAsz7zspQ&amp;t=550" title="从 09:10 打开原片（新标签页，原站可能有声音）" aria-label="从 09:10 打开原片（新标签页，原站可能有声音）"><time>09:10</time></a> · 半精度位图</span></div></header>
 <div>
 <h4 id="fp16-title">先看五个指数位，别只数总宽</h4>
 <p>和单精度比较，指数从 8 位变成 5 位。小数域还有 10 位，却未必有机会派上用场：数太小，最靠近它的可表示值可能已经是零。</p>
@@ -189,8 +188,8 @@ main > .max-w-prose:has(.rag-ppt) {max-width:54rem}
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="underflow-trace" title="Trace 70 · 零不是输入，是存进去以后读出的数"><img src="assets/slides.local/s070.webp" width="1600" height="567" alt="float16 张量输入一乘十的负八次方，记录值为零，下一行检查这一点。" /></figure>
-<span>零不是输入，是存进去以后读出的数 · tensors_memory</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_02_recording&amp;step=70" title="查看斯坦福 recording 原件第 70 号事件（新标签页）">Trace 70 · L128</a><span>预览约 <time class="recording">09:20</time> · 极小数与零</span></div></header>
+<figure class="diagram" id="underflow-trace" title="Trace 70 · 零不是输入，是存进去以后读出的数"><img src="assets/trace/cs336-02-s070.webp" width="1600" height="567" alt="float16 张量输入一乘十的负八次方，记录值为零，下一行检查这一点。" /></figure>
+<span>零不是输入，是存进去以后读出的数 · tensors_memory</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_02_recording&amp;step=70" title="查看斯坦福 recording 原件第 70 号事件（新标签页）">Trace 70 · L128</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=kuYAsz7zspQ&amp;t=560" title="从 09:20 打开原片（新标签页，原站可能有声音）" aria-label="从 09:20 打开原片（新标签页，原站可能有声音）"><time>09:20</time></a> · 极小数与零</span></div></header>
 <div>
 <h4 id="underflow-title">零不是输入，是存进去以后读出的数</h4>
 <p>事件 70 的 x 已经是 0。即使随后再把它转回 32 位，也只能得到一个更宽的零。与下图的事件 79 对看。</p>
@@ -205,8 +204,8 @@ main > .max-w-prose:has(.rag-ppt) {max-width:54rem}
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="bf16-trace" title="Trace 75 · 同一小数换个格式，零又变成非零"><img src="assets/slides.local/s075.webp" width="1600" height="807" alt="bf16 用八位指数、七位小数；稍后事件 79 的同一输入存成约 1.00117 乘十的负八次方。" /></figure>
-<span>同一小数换个格式，零又变成非零 · tensors_memory</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_02_recording&amp;step=75" title="查看斯坦福 recording 原件第 75 号事件（新标签页）">Trace 75 · L134</a><span>预览约 <time class="recording">10:40</time> · 脑浮点位图</span></div></header>
+<figure class="diagram" id="bf16-trace" title="Trace 75 · 同一小数换个格式，零又变成非零"><img src="assets/trace/cs336-02-s075.webp" width="1600" height="807" alt="bf16 用八位指数、七位小数；稍后事件 79 的同一输入存成约 1.00117 乘十的负八次方。" /></figure>
+<span>同一小数换个格式，零又变成非零 · tensors_memory</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_02_recording&amp;step=75" title="查看斯坦福 recording 原件第 75 号事件（新标签页）">Trace 75 · L134</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=kuYAsz7zspQ&amp;t=640" title="从 10:40 打开原片（新标签页，原站可能有声音）" aria-label="从 10:40 打开原片（新标签页，原站可能有声音）"><time>10:40</time></a> · 脑浮点位图</span></div></header>
 <div>
 <h4 id="bf16-title">同一小数换个格式，零又变成非零</h4>
 <p>上面是事件 75 的位图，下面是同一函数后续事件 79 的结果。它保住了数量级，没有精确保住十进制输入。这里说的范围相近不等于与 fp32 的端点、间距都一样。</p>
@@ -217,7 +216,35 @@ main > .max-w-prose:has(.rag-ppt) {max-width:54rem}
 
 在不少深度学习任务里，这笔交换很值。先别上溢、别下溢。计算本来就带随机性，很多时候用不着那么细的刻度。好，后面这一段我先跳一下。
 
-> **画面与原件有别**　约 11:00 的预览能看到几种类型的 `finfo` 信息，11:10 左右能看到对应的几行调用。固定 recording 在第 139 行后直接转到训练含义，没有这组调用的事件。这里只记画面差异，不拿另一版代码填空。
+> **画面与原件有别**　下面两张图保留了课堂上出现的 `finfo` 数据和调用。固定 recording 在第 139 行后直接转到训练含义，没有这组调用的事件。因此这两张截图只标原片时间，不拿另一版代码填空。
+
+<section class="lecture-slide rag-ppt" id="finfo" aria-labelledby="finfo-title" tabindex="-1">
+<div class="slide-copy">
+<div class="rag-pair">
+<header>
+<figure class="diagram" id="finfo-original" title="课堂截图 · 11:00 · 同样用 16 位，范围和间距相差多少？"><img src="assets/screen/cs336-02-t0660.webp" width="1920" height="1080" alt="11:00 课堂截图：同样用 16 位，范围和间距相差多少？。先比 max：float16 的上限是 65,504，bfloat16 约为 3.39 × 10³⁸。再比 eps，也就是 1 到下一个更大可表示数的距离：前者约 0.000977，后者是 0.0078125。后者的范围更大，1 附近的间距也大了八倍。" /></figure>
+<span>同样用 16 位，范围和间距相差多少？</span><div><span>课堂截图</span><a class="recording-time" href="https://www.youtube.com/watch?v=kuYAsz7zspQ&amp;t=660" title="从 11:00 打开原片（新标签页，原站可能有声音）" aria-label="从 11:00 打开原片（新标签页，原站可能有声音）"><time>11:00</time></a></div></header>
+<div>
+<h4 id="finfo-title">同样用 16 位，范围和间距相差多少？</h4>
+<p>先比 max：float16 的上限是 65,504，bfloat16 约为 3.39 × 10³⁸。再比 eps，也就是 1 到下一个更大可表示数的距离：前者约 0.000977，后者是 0.0078125。后者的范围更大，1 附近的间距也大了八倍。</p>
+</div>
+</div>
+</div>
+</section>
+
+<section class="lecture-slide rag-ppt" id="finfo-calls" aria-labelledby="finfo-calls-title" tabindex="-1">
+<div class="slide-copy">
+<div class="rag-pair">
+<header>
+<figure class="diagram" id="finfo-calls-original" title="课堂截图 · 11:10 · 关掉浮窗，才看清这三行在查什么"><img src="assets/screen/cs336-02-t0670.webp" width="1920" height="1080" alt="11:10 课堂截图：关掉浮窗，才看清这三行在查什么。三次 torch.finfo 依次传入 float32、float16、bfloat16，查询的是格式本身的数值界限。高亮已移到训练用量的讨论。这里按录像里能看到的调用读，不为它补造讲义事件号。" /></figure>
+<span>关掉浮窗，才看清这三行在查什么</span><div><span>课堂截图</span><a class="recording-time" href="https://www.youtube.com/watch?v=kuYAsz7zspQ&amp;t=670" title="从 11:10 打开原片（新标签页，原站可能有声音）" aria-label="从 11:10 打开原片（新标签页，原站可能有声音）"><time>11:10</time></a></div></header>
+<div>
+<h4 id="finfo-calls-title">关掉浮窗，才看清这三行在查什么</h4>
+<p>三次 torch.finfo 依次传入 float32、float16、bfloat16，查询的是格式本身的数值界限。高亮已移到训练用量的讨论。这里按录像里能看到的调用读，不为它补造讲义事件号。</p>
+</div>
+</div>
+</div>
+</section>
 
 ### 11:01–13:07　哪些地方宁可多花两个字节？
 
@@ -231,8 +258,8 @@ main > .max-w-prose:has(.rag-ppt) {max-width:54rem}
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="mixed-trace" title="Trace 88 · 保存成什么，与计算时选什么"><img src="assets/slides.local/s088.webp" width="1600" height="433" alt="上半列出参数、激活、梯度与优化器的精度分工，下半指出矩阵乘法与指数运算可能走不同精度。" /></figure>
-<span>保存成什么，与计算时选什么 · tensors_memory</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_02_recording&amp;step=88" title="查看斯坦福 recording 原件第 88 号事件（新标签页）">Trace 88 · L150</a><span>预览约 <time class="recording">12:50</time> · AMP 的例子</span></div></header>
+<figure class="diagram" id="mixed-trace" title="Trace 88 · 保存成什么，与计算时选什么"><img src="assets/trace/cs336-02-s088.webp" width="1600" height="433" alt="上半列出参数、激活、梯度与优化器的精度分工，下半指出矩阵乘法与指数运算可能走不同精度。" /></figure>
+<span>保存成什么，与计算时选什么 · tensors_memory</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_02_recording&amp;step=88" title="查看斯坦福 recording 原件第 88 号事件（新标签页）">Trace 88 · L150</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=kuYAsz7zspQ&amp;t=770" title="从 12:50 打开原片（新标签页，原站可能有声音）" aria-label="从 12:50 打开原片（新标签页，原站可能有声音）"><time>12:50</time></a> · AMP 的例子</span></div></header>
 <div>
 <h4 id="mixed-title">保存成什么，与计算时选什么</h4>
 <p>先读第 146–147 行的存储假设，再读第 150 行的算子选择。不能反过来说，只要打开自动混合精度，模型参数就一定常驻为 bf16。</p>
@@ -251,8 +278,8 @@ PyTorch 有个 AMP 库。今天不往 API 里面深挖。大致用法是把一�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="fp8-trace" title="Trace 91 · 两条短带都只有八位，指数却差一位"><img src="assets/slides.local/s091.webp" width="1600" height="993" alt="原图对照 FP16、BF16、FP8 E4M3、FP8 E5M2 的位分配及近似数值。" /></figure>
-<span>两条短带都只有八位，指数却差一位 · tensors_memory</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_02_recording&amp;step=91" title="查看斯坦福 recording 原件第 91 号事件（新标签页）">Trace 91 · L154</a><span>预览约 <time class="recording">13:30</time> · 四种格式并列</span></div></header>
+<figure class="diagram" id="fp8-trace" title="Trace 91 · 两条短带都只有八位，指数却差一位"><img src="assets/trace/cs336-02-s091.webp" width="1600" height="993" alt="原图对照 FP16、BF16、FP8 E4M3、FP8 E5M2 的位分配及近似数值。" /></figure>
+<span>两条短带都只有八位，指数却差一位 · tensors_memory</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_02_recording&amp;step=91" title="查看斯坦福 recording 原件第 91 号事件（新标签页）">Trace 91 · L154</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=kuYAsz7zspQ&amp;t=810" title="从 13:30 打开原片（新标签页，原站可能有声音）" aria-label="从 13:30 打开原片（新标签页，原站可能有声音）"><time>13:30</time></a> · 四种格式并列</span></div></header>
 <div>
 <h4 id="fp8-title">两条短带都只有八位，指数却差一位</h4>
 <p>这张图改用橙色表示指数、绿色表示小数域。末两行分别是 4 加 3 和 5 加 2，都另有一个符号位。同一个近似目标，图中分别读出 0.40625 和 0.375。精细程度和范围要分开比。</p>
@@ -267,8 +294,8 @@ PyTorch 有个 AMP 库。今天不往 API 里面深挖。大致用法是把一�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="block-trace" title="Trace 98 · 一块里的数共用一把尺子"><img src="assets/slides.local/s098.webp" width="1600" height="533" alt="固定码值从负六到六，下一行说明每块另配缩放因子，后面点名 Nemotron 3 Super。" /></figure>
-<span>一块里的数共用一把尺子 · tensors_memory</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_02_recording&amp;step=98" title="查看斯坦福 recording 原件第 98 号事件（新标签页）">Trace 98 · L162</a><span>预览约 <time class="recording">14:10</time> · 四位数值表</span></div></header>
+<figure class="diagram" id="block-trace" title="Trace 98 · 一块里的数共用一把尺子"><img src="assets/trace/cs336-02-s098.webp" width="1600" height="533" alt="固定码值从负六到六，下一行说明每块另配缩放因子，后面点名 Nemotron 3 Super。" /></figure>
+<span>一块里的数共用一把尺子 · tensors_memory</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_02_recording&amp;step=98" title="查看斯坦福 recording 原件第 98 号事件（新标签页）">Trace 98 · L162</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=kuYAsz7zspQ&amp;t=850" title="从 14:10 打开原片（新标签页，原站可能有声音）" aria-label="从 14:10 打开原片（新标签页，原站可能有声音）"><time>14:10</time></a> · 四位数值表</span></div></header>
 <div>
 <h4 id="block-title">一块里的数共用一把尺子</h4>
 <p>把第 161 行看成还没有乘尺度的刻度表。假设一块整体乘 8，刻度 6 就能表示 48，但表里的 0.5 也同时变成 4。这个倍数是编者举例，不是课堂公布的量化配置。</p>
@@ -303,8 +330,8 @@ PyTorch 有个 AMP 库。今天不往 API 里面深挖。大致用法是把一�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="device-trace" title="Trace 108 · 先查有没有 CUDA，再看下面两种放法"><img src="assets/slides.local/s108.webp" width="1600" height="1005" alt="原图用 PCI 总线连接 CPU 内存与 GPU 显存。分支检测不到 CUDA 就返回；后面的迁移和直接创建没有执行。" /></figure>
-<span>先查有没有 CUDA，再看下面两种放法 · tensors_on_gpus</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_02_recording&amp;step=108" title="查看斯坦福 recording 原件第 108 号事件（新标签页）">Trace 108 · L174</a><span>预览约 <time class="recording">17:40</time> · 设备图与提前返回</span></div></header>
+<figure class="diagram" id="device-trace" title="Trace 108 · 先查有没有 CUDA，再看下面两种放法"><img src="assets/trace/cs336-02-s108.webp" width="1600" height="1005" alt="原图用 PCI 总线连接 CPU 内存与 GPU 显存。分支检测不到 CUDA 就返回；后面的迁移和直接创建没有执行。" /></figure>
+<span>先查有没有 CUDA，再看下面两种放法 · tensors_on_gpus</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_02_recording&amp;step=108" title="查看斯坦福 recording 原件第 108 号事件（新标签页）">Trace 108 · L174</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=kuYAsz7zspQ&amp;t=1060" title="从 17:40 打开原片（新标签页，原站可能有声音）" aria-label="从 17:40 打开原片（新标签页，原站可能有声音）"><time>17:40</time></a> · 设备图与提前返回</span></div></header>
 <div>
 <h4 id="device-title">先查有没有 CUDA，再看下面两种放法</h4>
 <p>已有张量可以搬到设备 0，也可以一开始就在那里创建。实际记录在事件 110 检查、111 返回；第 187、191 行只是源码上下文。后面讲 HBM 到计算单元的搬运，是 GPU 内部的另一段路。</p>
@@ -327,8 +354,8 @@ PyTorch 有个 AMP 库。今天不往 API 里面深挖。大致用法是把一�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="transpose-trace" title="Trace 121 · 同样长的两条轴，职责不同"><img src="assets/slides.local/s121.webp" width="1600" height="637" alt="两份全一张量形状均为 2 × 2 × 3，第二份换轴后相乘，输出为 2 × 2 × 2，每项都是 3。" /></figure>
-<span>同样长的两条轴，职责不同 · einops_motivation</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_02_recording&amp;step=121" title="查看斯坦福 recording 原件第 121 号事件（新标签页）">Trace 121 · L216</a><span>预览约 <time class="recording">18:50</time> · 交换最后两轴</span></div></header>
+<figure class="diagram" id="transpose-trace" title="Trace 121 · 同样长的两条轴，职责不同"><img src="assets/trace/cs336-02-s121.webp" width="1600" height="637" alt="两份全一张量形状均为 2 × 2 × 3，第二份换轴后相乘，输出为 2 × 2 × 2，每项都是 3。" /></figure>
+<span>同样长的两条轴，职责不同 · einops_motivation</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_02_recording&amp;step=121" title="查看斯坦福 recording 原件第 121 号事件（新标签页）">Trace 121 · L216</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=kuYAsz7zspQ&amp;t=1130" title="从 18:50 打开原片（新标签页，原站可能有声音）" aria-label="从 18:50 打开原片（新标签页，原站可能有声音）"><time>18:50</time></a> · 交换最后两轴</span></div></header>
 <div>
 <h4 id="transpose-title">同样长的两条轴，职责不同</h4>
 <p>开头两个 2 分别指同批样本数和序列长度。交换 y 的后两轴，让最后的三项特征与 x 的三项配对。输出刚好全是 2 长的轴，光看形状很难知道哪一轴有没有串错。</p>
@@ -349,8 +376,8 @@ PyTorch 有个 AMP 库。今天不往 API 里面深挖。大致用法是把一�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="einsum-trace" title="Trace 133 · 结果的地址只要两个下标"><img src="assets/slides.local/s133.webp" width="1600" height="787" alt="3 × 4 和 4 × 3 的全一矩阵，一次用矩阵乘法，一次按 seq1、hidden、seq2 计算，结果都是 3 × 3 的四。" /></figure>
-<span>结果的地址只要两个下标 · einops_einsum</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_02_recording&amp;step=133" title="查看斯坦福 recording 原件第 133 号事件（新标签页）">Trace 133 · L230</a><span>预览约 <time class="recording">20:20</time> · 两张矩阵与结果</span></div></header>
+<figure class="diagram" id="einsum-trace" title="Trace 133 · 结果的地址只要两个下标"><img src="assets/trace/cs336-02-s133.webp" width="1600" height="787" alt="3 × 4 和 4 × 3 的全一矩阵，一次用矩阵乘法，一次按 seq1、hidden、seq2 计算，结果都是 3 × 3 的四。" /></figure>
+<span>结果的地址只要两个下标 · einops_einsum</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_02_recording&amp;step=133" title="查看斯坦福 recording 原件第 133 号事件（新标签页）">Trace 133 · L230</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=kuYAsz7zspQ&amp;t=1220" title="从 20:20 打开原片（新标签页，原站可能有声音）" aria-label="从 20:20 打开原片（新标签页，原站可能有声音）"><time>20:20</time></a> · 两张矩阵与结果</span></div></header>
 <div>
 <h4 id="einsum-title">结果的地址只要两个下标</h4>
 <p>手指在第一张表上固定一行，在第二张上固定一列。四个 hidden 位置各贡献一个 1，四次都落到同一结果格。两条轴只决定往哪里写，第三条决定要加多少项。</p>
@@ -369,8 +396,8 @@ PyTorch 有个 AMP 库。今天不往 API 里面深挖。大致用法是把一�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="batch-trace" title="Trace 138 · 同一批号里，每个位置同另一边的三个位置比较"><img src="assets/slides.local/s138.webp" width="1600" height="887" alt="两份形状 2 × 3 × 4，结果是 2 × 3 × 3，首行三项各为 4。" /></figure>
-<span>同一批号里，每个位置同另一边的三个位置比较 · einops_einsum</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_02_recording&amp;step=138" title="查看斯坦福 recording 原件第 138 号事件（新标签页）">Trace 138 · L241</a><span>预览约 <time class="recording">21:40</time> · 按名字做逐批内积</span></div></header>
+<figure class="diagram" id="batch-trace" title="Trace 138 · 同一批号里，每个位置同另一边的三个位置比较"><img src="assets/trace/cs336-02-s138.webp" width="1600" height="887" alt="两份形状 2 × 3 × 4，结果是 2 × 3 × 3，首行三项各为 4。" /></figure>
+<span>同一批号里，每个位置同另一边的三个位置比较 · einops_einsum</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_02_recording&amp;step=138" title="查看斯坦福 recording 原件第 138 号事件（新标签页）">Trace 138 · L241</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=kuYAsz7zspQ&amp;t=1300" title="从 21:40 打开原片（新标签页，原站可能有声音）" aria-label="从 21:40 打开原片（新标签页，原站可能有声音）"><time>21:40</time></a> · 按名字做逐批内积</span></div></header>
 <div>
 <h4 id="batch-title">同一批号里，每个位置同另一边的三个位置比较</h4>
 <p>两边都写 batch，而且结果也保留 batch，所以每个样本有自己的 3 × 3 表。两条位置轴名字不同，不强迫它们的序号相等。只有 hidden 消失了。</p>
@@ -393,8 +420,8 @@ PyTorch 有个 AMP 库。今天不往 API 里面深挖。大致用法是把一�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="reduce-trace" title="Trace 147 · 删掉的是轴名，怎么收拢由另一个参数决定"><img src="assets/slides.local/s147.webp" width="1600" height="627" alt="输入 2 × 3 × 4，前两轴原样保留，末轴四个一求和，得到 2 × 3 的四。" /></figure>
-<span>删掉的是轴名，怎么收拢由另一个参数决定 · einops_reduce</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_02_recording&amp;step=147" title="查看斯坦福 recording 原件第 147 号事件（新标签页）">Trace 147 · L256</a><span>预览约 <time class="recording">23:40</time> · 从四个数收到一个数</span></div></header>
+<figure class="diagram" id="reduce-trace" title="Trace 147 · 删掉的是轴名，怎么收拢由另一个参数决定"><img src="assets/trace/cs336-02-s147.webp" width="1600" height="627" alt="输入 2 × 3 × 4，前两轴原样保留，末轴四个一求和，得到 2 × 3 的四。" /></figure>
+<span>删掉的是轴名，怎么收拢由另一个参数决定 · einops_reduce</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_02_recording&amp;step=147" title="查看斯坦福 recording 原件第 147 号事件（新标签页）">Trace 147 · L256</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=kuYAsz7zspQ&amp;t=1420" title="从 23:40 打开原片（新标签页，原站可能有声音）" aria-label="从 23:40 打开原片（新标签页，原站可能有声音）"><time>23:40</time></a> · 从四个数收到一个数</span></div></header>
 <div>
 <h4 id="reduce-title">删掉的是轴名，怎么收拢由另一个参数决定</h4>
 <p>省略号在这里代替前两条轴。把操作由 sum 换成 mean，结果形状相同，但全一输入就会得到 1，而不是 4。</p>
@@ -419,8 +446,8 @@ PyTorch 有个 AMP 库。今天不往 API 里面深挖。大致用法是把一�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="split-trace" title="Trace 156 · 括号里的乘积不能唯一决定拆法"><img src="assets/slides.local/s156.webp" width="1600" height="787" alt="三行八列先拆成 3 × 2 × 4，权重另为 4 × 4；明确给出 heads 等于二。" /></figure>
-<span>括号里的乘积不能唯一决定拆法 · einops_rearrange</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_02_recording&amp;step=156" title="查看斯坦福 recording 原件第 156 号事件（新标签页）">Trace 156 · L268</a><span>预览约 <time class="recording">25:40</time> · 展开后的两组特征</span></div></header>
+<figure class="diagram" id="split-trace" title="Trace 156 · 括号里的乘积不能唯一决定拆法"><img src="assets/trace/cs336-02-s156.webp" width="1600" height="787" alt="三行八列先拆成 3 × 2 × 4，权重另为 4 × 4；明确给出 heads 等于二。" /></figure>
+<span>括号里的乘积不能唯一决定拆法 · einops_rearrange</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_02_recording&amp;step=156" title="查看斯坦福 recording 原件第 156 号事件（新标签页）">Trace 156 · L268</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=kuYAsz7zspQ&amp;t=1540" title="从 25:40 打开原片（新标签页，原站可能有声音）" aria-label="从 25:40 打开原片（新标签页，原站可能有声音）"><time>25:40</time></a> · 展开后的两组特征</span></div></header>
 <div>
 <h4 id="split-title">括号里的乘积不能唯一决定拆法</h4>
 <p>前面的 3 不变。括号里是头数乘每头的特征数，8 可以拆成 2 × 4，也可以拆成 4 × 2。给出 heads=2 才能确定每头四个数。绿色栏保留的是各步第一行或首个头的值。</p>
@@ -437,8 +464,8 @@ PyTorch 有个 AMP 库。今天不往 API 里面深挖。大致用法是把一�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="merge-trace" title="Trace 158 · 改数值的是中间一步，合并只改排列"><img src="assets/slides.local/s158.webp" width="1600" height="627" alt="乘完全一权重后每头四个数都是 4，合并成三行八列，行里的八个值仍为 4。" /></figure>
-<span>改数值的是中间一步，合并只改排列 · einops_rearrange</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_02_recording&amp;step=158" title="查看斯坦福 recording 原件第 158 号事件（新标签页）">Trace 158 · L274</a><span>预览约 <time class="recording">26:20</time> · 两轴重新并成一轴</span></div></header>
+<figure class="diagram" id="merge-trace" title="Trace 158 · 改数值的是中间一步，合并只改排列"><img src="assets/trace/cs336-02-s158.webp" width="1600" height="627" alt="乘完全一权重后每头四个数都是 4，合并成三行八列，行里的八个值仍为 4。" /></figure>
+<span>改数值的是中间一步，合并只改排列 · einops_rearrange</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_02_recording&amp;step=158" title="查看斯坦福 recording 原件第 158 号事件（新标签页）">Trace 158 · L274</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=kuYAsz7zspQ&amp;t=1580" title="从 26:20 打开原片（新标签页，原站可能有声音）" aria-label="从 26:20 打开原片（新标签页，原站可能有声音）"><time>26:20</time></a> · 两轴重新并成一轴</span></div></header>
 <div>
 <h4 id="merge-title">改数值的是中间一步，合并只改排列</h4>
 <p>26:10 的抽样落在按特征做变换的一行，26:20 已到合并。因为这次每个数都相同，哪怕把并轴顺序反过来，结果也看不出差别。下一问恰好问到了这个盲点。</p>
@@ -469,8 +496,8 @@ PyTorch 有个 AMP 库。今天不往 API 里面深挖。大致用法是把一�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="units-trace" title="Trace 167 · 说训练一次看总量，说卡有多快看每秒"><img src="assets/slides.local/s167.webp" width="1600" height="433" alt="讲义在相邻两行把 FLOPs 解释为运算次数，把 FLOP/s 解释为运算速率。" /></figure>
-<span>说训练一次看总量，说卡有多快看每秒 · tensor_operations_flops</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_02_recording&amp;step=167" title="查看斯坦福 recording 原件第 167 号事件（新标签页）">Trace 167 · L284</a><span>预览约 <time class="recording">28:30</time> · 两个同音的量</span></div></header>
+<figure class="diagram" id="units-trace" title="Trace 167 · 说训练一次看总量，说卡有多快看每秒"><img src="assets/trace/cs336-02-s167.webp" width="1600" height="433" alt="讲义在相邻两行把 FLOPs 解释为运算次数，把 FLOP/s 解释为运算速率。" /></figure>
+<span>说训练一次看总量，说卡有多快看每秒 · tensor_operations_flops</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_02_recording&amp;step=167" title="查看斯坦福 recording 原件第 167 号事件（新标签页）">Trace 167 · L284</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=kuYAsz7zspQ&amp;t=1710" title="从 28:30 打开原片（新标签页，原站可能有声音）" aria-label="从 28:30 打开原片（新标签页，原站可能有声音）"><time>28:30</time></a> · 两个同音的量</span></div></header>
 <div>
 <h4 id="units-title">说训练一次看总量，说卡有多快看每秒</h4>
 <p>同样说到浮点运算，给整次训练标规模时不带秒，给硬件标速度时分母里有秒。两者相除才会剩下时间。</p>
@@ -491,8 +518,8 @@ PyTorch 有个 AMP 库。今天不往 API 里面深挖。大致用法是把一�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="week-trace" title="Trace 174 · 标题写了两周，乘式里有几个七天？"><img src="assets/slides.local/s174.webp" width="1600" height="519" alt="第 293 行说两周，第 294 行只乘一次七天，记录约 4.788 乘十的二十一次方次运算。" /></figure>
-<span>标题写了两周，乘式里有几个七天？ · tensor_operations_flops</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_02_recording&amp;step=174" title="查看斯坦福 recording 原件第 174 号事件（新标签页）">Trace 174 · L294</a><span>预览约 <time class="recording">30:20</time> · 七天的乘式</span></div></header>
+<figure class="diagram" id="week-trace" title="Trace 174 · 标题写了两周，乘式里有几个七天？"><img src="assets/trace/cs336-02-s174.webp" width="1600" height="519" alt="第 293 行说两周，第 294 行只乘一次七天，记录约 4.788 乘十的二十一次方次运算。" /></figure>
+<span>标题写了两周，乘式里有几个七天？ · tensor_operations_flops</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_02_recording&amp;step=174" title="查看斯坦福 recording 原件第 174 号事件（新标签页）">Trace 174 · L294</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=kuYAsz7zspQ&amp;t=1820" title="从 30:20 打开原片（新标签页，原站可能有声音）" aria-label="从 30:20 打开原片（新标签页，原站可能有声音）"><time>30:20</time></a> · 七天的乘式</span></div></header>
 <div>
 <h4 id="week-title">标题写了两周，乘式里有几个七天？</h4>
 <p>8 张卡各按每秒 989.5 万亿次，乘 604,800 秒，得到 4.7875968 × 10²¹ 次。这里没乘 MFU，算的是理想上限，不是开场那次带利用率的估算。</p>
@@ -515,8 +542,8 @@ PyTorch 有个 AMP 库。今天不往 API 里面深挖。大致用法是把一�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="matmul-trace" title="Trace 188 · 选定一个输入行、一个特征、一个输出列"><img src="assets/slides.local/s188.webp" width="1600" height="669" alt="CPU 分支 B 为 1024，D 为 256，K 为 64；按每个三元组两次计，合计 33,554,432。" /></figure>
-<span>选定一个输入行、一个特征、一个输出列 · tensor_operations_flops</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_02_recording&amp;step=188" title="查看斯坦福 recording 原件第 188 号事件（新标签页）">Trace 188 · L315</a><span>预览约 <time class="recording">32:00</time> · 三重下标与一次乘加</span></div></header>
+<figure class="diagram" id="matmul-trace" title="Trace 188 · 选定一个输入行、一个特征、一个输出列"><img src="assets/trace/cs336-02-s188.webp" width="1600" height="669" alt="CPU 分支 B 为 1024，D 为 256，K 为 64；按每个三元组两次计，合计 33,554,432。" /></figure>
+<span>选定一个输入行、一个特征、一个输出列 · tensor_operations_flops</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_02_recording&amp;step=188" title="查看斯坦福 recording 原件第 188 号事件（新标签页）">Trace 188 · L315</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=kuYAsz7zspQ&amp;t=1920" title="从 32:00 打开原片（新标签页，原站可能有声音）" aria-label="从 32:00 打开原片（新标签页，原站可能有声音）"><time>32:00</time></a> · 三重下标与一次乘加</span></div></header>
 <div>
 <h4 id="matmul-title">选定一个输入行、一个特征、一个输出列</h4>
 <p>输出有 1,024 × 64 格，每格取 256 对数。第 315 行的 actual_num_flops 是按乘加约定算的主项，不是性能计数器。若从第一个乘积开始累加，每格少一次加法。</p>
@@ -557,8 +584,8 @@ PyTorch 有个 AMP 库。今天不往 API 里面深挖。大致用法是把一�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="timing-trace" title="Trace 208 · 两端都要等，别把提交任务当成算完"><img src="assets/slides.local/s208.webp" width="1600" height="783" alt="计时函数先排空旧任务，每次矩阵乘完再检查是否需要同步，重复五次取均值。" /></figure>
-<span>两端都要等，别把提交任务当成算完 · run</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_02_recording&amp;step=208" title="查看斯坦福 recording 原件第 208 号事件（新标签页）">Trace 208 · L866</a><span>预览约 <time class="recording">35:50</time> · 计时函数与同步分支</span></div></header>
+<figure class="diagram" id="timing-trace" title="Trace 208 · 两端都要等，别把提交任务当成算完"><img src="assets/trace/cs336-02-s208.webp" width="1600" height="783" alt="计时函数先排空旧任务，每次矩阵乘完再检查是否需要同步，重复五次取均值。" /></figure>
+<span>两端都要等，别把提交任务当成算完 · run</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_02_recording&amp;step=208" title="查看斯坦福 recording 原件第 208 号事件（新标签页）">Trace 208 · L866</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=kuYAsz7zspQ&amp;t=2150" title="从 35:50 打开原片（新标签页，原站可能有声音）" aria-label="从 35:50 打开原片（新标签页，原站可能有声音）"><time>35:50</time></a> · 计时函数与同步分支</span></div></header>
 <div>
 <h4 id="timing-title">两端都要等，别把提交任务当成算完</h4>
 <p>事件 208 走到 CUDA 条件判断，下一行同步调用只在有 CUDA 时执行。前面的等待隔开旧任务，后面的等待确保本次工作完成。这里的同步行是代码说明，不是本机执行过的事件。</p>
@@ -577,8 +604,8 @@ PyTorch 有个 AMP 库。今天不往 API 里面深挖。大致用法是把一�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="rate-trace" title="Trace 224 · 秒在分母，不在分子"><img src="assets/slides.local/s224.webp" width="1600" height="443" alt="记录里先取平均用时约 0.00433 秒，再把 33,554,432 除以这个数，得到每秒约 77.49 亿次。" /></figure>
-<span>秒在分母，不在分子 · tensor_operations_flops</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_02_recording&amp;step=224" title="查看斯坦福 recording 原件第 224 号事件（新标签页）">Trace 224 · L331</a><span>预览约 <time class="recording">36:20</time> · 实测速率的除法</span></div></header>
+<figure class="diagram" id="rate-trace" title="Trace 224 · 秒在分母，不在分子"><img src="assets/trace/cs336-02-s224.webp" width="1600" height="443" alt="记录里先取平均用时约 0.00433 秒，再把 33,554,432 除以这个数，得到每秒约 77.49 亿次。" /></figure>
+<span>秒在分母，不在分子 · tensor_operations_flops</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_02_recording&amp;step=224" title="查看斯坦福 recording 原件第 224 号事件（新标签页）">Trace 224 · L331</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=kuYAsz7zspQ&amp;t=2180" title="从 36:20 打开原片（新标签页，原站可能有声音）" aria-label="从 36:20 打开原片（新标签页，原站可能有声音）"><time>36:20</time></a> · 实测速率的除法</span></div></header>
 <div>
 <h4 id="rate-title">秒在分母，不在分子</h4>
 <p>36:11–36:25 字幕用了 times，事件 224 的运算符却是除号。次数除以秒才是速率。这个计时来自录制讲义的 CPU 路径，不是 H100 的跑分。约 36:40 的画面到 NVIDIA 页脚，没有据此核到具体规格表。</p>
@@ -593,8 +620,8 @@ PyTorch 有个 AMP 库。今天不往 API 里面深挖。大致用法是把一�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="mfu-trace" title="Trace 235 · 如果分母是 1，这个比值能信吗？"><img src="assets/slides.local/s235.webp" width="1600" height="831" alt="无 CUDA 时辅助函数返回 1，事件 235 的 mfu 沿用了每秒速率的量级，不是可解释的硬件利用率。" /></figure>
-<span>如果分母是 1，这个比值能信吗？ · tensor_operations_flops</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_02_recording&amp;step=235" title="查看斯坦福 recording 原件第 235 号事件（新标签页）">Trace 235 · L341</a><span>预览约 <time class="recording">37:30</time> · 利用率的定义</span></div></header>
+<figure class="diagram" id="mfu-trace" title="Trace 235 · 如果分母是 1，这个比值能信吗？"><img src="assets/trace/cs336-02-s235.webp" width="1600" height="831" alt="无 CUDA 时辅助函数返回 1，事件 235 的 mfu 沿用了每秒速率的量级，不是可解释的硬件利用率。" /></figure>
+<span>如果分母是 1，这个比值能信吗？ · tensor_operations_flops</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_02_recording&amp;step=235" title="查看斯坦福 recording 原件第 235 号事件（新标签页）">Trace 235 · L341</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=kuYAsz7zspQ&amp;t=2250" title="从 37:30 打开原片（新标签页，原站可能有声音）" aria-label="从 37:30 打开原片（新标签页，原站可能有声音）"><time>37:30</time></a> · 利用率的定义</span></div></header>
 <div>
 <h4 id="mfu-title">如果分母是 1，这个比值能信吗？</h4>
 <p>第 826 行的 1 是拿不到硬件峰值时的返回值。于是记录里出现了几十亿的比值。这里要学的是分子、分母怎么配，不该引用这个值评价 CPU 或 GPU。</p>
@@ -631,8 +658,8 @@ PyTorch 有个 AMP 库。今天不往 API 里面深挖。大致用法是把一�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="memory-trace" title="Trace 244 · 这一次，绿色连线的两头都在 GPU 这一边"><img src="assets/slides.local/s244.webp" width="1600" height="1199" alt="上方粉色区域是计算单元，下方蓝色区域是存储，中间一根绿线连接两端。" /></figure>
-<span>这一次，绿色连线的两头都在 GPU 这一边 · arithmetic_intensity</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_02_recording&amp;step=244" title="查看斯坦福 recording 原件第 244 号事件（新标签页）">Trace 244 · L429</a><span>预览约 <time class="recording">40:50</time> · 计算与存储的连线</span></div></header>
+<figure class="diagram" id="memory-trace" title="Trace 244 · 这一次，绿色连线的两头都在 GPU 这一边"><img src="assets/trace/cs336-02-s244.webp" width="1600" height="1199" alt="上方粉色区域是计算单元，下方蓝色区域是存储，中间一根绿线连接两端。" /></figure>
+<span>这一次，绿色连线的两头都在 GPU 这一边 · arithmetic_intensity</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_02_recording&amp;step=244" title="查看斯坦福 recording 原件第 244 号事件（新标签页）">Trace 244 · L429</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=kuYAsz7zspQ&amp;t=2450" title="从 40:50 打开原片（新标签页，原站可能有声音）" aria-label="从 40:50 打开原片（新标签页，原站可能有声音）"><time>40:50</time></a> · 计算与存储的连线</span></div></header>
 <div>
 <h4 id="memory-title">这一次，绿色连线的两头都在 GPU 这一边</h4>
 <p>把输入沿绿线往上送，计算完成再把输出往下写。讲者约 42:10、44:30 又回到这张图。这里讨论的是高带宽显存和计算单元的关系，不是 17 分钟处跨 PCI 总线搬张量。</p>
@@ -655,8 +682,8 @@ PyTorch 有个 AMP 库。今天不往 API 里面深挖。大致用法是把一�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="relu-trace" title="Trace 260 · 读入 x 后，还要把 y 写回去"><img src="assets/slides.local/s260.webp" width="1600" height="383" alt="n 为 1024 的平方，每个 bf16 两字节，按独立调用读写各一遍，比较次数为 n。" /></figure>
-<span>读入 x 后，还要把 y 写回去 · arithmetic_intensity_relu</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_02_recording&amp;step=260" title="查看斯坦福 recording 原件第 260 号事件（新标签页）">Trace 260 · L458</a><span>预览约 <time class="recording">43:20</time> · 读与写的两项</span></div></header>
+<figure class="diagram" id="relu-trace" title="Trace 260 · 读入 x 后，还要把 y 写回去"><img src="assets/trace/cs336-02-s260.webp" width="1600" height="383" alt="n 为 1024 的平方，每个 bf16 两字节，按独立调用读写各一遍，比较次数为 n。" /></figure>
+<span>读入 x 后，还要把 y 写回去 · arithmetic_intensity_relu</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_02_recording&amp;step=260" title="查看斯坦福 recording 原件第 260 号事件（新标签页）">Trace 260 · L458</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=kuYAsz7zspQ&amp;t=2600" title="从 43:20 打开原片（新标签页，原站可能有声音）" aria-label="从 43:20 打开原片（新标签页，原站可能有声音）"><time>43:20</time></a> · 读与写的两项</span></div></header>
 <div>
 <h4 id="relu-title">读入 x 后，还要把 y 写回去</h4>
 <p>一条向量有 1,048,576 项。读进来 2,097,152 字节，写出去同样多，一共 4,194,304 字节。不能只数读，也不能把两个字节当作做了两次比较。</p>
@@ -673,8 +700,8 @@ PyTorch 有个 AMP 库。今天不往 API 里面深挖。大致用法是把一�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="overlap-trace" title="Trace 265 · 两项能一起进行时，最后等谁？"><img src="assets/slides.local/s265.webp" width="1600" height="543" alt="搬运估算约 1.252 微秒，计算项约 1.060 纳秒，第 265 号事件取两者较大值。" /></figure>
-<span>两项能一起进行时，最后等谁？ · arithmetic_intensity_relu</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_02_recording&amp;step=265" title="查看斯坦福 recording 原件第 265 号事件（新标签页）">Trace 265 · L465</a><span>预览约 <time class="recording">44:50</time> · 两只计时器</span></div></header>
+<figure class="diagram" id="overlap-trace" title="Trace 265 · 两项能一起进行时，最后等谁？"><img src="assets/trace/cs336-02-s265.webp" width="1600" height="543" alt="搬运估算约 1.252 微秒，计算项约 1.060 纳秒，第 265 号事件取两者较大值。" /></figure>
+<span>两项能一起进行时，最后等谁？ · arithmetic_intensity_relu</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_02_recording&amp;step=265" title="查看斯坦福 recording 原件第 265 号事件（新标签页）">Trace 265 · L465</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=kuYAsz7zspQ&amp;t=2690" title="从 44:50 打开原片（新标签页，原站可能有声音）" aria-label="从 44:50 打开原片（新标签页，原站可能有声音）"><time>44:50</time></a> · 两只计时器</span></div></header>
 <div>
 <h4 id="overlap-title">两项能一起进行时，最后等谁？</h4>
 <p>图中时间单位是秒。一个微秒是一千个纳秒。这里为比较量级，把一次比较也当一次操作并借用矩阵峰值；实际 ReLU 不等于在做 Tensor Core 矩阵乘法。三项都是估计，不是秒表结果。</p>
@@ -707,8 +734,8 @@ PyTorch 有个 AMP 库。今天不往 API 里面深挖。大致用法是把一�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="quarter-trace" title="Trace 274 · 旁边写着一半，算出来却是四分之一"><img src="assets/slides.local/s274.webp" width="1600" height="581" alt="第 478 行的注释仍是约 1/2，事件记录为 0.25，硬件比值约 295.37。" /></figure>
-<span>旁边写着一半，算出来却是四分之一 · arithmetic_intensity_relu</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_02_recording&amp;step=274" title="查看斯坦福 recording 原件第 274 号事件（新标签页）">Trace 274 · L478</a><span>预览约 <time class="recording">47:00</time> · 注释与变量框</span></div></header>
+<figure class="diagram" id="quarter-trace" title="Trace 274 · 旁边写着一半，算出来却是四分之一"><img src="assets/trace/cs336-02-s274.webp" width="1600" height="581" alt="第 478 行的注释仍是约 1/2，事件记录为 0.25，硬件比值约 295.37。" /></figure>
+<span>旁边写着一半，算出来却是四分之一 · arithmetic_intensity_relu</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_02_recording&amp;step=274" title="查看斯坦福 recording 原件第 274 号事件（新标签页）">Trace 274 · L478</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=kuYAsz7zspQ&amp;t=2820" title="从 47:00 打开原片（新标签页，原站可能有声音）" aria-label="从 47:00 打开原片（新标签页，原站可能有声音）"><time>47:00</time></a> · 注释与变量框</span></div></header>
 <div>
 <h4 id="quarter-title">旁边写着一半，算出来却是四分之一</h4>
 <p>46:59–47:07 讲者当场改正。n 次比较要读 2n、写 2n 字节，所以 n 除以 4n 才对。下一段点积也会出现一个二分之一，但它读两条输入，做的是乘加。</p>
@@ -733,8 +760,8 @@ PyTorch 有个 AMP 库。今天不往 API 里面深挖。大致用法是把一�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="gelu-trace" title="Trace 288 · 强度提高二十倍，越过拐点了吗？"><img src="assets/slides.local/s288.webp" width="1600" height="619" alt="每元素仍然读写四字节，按每个数约二十次操作，算术强度为五。" /></figure>
-<span>强度提高二十倍，越过拐点了吗？ · arithmetic_intensity_gelu</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_02_recording&amp;step=288" title="查看斯坦福 recording 原件第 288 号事件（新标签页）">Trace 288 · L497</a><span>预览约 <time class="recording">49:00</time> · 复杂的逐元素函数</span></div></header>
+<figure class="diagram" id="gelu-trace" title="Trace 288 · 强度提高二十倍，越过拐点了吗？"><img src="assets/trace/cs336-02-s288.webp" width="1600" height="619" alt="每元素仍然读写四字节，按每个数约二十次操作，算术强度为五。" /></figure>
+<span>强度提高二十倍，越过拐点了吗？ · arithmetic_intensity_gelu</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_02_recording&amp;step=288" title="查看斯坦福 recording 原件第 288 号事件（新标签页）">Trace 288 · L497</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=kuYAsz7zspQ&amp;t=2940" title="从 49:00 打开原片（新标签页，原站可能有声音）" aria-label="从 49:00 打开原片（新标签页，原站可能有声音）"><time>49:00</time></a> · 复杂的逐元素函数</span></div></header>
 <div>
 <h4 id="gelu-title">强度提高二十倍，越过拐点了吗？</h4>
 <p>这里 n 换成了 1,024。比较的是每个元素的开销，不要拿两次不同大小的总用时比。第 492 行注释举了 tanh 近似，调用没有显式选择它；20 是手算估值，不是实测指令数。</p>
@@ -759,8 +786,8 @@ PyTorch 有个 AMP 库。今天不往 API 里面深挖。大致用法是把一�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="dot-trace" title="Trace 303 · 输出从一排变成一个，输入仍要读两排"><img src="assets/slides.local/s303.webp" width="1600" height="569" alt="n 等于 1024，点积做 2047 次算术，搬 4098 字节，强度约 0.4995。" /></figure>
-<span>输出从一排变成一个，输入仍要读两排 · arithmetic_intensity_dot_product</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_02_recording&amp;step=303" title="查看斯坦福 recording 原件第 303 号事件（新标签页）">Trace 303 · L516</a><span>预览约 <time class="recording">50:20</time> · 点积的一个输出</span></div></header>
+<figure class="diagram" id="dot-trace" title="Trace 303 · 输出从一排变成一个，输入仍要读两排"><img src="assets/trace/cs336-02-s303.webp" width="1600" height="569" alt="n 等于 1024，点积做 2047 次算术，搬 4098 字节，强度约 0.4995。" /></figure>
+<span>输出从一排变成一个，输入仍要读两排 · arithmetic_intensity_dot_product</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_02_recording&amp;step=303" title="查看斯坦福 recording 原件第 303 号事件（新标签页）">Trace 303 · L516</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=kuYAsz7zspQ&amp;t=3020" title="从 50:20 打开原片（新标签页，原站可能有声音）" aria-label="从 50:20 打开原片（新标签页，原站可能有声音）"><time>50:20</time></a> · 点积的一个输出</span></div></header>
 <div>
 <h4 id="dot-title">输出从一排变成一个，输入仍要读两排</h4>
 <p>一个标量占 2 字节，所以分母末尾是加 2，不是再加 2n。把分子 2n − 1 和分母 4n + 2 各自的末项留下，能复算变量框里的小数。</p>
@@ -779,8 +806,8 @@ PyTorch 有个 AMP 库。今天不往 API 里面深挖。大致用法是把一�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="matvec-trace" title="Trace 316 · 输入向量能反复用，矩阵里的每一格呢？"><img src="assets/slides.local/s316.webp" width="1600" height="569" alt="长度 1024 的一行乘 1024 阶方阵，读写共 2n² 加 4n 字节，强度约 0.9976。" /></figure>
-<span>输入向量能反复用，矩阵里的每一格呢？ · arithmetic_intensity_matrix_vector_product</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_02_recording&amp;step=316" title="查看斯坦福 recording 原件第 316 号事件（新标签页）">Trace 316 · L532</a><span>预览约 <time class="recording">51:10</time> · 向量与一张方阵</span></div></header>
+<figure class="diagram" id="matvec-trace" title="Trace 316 · 输入向量能反复用，矩阵里的每一格呢？"><img src="assets/trace/cs336-02-s316.webp" width="1600" height="569" alt="长度 1024 的一行乘 1024 阶方阵，读写共 2n² 加 4n 字节，强度约 0.9976。" /></figure>
+<span>输入向量能反复用，矩阵里的每一格呢？ · arithmetic_intensity_matrix_vector_product</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_02_recording&amp;step=316" title="查看斯坦福 recording 原件第 316 号事件（新标签页）">Trace 316 · L532</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=kuYAsz7zspQ&amp;t=3070" title="从 51:10 打开原片（新标签页，原站可能有声音）" aria-label="从 51:10 打开原片（新标签页，原站可能有声音）"><time>51:10</time></a> · 向量与一张方阵</span></div></header>
 <div>
 <h4 id="matvec-title">输入向量能反复用，矩阵里的每一格呢？</h4>
 <p>每个输出都能用到同一条 x，但各自要读 w 的不同列。工作量增加到 n 个点积，最大的搬运项也跟着长成 n² 这一档。算术强度仍然不到 1。</p>
@@ -797,8 +824,8 @@ PyTorch 有个 AMP 库。今天不往 API 里面深挖。大致用法是把一�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="square-trace" title="Trace 329 · 读两张，写一张，做一整张表的点积"><img src="assets/slides.local/s329.webp" width="1600" height="681" alt="两张 1024 阶方阵相乘，记录强度约 341.17，硬件比值约 295.37。" /></figure>
-<span>读两张，写一张，做一整张表的点积 · arithmetic_intensity_matmul</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_02_recording&amp;step=329" title="查看斯坦福 recording 原件第 329 号事件（新标签页）">Trace 329 · L547</a><span>预览约 <time class="recording">52:00</time> · 方阵结果越过三百</span></div></header>
+<figure class="diagram" id="square-trace" title="Trace 329 · 读两张，写一张，做一整张表的点积"><img src="assets/trace/cs336-02-s329.webp" width="1600" height="681" alt="两张 1024 阶方阵相乘，记录强度约 341.17，硬件比值约 295.37。" /></figure>
+<span>读两张，写一张，做一整张表的点积 · arithmetic_intensity_matmul</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_02_recording&amp;step=329" title="查看斯坦福 recording 原件第 329 号事件（新标签页）">Trace 329 · L547</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=kuYAsz7zspQ&amp;t=3120" title="从 52:00 打开原片（新标签页，原站可能有声音）" aria-label="从 52:00 打开原片（新标签页，原站可能有声音）"><time>52:00</time></a> · 方阵结果越过三百</span></div></header>
 <div>
 <h4 id="square-title">读两张，写一张，做一整张表的点积</h4>
 <p>51:27 先口述一般矩形，实际例子两边都用 n。把 n² 个长度 n 的点积除以 6n² 字节，约掉 n² 得 (2n − 1)/6。代入 1,024 正好超过这条硬件界线。</p>
@@ -821,8 +848,8 @@ PyTorch 有个 AMP 库。今天不往 API 里面深挖。大致用法是把一�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="decode-trace" title="Trace 335 · 先找有没有许多行可以共用这一张权重表"><img src="assets/slides.local/s335.webp" width="1600" height="681" alt="方阵这一块有计算与硬件两个强度值，讲义随后把大矩阵训练与逐步推理相对照。" /></figure>
-<span>先找有没有许多行可以共用这一张权重表 · arithmetic_intensity_matmul</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_02_recording&amp;step=335" title="查看斯坦福 recording 原件第 335 号事件（新标签页）">Trace 335 · L555</a><span>预览约 <time class="recording">53:30</time> · 训练和逐个生成的对比</span></div></header>
+<figure class="diagram" id="decode-trace" title="Trace 335 · 先找有没有许多行可以共用这一张权重表"><img src="assets/trace/cs336-02-s335.webp" width="1600" height="681" alt="方阵这一块有计算与硬件两个强度值，讲义随后把大矩阵训练与逐步推理相对照。" /></figure>
+<span>先找有没有许多行可以共用这一张权重表 · arithmetic_intensity_matmul</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_02_recording&amp;step=335" title="查看斯坦福 recording 原件第 335 号事件（新标签页）">Trace 335 · L555</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=kuYAsz7zspQ&amp;t=3210" title="从 53:30 打开原片（新标签页，原站可能有声音）" aria-label="从 53:30 打开原片（新标签页，原站可能有声音）"><time>53:30</time></a> · 训练和逐个生成的对比</span></div></header>
 <div>
 <h4 id="decode-title">先找有没有许多行可以共用这一张权重表</h4>
 <p>绿色栏仍是上一个方阵的记录，不是推理跑分。低批量逐 token 解码接近前面的向量例子；批量增大、一次处理整段提示时，就不能把“推理”一概判成同一个瓶颈。</p>
@@ -849,8 +876,8 @@ PyTorch 有个 AMP 库。今天不往 API 里面深挖。大致用法是把一�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="roof-trace" title="Trace 341 · 看同一条竖线，哪种硬件能再往上走？"><img src="assets/slides.local/s341.webp" width="1600" height="1293" alt="Roofline 原图以对数坐标比较两种带宽的上界，左侧斜升，右侧在相同的峰值处变平。" /></figure>
-<span>看同一条竖线，哪种硬件能再往上走？ · roofline_plots</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_02_recording&amp;step=341" title="查看斯坦福 recording 原件第 341 号事件（新标签页）">Trace 341 · L562</a><span>预览约 <time class="recording">56:10</time> · 两条折线与平台</span></div></header>
+<figure class="diagram" id="roof-trace" title="Trace 341 · 看同一条竖线，哪种硬件能再往上走？"><img src="assets/trace/cs336-02-s341.webp" width="1600" height="1293" alt="Roofline 原图以对数坐标比较两种带宽的上界，左侧斜升，右侧在相同的峰值处变平。" /></figure>
+<span>看同一条竖线，哪种硬件能再往上走？ · roofline_plots</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_02_recording&amp;step=341" title="查看斯坦福 recording 原件第 341 号事件（新标签页）">Trace 341 · L562</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=kuYAsz7zspQ&amp;t=3370" title="从 56:10 打开原片（新标签页，原站可能有声音）" aria-label="从 56:10 打开原片（新标签页，原站可能有声音）"><time>56:10</time></a> · 两条折线与平台</span></div></header>
 <div>
 <h4 id="roof-title">看同一条竖线，哪种硬件能再往上走？</h4>
 <p>这幅示例图具体固定了算力峰值，只改变带宽。左侧 Algo 1 的竖线碰到两条不同高度的斜线；绿色区的 Algo 2 已碰到共同平台。中间黄区更微妙，同一个算法换条线，瓶颈就能换边。原图没有把两条线标成两款实卡。</p>
@@ -871,8 +898,8 @@ PyTorch 有个 AMP 库。今天不往 API 里面深挖。大致用法是把一�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="network-trace" title="Trace 350 · 在两块紫色矩阵之间找两根绿条"><img src="assets/slides.local/s350.webp" width="1600" height="438" alt="图中三张 D × D 的紫色权重表之间，各有线性输出、ReLU 和激活，输入与输出都是 B × D。" /></figure>
-<span>在两块紫色矩阵之间找两根绿条 · deep_linear_network</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_02_recording&amp;step=350" title="查看斯坦福 recording 原件第 350 号事件（新标签页）">Trace 350 · L571</a><span>预览约 <time class="recording">57:40</time> · 三层网络示意</span></div></header>
+<figure class="diagram" id="network-trace" title="Trace 350 · 在两块紫色矩阵之间找两根绿条"><img src="assets/trace/cs336-02-s350.webp" width="1600" height="438" alt="图中三张 D × D 的紫色权重表之间，各有线性输出、ReLU 和激活，输入与输出都是 B × D。" /></figure>
+<span>在两块紫色矩阵之间找两根绿条 · deep_linear_network</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_02_recording&amp;step=350" title="查看斯坦福 recording 原件第 350 号事件（新标签页）">Trace 350 · L571</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=kuYAsz7zspQ&amp;t=3460" title="从 57:40 打开原片（新标签页，原站可能有声音）" aria-label="从 57:40 打开原片（新标签页，原站可能有声音）"><time>57:40</time></a> · 三层网络示意</span></div></header>
 <div>
 <h4 id="network-title">在两块紫色矩阵之间找两根绿条</h4>
 <p>沿水平方向走，乘完矩阵后先有一根绿色的激活前值，再经过 ReLU 得到下一根。57:41–57:45 讲者已纠正旧函数名。约 60:20、73:50、75:10 再见这张图时，分别在讨论梯度和保存哪些值。</p>
@@ -889,8 +916,8 @@ PyTorch 有个 AMP 库。今天不往 API 里面深挖。大致用法是把一�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="weights-trace" title="Trace 369 · 输入四行，为什么 192 里没有乘四？"><img src="assets/slides.local/s369.webp" width="1600" height="819" alt="D 为 8，L 为 3，参数数目是 192，随后使用的 batch 为 4，每块用一张独立矩阵。" /></figure>
-<span>输入四行，为什么 192 里没有乘四？ · deep_linear_network</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_02_recording&amp;step=369" title="查看斯坦福 recording 原件第 369 号事件（新标签页）">Trace 369 · L579</a><span>预览约 <time class="recording">58:40</time> · 参数数目框</span></div></header>
+<figure class="diagram" id="weights-trace" title="Trace 369 · 输入四行，为什么 192 里没有乘四？"><img src="assets/trace/cs336-02-s369.webp" width="1600" height="819" alt="D 为 8，L 为 3，参数数目是 192，随后使用的 batch 为 4，每块用一张独立矩阵。" /></figure>
+<span>输入四行，为什么 192 里没有乘四？ · deep_linear_network</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_02_recording&amp;step=369" title="查看斯坦福 recording 原件第 369 号事件（新标签页）">Trace 369 · L579</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=kuYAsz7zspQ&amp;t=3520" title="从 58:40 打开原片（新标签页，原站可能有声音）" aria-label="从 58:40 打开原片（新标签页，原站可能有声音）"><time>58:40</time></a> · 参数数目框</span></div></header>
 <div>
 <h4 id="weights-title">输入四行，为什么 192 里没有乘四？</h4>
 <p>每层有 8 × 8 个可学数，三张一共 192。每一行输入都读同一张权重表，所以四行会改变计算次数，不会再造四套参数。约 59:00 的预览可见块内先乘再做 ReLU。</p>
@@ -907,8 +934,8 @@ PyTorch 有个 AMP 库。今天不往 API 里面深挖。大致用法是把一�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="scalar-trace" title="Trace 406 · 为什么 w 的梯度刚好等于输入？"><img src="assets/slides.local/s406.webp" width="1600" height="767" alt="输入点积为六，损失是预测减五再平方的一半，只有 w.grad 记录了三个值 1、2、3。" /></figure>
-<span>为什么 w 的梯度刚好等于输入？ · gradients_basics</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_02_recording&amp;step=406" title="查看斯坦福 recording 原件第 406 号事件（新标签页）">Trace 406 · L368</a><span>预览约 <time class="recording">60:00</time> · 权重梯度框</span></div></header>
+<figure class="diagram" id="scalar-trace" title="Trace 406 · 为什么 w 的梯度刚好等于输入？"><img src="assets/trace/cs336-02-s406.webp" width="1600" height="767" alt="输入点积为六，损失是预测减五再平方的一半，只有 w.grad 记录了三个值 1、2、3。" /></figure>
+<span>为什么 w 的梯度刚好等于输入？ · gradients_basics</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_02_recording&amp;step=406" title="查看斯坦福 recording 原件第 406 号事件（新标签页）">Trace 406 · L368</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=kuYAsz7zspQ&amp;t=3600" title="从 60:00 打开原片（新标签页，原站可能有声音）" aria-label="从 60:00 打开原片（新标签页，原站可能有声音）"><time>60:00</time></a> · 权重梯度框</span></div></header>
 <div>
 <h4 id="scalar-title">为什么 w 的梯度刚好等于输入？</h4>
 <p>这次预测比目标大 1。平方前的二分之一抵消求导带来的 2，所以每个权重收到“差 1 乘对应输入”。x 没请求梯度；预测和损失是中间结果，没有默认把经过它们的梯度留下。三处空白的理由不完全一样。</p>
@@ -927,8 +954,8 @@ PyTorch 有个 AMP 库。今天不往 API 里面深挖。大致用法是把一�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="retain-trace" title="Trace 423 · 先让两根中间信号留下自己的梯度"><img src="assets/slides.local/s423.webp" width="1600" height="633" alt="两次矩阵乘法相接，先取 h₂ 的整体平均再平方，反传前分别对 h₁、h₂ 调用 retain_grad。" /></figure>
-<span>先让两根中间信号留下自己的梯度 · gradients_flops</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_02_recording&amp;step=423" title="查看斯坦福 recording 原件第 423 号事件（新标签页）">Trace 423 · L392</a><span>预览约 <time class="recording">61:20</time> · 保留中间梯度</span></div></header>
+<figure class="diagram" id="retain-trace" title="Trace 423 · 先让两根中间信号留下自己的梯度"><img src="assets/trace/cs336-02-s423.webp" width="1600" height="633" alt="两次矩阵乘法相接，先取 h₂ 的整体平均再平方，反传前分别对 h₁、h₂ 调用 retain_grad。" /></figure>
+<span>先让两根中间信号留下自己的梯度 · gradients_flops</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_02_recording&amp;step=423" title="查看斯坦福 recording 原件第 423 号事件（新标签页）">Trace 423 · L392</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=kuYAsz7zspQ&amp;t=3680" title="从 61:20 打开原片（新标签页，原站可能有声音）" aria-label="从 61:20 打开原片（新标签页，原站可能有声音）"><time>61:20</time></a> · 保留中间梯度</span></div></header>
 <div>
 <h4 id="retain-title">先让两根中间信号留下自己的梯度</h4>
 <p>60:20 重现的是前面那张网络图，但这里使用的是两层简化式。第 387 行算的是“平均之后的平方”，不等于“各自平方再平均”。留梯度是为了稍后逐项比对，并不是每次训练都必须做。</p>
@@ -943,8 +970,8 @@ PyTorch 有个 AMP 库。今天不往 API 里面深挖。大致用法是把一�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="two-trace" title="Trace 427 · 这个 2 不是两个字节"><img src="assets/slides.local/s427.webp" width="1600" height="369" alt="前向工作量是 2 × B × D × D，记录为 134,217,728；上一行提到了 bf16。" /></figure>
-<span>这个 2 不是两个字节 · gradients_flops</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_02_recording&amp;step=427" title="查看斯坦福 recording 原件第 427 号事件（新标签页）">Trace 427 · L398</a><span>预览约 <time class="recording">62:00</time> · 前向次数框</span></div></header>
+<figure class="diagram" id="two-trace" title="Trace 427 · 这个 2 不是两个字节"><img src="assets/trace/cs336-02-s427.webp" width="1600" height="369" alt="前向工作量是 2 × B × D × D，记录为 134,217,728；上一行提到了 bf16。" /></figure>
+<span>这个 2 不是两个字节 · gradients_flops</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_02_recording&amp;step=427" title="查看斯坦福 recording 原件第 427 号事件（新标签页）">Trace 427 · L398</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=kuYAsz7zspQ&amp;t=3720" title="从 62:00 打开原片（新标签页，原站可能有声音）" aria-label="从 62:00 打开原片（新标签页，原站可能有声音）"><time>62:00</time></a> · 前向次数框</span></div></header>
 <div>
 <h4 id="two-title">这个 2 不是两个字节</h4>
 <p>61:56–62:08 当场更正。B = 1,024，D = 256。右边的值是按乘加约定记的操作数。即使把一项改存四字节，也不需要把这串乘法里的 2 改成 4。</p>
@@ -963,8 +990,8 @@ PyTorch 有个 AMP 库。今天不往 API 里面深挖。大致用法是把一�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="back-input-trace" title="Trace 433 · 误差往前走时，留下样本和输入坐标"><img src="assets/slides.local/s433.webp" width="1600" height="383" alt="上游梯度与第二张权重按输出轴相乘求和，手算结果与 h1.grad 对照。" /></figure>
-<span>误差往前走时，留下样本和输入坐标 · gradients_flops</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_02_recording&amp;step=433" title="查看斯坦福 recording 原件第 433 号事件（新标签页）">Trace 433 · L407</a><span>预览约 <time class="recording">63:20</time> · 按输出轴收拢</span></div></header>
+<figure class="diagram" id="back-input-trace" title="Trace 433 · 误差往前走时，留下样本和输入坐标"><img src="assets/trace/cs336-02-s433.webp" width="1600" height="383" alt="上游梯度与第二张权重按输出轴相乘求和，手算结果与 h1.grad 对照。" /></figure>
+<span>误差往前走时，留下样本和输入坐标 · gradients_flops</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_02_recording&amp;step=433" title="查看斯坦福 recording 原件第 433 号事件（新标签页）">Trace 433 · L407</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=kuYAsz7zspQ&amp;t=3800" title="从 63:20 打开原片（新标签页，原站可能有声音）" aria-label="从 63:20 打开原片（新标签页，原站可能有声音）"><time>63:20</time></a> · 按输出轴收拢</span></div></header>
 <div>
 <h4 id="back-input-title">误差往前走时，留下样本和输入坐标</h4>
 <p>固定一个样本、一个输入坐标。这个坐标会影响多个输出，沿 out 把这些贡献加齐，才轮到上一层。第 407 行用 allclose 和自动求导核对；图里没有一份另行实测的速度。</p>
@@ -981,8 +1008,8 @@ PyTorch 有个 AMP 库。今天不往 API 里面深挖。大致用法是把一�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="back-weight-trace" title="Trace 435 · 权重不属于某一行，要收齐所有行的贡献"><img src="assets/slides.local/s435.webp" width="1600" height="333" alt="两个 einsum 的输出分别是 batch 与 in、in 与 out，第二式对 batch 求和，并与 w2.grad 比较。" /></figure>
-<span>权重不属于某一行，要收齐所有行的贡献 · gradients_flops</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_02_recording&amp;step=435" title="查看斯坦福 recording 原件第 435 号事件（新标签页）">Trace 435 · L410</a><span>预览约 <time class="recording">64:30</time> · 改按批次轴收拢</span></div></header>
+<figure class="diagram" id="back-weight-trace" title="Trace 435 · 权重不属于某一行，要收齐所有行的贡献"><img src="assets/trace/cs336-02-s435.webp" width="1600" height="333" alt="两个 einsum 的输出分别是 batch 与 in、in 与 out，第二式对 batch 求和，并与 w2.grad 比较。" /></figure>
+<span>权重不属于某一行，要收齐所有行的贡献 · gradients_flops</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_02_recording&amp;step=435" title="查看斯坦福 recording 原件第 435 号事件（新标签页）">Trace 435 · L410</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=kuYAsz7zspQ&amp;t=3870" title="从 64:30 打开原片（新标签页，原站可能有声音）" aria-label="从 64:30 打开原片（新标签页，原站可能有声音）"><time>64:30</time></a> · 改按批次轴收拢</span></div></header>
 <div>
 <h4 id="back-weight-title">权重不属于某一行，要收齐所有行的贡献</h4>
 <p>把两个箭头右边并排看。上式保留 batch，得到和 h₁ 一样大的表。下式把 batch 消去，得到和 w₂ 一样大的表。注意下面用的是这一层原来的输入，不是它的输入梯度。</p>
@@ -1001,8 +1028,8 @@ PyTorch 有个 AMP 库。今天不往 API 里面深挖。大致用法是把一�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="twice-trace" title="Trace 436 · 两支各约一趟，合成 268,435,456 次"><img src="assets/slides.local/s436.webp" width="1600" height="731" alt="前向估计为 134,217,728 次，反向两支各按相同约定计，记录合计 268,435,456 次。" /></figure>
-<span>两支各约一趟，合成 268,435,456 次 · gradients_flops</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_02_recording&amp;step=436" title="查看斯坦福 recording 原件第 436 号事件（新标签页）">Trace 436 · L412</a><span>预览约 <time class="recording">65:10</time> · 两支反向的总量</span></div></header>
+<figure class="diagram" id="twice-trace" title="Trace 436 · 两支各约一趟，合成 268,435,456 次"><img src="assets/trace/cs336-02-s436.webp" width="1600" height="731" alt="前向估计为 134,217,728 次，反向两支各按相同约定计，记录合计 268,435,456 次。" /></figure>
+<span>两支各约一趟，合成 268,435,456 次 · gradients_flops</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_02_recording&amp;step=436" title="查看斯坦福 recording 原件第 436 号事件（新标签页）">Trace 436 · L412</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=kuYAsz7zspQ&amp;t=3910" title="从 65:10 打开原片（新标签页，原站可能有声音）" aria-label="从 65:10 打开原片（新标签页，原站可能有声音）"><time>65:10</time></a> · 两支反向的总量</span></div></header>
 <div>
 <h4 id="twice-title">两支各约一趟，合成 268,435,456 次</h4>
 <p>两倍针对这个同时需要输入和权重梯度的第二层，且按乘加主项计。若第一层输入不需要梯度，就会少一支。65:31.940–65:39.580 是本讲最长的字幕空隙，没有据此补写回答。</p>
@@ -1017,8 +1044,8 @@ PyTorch 有个 AMP 库。今天不往 API 里面深挖。大致用法是把一�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="train-six-trace" title="Trace 443 · 先确认数的是一步，还是从头到尾"><img src="assets/slides.local/s443.webp" width="1600" height="583" alt="讲义合并 2、4 两项为 6，随后说明对短上下文的 Transformer 是近似。" /></figure>
-<span>先确认数的是一步，还是从头到尾 · gradients_flops</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_02_recording&amp;step=443" title="查看斯坦福 recording 原件第 443 号事件（新标签页）">Trace 443 · L422</a><span>预览约 <time class="recording">66:10</time> · 所有层的主项</span></div></header>
+<figure class="diagram" id="train-six-trace" title="Trace 443 · 先确认数的是一步，还是从头到尾"><img src="assets/trace/cs336-02-s443.webp" width="1600" height="583" alt="讲义合并 2、4 两项为 6，随后说明对短上下文的 Transformer 是近似。" /></figure>
+<span>先确认数的是一步，还是从头到尾 · gradients_flops</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_02_recording&amp;step=443" title="查看斯坦福 recording 原件第 443 号事件（新标签页）">Trace 443 · L422</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=kuYAsz7zspQ&amp;t=3970" title="从 66:10 打开原片（新标签页，原站可能有声音）" aria-label="从 66:10 打开原片（新标签页，原站可能有声音）"><time>66:10</time></a> · 所有层的主项</span></div></header>
 <div>
 <h4 id="train-six-title">先确认数的是一步，还是从头到尾</h4>
 <p>每一步，数据点数取这一步用的行数；累计整次训练，才取处理过的词元数。长上下文还会增加位置两两交互的工作，不能只靠参数个数推完。</p>
@@ -1041,8 +1068,8 @@ PyTorch 有个 AMP 库。今天不往 API 里面深挖。大致用法是把一�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="optim-trace" title="Trace 458 · “记住方向”和“记住幅度”是两笔状态"><img src="assets/slides.local/s458.webp" width="1600" height="583" alt="示例改成两行、宽四、三层，旁边列出动量、AdaGrad、RMSProp、Adam 的联系。" /></figure>
-<span>“记住方向”和“记住幅度”是两笔状态 · optimizer</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_02_recording&amp;step=458" title="查看斯坦福 recording 原件第 458 号事件（新标签页）">Trace 458 · L624</a><span>预览约 <time class="recording">67:20</time> · 几种优化器的联系</span></div></header>
+<figure class="diagram" id="optim-trace" title="Trace 458 · “记住方向”和“记住幅度”是两笔状态"><img src="assets/trace/cs336-02-s458.webp" width="1600" height="583" alt="示例改成两行、宽四、三层，旁边列出动量、AdaGrad、RMSProp、Adam 的联系。" /></figure>
+<span>“记住方向”和“记住幅度”是两笔状态 · optimizer</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_02_recording&amp;step=458" title="查看斯坦福 recording 原件第 458 号事件（新标签页）">Trace 458 · L624</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=kuYAsz7zspQ&amp;t=4040" title="从 67:20 打开原片（新标签页，原站可能有声音）" aria-label="从 67:20 打开原片（新标签页，原站可能有声音）"><time>67:20</time></a> · 几种优化器的联系</span></div></header>
 <div>
 <h4 id="optim-title">“记住方向”和“记住幅度”是两笔状态</h4>
 <p>这次 B = 2、D = 4、L = 3，不再是刚才数出 192 个参数的那一组。动量跟踪梯度的一阶信息，RMSProp 对平方做指数平均，Adam 还保留一阶信息。这是便于比较的关系，不是完整更新公式。</p>
@@ -1057,8 +1084,8 @@ PyTorch 有个 AMP 库。今天不往 API 里面深挖。大致用法是把一�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="history-trace" title="Trace 477 · 先从旧状态取数，再把新平方加进去"><img src="assets/slides.local/s477.webp" width="1600" height="833" alt="更新过程先取当前梯度和该参数以往的平方和，累加这一轮的平方，写回后再调整参数。" /></figure>
-<span>先从旧状态取数，再把新平方加进去 · step</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_02_recording&amp;step=477" title="查看斯坦福 recording 原件第 477 号事件（新标签页）">Trace 477 · L693</a><span>预览约 <time class="recording">68:40</time> · 写回平方和</span></div></header>
+<figure class="diagram" id="history-trace" title="Trace 477 · 先从旧状态取数，再把新平方加进去"><img src="assets/trace/cs336-02-s477.webp" width="1600" height="833" alt="更新过程先取当前梯度和该参数以往的平方和，累加这一轮的平方，写回后再调整参数。" /></figure>
+<span>先从旧状态取数，再把新平方加进去 · step</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_02_recording&amp;step=477" title="查看斯坦福 recording 原件第 477 号事件（新标签页）">Trace 477 · L693</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=kuYAsz7zspQ&amp;t=4120" title="从 68:40 打开原片（新标签页，原站可能有声音）" aria-label="从 68:40 打开原片（新标签页，原站可能有声音）"><time>68:40</time></a> · 写回平方和</span></div></header>
 <div>
 <h4 id="history-title">先从旧状态取数，再把新平方加进去</h4>
 <p>不存在旧记录时从零起步。历史量在这里叫 g2，按参数分开，保留到下一次更新。第 696 行在开方前还加了很小的正数。这里读的是课堂里的教学写法，不是建议用 .data 修改训练图。</p>
@@ -1083,8 +1110,8 @@ AdaGrad 具体存的是每个位置到现在为止的梯度平方和。从状态
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="byte-error-trace" title="Trace 504 · 看到 96 时，先问是 96 个，还是 96 字节"><img src="assets/slides.local/s504.webp" width="1600" height="967" alt="记录里参数 96、激活 48、梯度 192、状态 384，总和 720。后两项沿用已经换成字节的参数大小。" /></figure>
-<span>看到 96 时，先问是 96 个，还是 96 字节 · optimizer</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_02_recording&amp;step=504" title="查看斯坦福 recording 原件第 504 号事件（新标签页）">Trace 504 · L656</a><span>预览约 <time class="recording">70:10</time> · 仍在使用字节数的两行</span></div></header>
+<figure class="diagram" id="byte-error-trace" title="Trace 504 · 看到 96 时，先问是 96 个，还是 96 字节"><img src="assets/trace/cs336-02-s504.webp" width="1600" height="967" alt="记录里参数 96、激活 48、梯度 192、状态 384，总和 720。后两项沿用已经换成字节的参数大小。" /></figure>
+<span>看到 96 时，先问是 96 个，还是 96 字节 · optimizer</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_02_recording&amp;step=504" title="查看斯坦福 recording 原件第 504 号事件（新标签页）">Trace 504 · L656</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=kuYAsz7zspQ&amp;t=4210" title="从 70:10 打开原片（新标签页，原站可能有声音）" aria-label="从 70:10 打开原片（新标签页，原站可能有声音）"><time>70:10</time></a> · 仍在使用字节数的两行</span></div></header>
 <div>
 <h4 id="byte-error-title">看到 96 时，先问是 96 个，还是 96 字节</h4>
 <p>原件留有错误，绿色栏故意照录。参数只有 4 × 4 × 3 = 48 个。按当堂修正，参数 96、激活 48、梯度 96、AdaGrad 状态 192，共 <strong>432 字节</strong>，不是 720。若把单一状态换成两份 fp32 状态，合计 624 字节。都是指定精度的纸面账，不是这段代码的显存实测。</p>
@@ -1105,8 +1132,8 @@ AdaGrad 具体存的是每个位置到现在为止的梯度平方和。从状态
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="step-cost-trace" title="Trace 510 · 把 48 个参数用在两行上"><img src="assets/slides.local/s510.webp" width="1600" height="469" alt="第 665 行按 6 乘批量乘参数数目估计，一步为 576 次，随后提示在作业中细算。" /></figure>
-<span>把 48 个参数用在两行上 · optimizer</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_02_recording&amp;step=510" title="查看斯坦福 recording 原件第 510 号事件（新标签页）">Trace 510 · L665</a><span>预览约 <time class="recording">71:50</time> · 一步训练的表达式</span></div></header>
+<figure class="diagram" id="step-cost-trace" title="Trace 510 · 把 48 个参数用在两行上"><img src="assets/trace/cs336-02-s510.webp" width="1600" height="469" alt="第 665 行按 6 乘批量乘参数数目估计，一步为 576 次，随后提示在作业中细算。" /></figure>
+<span>把 48 个参数用在两行上 · optimizer</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_02_recording&amp;step=510" title="查看斯坦福 recording 原件第 510 号事件（新标签页）">Trace 510 · L665</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=kuYAsz7zspQ&amp;t=4310" title="从 71:50 打开原片（新标签页，原站可能有声音）" aria-label="从 71:50 打开原片（新标签页，原站可能有声音）"><time>71:50</time></a> · 一步训练的表达式</span></div></header>
 <div>
 <h4 id="step-cost-title">把 48 个参数用在两行上</h4>
 <p>71:49 的字幕把前面的系数记作 D；按第 665 行以及前后两次总结，应读作 6。2 × 48 × 6 = 576 次是这里的主项估算。第 664 行先用 D²L 得到 48，这个数并没有乘字节宽度。</p>
@@ -1129,8 +1156,8 @@ AdaGrad 具体存的是每个位置到现在为止的梯度平方和。从状态
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="accumulate-trace" title="Trace 956 · 一次过 1,024 行，改成四次各过 256 行"><img src="assets/slides.local/s956.webp" width="1600" height="781" alt="十六层宽一千零二十四，激活计数从 16,777,216 个元素降为 4,194,304 个。" /></figure>
-<span>一次过 1,024 行，改成四次各过 256 行 · gradient_accumulation</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_02_recording&amp;step=956" title="查看斯坦福 recording 原件第 956 号事件（新标签页）">Trace 956 · L746</a><span>预览约 <time class="recording">73:10</time> · 累积后再更新</span></div></header>
+<figure class="diagram" id="accumulate-trace" title="Trace 956 · 一次过 1,024 行，改成四次各过 256 行"><img src="assets/trace/cs336-02-s956.webp" width="1600" height="781" alt="十六层宽一千零二十四，激活计数从 16,777,216 个元素降为 4,194,304 个。" /></figure>
+<span>一次过 1,024 行，改成四次各过 256 行 · gradient_accumulation</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_02_recording&amp;step=956" title="查看斯坦福 recording 原件第 956 号事件（新标签页）">Trace 956 · L746</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=kuYAsz7zspQ&amp;t=4390" title="从 73:10 打开原片（新标签页，原站可能有声音）" aria-label="从 73:10 打开原片（新标签页，原站可能有声音）"><time>73:10</time></a> · 累积后再更新</span></div></header>
 <div>
 <h4 id="accumulate-title">一次过 1,024 行，改成四次各过 256 行</h4>
 <p>第 740、746 行虽然把变量叫 memory，式子还没乘每项字节。按 bf16，这一项由 32 MiB 变成 8 MiB。抽样画面写到更新和清零的规则，数值来自固定事件，不是从预览像素读出。</p>
@@ -1151,8 +1178,8 @@ AdaGrad 具体存的是每个位置到现在为止的梯度平方和。从状态
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="remat-trace" title="Trace 968 · 这次是 64 行，而且式子已经乘了 2"><img src="assets/slides.local/s968.webp" width="1600" height="631" alt="批量 64、宽 1024、层数 16，按每层一份 bf16 算出 2,097,152 字节；测量函数另返回零。" /></figure>
-<span>这次是 64 行，而且式子已经乘了 2 · activation_checkpointing</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_02_recording&amp;step=968" title="查看斯坦福 recording 原件第 968 号事件（新标签页）">Trace 968 · L760</a><span>预览约 <time class="recording">73:50</time> · 重回三层示意下方</span></div></header>
+<figure class="diagram" id="remat-trace" title="Trace 968 · 这次是 64 行，而且式子已经乘了 2"><img src="assets/trace/cs336-02-s968.webp" width="1600" height="631" alt="批量 64、宽 1024、层数 16，按每层一份 bf16 算出 2,097,152 字节；测量函数另返回零。" /></figure>
+<span>这次是 64 行，而且式子已经乘了 2 · activation_checkpointing</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_02_recording&amp;step=968" title="查看斯坦福 recording 原件第 968 号事件（新标签页）">Trace 968 · L760</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=kuYAsz7zspQ&amp;t=4430" title="从 73:50 打开原片（新标签页，原站可能有声音）" aria-label="从 73:50 打开原片（新标签页，原站可能有声音）"><time>73:50</time></a> · 重回三层示意下方</span></div></header>
 <div>
 <h4 id="remat-title">这次是 64 行，而且式子已经乘了 2</h4>
 <p>看回<a href="#/c/stanford-cs336-2026/lec/lec02?v=draft&amp;section=network">三层图</a>的绿色中间量。2 MiB 是用简化模型乘出来的。事件 970 的 0 是设备条件导致的返回值，不说明网络没有占用内存。</p>
@@ -1169,8 +1196,8 @@ AdaGrad 具体存的是每个位置到现在为止的梯度平方和。从状态
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="checkpoint-trace" title="Trace 978 · 两次都是零，不能拿来计算节省率"><img src="assets/slides.local/s978.webp" width="1600" height="881" alt="有检查点和没有检查点的两次 memory 记录都是零。下方是同一源码里包装层和无 CUDA 时提前返回的部分。" /></figure>
-<span>两次都是零，不能拿来计算节省率 · activation_checkpointing</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_02_recording&amp;step=978" title="查看斯坦福 recording 原件第 978 号事件（新标签页）">Trace 978 · L778</a><span>预览约 <time class="recording">74:40</time> · 辅助函数的设备判断</span></div></header>
+<figure class="diagram" id="checkpoint-trace" title="Trace 978 · 两次都是零，不能拿来计算节省率"><img src="assets/trace/cs336-02-s978.webp" width="1600" height="881" alt="有检查点和没有检查点的两次 memory 记录都是零。下方是同一源码里包装层和无 CUDA 时提前返回的部分。" /></figure>
+<span>两次都是零，不能拿来计算节省率 · activation_checkpointing</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_02_recording&amp;step=978" title="查看斯坦福 recording 原件第 978 号事件（新标签页）">Trace 978 · L778</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=kuYAsz7zspQ&amp;t=4480" title="从 74:40 打开原片（新标签页，原站可能有声音）" aria-label="从 74:40 打开原片（新标签页，原站可能有声音）"><time>74:40</time></a> · 辅助函数的设备判断</span></div></header>
 <div>
 <h4 id="checkpoint-title">两次都是零，不能拿来计算节省率</h4>
 <p>约 74:40 预览可见测量助手，74:50 可见包装层的源码。第 802 行是源码上下文，没有该行的执行事件。第 807–808 行在无 CUDA 时连传入函数都不调用。即使换到 GPU，多元素输出直接无参 backward 也缺少上游梯度；不能把这两次返回当成有效基准。</p>
@@ -1193,8 +1220,8 @@ AdaGrad 具体存的是每个位置到现在为止的梯度平方和。从状态
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="spacing-trace" title="Trace 983 · 根号 L 数的是一段，还是整次反向？"><img src="assets/slides.local/s983.webp" width="1600" height="633" alt="九层示意中隔三层保存 h3、h6、h9；底下比较每层保存、全部从头和间隔保存三种选择。" /></figure>
-<span>根号 L 数的是一段，还是整次反向？ · activation_checkpointing</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_02_recording&amp;step=983" title="查看斯坦福 recording 原件第 983 号事件（新标签页）">Trace 983 · L789</a><span>预览约 <time class="recording">76:00</time> · 九层分段示意</span></div></header>
+<figure class="diagram" id="spacing-trace" title="Trace 983 · 根号 L 数的是一段，还是整次反向？"><img src="assets/trace/cs336-02-s983.webp" width="1600" height="633" alt="九层示意中隔三层保存 h3、h6、h9；底下比较每层保存、全部从头和间隔保存三种选择。" /></figure>
+<span>根号 L 数的是一段，还是整次反向？ · activation_checkpointing</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_02_recording&amp;step=983" title="查看斯坦福 recording 原件第 983 号事件（新标签页）">Trace 983 · L789</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=kuYAsz7zspQ&amp;t=4560" title="从 76:00 打开原片（新标签页，原站可能有声音）" aria-label="从 76:00 打开原片（新标签页，原站可能有声音）"><time>76:00</time></a> · 九层分段示意</span></div></header>
 <div>
 <h4 id="spacing-title">根号 L 数的是一段，还是整次反向？</h4>
 <p>最后一行保留录像里的说法。若分三段，每段完整重跑一次并暂存这段需要的值，一段最多重跑三层，全网是三段各三层，不是全网只多跑三层。具体框架还可能算齐所需值就停。</p>
@@ -1213,8 +1240,8 @@ AdaGrad 具体存的是每个位置到现在为止的梯度平方和。从状态
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="summary-trace" title="Trace 988 · 先读 per training step"><img src="assets/slides.local/s988.webp" width="1600" height="683" alt="讲义收尾从张量、命名轴、每步 FLOPs 说到强度和两种减内存办法。" /></figure>
-<span>先读 per training step · main</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_02_recording&amp;step=988" title="查看斯坦福 recording 原件第 988 号事件（新标签页）">Trace 988 · L65</a><span>预览约 <time class="recording">76:40</time> · 一步的公式</span></div></header>
+<figure class="diagram" id="summary-trace" title="Trace 988 · 先读 per training step"><img src="assets/trace/cs336-02-s988.webp" width="1600" height="683" alt="讲义收尾从张量、命名轴、每步 FLOPs 说到强度和两种减内存办法。" /></figure>
+<span>先读 per training step · main</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_02_recording&amp;step=988" title="查看斯坦福 recording 原件第 988 号事件（新标签页）">Trace 988 · L65</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=kuYAsz7zspQ&amp;t=4600" title="从 76:40 打开原片（新标签页，原站可能有声音）" aria-label="从 76:40 打开原片（新标签页，原站可能有声音）"><time>76:40</time></a> · 一步的公式</span></div></header>
 <div>
 <h4 id="summary-title">先读 per training step</h4>
 <p>76:41–76:46 讲者补上了批量这个限定。这里所说“矩阵乘法受计算限制”，要连同 52 分钟处“大而且复用充分”的前提一起读；前面的矩阵乘向量已经给过反例。</p>
@@ -1295,4 +1322,4 @@ AdaGrad 具体存的是每个位置到现在为止的梯度平方和。从状态
 - **课堂**　Percy Liang，Stanford CS336 Spring 2026，[4 月 1 日第 2 讲](https://cs336.stanford.edu/)，*PyTorch (einops), resource accounting*。Stanford Online 于 2026-04-14 发布，编号 `kuYAsz7zspQ`，77:25。讲述时间按本片 en-US 非自动识别类别字幕 1–1,425 的起点分段，邻段共用边界，取近似整秒。平台分类不代表逐字校订。合并重复与口头停顿，保留能辨认的演示、问答、更正和疑点，不是逐字译本，未核音。
 - **编程讲义**　只用课表的 [recording version](https://cs336.stanford.edu/lectures/?trace=lecture_02_recording) 与[固定 JSON](https://raw.githubusercontent.com/stanford-cs336/lectures/de53a9f979a6ee35f7d13a5e1aadee5ea1afc58e/var/traces/lecture_02_recording.json)。线上 JSON 与该快照的 SHA-256 相同。Trace 后是从 0 起算的 `steps` 下标；L 是内嵌 `lecture_02.py` 从 1 起算的行号。讲义共 881 行，992 个事件，不是 PDF。定位行、旁边选列的源码、带各自事件号的记录值和内嵌图件经重新排印；省略处以省略号隔开，长行折行，略去追踪器标记，张量只列首行或局部读数。含相邻或相关步骤，不代表它们同屏或同步执行。没用平行维护的同名新版源码重建课堂，也未执行课程训练程序。
 - **图件**　原图按 recording 内的图像事件定位：7 为 [Marin / Delphi 的缩放图](https://cs336.stanford.edu/lectures/?trace=lecture_02_recording&step=7)，47、65、75 为三种浮点格式，91 为 [NVIDIA Transformer Engine 格式图](https://docs.nvidia.com/deeplearning/transformer-engine/user-guide/examples/fp8_primer.html)，108、244 是两种搬运示意，341 为 [JAX Scaling Book 的 roofline 图](https://jax-ml.github.io/scaling-book/roofline/)，350、411、962 使用同一张深网络图，只展示一次。原图与固定仓库所列对应 blob 一致，图下竖线内是编者译注；不把讲义链接当作指定阅读。
-- **画面和许可**　“预览约”指 Stanford Online 本片的公开预览序列（320 × 180，标称间隔 10 秒）中能辨认该图、同题代码或变量区域的一处抽样，并非确切的操作或换页时间；小字、精确变量值以原件为准。未逐帧看视频。课程原图、源码及其他图表归各权利人，未核实公开复制与全文翻译许可。本地局部图不随公开正文分发，没有本地图时可凭短标题、事件链接、行号和译注阅读。[自行复算](#/c/stanford-cs336-2026/lec/lec02?v=notes) · [核对框架接口](#/c/stanford-cs336-2026/lec/lec02?v=materials)
+- **画面和许可**　“预览约”指 Stanford Online 本片的公开预览序列（320 × 180，标称间隔 10 秒）中能辨认该图、同题代码或变量区域的一处抽样，并非确切的操作或换页时间；小字、精确变量值以原件为准。未逐帧看视频。课程原图、源码及其他图表归各权利人。11:00 和 11:10 两张截图取自 Stanford Online 本讲原片。[自行复算](#/c/stanford-cs336-2026/lec/lec02?v=notes) · [核对框架接口](#/c/stanford-cs336-2026/lec/lec02?v=materials)

@@ -1,8 +1,8 @@
 ---
 source: Percy Liang · Stanford CS336 · Spring 2026 · Lecture 6 · 2026-04-15
 video: Stanford Online · Kernels, Triton, XLA · xnDHaNUvHBg · 86:41
-license: 课堂内容按问题和演示自主译述，非逐字译本。讲义原图、代码局部和执行记录仅供本地自学，未确认公开转载授权。
-status: 按 1,552 条 en-US 字幕逐段整理；讲述据字幕，画面据官方 10 秒间隔预览。未核音。讲义采用 9 月 12 日修订版，计时和带宽与课上分列。
+license: 中文为课堂译述，非逐字翻译。录像与字幕来自 Stanford Online；课程讲义和所引图表归各自权利人。
+status: 按 1,552 条 en-US 字幕逐段整理；讲述据字幕，画面用官方十秒预览定位，另附课堂原片截图。未核音。讲义采用 9 月 12 日修订版，计时和带宽与课上分列。
 ---
 
 # 写 GPU 程序，究竟该想线程，还是想数据？
@@ -16,9 +16,8 @@ main > .max-w-prose:has(.rag-ppt) {max-width:54rem}
 .reading .rag-pair .study-figure {margin:0}
 .reading .rag-pair .figure-open img {width:100%; height:auto; max-height:none; border:1px solid rgb(var(--line)); border-radius:6px}
 .rag-pair .figure-open:focus-visible {outline:2px solid rgb(var(--course)); outline-offset:3px}
-.rag-pair .figure-open > span, .rag-pair .study-figure:has(img[src^="assets/slides.local/"]) {display:none}
-.rag-pair header:has(.figure-open img:not([src^="assets/slides.local/"])) > span {display:none}
-.rag-pair header:has(.figure-open img:not([src^="assets/slides.local/"])) > div::after {content:"点图放大"; margin-left:auto; color:rgb(var(--course))}
+.rag-pair .figure-open > span, .rag-pair header:has(.figure-open) > span {display:none}
+.rag-pair header:has(.figure-open) > div::after {content:"点图放大"; margin-left:auto; color:rgb(var(--course))}
 .reading .rag-pair > div,
 .reading .rag-ppt .slide-copy > :not(.rag-pair) {margin-block:0; padding:.45em 1em; border-inline-start:3px solid rgb(var(--course) / .6); background:rgb(var(--course) / .05)}
 .reading .rag-pair > div {padding-top:.75em}
@@ -37,8 +36,8 @@ main > .max-w-prose:has(.rag-ppt) {max-width:54rem}
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="hardware-trace" title="Trace 6 · 围绕计算单元看存储"><img src="assets/slides.local/s006.webp" width="1189" height="933" alt="讲义原图：围绕计算单元看存储。左边每个 SM 上都有自己的一小块寄存器和 L1／共享内存。往下看，L2 属于整颗芯片。右边的大方框是 HBM。左图只画了八个 SM 示意，不是下面三款卡的实际数量。" /></figure>
-<span lang="en">GPU · SM and HBM</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_06&amp;step=6" title="打开斯坦福讲义的第 6 号事件（新标签页）">Trace 6 · L41</a><span>讲述 00:30 · 预览约 <time class="recording">00:40</time></span></div></header>
+<figure class="diagram" id="hardware-trace" title="Trace 6 · 围绕计算单元看存储"><img src="assets/trace/cs336-06-s006.webp" width="1189" height="933" alt="讲义原图：围绕计算单元看存储。左边每个 SM 上都有自己的一小块寄存器和 L1／共享内存。往下看，L2 属于整颗芯片。右边的大方框是 HBM。左图只画了八个 SM 示意，不是下面三款卡的实际数量。" /></figure>
+<span lang="en">GPU · SM and HBM</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_06&amp;step=6" title="打开斯坦福讲义的第 6 号事件（新标签页）">Trace 6 · L41</a><span>讲述 00:30 · 预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=xnDHaNUvHBg&amp;t=40" title="从 00:40 打开原片（新标签页，原站可能有声音）" aria-label="从 00:40 打开原片（新标签页，原站可能有声音）"><time>00:40</time></a></span></div></header>
 <div>
 <h4 id="hardware-title">围绕计算单元看存储</h4>
 <p>左边每个 SM 上都有自己的一小块寄存器和 L1／共享内存。往下看，L2 属于整颗芯片。右边的大方框是 HBM。左图只画了八个 SM 示意，不是下面三款卡的实际数量。</p>
@@ -47,7 +46,7 @@ main > .max-w-prose:has(.rag-ppt) {max-width:54rem}
 </div>
 </section>
 
-> **怎样对照**　小节起止和图下「讲述」指英文字幕中的话题；「预览」指录像里看见相应内容的一次抽样，不是精确翻页时刻。点 Trace 号打开官网讲义，L 后面是对应源码行。图有两类：讲义所用原图，以及按原事件、代码或输出重新排印的局部，都不是录像截图。讲义经课后修订，不能拿现在的高亮行和计时替换当时的话。
+> **怎样对照**　小节起止和图下「讲述」指英文字幕中的话题；「预览」指录像里看见相应内容的一次抽样，不是精确翻页时刻。点 Trace 号打开官网讲义，L 后面是对应源码行。标有 Trace 的图是讲义原图或按代码、输出重排的选段；标有「课堂截图」的图保留了原片当时的屏幕。讲义经课后修订，不能拿现在的高亮行和计时替换当时的话。
 
 先看一个刻意简化的图。这里是内存，另一边才是实际做计算的芯片。上次也谈到 CPU，还有 AMD 等厂商；今天收窄到 NVIDIA 的 GPU。把 A100、H100、B200 三代排成一行，有些数量级一直没大变。比如每片有多少个流式多处理器，简称 SM？一百来个，粗看就在一百到两百之间。
 
@@ -57,11 +56,25 @@ main > .max-w-prose:has(.rag-ppt) {max-width:54rem}
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="bandwidth-trace" title="Trace 20 · 容量表和带宽表要反着读"><img src="assets/slides.local/s020.webp" width="1601" height="815" alt="事件局部：容量表和带宽表要反着读。图表按 9 月 12 日修订版列出。B200 的 L1／共享内存、L2 两格估计值由约 19、9 改成了约 40、17 TB/s，并加注「粗略估计」。预览能辨出表格，不能逐格据此确认授课时的数字。讲者此处明确念出的是 HBM 的 8 TB/s。" /></figure>
-<span lang="en">Memory bandwidth</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_06&amp;step=20" title="打开斯坦福讲义的第 20 号事件（新标签页）">Trace 20 · L56</a><span>讲述 02:28 · 预览约 <time class="recording">02:50</time></span></div></header>
+<figure class="diagram" id="bandwidth-trace" title="Trace 20 · 容量表和带宽表要反着读"><img src="assets/trace/cs336-06-s020.webp" width="1601" height="815" alt="事件局部：容量表和带宽表要反着读。图表按 9 月 12 日修订版列出。B200 的 L1／共享内存、L2 两格估计值由约 19、9 改成了约 40、17 TB/s，并加注「粗略估计」。下方 02:50 的截图保留了课堂版表格。讲者此处明确念出的是 HBM 的 8 TB/s。" /></figure>
+<span lang="en">Memory bandwidth</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_06&amp;step=20" title="打开斯坦福讲义的第 20 号事件（新标签页）">Trace 20 · L56</a><span>讲述 02:28 · 预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=xnDHaNUvHBg&amp;t=170" title="从 02:50 打开原片（新标签页，原站可能有声音）" aria-label="从 02:50 打开原片（新标签页，原站可能有声音）"><time>02:50</time></a></span></div></header>
 <div>
 <h4 id="bandwidth-title">容量表和带宽表要反着读</h4>
-<p>图表按 9 月 12 日修订版列出。B200 的 L1／共享内存、L2 两格估计值由约 19、9 改成了约 40、17 TB/s，并加注「粗略估计」。预览能辨出表格，不能逐格据此确认授课时的数字。讲者此处明确念出的是 HBM 的 8 TB/s。</p>
+<p>图表按 9 月 12 日修订版列出。B200 的 L1／共享内存、L2 两格估计值由约 19、9 改成了约 40、17 TB/s，并加注「粗略估计」。下方 02:50 的截图保留了课堂版表格。讲者此处明确念出的是 HBM 的 8 TB/s。</p>
+</div>
+</div>
+</div>
+</section>
+
+<section class="lecture-slide rag-ppt" id="bandwidth-live" aria-labelledby="bandwidth-live-title" tabindex="-1">
+<div class="slide-copy">
+<div class="rag-pair">
+<header>
+<figure class="diagram" id="bandwidth-live-original" title="课堂截图 · 02:50 · 先看 B200 列，再确认是哪一层带宽"><img src="assets/screen/cs336-06-t0170.webp" width="1920" height="1080" alt="02:50 课堂截图：先看 B200 列，再确认是哪一层带宽。课堂投影中，B200 的 L1／共享内存、L2 两行分别约为 19、9 TB/s。最下方黄色行才是 HBM：A100、H100、B200 依次为 2、3.35、8 TB/s。上图课后修订的是前两行的估计，不是黄色这一行。" /></figure>
+<span>先看 B200 列，再确认是哪一层带宽</span><div><span>课堂截图</span><a class="recording-time" href="https://www.youtube.com/watch?v=xnDHaNUvHBg&amp;t=170" title="从 02:50 打开原片（新标签页，原站可能有声音）" aria-label="从 02:50 打开原片（新标签页，原站可能有声音）"><time>02:50</time></a></div></header>
+<div>
+<h4 id="bandwidth-live-title">先看 B200 列，再确认是哪一层带宽</h4>
+<p>课堂投影中，B200 的 L1／共享内存、L2 两行分别约为 19、9 TB/s。最下方黄色行才是 HBM：A100、H100、B200 依次为 2、3.35、8 TB/s。上图课后修订的是前两行的估计，不是黄色这一行。</p>
 </div>
 </div>
 </div>
@@ -75,8 +88,8 @@ main > .max-w-prose:has(.rag-ppt) {max-width:54rem}
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="grid-trace" title="Trace 23 · 箭头、白框、外边框"><img src="assets/slides.local/s023.webp" width="1048" height="583" alt="讲义原图：箭头、白框、外边框。一个小箭头代表一个线程。白框里的线程同属一个线程块，也叫 CTA；一圈绿色边框把所有块组成网格。启动网格不等于所有箭头在同一时刻都拿到了硬件。" /></figure>
-<span lang="en">Grid · CTA · thread</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_06&amp;step=23" title="打开斯坦福讲义的第 23 号事件（新标签页）">Trace 23 · L60</a><span>讲述 03:24 · 预览约 <time class="recording">03:40</time></span></div></header>
+<figure class="diagram" id="grid-trace" title="Trace 23 · 箭头、白框、外边框"><img src="assets/trace/cs336-06-s023.webp" width="1048" height="583" alt="讲义原图：箭头、白框、外边框。一个小箭头代表一个线程。白框里的线程同属一个线程块，也叫 CTA；一圈绿色边框把所有块组成网格。启动网格不等于所有箭头在同一时刻都拿到了硬件。" /></figure>
+<span lang="en">Grid · CTA · thread</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_06&amp;step=23" title="打开斯坦福讲义的第 23 号事件（新标签页）">Trace 23 · L60</a><span>讲述 03:24 · 预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=xnDHaNUvHBg&amp;t=220" title="从 03:40 打开原片（新标签页，原站可能有声音）" aria-label="从 03:40 打开原片（新标签页，原站可能有声音）"><time>03:40</time></a></span></div></header>
 <div>
 <h4 id="grid-title">箭头、白框、外边框</h4>
 <p>一个小箭头代表一个线程。白框里的线程同属一个线程块，也叫 CTA；一圈绿色边框把所有块组成网格。启动网格不等于所有箭头在同一时刻都拿到了硬件。</p>
@@ -95,8 +108,8 @@ main > .max-w-prose:has(.rag-ppt) {max-width:54rem}
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="share-trace" title="Trace 33 · 算一个格与合算一组格"><img src="assets/slides.local/s033.webp" width="1582" height="647" alt="事件局部：算一个格与合算一组格。若每个输出都各自去远处取数，算得出，却可能为同一份输入付很多次搬运费。块给了这组线程一个能就近交换和共用数据的范围。" /></figure>
-<span lang="en">Why thread blocks?</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_06&amp;step=33" title="打开斯坦福讲义的第 33 号事件（新标签页）">Trace 33 · L72</a><span>讲述 05:05 · 预览约 <time class="recording">05:50</time></span></div></header>
+<figure class="diagram" id="share-trace" title="Trace 33 · 算一个格与合算一组格"><img src="assets/trace/cs336-06-s033.webp" width="1582" height="647" alt="事件局部：算一个格与合算一组格。若每个输出都各自去远处取数，算得出，却可能为同一份输入付很多次搬运费。块给了这组线程一个能就近交换和共用数据的范围。" /></figure>
+<span lang="en">Why thread blocks?</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_06&amp;step=33" title="打开斯坦福讲义的第 33 号事件（新标签页）">Trace 33 · L72</a><span>讲述 05:05 · 预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=xnDHaNUvHBg&amp;t=350" title="从 05:50 打开原片（新标签页，原站可能有声音）" aria-label="从 05:50 打开原片（新标签页，原站可能有声音）"><time>05:50</time></a></span></div></header>
 <div>
 <h4 id="share-title">算一个格与合算一组格</h4>
 <p>若每个输出都各自去远处取数，算得出，却可能为同一份输入付很多次搬运费。块给了这组线程一个能就近交换和共用数据的范围。</p>
@@ -121,8 +134,8 @@ Triton 会让你从一开始就按块想问题。习惯以前容易惦记每一�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="warp-trace" title="Trace 44 · 一条横排在中间断开"><img src="assets/slides.local/s044.webp" width="1639" height="535" alt="事件局部：一条横排在中间断开。左边 32 个 T 是一个 warp，右边 32 个是另一个。它们同属一个块。是否在源程序里写出 warp，并不改变这层分组。" /></figure>
-<span lang="en">64 threads · 2 warps</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_06&amp;step=44" title="打开斯坦福讲义的第 44 号事件（新标签页）">Trace 44 · L86</a><span>讲述 08:47 · 预览约 <time class="recording">09:30</time></span></div></header>
+<figure class="diagram" id="warp-trace" title="Trace 44 · 一条横排在中间断开"><img src="assets/trace/cs336-06-s044.webp" width="1639" height="535" alt="事件局部：一条横排在中间断开。左边 32 个 T 是一个 warp，右边 32 个是另一个。它们同属一个块。是否在源程序里写出 warp，并不改变这层分组。" /></figure>
+<span lang="en">64 threads · 2 warps</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_06&amp;step=44" title="打开斯坦福讲义的第 44 号事件（新标签页）">Trace 44 · L86</a><span>讲述 08:47 · 预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=xnDHaNUvHBg&amp;t=570" title="从 09:30 打开原片（新标签页，原站可能有声音）" aria-label="从 09:30 打开原片（新标签页，原站可能有声音）"><time>09:30</time></a></span></div></header>
 <div>
 <h4 id="warp-title">一条横排在中间断开</h4>
 <p>左边 32 个 T 是一个 warp，右边 32 个是另一个。它们同属一个块。是否在源程序里写出 warp，并不改变这层分组。</p>
@@ -137,8 +150,8 @@ Triton 会让你从一开始就按块想问题。习惯以前容易惦记每一�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="diverge-trace" title="Trace 48 · 横着看谁在做事，竖着看经过几步"><img src="assets/slides.local/s048.webp" width="1525" height="367" alt="事件局部：横着看谁在做事，竖着看经过几步。两行是同一个 warp 的两条路径。字母是这一轮参与的线程，点是这一轮没有做该分支工作的线程。这里画的是分歧造成的开销，不是可以省略同步的编程承诺。" /></figure>
-<span lang="en">Control divergence</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_06&amp;step=48" title="打开斯坦福讲义的第 48 号事件（新标签页）">Trace 48 · L90</a><span>讲述 09:44 · 预览约 <time class="recording">10:10</time></span></div></header>
+<figure class="diagram" id="diverge-trace" title="Trace 48 · 横着看谁在做事，竖着看经过几步"><img src="assets/trace/cs336-06-s048.webp" width="1525" height="367" alt="事件局部：横着看谁在做事，竖着看经过几步。两行是同一个 warp 的两条路径。字母是这一轮参与的线程，点是这一轮没有做该分支工作的线程。这里画的是分歧造成的开销，不是可以省略同步的编程承诺。" /></figure>
+<span lang="en">Control divergence</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_06&amp;step=48" title="打开斯坦福讲义的第 48 号事件（新标签页）">Trace 48 · L90</a><span>讲述 09:44 · 预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=xnDHaNUvHBg&amp;t=610" title="从 10:10 打开原片（新标签页，原站可能有声音）" aria-label="从 10:10 打开原片（新标签页，原站可能有声音）"><time>10:10</time></a></span></div></header>
 <div>
 <h4 id="diverge-title">横着看谁在做事，竖着看经过几步</h4>
 <p>两行是同一个 warp 的两条路径。字母是这一轮参与的线程，点是这一轮没有做该分支工作的线程。这里画的是分歧造成的开销，不是可以省略同步的编程承诺。</p>
@@ -157,8 +170,8 @@ Triton 会让你从一开始就按块想问题。习惯以前容易惦记每一�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="resident-trace" title="Trace 54 · 每个线程带的东西多了，座位就少了"><img src="assets/slides.local/s054.webp" width="1601" height="591" alt="事件局部：每个线程带的东西多了，座位就少了。驻留要事先给线程留好状态。一个 SM 能同时留几组，限制了等内存时有多少别的工作可以换上来。每组是否正在做有效计算，是另一个问题。" /></figure>
-<span lang="en">Warp occupancy</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_06&amp;step=54" title="打开斯坦福讲义的第 54 号事件（新标签页）">Trace 54 · L97</a><span>讲述 11:13 · 预览约 <time class="recording">12:20</time></span></div></header>
+<figure class="diagram" id="resident-trace" title="Trace 54 · 每个线程带的东西多了，座位就少了"><img src="assets/trace/cs336-06-s054.webp" width="1601" height="591" alt="事件局部：每个线程带的东西多了，座位就少了。驻留要事先给线程留好状态。一个 SM 能同时留几组，限制了等内存时有多少别的工作可以换上来。每组是否正在做有效计算，是另一个问题。" /></figure>
+<span lang="en">Warp occupancy</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_06&amp;step=54" title="打开斯坦福讲义的第 54 号事件（新标签页）">Trace 54 · L97</a><span>讲述 11:13 · 预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=xnDHaNUvHBg&amp;t=740" title="从 12:20 打开原片（新标签页，原站可能有声音）" aria-label="从 12:20 打开原片（新标签页，原站可能有声音）"><time>12:20</time></a></span></div></header>
 <div>
 <h4 id="resident-title">每个线程带的东西多了，座位就少了</h4>
 <p>驻留要事先给线程留好状态。一个 SM 能同时留几组，限制了等内存时有多少别的工作可以换上来。每组是否正在做有效计算，是另一个问题。</p>
@@ -177,8 +190,8 @@ Triton 会让你从一开始就按块想问题。习惯以前容易惦记每一�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="occupancy-trace" title="Trace 64 · 先按整块取整，才能数 warp"><img src="assets/slides.local/s064.webp" width="1601" height="871" alt="事件局部：先按整块取整，才能数 warp。事件 55 的引导文字写了 64 个线程，真正代入的变量和口述都是 128。先算每块 20,480 个寄存器，三块能放，四块放不下；最后一栏的 0.1875 是 18.75%。" /></figure>
-<span lang="en">128 threads · 160 registers</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_06&amp;step=64" title="打开斯坦福讲义的第 64 号事件（新标签页）">Trace 64 · L113</a><span>讲述 12:56 · 预览约 <time class="recording">14:00</time></span></div></header>
+<figure class="diagram" id="occupancy-trace" title="Trace 64 · 先按整块取整，才能数 warp"><img src="assets/trace/cs336-06-s064.webp" width="1601" height="871" alt="事件局部：先按整块取整，才能数 warp。事件 55 的引导文字写了 64 个线程，真正代入的变量和口述都是 128。先算每块 20,480 个寄存器，三块能放，四块放不下；最后一栏的 0.1875 是 18.75%。" /></figure>
+<span lang="en">128 threads · 160 registers</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_06&amp;step=64" title="打开斯坦福讲义的第 64 号事件（新标签页）">Trace 64 · L113</a><span>讲述 12:56 · 预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=xnDHaNUvHBg&amp;t=840" title="从 14:00 打开原片（新标签页，原站可能有声音）" aria-label="从 14:00 打开原片（新标签页，原站可能有声音）"><time>14:00</time></a></span></div></header>
 <div>
 <h4 id="occupancy-title">先按整块取整，才能数 warp</h4>
 <p>事件 55 的引导文字写了 64 个线程，真正代入的变量和口述都是 128。先算每块 20,480 个寄存器，三块能放，四块放不下；最后一栏的 0.1875 是 18.75%。</p>
@@ -197,8 +210,8 @@ Triton 会让你从一开始就按块想问题。习惯以前容易惦记每一�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="banks-trace" title="Trace 73 · 看同一列里的不同地址"><img src="assets/slides.local/s073.webp" width="1620" height="703" alt="事件局部：看同一列里的不同地址。每个 bank 在这个例子里宽 4 字节，按 32 个 bank 轮转。每行恰好转完一圈，第一列的 32 个不同位置全落回同一处。这里说的是不同地址；读同一位置可有广播，不能一概算作冲突。" /></figure>
-<span lang="en">Bank conflicts</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_06&amp;step=73" title="打开斯坦福讲义的第 73 号事件（新标签页）">Trace 73 · L123</a><span>讲述 14:35 · 预览约 <time class="recording">15:40</time></span></div></header>
+<figure class="diagram" id="banks-trace" title="Trace 73 · 看同一列里的不同地址"><img src="assets/trace/cs336-06-s073.webp" width="1620" height="703" alt="事件局部：看同一列里的不同地址。每个 bank 在这个例子里宽 4 字节，按 32 个 bank 轮转。每行恰好转完一圈，第一列的 32 个不同位置全落回同一处。这里说的是不同地址；读同一位置可有广播，不能一概算作冲突。" /></figure>
+<span lang="en">Bank conflicts</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_06&amp;step=73" title="打开斯坦福讲义的第 73 号事件（新标签页）">Trace 73 · L123</a><span>讲述 14:35 · 预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=xnDHaNUvHBg&amp;t=940" title="从 15:40 打开原片（新标签页，原站可能有声音）" aria-label="从 15:40 打开原片（新标签页，原站可能有声音）"><time>15:40</time></a></span></div></header>
 <div>
 <h4 id="banks-title">看同一列里的不同地址</h4>
 <p>每个 bank 在这个例子里宽 4 字节，按 32 个 bank 轮转。每行恰好转完一圈，第一列的 32 个不同位置全落回同一处。这里说的是不同地址；读同一位置可有广播，不能一概算作冲突。</p>
@@ -219,8 +232,8 @@ Triton 会让你从一开始就按块想问题。习惯以前容易惦记每一�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="coalesce-trace" title="Trace 80 · 一次搬来的字节，有多少正好用上？"><img src="assets/slides.local/s080.webp" width="1582" height="423" alt="事件局部：一次搬来的字节，有多少正好用上？。课堂按一条 128 字节缓存行说明。32 个相邻、对齐的四字节请求刚好覆盖它。别据此认定所有 GPU 的一次访存事务都是 128 字节；按 32 字节段计数的例子见笔记。" /></figure>
-<span lang="en">Memory coalescing</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_06&amp;step=80" title="打开斯坦福讲义的第 80 号事件（新标签页）">Trace 80 · L131</a><span>讲述 16:59 · 预览约 <time class="recording">17:40</time></span></div></header>
+<figure class="diagram" id="coalesce-trace" title="Trace 80 · 一次搬来的字节，有多少正好用上？"><img src="assets/trace/cs336-06-s080.webp" width="1582" height="423" alt="事件局部：一次搬来的字节，有多少正好用上？。课堂按一条 128 字节缓存行说明。32 个相邻、对齐的四字节请求刚好覆盖它。别据此认定所有 GPU 的一次访存事务都是 128 字节；按 32 字节段计数的例子见笔记。" /></figure>
+<span lang="en">Memory coalescing</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_06&amp;step=80" title="打开斯坦福讲义的第 80 号事件（新标签页）">Trace 80 · L131</a><span>讲述 16:59 · 预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=xnDHaNUvHBg&amp;t=1060" title="从 17:40 打开原片（新标签页，原站可能有声音）" aria-label="从 17:40 打开原片（新标签页，原站可能有声音）"><time>17:40</time></a></span></div></header>
 <div>
 <h4 id="coalesce-title">一次搬来的字节，有多少正好用上？</h4>
 <p>课堂按一条 128 字节缓存行说明。32 个相邻、对齐的四字节请求刚好覆盖它。别据此认定所有 GPU 的一次访存事务都是 128 字节；按 32 字节段计数的例子见笔记。</p>
@@ -239,11 +252,25 @@ Triton 会让你从一开始就按块想问题。习惯以前容易惦记每一�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="waves-trace" title="Trace 82 · 第二波的空白也是时间"><img src="assets/slides.local/s082.webp" width="305" height="158" alt="讲义原图：第二波的空白也是时间。横向是时间，纵向是可用的 SM。原图只示意先满后疏。讲者另外代入 148 和 160；图上绿条的实际条数不是 B200 的 SM 数量。" /></figure>
-<span lang="en">Wave 0 · tail</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_06&amp;step=82" title="打开斯坦福讲义的第 82 号事件（新标签页）">Trace 82 · L134</a><span>讲述 18:19 · 预览约 <time class="recording">18:40</time></span></div></header>
+<figure class="diagram" id="waves-trace" title="Trace 82 · 第二波的空白也是时间"><img src="assets/trace/cs336-06-s082.webp" width="305" height="158" alt="讲义原图：第二波的空白也是时间。横向是时间，纵向是可用的 SM。原图只示意先满后疏。讲者另外代入 148 和 160；图上绿条的实际条数不是 B200 的 SM 数量。" /></figure>
+<span lang="en">Wave 0 · tail</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_06&amp;step=82" title="打开斯坦福讲义的第 82 号事件（新标签页）">Trace 82 · L134</a><span>讲述 18:19 · 预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=xnDHaNUvHBg&amp;t=1120" title="从 18:40 打开原片（新标签页，原站可能有声音）" aria-label="从 18:40 打开原片（新标签页，原站可能有声音）"><time>18:40</time></a></span></div></header>
 <div>
 <h4 id="waves-title">第二波的空白也是时间</h4>
 <p>横向是时间，纵向是可用的 SM。原图只示意先满后疏。讲者另外代入 148 和 160；图上绿条的实际条数不是 B200 的 SM 数量。</p>
+</div>
+</div>
+</div>
+</section>
+
+<section class="lecture-slide rag-ppt" id="tail-wave" aria-labelledby="tail-wave-title" tabindex="-1">
+<div class="slide-copy">
+<div class="rag-pair">
+<header>
+<figure class="diagram" id="tail-wave-original" title="课堂截图 · 18:40 · 第一波排满，第二波只剩十二个块"><img src="assets/screen/cs336-06-t1120.webp" width="1920" height="1080" alt="18:40 课堂截图：第一波排满，第二波只剩十二个块。看图下方黄色行：按这道例题的排法，160 个线程块先放 148 个，剩 12 个还要单独走完。上方变量框里的 0.1875 是前一个占用率例子的值，不能拿来当第二波的填满比例。" /></figure>
+<span>第一波排满，第二波只剩十二个块</span><div><span>课堂截图</span><a class="recording-time" href="https://www.youtube.com/watch?v=xnDHaNUvHBg&amp;t=1120" title="从 18:40 打开原片（新标签页，原站可能有声音）" aria-label="从 18:40 打开原片（新标签页，原站可能有声音）"><time>18:40</time></a></div></header>
+<div>
+<h4 id="tail-wave-title">第一波排满，第二波只剩十二个块</h4>
+<p>看图下方黄色行：按这道例题的排法，160 个线程块先放 148 个，剩 12 个还要单独走完。上方变量框里的 0.1875 是前一个占用率例子的值，不能拿来当第二波的填满比例。</p>
 </div>
 </div>
 </div>
@@ -257,8 +284,8 @@ Triton 会让你从一开始就按块想问题。习惯以前容易惦记每一�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="scope-trace" title="Trace 89 · 三层范围和三种存储"><img src="assets/slides.local/s089.webp" width="1620" height="423" alt="事件局部：三层范围和三种存储。网格里的线程都能寻址全局内存；普通块内可以共享一片存储；寄存器是每个线程自己的。能访问同一地址和能按正确顺序读写不是一回事。" /></figure>
-<span lang="en">Grid · block · thread</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_06&amp;step=89" title="打开斯坦福讲义的第 89 号事件（新标签页）">Trace 89 · L142</a><span>讲述 19:13 · 预览约 <time class="recording">20:00</time></span></div></header>
+<figure class="diagram" id="scope-trace" title="Trace 89 · 三层范围和三种存储"><img src="assets/trace/cs336-06-s089.webp" width="1620" height="423" alt="事件局部：三层范围和三种存储。网格里的线程都能寻址全局内存；普通块内可以共享一片存储；寄存器是每个线程自己的。能访问同一地址和能按正确顺序读写不是一回事。" /></figure>
+<span lang="en">Grid · block · thread</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_06&amp;step=89" title="打开斯坦福讲义的第 89 号事件（新标签页）">Trace 89 · L142</a><span>讲述 19:13 · 预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=xnDHaNUvHBg&amp;t=1200" title="从 20:00 打开原片（新标签页，原站可能有声音）" aria-label="从 20:00 打开原片（新标签页，原站可能有声音）"><time>20:00</time></a></span></div></header>
 <div>
 <h4 id="scope-title">三层范围和三种存储</h4>
 <p>网格里的线程都能寻址全局内存；普通块内可以共享一片存储；寄存器是每个线程自己的。能访问同一地址和能按正确顺序读写不是一回事。</p>
@@ -283,8 +310,8 @@ Triton 会让你从一开始就按块想问题。习惯以前容易惦记每一�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="measure-trace" title="Trace 103 · 把一次运行压成一个数"><img src="assets/slides.local/s103.webp" width="1544" height="535" alt="事件局部：把一次运行压成一个数。总时间可以用来比实现，也可以用来画「尺寸增大时会怎样」。只剩一个数，就分不出它花在了哪几个操作上。要回答后一个问题，得换工具。" /></figure>
-<span lang="en">Benchmarking</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_06&amp;step=103" title="打开斯坦福讲义的第 103 号事件（新标签页）">Trace 103 · L163</a><span>讲述 22:36 · 预览约 <time class="recording">22:50</time></span></div></header>
+<figure class="diagram" id="measure-trace" title="Trace 103 · 把一次运行压成一个数"><img src="assets/trace/cs336-06-s103.webp" width="1544" height="535" alt="事件局部：把一次运行压成一个数。总时间可以用来比实现，也可以用来画「尺寸增大时会怎样」。只剩一个数，就分不出它花在了哪几个操作上。要回答后一个问题，得换工具。" /></figure>
+<span lang="en">Benchmarking</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_06&amp;step=103" title="打开斯坦福讲义的第 103 号事件（新标签页）">Trace 103 · L163</a><span>讲述 22:36 · 预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=xnDHaNUvHBg&amp;t=1370" title="从 22:50 打开原片（新标签页，原站可能有声音）" aria-label="从 22:50 打开原片（新标签页，原站可能有声音）"><time>22:50</time></a></span></div></header>
 <div>
 <h4 id="measure-title">把一次运行压成一个数</h4>
 <p>总时间可以用来比实现，也可以用来画「尺寸增大时会怎样」。只剩一个数，就分不出它花在了哪几个操作上。要回答后一个问题，得换工具。</p>
@@ -299,8 +326,8 @@ benchmark 关心从头到尾到底用了多久。只有一个数也很好用，�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="closure-trace" title="Trace 110 · 先造两个输入，再把乘法交出去"><img src="assets/slides.local/s110.webp" width="1410" height="479" alt="事件局部：先造两个输入，再把乘法交出去。调用外层函数时，两张随机方阵已经生成。留下来的小函数再次被调用，才会把这两张矩阵交给指定操作。这里量的不是「生成随机数再矩阵乘」的合计。" /></figure>
-<span lang="en">run_operation2</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_06&amp;step=110" title="打开斯坦福讲义的第 110 号事件（新标签页）">Trace 110 · L692</a><span>讲述 23:21 · 预览约 <time class="recording">23:40</time></span></div></header>
+<figure class="diagram" id="closure-trace" title="Trace 110 · 先造两个输入，再把乘法交出去"><img src="assets/trace/cs336-06-s110.webp" width="1410" height="479" alt="事件局部：先造两个输入，再把乘法交出去。调用外层函数时，两张随机方阵已经生成。留下来的小函数再次被调用，才会把这两张矩阵交给指定操作。这里量的不是「生成随机数再矩阵乘」的合计。" /></figure>
+<span lang="en">run_operation2</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_06&amp;step=110" title="打开斯坦福讲义的第 110 号事件（新标签页）">Trace 110 · L692</a><span>讲述 23:21 · 预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=xnDHaNUvHBg&amp;t=1420" title="从 23:40 打开原片（新标签页，原站可能有声音）" aria-label="从 23:40 打开原片（新标签页，原站可能有声音）"><time>23:40</time></a></span></div></header>
 <div>
 <h4 id="closure-title">先造两个输入，再把乘法交出去</h4>
 <p>调用外层函数时，两张随机方阵已经生成。留下来的小函数再次被调用，才会把这两张矩阵交给指定操作。这里量的不是「生成随机数再矩阵乘」的合计。</p>
@@ -317,8 +344,8 @@ benchmark 关心从头到尾到底用了多久。只有一个数也很好用，�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="events-trace" title="Trace 126 · 发出去不等于做完了"><img src="assets/slides.local/s126.webp" width="1410" height="815" alt="事件局部：发出去不等于做完了。把开始、结束事件依次记录进设备工作流；两者中间才是要量的操作。先等 GPU 做完，再读事件间隔。elapsed_time 的单位是毫秒。这不是含输入准备和所有 CPU 工作的整机墙钟。" /></figure>
-<span lang="en">CUDA events</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_06&amp;step=126" title="打开斯坦福讲义的第 126 号事件（新标签页）">Trace 126 · L201</a><span>讲述 24:41 · 预览约 <time class="recording">24:40</time></span></div></header>
+<figure class="diagram" id="events-trace" title="Trace 126 · 发出去不等于做完了"><img src="assets/trace/cs336-06-s126.webp" width="1410" height="815" alt="事件局部：发出去不等于做完了。把开始、结束事件依次记录进设备工作流；两者中间才是要量的操作。先等 GPU 做完，再读事件间隔。elapsed_time 的单位是毫秒。这不是含输入准备和所有 CPU 工作的整机墙钟。" /></figure>
+<span lang="en">CUDA events</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_06&amp;step=126" title="打开斯坦福讲义的第 126 号事件（新标签页）">Trace 126 · L201</a><span>讲述 24:41 · 预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=xnDHaNUvHBg&amp;t=1480" title="从 24:40 打开原片（新标签页，原站可能有声音）" aria-label="从 24:40 打开原片（新标签页，原站可能有声音）"><time>24:40</time></a></span></div></header>
 <div>
 <h4 id="events-title">发出去不等于做完了</h4>
 <p>把开始、结束事件依次记录进设备工作流；两者中间才是要量的操作。先等 GPU 做完，再读事件间隔。elapsed_time 的单位是毫秒。这不是含输入准备和所有 CPU 工作的整机墙钟。</p>
@@ -333,8 +360,8 @@ benchmark 关心从头到尾到底用了多久。只有一个数也很好用，�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="sizes-trace" title="Trace 159 · 先找曲线什么时候离开平台"><img src="assets/slides.local/s159.webp" width="1639" height="759" alt="事件局部：先找曲线什么时候离开平台。这是课后固定 trace 的另一轮计时，键是方阵边长，值是毫秒。256 到 2,048 大致停在同一量级，4,096 和 8,192 才拉开。不要把刚才单次 1,024 方阵的计时当作本轮扫尺寸的那一个点。" /></figure>
-<span lang="en">Matrix size sweep</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_06&amp;step=159" title="打开斯坦福讲义的第 159 号事件（新标签页）">Trace 159 · L175</a><span>讲述 25:35 · 预览约 <time class="recording">26:00</time></span></div></header>
+<figure class="diagram" id="sizes-trace" title="Trace 159 · 先找曲线什么时候离开平台"><img src="assets/trace/cs336-06-s159.webp" width="1639" height="759" alt="事件局部：先找曲线什么时候离开平台。这是课后固定 trace 的另一轮计时，键是方阵边长，值是毫秒。256 到 2,048 大致停在同一量级，4,096 和 8,192 才拉开。不要把刚才单次 1,024 方阵的计时当作本轮扫尺寸的那一个点。" /></figure>
+<span lang="en">Matrix size sweep</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_06&amp;step=159" title="打开斯坦福讲义的第 159 号事件（新标签页）">Trace 159 · L175</a><span>讲述 25:35 · 预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=xnDHaNUvHBg&amp;t=1560" title="从 26:00 打开原片（新标签页，原站可能有声音）" aria-label="从 26:00 打开原片（新标签页，原站可能有声音）"><time>26:00</time></a></span></div></header>
 <div>
 <h4 id="sizes-title">先找曲线什么时候离开平台</h4>
 <p>这是课后固定 trace 的另一轮计时，键是方阵边长，值是毫秒。256 到 2,048 大致停在同一量级，4,096 和 8,192 才拉开。不要把刚才单次 1,024 方阵的计时当作本轮扫尺寸的那一个点。</p>
@@ -353,8 +380,8 @@ benchmark 关心从头到尾到底用了多久。只有一个数也很好用，�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="profile-trace" title="Trace 185 · 把要问的那一段放进记录范围"><img src="assets/slides.local/s185.webp" width="1639" height="759" alt="事件局部：把要问的那一段放进记录范围。预热、等设备完成，再在 profiler 上下文里运行并同步。将采到的记录按名称汇总，按 CUDA 总时间排序；表里不只有实际算加法的内核。" /></figure>
-<span lang="en">Profiler · CUDA activity</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_06&amp;step=185" title="打开斯坦福讲义的第 185 号事件（新标签页）">Trace 185 · L248</a><span>讲述 27:05 · 预览约 <time class="recording">27:20</time></span></div></header>
+<figure class="diagram" id="profile-trace" title="Trace 185 · 把要问的那一段放进记录范围"><img src="assets/trace/cs336-06-s185.webp" width="1639" height="759" alt="事件局部：把要问的那一段放进记录范围。预热、等设备完成，再在 profiler 上下文里运行并同步。将采到的记录按名称汇总，按 CUDA 总时间排序；表里不只有实际算加法的内核。" /></figure>
+<span lang="en">Profiler · CUDA activity</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_06&amp;step=185" title="打开斯坦福讲义的第 185 号事件（新标签页）">Trace 185 · L248</a><span>讲述 27:05 · 预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=xnDHaNUvHBg&amp;t=1640" title="从 27:20 打开原片（新标签页，原站可能有声音）" aria-label="从 27:20 打开原片（新标签页，原站可能有声音）"><time>27:20</time></a></span></div></header>
 <div>
 <h4 id="profile-title">把要问的那一段放进记录范围</h4>
 <p>预热、等设备完成，再在 profiler 上下文里运行并同步。将采到的记录按名称汇总，按 CUDA 总时间排序；表里不只有实际算加法的内核。</p>
@@ -369,8 +396,8 @@ benchmark 关心从头到尾到底用了多久。只有一个数也很好用，�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="add-trace" title="Trace 198 · 在长名字里找 add"><img src="assets/slides.local/s198.webp" width="1487" height="311" alt="事件局部：在长名字里找 add。事件中的长名同时出现 vectorized、elementwise 和 CUDAFunctor_add。这里抽取表内的设备条目和 Self CUDA 合计。只有一次加法，设备时间全在这条上，并不表示主机没有开销。" /></figure>
-<span lang="en">add · 2048</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_06&amp;step=198" title="打开斯坦福讲义的第 198 号事件（新标签页）">Trace 198 · L216</a><span>讲述 27:54 · 预览约 <time class="recording">27:50</time></span></div></header>
+<figure class="diagram" id="add-trace" title="Trace 198 · 在长名字里找 add"><img src="assets/trace/cs336-06-s198.webp" width="1487" height="311" alt="事件局部：在长名字里找 add。事件中的长名同时出现 vectorized、elementwise 和 CUDAFunctor_add。这里抽取表内的设备条目和 Self CUDA 合计。只有一次加法，设备时间全在这条上，并不表示主机没有开销。" /></figure>
+<span lang="en">add · 2048</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_06&amp;step=198" title="打开斯坦福讲义的第 198 号事件（新标签页）">Trace 198 · L216</a><span>讲述 27:54 · 预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=xnDHaNUvHBg&amp;t=1670" title="从 27:50 打开原片（新标签页，原站可能有声音）" aria-label="从 27:50 打开原片（新标签页，原站可能有声音）"><time>27:50</time></a></span></div></header>
 <div>
 <h4 id="add-title">在长名字里找 add</h4>
 <p>事件中的长名同时出现 vectorized、elementwise 和 CUDAFunctor_add。这里抽取表内的设备条目和 Self CUDA 合计。只有一次加法，设备时间全在这条上，并不表示主机没有开销。</p>
@@ -385,8 +412,8 @@ benchmark 关心从头到尾到底用了多久。只有一个数也很好用，�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="cutlass-trace" title="Trace 204 · 同一个乘号，换了一种切法"><img src="assets/slides.local/s204.webp" width="1487" height="591" alt="事件局部：同一个乘号，换了一种切法。两个矩阵乘条目分别来自 Trace 201、204。2048 方阵的名字里是 64×64×16，128 方阵换成了 32×32×16。这里是内核名中的块形状，不是输入张量形状。" /></figure>
-<span lang="en">matmul · 2048 vs 128</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_06&amp;step=204" title="打开斯坦福讲义的第 204 号事件（新标签页）">Trace 204 · L224</a><span>讲述 28:24 · 预览约 <time class="recording">29:10</time></span></div></header>
+<figure class="diagram" id="cutlass-trace" title="Trace 204 · 同一个乘号，换了一种切法"><img src="assets/trace/cs336-06-s204.webp" width="1487" height="591" alt="事件局部：同一个乘号，换了一种切法。两个矩阵乘条目分别来自 Trace 201、204。2048 方阵的名字里是 64×64×16，128 方阵换成了 32×32×16。这里是内核名中的块形状，不是输入张量形状。" /></figure>
+<span lang="en">matmul · 2048 vs 128</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_06&amp;step=204" title="打开斯坦福讲义的第 204 号事件（新标签页）">Trace 204 · L224</a><span>讲述 28:24 · 预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=xnDHaNUvHBg&amp;t=1750" title="从 29:10 打开原片（新标签页，原站可能有声音）" aria-label="从 29:10 打开原片（新标签页，原站可能有声音）"><time>29:10</time></a></span></div></header>
 <div>
 <h4 id="cutlass-title">同一个乘号，换了一种切法</h4>
 <p>两个矩阵乘条目分别来自 Trace 201、204。2048 方阵的名字里是 64×64×16，128 方阵换成了 32×32×16。这里是内核名中的块形状，不是输入张量形状。</p>
@@ -409,8 +436,8 @@ benchmark 关心从头到尾到底用了多久。只有一个数也很好用，�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="gelu-trace" title="Trace 228 · 先把要算的函数对齐"><img src="assets/slides.local/s228.webp" width="1601" height="647" alt="事件局部：先把要算的函数对齐。输入 1，两条路都给出约 0.841192。第二条明确选了 tanh 近似。若把这个选项换成精确形式，即使都叫 GELU，差值也不能先归咎于编译器。" /></figure>
-<span lang="en">GELU · tanh</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_06&amp;step=228" title="打开斯坦福讲义的第 228 号事件（新标签页）">Trace 228 · L272</a><span>讲述 30:42 · 预览约 <time class="recording">31:20</time></span></div></header>
+<figure class="diagram" id="gelu-trace" title="Trace 228 · 先把要算的函数对齐"><img src="assets/trace/cs336-06-s228.webp" width="1601" height="647" alt="事件局部：先把要算的函数对齐。输入 1，两条路都给出约 0.841192。第二条明确选了 tanh 近似。若把这个选项换成精确形式，即使都叫 GELU，差值也不能先归咎于编译器。" /></figure>
+<span lang="en">GELU · tanh</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_06&amp;step=228" title="打开斯坦福讲义的第 228 号事件（新标签页）">Trace 228 · L272</a><span>讲述 30:42 · 预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=xnDHaNUvHBg&amp;t=1880" title="从 31:20 打开原片（新标签页，原站可能有声音）" aria-label="从 31:20 打开原片（新标签页，原站可能有声音）"><time>31:20</time></a></span></div></header>
 <div>
 <h4 id="gelu-title">先把要算的函数对齐</h4>
 <p>输入 1，两条路都给出约 0.841192。第二条明确选了 tanh 近似。若把这个选项换成精确形式，即使都叫 GELU，差值也不能先归咎于编译器。</p>
@@ -425,11 +452,25 @@ PyTorch 的函数库里也有现成的 GELU。让它和刚才那版吃同一份�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="race-trace" title="Trace 241 · 快慢顺序和绝对用时分开看"><img src="assets/slides.local/s241.webp" width="1620" height="759" alt="事件局部：快慢顺序和绝对用时分开看。图是修订版的记录，输入边长 16,384，单位毫秒：约 3.833、0.731、1.083。9 月修订前一版的朴素项约 3.758，更接近课堂读数。两版都不是这次阅读时重新跑的测试。" /></figure>
-<span lang="en">Naive · built-in · compiled</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_06&amp;step=241" title="打开斯坦福讲义的第 241 号事件（新标签页）">Trace 241 · L283</a><span>讲述 31:47 · 预览约 <time class="recording">32:20</time></span></div></header>
+<figure class="diagram" id="race-trace" title="Trace 241 · 快慢顺序和绝对用时分开看"><img src="assets/trace/cs336-06-s241.webp" width="1620" height="759" alt="事件局部：快慢顺序和绝对用时分开看。图是修订版的记录，输入边长 16,384，单位毫秒：约 3.833、0.731、1.083。9 月修订前一版的朴素项约 3.758，更接近课堂读数。两版都不是这次阅读时重新跑的测试。" /></figure>
+<span lang="en">Naive · built-in · compiled</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_06&amp;step=241" title="打开斯坦福讲义的第 241 号事件（新标签页）">Trace 241 · L283</a><span>讲述 31:47 · 预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=xnDHaNUvHBg&amp;t=1940" title="从 32:20 打开原片（新标签页，原站可能有声音）" aria-label="从 32:20 打开原片（新标签页，原站可能有声音）"><time>32:20</time></a></span></div></header>
 <div>
 <h4 id="race-title">快慢顺序和绝对用时分开看</h4>
 <p>图是修订版的记录，输入边长 16,384，单位毫秒：约 3.833、0.731、1.083。9 月修订前一版的朴素项约 3.758，更接近课堂读数。两版都不是这次阅读时重新跑的测试。</p>
+</div>
+</div>
+</div>
+</section>
+
+<section class="lecture-slide rag-ppt" id="gelu-times" aria-labelledby="gelu-times-title" tabindex="-1">
+<div class="slide-copy">
+<div class="rag-pair">
+<header>
+<figure class="diagram" id="gelu-times-original" title="课堂截图 · 32:16 · 同样算出 0.8412，用时却不同"><img src="assets/screen/cs336-06-t1936.webp" width="1920" height="1080" alt="32:16 课堂截图：同样算出 0.8412，用时却不同。取 x = 1，三个输出在窗口显示的精度下都是 0.8412。再往下读，课堂里朴素版、内置版、编译版分别是 3.7583、0.6670、0.9388 毫秒。它们的快慢次序与课后讲义相同，绝对值不同。" /></figure>
+<span>同样算出 0.8412，用时却不同</span><div><span>课堂截图</span><a class="recording-time" href="https://www.youtube.com/watch?v=xnDHaNUvHBg&amp;t=1936" title="从 32:16 打开原片（新标签页，原站可能有声音）" aria-label="从 32:16 打开原片（新标签页，原站可能有声音）"><time>32:16</time></a></div></header>
+<div>
+<h4 id="gelu-times-title">同样算出 0.8412，用时却不同</h4>
+<p>取 x = 1，三个输出在窗口显示的精度下都是 0.8412。再往下读，课堂里朴素版、内置版、编译版分别是 3.7583、0.6670、0.9388 毫秒。它们的快慢次序与课后讲义相同，绝对值不同。</p>
 </div>
 </div>
 </div>
@@ -445,11 +486,25 @@ PyTorch 的函数库里也有现成的 GELU。让它和刚才那版吃同一份�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="many-trace" title="Trace 246 · 表里五种名字，不止五次调用"><img src="assets/slides.local/s246.webp" width="1487" height="535" alt="事件局部：表里五种名字，不止五次调用。预览中已切到终端。图按固定事件的设备条目重排，前两类各调用三次，其余三类各一次，一共九次。最右的次数和每行合计耗时是两种信息。" /></figure>
-<span lang="en">naive_gelu · device rows</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_06&amp;step=246" title="打开斯坦福讲义的第 246 号事件（新标签页）">Trace 246 · L290</a><span>讲述 32:51 · 预览约 <time class="recording">33:20</time></span></div></header>
+<figure class="diagram" id="many-trace" title="Trace 246 · 表里五种名字，不止五次调用"><img src="assets/trace/cs336-06-s246.webp" width="1487" height="535" alt="事件局部：表里五种名字，不止五次调用。预览中已切到终端。图按固定事件的设备条目重排，前两类各调用三次，其余三类各一次，一共九次。最右的次数和每行合计耗时是两种信息。" /></figure>
+<span lang="en">naive_gelu · device rows</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_06&amp;step=246" title="打开斯坦福讲义的第 246 号事件（新标签页）">Trace 246 · L290</a><span>讲述 32:51 · 预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=xnDHaNUvHBg&amp;t=2000" title="从 33:20 打开原片（新标签页，原站可能有声音）" aria-label="从 33:20 打开原片（新标签页，原站可能有声音）"><time>33:20</time></a></span></div></header>
 <div>
 <h4 id="many-title">表里五种名字，不止五次调用</h4>
 <p>预览中已切到终端。图按固定事件的设备条目重排，前两类各调用三次，其余三类各一次，一共九次。最右的次数和每行合计耗时是两种信息。</p>
+</div>
+</div>
+</div>
+</section>
+
+<section class="lecture-slide rag-ppt" id="gelu-terminal" aria-labelledby="gelu-terminal-title" tabindex="-1">
+<div class="slide-copy">
+<div class="rag-pair">
+<header>
+<figure class="diagram" id="gelu-terminal-original" title="课堂截图 · 33:20 · 切到终端，先认出五行内核名"><img src="assets/screen/cs336-06-t2000.webp" width="1920" height="1080" alt="33:20 课堂截图：切到终端，先认出五行内核名。左边各行的长名字被窗口截去了开头，仍能分出加法和双曲正切等操作。右边的列名是 Self CPU %，不能把它当 GPU 执行时间。终端标题和底部会话信息已遮盖。" /></figure>
+<span>切到终端，先认出五行内核名</span><div><span>课堂截图</span><a class="recording-time" href="https://www.youtube.com/watch?v=xnDHaNUvHBg&amp;t=2000" title="从 33:20 打开原片（新标签页，原站可能有声音）" aria-label="从 33:20 打开原片（新标签页，原站可能有声音）"><time>33:20</time></a></div></header>
+<div>
+<h4 id="gelu-terminal-title">切到终端，先认出五行内核名</h4>
+<p>左边各行的长名字被窗口截去了开头，仍能分出加法和双曲正切等操作。右边的列名是 Self CPU %，不能把它当 GPU 执行时间。终端标题和底部会话信息已遮盖。</p>
 </div>
 </div>
 </div>
@@ -461,11 +516,25 @@ PyTorch 的函数库里也有现成的 GELU。让它和刚才那版吃同一份�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="one-trace" title="Trace 249 · 专门写一条内核"><img src="assets/slides.local/s249.webp" width="1487" height="311" alt="事件局部：专门写一条内核。长名字里直接出现了 GELU，设备条目只调用一次。这是 profiler 的一次记录，不能拿表内的微秒数与上面的多轮事件平均值当成同一项读数。" /></figure>
-<span lang="en">GeluCUDAKernelImpl</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_06&amp;step=249" title="打开斯坦福讲义的第 249 号事件（新标签页）">Trace 249 · L294</a><span>讲述 33:54 · 预览约 <time class="recording">34:10</time></span></div></header>
+<figure class="diagram" id="one-trace" title="Trace 249 · 专门写一条内核"><img src="assets/trace/cs336-06-s249.webp" width="1487" height="311" alt="事件局部：专门写一条内核。长名字里直接出现了 GELU，设备条目只调用一次。这是 profiler 的一次记录，不能拿表内的微秒数与上面的多轮事件平均值当成同一项读数。" /></figure>
+<span lang="en">GeluCUDAKernelImpl</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_06&amp;step=249" title="打开斯坦福讲义的第 249 号事件（新标签页）">Trace 249 · L294</a><span>讲述 33:54 · 预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=xnDHaNUvHBg&amp;t=2050" title="从 34:10 打开原片（新标签页，原站可能有声音）" aria-label="从 34:10 打开原片（新标签页，原站可能有声音）"><time>34:10</time></a></span></div></header>
 <div>
 <h4 id="one-title">专门写一条内核</h4>
 <p>长名字里直接出现了 GELU，设备条目只调用一次。这是 profiler 的一次记录，不能拿表内的微秒数与上面的多轮事件平均值当成同一项读数。</p>
+</div>
+</div>
+</div>
+</section>
+
+<section class="lecture-slide rag-ppt" id="gelu-builtin" aria-labelledby="gelu-builtin-title" tabindex="-1">
+<div class="slide-copy">
+<div class="rag-pair">
+<header>
+<figure class="diagram" id="gelu-builtin-original" title="课堂截图 · 34:10 · 再看内置版本，表里出现了 GeluCUDAKernelImpl"><img src="assets/screen/cs336-06-t2050.webp" width="1920" height="1080" alt="34:10 课堂截图：再看内置版本，表里出现了 GeluCUDAKernelImpl。黄色区域里能找到专门计算 GELU 的函数名。下面的 cudaLaunchKernel 和 cudaDeviceSynchronize 是启动与同步，不是另外两种激活函数。左上角还停着前面那组计时。" /></figure>
+<span>再看内置版本，表里出现了 GeluCUDAKernelImpl</span><div><span>课堂截图</span><a class="recording-time" href="https://www.youtube.com/watch?v=xnDHaNUvHBg&amp;t=2050" title="从 34:10 打开原片（新标签页，原站可能有声音）" aria-label="从 34:10 打开原片（新标签页，原站可能有声音）"><time>34:10</time></a></div></header>
+<div>
+<h4 id="gelu-builtin-title">再看内置版本，表里出现了 GeluCUDAKernelImpl</h4>
+<p>黄色区域里能找到专门计算 GELU 的函数名。下面的 cudaLaunchKernel 和 cudaDeviceSynchronize 是启动与同步，不是另外两种激活函数。左上角还停着前面那组计时。</p>
 </div>
 </div>
 </div>
@@ -477,8 +546,8 @@ PyTorch 的函数库里也有现成的 GELU。让它和刚才那版吃同一份�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="compiled-trace" title="Trace 252 · 名字里连起来的运算"><img src="assets/slides.local/s252.webp" width="1487" height="311" alt="事件局部：名字里连起来的运算。这次编译出的设备条目只有一条，名字把加法、乘法、tanh 串在了一起。只说明这次成功合并，不说明生成的实现一定胜过手写库。" /></figure>
-<span lang="en">triton_poi_fused_add_mul_tanh_0</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_06&amp;step=252" title="打开斯坦福讲义的第 252 号事件（新标签页）">Trace 252 · L298</a><span>讲述 34:21 · 预览约 <time class="recording">34:50</time></span></div></header>
+<figure class="diagram" id="compiled-trace" title="Trace 252 · 名字里连起来的运算"><img src="assets/trace/cs336-06-s252.webp" width="1487" height="311" alt="事件局部：名字里连起来的运算。这次编译出的设备条目只有一条，名字把加法、乘法、tanh 串在了一起。只说明这次成功合并，不说明生成的实现一定胜过手写库。" /></figure>
+<span lang="en">triton_poi_fused_add_mul_tanh_0</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_06&amp;step=252" title="打开斯坦福讲义的第 252 号事件（新标签页）">Trace 252 · L298</a><span>讲述 34:21 · 预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=xnDHaNUvHBg&amp;t=2090" title="从 34:50 打开原片（新标签页，原站可能有声音）" aria-label="从 34:50 打开原片（新标签页，原站可能有声音）"><time>34:50</time></a></span></div></header>
 <div>
 <h4 id="compiled-title">名字里连起来的运算</h4>
 <p>这次编译出的设备条目只有一条，名字把加法、乘法、tanh 串在了一起。只说明这次成功合并，不说明生成的实现一定胜过手写库。</p>
@@ -511,8 +580,8 @@ PyTorch 的函数库里也有现成的 GELU。让它和刚才那版吃同一份�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="cuda-trace" title="Trace 265 · 同一张网格图，换个编程单位"><img src="assets/slides.local/s265.webp" width="1601" height="535" alt="事件局部：同一张网格图，换个编程单位。37:00 左右又看到了开头的绿色网格。这里不重复那张图，改看旁边的两种任务描述。CUDA 用单线程作起点，Triton 例子直接为一个 program 描述一整块数据的变换。" /></figure>
-<span lang="en">CUDA and Triton</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_06&amp;step=265" title="打开斯坦福讲义的第 265 号事件（新标签页）">Trace 265 · L314</a><span>讲述 37:07 · 预览约 <time class="recording">38:30</time></span></div></header>
+<figure class="diagram" id="cuda-trace" title="Trace 265 · 同一张网格图，换个编程单位"><img src="assets/trace/cs336-06-s265.webp" width="1601" height="535" alt="事件局部：同一张网格图，换个编程单位。37:00 左右又看到了开头的绿色网格。这里不重复那张图，改看旁边的两种任务描述。CUDA 用单线程作起点，Triton 例子直接为一个 program 描述一整块数据的变换。" /></figure>
+<span lang="en">CUDA and Triton</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_06&amp;step=265" title="打开斯坦福讲义的第 265 号事件（新标签页）">Trace 265 · L314</a><span>讲述 37:07 · 预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=xnDHaNUvHBg&amp;t=2310" title="从 38:30 打开原片（新标签页，原站可能有声音）" aria-label="从 38:30 打开原片（新标签页，原站可能有声音）"><time>38:30</time></a></span></div></header>
 <div>
 <h4 id="cuda-title">同一张网格图，换个编程单位</h4>
 <p>37:00 左右又看到了开头的绿色网格。这里不重复那张图，改看旁边的两种任务描述。CUDA 用单线程作起点，Triton 例子直接为一个 program 描述一整块数据的变换。</p>
@@ -535,8 +604,8 @@ Triton 由 OpenAI 开发，现在已相当常见。这里描述的是一个块�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="allocate-trace" title="Trace 276 · 谁把结果带回来？"><img src="assets/slides.local/s276.webp" width="1410" height="535" alt="事件局部：谁把结果带回来？。外面检查输入在 GPU 上并且连续，先按输入的样子给输出留位置。设备内核向这个位置写；外层 Python 函数最后仍然能把输出张量返回。两层的返回方式不同。" /></figure>
-<span lang="en">Allocate output</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_06&amp;step=276" title="打开斯坦福讲义的第 276 号事件（新标签页）">Trace 276 · L344</a><span>讲述 40:16 · 预览约 <time class="recording">40:50</time></span></div></header>
+<figure class="diagram" id="allocate-trace" title="Trace 276 · 谁把结果带回来？"><img src="assets/trace/cs336-06-s276.webp" width="1410" height="535" alt="事件局部：谁把结果带回来？。外面检查输入在 GPU 上并且连续，先按输入的样子给输出留位置。设备内核向这个位置写；外层 Python 函数最后仍然能把输出张量返回。两层的返回方式不同。" /></figure>
+<span lang="en">Allocate output</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_06&amp;step=276" title="打开斯坦福讲义的第 276 号事件（新标签页）">Trace 276 · L344</a><span>讲述 40:16 · 预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=xnDHaNUvHBg&amp;t=2450" title="从 40:50 打开原片（新标签页，原站可能有声音）" aria-label="从 40:50 打开原片（新标签页，原站可能有声音）"><time>40:50</time></a></span></div></header>
 <div>
 <h4 id="allocate-title">谁把结果带回来？</h4>
 <p>外面检查输入在 GPU 上并且连续，先按输入的样子给输出留位置。设备内核向这个位置写；外层 Python 函数最后仍然能把输出张量返回。两层的返回方式不同。</p>
@@ -551,8 +620,8 @@ Triton 由 OpenAI 开发，现在已相当常见。这里描述的是一个块�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="launch-trace" title="Trace 279 · 中括号里装的是网格"><img src="assets/slides.local/s279.webp" width="1410" height="591" alt="事件局部：中括号里装的是网格。口头说「八千」，实际 x 有 8,192 项，宽 1,024，向上取整是 8 块，这次正好整除。源码把 1,024 注成线程数，先别照字面读；后面的 PTX 恰好能检验它。" /></figure>
-<span lang="en">8,192 elements · 8 programs</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_06&amp;step=279" title="打开斯坦福讲义的第 279 号事件（新标签页）">Trace 279 · L351</a><span>讲述 40:52 · 预览约 <time class="recording">41:30</time></span></div></header>
+<figure class="diagram" id="launch-trace" title="Trace 279 · 中括号里装的是网格"><img src="assets/trace/cs336-06-s279.webp" width="1410" height="591" alt="事件局部：中括号里装的是网格。口头说「八千」，实际 x 有 8,192 项，宽 1,024，向上取整是 8 块，这次正好整除。源码把 1,024 注成线程数，先别照字面读；后面的 PTX 恰好能检验它。" /></figure>
+<span lang="en">8,192 elements · 8 programs</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_06&amp;step=279" title="打开斯坦福讲义的第 279 号事件（新标签页）">Trace 279 · L351</a><span>讲述 40:52 · 预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=xnDHaNUvHBg&amp;t=2490" title="从 41:30 打开原片（新标签页，原站可能有声音）" aria-label="从 41:30 打开原片（新标签页，原站可能有声音）"><time>41:30</time></a></span></div></header>
 <div>
 <h4 id="launch-title">中括号里装的是网格</h4>
 <p>口头说「八千」，实际 x 有 8,192 项，宽 1,024，向上取整是 8 块，这次正好整除。源码把 1,024 注成线程数，先别照字面读；后面的 PTX 恰好能检验它。</p>
@@ -571,8 +640,8 @@ Triton 由 OpenAI 开发，现在已相当常见。这里描述的是一个块�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="kernel-ptr-trace" title="Trace 280 · 让刚醒来的块先问一句「我是谁？」"><img src="assets/slides.local/s280.webp" width="1410" height="927" alt="事件局部：让刚醒来的块先问一句「我是谁？」。Trace 280 停在启动处。下面列的是它调用的内核定义局部，不是 12 个设备执行事件。先拿一段下标，再让输入和输出使用同一段下标、同一个合法性判断。" /></figure>
-<span lang="en">program_id · offsets</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_06&amp;step=280" title="打开斯坦福讲义的第 280 号事件（新标签页）">Trace 280 · L354</a><a href="https://github.com/stanford-cs336/lectures/blob/de53a9f979a6ee35f7d13a5e1aadee5ea1afc58e/lecture_06.py#L362-L390">定义 L362–390</a><span>讲述 43:09 · 预览约 <time class="recording">43:30</time></span></div></header>
+<figure class="diagram" id="kernel-ptr-trace" title="Trace 280 · 让刚醒来的块先问一句「我是谁？」"><img src="assets/trace/cs336-06-s280.webp" width="1410" height="927" alt="事件局部：让刚醒来的块先问一句「我是谁？」。Trace 280 停在启动处。下面列的是它调用的内核定义局部，不是 12 个设备执行事件。先拿一段下标，再让输入和输出使用同一段下标、同一个合法性判断。" /></figure>
+<span lang="en">program_id · offsets</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_06&amp;step=280" title="打开斯坦福讲义的第 280 号事件（新标签页）">Trace 280 · L354</a><a href="https://github.com/stanford-cs336/lectures/blob/de53a9f979a6ee35f7d13a5e1aadee5ea1afc58e/lecture_06.py#L362-L390">定义 L362–390</a><span>讲述 43:09 · 预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=xnDHaNUvHBg&amp;t=2610" title="从 43:30 打开原片（新标签页，原站可能有声音）" aria-label="从 43:30 打开原片（新标签页，原站可能有声音）"><time>43:30</time></a></span></div></header>
 <div>
 <h4 id="kernel-ptr-title">让刚醒来的块先问一句「我是谁？」</h4>
 <p>Trace 280 停在启动处。下面列的是它调用的内核定义局部，不是 12 个设备执行事件。先拿一段下标，再让输入和输出使用同一段下标、同一个合法性判断。</p>
@@ -619,8 +688,8 @@ Triton 由 OpenAI 开发，现在已相当常见。这里描述的是一个块�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="ptx-trace" title="Trace 287 · 地址是哪一对，取回了哪几个字？"><img src="assets/slides.local/s287.webp" width="1410" height="871" alt="事件局部：地址是哪一对，取回了哪几个字？。事件 287 打开 PTX 链接。这里按固定版文件行号排印：上下各有两条四个字一组的全局读、写，前面的条件决定是否执行。它是虚拟指令，不是实卡调度的逐周期记录。" /></figure>
-<span lang="en">PTX · load and store</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_06&amp;step=287" title="打开斯坦福讲义的第 287 号事件（新标签页）">Trace 287 · L329</a><a href="https://github.com/stanford-cs336/lectures/blob/de53a9f979a6ee35f7d13a5e1aadee5ea1afc58e/var/triton_gelu-ptx.txt#L5">PTX 原件</a><span>讲述 50:53 · 预览约 <time class="recording">51:30</time></span></div></header>
+<figure class="diagram" id="ptx-trace" title="Trace 287 · 地址是哪一对，取回了哪几个字？"><img src="assets/trace/cs336-06-s287.webp" width="1410" height="871" alt="事件局部：地址是哪一对，取回了哪几个字？。事件 287 打开 PTX 链接。这里按固定版文件行号排印：上下各有两条四个字一组的全局读、写，前面的条件决定是否执行。它是虚拟指令，不是实卡调度的逐周期记录。" /></figure>
+<span lang="en">PTX · load and store</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_06&amp;step=287" title="打开斯坦福讲义的第 287 号事件（新标签页）">Trace 287 · L329</a><a href="https://github.com/stanford-cs336/lectures/blob/de53a9f979a6ee35f7d13a5e1aadee5ea1afc58e/var/triton_gelu-ptx.txt#L5">PTX 原件</a><span>讲述 50:53 · 预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=xnDHaNUvHBg&amp;t=3090" title="从 51:30 打开原片（新标签页，原站可能有声音）" aria-label="从 51:30 打开原片（新标签页，原站可能有声音）"><time>51:30</time></a></span></div></header>
 <div>
 <h4 id="ptx-title">地址是哪一对，取回了哪几个字？</h4>
 <p>事件 287 打开 PTX 链接。这里按固定版文件行号排印：上下各有两条四个字一组的全局读、写，前面的条件决定是否执行。它是虚拟指令，不是实卡调度的逐周期记录。</p>
@@ -637,8 +706,8 @@ Triton 由 OpenAI 开发，现在已相当常见。这里描述的是一个块�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="coarsen-trace" title="Trace 292 · 重复出现的八组运算"><img src="assets/slides.local/s292.webp" width="1410" height="815" alt="事件局部：重复出现的八组运算。第 18 行指定每块 128 条线程；第二组地址相差 2,048 字节，也就是 512 个四字节元素。每条线程拿两组各四项。128 × 8 恰好是前面的 1,024，不是 1,024 条线程。" /></figure>
-<span lang="en">One thread · eight elements</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_06&amp;step=292" title="打开斯坦福讲义的第 292 号事件（新标签页）">Trace 292 · L335</a><a href="https://github.com/stanford-cs336/lectures/blob/de53a9f979a6ee35f7d13a5e1aadee5ea1afc58e/var/triton_gelu-ptx.txt#L18">PTX 原件</a><span>讲述 52:42 · 预览约 <time class="recording">52:50</time></span></div></header>
+<figure class="diagram" id="coarsen-trace" title="Trace 292 · 重复出现的八组运算"><img src="assets/trace/cs336-06-s292.webp" width="1410" height="815" alt="事件局部：重复出现的八组运算。第 18 行指定每块 128 条线程；第二组地址相差 2,048 字节，也就是 512 个四字节元素。每条线程拿两组各四项。128 × 8 恰好是前面的 1,024，不是 1,024 条线程。" /></figure>
+<span lang="en">One thread · eight elements</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_06&amp;step=292" title="打开斯坦福讲义的第 292 号事件（新标签页）">Trace 292 · L335</a><a href="https://github.com/stanford-cs336/lectures/blob/de53a9f979a6ee35f7d13a5e1aadee5ea1afc58e/var/triton_gelu-ptx.txt#L18">PTX 原件</a><span>讲述 52:42 · 预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=xnDHaNUvHBg&amp;t=3170" title="从 52:50 打开原片（新标签页，原站可能有声音）" aria-label="从 52:50 打开原片（新标签页，原站可能有声音）"><time>52:50</time></a></span></div></header>
 <div>
 <h4 id="coarsen-title">重复出现的八组运算</h4>
 <p>第 18 行指定每块 128 条线程；第二组地址相差 2,048 字节，也就是 512 个四字节元素。每条线程拿两组各四项。128 × 8 恰好是前面的 1,024，不是 1,024 条线程。</p>
@@ -681,8 +750,8 @@ Triton 由 OpenAI 开发，现在已相当常见。这里描述的是一个块�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="soft-rows-trace" title="Trace 302 · 同一行的概率要一起分"><img src="assets/slides.local/s302.webp" width="1411" height="423" alt="事件局部：同一行的概率要一起分。三项都是 0 时，每项得三分之一。下面两个 1 和一个负无穷，前两项各得一半。负无穷是进入指数之前的分数；最后概率才是 0。" /></figure>
-<span lang="en">Softmax · row by row</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_06&amp;step=302" title="打开斯坦福讲义的第 302 号事件（新标签页）">Trace 302 · L402</a><span>讲述 58:16 · 预览约 <time class="recording">58:30</time></span></div></header>
+<figure class="diagram" id="soft-rows-trace" title="Trace 302 · 同一行的概率要一起分"><img src="assets/trace/cs336-06-s302.webp" width="1411" height="423" alt="事件局部：同一行的概率要一起分。三项都是 0 时，每项得三分之一。下面两个 1 和一个负无穷，前两项各得一半。负无穷是进入指数之前的分数；最后概率才是 0。" /></figure>
+<span lang="en">Softmax · row by row</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_06&amp;step=302" title="打开斯坦福讲义的第 302 号事件（新标签页）">Trace 302 · L402</a><span>讲述 58:16 · 预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=xnDHaNUvHBg&amp;t=3510" title="从 58:30 打开原片（新标签页，原站可能有声音）" aria-label="从 58:30 打开原片（新标签页，原站可能有声音）"><time>58:30</time></a></span></div></header>
 <div>
 <h4 id="soft-rows-title">同一行的概率要一起分</h4>
 <p>三项都是 0 时，每项得三分之一。下面两个 1 和一个负无穷，前两项各得一半。负无穷是进入指数之前的分数；最后概率才是 0。</p>
@@ -699,8 +768,8 @@ Triton 由 OpenAI 开发，现在已相当常见。这里描述的是一个块�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="soft-cost-trace" title="Trace 317 · 看哪一步又把整张表读了一遍"><img src="assets/slides.local/s317.webp" width="1411" height="591" alt="事件局部：看哪一步又把整张表读了一遍。减法要读每行最大值，除法也要读每行分母。两次都按每行读一次计，完整简账是读 5MN + 2M、写 3MN + 2M 个元素。第 439 行读数只加了一项 M；口述算的是 MN 的主项。" /></figure>
-<span lang="en">max · subtract · exp · sum · divide</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_06&amp;step=317" title="打开斯坦福讲义的第 317 号事件（新标签页）">Trace 317 · L437</a><span>讲述 59:00 · 预览约 <time class="recording">59:50</time></span></div></header>
+<figure class="diagram" id="soft-cost-trace" title="Trace 317 · 看哪一步又把整张表读了一遍"><img src="assets/trace/cs336-06-s317.webp" width="1411" height="591" alt="事件局部：看哪一步又把整张表读了一遍。减法要读每行最大值，除法也要读每行分母。两次都按每行读一次计，完整简账是读 5MN + 2M、写 3MN + 2M 个元素。第 439 行读数只加了一项 M；口述算的是 MN 的主项。" /></figure>
+<span lang="en">max · subtract · exp · sum · divide</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_06&amp;step=317" title="打开斯坦福讲义的第 317 号事件（新标签页）">Trace 317 · L437</a><span>讲述 59:00 · 预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=xnDHaNUvHBg&amp;t=3590" title="从 59:50 打开原片（新标签页，原站可能有声音）" aria-label="从 59:50 打开原片（新标签页，原站可能有声音）"><time>59:50</time></a></span></div></header>
 <div>
 <h4 id="soft-cost-title">看哪一步又把整张表读了一遍</h4>
 <p>减法要读每行最大值，除法也要读每行分母。两次都按每行读一次计，完整简账是读 5MN + 2M、写 3MN + 2M 个元素。第 439 行读数只加了一项 M；口述算的是 MN 的主项。</p>
@@ -717,8 +786,8 @@ Triton 由 OpenAI 开发，现在已相当常见。这里描述的是一个块�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="soft-flow-trace" title="Trace 321 · 从左边挑出第 1 行，跟到最右边"><img src="assets/slides.local/s321.webp" width="1536" height="426" alt="讲义原图：从左边挑出第 1 行，跟到最右边。原图让 pid 1 取第 1 行。减最大值、求指数与和、相除都在这一个实例里完成。别把这条流水线误读成四次独立的全局写回。" /></figure>
-<span lang="en">One program per row</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_06&amp;step=321" title="打开斯坦福讲义的第 321 号事件（新标签页）">Trace 321 · L412</a><span>讲述 60:23 · 预览约 <time class="recording">60:40</time></span></div></header>
+<figure class="diagram" id="soft-flow-trace" title="Trace 321 · 从左边挑出第 1 行，跟到最右边"><img src="assets/trace/cs336-06-s321.webp" width="1536" height="426" alt="讲义原图：从左边挑出第 1 行，跟到最右边。原图让 pid 1 取第 1 行。减最大值、求指数与和、相除都在这一个实例里完成。别把这条流水线误读成四次独立的全局写回。" /></figure>
+<span lang="en">One program per row</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_06&amp;step=321" title="打开斯坦福讲义的第 321 号事件（新标签页）">Trace 321 · L412</a><span>讲述 60:23 · 预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=xnDHaNUvHBg&amp;t=3640" title="从 60:40 打开原片（新标签页，原站可能有声音）" aria-label="从 60:40 打开原片（新标签页，原站可能有声音）"><time>60:40</time></a></span></div></header>
 <div>
 <h4 id="soft-flow-title">从左边挑出第 1 行，跟到最右边</h4>
 <p>原图让 pid 1 取第 1 行。减最大值、求指数与和、相除都在这一个实例里完成。别把这条流水线误读成四次独立的全局写回。</p>
@@ -735,8 +804,8 @@ Triton 由 OpenAI 开发，现在已相当常见。这里描述的是一个块�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="soft-grid-trace" title="Trace 330 · M 决定发几块，N 决定块有多宽"><img src="assets/slides.local/s330.webp" width="1410" height="535" alt="事件局部：M 决定发几块，N 决定块有多宽。列数 N 向上取不小于它的二次幂，行数 M 就是 program 数。输入、输出各传自己的行步长；这里在列方向直接加偏移，仍假定相邻列相隔一个元素。" /></figure>
-<span lang="en">Row stride · block width</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_06&amp;step=330" title="打开斯坦福讲义的第 330 号事件（新标签页）">Trace 330 · L456</a><span>讲述 61:19 · 预览约 <time class="recording">62:00</time></span></div></header>
+<figure class="diagram" id="soft-grid-trace" title="Trace 330 · M 决定发几块，N 决定块有多宽"><img src="assets/trace/cs336-06-s330.webp" width="1410" height="535" alt="事件局部：M 决定发几块，N 决定块有多宽。列数 N 向上取不小于它的二次幂，行数 M 就是 program 数。输入、输出各传自己的行步长；这里在列方向直接加偏移，仍假定相邻列相隔一个元素。" /></figure>
+<span lang="en">Row stride · block width</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_06&amp;step=330" title="打开斯坦福讲义的第 330 号事件（新标签页）">Trace 330 · L456</a><span>讲述 61:19 · 预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=xnDHaNUvHBg&amp;t=3720" title="从 62:00 打开原片（新标签页，原站可能有声音）" aria-label="从 62:00 打开原片（新标签页，原站可能有声音）"><time>62:00</time></a></span></div></header>
 <div>
 <h4 id="soft-grid-title">M 决定发几块，N 决定块有多宽</h4>
 <p>列数 N 向上取不小于它的二次幂，行数 M 就是 program 数。输入、输出各传自己的行步长；这里在列方向直接加偏移，仍假定相邻列相隔一个元素。</p>
@@ -753,8 +822,8 @@ Python 这头还是先分配输出。输入 M 乘 N，块宽照着列数取，�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="soft-ptr-trace" title="Trace 332 · 超出右端的列不参与分母"><img src="assets/slides.local/s332.webp" width="1582" height="815" alt="事件局部：超出右端的列不参与分母。讲义停在启动事件，图是被调用的函数体。先用行号乘行步长，再加各列偏移。读时屏蔽的列以负无穷参加后续计算，写时只放行真列。前提是这一行至少有一个有限有效分数。" /></figure>
-<span lang="en">Row base · column offsets</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_06&amp;step=332" title="打开斯坦福讲义的第 332 号事件（新标签页）">Trace 332 · L454</a><a href="https://github.com/stanford-cs336/lectures/blob/de53a9f979a6ee35f7d13a5e1aadee5ea1afc58e/lecture_06.py#L463-L485">定义 L463–485</a><span>讲述 62:23 · 预览约 <time class="recording">63:20</time></span></div></header>
+<figure class="diagram" id="soft-ptr-trace" title="Trace 332 · 超出右端的列不参与分母"><img src="assets/trace/cs336-06-s332.webp" width="1582" height="815" alt="事件局部：超出右端的列不参与分母。讲义停在启动事件，图是被调用的函数体。先用行号乘行步长，再加各列偏移。读时屏蔽的列以负无穷参加后续计算，写时只放行真列。前提是这一行至少有一个有限有效分数。" /></figure>
+<span lang="en">Row base · column offsets</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_06&amp;step=332" title="打开斯坦福讲义的第 332 号事件（新标签页）">Trace 332 · L454</a><a href="https://github.com/stanford-cs336/lectures/blob/de53a9f979a6ee35f7d13a5e1aadee5ea1afc58e/lecture_06.py#L463-L485">定义 L463–485</a><span>讲述 62:23 · 预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=xnDHaNUvHBg&amp;t=3800" title="从 63:20 打开原片（新标签页，原站可能有声音）" aria-label="从 63:20 打开原片（新标签页，原站可能有声音）"><time>63:20</time></a></span></div></header>
 <div>
 <h4 id="soft-ptr-title">超出右端的列不参与分母</h4>
 <p>讲义停在启动事件，图是被调用的函数体。先用行号乘行步长，再加各列偏移。读时屏蔽的列以负无穷参加后续计算，写时只放行真列。前提是这一行至少有一个有限有效分数。</p>
@@ -789,8 +858,8 @@ Python 这头还是先分配输出。输入 M 乘 N，块宽照着列数取，�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="long-row-trace" title="Trace 346 · 先把同一位置的数加起来"><img src="assets/slides.local/s346.webp" width="1601" height="703" alt="事件局部：先把同一位置的数加起来。讲义举 4,096 列、块宽 1,024 的例子，口述约四千列。一次只看一段，一共四段。末尾再把各自手里的和合成一项。这是接下来求行和的办法，不是四个 softmax 的拼接。" /></figure>
-<span lang="en">A long row · four tiles</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_06&amp;step=346" title="打开斯坦福讲义的第 346 号事件（新标签页）">Trace 346 · L496</a><span>讲述 65:30 · 预览约 <time class="recording">66:10</time></span></div></header>
+<figure class="diagram" id="long-row-trace" title="Trace 346 · 先把同一位置的数加起来"><img src="assets/trace/cs336-06-s346.webp" width="1601" height="703" alt="事件局部：先把同一位置的数加起来。讲义举 4,096 列、块宽 1,024 的例子，口述约四千列。一次只看一段，一共四段。末尾再把各自手里的和合成一项。这是接下来求行和的办法，不是四个 softmax 的拼接。" /></figure>
+<span lang="en">A long row · four tiles</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_06&amp;step=346" title="打开斯坦福讲义的第 346 号事件（新标签页）">Trace 346 · L496</a><span>讲述 65:30 · 预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=xnDHaNUvHBg&amp;t=3970" title="从 66:10 打开原片（新标签页，原站可能有声音）" aria-label="从 66:10 打开原片（新标签页，原站可能有声音）"><time>66:10</time></a></span></div></header>
 <div>
 <h4 id="long-row-title">先把同一位置的数加起来</h4>
 <p>讲义举 4,096 列、块宽 1,024 的例子，口述约四千列。一次只看一段，一共四段。末尾再把各自手里的和合成一项。这是接下来求行和的办法，不是四个 softmax 的拼接。</p>
@@ -807,8 +876,8 @@ Python 这头还是先分配输出。输入 M 乘 N，块宽照着列数取，�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="row-demo-trace" title="Trace 352 · 运行的输入和下一幅图不是同一组数"><img src="assets/slides.local/s352.webp" width="1620" height="535" alt="事件局部：运行的输入和下一幅图不是同一组数。程序实际举了两行各四个数：1 到 4 的和为 10，5 到 8 的和为 26。下一幅手算图特意换成十列，好让最后一片有空位。" /></figure>
-<span lang="en">Two rows · two sums</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_06&amp;step=352" title="打开斯坦福讲义的第 352 号事件（新标签页）">Trace 352 · L500</a><span>讲述 66:27 · 预览约 <time class="recording">66:40</time></span></div></header>
+<figure class="diagram" id="row-demo-trace" title="Trace 352 · 运行的输入和下一幅图不是同一组数"><img src="assets/trace/cs336-06-s352.webp" width="1620" height="535" alt="事件局部：运行的输入和下一幅图不是同一组数。程序实际举了两行各四个数：1 到 4 的和为 10，5 到 8 的和为 26。下一幅手算图特意换成十列，好让最后一片有空位。" /></figure>
+<span lang="en">Two rows · two sums</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_06&amp;step=352" title="打开斯坦福讲义的第 352 号事件（新标签页）">Trace 352 · L500</a><span>讲述 66:27 · 预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=xnDHaNUvHBg&amp;t=4000" title="从 66:40 打开原片（新标签页，原站可能有声音）" aria-label="从 66:40 打开原片（新标签页，原站可能有声音）"><time>66:40</time></a></span></div></header>
 <div>
 <h4 id="row-demo-title">运行的输入和下一幅图不是同一组数</h4>
 <p>程序实际举了两行各四个数：1 到 4 的和为 10，5 到 8 的和为 26。下一幅手算图特意换成十列，好让最后一片有空位。</p>
@@ -823,8 +892,8 @@ Python 这头还是先分配输出。输入 M 乘 N，块宽照着列数取，�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="row-tiles-trace" title="Trace 353 · 沿竖向追四个累加位置"><img src="assets/slides.local/s353.webp" width="1077" height="871" alt="讲义原图：沿竖向追四个累加位置。从上到下三段，第一段是 3、1、4、1，第二段加上 5、9、2、6。最后一段只有 5、3 有效，另两路不再增加。四路最终为 13、13、6、7，合计 39。" /></figure>
-<span lang="en">Ten columns · three tiles</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_06&amp;step=353" title="打开斯坦福讲义的第 353 号事件（新标签页）">Trace 353 · L502</a><span>讲述 66:53 · 预览约 <time class="recording">67:40</time></span></div></header>
+<figure class="diagram" id="row-tiles-trace" title="Trace 353 · 沿竖向追四个累加位置"><img src="assets/trace/cs336-06-s353.webp" width="1077" height="871" alt="讲义原图：沿竖向追四个累加位置。从上到下三段，第一段是 3、1、4、1，第二段加上 5、9、2、6。最后一段只有 5、3 有效，另两路不再增加。四路最终为 13、13、6、7，合计 39。" /></figure>
+<span lang="en">Ten columns · three tiles</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_06&amp;step=353" title="打开斯坦福讲义的第 353 号事件（新标签页）">Trace 353 · L502</a><span>讲述 66:53 · 预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=xnDHaNUvHBg&amp;t=4060" title="从 67:40 打开原片（新标签页，原站可能有声音）" aria-label="从 67:40 打开原片（新标签页，原站可能有声音）"><time>67:40</time></a></span></div></header>
 <div>
 <h4 id="row-tiles-title">沿竖向追四个累加位置</h4>
 <p>从上到下三段，第一段是 3、1、4、1，第二段加上 5、9、2、6。最后一段只有 5、3 有效，另两路不再增加。四路最终为 13、13、6、7，合计 39。</p>
@@ -843,8 +912,8 @@ Python 这头还是先分配输出。输入 M 乘 N，块宽照着列数取，�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="row-loop-trace" title="Trace 358 · 起点在走，累加器没有重新清空"><img src="assets/slides.local/s358.webp" width="1430" height="759" alt="事件局部：起点在走，累加器没有重新清空。这是启动事件对应的定义。块宽是一次处理的逻辑位置数；68:59 口头又称它为线程数，不能外推为一一对应。这里按连续行布局算地址，越界不读并补加法单位元 0。" /></figure>
-<span lang="en">Accumulator · final reduction</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_06&amp;step=358" title="打开斯坦福讲义的第 358 号事件（新标签页）">Trace 358 · L514</a><a href="https://github.com/stanford-cs336/lectures/blob/de53a9f979a6ee35f7d13a5e1aadee5ea1afc58e/lecture_06.py#L518-L536">定义 L518–536</a><span>讲述 68:32 · 预览约 <time class="recording">69:30</time></span></div></header>
+<figure class="diagram" id="row-loop-trace" title="Trace 358 · 起点在走，累加器没有重新清空"><img src="assets/trace/cs336-06-s358.webp" width="1430" height="759" alt="事件局部：起点在走，累加器没有重新清空。这是启动事件对应的定义。块宽是一次处理的逻辑位置数；68:59 口头又称它为线程数，不能外推为一一对应。这里按连续行布局算地址，越界不读并补加法单位元 0。" /></figure>
+<span lang="en">Accumulator · final reduction</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_06&amp;step=358" title="打开斯坦福讲义的第 358 号事件（新标签页）">Trace 358 · L514</a><a href="https://github.com/stanford-cs336/lectures/blob/de53a9f979a6ee35f7d13a5e1aadee5ea1afc58e/lecture_06.py#L518-L536">定义 L518–536</a><span>讲述 68:32 · 预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=xnDHaNUvHBg&amp;t=4170" title="从 69:30 打开原片（新标签页，原站可能有声音）" aria-label="从 69:30 打开原片（新标签页，原站可能有声音）"><time>69:30</time></a></span></div></header>
 <div>
 <h4 id="row-loop-title">起点在走，累加器没有重新清空</h4>
 <p>这是启动事件对应的定义。块宽是一次处理的逻辑位置数；68:59 口头又称它为线程数，不能外推为一一对应。这里按连续行布局算地址，越界不读并补加法单位元 0。</p>
@@ -865,8 +934,8 @@ Python 这头还是先分配输出。输入 M 乘 N，块宽照着列数取，�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="block-tile-trace" title="Trace 360 · 行先分给一个块，块自己走完所有片"><img src="assets/slides.local/s360.webp" width="1639" height="591" alt="事件局部：行先分给一个块，块自己走完所有片。网格长度是行数 M，不是片数。两条路径输出都是 10、26。这组四列输入不会检验十列图里的多轮循环；理解循环要回看上一幅图里的尾片。" /></figure>
-<span lang="en">One row · one owner</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_06&amp;step=360" title="打开斯坦福讲义的第 360 号事件（新标签页）">Trace 360 · L504</a><span>讲述 71:02 · 预览约 <time class="recording">71:20</time></span></div></header>
+<figure class="diagram" id="block-tile-trace" title="Trace 360 · 行先分给一个块，块自己走完所有片"><img src="assets/trace/cs336-06-s360.webp" width="1639" height="591" alt="事件局部：行先分给一个块，块自己走完所有片。网格长度是行数 M，不是片数。两条路径输出都是 10、26。这组四列输入不会检验十列图里的多轮循环；理解循环要回看上一幅图里的尾片。" /></figure>
+<span lang="en">One row · one owner</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_06&amp;step=360" title="打开斯坦福讲义的第 360 号事件（新标签页）">Trace 360 · L504</a><span>讲述 71:02 · 预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=xnDHaNUvHBg&amp;t=4280" title="从 71:20 打开原片（新标签页，原站可能有声音）" aria-label="从 71:20 打开原片（新标签页，原站可能有声音）"><time>71:20</time></a></span></div></header>
 <div>
 <h4 id="block-tile-title">行先分给一个块，块自己走完所有片</h4>
 <p>网格长度是行数 M，不是片数。两条路径输出都是 10、26。这组四列输入不会检验十列图里的多轮循环；理解循环要回看上一幅图里的尾片。</p>
@@ -893,8 +962,8 @@ Python 这头还是先分配输出。输入 M 乘 N，块宽照着列数取，�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="mat-example-trace" title="Trace 369 · 先用普通算子说清目标"><img src="assets/slides.local/s369.webp" width="1410" height="479" alt="事件局部：先用普通算子说清目标。两张边长 1,024 的方阵先相乘，再把负数截到 0。这是结果应有的含义，不是要求把乘积先完整写回一次。讲义后面也用 GELU 举例，具体实现选的是 ReLU。" /></figure>
-<span lang="en">Matrix product · ReLU</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_06&amp;step=369" title="打开斯坦福讲义的第 369 号事件（新标签页）">Trace 369 · L605</a><span>讲述 72:14 · 预览约 <time class="recording">72:20</time></span></div></header>
+<figure class="diagram" id="mat-example-trace" title="Trace 369 · 先用普通算子说清目标"><img src="assets/trace/cs336-06-s369.webp" width="1410" height="479" alt="事件局部：先用普通算子说清目标。两张边长 1,024 的方阵先相乘，再把负数截到 0。这是结果应有的含义，不是要求把乘积先完整写回一次。讲义后面也用 GELU 举例，具体实现选的是 ReLU。" /></figure>
+<span lang="en">Matrix product · ReLU</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_06&amp;step=369" title="打开斯坦福讲义的第 369 号事件（新标签页）">Trace 369 · L605</a><span>讲述 72:14 · 预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=xnDHaNUvHBg&amp;t=4340" title="从 72:20 打开原片（新标签页，原站可能有声音）" aria-label="从 72:20 打开原片（新标签页，原站可能有声音）"><time>72:20</time></a></span></div></header>
 <div>
 <h4 id="mat-example-title">先用普通算子说清目标</h4>
 <p>两张边长 1,024 的方阵先相乘，再把负数截到 0。这是结果应有的含义，不是要求把乘积先完整写回一次。讲义后面也用 GELU 举例，具体实现选的是 ReLU。</p>
@@ -907,8 +976,8 @@ Python 这头还是先分配输出。输入 M 乘 N，块宽照着列数取，�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="one-cell-trace" title="Trace 375 · 讲者把落点从右边改到了正中"><img src="assets/slides.local/s375.webp" width="1410" height="367" alt="事件局部：讲者把落点从右边改到了正中。格子名从 1 起，坐标从 0 起。C5 在第 1 行第 1 列，用 A4、A5、A6 分别乘 B2、B5、B8，再求和。K 枚举的是 A 的列、B 的行。" /></figure>
-<span lang="en">A × B · C5</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_06&amp;step=375" title="打开斯坦福讲义的第 375 号事件（新标签页）">Trace 375 · L550</a><span>讲述 72:41 · 预览约 <time class="recording">73:10</time></span></div></header>
+<figure class="diagram" id="one-cell-trace" title="Trace 375 · 讲者把落点从右边改到了正中"><img src="assets/trace/cs336-06-s375.webp" width="1410" height="367" alt="事件局部：讲者把落点从右边改到了正中。格子名从 1 起，坐标从 0 起。C5 在第 1 行第 1 列，用 A4、A5、A6 分别乘 B2、B5、B8，再求和。K 枚举的是 A 的列、B 的行。" /></figure>
+<span lang="en">A × B · C5</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_06&amp;step=375" title="打开斯坦福讲义的第 375 号事件（新标签页）">Trace 375 · L550</a><span>讲述 72:41 · 预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=xnDHaNUvHBg&amp;t=4390" title="从 73:10 打开原片（新标签页，原站可能有声音）" aria-label="从 73:10 打开原片（新标签页，原站可能有声音）"><time>73:10</time></a></span></div></header>
 <div>
 <h4 id="one-cell-title">讲者把落点从右边改到了正中</h4>
 <p>格子名从 1 起，坐标从 0 起。C5 在第 1 行第 1 列，用 A4、A5、A6 分别乘 B2、B5、B8，再求和。K 枚举的是 A 的列、B 的行。</p>
@@ -927,8 +996,8 @@ Python 这头还是先分配输出。输入 M 乘 N，块宽照着列数取，�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="naive-io-trace" title="Trace 385 · 为什么工作越大，每字节的计算却没变多？"><img src="assets/slides.local/s385.webp" width="1410" height="703" alt="事件局部：为什么工作越大，每字节的计算却没变多？。每个三元组都要拿 A、B 两个数。讲义里的 MKN 表示读数量级；若真的逐对重读且不计缓存，是 2MKN 次元素读，另有 MN 次最终写。C4、C5 共用同一行 A。" /></figure>
-<span lang="en">C4 and C5</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_06&amp;step=385" title="打开斯坦福讲义的第 385 号事件（新标签页）">Trace 385 · L563</a><span>讲述 73:58 · 预览约 <time class="recording">75:10</time></span></div></header>
+<figure class="diagram" id="naive-io-trace" title="Trace 385 · 为什么工作越大，每字节的计算却没变多？"><img src="assets/trace/cs336-06-s385.webp" width="1410" height="703" alt="事件局部：为什么工作越大，每字节的计算却没变多？。每个三元组都要拿 A、B 两个数。讲义里的 MKN 表示读数量级；若真的逐对重读且不计缓存，是 2MKN 次元素读，另有 MN 次最终写。C4、C5 共用同一行 A。" /></figure>
+<span lang="en">C4 and C5</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_06&amp;step=385" title="打开斯坦福讲义的第 385 号事件（新标签页）">Trace 385 · L563</a><span>讲述 73:58 · 预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=xnDHaNUvHBg&amp;t=4510" title="从 75:10 打开原片（新标签页，原站可能有声音）" aria-label="从 75:10 打开原片（新标签页，原站可能有声音）"><time>75:10</time></a></span></div></header>
 <div>
 <h4 id="naive-io-title">为什么工作越大，每字节的计算却没变多？</h4>
 <p>每个三元组都要拿 A、B 两个数。讲义里的 MKN 表示读数量级；若真的逐对重读且不计缓存，是 2MKN 次元素读，另有 MN 次最终写。C4、C5 共用同一行 A。</p>
@@ -945,8 +1014,8 @@ Python 这头还是先分配输出。输入 M 乘 N，块宽照着列数取，�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="ideal-trace" title="Trace 391 · 把整题放近处，代价降到哪里？"><img src="assets/slides.local/s391.webp" width="1449" height="423" alt="事件局部：把整题放近处，代价降到哪里？。两张输入各读一遍是 MK + KN 个元素，输出写 MN 个。若三条边都同阶，只剩平方级搬运，计算仍是立方级。前提是近处真装得下。" /></figure>
-<span lang="en">All inputs on chip?</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_06&amp;step=391" title="打开斯坦福讲义的第 391 号事件（新标签页）">Trace 391 · L570</a><span>讲述 75:14 · 预览约 <time class="recording">76:10</time></span></div></header>
+<figure class="diagram" id="ideal-trace" title="Trace 391 · 把整题放近处，代价降到哪里？"><img src="assets/trace/cs336-06-s391.webp" width="1449" height="423" alt="事件局部：把整题放近处，代价降到哪里？。两张输入各读一遍是 MK + KN 个元素，输出写 MN 个。若三条边都同阶，只剩平方级搬运，计算仍是立方级。前提是近处真装得下。" /></figure>
+<span lang="en">All inputs on chip?</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_06&amp;step=391" title="打开斯坦福讲义的第 391 号事件（新标签页）">Trace 391 · L570</a><span>讲述 75:14 · 预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=xnDHaNUvHBg&amp;t=4570" title="从 76:10 打开原片（新标签页，原站可能有声音）" aria-label="从 76:10 打开原片（新标签页，原站可能有声音）"><time>76:10</time></a></span></div></header>
 <div>
 <h4 id="ideal-title">把整题放近处，代价降到哪里？</h4>
 <p>两张输入各读一遍是 MK + KN 个元素，输出写 MN 个。若三条边都同阶，只剩平方级搬运，计算仍是立方级。前提是近处真装得下。</p>
@@ -967,8 +1036,8 @@ Python 这头还是先分配输出。输入 M 乘 N，块宽照着列数取，�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="gemm-trace" title="Trace 393 · 先盯住右边的橙色方块"><img src="assets/slides.local/s393.webp" width="850" height="368" alt="讲义原图：先盯住右边的橙色方块。浅紫色是会用到的 A 行带和 B 列带。深紫色是本轮取进来的两块，绿色标着其中一对行、列和对应结果格。右边橙色块暂存整个结果片的部分和，不能每轮都换一块输出。" /></figure>
-<span lang="en">Tiled GEMM</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_06&amp;step=393" title="打开斯坦福讲义的第 393 号事件（新标签页）">Trace 393 · L574</a><span>讲述 76:38 · 预览约 <time class="recording">76:50</time></span></div></header>
+<figure class="diagram" id="gemm-trace" title="Trace 393 · 先盯住右边的橙色方块"><img src="assets/trace/cs336-06-s393.webp" width="850" height="368" alt="讲义原图：先盯住右边的橙色方块。浅紫色是会用到的 A 行带和 B 列带。深紫色是本轮取进来的两块，绿色标着其中一对行、列和对应结果格。右边橙色块暂存整个结果片的部分和，不能每轮都换一块输出。" /></figure>
+<span lang="en">Tiled GEMM</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_06&amp;step=393" title="打开斯坦福讲义的第 393 号事件（新标签页）">Trace 393 · L574</a><span>讲述 76:38 · 预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=xnDHaNUvHBg&amp;t=4610" title="从 76:50 打开原片（新标签页，原站可能有声音）" aria-label="从 76:50 打开原片（新标签页，原站可能有声音）"><time>76:50</time></a></span></div></header>
 <div>
 <h4 id="gemm-title">先盯住右边的橙色方块</h4>
 <p>浅紫色是会用到的 A 行带和 B 列带。深紫色是本轮取进来的两块，绿色标着其中一对行、列和对应结果格。右边橙色块暂存整个结果片的部分和，不能每轮都换一块输出。</p>
@@ -983,8 +1052,8 @@ Python 这头还是先分配输出。输入 M 乘 N，块宽照着列数取，�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="sweep-trace" title="Trace 401 · 一块固定，两块一起向前走"><img src="assets/slides.local/s401.webp" width="1544" height="591" alt="事件局部：一块固定，两块一起向前走。A 在固定行带里向右取，B 在固定列带里向下取。一次小矩阵乘只补上 K 轴的一段，扫完才把 C 的这片送出。讲义用共享内存表示片上工作区，并未指定编译后的每个累加值住在哪里。" /></figure>
-<span lang="en">Tile pair · partial sum</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_06&amp;step=401" title="打开斯坦福讲义的第 401 号事件（新标签页）">Trace 401 · L583</a><span>讲述 77:14 · 预览约 <time class="recording">78:20</time></span></div></header>
+<figure class="diagram" id="sweep-trace" title="Trace 401 · 一块固定，两块一起向前走"><img src="assets/trace/cs336-06-s401.webp" width="1544" height="591" alt="事件局部：一块固定，两块一起向前走。A 在固定行带里向右取，B 在固定列带里向下取。一次小矩阵乘只补上 K 轴的一段，扫完才把 C 的这片送出。讲义用共享内存表示片上工作区，并未指定编译后的每个累加值住在哪里。" /></figure>
+<span lang="en">Tile pair · partial sum</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_06&amp;step=401" title="打开斯坦福讲义的第 401 号事件（新标签页）">Trace 401 · L583</a><span>讲述 77:14 · 预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=xnDHaNUvHBg&amp;t=4700" title="从 78:20 打开原片（新标签页，原站可能有声音）" aria-label="从 78:20 打开原片（新标签页，原站可能有声音）"><time>78:20</time></a></span></div></header>
 <div>
 <h4 id="sweep-title">一块固定，两块一起向前走</h4>
 <p>A 在固定行带里向右取，B 在固定列带里向下取。一次小矩阵乘只补上 K 轴的一段，扫完才把 C 的这片送出。讲义用共享内存表示片上工作区，并未指定编译后的每个累加值住在哪里。</p>
@@ -1005,8 +1074,8 @@ Python 这头还是先分配输出。输入 M 乘 N，块宽照着列数取，�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="stride-trace" title="Trace 412 · 二维位置为什么落在偏移 6？"><img src="assets/slides.local/s412.webp" width="1410" height="703" alt="事件局部：二维位置为什么落在偏移 6？。这是从 0 到 7 的两行四列表。换行跨 4，换列跨 1，所以坐标 (1, 2) 的偏移是 1 × 4 + 2 × 1 = 6。转置视图交换两条步长，不能只把行列数调个头。" /></figure>
-<span lang="en">Strides · row 1, column 2</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_06&amp;step=412" title="打开斯坦福讲义的第 412 号事件（新标签页）">Trace 412 · L597</a><span>讲述 79:03 · 预览约 <time class="recording">79:40</time></span></div></header>
+<figure class="diagram" id="stride-trace" title="Trace 412 · 二维位置为什么落在偏移 6？"><img src="assets/trace/cs336-06-s412.webp" width="1410" height="703" alt="事件局部：二维位置为什么落在偏移 6？。这是从 0 到 7 的两行四列表。换行跨 4，换列跨 1，所以坐标 (1, 2) 的偏移是 1 × 4 + 2 × 1 = 6。转置视图交换两条步长，不能只把行列数调个头。" /></figure>
+<span lang="en">Strides · row 1, column 2</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_06&amp;step=412" title="打开斯坦福讲义的第 412 号事件（新标签页）">Trace 412 · L597</a><span>讲述 79:03 · 预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=xnDHaNUvHBg&amp;t=4780" title="从 79:40 打开原片（新标签页，原站可能有声音）" aria-label="从 79:40 打开原片（新标签页，原站可能有声音）"><time>79:40</time></a></span></div></header>
 <div>
 <h4 id="stride-title">二维位置为什么落在偏移 6？</h4>
 <p>这是从 0 到 7 的两行四列表。换行跨 4，换列跨 1，所以坐标 (1, 2) 的偏移是 1 × 4 + 2 × 1 = 6。转置视图交换两条步长，不能只把行列数调个头。</p>
@@ -1023,8 +1092,8 @@ Python 这头还是先分配输出。输入 M 乘 N，块宽照着列数取，�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="grid-2d-trace" title="Trace 422 · 定位 C、选 A 的行和 B 的列"><img src="assets/slides.local/s422.webp" width="1601" height="647" alt="事件局部：定位 C、选 A 的行和 B 的列。讲者很快略过网格启动。固定设置是 64×64 的输出片，K 每次走 32；两个 program ID 选输出片的行、列。此处预览看得到内核索引区域，不据小字判断光标落在哪一行。" /></figure>
-<span lang="en">Two program IDs</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_06&amp;step=422" title="打开斯坦福讲义的第 422 号事件（新标签页）">Trace 422 · L622</a><a href="https://github.com/stanford-cs336/lectures/blob/de53a9f979a6ee35f7d13a5e1aadee5ea1afc58e/lecture_06.py#L636-L654">定义 L636–654</a><span>讲述 79:57 · 预览约 <time class="recording">80:10</time></span></div></header>
+<figure class="diagram" id="grid-2d-trace" title="Trace 422 · 定位 C、选 A 的行和 B 的列"><img src="assets/trace/cs336-06-s422.webp" width="1601" height="647" alt="事件局部：定位 C、选 A 的行和 B 的列。讲者很快略过网格启动。固定设置是 64×64 的输出片，K 每次走 32；两个 program ID 选输出片的行、列。此处预览看得到内核索引区域，不据小字判断光标落在哪一行。" /></figure>
+<span lang="en">Two program IDs</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_06&amp;step=422" title="打开斯坦福讲义的第 422 号事件（新标签页）">Trace 422 · L622</a><a href="https://github.com/stanford-cs336/lectures/blob/de53a9f979a6ee35f7d13a5e1aadee5ea1afc58e/lecture_06.py#L636-L654">定义 L636–654</a><span>讲述 79:57 · 预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=xnDHaNUvHBg&amp;t=4810" title="从 80:10 打开原片（新标签页，原站可能有声音）" aria-label="从 80:10 打开原片（新标签页，原站可能有声音）"><time>80:10</time></a></span></div></header>
 <div>
 <h4 id="grid-2d-title">定位 C、选 A 的行和 B 的列</h4>
 <p>讲者很快略过网格启动。固定设置是 64×64 的输出片，K 每次走 32；两个 program ID 选输出片的行、列。此处预览看得到内核索引区域，不据小字判断光标落在哪一行。</p>
@@ -1039,8 +1108,8 @@ Python 这头还是先分配输出。输入 M 乘 N，块宽照着列数取，�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="mat-loop-trace" title="Trace 423 · 两条指针沿不同的轴同步推进"><img src="assets/slides.local/s423.webp" width="1639" height="871" alt="事件局部：两条指针沿不同的轴同步推进。事件在启动点；局部定义中的累加器是 BLOCK_M × BLOCK_N，不是整张 M × N 的 C。K 的局部下标从 0 开始。两次载入都管 K 尾段，分别还要管 A 的行界和 B 的列界。" /></figure>
-<span lang="en">A pointers · B pointers · dot</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_06&amp;step=423" title="打开斯坦福讲义的第 423 号事件（新标签页）">Trace 423 · L624</a><a href="https://github.com/stanford-cs336/lectures/blob/de53a9f979a6ee35f7d13a5e1aadee5ea1afc58e/lecture_06.py#L657-L668">定义 L657–668</a><span>讲述 80:38 · 预览约 <time class="recording">81:10</time></span></div></header>
+<figure class="diagram" id="mat-loop-trace" title="Trace 423 · 两条指针沿不同的轴同步推进"><img src="assets/trace/cs336-06-s423.webp" width="1639" height="871" alt="事件局部：两条指针沿不同的轴同步推进。事件在启动点；局部定义中的累加器是 BLOCK_M × BLOCK_N，不是整张 M × N 的 C。K 的局部下标从 0 开始。两次载入都管 K 尾段，分别还要管 A 的行界和 B 的列界。" /></figure>
+<span lang="en">A pointers · B pointers · dot</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_06&amp;step=423" title="打开斯坦福讲义的第 423 号事件（新标签页）">Trace 423 · L624</a><a href="https://github.com/stanford-cs336/lectures/blob/de53a9f979a6ee35f7d13a5e1aadee5ea1afc58e/lecture_06.py#L657-L668">定义 L657–668</a><span>讲述 80:38 · 预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=xnDHaNUvHBg&amp;t=4870" title="从 81:10 打开原片（新标签页，原站可能有声音）" aria-label="从 81:10 打开原片（新标签页，原站可能有声音）"><time>81:10</time></a></span></div></header>
 <div>
 <h4 id="mat-loop-title">两条指针沿不同的轴同步推进</h4>
 <p>事件在启动点；局部定义中的累加器是 BLOCK_M × BLOCK_N，不是整张 M × N 的 C。K 的局部下标从 0 开始。两次载入都管 K 尾段，分别还要管 A 的行界和 B 的列界。</p>
@@ -1055,8 +1124,8 @@ Python 这头还是先分配输出。输入 M 乘 N，块宽照着列数取，�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="epilogue-trace" title="Trace 430 · 负数归零的位置在循环之后"><img src="assets/slides.local/s430.webp" width="1620" height="647" alt="事件局部：负数归零的位置在循环之后。第 671 行已退出缩并循环。此时才对各项和 0 取较大者。把激活搬进循环会改变负项与正项相互抵消的结果；写回还得守住实际的输出边界。" /></figure>
-<span lang="en">ReLU · store</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_06&amp;step=430" title="打开斯坦福讲义的第 430 号事件（新标签页）">Trace 430 · L624</a><a href="https://github.com/stanford-cs336/lectures/blob/de53a9f979a6ee35f7d13a5e1aadee5ea1afc58e/lecture_06.py#L670-L675">定义 L670–675</a><span>讲述 81:34 · 预览约 <time class="recording">81:50</time></span></div></header>
+<figure class="diagram" id="epilogue-trace" title="Trace 430 · 负数归零的位置在循环之后"><img src="assets/trace/cs336-06-s430.webp" width="1620" height="647" alt="事件局部：负数归零的位置在循环之后。第 671 行已退出缩并循环。此时才对各项和 0 取较大者。把激活搬进循环会改变负项与正项相互抵消的结果；写回还得守住实际的输出边界。" /></figure>
+<span lang="en">ReLU · store</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_06&amp;step=430" title="打开斯坦福讲义的第 430 号事件（新标签页）">Trace 430 · L624</a><a href="https://github.com/stanford-cs336/lectures/blob/de53a9f979a6ee35f7d13a5e1aadee5ea1afc58e/lecture_06.py#L670-L675">定义 L670–675</a><span>讲述 81:34 · 预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=xnDHaNUvHBg&amp;t=4910" title="从 81:50 打开原片（新标签页，原站可能有声音）" aria-label="从 81:50 打开原片（新标签页，原站可能有声音）"><time>81:50</time></a></span></div></header>
 <div>
 <h4 id="epilogue-title">负数归零的位置在循环之后</h4>
 <p>第 671 行已退出缩并循环。此时才对各项和 0 取较大者。把激活搬进循环会改变负项与正项相互抵消的结果；写回还得守住实际的输出边界。</p>
@@ -1075,8 +1144,8 @@ Python 这头还是先分配输出。输入 M 乘 N，块宽照着列数取，�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="recap-trace" title="Trace 440 · 把四个例子按依赖范围排开"><img src="assets/slides.local/s440.webp" width="1620" height="703" alt="事件局部：把四个例子按依赖范围排开。逐元素、整行归约、跨片归约、矩阵分块，变化的是算完一个输出前要看多少数据。测总时间看规模变化，查剖析表看底下发生了什么。" /></figure>
-<span lang="en">Programming model and hardware</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_06&amp;step=440" title="打开斯坦福讲义的第 440 号事件（新标签页）">Trace 440 · L34</a><span>讲述 82:15 · 预览约 <time class="recording">84:00</time></span></div></header>
+<figure class="diagram" id="recap-trace" title="Trace 440 · 把四个例子按依赖范围排开"><img src="assets/trace/cs336-06-s440.webp" width="1620" height="703" alt="事件局部：把四个例子按依赖范围排开。逐元素、整行归约、跨片归约、矩阵分块，变化的是算完一个输出前要看多少数据。测总时间看规模变化，查剖析表看底下发生了什么。" /></figure>
+<span lang="en">Programming model and hardware</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_06&amp;step=440" title="打开斯坦福讲义的第 440 号事件（新标签页）">Trace 440 · L34</a><span>讲述 82:15 · 预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=xnDHaNUvHBg&amp;t=5040" title="从 84:00 打开原片（新标签页，原站可能有声音）" aria-label="从 84:00 打开原片（新标签页，原站可能有声音）"><time>84:00</time></a></span></div></header>
 <div>
 <h4 id="recap-title">把四个例子按依赖范围排开</h4>
 <p>逐元素、整行归约、跨片归约、矩阵分块，变化的是算完一个输出前要看多少数据。测总时间看规模变化，查剖析表看底下发生了什么。</p>
@@ -1166,4 +1235,4 @@ Triton 让我觉得很方便的一点，是可以直接按块思考，不必在�
 - **课堂**　Percy Liang，[Stanford CS336 Spring 2026](https://cs336.stanford.edu/) 第 6 讲，课表 4 月 15 日，Stanford Online 4 月 28 日发布，时长 86:41。按该片英文字幕实质内容依次译述，合并口头重复，非逐字翻译。平台归类为非自动字幕，不代表核过原声。标题含 XLA，课堂没有独立讲解它，编译层次对照见[课程笔记](#/c/stanford-cs336-2026/lec/lec06?v=notes&section=timing)。
 - **编程讲义**　[官网 Trace](https://cs336.stanford.edu/lectures/?trace=lecture_06) 和[固定版 Python 源码](https://github.com/stanford-cs336/lectures/blob/de53a9f979a6ee35f7d13a5e1aadee5ea1afc58e/lecture_06.py)。Trace 0–441 是顺序事件，不是幻灯片页码。设备函数本身没有逐行执行记录，图中给的是启动位置和对应源代码局部。PTX 局部取[同版编译输出](https://github.com/stanford-cs336/lectures/blob/de53a9f979a6ee35f7d13a5e1aadee5ea1afc58e/var/triton_gelu-ptx.txt)。局部重排保留行号，表格可省空列，数字按显示位数取舍；不是另外执行程序所得。
 - **版本**　[9 月 12 日课后修订](https://github.com/stanford-cs336/lectures/commit/de53a9f979a6ee35f7d13a5e1aadee5ea1afc58e)同时改了带宽估计与执行记录；[修订前记录](https://github.com/stanford-cs336/lectures/blob/8b59b50730766695c2ffedd1a79c50cd09b9eb91/var/traces/lecture_06.json)有 441 个事件，不能混用下标，也不推定它就是授课当日版。本文所有数字链接指向修订后的 442 事件版。课上说到的约数照录其含义，旁注另列修订值。
-- **预览与图权**　官方 320 × 180 预览每 10 秒一张，片长内共 521 个抽样位置。能认出相应图、表或代码区域，不表示逐字辨清屏上数字、精确定位鼠标或逐帧校勘。预览不随文转载。原图沿用讲义所引硬件、网格、尾波与计算示意，其中[网格](https://docs.nvidia.com/cuda/parallel-thread-execution/_images/grid-with-CTAs.png)和[尾波](https://developer-blogs.nvidia.com/wp-content/uploads/2019/06/pasted-image-0.png)来自 NVIDIA。录像、代码、字幕、图表权利归各自作者。本地原件仅供个人自学；无本地图时，按短标题、竖线译注和 Trace 链接仍可对照官网。
+- **预览与图权**　官方 320 × 180 预览每 10 秒一张，片长内共 521 个抽样位置。能认出相应图、表或代码区域，不表示逐字辨清屏上数字、精确定位鼠标或逐帧校勘。预览不随文转载。原图沿用讲义所引硬件、网格、尾波与计算示意，其中[网格](https://docs.nvidia.com/cuda/parallel-thread-execution/_images/grid-with-CTAs.png)和[尾波](https://developer-blogs.nvidia.com/wp-content/uploads/2019/06/pasted-image-0.png)来自 NVIDIA。录像、代码、字幕、图表权利归各自作者。课堂截图来自 Stanford Online 本讲原片。计时、剖析表与课后修订版分别标出，不是本站运行结果。

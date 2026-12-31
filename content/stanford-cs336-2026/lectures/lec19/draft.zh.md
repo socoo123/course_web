@@ -4,8 +4,8 @@ lectureId: lec19
 kind: 按课堂顺序自主改写的逐段整理译稿，非逐字翻译
 source: Stanford CS336 · Spring 2026 · 第 19 讲 · Dan Fu · 6 月 3 日
 video: Stanford Online · 9EEm4iMAF5s · 71:40
-license: 录像、字幕、投影片及其中的图表归原权利人。预览原格仅供本地自学，未核实公开转载或全文翻译授权。
-status: 按本片 1,533 条英文字幕整理，保留缺词和问答；画面时间依据官方播放器每 10 秒的预览抽样，不代表换页。未核音。
+license: 中文为课堂译述，非逐字翻译。课堂截图取自 Stanford Online 发布的 Dan Fu 讲座，录像、投影片和所引图表归各自权利人。
+status: 按本片 1,533 条英文字幕整理，保留缺词和问答；用十秒预览定位，再从原片截取 98 个画面，时点不代表换页。未核音。
 ---
 
 # 推理：怎样把电变成智能
@@ -19,9 +19,8 @@ main > .max-w-prose:has(.rag-ppt) {max-width:54rem}
 .reading .rag-pair .study-figure {margin:0}
 .reading .rag-pair .figure-open img {width:100%; height:auto; max-height:none; border:1px solid rgb(var(--line)); border-radius:6px}
 .rag-pair .figure-open:focus-visible {outline:2px solid rgb(var(--course)); outline-offset:3px}
-.rag-pair .figure-open > span, .rag-pair .study-figure:has(img[src^="assets/slides.local/"]) {display:none}
-.rag-pair header:has(.figure-open img:not([src^="assets/slides.local/"])) > span {display:none}
-.rag-pair header:has(.figure-open img:not([src^="assets/slides.local/"])) > div::after {content:"点图放大"; margin-left:auto; color:rgb(var(--course))}
+.rag-pair .figure-open > span, .rag-pair header:has(.figure-open) > span {display:none}
+.rag-pair header:has(.figure-open) > div::after {content:"点图放大"; margin-left:auto; color:rgb(var(--course))}
 .reading .rag-pair > div,
 .reading .rag-ppt .slide-copy > :not(.rag-pair) {margin-block:0; padding:.45em 1em; border-inline-start:3px solid rgb(var(--course) / .6); background:rgb(var(--course) / .05)}
 .reading .rag-pair > div {padding-top:.75em}
@@ -42,8 +41,8 @@ main > .max-w-prose:has(.rag-ppt) {max-width:54rem}
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="start-original" title="课堂画面 · 预览抽样 00:50 · 从电到词元，中间差一套执行系统"><img src="assets/slides.local/t0050.webp" width="320" height="180" alt="00:50 课堂预览：从电到词元，中间差一套执行系统。Inference: Turning Electricity into Intelligence" /></figure>
-<span lang="en">Inference: Turning Electricity into Intelligence</span><div><span>课堂画面 · 预览抽样</span><a href="https://www.youtube.com/watch?v=9EEm4iMAF5s&amp;t=50" title="从 00:50 打开 Stanford Online 原片（新标签页）">00:50</a></div></header>
+<figure class="diagram" id="start-original" title="课堂截图 00:50 · 从电到词元，中间差一套执行系统"><img src="assets/screen/cs336-19-t0050.webp" width="1920" height="1080" alt="00:50 课堂截图：从电到词元，中间差一套执行系统。Inference: Turning Electricity into Intelligence" /></figure>
+<span lang="en">Inference: Turning Electricity into Intelligence</span><div><span>课堂截图</span><a class="recording-time" href="https://www.youtube.com/watch?v=9EEm4iMAF5s&amp;t=50" title="从 00:50 打开原片（新标签页，原站可能有声音）" aria-label="从 00:50 打开原片（新标签页，原站可能有声音）"><time>00:50</time></a></div></header>
 <div>
 <h4 id="start-title">从电到词元，中间差一套执行系统</h4>
 <p>片头后先见讲台上的投影，随后切到标题。Dan Fu 署名下列出 UC San Diego 与 Together AI；后面既有生产服务的经验，也有实验室的研究。</p>
@@ -52,7 +51,7 @@ main > .max-w-prose:has(.rag-ppt) {max-width:54rem}
 </div>
 </section>
 
-> **怎样对照**　小节标的是讲述时间；图下的时间可打开原片看当时的画面。小字是读图译注，正文是按发言重组的讲述。预览分辨率很低，看不清的刻度不拿来报数。开头 00:00.000–00:05.200 无字幕。
+> **怎样对照**　小节标的是讲述时间；图下的时间可打开原片看当时的画面。小字是读图译注，正文是按发言重组的讲述。点图可放大查看英文投影。截图只表示这个时点的画面，不一定是第一次出现。开头 00:00.000–00:05.200 无字幕。
 
 ### 00:55–01:52　两年前的求职报告已经老了
 
@@ -62,8 +61,8 @@ main > .max-w-prose:has(.rag-ppt) {max-width:54rem}
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="change-original" title="课堂画面 · 预览抽样 01:00 · 三栏先都淡着，接下来轮流看"><img src="assets/slides.local/t0060.webp" width="320" height="180" alt="01:00 课堂预览：三栏先都淡着，接下来轮流看。The New Industrial Revolution" /></figure>
-<span lang="en">The New Industrial Revolution</span><div><span>课堂画面 · 预览抽样</span><a href="https://www.youtube.com/watch?v=9EEm4iMAF5s&amp;t=60" title="从 01:00 打开 Stanford Online 原片（新标签页）">01:00</a></div></header>
+<figure class="diagram" id="change-original" title="课堂截图 01:00 · 三栏先都淡着，接下来轮流看"><img src="assets/screen/cs336-19-t0060.webp" width="1920" height="1080" alt="01:00 课堂截图：三栏先都淡着，接下来轮流看。The New Industrial Revolution" /></figure>
+<span lang="en">The New Industrial Revolution</span><div><span>课堂截图</span><a class="recording-time" href="https://www.youtube.com/watch?v=9EEm4iMAF5s&amp;t=60" title="从 01:00 打开原片（新标签页，原站可能有声音）" aria-label="从 01:00 打开原片（新标签页，原站可能有声音）"><time>01:00</time></a></div></header>
 <div>
 <h4 id="change-title">三栏先都淡着，接下来轮流看</h4>
 <p>左边是对话，中间是图像，右边是另一类结构。三幅图要说明的不是同一项基准涨了多少分，而是模型能处理的对象变多了。</p>
@@ -76,8 +75,8 @@ main > .max-w-prose:has(.rag-ppt) {max-width:54rem}
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="text-original" title="课堂画面 · 预览抽样 01:20 · 第一栏亮起来：先看文字"><img src="assets/slides.local/t0080.webp" width="320" height="180" alt="01:20 课堂预览：第一栏亮起来：先看文字。Text generation" /></figure>
-<span lang="en">Text generation</span><div><span>课堂画面 · 预览抽样</span><a href="https://www.youtube.com/watch?v=9EEm4iMAF5s&amp;t=80" title="从 01:20 打开 Stanford Online 原片（新标签页）">01:20</a></div></header>
+<figure class="diagram" id="text-original" title="课堂截图 01:20 · 第一栏亮起来：先看文字"><img src="assets/screen/cs336-19-t0080.webp" width="1920" height="1080" alt="01:20 课堂截图：第一栏亮起来：先看文字。Text generation" /></figure>
+<span lang="en">Text generation</span><div><span>课堂截图</span><a class="recording-time" href="https://www.youtube.com/watch?v=9EEm4iMAF5s&amp;t=80" title="从 01:20 打开原片（新标签页，原站可能有声音）" aria-label="从 01:20 打开原片（新标签页，原站可能有声音）"><time>01:20</time></a></div></header>
 <div>
 <h4 id="text-title">第一栏亮起来：先看文字</h4>
 <p>旧例用 GPT-4 展示接近人类的文字生成。讲者在说话时把清单往前推到了新一批写代码的工具和模型。</p>
@@ -92,8 +91,8 @@ main > .max-w-prose:has(.rag-ppt) {max-width:54rem}
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="image-original" title="课堂画面 · 预览抽样 01:30 · 中栏换成一幅山谷"><img src="assets/slides.local/t0090.webp" width="320" height="180" alt="01:30 课堂预览：中栏换成一幅山谷。Art generation" /></figure>
-<span lang="en">Art generation</span><div><span>课堂画面 · 预览抽样</span><a href="https://www.youtube.com/watch?v=9EEm4iMAF5s&amp;t=90" title="从 01:30 打开 Stanford Online 原片（新标签页）">01:30</a></div></header>
+<figure class="diagram" id="image-original" title="课堂截图 01:30 · 中栏换成一幅山谷"><img src="assets/screen/cs336-19-t0090.webp" width="1920" height="1080" alt="01:30 课堂截图：中栏换成一幅山谷。Art generation" /></figure>
+<span lang="en">Art generation</span><div><span>课堂截图</span><a class="recording-time" href="https://www.youtube.com/watch?v=9EEm4iMAF5s&amp;t=90" title="从 01:30 打开原片（新标签页，原站可能有声音）" aria-label="从 01:30 打开原片（新标签页，原站可能有声音）"><time>01:30</time></a></div></header>
 <div>
 <h4 id="image-title">中栏换成一幅山谷</h4>
 <p>这次亮的是生成出来的图像。除了从描述生成画面，反过来理解图像和视频也是一类任务。</p>
@@ -106,8 +105,8 @@ main > .max-w-prose:has(.rag-ppt) {max-width:54rem}
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="modes-original" title="课堂画面 · 预览抽样 01:40 · 右边换了输入对象"><img src="assets/slides.local/t0100.webp" width="320" height="180" alt="01:40 课堂预览：右边换了输入对象。New modalities" /></figure>
-<span lang="en">New modalities</span><div><span>课堂画面 · 预览抽样</span><a href="https://www.youtube.com/watch?v=9EEm4iMAF5s&amp;t=100" title="从 01:40 打开 Stanford Online 原片（新标签页）">01:40</a></div></header>
+<figure class="diagram" id="modes-original" title="课堂截图 01:40 · 右边换了输入对象"><img src="assets/screen/cs336-19-t0100.webp" width="1920" height="1080" alt="01:40 课堂截图：右边换了输入对象。New modalities" /></figure>
+<span lang="en">New modalities</span><div><span>课堂截图</span><a class="recording-time" href="https://www.youtube.com/watch?v=9EEm4iMAF5s&amp;t=100" title="从 01:40 打开原片（新标签页，原站可能有声音）" aria-label="从 01:40 打开原片（新标签页，原站可能有声音）"><time>01:40</time></a></div></header>
 <div>
 <h4 id="modes-title">右边换了输入对象</h4>
 <p>右栏是结构示意。这里的延伸方向是用模型读文字以外的表示，不要把一张示意图解读成某一项医疗结果。</p>
@@ -122,8 +121,8 @@ main > .max-w-prose:has(.rag-ppt) {max-width:54rem}
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="why-scale-original" title="课堂画面 · 预览抽样 01:50 · 把三个例子遮住，留下两个问题"><img src="assets/slides.local/t0110.webp" width="320" height="180" alt="01:50 课堂预览：把三个例子遮住，留下两个问题。What made these advances possible?" /></figure>
-<span lang="en">What made these advances possible?</span><div><span>课堂画面 · 预览抽样</span><a href="https://www.youtube.com/watch?v=9EEm4iMAF5s&amp;t=110" title="从 01:50 打开 Stanford Online 原片（新标签页）">01:50</a></div></header>
+<figure class="diagram" id="why-scale-original" title="课堂截图 01:50 · 把三个例子遮住，留下两个问题"><img src="assets/screen/cs336-19-t0110.webp" width="1920" height="1080" alt="01:50 课堂截图：把三个例子遮住，留下两个问题。What made these advances possible?" /></figure>
+<span lang="en">What made these advances possible?</span><div><span>课堂截图</span><a class="recording-time" href="https://www.youtube.com/watch?v=9EEm4iMAF5s&amp;t=110" title="从 01:50 打开原片（新标签页，原站可能有声音）" aria-label="从 01:50 打开原片（新标签页，原站可能有声音）"><time>01:50</time></a></div></header>
 <div>
 <h4 id="why-scale-title">把三个例子遮住，留下两个问题</h4>
 <p>横幅压在刚才的三列之上。接下来先找这些能力共同的推动因素，再问除了沿老路加大规模还有没有别的办法。</p>
@@ -140,8 +139,8 @@ main > .max-w-prose:has(.rag-ppt) {max-width:54rem}
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="growth-original" title="课堂画面 · 预览抽样 02:00 · 旧图截下的是早期四年"><img src="assets/slides.local/t0120.webp" width="320" height="180" alt="02:00 课堂预览：旧图截下的是早期四年。ML models scaling in parameters" /></figure>
-<span lang="en">ML models scaling in parameters</span><div><span>课堂画面 · 预览抽样</span><a href="https://www.youtube.com/watch?v=9EEm4iMAF5s&amp;t=120" title="从 02:00 打开 Stanford Online 原片（新标签页）">02:00</a></div></header>
+<figure class="diagram" id="growth-original" title="课堂截图 02:00 · 旧图截下的是早期四年"><img src="assets/screen/cs336-19-t0120.webp" width="1920" height="1080" alt="02:00 课堂截图：旧图截下的是早期四年。ML models scaling in parameters" /></figure>
+<span lang="en">ML models scaling in parameters</span><div><span>课堂截图</span><a class="recording-time" href="https://www.youtube.com/watch?v=9EEm4iMAF5s&amp;t=120" title="从 02:00 打开原片（新标签页，原站可能有声音）" aria-label="从 02:00 打开原片（新标签页，原站可能有声音）"><time>02:00</time></a></div></header>
 <div>
 <h4 id="growth-title">旧图截下的是早期四年</h4>
 <p>斜着向上的线串起不同年份的模型。图注从 100M 数到 500B，说的是参数规模，不是同一模型一次训练里参数不断增加。</p>
@@ -156,8 +155,8 @@ main > .max-w-prose:has(.rag-ppt) {max-width:54rem}
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="uses-original" title="课堂画面 · 预览抽样 02:40 · 右侧列出了聊天、写代码、读复杂文本"><img src="assets/slides.local/t0160.webp" width="320" height="180" alt="02:40 课堂预览：右侧列出了聊天、写代码、读复杂文本。New capabilities" /></figure>
-<span lang="en">New capabilities</span><div><span>课堂画面 · 预览抽样</span><a href="https://www.youtube.com/watch?v=9EEm4iMAF5s&amp;t=160" title="从 02:40 打开 Stanford Online 原片（新标签页）">02:40</a></div></header>
+<figure class="diagram" id="uses-original" title="课堂截图 02:40 · 右侧列出了聊天、写代码、读复杂文本"><img src="assets/screen/cs336-19-t0160.webp" width="1920" height="1080" alt="02:40 课堂截图：右侧列出了聊天、写代码、读复杂文本。New capabilities" /></figure>
+<span lang="en">New capabilities</span><div><span>课堂截图</span><a class="recording-time" href="https://www.youtube.com/watch?v=9EEm4iMAF5s&amp;t=160" title="从 02:40 打开原片（新标签页，原站可能有声音）" aria-label="从 02:40 打开原片（新标签页，原站可能有声音）"><time>02:40</time></a></div></header>
 <div>
 <h4 id="uses-title">右侧列出了聊天、写代码、读复杂文本</h4>
 <p>曲线旁添了用途，连报告中提到的内核也在“写代码”的例子里。讲者对未公开模型的规模是估计，不能从旧图读出那个数字。</p>
@@ -174,8 +173,8 @@ main > .max-w-prose:has(.rag-ppt) {max-width:54rem}
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="horse-original" title="课堂画面 · 预览抽样 02:50 · 先只看左边：马匹带来的城市负担"><img src="assets/slides.local/t0170.webp" width="320" height="180" alt="02:50 课堂预览：先只看左边：马匹带来的城市负担。Faster than we think · 1902" /></figure>
-<span lang="en">Faster than we think · 1902</span><div><span>课堂画面 · 预览抽样</span><a href="https://www.youtube.com/watch?v=9EEm4iMAF5s&amp;t=170" title="从 02:50 打开 Stanford Online 原片（新标签页）">02:50</a></div></header>
+<figure class="diagram" id="horse-original" title="课堂截图 02:50 · 先只看左边：马匹带来的城市负担"><img src="assets/screen/cs336-19-t0170.webp" width="1920" height="1080" alt="02:50 课堂截图：先只看左边：马匹带来的城市负担。Faster than we think · 1902" /></figure>
+<span lang="en">Faster than we think · 1902</span><div><span>课堂截图</span><a class="recording-time" href="https://www.youtube.com/watch?v=9EEm4iMAF5s&amp;t=170" title="从 02:50 打开原片（新标签页，原站可能有声音）" aria-label="从 02:50 打开原片（新标签页，原站可能有声音）"><time>02:50</time></a></div></header>
 <div>
 <h4 id="horse-title">先只看左边：马匹带来的城市负担</h4>
 <p>图下用役马数和排泄量表现问题的规模。先把运输方式固定住，就只能想办法处理马留下的东西。</p>
@@ -190,8 +189,8 @@ main > .max-w-prose:has(.rag-ppt) {max-width:54rem}
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="car-original" title="课堂画面 · 预览抽样 03:50 · 右边添了汽车，问题本身变了"><img src="assets/slides.local/t0230.webp" width="320" height="180" alt="03:50 课堂预览：右边添了汽车，问题本身变了。Faster than we think · 1912" /></figure>
-<span lang="en">Faster than we think · 1912</span><div><span>课堂画面 · 预览抽样</span><a href="https://www.youtube.com/watch?v=9EEm4iMAF5s&amp;t=230" title="从 03:50 打开 Stanford Online 原片（新标签页）">03:50</a></div></header>
+<figure class="diagram" id="car-original" title="课堂截图 03:50 · 右边添了汽车，问题本身变了"><img src="assets/screen/cs336-19-t0230.webp" width="1920" height="1080" alt="03:50 课堂截图：右边添了汽车，问题本身变了。Faster than we think · 1912" /></figure>
+<span lang="en">Faster than we think · 1912</span><div><span>课堂截图</span><a class="recording-time" href="https://www.youtube.com/watch?v=9EEm4iMAF5s&amp;t=230" title="从 03:50 打开原片（新标签页，原站可能有声音）" aria-label="从 03:50 打开原片（新标签页，原站可能有声音）"><time>03:50</time></a></div></header>
 <div>
 <h4 id="car-title">右边添了汽车，问题本身变了</h4>
 <p>左右两张老照片的年份是 1902 和 1912。这里是在打比方，年份和数字按讲者的叙述理解，不据此作城市史考证。</p>
@@ -208,8 +207,8 @@ main > .max-w-prose:has(.rag-ppt) {max-width:54rem}
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="year-original" title="课堂画面 · 预览抽样 04:10 · 照片下面又多了一行年份"><img src="assets/slides.local/t0250.webp" width="320" height="180" alt="04:10 课堂预览：照片下面又多了一行年份。Writing code · 2025" /></figure>
-<span lang="en">Writing code · 2025</span><div><span>课堂画面 · 预览抽样</span><a href="https://www.youtube.com/watch?v=9EEm4iMAF5s&amp;t=250" title="从 04:10 打开 Stanford Online 原片（新标签页）">04:10</a></div></header>
+<figure class="diagram" id="year-original" title="课堂截图 04:10 · 照片下面又多了一行年份"><img src="assets/screen/cs336-19-t0250.webp" width="1920" height="1080" alt="04:10 课堂截图：照片下面又多了一行年份。Writing code · 2025" /></figure>
+<span lang="en">Writing code · 2025</span><div><span>课堂截图</span><a class="recording-time" href="https://www.youtube.com/watch?v=9EEm4iMAF5s&amp;t=250" title="从 04:10 打开原片（新标签页，原站可能有声音）" aria-label="从 04:10 打开原片（新标签页，原站可能有声音）"><time>04:10</time></a></div></header>
 <div>
 <h4 id="year-title">照片下面又多了一行年份</h4>
 <p>讲者把自己的变化放在 2025 年。这个时间点只说他写程序的习惯，不是整个行业采用率的分界线。</p>
@@ -226,8 +225,8 @@ main > .max-w-prose:has(.rag-ppt) {max-width:54rem}
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="oil-original" title="课堂画面 · 预览抽样 04:40 · 先出现数据中心建设的消息"><img src="assets/slides.local/t0280.webp" width="320" height="180" alt="04:40 课堂预览：先出现数据中心建设的消息。GPUs are the new oil" /></figure>
-<span lang="en">GPUs are the new oil</span><div><span>课堂画面 · 预览抽样</span><a href="https://www.youtube.com/watch?v=9EEm4iMAF5s&amp;t=280" title="从 04:40 打开 Stanford Online 原片（新标签页）">04:40</a></div></header>
+<figure class="diagram" id="oil-original" title="课堂截图 04:40 · 先出现数据中心建设的消息"><img src="assets/screen/cs336-19-t0280.webp" width="1920" height="1080" alt="04:40 课堂截图：先出现数据中心建设的消息。GPUs are the new oil" /></figure>
+<span lang="en">GPUs are the new oil</span><div><span>课堂截图</span><a class="recording-time" href="https://www.youtube.com/watch?v=9EEm4iMAF5s&amp;t=280" title="从 04:40 打开原片（新标签页，原站可能有声音）" aria-label="从 04:40 打开原片（新标签页，原站可能有声音）"><time>04:40</time></a></div></header>
 <div>
 <h4 id="oil-title">先出现数据中心建设的消息</h4>
 <p>左侧举的是 Stargate 项目。这里用投资计划展示大家愿意为算力付出多大代价，并非已交付 GPU 的统计。</p>
@@ -240,8 +239,8 @@ main > .max-w-prose:has(.rag-ppt) {max-width:54rem}
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="funds-original" title="课堂画面 · 预览抽样 04:50 · 再看右边的合作消息"><img src="assets/slides.local/t0290.webp" width="320" height="180" alt="04:50 课堂预览：再看右边的合作消息。GPU infrastructure investment" /></figure>
-<span lang="en">GPU infrastructure investment</span><div><span>课堂画面 · 预览抽样</span><a href="https://www.youtube.com/watch?v=9EEm4iMAF5s&amp;t=290" title="从 04:50 打开 Stanford Online 原片（新标签页）">04:50</a></div></header>
+<figure class="diagram" id="funds-original" title="课堂截图 04:50 · 再看右边的合作消息"><img src="assets/screen/cs336-19-t0290.webp" width="1920" height="1080" alt="04:50 课堂截图：再看右边的合作消息。GPU infrastructure investment" /></figure>
+<span lang="en">GPU infrastructure investment</span><div><span>课堂截图</span><a class="recording-time" href="https://www.youtube.com/watch?v=9EEm4iMAF5s&amp;t=290" title="从 04:50 打开原片（新标签页，原站可能有声音）" aria-label="从 04:50 打开原片（新标签页，原站可能有声音）"><time>04:50</time></a></div></header>
 <div>
 <h4 id="funds-title">再看右边的合作消息</h4>
 <p>右侧出现 HUMAIN 与 NVIDIA 的合作标题。讲者借它谈国家和主权财富基金也在关注这类基础设施。</p>
@@ -256,8 +255,8 @@ main > .max-w-prose:has(.rag-ppt) {max-width:54rem}
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="dag-original" title="课堂画面 · 预览抽样 05:10 · 模型图还没有规定机器怎样跑"><img src="assets/slides.local/t0310.webp" width="320" height="180" alt="05:10 课堂预览：模型图还没有规定机器怎样跑。Models as graphs of operations" /></figure>
-<span lang="en">Models as graphs of operations</span><div><span>课堂画面 · 预览抽样</span><a href="https://www.youtube.com/watch?v=9EEm4iMAF5s&amp;t=310" title="从 05:10 打开 Stanford Online 原片（新标签页）">05:10</a></div></header>
+<figure class="diagram" id="dag-original" title="课堂截图 05:10 · 模型图还没有规定机器怎样跑"><img src="assets/screen/cs336-19-t0310.webp" width="1920" height="1080" alt="05:10 课堂截图：模型图还没有规定机器怎样跑。Models as graphs of operations" /></figure>
+<span lang="en">Models as graphs of operations</span><div><span>课堂截图</span><a class="recording-time" href="https://www.youtube.com/watch?v=9EEm4iMAF5s&amp;t=310" title="从 05:10 打开原片（新标签页，原站可能有声音）" aria-label="从 05:10 打开原片（新标签页，原站可能有声音）"><time>05:10</time></a></div></header>
 <div>
 <h4 id="dag-title">模型图还没有规定机器怎样跑</h4>
 <p>左边的方块和线给出运算与先后关系。先知道谁需要谁的结果，才谈得上把它安排到设备上。</p>
@@ -272,8 +271,8 @@ main > .max-w-prose:has(.rag-ppt) {max-width:54rem}
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="mapping-original" title="课堂画面 · 预览抽样 05:50 · 右边加上了从程序到硬件的一步"><img src="assets/slides.local/t0350.webp" width="320" height="180" alt="05:50 课堂预览：右边加上了从程序到硬件的一步。Inference engines and GPU kernels" /></figure>
-<span lang="en">Inference engines and GPU kernels</span><div><span>课堂画面 · 预览抽样</span><a href="https://www.youtube.com/watch?v=9EEm4iMAF5s&amp;t=350" title="从 05:50 打开 Stanford Online 原片（新标签页）">05:50</a></div></header>
+<figure class="diagram" id="mapping-original" title="课堂截图 05:50 · 右边加上了从程序到硬件的一步"><img src="assets/screen/cs336-19-t0350.webp" width="1920" height="1080" alt="05:50 课堂截图：右边加上了从程序到硬件的一步。Inference engines and GPU kernels" /></figure>
+<span lang="en">Inference engines and GPU kernels</span><div><span>课堂截图</span><a class="recording-time" href="https://www.youtube.com/watch?v=9EEm4iMAF5s&amp;t=350" title="从 05:50 打开原片（新标签页，原站可能有声音）" aria-label="从 05:50 打开原片（新标签页，原站可能有声音）"><time>05:50</time></a></div></header>
 <div>
 <h4 id="mapping-title">右边加上了从程序到硬件的一步</h4>
 <p>同一张模型图可以映射成不同的计算安排。这里的箭头往右，后半讲还要反过来问：了解硬件之后，要不要改模型本身？</p>
@@ -290,8 +289,8 @@ main > .max-w-prose:has(.rag-ppt) {max-width:54rem}
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="theme-original" title="课堂画面 · 预览抽样 06:10 · 不止是把现有程序写快一点"><img src="assets/slides.local/t0370.webp" width="320" height="180" alt="06:10 课堂预览：不止是把现有程序写快一点。Full-stack innovation" /></figure>
-<span lang="en">Full-stack innovation</span><div><span>课堂画面 · 预览抽样</span><a href="https://www.youtube.com/watch?v=9EEm4iMAF5s&amp;t=370" title="从 06:10 打开 Stanford Online 原片（新标签页）">06:10</a></div></header>
+<figure class="diagram" id="theme-original" title="课堂截图 06:10 · 不止是把现有程序写快一点"><img src="assets/screen/cs336-19-t0370.webp" width="1920" height="1080" alt="06:10 课堂截图：不止是把现有程序写快一点。Full-stack innovation" /></figure>
+<span lang="en">Full-stack innovation</span><div><span>课堂截图</span><a class="recording-time" href="https://www.youtube.com/watch?v=9EEm4iMAF5s&amp;t=370" title="从 06:10 打开原片（新标签页，原站可能有声音）" aria-label="从 06:10 打开原片（新标签页，原站可能有声音）"><time>06:10</time></a></div></header>
 <div>
 <h4 id="theme-title">不止是把现有程序写快一点</h4>
 <p>黑底提要把推理、GPU 内核和算法连在一起。后面三个例子分别改了请求的去处、运算的先后和参数的使用次数。</p>
@@ -306,8 +305,8 @@ main > .max-w-prose:has(.rag-ppt) {max-width:54rem}
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="agenda-original" title="课堂画面 · 预览抽样 06:30 · 沿着三张缩略图从左往右读"><img src="assets/slides.local/t0390.webp" width="320" height="180" alt="06:30 课堂预览：沿着三张缩略图从左往右读。In this talk" /></figure>
-<span lang="en">In this talk</span><div><span>课堂画面 · 预览抽样</span><a href="https://www.youtube.com/watch?v=9EEm4iMAF5s&amp;t=390" title="从 06:30 打开 Stanford Online 原片（新标签页）">06:30</a></div></header>
+<figure class="diagram" id="agenda-original" title="课堂截图 06:30 · 沿着三张缩略图从左往右读"><img src="assets/screen/cs336-19-t0390.webp" width="1920" height="1080" alt="06:30 课堂截图：沿着三张缩略图从左往右读。In this talk" /></figure>
+<span lang="en">In this talk</span><div><span>课堂截图</span><a class="recording-time" href="https://www.youtube.com/watch?v=9EEm4iMAF5s&amp;t=390" title="从 06:30 打开原片（新标签页，原站可能有声音）" aria-label="从 06:30 打开原片（新标签页，原站可能有声音）"><time>06:30</time></a></div></header>
 <div>
 <h4 id="agenda-title">沿着三张缩略图从左往右读</h4>
 <p>左边沿请求走，中间把解码放到 GPU 的时间轴上，右边把表示送回同一组层。后面致谢时还会看到这三幅图。</p>
@@ -324,8 +323,8 @@ main > .max-w-prose:has(.rag-ppt) {max-width:54rem}
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="cloud-original" title="课堂画面 · 预览抽样 07:00 · 训练出来的权重还要接上推理服务"><img src="assets/slides.local/t0420.webp" width="320" height="180" alt="07:00 课堂预览：训练出来的权重还要接上推理服务。The AI Native Cloud" /></figure>
-<span lang="en">The AI Native Cloud</span><div><span>课堂画面 · 预览抽样</span><a href="https://www.youtube.com/watch?v=9EEm4iMAF5s&amp;t=420" title="从 07:00 打开 Stanford Online 原片（新标签页）">07:00</a></div></header>
+<figure class="diagram" id="cloud-original" title="课堂截图 07:00 · 训练出来的权重还要接上推理服务"><img src="assets/screen/cs336-19-t0420.webp" width="1920" height="1080" alt="07:00 课堂截图：训练出来的权重还要接上推理服务。The AI Native Cloud" /></figure>
+<span lang="en">The AI Native Cloud</span><div><span>课堂截图</span><a class="recording-time" href="https://www.youtube.com/watch?v=9EEm4iMAF5s&amp;t=420" title="从 07:00 打开原片（新标签页，原站可能有声音）" aria-label="从 07:00 打开原片（新标签页，原站可能有声音）"><time>07:00</time></a></div></header>
 <div>
 <h4 id="cloud-title">训练出来的权重还要接上推理服务</h4>
 <p>左边按算力和存储、模型、服务来分。中间的连线把训练和微调接到推理，右边才是应用和智能体。</p>
@@ -338,8 +337,8 @@ main > .max-w-prose:has(.rag-ppt) {max-width:54rem}
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="team-original" title="课堂画面 · 预览抽样 07:20 · 先是一小组研究人员"><img src="assets/slides.local/t0440.webp" width="320" height="180" alt="07:20 课堂预览：先是一小组研究人员。Research experience" /></figure>
-<span lang="en">Research experience</span><div><span>课堂画面 · 预览抽样</span><a href="https://www.youtube.com/watch?v=9EEm4iMAF5s&amp;t=440" title="从 07:20 打开 Stanford Online 原片（新标签页）">07:20</a></div></header>
+<figure class="diagram" id="team-original" title="课堂截图 07:20 · 先是一小组研究人员"><img src="assets/screen/cs336-19-t0440.webp" width="1920" height="1080" alt="07:20 课堂截图：先是一小组研究人员。Research experience" /></figure>
+<span lang="en">Research experience</span><div><span>课堂截图</span><a class="recording-time" href="https://www.youtube.com/watch?v=9EEm4iMAF5s&amp;t=440" title="从 07:20 打开原片（新标签页，原站可能有声音）" aria-label="从 07:20 打开原片（新标签页，原站可能有声音）"><time>07:20</time></a></div></header>
 <div>
 <h4 id="team-title">先是一小组研究人员</h4>
 <p>这张图用人物介绍团队的研究背景。讲者说 Percy 也在屏幕上，并提醒大家未必看得到他的鼠标。</p>
@@ -354,8 +353,8 @@ main > .max-w-prose:has(.rag-ppt) {max-width:54rem}
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="research-original" title="课堂画面 · 预览抽样 07:30 · 原来的几行照片扩成一整屏"><img src="assets/slides.local/t0450.webp" width="320" height="180" alt="07:30 课堂预览：原来的几行照片扩成一整屏。Research community" /></figure>
-<span lang="en">Research community</span><div><span>课堂画面 · 预览抽样</span><a href="https://www.youtube.com/watch?v=9EEm4iMAF5s&amp;t=450" title="从 07:30 打开 Stanford Online 原片（新标签页）">07:30</a></div></header>
+<figure class="diagram" id="research-original" title="课堂截图 07:30 · 原来的几行照片扩成一整屏"><img src="assets/screen/cs336-19-t0450.webp" width="1920" height="1080" alt="07:30 课堂截图：原来的几行照片扩成一整屏。Research community" /></figure>
+<span lang="en">Research community</span><div><span>课堂截图</span><a class="recording-time" href="https://www.youtube.com/watch?v=9EEm4iMAF5s&amp;t=450" title="从 07:30 打开原片（新标签页，原站可能有声音）" aria-label="从 07:30 打开原片（新标签页，原站可能有声音）"><time>07:30</time></a></div></header>
 <div>
 <h4 id="research-title">原来的几行照片扩成一整屏</h4>
 <p>照片墙把前面的介绍扩展开来。它不是后面每一项工作的作者名单；具体工作要按各自署名来看。</p>
@@ -374,8 +373,8 @@ main > .max-w-prose:has(.rag-ppt) {max-width:54rem}
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="token-life-original" title="课堂画面 · 预览抽样 07:40 · 先跟着一次请求走"><img src="assets/slides.local/t0460.webp" width="320" height="180" alt="07:40 课堂预览：先跟着一次请求走。Lifetime of a Token" /></figure>
-<span lang="en">Lifetime of a Token</span><div><span>课堂画面 · 预览抽样</span><a href="https://www.youtube.com/watch?v=9EEm4iMAF5s&amp;t=460" title="从 07:40 打开 Stanford Online 原片（新标签页）">07:40</a></div></header>
+<figure class="diagram" id="token-life-original" title="课堂截图 07:40 · 先跟着一次请求走"><img src="assets/screen/cs336-19-t0460.webp" width="1920" height="1080" alt="07:40 课堂截图：先跟着一次请求走。Lifetime of a Token" /></figure>
+<span lang="en">Lifetime of a Token</span><div><span>课堂截图</span><a class="recording-time" href="https://www.youtube.com/watch?v=9EEm4iMAF5s&amp;t=460" title="从 07:40 打开原片（新标签页，原站可能有声音）" aria-label="从 07:40 打开原片（新标签页，原站可能有声音）"><time>07:40</time></a></div></header>
 <div>
 <h4 id="token-life-title">先跟着一次请求走</h4>
 <p>这一段转向推理服务。后面会先看到从左到右的总流程，再分别放大调度、缓存和执行。</p>
@@ -390,8 +389,8 @@ main > .max-w-prose:has(.rag-ppt) {max-width:54rem}
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="warning-original" title="课堂画面 · 预览抽样 08:00 · 讲者自己提醒：不要照抄小字"><img src="assets/slides.local/t0480.webp" width="320" height="180" alt="08:00 课堂预览：讲者自己提醒：不要照抄小字。AI-generated illustrations" /></figure>
-<span lang="en">AI-generated illustrations</span><div><span>课堂画面 · 预览抽样</span><a href="https://www.youtube.com/watch?v=9EEm4iMAF5s&amp;t=480" title="从 08:00 打开 Stanford Online 原片（新标签页）">08:00</a></div></header>
+<figure class="diagram" id="warning-original" title="课堂截图 08:00 · 讲者自己提醒：不要照抄小字"><img src="assets/screen/cs336-19-t0480.webp" width="1920" height="1080" alt="08:00 课堂截图：讲者自己提醒：不要照抄小字。AI-generated illustrations" /></figure>
+<span lang="en">AI-generated illustrations</span><div><span>课堂截图</span><a class="recording-time" href="https://www.youtube.com/watch?v=9EEm4iMAF5s&amp;t=480" title="从 08:00 打开原片（新标签页，原站可能有声音）" aria-label="从 08:00 打开原片（新标签页，原站可能有声音）"><time>08:00</time></a></div></header>
 <div>
 <h4 id="warning-title">讲者自己提醒：不要照抄小字</h4>
 <p>下面几张示意图适合认流程和问题。图中标签、数字和连线都可能出错，不能当作真实运行记录。</p>
@@ -408,8 +407,8 @@ main > .max-w-prose:has(.rag-ppt) {max-width:54rem}
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="engine-original" title="课堂画面 · 预览抽样 08:20 · 从左边进来，沿彩色主线找到输出"><img src="assets/slides.local/t0500.webp" width="320" height="180" alt="08:20 课堂预览：从左边进来，沿彩色主线找到输出。Inside an inference engine" /></figure>
-<span lang="en">Inside an inference engine</span><div><span>课堂画面 · 预览抽样</span><a href="https://www.youtube.com/watch?v=9EEm4iMAF5s&amp;t=500" title="从 08:20 打开 Stanford Online 原片（新标签页）">08:20</a></div></header>
+<figure class="diagram" id="engine-original" title="课堂截图 08:20 · 从左边进来，沿彩色主线找到输出"><img src="assets/screen/cs336-19-t0500.webp" width="1920" height="1080" alt="08:20 课堂截图：从左边进来，沿彩色主线找到输出。Inside an inference engine" /></figure>
+<span lang="en">Inside an inference engine</span><div><span>课堂截图</span><a class="recording-time" href="https://www.youtube.com/watch?v=9EEm4iMAF5s&amp;t=500" title="从 08:20 打开原片（新标签页，原站可能有声音）" aria-label="从 08:20 打开原片（新标签页，原站可能有声音）"><time>08:20</time></a></div></header>
 <div>
 <h4 id="engine-title">从左边进来，沿彩色主线找到输出</h4>
 <p>先调度，查可复用的 KV，再执行尚缺的部分、产生预测，最后返回词元。旁边分出的支路提醒你，设备怎么分和发生故障怎么办，也是服务的一部分。</p>
@@ -430,8 +429,8 @@ main > .max-w-prose:has(.rag-ppt) {max-width:54rem}
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="workloads-original" title="课堂画面 · 预览抽样 09:40 · 左边问用户怎样来，右边问我们答应多快"><img src="assets/slides.local/t0580.webp" width="320" height="180" alt="09:40 课堂预览：左边问用户怎样来，右边问我们答应多快。Workload and service targets" /></figure>
-<span lang="en">Workload and service targets</span><div><span>课堂画面 · 预览抽样</span><a href="https://www.youtube.com/watch?v=9EEm4iMAF5s&amp;t=580" title="从 09:40 打开 Stanford Online 原片（新标签页）">09:40</a></div></header>
+<figure class="diagram" id="workloads-original" title="课堂截图 09:40 · 左边问用户怎样来，右边问我们答应多快"><img src="assets/screen/cs336-19-t0580.webp" width="1920" height="1080" alt="09:40 课堂截图：左边问用户怎样来，右边问我们答应多快。Workload and service targets" /></figure>
+<span lang="en">Workload and service targets</span><div><span>课堂截图</span><a class="recording-time" href="https://www.youtube.com/watch?v=9EEm4iMAF5s&amp;t=580" title="从 09:40 打开原片（新标签页，原站可能有声音）" aria-label="从 09:40 打开原片（新标签页，原站可能有声音）"><time>09:40</time></a></div></header>
 <div>
 <h4 id="workloads-title">左边问用户怎样来，右边问我们答应多快</h4>
 <p>从上到下看输入输出长度、会话轮数和轮间间隔。右侧分别关心首词等待、相邻词的间隔和单卡能接的请求数；框中的目标是图例，不是这台服务的实测成绩。</p>
@@ -466,8 +465,8 @@ main > .max-w-prose:has(.rag-ppt) {max-width:54rem}
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="request-original" title="课堂画面 · 预览抽样 13:50 · 顺着箭头读到中间那个圈"><img src="assets/slides.local/t0830.webp" width="320" height="180" alt="13:50 课堂预览：顺着箭头读到中间那个圈。From request to token" /></figure>
-<span lang="en">From request to token</span><div><span>课堂画面 · 预览抽样</span><a href="https://www.youtube.com/watch?v=9EEm4iMAF5s&amp;t=830" title="从 13:50 打开 Stanford Online 原片（新标签页）">13:50</a></div></header>
+<figure class="diagram" id="request-original" title="课堂截图 13:50 · 顺着箭头读到中间那个圈"><img src="assets/screen/cs336-19-t0830.webp" width="1920" height="1080" alt="13:50 课堂截图：顺着箭头读到中间那个圈。From request to token" /></figure>
+<span lang="en">From request to token</span><div><span>课堂截图</span><a class="recording-time" href="https://www.youtube.com/watch?v=9EEm4iMAF5s&amp;t=830" title="从 13:50 打开原片（新标签页，原站可能有声音）" aria-label="从 13:50 打开原片（新标签页，原站可能有声音）"><time>13:50</time></a></div></header>
 <div>
 <h4 id="request-title">顺着箭头读到中间那个圈</h4>
 <p>分词和调度之后是预填；解码处有回路，新产生的词元会成为下一次输入。输出还要转回字符串，才能流式交给用户。</p>
@@ -496,8 +495,8 @@ main > .max-w-prose:has(.rag-ppt) {max-width:54rem}
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="batch-original" title="课堂画面 · 预览抽样 16:20 · 先盯蓝条，再找第四步的橙条"><img src="assets/slides.local/t0980.webp" width="320" height="180" alt="16:20 课堂预览：先盯蓝条，再找第四步的橙条。Continuous batching" /></figure>
-<span lang="en">Continuous batching</span><div><span>课堂画面 · 预览抽样</span><a href="https://www.youtube.com/watch?v=9EEm4iMAF5s&amp;t=980" title="从 16:20 打开 Stanford Online 原片（新标签页）">16:20</a></div></header>
+<figure class="diagram" id="batch-original" title="课堂截图 16:20 · 先盯蓝条，再找第四步的橙条"><img src="assets/screen/cs336-19-t0980.webp" width="1920" height="1080" alt="16:20 课堂截图：先盯蓝条，再找第四步的橙条。Continuous batching" /></figure>
+<span lang="en">Continuous batching</span><div><span>课堂截图</span><a class="recording-time" href="https://www.youtube.com/watch?v=9EEm4iMAF5s&amp;t=980" title="从 16:20 打开原片（新标签页，原站可能有声音）" aria-label="从 16:20 打开原片（新标签页，原站可能有声音）"><time>16:20</time></a></div></header>
 <div>
 <h4 id="batch-title">先盯蓝条，再找第四步的橙条</h4>
 <p>蓝色长任务跨过多步，短任务退出后别的请求能补位。到第四步橙色长任务想进来，能否开工还要看剩余显存；一行是一轮调度，不是每条横杠都代表相同的秒数。</p>
@@ -516,8 +515,8 @@ main > .max-w-prose:has(.rag-ppt) {max-width:54rem}
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="prefix-original" title="课堂画面 · 预览抽样 18:10 · 从树根往下走，在哪儿分叉就在哪儿停"><img src="assets/slides.local/t1090.webp" width="320" height="180" alt="18:10 课堂预览：从树根往下走，在哪儿分叉就在哪儿停。KV cache · radix tree" /></figure>
-<span lang="en">KV cache · radix tree</span><div><span>课堂画面 · 预览抽样</span><a href="https://www.youtube.com/watch?v=9EEm4iMAF5s&amp;t=1090" title="从 18:10 打开 Stanford Online 原片（新标签页）">18:10</a></div></header>
+<figure class="diagram" id="prefix-original" title="课堂截图 18:10 · 从树根往下走，在哪儿分叉就在哪儿停"><img src="assets/screen/cs336-19-t1090.webp" width="1920" height="1080" alt="18:10 课堂截图：从树根往下走，在哪儿分叉就在哪儿停。KV cache · radix tree" /></figure>
+<span lang="en">KV cache · radix tree</span><div><span>课堂截图</span><a class="recording-time" href="https://www.youtube.com/watch?v=9EEm4iMAF5s&amp;t=1090" title="从 18:10 打开原片（新标签页，原站可能有声音）" aria-label="从 18:10 打开原片（新标签页，原站可能有声音）"><time>18:10</time></a></div></header>
 <div>
 <h4 id="prefix-title">从树根往下走，在哪儿分叉就在哪儿停</h4>
 <p>上面的共享路径可以接向不同会话。新请求要从头连续匹配；两条路径分开后，即便后面又出现相同的词，也不能凭这个词把两条历史接起来。</p>
@@ -538,8 +537,8 @@ main > .max-w-prose:has(.rag-ppt) {max-width:54rem}
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="parallel-original" title="课堂画面 · 预览抽样 19:00 · 左边切同一张表，右边沿路由找专家"><img src="assets/slides.local/t1140.webp" width="320" height="180" alt="19:00 课堂预览：左边切同一张表，右边沿路由找专家。Tensor parallel and expert parallel" /></figure>
-<span lang="en">Tensor parallel and expert parallel</span><div><span>课堂画面 · 预览抽样</span><a href="https://www.youtube.com/watch?v=9EEm4iMAF5s&amp;t=1140" title="从 19:00 打开 Stanford Online 原片（新标签页）">19:00</a></div></header>
+<figure class="diagram" id="parallel-original" title="课堂截图 19:00 · 左边切同一张表，右边沿路由找专家"><img src="assets/screen/cs336-19-t1140.webp" width="1920" height="1080" alt="19:00 课堂截图：左边切同一张表，右边沿路由找专家。Tensor parallel and expert parallel" /></figure>
+<span lang="en">Tensor parallel and expert parallel</span><div><span>课堂截图</span><a class="recording-time" href="https://www.youtube.com/watch?v=9EEm4iMAF5s&amp;t=1140" title="从 19:00 打开原片（新标签页，原站可能有声音）" aria-label="从 19:00 打开原片（新标签页，原站可能有声音）"><time>19:00</time></a></div></header>
 <div>
 <h4 id="parallel-title">左边切同一张表，右边沿路由找专家</h4>
 <p>左图几张卡各拿一片，合起来完成一次运算。右图是按词元选专家；某个词元需要的专家可能在别的卡上，因此要移动数据。</p>
@@ -558,8 +557,8 @@ main > .max-w-prose:has(.rag-ppt) {max-width:54rem}
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="pd-original" title="课堂画面 · 预览抽样 20:00 · 橙色做预填，蓝色接着写"><img src="assets/slides.local/t1200.webp" width="320" height="180" alt="20:00 课堂预览：橙色做预填，蓝色接着写。Prefill and decode disaggregation" /></figure>
-<span lang="en">Prefill and decode disaggregation</span><div><span>课堂画面 · 预览抽样</span><a href="https://www.youtube.com/watch?v=9EEm4iMAF5s&amp;t=1200" title="从 20:00 打开 Stanford Online 原片（新标签页）">20:00</a></div></header>
+<figure class="diagram" id="pd-original" title="课堂截图 20:00 · 橙色做预填，蓝色接着写"><img src="assets/screen/cs336-19-t1200.webp" width="1920" height="1080" alt="20:00 课堂截图：橙色做预填，蓝色接着写。Prefill and decode disaggregation" /></figure>
+<span lang="en">Prefill and decode disaggregation</span><div><span>课堂截图</span><a class="recording-time" href="https://www.youtube.com/watch?v=9EEm4iMAF5s&amp;t=1200" title="从 20:00 打开原片（新标签页，原站可能有声音）" aria-label="从 20:00 打开原片（新标签页，原站可能有声音）"><time>20:00</time></a></div></header>
 <div>
 <h4 id="pd-title">橙色做预填，蓝色接着写</h4>
 <p>左右两组能分别安排并行方式。中间的连线很重要：右侧继续生成之前必须拿到能接上这段历史的状态。</p>
@@ -582,8 +581,8 @@ main > .max-w-prose:has(.rag-ppt) {max-width:54rem}
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="bugs-original" title="课堂画面 · 预览抽样 22:00 · 把三幅异常曲线当作排查入口"><img src="assets/slides.local/t1320.webp" width="320" height="180" alt="22:00 课堂预览：把三幅异常曲线当作排查入口。Production debugging" /></figure>
-<span lang="en">Production debugging</span><div><span>课堂画面 · 预览抽样</span><a href="https://www.youtube.com/watch?v=9EEm4iMAF5s&amp;t=1320" title="从 22:00 打开 Stanford Online 原片（新标签页）">22:00</a></div></header>
+<figure class="diagram" id="bugs-original" title="课堂截图 22:00 · 把三幅异常曲线当作排查入口"><img src="assets/screen/cs336-19-t1320.webp" width="1920" height="1080" alt="22:00 课堂截图：把三幅异常曲线当作排查入口。Production debugging" /></figure>
+<span lang="en">Production debugging</span><div><span>课堂截图</span><a class="recording-time" href="https://www.youtube.com/watch?v=9EEm4iMAF5s&amp;t=1320" title="从 22:00 打开原片（新标签页，原站可能有声音）" aria-label="从 22:00 打开原片（新标签页，原站可能有声音）"><time>22:00</time></a></div></header>
 <div>
 <h4 id="bugs-title">把三幅异常曲线当作排查入口</h4>
 <p>左边有突然下探，中间是高尖峰，右边在分布外多出一处异常。要查的是无效数、异常长的输出、意外词元这三条线索；这是示意，不是三份生产日志。</p>
@@ -620,8 +619,8 @@ main > .max-w-prose:has(.rag-ppt) {max-width:54rem}
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="tier-original" title="课堂画面 · 预览抽样 25:30 · 向下腾地方，向上把状态取回来"><img src="assets/slides.local/t1530.webp" width="320" height="180" alt="25:30 课堂预览：向下腾地方，向上把状态取回来。KV cache · offload, prefetch, share" /></figure>
-<span lang="en">KV cache · offload, prefetch, share</span><div><span>课堂画面 · 预览抽样</span><a href="https://www.youtube.com/watch?v=9EEm4iMAF5s&amp;t=1530" title="从 25:30 打开 Stanford Online 原片（新标签页）">25:30</a></div></header>
+<figure class="diagram" id="tier-original" title="课堂截图 25:30 · 向下腾地方，向上把状态取回来"><img src="assets/screen/cs336-19-t1530.webp" width="1920" height="1080" alt="25:30 课堂截图：向下腾地方，向上把状态取回来。KV cache · offload, prefetch, share" /></figure>
+<span lang="en">KV cache · offload, prefetch, share</span><div><span>课堂截图</span><a class="recording-time" href="https://www.youtube.com/watch?v=9EEm4iMAF5s&amp;t=1530" title="从 25:30 打开原片（新标签页，原站可能有声音）" aria-label="从 25:30 打开原片（新标签页，原站可能有声音）"><time>25:30</time></a></div></header>
 <div>
 <h4 id="tier-title">向下腾地方，向上把状态取回来</h4>
 <p>左边从 GPU 经主机内存到固态盘，反向箭头是取回或预取。中间还有排队的请求，右边是预填节点。字典里查得到，不代表执行它的卡已经能读。</p>
@@ -660,8 +659,8 @@ Blackwell 这一代有 NVL72，把 72 张 GPU 用很快的互连放在一起。�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="failure-original" title="课堂画面 · 预览抽样 30:00 · 上半看分发，下半看一个节点失效"><img src="assets/slides.local/t1800.webp" width="320" height="180" alt="30:00 课堂预览：上半看分发，下半看一个节点失效。Wide EP · fault tolerance on NVL72" /></figure>
-<span lang="en">Wide EP · fault tolerance on NVL72</span><div><span>课堂画面 · 预览抽样</span><a href="https://www.youtube.com/watch?v=9EEm4iMAF5s&amp;t=1800" title="从 30:00 打开 Stanford Online 原片（新标签页）">30:00</a></div></header>
+<figure class="diagram" id="failure-original" title="课堂截图 30:00 · 上半看分发，下半看一个节点失效"><img src="assets/screen/cs336-19-t1800.webp" width="1920" height="1080" alt="30:00 课堂截图：上半看分发，下半看一个节点失效。Wide EP · fault tolerance on NVL72" /></figure>
+<span lang="en">Wide EP · fault tolerance on NVL72</span><div><span>课堂截图</span><a class="recording-time" href="https://www.youtube.com/watch?v=9EEm4iMAF5s&amp;t=1800" title="从 30:00 打开原片（新标签页，原站可能有声音）" aria-label="从 30:00 打开原片（新标签页，原站可能有声音）"><time>30:00</time></a></div></header>
 <div>
 <h4 id="failure-title">上半看分发，下半看一个节点失效</h4>
 <p>上边许多连线把词元送到分布在各处的专家。下面有一组被红叉划掉。图上画了受影响的路径，但没有证明重分配、重放或恢复一定成功。</p>
@@ -682,8 +681,8 @@ Blackwell 这一代有 NVL72，把 72 张 GPU 用很快的互连放在一起。�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="long-context-original" title="课堂画面 · 预览抽样 31:20 · 横向分开的是同一条长输入"><img src="assets/slides.local/t1880.webp" width="320" height="180" alt="31:20 课堂预览：横向分开的是同一条长输入。Context parallelism" /></figure>
-<span lang="en">Context parallelism</span><div><span>课堂画面 · 预览抽样</span><a href="https://www.youtube.com/watch?v=9EEm4iMAF5s&amp;t=1880" title="从 31:20 打开 Stanford Online 原片（新标签页）">31:20</a></div></header>
+<figure class="diagram" id="long-context-original" title="课堂截图 31:20 · 横向分开的是同一条长输入"><img src="assets/screen/cs336-19-t1880.webp" width="1920" height="1080" alt="31:20 课堂截图：横向分开的是同一条长输入。Context parallelism" /></figure>
+<span lang="en">Context parallelism</span><div><span>课堂截图</span><a class="recording-time" href="https://www.youtube.com/watch?v=9EEm4iMAF5s&amp;t=1880" title="从 31:20 打开原片（新标签页，原站可能有声音）" aria-label="从 31:20 打开原片（新标签页，原站可能有声音）"><time>31:20</time></a></div></header>
 <div>
 <h4 id="long-context-title">横向分开的是同一条长输入</h4>
 <p>不同颜色的区段落到不同设备，每张卡只握有一部分历史。段与段之间仍可能要交换信息，不能当成几份互不相干的请求。</p>
@@ -700,8 +699,8 @@ Blackwell 这一代有 NVL72，把 72 张 GPU 用很快的互连放在一起。�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="switch-original" title="课堂画面 · 预览抽样 31:30 · 先在执行模型之前做决定"><img src="assets/slides.local/t1890.webp" width="320" height="180" alt="31:30 课堂预览：先在执行模型之前做决定。Optimization at the systems level" /></figure>
-<span lang="en">Optimization at the systems level</span><div><span>课堂画面 · 预览抽样</span><a href="https://www.youtube.com/watch?v=9EEm4iMAF5s&amp;t=1890" title="从 31:30 打开 Stanford Online 原片（新标签页）">31:30</a></div></header>
+<figure class="diagram" id="switch-original" title="课堂截图 31:30 · 先在执行模型之前做决定"><img src="assets/screen/cs336-19-t1890.webp" width="1920" height="1080" alt="31:30 课堂截图：先在执行模型之前做决定。Optimization at the systems level" /></figure>
+<span lang="en">Optimization at the systems level</span><div><span>课堂截图</span><a class="recording-time" href="https://www.youtube.com/watch?v=9EEm4iMAF5s&amp;t=1890" title="从 31:30 打开原片（新标签页，原站可能有声音）" aria-label="从 31:30 打开原片（新标签页，原站可能有声音）"><time>31:30</time></a></div></header>
 <div>
 <h4 id="switch-title">先在执行模型之前做决定</h4>
 <p>这一页从各张卡怎么分工，转回系统入口。下面改变的是新请求交给谁，不是改权重或换一种注意力。</p>
@@ -718,8 +717,8 @@ Blackwell 这一代有 NVL72，把 72 张 GPU 用很快的互连放在一起。�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="cpd-original" title="课堂画面 · 预览抽样 32:00 · 路由器下面有两种预填资源"><img src="assets/slides.local/t1920.webp" width="320" height="180" alt="32:00 课堂预览：路由器下面有两种预填资源。Cache-aware prefill–decode disaggregation" /></figure>
-<span lang="en">Cache-aware prefill–decode disaggregation</span><div><span>课堂画面 · 预览抽样</span><a href="https://www.youtube.com/watch?v=9EEm4iMAF5s&amp;t=1920" title="从 32:00 打开 Stanford Online 原片（新标签页）">32:00</a></div></header>
+<figure class="diagram" id="cpd-original" title="课堂截图 32:00 · 路由器下面有两种预填资源"><img src="assets/screen/cs336-19-t1920.webp" width="1920" height="1080" alt="32:00 课堂截图：路由器下面有两种预填资源。Cache-aware prefill–decode disaggregation" /></figure>
+<span lang="en">Cache-aware prefill–decode disaggregation</span><div><span>课堂截图</span><a class="recording-time" href="https://www.youtube.com/watch?v=9EEm4iMAF5s&amp;t=1920" title="从 32:00 打开原片（新标签页，原站可能有声音）" aria-label="从 32:00 打开原片（新标签页，原站可能有声音）"><time>32:00</time></a></div></header>
 <div>
 <h4 id="cpd-title">路由器下面有两种预填资源</h4>
 <p>左边是复用很少的冷请求，中间接可以接着算的热请求，右边另有解码节点。下面的分布式缓存让不同节点有机会使用同一段已算出的状态。</p>
@@ -740,11 +739,11 @@ Blackwell 这一代有 NVL72，把 72 张 GPU 用很快的互连放在一起。�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="cpd-result-original" title="课堂画面 · 预览抽样 33:30 · 每组里比较灰柱和橙红柱"><img src="assets/slides.local/t2010.webp" width="320" height="180" alt="33:30 课堂预览：每组里比较灰柱和橙红柱。CPD · long-context serving" /></figure>
-<span lang="en">CPD · long-context serving</span><div><span>课堂画面 · 预览抽样</span><a href="https://www.youtube.com/watch?v=9EEm4iMAF5s&amp;t=2010" title="从 33:30 打开 Stanford Online 原片（新标签页）">33:30</a></div></header>
+<figure class="diagram" id="cpd-result-original" title="课堂截图 33:30 · 每组里比较灰柱和橙红柱"><img src="assets/screen/cs336-19-t2010.webp" width="1920" height="1080" alt="33:30 课堂截图：每组里比较灰柱和橙红柱。CPD · long-context serving" /></figure>
+<span lang="en">CPD · long-context serving</span><div><span>课堂截图</span><a class="recording-time" href="https://www.youtube.com/watch?v=9EEm4iMAF5s&amp;t=2010" title="从 33:30 打开原片（新标签页，原站可能有声音）" aria-label="从 33:30 打开原片（新标签页，原站可能有声音）"><time>33:30</time></a></div></header>
 <div>
 <h4 id="cpd-result-title">每组里比较灰柱和橙红柱</h4>
-<p>两个配置里，新方案的柱都更高。标题给的是最高改善幅度；图上小字不足以读出每根柱的精确数值。不能把四成解释为每位用户都少等四成。</p>
+<p>纵轴是每秒处理的请求数（QPS）。左组把 2P1D 和 CPD 1D 对比，图上标出快 40%；右组比较 2P2D 和 CPD 2D，标出快 35%。这是两组吞吐量的比较，不能解释成每位用户都少等四成。</p>
 </div>
 </div>
 </div>
@@ -762,8 +761,8 @@ Blackwell 这一代有 NVL72，把 72 张 GPU 用很快的互连放在一起。�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="mega-original" title="课堂画面 · 预览抽样 34:10 · 这一次，放大的是解码那一圈"><img src="assets/slides.local/t2050.webp" width="320" height="180" alt="34:10 课堂预览：这一次，放大的是解码那一圈。Fast LLM decode with megakernels" /></figure>
-<span lang="en">Fast LLM decode with megakernels</span><div><span>课堂画面 · 预览抽样</span><a href="https://www.youtube.com/watch?v=9EEm4iMAF5s&amp;t=2050" title="从 34:10 打开 Stanford Online 原片（新标签页）">34:10</a></div></header>
+<figure class="diagram" id="mega-original" title="课堂截图 34:10 · 这一次，放大的是解码那一圈"><img src="assets/screen/cs336-19-t2050.webp" width="1920" height="1080" alt="34:10 课堂截图：这一次，放大的是解码那一圈。Fast LLM decode with megakernels" /></figure>
+<span lang="en">Fast LLM decode with megakernels</span><div><span>课堂截图</span><a class="recording-time" href="https://www.youtube.com/watch?v=9EEm4iMAF5s&amp;t=2050" title="从 34:10 打开原片（新标签页，原站可能有声音）" aria-label="从 34:10 打开原片（新标签页，原站可能有声音）"><time>34:10</time></a></div></header>
 <div>
 <h4 id="mega-title">这一次，放大的是解码那一圈</h4>
 <p>前面看许多请求怎样共享机器。现在沿一条请求往下，看看为生成下一个词，各个计算单元究竟在等什么。</p>
@@ -780,11 +779,25 @@ Blackwell 这一代有 NVL72，把 72 张 GPU 用很快的互连放在一起。�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="one-word-original" title="课堂画面 · 预览抽样 34:40 · 先只有一小截开头"><img src="assets/slides.local/t2080.webp" width="320" height="180" alt="34:40 课堂预览：先只有一小截开头。One token at a time" /></figure>
-<span lang="en">One token at a time</span><div><span>课堂画面 · 预览抽样</span><a href="https://www.youtube.com/watch?v=9EEm4iMAF5s&amp;t=2080" title="从 34:40 打开 Stanford Online 原片（新标签页）">34:40</a></div></header>
+<figure class="diagram" id="one-word-original" title="课堂截图 34:40 · 先只有一小截开头"><img src="assets/screen/cs336-19-t2080.webp" width="1920" height="1080" alt="34:40 课堂截图：先只有一小截开头。One token at a time" /></figure>
+<span lang="en">One token at a time</span><div><span>课堂截图</span><a class="recording-time" href="https://www.youtube.com/watch?v=9EEm4iMAF5s&amp;t=2080" title="从 34:40 打开原片（新标签页，原站可能有声音）" aria-label="从 34:40 打开原片（新标签页，原站可能有声音）"><time>34:40</time></a></div></header>
 <div>
 <h4 id="one-word-title">先只有一小截开头</h4>
 <p>屏幕上的句子停在“解码的困难在于……”这里。此刻想一想：要补出后面的第一个词，哪些权重就已经非读不可？</p>
+</div>
+</div>
+</div>
+</section>
+
+<section class="lecture-slide rag-ppt" id="growing-prefix" aria-labelledby="growing-prefix-title" tabindex="-1">
+<div class="slide-copy">
+<div class="rag-pair">
+<header>
+<figure class="diagram" id="growing-prefix-original" title="课堂截图 · 34:46 · 先前那半句还在，后面又接了两行"><img src="assets/screen/cs336-19-t2086.webp" width="1920" height="1080" alt="34:46 课堂截图：先前那半句还在，后面又接了两行。读到第二行末尾，再看第三行只写到一半的词。每往后走一步，前面写好的内容就成为下一步的条件。这是逐步揭示文字的投影片，不能拿两张截图的间隔去算模型速度。" /></figure>
+<span>先前那半句还在，后面又接了两行</span><div><span>课堂截图</span><a class="recording-time" href="https://www.youtube.com/watch?v=9EEm4iMAF5s&amp;t=2086" title="从 34:46 打开原片（新标签页，原站可能有声音）" aria-label="从 34:46 打开原片（新标签页，原站可能有声音）"><time>34:46</time></a></div></header>
+<div>
+<h4 id="growing-prefix-title">先前那半句还在，后面又接了两行</h4>
+<p>读到第二行末尾，再看第三行只写到一半的词。每往后走一步，前面写好的内容就成为下一步的条件。这是逐步揭示文字的投影片，不能拿两张截图的间隔去算模型速度。</p>
 </div>
 </div>
 </div>
@@ -794,8 +807,8 @@ Blackwell 这一代有 NVL72，把 72 张 GPU 用很快的互连放在一起。�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="paragraph-original" title="课堂画面 · 预览抽样 34:50 · 原来的半句话变成了一整段"><img src="assets/slides.local/t2090.webp" width="320" height="180" alt="34:50 课堂预览：原来的半句话变成了一整段。The decode challenge" /></figure>
-<span lang="en">The decode challenge</span><div><span>课堂画面 · 预览抽样</span><a href="https://www.youtube.com/watch?v=9EEm4iMAF5s&amp;t=2090" title="从 34:50 打开 Stanford Online 原片（新标签页）">34:50</a></div></header>
+<figure class="diagram" id="paragraph-original" title="课堂截图 34:50 · 原来的半句话变成了一整段"><img src="assets/screen/cs336-19-t2090.webp" width="1920" height="1080" alt="34:50 课堂截图：原来的半句话变成了一整段。The decode challenge" /></figure>
+<span lang="en">The decode challenge</span><div><span>课堂截图</span><a class="recording-time" href="https://www.youtube.com/watch?v=9EEm4iMAF5s&amp;t=2090" title="从 34:50 打开原片（新标签页，原站可能有声音）" aria-label="从 34:50 打开原片（新标签页，原站可能有声音）"><time>34:50</time></a></div></header>
 <div>
 <h4 id="paragraph-title">原来的半句话变成了一整段</h4>
 <p>整段文字不是一次就知道的。先前写出的内容又会成为下一个词的条件。这组画面展示了前后的不同，没有给出生成这段话的实测时间。</p>
@@ -812,8 +825,8 @@ Blackwell 这一代有 NVL72，把 72 张 GPU 用很快的互连放在一起。�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="boundaries-original" title="课堂画面 · 预览抽样 35:10 · 沿红框数一次次交接"><img src="assets/slides.local/t2110.webp" width="320" height="180" alt="35:10 课堂预览：沿红框数一次次交接。Kernel boundaries" /></figure>
-<span lang="en">Kernel boundaries</span><div><span>课堂画面 · 预览抽样</span><a href="https://www.youtube.com/watch?v=9EEm4iMAF5s&amp;t=2110" title="从 35:10 打开 Stanford Online 原片（新标签页）">35:10</a></div></header>
+<figure class="diagram" id="boundaries-original" title="课堂截图 35:10 · 沿红框数一次次交接"><img src="assets/screen/cs336-19-t2110.webp" width="1920" height="1080" alt="35:10 课堂截图：沿红框数一次次交接。Kernel boundaries" /></figure>
+<span lang="en">Kernel boundaries</span><div><span>课堂截图</span><a class="recording-time" href="https://www.youtube.com/watch?v=9EEm4iMAF5s&amp;t=2110" title="从 35:10 打开原片（新标签页，原站可能有声音）" aria-label="从 35:10 打开原片（新标签页，原站可能有声音）"><time>35:10</time></a></div></header>
 <div>
 <h4 id="boundaries-title">沿红框数一次次交接</h4>
 <p>从输入走过归一化、QKV 投影、旋转、注意力和输出投影，再到后面的门控分支。曲线绕过了若干框，是还要加回去的残差。红框表示一种可能的内核划分，不是架构本身规定的边界。</p>
@@ -832,8 +845,8 @@ Blackwell 这一代有 NVL72，把 72 张 GPU 用很快的互连放在一起。�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="stragglers-original" title="课堂画面 · 预览抽样 35:50 · 为什么有的行右边空了一大块？"><img src="assets/slides.local/t2150.webp" width="320" height="180" alt="35:50 课堂预览：为什么有的行右边空了一大块？。Stragglers and kernel launch" /></figure>
-<span lang="en">Stragglers and kernel launch</span><div><span>课堂画面 · 预览抽样</span><a href="https://www.youtube.com/watch?v=9EEm4iMAF5s&amp;t=2150" title="从 35:50 打开 Stanford Online 原片（新标签页）">35:50</a></div></header>
+<figure class="diagram" id="stragglers-original" title="课堂截图 35:50 · 为什么有的行右边空了一大块？"><img src="assets/screen/cs336-19-t2150.webp" width="1920" height="1080" alt="35:50 课堂截图：为什么有的行右边空了一大块？。Stragglers and kernel launch" /></figure>
+<span lang="en">Stragglers and kernel launch</span><div><span>课堂截图</span><a class="recording-time" href="https://www.youtube.com/watch?v=9EEm4iMAF5s&amp;t=2150" title="从 35:50 打开原片（新标签页，原站可能有声音）" aria-label="从 35:50 打开原片（新标签页，原站可能有声音）"><time>35:50</time></a></div></header>
 <div>
 <h4 id="stragglers-title">为什么有的行右边空了一大块？</h4>
 <p>左边绿色条在不同时刻结束，右边红色条却像在同一条起跑线上。早完工的行不能马上接新任务。先看这个形状，下一张再拆开不同的等待。</p>
@@ -848,8 +861,8 @@ Blackwell 这一代有 NVL72，把 72 张 GPU 用很快的互连放在一起。�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="gaps-original" title="课堂画面 · 预览抽样 36:50 · 竖着的一条缝，和尾部的一块空地"><img src="assets/slides.local/t2210.webp" width="320" height="180" alt="36:50 课堂预览：竖着的一条缝，和尾部的一块空地。Launch, teardown and tails" /></figure>
-<span lang="en">Launch, teardown and tails</span><div><span>课堂画面 · 预览抽样</span><a href="https://www.youtube.com/watch?v=9EEm4iMAF5s&amp;t=2210" title="从 36:50 打开 Stanford Online 原片（新标签页）">36:50</a></div></header>
+<figure class="diagram" id="gaps-original" title="课堂截图 36:50 · 竖着的一条缝，和尾部的一块空地"><img src="assets/screen/cs336-19-t2210.webp" width="1920" height="1080" alt="36:50 课堂截图：竖着的一条缝，和尾部的一块空地。Launch, teardown and tails" /></figure>
+<span lang="en">Launch, teardown and tails</span><div><span>课堂截图</span><a class="recording-time" href="https://www.youtube.com/watch?v=9EEm4iMAF5s&amp;t=2210" title="从 36:50 打开原片（新标签页，原站可能有声音）" aria-label="从 36:50 打开原片（新标签页，原站可能有声音）"><time>36:50</time></a></div></header>
 <div>
 <h4 id="gaps-title">竖着的一条缝，和尾部的一块空地</h4>
 <p>竖带里有启动、读写内存和收尾。大块空白夹在先结束的绿条和最后才结束的绿条之间，那一块是拖尾；两种等待要分开算。</p>
@@ -868,8 +881,8 @@ Blackwell 这一代有 NVL72，把 72 张 GPU 用很快的互连放在一起。�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="thunder-original" title="课堂画面 · 预览抽样 37:40 · 红条可以嵌进绿条留下的空位"><img src="assets/slides.local/t2260.webp" width="320" height="180" alt="37:40 课堂预览：红条可以嵌进绿条留下的空位。Fused megakernels · ThunderGQA" /></figure>
-<span lang="en">Fused megakernels · ThunderGQA</span><div><span>课堂画面 · 预览抽样</span><a href="https://www.youtube.com/watch?v=9EEm4iMAF5s&amp;t=2260" title="从 37:40 打开 Stanford Online 原片（新标签页）">37:40</a></div></header>
+<figure class="diagram" id="thunder-original" title="课堂截图 37:40 · 红条可以嵌进绿条留下的空位"><img src="assets/screen/cs336-19-t2260.webp" width="1920" height="1080" alt="37:40 课堂截图：红条可以嵌进绿条留下的空位。Fused megakernels · ThunderGQA" /></figure>
+<span lang="en">Fused megakernels · ThunderGQA</span><div><span>课堂截图</span><a class="recording-time" href="https://www.youtube.com/watch?v=9EEm4iMAF5s&amp;t=2260" title="从 37:40 打开原片（新标签页，原站可能有声音）" aria-label="从 37:40 打开原片（新标签页，原站可能有声音）"><time>37:40</time></a></div></header>
 <div>
 <h4 id="thunder-title">红条可以嵌进绿条留下的空位</h4>
 <p>上图等所有绿色工作都结束，红色才开始。下图把已满足条件的红色工作放到空出来的行；它仍要等自己的输入，不必等每一条绿线。图右侧给注意力推理内核标了 1.3–1.7 倍。</p>
@@ -888,8 +901,8 @@ Blackwell 这一代有 NVL72，把 72 张 GPU 用很快的互连放在一起。�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="whole-original" title="课堂画面 · 预览抽样 38:30 · 整片色带里，交界处并不齐整"><img src="assets/slides.local/t2310.webp" width="320" height="180" alt="38:30 课堂预览：整片色带里，交界处并不齐整。Whole-model megakernels" /></figure>
-<span lang="en">Whole-model megakernels</span><div><span>课堂画面 · 预览抽样</span><a href="https://www.youtube.com/watch?v=9EEm4iMAF5s&amp;t=2310" title="从 38:30 打开 Stanford Online 原片（新标签页）">38:30</a></div></header>
+<figure class="diagram" id="whole-original" title="课堂截图 38:30 · 整片色带里，交界处并不齐整"><img src="assets/screen/cs336-19-t2310.webp" width="1920" height="1080" alt="38:30 课堂截图：整片色带里，交界处并不齐整。Whole-model megakernels" /></figure>
+<span lang="en">Whole-model megakernels</span><div><span>课堂截图</span><a class="recording-time" href="https://www.youtube.com/watch?v=9EEm4iMAF5s&amp;t=2310" title="从 38:30 打开原片（新标签页，原站可能有声音）" aria-label="从 38:30 打开原片（新标签页，原站可能有声音）"><time>38:30</time></a></div></header>
 <div>
 <h4 id="whole-title">整片色带里，交界处并不齐整</h4>
 <p>标题谈整个模型；讲者用 Llama-1B 的一层来指认细节。每行仍沿时间向右，不同颜色不是按整齐的竖线依次换班。</p>
@@ -908,8 +921,8 @@ Blackwell 这一代有 NVL72，把 72 张 GPU 用很快的互连放在一起。�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="kv-overlap-original" title="课堂画面 · 预览抽样 39:10 · 先找蓝色条的右端，再看橙色从哪里起步"><img src="assets/slides.local/t2350.webp" width="320" height="180" alt="39:10 课堂预览：先找蓝色条的右端，再看橙色从哪里起步。QKV, RoPE and attention" /></figure>
-<span lang="en">QKV, RoPE and attention</span><div><span>课堂画面 · 预览抽样</span><a href="https://www.youtube.com/watch?v=9EEm4iMAF5s&amp;t=2350" title="从 39:10 打开 Stanford Online 原片（新标签页）">39:10</a></div></header>
+<figure class="diagram" id="kv-overlap-original" title="课堂截图 39:10 · 先找蓝色条的右端，再看橙色从哪里起步"><img src="assets/screen/cs336-19-t2350.webp" width="1920" height="1080" alt="39:10 课堂截图：先找蓝色条的右端，再看橙色从哪里起步。QKV, RoPE and attention" /></figure>
+<span lang="en">QKV, RoPE and attention</span><div><span>课堂截图</span><a class="recording-time" href="https://www.youtube.com/watch?v=9EEm4iMAF5s&amp;t=2350" title="从 39:10 打开原片（新标签页，原站可能有声音）" aria-label="从 39:10 打开原片（新标签页，原站可能有声音）"><time>39:10</time></a></div></header>
 <div>
 <h4 id="kv-overlap-title">先找蓝色条的右端，再看橙色从哪里起步</h4>
 <p>蓝色任务尚未全部结束，橙色一侧已经可以发出对历史 KV 的读取。搬的是先前留下的状态；当前词元的新查询还要等投影和位置处理。</p>
@@ -928,8 +941,8 @@ Blackwell 这一代有 NVL72，把 72 张 GPU 用很快的互连放在一起。�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="o-overlap-original" title="课堂画面 · 预览抽样 40:00 · 能先到的是权重，不是注意力的答案"><img src="assets/slides.local/t2400.webp" width="320" height="180" alt="40:00 课堂预览：能先到的是权重，不是注意力的答案。Attention and O projection" /></figure>
-<span lang="en">Attention and O projection</span><div><span>课堂画面 · 预览抽样</span><a href="https://www.youtube.com/watch?v=9EEm4iMAF5s&amp;t=2400" title="从 40:00 打开 Stanford Online 原片（新标签页）">40:00</a></div></header>
+<figure class="diagram" id="o-overlap-original" title="课堂截图 40:00 · 能先到的是权重，不是注意力的答案"><img src="assets/screen/cs336-19-t2400.webp" width="1920" height="1080" alt="40:00 课堂截图：能先到的是权重，不是注意力的答案。Attention and O projection" /></figure>
+<span lang="en">Attention and O projection</span><div><span>课堂截图</span><a class="recording-time" href="https://www.youtube.com/watch?v=9EEm4iMAF5s&amp;t=2400" title="从 40:00 打开原片（新标签页，原站可能有声音）" aria-label="从 40:00 打开原片（新标签页，原站可能有声音）"><time>40:00</time></a></div></header>
 <div>
 <h4 id="o-overlap-title">能先到的是权重，不是注意力的答案</h4>
 <p>注意力的尾部和投影的准备工作在时间上相遇。投影矩阵事先已知，而待投影的向量还没算齐；把这两件事拆开，就能解释为什么不矛盾。</p>
@@ -946,8 +959,8 @@ Blackwell 这一代有 NVL72，把 72 张 GPU 用很快的互连放在一起。�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="instructions-original" title="课堂画面 · 预览抽样 40:20 · 左边分清指令，右边处理共同用的空间"><img src="assets/slides.local/t2420.webp" width="320" height="180" alt="40:20 课堂预览：左边分清指令，右边处理共同用的空间。Megakernel CUDA framework" /></figure>
-<span lang="en">Megakernel CUDA framework</span><div><span>课堂画面 · 预览抽样</span><a href="https://www.youtube.com/watch?v=9EEm4iMAF5s&amp;t=2420" title="从 40:20 打开 Stanford Online 原片（新标签页）">40:20</a></div></header>
+<figure class="diagram" id="instructions-original" title="课堂截图 40:20 · 左边分清指令，右边处理共同用的空间"><img src="assets/screen/cs336-19-t2420.webp" width="1920" height="1080" alt="40:20 课堂截图：左边分清指令，右边处理共同用的空间。Megakernel CUDA framework" /></figure>
+<span lang="en">Megakernel CUDA framework</span><div><span>课堂截图</span><a class="recording-time" href="https://www.youtube.com/watch?v=9EEm4iMAF5s&amp;t=2420" title="从 40:20 打开原片（新标签页，原站可能有声音）" aria-label="从 40:20 打开原片（新标签页，原站可能有声音）"><time>40:20</time></a></div></header>
 <div>
 <h4 id="instructions-title">左边分清指令，右边处理共同用的空间</h4>
 <p>每种操作有自己的工作，放在同一个执行环境里才有机会跨操作重叠读写。代码小字只作为局部示意，具体怎样交接缓冲区见资料中的模型。</p>
@@ -962,8 +975,8 @@ Blackwell 这一代有 NVL72，把 72 张 GPU 用很快的互连放在一起。�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="kittens-original" title="课堂画面 · 预览抽样 40:40 · 沿中间的缓冲区看两拨工作"><img src="assets/slides.local/t2440.webp" width="320" height="180" alt="40:40 课堂预览：沿中间的缓冲区看两拨工作。ThunderKittens" /></figure>
-<span lang="en">ThunderKittens</span><div><span>课堂画面 · 预览抽样</span><a href="https://www.youtube.com/watch?v=9EEm4iMAF5s&amp;t=2440" title="从 40:40 打开 Stanford Online 原片（新标签页）">40:40</a></div></header>
+<figure class="diagram" id="kittens-original" title="课堂截图 40:40 · 沿中间的缓冲区看两拨工作"><img src="assets/screen/cs336-19-t2440.webp" width="1920" height="1080" alt="40:40 课堂截图：沿中间的缓冲区看两拨工作。ThunderKittens" /></figure>
+<span lang="en">ThunderKittens</span><div><span>课堂截图</span><a class="recording-time" href="https://www.youtube.com/watch?v=9EEm4iMAF5s&amp;t=2440" title="从 40:40 打开原片（新标签页，原站可能有声音）" aria-label="从 40:40 打开原片（新标签页，原站可能有声音）"><time>40:40</time></a></div></header>
 <div>
 <h4 id="kittens-title">沿中间的缓冲区看两拨工作</h4>
 <p>左图从大而远的存储走到靠近运算单元的存储。右图把搬运和计算分开，中间的缓冲区让一边准备下一份数据，另一边处理手上的一份。</p>
@@ -980,8 +993,8 @@ Blackwell 这一代有 NVL72，把 72 张 GPU 用很快的互连放在一起。�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="bandwidth-original" title="课堂画面 · 预览抽样 41:00 · 两组柱按 GPU 分开，红字只点名 H100"><img src="assets/slides.local/t2460.webp" width="320" height="180" alt="41:00 课堂预览：两组柱按 GPU 分开，红字只点名 H100。Decoding throughput · batch size 1" /></figure>
-<span lang="en">Decoding throughput · batch size 1</span><div><span>课堂画面 · 预览抽样</span><a href="https://www.youtube.com/watch?v=9EEm4iMAF5s&amp;t=2460" title="从 41:00 打开 Stanford Online 原片（新标签页）">41:00</a></div></header>
+<figure class="diagram" id="bandwidth-original" title="课堂截图 41:00 · 两组柱按 GPU 分开，红字只点名 H100"><img src="assets/screen/cs336-19-t2460.webp" width="1920" height="1080" alt="41:00 课堂截图：两组柱按 GPU 分开，红字只点名 H100。Decoding throughput · batch size 1" /></figure>
+<span lang="en">Decoding throughput · batch size 1</span><div><span>课堂截图</span><a class="recording-time" href="https://www.youtube.com/watch?v=9EEm4iMAF5s&amp;t=2460" title="从 41:00 打开原片（新标签页，原站可能有声音）" aria-label="从 41:00 打开原片（新标签页，原站可能有声音）"><time>41:00</time></a></div></header>
 <div>
 <h4 id="bandwidth-title">两组柱按 GPU 分开，红字只点名 H100</h4>
 <p>图题是 Llama-1B、BF16、批量 1，柱图比较解码速度。底部明确写的是 H100 上 72% 的带宽利用率，不是说比另一根柱快了 72%。</p>
@@ -998,8 +1011,8 @@ Blackwell 这一代有 NVL72，把 72 张 GPU 用很快的互连放在一起。�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="take-kernel-original" title="课堂画面 · 预览抽样 41:40 · 改变的还有怎样组织计算"><img src="assets/slides.local/t2500.webp" width="320" height="180" alt="41:40 课堂预览：改变的还有怎样组织计算。Deep kernel control" /></figure>
-<span lang="en">Deep kernel control</span><div><span>课堂画面 · 预览抽样</span><a href="https://www.youtube.com/watch?v=9EEm4iMAF5s&amp;t=2500" title="从 41:40 打开 Stanford Online 原片（新标签页）">41:40</a></div></header>
+<figure class="diagram" id="take-kernel-original" title="课堂截图 41:40 · 改变的还有怎样组织计算"><img src="assets/screen/cs336-19-t2500.webp" width="1920" height="1080" alt="41:40 课堂截图：改变的还有怎样组织计算。Deep kernel control" /></figure>
+<span lang="en">Deep kernel control</span><div><span>课堂截图</span><a class="recording-time" href="https://www.youtube.com/watch?v=9EEm4iMAF5s&amp;t=2500" title="从 41:40 打开原片（新标签页，原站可能有声音）" aria-label="从 41:40 打开原片（新标签页，原站可能有声音）"><time>41:40</time></a></div></header>
 <div>
 <h4 id="take-kernel-title">改变的还有怎样组织计算</h4>
 <p>把原来隔着边界的工作放进同一份细粒度计划，才能看见可以提前做哪一小步。接下来的问题是，模型自己能不能也为这样的执行方式作改变？</p>
@@ -1020,11 +1033,11 @@ Blackwell 这一代有 NVL72，把 72 张 GPU 用很快的互连放在一起。�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="parcae-original" title="课堂画面 · 预览抽样 42:10 · 这一次的主角是循环模型"><img src="assets/slides.local/t2530.webp" width="320" height="180" alt="42:10 课堂预览：这一次的主角是循环模型。Stable looped models with Parcae" /></figure>
-<span lang="en">Stable looped models with Parcae</span><div><span>课堂画面 · 预览抽样</span><a href="https://www.youtube.com/watch?v=9EEm4iMAF5s&amp;t=2530" title="从 42:10 打开 Stanford Online 原片（新标签页）">42:10</a></div></header>
+<figure class="diagram" id="parcae-original" title="课堂截图 42:10 · 这一次的主角是循环模型"><img src="assets/screen/cs336-19-t2530.webp" width="1920" height="1080" alt="42:10 课堂截图：这一次的主角是循环模型。Stable looped models with Parcae" /></figure>
+<span lang="en">Stable looped models with Parcae</span><div><span>课堂截图</span><a class="recording-time" href="https://www.youtube.com/watch?v=9EEm4iMAF5s&amp;t=2530" title="从 42:10 打开原片（新标签页，原站可能有声音）" aria-label="从 42:10 打开原片（新标签页，原站可能有声音）"><time>42:10</time></a></div></header>
 <div>
 <h4 id="parcae-title">这一次的主角是循环模型</h4>
-<p>标题和人员栏给出了 Parcae 的拼写，以及 Hayden Prairie、Zachary Novack、Taylor Berg-Kirkpatrick 三位合作者。41:50 的预览已能看到讲台上的这个标题。</p>
+<p>三位合作者中，左边是 Hayden Prairie，右边是 Taylor Berg-Kirkpatrick。中间一位在投影上写作 Zachary Novak，论文署名为 Zachary Novack。检索论文时用后者。41:50 的预览已能看到讲台上的这个标题。</p>
 </div>
 </div>
 </div>
@@ -1034,8 +1047,8 @@ Blackwell 这一代有 NVL72，把 72 张 GPU 用很快的互连放在一起。�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="scale-again-original" title="课堂画面 · 预览抽样 42:20 · 再看开头那张增长图，多了“数据”"><img src="assets/slides.local/t2540.webp" width="320" height="180" alt="42:20 课堂预览：再看开头那张增长图，多了“数据”。Scaling in parameters and data" /></figure>
-<span lang="en">Scaling in parameters and data</span><div><span>课堂画面 · 预览抽样</span><a href="https://www.youtube.com/watch?v=9EEm4iMAF5s&amp;t=2540" title="从 42:20 打开 Stanford Online 原片（新标签页）">42:20</a></div></header>
+<figure class="diagram" id="scale-again-original" title="课堂截图 42:20 · 再看开头那张增长图，多了“数据”"><img src="assets/screen/cs336-19-t2540.webp" width="1920" height="1080" alt="42:20 课堂截图：再看开头那张增长图，多了“数据”。Scaling in parameters and data" /></figure>
+<span lang="en">Scaling in parameters and data</span><div><span>课堂截图</span><a class="recording-time" href="https://www.youtube.com/watch?v=9EEm4iMAF5s&amp;t=2540" title="从 42:20 打开原片（新标签页，原站可能有声音）" aria-label="从 42:20 打开原片（新标签页，原站可能有声音）"><time>42:20</time></a></div></header>
 <div>
 <h4 id="scale-again-title">再看开头那张增长图，多了“数据”</h4>
 <p>曲线和能力清单与开头相似。这次题目把参数和数据并排放，讲者准备问能否换一种花计算量的方式。</p>
@@ -1050,8 +1063,8 @@ Blackwell 这一代有 NVL72，把 72 张 GPU 用很快的互连放在一起。�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="other-axis-original" title="课堂画面 · 预览抽样 42:30 · 原来的曲线退到问题背后"><img src="assets/slides.local/t2550.webp" width="320" height="180" alt="42:30 课堂预览：原来的曲线退到问题背后。Is this the only way to scale?" /></figure>
-<span lang="en">Is this the only way to scale?</span><div><span>课堂画面 · 预览抽样</span><a href="https://www.youtube.com/watch?v=9EEm4iMAF5s&amp;t=2550" title="从 42:30 打开 Stanford Online 原片（新标签页）">42:30</a></div></header>
+<figure class="diagram" id="other-axis-original" title="课堂截图 42:30 · 原来的曲线退到问题背后"><img src="assets/screen/cs336-19-t2550.webp" width="1920" height="1080" alt="42:30 课堂截图：原来的曲线退到问题背后。Is this the only way to scale?" /></figure>
+<span lang="en">Is this the only way to scale?</span><div><span>课堂截图</span><a class="recording-time" href="https://www.youtube.com/watch?v=9EEm4iMAF5s&amp;t=2550" title="从 42:30 打开原片（新标签页，原站可能有声音）" aria-label="从 42:30 打开原片（新标签页，原站可能有声音）"><time>42:30</time></a></div></header>
 <div>
 <h4 id="other-axis-title">原来的曲线退到问题背后</h4>
 <p>下一步不先增加独立参数，而是问：一套已经存下的权重，能否在一次前向里多用几次？</p>
@@ -1068,8 +1081,8 @@ Parcae 是我们对循环 Transformer 的一种做法。原本词元的表示一
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="two-questions-original" title="课堂画面 · 预览抽样 42:40 · 左边问怎么反复走，右边问该走几次"><img src="assets/slides.local/t2560.webp" width="320" height="180" alt="42:40 课堂预览：左边问怎么反复走，右边问该走几次。Parcae · stability and scaling" /></figure>
-<span lang="en">Parcae · stability and scaling</span><div><span>课堂画面 · 预览抽样</span><a href="https://www.youtube.com/watch?v=9EEm4iMAF5s&amp;t=2560" title="从 42:40 打开 Stanford Online 原片（新标签页）">42:40</a></div></header>
+<figure class="diagram" id="two-questions-original" title="课堂截图 42:40 · 左边问怎么反复走，右边问该走几次"><img src="assets/screen/cs336-19-t2560.webp" width="1920" height="1080" alt="42:40 课堂截图：左边问怎么反复走，右边问该走几次。Parcae · stability and scaling" /></figure>
+<span lang="en">Parcae · stability and scaling</span><div><span>课堂截图</span><a class="recording-time" href="https://www.youtube.com/watch?v=9EEm4iMAF5s&amp;t=2560" title="从 42:40 打开原片（新标签页，原站可能有声音）" aria-label="从 42:40 打开原片（新标签页，原站可能有声音）"><time>42:40</time></a></div></header>
 <div>
 <h4 id="two-questions-title">左边问怎么反复走，右边问该走几次</h4>
 <p>左图用状态空间的思路处理反复传递时的不稳定；右边把循环次数和训练数据放到缩放问题里。后面的讨论会分开检验这两件事。</p>
@@ -1086,8 +1099,8 @@ Parcae 是我们对循环 Transformer 的一种做法。原本词元的表示一
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="why-loop-original" title="课堂画面 · 预览抽样 43:30 · 先把稳定性搁在一边"><img src="assets/slides.local/t2610.webp" width="320" height="180" alt="43:30 课堂预览：先把稳定性搁在一边。Why loop?" /></figure>
-<span lang="en">Why loop?</span><div><span>课堂画面 · 预览抽样</span><a href="https://www.youtube.com/watch?v=9EEm4iMAF5s&amp;t=2610" title="从 43:30 打开 Stanford Online 原片（新标签页）">43:30</a></div></header>
+<figure class="diagram" id="why-loop-original" title="课堂截图 43:30 · 先把稳定性搁在一边"><img src="assets/screen/cs336-19-t2610.webp" width="1920" height="1080" alt="43:30 课堂截图：先把稳定性搁在一边。Why loop?" /></figure>
+<span lang="en">Why loop?</span><div><span>课堂截图</span><a class="recording-time" href="https://www.youtube.com/watch?v=9EEm4iMAF5s&amp;t=2610" title="从 43:30 打开原片（新标签页，原站可能有声音）" aria-label="从 43:30 打开原片（新标签页，原站可能有声音）"><time>43:30</time></a></div></header>
 <div>
 <h4 id="why-loop-title">先把稳定性搁在一边</h4>
 <p>第一问只谈为什么值得重复使用中间的那一段，暂时不假定已经能把它训练好。</p>
@@ -1102,8 +1115,8 @@ Parcae 是我们对循环 Transformer 的一种做法。原本词元的表示一
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="feedback-original" title="课堂画面 · 预览抽样 43:40 · 多个紫框是同一组层在不同轮次的展开"><img src="assets/slides.local/t2620.webp" width="320" height="180" alt="43:40 课堂预览：多个紫框是同一组层在不同轮次的展开。Pass the activations back" /></figure>
-<span lang="en">Pass the activations back</span><div><span>课堂画面 · 预览抽样</span><a href="https://www.youtube.com/watch?v=9EEm4iMAF5s&amp;t=2620" title="从 43:40 打开 Stanford Online 原片（新标签页）">43:40</a></div></header>
+<figure class="diagram" id="feedback-original" title="课堂截图 43:40 · 多个紫框是同一组层在不同轮次的展开"><img src="assets/screen/cs336-19-t2620.webp" width="1920" height="1080" alt="43:40 课堂截图：多个紫框是同一组层在不同轮次的展开。Pass the activations back" /></figure>
+<span lang="en">Pass the activations back</span><div><span>课堂截图</span><a class="recording-time" href="https://www.youtube.com/watch?v=9EEm4iMAF5s&amp;t=2620" title="从 43:40 打开原片（新标签页，原站可能有声音）" aria-label="从 43:40 打开原片（新标签页，原站可能有声音）"><time>43:40</time></a></div></header>
 <div>
 <h4 id="feedback-title">多个紫框是同一组层在不同轮次的展开</h4>
 <p>左边先得到条件表示，虚线把这份条件送往各轮；实线从前一轮状态通向后一轮。最右边的红块接走最后的状态。</p>
@@ -1116,8 +1129,8 @@ Parcae 是我们对循环 Transformer 的一种做法。原本词元的表示一
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="flops-knob-original" title="课堂画面 · 预览抽样 44:00 · 第一项好处：单独调计算深度"><img src="assets/slides.local/t2640.webp" width="320" height="180" alt="44:00 课堂预览：第一项好处：单独调计算深度。More FLOPs, same weights" /></figure>
-<span lang="en">More FLOPs, same weights</span><div><span>课堂画面 · 预览抽样</span><a href="https://www.youtube.com/watch?v=9EEm4iMAF5s&amp;t=2640" title="从 44:00 打开 Stanford Online 原片（新标签页）">44:00</a></div></header>
+<figure class="diagram" id="flops-knob-original" title="课堂截图 44:00 · 第一项好处：单独调计算深度"><img src="assets/screen/cs336-19-t2640.webp" width="1920" height="1080" alt="44:00 课堂截图：第一项好处：单独调计算深度。More FLOPs, same weights" /></figure>
+<span lang="en">More FLOPs, same weights</span><div><span>课堂截图</span><a class="recording-time" href="https://www.youtube.com/watch?v=9EEm4iMAF5s&amp;t=2640" title="从 44:00 打开原片（新标签页，原站可能有声音）" aria-label="从 44:00 打开原片（新标签页，原站可能有声音）"><time>44:00</time></a></div></header>
 <div>
 <h4 id="flops-knob-title">第一项好处：单独调计算深度</h4>
 <p>每多经过一次紫框，就得再算一次，但不必为这一遍另存一套同样大小的权重。横向展开的长度和权重份数分开了。</p>
@@ -1132,8 +1145,8 @@ Parcae 是我们对循环 Transformer 的一种做法。原本词元的表示一
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="express-original" title="课堂画面 · 预览抽样 44:20 · 右下角又出现一篇关于表达能力的工作"><img src="assets/slides.local/t2660.webp" width="320" height="180" alt="44:20 课堂预览：右下角又出现一篇关于表达能力的工作。Expressivity" /></figure>
-<span lang="en">Expressivity</span><div><span>课堂画面 · 预览抽样</span><a href="https://www.youtube.com/watch?v=9EEm4iMAF5s&amp;t=2660" title="从 44:20 打开 Stanford Online 原片（新标签页）">44:20</a></div></header>
+<figure class="diagram" id="express-original" title="课堂截图 44:20 · 右下角又出现一篇关于表达能力的工作"><img src="assets/screen/cs336-19-t2660.webp" width="1920" height="1080" alt="44:20 课堂截图：右下角又出现一篇关于表达能力的工作。Expressivity" /></figure>
+<span lang="en">Expressivity</span><div><span>课堂截图</span><a class="recording-time" href="https://www.youtube.com/watch?v=9EEm4iMAF5s&amp;t=2660" title="从 44:20 打开原片（新标签页，原站可能有声音）" aria-label="从 44:20 打开原片（新标签页，原站可能有声音）"><time>44:20</time></a></div></header>
 <div>
 <h4 id="express-title">右下角又出现一篇关于表达能力的工作</h4>
 <p>这里想比较的是给定独立参数量时，能表示哪些函数。能表示、能学会、能在实际任务上跑得好，是不同的问题。</p>
@@ -1148,8 +1161,8 @@ Parcae 是我们对循环 Transformer 的一种做法。原本词元的表示一
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="per-param-original" title="课堂画面 · 预览抽样 44:40 · 最后添上的问题换了评价标准"><img src="assets/slides.local/t2680.webp" width="320" height="180" alt="44:40 课堂预览：最后添上的问题换了评价标准。Intelligence per parameter" /></figure>
-<span lang="en">Intelligence per parameter</span><div><span>课堂画面 · 预览抽样</span><a href="https://www.youtube.com/watch?v=9EEm4iMAF5s&amp;t=2680" title="从 44:40 打开 Stanford Online 原片（新标签页）">44:40</a></div></header>
+<figure class="diagram" id="per-param-original" title="课堂截图 44:40 · 最后添上的问题换了评价标准"><img src="assets/screen/cs336-19-t2680.webp" width="1920" height="1080" alt="44:40 课堂截图：最后添上的问题换了评价标准。Intelligence per parameter" /></figure>
+<span lang="en">Intelligence per parameter</span><div><span>课堂截图</span><a class="recording-time" href="https://www.youtube.com/watch?v=9EEm4iMAF5s&amp;t=2680" title="从 44:40 打开原片（新标签页，原站可能有声音）" aria-label="从 44:40 打开原片（新标签页，原站可能有声音）"><time>44:40</time></a></div></header>
 <div>
 <h4 id="per-param-title">最后添上的问题换了评价标准</h4>
 <p>现在不只问分数高不高，还问为这个分数独立存了多少参数。光凭这个指标，仍不能判断每次回答的用时。</p>
@@ -1166,8 +1179,8 @@ Parcae 是我们对循环 Transformer 的一种做法。原本词元的表示一
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="rdm-original" title="课堂画面 · 预览抽样 44:50 · 左边列任务，右边是早先的论文"><img src="assets/slides.local/t2690.webp" width="320" height="180" alt="44:50 课堂预览：左边列任务，右边是早先的论文。A recurrent depth approach" /></figure>
-<span lang="en">A recurrent depth approach</span><div><span>课堂画面 · 预览抽样</span><a href="https://www.youtube.com/watch?v=9EEm4iMAF5s&amp;t=2690" title="从 44:50 打开 Stanford Online 原片（新标签页）">44:50</a></div></header>
+<figure class="diagram" id="rdm-original" title="课堂截图 44:50 · 左边列任务，右边是早先的论文"><img src="assets/screen/cs336-19-t2690.webp" width="1920" height="1080" alt="44:50 课堂截图：左边列任务，右边是早先的论文。A recurrent depth approach" /></figure>
+<span lang="en">A recurrent depth approach</span><div><span>课堂截图</span><a class="recording-time" href="https://www.youtube.com/watch?v=9EEm4iMAF5s&amp;t=2690" title="从 44:50 打开原片（新标签页，原站可能有声音）" aria-label="从 44:50 打开原片（新标签页，原站可能有声音）"><time>44:50</time></a></div></header>
 <div>
 <h4 id="rdm-title">左边列任务，右边是早先的论文</h4>
 <p>这里举的是 Recurrent Depth Model 一类的早期工作，表头区分 ARC 的不同子任务。还没有讲到 Parcae 自己训练出来的表。</p>
@@ -1182,11 +1195,11 @@ Parcae 是我们对循环 Transformer 的一种做法。原本词元的表示一
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="rumour-original" title="课堂画面 · 预览抽样 45:00 · 两边是帖子和回应，不是内部结构图"><img src="assets/slides.local/t2700.webp" width="320" height="180" alt="45:00 课堂预览：两边是帖子和回应，不是内部结构图。Discussion about looped models" /></figure>
-<span lang="en">Discussion about looped models</span><div><span>课堂画面 · 预览抽样</span><a href="https://www.youtube.com/watch?v=9EEm4iMAF5s&amp;t=2700" title="从 45:00 打开 Stanford Online 原片（新标签页）">45:00</a></div></header>
+<figure class="diagram" id="rumour-original" title="课堂截图 45:00 · 两边是帖子和回应，不是内部结构图"><img src="assets/screen/cs336-19-t2700.webp" width="1920" height="1080" alt="45:00 课堂截图：两边是帖子和回应，不是内部结构图。Discussion about looped models" /></figure>
+<span lang="en">Discussion about looped models</span><div><span>课堂截图</span><a class="recording-time" href="https://www.youtube.com/watch?v=9EEm4iMAF5s&amp;t=2700" title="从 45:00 打开原片（新标签页，原站可能有声音）" aria-label="从 45:00 打开原片（新标签页，原站可能有声音）"><time>45:00</time></a></div></header>
 <div>
 <h4 id="rumour-title">两边是帖子和回应，不是内部结构图</h4>
-<p>能确认的只是课堂拿这段争论作插曲。不能据此给某个未公开模型认定架构，更不能拿来当上面那张结果表的验证。</p>
+<p>这页引用的是社交媒体上的猜想，账号和头像已遮盖。不能据此给某个未公开模型认定架构，更不能拿来当上面那张结果表的验证。</p>
 </div>
 </div>
 </div>
@@ -1200,8 +1213,8 @@ Parcae 是我们对循环 Transformer 的一种做法。原本词元的表示一
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="spikes-original" title="课堂画面 · 预览抽样 45:40 · 左边换学习率，右边同时看尖峰和趋势"><img src="assets/slides.local/t2740.webp" width="320" height="180" alt="45:40 课堂预览：左边换学习率，右边同时看尖峰和趋势。Hyperparameter instability" /></figure>
-<span lang="en">Hyperparameter instability</span><div><span>课堂画面 · 预览抽样</span><a href="https://www.youtube.com/watch?v=9EEm4iMAF5s&amp;t=2740" title="从 45:40 打开 Stanford Online 原片（新标签页）">45:40</a></div></header>
+<figure class="diagram" id="spikes-original" title="课堂截图 45:40 · 左边换学习率，右边同时看尖峰和趋势"><img src="assets/screen/cs336-19-t2740.webp" width="1920" height="1080" alt="45:40 课堂截图：左边换学习率，右边同时看尖峰和趋势。Hyperparameter instability" /></figure>
+<span lang="en">Hyperparameter instability</span><div><span>课堂截图</span><a class="recording-time" href="https://www.youtube.com/watch?v=9EEm4iMAF5s&amp;t=2740" title="从 45:40 打开原片（新标签页，原站可能有声音）" aria-label="从 45:40 打开原片（新标签页，原站可能有声音）"><time>45:40</time></a></div></header>
 <div>
 <h4 id="spikes-title">左边换学习率，右边同时看尖峰和趋势</h4>
 <p>左表只列基线与残差归一化两列，向下换学习率后叉号增多。右图里一条线在后期明显抬头，红色 Parcae 线较平顺。口头的“十次里九次”不是从这张表数的。</p>
@@ -1222,8 +1235,8 @@ Parcae 是我们对循环 Transformer 的一种做法。原本词元的表示一
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="how-loop-original" title="课堂画面 · 预览抽样 46:40 · 第二问变成“怎样让循环稳下来”"><img src="assets/slides.local/t2800.webp" width="320" height="180" alt="46:40 课堂预览：第二问变成“怎样让循环稳下来”。Stabilization · how to loop?" /></figure>
-<span lang="en">Stabilization · how to loop?</span><div><span>课堂画面 · 预览抽样</span><a href="https://www.youtube.com/watch?v=9EEm4iMAF5s&amp;t=2800" title="从 46:40 打开 Stanford Online 原片（新标签页）">46:40</a></div></header>
+<figure class="diagram" id="how-loop-original" title="课堂截图 46:40 · 第二问变成“怎样让循环稳下来”"><img src="assets/screen/cs336-19-t2800.webp" width="1920" height="1080" alt="46:40 课堂截图：第二问变成“怎样让循环稳下来”。Stabilization · how to loop?" /></figure>
+<span lang="en">Stabilization · how to loop?</span><div><span>课堂截图</span><a class="recording-time" href="https://www.youtube.com/watch?v=9EEm4iMAF5s&amp;t=2800" title="从 46:40 打开原片（新标签页，原站可能有声音）" aria-label="从 46:40 打开原片（新标签页，原站可能有声音）"><time>46:40</time></a></div></header>
 <div>
 <h4 id="how-loop-title">第二问变成“怎样让循环稳下来”</h4>
 <p>要解释的是训练为什么会出现剧烈波动，而非先挑一个恰巧能跑完的学习率。</p>
@@ -1236,8 +1249,8 @@ Parcae 是我们对循环 Transformer 的一种做法。原本词元的表示一
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="residual-original" title="课堂画面 · 预览抽样 46:50 · 还是那串紫框，换一个观察对象"><img src="assets/slides.local/t2810.webp" width="320" height="180" alt="46:50 课堂预览：还是那串紫框，换一个观察对象。The residual stream" /></figure>
-<span lang="en">The residual stream</span><div><span>课堂画面 · 预览抽样</span><a href="https://www.youtube.com/watch?v=9EEm4iMAF5s&amp;t=2810" title="从 46:50 打开 Stanford Online 原片（新标签页）">46:50</a></div></header>
+<figure class="diagram" id="residual-original" title="课堂截图 46:50 · 还是那串紫框，换一个观察对象"><img src="assets/screen/cs336-19-t2810.webp" width="1920" height="1080" alt="46:50 课堂截图：还是那串紫框，换一个观察对象。The residual stream" /></figure>
+<span lang="en">The residual stream</span><div><span>课堂截图</span><a class="recording-time" href="https://www.youtube.com/watch?v=9EEm4iMAF5s&amp;t=2810" title="从 46:50 打开原片（新标签页，原站可能有声音）" aria-label="从 46:50 打开原片（新标签页，原站可能有声音）"><time>46:50</time></a></div></header>
 <div>
 <h4 id="residual-title">还是那串紫框，换一个观察对象</h4>
 <p>前面看紫框用了几次。现在看相邻两个紫框之间，传过去的状态究竟发生了什么变化。</p>
@@ -1254,8 +1267,8 @@ Parcae 是我们对循环 Transformer 的一种做法。原本词元的表示一
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="state-original" title="课堂画面 · 预览抽样 47:20 · 红框不圈层，圈的是层间的状态"><img src="assets/slides.local/t2840.webp" width="320" height="180" alt="47:20 课堂预览：红框不圈层，圈的是层间的状态。How does the state change?" /></figure>
-<span lang="en">How does the state change?</span><div><span>课堂画面 · 预览抽样</span><a href="https://www.youtube.com/watch?v=9EEm4iMAF5s&amp;t=2840" title="从 47:20 打开 Stanford Online 原片（新标签页）">47:20</a></div></header>
+<figure class="diagram" id="state-original" title="课堂截图 47:20 · 红框不圈层，圈的是层间的状态"><img src="assets/screen/cs336-19-t2840.webp" width="1920" height="1080" alt="47:20 课堂截图：红框不圈层，圈的是层间的状态。How does the state change?" /></figure>
+<span lang="en">How does the state change?</span><div><span>课堂截图</span><a class="recording-time" href="https://www.youtube.com/watch?v=9EEm4iMAF5s&amp;t=2840" title="从 47:20 打开原片（新标签页，原站可能有声音）" aria-label="从 47:20 打开原片（新标签页，原站可能有声音）"><time>47:20</time></a></div></header>
 <div>
 <h4 id="state-title">红框不圈层，圈的是层间的状态</h4>
 <p>观察点落在两轮中间。要比较的是同一份表示在一次更新之前和之后的大小与方向。</p>
@@ -1268,8 +1281,8 @@ Parcae 是我们对循环 Transformer 的一种做法。原本词元的表示一
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="unfold-original" title="课堂画面 · 预览抽样 47:40 · 把一个紫框展开"><img src="assets/slides.local/t2860.webp" width="320" height="180" alt="47:40 课堂预览：把一个紫框展开。Inside a recurrent block" /></figure>
-<span lang="en">Inside a recurrent block</span><div><span>课堂画面 · 预览抽样</span><a href="https://www.youtube.com/watch?v=9EEm4iMAF5s&amp;t=2860" title="从 47:40 打开 Stanford Online 原片（新标签页）">47:40</a></div></header>
+<figure class="diagram" id="unfold-original" title="课堂截图 47:40 · 把一个紫框展开"><img src="assets/screen/cs336-19-t2860.webp" width="1920" height="1080" alt="47:40 课堂截图：把一个紫框展开。Inside a recurrent block" /></figure>
+<span lang="en">Inside a recurrent block</span><div><span>课堂截图</span><a class="recording-time" href="https://www.youtube.com/watch?v=9EEm4iMAF5s&amp;t=2860" title="从 47:40 打开原片（新标签页，原站可能有声音）" aria-label="从 47:40 打开原片（新标签页，原站可能有声音）"><time>47:40</time></a></div></header>
 <div>
 <h4 id="unfold-title">把一个紫框展开</h4>
 <p>下方新出现的图里，一条路接上一轮的状态，另一条路接最初的条件表示。右边还有带残差连接的注意力和前馈层。</p>
@@ -1288,8 +1301,8 @@ Parcae 是我们对循环 Transformer 的一种做法。原本词元的表示一
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="system-original" title="课堂画面 · 预览抽样 47:50 · 一条实线带着旧状态，一条带着初始输入"><img src="assets/slides.local/t2870.webp" width="320" height="180" alt="47:50 课堂预览：一条实线带着旧状态，一条带着初始输入。Dynamic system over the residual" /></figure>
-<span lang="en">Dynamic system over the residual</span><div><span>课堂画面 · 预览抽样</span><a href="https://www.youtube.com/watch?v=9EEm4iMAF5s&amp;t=2870" title="从 47:50 打开 Stanford Online 原片（新标签页）">47:50</a></div></header>
+<figure class="diagram" id="system-original" title="课堂截图 47:50 · 一条实线带着旧状态，一条带着初始输入"><img src="assets/screen/cs336-19-t2870.webp" width="1920" height="1080" alt="47:50 课堂截图：一条实线带着旧状态，一条带着初始输入。Dynamic system over the residual" /></figure>
+<span lang="en">Dynamic system over the residual</span><div><span>课堂截图</span><a class="recording-time" href="https://www.youtube.com/watch?v=9EEm4iMAF5s&amp;t=2870" title="从 47:50 打开原片（新标签页，原站可能有声音）" aria-label="从 47:50 打开原片（新标签页，原站可能有声音）"><time>47:50</time></a></div></header>
 <div>
 <h4 id="system-title">一条实线带着旧状态，一条带着初始输入</h4>
 <p>从右侧走出的新状态，可以拆看成旧状态的传递、固定输入的注入和块内的额外改动。式子上方的小横线对后面区分连续量与离散量很重要。</p>
@@ -1304,8 +1317,8 @@ B 这边处理最初那份向量，也就是进循环以前得到的输入。A �
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="add-concat-original" title="课堂画面 · 预览抽样 48:40 · 新添的表格把两种旧做法排到同一组列里"><img src="assets/slides.local/t2920.webp" width="320" height="180" alt="48:40 课堂预览：新添的表格把两种旧做法排到同一组列里。Addition and concatenation" /></figure>
-<span lang="en">Addition and concatenation</span><div><span>课堂画面 · 预览抽样</span><a href="https://www.youtube.com/watch?v=9EEm4iMAF5s&amp;t=2920" title="从 48:40 打开 Stanford Online 原片（新标签页）">48:40</a></div></header>
+<figure class="diagram" id="add-concat-original" title="课堂截图 48:40 · 新添的表格把两种旧做法排到同一组列里"><img src="assets/screen/cs336-19-t2920.webp" width="1920" height="1080" alt="48:40 课堂截图：新添的表格把两种旧做法排到同一组列里。Addition and concatenation" /></figure>
+<span lang="en">Addition and concatenation</span><div><span>课堂截图</span><a class="recording-time" href="https://www.youtube.com/watch?v=9EEm4iMAF5s&amp;t=2920" title="从 48:40 打开原片（新标签页，原站可能有声音）" aria-label="从 48:40 打开原片（新标签页，原站可能有声音）"><time>48:40</time></a></div></header>
 <div>
 <h4 id="add-concat-title">新添的表格把两种旧做法排到同一组列里</h4>
 <p>一种是直接相加，旧状态和输入都原样通过；另一种是先拼在一起再乘学习到的矩阵，可以分出分别作用在两路上的部分。</p>
@@ -1324,8 +1337,8 @@ B 这边处理最初那份向量，也就是进循环以前得到的输入。A �
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="three-terms-original" title="课堂画面 · 预览抽样 49:20 · 先留住全式，认清将要删掉的是哪一项"><img src="assets/slides.local/t2960.webp" width="320" height="180" alt="49:20 课堂预览：先留住全式，认清将要删掉的是哪一项。Linearize the system" /></figure>
-<span lang="en">Linearize the system</span><div><span>课堂画面 · 预览抽样</span><a href="https://www.youtube.com/watch?v=9EEm4iMAF5s&amp;t=2960" title="从 49:20 打开 Stanford Online 原片（新标签页）">49:20</a></div></header>
+<figure class="diagram" id="three-terms-original" title="课堂截图 49:20 · 先留住全式，认清将要删掉的是哪一项"><img src="assets/screen/cs336-19-t2960.webp" width="1920" height="1080" alt="49:20 课堂截图：先留住全式，认清将要删掉的是哪一项。Linearize the system" /></figure>
+<span lang="en">Linearize the system</span><div><span>课堂截图</span><a class="recording-time" href="https://www.youtube.com/watch?v=9EEm4iMAF5s&amp;t=2960" title="从 49:20 打开原片（新标签页，原站可能有声音）" aria-label="从 49:20 打开原片（新标签页，原站可能有声音）"><time>49:20</time></a></div></header>
 <div>
 <h4 id="three-terms-title">先留住全式，认清将要删掉的是哪一项</h4>
 <p>右端最后还有随状态和输入变化的那一项。讲者说前两项在观察中主导了量级，这是尝试简化的动机，不是把第三项证明成了零。</p>
@@ -1338,8 +1351,8 @@ B 这边处理最初那份向量，也就是进循环以前得到的输入。A �
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="linear-original" title="课堂画面 · 预览抽样 49:40 · 最后一项消失了，旧状态和输入还在"><img src="assets/slides.local/t2980.webp" width="320" height="180" alt="49:40 课堂预览：最后一项消失了，旧状态和输入还在。The linear surrogate" /></figure>
-<span lang="en">The linear surrogate</span><div><span>课堂画面 · 预览抽样</span><a href="https://www.youtube.com/watch?v=9EEm4iMAF5s&amp;t=2980" title="从 49:40 打开 Stanford Online 原片（新标签页）">49:40</a></div></header>
+<figure class="diagram" id="linear-original" title="课堂截图 49:40 · 最后一项消失了，旧状态和输入还在"><img src="assets/screen/cs336-19-t2980.webp" width="1920" height="1080" alt="49:40 课堂截图：最后一项消失了，旧状态和输入还在。The linear surrogate" /></figure>
+<span lang="en">The linear surrogate</span><div><span>课堂截图</span><a class="recording-time" href="https://www.youtube.com/watch?v=9EEm4iMAF5s&amp;t=2980" title="从 49:40 打开原片（新标签页，原站可能有声音）" aria-label="从 49:40 打开原片（新标签页，原站可能有声音）"><time>49:40</time></a></div></header>
 <div>
 <h4 id="linear-title">最后一项消失了，旧状态和输入还在</h4>
 <p>画面上的简化只发生在分析里。真正运行的模型仍要执行注意力和前馈网络，否则就不是刚才那个循环块了。</p>
@@ -1356,8 +1369,8 @@ B 这边处理最初那份向量，也就是进循环以前得到的输入。A �
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="powers-original" title="课堂画面 · 预览抽样 49:50 · 左边追踪初值，右边把历次注入加起来"><img src="assets/slides.local/t2990.webp" width="320" height="180" alt="49:50 课堂预览：左边追踪初值，右边把历次注入加起来。Closed form" /></figure>
-<span lang="en">Closed form</span><div><span>课堂画面 · 预览抽样</span><a href="https://www.youtube.com/watch?v=9EEm4iMAF5s&amp;t=2990" title="从 49:50 打开 Stanford Online 原片（新标签页）">49:50</a></div></header>
+<figure class="diagram" id="powers-original" title="课堂截图 49:50 · 左边追踪初值，右边把历次注入加起来"><img src="assets/screen/cs336-19-t2990.webp" width="1920" height="1080" alt="49:50 课堂截图：左边追踪初值，右边把历次注入加起来。Closed form" /></figure>
+<span lang="en">Closed form</span><div><span>课堂截图</span><a class="recording-time" href="https://www.youtube.com/watch?v=9EEm4iMAF5s&amp;t=2990" title="从 49:50 打开原片（新标签页，原站可能有声音）" aria-label="从 49:50 打开原片（新标签页，原站可能有声音）"><time>49:50</time></a></div></header>
 <div>
 <h4 id="powers-title">左边追踪初值，右边把历次注入加起来</h4>
 <p>较早进入的那一份要再经过许多轮，较晚进来的经过较少轮。两路都会碰到同一个状态传递矩阵的幂。</p>
@@ -1372,8 +1385,8 @@ B 这边处理最初那份向量，也就是进循环以前得到的输入。A �
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="exponents-original" title="课堂画面 · 预览抽样 50:00 · 两个红框落在指数上"><img src="assets/slides.local/t3000.webp" width="320" height="180" alt="50:00 课堂预览：两个红框落在指数上。Repeated powers" /></figure>
-<span lang="en">Repeated powers</span><div><span>课堂画面 · 预览抽样</span><a href="https://www.youtube.com/watch?v=9EEm4iMAF5s&amp;t=3000" title="从 50:00 打开 Stanford Online 原片（新标签页）">50:00</a></div></header>
+<figure class="diagram" id="exponents-original" title="课堂截图 50:00 · 两个红框落在指数上"><img src="assets/screen/cs336-19-t3000.webp" width="1920" height="1080" alt="50:00 课堂截图：两个红框落在指数上。Repeated powers" /></figure>
+<span lang="en">Repeated powers</span><div><span>课堂截图</span><a class="recording-time" href="https://www.youtube.com/watch?v=9EEm4iMAF5s&amp;t=3000" title="从 50:00 打开原片（新标签页，原站可能有声音）" aria-label="从 50:00 打开原片（新标签页，原站可能有声音）"><time>50:00</time></a></div></header>
 <div>
 <h4 id="exponents-title">两个红框落在指数上</h4>
 <p>左边是从初值一直传下来的次数；右边的和式里，各次注入有不同的传播次数。一次看起来不大的差别，反复用起来可能很大。</p>
@@ -1388,8 +1401,8 @@ B 这边处理最初那份向量，也就是进循环以前得到的输入。A �
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="radius-original" title="课堂画面 · 预览抽样 50:20 · 下方加上了判别量和旧方法的对照"><img src="assets/slides.local/t3020.webp" width="320" height="180" alt="50:20 课堂预览：下方加上了判别量和旧方法的对照。Spectral radius" /></figure>
-<span lang="en">Spectral radius</span><div><span>课堂画面 · 预览抽样</span><a href="https://www.youtube.com/watch?v=9EEm4iMAF5s&amp;t=3020" title="从 50:20 打开 Stanford Online 原片（新标签页）">50:20</a></div></header>
+<figure class="diagram" id="radius-original" title="课堂截图 50:20 · 下方加上了判别量和旧方法的对照"><img src="assets/screen/cs336-19-t3020.webp" width="1920" height="1080" alt="50:20 课堂截图：下方加上了判别量和旧方法的对照。Spectral radius" /></figure>
+<span lang="en">Spectral radius</span><div><span>课堂截图</span><a class="recording-time" href="https://www.youtube.com/watch?v=9EEm4iMAF5s&amp;t=3020" title="从 50:20 打开原片（新标签页，原站可能有声音）" aria-label="从 50:20 打开原片（新标签页，原站可能有声音）"><time>50:20</time></a></div></header>
 <div>
 <h4 id="radius-title">下方加上了判别量和旧方法的对照</h4>
 <p>直接相加对应单位传递，处在边界上；自由学习的传递可能越过边界。看的是简化系统中反复乘的那一个离散矩阵。</p>
@@ -1410,8 +1423,8 @@ B 这边处理最初那份向量，也就是进循环以前得到的输入。A �
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="constrain-original" title="课堂画面 · 预览抽样 51:20 · 先把旧方法和循环入口放在一起"><img src="assets/slides.local/t3080.webp" width="320" height="180" alt="51:20 课堂预览：先把旧方法和循环入口放在一起。Constrain A and B for stability" /></figure>
-<span lang="en">Constrain A and B for stability</span><div><span>课堂画面 · 预览抽样</span><a href="https://www.youtube.com/watch?v=9EEm4iMAF5s&amp;t=3080" title="从 51:20 打开 Stanford Online 原片（新标签页）">51:20</a></div></header>
+<figure class="diagram" id="constrain-original" title="课堂截图 51:20 · 先把旧方法和循环入口放在一起"><img src="assets/screen/cs336-19-t3080.webp" width="1920" height="1080" alt="51:20 课堂截图：先把旧方法和循环入口放在一起。Constrain A and B for stability" /></figure>
+<span lang="en">Constrain A and B for stability</span><div><span>课堂截图</span><a class="recording-time" href="https://www.youtube.com/watch?v=9EEm4iMAF5s&amp;t=3080" title="从 51:20 打开原片（新标签页，原站可能有声音）" aria-label="从 51:20 打开原片（新标签页，原站可能有声音）"><time>51:20</time></a></div></header>
 <div>
 <h4 id="constrain-title">先把旧方法和循环入口放在一起</h4>
 <p>注意左边两条线以及中间的步长。后面的标记会分别落在旧状态分支和输入分支，而不是给每个 Transformer 块的输出套同一种操作。</p>
@@ -1426,8 +1439,8 @@ B 这边处理最初那份向量，也就是进循环以前得到的输入。A �
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="negative-original" title="课堂画面 · 预览抽样 51:30 · 红框先圈住上面控制衰减的量"><img src="assets/slides.local/t3090.webp" width="320" height="180" alt="51:30 课堂预览：红框先圈住上面控制衰减的量。Negative diagonal" /></figure>
-<span lang="en">Negative diagonal</span><div><span>课堂画面 · 预览抽样</span><a href="https://www.youtube.com/watch?v=9EEm4iMAF5s&amp;t=3090" title="从 51:30 打开 Stanford Online 原片（新标签页）">51:30</a></div></header>
+<figure class="diagram" id="negative-original" title="课堂截图 51:30 · 红框先圈住上面控制衰减的量"><img src="assets/screen/cs336-19-t3090.webp" width="1920" height="1080" alt="51:30 课堂截图：红框先圈住上面控制衰减的量。Negative diagonal" /></figure>
+<span lang="en">Negative diagonal</span><div><span>课堂截图</span><a class="recording-time" href="https://www.youtube.com/watch?v=9EEm4iMAF5s&amp;t=3090" title="从 51:30 打开原片（新标签页，原站可能有声音）" aria-label="从 51:30 打开原片（新标签页，原站可能有声音）"><time>51:30</time></a></div></header>
 <div>
 <h4 id="negative-title">红框先圈住上面控制衰减的量</h4>
 <p>图上写着负对角，下面还连着步长。负号约束的是生成衰减的连续参数，不能把红框里的负数直接拿去作每轮乘子。</p>
@@ -1442,8 +1455,8 @@ B 那一路则放一道很简单的归一化。和 A 不一样，沿一份输入
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="input-norm-original" title="课堂画面 · 预览抽样 51:40 · 第二个红框在 B 的左边"><img src="assets/slides.local/t3100.webp" width="320" height="180" alt="51:40 课堂预览：第二个红框在 B 的左边。Normalize the input" /></figure>
-<span lang="en">Normalize the input</span><div><span>课堂画面 · 预览抽样</span><a href="https://www.youtube.com/watch?v=9EEm4iMAF5s&amp;t=3100" title="从 51:40 打开 Stanford Online 原片（新标签页）">51:40</a></div></header>
+<figure class="diagram" id="input-norm-original" title="课堂截图 51:40 · 第二个红框在 B 的左边"><img src="assets/screen/cs336-19-t3100.webp" width="1920" height="1080" alt="51:40 课堂截图：第二个红框在 B 的左边。Normalize the input" /></figure>
+<span lang="en">Normalize the input</span><div><span>课堂截图</span><a class="recording-time" href="https://www.youtube.com/watch?v=9EEm4iMAF5s&amp;t=3100" title="从 51:40 打开原片（新标签页，原站可能有声音）" aria-label="从 51:40 打开原片（新标签页，原站可能有声音）"><time>51:40</time></a></div></header>
 <div>
 <h4 id="input-norm-title">第二个红框在 B 的左边</h4>
 <p>被调整大小的是送进来的条件表示，不是把 B 的每个元素都裁进某个区间。每一轮仍有这份输入，不是只在第一轮注入。</p>
@@ -1456,8 +1469,8 @@ B 那一路则放一道很简单的归一化。和 A 不一样，沿一份输入
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="discrete-original" title="课堂画面 · 预览抽样 51:50 · 对照表最下一行补上了稳定性一栏"><img src="assets/slides.local/t3110.webp" width="320" height="180" alt="51:50 课堂预览：对照表最下一行补上了稳定性一栏。Stable linear transition" /></figure>
-<span lang="en">Stable linear transition</span><div><span>课堂画面 · 预览抽样</span><a href="https://www.youtube.com/watch?v=9EEm4iMAF5s&amp;t=3110" title="从 51:50 打开 Stanford Online 原片（新标签页）">51:50</a></div></header>
+<figure class="diagram" id="discrete-original" title="课堂截图 51:50 · 对照表最下一行补上了稳定性一栏"><img src="assets/screen/cs336-19-t3110.webp" width="1920" height="1080" alt="51:50 课堂截图：对照表最下一行补上了稳定性一栏。Stable linear transition" /></figure>
+<span lang="en">Stable linear transition</span><div><span>课堂截图</span><a class="recording-time" href="https://www.youtube.com/watch?v=9EEm4iMAF5s&amp;t=3110" title="从 51:50 打开原片（新标签页，原站可能有声音）" aria-label="从 51:50 打开原片（新标签页，原站可能有声音）"><time>51:50</time></a></div></header>
 <div>
 <h4 id="discrete-title">对照表最下一行补上了稳定性一栏</h4>
 <p>经过这种参数化，反复作用的离散传递的谱半径被压在 1 以下。结论对应下方表头所说的线性时不变系统。</p>
@@ -1478,8 +1491,8 @@ B 那一路则放一道很简单的归一化。和 A 不一样，沿一份输入
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="two-plots-original" title="课堂画面 · 预览抽样 52:00 · 沿同一段训练进度，左右各找一次异常"><img src="assets/slides.local/t3120.webp" width="320" height="180" alt="52:00 课堂预览：沿同一段训练进度，左右各找一次异常。Training loss and recurrent state norm" /></figure>
-<span lang="en">Training loss and recurrent state norm</span><div><span>课堂画面 · 预览抽样</span><a href="https://www.youtube.com/watch?v=9EEm4iMAF5s&amp;t=3120" title="从 52:00 打开 Stanford Online 原片（新标签页）">52:00</a></div></header>
+<figure class="diagram" id="two-plots-original" title="课堂截图 52:00 · 沿同一段训练进度，左右各找一次异常"><img src="assets/screen/cs336-19-t3120.webp" width="1920" height="1080" alt="52:00 课堂截图：沿同一段训练进度，左右各找一次异常。Training loss and recurrent state norm" /></figure>
+<span lang="en">Training loss and recurrent state norm</span><div><span>课堂截图</span><a class="recording-time" href="https://www.youtube.com/watch?v=9EEm4iMAF5s&amp;t=3120" title="从 52:00 打开原片（新标签页，原站可能有声音）" aria-label="从 52:00 打开原片（新标签页，原站可能有声音）"><time>52:00</time></a></div></header>
 <div>
 <h4 id="two-plots-title">沿同一段训练进度，左右各找一次异常</h4>
 <p>左图看损失，右图看循环状态有多大。某条线在右边没有猛涨，不能代替检查它在左边是否出现尖峰。</p>
@@ -1496,8 +1509,8 @@ B 那一路则放一道很简单的归一化。和 A 不一样，沿一份输入
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="stable-original" title="课堂画面 · 预览抽样 53:20 · 图下多了一句“无需残差归一化”"><img src="assets/slides.local/t3200.webp" width="320" height="180" alt="53:20 课堂预览：图下多了一句“无需残差归一化”。Stabilizing the recurrent residual" /></figure>
-<span lang="en">Stabilizing the recurrent residual</span><div><span>课堂画面 · 预览抽样</span><a href="https://www.youtube.com/watch?v=9EEm4iMAF5s&amp;t=3200" title="从 53:20 打开 Stanford Online 原片（新标签页）">53:20</a></div></header>
+<figure class="diagram" id="stable-original" title="课堂截图 53:20 · 图下多了一句“无需残差归一化”"><img src="assets/screen/cs336-19-t3200.webp" width="1920" height="1080" alt="53:20 课堂截图：图下多了一句“无需残差归一化”。Stabilizing the recurrent residual" /></figure>
+<span lang="en">Stabilizing the recurrent residual</span><div><span>课堂截图</span><a class="recording-time" href="https://www.youtube.com/watch?v=9EEm4iMAF5s&amp;t=3200" title="从 53:20 打开原片（新标签页，原站可能有声音）" aria-label="从 53:20 打开原片（新标签页，原站可能有声音）"><time>53:20</time></a></div></header>
 <div>
 <h4 id="stable-title">图下多了一句“无需残差归一化”</h4>
 <p>这里不再靠每一轮末尾硬拉回残差尺度，并不意味着拿掉所有归一化。刚才输入端的那一道仍然在。两种说法不能混在一起。</p>
@@ -1506,7 +1519,7 @@ B 那一路则放一道很简单的归一化。和 A 不一样，沿一份输入
 </div>
 </section>
 
-> **编者注**　数量级和“打架”的解释按口述保留，前者不是从低分辨率轴标签读出的精确值，后者是讲者的直觉。资料另看[作者怎样追查一场晚期失败](#/c/stanford-cs336-2026/lec/lec19?v=materials&section=parcae-spike)。
+> **编者注**　数量级和“打架”的解释按口述保留，前者是近似值，后者是讲者的直觉。资料另看[作者怎样追查一场晚期失败](#/c/stanford-cs336-2026/lec/lec19?v=materials&section=parcae-spike)。
 
 ### 53:26–54:13　质量是跟谁比的？
 
@@ -1516,8 +1529,8 @@ B 那一路则放一道很简单的归一化。和 A 不一样，沿一份输入
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="quality-rdm-original" title="课堂画面 · 预览抽样 53:40 · 先出现的是循环模型之间的比较"><img src="assets/slides.local/t3220.webp" width="320" height="180" alt="53:40 课堂预览：先出现的是循环模型之间的比较。Parcae versus RDM" /></figure>
-<span lang="en">Parcae versus RDM</span><div><span>课堂画面 · 预览抽样</span><a href="https://www.youtube.com/watch?v=9EEm4iMAF5s&amp;t=3220" title="从 53:40 打开 Stanford Online 原片（新标签页）">53:40</a></div></header>
+<figure class="diagram" id="quality-rdm-original" title="课堂截图 53:40 · 先出现的是循环模型之间的比较"><img src="assets/screen/cs336-19-t3220.webp" width="1920" height="1080" alt="53:40 课堂截图：先出现的是循环模型之间的比较。Parcae versus RDM" /></figure>
+<span lang="en">Parcae versus RDM</span><div><span>课堂截图</span><a class="recording-time" href="https://www.youtube.com/watch?v=9EEm4iMAF5s&amp;t=3220" title="从 53:40 打开原片（新标签页，原站可能有声音）" aria-label="从 53:40 打开原片（新标签页，原站可能有声音）"><time>53:40</time></a></div></header>
 <div>
 <h4 id="quality-rdm-title">先出现的是循环模型之间的比较</h4>
 <p>第一张表把验证指标和多项下游任务排在一起。平均数提高，不表示每个任务都提高。精确数字要回到论文的表 3。</p>
@@ -1532,8 +1545,8 @@ B 那一路则放一道很简单的归一化。和 A 不一样，沿一份输入
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="quality-base-original" title="课堂画面 · 预览抽样 53:50 · 下方又加了一张不同的表"><img src="assets/slides.local/t3230.webp" width="320" height="180" alt="53:50 课堂预览：下方又加了一张不同的表。Parcae versus fixed-depth Transformers" /></figure>
-<span lang="en">Parcae versus fixed-depth Transformers</span><div><span>课堂画面 · 预览抽样</span><a href="https://www.youtube.com/watch?v=9EEm4iMAF5s&amp;t=3230" title="从 53:50 打开 Stanford Online 原片（新标签页）">53:50</a></div></header>
+<figure class="diagram" id="quality-base-original" title="课堂截图 53:50 · 下方又加了一张不同的表"><img src="assets/screen/cs336-19-t3230.webp" width="1920" height="1080" alt="53:50 课堂截图：下方又加了一张不同的表。Parcae versus fixed-depth Transformers" /></figure>
+<span lang="en">Parcae versus fixed-depth Transformers</span><div><span>课堂截图</span><a class="recording-time" href="https://www.youtube.com/watch?v=9EEm4iMAF5s&amp;t=3230" title="从 53:50 打开原片（新标签页，原站可能有声音）" aria-label="从 53:50 打开原片（新标签页，原站可能有声音）"><time>53:50</time></a></div></header>
 <div>
 <h4 id="quality-base-title">下方又加了一张不同的表</h4>
 <p>上表是与 RDM 的比较，下表才是固定深度基线。下表改变了执行深度，不能只凭同档模型的结果就说两边花了同样多的训练计算。</p>
@@ -1554,8 +1567,8 @@ B 那一路则放一道很简单的归一化。和 A 不一样，沿一份输入
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="when-loop-original" title="课堂画面 · 预览抽样 54:20 · 第三问是怎样分配额外计算"><img src="assets/slides.local/t3260.webp" width="320" height="180" alt="54:20 课堂预览：第三问是怎样分配额外计算。Scaling laws · when to loop?" /></figure>
-<span lang="en">Scaling laws · when to loop?</span><div><span>课堂画面 · 预览抽样</span><a href="https://www.youtube.com/watch?v=9EEm4iMAF5s&amp;t=3260" title="从 54:20 打开 Stanford Online 原片（新标签页）">54:20</a></div></header>
+<figure class="diagram" id="when-loop-original" title="课堂截图 54:20 · 第三问是怎样分配额外计算"><img src="assets/screen/cs336-19-t3260.webp" width="1920" height="1080" alt="54:20 课堂截图：第三问是怎样分配额外计算。Scaling laws · when to loop?" /></figure>
+<span lang="en">Scaling laws · when to loop?</span><div><span>课堂截图</span><a class="recording-time" href="https://www.youtube.com/watch?v=9EEm4iMAF5s&amp;t=3260" title="从 54:20 打开原片（新标签页，原站可能有声音）" aria-label="从 54:20 打开原片（新标签页，原站可能有声音）"><time>54:20</time></a></div></header>
 <div>
 <h4 id="when-loop-title">第三问是怎样分配额外计算</h4>
 <p>前面问能不能训练成功。接下来换成有多种办法都能花掉同一笔预算时，怎样选。</p>
@@ -1570,10 +1583,10 @@ B 那一路则放一道很简单的归一化。和 A 不一样，沿一份输入
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="scale-cost-original" title="课堂画面 · 预览抽样 54:40 · 屏幕先只给了总量"><img src="assets/slides.local/t3280.webp" width="320" height="180" alt="54:40 课堂预览：屏幕先只给了总量。How to scale training FLOPs?" /></figure>
-<span lang="en">How to scale training FLOPs?</span><div><span>课堂画面 · 预览抽样</span><a href="https://www.youtube.com/watch?v=9EEm4iMAF5s&amp;t=3280" title="从 54:40 打开 Stanford Online 原片（新标签页）">54:40</a></div></header>
+<figure class="diagram" id="scale-cost-original" title="课堂截图 54:40 · 投影先问：怎样增加训练计算量？"><img src="assets/screen/cs336-19-t3280.webp" width="1920" height="1080" alt="54:40 课堂截图：投影先问：怎样增加训练计算量？。How to scale training FLOPs?" /></figure>
+<span lang="en">How to scale training FLOPs?</span><div><span>课堂截图</span><a class="recording-time" href="https://www.youtube.com/watch?v=9EEm4iMAF5s&amp;t=3280" title="从 54:40 打开原片（新标签页，原站可能有声音）" aria-label="从 54:40 打开原片（新标签页，原站可能有声音）"><time>54:40</time></a></div></header>
 <div>
-<h4 id="scale-cost-title">屏幕先只给了总量</h4>
+<h4 id="scale-cost-title">投影先问：怎样增加训练计算量？</h4>
 <p>多做浮点运算是要付出的成本。光知道这个数增加了，还不知道是每个词元算得更多，还是一共读了更多词元。</p>
 </div>
 </div>
@@ -1584,11 +1597,39 @@ B 那一路则放一道很简单的归一化。和 A 不一样，沿一份输入
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="two-dials-original" title="课堂画面 · 预览抽样 54:50 · 左边先列两个选项"><img src="assets/slides.local/t3290.webp" width="320" height="180" alt="54:50 课堂预览：左边先列两个选项。Model size and data" /></figure>
-<span lang="en">Model size and data</span><div><span>课堂画面 · 预览抽样</span><a href="https://www.youtube.com/watch?v=9EEm4iMAF5s&amp;t=3290" title="从 54:50 打开 Stanford Online 原片（新标签页）">54:50</a></div></header>
+<figure class="diagram" id="two-dials-original" title="课堂截图 54:50 · 先问扩什么，选项还没出现"><img src="assets/screen/cs336-19-t3290.webp" width="1920" height="1080" alt="54:50 课堂截图：先问扩什么，选项还没出现。What to scale" /></figure>
+<span lang="en">What to scale</span><div><span>课堂截图</span><a class="recording-time" href="https://www.youtube.com/watch?v=9EEm4iMAF5s&amp;t=3290" title="从 54:50 打开原片（新标签页，原站可能有声音）" aria-label="从 54:50 打开原片（新标签页，原站可能有声音）"><time>54:50</time></a></div></header>
 <div>
-<h4 id="two-dials-title">左边先列两个选项</h4>
-<p>一个是要学多少参数，一个是用多少训练数据。把这两个量放在一起问，才有“应该按什么比例长”的问题。</p>
+<h4 id="two-dials-title">先问扩什么，选项还没出现</h4>
+<p>左边只出现了 What to Scale。把训练的总运算量翻一倍，不等于一定要让参数量翻一倍。接下来的两次揭示分别给出一种花法。</p>
+</div>
+</div>
+</div>
+</section>
+
+<section class="lecture-slide rag-ppt" id="scale-parameters" aria-labelledby="scale-parameters-title" tabindex="-1">
+<div class="slide-copy">
+<div class="rag-pair">
+<header>
+<figure class="diagram" id="scale-parameters-original" title="课堂截图 · 54:53 · 第一种花法是把模型做大"><img src="assets/screen/cs336-19-t3293.webp" width="1920" height="1080" alt="54:53 课堂截图：第一种花法是把模型做大。左边先出现 Model size (parameters)，也就是要学习的参数量。想象训练材料不变，每读一个词元却要用上更多参数，训练所需的运算量就会增加。" /></figure>
+<span>第一种花法是把模型做大</span><div><span>课堂截图</span><a class="recording-time" href="https://www.youtube.com/watch?v=9EEm4iMAF5s&amp;t=3293" title="从 54:53 打开原片（新标签页，原站可能有声音）" aria-label="从 54:53 打开原片（新标签页，原站可能有声音）"><time>54:53</time></a></div></header>
+<div>
+<h4 id="scale-parameters-title">第一种花法是把模型做大</h4>
+<p>左边先出现 Model size (parameters)，也就是要学习的参数量。想象训练材料不变，每读一个词元却要用上更多参数，训练所需的运算量就会增加。</p>
+</div>
+</div>
+</div>
+</section>
+
+<section class="lecture-slide rag-ppt" id="scale-data" aria-labelledby="scale-data-title" tabindex="-1">
+<div class="slide-copy">
+<div class="rag-pair">
+<header>
+<figure class="diagram" id="scale-data-original" title="课堂截图 · 54:55 · 第二种花法是让模型多读数据"><img src="assets/screen/cs336-19-t3295.webp" width="1920" height="1080" alt="54:55 课堂截图：第二种花法是让模型多读数据。左边多了 Data，右边的式子把参数量记为 N、训练词元数记为 D。两个负幂项分别随 N 和 D 增大而减小。预算固定时，增大一个量要让另一个量让步，才需要比较不同分法。" /></figure>
+<span>第二种花法是让模型多读数据</span><div><span>课堂截图</span><a class="recording-time" href="https://www.youtube.com/watch?v=9EEm4iMAF5s&amp;t=3295" title="从 54:55 打开原片（新标签页，原站可能有声音）" aria-label="从 54:55 打开原片（新标签页，原站可能有声音）"><time>54:55</time></a></div></header>
+<div>
+<h4 id="scale-data-title">第二种花法是让模型多读数据</h4>
+<p>左边多了 Data，右边的式子把参数量记为 N、训练词元数记为 D。两个负幂项分别随 N 和 D 增大而减小。预算固定时，增大一个量要让另一个量让步，才需要比较不同分法。</p>
 </div>
 </div>
 </div>
@@ -1600,8 +1641,8 @@ B 那一路则放一道很简单的归一化。和 A 不一样，沿一份输入
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="scale-lines-original" title="课堂画面 · 预览抽样 55:00 · 沿着一条曲线找到低点，再换颜色"><img src="assets/slides.local/t3300.webp" width="320" height="180" alt="55:00 课堂预览：沿着一条曲线找到低点，再换颜色。Traditional scaling laws" /></figure>
-<span lang="en">Traditional scaling laws</span><div><span>课堂画面 · 预览抽样</span><a href="https://www.youtube.com/watch?v=9EEm4iMAF5s&amp;t=3300" title="从 55:00 打开 Stanford Online 原片（新标签页）">55:00</a></div></header>
+<figure class="diagram" id="scale-lines-original" title="课堂截图 55:00 · 沿着一条曲线找到低点，再换颜色"><img src="assets/screen/cs336-19-t3300.webp" width="1920" height="1080" alt="55:00 课堂截图：沿着一条曲线找到低点，再换颜色。Traditional scaling laws" /></figure>
+<span lang="en">Traditional scaling laws</span><div><span>课堂截图</span><a class="recording-time" href="https://www.youtube.com/watch?v=9EEm4iMAF5s&amp;t=3300" title="从 55:00 打开原片（新标签页，原站可能有声音）" aria-label="从 55:00 打开原片（新标签页，原站可能有声音）"><time>55:00</time></a></div></header>
 <div>
 <h4 id="scale-lines-title">沿着一条曲线找到低点，再换颜色</h4>
 <p>每一档计算预算都可以试几种分法。先在同一档里比较，再看预算改变时低点往哪边走。不要把整组曲线误看成一次训练随时间的记录。</p>
@@ -1614,12 +1655,26 @@ B 那一路则放一道很简单的归一化。和 A 不一样，沿一份输入
 
 在这张图上，假如一路竖直往下，那就好像是在说：只多用数据，参数不必加。要是平着向右，那就是别加数据，只加参数。可你看到的方向是又往右又往下。于是我们得到的建议是，两者应该一起扩。
 
+<section class="lecture-slide rag-ppt" id="scale-recurrence" aria-labelledby="scale-recurrence-title" tabindex="-1">
+<div class="slide-copy">
+<div class="rag-pair">
+<header>
+<figure class="diagram" id="scale-recurrence-original" title="课堂截图 · 55:05 · 第三行多了一个问号：能不能让同一组参数多算几次？"><img src="assets/screen/cs336-19-t3305.webp" width="1920" height="1080" alt="55:05 课堂截图：第三行多了一个问号：能不能让同一组参数多算几次？。右侧仍是参数量与数据量的旧图。左边新出现的 Recurrence 指同一组层循环执行的次数。它能增加每个词元上的计算，又不必按相同比例新增参数；该选几次，右边这组图还回答不了。" /></figure>
+<span>第三行多了一个问号：能不能让同一组参数多算几次？</span><div><span>课堂截图</span><a class="recording-time" href="https://www.youtube.com/watch?v=9EEm4iMAF5s&amp;t=3305" title="从 55:05 打开原片（新标签页，原站可能有声音）" aria-label="从 55:05 打开原片（新标签页，原站可能有声音）"><time>55:05</time></a></div></header>
+<div>
+<h4 id="scale-recurrence-title">第三行多了一个问号：能不能让同一组参数多算几次？</h4>
+<p>右侧仍是参数量与数据量的旧图。左边新出现的 Recurrence 指同一组层循环执行的次数。它能增加每个词元上的计算，又不必按相同比例新增参数；该选几次，右边这组图还回答不了。</p>
+</div>
+</div>
+</div>
+</section>
+
 <section class="lecture-slide rag-ppt" id="frontier" aria-labelledby="frontier-title" tabindex="-1">
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="frontier-original" title="课堂画面 · 预览抽样 55:50 · 红箭头穿过不同颜色曲线的低处"><img src="assets/slides.local/t3350.webp" width="320" height="180" alt="55:50 课堂预览：红箭头穿过不同颜色曲线的低处。Scale data with parameters" /></figure>
-<span lang="en">Scale data with parameters</span><div><span>课堂画面 · 预览抽样</span><a href="https://www.youtube.com/watch?v=9EEm4iMAF5s&amp;t=3350" title="从 55:50 打开 Stanford Online 原片（新标签页）">55:50</a></div></header>
+<figure class="diagram" id="frontier-original" title="课堂截图 55:50 · 红箭头穿过不同颜色曲线的低处"><img src="assets/screen/cs336-19-t3350.webp" width="1920" height="1080" alt="55:50 课堂截图：红箭头穿过不同颜色曲线的低处。Scale data with parameters" /></figure>
+<span lang="en">Scale data with parameters</span><div><span>课堂截图</span><a class="recording-time" href="https://www.youtube.com/watch?v=9EEm4iMAF5s&amp;t=3350" title="从 55:50 打开原片（新标签页，原站可能有声音）" aria-label="从 55:50 打开原片（新标签页，原站可能有声音）"><time>55:50</time></a></div></header>
 <div>
 <h4 id="frontier-title">红箭头穿过不同颜色曲线的低处</h4>
 <p>右移表示在更大的预算下选择了不同的模型尺寸，下移表示验证损失更低。讲者用这个走势串起不同预算的选择；单凭一条线的斜率读不出数据量。</p>
@@ -1640,8 +1695,8 @@ B 那一路则放一道很简单的归一化。和 A 不一样，沿一份输入
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="iso-original" title="课堂画面 · 预览抽样 56:00 · 左右是两个模型档，横轴换成循环深度"><img src="assets/slides.local/t3360.webp" width="320" height="180" alt="56:00 课堂预览：左右是两个模型档，横轴换成循环深度。To loop or not to loop?" /></figure>
-<span lang="en">To loop or not to loop?</span><div><span>课堂画面 · 预览抽样</span><a href="https://www.youtube.com/watch?v=9EEm4iMAF5s&amp;t=3360" title="从 56:00 打开 Stanford Online 原片（新标签页）">56:00</a></div></header>
+<figure class="diagram" id="iso-original" title="课堂截图 56:00 · 左右是两个模型档，横轴换成循环深度"><img src="assets/screen/cs336-19-t3360.webp" width="1920" height="1080" alt="56:00 课堂截图：左右是两个模型档，横轴换成循环深度。To loop or not to loop?" /></figure>
+<span lang="en">To loop or not to loop?</span><div><span>课堂截图</span><a class="recording-time" href="https://www.youtube.com/watch?v=9EEm4iMAF5s&amp;t=3360" title="从 56:00 打开原片（新标签页，原站可能有声音）" aria-label="从 56:00 打开原片（新标签页，原站可能有声音）"><time>56:00</time></a></div></header>
 <div>
 <h4 id="iso-title">左右是两个模型档，横轴换成循环深度</h4>
 <p>分别在左图和右图内看，不要跨过去连成一条线。横轴向右表示训练时平均走得更深，纵轴越低表示验证损失越小。</p>
@@ -1654,8 +1709,8 @@ B 那一路则放一道很简单的归一化。和 A 不一样，沿一份输入
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="fixed-original" title="课堂画面 · 预览抽样 56:20 · 先锁定面板，再锁定颜色"><img src="assets/slides.local/t3380.webp" width="320" height="180" alt="56:20 课堂预览：先锁定面板，再锁定颜色。Iso-parameter, iso-FLOP curves" /></figure>
-<span lang="en">Iso-parameter, iso-FLOP curves</span><div><span>课堂画面 · 预览抽样</span><a href="https://www.youtube.com/watch?v=9EEm4iMAF5s&amp;t=3380" title="从 56:20 打开 Stanford Online 原片（新标签页）">56:20</a></div></header>
+<figure class="diagram" id="fixed-original" title="课堂截图 56:20 · 先锁定面板，再锁定颜色"><img src="assets/screen/cs336-19-t3380.webp" width="1920" height="1080" alt="56:20 课堂截图：先锁定面板，再锁定颜色。Iso-parameter, iso-FLOP curves" /></figure>
+<span lang="en">Iso-parameter, iso-FLOP curves</span><div><span>课堂截图</span><a class="recording-time" href="https://www.youtube.com/watch?v=9EEm4iMAF5s&amp;t=3380" title="从 56:20 打开原片（新标签页，原站可能有声音）" aria-label="从 56:20 打开原片（新标签页，原站可能有声音）"><time>56:20</time></a></div></header>
 <div>
 <h4 id="fixed-title">先锁定面板，再锁定颜色</h4>
 <p>同一面板内固定模型档；同一颜色再固定训练 FLOPs。往右多走几圈时，要调整看过的数据量，才不会超过这条曲线代表的预算。</p>
@@ -1670,8 +1725,8 @@ B 那一路则放一道很简单的归一化。和 A 不一样，沿一份输入
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="iso-valley-original" title="课堂画面 · 预览抽样 56:40 · 红箭头连的是不同预算各自的好位置"><img src="assets/slides.local/t3400.webp" width="320" height="180" alt="56:40 课堂预览：红箭头连的是不同预算各自的好位置。Recurrence versus training data" /></figure>
-<span lang="en">Recurrence versus training data</span><div><span>课堂画面 · 预览抽样</span><a href="https://www.youtube.com/watch?v=9EEm4iMAF5s&amp;t=3400" title="从 56:40 打开 Stanford Online 原片（新标签页）">56:40</a></div></header>
+<figure class="diagram" id="iso-valley-original" title="课堂截图 56:40 · 红箭头连的是不同预算各自的好位置"><img src="assets/screen/cs336-19-t3400.webp" width="1920" height="1080" alt="56:40 课堂截图：红箭头连的是不同预算各自的好位置。Recurrence versus training data" /></figure>
+<span lang="en">Recurrence versus training data</span><div><span>课堂截图</span><a class="recording-time" href="https://www.youtube.com/watch?v=9EEm4iMAF5s&amp;t=3400" title="从 56:40 打开原片（新标签页，原站可能有声音）" aria-label="从 56:40 打开原片（新标签页，原站可能有声音）"><time>56:40</time></a></div></header>
 <div>
 <h4 id="iso-valley-title">红箭头连的是不同预算各自的好位置</h4>
 <p>在一条曲线上，过了低点再向右可能变差。把不同预算的低点连起来，较大的预算下，合算的循环深度总体也在增加。</p>
@@ -1690,8 +1745,8 @@ B 那一路则放一道很简单的归一化。和 A 不一样，沿一份输入
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="power-original" title="课堂画面 · 预览抽样 57:00 · 左两张追深度，右两张追数据"><img src="assets/slides.local/t3420.webp" width="320" height="180" alt="57:00 课堂预览：左两张追深度，右两张追数据。Power laws for the selected depths and tokens" /></figure>
-<span lang="en">Power laws for the selected depths and tokens</span><div><span>课堂画面 · 预览抽样</span><a href="https://www.youtube.com/watch?v=9EEm4iMAF5s&amp;t=3420" title="从 57:00 打开 Stanford Online 原片（新标签页）">57:00</a></div></header>
+<figure class="diagram" id="power-original" title="课堂截图 57:00 · 左两张追深度，右两张追数据"><img src="assets/screen/cs336-19-t3420.webp" width="1920" height="1080" alt="57:00 课堂截图：左两张追深度，右两张追数据。Power laws for the selected depths and tokens" /></figure>
+<span lang="en">Power laws for the selected depths and tokens</span><div><span>课堂截图</span><a class="recording-time" href="https://www.youtube.com/watch?v=9EEm4iMAF5s&amp;t=3420" title="从 57:00 打开原片（新标签页，原站可能有声音）" aria-label="从 57:00 打开原片（新标签页，原站可能有声音）"><time>57:00</time></a></div></header>
 <div>
 <h4 id="power-title">左两张追深度，右两张追数据</h4>
 <p>横轴换成训练 FLOPs。每一档先选出表现好的配置，再分别记下它走多少轮、读多少词元。现在两边的点都大体向右上走。</p>
@@ -1706,8 +1761,8 @@ B 那一路则放一道很简单的归一化。和 A 不一样，沿一份输入
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="joint-original" title="课堂画面 · 预览抽样 57:10 · 四张小图下加上了一句归纳"><img src="assets/slides.local/t3430.webp" width="320" height="180" alt="57:10 课堂预览：四张小图下加上了一句归纳。Scale recurrences and tokens jointly" /></figure>
-<span lang="en">Scale recurrences and tokens jointly</span><div><span>课堂画面 · 预览抽样</span><a href="https://www.youtube.com/watch?v=9EEm4iMAF5s&amp;t=3430" title="从 57:10 打开 Stanford Online 原片（新标签页）">57:10</a></div></header>
+<figure class="diagram" id="joint-original" title="课堂截图 57:10 · 四张小图下加上了一句归纳"><img src="assets/screen/cs336-19-t3430.webp" width="1920" height="1080" alt="57:10 课堂截图：四张小图下加上了一句归纳。Scale recurrences and tokens jointly" /></figure>
+<span lang="en">Scale recurrences and tokens jointly</span><div><span>课堂截图</span><a class="recording-time" href="https://www.youtube.com/watch?v=9EEm4iMAF5s&amp;t=3430" title="从 57:10 打开原片（新标签页，原站可能有声音）" aria-label="从 57:10 打开原片（新标签页，原站可能有声音）"><time>57:10</time></a></div></header>
 <div>
 <h4 id="joint-title">四张小图下加上了一句归纳</h4>
 <p>最合算的深度和最合算的数据量都依赖预算。这里说的是实验里的经验趋势，不是每多给一倍算力就该把每一项都翻倍。</p>
@@ -1726,8 +1781,8 @@ B 那一路则放一道很简单的归一化。和 A 不一样，沿一份输入
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="three-axes-original" title="课堂画面 · 预览抽样 57:30 · 红箭头画在前两张二维图上"><img src="assets/slides.local/t3450.webp" width="320" height="180" alt="57:30 课堂预览：红箭头画在前两张二维图上。Fitted recurrence curves" /></figure>
-<span lang="en">Fitted recurrence curves</span><div><span>课堂画面 · 预览抽样</span><a href="https://www.youtube.com/watch?v=9EEm4iMAF5s&amp;t=3450" title="从 57:30 打开 Stanford Online 原片（新标签页）">57:30</a></div></header>
+<figure class="diagram" id="three-axes-original" title="课堂截图 57:30 · 红箭头画在前两张二维图上"><img src="assets/screen/cs336-19-t3450.webp" width="1920" height="1080" alt="57:30 课堂截图：红箭头画在前两张二维图上。Fitted recurrence curves" /></figure>
+<span lang="en">Fitted recurrence curves</span><div><span>课堂截图</span><a class="recording-time" href="https://www.youtube.com/watch?v=9EEm4iMAF5s&amp;t=3450" title="从 57:30 打开原片（新标签页，原站可能有声音）" aria-label="从 57:30 打开原片（新标签页，原站可能有声音）"><time>57:30</time></a></div></header>
 <div>
 <h4 id="three-axes-title">红箭头画在前两张二维图上</h4>
 <p>57:20–57:30 的抽样仍是四张小图，左两张添了箭头。讲者这时谈起一张很难读的三维图，不能把屏幕上的四张图冒充那张图。</p>
@@ -1750,11 +1805,11 @@ B 那一路则放一道很简单的归一化。和 A 不一样，沿一份输入
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="same-budget-original" title="课堂画面 · 预览抽样 58:50 · 竖着配对比较，不沿一条线从头读到尾"><img src="assets/slides.local/t3530.webp" width="320" height="180" alt="58:50 课堂预览：竖着配对比较，不沿一条线从头读到尾。Scaling recurrences versus more data" /></figure>
-<span lang="en">Scaling recurrences versus more data</span><div><span>课堂画面 · 预览抽样</span><a href="https://www.youtube.com/watch?v=9EEm4iMAF5s&amp;t=3530" title="从 58:50 打开 Stanford Online 原片（新标签页）">58:50</a></div></header>
+<figure class="diagram" id="same-budget-original" title="课堂截图 58:50 · 竖着配对比较，不沿一条线从头读到尾"><img src="assets/screen/cs336-19-t3530.webp" width="1920" height="1080" alt="58:50 课堂截图：竖着配对比较，不沿一条线从头读到尾。Scaling recurrences versus more data" /></figure>
+<span lang="en">Scaling recurrences versus more data</span><div><span>课堂截图</span><a class="recording-time" href="https://www.youtube.com/watch?v=9EEm4iMAF5s&amp;t=3530" title="从 58:50 打开原片（新标签页，原站可能有声音）" aria-label="从 58:50 打开原片（新标签页，原站可能有声音）"><time>58:50</time></a></div></header>
 <div>
 <h4 id="same-budget-title">竖着配对比较，不沿一条线从头读到尾</h4>
-<p>左边每一幅图里，先挑同一个横坐标的两点。橙色主要把计算花在更多数据上，蓝色还选择循环深度。右边另列下游指标，不要把一根损失曲线当成所有任务分数。</p>
+<p>左边每一幅图里，先挑同一个横坐标的两点。橙色主要把计算花在更多数据上，蓝色还选择循环深度。右边的 Core 分数有反例：最低预算下，140M 档循环与固定深度是 7.6 对 7.9，370M 档是 15.2 对 16.8。370M 档中间一行还同为 18.1。验证损失占优不等于每一档下游得分都更高。</p>
 </div>
 </div>
 </div>
@@ -1782,8 +1837,8 @@ B 那一路则放一道很简单的归一化。和 A 不一样，沿一份输入
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="thanks-original" title="课堂画面 · 预览抽样 60:40 · 致谢画面把三条线重新摆在一起"><img src="assets/slides.local/t3640.webp" width="320" height="180" alt="60:40 课堂预览：致谢画面把三条线重新摆在一起。Thank you · three examples" /></figure>
-<span lang="en">Thank you · three examples</span><div><span>课堂画面 · 预览抽样</span><a href="https://www.youtube.com/watch?v=9EEm4iMAF5s&amp;t=3640" title="从 60:40 打开 Stanford Online 原片（新标签页）">60:40</a></div></header>
+<figure class="diagram" id="thanks-original" title="课堂截图 60:40 · 致谢画面把三条线重新摆在一起"><img src="assets/screen/cs336-19-t3640.webp" width="1920" height="1080" alt="60:40 课堂截图：致谢画面把三条线重新摆在一起。Thank you · three examples" /></figure>
+<span lang="en">Thank you · three examples</span><div><span>课堂截图</span><a class="recording-time" href="https://www.youtube.com/watch?v=9EEm4iMAF5s&amp;t=3640" title="从 60:40 打开原片（新标签页，原站可能有声音）" aria-label="从 60:40 打开原片（新标签页，原站可能有声音）"><time>60:40</time></a></div></header>
 <div>
 <h4 id="thanks-title">致谢画面把三条线重新摆在一起</h4>
 <p>左边是请求流，中间是解码速度，右边是循环模型。问答期间屏幕还会回到这里，并没有随每个问题出现一套新的实验图。</p>
@@ -1958,5 +2013,5 @@ B 那一路则放一道很简单的归一化。和 A 不一样，沿一份输入
 
 - Dan Fu，[Stanford CS336 · Spring 2026 课表](https://cs336.stanford.edu/)第 19 讲，2026-06-03。Stanford Online 于 6 月 5 日发布[Guest Lecture: Dan Fu](https://www.youtube.com/watch?v=9EEm4iMAF5s)。播放列表中的序位是 18，讲次是 19；时长采用单片的 71:40。
 - 按该片 en-US 字幕顺序译述可辨内容，合并重复与停顿。说话人以介绍、提问和复述为依据；非自动字幕的分类不代表已经听校。现场故事、行业消息、个人估计和设想均按发言时点理解。
-- 课堂未另列可对照的正式讲义文件。图取自这部录像的官方 320 × 180 预览，选出可辨的不同状态，回翻就近说明。它们不是 PDF 页、精确切换点或逐帧记录。未核实公开复制授权，原格只供本地自学；公开阅读时可用短标题、时间链接和中文译注定位。
+- 课堂未另列可对照的正式讲义文件。先用 Stanford Online 的十秒预览定位，再从原片截取 98 张 1920 × 1080 的课堂画面；45:00 的社交账号和头像已遮盖。回翻和讲台切镜就近说明。图下时间是可回看的取帧时点，不是 PDF 页码或精确的首次切换时刻。
 - 校读与课堂分开：[课程资料](#/c/stanford-cs336-2026/lec/lec19?v=materials)列出 Together AI 的 CPD 报告、Hazy Research 的低延迟内核报告、Prairie 等的 Parcae 论文与实现。它们是编者另读的原作，不是讲义或指定阅读。基础机制见[第 10 讲](#/c/stanford-cs336-2026/lec/lec10?v=notes)、[服务专题](#/c/stanford-cs336-2026/lec/ext10?v=notes)；PagedAttention 的[论文正文留在第 10 讲](#/c/stanford-cs336-2026/lec/lec10?v=materials)。

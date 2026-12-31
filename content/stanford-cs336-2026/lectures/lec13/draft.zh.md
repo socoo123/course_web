@@ -1,8 +1,8 @@
 ---
 source: Percy Liang · Stanford CS336 · Spring 2026 · Lecture 13 · Data (Sources, Datasets) · 5 月 11 日
 video: Stanford Online · -qm0ln33G24 · 82:01
-license: 按讲述顺序自主译述，非逐字翻译。原讲、字幕、课件及第三方图表未核实公开复制许可；本机图不随公开版分发。
-status: 依据 1,419 条英文字幕、课后版可执行讲义和官方十秒预览。未核音；小标题按讲述定位，图下是抽样所见，并非切换时刻。法律讨论限于当时课堂语境。
+license: 中文为课堂译述，非逐字翻译。录像与字幕来自 Stanford Online；课程讲义和所引图表归各自权利人。
+status: 依据 1,419 条英文字幕、课后版可执行讲义、原站预览和课堂截图。未核音；小标题按讲述定位，图下是抽样所见，并非切换时刻。法律讨论限于当时课堂语境。
 ---
 
 # 数据从哪儿来，又怎么变成模型吃到的东西？
@@ -16,9 +16,8 @@ main > .max-w-prose:has(.rag-ppt) {max-width:54rem}
 .reading .rag-pair .study-figure {margin:0}
 .reading .rag-pair .figure-open img {width:100%; height:auto; max-height:none; border:1px solid rgb(var(--line)); border-radius:6px}
 .rag-pair .figure-open:focus-visible {outline:2px solid rgb(var(--course)); outline-offset:3px}
-.rag-pair .figure-open > span, .rag-pair .study-figure:has(img[src^="assets/slides.local/"]) {display:none}
-.rag-pair header:has(.figure-open img:not([src^="assets/slides.local/"])) > span {display:none}
-.rag-pair header:has(.figure-open img:not([src^="assets/slides.local/"])) > div::after {content:"点图放大"; margin-left:auto; color:rgb(var(--course))}
+.rag-pair .figure-open > span, .rag-pair header:has(.figure-open) > span {display:none}
+.rag-pair header:has(.figure-open) > div::after {content:"点图放大"; margin-left:auto; color:rgb(var(--course))}
 .reading .rag-pair > div,
 .reading .rag-ppt .slide-copy > :not(.rag-pair) {margin-block:0; padding:.45em 1em; border-inline-start:3px solid rgb(var(--course) / .6); background:rgb(var(--course) / .05)}
 .reading .rag-pair > div {padding-top:.75em}
@@ -41,8 +40,8 @@ main > .max-w-prose:has(.rag-ppt) {max-width:54rem}
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="disclose-trace" title="讲义插图 · step 11 · 有处理动词，缺可重建的清单"><img src="assets/slides.local/s011.webp" width="1600" height="390" alt="讲义插图 · motivation 第 55 行 · 有处理动词，缺可重建的清单。看 §3.1：涉及知识截至何时、多种去重和清洗、排除某些含大量个人信息或成人内容的域。讲者说的“没说”是指缺少可照做的明细，不是这一段空白。" /></figure>
-<span>有处理动词，缺可重建的清单 · motivation</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_13&amp;step=11" title="在斯坦福讲义中定位第 11 号事件（从 0 起）">step 11 · L55</a><span>预览约 <time class="recording">00:50</time> · 讲义内嵌的论文段落</span></div></header>
+<figure class="diagram" id="disclose-trace" title="讲义插图 · step 11 · 有处理动词，缺可重建的清单"><img src="assets/trace/cs336-13-s011.webp" width="1600" height="390" alt="讲义插图 · motivation 第 55 行 · 有处理动词，缺可重建的清单。看 §3.1：涉及知识截至何时、多种去重和清洗、排除某些含大量个人信息或成人内容的域。讲者说的“没说”是指缺少可照做的明细，不是这一段空白。" /></figure>
+<span>有处理动词，缺可重建的清单 · motivation</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_13&amp;step=11" title="在斯坦福讲义中定位第 11 号事件（从 0 起）">step 11 · L55</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=-qm0ln33G24&amp;t=50" title="从 00:50 打开原片（新标签页，原站可能有声音）" aria-label="从 00:50 打开原片（新标签页，原站可能有声音）"><time>00:50</time></a> · 讲义内嵌的论文段落</span></div></header>
 <div>
 <h4 id="disclose-title">有处理动词，缺可重建的清单</h4>
 <p>看 §3.1：涉及知识截至何时、多种去重和清洗、排除某些含大量个人信息或成人内容的域。讲者说的“没说”是指缺少可照做的明细，不是这一段空白。</p>
@@ -61,8 +60,8 @@ main > .max-w-prose:has(.rag-ppt) {max-width:54rem}
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="long-tail-trace" title="讲义选段 · step 17 · 不同领域会遇见不同的麻烦"><img src="assets/slides.local/s017.webp" width="1600" height="454" alt="讲义选段 · motivation 第 63 行 · 不同领域会遇见不同的麻烦。把监督标注、整理清洗和长尾问题连起来读。即使训练信号能从文本自己产生，也得有人处理特殊情形。" /></figure>
-<span>不同领域会遇见不同的麻烦 · motivation</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_13&amp;step=17" title="在斯坦福讲义中定位第 17 号事件（从 0 起）">step 17 · L63</a><span>预览约 <time class="recording">02:00</time> · 长尾一行</span></div></header>
+<figure class="diagram" id="long-tail-trace" title="讲义选段 · step 17 · 不同领域会遇见不同的麻烦"><img src="assets/trace/cs336-13-s017.webp" width="1600" height="454" alt="讲义选段 · motivation 第 63 行 · 不同领域会遇见不同的麻烦。把监督标注、整理清洗和长尾问题连起来读。即使训练信号能从文本自己产生，也得有人处理特殊情形。" /></figure>
+<span>不同领域会遇见不同的麻烦 · motivation</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_13&amp;step=17" title="在斯坦福讲义中定位第 17 号事件（从 0 起）">step 17 · L63</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=-qm0ln33G24&amp;t=120" title="从 02:00 打开原片（新标签页，原站可能有声音）" aria-label="从 02:00 打开原片（新标签页，原站可能有声音）"><time>02:00</time></a> · 长尾一行</span></div></header>
 <div>
 <h4 id="long-tail-title">不同领域会遇见不同的麻烦</h4>
 <p>把监督标注、整理清洗和长尾问题连起来读。即使训练信号能从文本自己产生，也得有人处理特殊情形。</p>
@@ -83,8 +82,8 @@ main > .max-w-prose:has(.rag-ppt) {max-width:54rem}
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="stages-trace" title="讲义选段 · step 21 · 看每一段把什么放进来"><img src="assets/slides.local/s021.webp" width="1600" height="402" alt="讲义选段 · motivation 第 68 行 · 看每一段把什么放进来。网页文档、针对某项能力的精选材料、对话或环境反馈，是常见的侧重点。下方还有一句提醒：阶段可以更多，边界并不硬。" /></figure>
-<span>看每一段把什么放进来 · motivation</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_13&amp;step=21" title="在斯坦福讲义中定位第 21 号事件（从 0 起）">step 21 · L68</a><span>预览约 <time class="recording">02:40</time> · 三阶段列表</span></div></header>
+<figure class="diagram" id="stages-trace" title="讲义选段 · step 21 · 看每一段把什么放进来"><img src="assets/trace/cs336-13-s021.webp" width="1600" height="402" alt="讲义选段 · motivation 第 68 行 · 看每一段把什么放进来。网页文档、针对某项能力的精选材料、对话或环境反馈，是常见的侧重点。下方还有一句提醒：阶段可以更多，边界并不硬。" /></figure>
+<span>看每一段把什么放进来 · motivation</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_13&amp;step=21" title="在斯坦福讲义中定位第 21 号事件（从 0 起）">step 21 · L68</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=-qm0ln33G24&amp;t=160" title="从 02:40 打开原片（新标签页，原站可能有声音）" aria-label="从 02:40 打开原片（新标签页，原站可能有声音）"><time>02:40</time></a> · 三阶段列表</span></div></header>
 <div>
 <h4 id="stages-title">看每一段把什么放进来</h4>
 <p>网页文档、针对某项能力的精选材料、对话或环境反馈，是常见的侧重点。下方还有一句提醒：阶段可以更多，边界并不硬。</p>
@@ -101,8 +100,8 @@ main > .max-w-prose:has(.rag-ppt) {max-width:54rem}
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="models-trace" title="讲义选段 · step 29 · 模型名不能还原训练史"><img src="assets/slides.local/s029.webp" width="1600" height="402" alt="讲义选段 · motivation 第 77 行 · 模型名不能还原训练史。讲义把这个例子列在指令模型之下。只看到终点，不能据此拆出每一步贡献了多少能力。" /></figure>
-<span>模型名不能还原训练史 · motivation</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_13&amp;step=29" title="在斯坦福讲义中定位第 29 号事件（从 0 起）">step 29 · L77</a><span>预览约 <time class="recording">03:40</time> · 术语下的 Qwen 示例</span></div></header>
+<figure class="diagram" id="models-trace" title="讲义选段 · step 29 · 模型名不能还原训练史"><img src="assets/trace/cs336-13-s029.webp" width="1600" height="402" alt="讲义选段 · motivation 第 77 行 · 模型名不能还原训练史。讲义把这个例子列在指令模型之下。只看到终点，不能据此拆出每一步贡献了多少能力。" /></figure>
+<span>模型名不能还原训练史 · motivation</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_13&amp;step=29" title="在斯坦福讲义中定位第 29 号事件（从 0 起）">step 29 · L77</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=-qm0ln33G24&amp;t=220" title="从 03:40 打开原片（新标签页，原站可能有声音）" aria-label="从 03:40 打开原片（新标签页，原站可能有声音）"><time>03:40</time></a> · 术语下的 Qwen 示例</span></div></header>
 <div>
 <h4 id="models-title">模型名不能还原训练史</h4>
 <p>讲义把这个例子列在指令模型之下。只看到终点，不能据此拆出每一步贡献了多少能力。</p>
@@ -119,8 +118,8 @@ main > .max-w-prose:has(.rag-ppt) {max-width:54rem}
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="pre-trace" title="讲义插图 · step 32 · 先看网页，再看小行"><img src="assets/slides.local/s032.webp" width="1600" height="885" alt="讲义插图 · motivation 第 81 行 · 先看网页，再看小行。OLMo 2 1124 Mix 的 token 列里，网页一项约 3.71T，合计约 3.90T。右边另有词、字节、文档数，不能横移一格当成同一种单位。" /></figure>
-<span>先看网页，再看小行 · motivation</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_13&amp;step=32" title="在斯坦福讲义中定位第 32 号事件（从 0 起）">step 32 · L81</a><span>预览约 <time class="recording">04:00</time> · 预训练表</span></div></header>
+<figure class="diagram" id="pre-trace" title="讲义插图 · step 32 · 先看网页，再看小行"><img src="assets/trace/cs336-13-s032.webp" width="1600" height="885" alt="讲义插图 · motivation 第 81 行 · 先看网页，再看小行。OLMo 2 1124 Mix 的 token 列里，网页一项约 3.71T，合计约 3.90T。右边另有词、字节、文档数，不能横移一格当成同一种单位。" /></figure>
+<span>先看网页，再看小行 · motivation</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_13&amp;step=32" title="在斯坦福讲义中定位第 32 号事件（从 0 起）">step 32 · L81</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=-qm0ln33G24&amp;t=240" title="从 04:00 打开原片（新标签页，原站可能有声音）" aria-label="从 04:00 打开原片（新标签页，原站可能有声音）"><time>04:00</time></a> · 预训练表</span></div></header>
 <div>
 <h4 id="pre-title">先看网页，再看小行</h4>
 <p>OLMo 2 1124 Mix 的 token 列里，网页一项约 3.71T，合计约 3.90T。右边另有词、字节、文档数，不能横移一格当成同一种单位。</p>
@@ -135,8 +134,8 @@ main > .max-w-prose:has(.rag-ppt) {max-width:54rem}
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="mid-trace" title="讲义插图 · step 34 · 一张表里有两条小计线"><img src="assets/slides.local/s034.webp" width="1600" height="1604" alt="讲义插图 · motivation 第 83 行 · 一张表里有两条小计线。Dolmino 的上半区列出精选网页、指令、论文和问答等，小计 832.6B token。下半区另列数学混合物，小计 10.7B；粉色几行中有多种合成数学题。" /></figure>
-<span>一张表里有两条小计线 · motivation</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_13&amp;step=34" title="在斯坦福讲义中定位第 34 号事件（从 0 起）">step 34 · L83</a><span>预览约 <time class="recording">04:10</time> · 粉色数学区块</span></div></header>
+<figure class="diagram" id="mid-trace" title="讲义插图 · step 34 · 一张表里有两条小计线"><img src="assets/trace/cs336-13-s034.webp" width="1600" height="1604" alt="讲义插图 · motivation 第 83 行 · 一张表里有两条小计线。Dolmino 的上半区列出精选网页、指令、论文和问答等，小计 832.6B token。下半区另列数学混合物，小计 10.7B；粉色几行中有多种合成数学题。" /></figure>
+<span>一张表里有两条小计线 · motivation</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_13&amp;step=34" title="在斯坦福讲义中定位第 34 号事件（从 0 起）">step 34 · L83</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=-qm0ln33G24&amp;t=250" title="从 04:10 打开原片（新标签页，原站可能有声音）" aria-label="从 04:10 打开原片（新标签页，原站可能有声音）"><time>04:10</time></a> · 粉色数学区块</span></div></header>
 <div>
 <h4 id="mid-title">一张表里有两条小计线</h4>
 <p>Dolmino 的上半区列出精选网页、指令、论文和问答等，小计 832.6B token。下半区另列数学混合物，小计 10.7B；粉色几行中有多种合成数学题。</p>
@@ -151,8 +150,8 @@ main > .max-w-prose:has(.rag-ppt) {max-width:54rem}
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="post-trace" title="讲义插图 · step 36 · 这次单位换成了提示条数"><img src="assets/slides.local/s036.webp" width="1600" height="1379" alt="讲义插图 · motivation 第 85 行 · 这次单位换成了提示条数。Tülu 表按通用、知识、推理、代码、安全等类别排列。左边的总量并非两列实用量之和：监督微调和偏好训练各取多少提示，得分列看。" /></figure>
-<span>这次单位换成了提示条数 · motivation</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_13&amp;step=36" title="在斯坦福讲义中定位第 36 号事件（从 0 起）">step 36 · L85</a><span>预览约 <time class="recording">04:20</time> · 后训练提示表</span></div></header>
+<figure class="diagram" id="post-trace" title="讲义插图 · step 36 · 这次单位换成了提示条数"><img src="assets/trace/cs336-13-s036.webp" width="1600" height="1379" alt="讲义插图 · motivation 第 85 行 · 这次单位换成了提示条数。Tülu 表按通用、知识、推理、代码、安全等类别排列。左边的总量并非两列实用量之和：监督微调和偏好训练各取多少提示，得分列看。" /></figure>
+<span>这次单位换成了提示条数 · motivation</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_13&amp;step=36" title="在斯坦福讲义中定位第 36 号事件（从 0 起）">step 36 · L85</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=-qm0ln33G24&amp;t=260" title="从 04:20 打开原片（新标签页，原站可能有声音）" aria-label="从 04:20 打开原片（新标签页，原站可能有声音）"><time>04:20</time></a> · 后训练提示表</span></div></header>
 <div>
 <h4 id="post-title">这次单位换成了提示条数</h4>
 <p>Tülu 表按通用、知识、推理、代码、安全等类别排列。左边的总量并非两列实用量之和：监督微调和偏好训练各取多少提示，得分列看。</p>
@@ -173,8 +172,8 @@ main > .max-w-prose:has(.rag-ppt) {max-width:54rem}
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="live-trace" title="讲义选段 · step 45 · 一条请求，对应一次返回"><img src="assets/slides.local/s045.webp" width="1600" height="454" alt="讲义选段 · raw_sources 第 96 行 · 一条请求，对应一次返回。这里是讲义写出的课程主页请求，不是终端已下载全站的演示。即便地址不变，下一次响应也未必一样。" /></figure>
-<span>一条请求，对应一次返回 · raw_sources</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_13&amp;step=45" title="在斯坦福讲义中定位第 45 号事件（从 0 起）">step 45 · L96</a><span>预览约 <time class="recording">05:30</time> · 课程主页请求示例</span></div></header>
+<figure class="diagram" id="live-trace" title="讲义选段 · step 45 · 一条请求，对应一次返回"><img src="assets/trace/cs336-13-s045.webp" width="1600" height="454" alt="讲义选段 · raw_sources 第 96 行 · 一条请求，对应一次返回。这里是讲义写出的课程主页请求，不是终端已下载全站的演示。即便地址不变，下一次响应也未必一样。" /></figure>
+<span>一条请求，对应一次返回 · raw_sources</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_13&amp;step=45" title="在斯坦福讲义中定位第 45 号事件（从 0 起）">step 45 · L96</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=-qm0ln33G24&amp;t=330" title="从 05:30 打开原片（新标签页，原站可能有声音）" aria-label="从 05:30 打开原片（新标签页，原站可能有声音）"><time>05:30</time></a> · 课程主页请求示例</span></div></header>
 <div>
 <h4 id="live-title">一条请求，对应一次返回</h4>
 <p>这里是讲义写出的课程主页请求，不是终端已下载全站的演示。即便地址不变，下一次响应也未必一样。</p>
@@ -189,8 +188,8 @@ main > .max-w-prose:has(.rag-ppt) {max-width:54rem}
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="crawler-trace" title="讲义选段 · step 49 · 知道该去哪里和拿到内容是两步"><img src="assets/slides.local/s049.webp" width="1600" height="350" alt="讲义选段 · raw_sources 第 101 行 · 知道该去哪里和拿到内容是两步。发现靠已有线索，下载要向站点请求。最后一行提出的限制，即使有足够机器也仍然存在。" /></figure>
-<span>知道该去哪里和拿到内容是两步 · raw_sources</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_13&amp;step=49" title="在斯坦福讲义中定位第 49 号事件（从 0 起）">step 49 · L101</a><span>预览约 <time class="recording">05:50</time> · 发现与下载两行</span></div></header>
+<figure class="diagram" id="crawler-trace" title="讲义选段 · step 49 · 知道该去哪里和拿到内容是两步"><img src="assets/trace/cs336-13-s049.webp" width="1600" height="350" alt="讲义选段 · raw_sources 第 101 行 · 知道该去哪里和拿到内容是两步。发现靠已有线索，下载要向站点请求。最后一行提出的限制，即使有足够机器也仍然存在。" /></figure>
+<span>知道该去哪里和拿到内容是两步 · raw_sources</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_13&amp;step=49" title="在斯坦福讲义中定位第 49 号事件（从 0 起）">step 49 · L101</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=-qm0ln33G24&amp;t=350" title="从 05:50 打开原片（新标签页，原站可能有声音）" aria-label="从 05:50 打开原片（新标签页，原站可能有声音）"><time>05:50</time></a> · 发现与下载两行</span></div></header>
 <div>
 <h4 id="crawler-title">知道该去哪里和拿到内容是两步</h4>
 <p>发现靠已有线索，下载要向站点请求。最后一行提出的限制，即使有足够机器也仍然存在。</p>
@@ -207,8 +206,8 @@ main > .max-w-prose:has(.rag-ppt) {max-width:54rem}
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="dynamic-trace" title="讲义选段 · step 54 · 交互状态未必写在 URL 里"><img src="assets/slides.local/s054.webp" width="1600" height="402" alt="讲义选段 · raw_sources 第 108 行 · 交互状态未必写在 URL 里。有些界面需要操作才出现下一段内容。讲义举 Discord 和实验跟踪工具为例；此处预览看到的是讲义列表，不是这些服务的内部页面。" /></figure>
-<span>交互状态未必写在 URL 里 · raw_sources</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_13&amp;step=54" title="在斯坦福讲义中定位第 54 号事件（从 0 起）">step 54 · L108</a><span>预览约 <time class="recording">06:20</time> · 动态内容一组</span></div></header>
+<figure class="diagram" id="dynamic-trace" title="讲义选段 · step 54 · 交互状态未必写在 URL 里"><img src="assets/trace/cs336-13-s054.webp" width="1600" height="402" alt="讲义选段 · raw_sources 第 108 行 · 交互状态未必写在 URL 里。有些界面需要操作才出现下一段内容。讲义举 Discord 和实验跟踪工具为例；此处预览看到的是讲义列表，不是这些服务的内部页面。" /></figure>
+<span>交互状态未必写在 URL 里 · raw_sources</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_13&amp;step=54" title="在斯坦福讲义中定位第 54 号事件（从 0 起）">step 54 · L108</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=-qm0ln33G24&amp;t=380" title="从 06:20 打开原片（新标签页，原站可能有声音）" aria-label="从 06:20 打开原片（新标签页，原站可能有声音）"><time>06:20</time></a> · 动态内容一组</span></div></header>
 <div>
 <h4 id="dynamic-title">交互状态未必写在 URL 里</h4>
 <p>有些界面需要操作才出现下一段内容。讲义举 Discord 和实验跟踪工具为例；此处预览看到的是讲义列表，不是这些服务的内部页面。</p>
@@ -225,8 +224,8 @@ main > .max-w-prose:has(.rag-ppt) {max-width:54rem}
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="account-trace" title="讲义选段 · step 58 · 同一个服务，内外两种可见范围"><img src="assets/slides.local/s058.webp" width="1600" height="350" alt="讲义选段 · raw_sources 第 113 行 · 同一个服务，内外两种可见范围。登录、订阅和平台内部持有是三种不同的情形。表里列的是课堂举例，并非各站现在的开放清单。" /></figure>
-<span>同一个服务，内外两种可见范围 · raw_sources</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_13&amp;step=58" title="在斯坦福讲义中定位第 58 号事件（从 0 起）">step 58 · L113</a><span>预览约 <time class="recording">07:20</time> · 需要身份验证的例子</span></div></header>
+<figure class="diagram" id="account-trace" title="讲义选段 · step 58 · 同一个服务，内外两种可见范围"><img src="assets/trace/cs336-13-s058.webp" width="1600" height="350" alt="讲义选段 · raw_sources 第 113 行 · 同一个服务，内外两种可见范围。登录、订阅和平台内部持有是三种不同的情形。表里列的是课堂举例，并非各站现在的开放清单。" /></figure>
+<span>同一个服务，内外两种可见范围 · raw_sources</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_13&amp;step=58" title="在斯坦福讲义中定位第 58 号事件（从 0 起）">step 58 · L113</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=-qm0ln33G24&amp;t=440" title="从 07:20 打开原片（新标签页，原站可能有声音）" aria-label="从 07:20 打开原片（新标签页，原站可能有声音）"><time>07:20</time></a> · 需要身份验证的例子</span></div></header>
 <div>
 <h4 id="account-title">同一个服务，内外两种可见范围</h4>
 <p>登录、订阅和平台内部持有是三种不同的情形。表里列的是课堂举例，并非各站现在的开放清单。</p>
@@ -243,11 +242,25 @@ main > .max-w-prose:has(.rag-ppt) {max-width:54rem}
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="robots-trace" title="讲义选段 · step 60 · 站点给谁写了哪条规则？"><img src="assets/slides.local/s060.webp" width="1600" height="402" alt="讲义选段 · raw_sources 第 116 行 · 站点给谁写了哪条规则？。这里保留的是课程讲义中的入口。08:00、08:10 的预览才是当时浏览器打开并滚动的纯文本文件，不是今天重新抓的站点副本，也不是这张讲义图。" /></figure>
-<span>站点给谁写了哪条规则？ · raw_sources</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_13&amp;step=60" title="在斯坦福讲义中定位第 60 号事件（从 0 起）">step 60 · L116</a><span>预览约 <time class="recording">07:50</time> · 讲义中的示例链接</span></div></header>
+<figure class="diagram" id="robots-trace" title="讲义选段 · step 60 · 站点给谁写了哪条规则？"><img src="assets/trace/cs336-13-s060.webp" width="1600" height="402" alt="讲义选段 · raw_sources 第 116 行 · 站点给谁写了哪条规则？。这里保留的是课程讲义中的入口。08:00 的原片截图可见当时打开的纯文本文件，08:10 的预览已滚到另一组规则。这里没有用今天的站点副本替代。" /></figure>
+<span>站点给谁写了哪条规则？ · raw_sources</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_13&amp;step=60" title="在斯坦福讲义中定位第 60 号事件（从 0 起）">step 60 · L116</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=-qm0ln33G24&amp;t=470" title="从 07:50 打开原片（新标签页，原站可能有声音）" aria-label="从 07:50 打开原片（新标签页，原站可能有声音）"><time>07:50</time></a> · 讲义中的示例链接</span></div></header>
 <div>
 <h4 id="robots-title">站点给谁写了哪条规则？</h4>
-<p>这里保留的是课程讲义中的入口。08:00、08:10 的预览才是当时浏览器打开并滚动的纯文本文件，不是今天重新抓的站点副本，也不是这张讲义图。</p>
+<p>这里保留的是课程讲义中的入口。08:00 的原片截图可见当时打开的纯文本文件，08:10 的预览已滚到另一组规则。这里没有用今天的站点副本替代。</p>
+</div>
+</div>
+</div>
+</section>
+
+<section class="lecture-slide rag-ppt" id="robots-live" aria-labelledby="robots-live-title" tabindex="-1">
+<div class="slide-copy">
+<div class="rag-pair">
+<header>
+<figure class="diagram" id="robots-live-original" title="课堂截图 · 08:00 · 先找到访问者名称，再读下面的一组规则"><img src="assets/screen/cs336-13-t0480.webp" width="1920" height="1080" alt="08:00 课堂截图：先找到访问者名称，再读下面的一组规则。当时打开的是《纽约时报》的 robots.txt。每一组先用 User-agent 指明适用对象，再列出路径规则。看到某一组写着 Disallow: /，要先看这条规则对谁生效，不能把它套到整个文件。" /></figure>
+<span>先找到访问者名称，再读下面的一组规则</span><div><span>课堂截图</span><a class="recording-time" href="https://www.youtube.com/watch?v=-qm0ln33G24&amp;t=480" title="从 08:00 打开原片（新标签页，原站可能有声音）" aria-label="从 08:00 打开原片（新标签页，原站可能有声音）"><time>08:00</time></a></div></header>
+<div>
+<h4 id="robots-live-title">先找到访问者名称，再读下面的一组规则</h4>
+<p>当时打开的是《纽约时报》的 robots.txt。每一组先用 User-agent 指明适用对象，再列出路径规则。看到某一组写着 Disallow: /，要先看这条规则对谁生效，不能把它套到整个文件。</p>
 </div>
 </div>
 </div>
@@ -261,8 +274,8 @@ main > .max-w-prose:has(.rag-ppt) {max-width:54rem}
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="conditions-trace" title="讲义选段 · step 66 · 允许访问服务，和允许复制作品，分别问"><img src="assets/slides.local/s066.webp" width="1600" height="506" alt="讲义选段 · raw_sources 第 123 行 · 允许访问服务，和允许复制作品，分别问。限速、拦截关系到请求能否完成。服务条款可能单列自动化访问或训练用途；即使条款没说，作品本身也还有许可问题。" /></figure>
-<span>允许访问服务，和允许复制作品，分别问 · raw_sources</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_13&amp;step=66" title="在斯坦福讲义中定位第 66 号事件（从 0 起）">step 66 · L123</a><span>预览约 <time class="recording">09:50</time> · 技术限制下方的两项条件</span></div></header>
+<figure class="diagram" id="conditions-trace" title="讲义选段 · step 66 · 允许访问服务，和允许复制作品，分别问"><img src="assets/trace/cs336-13-s066.webp" width="1600" height="506" alt="讲义选段 · raw_sources 第 123 行 · 允许访问服务，和允许复制作品，分别问。限速、拦截关系到请求能否完成。服务条款可能单列自动化访问或训练用途；即使条款没说，作品本身也还有许可问题。" /></figure>
+<span>允许访问服务，和允许复制作品，分别问 · raw_sources</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_13&amp;step=66" title="在斯坦福讲义中定位第 66 号事件（从 0 起）">step 66 · L123</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=-qm0ln33G24&amp;t=590" title="从 09:50 打开原片（新标签页，原站可能有声音）" aria-label="从 09:50 打开原片（新标签页，原站可能有声音）"><time>09:50</time></a> · 技术限制下方的两项条件</span></div></header>
 <div>
 <h4 id="conditions-title">允许访问服务，和允许复制作品，分别问</h4>
 <p>限速、拦截关系到请求能否完成。服务条款可能单列自动化访问或训练用途；即使条款没说，作品本身也还有许可问题。</p>
@@ -281,8 +294,8 @@ Shayne Longpre 等有篇 *Consent in Crisis*，去看一些常用语料里那些
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="consent-trace" title="讲义插图 · step 70 · 沿上图的深红色看，再看下图图例"><img src="assets/slides.local/s070.webp" width="1600" height="1336" alt="讲义插图 · raw_sources 第 128 行 · 沿上图的深红色看，再看下图图例。上图按爬虫规则分类，下图按条款分类，底部还有分访问者的曲线。颜色含义不同。右端标有 Forecast 的区间是预测；看最上方色带要读厚度，不是把它的下边界当占比。" /></figure>
-<span>沿上图的深红色看，再看下图图例 · raw_sources</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_13&amp;step=70" title="在斯坦福讲义中定位第 70 号事件（从 0 起）">step 70 · L128</a><span>预览约 <time class="recording">10:40</time> · 两条堆叠色带</span></div></header>
+<figure class="diagram" id="consent-trace" title="讲义插图 · step 70 · 沿上图的深红色看，再看下图图例"><img src="assets/trace/cs336-13-s070.webp" width="1600" height="1336" alt="讲义插图 · raw_sources 第 128 行 · 沿上图的深红色看，再看下图图例。上图按爬虫规则分类，下图按条款分类，底部还有分访问者的曲线。颜色含义不同。右端标有 Forecast 的区间是预测；看最上方色带要读厚度，不是把它的下边界当占比。" /></figure>
+<span>沿上图的深红色看，再看下图图例 · raw_sources</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_13&amp;step=70" title="在斯坦福讲义中定位第 70 号事件（从 0 起）">step 70 · L128</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=-qm0ln33G24&amp;t=640" title="从 10:40 打开原片（新标签页，原站可能有声音）" aria-label="从 10:40 打开原片（新标签页，原站可能有声音）"><time>10:40</time></a> · 两条堆叠色带</span></div></header>
 <div>
 <h4 id="consent-title">沿上图的深红色看，再看下图图例</h4>
 <p>上图按爬虫规则分类，下图按条款分类，底部还有分访问者的曲线。颜色含义不同。右端标有 Forecast 的区间是预测；看最上方色带要读厚度，不是把它的下边界当占比。</p>
@@ -303,8 +316,8 @@ Shayne Longpre 等有篇 *Consent in Crisis*，去看一些常用语料里那些
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="load-trace" title="讲义插图 · step 72 · 先看请求密度，再看谁付账"><img src="assets/slides.local/s072.webp" width="1600" height="1267" alt="讲义插图 · raw_sources 第 131 行 · 先看请求密度，再看谁付账。这是讲义保存的历史投诉，头像和个人标识已遮盖。发帖人谈到运维资源和访问负担；帖文不是独立流量统计，也不是责任裁定。" /></figure>
-<span>先看请求密度，再看谁付账 · raw_sources</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_13&amp;step=72" title="在斯坦福讲义中定位第 72 号事件（从 0 起）">step 72 · L131</a><span>预览约 <time class="recording">12:00</time> · 讲义收录的两则帖文</span></div></header>
+<figure class="diagram" id="load-trace" title="讲义插图 · step 72 · 先看请求密度，再看谁付账"><img src="assets/trace/cs336-13-s072.webp" width="1600" height="1267" alt="讲义插图 · raw_sources 第 131 行 · 先看请求密度，再看谁付账。这是讲义保存的历史投诉，头像和个人标识已遮盖。发帖人谈到运维资源和访问负担；帖文不是独立流量统计，也不是责任裁定。" /></figure>
+<span>先看请求密度，再看谁付账 · raw_sources</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_13&amp;step=72" title="在斯坦福讲义中定位第 72 号事件（从 0 起）">step 72 · L131</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=-qm0ln33G24&amp;t=720" title="从 12:00 打开原片（新标签页，原站可能有声音）" aria-label="从 12:00 打开原片（新标签页，原站可能有声音）"><time>12:00</time></a> · 讲义收录的两则帖文</span></div></header>
 <div>
 <h4 id="load-title">先看请求密度，再看谁付账</h4>
 <p>这是讲义保存的历史投诉，头像和个人标识已遮盖。发帖人谈到运维资源和访问负担；帖文不是独立流量统计，也不是责任裁定。</p>
@@ -323,8 +336,8 @@ Shayne Longpre 等有篇 *Consent in Crisis*，去看一些常用语料里那些
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="limits-trace" title="讲义选段 · step 86 · 网络规模不能替代可用范围"><img src="assets/slides.local/s086.webp" width="1600" height="298" alt="讲义选段 · raw_sources 第 147 行 · 网络规模不能替代可用范围。前面有没发现的，也有发现却取不到的，还有拿得到但使用依据成问题的。讲义最后把技术与法律条件并排列出。" /></figure>
-<span>网络规模不能替代可用范围 · raw_sources</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_13&amp;step=86" title="在斯坦福讲义中定位第 86 号事件（从 0 起）">step 86 · L147</a><span>预览约 <time class="recording">14:10</time> · 获取部分的小结</span></div></header>
+<figure class="diagram" id="limits-trace" title="讲义选段 · step 86 · 网络规模不能替代可用范围"><img src="assets/trace/cs336-13-s086.webp" width="1600" height="298" alt="讲义选段 · raw_sources 第 147 行 · 网络规模不能替代可用范围。前面有没发现的，也有发现却取不到的，还有拿得到但使用依据成问题的。讲义最后把技术与法律条件并排列出。" /></figure>
+<span>网络规模不能替代可用范围 · raw_sources</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_13&amp;step=86" title="在斯坦福讲义中定位第 86 号事件（从 0 起）">step 86 · L147</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=-qm0ln33G24&amp;t=850" title="从 14:10 打开原片（新标签页，原站可能有声音）" aria-label="从 14:10 打开原片（新标签页，原站可能有声音）"><time>14:10</time></a> · 获取部分的小结</span></div></header>
 <div>
 <h4 id="limits-title">网络规模不能替代可用范围</h4>
 <p>前面有没发现的，也有发现却取不到的，还有拿得到但使用依据成问题的。讲义最后把技术与法律条件并排列出。</p>
@@ -345,8 +358,8 @@ Shayne Longpre 等有篇 *Consent in Crisis*，去看一些常用语料里那些
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="ip-trace" title="讲义选段 · step 93 · 把问题缩到作品上"><img src="assets/slides.local/s093.webp" width="1600" height="402" alt="讲义选段 · copyright 第 155 行 · 把问题缩到作品上。四类制度不是同一种许可。接下来讲著作权，因为网页、文字、代码都可能承载人的表达。" /></figure>
-<span>把问题缩到作品上 · copyright</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_13&amp;step=93" title="在斯坦福讲义中定位第 93 号事件（从 0 起）">step 93 · L155</a><span>预览约 <time class="recording">15:30</time> · 知识产权的目标和分类</span></div></header>
+<figure class="diagram" id="ip-trace" title="讲义选段 · step 93 · 把问题缩到作品上"><img src="assets/trace/cs336-13-s093.webp" width="1600" height="402" alt="讲义选段 · copyright 第 155 行 · 把问题缩到作品上。四类制度不是同一种许可。接下来讲著作权，因为网页、文字、代码都可能承载人的表达。" /></figure>
+<span>把问题缩到作品上 · copyright</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_13&amp;step=93" title="在斯坦福讲义中定位第 93 号事件（从 0 起）">step 93 · L155</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=-qm0ln33G24&amp;t=930" title="从 15:30 打开原片（新标签页，原站可能有声音）" aria-label="从 15:30 打开原片（新标签页，原站可能有声音）"><time>15:30</time></a> · 知识产权的目标和分类</span></div></header>
 <div>
 <h4 id="ip-title">把问题缩到作品上</h4>
 <p>四类制度不是同一种许可。接下来讲著作权，因为网页、文字、代码都可能承载人的表达。</p>
@@ -363,8 +376,8 @@ Shayne Longpre 等有篇 *Consent in Crisis*，去看一些常用语料里那些
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="expression-trace" title="讲义选段 · step 99 · 同一算法可以有许多种实现"><img src="assets/slides.local/s099.webp" width="1600" height="558" alt="讲义选段 · copyright 第 163 行 · 同一算法可以有许多种实现。电话簿的例子问编排有没有创意，快速排序的例子问复用的是方法还是代码表达。讲者到 77 分钟左右还会回头修正对“集合”的笼统说法。" /></figure>
-<span>同一算法可以有许多种实现 · copyright</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_13&amp;step=99" title="在斯坦福讲义中定位第 99 号事件（从 0 起）">step 99 · L163</a><span>预览约 <time class="recording">16:50</time> · 电话簿与快速排序</span></div></header>
+<figure class="diagram" id="expression-trace" title="讲义选段 · step 99 · 同一算法可以有许多种实现"><img src="assets/trace/cs336-13-s099.webp" width="1600" height="558" alt="讲义选段 · copyright 第 163 行 · 同一算法可以有许多种实现。电话簿的例子问编排有没有创意，快速排序的例子问复用的是方法还是代码表达。讲者到 77 分钟左右还会回头修正对“集合”的笼统说法。" /></figure>
+<span>同一算法可以有许多种实现 · copyright</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_13&amp;step=99" title="在斯坦福讲义中定位第 99 号事件（从 0 起）">step 99 · L163</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=-qm0ln33G24&amp;t=1010" title="从 16:50 打开原片（新标签页，原站可能有声音）" aria-label="从 16:50 打开原片（新标签页，原站可能有声音）"><time>16:50</time></a> · 电话簿与快速排序</span></div></header>
 <div>
 <h4 id="expression-title">同一算法可以有许多种实现</h4>
 <p>电话簿的例子问编排有没有创意，快速排序的例子问复用的是方法还是代码表达。讲者到 77 分钟左右还会回头修正对“集合”的笼统说法。</p>
@@ -383,8 +396,8 @@ Shayne Longpre 等有篇 *Consent in Crisis*，去看一些常用语料里那些
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="term-trace" title="讲义选段 · step 105 · 登记、保护期限、期满是三件事"><img src="assets/slides.local/s105.webp" width="1600" height="714" alt="讲义选段 · copyright 第 171 行 · 登记、保护期限、期满是三件事。这一行把期限简写为 75 年。讲者借它解释为什么有期限，而不是给出可靠的到期计算办法；不要用这一行判断一本具体作品。" /></figure>
-<span>登记、保护期限、期满是三件事 · copyright</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_13&amp;step=105" title="在斯坦福讲义中定位第 105 号事件（从 0 起）">step 105 · L171</a><span>预览约 <time class="recording">18:10</time> · 期限和公有领域一行</span></div></header>
+<figure class="diagram" id="term-trace" title="讲义选段 · step 105 · 登记、保护期限、期满是三件事"><img src="assets/trace/cs336-13-s105.webp" width="1600" height="714" alt="讲义选段 · copyright 第 171 行 · 登记、保护期限、期满是三件事。这一行把期限简写为 75 年。讲者借它解释为什么有期限，而不是给出可靠的到期计算办法；不要用这一行判断一本具体作品。" /></figure>
+<span>登记、保护期限、期满是三件事 · copyright</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_13&amp;step=105" title="在斯坦福讲义中定位第 105 号事件（从 0 起）">step 105 · L171</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=-qm0ln33G24&amp;t=1090" title="从 18:10 打开原片（新标签页，原站可能有声音）" aria-label="从 18:10 打开原片（新标签页，原站可能有声音）"><time>18:10</time></a> · 期限和公有领域一行</span></div></header>
 <div>
 <h4 id="term-title">登记、保护期限、期满是三件事</h4>
 <p>这一行把期限简写为 75 年。讲者借它解释为什么有期限，而不是给出可靠的到期计算办法；不要用这一行判断一本具体作品。</p>
@@ -407,8 +420,8 @@ Shayne Longpre 等有篇 *Consent in Crisis*，去看一些常用语料里那些
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="permission-trace" title="讲义选段 · step 112 · 先找谁能授权，再看准许了什么"><img src="assets/slides.local/s112.webp" width="1600" height="454" alt="讲义选段 · copyright 第 181 行 · 先找谁能授权，再看准许了什么。得到许可和依据法定例外使用，并不是同一条路径。许可有范围，不能把讲者的口头比喻当成放弃一切权利。" /></figure>
-<span>先找谁能授权，再看准许了什么 · copyright</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_13&amp;step=112" title="在斯坦福讲义中定位第 112 号事件（从 0 起）">step 112 · L181</a><span>预览约 <time class="recording">19:30</time> · 两种思路与许可双方</span></div></header>
+<figure class="diagram" id="permission-trace" title="讲义选段 · step 112 · 先找谁能授权，再看准许了什么"><img src="assets/trace/cs336-13-s112.webp" width="1600" height="454" alt="讲义选段 · copyright 第 181 行 · 先找谁能授权，再看准许了什么。得到许可和依据法定例外使用，并不是同一条路径。许可有范围，不能把讲者的口头比喻当成放弃一切权利。" /></figure>
+<span>先找谁能授权，再看准许了什么 · copyright</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_13&amp;step=112" title="在斯坦福讲义中定位第 112 号事件（从 0 起）">step 112 · L181</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=-qm0ln33G24&amp;t=1170" title="从 19:30 打开原片（新标签页，原站可能有声音）" aria-label="从 19:30 打开原片（新标签页，原站可能有声音）"><time>19:30</time></a> · 两种思路与许可双方</span></div></header>
 <div>
 <h4 id="permission-title">先找谁能授权，再看准许了什么</h4>
 <p>得到许可和依据法定例外使用，并不是同一条路径。许可有范围，不能把讲者的口头比喻当成放弃一切权利。</p>
@@ -423,8 +436,8 @@ Shayne Longpre 等有篇 *Consent in Crisis*，去看一些常用语料里那些
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="cc-trace" title="讲义选段 · step 115 · 可预先允许，不等于无条件"><img src="assets/slides.local/s115.webp" width="1600" height="454" alt="讲义选段 · copyright 第 185 行 · 可预先允许，不等于无条件。讲者说“像公有领域一样”，强调的是可以提前许可流通。列出平台只能说明存在这类例子，并不表示平台内的每个对象都用相同条款。" /></figure>
-<span>可预先允许，不等于无条件 · copyright</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_13&amp;step=115" title="在斯坦福讲义中定位第 115 号事件（从 0 起）">step 115 · L185</a><span>预览约 <time class="recording">20:10</time> · 公共许可的由来</span></div></header>
+<figure class="diagram" id="cc-trace" title="讲义选段 · step 115 · 可预先允许，不等于无条件"><img src="assets/trace/cs336-13-s115.webp" width="1600" height="454" alt="讲义选段 · copyright 第 185 行 · 可预先允许，不等于无条件。讲者说“像公有领域一样”，强调的是可以提前许可流通。列出平台只能说明存在这类例子，并不表示平台内的每个对象都用相同条款。" /></figure>
+<span>可预先允许，不等于无条件 · copyright</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_13&amp;step=115" title="在斯坦福讲义中定位第 115 号事件（从 0 起）">step 115 · L185</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=-qm0ln33G24&amp;t=1210" title="从 20:10 打开原片（新标签页，原站可能有声音）" aria-label="从 20:10 打开原片（新标签页，原站可能有声音）"><time>20:10</time></a> · 公共许可的由来</span></div></header>
 <div>
 <h4 id="cc-title">可预先允许，不等于无条件</h4>
 <p>讲者说“像公有领域一样”，强调的是可以提前许可流通。列出平台只能说明存在这类例子，并不表示平台内的每个对象都用相同条款。</p>
@@ -443,8 +456,8 @@ Shayne Longpre 等有篇 *Consent in Crisis*，去看一些常用语料里那些
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="deals-trace" title="讲义选段 · step 119 · 从哪个渠道得到的许可？"><img src="assets/slides.local/s119.webp" width="1600" height="350" alt="讲义选段 · copyright 第 190 行 · 从哪个渠道得到的许可？。这里列的是开发方和内容方的配对，没有给出合同全文，不能拿一方的交易当作其他团队也取得了同样许可。" /></figure>
-<span>从哪个渠道得到的许可？ · copyright</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_13&amp;step=119" title="在斯坦福讲义中定位第 119 号事件（从 0 起）">step 119 · L190</a><span>预览约 <time class="recording">21:00</time> · 三组合作例子</span></div></header>
+<figure class="diagram" id="deals-trace" title="讲义选段 · step 119 · 从哪个渠道得到的许可？"><img src="assets/trace/cs336-13-s119.webp" width="1600" height="350" alt="讲义选段 · copyright 第 190 行 · 从哪个渠道得到的许可？。这里列的是开发方和内容方的配对，没有给出合同全文，不能拿一方的交易当作其他团队也取得了同样许可。" /></figure>
+<span>从哪个渠道得到的许可？ · copyright</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_13&amp;step=119" title="在斯坦福讲义中定位第 119 号事件（从 0 起）">step 119 · L190</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=-qm0ln33G24&amp;t=1260" title="从 21:00 打开原片（新标签页，原站可能有声音）" aria-label="从 21:00 打开原片（新标签页，原站可能有声音）"><time>21:00</time></a> · 三组合作例子</span></div></header>
 <div>
 <h4 id="deals-title">从哪个渠道得到的许可？</h4>
 <p>这里列的是开发方和内容方的配对，没有给出合同全文，不能拿一方的交易当作其他团队也取得了同样许可。</p>
@@ -461,8 +474,8 @@ Shayne Longpre 等有篇 *Consent in Crisis*，去看一些常用语料里那些
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="fair-trace" title="讲义选段 · step 125 · 最后一行为什么是市场？"><img src="assets/slides.local/s125.webp" width="1600" height="662" alt="讲义选段 · copyright 第 197 行 · 最后一行为什么是市场？。前面三行依次问用途与性质、原作品的性质、取用部分的数量及重要性。最后回到激励创作：这次使用对原作品现有或潜在市场有什么影响？" /></figure>
-<span>最后一行为什么是市场？ · copyright</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_13&amp;step=125" title="在斯坦福讲义中定位第 125 号事件（从 0 起）">step 125 · L197</a><span>预览约 <time class="recording">23:00</time> · 四项因素已全部出现</span></div></header>
+<figure class="diagram" id="fair-trace" title="讲义选段 · step 125 · 最后一行为什么是市场？"><img src="assets/trace/cs336-13-s125.webp" width="1600" height="662" alt="讲义选段 · copyright 第 197 行 · 最后一行为什么是市场？。前面三行依次问用途与性质、原作品的性质、取用部分的数量及重要性。最后回到激励创作：这次使用对原作品现有或潜在市场有什么影响？" /></figure>
+<span>最后一行为什么是市场？ · copyright</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_13&amp;step=125" title="在斯坦福讲义中定位第 125 号事件（从 0 起）">step 125 · L197</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=-qm0ln33G24&amp;t=1380" title="从 23:00 打开原片（新标签页，原站可能有声音）" aria-label="从 23:00 打开原片（新标签页，原站可能有声音）"><time>23:00</time></a> · 四项因素已全部出现</span></div></header>
 <div>
 <h4 id="fair-title">最后一行为什么是市场？</h4>
 <p>前面三行依次问用途与性质、原作品的性质、取用部分的数量及重要性。最后回到激励创作：这次使用对原作品现有或潜在市场有什么影响？</p>
@@ -481,8 +494,8 @@ Shayne Longpre 等有篇 *Consent in Crisis*，去看一些常用语料里那些
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="books-search-trace" title="讲义选段 · step 129 · 类比时保留产品做的事"><img src="assets/slides.local/s129.webp" width="1600" height="402" alt="讲义选段 · copyright 第 202 行 · 类比时保留产品做的事。图书检索例子涉及索引、搜索和展示片段。自己实现思想则可能首先是保护对象的问题。这几行并不是说三种用途必须依靠完全相同的理由。" /></figure>
-<span>类比时保留产品做的事 · copyright</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_13&amp;step=129" title="在斯坦福讲义中定位第 129 号事件（从 0 起）">step 129 · L202</a><span>预览约 <time class="recording">24:10</time> · 图书检索和短片段</span></div></header>
+<figure class="diagram" id="books-search-trace" title="讲义选段 · step 129 · 类比时保留产品做的事"><img src="assets/trace/cs336-13-s129.webp" width="1600" height="402" alt="讲义选段 · copyright 第 202 行 · 类比时保留产品做的事。图书检索例子涉及索引、搜索和展示片段。自己实现思想则可能首先是保护对象的问题。这几行并不是说三种用途必须依靠完全相同的理由。" /></figure>
+<span>类比时保留产品做的事 · copyright</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_13&amp;step=129" title="在斯坦福讲义中定位第 129 号事件（从 0 起）">step 129 · L202</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=-qm0ln33G24&amp;t=1450" title="从 24:10 打开原片（新标签页，原站可能有声音）" aria-label="从 24:10 打开原片（新标签页，原站可能有声音）"><time>24:10</time></a> · 图书检索和短片段</span></div></header>
 <div>
 <h4 id="books-search-title">类比时保留产品做的事</h4>
 <p>图书检索例子涉及索引、搜索和展示片段。自己实现思想则可能首先是保护对象的问题。这几行并不是说三种用途必须依靠完全相同的理由。</p>
@@ -497,8 +510,8 @@ Shayne Longpre 等有篇 *Consent in Crisis*，去看一些常用语料里那些
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="nonliteral-trace" title="讲义选段 · step 133 · 重合检测回答不了用途"><img src="assets/slides.local/s133.webp" width="1600" height="350" alt="讲义选段 · copyright 第 207 行 · 重合检测回答不了用途。角色、情节和戏仿说明相似的方式可以不同。没找到相同连续词串，不足以宣告没有问题；找到相同词串也不是裁决。" /></figure>
-<span>重合检测回答不了用途 · copyright</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_13&amp;step=133" title="在斯坦福讲义中定位第 133 号事件（从 0 起）">step 133 · L207</a><span>预览约 <time class="recording">25:20</time> · 逐字记忆下的反例</span></div></header>
+<figure class="diagram" id="nonliteral-trace" title="讲义选段 · step 133 · 重合检测回答不了用途"><img src="assets/trace/cs336-13-s133.webp" width="1600" height="350" alt="讲义选段 · copyright 第 207 行 · 重合检测回答不了用途。角色、情节和戏仿说明相似的方式可以不同。没找到相同连续词串，不足以宣告没有问题；找到相同词串也不是裁决。" /></figure>
+<span>重合检测回答不了用途 · copyright</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_13&amp;step=133" title="在斯坦福讲义中定位第 133 号事件（从 0 起）">step 133 · L207</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=-qm0ln33G24&amp;t=1520" title="从 25:20 打开原片（新标签页，原站可能有声音）" aria-label="从 25:20 打开原片（新标签页，原站可能有声音）"><time>25:20</time></a> · 逐字记忆下的反例</span></div></header>
 <div>
 <h4 id="nonliteral-title">重合检测回答不了用途</h4>
 <p>角色、情节和戏仿说明相似的方式可以不同。没找到相同连续词串，不足以宣告没有问题；找到相同词串也不是裁决。</p>
@@ -517,8 +530,8 @@ Shayne Longpre 等有篇 *Consent in Crisis*，去看一些常用语料里那些
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="copy-trace" title="讲义选段 · step 136 · 同一份材料经历了两个行为"><img src="assets/slides.local/s136.webp" width="1600" height="558" alt="讲义选段 · copyright 第 211 行 · 同一份材料经历了两个行为。讲义把复制一句写得很绝对，25:43 的字幕则有“可能”。25:53 起讲者主动限定下一句只是直觉。两处都不能删去这些条件。" /></figure>
-<span>同一份材料经历了两个行为 · copyright</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_13&amp;step=136" title="在斯坦福讲义中定位第 136 号事件（从 0 起）">step 136 · L211</a><span>预览约 <time class="recording">26:00</time> · 复制和训练分列</span></div></header>
+<figure class="diagram" id="copy-trace" title="讲义选段 · step 136 · 同一份材料经历了两个行为"><img src="assets/trace/cs336-13-s136.webp" width="1600" height="558" alt="讲义选段 · copyright 第 211 行 · 同一份材料经历了两个行为。讲义把复制一句写得很绝对，25:43 的字幕则有“可能”。25:53 起讲者主动限定下一句只是直觉。两处都不能删去这些条件。" /></figure>
+<span>同一份材料经历了两个行为 · copyright</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_13&amp;step=136" title="在斯坦福讲义中定位第 136 号事件（从 0 起）">step 136 · L211</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=-qm0ln33G24&amp;t=1560" title="从 26:00 打开原片（新标签页，原站可能有声音）" aria-label="从 26:00 打开原片（新标签页，原站可能有声音）"><time>26:00</time></a> · 复制和训练分列</span></div></header>
 <div>
 <h4 id="copy-title">同一份材料经历了两个行为</h4>
 <p>讲义把复制一句写得很绝对，25:43 的字幕则有“可能”。25:53 起讲者主动限定下一句只是直觉。两处都不能删去这些条件。</p>
@@ -535,8 +548,8 @@ Shayne Longpre 等有篇 *Consent in Crisis*，去看一些常用语料里那些
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="terms-trace" title="讲义选段 · step 141 · 能使用作品，不等于任何取法都可以"><img src="assets/slides.local/s141.webp" width="1600" height="402" alt="讲义选段 · copyright 第 217 行 · 能使用作品，不等于任何取法都可以。这里比较两个不同对象的条件。例子按课堂表述保留，不代替平台的实际条款。" /></figure>
-<span>能使用作品，不等于任何取法都可以 · copyright</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_13&amp;step=141" title="在斯坦福讲义中定位第 141 号事件（从 0 起）">step 141 · L217</a><span>预览约 <time class="recording">27:30</time> · 服务条款的例子</span></div></header>
+<figure class="diagram" id="terms-trace" title="讲义选段 · step 141 · 能使用作品，不等于任何取法都可以"><img src="assets/trace/cs336-13-s141.webp" width="1600" height="402" alt="讲义选段 · copyright 第 217 行 · 能使用作品，不等于任何取法都可以。这里比较两个不同对象的条件。例子按课堂表述保留，不代替平台的实际条款。" /></figure>
+<span>能使用作品，不等于任何取法都可以 · copyright</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_13&amp;step=141" title="在斯坦福讲义中定位第 141 号事件（从 0 起）">step 141 · L217</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=-qm0ln33G24&amp;t=1650" title="从 27:30 打开原片（新标签页，原站可能有声音）" aria-label="从 27:30 打开原片（新标签页，原站可能有声音）"><time>27:30</time></a> · 服务条款的例子</span></div></header>
 <div>
 <h4 id="terms-title">能使用作品，不等于任何取法都可以</h4>
 <p>这里比较两个不同对象的条件。例子按课堂表述保留，不代替平台的实际条款。</p>
@@ -555,8 +568,8 @@ Shayne Longpre 等有篇 *Consent in Crisis*，去看一些常用语料里那些
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="nyt-trace" title="讲义选段 · step 144 · 训练和再现被放在同一项指控里"><img src="assets/slides.local/s144.webp" width="1600" height="298" alt="讲义选段 · copyright 第 221 行 · 训练和再现被放在同一项指控里。这里的标签是指控。27:55 的第 504 条字幕带有否定，无法据此可靠确定讲者对是否仍待决的判断，故不把该句改写成结案消息。" /></figure>
-<span>训练和再现被放在同一项指控里 · copyright</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_13&amp;step=144" title="在斯坦福讲义中定位第 144 号事件（从 0 起）">step 144 · L221</a><span>预览约 <time class="recording">27:50</time> · 报社案件的指控</span></div></header>
+<figure class="diagram" id="nyt-trace" title="讲义选段 · step 144 · 训练和再现被放在同一项指控里"><img src="assets/trace/cs336-13-s144.webp" width="1600" height="298" alt="讲义选段 · copyright 第 221 行 · 训练和再现被放在同一项指控里。这里的标签是指控。27:55 的第 504 条字幕带有否定，无法据此可靠确定讲者对是否仍待决的判断，故不把该句改写成结案消息。" /></figure>
+<span>训练和再现被放在同一项指控里 · copyright</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_13&amp;step=144" title="在斯坦福讲义中定位第 144 号事件（从 0 起）">step 144 · L221</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=-qm0ln33G24&amp;t=1670" title="从 27:50 打开原片（新标签页，原站可能有声音）" aria-label="从 27:50 打开原片（新标签页，原站可能有声音）"><time>27:50</time></a> · 报社案件的指控</span></div></header>
 <div>
 <h4 id="nyt-title">训练和再现被放在同一项指控里</h4>
 <p>这里的标签是指控。27:55 的第 504 条字幕带有否定，无法据此可靠确定讲者对是否仍待决的判断，故不把该句改写成结案消息。</p>
@@ -571,8 +584,8 @@ Shayne Longpre 等有篇 *Consent in Crisis*，去看一些常用语料里那些
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="anthropic-trace" title="讲义选段 · step 148 · 不能拿其中一个结论覆盖另一行"><img src="assets/slides.local/s148.webp" width="1600" height="506" alt="讲义选段 · copyright 第 226 行 · 不能拿其中一个结论覆盖另一行。讲义把该案中的训练、取得盗版副本、购买后扫描分开列。讲者尤其强调先后顺序：后来又买了一份，不会自动抹去更早那次取得。" /></figure>
-<span>不能拿其中一个结论覆盖另一行 · copyright</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_13&amp;step=148" title="在斯坦福讲义中定位第 148 号事件（从 0 起）">step 148 · L226</a><span>预览约 <time class="recording">28:30</time> · 训练和取得副本分行</span></div></header>
+<figure class="diagram" id="anthropic-trace" title="讲义选段 · step 148 · 不能拿其中一个结论覆盖另一行"><img src="assets/trace/cs336-13-s148.webp" width="1600" height="506" alt="讲义选段 · copyright 第 226 行 · 不能拿其中一个结论覆盖另一行。讲义把该案中的训练、取得盗版副本、购买后扫描分开列。讲者尤其强调先后顺序：后来又买了一份，不会自动抹去更早那次取得。" /></figure>
+<span>不能拿其中一个结论覆盖另一行 · copyright</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_13&amp;step=148" title="在斯坦福讲义中定位第 148 号事件（从 0 起）">step 148 · L226</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=-qm0ln33G24&amp;t=1710" title="从 28:30 打开原片（新标签页，原站可能有声音）" aria-label="从 28:30 打开原片（新标签页，原站可能有声音）"><time>28:30</time></a> · 训练和取得副本分行</span></div></header>
 <div>
 <h4 id="anthropic-title">不能拿其中一个结论覆盖另一行</h4>
 <p>讲义把该案中的训练、取得盗版副本、购买后扫描分开列。讲者尤其强调先后顺序：后来又买了一份，不会自动抹去更早那次取得。</p>
@@ -589,8 +602,8 @@ Shayne Longpre 等有篇 *Consent in Crisis*，去看一些常用语料里那些
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="meta-trace" title="讲义选段 · step 154 · 不要把“在这个案子里”拿掉"><img src="assets/slides.local/s154.webp" width="1600" height="350" alt="讲义选段 · copyright 第 233 行 · 不要把“在这个案子里”拿掉。上面一行说训练，下一行说另一项指控。讲义所处时点和课堂判断都不能代替案卷，也不能据此推断后来的处理结果。" /></figure>
-<span>不要把“在这个案子里”拿掉 · copyright</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_13&amp;step=154" title="在斯坦福讲义中定位第 154 号事件（从 0 起）">step 154 · L233</a><span>预览约 <time class="recording">29:50</time> · 另案中单列的传输争议</span></div></header>
+<figure class="diagram" id="meta-trace" title="讲义选段 · step 154 · 不要把“在这个案子里”拿掉"><img src="assets/trace/cs336-13-s154.webp" width="1600" height="350" alt="讲义选段 · copyright 第 233 行 · 不要把“在这个案子里”拿掉。上面一行说训练，下一行说另一项指控。讲义所处时点和课堂判断都不能代替案卷，也不能据此推断后来的处理结果。" /></figure>
+<span>不要把“在这个案子里”拿掉 · copyright</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_13&amp;step=154" title="在斯坦福讲义中定位第 154 号事件（从 0 起）">step 154 · L233</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=-qm0ln33G24&amp;t=1790" title="从 29:50 打开原片（新标签页，原站可能有声音）" aria-label="从 29:50 打开原片（新标签页，原站可能有声音）"><time>29:50</time></a> · 另案中单列的传输争议</span></div></header>
 <div>
 <h4 id="meta-title">不要把“在这个案子里”拿掉</h4>
 <p>上面一行说训练，下一行说另一项指控。讲义所处时点和课堂判断都不能代替案卷，也不能据此推断后来的处理结果。</p>
@@ -617,8 +630,8 @@ Shayne Longpre 等有篇 *Consent in Crisis*，去看一些常用语料里那些
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="time-law-trace" title="讲义选段 · step 158 · 提问把时间也加了进来"><img src="assets/slides.local/s158.webp" width="1600" height="402" alt="讲义选段 · copyright 第 238 行 · 提问把时间也加了进来。讲义停在“具体情形”和“仍在变化”的小结。30:40 至 32:10 的抽样已见讲台，下面关于旧版和新内容的区分来自口头回答，并非图中的法律规则。" /></figure>
-<span>提问把时间也加了进来 · copyright</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_13&amp;step=158" title="在斯坦福讲义中定位第 158 号事件（从 0 起）">step 158 · L238</a><span>预览约 <time class="recording">30:30</time> · 转回讲台前的法律小结</span></div></header>
+<figure class="diagram" id="time-law-trace" title="讲义选段 · step 158 · 提问把时间也加了进来"><img src="assets/trace/cs336-13-s158.webp" width="1600" height="402" alt="讲义选段 · copyright 第 238 行 · 提问把时间也加了进来。讲义停在“具体情形”和“仍在变化”的小结。30:40 至 32:10 的抽样已见讲台，下面关于旧版和新内容的区分来自口头回答，并非图中的法律规则。" /></figure>
+<span>提问把时间也加了进来 · copyright</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_13&amp;step=158" title="在斯坦福讲义中定位第 158 号事件（从 0 起）">step 158 · L238</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=-qm0ln33G24&amp;t=1830" title="从 30:30 打开原片（新标签页，原站可能有声音）" aria-label="从 30:30 打开原片（新标签页，原站可能有声音）"><time>30:30</time></a> · 转回讲台前的法律小结</span></div></header>
 <div>
 <h4 id="time-law-title">提问把时间也加了进来</h4>
 <p>讲义停在“具体情形”和“仍在变化”的小结。30:40 至 32:10 的抽样已见讲台，下面关于旧版和新内容的区分来自口头回答，并非图中的法律规则。</p>
@@ -645,8 +658,8 @@ Shayne Longpre 等有篇 *Consent in Crisis*，去看一些常用语料里那些
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="crawl-count-trace" title="讲义选段 · step 166 · 重复访问也会贡献抓取记录"><img src="assets/slides.local/s166.webp" width="1600" height="402" alt="讲义选段 · common_crawl 第 247 行 · 重复访问也会贡献抓取记录。这里有频率、相邻批次重叠和历年累计三件事。即使知道总记录数，也不能反推出互联网上有多少个不同 URL。" /></figure>
-<span>重复访问也会贡献抓取记录 · common_crawl</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_13&amp;step=166" title="在斯坦福讲义中定位第 166 号事件（从 0 起）">step 166 · L247</a><span>预览约 <time class="recording">33:00</time> · 一批与累计数字</span></div></header>
+<figure class="diagram" id="crawl-count-trace" title="讲义选段 · step 166 · 重复访问也会贡献抓取记录"><img src="assets/trace/cs336-13-s166.webp" width="1600" height="402" alt="讲义选段 · common_crawl 第 247 行 · 重复访问也会贡献抓取记录。这里有频率、相邻批次重叠和历年累计三件事。即使知道总记录数，也不能反推出互联网上有多少个不同 URL。" /></figure>
+<span>重复访问也会贡献抓取记录 · common_crawl</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_13&amp;step=166" title="在斯坦福讲义中定位第 166 号事件（从 0 起）">step 166 · L247</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=-qm0ln33G24&amp;t=1980" title="从 33:00 打开原片（新标签页，原站可能有声音）" aria-label="从 33:00 打开原片（新标签页，原站可能有声音）"><time>33:00</time></a> · 一批与累计数字</span></div></header>
 <div>
 <h4 id="crawl-count-title">重复访问也会贡献抓取记录</h4>
 <p>这里有频率、相邻批次重叠和历年累计三件事。即使知道总记录数，也不能反推出互联网上有多少个不同 URL。</p>
@@ -661,8 +674,8 @@ Shayne Longpre 等有篇 *Consent in Crisis*，去看一些常用语料里那些
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="april-trace" title="讲义选段 · step 169 · 把课堂数字和发布表分开"><img src="assets/slides.local/s169.webp" width="1600" height="298" alt="讲义选段 · common_crawl 第 251 行 · 把课堂数字和发布表分开。固定讲义写 2026 年 4 月、21.9 亿页和 372.2 TB。该批官方发布页列 21.9 亿页、未压缩内容 379.2 TiB。数值和单位都不同，不把两种写法当成同一测量的四舍五入。" /></figure>
-<span>把课堂数字和发布表分开 · common_crawl</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_13&amp;step=169" title="在斯坦福讲义中定位第 169 号事件（从 0 起）">step 169 · L251</a><span>预览约 <time class="recording">33:30</time> · 四月批次一行</span></div></header>
+<figure class="diagram" id="april-trace" title="讲义选段 · step 169 · 把课堂数字和发布表分开"><img src="assets/trace/cs336-13-s169.webp" width="1600" height="298" alt="讲义选段 · common_crawl 第 251 行 · 把课堂数字和发布表分开。固定讲义写 2026 年 4 月、21.9 亿页和 372.2 TB。该批官方发布页列 21.9 亿页、未压缩内容 379.2 TiB。数值和单位都不同，不把两种写法当成同一测量的四舍五入。" /></figure>
+<span>把课堂数字和发布表分开 · common_crawl</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_13&amp;step=169" title="在斯坦福讲义中定位第 169 号事件（从 0 起）">step 169 · L251</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=-qm0ln33G24&amp;t=2010" title="从 33:30 打开原片（新标签页，原站可能有声音）" aria-label="从 33:30 打开原片（新标签页，原站可能有声音）"><time>33:30</time></a> · 四月批次一行</span></div></header>
 <div>
 <h4 id="april-title">把课堂数字和发布表分开</h4>
 <p>固定讲义写 2026 年 4 月、21.9 亿页和 372.2 TB。该批官方发布页列 21.9 亿页、未压缩内容 379.2 TiB。数值和单位都不同，不把两种写法当成同一测量的四舍五入。</p>
@@ -681,8 +694,8 @@ Shayne Longpre 等有篇 *Consent in Crisis*，去看一些常用语料里那些
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="queue-trace" title="讲义插图 · step 171 · 沿着返回的箭头再走一次"><img src="assets/slides.local/s171.webp" width="1600" height="1072" alt="讲义插图 · common_crawl 第 254 行 · 沿着返回的箭头再走一次。调度器交给下载器的是 URL。下载器收回网页，把文本和元数据送进存储，把发现的地址送回队列。箭头回来了，不等于所有地址都值得立即再访。" /></figure>
-<span>沿着返回的箭头再走一次 · common_crawl</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_13&amp;step=171" title="在斯坦福讲义中定位第 171 号事件（从 0 起）">step 171 · L254</a><span>预览约 <time class="recording">34:00</time> · 调度器、下载器与存储</span></div></header>
+<figure class="diagram" id="queue-trace" title="讲义插图 · step 171 · 沿着返回的箭头再走一次"><img src="assets/trace/cs336-13-s171.webp" width="1600" height="1072" alt="讲义插图 · common_crawl 第 254 行 · 沿着返回的箭头再走一次。调度器交给下载器的是 URL。下载器收回网页，把文本和元数据送进存储，把发现的地址送回队列。箭头回来了，不等于所有地址都值得立即再访。" /></figure>
+<span>沿着返回的箭头再走一次 · common_crawl</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_13&amp;step=171" title="在斯坦福讲义中定位第 171 号事件（从 0 起）">step 171 · L254</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=-qm0ln33G24&amp;t=2040" title="从 34:00 打开原片（新标签页，原站可能有声音）" aria-label="从 34:00 打开原片（新标签页，原站可能有声音）"><time>34:00</time></a> · 调度器、下载器与存储</span></div></header>
 <div>
 <h4 id="queue-title">沿着返回的箭头再走一次</h4>
 <p>调度器交给下载器的是 URL。下载器收回网页，把文本和元数据送进存储，把发现的地址送回队列。箭头回来了，不等于所有地址都值得立即再访。</p>
@@ -699,8 +712,8 @@ Shayne Longpre 等有篇 *Consent in Crisis*，去看一些常用语料里那些
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="policies-trace" title="讲义选段 · step 178 · 按地址去重会错两次"><img src="assets/slides.local/s178.webp" width="1600" height="402" alt="讲义选段 · common_crawl 第 262 行 · 按地址去重会错两次。一个地址变了内容，合在一起会丢版本；两个地址装同一材料，分开算又会添重复。选择、礼貌访问和重访策略各管其中一部分。" /></figure>
-<span>按地址去重会错两次 · common_crawl</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_13&amp;step=178" title="在斯坦福讲义中定位第 178 号事件（从 0 起）">step 178 · L262</a><span>预览约 <time class="recording">34:50</time> · 三项策略与最后的难处</span></div></header>
+<figure class="diagram" id="policies-trace" title="讲义选段 · step 178 · 按地址去重会错两次"><img src="assets/trace/cs336-13-s178.webp" width="1600" height="402" alt="讲义选段 · common_crawl 第 262 行 · 按地址去重会错两次。一个地址变了内容，合在一起会丢版本；两个地址装同一材料，分开算又会添重复。选择、礼貌访问和重访策略各管其中一部分。" /></figure>
+<span>按地址去重会错两次 · common_crawl</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_13&amp;step=178" title="在斯坦福讲义中定位第 178 号事件（从 0 起）">step 178 · L262</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=-qm0ln33G24&amp;t=2090" title="从 34:50 打开原片（新标签页，原站可能有声音）" aria-label="从 34:50 打开原片（新标签页，原站可能有声音）"><time>34:50</time></a> · 三项策略与最后的难处</span></div></header>
 <div>
 <h4 id="policies-title">按地址去重会错两次</h4>
 <p>一个地址变了内容，合在一起会丢版本；两个地址装同一材料，分开算又会添重复。选择、礼貌访问和重访策略各管其中一部分。</p>
@@ -717,8 +730,8 @@ Shayne Longpre 等有篇 *Consent in Crisis*，去看一些常用语料里那些
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="formats-trace" title="讲义选段 · step 181 · 左边的问题是“收到了什么”，右边是“抽出了什么”"><img src="assets/slides.local/s181.webp" width="1600" height="298" alt="讲义选段 · common_crawl 第 266 行 · 左边的问题是“收到了什么”，右边是“抽出了什么”。课堂只挑了两种来比。WARC 是容器，还能装请求、抓取元数据等。WET 也不是自动挑好的正文；另有存放计算所得元数据的 WAT。三者关系见课程资料。" /></figure>
-<span>左边的问题是“收到了什么”，右边是“抽出了什么” · common_crawl</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_13&amp;step=181" title="在斯坦福讲义中定位第 181 号事件（从 0 起）">step 181 · L266</a><span>预览约 <time class="recording">35:20</time> · WARC 和 WET 两行</span></div></header>
+<figure class="diagram" id="formats-trace" title="讲义选段 · step 181 · 左边的问题是“收到了什么”，右边是“抽出了什么”"><img src="assets/trace/cs336-13-s181.webp" width="1600" height="298" alt="讲义选段 · common_crawl 第 266 行 · 左边的问题是“收到了什么”，右边是“抽出了什么”。课堂只挑了两种来比。WARC 是容器，还能装请求、抓取元数据等。WET 也不是自动挑好的正文；另有存放计算所得元数据的 WAT。三者关系见课程资料。" /></figure>
+<span>左边的问题是“收到了什么”，右边是“抽出了什么” · common_crawl</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_13&amp;step=181" title="在斯坦福讲义中定位第 181 号事件（从 0 起）">step 181 · L266</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=-qm0ln33G24&amp;t=2120" title="从 35:20 打开原片（新标签页，原站可能有声音）" aria-label="从 35:20 打开原片（新标签页，原站可能有声音）"><time>35:20</time></a> · WARC 和 WET 两行</span></div></header>
 <div>
 <h4 id="formats-title">左边的问题是“收到了什么”，右边是“抽出了什么”</h4>
 <p>课堂只挑了两种来比。WARC 是容器，还能装请求、抓取元数据等。WET 也不是自动挑好的正文；另有存放计算所得元数据的 WAT。三者关系见课程资料。</p>
@@ -733,8 +746,8 @@ Shayne Longpre 等有篇 *Consent in Crisis*，去看一些常用语料里那些
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="extract-trace" title="讲义插图 · step 185 · 粗体落在不同的行"><img src="assets/slides.local/s185.webp" width="1600" height="714" alt="讲义插图 · common_crawl 第 271 行 · 粗体落在不同的行。就课堂展示的配置看，WET 在两列分别是 20.7 和 12.2；另一列换了指标，领先的工具也换了。结论是抽取有影响，不是选出一个永远最佳的工具。" /></figure>
-<span>粗体落在不同的行 · common_crawl</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_13&amp;step=185" title="在斯坦福讲义中定位第 185 号事件（从 0 起）">step 185 · L271</a><span>预览约 <time class="recording">36:00</time> · 抽取器对照表</span></div></header>
+<figure class="diagram" id="extract-trace" title="讲义插图 · step 185 · 粗体落在不同的行"><img src="assets/trace/cs336-13-s185.webp" width="1600" height="714" alt="讲义插图 · common_crawl 第 271 行 · 粗体落在不同的行。就课堂展示的配置看，WET 在两列分别是 20.7 和 12.2；另一列换了指标，领先的工具也换了。结论是抽取有影响，不是选出一个永远最佳的工具。" /></figure>
+<span>粗体落在不同的行 · common_crawl</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_13&amp;step=185" title="在斯坦福讲义中定位第 185 号事件（从 0 起）">step 185 · L271</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=-qm0ln33G24&amp;t=2160" title="从 36:00 打开原片（新标签页，原站可能有声音）" aria-label="从 36:00 打开原片（新标签页，原站可能有声音）"><time>36:00</time></a> · 抽取器对照表</span></div></header>
 <div>
 <h4 id="extract-title">粗体落在不同的行</h4>
 <p>就课堂展示的配置看，WET 在两列分别是 20.7 和 12.2；另一列换了指标，领先的工具也换了。结论是抽取有影响，不是选出一个永远最佳的工具。</p>
@@ -755,8 +768,8 @@ Wikipedia 从 2001 年开始，到课堂所说的时点，各种语言合在一�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="wiki-trace" title="讲义选段 · step 196 · 两个选择先于模型训练发生"><img src="assets/slides.local/s196.webp" width="1600" height="506" alt="讲义选段 · wikipedia 第 284 行 · 两个选择先于模型训练发生。一个问题是陈述要有材料支持，另一个是这个主题是否值得独立成篇。别把“不能发表原创见解”误听成“都能在网页抓取里找到原始文献”。" /></figure>
-<span>两个选择先于模型训练发生 · wikipedia</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_13&amp;step=196" title="在斯坦福讲义中定位第 196 号事件（从 0 起）">step 196 · L284</a><span>预览约 <time class="recording">37:30</time> · 条目范围和关注度</span></div></header>
+<figure class="diagram" id="wiki-trace" title="讲义选段 · step 196 · 两个选择先于模型训练发生"><img src="assets/trace/cs336-13-s196.webp" width="1600" height="506" alt="讲义选段 · wikipedia 第 284 行 · 两个选择先于模型训练发生。一个问题是陈述要有材料支持，另一个是这个主题是否值得独立成篇。别把“不能发表原创见解”误听成“都能在网页抓取里找到原始文献”。" /></figure>
+<span>两个选择先于模型训练发生 · wikipedia</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_13&amp;step=196" title="在斯坦福讲义中定位第 196 号事件（从 0 起）">step 196 · L284</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=-qm0ln33G24&amp;t=2250" title="从 37:30 打开原片（新标签页，原站可能有声音）" aria-label="从 37:30 打开原片（新标签页，原站可能有声音）"><time>37:30</time></a> · 条目范围和关注度</span></div></header>
 <div>
 <h4 id="wiki-title">两个选择先于模型训练发生</h4>
 <p>一个问题是陈述要有材料支持，另一个是这个主题是否值得独立成篇。别把“不能发表原创见解”误听成“都能在网页抓取里找到原始文献”。</p>
@@ -775,8 +788,8 @@ Wikipedia 从 2001 年开始，到课堂所说的时点，各种语言合在一�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="dump-trace" title="讲义选段 · step 200 · 线上修订和批量导出各有日期"><img src="assets/slides.local/s200.webp" width="1600" height="298" alt="讲义选段 · wikipedia 第 289 行 · 线上修订和批量导出各有日期。回退会改变线上版本，已经做好的副本未必跟着改。要复查一个例子，先找到当时用的那份快照。" /></figure>
-<span>线上修订和批量导出各有日期 · wikipedia</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_13&amp;step=200" title="在斯坦福讲义中定位第 200 号事件（从 0 起）">step 200 · L289</a><span>预览约 <time class="recording">38:20</time> · 定期发布快照一行</span></div></header>
+<figure class="diagram" id="dump-trace" title="讲义选段 · step 200 · 线上修订和批量导出各有日期"><img src="assets/trace/cs336-13-s200.webp" width="1600" height="298" alt="讲义选段 · wikipedia 第 289 行 · 线上修订和批量导出各有日期。回退会改变线上版本，已经做好的副本未必跟着改。要复查一个例子，先找到当时用的那份快照。" /></figure>
+<span>线上修订和批量导出各有日期 · wikipedia</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_13&amp;step=200" title="在斯坦福讲义中定位第 200 号事件（从 0 起）">step 200 · L289</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=-qm0ln33G24&amp;t=2300" title="从 38:20 打开原片（新标签页，原站可能有声音）" aria-label="从 38:20 打开原片（新标签页，原站可能有声音）"><time>38:20</time></a> · 定期发布快照一行</span></div></header>
 <div>
 <h4 id="dump-title">线上修订和批量导出各有日期</h4>
 <p>回退会改变线上版本，已经做好的副本未必跟着改。要复查一个例子，先找到当时用的那份快照。</p>
@@ -791,8 +804,8 @@ Wikipedia 从 2001 年开始，到课堂所说的时点，各种语言合在一�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="snapshot-trace" title="讲义选段 · step 204 · 检查实际留下的版本"><img src="assets/slides.local/s204.webp" width="1600" height="246" alt="讲义选段 · wikipedia 第 294 行 · 检查实际留下的版本。课堂提醒，即使是公认质量较高的站点，给定快照也可能有问题。这里仅保留研究主题和结论，不展示干扰步骤。" /></figure>
-<span>检查实际留下的版本 · wikipedia</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_13&amp;step=204" title="在斯坦福讲义中定位第 204 号事件（从 0 起）">step 204 · L294</a><span>预览约 <time class="recording">39:40</time> · 历史研究的结论行</span></div></header>
+<figure class="diagram" id="snapshot-trace" title="讲义选段 · step 204 · 检查实际留下的版本"><img src="assets/trace/cs336-13-s204.webp" width="1600" height="246" alt="讲义选段 · wikipedia 第 294 行 · 检查实际留下的版本。课堂提醒，即使是公认质量较高的站点，给定快照也可能有问题。这里仅保留研究主题和结论，不展示干扰步骤。" /></figure>
+<span>检查实际留下的版本 · wikipedia</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_13&amp;step=204" title="在斯坦福讲义中定位第 204 号事件（从 0 起）">step 204 · L294</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=-qm0ln33G24&amp;t=2380" title="从 39:40 打开原片（新标签页，原站可能有声音）" aria-label="从 39:40 打开原片（新标签页，原站可能有声音）"><time>39:40</time></a> · 历史研究的结论行</span></div></header>
 <div>
 <h4 id="snapshot-title">检查实际留下的版本</h4>
 <p>课堂提醒，即使是公认质量较高的站点，给定快照也可能有问题。这里仅保留研究主题和结论，不展示干扰步骤。</p>
@@ -813,8 +826,8 @@ GitHub 也是活的服务，从 2008 年就有了，跟 Common Crawl 差不多�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="repos-trace" title="讲义选段 · step 213 · 一份文件可以在许多项目出现"><img src="assets/slides.local/s213.webp" width="1600" height="506" alt="讲义选段 · github 第 304 行 · 一份文件可以在许多项目出现。一个仓库既不是一个文件，也不等于一段完整的讨论。复制、派生可能让同段代码在不同目录树里反复出现。" /></figure>
-<span>一份文件可以在许多项目出现 · github</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_13&amp;step=213" title="在斯坦福讲义中定位第 213 号事件（从 0 起）">step 213 · L304</a><span>预览约 <time class="recording">40:40</time> · 仓库结构及重复一行</span></div></header>
+<figure class="diagram" id="repos-trace" title="讲义选段 · step 213 · 一份文件可以在许多项目出现"><img src="assets/trace/cs336-13-s213.webp" width="1600" height="506" alt="讲义选段 · github 第 304 行 · 一份文件可以在许多项目出现。一个仓库既不是一个文件，也不等于一段完整的讨论。复制、派生可能让同段代码在不同目录树里反复出现。" /></figure>
+<span>一份文件可以在许多项目出现 · github</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_13&amp;step=213" title="在斯坦福讲义中定位第 213 号事件（从 0 起）">step 213 · L304</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=-qm0ln33G24&amp;t=2440" title="从 40:40 打开原片（新标签页，原站可能有声音）" aria-label="从 40:40 打开原片（新标签页，原站可能有声音）"><time>40:40</time></a> · 仓库结构及重复一行</span></div></header>
 <div>
 <h4 id="repos-title">一份文件可以在许多项目出现</h4>
 <p>一个仓库既不是一个文件，也不等于一段完整的讨论。复制、派生可能让同段代码在不同目录树里反复出现。</p>
@@ -831,8 +844,8 @@ GitHub 也是活的服务，从 2008 年就有了，跟 Common Crawl 差不多�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="events-trace" title="讲义选段 · step 217 · 文件历史和平台活动是两条路"><img src="assets/slides.local/s217.webp" width="1600" height="402" alt="讲义选段 · github 第 309 行 · 文件历史和平台活动是两条路。讲义分列 Git 协议、平台 API 和按小时归档的事件。固定讲义中“GitHub Archive”的链接实际错指 arXiv 下载帮助，不能用那个链接核查软件事件，更不要把“每个动作”理解为覆盖所有私有活动。" /></figure>
-<span>文件历史和平台活动是两条路 · github</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_13&amp;step=217" title="在斯坦福讲义中定位第 217 号事件（从 0 起）">step 217 · L309</a><span>预览约 <time class="recording">41:30</time> · 事件流一行</span></div></header>
+<figure class="diagram" id="events-trace" title="讲义选段 · step 217 · 文件历史和平台活动是两条路"><img src="assets/trace/cs336-13-s217.webp" width="1600" height="402" alt="讲义选段 · github 第 309 行 · 文件历史和平台活动是两条路。讲义分列 Git 协议、平台 API 和按小时归档的事件。固定讲义中“GitHub Archive”的链接实际错指 arXiv 下载帮助，不能用那个链接核查软件事件，更不要把“每个动作”理解为覆盖所有私有活动。" /></figure>
+<span>文件历史和平台活动是两条路 · github</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_13&amp;step=217" title="在斯坦福讲义中定位第 217 号事件（从 0 起）">step 217 · L309</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=-qm0ln33G24&amp;t=2490" title="从 41:30 打开原片（新标签页，原站可能有声音）" aria-label="从 41:30 打开原片（新标签页，原站可能有声音）"><time>41:30</time></a> · 事件流一行</span></div></header>
 <div>
 <h4 id="events-title">文件历史和平台活动是两条路</h4>
 <p>讲义分列 Git 协议、平台 API 和按小时归档的事件。固定讲义中“GitHub Archive”的链接实际错指 arXiv 下载帮助，不能用那个链接核查软件事件，更不要把“每个动作”理解为覆盖所有私有活动。</p>
@@ -847,8 +860,8 @@ GitHub 也是活的服务，从 2008 年就有了，跟 Common Crawl 差不多�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="heritage-trace" title="讲义选段 · step 221 · 换一个保存者，换了一种覆盖"><img src="assets/slides.local/s221.webp" width="1600" height="402" alt="讲义选段 · github 第 314 行 · 换一个保存者，换了一种覆盖。汇集许多代码平台，增加的是仓库覆盖；要研究评审互动，仍要找相应事件，而不是只读文件。" /></figure>
-<span>换一个保存者，换了一种覆盖 · github</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_13&amp;step=221" title="在斯坦福讲义中定位第 221 号事件（从 0 起）">step 221 · L314</a><span>预览约 <time class="recording">41:50</time> · 软件保存项目</span></div></header>
+<figure class="diagram" id="heritage-trace" title="讲义选段 · step 221 · 换一个保存者，换了一种覆盖"><img src="assets/trace/cs336-13-s221.webp" width="1600" height="402" alt="讲义选段 · github 第 314 行 · 换一个保存者，换了一种覆盖。汇集许多代码平台，增加的是仓库覆盖；要研究评审互动，仍要找相应事件，而不是只读文件。" /></figure>
+<span>换一个保存者，换了一种覆盖 · github</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_13&amp;step=221" title="在斯坦福讲义中定位第 221 号事件（从 0 起）">step 221 · L314</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=-qm0ln33G24&amp;t=2510" title="从 41:50 打开原片（新标签页，原站可能有声音）" aria-label="从 41:50 打开原片（新标签页，原站可能有声音）"><time>41:50</time></a> · 软件保存项目</span></div></header>
 <div>
 <h4 id="heritage-title">换一个保存者，换了一种覆盖</h4>
 <p>汇集许多代码平台，增加的是仓库覆盖；要研究评审互动，仍要找相应事件，而不是只读文件。</p>
@@ -867,8 +880,8 @@ arXiv 从 1991 年就让研究者分享论文了，起初是物理，后来有�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="papers-trace" title="讲义选段 · step 230 · 题名、排好的版和排版前的材料"><img src="assets/slides.local/s230.webp" width="1600" height="454" alt="讲义选段 · arxiv 第 323 行 · 题名、排好的版和排版前的材料。元数据适合定位，PDF 保留视觉排版，源码可能分散在多个文件里。用同一个站点名称代替这几种对象，就漏掉了转换步骤。" /></figure>
-<span>题名、排好的版和排版前的材料 · arxiv</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_13&amp;step=230" title="在斯坦福讲义中定位第 230 号事件（从 0 起）">step 230 · L323</a><span>预览约 <time class="recording">42:30</time> · 投稿组成</span></div></header>
+<figure class="diagram" id="papers-trace" title="讲义选段 · step 230 · 题名、排好的版和排版前的材料"><img src="assets/trace/cs336-13-s230.webp" width="1600" height="454" alt="讲义选段 · arxiv 第 323 行 · 题名、排好的版和排版前的材料。元数据适合定位，PDF 保留视觉排版，源码可能分散在多个文件里。用同一个站点名称代替这几种对象，就漏掉了转换步骤。" /></figure>
+<span>题名、排好的版和排版前的材料 · arxiv</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_13&amp;step=230" title="在斯坦福讲义中定位第 230 号事件（从 0 起）">step 230 · L323</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=-qm0ln33G24&amp;t=2550" title="从 42:30 打开原片（新标签页，原站可能有声音）" aria-label="从 42:30 打开原片（新标签页，原站可能有声音）"><time>42:30</time></a> · 投稿组成</span></div></header>
 <div>
 <h4 id="papers-title">题名、排好的版和排版前的材料</h4>
 <p>元数据适合定位，PDF 保留视觉排版，源码可能分散在多个文件里。用同一个站点名称代替这几种对象，就漏掉了转换步骤。</p>
@@ -883,8 +896,8 @@ arXiv 从 1991 年就让研究者分享论文了，起初是物理，后来有�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="paper-rights-trace" title="讲义选段 · step 234 · 权利信息和批量入口不互相替代"><img src="assets/slides.local/s234.webp" width="1600" height="402" alt="讲义选段 · arxiv 第 327 行 · 权利信息和批量入口不互相替代。讲义另列元数据和作品许可。即使发现一篇可读的论文，训练、翻译、再发布也要分别确认适用条件。" /></figure>
-<span>权利信息和批量入口不互相替代 · arxiv</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_13&amp;step=234" title="在斯坦福讲义中定位第 234 号事件（从 0 起）">step 234 · L327</a><span>预览约 <time class="recording">43:10</time> · 许可和批量取得</span></div></header>
+<figure class="diagram" id="paper-rights-trace" title="讲义选段 · step 234 · 权利信息和批量入口不互相替代"><img src="assets/trace/cs336-13-s234.webp" width="1600" height="402" alt="讲义选段 · arxiv 第 327 行 · 权利信息和批量入口不互相替代。讲义另列元数据和作品许可。即使发现一篇可读的论文，训练、翻译、再发布也要分别确认适用条件。" /></figure>
+<span>权利信息和批量入口不互相替代 · arxiv</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_13&amp;step=234" title="在斯坦福讲义中定位第 234 号事件（从 0 起）">step 234 · L327</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=-qm0ln33G24&amp;t=2590" title="从 43:10 打开原片（新标签页，原站可能有声音）" aria-label="从 43:10 打开原片（新标签页，原站可能有声音）"><time>43:10</time></a> · 许可和批量取得</span></div></header>
 <div>
 <h4 id="paper-rights-title">权利信息和批量入口不互相替代</h4>
 <p>讲义另列元数据和作品许可。即使发现一篇可读的论文，训练、翻译、再发布也要分别确认适用条件。</p>
@@ -927,8 +940,8 @@ Smashwords 让人自助出版电子书。照课堂的数字，2024 年上面约�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="free-books-trace" title="讲义选段 · step 248 · 定价筛过一次，取得条件还要另查"><img src="assets/slides.local/s248.webp" width="1600" height="454" alt="讲义选段 · books_corpus 第 348 行 · 定价筛过一次，取得条件还要另查。前半部分说平台上有多少书；后半部分才说语料如何选书。平台书目总数不是 BooksCorpus 的册数。" /></figure>
-<span>定价筛过一次，取得条件还要另查 · books_corpus</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_13&amp;step=248" title="在斯坦福讲义中定位第 248 号事件（从 0 起）">step 248 · L348</a><span>预览约 <time class="recording">46:00</time> · 自出版平台和零售价</span></div></header>
+<figure class="diagram" id="free-books-trace" title="讲义选段 · step 248 · 定价筛过一次，取得条件还要另查"><img src="assets/trace/cs336-13-s248.webp" width="1600" height="454" alt="讲义选段 · books_corpus 第 348 行 · 定价筛过一次，取得条件还要另查。前半部分说平台上有多少书；后半部分才说语料如何选书。平台书目总数不是 BooksCorpus 的册数。" /></figure>
+<span>定价筛过一次，取得条件还要另查 · books_corpus</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_13&amp;step=248" title="在斯坦福讲义中定位第 248 号事件（从 0 起）">step 248 · L348</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=-qm0ln33G24&amp;t=2760" title="从 46:00 打开原片（新标签页，原站可能有声音）" aria-label="从 46:00 打开原片（新标签页，原站可能有声音）"><time>46:00</time></a> · 自出版平台和零售价</span></div></header>
 <div>
 <h4 id="free-books-title">定价筛过一次，取得条件还要另查</h4>
 <p>前半部分说平台上有多少书；后半部分才说语料如何选书。平台书目总数不是 BooksCorpus 的册数。</p>
@@ -945,8 +958,8 @@ Smashwords 让人自助出版电子书。照课堂的数字，2024 年上面约�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="documents-trace" title="讲义选段 · step 252 · 长度之外，还有邻接关系"><img src="assets/slides.local/s252.webp" width="1600" height="298" alt="讲义选段 · bert 第 338 行 · 长度之外，还有邻接关系。讲义拿十亿词基准作对照。即使词数一样，把文档打成一堆互不相邻的句子，也会改变能学到的上下文。" /></figure>
-<span>长度之外，还有邻接关系 · bert</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_13&amp;step=252" title="在斯坦福讲义中定位第 252 号事件（从 0 起）">step 252 · L338</a><span>预览约 <time class="recording">46:40</time> · 文档与句子的对照</span></div></header>
+<figure class="diagram" id="documents-trace" title="讲义选段 · step 252 · 长度之外，还有邻接关系"><img src="assets/trace/cs336-13-s252.webp" width="1600" height="298" alt="讲义选段 · bert 第 338 行 · 长度之外，还有邻接关系。讲义拿十亿词基准作对照。即使词数一样，把文档打成一堆互不相邻的句子，也会改变能学到的上下文。" /></figure>
+<span>长度之外，还有邻接关系 · bert</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_13&amp;step=252" title="在斯坦福讲义中定位第 252 号事件（从 0 起）">step 252 · L338</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=-qm0ln33G24&amp;t=2800" title="从 46:40 打开原片（新标签页，原站可能有声音）" aria-label="从 46:40 打开原片（新标签页，原站可能有声音）"><time>46:40</time></a> · 文档与句子的对照</span></div></header>
 <div>
 <h4 id="documents-title">长度之外，还有邻接关系</h4>
 <p>讲义拿十亿词基准作对照。即使词数一样，把文档打成一堆互不相邻的句子，也会改变能学到的上下文。</p>
@@ -963,8 +976,8 @@ Smashwords 让人自助出版电子书。照课堂的数字，2024 年上面约�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="webtext-trace" title="讲义选段 · step 258 · 分数挂在帖子上，选进来的是网页"><img src="assets/slides.local/s258.webp" width="1600" height="350" alt="讲义选段 · gpt2_webtext 第 355 行 · 分数挂在帖子上，选进来的是网页。一个帖子可能因为很多原因受欢迎，分数只是替外链质量作近似判断。47:17 和 51:56 字幕说“大于 3”，固定讲义写“至少 3”，正好等于 3 的边界不能靠这两处确定。" /></figure>
-<span>分数挂在帖子上，选进来的是网页 · gpt2_webtext</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_13&amp;step=258" title="在斯坦福讲义中定位第 258 号事件（从 0 起）">step 258 · L355</a><span>预览约 <time class="recording">47:20</time> · 帖子和外链的条件</span></div></header>
+<figure class="diagram" id="webtext-trace" title="讲义选段 · step 258 · 分数挂在帖子上，选进来的是网页"><img src="assets/trace/cs336-13-s258.webp" width="1600" height="350" alt="讲义选段 · gpt2_webtext 第 355 行 · 分数挂在帖子上，选进来的是网页。一个帖子可能因为很多原因受欢迎，分数只是替外链质量作近似判断。47:17 和 51:56 字幕说“大于 3”，固定讲义写“至少 3”，正好等于 3 的边界不能靠这两处确定。" /></figure>
+<span>分数挂在帖子上，选进来的是网页 · gpt2_webtext</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_13&amp;step=258" title="在斯坦福讲义中定位第 258 号事件（从 0 起）">step 258 · L355</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=-qm0ln33G24&amp;t=2840" title="从 47:20 打开原片（新标签页，原站可能有声音）" aria-label="从 47:20 打开原片（新标签页，原站可能有声音）"><time>47:20</time></a> · 帖子和外链的条件</span></div></header>
 <div>
 <h4 id="webtext-title">分数挂在帖子上，选进来的是网页</h4>
 <p>一个帖子可能因为很多原因受欢迎，分数只是替外链质量作近似判断。47:17 和 51:56 字幕说“大于 3”，固定讲义写“至少 3”，正好等于 3 的边界不能靠这两处确定。</p>
@@ -979,8 +992,8 @@ Smashwords 让人自助出版电子书。照课堂的数字，2024 年上面约�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="openweb-trace" title="讲义选段 · step 262 · 复做思路，不是取得原快照"><img src="assets/slides.local/s262.webp" width="1600" height="350" alt="讲义选段 · gpt2_webtext 第 360 行 · 复做思路，不是取得原快照。讲义在 OpenWebTextCorpus 下列出提取帖子所含 URL、用 fastText 识别英语、去掉近重复。连选择条件一样也不能保证当时访问到的页面一样。" /></figure>
-<span>复做思路，不是取得原快照 · gpt2_webtext</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_13&amp;step=262" title="在斯坦福讲义中定位第 262 号事件（从 0 起）">step 262 · L360</a><span>预览约 <time class="recording">47:40</time> · 复做版本的加工步骤</span></div></header>
+<figure class="diagram" id="openweb-trace" title="讲义选段 · step 262 · 复做思路，不是取得原快照"><img src="assets/trace/cs336-13-s262.webp" width="1600" height="350" alt="讲义选段 · gpt2_webtext 第 360 行 · 复做思路，不是取得原快照。讲义在 OpenWebTextCorpus 下列出提取帖子所含 URL、用 fastText 识别英语、去掉近重复。连选择条件一样也不能保证当时访问到的页面一样。" /></figure>
+<span>复做思路，不是取得原快照 · gpt2_webtext</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_13&amp;step=262" title="在斯坦福讲义中定位第 262 号事件（从 0 起）">step 262 · L360</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=-qm0ln33G24&amp;t=2860" title="从 47:40 打开原片（新标签页，原站可能有声音）" aria-label="从 47:40 打开原片（新标签页，原站可能有声音）"><time>47:40</time></a> · 复做版本的加工步骤</span></div></header>
 <div>
 <h4 id="openweb-title">复做思路，不是取得原快照</h4>
 <p>讲义在 OpenWebTextCorpus 下列出提取帖子所含 URL、用 fastText 识别英语、去掉近重复。连选择条件一样也不能保证当时访问到的页面一样。</p>
@@ -999,8 +1012,8 @@ Smashwords 让人自助出版电子书。照课堂的数字，2024 年上面约�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="ccnet-trace" title="讲义选段 · step 273 · 判断语言和判断风格不是一件事"><img src="assets/slides.local/s273.webp" width="1600" height="454" alt="讲义选段 · ccnet 第 372 行 · 判断语言和判断风格不是一件事。轻度规范化后去掉重复段落，识别目标语言，再用百科训练的五元语言模型估计相似程度。最后那一关偏爱什么，取决于拿什么训练了打分器。" /></figure>
-<span>判断语言和判断风格不是一件事 · ccnet</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_13&amp;step=273" title="在斯坦福讲义中定位第 273 号事件（从 0 起）">step 273 · L372</a><span>预览约 <time class="recording">49:00</time> · 百科模型给文档打分</span></div></header>
+<figure class="diagram" id="ccnet-trace" title="讲义选段 · step 273 · 判断语言和判断风格不是一件事"><img src="assets/trace/cs336-13-s273.webp" width="1600" height="454" alt="讲义选段 · ccnet 第 372 行 · 判断语言和判断风格不是一件事。轻度规范化后去掉重复段落，识别目标语言，再用百科训练的五元语言模型估计相似程度。最后那一关偏爱什么，取决于拿什么训练了打分器。" /></figure>
+<span>判断语言和判断风格不是一件事 · ccnet</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_13&amp;step=273" title="在斯坦福讲义中定位第 273 号事件（从 0 起）">step 273 · L372</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=-qm0ln33G24&amp;t=2940" title="从 49:00 打开原片（新标签页，原站可能有声音）" aria-label="从 49:00 打开原片（新标签页，原站可能有声音）"><time>49:00</time></a> · 百科模型给文档打分</span></div></header>
 <div>
 <h4 id="ccnet-title">判断语言和判断风格不是一件事</h4>
 <p>轻度规范化后去掉重复段落，识别目标语言，再用百科训练的五元语言模型估计相似程度。最后那一关偏爱什么，取决于拿什么训练了打分器。</p>
@@ -1021,8 +1034,8 @@ Google 在 2019 年有篇很长的报告，最有名的是 T5，主张把各种�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="rules-trace" title="讲义选段 · step 287 · 先分清删一行，还是扔掉整页"><img src="assets/slides.local/s287.webp" width="1600" height="558" alt="讲义选段 · t5_c4 第 391 行 · 先分清删一行，还是扔掉整页。讲义从 2019 年 4 月的一次抓取谈起。句末标点、词数约束作用于行；句子太少、命中某些词或模板等条件则可能淘汰整页。50:46 的口述为超过五词，讲义为至少五词。" /></figure>
-<span>先分清删一行，还是扔掉整页 · t5_c4</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_13&amp;step=287" title="在斯坦福讲义中定位第 287 号事件（从 0 起）">step 287 · L391</a><span>预览约 <time class="recording">50:50</time> · 行和整页的条件</span></div></header>
+<figure class="diagram" id="rules-trace" title="讲义选段 · step 287 · 先分清删一行，还是扔掉整页"><img src="assets/trace/cs336-13-s287.webp" width="1600" height="558" alt="讲义选段 · t5_c4 第 391 行 · 先分清删一行，还是扔掉整页。讲义从 2019 年 4 月的一次抓取谈起。句末标点、词数约束作用于行；句子太少、命中某些词或模板等条件则可能淘汰整页。50:46 的口述为超过五词，讲义为至少五词。" /></figure>
+<span>先分清删一行，还是扔掉整页 · t5_c4</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_13&amp;step=287" title="在斯坦福讲义中定位第 287 号事件（从 0 起）">step 287 · L391</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=-qm0ln33G24&amp;t=3050" title="从 50:50 打开原片（新标签页，原站可能有声音）" aria-label="从 50:50 打开原片（新标签页，原站可能有声音）"><time>50:50</time></a> · 行和整页的条件</span></div></header>
 <div>
 <h4 id="rules-title">先分清删一行，还是扔掉整页</h4>
 <p>讲义从 2019 年 4 月的一次抓取谈起。句末标点、词数约束作用于行；句子太少、命中某些词或模板等条件则可能淘汰整页。50:46 的口述为超过五词，讲义为至少五词。</p>
@@ -1039,8 +1052,8 @@ Google 在 2019 年有篇很长的报告，最有名的是 T5，主张把各种�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="domains-trace" title="讲义插图 · step 293 · 不要把最长的条读成页面最多"><img src="assets/slides.local/s293.webp" width="1600" height="770" alt="讲义插图 · t5_c4 第 399 行 · 不要把最长的条读成页面最多。左边按域名后缀分，右边按站点分。横轴标的是 token 数，而且用对数刻度。右图顶部可见专利站、英语百科普通版和移动版。" /></figure>
-<span>不要把最长的条读成页面最多 · t5_c4</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_13&amp;step=293" title="在斯坦福讲义中定位第 293 号事件（从 0 起）">step 293 · L399</a><span>预览约 <time class="recording">51:40</time> · 两组蓝色横条</span></div></header>
+<figure class="diagram" id="domains-trace" title="讲义插图 · step 293 · 不要把最长的条读成页面最多"><img src="assets/trace/cs336-13-s293.webp" width="1600" height="770" alt="讲义插图 · t5_c4 第 399 行 · 不要把最长的条读成页面最多。左边按域名后缀分，右边按站点分。横轴标的是 token 数，而且用对数刻度。右图顶部可见专利站、英语百科普通版和移动版。" /></figure>
+<span>不要把最长的条读成页面最多 · t5_c4</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_13&amp;step=293" title="在斯坦福讲义中定位第 293 号事件（从 0 起）">step 293 · L399</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=-qm0ln33G24&amp;t=3100" title="从 51:40 打开原片（新标签页，原站可能有声音）" aria-label="从 51:40 打开原片（新标签页，原站可能有声音）"><time>51:40</time></a> · 两组蓝色横条</span></div></header>
 <div>
 <h4 id="domains-title">不要把最长的条读成页面最多</h4>
 <p>左边按域名后缀分，右边按站点分。横轴标的是 token 数，而且用对数刻度。右图顶部可见专利站、英语百科普通版和移动版。</p>
@@ -1057,8 +1070,8 @@ Google 在 2019 年有篇很长的报告，最有名的是 T5，主张把各种�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="missing-trace" title="讲义选段 · step 296 · 有差距，不等于知道漏掉几成"><img src="assets/slides.local/s296.webp" width="1600" height="454" alt="讲义选段 · t5_c4 第 403 行 · 有差距，不等于知道漏掉几成。两边报告的是文本体积。地址清单、访问时间、抽取、去重等都可能不同，不能把 17 除以 40 当成从同一清单测出的页面召回率。" /></figure>
-<span>有差距，不等于知道漏掉几成 · t5_c4</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_13&amp;step=296" title="在斯坦福讲义中定位第 296 号事件（从 0 起）">step 296 · L403</a><span>预览约 <time class="recording">52:20</time> · 十二批与两种体积</span></div></header>
+<figure class="diagram" id="missing-trace" title="讲义选段 · step 296 · 有差距，不等于知道漏掉几成"><img src="assets/trace/cs336-13-s296.webp" width="1600" height="454" alt="讲义选段 · t5_c4 第 403 行 · 有差距，不等于知道漏掉几成。两边报告的是文本体积。地址清单、访问时间、抽取、去重等都可能不同，不能把 17 除以 40 当成从同一清单测出的页面召回率。" /></figure>
+<span>有差距，不等于知道漏掉几成 · t5_c4</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_13&amp;step=296" title="在斯坦福讲义中定位第 296 号事件（从 0 起）">step 296 · L403</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=-qm0ln33G24&amp;t=3140" title="从 52:20 打开原片（新标签页，原站可能有声音）" aria-label="从 52:20 打开原片（新标签页，原站可能有声音）"><time>52:20</time></a> · 十二批与两种体积</span></div></header>
 <div>
 <h4 id="missing-title">有差距，不等于知道漏掉几成</h4>
 <p>两边报告的是文本体积。地址清单、访问时间、抽取、去重等都可能不同，不能把 17 除以 40 当成从同一清单测出的页面召回率。</p>
@@ -1081,8 +1094,8 @@ Google 在 2019 年有篇很长的报告，最有名的是 T5，主张把各种�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="gpt-trace" title="讲义选段 · step 304 · 名字不等于清单"><img src="assets/slides.local/s304.webp" width="1600" height="454" alt="讲义选段 · gpt3 第 411 行 · 名字不等于清单。受定向选择的网页、通用抓取、两组书和百科放在同一页上。既有可能重叠的项目，也有光看名称不知道组成的项目。" /></figure>
-<span>名字不等于清单 · gpt3</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_13&amp;step=304" title="在斯坦福讲义中定位第 304 号事件（从 0 起）">step 304 · L411</a><span>预览约 <time class="recording">53:20</time> · Books1 和 Books2</span></div></header>
+<figure class="diagram" id="gpt-trace" title="讲义选段 · step 304 · 名字不等于清单"><img src="assets/trace/cs336-13-s304.webp" width="1600" height="454" alt="讲义选段 · gpt3 第 411 行 · 名字不等于清单。受定向选择的网页、通用抓取、两组书和百科放在同一页上。既有可能重叠的项目，也有光看名称不知道组成的项目。" /></figure>
+<span>名字不等于清单 · gpt3</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_13&amp;step=304" title="在斯坦福讲义中定位第 304 号事件（从 0 起）">step 304 · L411</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=-qm0ln33G24&amp;t=3200" title="从 53:20 打开原片（新标签页，原站可能有声音）" aria-label="从 53:20 打开原片（新标签页，原站可能有声音）"><time>53:20</time></a> · Books1 和 Books2</span></div></header>
 <div>
 <h4 id="gpt-title">名字不等于清单</h4>
 <p>受定向选择的网页、通用抓取、两组书和百科放在同一页上。既有可能重叠的项目，也有光看名称不知道组成的项目。</p>
@@ -1097,8 +1110,8 @@ Google 在 2019 年有篇很长的报告，最有名的是 T5，主张把各种�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="proxy-trace" title="讲义选段 · step 309 · 两步分别在消除什么？"><img src="assets/slides.local/s309.webp" width="1600" height="350" alt="讲义选段 · gpt3 第 418 行 · 两步分别在消除什么？。分类器借 WebText、百科和书等作参照；相似性检查另问，同一材料是不是以不同样子进了不止一个集合。高分不代表独立。" /></figure>
-<span>两步分别在消除什么？ · gpt3</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_13&amp;step=309" title="在斯坦福讲义中定位第 309 号事件（从 0 起）">step 309 · L418</a><span>预览约 <time class="recording">53:50</time> · 分类器与模糊去重</span></div></header>
+<figure class="diagram" id="proxy-trace" title="讲义选段 · step 309 · 两步分别在消除什么？"><img src="assets/trace/cs336-13-s309.webp" width="1600" height="350" alt="讲义选段 · gpt3 第 418 行 · 两步分别在消除什么？。分类器借 WebText、百科和书等作参照；相似性检查另问，同一材料是不是以不同样子进了不止一个集合。高分不代表独立。" /></figure>
+<span>两步分别在消除什么？ · gpt3</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_13&amp;step=309" title="在斯坦福讲义中定位第 309 号事件（从 0 起）">step 309 · L418</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=-qm0ln33G24&amp;t=3230" title="从 53:50 打开原片（新标签页，原站可能有声音）" aria-label="从 53:50 打开原片（新标签页，原站可能有声音）"><time>53:50</time></a> · 分类器与模糊去重</span></div></header>
 <div>
 <h4 id="proxy-title">两步分别在消除什么？</h4>
 <p>分类器借 WebText、百科和书等作参照；相似性检查另问，同一材料是不是以不同样子进了不止一个集合。高分不代表独立。</p>
@@ -1115,8 +1128,8 @@ GPT-3 出来是件大事。有人开始想，能不能把类似的工作公开�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="pile-trace" title="讲义插图 · step 317 · 先读原始量，再乘使用轮次"><img src="assets/slides.local/s317.webp" width="1600" height="1312" alt="讲义插图 · the_pile 第 427 行 · 先读原始量，再乘使用轮次。表里共 22 项。比如 arXiv 这一行从 56.21 GiB 乘两遍到 112.42 GiB。最下面 825.18 GiB 与 1,254.20 GiB 分属原始量和按轮次折算的量，不是多收了一批文章。" /></figure>
-<span>先读原始量，再乘使用轮次 · the_pile</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_13&amp;step=317" title="在斯坦福讲义中定位第 317 号事件（从 0 起）">step 317 · L427</a><span>预览约 <time class="recording">54:40</time> · 多来源总表</span></div></header>
+<figure class="diagram" id="pile-trace" title="讲义插图 · step 317 · 先读原始量，再乘使用轮次"><img src="assets/trace/cs336-13-s317.webp" width="1600" height="1312" alt="讲义插图 · the_pile 第 427 行 · 先读原始量，再乘使用轮次。表里共 22 项。比如 arXiv 这一行从 56.21 GiB 乘两遍到 112.42 GiB。最下面 825.18 GiB 与 1,254.20 GiB 分属原始量和按轮次折算的量，不是多收了一批文章。" /></figure>
+<span>先读原始量，再乘使用轮次 · the_pile</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_13&amp;step=317" title="在斯坦福讲义中定位第 317 号事件（从 0 起）">step 317 · L427</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=-qm0ln33G24&amp;t=3280" title="从 54:40 打开原片（新标签页，原站可能有声音）" aria-label="从 54:40 打开原片（新标签页，原站可能有声音）"><time>54:40</time></a> · 多来源总表</span></div></header>
 <div>
 <h4 id="pile-title">先读原始量，再乘使用轮次</h4>
 <p>表里共 22 项。比如 arXiv 这一行从 56.21 GiB 乘两遍到 112.42 GiB。最下面 825.18 GiB 与 1,254.20 GiB 分属原始量和按轮次折算的量，不是多收了一批文章。</p>
@@ -1133,8 +1146,8 @@ GPT-3 出来是件大事。有人开始想，能不能把类似的工作公开�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="enron-trace" title="讲义选段 · step 322 · 有这种文体，不等于抽到了普通邮件"><img src="assets/slides.local/s322.webp" width="1600" height="454" alt="讲义选段 · the_pile 第 433 行 · 有这种文体，不等于抽到了普通邮件。一批来自特定组织、特定时期的历史通信有明显选择性。这里仅对照讲义列出的类别，不展示任何信件、参与者或联系信息。" /></figure>
-<span>有这种文体，不等于抽到了普通邮件 · the_pile</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_13&amp;step=322" title="在斯坦福讲义中定位第 322 号事件（从 0 起）">step 322 · L433</a><span>预览约 <time class="recording">55:20</time> · 科研资料与特定邮件集合</span></div></header>
+<figure class="diagram" id="enron-trace" title="讲义选段 · step 322 · 有这种文体，不等于抽到了普通邮件"><img src="assets/trace/cs336-13-s322.webp" width="1600" height="454" alt="讲义选段 · the_pile 第 433 行 · 有这种文体，不等于抽到了普通邮件。一批来自特定组织、特定时期的历史通信有明显选择性。这里仅对照讲义列出的类别，不展示任何信件、参与者或联系信息。" /></figure>
+<span>有这种文体，不等于抽到了普通邮件 · the_pile</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_13&amp;step=322" title="在斯坦福讲义中定位第 322 号事件（从 0 起）">step 322 · L433</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=-qm0ln33G24&amp;t=3320" title="从 55:20 打开原片（新标签页，原站可能有声音）" aria-label="从 55:20 打开原片（新标签页，原站可能有声音）"><time>55:20</time></a> · 科研资料与特定邮件集合</span></div></header>
 <div>
 <h4 id="enron-title">有这种文体，不等于抽到了普通邮件</h4>
 <p>一批来自特定组织、特定时期的历史通信有明显选择性。这里仅对照讲义列出的类别，不展示任何信件、参与者或联系信息。</p>
@@ -1151,8 +1164,8 @@ GPT-3 出来是件大事。有人开始想，能不能把类似的工作公开�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="pg-trace" title="讲义选段 · step 329 · 这里应读作 1919 年以前出版"><img src="assets/slides.local/s329.webp" width="1600" height="506" alt="讲义选段 · project_gutenberg 第 446 行 · 这里应读作 1919 年以前出版。字幕和固定讲义都写了 2019。项目作者的 README 说的是出版年份早于 1919，不是抓取年份、项目年份，更不是一条通用的版权到期规则。" /></figure>
-<span>这里应读作 1919 年以前出版 · project_gutenberg</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_13&amp;step=329" title="在斯坦福讲义中定位第 329 号事件（从 0 起）">step 329 · L446</a><span>预览约 <time class="recording">55:50</time> · PG-19 截止年一行</span></div></header>
+<figure class="diagram" id="pg-trace" title="讲义选段 · step 329 · 这里应读作 1919 年以前出版"><img src="assets/trace/cs336-13-s329.webp" width="1600" height="506" alt="讲义选段 · project_gutenberg 第 446 行 · 这里应读作 1919 年以前出版。字幕和固定讲义都写了 2019。项目作者的 README 说的是出版年份早于 1919，不是抓取年份、项目年份，更不是一条通用的版权到期规则。" /></figure>
+<span>这里应读作 1919 年以前出版 · project_gutenberg</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_13&amp;step=329" title="在斯坦福讲义中定位第 329 号事件（从 0 起）">step 329 · L446</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=-qm0ln33G24&amp;t=3350" title="从 55:50 打开原片（新标签页，原站可能有声音）" aria-label="从 55:50 打开原片（新标签页，原站可能有声音）"><time>55:50</time></a> · PG-19 截止年一行</span></div></header>
 <div>
 <h4 id="pg-title">这里应读作 1919 年以前出版</h4>
 <p>字幕和固定讲义都写了 2019。项目作者的 README 说的是出版年份早于 1919，不是抓取年份、项目年份，更不是一条通用的版权到期规则。</p>
@@ -1167,8 +1180,8 @@ GPT-3 出来是件大事。有人开始想，能不能把类似的工作公开�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="book-chain-trace" title="讲义选段 · step 336 · 同是书，出处不同"><img src="assets/slides.local/s336.webp" width="1600" height="246" alt="讲义选段 · books3 第 453 行 · 同是书，出处不同。有作者主动发布、有经过清理的历史作品，也有取得方式引起争议的副本。这个历史例子只讨论沿袭关系，不提供书目、访问渠道或原文。" /></figure>
-<span>同是书，出处不同 · books3</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_13&amp;step=336" title="在斯坦福讲义中定位第 336 号事件（从 0 起）">step 336 · L453</a><span>预览约 <time class="recording">56:40</time> · 相关集合的下架说明</span></div></header>
+<figure class="diagram" id="book-chain-trace" title="讲义选段 · step 336 · 同是书，出处不同"><img src="assets/trace/cs336-13-s336.webp" width="1600" height="246" alt="讲义选段 · books3 第 453 行 · 同是书，出处不同。有作者主动发布、有经过清理的历史作品，也有取得方式引起争议的副本。这个历史例子只讨论沿袭关系，不提供书目、访问渠道或原文。" /></figure>
+<span>同是书，出处不同 · books3</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_13&amp;step=336" title="在斯坦福讲义中定位第 336 号事件（从 0 起）">step 336 · L453</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=-qm0ln33G24&amp;t=3400" title="从 56:40 打开原片（新标签页，原站可能有声音）" aria-label="从 56:40 打开原片（新标签页，原站可能有声音）"><time>56:40</time></a> · 相关集合的下架说明</span></div></header>
 <div>
 <h4 id="book-chain-title">同是书，出处不同</h4>
 <p>有作者主动发布、有经过清理的历史作品，也有取得方式引起争议的副本。这个历史例子只讨论沿袭关系，不提供书目、访问渠道或原文。</p>
@@ -1187,8 +1200,8 @@ Stack Exchange 大家可能常用，以前也许用得更多。它从 2008 年�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="answers-trace" title="讲义选段 · step 344 · 原本就有“问完接着答”的结构"><img src="assets/slides.local/s344.webp" width="1600" height="402" alt="讲义选段 · stackexchange 第 463 行 · 原本就有“问完接着答”的结构。讨论站的用户先后写出问题与回答，不一定需要另请标注者配对。这里只是讲者对潜在学习信号的解释，不是对某项能力做了归因实验。" /></figure>
-<span>原本就有“问完接着答”的结构 · stackexchange</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_13&amp;step=344" title="在斯坦福讲义中定位第 344 号事件（从 0 起）">step 344 · L463</a><span>预览约 <time class="recording">57:30</time> · 问答形式和实际应用</span></div></header>
+<figure class="diagram" id="answers-trace" title="讲义选段 · step 344 · 原本就有“问完接着答”的结构"><img src="assets/trace/cs336-13-s344.webp" width="1600" height="402" alt="讲义选段 · stackexchange 第 463 行 · 原本就有“问完接着答”的结构。讨论站的用户先后写出问题与回答，不一定需要另请标注者配对。这里只是讲者对潜在学习信号的解释，不是对某项能力做了归因实验。" /></figure>
+<span>原本就有“问完接着答”的结构 · stackexchange</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_13&amp;step=344" title="在斯坦福讲义中定位第 344 号事件（从 0 起）">step 344 · L463</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=-qm0ln33G24&amp;t=3450" title="从 57:30 打开原片（新标签页，原站可能有声音）" aria-label="从 57:30 打开原片（新标签页，原站可能有声音）"><time>57:30</time></a> · 问答形式和实际应用</span></div></header>
 <div>
 <h4 id="answers-title">原本就有“问完接着答”的结构</h4>
 <p>讨论站的用户先后写出问题与回答，不一定需要另请标注者配对。这里只是讲者对潜在学习信号的解释，不是对某项能力做了归因实验。</p>
@@ -1203,8 +1216,8 @@ Stack Exchange 大家可能常用，以前也许用得更多。它从 2008 年�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="votes-trace" title="讲义选段 · step 346 · 文本之外，哪些字段还值得保留？"><img src="assets/slides.local/s346.webp" width="1600" height="298" alt="讲义选段 · stackexchange 第 465 行 · 文本之外，哪些字段还值得保留？。讲义提及票数、评论、标签和 XML 导出。票数提供一种排序线索，并不保证答案正确；也不能从“匿名化”一词断言文本里不再有个人信息。" /></figure>
-<span>文本之外，哪些字段还值得保留？ · stackexchange</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_13&amp;step=346" title="在斯坦福讲义中定位第 346 号事件（从 0 起）">step 346 · L465</a><span>预览约 <time class="recording">58:00</time> · 元数据与批量导出</span></div></header>
+<figure class="diagram" id="votes-trace" title="讲义选段 · step 346 · 文本之外，哪些字段还值得保留？"><img src="assets/trace/cs336-13-s346.webp" width="1600" height="298" alt="讲义选段 · stackexchange 第 465 行 · 文本之外，哪些字段还值得保留？。讲义提及票数、评论、标签和 XML 导出。票数提供一种排序线索，并不保证答案正确；也不能从“匿名化”一词断言文本里不再有个人信息。" /></figure>
+<span>文本之外，哪些字段还值得保留？ · stackexchange</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_13&amp;step=346" title="在斯坦福讲义中定位第 346 号事件（从 0 起）">step 346 · L465</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=-qm0ln33G24&amp;t=3480" title="从 58:00 打开原片（新标签页，原站可能有声音）" aria-label="从 58:00 打开原片（新标签页，原站可能有声音）"><time>58:00</time></a> · 元数据与批量导出</span></div></header>
 <div>
 <h4 id="votes-title">文本之外，哪些字段还值得保留？</h4>
 <p>讲义提及票数、评论、标签和 XML 导出。票数提供一种排序线索，并不保证答案正确；也不能从“匿名化”一词断言文本里不再有个人信息。</p>
@@ -1221,8 +1234,8 @@ Stack Exchange 大家可能常用，以前也许用得更多。它从 2008 年�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="massive-trace" title="讲义选段 · step 359 · 先把两个相似的名字分开"><img src="assets/slides.local/s359.webp" width="1600" height="662" alt="讲义选段 · gopher_massivetext 第 479 行 · 先把两个相似的名字分开。总集合叫 MassiveText，自己处理的那块网络文本叫 MassiveWeb。它同 C4、书、新闻、代码仓库和百科并列。讲者在说披露程度，不是声称原论文完全没写其他来源。" /></figure>
-<span>先把两个相似的名字分开 · gopher_massivetext</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_13&amp;step=359" title="在斯坦福讲义中定位第 359 号事件（从 0 起）">step 359 · L479</a><span>预览约 <time class="recording">58:40</time> · MassiveText 的来源表列</span></div></header>
+<figure class="diagram" id="massive-trace" title="讲义选段 · step 359 · 先把两个相似的名字分开"><img src="assets/trace/cs336-13-s359.webp" width="1600" height="662" alt="讲义选段 · gopher_massivetext 第 479 行 · 先把两个相似的名字分开。总集合叫 MassiveText，自己处理的那块网络文本叫 MassiveWeb。它同 C4、书、新闻、代码仓库和百科并列。讲者在说披露程度，不是声称原论文完全没写其他来源。" /></figure>
+<span>先把两个相似的名字分开 · gopher_massivetext</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_13&amp;step=359" title="在斯坦福讲义中定位第 359 号事件（从 0 起）">step 359 · L479</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=-qm0ln33G24&amp;t=3520" title="从 58:40 打开原片（新标签页，原站可能有声音）" aria-label="从 58:40 打开原片（新标签页，原站可能有声音）"><time>58:40</time></a> · MassiveText 的来源表列</span></div></header>
 <div>
 <h4 id="massive-title">先把两个相似的名字分开</h4>
 <p>总集合叫 MassiveText，自己处理的那块网络文本叫 MassiveWeb。它同 C4、书、新闻、代码仓库和百科并列。讲者在说披露程度，不是声称原论文完全没写其他来源。</p>
@@ -1237,8 +1250,8 @@ Stack Exchange 大家可能常用，以前也许用得更多。它从 2008 年�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="subset-trace" title="讲义选段 · step 364 · 比率的分母不是 TB"><img src="assets/slides.local/s364.webp" width="1600" height="454" alt="讲义选段 · gopher_massivetext 第 486 行 · 比率的分母不是 TB。讲义列约 10.5 TB、训练 300B token，并把后者略写成 12%。论文 §3.4 写约 12.8%，分母是整个集合的 token。不同来源的使用份额还非常不均匀。" /></figure>
-<span>比率的分母不是 TB · gopher_massivetext</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_13&amp;step=364" title="在斯坦福讲义中定位第 364 号事件（从 0 起）">step 364 · L486</a><span>预览约 <time class="recording">59:30</time> · 处理步骤和实际训练量</span></div></header>
+<figure class="diagram" id="subset-trace" title="讲义选段 · step 364 · 比率的分母不是 TB"><img src="assets/trace/cs336-13-s364.webp" width="1600" height="454" alt="讲义选段 · gopher_massivetext 第 486 行 · 比率的分母不是 TB。讲义列约 10.5 TB、训练 300B token，并把后者略写成 12%。论文 §3.4 写约 12.8%，分母是整个集合的 token。不同来源的使用份额还非常不均匀。" /></figure>
+<span>比率的分母不是 TB · gopher_massivetext</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_13&amp;step=364" title="在斯坦福讲义中定位第 364 号事件（从 0 起）">step 364 · L486</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=-qm0ln33G24&amp;t=3570" title="从 59:30 打开原片（新标签页，原站可能有声音）" aria-label="从 59:30 打开原片（新标签页，原站可能有声音）"><time>59:30</time></a> · 处理步骤和实际训练量</span></div></header>
 <div>
 <h4 id="subset-title">比率的分母不是 TB</h4>
 <p>讲义列约 10.5 TB、训练 300B token，并把后者略写成 12%。论文 §3.4 写约 12.8%，分母是整个集合的 token。不同来源的使用份额还非常不均匀。</p>
@@ -1261,8 +1274,8 @@ Common Crawl 这一块用了刚讲过的 CCNet，但分类目标值得听仔细�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="reference-trace" title="讲义选段 · step 369 · 正例向外挪了一跳"><img src="assets/slides.local/s369.webp" width="1600" height="350" alt="讲义选段 · llama 第 491 行 · 正例向外挪了一跳。条目是写给百科读者的，参考资料可能是新闻、报告或别的文体。更换正例改变了筛选偏好，并不保证外部每一篇都正确。" /></figure>
-<span>正例向外挪了一跳 · llama</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_13&amp;step=369" title="在斯坦福讲义中定位第 369 号事件（从 0 起）">step 369 · L491</a><span>预览约 <time class="recording">60:20</time> · 百科引文作目标</span></div></header>
+<figure class="diagram" id="reference-trace" title="讲义选段 · step 369 · 正例向外挪了一跳"><img src="assets/trace/cs336-13-s369.webp" width="1600" height="350" alt="讲义选段 · llama 第 491 行 · 正例向外挪了一跳。条目是写给百科读者的，参考资料可能是新闻、报告或别的文体。更换正例改变了筛选偏好，并不保证外部每一篇都正确。" /></figure>
+<span>正例向外挪了一跳 · llama</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_13&amp;step=369" title="在斯坦福讲义中定位第 369 号事件（从 0 起）">step 369 · L491</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=-qm0ln33G24&amp;t=3620" title="从 60:20 打开原片（新标签页，原站可能有声音）" aria-label="从 60:20 打开原片（新标签页，原站可能有声音）"><time>60:20</time></a> · 百科引文作目标</span></div></header>
 <div>
 <h4 id="reference-title">正例向外挪了一跳</h4>
 <p>条目是写给百科读者的，参考资料可能是新闻、报告或别的文体。更换正例改变了筛选偏好，并不保证外部每一篇都正确。</p>
@@ -1277,8 +1290,8 @@ Common Crawl 这一块用了刚讲过的 CCNet，但分类目标值得听仔细�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="upstream-trace" title="讲义选段 · step 373 · 名字能把下游连到上游"><img src="assets/slides.local/s373.webp" width="1600" height="454" alt="讲义选段 · llama 第 495 行 · 名字能把下游连到上游。同一个清单里，两种书的取得路径并不相同。论文使用 LaTeX，问答还涉及答案顺序；把名字抄完，仍少了加工办法。" /></figure>
-<span>名字能把下游连到上游 · llama</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_13&amp;step=373" title="在斯坦福讲义中定位第 373 号事件（从 0 起）">step 373 · L495</a><span>预览约 <time class="recording">61:00</time> · 书籍一行</span></div></header>
+<figure class="diagram" id="upstream-trace" title="讲义选段 · step 373 · 名字能把下游连到上游"><img src="assets/trace/cs336-13-s373.webp" width="1600" height="454" alt="讲义选段 · llama 第 495 行 · 名字能把下游连到上游。同一个清单里，两种书的取得路径并不相同。论文使用 LaTeX，问答还涉及答案顺序；把名字抄完，仍少了加工办法。" /></figure>
+<span>名字能把下游连到上游 · llama</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_13&amp;step=373" title="在斯坦福讲义中定位第 373 号事件（从 0 起）">step 373 · L495</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=-qm0ln33G24&amp;t=3660" title="从 61:00 打开原片（新标签页，原站可能有声音）" aria-label="从 61:00 打开原片（新标签页，原站可能有声音）"><time>61:00</time></a> · 书籍一行</span></div></header>
 <div>
 <h4 id="upstream-title">名字能把下游连到上游</h4>
 <p>同一个清单里，两种书的取得路径并不相同。论文使用 LaTeX，问答还涉及答案顺序；把名字抄完，仍少了加工办法。</p>
@@ -1293,8 +1306,8 @@ Common Crawl 这一块用了刚讲过的 CCNet，但分类目标值得听仔细�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="pajama-trace" title="讲义选段 · step 377 · 描述、原集、复做版和再去重版分别看"><img src="assets/slides.local/s377.webp" width="1600" height="350" alt="讲义选段 · llama 第 500 行 · 描述、原集、复做版和再去重版分别看。预览 61:30 和 61:40 可见的仍是讲义里的链接及下一行 SlimPajama，不是打开的数据集清单。关于移除 Books3 的话来自讲者，不能说是这里亲眼查到的网页变更。" /></figure>
-<span>描述、原集、复做版和再去重版分别看 · llama</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_13&amp;step=377" title="在斯坦福讲义中定位第 377 号事件（从 0 起）">step 377 · L500</a><span>预览约 <time class="recording">61:30</time> · 复做版本的链接行</span></div></header>
+<figure class="diagram" id="pajama-trace" title="讲义选段 · step 377 · 描述、原集、复做版和再去重版分别看"><img src="assets/trace/cs336-13-s377.webp" width="1600" height="350" alt="讲义选段 · llama 第 500 行 · 描述、原集、复做版和再去重版分别看。预览 61:30 和 61:40 可见的仍是讲义里的链接及下一行 SlimPajama，不是打开的数据集清单。关于移除 Books3 的话来自讲者，不能说是这里亲眼查到的网页变更。" /></figure>
+<span>描述、原集、复做版和再去重版分别看 · llama</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_13&amp;step=377" title="在斯坦福讲义中定位第 377 号事件（从 0 起）">step 377 · L500</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=-qm0ln33G24&amp;t=3690" title="从 61:30 打开原片（新标签页，原站可能有声音）" aria-label="从 61:30 打开原片（新标签页，原站可能有声音）"><time>61:30</time></a> · 复做版本的链接行</span></div></header>
 <div>
 <h4 id="pajama-title">描述、原集、复做版和再去重版分别看</h4>
 <p>预览 61:30 和 61:40 可见的仍是讲义里的链接及下一行 SlimPajama，不是打开的数据集清单。关于移除 Books3 的话来自讲者，不能说是这里亲眼查到的网页变更。</p>
@@ -1313,8 +1326,8 @@ RefinedWeb 想说明，光网页也可以做得很好。我们刚才一直在谈
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="refined-trace" title="讲义选段 · step 388 · 发布量小于建成的总量"><img src="assets/slides.local/s388.webp" width="1600" height="402" alt="讲义选段 · refinedweb 第 511 行 · 发布量小于建成的总量。从 WARC 开始重新抽取，按规则挑选，再做相似性去重。回避模型式质量判断是当时的设计动机，不代表规则已经消除了偏差。" /></figure>
-<span>发布量小于建成的总量 · refinedweb</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_13&amp;step=388" title="在斯坦福讲义中定位第 388 号事件（从 0 起）">step 388 · L511</a><span>预览约 <time class="recording">62:50</time> · 网页方案的规模行</span></div></header>
+<figure class="diagram" id="refined-trace" title="讲义选段 · step 388 · 发布量小于建成的总量"><img src="assets/trace/cs336-13-s388.webp" width="1600" height="402" alt="讲义选段 · refinedweb 第 511 行 · 发布量小于建成的总量。从 WARC 开始重新抽取，按规则挑选，再做相似性去重。回避模型式质量判断是当时的设计动机，不代表规则已经消除了偏差。" /></figure>
+<span>发布量小于建成的总量 · refinedweb</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_13&amp;step=388" title="在斯坦福讲义中定位第 388 号事件（从 0 起）">step 388 · L511</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=-qm0ln33G24&amp;t=3770" title="从 62:50 打开原片（新标签页，原站可能有声音）" aria-label="从 62:50 打开原片（新标签页，原站可能有声音）"><time>62:50</time></a> · 网页方案的规模行</span></div></header>
 <div>
 <h4 id="refined-title">发布量小于建成的总量</h4>
 <p>从 WARC 开始重新抽取，按规则挑选，再做相似性去重。回避模型式质量判断是当时的设计动机，不代表规则已经消除了偏差。</p>
@@ -1329,8 +1342,8 @@ Hugging Face 的 FineWeb 从复做 RefinedWeb 出发，又改了不少。讲者�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="fine-trace" title="讲义选段 · step 396 · “不用模型”要看究竟管哪一步"><img src="assets/slides.local/s396.webp" width="1600" height="506" alt="讲义选段 · refinedweb 第 520 行 · “不用模型”要看究竟管哪一步。讲义还列出 95 批、语言判断，以及邮件地址和公网 IP 的处理。回避某类质量模型，不代表不做语言识别；处理若干标识，也不是承诺所有身份线索都被清掉。" /></figure>
-<span>“不用模型”要看究竟管哪一步 · refinedweb</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_13&amp;step=396" title="在斯坦福讲义中定位第 396 号事件（从 0 起）">step 396 · L520</a><span>预览约 <time class="recording">63:20</time> · FineWeb 的末行</span></div></header>
+<figure class="diagram" id="fine-trace" title="讲义选段 · step 396 · “不用模型”要看究竟管哪一步"><img src="assets/trace/cs336-13-s396.webp" width="1600" height="506" alt="讲义选段 · refinedweb 第 520 行 · “不用模型”要看究竟管哪一步。讲义还列出 95 批、语言判断，以及邮件地址和公网 IP 的处理。回避某类质量模型，不代表不做语言识别；处理若干标识，也不是承诺所有身份线索都被清掉。" /></figure>
+<span>“不用模型”要看究竟管哪一步 · refinedweb</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_13&amp;step=396" title="在斯坦福讲义中定位第 396 号事件（从 0 起）">step 396 · L520</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=-qm0ln33G24&amp;t=3800" title="从 63:20 打开原片（新标签页，原站可能有声音）" aria-label="从 63:20 打开原片（新标签页，原站可能有声音）"><time>63:20</time></a> · FineWeb 的末行</span></div></header>
 <div>
 <h4 id="fine-title">“不用模型”要看究竟管哪一步</h4>
 <p>讲义还列出 95 批、语言判断，以及邮件地址和公网 IP 的处理。回避某类质量模型，不代表不做语言识别；处理若干标识，也不是承诺所有身份线索都被清掉。</p>
@@ -1349,8 +1362,8 @@ Hugging Face 的 FineWeb 从复做 RefinedWeb 出发，又改了不少。讲者�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="dolma-trace" title="讲义插图 · step 401 · 同一列比较，同一行换单位"><img src="assets/slides.local/s401.webp" width="1600" height="830" alt="讲义插图 · dolma 第 525 行 · 同一列比较，同一行换单位。Reddit 约 3.77 亿文档，The Stack 约 2.10 亿；看最右边的 Llama token，却分别是 89B 和 411B。第一列的 GB、文档数、词数、token 数不能互换。合计 3,059B 是全表，不只网页一项。" /></figure>
-<span>同一列比较，同一行换单位 · dolma</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_13&amp;step=401" title="在斯坦福讲义中定位第 401 号事件（从 0 起）">step 401 · L525</a><span>预览约 <time class="recording">63:40</time> · 分来源的四种数量</span></div></header>
+<figure class="diagram" id="dolma-trace" title="讲义插图 · step 401 · 同一列比较，同一行换单位"><img src="assets/trace/cs336-13-s401.webp" width="1600" height="830" alt="讲义插图 · dolma 第 525 行 · 同一列比较，同一行换单位。Reddit 约 3.77 亿文档，The Stack 约 2.10 亿；看最右边的 Llama token，却分别是 89B 和 411B。第一列的 GB、文档数、词数、token 数不能互换。合计 3,059B 是全表，不只网页一项。" /></figure>
+<span>同一列比较，同一行换单位 · dolma</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_13&amp;step=401" title="在斯坦福讲义中定位第 401 号事件（从 0 起）">step 401 · L525</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=-qm0ln33G24&amp;t=3820" title="从 63:40 打开原片（新标签页，原站可能有声音）" aria-label="从 63:40 打开原片（新标签页，原站可能有声音）"><time>63:40</time></a> · 分来源的四种数量</span></div></header>
 <div>
 <h4 id="dolma-title">同一列比较，同一行换单位</h4>
 <p>Reddit 约 3.77 亿文档，The Stack 约 2.10 亿；看最右边的 Llama token，却分别是 89B 和 411B。第一列的 GB、文档数、词数、token 数不能互换。合计 3,059B 是全表，不只网页一项。</p>
@@ -1365,8 +1378,8 @@ Hugging Face 的 FineWeb 从复做 RefinedWeb 出发，又改了不少。讲者�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="dolma-filter-trace" title="讲义选段 · step 408 · 先问分类器在分什么"><img src="assets/slides.local/s408.webp" width="1600" height="454" alt="讲义选段 · dolma 第 534 行 · 先问分类器在分什么。fastText 用于语言，Gopher、C4 一类规则用于质量，Jigsaw 分类器和规则用于另一种风险；下面还有 Bloom 过滤器去重。一个“筛过了”不能代替这几项说明。" /></figure>
-<span>先问分类器在分什么 · dolma</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_13&amp;step=408" title="在斯坦福讲义中定位第 408 号事件（从 0 起）">step 408 · L534</a><span>预览约 <time class="recording">64:30</time> · 三种判断并列</span></div></header>
+<figure class="diagram" id="dolma-filter-trace" title="讲义选段 · step 408 · 先问分类器在分什么"><img src="assets/trace/cs336-13-s408.webp" width="1600" height="454" alt="讲义选段 · dolma 第 534 行 · 先问分类器在分什么。fastText 用于语言，Gopher、C4 一类规则用于质量，Jigsaw 分类器和规则用于另一种风险；下面还有 Bloom 过滤器去重。一个“筛过了”不能代替这几项说明。" /></figure>
+<span>先问分类器在分什么 · dolma</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_13&amp;step=408" title="在斯坦福讲义中定位第 408 号事件（从 0 起）">step 408 · L534</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=-qm0ln33G24&amp;t=3870" title="从 64:30 打开原片（新标签页，原站可能有声音）" aria-label="从 64:30 打开原片（新标签页，原站可能有声音）"><time>64:30</time></a> · 三种判断并列</span></div></header>
 <div>
 <h4 id="dolma-filter-title">先问分类器在分什么</h4>
 <p>fastText 用于语言，Gopher、C4 一类规则用于质量，Jigsaw 分类器和规则用于另一种风险；下面还有 Bloom 过滤器去重。一个“筛过了”不能代替这几项说明。</p>
@@ -1385,8 +1398,8 @@ Hugging Face 的 FineWeb 从复做 RefinedWeb 出发，又改了不少。讲者�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="pool-trace" title="讲义插图 · step 418 · 看清 1.4% 的分母"><img src="assets/slides.local/s418.webp" width="1600" height="865" alt="讲义插图 · dclm 第 544 行 · 看清 1.4% 的分母。原图图注明写相对起初的文档总数，且进入流程前已有文本抽取。19.9%、13.7%、1.4% 沿用同一个文档分母，不是连续相乘的通过率，尤其不能拿 1.4% 去乘 240T token。" /></figure>
-<span>看清 1.4% 的分母 · dclm</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_13&amp;step=418" title="在斯坦福讲义中定位第 418 号事件（从 0 起）">step 418 · L544</a><span>预览约 <time class="recording">65:50</time> · 从左向右变细的流带</span></div></header>
+<figure class="diagram" id="pool-trace" title="讲义插图 · step 418 · 看清 1.4% 的分母"><img src="assets/trace/cs336-13-s418.webp" width="1600" height="865" alt="讲义插图 · dclm 第 544 行 · 看清 1.4% 的分母。原图图注明写相对起初的文档总数，且进入流程前已有文本抽取。19.9%、13.7%、1.4% 沿用同一个文档分母，不是连续相乘的通过率，尤其不能拿 1.4% 去乘 240T token。" /></figure>
+<span>看清 1.4% 的分母 · dclm</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_13&amp;step=418" title="在斯坦福讲义中定位第 418 号事件（从 0 起）">step 418 · L544</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=-qm0ln33G24&amp;t=3950" title="从 65:50 打开原片（新标签页，原站可能有声音）" aria-label="从 65:50 打开原片（新标签页，原站可能有声音）"><time>65:50</time></a> · 从左向右变细的流带</span></div></header>
 <div>
 <h4 id="pool-title">看清 1.4% 的分母</h4>
 <p>原图图注明写相对起初的文档总数，且进入流程前已有文本抽取。19.9%、13.7%、1.4% 沿用同一个文档分母，不是连续相乘的通过率，尤其不能拿 1.4% 去乘 240T token。</p>
@@ -1401,11 +1414,25 @@ Hugging Face 的 FineWeb 从复做 RefinedWeb 出发，又改了不少。讲者�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="eli-trace" title="讲义选段 · step 422 · 打开之后，显示的是样本查看器"><img src="assets/slides.local/s422.webp" width="1600" height="350" alt="讲义选段 · dclm 第 549 行 · 打开之后，显示的是样本查看器。66:20 预览是讲义；66:30 确实切到 Hugging Face 的 sentence-transformers/eli5 数据查看页，可见 Data Studio、问题列和取样界面。66:40 已回到讲义。不是 Reddit 帖子直播，也不从小字补写原问题。" /></figure>
-<span>打开之后，显示的是样本查看器 · dclm</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_13&amp;step=422" title="在斯坦福讲义中定位第 422 号事件（从 0 起）">step 422 · L549</a><span>预览约 <time class="recording">66:20</time> · 讲义的 ELI5 示例入口</span></div></header>
+<figure class="diagram" id="eli-trace" title="讲义选段 · step 422 · 打开之后，显示的是样本查看器"><img src="assets/trace/cs336-13-s422.webp" width="1600" height="350" alt="讲义选段 · dclm 第 549 行 · 打开之后，显示的是样本查看器。66:20 预览是讲义；66:30 确实切到 Hugging Face 的 sentence-transformers/eli5 数据查看页，可见 Data Studio、问题列和取样界面。66:40 已回到讲义。不是 Reddit 帖子直播，也不从小字补写原问题。" /></figure>
+<span>打开之后，显示的是样本查看器 · dclm</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_13&amp;step=422" title="在斯坦福讲义中定位第 422 号事件（从 0 起）">step 422 · L549</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=-qm0ln33G24&amp;t=3980" title="从 66:20 打开原片（新标签页，原站可能有声音）" aria-label="从 66:20 打开原片（新标签页，原站可能有声音）"><time>66:20</time></a> · 讲义的 ELI5 示例入口</span></div></header>
 <div>
 <h4 id="eli-title">打开之后，显示的是样本查看器</h4>
 <p>66:20 预览是讲义；66:30 确实切到 Hugging Face 的 sentence-transformers/eli5 数据查看页，可见 Data Studio、问题列和取样界面。66:40 已回到讲义。不是 Reddit 帖子直播，也不从小字补写原问题。</p>
+</div>
+</div>
+</div>
+</section>
+
+<section class="lecture-slide rag-ppt" id="eli-viewer" aria-labelledby="eli-viewer-title" tabindex="-1">
+<div class="slide-copy">
+<div class="rag-pair">
+<header>
+<figure class="diagram" id="eli-viewer-original" title="课堂截图 · 66:30 · 左边已经有样本，右边还是取样入口"><img src="assets/screen/cs336-13-t3990.webp" width="1920" height="1080" alt="66:30 课堂截图：左边已经有样本，右边还是取样入口。顶部标的是 sentence-transformers/eli5，选中的是 Data Studio。左栏是 question 字段，右侧提供随机取样的查询。这里展示的是数据集查看器，不是社区原帖；问题正文已遮盖。" /></figure>
+<span>左边已经有样本，右边还是取样入口</span><div><span>课堂截图</span><a class="recording-time" href="https://www.youtube.com/watch?v=-qm0ln33G24&amp;t=3990" title="从 66:30 打开原片（新标签页，原站可能有声音）" aria-label="从 66:30 打开原片（新标签页，原站可能有声音）"><time>66:30</time></a></div></header>
+<div>
+<h4 id="eli-viewer-title">左边已经有样本，右边还是取样入口</h4>
+<p>顶部标的是 sentence-transformers/eli5，选中的是 Data Studio。左栏是 question 字段，右侧提供随机取样的查询。这里展示的是数据集查看器，不是社区原帖；问题正文已遮盖。</p>
 </div>
 </div>
 </div>
@@ -1417,8 +1444,8 @@ Hugging Face 的 FineWeb 从复做 RefinedWeb 出发，又改了不少。讲者�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="fasttext-trace" title="讲义插图 · step 428 · 比较的是特定训练配置下的结果"><img src="assets/slides.local/s428.webp" width="1600" height="735" alt="讲义插图 · dclm 第 556 行 · 比较的是特定训练配置下的结果。表题限定在 1B–1×。末行是两组正例搭配的 fastText 方案，两列 30.2、15.4，均高于这张表的其他行；不能把它读成逐篇判定网页质量的准确率。" /></figure>
-<span>比较的是特定训练配置下的结果 · dclm</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_13&amp;step=428" title="在斯坦福讲义中定位第 428 号事件（从 0 起）">step 428 · L556</a><span>预览约 <time class="recording">67:10</time> · 质量筛法比较表</span></div></header>
+<figure class="diagram" id="fasttext-trace" title="讲义插图 · step 428 · 比较的是特定训练配置下的结果"><img src="assets/trace/cs336-13-s428.webp" width="1600" height="735" alt="讲义插图 · dclm 第 556 行 · 比较的是特定训练配置下的结果。表题限定在 1B–1×。末行是两组正例搭配的 fastText 方案，两列 30.2、15.4，均高于这张表的其他行；不能把它读成逐篇判定网页质量的准确率。" /></figure>
+<span>比较的是特定训练配置下的结果 · dclm</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_13&amp;step=428" title="在斯坦福讲义中定位第 428 号事件（从 0 起）">step 428 · L556</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=-qm0ln33G24&amp;t=4030" title="从 67:10 打开原片（新标签页，原站可能有声音）" aria-label="从 67:10 打开原片（新标签页，原站可能有声音）"><time>67:10</time></a> · 质量筛法比较表</span></div></header>
 <div>
 <h4 id="fasttext-title">比较的是特定训练配置下的结果</h4>
 <p>表题限定在 1B–1×。末行是两组正例搭配的 fastText 方案，两列 30.2、15.4，均高于这张表的其他行；不能把它读成逐篇判定网页质量的准确率。</p>
@@ -1439,8 +1466,8 @@ NVIDIA 做 Nemotron-CC 时，换了个出发点：前面这道筛子太严，绝
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="ensemble-trace" title="讲义选段 · step 438 · 慢模型给信号，快模型铺开用"><img src="assets/slides.local/s438.webp" width="1600" height="610" alt="讲义选段 · nemotron_cc 第 567 行 · 慢模型给信号，快模型铺开用。教育价值的打分和“像哪些正例”的打分来自不同地方。讲义还提到抽取器影响能留下多少文本；预算在分类器上场之前就已改变。" /></figure>
-<span>慢模型给信号，快模型铺开用 · nemotron_cc</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_13&amp;step=438" title="在斯坦福讲义中定位第 438 号事件（从 0 起）">step 438 · L567</a><span>预览约 <time class="recording">68:20</time> · 两种判断信号</span></div></header>
+<figure class="diagram" id="ensemble-trace" title="讲义选段 · step 438 · 慢模型给信号，快模型铺开用"><img src="assets/trace/cs336-13-s438.webp" width="1600" height="610" alt="讲义选段 · nemotron_cc 第 567 行 · 慢模型给信号，快模型铺开用。教育价值的打分和“像哪些正例”的打分来自不同地方。讲义还提到抽取器影响能留下多少文本；预算在分类器上场之前就已改变。" /></figure>
+<span>慢模型给信号，快模型铺开用 · nemotron_cc</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_13&amp;step=438" title="在斯坦福讲义中定位第 438 号事件（从 0 起）">step 438 · L567</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=-qm0ln33G24&amp;t=4100" title="从 68:20 打开原片（新标签页，原站可能有声音）" aria-label="从 68:20 打开原片（新标签页，原站可能有声音）"><time>68:20</time></a> · 两种判断信号</span></div></header>
 <div>
 <h4 id="ensemble-title">慢模型给信号，快模型铺开用</h4>
 <p>教育价值的打分和“像哪些正例”的打分来自不同地方。讲义还提到抽取器影响能留下多少文本；预算在分类器上场之前就已改变。</p>
@@ -1455,8 +1482,8 @@ NVIDIA 做 Nemotron-CC 时，换了个出发点：前面这道筛子太严，绝
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="rewrite-trace" title="讲义选段 · step 441 · 改写一篇文章，和用它造任务"><img src="assets/slides.local/s441.webp" width="1600" height="402" alt="讲义选段 · nemotron_cc 第 571 行 · 改写一篇文章，和用它造任务。低分一侧改表达，高分一侧产生问题、摘要等任务。讲义给的是 6.3T，其中高质量子集 1.1T。派生出新文本不等于又找到一份独立事实证据。" /></figure>
-<span>改写一篇文章，和用它造任务 · nemotron_cc</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_13&amp;step=441" title="在斯坦福讲义中定位第 441 号事件（从 0 起）">step 441 · L571</a><span>预览约 <time class="recording">69:10</time> · 两种派生操作</span></div></header>
+<figure class="diagram" id="rewrite-trace" title="讲义选段 · step 441 · 改写一篇文章，和用它造任务"><img src="assets/trace/cs336-13-s441.webp" width="1600" height="402" alt="讲义选段 · nemotron_cc 第 571 行 · 改写一篇文章，和用它造任务。低分一侧改表达，高分一侧产生问题、摘要等任务。讲义给的是 6.3T，其中高质量子集 1.1T。派生出新文本不等于又找到一份独立事实证据。" /></figure>
+<span>改写一篇文章，和用它造任务 · nemotron_cc</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_13&amp;step=441" title="在斯坦福讲义中定位第 441 号事件（从 0 起）">step 441 · L571</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=-qm0ln33G24&amp;t=4150" title="从 69:10 打开原片（新标签页，原站可能有声音）" aria-label="从 69:10 打开原片（新标签页，原站可能有声音）"><time>69:10</time></a> · 两种派生操作</span></div></header>
 <div>
 <h4 id="rewrite-title">改写一篇文章，和用它造任务</h4>
 <p>低分一侧改表达，高分一侧产生问题、摘要等任务。讲义给的是 6.3T，其中高质量子集 1.1T。派生出新文本不等于又找到一份独立事实证据。</p>
@@ -1471,8 +1498,8 @@ NVIDIA 做 Nemotron-CC 时，换了个出发点：前面这道筛子太严，绝
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="epochs-trace" title="讲义选段 · step 443 · 不要在同一列里混算库存和消费"><img src="assets/slides.local/s443.webp" width="1600" height="246" alt="讲义选段 · nemotron_cc 第 574 行 · 不要在同一列里混算库存和消费。这里上行描述能取得的集合与子集，下行举模型训练消费。69:41.180 的字幕中 counts 前有缺词；下一句关于两遍计两次是清楚的，不能用它恢复原词。" /></figure>
-<span>不要在同一列里混算库存和消费 · nemotron_cc</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_13&amp;step=443" title="在斯坦福讲义中定位第 443 号事件（从 0 起）">step 443 · L574</a><span>预览约 <time class="recording">69:40</time> · 成品规模与训练量两行</span></div></header>
+<figure class="diagram" id="epochs-trace" title="讲义选段 · step 443 · 不要在同一列里混算库存和消费"><img src="assets/trace/cs336-13-s443.webp" width="1600" height="246" alt="讲义选段 · nemotron_cc 第 574 行 · 不要在同一列里混算库存和消费。这里上行描述能取得的集合与子集，下行举模型训练消费。69:41.180 的字幕中 counts 前有缺词；下一句关于两遍计两次是清楚的，不能用它恢复原词。" /></figure>
+<span>不要在同一列里混算库存和消费 · nemotron_cc</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_13&amp;step=443" title="在斯坦福讲义中定位第 443 号事件（从 0 起）">step 443 · L574</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=-qm0ln33G24&amp;t=4180" title="从 69:40 打开原片（新标签页，原站可能有声音）" aria-label="从 69:40 打开原片（新标签页，原站可能有声音）"><time>69:40</time></a> · 成品规模与训练量两行</span></div></header>
 <div>
 <h4 id="epochs-title">不要在同一列里混算库存和消费</h4>
 <p>这里上行描述能取得的集合与子集，下行举模型训练消费。69:41.180 的字幕中 counts 前有缺词；下一句关于两遍计两次是清楚的，不能用它恢复原词。</p>
@@ -1491,8 +1518,8 @@ NVIDIA 做 Nemotron-CC 时，换了个出发点：前面这道筛子太严，绝
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="hq-trace" title="讲义插图 · step 444 · 横读末行，竖读一个任务"><img src="assets/slides.local/s444.webp" width="1600" height="455" alt="讲义插图 · nemotron_cc 第 575 行 · 横读末行，竖读一个任务。按这张课堂表，Nemotron-CC 的平均值是 57.8，高质量子集为 60.1。单看 PIQA，前者 80.5，后者 80.1，顺序相反。这里比较的是表中设置，不是数据质量的统一量尺。" /></figure>
-<span>横读末行，竖读一个任务 · nemotron_cc</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_13&amp;step=444" title="在斯坦福讲义中定位第 444 号事件（从 0 起）">step 444 · L575</a><span>预览约 <time class="recording">70:00</time> · 最右边的平均分</span></div></header>
+<figure class="diagram" id="hq-trace" title="讲义插图 · step 444 · 横读末行，竖读一个任务"><img src="assets/trace/cs336-13-s444.webp" width="1600" height="455" alt="讲义插图 · nemotron_cc 第 575 行 · 横读末行，竖读一个任务。按这张课堂表，Nemotron-CC 的平均值是 57.8，高质量子集为 60.1。单看 PIQA，前者 80.5，后者 80.1，顺序相反。这里比较的是表中设置，不是数据质量的统一量尺。" /></figure>
+<span>横读末行，竖读一个任务 · nemotron_cc</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_13&amp;step=444" title="在斯坦福讲义中定位第 444 号事件（从 0 起）">step 444 · L575</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=-qm0ln33G24&amp;t=4200" title="从 70:00 打开原片（新标签页，原站可能有声音）" aria-label="从 70:00 打开原片（新标签页，原站可能有声音）"><time>70:00</time></a> · 最右边的平均分</span></div></header>
 <div>
 <h4 id="hq-title">横读末行，竖读一个任务</h4>
 <p>按这张课堂表，Nemotron-CC 的平均值是 57.8，高质量子集为 60.1。单看 PIQA，前者 80.5，后者 80.1，顺序相反。这里比较的是表中设置，不是数据质量的统一量尺。</p>
@@ -1513,8 +1540,8 @@ NVIDIA 做 Nemotron-CC 时，换了个出发点：前面这道筛子太严，绝
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="stack-trace" title="讲义选段 · step 452 · 别把仓库、文件、保留体积看成同一个数"><img src="assets/slides.local/s452.webp" width="1600" height="454" alt="讲义选段 · the_stack 第 583 行 · 别把仓库、文件、保留体积看成同一个数。71:21 的字幕只有“137 个仓库”，固定讲义写 137M，另列 51B 个文件、约 5B 个不同文件；两处仓库数相差百万倍，不能靠推测补音。71:30 起体积有口头自改，讲义为 3.1 TB。" /></figure>
-<span>别把仓库、文件、保留体积看成同一个数 · the_stack</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_13&amp;step=452" title="在斯坦福讲义中定位第 452 号事件（从 0 起）">step 452 · L583</a><span>预览约 <time class="recording">71:30</time> · 初版仓库、许可与去重</span></div></header>
+<figure class="diagram" id="stack-trace" title="讲义选段 · step 452 · 别把仓库、文件、保留体积看成同一个数"><img src="assets/trace/cs336-13-s452.webp" width="1600" height="454" alt="讲义选段 · the_stack 第 583 行 · 别把仓库、文件、保留体积看成同一个数。71:21 的字幕只有“137 个仓库”，固定讲义写 137M，另列 51B 个文件、约 5B 个不同文件；两处仓库数相差百万倍，不能靠推测补音。71:30 起体积有口头自改，讲义为 3.1 TB。" /></figure>
+<span>别把仓库、文件、保留体积看成同一个数 · the_stack</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_13&amp;step=452" title="在斯坦福讲义中定位第 452 号事件（从 0 起）">step 452 · L583</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=-qm0ln33G24&amp;t=4290" title="从 71:30 打开原片（新标签页，原站可能有声音）" aria-label="从 71:30 打开原片（新标签页，原站可能有声音）"><time>71:30</time></a> · 初版仓库、许可与去重</span></div></header>
 <div>
 <h4 id="stack-title">别把仓库、文件、保留体积看成同一个数</h4>
 <p>71:21 的字幕只有“137 个仓库”，固定讲义写 137M，另列 51B 个文件、约 5B 个不同文件；两处仓库数相差百万倍，不能靠推测补音。71:30 起体积有口头自改，讲义为 3.1 TB。</p>
@@ -1529,8 +1556,8 @@ NVIDIA 做 Nemotron-CC 时，换了个出发点：前面这道筛子太严，绝
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="code-pool-trace" title="讲义选段 · step 458 · 这是几类不同的清理工作"><img src="assets/slides.local/s458.webp" width="1600" height="454" alt="讲义选段 · the_stack 第 590 行 · 这是几类不同的清理工作。文件类型、恶意内容、自动化互动、个人信息和重复不能靠一种判据解决。还得决定讨论抽多少，免得分析软件过程的任务变成只看自动消息。" /></figure>
-<span>这是几类不同的清理工作 · the_stack</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_13&amp;step=458" title="在斯坦福讲义中定位第 458 号事件（从 0 起）">step 458 · L590</a><span>预览约 <time class="recording">72:20</time> · 更新后的处理项</span></div></header>
+<figure class="diagram" id="code-pool-trace" title="讲义选段 · step 458 · 这是几类不同的清理工作"><img src="assets/trace/cs336-13-s458.webp" width="1600" height="454" alt="讲义选段 · the_stack 第 590 行 · 这是几类不同的清理工作。文件类型、恶意内容、自动化互动、个人信息和重复不能靠一种判据解决。还得决定讨论抽多少，免得分析软件过程的任务变成只看自动消息。" /></figure>
+<span>这是几类不同的清理工作 · the_stack</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_13&amp;step=458" title="在斯坦福讲义中定位第 458 号事件（从 0 起）">step 458 · L590</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=-qm0ln33G24&amp;t=4340" title="从 72:20 打开原片（新标签页，原站可能有声音）" aria-label="从 72:20 打开原片（新标签页，原站可能有声音）"><time>72:20</time></a> · 更新后的处理项</span></div></header>
 <div>
 <h4 id="code-pool-title">这是几类不同的清理工作</h4>
 <p>文件类型、恶意内容、自动化互动、个人信息和重复不能靠一种判据解决。还得决定讨论抽多少，免得分析软件过程的任务变成只看自动消息。</p>
@@ -1547,8 +1574,8 @@ NVIDIA 做 Nemotron-CC 时，换了个出发点：前面这道筛子太严，绝
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="llvm-trace" title="讲义选段 · step 459 · 共享的是中间表示这一侧"><img src="assets/slides.local/s459.webp" width="1600" height="350" alt="讲义选段 · the_stack 第 591 行 · 共享的是中间表示这一侧。上下并列源码和转换所得表示是为了学习映射。下一行列及其他已有集合，作用在更大的训练组合；不要把编程模型用过的每个集合都列成代码库本体。" /></figure>
-<span>共享的是中间表示这一侧 · the_stack</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_13&amp;step=459" title="在斯坦福讲义中定位第 459 号事件（从 0 起）">step 459 · L591</a><span>预览约 <time class="recording">72:50</time> · 低资源语言与中间表示</span></div></header>
+<figure class="diagram" id="llvm-trace" title="讲义选段 · step 459 · 共享的是中间表示这一侧"><img src="assets/trace/cs336-13-s459.webp" width="1600" height="350" alt="讲义选段 · the_stack 第 591 行 · 共享的是中间表示这一侧。上下并列源码和转换所得表示是为了学习映射。下一行列及其他已有集合，作用在更大的训练组合；不要把编程模型用过的每个集合都列成代码库本体。" /></figure>
+<span>共享的是中间表示这一侧 · the_stack</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_13&amp;step=459" title="在斯坦福讲义中定位第 459 号事件（从 0 起）">step 459 · L591</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=-qm0ln33G24&amp;t=4370" title="从 72:50 打开原片（新标签页，原站可能有声音）" aria-label="从 72:50 打开原片（新标签页，原站可能有声音）"><time>72:50</time></a> · 低资源语言与中间表示</span></div></header>
 <div>
 <h4 id="llvm-title">共享的是中间表示这一侧</h4>
 <p>上下并列源码和转换所得表示是为了学习映射。下一行列及其他已有集合，作用在更大的训练组合；不要把编程模型用过的每个集合都列成代码库本体。</p>
@@ -1567,8 +1594,8 @@ PR 天生不是一条从左到右的序列，周围的事件也不是。要把�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="context-trace" title="讲义选段 · step 463 · 同一个修改，可以带着不同的条件出现"><img src="assets/slides.local/s463.webp" width="1600" height="298" alt="讲义选段 · the_stack 第 596 行 · 同一个修改，可以带着不同的条件出现。保留几行和保留整个文件，既改变模型能看到的因果线索，也改变一份训练预算能容纳的 PR 数量。" /></figure>
-<span>同一个修改，可以带着不同的条件出现 · the_stack</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_13&amp;step=463" title="在斯坦福讲义中定位第 463 号事件（从 0 起）">step 463 · L596</a><span>预览约 <time class="recording">74:00</time> · 补丁周围的上下文</span></div></header>
+<figure class="diagram" id="context-trace" title="讲义选段 · step 463 · 同一个修改，可以带着不同的条件出现"><img src="assets/trace/cs336-13-s463.webp" width="1600" height="298" alt="讲义选段 · the_stack 第 596 行 · 同一个修改，可以带着不同的条件出现。保留几行和保留整个文件，既改变模型能看到的因果线索，也改变一份训练预算能容纳的 PR 数量。" /></figure>
+<span>同一个修改，可以带着不同的条件出现 · the_stack</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_13&amp;step=463" title="在斯坦福讲义中定位第 463 号事件（从 0 起）">step 463 · L596</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=-qm0ln33G24&amp;t=4440" title="从 74:00 打开原片（新标签页，原站可能有声音）" aria-label="从 74:00 打开原片（新标签页，原站可能有声音）"><time>74:00</time></a> · 补丁周围的上下文</span></div></header>
 <div>
 <h4 id="context-title">同一个修改，可以带着不同的条件出现</h4>
 <p>保留几行和保留整个文件，既改变模型能看到的因果线索，也改变一份训练预算能容纳的 PR 数量。</p>
@@ -1583,8 +1610,8 @@ PR 天生不是一条从左到右的序列，周围的事件也不是。要把�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="review-trace" title="讲义插图 · step 464 · 先找文件，再沿事件编号找回评论"><img src="assets/slides.local/s464.webp" width="1600" height="841" alt="讲义插图 · the_stack 第 597 行 · 先找文件，再沿事件编号找回评论。左边从说明、基础版本走到文件和差异块；右边有评论、评审、回复对象和定位行。两块是同一事件给出的字段示意，不是真实用户扣在某行上的原话。" /></figure>
-<span>先找文件，再沿事件编号找回评论 · the_stack</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_13&amp;step=464" title="在斯坦福讲义中定位第 464 号事件（从 0 起）">step 464 · L597</a><span>预览约 <time class="recording">74:30</time> · 同一步的左右两个示例</span></div></header>
+<figure class="diagram" id="review-trace" title="讲义插图 · step 464 · 先找文件，再沿事件编号找回评论"><img src="assets/trace/cs336-13-s464.webp" width="1600" height="841" alt="讲义插图 · the_stack 第 597 行 · 先找文件，再沿事件编号找回评论。左边从说明、基础版本走到文件和差异块；右边有评论、评审、回复对象和定位行。两块是同一事件给出的字段示意，不是真实用户扣在某行上的原话。" /></figure>
+<span>先找文件，再沿事件编号找回评论 · the_stack</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_13&amp;step=464" title="在斯坦福讲义中定位第 464 号事件（从 0 起）">step 464 · L597</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=-qm0ln33G24&amp;t=4470" title="从 74:30 打开原片（新标签页，原站可能有声音）" aria-label="从 74:30 打开原片（新标签页，原站可能有声音）"><time>74:30</time></a> · 同一步的左右两个示例</span></div></header>
 <div>
 <h4 id="review-title">先找文件，再沿事件编号找回评论</h4>
 <p>左边从说明、基础版本走到文件和差异块；右边有评论、评审、回复对象和定位行。两块是同一事件给出的字段示意，不是真实用户扣在某行上的原话。</p>
@@ -1605,8 +1632,8 @@ PR 天生不是一条从左到右的序列，周围的事件也不是。要把�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="commonpile-trace" title="讲义选段 · step 472 · 这里又回到第 43 分钟的提问"><img src="assets/slides.local/s472.webp" width="1600" height="454" alt="讲义选段 · common_pile 第 606 行 · 这里又回到第 43 分钟的提问。先规定纳入条件，再研究能做到什么程度。不是先把网页全抓来，指望一个筛子证明里面绝无问题；也不是声称这种政策是唯一可行的法律判断。" /></figure>
-<span>这里又回到第 43 分钟的提问 · common_pile</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_13&amp;step=472" title="在斯坦福讲义中定位第 472 号事件（从 0 起）">step 472 · L606</a><span>预览约 <time class="recording">75:30</time> · 许可约束下的研究问题</span></div></header>
+<figure class="diagram" id="commonpile-trace" title="讲义选段 · step 472 · 这里又回到第 43 分钟的提问"><img src="assets/trace/cs336-13-s472.webp" width="1600" height="454" alt="讲义选段 · common_pile 第 606 行 · 这里又回到第 43 分钟的提问。先规定纳入条件，再研究能做到什么程度。不是先把网页全抓来，指望一个筛子证明里面绝无问题；也不是声称这种政策是唯一可行的法律判断。" /></figure>
+<span>这里又回到第 43 分钟的提问 · common_pile</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_13&amp;step=472" title="在斯坦福讲义中定位第 472 号事件（从 0 起）">step 472 · L606</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=-qm0ln33G24&amp;t=4530" title="从 75:30 打开原片（新标签页，原站可能有声音）" aria-label="从 75:30 打开原片（新标签页，原站可能有声音）"><time>75:30</time></a> · 许可约束下的研究问题</span></div></header>
 <div>
 <h4 id="commonpile-title">这里又回到第 43 分钟的提问</h4>
 <p>先规定纳入条件，再研究能做到什么程度。不是先把网页全抓来，指望一个筛子证明里面绝无问题；也不是声称这种政策是唯一可行的法律判断。</p>
@@ -1621,8 +1648,8 @@ PR 天生不是一条从左到右的序列，周围的事件也不是。要把�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="licensed-trace" title="讲义插图 · step 474 · 不是每种文体都带来一样多的字节"><img src="assets/slides.local/s474.webp" width="1600" height="693" alt="讲义插图 · common_pile 第 609 行 · 不是每种文体都带来一样多的字节。上方括号标整组，柱子是组内不同集合；纵轴按量级变化。代码组标 4,775 GB，教育资源组只有 15 GB，不能把两根柱子的像素高度直接相除当体积比。" /></figure>
-<span>不是每种文体都带来一样多的字节 · common_pile</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_13&amp;step=474" title="在斯坦福讲义中定位第 474 号事件（从 0 起）">step 474 · L609</a><span>预览约 <time class="recording">76:10</time> · 分类柱图</span></div></header>
+<figure class="diagram" id="licensed-trace" title="讲义插图 · step 474 · 不是每种文体都带来一样多的字节"><img src="assets/trace/cs336-13-s474.webp" width="1600" height="693" alt="讲义插图 · common_pile 第 609 行 · 不是每种文体都带来一样多的字节。上方括号标整组，柱子是组内不同集合；纵轴按量级变化。代码组标 4,775 GB，教育资源组只有 15 GB，不能把两根柱子的像素高度直接相除当体积比。" /></figure>
+<span>不是每种文体都带来一样多的字节 · common_pile</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_13&amp;step=474" title="在斯坦福讲义中定位第 474 号事件（从 0 起）">step 474 · L609</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=-qm0ln33G24&amp;t=4570" title="从 76:10 打开原片（新标签页，原站可能有声音）" aria-label="从 76:10 打开原片（新标签页，原站可能有声音）"><time>76:10</time></a> · 分类柱图</span></div></header>
 <div>
 <h4 id="licensed-title">不是每种文体都带来一样多的字节</h4>
 <p>上方括号标整组，柱子是组内不同集合；纵轴按量级变化。代码组标 4,775 GB，教育资源组只有 15 GB，不能把两根柱子的像素高度直接相除当体积比。</p>
@@ -1639,8 +1666,8 @@ PR 天生不是一条从左到右的序列，周围的事件也不是。要把�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="launder-trace" title="讲义选段 · step 477 · 贴标者不一定有权授予"><img src="assets/slides.local/s477.webp" width="1600" height="350" alt="讲义选段 · common_pile 第 613 行 · 贴标者不一定有权授予。先分开记录“有人这样标了”和“顺着作品能核实”。后一项缺失时，前一项不能自己补齐它。" /></figure>
-<span>贴标者不一定有权授予 · common_pile</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_13&amp;step=477" title="在斯坦福讲义中定位第 477 号事件（从 0 起）">step 477 · L613</a><span>预览约 <time class="recording">77:00</time> · 许可标记可能来自转载者</span></div></header>
+<figure class="diagram" id="launder-trace" title="讲义选段 · step 477 · 贴标者不一定有权授予"><img src="assets/trace/cs336-13-s477.webp" width="1600" height="350" alt="讲义选段 · common_pile 第 613 行 · 贴标者不一定有权授予。先分开记录“有人这样标了”和“顺着作品能核实”。后一项缺失时，前一项不能自己补齐它。" /></figure>
+<span>贴标者不一定有权授予 · common_pile</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_13&amp;step=477" title="在斯坦福讲义中定位第 477 号事件（从 0 起）">step 477 · L613</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=-qm0ln33G24&amp;t=4620" title="从 77:00 打开原片（新标签页，原站可能有声音）" aria-label="从 77:00 打开原片（新标签页，原站可能有声音）"><time>77:00</time></a> · 许可标记可能来自转载者</span></div></header>
 <div>
 <h4 id="launder-title">贴标者不一定有权授予</h4>
 <p>先分开记录“有人这样标了”和“顺着作品能核实”。后一项缺失时，前一项不能自己补齐它。</p>
@@ -1655,8 +1682,8 @@ PR 天生不是一条从左到右的序列，周围的事件也不是。要把�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="collection-trace" title="讲义选段 · step 478 · 在下载平台上再往里找一层"><img src="assets/slides.local/s478.webp" width="1600" height="298" alt="讲义选段 · common_pile 第 614 行 · 在下载平台上再往里找一层。集合所写的 ODC-By 是这里举的例子。即使确认了集合本身的使用条件，仍然要沿每项材料的出处看，不能从数据集卡片的标记推遍内容。" /></figure>
-<span>在下载平台上再往里找一层 · common_pile</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_13&amp;step=478" title="在斯坦福讲义中定位第 478 号事件（从 0 起）">step 478 · L614</a><span>预览约 <time class="recording">77:30</time> · 集合条款和单项权利</span></div></header>
+<figure class="diagram" id="collection-trace" title="讲义选段 · step 478 · 在下载平台上再往里找一层"><img src="assets/trace/cs336-13-s478.webp" width="1600" height="298" alt="讲义选段 · common_pile 第 614 行 · 在下载平台上再往里找一层。集合所写的 ODC-By 是这里举的例子。即使确认了集合本身的使用条件，仍然要沿每项材料的出处看，不能从数据集卡片的标记推遍内容。" /></figure>
+<span>在下载平台上再往里找一层 · common_pile</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_13&amp;step=478" title="在斯坦福讲义中定位第 478 号事件（从 0 起）">step 478 · L614</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=-qm0ln33G24&amp;t=4650" title="从 77:30 打开原片（新标签页，原站可能有声音）" aria-label="从 77:30 打开原片（新标签页，原站可能有声音）"><time>77:30</time></a> · 集合条款和单项权利</span></div></header>
 <div>
 <h4 id="collection-title">在下载平台上再往里找一层</h4>
 <p>集合所写的 ODC-By 是这里举的例子。即使确认了集合本身的使用条件，仍然要沿每项材料的出处看，不能从数据集卡片的标记推遍内容。</p>
@@ -1673,8 +1700,8 @@ PR 天生不是一条从左到右的序列，周围的事件也不是。要把�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="synthetic-trace" title="讲义选段 · step 479 · 为什么和 43:45 的短答听起来不一样？"><img src="assets/slides.local/s479.webp" width="1600" height="350" alt="讲义选段 · common_pile 第 615 行 · 为什么和 43:45 的短答听起来不一样？。问题从“某种使用可不可以”变成了“能否把整条上游都说明白”。模型许可证、模型学过的东西、生成样本的来路不是同一项证据。" /></figure>
-<span>为什么和 43:45 的短答听起来不一样？ · common_pile</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_13&amp;step=479" title="在斯坦福讲义中定位第 479 号事件（从 0 起）">step 479 · L615</a><span>预览约 <time class="recording">78:20</time> · 合成数据的不确定性</span></div></header>
+<figure class="diagram" id="synthetic-trace" title="讲义选段 · step 479 · 为什么和 43:45 的短答听起来不一样？"><img src="assets/trace/cs336-13-s479.webp" width="1600" height="350" alt="讲义选段 · common_pile 第 615 行 · 为什么和 43:45 的短答听起来不一样？。问题从“某种使用可不可以”变成了“能否把整条上游都说明白”。模型许可证、模型学过的东西、生成样本的来路不是同一项证据。" /></figure>
+<span>为什么和 43:45 的短答听起来不一样？ · common_pile</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_13&amp;step=479" title="在斯坦福讲义中定位第 479 号事件（从 0 起）">step 479 · L615</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=-qm0ln33G24&amp;t=4700" title="从 78:20 打开原片（新标签页，原站可能有声音）" aria-label="从 78:20 打开原片（新标签页，原站可能有声音）"><time>78:20</time></a> · 合成数据的不确定性</span></div></header>
 <div>
 <h4 id="synthetic-title">为什么和 43:45 的短答听起来不一样？</h4>
 <p>问题从“某种使用可不可以”变成了“能否把整条上游都说明白”。模型许可证、模型学过的东西、生成样本的来路不是同一项证据。</p>
@@ -1691,8 +1718,8 @@ PR 天生不是一条从左到右的序列，周围的事件也不是。要把�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="compare-trace" title="讲义插图 · step 480 · 先挑一个基准，再认图例"><img src="assets/slides.local/s480.webp" width="1600" height="623" alt="讲义插图 · common_pile 第 617 行 · 先挑一个基准，再认图例。黄色是 Comma，斜纹是 Qwen3。看 ARC-C、编程任务，再换到 HSwag，排位并不恒定。这里不是只改一个许可开关、其余训练条件全部固定的实验。" /></figure>
-<span>先挑一个基准，再认图例 · common_pile</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_13&amp;step=480" title="在斯坦福讲义中定位第 480 号事件（从 0 起）">step 480 · L617</a><span>预览约 <time class="recording">78:50</time> · 知识推理和代码两组柱子</span></div></header>
+<figure class="diagram" id="compare-trace" title="讲义插图 · step 480 · 先挑一个基准，再认图例"><img src="assets/trace/cs336-13-s480.webp" width="1600" height="623" alt="讲义插图 · common_pile 第 617 行 · 先挑一个基准，再认图例。黄色是 Comma，斜纹是 Qwen3。看 ARC-C、编程任务，再换到 HSwag，排位并不恒定。这里不是只改一个许可开关、其余训练条件全部固定的实验。" /></figure>
+<span>先挑一个基准，再认图例 · common_pile</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_13&amp;step=480" title="在斯坦福讲义中定位第 480 号事件（从 0 起）">step 480 · L617</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=-qm0ln33G24&amp;t=4730" title="从 78:50 打开原片（新标签页，原站可能有声音）" aria-label="从 78:50 打开原片（新标签页，原站可能有声音）"><time>78:50</time></a> · 知识推理和代码两组柱子</span></div></header>
 <div>
 <h4 id="compare-title">先挑一个基准，再认图例</h4>
 <p>黄色是 Comma，斜纹是 Qwen3。看 ARC-C、编程任务，再换到 HSwag，排位并不恒定。这里不是只改一个许可开关、其余训练条件全部固定的实验。</p>
@@ -1713,8 +1740,8 @@ PR 天生不是一条从左到右的序列，周围的事件也不是。要把�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="chain-trace" title="讲义选段 · step 485 · 中间两次都得有人作决定"><img src="assets/slides.local/s485.webp" width="1600" height="350" alt="讲义选段 · main 第 42 行 · 中间两次都得有人作决定。第一次决定取到什么，第二次决定怎么变换、筛选、去重。成品的名字不会把这些选择重新告诉你。" /></figure>
-<span>中间两次都得有人作决定 · main</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_13&amp;step=485" title="在斯坦福讲义中定位第 485 号事件（从 0 起）">step 485 · L42</a><span>预览约 <time class="recording">80:10</time> · 服务、原料和处理结果</span></div></header>
+<figure class="diagram" id="chain-trace" title="讲义选段 · step 485 · 中间两次都得有人作决定"><img src="assets/trace/cs336-13-s485.webp" width="1600" height="350" alt="讲义选段 · main 第 42 行 · 中间两次都得有人作决定。第一次决定取到什么，第二次决定怎么变换、筛选、去重。成品的名字不会把这些选择重新告诉你。" /></figure>
+<span>中间两次都得有人作决定 · main</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_13&amp;step=485" title="在斯坦福讲义中定位第 485 号事件（从 0 起）">step 485 · L42</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=-qm0ln33G24&amp;t=4810" title="从 80:10 打开原片（新标签页，原站可能有声音）" aria-label="从 80:10 打开原片（新标签页，原站可能有声音）"><time>80:10</time></a> · 服务、原料和处理结果</span></div></header>
 <div>
 <h4 id="chain-title">中间两次都得有人作决定</h4>
 <p>第一次决定取到什么，第二次决定怎么变换、筛选、去重。成品的名字不会把这些选择重新告诉你。</p>
@@ -1733,8 +1760,8 @@ PR 天生不是一条从左到右的序列，周围的事件也不是。要把�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="outro-trace" title="讲义选段 · step 486 · 结构相近，读到的序列可能不同"><img src="assets/slides.local/s486.webp" width="1600" height="350" alt="讲义选段 · main 第 43 行 · 结构相近，读到的序列可能不同。小结先把数据放回模型差异的问题。81:00 起抽样切到讲台；后面有关启发式方法和作业的讲述按字幕保留，不给未见的末行另填翻页时间。" /></figure>
-<span>结构相近，读到的序列可能不同 · main</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_13&amp;step=486" title="在斯坦福讲义中定位第 486 号事件（从 0 起）">step 486 · L43</a><span>预览约 <time class="recording">80:50</time> · 小结里模型差异一行</span></div></header>
+<figure class="diagram" id="outro-trace" title="讲义选段 · step 486 · 结构相近，读到的序列可能不同"><img src="assets/trace/cs336-13-s486.webp" width="1600" height="350" alt="讲义选段 · main 第 43 行 · 结构相近，读到的序列可能不同。小结先把数据放回模型差异的问题。81:00 起抽样切到讲台；后面有关启发式方法和作业的讲述按字幕保留，不给未见的末行另填翻页时间。" /></figure>
+<span>结构相近，读到的序列可能不同 · main</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_13&amp;step=486" title="在斯坦福讲义中定位第 486 号事件（从 0 起）">step 486 · L43</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=-qm0ln33G24&amp;t=4850" title="从 80:50 打开原片（新标签页，原站可能有声音）" aria-label="从 80:50 打开原片（新标签页，原站可能有声音）"><time>80:50</time></a> · 小结里模型差异一行</span></div></header>
 <div>
 <h4 id="outro-title">结构相近，读到的序列可能不同</h4>
 <p>小结先把数据放回模型差异的问题。81:00 起抽样切到讲台；后面有关启发式方法和作业的讲述按字幕保留，不给未见的末行另填翻页时间。</p>
@@ -1757,7 +1784,7 @@ PR 天生不是一条从左到右的序列，周围的事件也不是。要把�
 
 ## 哪些时刻有字幕缺口或疑词？
 
-小标题用累计分钟，按主题的第一条英文字幕向下取整到秒，接到下一段起点；最后一段止于末条字幕所在秒。图下时间取自独立的十秒预览，可能比说到这件事更早或更晚。点图看的是固定讲义内容，不是录像截图。网页切换、讲台和回翻只按实际抽到的画面说明。
+小标题用累计分钟，按主题的第一条英文字幕向下取整到秒，接到下一段起点；最后一段止于末条字幕所在秒。“预览约”按十秒预览定位，可能比提到这件事更早或更晚。带 step 的图来自固定讲义，“课堂截图”则保留当时打开的网页。网页切换、讲台和回翻只按实际抽到的画面说明。
 
 <details><summary>片头、片尾与 21 处超过两秒的内部空隙</summary>
 
@@ -1812,7 +1839,7 @@ PR 天生不是一条从左到右的序列，周围的事件也不是。要把�
 ## 来源与使用说明
 
 - Percy Liang，Stanford CS336 *Language Modeling from Scratch*，Spring 2026，第 13 讲 *Data (Sources, Datasets)*。[课程表](https://cs336.stanford.edu/)列 5 月 11 日，Stanford Online 于 5 月 19 日发布。单片 4,921 秒，采用 en-US 英文字幕的时间与文字；平台标为非自动轨不等于核对过原音。译述合并口头重复，保留讲者的限定、疑问、自改与问答。法律与平台例子是当时课堂讨论，不是当前法律意见。
-- [斯坦福可执行讲义](https://cs336.stanford.edu/lectures/?trace=lecture_13)；[固定课后版本](https://github.com/stanford-cs336/lectures/blob/de53a9f979a6ee35f7d13a5e1aadee5ea1afc58e/lecture_13.py)与[事件记录](https://github.com/stanford-cs336/lectures/blob/de53a9f979a6ee35f7d13a5e1aadee5ea1afc58e/var/traces/lecture_13.json)，2026 年 9 月 12 日快照。step 从 0 起，含调用和返回，L 是源码行。图为选取的讲义局部重新排版或该事件内嵌原图，底色标出对照行，间隔表示节选；并非逐步执行的录像或 PDF 页。原材料与所引论文图表归各自权利人。本机图仅用于自学；无图可按短标题、步号、行号、官网入口和译注阅读。
-- 官方播放器 320 × 180 预览，每 10 秒抽一帧，片长内从 00:00 至 82:00。抽样能辨别讲义位置、图表、讲台和部分网页跳转，不精确到切换秒数或每处小字。课堂打开的爬虫规则及 ELI5 查看页只作自主说明。预览里看到的动态网页、课后讲义中保存的图、另查的官方发布页是三种证据。
+- [斯坦福可执行讲义](https://cs336.stanford.edu/lectures/?trace=lecture_13)；[固定课后版本](https://github.com/stanford-cs336/lectures/blob/de53a9f979a6ee35f7d13a5e1aadee5ea1afc58e/lecture_13.py)与[事件记录](https://github.com/stanford-cs336/lectures/blob/de53a9f979a6ee35f7d13a5e1aadee5ea1afc58e/var/traces/lecture_13.json)，2026 年 9 月 12 日快照。step 从 0 起，含调用和返回，L 是源码行。图为选取的讲义局部重新排版或该事件内嵌原图，底色标出对照行，间隔表示节选；并非逐步执行的录像或 PDF 页。原材料与所引论文图表归各自权利人。step 72 保留对头像与个人标识的遮盖。
+- 官方播放器 320 × 180 预览，每 10 秒抽一帧，片长内从 00:00 至 82:00。抽样能辨别讲义位置、图表、讲台和部分网页跳转，不精确到切换秒数或每处小字。课堂打开的爬虫规则与 ELI5 查看器取自 Stanford Online 原片，遮盖了浏览器个人标识和样本问题正文。录像中的网页、课后讲义的存图和另查的发布页分别说明。
 - 版权边界对照：美国版权局[保护期限](https://www.copyright.gov/help/faq/faq-duration.html)和[合理使用四因素](https://www.copyright.gov/fair-use/)，Creative Commons [许可类型](https://creativecommons.org/cc-licenses/)。另对照 [PG-19 项目说明](https://github.com/google-deepmind/pg19)与 [LLaMA 论文元数据](https://arxiv.org/abs/2302.13971)，均限 2026 年 11 月 15 日留存的相关说明。没有以课堂代替判决书或用后来网页推定课堂当日的内容。
 - [Common Crawl 2026 年四月发布表](https://commoncrawl.org/blog/april-2026-crawl-archive-now-available)、[Rae 等的 Gopher 论文 §3.4](https://arxiv.org/pdf/2112.11446v2#page=7)用于核对分母。深入比较见[课程资料](#/c/stanford-cs336-2026/lec/lec13?v=materials&section=gopher-mix)；其余论文只按课堂涉及的内容说明，不把课外阅读当作讲者额外讲授。

@@ -14,14 +14,17 @@ status: 时间定位来自当季字幕，不代表已逐句听校。论文阅读
 
 第一次读，先在**课程笔记**里猜结果，再点图旁的「下一步」核对。比如[六个头共用两组记录](#/c/stanford-cs336-2026/lec/lec03?v=notes&section=kv-share)，先数查询有几条，再数缓存有几份。关上推导也能做这道题。想检验自己是否真的懂了，换一个长度或一个输入，试着说出图上哪些数字会变。
 
-- **中文译稿**按发言顺序保留例子、追问和纠正。小节时间定位讲述；图下的预览时间只说明在那次抽样看到了什么。有 PPT 的讲次把英文原页放在对应的讲解里，图下是中文译注。试试[第 3 讲的 Transformer 结构图](#/c/stanford-cs336-2026/lec/lec03?v=draft&section=p03)：点图放大，点页码打开官方 PDF，点预览时间回看原片。编程课的事件号指向讲义中的一步，不是录像秒数。L19 没有配套讲义，点[课堂预览时间](#/c/stanford-cs336-2026/lec/lec19?v=draft&section=cpd)回到录像。
+- **中文译稿**按发言顺序保留例子、追问和纠正。小节时间定位讲述；“预览约”表示在那个时点见到了相关内容，不一定是首次换页。点图放大，图下读中文译注，点时间回到原片。
+  - 有 PPT 的讲次直接读英文原页，例如[第 3 讲的 Transformer 结构图](#/c/stanford-cs336-2026/lec/lec03?v=draft&section=p03)。点页码打开官方 PDF。
+  - 编程课按事件展示讲义原图、代码与运行记录。先看[第 6 讲的三组 GELU 计时](#/c/stanford-cs336-2026/lec/lec06?v=draft&section=race)，再对照下面的课堂截图。讲义经过修订，读数不一定相同。
+  - 第 19 讲没有配套讲义，直接看[原片里两组吞吐量的柱状图](#/c/stanford-cs336-2026/lec/lec19?v=draft&section=cpd-result)。[第 10 讲的投机解码演示](#/c/stanford-cs336-2026/lec/lec10?v=draft&section=draft-proposal)也可以逐张看草稿如何变成最后的回答。
 - **课程资料**回答课外阅读中的具体问题。试着在[“猫追球”里先分配份额再遮住答案](#/c/stanford-cs336-2026/lec/lec03?v=materials&section=attention-read)，看看答案没有被直接读到，为什么仍会影响结果。获准译文、编者解释和自拟实验分别标注。
 - **实验说明 / 实验指导**分别列出要求与调试思路，不给完整实现。先修和专题是自学读物，没有虚构的课堂译稿；[量化与微调](#/c/stanford-cs336-2026/lec/ext11?v=materials)另有两篇论文精读。
 
 ### 对照英文讲义时，先看链接里的单位
 
 - 链接末尾是 `#page=32`，表示从封面开始数的第 32 个 PDF 页面。老师可能回翻、跳过某页或分几次揭示一张图。要找发言，请用译稿的小节时间，别把页码顺序当成上课顺序。
-- 链接里有 `trace` 和 `step`，打开的是程序执行记录。先看高亮行，再看当时的变量。同一行在循环里会出现多次，**行号相同不表示变量相同**。例如第 1 讲的合并表每轮都长一项；官网的 `step` 从 0 开始计数。
+- 链接里有 `trace` 和 `step`，打开的是程序执行记录。先看高亮行，再看当时的变量。同一行在循环里会出现多次，**行号相同不表示变量相同**。例如第 1 讲的合并表每轮都长一项；官网的 `step` 从 0 开始计数，不是录像秒数。
 - 第 2 讲请选 **recording version** 对照录像。当前版的改动不会倒过来改变讲者当时看见的结果。遇到注释和运行值不符，先按单位复算，再看讲者有没有当场更正。
 
 ## 先修自检
@@ -233,7 +236,7 @@ nvidia-smi
 
 ## 引用与来源
 
-- Stanford CS336 教学团队，[2026 官方课程主页与课表](https://cs336.stanford.edu/)。2026-12-30 复核：19 讲中，6 月 1 日列 Daniel Selsam，6 月 3 日列 Dan Fu。两位嘉宾的课件栏均为空，[官方讲义仓库](https://github.com/stanford-cs336/lectures)也未找到对应文件。学习顺序、桥接、专题、星级、符号表和综合项目由本站编者整理。
+- Stanford CS336 教学团队，[2026 官方课程主页与课表](https://cs336.stanford.edu/)。2026-12-31 复核：19 讲中，6 月 1 日列 Daniel Selsam，6 月 3 日列 Dan Fu。两位嘉宾的课件栏均为空，[官方讲义仓库](https://github.com/stanford-cs336/lectures)也未找到对应文件。学习顺序、桥接、专题、星级、符号表和综合项目由本站编者整理。
 - [Stanford Online 当季播放列表](https://www.youtube.com/playlist?list=PLoROMvodv4rMqXOcazWaTUHhq-yembLCV)的 18 条公开视频依次是 L01–L17 和 [Dan Fu 的 L19](https://www.youtube.com/watch?v=9EEm4iMAF5s)。列表末项显示 71:41，页头采用单片元数据的 71:40。未找到可核实的 L18 录像，不据此断言从未录制。
 - 18 条录像共 29,279 条有效字幕。中文译稿为自主译述，未逐句听校或通看全部录像；抽样预览不能证明两次抽样之间的画面，无字幕不等于静音。平台标注的字幕类型也不是听校证明。
 - [讲义仓库固定快照](https://github.com/stanford-cs336/lectures/tree/de53a9f979a6ee35f7d13a5e1aadee5ea1afc58e)收录 L01–L17，另有独立的 L02 录制版。该提交晚于授课，不保证与当日画面完全一致。可在官方查看器直接看 [L01 的第三次合并记录](https://cs336.stanford.edu/lectures/?trace=lecture_01&step=497)和 [L02 录制版的 ReLU 算术强度](https://cs336.stanford.edu/lectures/?trace=lecture_02_recording&step=274)。后者的变量是 0.25；如果读到注释里的 1/2，别漏算写回。
@@ -241,4 +244,4 @@ nvidia-smi
 - A5 官网的旧选做路径已失效。采用从固定仓库发现并核对封面的 [2026 补充讲义](https://github.com/stanford-cs336/assignment5-alignment/blob/c2734a26308710949fe13226960a1e8cece94b7e/cs336_spring2026_assignment5_supplement_safety_rlhf.pdf)（Spring 2026，26.0.0）；另行固定的2025旧版只作对照，不能搬用其 Together 路径、硬件预算或测试接口。
 - [2026 集群指南](https://docs.google.com/document/d/1cHE0iKVyXLJ3XpIs2XuXTmZ-HMmPk2hIPeCvy-AydMg/edit)与 [AI 政策](https://docs.google.com/document/d/1SZAlExB1qAc9izHt54gwunNpjKE6wXb8Y7yA_e-baK8/edit)已读取公开正文并存快照；指南公开不等于获得集群资格。未创建账号、获取凭据或运行云任务。
 - [Spring 2025 历史官网](https://cs336.stanford.edu/spring2025/)单独存档，只读取历史页身份元数据，不与2026共用视频时间轴。当前首页仍为动态页面，获取日期与哈希见快照记录。
-- 各讲的时间索引、阅读范围和许可说明见相应页面底部。第 3、4、5、8、9、11、15、16 讲的译稿按页展示英文课件，课件及所引图表归各自权利人。程序讲义原图、录像预览和字幕原件不随站点发布。
+- 各讲的时间索引、阅读范围与许可说明见页底。八讲展示 496 张英文课件原页，九讲展示 552 张程序讲义图及 32 张编者重绘图；另有 132 张课堂截图，其中 98 张来自第 19 讲。课件、录像和所引图表归各自权利人。原始 PDF、执行记录文件、整部录像、缩略预览及字幕文件不随站点发布。

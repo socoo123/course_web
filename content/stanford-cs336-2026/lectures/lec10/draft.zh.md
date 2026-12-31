@@ -1,8 +1,8 @@
 ---
 source: Percy Liang · Stanford CS336 · Spring 2026 · Lecture 10: Inference · 4 月 29 日
 video: Stanford Online · EfM546A79aM · 85:30
-license: 课堂按原意独立译述，非逐字翻译。讲义原图与代码局部仅供本地自学，未核实公开转载许可。
-status: 依 1,509 条英文字幕逐段整理，另列 31 处内部空隙及缺词。画面取官方十秒预览定位，非精确切屏时刻；未核音。讲义为课后修订版。
+license: 中文为课堂译述，非逐字翻译。录像与字幕来自 Stanford Online；课程讲义和所引图表归各自权利人。
+status: 依 1,509 条英文字幕逐段整理，另列 31 处内部空隙及缺词。画面由官方十秒预览及原片截图定位，非精确切屏时刻；未核音。讲义为课后修订版。
 ---
 
 # 推理：从生成一个词到同时服务一批人 · 课堂译述
@@ -16,9 +16,8 @@ main > .max-w-prose:has(.rag-ppt) {max-width:54rem}
 .reading .rag-pair .study-figure {margin:0}
 .reading .rag-pair .figure-open img {width:100%; height:auto; max-height:none; border:1px solid rgb(var(--line)); border-radius:6px}
 .rag-pair .figure-open:focus-visible {outline:2px solid rgb(var(--course)); outline-offset:3px}
-.rag-pair .figure-open > span, .rag-pair .study-figure:has(img[src^="assets/slides.local/"]) {display:none}
-.rag-pair header:has(.figure-open img:not([src^="assets/slides.local/"])) > span {display:none}
-.rag-pair header:has(.figure-open img:not([src^="assets/slides.local/"])) > div::after {content:"点图放大"; margin-left:auto; color:rgb(var(--course))}
+.rag-pair .figure-open > span, .rag-pair header:has(.figure-open) > span {display:none}
+.rag-pair header:has(.figure-open) > div::after {content:"点图放大"; margin-left:auto; color:rgb(var(--course))}
 .reading .rag-pair > div,
 .reading .rag-ppt .slide-copy > :not(.rag-pair) {margin-block:0; padding:.45em 1em; border-inline-start:3px solid rgb(var(--course) / .6); background:rgb(var(--course) / .05)}
 .reading .rag-pair > div {padding-top:.75em}
@@ -39,8 +38,8 @@ main > .max-w-prose:has(.rag-ppt) {max-width:54rem}
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="inference-trace" title="Trace 2 · 把模型和这一次的输入分开看"><img src="assets/slides.local/s002.webp" width="1620" height="680" alt="讲义事件 2，main 第 18 行。把模型和这一次的输入分开看。左边两根箭头，一根是已经训练好的模型，另一根是这次提交的提示。右边只画了一份回答。要比较两种服务方式，先问每次有哪些输入可以沿用。" /></figure>
-<span>把模型和这一次的输入分开看 · main</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_10&amp;step=2" title="打开斯坦福可单步讲义的第 2 号事件（从 0 数）">Trace 2 · L18</a><span>预览约 <time class="recording">00:20</time> · 模型和提示的两条输入</span></div></header>
+<figure class="diagram" id="inference-trace" title="Trace 2 · 把模型和这一次的输入分开看"><img src="assets/trace/cs336-10-s002.webp" width="1620" height="680" alt="讲义事件 2，main 第 18 行。把模型和这一次的输入分开看。左边两根箭头，一根是已经训练好的模型，另一根是这次提交的提示。右边只画了一份回答。要比较两种服务方式，先问每次有哪些输入可以沿用。" /></figure>
+<span>把模型和这一次的输入分开看 · main</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_10&amp;step=2" title="打开斯坦福可单步讲义的第 2 号事件（从 0 数）">Trace 2 · L18</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=EfM546A79aM&amp;t=20" title="从 00:20 打开原片（新标签页，原站可能有声音）" aria-label="从 00:20 打开原片（新标签页，原站可能有声音）"><time>00:20</time></a> · 模型和提示的两条输入</span></div></header>
 <div>
 <h4 id="inference-title">把模型和这一次的输入分开看</h4>
 <p>左边两根箭头，一根是已经训练好的模型，另一根是这次提交的提示。右边只画了一份回答。要比较两种服务方式，先问每次有哪些输入可以沿用。</p>
@@ -57,8 +56,8 @@ main > .max-w-prose:has(.rag-ppt) {max-width:54rem}
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="uses-trace" title="Trace 9 · 出现在训练里的那一次生成"><img src="assets/slides.local/s009.webp" width="1620" height="366" alt="讲义事件 9，landscape 第 67 行。出现在训练里的那一次生成。评测里的任务是看回答怎么样；强化学习还要拿打分去更新模型。两者都可能得先等模型把整段回答生成出来。" /></figure>
-<span>出现在训练里的那一次生成 · landscape</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_10&amp;step=9" title="打开斯坦福可单步讲义的第 9 号事件（从 0 数）">Trace 9 · L67</a><span>预览约 <time class="recording">01:30</time> · 用途列表</span></div></header>
+<figure class="diagram" id="uses-trace" title="Trace 9 · 出现在训练里的那一次生成"><img src="assets/trace/cs336-10-s009.webp" width="1620" height="366" alt="讲义事件 9，landscape 第 67 行。出现在训练里的那一次生成。评测里的任务是看回答怎么样；强化学习还要拿打分去更新模型。两者都可能得先等模型把整段回答生成出来。" /></figure>
+<span>出现在训练里的那一次生成 · landscape</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_10&amp;step=9" title="打开斯坦福可单步讲义的第 9 号事件（从 0 数）">Trace 9 · L67</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=EfM546A79aM&amp;t=90" title="从 01:30 打开原片（新标签页，原站可能有声音）" aria-label="从 01:30 打开原片（新标签页，原站可能有声音）"><time>01:30</time></a> · 用途列表</span></div></header>
 <div>
 <h4 id="uses-title">出现在训练里的那一次生成</h4>
 <p>评测里的任务是看回答怎么样；强化学习还要拿打分去更新模型。两者都可能得先等模型把整段回答生成出来。</p>
@@ -67,7 +66,7 @@ main > .max-w-prose:has(.rag-ppt) {max-width:54rem}
 </div>
 </section>
 
-> **读图**　小节时间定位讲述；图下“预览约”只说当次抽样能看见什么，不能用来推断换屏秒数。图是学校讲义的插图或代码、显示文本和变量局部排印，不是录像截图。Trace 链接直达学校的零基事件，L 后是源码行号。浅绿底的 out 是讲义保存值，黄底是所选事件。图下小字与编者注补充读法，正常字号沿课堂发言译述。
+> **读图**　小节时间定位讲述；图下“预览约”只说当次抽样能看见什么，不能用来推断换屏秒数。有 Trace 号的是讲义图或代码、变量的局部排印；“课堂截图”来自当时的投影。Trace 链接直达学校的零基事件，L 后是源码行号。浅绿底的 out 是讲义保存值，黄底是所选事件。图下小字与编者注补充读法，正常字号沿课堂发言译述。
 
 ### 01:38–04:00　聊天有阅读速度的上限，工具调用呢？
 
@@ -79,8 +78,8 @@ main > .max-w-prose:has(.rag-ppt) {max-width:54rem}
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="volume-trace" title="Trace 12 · 一个是每天的量，一个是整次训练的量"><img src="assets/slides.local/s012.webp" width="1620" height="366" alt="讲义事件 12，landscape 第 71 行。一个是每天的量，一个是整次训练的量。32 除以 8.6 约为 3.72 天。这是拿两个不同模型体系的 token 数作量级对照。讲义前一项写的是处理量，不能把它当成已核实的纯输出量。" /></figure>
-<span>一个是每天的量，一个是整次训练的量 · landscape</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_10&amp;step=12" title="打开斯坦福可单步讲义的第 12 号事件（从 0 数）">Trace 12 · L71</a><span>预览约 <time class="recording">02:20</time> · 两项数量对照</span></div></header>
+<figure class="diagram" id="volume-trace" title="Trace 12 · 一个是每天的量，一个是整次训练的量"><img src="assets/trace/cs336-10-s012.webp" width="1620" height="366" alt="讲义事件 12，landscape 第 71 行。一个是每天的量，一个是整次训练的量。32 除以 8.6 约为 3.72 天。这是拿两个不同模型体系的 token 数作量级对照。讲义前一项写的是处理量，不能把它当成已核实的纯输出量。" /></figure>
+<span>一个是每天的量，一个是整次训练的量 · landscape</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_10&amp;step=12" title="打开斯坦福可单步讲义的第 12 号事件（从 0 数）">Trace 12 · L71</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=EfM546A79aM&amp;t=140" title="从 02:20 打开原片（新标签页，原站可能有声音）" aria-label="从 02:20 打开原片（新标签页，原站可能有声音）"><time>02:20</time></a> · 两项数量对照</span></div></header>
 <div>
 <h4 id="volume-title">一个是每天的量，一个是整次训练的量</h4>
 <p>32 除以 8.6 约为 3.72 天。这是拿两个不同模型体系的 token 数作量级对照。讲义前一项写的是处理量，不能把它当成已核实的纯输出量。</p>
@@ -97,8 +96,8 @@ main > .max-w-prose:has(.rag-ppt) {max-width:54rem}
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="agent-cost-trace" title="Trace 15 · 用户看到的文字只是最后一段"><img src="assets/slides.local/s015.webp" width="1620" height="474" alt="讲义事件 15，landscape 第 75 行。用户看到的文字只是最后一段。同一条询问到同一份短答之间，可以夹着很多轮内部处理。只按最终显示的字数计费或估工作量，会漏掉这部分生成。" /></figure>
-<span>用户看到的文字只是最后一段 · landscape</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_10&amp;step=15" title="打开斯坦福可单步讲义的第 15 号事件（从 0 数）">Trace 15 · L75</a><span>预览约 <time class="recording">03:30</time> · 聊天与智能体对照</span></div></header>
+<figure class="diagram" id="agent-cost-trace" title="Trace 15 · 用户看到的文字只是最后一段"><img src="assets/trace/cs336-10-s015.webp" width="1620" height="474" alt="讲义事件 15，landscape 第 75 行。用户看到的文字只是最后一段。同一条询问到同一份短答之间，可以夹着很多轮内部处理。只按最终显示的字数计费或估工作量，会漏掉这部分生成。" /></figure>
+<span>用户看到的文字只是最后一段 · landscape</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_10&amp;step=15" title="打开斯坦福可单步讲义的第 15 号事件（从 0 数）">Trace 15 · L75</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=EfM546A79aM&amp;t=210" title="从 03:30 打开原片（新标签页，原站可能有声音）" aria-label="从 03:30 打开原片（新标签页，原站可能有声音）"><time>03:30</time></a> · 聊天与智能体对照</span></div></header>
 <div>
 <h4 id="agent-cost-title">用户看到的文字只是最后一段</h4>
 <p>同一条询问到同一份短答之间，可以夹着很多轮内部处理。只按最终显示的字数计费或估工作量，会漏掉这部分生成。</p>
@@ -119,8 +118,8 @@ main > .max-w-prose:has(.rag-ppt) {max-width:54rem}
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="engines-trace" title="Trace 24 · 服务平台和本地执行不是一个选择题"><img src="assets/slides.local/s024.webp" width="1620" height="690" alt="讲义事件 24，landscape 第 86 行。服务平台和本地执行不是一个选择题。前两行按所服务的模型区分提供商，后面才是推理软件。看平台、硬件与请求特征，不要把这份名单读成一个统一条件下测得的速度排名。" /></figure>
-<span>服务平台和本地执行不是一个选择题 · landscape</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_10&amp;step=24" title="打开斯坦福可单步讲义的第 24 号事件（从 0 数）">Trace 24 · L86</a><span>预览约 <time class="recording">04:50</time> · 软件列表</span></div></header>
+<figure class="diagram" id="engines-trace" title="Trace 24 · 服务平台和本地执行不是一个选择题"><img src="assets/trace/cs336-10-s024.webp" width="1620" height="690" alt="讲义事件 24，landscape 第 86 行。服务平台和本地执行不是一个选择题。前两行按所服务的模型区分提供商，后面才是推理软件。看平台、硬件与请求特征，不要把这份名单读成一个统一条件下测得的速度排名。" /></figure>
+<span>服务平台和本地执行不是一个选择题 · landscape</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_10&amp;step=24" title="打开斯坦福可单步讲义的第 24 号事件（从 0 数）">Trace 24 · L86</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=EfM546A79aM&amp;t=290" title="从 04:50 打开原片（新标签页，原站可能有声音）" aria-label="从 04:50 打开原片（新标签页，原站可能有声音）"><time>04:50</time></a> · 软件列表</span></div></header>
 <div>
 <h4 id="engines-title">服务平台和本地执行不是一个选择题</h4>
 <p>前两行按所服务的模型区分提供商，后面才是推理软件。看平台、硬件与请求特征，不要把这份名单读成一个统一条件下测得的速度排名。</p>
@@ -141,8 +140,8 @@ main > .max-w-prose:has(.rag-ppt) {max-width:54rem}
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="metrics-trace" title="Trace 29 · 先认清秒在分子还是分母"><img src="assets/slides.local/s029.webp" width="1620" height="528" alt="讲义事件 29，landscape 第 93 行。先认清秒在分子还是分母。首个结果等多久，后续每个结果隔多久，合起来每秒有多少个结果，是三个读数。Latency 看一条请求，Throughput 看许多条请求，不能直接互取倒数。" /></figure>
-<span>先认清秒在分子还是分母 · landscape</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_10&amp;step=29" title="打开斯坦福可单步讲义的第 29 号事件（从 0 数）">Trace 29 · L93</a><span>预览约 <time class="recording">06:40</time> · 三项指标</span></div></header>
+<figure class="diagram" id="metrics-trace" title="Trace 29 · 先认清秒在分子还是分母"><img src="assets/trace/cs336-10-s029.webp" width="1620" height="528" alt="讲义事件 29，landscape 第 93 行。先认清秒在分子还是分母。首个结果等多久，后续每个结果隔多久，合起来每秒有多少个结果，是三个读数。Latency 看一条请求，Throughput 看许多条请求，不能直接互取倒数。" /></figure>
+<span>先认清秒在分子还是分母 · landscape</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_10&amp;step=29" title="打开斯坦福可单步讲义的第 29 号事件（从 0 数）">Trace 29 · L93</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=EfM546A79aM&amp;t=400" title="从 06:40 打开原片（新标签页，原站可能有声音）" aria-label="从 06:40 打开原片（新标签页，原站可能有声音）"><time>06:40</time></a> · 三项指标</span></div></header>
 <div>
 <h4 id="metrics-title">先认清秒在分子还是分母</h4>
 <p>首个结果等多久，后续每个结果隔多久，合起来每秒有多少个结果，是三个读数。Latency 看一条请求，Throughput 看许多条请求，不能直接互取倒数。</p>
@@ -163,8 +162,8 @@ main > .max-w-prose:has(.rag-ppt) {max-width:54rem}
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="training-trace" title="Trace 32 · 差在未来的输入还没拿到"><img src="assets/slides.local/s032.webp" width="1620" height="420" alt="讲义事件 32，landscape 第 97 行。差在未来的输入还没拿到。监督训练可以同时算多个已知位置，不等于允许前面的位置偷看后面。推理也有整段已知的部分，稍后会专门把提示和续写分开。" /></figure>
-<span>差在未来的输入还没拿到 · landscape</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_10&amp;step=32" title="打开斯坦福可单步讲义的第 32 号事件（从 0 数）">Trace 32 · L97</a><span>预览约 <time class="recording">08:00</time> · 训练与生成对照</span></div></header>
+<figure class="diagram" id="training-trace" title="Trace 32 · 差在未来的输入还没拿到"><img src="assets/trace/cs336-10-s032.webp" width="1620" height="420" alt="讲义事件 32，landscape 第 97 行。差在未来的输入还没拿到。监督训练可以同时算多个已知位置，不等于允许前面的位置偷看后面。推理也有整段已知的部分，稍后会专门把提示和续写分开。" /></figure>
+<span>差在未来的输入还没拿到 · landscape</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_10&amp;step=32" title="打开斯坦福可单步讲义的第 32 号事件（从 0 数）">Trace 32 · L97</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=EfM546A79aM&amp;t=480" title="从 08:00 打开原片（新标签页，原站可能有声音）" aria-label="从 08:00 打开原片（新标签页，原站可能有声音）"><time>08:00</time></a> · 训练与生成对照</span></div></header>
 <div>
 <h4 id="training-title">差在未来的输入还没拿到</h4>
 <p>监督训练可以同时算多个已知位置，不等于允许前面的位置偷看后面。推理也有整段已知的部分，稍后会专门把提示和续写分开。</p>
@@ -189,8 +188,8 @@ main > .max-w-prose:has(.rag-ppt) {max-width:54rem}
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="axes-trace" title="Trace 43 · 同样出现在两边，D 消失，B 保留"><img src="assets/slides.local/s043.webp" width="1620" height="582" alt="讲义事件 43，review_transformer 第 108 行。同样出现在两边，D 消失，B 保留。第一式 BTD × DH → BTH，D 是收缩轴。第二式 BD × BD → B，逐行点积，只把 D 加掉。B 是配对的批量轴，不能让第一行和别的行随意相乘。" /></figure>
-<span>同样出现在两边，D 消失，B 保留 · review_transformer</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_10&amp;step=43" title="打开斯坦福可单步讲义的第 43 号事件（从 0 数）">Trace 43 · L108</a><span>预览约 <time class="recording">10:50</time> · 两种收缩例</span></div></header>
+<figure class="diagram" id="axes-trace" title="Trace 43 · 同样出现在两边，D 消失，B 保留"><img src="assets/trace/cs336-10-s043.webp" width="1620" height="582" alt="讲义事件 43，review_transformer 第 108 行。同样出现在两边，D 消失，B 保留。第一式 BTD × DH → BTH，D 是收缩轴。第二式 BD × BD → B，逐行点积，只把 D 加掉。B 是配对的批量轴，不能让第一行和别的行随意相乘。" /></figure>
+<span>同样出现在两边，D 消失，B 保留 · review_transformer</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_10&amp;step=43" title="打开斯坦福可单步讲义的第 43 号事件（从 0 数）">Trace 43 · L108</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=EfM546A79aM&amp;t=650" title="从 10:50 打开原片（新标签页，原站可能有声音）" aria-label="从 10:50 打开原片（新标签页，原站可能有声音）"><time>10:50</time></a> · 两种收缩例</span></div></header>
 <div>
 <h4 id="axes-title">同样出现在两边，D 消失，B 保留</h4>
 <p>第一式 BTD × DH → BTH，D 是收缩轴。第二式 BD × BD → B，逐行点积，只把 D 加掉。B 是配对的批量轴，不能让第一行和别的行随意相乘。</p>
@@ -209,8 +208,8 @@ main > .max-w-prose:has(.rag-ppt) {max-width:54rem}
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="circuit-trace" title="Trace 44 · 蓝色批量轴出现在注意力的两侧"><img src="assets/slides.local/s044.webp" width="1620" height="1600" alt="讲义事件 44，review_transformer 第 110 行。蓝色批量轴出现在注意力的两侧。左上角三条投影分出 Q、K、V。读右边的表：N 数查询头，K 数键值头，G 数每个键值头对应的查询头。圆点处收缩，下面两条前馈支路在星号处逐元素相乘。图里的 K 既是键张量的名字，也被用作头数，注意它出现的位置。" /></figure>
-<span>蓝色批量轴出现在注意力的两侧 · review_transformer</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_10&amp;step=44" title="打开斯坦福可单步讲义的第 44 号事件（从 0 数）">Trace 44 · L110</a><span>预览约 <time class="recording">12:10</time> · 注意力上半部及符号表</span></div></header>
+<figure class="diagram" id="circuit-trace" title="Trace 44 · 蓝色批量轴出现在注意力的两侧"><img src="assets/trace/cs336-10-s044.webp" width="1620" height="1600" alt="讲义事件 44，review_transformer 第 110 行。蓝色批量轴出现在注意力的两侧。左上角三条投影分出 Q、K、V。读右边的表：N 数查询头，K 数键值头，G 数每个键值头对应的查询头。圆点处收缩，下面两条前馈支路在星号处逐元素相乘。图里的 K 既是键张量的名字，也被用作头数，注意它出现的位置。" /></figure>
+<span>蓝色批量轴出现在注意力的两侧 · review_transformer</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_10&amp;step=44" title="打开斯坦福可单步讲义的第 44 号事件（从 0 数）">Trace 44 · L110</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=EfM546A79aM&amp;t=730" title="从 12:10 打开原片（新标签页，原站可能有声音）" aria-label="从 12:10 打开原片（新标签页，原站可能有声音）"><time>12:10</time></a> · 注意力上半部及符号表</span></div></header>
 <div>
 <h4 id="circuit-title">蓝色批量轴出现在注意力的两侧</h4>
 <p>左上角三条投影分出 Q、K、V。读右边的表：N 数查询头，K 数键值头，G 数每个键值头对应的查询头。圆点处收缩，下面两条前馈支路在星号处逐元素相乘。图里的 K 既是键张量的名字，也被用作头数，注意它出现的位置。</p>
@@ -233,11 +232,25 @@ main > .max-w-prose:has(.rag-ppt) {max-width:54rem}
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="groups-trace" title="Trace 48 · 同一个乘积，哪一个字母数“组”？"><img src="assets/slides.local/s048.webp" width="1620" height="474" alt="讲义事件 48，review_transformer 第 114 行。同一个乘积，哪一个字母数“组”？。上面有日期的两行分别取 4 月 29 日和 5 月 2 日的第 114 行。乘法顺序不是问题，改动的是英文说明中 G 组与 K 组的区别。讲者在 18:46 后被问到这一点。学校当前链接打开的是改过的版本。" /></figure>
-<span>同一个乘积，哪一个字母数“组”？ · review_transformer</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_10&amp;step=48" title="打开斯坦福可单步讲义的第 48 号事件（从 0 数）">Trace 48 · L114</a><span>预览约 <time class="recording">13:50</time> · 当日约定行，见下方版本说明</span></div></header>
+<figure class="diagram" id="groups-trace" title="Trace 48 · 同一个乘积，哪一个字母数“组”？"><img src="assets/trace/cs336-10-s048.webp" width="1620" height="474" alt="讲义事件 48，review_transformer 第 114 行。同一个乘积，哪一个字母数“组”？。上面有日期的两行分别取 4 月 29 日和 5 月 2 日的第 114 行。乘法顺序不是问题，改动的是英文说明中 G 组与 K 组的区别。讲者在 18:46 后被问到这一点。学校当前链接打开的是改过的版本。" /></figure>
+<span>同一个乘积，哪一个字母数“组”？ · review_transformer</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_10&amp;step=48" title="打开斯坦福可单步讲义的第 48 号事件（从 0 数）">Trace 48 · L114</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=EfM546A79aM&amp;t=830" title="从 13:50 打开原片（新标签页，原站可能有声音）" aria-label="从 13:50 打开原片（新标签页，原站可能有声音）"><time>13:50</time></a> · 当日约定行，见下方版本说明</span></div></header>
 <div>
 <h4 id="groups-title">同一个乘积，哪一个字母数“组”？</h4>
 <p>上面有日期的两行分别取 4 月 29 日和 5 月 2 日的第 114 行。乘法顺序不是问题，改动的是英文说明中 G 组与 K 组的区别。讲者在 18:46 后被问到这一点。学校当前链接打开的是改过的版本。</p>
+</div>
+</div>
+</div>
+</section>
+
+<section class="lecture-slide rag-ppt" id="groups-live" aria-labelledby="groups-live-title" tabindex="-1">
+<div class="slide-copy">
+<div class="rag-pair">
+<header>
+<figure class="diagram" id="groups-live-original" title="课堂截图 · 13:50 · 课堂投影里为什么会有两种读法？"><img src="assets/screen/cs336-10-t0830.webp" width="1920" height="1080" alt="13:50 课堂截图：课堂投影里为什么会有两种读法？。黄色行的等式是 N = K × G，括号中却写着分到 G 组。若 K 是 KV 头数、G 是每个 KV 头服务的查询头数，组数就该是 K。后面的提问针对的正是这一行旧说明。" /></figure>
+<span>课堂投影里为什么会有两种读法？</span><div><span>课堂截图</span><a class="recording-time" href="https://www.youtube.com/watch?v=EfM546A79aM&amp;t=830" title="从 13:50 打开原片（新标签页，原站可能有声音）" aria-label="从 13:50 打开原片（新标签页，原站可能有声音）"><time>13:50</time></a></div></header>
+<div>
+<h4 id="groups-live-title">课堂投影里为什么会有两种读法？</h4>
+<p>黄色行的等式是 N = K × G，括号中却写着分到 G 组。若 K 是 KV 头数、G 是每个 KV 头服务的查询头数，组数就该是 K。后面的提问针对的正是这一行旧说明。</p>
 </div>
 </div>
 </div>
@@ -257,8 +270,8 @@ main > .max-w-prose:has(.rag-ppt) {max-width:54rem}
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="matmul-trace" title="Trace 67 · 写出去的结果也占一次流量"><img src="assets/slides.local/s067.webp" width="1620" height="690" alt="讲义事件 67，review_of_arithmetic_intensity 第 137 行。写出去的结果也占一次流量。把三项字节分别记在输入、权重、输出名下：2BD、2DF、2BF。一次乘加算两次浮点运算。这里只数一次读入、一次写回，不是硬件计数器。" /></figure>
-<span>写出去的结果也占一次流量 · review_of_arithmetic_intensity</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_10&amp;step=67" title="打开斯坦福可单步讲义的第 67 号事件（从 0 数）">Trace 67 · L137</a><span>预览约 <time class="recording">15:50</time> · 读、乘、写与断言</span></div></header>
+<figure class="diagram" id="matmul-trace" title="Trace 67 · 写出去的结果也占一次流量"><img src="assets/trace/cs336-10-s067.webp" width="1620" height="690" alt="讲义事件 67，review_of_arithmetic_intensity 第 137 行。写出去的结果也占一次流量。把三项字节分别记在输入、权重、输出名下：2BD、2DF、2BF。一次乘加算两次浮点运算。这里只数一次读入、一次写回，不是硬件计数器。" /></figure>
+<span>写出去的结果也占一次流量 · review_of_arithmetic_intensity</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_10&amp;step=67" title="打开斯坦福可单步讲义的第 67 号事件（从 0 数）">Trace 67 · L137</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=EfM546A79aM&amp;t=950" title="从 15:50 打开原片（新标签页，原站可能有声音）" aria-label="从 15:50 打开原片（新标签页，原站可能有声音）"><time>15:50</time></a> · 读、乘、写与断言</span></div></header>
 <div>
 <h4 id="matmul-title">写出去的结果也占一次流量</h4>
 <p>把三项字节分别记在输入、权重、输出名下：2BD、2DF、2BF。一次乘加算两次浮点运算。这里只数一次读入、一次写回，不是硬件计数器。</p>
@@ -277,8 +290,8 @@ main > .max-w-prose:has(.rag-ppt) {max-width:54rem}
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="thin-limit-trace" title="Trace 71 · 先得到完整分式，再取薄矩阵的极限"><img src="assets/slides.local/s071.webp" width="1620" height="474" alt="讲义事件 71，review_of_arithmetic_intensity 第 143 行。先得到完整分式，再取薄矩阵的极限。out 第一行的分母含三项。把 D、F 都换成 c 乘 B，再让 c 增大，权重那项压过另外两项，保存的极限是 B。对于有限 D、F，精确值比 B 小。" /></figure>
-<span>先得到完整分式，再取薄矩阵的极限 · review_of_arithmetic_intensity</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_10&amp;step=71" title="打开斯坦福可单步讲义的第 71 号事件（从 0 数）">Trace 71 · L143</a><span>预览约 <time class="recording">16:40</time> · 强度变量与极限</span></div></header>
+<figure class="diagram" id="thin-limit-trace" title="Trace 71 · 先得到完整分式，再取薄矩阵的极限"><img src="assets/trace/cs336-10-s071.webp" width="1620" height="474" alt="讲义事件 71，review_of_arithmetic_intensity 第 143 行。先得到完整分式，再取薄矩阵的极限。out 第一行的分母含三项。把 D、F 都换成 c 乘 B，再让 c 增大，权重那项压过另外两项，保存的极限是 B。对于有限 D、F，精确值比 B 小。" /></figure>
+<span>先得到完整分式，再取薄矩阵的极限 · review_of_arithmetic_intensity</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_10&amp;step=71" title="打开斯坦福可单步讲义的第 71 号事件（从 0 数）">Trace 71 · L143</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=EfM546A79aM&amp;t=1000" title="从 16:40 打开原片（新标签页，原站可能有声音）" aria-label="从 16:40 打开原片（新标签页，原站可能有声音）"><time>16:40</time></a> · 强度变量与极限</span></div></header>
 <div>
 <h4 id="thin-limit-title">先得到完整分式，再取薄矩阵的极限</h4>
 <p>out 第一行的分母含三项。把 D、F 都换成 c 乘 B，再让 c 增大，权重那项压过另外两项，保存的极限是 B。对于有限 D、F，精确值比 B 小。</p>
@@ -299,8 +312,8 @@ main > .max-w-prose:has(.rag-ppt) {max-width:54rem}
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="ridge-trace" title="Trace 76 · 295 是规格给的分界参照"><img src="assets/slides.local/s076.webp" width="1620" height="636" alt="讲义事件 76，review_of_arithmetic_intensity 第 149 行。295 是规格给的分界参照。讲义取每秒 989 万亿次浮点运算、3.35 万亿字节。相除约 295.22 次运算每字节。“B 大于 295”还依赖上一幅图的小批量近似，不能当作测得的饱和点。" /></figure>
-<span>295 是规格给的分界参照 · review_of_arithmetic_intensity</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_10&amp;step=76" title="打开斯坦福可单步讲义的第 76 号事件（从 0 数）">Trace 76 · L149</a><span>预览约 <time class="recording">17:50</time> · 加速器强度窗口</span></div></header>
+<figure class="diagram" id="ridge-trace" title="Trace 76 · 295 是规格给的分界参照"><img src="assets/trace/cs336-10-s076.webp" width="1620" height="636" alt="讲义事件 76，review_of_arithmetic_intensity 第 149 行。295 是规格给的分界参照。讲义取每秒 989 万亿次浮点运算、3.35 万亿字节。相除约 295.22 次运算每字节。“B 大于 295”还依赖上一幅图的小批量近似，不能当作测得的饱和点。" /></figure>
+<span>295 是规格给的分界参照 · review_of_arithmetic_intensity</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_10&amp;step=76" title="打开斯坦福可单步讲义的第 76 号事件（从 0 数）">Trace 76 · L149</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=EfM546A79aM&amp;t=1070" title="从 17:50 打开原片（新标签页，原站可能有声音）" aria-label="从 17:50 打开原片（新标签页，原站可能有声音）"><time>17:50</time></a> · 加速器强度窗口</span></div></header>
 <div>
 <h4 id="ridge-title">295 是规格给的分界参照</h4>
 <p>讲义取每秒 989 万亿次浮点运算、3.35 万亿字节。相除约 295.22 次运算每字节。“B 大于 295”还依赖上一幅图的小批量近似，不能当作测得的饱和点。</p>
@@ -335,8 +348,8 @@ main > .max-w-prose:has(.rag-ppt) {max-width:54rem}
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="naive-trace" title="Trace 89 · 看每一列送进去的绿色和蓝色词"><img src="assets/slides.local/s089.webp" width="1620" height="807" alt="讲义事件 89，arithmetic_intensity_of_inference 第 165 行。看每一列送进去的绿色和蓝色词。第一列在已有提示后选出 up，第二列把 up 和提示拼在一起又送了一次，选出 never，第三列再把这一长串送进去。下方一排小柱图里，只有末端那一组用来决定下一个词。" /></figure>
-<span>看每一列送进去的绿色和蓝色词 · arithmetic_intensity_of_inference</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_10&amp;step=89" title="打开斯坦福可单步讲义的第 89 号事件（从 0 数）">Trace 89 · L165</a><span>预览约 <time class="recording">20:50</time> · 三次完整前向</span></div></header>
+<figure class="diagram" id="naive-trace" title="Trace 89 · 看每一列送进去的绿色和蓝色词"><img src="assets/trace/cs336-10-s089.webp" width="1620" height="807" alt="讲义事件 89，arithmetic_intensity_of_inference 第 165 行。看每一列送进去的绿色和蓝色词。第一列在已有提示后选出 up，第二列把 up 和提示拼在一起又送了一次，选出 never，第三列再把这一长串送进去。下方一排小柱图里，只有末端那一组用来决定下一个词。" /></figure>
+<span>看每一列送进去的绿色和蓝色词 · arithmetic_intensity_of_inference</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_10&amp;step=89" title="打开斯坦福可单步讲义的第 89 号事件（从 0 数）">Trace 89 · L165</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=EfM546A79aM&amp;t=1250" title="从 20:50 打开原片（新标签页，原站可能有声音）" aria-label="从 20:50 打开原片（新标签页，原站可能有声音）"><time>20:50</time></a> · 三次完整前向</span></div></header>
 <div>
 <h4 id="naive-title">看每一列送进去的绿色和蓝色词</h4>
 <p>第一列在已有提示后选出 up，第二列把 up 和提示拼在一起又送了一次，选出 never，第三列再把这一长串送进去。下方一排小柱图里，只有末端那一组用来决定下一个词。</p>
@@ -363,8 +376,8 @@ main > .max-w-prose:has(.rag-ppt) {max-width:54rem}
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="prefill-trace" title="Trace 94 · 沿上下两条路走，不要把采样和写缓存合成一步"><img src="assets/slides.local/s094.webp" width="1620" height="919" alt="讲义事件 94，arithmetic_intensity_of_inference 第 171 行。沿上下两条路走，不要把采样和写缓存合成一步。红框下面的绿条是提示的 KV，小柱图用来抽出 up。到了中间蓝框，才把 up 当输入，缓存条里添一小段，同时得到再下一个词的分布。右框继续沿用已经变长的条。" /></figure>
-<span>沿上下两条路走，不要把采样和写缓存合成一步 · arithmetic_intensity_of_inference</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_10&amp;step=94" title="打开斯坦福可单步讲义的第 94 号事件（从 0 数）">Trace 94 · L171</a><span>预览约 <time class="recording">23:30</time> · 红框预填与蓝框生成</span></div></header>
+<figure class="diagram" id="prefill-trace" title="Trace 94 · 沿上下两条路走，不要把采样和写缓存合成一步"><img src="assets/trace/cs336-10-s094.webp" width="1620" height="919" alt="讲义事件 94，arithmetic_intensity_of_inference 第 171 行。沿上下两条路走，不要把采样和写缓存合成一步。红框下面的绿条是提示的 KV，小柱图用来抽出 up。到了中间蓝框，才把 up 当输入，缓存条里添一小段，同时得到再下一个词的分布。右框继续沿用已经变长的条。" /></figure>
+<span>沿上下两条路走，不要把采样和写缓存合成一步 · arithmetic_intensity_of_inference</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_10&amp;step=94" title="打开斯坦福可单步讲义的第 94 号事件（从 0 数）">Trace 94 · L171</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=EfM546A79aM&amp;t=1410" title="从 23:30 打开原片（新标签页，原站可能有声音）" aria-label="从 23:30 打开原片（新标签页，原站可能有声音）"><time>23:30</time></a> · 红框预填与蓝框生成</span></div></header>
 <div>
 <h4 id="prefill-title">沿上下两条路走，不要把采样和写缓存合成一步</h4>
 <p>红框下面的绿条是提示的 KV，小柱图用来抽出 up。到了中间蓝框，才把 up 当输入，缓存条里添一小段，同时得到再下一个词的分布。右框继续沿用已经变长的条。</p>
@@ -383,8 +396,8 @@ main > .max-w-prose:has(.rag-ppt) {max-width:54rem}
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="two-stages-trace" title="Trace 98 · 先把已知的并排算，再逐次追加"><img src="assets/slides.local/s098.webp" width="1620" height="474" alt="讲义事件 98，arithmetic_intensity_of_inference 第 176 行。先把已知的并排算，再逐次追加。沿一条序列看，预填能看到全部提示，生成则要逐步拿到新输入。讲义用一个 H 维向量描述一项；核算总字节时还要数 K 和 V 两种向量。" /></figure>
-<span>先把已知的并排算，再逐次追加 · arithmetic_intensity_of_inference</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_10&amp;step=98" title="打开斯坦福可单步讲义的第 98 号事件（从 0 数）">Trace 98 · L176</a><span>预览约 <time class="recording">25:10</time> · 缓存尺寸和两阶段说明</span></div></header>
+<figure class="diagram" id="two-stages-trace" title="Trace 98 · 先把已知的并排算，再逐次追加"><img src="assets/trace/cs336-10-s098.webp" width="1620" height="474" alt="讲义事件 98，arithmetic_intensity_of_inference 第 176 行。先把已知的并排算，再逐次追加。沿一条序列看，预填能看到全部提示，生成则要逐步拿到新输入。讲义用一个 H 维向量描述一项；核算总字节时还要数 K 和 V 两种向量。" /></figure>
+<span>先把已知的并排算，再逐次追加 · arithmetic_intensity_of_inference</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_10&amp;step=98" title="打开斯坦福可单步讲义的第 98 号事件（从 0 数）">Trace 98 · L176</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=EfM546A79aM&amp;t=1510" title="从 25:10 打开原片（新标签页，原站可能有声音）" aria-label="从 25:10 打开原片（新标签页，原站可能有声音）"><time>25:10</time></a> · 缓存尺寸和两阶段说明</span></div></header>
 <div>
 <h4 id="two-stages-title">先把已知的并排算，再逐次追加</h4>
 <p>沿一条序列看，预填能看到全部提示，生成则要逐步拿到新输入。讲义用一个 H 维向量描述一项；核算总字节时还要数 K 和 V 两种向量。</p>
@@ -407,8 +420,8 @@ main > .max-w-prose:has(.rag-ppt) {max-width:54rem}
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="mlp-io-trace" title="Trace 122 · 三次乘法，权重只按三张表算"><img src="assets/slides.local/s122.webp" width="1620" height="930" alt="讲义事件 122，arithmetic_intensity_of_inference 第 205 行。三次乘法，权重只按三张表算。上投影和门从同一份输入出发，两个中间结果都是 B × T × F；向下投影把宽度还原。底下两条断言给出运算数和字节数。若实现还要从显存重读中间结果，这个简化字节式没有把那一笔算进去。" /></figure>
-<span>三次乘法，权重只按三张表算 · arithmetic_intensity_of_inference</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_10&amp;step=122" title="打开斯坦福可单步讲义的第 122 号事件（从 0 数）">Trace 122 · L205</a><span>预览约 <time class="recording">27:00</time> · 前馈层计数代码</span></div></header>
+<figure class="diagram" id="mlp-io-trace" title="Trace 122 · 三次乘法，权重只按三张表算"><img src="assets/trace/cs336-10-s122.webp" width="1620" height="930" alt="讲义事件 122，arithmetic_intensity_of_inference 第 205 行。三次乘法，权重只按三张表算。上投影和门从同一份输入出发，两个中间结果都是 B × T × F；向下投影把宽度还原。底下两条断言给出运算数和字节数。若实现还要从显存重读中间结果，这个简化字节式没有把那一笔算进去。" /></figure>
+<span>三次乘法，权重只按三张表算 · arithmetic_intensity_of_inference</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_10&amp;step=122" title="打开斯坦福可单步讲义的第 122 号事件（从 0 数）">Trace 122 · L205</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=EfM546A79aM&amp;t=1620" title="从 27:00 打开原片（新标签页，原站可能有声音）" aria-label="从 27:00 打开原片（新标签页，原站可能有声音）"><time>27:00</time></a> · 前馈层计数代码</span></div></header>
 <div>
 <h4 id="mlp-io-title">三次乘法，权重只按三张表算</h4>
 <p>上投影和门从同一份输入出发，两个中间结果都是 B × T × F；向下投影把宽度还原。底下两条断言给出运算数和字节数。若实现还要从显存重读中间结果，这个简化字节式没有把那一笔算进去。</p>
@@ -427,8 +440,8 @@ main > .max-w-prose:has(.rag-ppt) {max-width:54rem}
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="mlp-reuse-trace" title="Trace 125 · 能合在一起的是行数"><img src="assets/slides.local/s125.webp" width="1620" height="528" alt="讲义事件 125，arithmetic_intensity_of_inference 第 210 行。能合在一起的是行数。把 B 条序列、每条 T 个位置摊成 BT 行，门和上投影都能反复使用各自的表。这里 out 的 BT 是取极限后的结果，不是任意尺寸的精确值。" /></figure>
-<span>能合在一起的是行数 · arithmetic_intensity_of_inference</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_10&amp;step=125" title="打开斯坦福可单步讲义的第 125 号事件（从 0 数）">Trace 125 · L210</a><span>预览约 <time class="recording">27:40</time> · 前馈层强度的化简结果</span></div></header>
+<figure class="diagram" id="mlp-reuse-trace" title="Trace 125 · 能合在一起的是行数"><img src="assets/trace/cs336-10-s125.webp" width="1620" height="528" alt="讲义事件 125，arithmetic_intensity_of_inference 第 210 行。能合在一起的是行数。把 B 条序列、每条 T 个位置摊成 BT 行，门和上投影都能反复使用各自的表。这里 out 的 BT 是取极限后的结果，不是任意尺寸的精确值。" /></figure>
+<span>能合在一起的是行数 · arithmetic_intensity_of_inference</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_10&amp;step=125" title="打开斯坦福可单步讲义的第 125 号事件（从 0 数）">Trace 125 · L210</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=EfM546A79aM&amp;t=1660" title="从 27:40 打开原片（新标签页，原站可能有声音）" aria-label="从 27:40 打开原片（新标签页，原站可能有声音）"><time>27:40</time></a> · 前馈层强度的化简结果</span></div></header>
 <div>
 <h4 id="mlp-reuse-title">能合在一起的是行数</h4>
 <p>把 B 条序列、每条 T 个位置摊成 BT 行，门和上投影都能反复使用各自的表。这里 out 的 BT 是取极限后的结果，不是任意尺寸的精确值。</p>
@@ -445,8 +458,8 @@ main > .max-w-prose:has(.rag-ppt) {max-width:54rem}
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="concurrency-trace" title="Trace 131 · 有 1,000 个历史词，不代表有 1,000 行新工作"><img src="assets/slides.local/s131.webp" width="1620" height="528" alt="讲义事件 131，arithmetic_intensity_of_inference 第 217 行。有 1,000 个历史词，不代表有 1,000 行新工作。普通逐词生成中，每个活跃请求本轮只贡献一个新位置。要给同一份 MLP 权重多找几行工作，得看此时还有多少别的请求也能走这一步。" /></figure>
-<span>有 1,000 个历史词，不代表有 1,000 行新工作 · arithmetic_intensity_of_inference</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_10&amp;step=131" title="打开斯坦福可单步讲义的第 131 号事件（从 0 数）">Trace 131 · L217</a><span>预览约 <time class="recording">28:50</time> · 生成阶段的两个限制</span></div></header>
+<figure class="diagram" id="concurrency-trace" title="Trace 131 · 有 1,000 个历史词，不代表有 1,000 行新工作"><img src="assets/trace/cs336-10-s131.webp" width="1620" height="528" alt="讲义事件 131，arithmetic_intensity_of_inference 第 217 行。有 1,000 个历史词，不代表有 1,000 行新工作。普通逐词生成中，每个活跃请求本轮只贡献一个新位置。要给同一份 MLP 权重多找几行工作，得看此时还有多少别的请求也能走这一步。" /></figure>
+<span>有 1,000 个历史词，不代表有 1,000 行新工作 · arithmetic_intensity_of_inference</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_10&amp;step=131" title="打开斯坦福可单步讲义的第 131 号事件（从 0 数）">Trace 131 · L217</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=EfM546A79aM&amp;t=1730" title="从 28:50 打开原片（新标签页，原站可能有声音）" aria-label="从 28:50 打开原片（新标签页，原站可能有声音）"><time>28:50</time></a> · 生成阶段的两个限制</span></div></header>
 <div>
 <h4 id="concurrency-title">有 1,000 个历史词，不代表有 1,000 行新工作</h4>
 <p>普通逐词生成中，每个活跃请求本轮只贡献一个新位置。要给同一份 MLP 权重多找几行工作，得看此时还有多少别的请求也能走这一步。</p>
@@ -465,8 +478,8 @@ main > .max-w-prose:has(.rag-ppt) {max-width:54rem}
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="attention-io-trace" title="Trace 147 · 四个张量都带 B"><img src="assets/slides.local/s147.webp" width="1620" height="852" alt="讲义事件 147，arithmetic_intensity_of_inference 第 239 行。四个张量都带 B。按普通多头的宽度，读 Q、写输出各是 BTD 个数，读 K、V 各是 BSD 个数。两次矩阵乘合起来是 4BSTD 次运算。取 BF16，强度就剩 ST 除以 S 加 T。讲义的 Q 乘 K 是按头做内积的简写。" /></figure>
-<span>四个张量都带 B · arithmetic_intensity_of_inference</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_10&amp;step=147" title="打开斯坦福可单步讲义的第 147 号事件（从 0 数）">Trace 147 · L239</a><span>预览约 <time class="recording">30:30</time> · 注意力强度的结果框</span></div></header>
+<figure class="diagram" id="attention-io-trace" title="Trace 147 · 四个张量都带 B"><img src="assets/trace/cs336-10-s147.webp" width="1620" height="852" alt="讲义事件 147，arithmetic_intensity_of_inference 第 239 行。四个张量都带 B。按普通多头的宽度，读 Q、写输出各是 BTD 个数，读 K、V 各是 BSD 个数。两次矩阵乘合起来是 4BSTD 次运算。取 BF16，强度就剩 ST 除以 S 加 T。讲义的 Q 乘 K 是按头做内积的简写。" /></figure>
+<span>四个张量都带 B · arithmetic_intensity_of_inference</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_10&amp;step=147" title="打开斯坦福可单步讲义的第 147 号事件（从 0 数）">Trace 147 · L239</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=EfM546A79aM&amp;t=1830" title="从 30:30 打开原片（新标签页，原站可能有声音）" aria-label="从 30:30 打开原片（新标签页，原站可能有声音）"><time>30:30</time></a> · 注意力强度的结果框</span></div></header>
 <div>
 <h4 id="attention-io-title">四个张量都带 B</h4>
 <p>按普通多头的宽度，读 Q、写输出各是 BTD 个数，读 K、V 各是 BSD 个数。两次矩阵乘合起来是 4BSTD 次运算。取 BF16，强度就剩 ST 除以 S 加 T。讲义的 Q 乘 K 是按头做内积的简写。</p>
@@ -487,8 +500,8 @@ main > .max-w-prose:has(.rag-ppt) {max-width:54rem}
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="attention-limit-trace" title="Trace 154 · 分母和分子一起长"><img src="assets/slides.local/s154.webp" width="1620" height="582" alt="讲义事件 154，arithmetic_intensity_of_inference 第 247 行。分母和分子一起长。S 变大时，预填得到 S/2，逐词这边却只会越来越接近 1。这是讲义对矩阵乘和理想读写的估算，没把整个注意力分数表落回 HBM，也没逐块测量 FlashAttention 的重读。" /></figure>
-<span>分母和分子一起长 · arithmetic_intensity_of_inference</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_10&amp;step=154" title="打开斯坦福可单步讲义的第 154 号事件（从 0 数）">Trace 154 · L247</a><span>预览约 <time class="recording">31:20</time> · 预填和生成两个变量</span></div></header>
+<figure class="diagram" id="attention-limit-trace" title="Trace 154 · 分母和分子一起长"><img src="assets/trace/cs336-10-s154.webp" width="1620" height="582" alt="讲义事件 154，arithmetic_intensity_of_inference 第 247 行。分母和分子一起长。S 变大时，预填得到 S/2，逐词这边却只会越来越接近 1。这是讲义对矩阵乘和理想读写的估算，没把整个注意力分数表落回 HBM，也没逐块测量 FlashAttention 的重读。" /></figure>
+<span>分母和分子一起长 · arithmetic_intensity_of_inference</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_10&amp;step=154" title="打开斯坦福可单步讲义的第 154 号事件（从 0 数）">Trace 154 · L247</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=EfM546A79aM&amp;t=1880" title="从 31:20 打开原片（新标签页，原站可能有声音）" aria-label="从 31:20 打开原片（新标签页，原站可能有声音）"><time>31:20</time></a> · 预填和生成两个变量</span></div></header>
 <div>
 <h4 id="attention-limit-title">分母和分子一起长</h4>
 <p>S 变大时，预填得到 S/2，逐词这边却只会越来越接近 1。这是讲义对矩阵乘和理想读写的估算，没把整个注意力分数表落回 HBM，也没逐块测量 FlashAttention 的重读。</p>
@@ -507,8 +520,8 @@ MLP 在生成时还可以，只要序列……不，我是说只要**批量**足
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="blue-b-trace" title="Trace 159 · 再来一条请求，也带来另一段历史"><img src="assets/slides.local/s159.webp" width="1620" height="474" alt="讲义事件 159，arithmetic_intensity_of_inference 第 253 行。再来一条请求，也带来另一段历史。相同权重能处理新请求，不等于旧请求的键值可以回答新请求。32:23 附近字幕把依赖项写成 MLP，对照上下文与这里的讲义，应看各自是否依赖 B。" /></figure>
-<span>再来一条请求，也带来另一段历史 · arithmetic_intensity_of_inference</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_10&amp;step=159" title="打开斯坦福可单步讲义的第 159 号事件（从 0 数）">Trace 159 · L253</a><span>预览约 <time class="recording">32:50</time> · 两种复用的对照</span></div></header>
+<figure class="diagram" id="blue-b-trace" title="Trace 159 · 再来一条请求，也带来另一段历史"><img src="assets/trace/cs336-10-s159.webp" width="1620" height="474" alt="讲义事件 159，arithmetic_intensity_of_inference 第 253 行。再来一条请求，也带来另一段历史。相同权重能处理新请求，不等于旧请求的键值可以回答新请求。32:23 附近字幕把依赖项写成 MLP，对照上下文与这里的讲义，应看各自是否依赖 B。" /></figure>
+<span>再来一条请求，也带来另一段历史 · arithmetic_intensity_of_inference</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_10&amp;step=159" title="打开斯坦福可单步讲义的第 159 号事件（从 0 数）">Trace 159 · L253</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=EfM546A79aM&amp;t=1970" title="从 32:50 打开原片（新标签页，原站可能有声音）" aria-label="从 32:50 打开原片（新标签页，原站可能有声音）"><time>32:50</time></a> · 两种复用的对照</span></div></header>
 <div>
 <h4 id="blue-b-title">再来一条请求，也带来另一段历史</h4>
 <p>相同权重能处理新请求，不等于旧请求的键值可以回答新请求。32:23 附近字幕把依赖项写成 MLP，对照上下文与这里的讲义，应看各自是否依赖 B。</p>
@@ -531,8 +544,8 @@ MLP 在生成时还可以，只要序列……不，我是说只要**批量**足
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="four-cases-trace" title="Trace 165 · 末行的限制有前提"><img src="assets/slides.local/s165.webp" width="1620" height="474" alt="讲义事件 165，arithmetic_intensity_of_inference 第 260 行。末行的限制有前提。这是固定普通多头、请求历史独立、每次一个新查询、按讲义字节表计算的比较。换 KV 头数、一次核验多个位置或改变可见历史，前提就变了。它也没有断言多凑请求对实际设备利用率毫无帮助。" /></figure>
-<span>末行的限制有前提 · arithmetic_intensity_of_inference</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_10&amp;step=165" title="打开斯坦福可单步讲义的第 165 号事件（从 0 数）">Trace 165 · L260</a><span>预览约 <time class="recording">34:40</time> · 四种形状的小结</span></div></header>
+<figure class="diagram" id="four-cases-trace" title="Trace 165 · 末行的限制有前提"><img src="assets/trace/cs336-10-s165.webp" width="1620" height="474" alt="讲义事件 165，arithmetic_intensity_of_inference 第 260 行。末行的限制有前提。这是固定普通多头、请求历史独立、每次一个新查询、按讲义字节表计算的比较。换 KV 头数、一次核验多个位置或改变可见历史，前提就变了。它也没有断言多凑请求对实际设备利用率毫无帮助。" /></figure>
+<span>末行的限制有前提 · arithmetic_intensity_of_inference</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_10&amp;step=165" title="打开斯坦福可单步讲义的第 165 号事件（从 0 数）">Trace 165 · L260</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=EfM546A79aM&amp;t=2080" title="从 34:40 打开原片（新标签页，原站可能有声音）" aria-label="从 34:40 打开原片（新标签页，原站可能有声音）"><time>34:40</time></a> · 四种形状的小结</span></div></header>
 <div>
 <h4 id="four-cases-title">末行的限制有前提</h4>
 <p>这是固定普通多头、请求历史独立、每次一个新查询、按讲义字节表计算的比较。换 KV 头数、一次核验多个位置或改变可见历史，前提就变了。它也没有断言多凑请求对实际设备利用率毫无帮助。</p>
@@ -553,8 +566,8 @@ MLP 在生成时还可以，只要序列……不，我是说只要**批量**足
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="ideal-trace" title="Trace 171 · 只让读显存这笔开销决定时间"><img src="assets/slides.local/s171.webp" width="1620" height="474" alt="讲义事件 171，throughput_and_latency 第 335 行。只让读显存这笔开销决定时间。固定讲义有一句把延迟也称作 maximum。此处用标称带宽、不计额外开销，对给定的读量是在乐观地估时间，相应地高估可达吞吐，不是最坏等待时间的保证。" /></figure>
-<span>只让读显存这笔开销决定时间 · throughput_and_latency</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_10&amp;step=171" title="打开斯坦福可单步讲义的第 171 号事件（从 0 数）">Trace 171 · L335</a><span>预览约 <time class="recording">35:50</time> · 估算前提</span></div></header>
+<figure class="diagram" id="ideal-trace" title="Trace 171 · 只让读显存这笔开销决定时间"><img src="assets/trace/cs336-10-s171.webp" width="1620" height="474" alt="讲义事件 171，throughput_and_latency 第 335 行。只让读显存这笔开销决定时间。固定讲义有一句把延迟也称作 maximum。此处用标称带宽、不计额外开销，对给定的读量是在乐观地估时间，相应地高估可达吞吐，不是最坏等待时间的保证。" /></figure>
+<span>只让读显存这笔开销决定时间 · throughput_and_latency</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_10&amp;step=171" title="打开斯坦福可单步讲义的第 171 号事件（从 0 数）">Trace 171 · L335</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=EfM546A79aM&amp;t=2150" title="从 35:50 打开原片（新标签页，原站可能有声音）" aria-label="从 35:50 打开原片（新标签页，原站可能有声音）"><time>35:50</time></a> · 估算前提</span></div></header>
 <div>
 <h4 id="ideal-title">只让读显存这笔开销决定时间</h4>
 <p>固定讲义有一句把延迟也称作 maximum。此处用标称带宽、不计额外开销，对给定的读量是在乐观地估时间，相应地高估可达吞吐，不是最坏等待时间的保证。</p>
@@ -571,8 +584,8 @@ MLP 在生成时还可以，只要序列……不，我是说只要**批量**足
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="config-trace" title="Trace 189 · 先留一个量不填：批量 B"><img src="assets/slides.local/s189.webp" width="1620" height="474" alt="讲义事件 189，compute_transformer_performance_stats 第 287 行。先留一个量不填：批量 B。S 取 1,024，D 是 5,120，F 用 13,824；40 个查询头、40 个键值头，每头 128 个数，40 层，词表 32,000。带宽是每秒 3.35 万亿字节。窗口把 B 留给稍后的代入。" /></figure>
-<span>先留一个量不填：批量 B · compute_transformer_performance_stats</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_10&amp;step=189" title="打开斯坦福可单步讲义的第 189 号事件（从 0 数）">Trace 189 · L287</a><span>预览约 <time class="recording">36:50</time> · 配置窗口</span></div></header>
+<figure class="diagram" id="config-trace" title="Trace 189 · 先留一个量不填：批量 B"><img src="assets/trace/cs336-10-s189.webp" width="1620" height="474" alt="讲义事件 189，compute_transformer_performance_stats 第 287 行。先留一个量不填：批量 B。S 取 1,024，D 是 5,120，F 用 13,824；40 个查询头、40 个键值头，每头 128 个数，40 层，词表 32,000。带宽是每秒 3.35 万亿字节。窗口把 B 留给稍后的代入。" /></figure>
+<span>先留一个量不填：批量 B · compute_transformer_performance_stats</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_10&amp;step=189" title="打开斯坦福可单步讲义的第 189 号事件（从 0 数）">Trace 189 · L287</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=EfM546A79aM&amp;t=2210" title="从 36:50 打开原片（新标签页，原站可能有声音）" aria-label="从 36:50 打开原片（新标签页，原站可能有声音）"><time>36:50</time></a> · 配置窗口</span></div></header>
 <div>
 <h4 id="config-title">先留一个量不填：批量 B</h4>
 <p>S 取 1,024，D 是 5,120，F 用 13,824；40 个查询头、40 个键值头，每头 128 个数，40 层，词表 32,000。带宽是每秒 3.35 万亿字节。窗口把 B 留给稍后的代入。</p>
@@ -593,8 +606,8 @@ MLP 在生成时还可以，只要序列……不，我是说只要**批量**足
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="bytes-trace" title="Trace 193 · 只有第二笔要按请求数增加"><img src="assets/slides.local/s193.webp" width="1620" height="474" alt="讲义事件 193，compute_transformer_performance_stats 第 300 行。只有第二笔要按请求数增加。两张词表、每层三张前馈矩阵、查询和输出投影、键和值投影，先加成参数个数；再乘 2 才是字节。类注释误把 num_params 本身说成字节。每条缓存里的两个 2 则分别是向量种类和字节数。" /></figure>
-<span>只有第二笔要按请求数增加 · compute_transformer_performance_stats</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_10&amp;step=193" title="打开斯坦福可单步讲义的第 193 号事件（从 0 数）">Trace 193 · L300</a><span>预览约 <time class="recording">38:20</time> · 参数与缓存计算</span></div></header>
+<figure class="diagram" id="bytes-trace" title="Trace 193 · 只有第二笔要按请求数增加"><img src="assets/trace/cs336-10-s193.webp" width="1620" height="474" alt="讲义事件 193，compute_transformer_performance_stats 第 300 行。只有第二笔要按请求数增加。两张词表、每层三张前馈矩阵、查询和输出投影、键和值投影，先加成参数个数；再乘 2 才是字节。类注释误把 num_params 本身说成字节。每条缓存里的两个 2 则分别是向量种类和字节数。" /></figure>
+<span>只有第二笔要按请求数增加 · compute_transformer_performance_stats</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_10&amp;step=193" title="打开斯坦福可单步讲义的第 193 号事件（从 0 数）">Trace 193 · L300</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=EfM546A79aM&amp;t=2300" title="从 38:20 打开原片（新标签页，原站可能有声音）" aria-label="从 38:20 打开原片（新标签页，原站可能有声音）"><time>38:20</time></a> · 参数与缓存计算</span></div></header>
 <div>
 <h4 id="bytes-title">只有第二笔要按请求数增加</h4>
 <p>两张词表、每层三张前馈矩阵、查询和输出投影、键和值投影，先加成参数个数；再乘 2 才是字节。类注释误把 num_params 本身说成字节。每条缓存里的两个 2 则分别是向量种类和字节数。</p>
@@ -613,8 +626,8 @@ MLP 在生成时还可以，只要序列……不，我是说只要**批量**足
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="rate-trace" title="Trace 195 · 一条多一个，整批多 B 个"><img src="assets/slides.local/s195.webp" width="1620" height="312" alt="讲义事件 195，compute_transformer_performance_stats 第 306 行。一条多一个，整批多 B 个。memory 在上一行是两类数据的容量。在这里又被当作每轮读一次的字节量，这是模型假设，不是容量和带宽天然可以互换。吞吐要用一整轮的 B 除以这一轮的秒数。" /></figure>
-<span>一条多一个，整批多 B 个 · compute_transformer_performance_stats</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_10&amp;step=195" title="打开斯坦福可单步讲义的第 195 号事件（从 0 数）">Trace 195 · L306</a><span>预览约 <time class="recording">39:10</time> · 时长与吞吐代码</span></div></header>
+<figure class="diagram" id="rate-trace" title="Trace 195 · 一条多一个，整批多 B 个"><img src="assets/trace/cs336-10-s195.webp" width="1620" height="312" alt="讲义事件 195，compute_transformer_performance_stats 第 306 行。一条多一个，整批多 B 个。memory 在上一行是两类数据的容量。在这里又被当作每轮读一次的字节量，这是模型假设，不是容量和带宽天然可以互换。吞吐要用一整轮的 B 除以这一轮的秒数。" /></figure>
+<span>一条多一个，整批多 B 个 · compute_transformer_performance_stats</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_10&amp;step=195" title="打开斯坦福可单步讲义的第 195 号事件（从 0 数）">Trace 195 · L306</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=EfM546A79aM&amp;t=2350" title="从 39:10 打开原片（新标签页，原站可能有声音）" aria-label="从 39:10 打开原片（新标签页，原站可能有声音）"><time>39:10</time></a> · 时长与吞吐代码</span></div></header>
 <div>
 <h4 id="rate-title">一条多一个，整批多 B 个</h4>
 <p>memory 在上一行是两类数据的容量。在这里又被当作每轮读一次的字节量，这是模型假设，不是容量和带宽天然可以互换。吞吐要用一整轮的 B 除以这一轮的秒数。</p>
@@ -631,8 +644,8 @@ MLP 在生成时还可以，只要序列……不，我是说只要**批量**足
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="affine-trace" title="Trace 199 · 每增加一条，读量多 838,860,800 字节"><img src="assets/slides.local/s199.webp" width="1620" height="582" alt="讲义事件 199，compute_transformer_performance_stats 第 312 行。每增加一条，读量多 838,860,800 字节。先看 memory 的常数 26,030,899,200，它对应 13,015,449,600 个参数。latency 把两项都除以带宽；throughput 虽然被符号系统改写过，仍然是 B 除以延迟。" /></figure>
-<span>每增加一条，读量多 838,860,800 字节 · compute_transformer_performance_stats</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_10&amp;step=199" title="打开斯坦福可单步讲义的第 199 号事件（从 0 数）">Trace 199 · L312</a><span>预览约 <time class="recording">40:40</time> · 四项符号输出</span></div></header>
+<figure class="diagram" id="affine-trace" title="Trace 199 · 每增加一条，读量多 838,860,800 字节"><img src="assets/trace/cs336-10-s199.webp" width="1620" height="582" alt="讲义事件 199，compute_transformer_performance_stats 第 312 行。每增加一条，读量多 838,860,800 字节。先看 memory 的常数 26,030,899,200，它对应 13,015,449,600 个参数。latency 把两项都除以带宽；throughput 虽然被符号系统改写过，仍然是 B 除以延迟。" /></figure>
+<span>每增加一条，读量多 838,860,800 字节 · compute_transformer_performance_stats</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_10&amp;step=199" title="打开斯坦福可单步讲义的第 199 号事件（从 0 数）">Trace 199 · L312</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=EfM546A79aM&amp;t=2440" title="从 40:40 打开原片（新标签页，原站可能有声音）" aria-label="从 40:40 打开原片（新标签页，原站可能有声音）"><time>40:40</time></a> · 四项符号输出</span></div></header>
 <div>
 <h4 id="affine-title">每增加一条，读量多 838,860,800 字节</h4>
 <p>先看 memory 的常数 26,030,899,200，它对应 13,015,449,600 个参数。latency 把两项都除以带宽；throughput 虽然被符号系统改写过，仍然是 B 除以延迟。</p>
@@ -653,8 +666,8 @@ MLP 在生成时还可以，只要序列……不，我是说只要**批量**足
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="bus-trace" title="Trace 203 · 8.02 毫秒和 23.80 毫秒都是每轮的估计"><img src="assets/slides.local/s203.webp" width="1620" height="798" alt="讲义事件 203，throughput_and_latency 第 345 行。8.02 毫秒和 23.80 毫秒都是每轮的估计。先看 b1：这一轮只生成一个，约 124.68 token/s。再看 b64：同一用户等得久了一些，但一轮生成 64 个，合起来约 2,689.48 token/s。第二组光权重和 KV 就约 79.72 GB，离 80 GB 不远了。" /></figure>
-<span>8.02 毫秒和 23.80 毫秒都是每轮的估计 · throughput_and_latency</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_10&amp;step=203" title="打开斯坦福可单步讲义的第 203 号事件（从 0 数）">Trace 203 · L345</a><span>预览约 <time class="recording">42:10</time> · 第一个和第二个批量的输出</span></div></header>
+<figure class="diagram" id="bus-trace" title="Trace 203 · 8.02 毫秒和 23.80 毫秒都是每轮的估计"><img src="assets/trace/cs336-10-s203.webp" width="1620" height="798" alt="讲义事件 203，throughput_and_latency 第 345 行。8.02 毫秒和 23.80 毫秒都是每轮的估计。先看 b1：这一轮只生成一个，约 124.68 token/s。再看 b64：同一用户等得久了一些，但一轮生成 64 个，合起来约 2,689.48 token/s。第二组光权重和 KV 就约 79.72 GB，离 80 GB 不远了。" /></figure>
+<span>8.02 毫秒和 23.80 毫秒都是每轮的估计 · throughput_and_latency</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_10&amp;step=203" title="打开斯坦福可单步讲义的第 203 号事件（从 0 数）">Trace 203 · L345</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=EfM546A79aM&amp;t=2530" title="从 42:10 打开原片（新标签页，原站可能有声音）" aria-label="从 42:10 打开原片（新标签页，原站可能有声音）"><time>42:10</time></a> · 第一个和第二个批量的输出</span></div></header>
 <div>
 <h4 id="bus-title">8.02 毫秒和 23.80 毫秒都是每轮的估计</h4>
 <p>先看 b1：这一轮只生成一个，约 124.68 token/s。再看 b64：同一用户等得久了一些，但一轮生成 64 个，合起来约 2,689.48 token/s。第二组光权重和 KV 就约 79.72 GB，离 80 GB 不远了。</p>
@@ -673,8 +686,8 @@ MLP 在生成时还可以，只要序列……不，我是说只要**批量**足
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="too-large-trace" title="Trace 205 · 符号函数会给出数字，不负责让它装进显存"><img src="assets/slides.local/s205.webp" width="1620" height="744" alt="讲义事件 205，throughput_and_latency 第 349 行。符号函数会给出数字，不负责让它装进显存。批量 256 算出约 240.78 GB，已经超过 80 GB。下方的断言检查的是“确实超过”。即使窗口还列出 71.87 毫秒和约 3,562 token/s，也不能据此说这块卡完成了这次运行。" /></figure>
-<span>符号函数会给出数字，不负责让它装进显存 · throughput_and_latency</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_10&amp;step=205" title="打开斯坦福可单步讲义的第 205 号事件（从 0 数）">Trace 205 · L349</a><span>预览约 <time class="recording">42:50</time> · 第三组输出与容量检查</span></div></header>
+<figure class="diagram" id="too-large-trace" title="Trace 205 · 符号函数会给出数字，不负责让它装进显存"><img src="assets/trace/cs336-10-s205.webp" width="1620" height="744" alt="讲义事件 205，throughput_and_latency 第 349 行。符号函数会给出数字，不负责让它装进显存。批量 256 算出约 240.78 GB，已经超过 80 GB。下方的断言检查的是“确实超过”。即使窗口还列出 71.87 毫秒和约 3,562 token/s，也不能据此说这块卡完成了这次运行。" /></figure>
+<span>符号函数会给出数字，不负责让它装进显存 · throughput_and_latency</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_10&amp;step=205" title="打开斯坦福可单步讲义的第 205 号事件（从 0 数）">Trace 205 · L349</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=EfM546A79aM&amp;t=2570" title="从 42:50 打开原片（新标签页，原站可能有声音）" aria-label="从 42:50 打开原片（新标签页，原站可能有声音）"><time>42:50</time></a> · 第三组输出与容量检查</span></div></header>
 <div>
 <h4 id="too-large-title">符号函数会给出数字，不负责让它装进显存</h4>
 <p>批量 256 算出约 240.78 GB，已经超过 80 GB。下方的断言检查的是“确实超过”。即使窗口还列出 71.87 毫秒和约 3,562 token/s，也不能据此说这块卡完成了这次运行。</p>
@@ -693,8 +706,8 @@ MLP 在生成时还可以，只要序列……不，我是说只要**批量**足
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="tradeoff-trace" title="Trace 215 · 这一次只动了批量"><img src="assets/slides.local/s215.webp" width="1620" height="474" alt="讲义事件 215，throughput_and_latency 第 361 行。这一次只动了批量。固定模型、每条序列的长度和硬件，比较一次解码。把“个人要等”和“合起来产出”分成两行。等会儿换成减少缓存读量这个旋钮，两者就不一定冲突了。" /></figure>
-<span>这一次只动了批量 · throughput_and_latency</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_10&amp;step=215" title="打开斯坦福可单步讲义的第 215 号事件（从 0 数）">Trace 215 · L361</a><span>预览约 <time class="recording">44:30</time> · 大小批量对照</span></div></header>
+<figure class="diagram" id="tradeoff-trace" title="Trace 215 · 这一次只动了批量"><img src="assets/trace/cs336-10-s215.webp" width="1620" height="474" alt="讲义事件 215，throughput_and_latency 第 361 行。这一次只动了批量。固定模型、每条序列的长度和硬件，比较一次解码。把“个人要等”和“合起来产出”分成两行。等会儿换成减少缓存读量这个旋钮，两者就不一定冲突了。" /></figure>
+<span>这一次只动了批量 · throughput_and_latency</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_10&amp;step=215" title="打开斯坦福可单步讲义的第 215 号事件（从 0 数）">Trace 215 · L361</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=EfM546A79aM&amp;t=2670" title="从 44:30 打开原片（新标签页，原站可能有声音）" aria-label="从 44:30 打开原片（新标签页，原站可能有声音）"><time>44:30</time></a> · 大小批量对照</span></div></header>
 <div>
 <h4 id="tradeoff-title">这一次只动了批量</h4>
 <p>固定模型、每条序列的长度和硬件，比较一次解码。把“个人要等”和“合起来产出”分成两行。等会儿换成减少缓存读量这个旋钮，两者就不一定冲突了。</p>
@@ -713,8 +726,8 @@ MLP 在生成时还可以，只要序列……不，我是说只要**批量**足
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="replicas-trace" title="Trace 216 · 复制不是把同一条回答切成 M 段"><img src="assets/slides.local/s216.webp" width="1620" height="312" alt="讲义事件 216，throughput_and_latency 第 363 行。复制不是把同一条回答切成 M 段。这句话假设每个副本有足够的独立资源和可分给它的工作。若把同一模型或同一份 KV 拆到设备之间，新的数据交换也要计时。" /></figure>
-<span>复制不是把同一条回答切成 M 段 · throughput_and_latency</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_10&amp;step=216" title="打开斯坦福可单步讲义的第 216 号事件（从 0 数）">Trace 216 · L363</a><span>预览约 <time class="recording">44:50</time> · 复制与切分两行</span></div></header>
+<figure class="diagram" id="replicas-trace" title="Trace 216 · 复制不是把同一条回答切成 M 段"><img src="assets/trace/cs336-10-s216.webp" width="1620" height="312" alt="讲义事件 216，throughput_and_latency 第 363 行。复制不是把同一条回答切成 M 段。这句话假设每个副本有足够的独立资源和可分给它的工作。若把同一模型或同一份 KV 拆到设备之间，新的数据交换也要计时。" /></figure>
+<span>复制不是把同一条回答切成 M 段 · throughput_and_latency</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_10&amp;step=216" title="打开斯坦福可单步讲义的第 216 号事件（从 0 数）">Trace 216 · L363</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=EfM546A79aM&amp;t=2690" title="从 44:50 打开原片（新标签页，原站可能有声音）" aria-label="从 44:50 打开原片（新标签页，原站可能有声音）"><time>44:50</time></a> · 复制与切分两行</span></div></header>
 <div>
 <h4 id="replicas-title">复制不是把同一条回答切成 M 段</h4>
 <p>这句话假设每个副本有足够的独立资源和可分给它的工作。若把同一模型或同一份 KV 拆到设备之间，新的数据交换也要计时。</p>
@@ -731,8 +744,8 @@ MLP 在生成时还可以，只要序列……不，我是说只要**批量**足
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="ttft-trace" title="Trace 220 · 别把第一段等待记到后面每一轮上"><img src="assets/slides.local/s220.webp" width="1620" height="366" alt="讲义事件 220，throughput_and_latency 第 368 行。别把第一段等待记到后面每一轮上。这里从模型开始处理谈起。实际服务从用户提交开始计时，还要加上排队、分词和传输等时间。前面的每轮读量公式没有包含这些项目。" /></figure>
-<span>别把第一段等待记到后面每一轮上 · throughput_and_latency</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_10&amp;step=220" title="打开斯坦福可单步讲义的第 220 号事件（从 0 数）">Trace 220 · L368</a><span>预览约 <time class="recording">45:30</time> · 首词与生成的批量建议</span></div></header>
+<figure class="diagram" id="ttft-trace" title="Trace 220 · 别把第一段等待记到后面每一轮上"><img src="assets/trace/cs336-10-s220.webp" width="1620" height="366" alt="讲义事件 220，throughput_and_latency 第 368 行。别把第一段等待记到后面每一轮上。这里从模型开始处理谈起。实际服务从用户提交开始计时，还要加上排队、分词和传输等时间。前面的每轮读量公式没有包含这些项目。" /></figure>
+<span>别把第一段等待记到后面每一轮上 · throughput_and_latency</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_10&amp;step=220" title="打开斯坦福可单步讲义的第 220 号事件（从 0 数）">Trace 220 · L368</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=EfM546A79aM&amp;t=2730" title="从 45:30 打开原片（新标签页，原站可能有声音）" aria-label="从 45:30 打开原片（新标签页，原站可能有声音）"><time>45:30</time></a> · 首词与生成的批量建议</span></div></header>
 <div>
 <h4 id="ttft-title">别把第一段等待记到后面每一轮上</h4>
 <p>这里从模型开始处理谈起。实际服务从用户提交开始计时，还要加上排队、分词和传输等时间。前面的每轮读量公式没有包含这些项目。</p>
@@ -753,8 +766,8 @@ MLP 在生成时还可以，只要序列……不，我是说只要**批量**足
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="lossy-trace" title="Trace 227 · 少读了多少，答得怎样，要分两次看"><img src="assets/slides.local/s227.webp" width="1620" height="312" alt="讲义事件 227，reduce_kv_cache_size 第 374 行。少读了多少，答得怎样，要分两次看。前半节的算式可以估算少存多少、少搬多少。它不能证明改过的模型在同一批题上还会答对。接下来每种改动都得面对第二个问题。" /></figure>
-<span>少读了多少，答得怎样，要分两次看 · reduce_kv_cache_size</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_10&amp;step=227" title="打开斯坦福可单步讲义的第 227 号事件（从 0 数）">Trace 227 · L374</a><span>预览约 <time class="recording">46:50</time> · 缩小 KV 的目标</span></div></header>
+<figure class="diagram" id="lossy-trace" title="Trace 227 · 少读了多少，答得怎样，要分两次看"><img src="assets/trace/cs336-10-s227.webp" width="1620" height="312" alt="讲义事件 227，reduce_kv_cache_size 第 374 行。少读了多少，答得怎样，要分两次看。前半节的算式可以估算少存多少、少搬多少。它不能证明改过的模型在同一批题上还会答对。接下来每种改动都得面对第二个问题。" /></figure>
+<span>少读了多少，答得怎样，要分两次看 · reduce_kv_cache_size</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_10&amp;step=227" title="打开斯坦福可单步讲义的第 227 号事件（从 0 数）">Trace 227 · L374</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=EfM546A79aM&amp;t=2810" title="从 46:50 打开原片（新标签页，原站可能有声音）" aria-label="从 46:50 打开原片（新标签页，原站可能有声音）"><time>46:50</time></a> · 缩小 KV 的目标</span></div></header>
 <div>
 <h4 id="lossy-title">少读了多少，答得怎样，要分两次看</h4>
 <p>前半节的算式可以估算少存多少、少搬多少。它不能证明改过的模型在同一批题上还会答对。接下来每种改动都得面对第二个问题。</p>
@@ -771,8 +784,8 @@ MLP 在生成时还可以，只要序列……不，我是说只要**批量**足
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="gqa-trace" title="Trace 229 · 从下面的蓝条往上数"><img src="assets/slides.local/s229.webp" width="1620" height="756" alt="讲义事件 229，reduce_kv_cache_size 第 377 行。从下面的蓝条往上数。三幅图各有 8 个查询头，键值组分别是 8、4、1。连到同一套键值的查询仍然各自打分。这幅示意图里的头数不是刚才那台 40 头模型的配置。" /></figure>
-<span>从下面的蓝条往上数 · reduce_kv_cache_size</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_10&amp;step=229" title="打开斯坦福可单步讲义的第 229 号事件（从 0 数）">Trace 229 · L377</a><span>预览约 <time class="recording">47:20</time> · 三种头的连接图</span></div></header>
+<figure class="diagram" id="gqa-trace" title="Trace 229 · 从下面的蓝条往上数"><img src="assets/trace/cs336-10-s229.webp" width="1620" height="756" alt="讲义事件 229，reduce_kv_cache_size 第 377 行。从下面的蓝条往上数。三幅图各有 8 个查询头，键值组分别是 8、4、1。连到同一套键值的查询仍然各自打分。这幅示意图里的头数不是刚才那台 40 头模型的配置。" /></figure>
+<span>从下面的蓝条往上数 · reduce_kv_cache_size</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_10&amp;step=229" title="打开斯坦福可单步讲义的第 229 号事件（从 0 数）">Trace 229 · L377</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=EfM546A79aM&amp;t=2840" title="从 47:20 打开原片（新标签页，原站可能有声音）" aria-label="从 47:20 打开原片（新标签页，原站可能有声音）"><time>47:20</time></a> · 三种头的连接图</span></div></header>
 <div>
 <h4 id="gqa-title">从下面的蓝条往上数</h4>
 <p>三幅图各有 8 个查询头，键值组分别是 8、4、1。连到同一套键值的查询仍然各自打分。这幅示意图里的头数不是刚才那台 40 头模型的配置。</p>
@@ -791,8 +804,8 @@ MLP 在生成时还可以，只要序列……不，我是说只要**批量**足
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="gqa-time-trace" title="Trace 235 · 横轴是组数，不是并发请求数"><img src="assets/slides.local/s235.webp" width="1620" height="1032" alt="讲义事件 235，reduce_kv_cache_size 第 384 行。横轴是组数，不是并发请求数。蓝线往右是增加可独立使用的 KV 组，最右落到多头参照线上。纵轴是每样本秒数，不是前面算的一轮逐词延迟。讲者对 MQA 的评价很强，不能据此推出没人使用它，或从这张时间图推出质量优劣。" /></figure>
-<span>横轴是组数，不是并发请求数 · reduce_kv_cache_size</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_10&amp;step=235" title="打开斯坦福可单步讲义的第 235 号事件（从 0 数）">Trace 235 · L384</a><span>预览约 <time class="recording">48:20</time> · 每样本时间曲线</span></div></header>
+<figure class="diagram" id="gqa-time-trace" title="Trace 235 · 横轴是组数，不是并发请求数"><img src="assets/trace/cs336-10-s235.webp" width="1620" height="1032" alt="讲义事件 235，reduce_kv_cache_size 第 384 行。横轴是组数，不是并发请求数。蓝线往右是增加可独立使用的 KV 组，最右落到多头参照线上。纵轴是每样本秒数，不是前面算的一轮逐词延迟。讲者对 MQA 的评价很强，不能据此推出没人使用它，或从这张时间图推出质量优劣。" /></figure>
+<span>横轴是组数，不是并发请求数 · reduce_kv_cache_size</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_10&amp;step=235" title="打开斯坦福可单步讲义的第 235 号事件（从 0 数）">Trace 235 · L384</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=EfM546A79aM&amp;t=2900" title="从 48:20 打开原片（新标签页，原站可能有声音）" aria-label="从 48:20 打开原片（新标签页，原站可能有声音）"><time>48:20</time></a> · 每样本时间曲线</span></div></header>
 <div>
 <h4 id="gqa-time-title">横轴是组数，不是并发请求数</h4>
 <p>蓝线往右是增加可独立使用的 KV 组，最右落到多头参照线上。纵轴是每样本秒数，不是前面算的一轮逐词延迟。讲者对 MQA 的评价很强，不能据此推出没人使用它，或从这张时间图推出质量优劣。</p>
@@ -811,8 +824,8 @@ MLP 在生成时还可以，只要序列……不，我是说只要**批量**足
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="gqa-same-trace" title="Trace 242 · 先固定 B，只看两行 latency"><img src="assets/slides.local/s242.webp" width="1620" height="1068" alt="讲义事件 242，reduce_kv_cache_size 第 396 行。先固定 B，只看两行 latency。K 从 40 到 8，估计总量从 79.72 降到 33.41 GB，单步从 23.80 降到 9.97 毫秒，吞吐从约 2,689 到 6,417 token/s。参数个数也因投影缩窄而变了。底下那句 Worse latency 和上面的 out 相抵触。" /></figure>
-<span>先固定 B，只看两行 latency · reduce_kv_cache_size</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_10&amp;step=242" title="打开斯坦福可单步讲义的第 242 号事件（从 0 数）">Trace 242 · L396</a><span>预览约 <time class="recording">49:40</time> · 两个 K 值的结果并列</span></div></header>
+<figure class="diagram" id="gqa-same-trace" title="Trace 242 · 先固定 B，只看两行 latency"><img src="assets/trace/cs336-10-s242.webp" width="1620" height="1068" alt="讲义事件 242，reduce_kv_cache_size 第 396 行。先固定 B，只看两行 latency。K 从 40 到 8，估计总量从 79.72 降到 33.41 GB，单步从 23.80 降到 9.97 毫秒，吞吐从约 2,689 到 6,417 token/s。参数个数也因投影缩窄而变了。底下那句 Worse latency 和上面的 out 相抵触。" /></figure>
+<span>先固定 B，只看两行 latency · reduce_kv_cache_size</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_10&amp;step=242" title="打开斯坦福可单步讲义的第 242 号事件（从 0 数）">Trace 242 · L396</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=EfM546A79aM&amp;t=2980" title="从 49:40 打开原片（新标签页，原站可能有声音）" aria-label="从 49:40 打开原片（新标签页，原站可能有声音）"><time>49:40</time></a> · 两个 K 值的结果并列</span></div></header>
 <div>
 <h4 id="gqa-same-title">先固定 B，只看两行 latency</h4>
 <p>K 从 40 到 8，估计总量从 79.72 降到 33.41 GB，单步从 23.80 降到 9.97 毫秒，吞吐从约 2,689 到 6,417 token/s。参数个数也因投影缩窄而变了。底下那句 Worse latency 和上面的 out 相抵触。</p>
@@ -833,8 +846,8 @@ MLP 在生成时还可以，只要序列……不，我是说只要**批量**足
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="gqa-more-trace" title="Trace 245 · 这次不改 K，改回 256 条"><img src="assets/slides.local/s245.webp" width="1620" height="636" alt="讲义事件 245，reduce_kv_cache_size 第 401 行。这次不改 K，改回 256 条。现在是 65.63 GB，约 19.59 毫秒一轮，合计约 13,068 token/s。和上一步的 9.97 毫秒相比确实变慢。批量四倍，吞吐只约为两倍；不能把口头的增长描述理解成严格正比。两组都没有计入工作区。" /></figure>
-<span>这次不改 K，改回 256 条 · reduce_kv_cache_size</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_10&amp;step=245" title="打开斯坦福可单步讲义的第 245 号事件（从 0 数）">Trace 245 · L401</a><span>预览约 <time class="recording">50:20</time> · 第三组配置出现</span></div></header>
+<figure class="diagram" id="gqa-more-trace" title="Trace 245 · 这次不改 K，改回 256 条"><img src="assets/trace/cs336-10-s245.webp" width="1620" height="636" alt="讲义事件 245，reduce_kv_cache_size 第 401 行。这次不改 K，改回 256 条。现在是 65.63 GB，约 19.59 毫秒一轮，合计约 13,068 token/s。和上一步的 9.97 毫秒相比确实变慢。批量四倍，吞吐只约为两倍；不能把口头的增长描述理解成严格正比。两组都没有计入工作区。" /></figure>
+<span>这次不改 K，改回 256 条 · reduce_kv_cache_size</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_10&amp;step=245" title="打开斯坦福可单步讲义的第 245 号事件（从 0 数）">Trace 245 · L401</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=EfM546A79aM&amp;t=3020" title="从 50:20 打开原片（新标签页，原站可能有声音）" aria-label="从 50:20 打开原片（新标签页，原站可能有声音）"><time>50:20</time></a> · 第三组配置出现</span></div></header>
 <div>
 <h4 id="gqa-more-title">这次不改 K，改回 256 条</h4>
 <p>现在是 65.63 GB，约 19.59 毫秒一轮，合计约 13,068 token/s。和上一步的 9.97 毫秒相比确实变慢。批量四倍，吞吐只约为两倍；不能把口头的增长描述理解成严格正比。两组都没有计入工作区。</p>
@@ -851,8 +864,8 @@ MLP 在生成时还可以，只要序列……不，我是说只要**批量**足
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="gqa-score-trace" title="Trace 248 · 先找同为 XXL 的两行"><img src="assets/slides.local/s248.webp" width="1620" height="474" alt="讲义事件 248，reduce_kv_cache_size 第 405 行。先找同为 XXL 的两行。MHA-XXL 与 GQA-8-XXL 的平均列分别是 47.2 与 47.1，时间列是 1.51 与 0.28 秒。平均接近不表示每一列都相同；也别拿较小的 Large 那一行当作同规模对照。" /></figure>
-<span>先找同为 XXL 的两行 · reduce_kv_cache_size</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_10&amp;step=248" title="打开斯坦福可单步讲义的第 248 号事件（从 0 数）">Trace 248 · L405</a><span>预览约 <time class="recording">51:20</time> · 多任务结果表</span></div></header>
+<figure class="diagram" id="gqa-score-trace" title="Trace 248 · 先找同为 XXL 的两行"><img src="assets/trace/cs336-10-s248.webp" width="1620" height="474" alt="讲义事件 248，reduce_kv_cache_size 第 405 行。先找同为 XXL 的两行。MHA-XXL 与 GQA-8-XXL 的平均列分别是 47.2 与 47.1，时间列是 1.51 与 0.28 秒。平均接近不表示每一列都相同；也别拿较小的 Large 那一行当作同规模对照。" /></figure>
+<span>先找同为 XXL 的两行 · reduce_kv_cache_size</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_10&amp;step=248" title="打开斯坦福可单步讲义的第 248 号事件（从 0 数）">Trace 248 · L405</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=EfM546A79aM&amp;t=3080" title="从 51:20 打开原片（新标签页，原站可能有声音）" aria-label="从 51:20 打开原片（新标签页，原站可能有声音）"><time>51:20</time></a> · 多任务结果表</span></div></header>
 <div>
 <h4 id="gqa-score-title">先找同为 XXL 的两行</h4>
 <p>MHA-XXL 与 GQA-8-XXL 的平均列分别是 47.2 与 47.1，时间列是 1.51 与 0.28 秒。平均接近不表示每一列都相同；也别拿较小的 Large 那一行当作同规模对照。</p>
@@ -869,8 +882,8 @@ MLP 在生成时还可以，只要序列……不，我是说只要**批量**足
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="mla-trace" title="Trace 250 · 认准斜线填充的部分"><img src="assets/slides.local/s250.webp" width="1620" height="583" alt="讲义事件 250，reduce_kv_cache_size 第 408 行。认准斜线填充的部分。斜线标的是推理时要留下来的状态。左边按头保留，中间几种减少套数，最右边先存右侧一条压缩表示，再通过投影提供多头需要的内容。蓝色查询不在历史缓存里。" /></figure>
-<span>认准斜线填充的部分 · reduce_kv_cache_size</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_10&amp;step=250" title="打开斯坦福可单步讲义的第 250 号事件（从 0 数）">Trace 250 · L408</a><span>预览约 <time class="recording">52:10</time> · 四类缓存对照</span></div></header>
+<figure class="diagram" id="mla-trace" title="Trace 250 · 认准斜线填充的部分"><img src="assets/trace/cs336-10-s250.webp" width="1620" height="583" alt="讲义事件 250，reduce_kv_cache_size 第 408 行。认准斜线填充的部分。斜线标的是推理时要留下来的状态。左边按头保留，中间几种减少套数，最右边先存右侧一条压缩表示，再通过投影提供多头需要的内容。蓝色查询不在历史缓存里。" /></figure>
+<span>认准斜线填充的部分 · reduce_kv_cache_size</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_10&amp;step=250" title="打开斯坦福可单步讲义的第 250 号事件（从 0 数）">Trace 250 · L408</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=EfM546A79aM&amp;t=3130" title="从 52:10 打开原片（新标签页，原站可能有声音）" aria-label="从 52:10 打开原片（新标签页，原站可能有声音）"><time>52:10</time></a> · 四类缓存对照</span></div></header>
 <div>
 <h4 id="mla-title">认准斜线填充的部分</h4>
 <p>斜线标的是推理时要留下来的状态。左边按头保留，中间几种减少套数，最右边先存右侧一条压缩表示，再通过投影提供多头需要的内容。蓝色查询不在历史缓存里。</p>
@@ -889,8 +902,8 @@ MLP 在生成时还可以，只要序列……不，我是说只要**批量**足
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="rope-part-trace" title="Trace 254 · 512 之外，还要留 64"><img src="assets/slides.local/s254.webp" width="1620" height="636" alt="讲义事件 254，reduce_kv_cache_size 第 412 行。512 之外，还要留 64。固定讲义用 16,384 作展开宽度的参照，给出内容 512、位置 64，合计 576。不是给每个头各放一份 576，也不能把它直接当成整机加速比。重建或重排投影有自己的代价。" /></figure>
-<span>512 之外，还要留 64 · reduce_kv_cache_size</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_10&amp;step=254" title="打开斯坦福可单步讲义的第 254 号事件（从 0 数）">Trace 254 · L412</a><span>预览约 <time class="recording">53:40</time> · 潜向量和位置项</span></div></header>
+<figure class="diagram" id="rope-part-trace" title="Trace 254 · 512 之外，还要留 64"><img src="assets/trace/cs336-10-s254.webp" width="1620" height="636" alt="讲义事件 254，reduce_kv_cache_size 第 412 行。512 之外，还要留 64。固定讲义用 16,384 作展开宽度的参照，给出内容 512、位置 64，合计 576。不是给每个头各放一份 576，也不能把它直接当成整机加速比。重建或重排投影有自己的代价。" /></figure>
+<span>512 之外，还要留 64 · reduce_kv_cache_size</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_10&amp;step=254" title="打开斯坦福可单步讲义的第 254 号事件（从 0 数）">Trace 254 · L412</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=EfM546A79aM&amp;t=3220" title="从 53:40 打开原片（新标签页，原站可能有声音）" aria-label="从 53:40 打开原片（新标签页，原站可能有声音）"><time>53:40</time></a> · 潜向量和位置项</span></div></header>
 <div>
 <h4 id="rope-part-title">512 之外，还要留 64</h4>
 <p>固定讲义用 16,384 作展开宽度的参照，给出内容 512、位置 64，合计 576。不是给每个头各放一份 576，也不能把它直接当成整机加速比。重建或重排投影有自己的代价。</p>
@@ -909,8 +922,8 @@ MLP 在生成时还可以，只要序列……不，我是说只要**批量**足
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="dense-table-trace" title="Trace 258 · 先比较稠密 7B 的两列"><img src="assets/slides.local/s258.webp" width="1620" height="696" alt="讲义事件 258，reduce_kv_cache_size 第 417 行。先比较稠密 7B 的两列。同看 5-shot MMLU，8 组的 GQA 一列是 41.2，MHA 是 45.2。模型和评测已经换过，不能据这四分推翻前一张表里的某个具体测量。" /></figure>
-<span>先比较稠密 7B 的两列 · reduce_kv_cache_size</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_10&amp;step=258" title="打开斯坦福可单步讲义的第 258 号事件（从 0 数）">Trace 258 · L417</a><span>预览约 <time class="recording">54:20</time> · 第 8 表</span></div></header>
+<figure class="diagram" id="dense-table-trace" title="Trace 258 · 先比较稠密 7B 的两列"><img src="assets/trace/cs336-10-s258.webp" width="1620" height="696" alt="讲义事件 258，reduce_kv_cache_size 第 417 行。先比较稠密 7B 的两列。同看 5-shot MMLU，8 组的 GQA 一列是 41.2，MHA 是 45.2。模型和评测已经换过，不能据这四分推翻前一张表里的某个具体测量。" /></figure>
+<span>先比较稠密 7B 的两列 · reduce_kv_cache_size</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_10&amp;step=258" title="打开斯坦福可单步讲义的第 258 号事件（从 0 数）">Trace 258 · L417</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=EfM546A79aM&amp;t=3260" title="从 54:20 打开原片（新标签页，原站可能有声音）" aria-label="从 54:20 打开原片（新标签页，原站可能有声音）"><time>54:20</time></a> · 第 8 表</span></div></header>
 <div>
 <h4 id="dense-table-title">先比较稠密 7B 的两列</h4>
 <p>同看 5-shot MMLU，8 组的 GQA 一列是 41.2，MHA 是 45.2。模型和评测已经换过，不能据这四分推翻前一张表里的某个具体测量。</p>
@@ -925,8 +938,8 @@ MLP 在生成时还可以，只要序列……不，我是说只要**批量**足
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="moe-table-trace" title="Trace 260 · 这次是两对 MoE，不再是刚才的稠密模型"><img src="assets/slides.local/s260.webp" width="1620" height="650" alt="讲义事件 260，reduce_kv_cache_size 第 419 行。这次是两对 MoE，不再是刚才的稠密模型。小模型一对、大模型一对，各比 MHA 和 MLA。大模型每 token 的缓存元素数一行是 860.2K 对 34.6K，不是字节数。小模型的 C-Eval 列也有反向变化。两张表拼起来并没有一个同配置的三方对照。" /></figure>
-<span>这次是两对 MoE，不再是刚才的稠密模型 · reduce_kv_cache_size</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_10&amp;step=260" title="打开斯坦福可单步讲义的第 260 号事件（从 0 数）">Trace 260 · L419</a><span>预览约 <time class="recording">54:40</time> · 第 9 表</span></div></header>
+<figure class="diagram" id="moe-table-trace" title="Trace 260 · 这次是两对 MoE，不再是刚才的稠密模型"><img src="assets/trace/cs336-10-s260.webp" width="1620" height="650" alt="讲义事件 260，reduce_kv_cache_size 第 419 行。这次是两对 MoE，不再是刚才的稠密模型。小模型一对、大模型一对，各比 MHA 和 MLA。大模型每 token 的缓存元素数一行是 860.2K 对 34.6K，不是字节数。小模型的 C-Eval 列也有反向变化。两张表拼起来并没有一个同配置的三方对照。" /></figure>
+<span>这次是两对 MoE，不再是刚才的稠密模型 · reduce_kv_cache_size</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_10&amp;step=260" title="打开斯坦福可单步讲义的第 260 号事件（从 0 数）">Trace 260 · L419</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=EfM546A79aM&amp;t=3280" title="从 54:40 打开原片（新标签页，原站可能有声音）" aria-label="从 54:40 打开原片（新标签页，原站可能有声音）"><time>54:40</time></a> · 第 9 表</span></div></header>
 <div>
 <h4 id="moe-table-title">这次是两对 MoE，不再是刚才的稠密模型</h4>
 <p>小模型一对、大模型一对，各比 MHA 和 MLA。大模型每 token 的缓存元素数一行是 860.2K 对 34.6K，不是字节数。小模型的 C-Eval 列也有反向变化。两张表拼起来并没有一个同配置的三方对照。</p>
@@ -949,7 +962,7 @@ MLP 在生成时还可以，只要序列……不，我是说只要**批量**足
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="cla-trace" title="Trace 262 · 红线不是残差，它把键和值送到了后一个模块"><img src="assets/slides.local/s262.webp" width="1620" height="1626" alt="讲义事件 262，reduce_kv_cache_size 第 422 行。红线不是残差，它把键和值送到了后一个模块。对照两边的红色 KV 投影框。左边两个块各有一个，右边下方算一份，沿红线供上方注意力再用。上方仍有自己的查询投影，不能把这一层的注意力也一并省掉。" /></figure>
+<figure class="diagram" id="cla-trace" title="Trace 262 · 红线不是残差，它把键和值送到了后一个模块"><img src="assets/trace/cs336-10-s262.webp" width="1620" height="1626" alt="讲义事件 262，reduce_kv_cache_size 第 422 行。红线不是残差，它把键和值送到了后一个模块。对照两边的红色 KV 投影框。左边两个块各有一个，右边下方算一份，沿红线供上方注意力再用。上方仍有自己的查询投影，不能把这一层的注意力也一并省掉。" /></figure>
 <span>红线不是残差，它把键和值送到了后一个模块 · reduce_kv_cache_size</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_10&amp;step=262" title="打开斯坦福可单步讲义的第 262 号事件（从 0 数）">Trace 262 · L422</a><span>讲义原图，预览未见同屏</span></div></header>
 <div>
 <h4 id="cla-title">红线不是残差，它把键和值送到了后一个模块</h4>
@@ -965,7 +978,7 @@ GQA 是跨头共享，这里是跨层共享。那篇论文把能得到的折中�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="cla-front-trace" title="Trace 265 · 先定缓存预算，再向下找点"><img src="assets/slides.local/s265.webp" width="1620" height="1296" alt="讲义事件 265，reduce_kv_cache_size 第 425 行。先定缓存预算，再向下找点。横轴是每个 token 的缓存字节，采用对数刻度；纵轴是验证困惑度，低一些更好。看相近横坐标上红点和蓝点谁更低。不能读成任意红点都胜过所有蓝点，图里也没有直接测每秒出词数。" /></figure>
+<figure class="diagram" id="cla-front-trace" title="Trace 265 · 先定缓存预算，再向下找点"><img src="assets/trace/cs336-10-s265.webp" width="1620" height="1296" alt="讲义事件 265，reduce_kv_cache_size 第 425 行。先定缓存预算，再向下找点。横轴是每个 token 的缓存字节，采用对数刻度；纵轴是验证困惑度，低一些更好。看相近横坐标上红点和蓝点谁更低。不能读成任意红点都胜过所有蓝点，图里也没有直接测每秒出词数。" /></figure>
 <span>先定缓存预算，再向下找点 · reduce_kv_cache_size</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_10&amp;step=265" title="打开斯坦福可单步讲义的第 265 号事件（从 0 数）">Trace 265 · L425</a><span>讲义原图，预览未见同屏</span></div></header>
 <div>
 <h4 id="cla-front-title">先定缓存预算，再向下找点</h4>
@@ -983,7 +996,7 @@ GQA 是跨头共享，这里是跨层共享。那篇论文把能得到的折中�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="window-trace" title="Trace 267 · 从整张表到一条带，再到稀疏连接"><img src="assets/slides.local/s267.webp" width="1620" height="496" alt="讲义事件 267，reduce_kv_cache_size 第 428 行。从整张表到一条带，再到稀疏连接。深色格表示允许交互的连接。前两幅对照全连接和相邻窗口；后两幅分别把取样点拉开、把某些全局位置与局部带合起来。图展示连接模式，自回归生成还得排除未来位置。" /></figure>
+<figure class="diagram" id="window-trace" title="Trace 267 · 从整张表到一条带，再到稀疏连接"><img src="assets/trace/cs336-10-s267.webp" width="1620" height="496" alt="讲义事件 267，reduce_kv_cache_size 第 428 行。从整张表到一条带，再到稀疏连接。深色格表示允许交互的连接。前两幅对照全连接和相邻窗口；后两幅分别把取样点拉开、把某些全局位置与局部带合起来。图展示连接模式，自回归生成还得排除未来位置。" /></figure>
 <span>从整张表到一条带，再到稀疏连接 · reduce_kv_cache_size</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_10&amp;step=267" title="打开斯坦福可单步讲义的第 267 号事件（从 0 数）">Trace 267 · L428</a><span>讲义原图，预览未见同屏</span></div></header>
 <div>
 <h4 id="window-title">从整张表到一条带，再到稀疏连接</h4>
@@ -1033,8 +1046,8 @@ GQA 是跨头共享，这里是跨层共享。那篇论文把能得到的折中�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="sparse-trace" title="Trace 275 · 先沿小箭头选块，再沿大箭头读内容"><img src="assets/slides.local/s275.webp" width="1620" height="922" alt="讲义事件 275，reduce_kv_cache_size 第 437 行。先沿小箭头选块，再沿大箭头读内容。下方长排是历史位置，左侧保留近邻窗口。中间先压缩，虚线框用较轻的查询和索引键给候选打分，选出靠前的一部分。顶端把选中的压缩记录和局部记录接起来。图没有为所有压缩方案各画一套独立流程。" /></figure>
-<span>先沿小箭头选块，再沿大箭头读内容 · reduce_kv_cache_size</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_10&amp;step=275" title="打开斯坦福可单步讲义的第 275 号事件（从 0 数）">Trace 275 · L437</a><span>预览约 <time class="recording">63:10</time> · 压缩条、索引支路和窗口支路</span></div></header>
+<figure class="diagram" id="sparse-trace" title="Trace 275 · 先沿小箭头选块，再沿大箭头读内容"><img src="assets/trace/cs336-10-s275.webp" width="1620" height="922" alt="讲义事件 275，reduce_kv_cache_size 第 437 行。先沿小箭头选块，再沿大箭头读内容。下方长排是历史位置，左侧保留近邻窗口。中间先压缩，虚线框用较轻的查询和索引键给候选打分，选出靠前的一部分。顶端把选中的压缩记录和局部记录接起来。图没有为所有压缩方案各画一套独立流程。" /></figure>
+<span>先沿小箭头选块，再沿大箭头读内容 · reduce_kv_cache_size</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_10&amp;step=275" title="打开斯坦福可单步讲义的第 275 号事件（从 0 数）">Trace 275 · L437</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=EfM546A79aM&amp;t=3790" title="从 63:10 打开原片（新标签页，原站可能有声音）" aria-label="从 63:10 打开原片（新标签页，原站可能有声音）"><time>63:10</time></a> · 压缩条、索引支路和窗口支路</span></div></header>
 <div>
 <h4 id="sparse-title">先沿小箭头选块，再沿大箭头读内容</h4>
 <p>下方长排是历史位置，左侧保留近邻窗口。中间先压缩，虚线框用较轻的查询和索引键给候选打分，选出靠前的一部分。顶端把选中的压缩记录和局部记录接起来。图没有为所有压缩方案各画一套独立流程。</p>
@@ -1053,8 +1066,8 @@ GQA 是跨头共享，这里是跨层共享。那篇论文把能得到的折中�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="axes-recap-trace" title="Trace 283 · 问清楚是少存几套，还是少看几个位置"><img src="assets/slides.local/s283.webp" width="1620" height="528" alt="讲义事件 283，reduce_kv_cache_size 第 446 行。问清楚是少存几套，还是少看几个位置。同样叫缩缓存，分组与跨层改变存多少套，低维表示改变每套多宽，滑窗改变保留多长。换成递推状态甚至可能不再逐项保留过去的位置。" /></figure>
-<span>问清楚是少存几套，还是少看几个位置 · reduce_kv_cache_size</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_10&amp;step=283" title="打开斯坦福可单步讲义的第 283 号事件（从 0 数）">Trace 283 · L446</a><span>预览约 <time class="recording">64:20</time> · 结构方法小结</span></div></header>
+<figure class="diagram" id="axes-recap-trace" title="Trace 283 · 问清楚是少存几套，还是少看几个位置"><img src="assets/trace/cs336-10-s283.webp" width="1620" height="528" alt="讲义事件 283，reduce_kv_cache_size 第 446 行。问清楚是少存几套，还是少看几个位置。同样叫缩缓存，分组与跨层改变存多少套，低维表示改变每套多宽，滑窗改变保留多长。换成递推状态甚至可能不再逐项保留过去的位置。" /></figure>
+<span>问清楚是少存几套，还是少看几个位置 · reduce_kv_cache_size</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_10&amp;step=283" title="打开斯坦福可单步讲义的第 283 号事件（从 0 数）">Trace 283 · L446</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=EfM546A79aM&amp;t=3860" title="从 64:20 打开原片（新标签页，原站可能有声音）" aria-label="从 64:20 打开原片（新标签页，原站可能有声音）"><time>64:20</time></a> · 结构方法小结</span></div></header>
 <div>
 <h4 id="axes-recap-title">问清楚是少存几套，还是少看几个位置</h4>
 <p>同样叫缩缓存，分组与跨层改变存多少套，低维表示改变每套多宽，滑窗改变保留多长。换成递推状态甚至可能不再逐项保留过去的位置。</p>
@@ -1073,11 +1086,25 @@ GQA 是跨头共享，这里是跨层共享。那篇论文把能得到的折中�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="rounding-trace" title="Trace 294 · 把 5.2342 映射成整数，再还原"><img src="assets/slides.local/s294.webp" width="1620" height="636" alt="讲义事件 294，quantization 第 459 行。把 5.2342 映射成整数，再还原。讲义变量按 0.1 的步长和零点 4 计算。除以步长、取整再加 4 得到 56；减 4 乘回步长得到 5.2。这个小数例子见于讲义，字幕没有逐行口算，不能当成课堂实测的误差统计。" /></figure>
-<span>把 5.2342 映射成整数，再还原 · quantization</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_10&amp;step=294" title="打开斯坦福可单步讲义的第 294 号事件（从 0 数）">Trace 294 · L459</a><span>讲义保存值，未辨出同屏数值窗口</span></div></header>
+<figure class="diagram" id="rounding-trace" title="Trace 294 · 把 5.2342 映射成整数，再还原"><img src="assets/trace/cs336-10-s294.webp" width="1620" height="636" alt="讲义事件 294，quantization 第 459 行。把 5.2342 映射成整数，再还原。讲义变量按 0.1 的步长和零点 4 计算。除以步长、取整再加 4 得到 56；减 4 乘回步长得到 5.2。这个小数例子见于讲义，字幕没有逐行口算，不能当成课堂实测的误差统计。" /></figure>
+<span>把 5.2342 映射成整数，再还原 · quantization</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_10&amp;step=294" title="打开斯坦福可单步讲义的第 294 号事件（从 0 数）">Trace 294 · L459</a><span>原片 <a class="recording-time" href="https://www.youtube.com/watch?v=EfM546A79aM&amp;t=3897" title="从 64:57 打开原片（新标签页，原站可能有声音）" aria-label="从 64:57 打开原片（新标签页，原站可能有声音）"><time>64:57</time></a> · 反量化代码，结果见讲义保存值</span></div></header>
 <div>
 <h4 id="rounding-title">把 5.2342 映射成整数，再还原</h4>
 <p>讲义变量按 0.1 的步长和零点 4 计算。除以步长、取整再加 4 得到 56；减 4 乘回步长得到 5.2。这个小数例子见于讲义，字幕没有逐行口算，不能当成课堂实测的误差统计。</p>
+</div>
+</div>
+</div>
+</section>
+
+<section class="lecture-slide rag-ppt" id="rounding-code" aria-labelledby="rounding-code-title" tabindex="-1">
+<div class="slide-copy">
+<div class="rag-pair">
+<header>
+<figure class="diagram" id="rounding-code-original" title="课堂截图 · 64:57 · 高亮停在反量化公式上"><img src="assets/screen/cs336-10-t3897.webp" width="1920" height="1080" alt="64:57 课堂截图：高亮停在反量化公式上。顺着上面的三行读，输入是 5.2342，步长是 0.1，零点是 4。最后一行先减去零点，再乘步长。画面能确认公式与输入，56 和 5.2 则是上面讲义记录里的中间值与结果。" /></figure>
+<span>高亮停在反量化公式上</span><div><span>课堂截图</span><a class="recording-time" href="https://www.youtube.com/watch?v=EfM546A79aM&amp;t=3897" title="从 64:57 打开原片（新标签页，原站可能有声音）" aria-label="从 64:57 打开原片（新标签页，原站可能有声音）"><time>64:57</time></a></div></header>
+<div>
+<h4 id="rounding-code-title">高亮停在反量化公式上</h4>
+<p>顺着上面的三行读，输入是 5.2342，步长是 0.1，零点是 4。最后一行先减去零点，再乘步长。画面能确认公式与输入，56 和 5.2 则是上面讲义记录里的中间值与结果。</p>
 </div>
 </div>
 </div>
@@ -1087,8 +1114,8 @@ GQA 是跨头共享，这里是跨层共享。那篇论文把能得到的折中�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="bits-trace" title="Trace 295 · 同样八位，浮点和整数怎么分配不同"><img src="assets/slides.local/s295.webp" width="1620" height="762" alt="讲义事件 295，quantization 第 461 行。同样八位，浮点和整数怎么分配不同。先看总格数，再看符号、指数和有效数的划分。图中第二行是 FP16，讲述也提到了 BF16，两者位宽相同但分法不同。整数没有浮点指数。不能用这张图给所有八位格式指定同一个可表示范围。" /></figure>
-<span>同样八位，浮点和整数怎么分配不同 · quantization</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_10&amp;step=295" title="打开斯坦福可单步讲义的第 295 号事件（从 0 数）">Trace 295 · L461</a><span>预览约 <time class="recording">65:00</time> · 数值格式条形图</span></div></header>
+<figure class="diagram" id="bits-trace" title="Trace 295 · 同样八位，浮点和整数怎么分配不同"><img src="assets/trace/cs336-10-s295.webp" width="1620" height="762" alt="讲义事件 295，quantization 第 461 行。同样八位，浮点和整数怎么分配不同。先看总格数，再看符号、指数和有效数的划分。图中第二行是 FP16，讲述也提到了 BF16，两者位宽相同但分法不同。整数没有浮点指数。不能用这张图给所有八位格式指定同一个可表示范围。" /></figure>
+<span>同样八位，浮点和整数怎么分配不同 · quantization</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_10&amp;step=295" title="打开斯坦福可单步讲义的第 295 号事件（从 0 数）">Trace 295 · L461</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=EfM546A79aM&amp;t=3900" title="从 65:00 打开原片（新标签页，原站可能有声音）" aria-label="从 65:00 打开原片（新标签页，原站可能有声音）"><time>65:00</time></a> · 数值格式条形图</span></div></header>
 <div>
 <h4 id="bits-title">同样八位，浮点和整数怎么分配不同</h4>
 <p>先看总格数，再看符号、指数和有效数的划分。图中第二行是 FP16，讲述也提到了 BF16，两者位宽相同但分法不同。整数没有浮点指数。不能用这张图给所有八位格式指定同一个可表示范围。</p>
@@ -1109,8 +1136,8 @@ GQA 是跨头共享，这里是跨层共享。那篇论文把能得到的折中�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="calibrate-trace" title="Trace 309 · 差别在什么时候还能调整权重"><img src="assets/slides.local/s309.webp" width="1620" height="744" alt="讲义事件 309，quantization 第 478 行。差别在什么时候还能调整权重。上半段把近似带入训练；下半段拿样本做校准。最后一行的 GPTQ 还考虑量化造成的误差，利用曲率信息去调整尚未量化的权重。" /></figure>
-<span>差别在什么时候还能调整权重 · quantization</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_10&amp;step=309" title="打开斯坦福可单步讲义的第 309 号事件（从 0 数）">Trace 309 · L478</a><span>预览约 <time class="recording">66:20</time> · QAT、PTQ 和 GPTQ</span></div></header>
+<figure class="diagram" id="calibrate-trace" title="Trace 309 · 差别在什么时候还能调整权重"><img src="assets/trace/cs336-10-s309.webp" width="1620" height="744" alt="讲义事件 309，quantization 第 478 行。差别在什么时候还能调整权重。上半段把近似带入训练；下半段拿样本做校准。最后一行的 GPTQ 还考虑量化造成的误差，利用曲率信息去调整尚未量化的权重。" /></figure>
+<span>差别在什么时候还能调整权重 · quantization</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_10&amp;step=309" title="打开斯坦福可单步讲义的第 309 号事件（从 0 数）">Trace 309 · L478</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=EfM546A79aM&amp;t=3980" title="从 66:20 打开原片（新标签页，原站可能有声音）" aria-label="从 66:20 打开原片（新标签页，原站可能有声音）"><time>66:20</time></a> · QAT、PTQ 和 GPTQ</span></div></header>
 <div>
 <h4 id="calibrate-title">差别在什么时候还能调整权重</h4>
 <p>上半段把近似带入训练；下半段拿样本做校准。最后一行的 GPTQ 还考虑量化造成的误差，利用曲率信息去调整尚未量化的权重。</p>
@@ -1131,8 +1158,8 @@ GQA 是跨头共享，这里是跨层共享。那篇论文把能得到的折中�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="awq-trace" title="Trace 317 · 讲者指的是中图，右图还有一步"><img src="assets/slides.local/s317.webp" width="1620" height="528" alt="讲义事件 317，quantization 第 487 行。讲者指的是中图，右图还有一步。左边直接舍入。中间根据激活找重要权重，少数保留 FP16，图上明确标出混合精度的硬件效率问题。右边是量化前先缩放权重，仍用统一低位表示。不能把课堂对中图的讲解当成 AWQ 最终方案的完整定义。" /></figure>
-<span>讲者指的是中图，右图还有一步 · quantization</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_10&amp;step=317" title="打开斯坦福可单步讲义的第 317 号事件（从 0 数）">Trace 317 · L487</a><span>预览约 <time class="recording">67:10</time> · 三种权重处理并排</span></div></header>
+<figure class="diagram" id="awq-trace" title="Trace 317 · 讲者指的是中图，右图还有一步"><img src="assets/trace/cs336-10-s317.webp" width="1620" height="528" alt="讲义事件 317，quantization 第 487 行。讲者指的是中图，右图还有一步。左边直接舍入。中间根据激活找重要权重，少数保留 FP16，图上明确标出混合精度的硬件效率问题。右边是量化前先缩放权重，仍用统一低位表示。不能把课堂对中图的讲解当成 AWQ 最终方案的完整定义。" /></figure>
+<span>讲者指的是中图，右图还有一步 · quantization</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_10&amp;step=317" title="打开斯坦福可单步讲义的第 317 号事件（从 0 数）">Trace 317 · L487</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=EfM546A79aM&amp;t=4030" title="从 67:10 打开原片（新标签页，原站可能有声音）" aria-label="从 67:10 打开原片（新标签页，原站可能有声音）"><time>67:10</time></a> · 三种权重处理并排</span></div></header>
 <div>
 <h4 id="awq-title">讲者指的是中图，右图还有一步</h4>
 <p>左边直接舍入。中间根据激活找重要权重，少数保留 FP16，图上明确标出混合精度的硬件效率问题。右边是量化前先缩放权重，仍用统一低位表示。不能把课堂对中图的讲解当成 AWQ 最终方案的完整定义。</p>
@@ -1149,8 +1176,8 @@ GQA 是跨头共享，这里是跨层共享。那篇论文把能得到的折中�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="prune-trace" title="Trace 324 · 按箭头从左上绕一圈"><img src="assets/slides.local/s324.webp" width="1620" height="806" alt="讲义事件 324，model_pruning 第 495 行。按箭头从左上绕一圈。在校准数据上给头、通道等部件估重要性，重排后裁去一部分。左下的小结构还不是终点，要用原模型指导它继续训练。讲义附的校准样本数是 1,024，不是方法要求的固定数目。" /></figure>
-<span>按箭头从左上绕一圈 · model_pruning</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_10&amp;step=324" title="打开斯坦福可单步讲义的第 324 号事件（从 0 数）">Trace 324 · L495</a><span>预览约 <time class="recording">68:20</time> · 排序、裁剪、蒸馏循环</span></div></header>
+<figure class="diagram" id="prune-trace" title="Trace 324 · 按箭头从左上绕一圈"><img src="assets/trace/cs336-10-s324.webp" width="1620" height="806" alt="讲义事件 324，model_pruning 第 495 行。按箭头从左上绕一圈。在校准数据上给头、通道等部件估重要性，重排后裁去一部分。左下的小结构还不是终点，要用原模型指导它继续训练。讲义附的校准样本数是 1,024，不是方法要求的固定数目。" /></figure>
+<span>按箭头从左上绕一圈 · model_pruning</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_10&amp;step=324" title="打开斯坦福可单步讲义的第 324 号事件（从 0 数）">Trace 324 · L495</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=EfM546A79aM&amp;t=4100" title="从 68:20 打开原片（新标签页，原站可能有声音）" aria-label="从 68:20 打开原片（新标签页，原站可能有声音）"><time>68:20</time></a> · 排序、裁剪、蒸馏循环</span></div></header>
 <div>
 <h4 id="prune-title">按箭头从左上绕一圈</h4>
 <p>在校准数据上给头、通道等部件估重要性，重排后裁去一部分。左下的小结构还不是终点，要用原模型指导它继续训练。讲义附的校准样本数是 1,024，不是方法要求的固定数目。</p>
@@ -1169,8 +1196,8 @@ GQA 是跨头共享，这里是跨层共享。那篇论文把能得到的折中�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="prune-result-trace" title="Trace 330 · 沿绿色虚线看起点和裁剪后的点"><img src="assets/slides.local/s330.webp" width="1620" height="1385" alt="讲义事件 330，model_pruning 第 502 行。沿绿色虚线看起点和裁剪后的点。纵轴是 MMLU 分数，横轴用训练的万亿 token 数表示代价。绿色虚线从 Nemotron-4 15B 走向 Minitron。不要把图上与另一个模型的训练成本比较读成推理每步加速，也不要忘了起点已经训练过。" /></figure>
-<span>沿绿色虚线看起点和裁剪后的点 · model_pruning</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_10&amp;step=330" title="打开斯坦福可单步讲义的第 330 号事件（从 0 数）">Trace 330 · L502</a><span>预览约 <time class="recording">69:10</time> · MMLU 与训练量</span></div></header>
+<figure class="diagram" id="prune-result-trace" title="Trace 330 · 沿绿色虚线看起点和裁剪后的点"><img src="assets/trace/cs336-10-s330.webp" width="1620" height="1385" alt="讲义事件 330，model_pruning 第 502 行。沿绿色虚线看起点和裁剪后的点。纵轴是 MMLU 分数，横轴用训练的万亿 token 数表示代价。绿色虚线从 Nemotron-4 15B 走向 Minitron。不要把图上与另一个模型的训练成本比较读成推理每步加速，也不要忘了起点已经训练过。" /></figure>
+<span>沿绿色虚线看起点和裁剪后的点 · model_pruning</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_10&amp;step=330" title="打开斯坦福可单步讲义的第 330 号事件（从 0 数）">Trace 330 · L502</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=EfM546A79aM&amp;t=4150" title="从 69:10 打开原片（新标签页，原站可能有声音）" aria-label="从 69:10 打开原片（新标签页，原站可能有声音）"><time>69:10</time></a> · MMLU 与训练量</span></div></header>
 <div>
 <h4 id="prune-result-title">沿绿色虚线看起点和裁剪后的点</h4>
 <p>纵轴是 MMLU 分数，横轴用训练的万亿 token 数表示代价。绿色虚线从 Nemotron-4 15B 走向 Minitron。不要把图上与另一个模型的训练成本比较读成推理每步加速，也不要忘了起点已经训练过。</p>
@@ -1187,8 +1214,8 @@ GQA 是跨头共享，这里是跨层共享。那篇论文把能得到的折中�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="repair-trace" title="Trace 339 · 两条路都得先说清新模型是什么"><img src="assets/slides.local/s339.webp" width="1620" height="582" alt="讲义事件 339，main 第 41 行。两条路都得先说清新模型是什么。一条路直接训练新模型。另一条用旧模型的部分权重初始化，再让小模型学习原模型的行为。不能把训练后的效果算到单独删除层这一步上。" /></figure>
-<span>两条路都得先说清新模型是什么 · main</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_10&amp;step=339" title="打开斯坦福可单步讲义的第 339 号事件（从 0 数）">Trace 339 · L41</a><span>预览约 <time class="recording">69:50</time> · 两条训练路线</span></div></header>
+<figure class="diagram" id="repair-trace" title="Trace 339 · 两条路都得先说清新模型是什么"><img src="assets/trace/cs336-10-s339.webp" width="1620" height="582" alt="讲义事件 339，main 第 41 行。两条路都得先说清新模型是什么。一条路直接训练新模型。另一条用旧模型的部分权重初始化，再让小模型学习原模型的行为。不能把训练后的效果算到单独删除层这一步上。" /></figure>
+<span>两条路都得先说清新模型是什么 · main</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_10&amp;step=339" title="打开斯坦福可单步讲义的第 339 号事件（从 0 数）">Trace 339 · L41</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=EfM546A79aM&amp;t=4190" title="从 69:50 打开原片（新标签页，原站可能有声音）" aria-label="从 69:50 打开原片（新标签页，原站可能有声音）"><time>69:50</time></a> · 两条训练路线</span></div></header>
 <div>
 <h4 id="repair-title">两条路都得先说清新模型是什么</h4>
 <p>一条路直接训练新模型。另一条用旧模型的部分权重初始化，再让小模型学习原模型的行为。不能把训练后的效果算到单独删除层这一步上。</p>
@@ -1225,8 +1252,8 @@ GQA 是跨头共享，这里是跨层共享。那篇论文把能得到的折中�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="check-trace" title="Trace 346 · 只利用已知位置，不让模型看到未来"><img src="assets/slides.local/s346.webp" width="1620" height="420" alt="讲义事件 346，speculative_sampling 第 511 行。只利用已知位置，不让模型看到未来。有了候选，目标模型就知道要送进去的输入，可以同时给各个前缀之后的候选算分。较早的位置仍然只看自己的前缀。能并行求分不等于能不经检查全部收下。" /></figure>
-<span>只利用已知位置，不让模型看到未来 · speculative_sampling</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_10&amp;step=346" title="打开斯坦福可单步讲义的第 346 号事件（从 0 数）">Trace 346 · L511</a><span>预览约 <time class="recording">72:20</time> · 预填和逐个生成对照</span></div></header>
+<figure class="diagram" id="check-trace" title="Trace 346 · 只利用已知位置，不让模型看到未来"><img src="assets/trace/cs336-10-s346.webp" width="1620" height="420" alt="讲义事件 346，speculative_sampling 第 511 行。只利用已知位置，不让模型看到未来。有了候选，目标模型就知道要送进去的输入，可以同时给各个前缀之后的候选算分。较早的位置仍然只看自己的前缀。能并行求分不等于能不经检查全部收下。" /></figure>
+<span>只利用已知位置，不让模型看到未来 · speculative_sampling</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_10&amp;step=346" title="打开斯坦福可单步讲义的第 346 号事件（从 0 数）">Trace 346 · L511</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=EfM546A79aM&amp;t=4340" title="从 72:20 打开原片（新标签页，原站可能有声音）" aria-label="从 72:20 打开原片（新标签页，原站可能有声音）"><time>72:20</time></a> · 预填和逐个生成对照</span></div></header>
 <div>
 <h4 id="check-title">只利用已知位置，不让模型看到未来</h4>
 <p>有了候选，目标模型就知道要送进去的输入，可以同时给各个前缀之后的候选算分。较早的位置仍然只看自己的前缀。能并行求分不等于能不经检查全部收下。</p>
@@ -1249,11 +1276,53 @@ GQA 是跨头共享，这里是跨层共享。那篇论文把能得到的折中�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="burst-trace" title="Trace 350 · 演示在录像里，讲义这一步是入口"><img src="assets/slides.local/s350.webp" width="1620" height="450" alt="讲义事件 350，speculative_sampling 第 516 行。演示在录像里，讲义这一步是入口。上方是普通逐词生成，下面是先提议再检查。73:20、73:30、73:40、73:50 的预览能看见两条进度不同的输出。这里排的是讲义文字和演示链接名，不是原片截图，也不按抽样间隔推算加速倍数。" /></figure>
-<span>演示在录像里，讲义这一步是入口 · speculative_sampling</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_10&amp;step=350" title="打开斯坦福可单步讲义的第 350 号事件（从 0 数）">Trace 350 · L516</a><span>预览约 <time class="recording">73:30</time> · 录像正在放上下两路的独立演示</span></div></header>
+<figure class="diagram" id="burst-trace" title="Trace 350 · 演示在录像里，讲义这一步是入口"><img src="assets/trace/cs336-10-s350.webp" width="1620" height="450" alt="讲义事件 350，speculative_sampling 第 516 行。演示在录像里，讲义这一步是入口。上方是普通逐词生成，下面是先提议再检查。73:20、73:30、73:40、73:50 的预览能看见两条进度不同的输出。这里排的是讲义文字和演示链接名；下面三张截图来自课上播放的演示。" /></figure>
+<span>演示在录像里，讲义这一步是入口 · speculative_sampling</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_10&amp;step=350" title="打开斯坦福可单步讲义的第 350 号事件（从 0 数）">Trace 350 · L516</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=EfM546A79aM&amp;t=4410" title="从 73:30 打开原片（新标签页，原站可能有声音）" aria-label="从 73:30 打开原片（新标签页，原站可能有声音）"><time>73:30</time></a> · 录像正在放上下两路的独立演示</span></div></header>
 <div>
 <h4 id="burst-title">演示在录像里，讲义这一步是入口</h4>
-<p>上方是普通逐词生成，下面是先提议再检查。73:20、73:30、73:40、73:50 的预览能看见两条进度不同的输出。这里排的是讲义文字和演示链接名，不是原片截图，也不按抽样间隔推算加速倍数。</p>
+<p>上方是普通逐词生成，下面是先提议再检查。73:20、73:30、73:40、73:50 的预览能看见两条进度不同的输出。这里排的是讲义文字和演示链接名；下面三张截图来自课上播放的演示。</p>
+</div>
+</div>
+</div>
+</section>
+
+<section class="lecture-slide rag-ppt" id="draft-proposal" aria-labelledby="draft-proposal-title" tabindex="-1">
+<div class="slide-copy">
+<div class="rag-pair">
+<header>
+<figure class="diagram" id="draft-proposal-original" title="课堂截图 · 73:30 · 黄色的一截还只是草稿"><img src="assets/screen/cs336-10-t4410.webp" width="1920" height="1080" alt="73:30 课堂截图：黄色的一截还只是草稿。上面一行是普通解码，下面一行是投机解码。下方已经写到秋叶开始变色，黄色部分是小模型一次提出的后续文字。先记住这句话怎样开头，再看下一帧。" /></figure>
+<span>黄色的一截还只是草稿</span><div><span>课堂截图</span><a class="recording-time" href="https://www.youtube.com/watch?v=EfM546A79aM&amp;t=4410" title="从 73:30 打开原片（新标签页，原站可能有声音）" aria-label="从 73:30 打开原片（新标签页，原站可能有声音）"><time>73:30</time></a></div></header>
+<div>
+<h4 id="draft-proposal-title">黄色的一截还只是草稿</h4>
+<p>上面一行是普通解码，下面一行是投机解码。下方已经写到秋叶开始变色，黄色部分是小模型一次提出的后续文字。先记住这句话怎样开头，再看下一帧。</p>
+</div>
+</div>
+</div>
+</section>
+
+<section class="lecture-slide rag-ppt" id="draft-revision" aria-labelledby="draft-revision-title" tabindex="-1">
+<div class="slide-copy">
+<div class="rag-pair">
+<header>
+<figure class="diagram" id="draft-revision-original" title="课堂截图 · 73:40 · 刚才那串黄色文字并没有全部留下"><img src="assets/screen/cs336-10-t4420.webp" width="1920" height="1080" alt="73:40 课堂截图：刚才那串黄色文字并没有全部留下。下行在第一句话之后改成了 I love seeing…，而不是刚才提议的 The leaves start…。草稿往前写了多少，与最终收下多少，是两件事。此刻新的一段黄色文字已经出现在句末。" /></figure>
+<span>刚才那串黄色文字并没有全部留下</span><div><span>课堂截图</span><a class="recording-time" href="https://www.youtube.com/watch?v=EfM546A79aM&amp;t=4420" title="从 73:40 打开原片（新标签页，原站可能有声音）" aria-label="从 73:40 打开原片（新标签页，原站可能有声音）"><time>73:40</time></a></div></header>
+<div>
+<h4 id="draft-revision-title">刚才那串黄色文字并没有全部留下</h4>
+<p>下行在第一句话之后改成了 I love seeing…，而不是刚才提议的 The leaves start…。草稿往前写了多少，与最终收下多少，是两件事。此刻新的一段黄色文字已经出现在句末。</p>
+</div>
+</div>
+</div>
+</section>
+
+<section class="lecture-slide rag-ppt" id="draft-finished" aria-labelledby="draft-finished-title" tabindex="-1">
+<div class="slide-copy">
+<div class="rag-pair">
+<header>
+<figure class="diagram" id="draft-finished-original" title="课堂截图 · 73:50 · 下行已到句末，上行还在继续"><img src="assets/screen/cs336-10-t4430.webp" width="1920" height="1080" alt="73:50 课堂截图：下行已到句末，上行还在继续。下面的结尾已经不再标黄，上面仍在逐个补词。这几帧用于看候选、改写和交付的区别。这是课堂播放的示意动画，不能用课堂时间差计算模型加速比。" /></figure>
+<span>下行已到句末，上行还在继续</span><div><span>课堂截图</span><a class="recording-time" href="https://www.youtube.com/watch?v=EfM546A79aM&amp;t=4430" title="从 73:50 打开原片（新标签页，原站可能有声音）" aria-label="从 73:50 打开原片（新标签页，原站可能有声音）"><time>73:50</time></a></div></header>
+<div>
+<h4 id="draft-finished-title">下行已到句末，上行还在继续</h4>
+<p>下面的结尾已经不再标黄，上面仍在逐个补词。这几帧用于看候选、改写和交付的区别。这是课堂播放的示意动画，不能用课堂时间差计算模型加速比。</p>
 </div>
 </div>
 </div>
@@ -1267,8 +1336,8 @@ GQA 是跨头共享，这里是跨层共享。那篇论文把能得到的折中�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="accept-trace" title="Trace 352 · 先并行算 K 加 1 组分数，再按顺序检查"><img src="assets/slides.local/s352.webp" width="1620" height="1234" alt="讲义事件 352，speculative_sampling 第 519 行。先并行算 K 加 1 组分数，再按顺序检查。这里 K 是候选长度。对同一条已接受的前缀，拿目标概率 q 除以提议概率 p，和 1 取较小值。拒绝时按目标多出来的那部分概率重抽并退出内层循环；如果全接受，最后一组分数还可以再抽一个词。" /></figure>
-<span>先并行算 K 加 1 组分数，再按顺序检查 · speculative_sampling</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_10&amp;step=352" title="打开斯坦福可单步讲义的第 352 号事件（从 0 数）">Trace 352 · L519</a><span>预览约 <time class="recording">74:20</time> · 算法第 2 框</span></div></header>
+<figure class="diagram" id="accept-trace" title="Trace 352 · 先并行算 K 加 1 组分数，再按顺序检查"><img src="assets/trace/cs336-10-s352.webp" width="1620" height="1234" alt="讲义事件 352，speculative_sampling 第 519 行。先并行算 K 加 1 组分数，再按顺序检查。这里 K 是候选长度。对同一条已接受的前缀，拿目标概率 q 除以提议概率 p，和 1 取较小值。拒绝时按目标多出来的那部分概率重抽并退出内层循环；如果全接受，最后一组分数还可以再抽一个词。" /></figure>
+<span>先并行算 K 加 1 组分数，再按顺序检查 · speculative_sampling</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_10&amp;step=352" title="打开斯坦福可单步讲义的第 352 号事件（从 0 数）">Trace 352 · L519</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=EfM546A79aM&amp;t=4460" title="从 74:20 打开原片（新标签页，原站可能有声音）" aria-label="从 74:20 打开原片（新标签页，原站可能有声音）"><time>74:20</time></a> · 算法第 2 框</span></div></header>
 <div>
 <h4 id="accept-title">先并行算 K 加 1 组分数，再按顺序检查</h4>
 <p>这里 K 是候选长度。对同一条已接受的前缀，拿目标概率 q 除以提议概率 p，和 1 取较小值。拒绝时按目标多出来的那部分概率重抽并退出内层循环；如果全接受，最后一组分数还可以再抽一个词。</p>
@@ -1289,8 +1358,8 @@ GQA 是跨头共享，这里是跨层共享。那篇论文把能得到的折中�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="residual-trace" title="Trace 361 · 这一行少写了“归一化后”"><img src="assets/slides.local/s361.webp" width="1620" height="558" alt="讲义事件 361，speculative_sampling 第 529 行。这一行少写了“归一化后”。假设小模型给 A 太多、给 B 太少。逐项取 q 减 p 的正部，只有 B 还缺质量；除以缺口之和，才得到图中的 [0, 1]。这些行出现在讲义与预览中，不表示讲者逐行证明过。" /></figure>
-<span>这一行少写了“归一化后” · speculative_sampling</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_10&amp;step=361" title="打开斯坦福可单步讲义的第 361 号事件（从 0 数）">Trace 361 · L529</a><span>预览约 <time class="recording">75:30</time> · 屏幕出现两词例与概率等式</span></div></header>
+<figure class="diagram" id="residual-trace" title="Trace 361 · 这一行少写了“归一化后”"><img src="assets/trace/cs336-10-s361.webp" width="1620" height="558" alt="讲义事件 361，speculative_sampling 第 529 行。这一行少写了“归一化后”。假设小模型给 A 太多、给 B 太少。逐项取 q 减 p 的正部，只有 B 还缺质量；除以缺口之和，才得到图中的 [0, 1]。这些行出现在讲义与预览中，不表示讲者逐行证明过。" /></figure>
+<span>这一行少写了“归一化后” · speculative_sampling</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_10&amp;step=361" title="打开斯坦福可单步讲义的第 361 号事件（从 0 数）">Trace 361 · L529</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=EfM546A79aM&amp;t=4530" title="从 75:30 打开原片（新标签页，原站可能有声音）" aria-label="从 75:30 打开原片（新标签页，原站可能有声音）"><time>75:30</time></a> · 屏幕出现两词例与概率等式</span></div></header>
 <div>
 <h4 id="residual-title">这一行少写了“归一化后”</h4>
 <p>假设小模型给 A 太多、给 B 太少。逐项取 q 减 p 的正部，只有 B 还缺质量；除以缺口之和，才得到图中的 [0, 1]。这些行出现在讲义与预览中，不表示讲者逐行证明过。</p>
@@ -1309,8 +1378,8 @@ GQA 是跨头共享，这里是跨层共享。那篇论文把能得到的折中�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="sample-bench-trace" title="Trace 365 · 表上先找 batch 为 1，候选数为 4"><img src="assets/slides.local/s365.webp" width="1620" height="752" alt="讲义事件 365，speculative_sampling 第 534 行。表上先找 batch 为 1，候选数为 4。这是讲义引用的 Chinchilla 表，不是刚才演示的计时。XSum 分核采样和贪心两组，HumanEval 另列。后者的 14.1 和 5.73 毫秒相除约 2.46。XSum 首组显示 14.1、7.52 与 1.92 倍，前两项直接相除约 1.88，不强行把三项说成相等。" /></figure>
-<span>表上先找 batch 为 1，候选数为 4 · speculative_sampling</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_10&amp;step=365" title="打开斯坦福可单步讲义的第 365 号事件（从 0 数）">Trace 365 · L534</a><span>预览约 <time class="recording">75:40</time> · 投机与普通采样的对照表</span></div></header>
+<figure class="diagram" id="sample-bench-trace" title="Trace 365 · 表上先找 batch 为 1，候选数为 4"><img src="assets/trace/cs336-10-s365.webp" width="1620" height="752" alt="讲义事件 365，speculative_sampling 第 534 行。表上先找 batch 为 1，候选数为 4。这是讲义引用的 Chinchilla 表，不是刚才演示的计时。XSum 分核采样和贪心两组，HumanEval 另列。后者的 14.1 和 5.73 毫秒相除约 2.46。XSum 首组显示 14.1、7.52 与 1.92 倍，前两项直接相除约 1.88，不强行把三项说成相等。" /></figure>
+<span>表上先找 batch 为 1，候选数为 4 · speculative_sampling</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_10&amp;step=365" title="打开斯坦福可单步讲义的第 365 号事件（从 0 数）">Trace 365 · L534</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=EfM546A79aM&amp;t=4540" title="从 75:40 打开原片（新标签页，原站可能有声音）" aria-label="从 75:40 打开原片（新标签页，原站可能有声音）"><time>75:40</time></a> · 投机与普通采样的对照表</span></div></header>
 <div>
 <h4 id="sample-bench-title">表上先找 batch 为 1，候选数为 4</h4>
 <p>这是讲义引用的 Chinchilla 表，不是刚才演示的计时。XSum 分核采样和贪心两组，HumanEval 另列。后者的 14.1 和 5.73 毫秒相除约 2.46。XSum 首组显示 14.1、7.52 与 1.92 倍，前两项直接相除约 1.88，不强行把三项说成相等。</p>
@@ -1323,8 +1392,8 @@ GQA 是跨头共享，这里是跨层共享。那篇论文把能得到的折中�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="lookahead-trace" title="Trace 366 · 左图看生成整段的时间，右图只看一轮"><img src="assets/slides.local/s366.webp" width="1620" height="796" alt="讲义事件 366，speculative_sampling 第 535 行。左图看生成整段的时间，右图只看一轮。横轴是草稿长度。往右走，单轮耗时增加，中图接受率降低。左图 XSum 在三四个附近较低，HumanEval 在图示范围内还继续下降。因此三四个不是两条曲线共有的最优解。" /></figure>
-<span>左图看生成整段的时间，右图只看一轮 · speculative_sampling</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_10&amp;step=366" title="打开斯坦福可单步讲义的第 366 号事件（从 0 数）">Trace 366 · L535</a><span>预览约 <time class="recording">75:50</time> · 三条统计曲线</span></div></header>
+<figure class="diagram" id="lookahead-trace" title="Trace 366 · 左图看生成整段的时间，右图只看一轮"><img src="assets/trace/cs336-10-s366.webp" width="1620" height="796" alt="讲义事件 366，speculative_sampling 第 535 行。左图看生成整段的时间，右图只看一轮。横轴是草稿长度。往右走，单轮耗时增加，中图接受率降低。左图 XSum 在三四个附近较低，HumanEval 在图示范围内还继续下降。因此三四个不是两条曲线共有的最优解。" /></figure>
+<span>左图看生成整段的时间，右图只看一轮 · speculative_sampling</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_10&amp;step=366" title="打开斯坦福可单步讲义的第 366 号事件（从 0 数）">Trace 366 · L535</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=EfM546A79aM&amp;t=4550" title="从 75:50 打开原片（新标签页，原站可能有声音）" aria-label="从 75:50 打开原片（新标签页，原站可能有声音）"><time>75:50</time></a> · 三条统计曲线</span></div></header>
 <div>
 <h4 id="lookahead-title">左图看生成整段的时间，右图只看一轮</h4>
 <p>横轴是草稿长度。往右走，单轮耗时增加，中图接受率降低。左图 XSum 在三四个附近较低，HumanEval 在图示范围内还继续下降。因此三四个不是两条曲线共有的最优解。</p>
@@ -1343,8 +1412,8 @@ GQA 是跨头共享，这里是跨层共享。那篇论文把能得到的折中�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="draft-models-trace" title="Trace 374 · 讲者略过的扩展，先辨认谁在产生候选"><img src="assets/slides.local/s374.webp" width="1620" height="670" alt="讲义事件 374，speculative_sampling 第 545 行。讲者略过的扩展，先辨认谁在产生候选。左上是较小模型逐个草拟，左下的 Medusa 画了多个预测头，右下 EAGLE 还接入了特征。这里是讲义列出的方向，不是说本堂课验证了这些训练方法，或它们有同样的速度和概率保证。" /></figure>
-<span>讲者略过的扩展，先辨认谁在产生候选 · speculative_sampling</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_10&amp;step=374" title="打开斯坦福可单步讲义的第 374 号事件（从 0 数）">Trace 374 · L545</a><span>预览约 <time class="recording">76:50</time> · 几种提议路径的图</span></div></header>
+<figure class="diagram" id="draft-models-trace" title="Trace 374 · 讲者略过的扩展，先辨认谁在产生候选"><img src="assets/trace/cs336-10-s374.webp" width="1620" height="670" alt="讲义事件 374，speculative_sampling 第 545 行。讲者略过的扩展，先辨认谁在产生候选。左上是较小模型逐个草拟，左下的 Medusa 画了多个预测头，右下 EAGLE 还接入了特征。这里是讲义列出的方向，不是说本堂课验证了这些训练方法，或它们有同样的速度和概率保证。" /></figure>
+<span>讲者略过的扩展，先辨认谁在产生候选 · speculative_sampling</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_10&amp;step=374" title="打开斯坦福可单步讲义的第 374 号事件（从 0 数）">Trace 374 · L545</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=EfM546A79aM&amp;t=4610" title="从 76:50 打开原片（新标签页，原站可能有声音）" aria-label="从 76:50 打开原片（新标签页，原站可能有声音）"><time>76:50</time></a> · 几种提议路径的图</span></div></header>
 <div>
 <h4 id="draft-models-title">讲者略过的扩展，先辨认谁在产生候选</h4>
 <p>左上是较小模型逐个草拟，左下的 Medusa 画了多个预测头，右下 EAGLE 还接入了特征。这里是讲义列出的方向，不是说本堂课验证了这些训练方法，或它们有同样的速度和概率保证。</p>
@@ -1367,8 +1436,8 @@ GQA 是跨头共享，这里是跨层共享。那篇论文把能得到的折中�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="continuous-trace" title="Trace 391 · 先看静态批次里谁提前结束了"><img src="assets/slides.local/s391.webp" width="1620" height="507" alt="讲义事件 391，continuous_batching 第 559 行。先看静态批次里谁提前结束了。黄色是已知输入，蓝色接着生成，红色标出各行结束。右边第三行到第 5 列已经结束，第二行要走到第 8 列。图画出了原来的空档，不是说图中已经有一条新请求填了进来。" /></figure>
-<span>先看静态批次里谁提前结束了 · continuous_batching</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_10&amp;step=391" title="打开斯坦福可单步讲义的第 391 号事件（从 0 数）">Trace 391 · L559</a><span>预览约 <time class="recording">77:50</time> · 四行长短不同的请求</span></div></header>
+<figure class="diagram" id="continuous-trace" title="Trace 391 · 先看静态批次里谁提前结束了"><img src="assets/trace/cs336-10-s391.webp" width="1620" height="507" alt="讲义事件 391，continuous_batching 第 559 行。先看静态批次里谁提前结束了。黄色是已知输入，蓝色接着生成，红色标出各行结束。右边第三行到第 5 列已经结束，第二行要走到第 8 列。图画出了原来的空档，不是说图中已经有一条新请求填了进来。" /></figure>
+<span>先看静态批次里谁提前结束了 · continuous_batching</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_10&amp;step=391" title="打开斯坦福可单步讲义的第 391 号事件（从 0 数）">Trace 391 · L559</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=EfM546A79aM&amp;t=4670" title="从 77:50 打开原片（新标签页，原站可能有声音）" aria-label="从 77:50 打开原片（新标签页，原站可能有声音）"><time>77:50</time></a> · 四行长短不同的请求</span></div></header>
 <div>
 <h4 id="continuous-title">先看静态批次里谁提前结束了</h4>
 <p>黄色是已知输入，蓝色接着生成，红色标出各行结束。右边第三行到第 5 列已经结束，第二行要走到第 8 列。图画出了原来的空档，不是说图中已经有一条新请求填了进来。</p>
@@ -1389,8 +1458,8 @@ GQA 是跨头共享，这里是跨层共享。那篇论文把能得到的折中�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="selective-trace" title="Trace 402 · 并成 17 行，不是让三个人互相读"><img src="assets/slides.local/s402.webp" width="1620" height="528" alt="讲义事件 402，continuous_batching 第 573 行。并成 17 行，不是让三个人互相读。3 加 9 加 5 得到 17，逐位置操作可以共用一张 17 行的输入。注意力要保留序列边界；可以让支持变长的实现一次处理多段，不能取消段间隔离。这里说的是不同长度的有效行，不代表逐词生成每轮要重送全部历史。" /></figure>
-<span>并成 17 行，不是让三个人互相读 · continuous_batching</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_10&amp;step=402" title="打开斯坦福可单步讲义的第 402 号事件（从 0 数）">Trace 402 · L573</a><span>预览约 <time class="recording">79:30</time> · 选择性批处理的尺寸例</span></div></header>
+<figure class="diagram" id="selective-trace" title="Trace 402 · 并成 17 行，不是让三个人互相读"><img src="assets/trace/cs336-10-s402.webp" width="1620" height="528" alt="讲义事件 402，continuous_batching 第 573 行。并成 17 行，不是让三个人互相读。3 加 9 加 5 得到 17，逐位置操作可以共用一张 17 行的输入。注意力要保留序列边界；可以让支持变长的实现一次处理多段，不能取消段间隔离。这里说的是不同长度的有效行，不代表逐词生成每轮要重送全部历史。" /></figure>
+<span>并成 17 行，不是让三个人互相读 · continuous_batching</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_10&amp;step=402" title="打开斯坦福可单步讲义的第 402 号事件（从 0 数）">Trace 402 · L573</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=EfM546A79aM&amp;t=4770" title="从 79:30 打开原片（新标签页，原站可能有声音）" aria-label="从 79:30 打开原片（新标签页，原站可能有声音）"><time>79:30</time></a> · 选择性批处理的尺寸例</span></div></header>
 <div>
 <h4 id="selective-title">并成 17 行，不是让三个人互相读</h4>
 <p>3 加 9 加 5 得到 17，逐位置操作可以共用一张 17 行的输入。注意力要保留序列边界；可以让支持变长的实现一次处理多段，不能取消段间隔离。这里说的是不同长度的有效行，不代表逐词生成每轮要重送全部历史。</p>
@@ -1413,8 +1482,8 @@ GQA 是跨头共享，这里是跨层共享。那篇论文把能得到的折中�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="frag-trace" title="Trace 410 · 白缝、以后会写的格、到结束仍没用的格"><img src="assets/slides.local/s410.webp" width="1620" height="416" alt="讲义事件 410，paged_attention 第 582 行。白缝、以后会写的格、到结束仍没用的格。图中两块示例的上限分别为 2,048 和 512，不是口头举的 1,024。讲义图把请求内部再细分：后来会用的叫预留，到结束也没用的才是内部碎片。夹在请求之间的是外部碎片。" /></figure>
-<span>白缝、以后会写的格、到结束仍没用的格 · paged_attention</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_10&amp;step=410" title="打开斯坦福可单步讲义的第 410 号事件（从 0 数）">Trace 410 · L582</a><span>预览约 <time class="recording">80:20</time> · 两段预留和中间空隙</span></div></header>
+<figure class="diagram" id="frag-trace" title="Trace 410 · 白缝、以后会写的格、到结束仍没用的格"><img src="assets/trace/cs336-10-s410.webp" width="1620" height="416" alt="讲义事件 410，paged_attention 第 582 行。白缝、以后会写的格、到结束仍没用的格。图中两块示例的上限分别为 2,048 和 512，不是口头举的 1,024。讲义图把请求内部再细分：后来会用的叫预留，到结束也没用的才是内部碎片。夹在请求之间的是外部碎片。" /></figure>
+<span>白缝、以后会写的格、到结束仍没用的格 · paged_attention</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_10&amp;step=410" title="打开斯坦福可单步讲义的第 410 号事件（从 0 数）">Trace 410 · L582</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=EfM546A79aM&amp;t=4820" title="从 80:20 打开原片（新标签页，原站可能有声音）" aria-label="从 80:20 打开原片（新标签页，原站可能有声音）"><time>80:20</time></a> · 两段预留和中间空隙</span></div></header>
 <div>
 <h4 id="frag-title">白缝、以后会写的格、到结束仍没用的格</h4>
 <p>图中两块示例的上限分别为 2,048 和 512，不是口头举的 1,024。讲义图把请求内部再细分：后来会用的叫预留，到结束也没用的才是内部碎片。夹在请求之间的是外部碎片。</p>
@@ -1431,8 +1500,8 @@ GQA 是跨头共享，这里是跨层共享。那篇论文把能得到的折中�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="paging-trace" title="Trace 416 · 中间那一块并不是序列的开头"><img src="assets/slides.local/s416.webp" width="1620" height="853" alt="讲义事件 416，paged_attention 第 589 行。中间那一块并不是序列的开头。按逻辑顺序找第 0、1、2 块：前四个词在底下，接着四个在上面，最后两个在中间。查询 forth 要访问所有有效位置，不能把尾部两个空格当成词。这里沿用图里按词示意的切法。" /></figure>
-<span>中间那一块并不是序列的开头 · paged_attention</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_10&amp;step=416" title="打开斯坦福可单步讲义的第 416 号事件（从 0 数）">Trace 416 · L589</a><span>预览约 <time class="recording">81:20</time> · 查询和三个分散的块</span></div></header>
+<figure class="diagram" id="paging-trace" title="Trace 416 · 中间那一块并不是序列的开头"><img src="assets/trace/cs336-10-s416.webp" width="1620" height="853" alt="讲义事件 416，paged_attention 第 589 行。中间那一块并不是序列的开头。按逻辑顺序找第 0、1、2 块：前四个词在底下，接着四个在上面，最后两个在中间。查询 forth 要访问所有有效位置，不能把尾部两个空格当成词。这里沿用图里按词示意的切法。" /></figure>
+<span>中间那一块并不是序列的开头 · paged_attention</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_10&amp;step=416" title="打开斯坦福可单步讲义的第 416 号事件（从 0 数）">Trace 416 · L589</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=EfM546A79aM&amp;t=4880" title="从 81:20 打开原片（新标签页，原站可能有声音）" aria-label="从 81:20 打开原片（新标签页，原站可能有声音）"><time>81:20</time></a> · 查询和三个分散的块</span></div></header>
 <div>
 <h4 id="paging-title">中间那一块并不是序列的开头</h4>
 <p>按逻辑顺序找第 0、1、2 块：前四个词在底下，接着四个在上面，最后两个在中间。查询 forth 要访问所有有效位置，不能把尾部两个空格当成词。这里沿用图里按词示意的切法。</p>
@@ -1449,8 +1518,8 @@ GQA 是跨头共享，这里是跨层共享。那篇论文把能得到的折中�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="pool-trace" title="Trace 418 · 先看黄色请求，再看绿色请求"><img src="assets/slides.local/s418.webp" width="1620" height="824" alt="讲义事件 418，paged_attention 第 592 行。先看黄色请求，再看绿色请求。黄色 A 按顺序找 7、1、3；绿色 B 找 5、2。它们共用池子，但这里没有一个物理块同时属于两条请求。到后面两张表指向同一个块，才真正省去了一份前缀副本。" /></figure>
-<span>先看黄色请求，再看绿色请求 · paged_attention</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_10&amp;step=418" title="打开斯坦福可单步讲义的第 418 号事件（从 0 数）">Trace 418 · L592</a><span>预览约 <time class="recording">81:50</time> · 两张逻辑表夹着物理块池</span></div></header>
+<figure class="diagram" id="pool-trace" title="Trace 418 · 先看黄色请求，再看绿色请求"><img src="assets/trace/cs336-10-s418.webp" width="1620" height="824" alt="讲义事件 418，paged_attention 第 592 行。先看黄色请求，再看绿色请求。黄色 A 按顺序找 7、1、3；绿色 B 找 5、2。它们共用池子，但这里没有一个物理块同时属于两条请求。到后面两张表指向同一个块，才真正省去了一份前缀副本。" /></figure>
+<span>先看黄色请求，再看绿色请求 · paged_attention</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_10&amp;step=418" title="打开斯坦福可单步讲义的第 418 号事件（从 0 数）">Trace 418 · L592</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=EfM546A79aM&amp;t=4910" title="从 81:50 打开原片（新标签页，原站可能有声音）" aria-label="从 81:50 打开原片（新标签页，原站可能有声音）"><time>81:50</time></a> · 两张逻辑表夹着物理块池</span></div></header>
 <div>
 <h4 id="pool-title">先看黄色请求，再看绿色请求</h4>
 <p>黄色 A 按顺序找 7、1、3；绿色 B 找 5、2。它们共用池子，但这里没有一个物理块同时属于两条请求。到后面两张表指向同一个块，才真正省去了一份前缀副本。</p>
@@ -1467,8 +1536,8 @@ GQA 是跨头共享，这里是跨层共享。那篇论文把能得到的折中�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="prefix-trace" title="Trace 420 · 上面相同的指令和示例可共享，下面各算各的"><img src="assets/slides.local/s420.webp" width="1620" height="761" alt="讲义事件 420，paged_attention 第 595 行。上面相同的指令和示例可共享，下面各算各的。对照两列的颜色。上方是任务前缀，下面才是本次输入与输出。只有前缀的计算条件相同，才可以沿用它的状态；不能只看后面碰巧又出现了同一个词。" /></figure>
-<span>上面相同的指令和示例可共享，下面各算各的 · paged_attention</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_10&amp;step=420" title="打开斯坦福可单步讲义的第 420 号事件（从 0 数）">Trace 420 · L595</a><span>预览约 <time class="recording">82:20</time> · 两份任务的相同前段</span></div></header>
+<figure class="diagram" id="prefix-trace" title="Trace 420 · 上面相同的指令和示例可共享，下面各算各的"><img src="assets/trace/cs336-10-s420.webp" width="1620" height="761" alt="讲义事件 420，paged_attention 第 595 行。上面相同的指令和示例可共享，下面各算各的。对照两列的颜色。上方是任务前缀，下面才是本次输入与输出。只有前缀的计算条件相同，才可以沿用它的状态；不能只看后面碰巧又出现了同一个词。" /></figure>
+<span>上面相同的指令和示例可共享，下面各算各的 · paged_attention</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_10&amp;step=420" title="打开斯坦福可单步讲义的第 420 号事件（从 0 数）">Trace 420 · L595</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=EfM546A79aM&amp;t=4940" title="从 82:20 打开原片（新标签页，原站可能有声音）" aria-label="从 82:20 打开原片（新标签页，原站可能有声音）"><time>82:20</time></a> · 两份任务的相同前段</span></div></header>
 <div>
 <h4 id="prefix-title">上面相同的指令和示例可共享，下面各算各的</h4>
 <p>对照两列的颜色。上方是任务前缀，下面才是本次输入与输出。只有前缀的计算条件相同，才可以沿用它的状态；不能只看后面碰巧又出现了同一个词。</p>
@@ -1487,8 +1556,8 @@ GQA 是跨头共享，这里是跨层共享。那篇论文把能得到的折中�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="fork-trace" title="Trace 424 · 被复制的是块 1，块 7 不动"><img src="assets/slides.local/s424.webp" width="1620" height="854" alt="讲义事件 424，paged_attention 第 600 行。被复制的是块 1，块 7 不动。A1 要往共享尾部写，先申请物理块 3，从块 1 复制已有内容，改掉 A1 的映射。块 1 的引用数从 2 降至 1。A1 的新词进 3，A2 的新词留在 1。分支写入前就要保证独占，不能先互相覆盖再拆。" /></figure>
-<span>被复制的是块 1，块 7 不动 · paged_attention</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_10&amp;step=424" title="打开斯坦福可单步讲义的第 424 号事件（从 0 数）">Trace 424 · L600</a><span>预览约 <time class="recording">83:10</time> · 两条分支与红色复制箭头</span></div></header>
+<figure class="diagram" id="fork-trace" title="Trace 424 · 被复制的是块 1，块 7 不动"><img src="assets/trace/cs336-10-s424.webp" width="1620" height="854" alt="讲义事件 424，paged_attention 第 600 行。被复制的是块 1，块 7 不动。A1 要往共享尾部写，先申请物理块 3，从块 1 复制已有内容，改掉 A1 的映射。块 1 的引用数从 2 降至 1。A1 的新词进 3，A2 的新词留在 1。分支写入前就要保证独占，不能先互相覆盖再拆。" /></figure>
+<span>被复制的是块 1，块 7 不动 · paged_attention</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_10&amp;step=424" title="打开斯坦福可单步讲义的第 424 号事件（从 0 数）">Trace 424 · L600</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=EfM546A79aM&amp;t=4990" title="从 83:10 打开原片（新标签页，原站可能有声音）" aria-label="从 83:10 打开原片（新标签页，原站可能有声音）"><time>83:10</time></a> · 两条分支与红色复制箭头</span></div></header>
 <div>
 <h4 id="fork-title">被复制的是块 1，块 7 不动</h4>
 <p>A1 要往共享尾部写，先申请物理块 3，从块 1 复制已有内容，改掉 A1 的映射。块 1 的引用数从 2 降至 1。A1 的新词进 3，A2 的新词留在 1。分支写入前就要保证独占，不能先互相覆盖再拆。</p>
@@ -1511,8 +1580,8 @@ GQA 是跨头共享，这里是跨层共享。那篇论文把能得到的折中�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="outlook-trace" title="Trace 436 · 每一种节省都要问省的是哪一步"><img src="assets/slides.local/s436.webp" width="1620" height="582" alt="讲义事件 436，main 第 60 行。每一种节省都要问省的是哪一步。分页省预留和重复副本，投机采样争取少走几轮昂贵的串行生成。后者还可能多用一套草稿模型的状态。不能把课堂总括理解成每一种都减少了 KV 的字节数。" /></figure>
-<span>每一种节省都要问省的是哪一步 · main</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_10&amp;step=436" title="打开斯坦福可单步讲义的第 436 号事件（从 0 数）">Trace 436 · L60</a><span>预览约 <time class="recording">85:00</time> · 讲义最后的五项小结</span></div></header>
+<figure class="diagram" id="outlook-trace" title="Trace 436 · 每一种节省都要问省的是哪一步"><img src="assets/trace/cs336-10-s436.webp" width="1620" height="582" alt="讲义事件 436，main 第 60 行。每一种节省都要问省的是哪一步。分页省预留和重复副本，投机采样争取少走几轮昂贵的串行生成。后者还可能多用一套草稿模型的状态。不能把课堂总括理解成每一种都减少了 KV 的字节数。" /></figure>
+<span>每一种节省都要问省的是哪一步 · main</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_10&amp;step=436" title="打开斯坦福可单步讲义的第 436 号事件（从 0 数）">Trace 436 · L60</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=EfM546A79aM&amp;t=5100" title="从 85:00 打开原片（新标签页，原站可能有声音）" aria-label="从 85:00 打开原片（新标签页，原站可能有声音）"><time>85:00</time></a> · 讲义最后的五项小结</span></div></header>
 <div>
 <h4 id="outlook-title">每一种节省都要问省的是哪一步</h4>
 <p>分页省预留和重复副本，投机采样争取少走几轮昂贵的串行生成。后者还可能多用一套草稿模型的状态。不能把课堂总括理解成每一种都减少了 KV 的字节数。</p>
@@ -1596,5 +1665,5 @@ GQA 是跨头共享，这里是跨层共享。那篇论文把能得到的折中�
 - Percy Liang，Stanford CS336 Spring 2026，第 10 讲 *Inference*，日程 2026-04-29。Stanford Online 于 2026-05-11 发布，EfM546A79aM，85:30。按该片 en-US 字幕的 1,509 条非空记录整理可辨讲解、演示与问答，合并口头重复；平台列为非自动字幕，不保证逐句准确。没有独立核音。
 - [学校可单步讲义](https://cs336.stanford.edu/lectures/?trace=lecture_10)对应[固定源码](https://github.com/stanford-cs336/lectures/blob/de53a9f979a6ee35f7d13a5e1aadee5ea1afc58e/lecture_10.py)及[保存的 437 个事件](https://github.com/stanford-cs336/lectures/blob/de53a9f979a6ee35f7d13a5e1aadee5ea1afc58e/var/traces/lecture_10.json)，编号 0 至 436。卡片摘排与讲述相关的局部；同一张图回看时不重复。省略号跳过中间行，代码、变量与表内测量分别是讲义内容、公式求值与所引工作的报告，不是本页重跑的结果。
 - [4 月 29 日版](https://github.com/stanford-cs336/lectures/blob/060680c053d3988d47d677ea973832843f3cd3a1/lecture_10.py#L114)和[5 月 2 日修订](https://github.com/stanford-cs336/lectures/commit/923e7b0825912a12c4c65cb9222fcb42ac9a8198)：第 48 号事件从 G 组改成 K 组，第 12 号事件换了 DeepSeek-V4 资料链接的表示。9 月 12 日固定快照保留这两处修订，不等同于上课的屏幕。第 243 号事件与延迟结果的矛盾仍在。
-- 图下时间来自本片官方预览，每 10 秒抽一张，从 00:00 到 85:20。抽样只定位可见区域，不能保证能读清每个值、复原首次出现时刻或证明全程没有切镜。73 分钟处按课堂放映与字幕描述，不嵌入演示片。讲义引用的 Scaling Book 图、论文表及第三方例图归各自权利人，未核实公开复制许可，不随公开版分发。没有本地图时，可按图下的事件入口、短标题和译注继续阅读。
+- “预览约”取自本片官方预览，每 10 秒抽一张，从 00:00 到 85:20。抽样只定位可见区域，不能保证能读清每个值、复原首次出现时刻或证明全程没有切镜。课堂截图取自 Stanford Online 本讲原片，73 分钟处只截取演示的不同状态，不嵌入演示片。讲义引用的 Scaling Book 图、论文表及第三方例图归各自权利人。
 - [本讲笔记](#/c/stanford-cs336-2026/lec/lec10?v=notes)把用户时钟和显存读量分开计算；[PagedAttention 指定章节中译与图解](#/c/stanford-cs336-2026/lec/lec10?v=materials)单独讨论论文的算法及实验，不是课堂逐字记录。

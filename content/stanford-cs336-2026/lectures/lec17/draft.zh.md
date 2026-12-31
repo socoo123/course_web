@@ -1,8 +1,8 @@
 ---
 source: Percy Liang · Stanford CS336 · Spring 2026 · Lecture 17: Alignment - Multimodality · 5 月 27 日
 video: Stanford Online · 26FtD08ZpOU · 77:39
-license: 课堂按时间顺序自主译述，非逐字翻译。录像、字幕和课件未核实公开转载许可；英文原件仅供本地对照。
-status: 按英文字幕定位讲述，按原站十秒间隔预览辨认画面；未核音。片头、片尾、较长字幕空隙和缺词见末节。
+license: 中文为课堂译述，非逐字翻译。录像与字幕来自 Stanford Online；课程讲义和所引图表归各自权利人。
+status: 按英文字幕定位讲述，用十秒预览定位并对照原片截图；未核音。片头、片尾、较长字幕空隙和缺词见末节。
 ---
 
 # 把图像送进语言模型以后 · 逐段整理译稿
@@ -16,9 +16,8 @@ main > .max-w-prose:has(.rag-ppt) {max-width:54rem}
 .reading .rag-pair .study-figure {margin:0}
 .reading .rag-pair .figure-open img {width:100%; height:auto; max-height:none; border:1px solid rgb(var(--line)); border-radius:6px}
 .rag-pair .figure-open:focus-visible {outline:2px solid rgb(var(--course)); outline-offset:3px}
-.rag-pair .figure-open > span, .rag-pair .study-figure:has(img[src^="assets/slides.local/"]) {display:none}
-.rag-pair header:has(.figure-open img:not([src^="assets/slides.local/"])) > span {display:none}
-.rag-pair header:has(.figure-open img:not([src^="assets/slides.local/"])) > div::after {content:"点图放大"; margin-left:auto; color:rgb(var(--course))}
+.rag-pair .figure-open > span, .rag-pair header:has(.figure-open) > span {display:none}
+.rag-pair header:has(.figure-open) > div::after {content:"点图放大"; margin-left:auto; color:rgb(var(--course))}
 .reading .rag-pair > div,
 .reading .rag-ppt .slide-copy > :not(.rag-pair) {margin-block:0; padding:.45em 1em; border-inline-start:3px solid rgb(var(--course) / .6); background:rgb(var(--course) / .05)}
 .reading .rag-pair > div {padding-top:.75em}
@@ -35,7 +34,7 @@ main > .max-w-prose:has(.rag-ppt) {max-width:54rem}
 
 本来我还想接着讲强化学习。不过我只剩这一次给大家上课的机会了。看看现在几乎所有主流模型，如果这门课完全不谈多模态，总觉得缺了一块。今天就换个题目，做一次多模态模型的概览。真要展开，够单独开一门课；我们看看这一讲能走多远。
 
-> **读图**　正文沿讲述顺序整理；图下竖线内是编者读图提示。讲义是程序逐步展开的，点 step 能回到官方讲义的对应位置，编号从 0 起。图是讲义插图或按事件重排的局部文字，不是课堂截图。小节时间指讲述；“预览约”只指在那个抽样时刻见到相应画面，不是切换时刻。
+> **读图**　正文沿讲述顺序整理；图下竖线内是编者读图提示。讲义是程序逐步展开的，点 step 能回到官方讲义的对应位置，编号从 0 起。讲义图是原插图或按事件重排的局部文字；47:00 的课堂截图保留了投影漏掉特殊标记的样子。小节时间指讲述；“预览约”只指在那个抽样时刻见到相应画面，不是切换时刻。
 
 </section>
 
@@ -47,8 +46,8 @@ main > .max-w-prose:has(.rag-ppt) {max-width:54rem}
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="modal-trace" title="讲义插图 · step 5 · 四种东西，两种方向"><img src="assets/slides.local/s005.webp" width="1596" height="1152" alt="讲义插图 · main 第 9 行 · 四种东西，两种方向。左上是句子，右上是照片，下面是音频和视频。先别急着把它们压成同一格式：能拿哪几样来提问，与能产出哪几样，是两张不同的清单。" /></figure>
-<span>四种东西，两种方向 · main</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_17&amp;step=5" title="在斯坦福讲义中查看 step 5，编号从 0 起">step 5 · L9</a><span>预览约 <time class="recording">01:00</time> · 四种模态同屏</span></div></header>
+<figure class="diagram" id="modal-trace" title="讲义插图 · step 5 · 四种东西，两种方向"><img src="assets/trace/cs336-17-s005.webp" width="1596" height="1152" alt="讲义插图 · main 第 9 行 · 四种东西，两种方向。左上是句子，右上是照片，下面是音频和视频。先别急着把它们压成同一格式：能拿哪几样来提问，与能产出哪几样，是两张不同的清单。" /></figure>
+<span>四种东西，两种方向 · main</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_17&amp;step=5" title="在斯坦福讲义中查看 step 5，编号从 0 起">step 5 · L9</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=26FtD08ZpOU&amp;t=60" title="从 01:00 打开原片（新标签页，原站可能有声音）" aria-label="从 01:00 打开原片（新标签页，原站可能有声音）"><time>01:00</time></a> · 四种模态同屏</span></div></header>
 <div>
 <h4 id="modal-title">四种东西，两种方向</h4>
 <p>左上是句子，右上是照片，下面是音频和视频。先别急着把它们压成同一格式：能拿哪几样来提问，与能产出哪几样，是两张不同的清单。</p>
@@ -71,8 +70,8 @@ Transformer 原先为文字而设计，说的是 token 这种语言：收进一�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="units-trace" title="讲义选段 · step 11 · 先决定一格装什么"><img src="assets/slides.local/s011.webp" width="1728" height="522" alt="讲义选段 · main 第 17 行 · 先决定一格装什么。文字查表后得到向量。非文字也可以直接提供向量；下游能读这种输入，并不表示它已经学会反过来画出像素。" /></figure>
-<span>先决定一格装什么 · main</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_17&amp;step=11" title="在斯坦福讲义中查看 step 11，编号从 0 起">step 11 · L17</a><span>预览约 <time class="recording">02:40</time> · 连续与离散词元一行</span></div></header>
+<figure class="diagram" id="units-trace" title="讲义选段 · step 11 · 先决定一格装什么"><img src="assets/trace/cs336-17-s011.webp" width="1728" height="522" alt="讲义选段 · main 第 17 行 · 先决定一格装什么。文字查表后得到向量。非文字也可以直接提供向量；下游能读这种输入，并不表示它已经学会反过来画出像素。" /></figure>
+<span>先决定一格装什么 · main</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_17&amp;step=11" title="在斯坦福讲义中查看 step 11，编号从 0 起">step 11 · L17</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=26FtD08ZpOU&amp;t=160" title="从 02:40 打开原片（新标签页，原站可能有声音）" aria-label="从 02:40 打开原片（新标签页，原站可能有声音）"><time>02:40</time></a> · 连续与离散词元一行</span></div></header>
 <div>
 <h4 id="units-title">先决定一格装什么</h4>
 <p>文字查表后得到向量。非文字也可以直接提供向量；下游能读这种输入，并不表示它已经学会反过来画出像素。</p>
@@ -89,8 +88,8 @@ Transformer 原先为文字而设计，说的是 token 这种语言：收进一�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="in-out-trace" title="讲义选段 · step 17 · 输入与输出分开问"><img src="assets/slides.local/s017.webp" width="1728" height="306" alt="讲义选段 · main 第 24 行 · 输入与输出分开问。一条路把图像送进去供理解，另一条路把模型的输出还原成声音或图像。前一条路通了，后一条路未必通。" /></figure>
-<span>输入与输出分开问 · main</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_17&amp;step=17" title="在斯坦福讲义中查看 step 17，编号从 0 起">step 17 · L24</a><span>预览约 <time class="recording">04:10</time> · 第二个问题已展开</span></div></header>
+<figure class="diagram" id="in-out-trace" title="讲义选段 · step 17 · 输入与输出分开问"><img src="assets/trace/cs336-17-s017.webp" width="1728" height="306" alt="讲义选段 · main 第 24 行 · 输入与输出分开问。一条路把图像送进去供理解，另一条路把模型的输出还原成声音或图像。前一条路通了，后一条路未必通。" /></figure>
+<span>输入与输出分开问 · main</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_17&amp;step=17" title="在斯坦福讲义中查看 step 17，编号从 0 起">step 17 · L24</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=26FtD08ZpOU&amp;t=250" title="从 04:10 打开原片（新标签页，原站可能有声音）" aria-label="从 04:10 打开原片（新标签页，原站可能有声音）"><time>04:10</time></a> · 第二个问题已展开</span></div></header>
 <div>
 <h4 id="in-out-title">输入与输出分开问</h4>
 <p>一条路把图像送进去供理解，另一条路把模型的输出还原成声音或图像。前一条路通了，后一条路未必通。</p>
@@ -113,8 +112,8 @@ Transformer 原先为文字而设计，说的是 token 这种语言：收进一�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="web-pairs-trace" title="讲义选段 · step 23 · 网页上已有的配对能不能用？"><img src="assets/slides.local/s023.webp" width="1728" height="414" alt="讲义选段 · clip 第 53 行 · 网页上已有的配对能不能用？。原来的分类任务需要先整理出类别标签；换成图文对以后，图片旁边那段文字就可能提供学习信号。它不一定是干净的类别名。" /></figure>
-<span>网页上已有的配对能不能用？ · clip</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_17&amp;step=23" title="在斯坦福讲义中查看 step 23，编号从 0 起">step 23 · L53</a><span>预览约 <time class="recording">05:30</time> · 从有标注的照片转向图文对</span></div></header>
+<figure class="diagram" id="web-pairs-trace" title="讲义选段 · step 23 · 网页上已有的配对能不能用？"><img src="assets/trace/cs336-17-s023.webp" width="1728" height="414" alt="讲义选段 · clip 第 53 行 · 网页上已有的配对能不能用？。原来的分类任务需要先整理出类别标签；换成图文对以后，图片旁边那段文字就可能提供学习信号。它不一定是干净的类别名。" /></figure>
+<span>网页上已有的配对能不能用？ · clip</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_17&amp;step=23" title="在斯坦福讲义中查看 step 23，编号从 0 起">step 23 · L53</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=26FtD08ZpOU&amp;t=330" title="从 05:30 打开原片（新标签页，原站可能有声音）" aria-label="从 05:30 打开原片（新标签页，原站可能有声音）"><time>05:30</time></a> · 从有标注的照片转向图文对</span></div></header>
 <div>
 <h4 id="web-pairs-title">网页上已有的配对能不能用？</h4>
 <p>原来的分类任务需要先整理出类别标签；换成图文对以后，图片旁边那段文字就可能提供学习信号。它不一定是干净的类别名。</p>
@@ -133,8 +132,8 @@ OpenAI 的研究者想问的是：网上现成的图片和配文那么多，能�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="clip-pairs-trace" title="讲义插图 · step 24 · 先只看左半张图"><img src="assets/slides.local/s024.webp" width="2133" height="888" alt="讲义插图 · clip 第 54 行 · 先只看左半张图。沿绿色的图像行往右，能和紫色的每一段文字碰一次；沿文字列往下也一样。浅蓝对角格记录原本的配对。右上是构造类别，右下才是一张新照片的预测。" /></figure>
-<span>先只看左半张图 · clip</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_17&amp;step=24" title="在斯坦福讲义中查看 step 24，编号从 0 起">step 24 · L54</a><span>预览约 <time class="recording">06:20</time> · 双塔矩阵与右侧分类图</span></div></header>
+<figure class="diagram" id="clip-pairs-trace" title="讲义插图 · step 24 · 先只看左半张图"><img src="assets/trace/cs336-17-s024.webp" width="2133" height="888" alt="讲义插图 · clip 第 54 行 · 先只看左半张图。沿绿色的图像行往右，能和紫色的每一段文字碰一次；沿文字列往下也一样。浅蓝对角格记录原本的配对。右上是构造类别，右下才是一张新照片的预测。" /></figure>
+<span>先只看左半张图 · clip</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_17&amp;step=24" title="在斯坦福讲义中查看 step 24，编号从 0 起">step 24 · L54</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=26FtD08ZpOU&amp;t=380" title="从 06:20 打开原片（新标签页，原站可能有声音）" aria-label="从 06:20 打开原片（新标签页，原站可能有声音）"><time>06:20</time></a> · 双塔矩阵与右侧分类图</span></div></header>
 <div>
 <h4 id="clip-pairs-title">先只看左半张图</h4>
 <p>沿绿色的图像行往右，能和紫色的每一段文字碰一次；沿文字列往下也一样。浅蓝对角格记录原本的配对。右上是构造类别，右下才是一张新照片的预测。</p>
@@ -153,8 +152,8 @@ OpenAI 的研究者想问的是：网上现成的图片和配文那么多，能�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="clip-matrix-trace" title="讲义插图 · step 30 · 两条投影先各走一步，再相乘"><img src="assets/slides.local/s030.webp" width="1190" height="1058" alt="讲义插图 · clip 第 61 行 · 两条投影先各走一步，再相乘。图像、文字塔原本可以分别输出 dᵢ、dₜ 个分量。各乘自己的投影矩阵，才同为每行 dₑ 个分量；逐行归一化后，图像表乘文字表的转置，再乘 exp(t)。同一个分数表，沿两轴分别算交叉熵再平均。" /></figure>
-<span>两条投影先各走一步，再相乘 · clip</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_17&amp;step=30" title="在斯坦福讲义中查看 step 30，编号从 0 起">step 30 · L61</a><span>预览约 <time class="recording">07:50</time> · 两次交叉熵的伪代码</span></div></header>
+<figure class="diagram" id="clip-matrix-trace" title="讲义插图 · step 30 · 两条投影先各走一步，再相乘"><img src="assets/trace/cs336-17-s030.webp" width="1190" height="1058" alt="讲义插图 · clip 第 61 行 · 两条投影先各走一步，再相乘。图像、文字塔原本可以分别输出 dᵢ、dₜ 个分量。各乘自己的投影矩阵，才同为每行 dₑ 个分量；逐行归一化后，图像表乘文字表的转置，再乘 exp(t)。同一个分数表，沿两轴分别算交叉熵再平均。" /></figure>
+<span>两条投影先各走一步，再相乘 · clip</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_17&amp;step=30" title="在斯坦福讲义中查看 step 30，编号从 0 起">step 30 · L61</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=26FtD08ZpOU&amp;t=470" title="从 07:50 打开原片（新标签页，原站可能有声音）" aria-label="从 07:50 打开原片（新标签页，原站可能有声音）"><time>07:50</time></a> · 两次交叉熵的伪代码</span></div></header>
 <div>
 <h4 id="clip-matrix-title">两条投影先各走一步，再相乘</h4>
 <p>图像、文字塔原本可以分别输出 dᵢ、dₜ 个分量。各乘自己的投影矩阵，才同为每行 dₑ 个分量；逐行归一化后，图像表乘文字表的转置，再乘 exp(t)。同一个分数表，沿两轴分别算交叉熵再平均。</p>
@@ -173,8 +172,8 @@ OpenAI 的研究者想问的是：网上现成的图片和配文那么多，能�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="web-data-trace" title="讲义选段 · step 35 · 先筛配对，再训练下一个模型"><img src="assets/slides.local/s035.webp" width="1728" height="468" alt="讲义选段 · clip 第 67 行 · 先筛配对，再训练下一个模型。讲义列出约 50 万个查询、四亿对成品。原论文说每个查询至多收两万对，并非每个都凑足两万。OpenCLIP 这一行说的是另一条数据路径。" /></figure>
-<span>先筛配对，再训练下一个模型 · clip</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_17&amp;step=35" title="在斯坦福讲义中查看 step 35，编号从 0 起">step 35 · L67</a><span>预览约 <time class="recording">09:10</time> · OpenCLIP 与 LAION 一行</span></div></header>
+<figure class="diagram" id="web-data-trace" title="讲义选段 · step 35 · 先筛配对，再训练下一个模型"><img src="assets/trace/cs336-17-s035.webp" width="1728" height="468" alt="讲义选段 · clip 第 67 行 · 先筛配对，再训练下一个模型。讲义列出约 50 万个查询、四亿对成品。原论文说每个查询至多收两万对，并非每个都凑足两万。OpenCLIP 这一行说的是另一条数据路径。" /></figure>
+<span>先筛配对，再训练下一个模型 · clip</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_17&amp;step=35" title="在斯坦福讲义中查看 step 35，编号从 0 起">step 35 · L67</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=26FtD08ZpOU&amp;t=550" title="从 09:10 打开原片（新标签页，原站可能有声音）" aria-label="从 09:10 打开原片（新标签页，原站可能有声音）"><time>09:10</time></a> · OpenCLIP 与 LAION 一行</span></div></header>
 <div>
 <h4 id="web-data-title">先筛配对，再训练下一个模型</h4>
 <p>讲义列出约 50 万个查询、四亿对成品。原论文说每个查询至多收两万对，并非每个都凑足两万。OpenCLIP 这一行说的是另一条数据路径。</p>
@@ -193,8 +192,8 @@ OpenAI 的研究者想问的是：网上现成的图片和配文那么多，能�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="crop-trace" title="讲义选段 · step 39 · 缩短边不等于拉成方形"><img src="assets/slides.local/s039.webp" width="1728" height="360" alt="讲义选段 · clip 第 72 行 · 缩短边不等于拉成方形。先按比例用双三次插值缩放，长边仍可能超出方框。第二步才丢掉长边两端。若目标是边角的小字，第二步可能直接拿走答案。" /></figure>
-<span>缩短边不等于拉成方形 · clip</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_17&amp;step=39" title="在斯坦福讲义中查看 step 39，编号从 0 起">step 39 · L72</a><span>预览约 <time class="recording">10:30</time> · 中心裁成方图</span></div></header>
+<figure class="diagram" id="crop-trace" title="讲义选段 · step 39 · 缩短边不等于拉成方形"><img src="assets/trace/cs336-17-s039.webp" width="1728" height="360" alt="讲义选段 · clip 第 72 行 · 缩短边不等于拉成方形。先按比例用双三次插值缩放，长边仍可能超出方框。第二步才丢掉长边两端。若目标是边角的小字，第二步可能直接拿走答案。" /></figure>
+<span>缩短边不等于拉成方形 · clip</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_17&amp;step=39" title="在斯坦福讲义中查看 step 39，编号从 0 起">step 39 · L72</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=26FtD08ZpOU&amp;t=630" title="从 10:30 打开原片（新标签页，原站可能有声音）" aria-label="从 10:30 打开原片（新标签页，原站可能有声音）"><time>10:30</time></a> · 中心裁成方图</span></div></header>
 <div>
 <h4 id="crop-title">缩短边不等于拉成方形</h4>
 <p>先按比例用双三次插值缩放，长边仍可能超出方框。第二步才丢掉长边两端。若目标是边角的小字，第二步可能直接拿走答案。</p>
@@ -229,8 +228,8 @@ CLIP 试过不同的视觉编码器，有 ResNet，也有当时刚出现的视�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="patches-trace" title="讲义插图 · step 42 · 从底部那一排小图往上看"><img src="assets/slides.local/s042.webp" width="1618" height="1023" alt="讲义插图 · clip 第 76 行 · 从底部那一排小图往上看。图里九个图块展平后分别做线性变换，加上位置；最左还有一个单独的分类位置。右边展开的是反复堆叠的编码层。九块只是画法，不是 L/14 的网格大小。" /></figure>
-<span>从底部那一排小图往上看 · clip</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_17&amp;step=42" title="在斯坦福讲义中查看 step 42，编号从 0 起">step 42 · L76</a><span>预览约 <time class="recording">13:20</time> · ViT 左边切图、右边展开一层</span></div></header>
+<figure class="diagram" id="patches-trace" title="讲义插图 · step 42 · 从底部那一排小图往上看"><img src="assets/trace/cs336-17-s042.webp" width="1618" height="1023" alt="讲义插图 · clip 第 76 行 · 从底部那一排小图往上看。图里九个图块展平后分别做线性变换，加上位置；最左还有一个单独的分类位置。右边展开的是反复堆叠的编码层。九块只是画法，不是 L/14 的网格大小。" /></figure>
+<span>从底部那一排小图往上看 · clip</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_17&amp;step=42" title="在斯坦福讲义中查看 step 42，编号从 0 起">step 42 · L76</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=26FtD08ZpOU&amp;t=800" title="从 13:20 打开原片（新标签页，原站可能有声音）" aria-label="从 13:20 打开原片（新标签页，原站可能有声音）"><time>13:20</time></a> · ViT 左边切图、右边展开一层</span></div></header>
 <div>
 <h4 id="patches-title">从底部那一排小图往上看</h4>
 <p>图里九个图块展平后分别做线性变换，加上位置；最左还有一个单独的分类位置。右边展开的是反复堆叠的编码层。九块只是画法，不是 L/14 的网格大小。</p>
@@ -249,8 +248,8 @@ CLIP 试过不同的视觉编码器，有 ResNet，也有当时刚出现的视�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="pool-trace" title="讲义选段 · step 43 · 不要把相邻两行拼成同一种架构"><img src="assets/slides.local/s043.webp" width="1728" height="306" alt="讲义选段 · clip 第 77 行 · 不要把相邻两行拼成同一种架构。第一行说的是用全局平均构造查询，第二行点出表现好的 ViT-L/14。按 CLIP 原文 §2.4，前一项是修改版 ResNet 的读出办法，并非前图中所有 ViT 的步骤。" /></figure>
-<span>不要把相邻两行拼成同一种架构 · clip</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_17&amp;step=43" title="在斯坦福讲义中查看 step 43，编号从 0 起">step 43 · L77</a><span>预览约 <time class="recording">14:20</time> · 平均查询与注意力池化一行</span></div></header>
+<figure class="diagram" id="pool-trace" title="讲义选段 · step 43 · 不要把相邻两行拼成同一种架构"><img src="assets/trace/cs336-17-s043.webp" width="1728" height="306" alt="讲义选段 · clip 第 77 行 · 不要把相邻两行拼成同一种架构。第一行说的是用全局平均构造查询，第二行点出表现好的 ViT-L/14。按 CLIP 原文 §2.4，前一项是修改版 ResNet 的读出办法，并非前图中所有 ViT 的步骤。" /></figure>
+<span>不要把相邻两行拼成同一种架构 · clip</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_17&amp;step=43" title="在斯坦福讲义中查看 step 43，编号从 0 起">step 43 · L77</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=26FtD08ZpOU&amp;t=860" title="从 14:20 打开原片（新标签页，原站可能有声音）" aria-label="从 14:20 打开原片（新标签页，原站可能有声音）"><time>14:20</time></a> · 平均查询与注意力池化一行</span></div></header>
 <div>
 <h4 id="pool-title">不要把相邻两行拼成同一种架构</h4>
 <p>第一行说的是用全局平均构造查询，第二行点出表现好的 ViT-L/14。按 CLIP 原文 §2.4，前一项是修改版 ResNet 的读出办法，并非前图中所有 ViT 的步骤。</p>
@@ -281,8 +280,8 @@ CLIP 试过不同的视觉编码器，有 ResNet，也有当时刚出现的视�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="text-end-trace" title="讲义选段 · step 47 · 读出句尾，不是让模型接着写"><img src="assets/slides.local/s047.webp" width="1728" height="468" alt="讲义选段 · clip 第 82 行 · 读出句尾，不是让模型接着写。这里列的是 12 层、约 6300 万参数的文字塔。句尾位置能汇集此前的文字，再投影到共享空间。下方的结果比较用这套表示做分类。" /></figure>
-<span>读出句尾，不是让模型接着写 · clip</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_17&amp;step=47" title="在斯坦福讲义中查看 step 47，编号从 0 起">step 47 · L82</a><span>预览约 <time class="recording">20:20</time> · 稍后回到讲义，上方仍有文本塔与结果</span></div></header>
+<figure class="diagram" id="text-end-trace" title="讲义选段 · step 47 · 读出句尾，不是让模型接着写"><img src="assets/trace/cs336-17-s047.webp" width="1728" height="468" alt="讲义选段 · clip 第 82 行 · 读出句尾，不是让模型接着写。这里列的是 12 层、约 6300 万参数的文字塔。句尾位置能汇集此前的文字，再投影到共享空间。下方的结果比较用这套表示做分类。" /></figure>
+<span>读出句尾，不是让模型接着写 · clip</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_17&amp;step=47" title="在斯坦福讲义中查看 step 47，编号从 0 起">step 47 · L82</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=26FtD08ZpOU&amp;t=1220" title="从 20:20 打开原片（新标签页，原站可能有声音）" aria-label="从 20:20 打开原片（新标签页，原站可能有声音）"><time>20:20</time></a> · 稍后回到讲义，上方仍有文本塔与结果</span></div></header>
 <div>
 <h4 id="text-end-title">读出句尾，不是让模型接着写</h4>
 <p>这里列的是 12 层、约 6300 万参数的文字塔。句尾位置能汇集此前的文字，再投影到共享空间。下方的结果比较用这套表示做分类。</p>
@@ -327,8 +326,8 @@ CLIP 试过不同的视觉编码器，有 ResNet，也有当时刚出现的视�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="transfer-trace" title="讲义插图 · step 53 · 沿同一条水平线往左读"><img src="assets/slides.local/s053.webp" width="1285" height="937" alt="讲义插图 · clip 第 90 行 · 沿同一条水平线往左读。横轴是处理过的图像数，纵轴是零样本 ImageNet 准确率。蓝线逐词预测，橙线预测词袋，绿线用词袋做对比。图上的约 3 倍与 4 倍是达到相近分类成绩所需样本量的对比。" /></figure>
-<span>沿同一条水平线往左读 · clip</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_17&amp;step=53" title="在斯坦福讲义中查看 step 53，编号从 0 起">step 53 · L90</a><span>预览约 <time class="recording">20:50</time> · 三条曲线和两段水平箭头</span></div></header>
+<figure class="diagram" id="transfer-trace" title="讲义插图 · step 53 · 沿同一条水平线往左读"><img src="assets/trace/cs336-17-s053.webp" width="1285" height="937" alt="讲义插图 · clip 第 90 行 · 沿同一条水平线往左读。横轴是处理过的图像数，纵轴是零样本 ImageNet 准确率。蓝线逐词预测，橙线预测词袋，绿线用词袋做对比。图上的约 3 倍与 4 倍是达到相近分类成绩所需样本量的对比。" /></figure>
+<span>沿同一条水平线往左读 · clip</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_17&amp;step=53" title="在斯坦福讲义中查看 step 53，编号从 0 起">step 53 · L90</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=26FtD08ZpOU&amp;t=1250" title="从 20:50 打开原片（新标签页，原站可能有声音）" aria-label="从 20:50 打开原片（新标签页，原站可能有声音）"><time>20:50</time></a> · 三条曲线和两段水平箭头</span></div></header>
 <div>
 <h4 id="transfer-title">沿同一条水平线往左读</h4>
 <p>横轴是处理过的图像数，纵轴是零样本 ImageNet 准确率。蓝线逐词预测，橙线预测词袋，绿线用词袋做对比。图上的约 3 倍与 4 倍是达到相近分类成绩所需样本量的对比。</p>
@@ -347,8 +346,8 @@ CLIP 试过不同的视觉编码器，有 ResNet，也有当时刚出现的视�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="denominator-trace" title="讲义选段 · step 57 · 同批邻居参加了这道题"><img src="assets/slides.local/s057.webp" width="1728" height="360" alt="讲义选段 · clip 第 95 行 · 同批邻居参加了这道题。普通独立序列可以各算各的损失，最后聚合。这里换掉其他图文对，连原样本用来比较的候选也变了。分块计算不等于可省略其他块的分母贡献。" /></figure>
-<span>同批邻居参加了这道题 · clip</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_17&amp;step=57" title="在斯坦福讲义中查看 step 57，编号从 0 起">step 57 · L95</a><span>预览约 <time class="recording">22:10</time> · 全批 softmax 一行</span></div></header>
+<figure class="diagram" id="denominator-trace" title="讲义选段 · step 57 · 同批邻居参加了这道题"><img src="assets/trace/cs336-17-s057.webp" width="1728" height="360" alt="讲义选段 · clip 第 95 行 · 同批邻居参加了这道题。普通独立序列可以各算各的损失，最后聚合。这里换掉其他图文对，连原样本用来比较的候选也变了。分块计算不等于可省略其他块的分母贡献。" /></figure>
+<span>同批邻居参加了这道题 · clip</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_17&amp;step=57" title="在斯坦福讲义中查看 step 57，编号从 0 起">step 57 · L95</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=26FtD08ZpOU&amp;t=1330" title="从 22:10 打开原片（新标签页，原站可能有声音）" aria-label="从 22:10 打开原片（新标签页，原站可能有声音）"><time>22:10</time></a> · 全批 softmax 一行</span></div></header>
 <div>
 <h4 id="denominator-title">同批邻居参加了这道题</h4>
 <p>普通独立序列可以各算各的损失，最后聚合。这里换掉其他图文对，连原样本用来比较的候选也变了。分块计算不等于可省略其他块的分母贡献。</p>
@@ -371,8 +370,8 @@ Google 后来有一篇工作来处理这个问题，叫 SigLIP，名字说的就
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="binary-trace" title="讲义选段 · step 64 · 从整列选一个，改成单格作判断"><img src="assets/slides.local/s064.webp" width="1728" height="414" alt="讲义选段 · siglip 第 103 行 · 从整列选一个，改成单格作判断。仍然可以排出原来的方阵。变化发生在格子怎么计分：不需要先把整行或整列的概率加成 1。" /></figure>
-<span>从整列选一个，改成单格作判断 · siglip</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_17&amp;step=64" title="在斯坦福讲义中查看 step 64，编号从 0 起">step 64 · L103</a><span>预览约 <time class="recording">23:20</time> · 二分类问题</span></div></header>
+<figure class="diagram" id="binary-trace" title="讲义选段 · step 64 · 从整列选一个，改成单格作判断"><img src="assets/trace/cs336-17-s064.webp" width="1728" height="414" alt="讲义选段 · siglip 第 103 行 · 从整列选一个，改成单格作判断。仍然可以排出原来的方阵。变化发生在格子怎么计分：不需要先把整行或整列的概率加成 1。" /></figure>
+<span>从整列选一个，改成单格作判断 · siglip</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_17&amp;step=64" title="在斯坦福讲义中查看 step 64，编号从 0 起">step 64 · L103</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=26FtD08ZpOU&amp;t=1400" title="从 23:20 打开原片（新标签页，原站可能有声音）" aria-label="从 23:20 打开原片（新标签页，原站可能有声音）"><time>23:20</time></a> · 二分类问题</span></div></header>
 <div>
 <h4 id="binary-title">从整列选一个，改成单格作判断</h4>
 <p>仍然可以排出原来的方阵。变化发生在格子怎么计分：不需要先把整行或整列的概率加成 1。</p>
@@ -387,8 +386,8 @@ Google 后来有一篇工作来处理这个问题，叫 SigLIP，名字说的就
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="sig-code-trace" title="讲义插图 · step 65 · 标签乘到哪一项上？"><img src="assets/slides.local/s065.webp" width="1579" height="892" alt="讲义插图 · siglip 第 104 行 · 标签乘到哪一项上？。按框中伪代码，先用正尺度乘余弦、再加偏置，得到分数。正例保留分数，负例翻转符号。每格取负的 log-sigmoid，全部求和后除以原配对数 n，而不是 n²。" /></figure>
-<span>标签乘到哪一项上？ · siglip</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_17&amp;step=65" title="在斯坦福讲义中查看 step 65，编号从 0 起">step 65 · L104</a><span>预览约 <time class="recording">23:50</time> · 带正负标签的算法框</span></div></header>
+<figure class="diagram" id="sig-code-trace" title="讲义插图 · step 65 · 标签乘到哪一项上？"><img src="assets/trace/cs336-17-s065.webp" width="1579" height="892" alt="讲义插图 · siglip 第 104 行 · 标签乘到哪一项上？。按框中伪代码，先用正尺度乘余弦、再加偏置，得到分数。正例保留分数，负例翻转符号。每格取负的 log-sigmoid，全部求和后除以原配对数 n，而不是 n²。" /></figure>
+<span>标签乘到哪一项上？ · siglip</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_17&amp;step=65" title="在斯坦福讲义中查看 step 65，编号从 0 起">step 65 · L104</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=26FtD08ZpOU&amp;t=1430" title="从 23:50 打开原片（新标签页，原站可能有声音）" aria-label="从 23:50 打开原片（新标签页，原站可能有声音）"><time>23:50</time></a> · 带正负标签的算法框</span></div></header>
 <div>
 <h4 id="sig-code-title">标签乘到哪一项上？</h4>
 <p>按框中伪代码，先用正尺度乘余弦、再加偏置，得到分数。正例保留分数，负例翻转符号。每格取负的 log-sigmoid，全部求和后除以原配对数 n，而不是 n²。</p>
@@ -417,8 +416,8 @@ Google 后来有一篇工作来处理这个问题，叫 SigLIP，名字说的就
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="webli-trace" title="讲义选段 · step 71 · 数据集覆盖的语言，和一次训练选的语言"><img src="assets/slides.local/s071.webp" width="1728" height="468" alt="讲义选段 · siglip 第 111 行 · 数据集覆盖的语言，和一次训练选的语言。讲义把抓取、OCR、保留高质量的一成和约百种语言列在一起。SigLIP 原文 §4.2 的对照只取英语图文；多语训练另见 §4.3，不能把两次实验合为一次。" /></figure>
-<span>数据集覆盖的语言，和一次训练选的语言 · siglip</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_17&amp;step=71" title="在斯坦福讲义中查看 step 71，编号从 0 起">step 71 · L111</a><span>预览约 <time class="recording">25:30</time> · WebLI 列表与效率小标题</span></div></header>
+<figure class="diagram" id="webli-trace" title="讲义选段 · step 71 · 数据集覆盖的语言，和一次训练选的语言"><img src="assets/trace/cs336-17-s071.webp" width="1728" height="468" alt="讲义选段 · siglip 第 111 行 · 数据集覆盖的语言，和一次训练选的语言。讲义把抓取、OCR、保留高质量的一成和约百种语言列在一起。SigLIP 原文 §4.2 的对照只取英语图文；多语训练另见 §4.3，不能把两次实验合为一次。" /></figure>
+<span>数据集覆盖的语言，和一次训练选的语言 · siglip</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_17&amp;step=71" title="在斯坦福讲义中查看 step 71，编号从 0 起">step 71 · L111</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=26FtD08ZpOU&amp;t=1530" title="从 25:30 打开原片（新标签页，原站可能有声音）" aria-label="从 25:30 打开原片（新标签页，原站可能有声音）"><time>25:30</time></a> · WebLI 列表与效率小标题</span></div></header>
 <div>
 <h4 id="webli-title">数据集覆盖的语言，和一次训练选的语言</h4>
 <p>讲义把抓取、OCR、保留高质量的一成和约百种语言列在一起。SigLIP 原文 §4.2 的对照只取英语图文；多语训练另见 §4.3，不能把两次实验合为一次。</p>
@@ -435,8 +434,8 @@ Google 后来有一篇工作来处理这个问题，叫 SigLIP，名字说的就
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="hardware-trace" title="讲义选段 · step 74 · 把课堂的两组数和原始训练报告分开"><img src="assets/slides.local/s074.webp" width="1728" height="306" alt="讲义选段 · siglip 第 115 行 · 把课堂的两组数和原始训练报告分开。字幕连续两次说 CLIP，讲义第二行写的是 SigLIP。CLIP v1 §2.5 报告最大 ViT 用 256 张 V100、12 天。设备、配方和工作量没有对齐，不能拿两行相除得到算法加速比。" /></figure>
-<span>把课堂的两组数和原始训练报告分开 · siglip</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_17&amp;step=74" title="在斯坦福讲义中查看 step 74，编号从 0 起">step 74 · L115</a><span>预览约 <time class="recording">25:50</time> · 两项设备与天数</span></div></header>
+<figure class="diagram" id="hardware-trace" title="讲义选段 · step 74 · 把课堂的两组数和原始训练报告分开"><img src="assets/trace/cs336-17-s074.webp" width="1728" height="306" alt="讲义选段 · siglip 第 115 行 · 把课堂的两组数和原始训练报告分开。字幕连续两次说 CLIP，讲义第二行写的是 SigLIP。CLIP v1 §2.5 报告最大 ViT 用 256 张 V100、12 天。设备、配方和工作量没有对齐，不能拿两行相除得到算法加速比。" /></figure>
+<span>把课堂的两组数和原始训练报告分开 · siglip</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_17&amp;step=74" title="在斯坦福讲义中查看 step 74，编号从 0 起">step 74 · L115</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=26FtD08ZpOU&amp;t=1550" title="从 25:50 打开原片（新标签页，原站可能有声音）" aria-label="从 25:50 打开原片（新标签页，原站可能有声音）"><time>25:50</time></a> · 两项设备与天数</span></div></header>
 <div>
 <h4 id="hardware-title">把课堂的两组数和原始训练报告分开</h4>
 <p>字幕连续两次说 CLIP，讲义第二行写的是 SigLIP。CLIP v1 §2.5 报告最大 ViT 用 256 张 V100、12 天。设备、配方和工作量没有对齐，不能拿两行相除得到算法加速比。</p>
@@ -455,8 +454,8 @@ Google 后来有一篇工作来处理这个问题，叫 SigLIP，名字说的就
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="ring-trace" title="讲义插图 · step 75 · 横排写的是图像，竖排写的是文字"><img src="assets/slides.local/s075.webp" width="2184" height="821" alt="讲义插图 · siglip 第 116 行 · 横排写的是图像，竖排写的是文字。三台设备各管四张图。第一轮三个 4 × 4 的对角块里既有正例也有负例。之后黄色块每轮移一站，打勾的旧块已计入和；每台一次只需物化眼前的一个小块。" /></figure>
-<span>横排写的是图像，竖排写的是文字 · siglip</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_17&amp;step=75" title="在斯坦福讲义中查看 step 75，编号从 0 起">step 75 · L116</a><span>预览约 <time class="recording">27:20</time> · 设备 1 的第二批文字</span></div></header>
+<figure class="diagram" id="ring-trace" title="讲义插图 · step 75 · 横排写的是图像，竖排写的是文字"><img src="assets/trace/cs336-17-s075.webp" width="2184" height="821" alt="讲义插图 · siglip 第 116 行 · 横排写的是图像，竖排写的是文字。三台设备各管四张图。第一轮三个 4 × 4 的对角块里既有正例也有负例。之后黄色块每轮移一站，打勾的旧块已计入和；每台一次只需物化眼前的一个小块。" /></figure>
+<span>横排写的是图像，竖排写的是文字 · siglip</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_17&amp;step=75" title="在斯坦福讲义中查看 step 75，编号从 0 起">step 75 · L116</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=26FtD08ZpOU&amp;t=1640" title="从 27:20 打开原片（新标签页，原站可能有声音）" aria-label="从 27:20 打开原片（新标签页，原站可能有声音）"><time>27:20</time></a> · 设备 1 的第二批文字</span></div></header>
 <div>
 <h4 id="ring-title">横排写的是图像，竖排写的是文字</h4>
 <p>三台设备各管四张图。第一轮三个 4 × 4 的对角块里既有正例也有负例。之后黄色块每轮移一站，打勾的旧块已计入和；每台一次只需物化眼前的一个小块。</p>
@@ -475,8 +474,8 @@ Google 后来有一篇工作来处理这个问题，叫 SigLIP，名字说的就
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="small-batch-trace" title="讲义选段 · step 79 · 先看哪个模型动了视觉塔"><img src="assets/slides.local/s079.webp" width="1728" height="360" alt="讲义选段 · siglip 第 121 行 · 先看哪个模型动了视觉塔。课上的三行把几个实验并排概括。原论文图 2 左侧是锁住图像塔的 SigLiT，百万量级在这里；中间是从头训两塔的 SigLIP，右侧才是多语版本。" /></figure>
-<span>先看哪个模型动了视觉塔 · siglip</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_17&amp;step=79" title="在斯坦福讲义中查看 step 79，编号从 0 起">step 79 · L121</a><span>预览约 <time class="recording">28:30</time> · 小批结论与百万规模</span></div></header>
+<figure class="diagram" id="small-batch-trace" title="讲义选段 · step 79 · 先看哪个模型动了视觉塔"><img src="assets/trace/cs336-17-s079.webp" width="1728" height="360" alt="讲义选段 · siglip 第 121 行 · 先看哪个模型动了视觉塔。课上的三行把几个实验并排概括。原论文图 2 左侧是锁住图像塔的 SigLiT，百万量级在这里；中间是从头训两塔的 SigLIP，右侧才是多语版本。" /></figure>
+<span>先看哪个模型动了视觉塔 · siglip</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_17&amp;step=79" title="在斯坦福讲义中查看 step 79，编号从 0 起">step 79 · L121</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=26FtD08ZpOU&amp;t=1710" title="从 28:30 打开原片（新标签页，原站可能有声音）" aria-label="从 28:30 打开原片（新标签页，原站可能有声音）"><time>28:30</time></a> · 小批结论与百万规模</span></div></header>
 <div>
 <h4 id="small-batch-title">先看哪个模型动了视觉塔</h4>
 <p>课上的三行把几个实验并排概括。原论文图 2 左侧是锁住图像塔的 SigLiT，百万量级在这里；中间是从头训两塔的 SigLIP，右侧才是多语版本。</p>
@@ -503,8 +502,8 @@ LLaVA 论文是 2023 年的。那会儿一些闭源模型已经能做视觉推�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="vicuna-trace" title="讲义选段 · step 85 · 各借一项已有能力"><img src="assets/slides.local/s085.webp" width="1728" height="306" alt="讲义选段 · llava 第 128 行 · 各借一项已有能力。CLIP 提供视觉编码器，Vicuna 负责生成文字。这里要的不是 CLIP 原来的文本塔，而是可以沿着上下文接着写的语言模型。" /></figure>
-<span>各借一项已有能力 · llava</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_17&amp;step=85" title="在斯坦福讲义中查看 step 85，编号从 0 起">step 85 · L128</a><span>预览约 <time class="recording">30:30</time> · 视觉与语言两端列在一起</span></div></header>
+<figure class="diagram" id="vicuna-trace" title="讲义选段 · step 85 · 各借一项已有能力"><img src="assets/trace/cs336-17-s085.webp" width="1728" height="306" alt="讲义选段 · llava 第 128 行 · 各借一项已有能力。CLIP 提供视觉编码器，Vicuna 负责生成文字。这里要的不是 CLIP 原来的文本塔，而是可以沿着上下文接着写的语言模型。" /></figure>
+<span>各借一项已有能力 · llava</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_17&amp;step=85" title="在斯坦福讲义中查看 step 85，编号从 0 起">step 85 · L128</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=26FtD08ZpOU&amp;t=1830" title="从 30:30 打开原片（新标签页，原站可能有声音）" aria-label="从 30:30 打开原片（新标签页，原站可能有声音）"><time>30:30</time></a> · 视觉与语言两端列在一起</span></div></header>
 <div>
 <h4 id="vicuna-title">各借一项已有能力</h4>
 <p>CLIP 提供视觉编码器，Vicuna 负责生成文字。这里要的不是 CLIP 原来的文本塔，而是可以沿着上下文接着写的语言模型。</p>
@@ -523,8 +522,8 @@ LLaVA 论文是 2023 年的。那会儿一些闭源模型已经能做视觉推�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="teacher-trace" title="讲义插图 · step 91 · 横线以上是提示，以下才是生成物"><img src="assets/slides.local/s091.webp" width="1770" height="1198" alt="讲义插图 · llava 第 135 行 · 横线以上是提示，以下才是生成物。上面既有不同写法的描述，也有人、背包等物体的框。旁边的照片是给读者看的，文字教师收到的是这些符号信息；生成后，再把问答和原图配回去。" /></figure>
-<span>横线以上是提示，以下才是生成物 · llava</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_17&amp;step=91" title="在斯坦福讲义中查看 step 91，编号从 0 起">step 91 · L135</a><span>预览约 <time class="recording">31:30</time> · 车、行李、框和三种回答</span></div></header>
+<figure class="diagram" id="teacher-trace" title="讲义插图 · step 91 · 横线以上是提示，以下才是生成物"><img src="assets/trace/cs336-17-s091.webp" width="1770" height="1198" alt="讲义插图 · llava 第 135 行 · 横线以上是提示，以下才是生成物。上面既有不同写法的描述，也有人、背包等物体的框。旁边的照片是给读者看的，文字教师收到的是这些符号信息；生成后，再把问答和原图配回去。" /></figure>
+<span>横线以上是提示，以下才是生成物 · llava</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_17&amp;step=91" title="在斯坦福讲义中查看 step 91，编号从 0 起">step 91 · L135</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=26FtD08ZpOU&amp;t=1890" title="从 31:30 打开原片（新标签页，原站可能有声音）" aria-label="从 31:30 打开原片（新标签页，原站可能有声音）"><time>31:30</time></a> · 车、行李、框和三种回答</span></div></header>
 <div>
 <h4 id="teacher-title">横线以上是提示，以下才是生成物</h4>
 <p>上面既有不同写法的描述，也有人、背包等物体的框。旁边的照片是给读者看的，文字教师收到的是这些符号信息；生成后，再把问答和原图配回去。</p>
@@ -545,8 +544,8 @@ LLaVA 论文是 2023 年的。那会儿一些闭源模型已经能做视觉推�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="connector-trace" title="讲义插图 · step 95 · 蓝框出来后，还要过一道橙框"><img src="assets/slides.local/s095.webp" width="1782" height="713" alt="讲义插图 · llava 第 140 行 · 蓝框出来后，还要过一道橙框。左边从图像得到一串网格特征 Zᵥ，经 W 变成 Hᵥ；右边的问题给出 Hq。两串表示成为条件，上方绿色位置才是语言回复。不要把前面做整图检索的单个向量当成所有图块。" /></figure>
-<span>蓝框出来后，还要过一道橙框 · llava</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_17&amp;step=95" title="在斯坦福讲义中查看 step 95，编号从 0 起">step 95 · L140</a><span>预览约 <time class="recording">32:50</time> · 投影 W 与两路输入</span></div></header>
+<figure class="diagram" id="connector-trace" title="讲义插图 · step 95 · 蓝框出来后，还要过一道橙框"><img src="assets/trace/cs336-17-s095.webp" width="1782" height="713" alt="讲义插图 · llava 第 140 行 · 蓝框出来后，还要过一道橙框。左边从图像得到一串网格特征 Zᵥ，经 W 变成 Hᵥ；右边的问题给出 Hq。两串表示成为条件，上方绿色位置才是语言回复。不要把前面做整图检索的单个向量当成所有图块。" /></figure>
+<span>蓝框出来后，还要过一道橙框 · llava</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_17&amp;step=95" title="在斯坦福讲义中查看 step 95，编号从 0 起">step 95 · L140</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=26FtD08ZpOU&amp;t=1970" title="从 32:50 打开原片（新标签页，原站可能有声音）" aria-label="从 32:50 打开原片（新标签页，原站可能有声音）"><time>32:50</time></a> · 投影 W 与两路输入</span></div></header>
 <div>
 <h4 id="connector-title">蓝框出来后，还要过一道橙框</h4>
 <p>左边从图像得到一串网格特征 Zᵥ，经 W 变成 Hᵥ；右边的问题给出 Hq。两串表示成为条件，上方绿色位置才是语言回复。不要把前面做整图检索的单个向量当成所有图块。</p>
@@ -567,8 +566,8 @@ LLaVA 论文是 2023 年的。那会儿一些闭源模型已经能做视觉推�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="freeze-trace" title="讲义选段 · step 98 · 两行里始终没动的是视觉编码器"><img src="assets/slides.local/s098.webp" width="1728" height="306" alt="讲义选段 · llava 第 144 行 · 两行里始终没动的是视觉编码器。第一行只学 W；第二行 W 接着学，语言模型也参加更新。两行都不把训练换回图文配对的双向分类。" /></figure>
-<span>两行里始终没动的是视觉编码器 · llava</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_17&amp;step=98" title="在斯坦福讲义中查看 step 98，编号从 0 起">step 98 · L144</a><span>预览约 <time class="recording">34:20</time> · 第二阶段一行</span></div></header>
+<figure class="diagram" id="freeze-trace" title="讲义选段 · step 98 · 两行里始终没动的是视觉编码器"><img src="assets/trace/cs336-17-s098.webp" width="1728" height="306" alt="讲义选段 · llava 第 144 行 · 两行里始终没动的是视觉编码器。第一行只学 W；第二行 W 接着学，语言模型也参加更新。两行都不把训练换回图文配对的双向分类。" /></figure>
+<span>两行里始终没动的是视觉编码器 · llava</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_17&amp;step=98" title="在斯坦福讲义中查看 step 98，编号从 0 起">step 98 · L144</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=26FtD08ZpOU&amp;t=2060" title="从 34:20 打开原片（新标签页，原站可能有声音）" aria-label="从 34:20 打开原片（新标签页，原站可能有声音）"><time>34:20</time></a> · 第二阶段一行</span></div></header>
 <div>
 <h4 id="freeze-title">两行里始终没动的是视觉编码器</h4>
 <p>第一行只学 W；第二行 W 接着学，语言模型也参加更新。两行都不把训练换回图文配对的双向分类。</p>
@@ -589,8 +588,8 @@ LLaVA 论文是 2023 年的。那会儿一些闭源模型已经能做视觉推�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="ironing-trace" title="讲义插图 · step 99 · 把第一问删掉，另起对话"><img src="assets/slides.local/s099.webp" width="1443" height="1506" alt="讲义插图 · llava 第 145 行 · 把第一问删掉，另起对话。下半部分先清空历史，再只问场景里发生了什么。第二次仍提到在车上熨衣很不寻常。能否主动指出反常之处，和能否在明确暗示后指出来，不是同一道题。" /></figure>
-<span>把第一问删掉，另起对话 · llava</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_17&amp;step=99" title="在斯坦福讲义中查看 step 99，编号从 0 起">step 99 · L145</a><span>预览约 <time class="recording">34:50</time> · 黄色车尾的熨衣示例</span></div></header>
+<figure class="diagram" id="ironing-trace" title="讲义插图 · step 99 · 把第一问删掉，另起对话"><img src="assets/trace/cs336-17-s099.webp" width="1443" height="1506" alt="讲义插图 · llava 第 145 行 · 把第一问删掉，另起对话。下半部分先清空历史，再只问场景里发生了什么。第二次仍提到在车上熨衣很不寻常。能否主动指出反常之处，和能否在明确暗示后指出来，不是同一道题。" /></figure>
+<span>把第一问删掉，另起对话 · llava</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_17&amp;step=99" title="在斯坦福讲义中查看 step 99，编号从 0 起">step 99 · L145</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=26FtD08ZpOU&amp;t=2090" title="从 34:50 打开原片（新标签页，原站可能有声音）" aria-label="从 34:50 打开原片（新标签页，原站可能有声音）"><time>34:50</time></a> · 黄色车尾的熨衣示例</span></div></header>
 <div>
 <h4 id="ironing-title">把第一问删掉，另起对话</h4>
 <p>下半部分先清空历史，再只问场景里发生了什么。第二次仍提到在车上熨衣很不寻常。能否主动指出反常之处，和能否在明确暗示后指出来，不是同一道题。</p>
@@ -611,8 +610,8 @@ LLaVA 论文是 2023 年的。那会儿一些闭源模型已经能做视觉推�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="one-system-trace" title="讲义插图 · step 106 · 先找没变的那条路"><img src="assets/slides.local/s106.webp" width="1443" height="756" alt="讲义插图 · llava_onevision 第 153 行 · 先找没变的那条路。底部有单图、多图和视频三种来源，上面仍是视觉编码、投影、语言模型。左侧列出新部件：SigLIP、两层 MLP、Qwen-2。图像怎么分块和模型怎么回答是两层设计。" /></figure>
-<span>先找没变的那条路 · llava_onevision</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_17&amp;step=106" title="在斯坦福讲义中查看 step 106，编号从 0 起">step 106 · L153</a><span>预览约 <time class="recording">36:10</time> · 三类输入共用一个主干</span></div></header>
+<figure class="diagram" id="one-system-trace" title="讲义插图 · step 106 · 先找没变的那条路"><img src="assets/trace/cs336-17-s106.webp" width="1443" height="756" alt="讲义插图 · llava_onevision 第 153 行 · 先找没变的那条路。底部有单图、多图和视频三种来源，上面仍是视觉编码、投影、语言模型。左侧列出新部件：SigLIP、两层 MLP、Qwen-2。图像怎么分块和模型怎么回答是两层设计。" /></figure>
+<span>先找没变的那条路 · llava_onevision</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_17&amp;step=106" title="在斯坦福讲义中查看 step 106，编号从 0 起">step 106 · L153</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=26FtD08ZpOU&amp;t=2170" title="从 36:10 打开原片（新标签页，原站可能有声音）" aria-label="从 36:10 打开原片（新标签页，原站可能有声音）"><time>36:10</time></a> · 三类输入共用一个主干</span></div></header>
 <div>
 <h4 id="one-system-title">先找没变的那条路</h4>
 <p>底部有单图、多图和视频三种来源，上面仍是视觉编码、投影、语言模型。左侧列出新部件：SigLIP、两层 MLP、Qwen-2。图像怎么分块和模型怎么回答是两层设计。</p>
@@ -631,8 +630,8 @@ LLaVA 论文是 2023 年的。那会儿一些闭源模型已经能做视觉推�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="anyres-trace" title="讲义选段 · step 114 · 让每次读入的大小固定，让次数可变"><img src="assets/slides.local/s114.webp" width="1728" height="576" alt="讲义选段 · llava_onevision 第 162 行 · 让每次读入的大小固定，让次数可变。把大图分成若干行、若干列，每块都合编码器的尺寸。要是总位置太多，再压缩特征。先把整页缩小和先读局部再压缩，丢掉的信息未必相同。" /></figure>
-<span>让每次读入的大小固定，让次数可变 · llava_onevision</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_17&amp;step=114" title="在斯坦福讲义中查看 step 114，编号从 0 起">step 114 · L162</a><span>预览约 <time class="recording">38:00</time> · 切成多块再拼接一行</span></div></header>
+<figure class="diagram" id="anyres-trace" title="讲义选段 · step 114 · 让每次读入的大小固定，让次数可变"><img src="assets/trace/cs336-17-s114.webp" width="1728" height="576" alt="讲义选段 · llava_onevision 第 162 行 · 让每次读入的大小固定，让次数可变。把大图分成若干行、若干列，每块都合编码器的尺寸。要是总位置太多，再压缩特征。先把整页缩小和先读局部再压缩，丢掉的信息未必相同。" /></figure>
+<span>让每次读入的大小固定，让次数可变 · llava_onevision</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_17&amp;step=114" title="在斯坦福讲义中查看 step 114，编号从 0 起">step 114 · L162</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=26FtD08ZpOU&amp;t=2280" title="从 38:00 打开原片（新标签页，原站可能有声音）" aria-label="从 38:00 打开原片（新标签页，原站可能有声音）"><time>38:00</time></a> · 切成多块再拼接一行</span></div></header>
 <div>
 <h4 id="anyres-title">让每次读入的大小固定，让次数可变</h4>
 <p>把大图分成若干行、若干列，每块都合编码器的尺寸。要是总位置太多，再压缩特征。先把整页缩小和先读局部再压缩，丢掉的信息未必相同。</p>
@@ -655,8 +654,8 @@ LLaVA 论文是 2023 年的。那会儿一些闭源模型已经能做视觉推�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="paper-tiles-trace" title="讲义插图 · step 116 · 下边保全貌，上边保局部"><img src="assets/slides.local/s116.webp" width="2484" height="876" alt="讲义插图 · llava_onevision 第 164 行 · 下边保全貌，上边保局部。上路的彩色网格在编码后才缩紧，代表按需对特征做双线性插值；下路把整页缩成一幅小图后单独编码。两条路径最后都交给语言模型。" /></figure>
-<span>下边保全貌，上边保局部 · llava_onevision</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_17&amp;step=116" title="在斯坦福讲义中查看 step 116，编号从 0 起">step 116 · L164</a><span>预览约 <time class="recording">39:20</time> · 整页和分块两条路线</span></div></header>
+<figure class="diagram" id="paper-tiles-trace" title="讲义插图 · step 116 · 下边保全貌，上边保局部"><img src="assets/trace/cs336-17-s116.webp" width="2484" height="876" alt="讲义插图 · llava_onevision 第 164 行 · 下边保全貌，上边保局部。上路的彩色网格在编码后才缩紧，代表按需对特征做双线性插值；下路把整页缩成一幅小图后单独编码。两条路径最后都交给语言模型。" /></figure>
+<span>下边保全貌，上边保局部 · llava_onevision</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_17&amp;step=116" title="在斯坦福讲义中查看 step 116，编号从 0 起">step 116 · L164</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=26FtD08ZpOU&amp;t=2360" title="从 39:20 打开原片（新标签页，原站可能有声音）" aria-label="从 39:20 打开原片（新标签页，原站可能有声音）"><time>39:20</time></a> · 整页和分块两条路线</span></div></header>
 <div>
 <h4 id="paper-tiles-title">下边保全貌，上边保局部</h4>
 <p>上路的彩色网格在编码后才缩紧，代表按需对特征做双线性插值；下路把整页缩成一幅小图后单独编码。两条路径最后都交给语言模型。</p>
@@ -673,8 +672,8 @@ LLaVA 论文是 2023 年的。那会儿一些闭源模型已经能做视觉推�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="one-budget-trace" title="讲义插图 · step 119 · 三行的乘法不是同一个 N"><img src="assets/slides.local/s119.webp" width="2071" height="882" alt="讲义插图 · llava_onevision 第 167 行 · 三行的乘法不是同一个 N。单图是一张全景加最多九块，10 × 729 = 7,290；多图示例上限为 12 × 729 = 8,748；视频按 32 × 196 = 6,272。数的是这张图给出的视觉位置预算，不是同一个严格上限。" /></figure>
-<span>三行的乘法不是同一个 N · llava_onevision</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_17&amp;step=119" title="在斯坦福讲义中查看 step 119，编号从 0 起">step 119 · L167</a><span>预览约 <time class="recording">40:20</time> · 三种输入和右侧上限</span></div></header>
+<figure class="diagram" id="one-budget-trace" title="讲义插图 · step 119 · 三行的乘法不是同一个 N"><img src="assets/trace/cs336-17-s119.webp" width="2071" height="882" alt="讲义插图 · llava_onevision 第 167 行 · 三行的乘法不是同一个 N。单图是一张全景加最多九块，10 × 729 = 7,290；多图示例上限为 12 × 729 = 8,748；视频按 32 × 196 = 6,272。数的是这张图给出的视觉位置预算，不是同一个严格上限。" /></figure>
+<span>三行的乘法不是同一个 N · llava_onevision</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_17&amp;step=119" title="在斯坦福讲义中查看 step 119，编号从 0 起">step 119 · L167</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=26FtD08ZpOU&amp;t=2420" title="从 40:20 打开原片（新标签页，原站可能有声音）" aria-label="从 40:20 打开原片（新标签页，原站可能有声音）"><time>40:20</time></a> · 三种输入和右侧上限</span></div></header>
 <div>
 <h4 id="one-budget-title">三行的乘法不是同一个 N</h4>
 <p>单图是一张全景加最多九块，10 × 729 = 7,290；多图示例上限为 12 × 729 = 8,748；视频按 32 × 196 = 6,272。数的是这张图给出的视觉位置预算，不是同一个严格上限。</p>
@@ -693,8 +692,8 @@ LLaVA 论文是 2023 年的。那会儿一些闭源模型已经能做视觉推�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="one-single-trace" title="讲义插图 · step 125 · 一张图也能问很多种问题"><img src="assets/slides.local/s125.webp" width="2512" height="1158" alt="讲义插图 · llava_onevision 第 174 行 · 一张图也能问很多种问题。圆环把通用问题、文档图表与屏幕、识字、数学推理和语言等任务分开。右边的长清单说明每个扇区还得由许多具体数据集填起来。" /></figure>
-<span>一张图也能问很多种问题 · llava_onevision</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_17&amp;step=125" title="在斯坦福讲义中查看 step 125，编号从 0 起">step 125 · L174</a><span>预览约 <time class="recording">41:40</time> · 单图 3.2M 任务分布</span></div></header>
+<figure class="diagram" id="one-single-trace" title="讲义插图 · step 125 · 一张图也能问很多种问题"><img src="assets/trace/cs336-17-s125.webp" width="2512" height="1158" alt="讲义插图 · llava_onevision 第 174 行 · 一张图也能问很多种问题。圆环把通用问题、文档图表与屏幕、识字、数学推理和语言等任务分开。右边的长清单说明每个扇区还得由许多具体数据集填起来。" /></figure>
+<span>一张图也能问很多种问题 · llava_onevision</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_17&amp;step=125" title="在斯坦福讲义中查看 step 125，编号从 0 起">step 125 · L174</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=26FtD08ZpOU&amp;t=2500" title="从 41:40 打开原片（新标签页，原站可能有声音）" aria-label="从 41:40 打开原片（新标签页，原站可能有声音）"><time>41:40</time></a> · 单图 3.2M 任务分布</span></div></header>
 <div>
 <h4 id="one-single-title">一张图也能问很多种问题</h4>
 <p>圆环把通用问题、文档图表与屏幕、识字、数学推理和语言等任务分开。右边的长清单说明每个扇区还得由许多具体数据集填起来。</p>
@@ -709,8 +708,8 @@ LLaVA 论文是 2023 年的。那会儿一些闭源模型已经能做视觉推�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="one-mix-trace" title="讲义插图 · step 126 · 换了一张圆环，也换了分母"><img src="assets/slides.local/s126.webp" width="2456" height="1049" alt="讲义插图 · llava_onevision 第 175 行 · 换了一张圆环，也换了分母。这里按单图、多图、视频分组。红色多图部分能找到找不同之类的任务。不能把上一张图中某类任务的百分比，直接套到这 160 万条上。" /></figure>
-<span>换了一张圆环，也换了分母 · llava_onevision</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_17&amp;step=126" title="在斯坦福讲义中查看 step 126，编号从 0 起">step 126 · L175</a><span>预览约 <time class="recording">42:20</time> · OneVision 1.6M 混合数据</span></div></header>
+<figure class="diagram" id="one-mix-trace" title="讲义插图 · step 126 · 换了一张圆环，也换了分母"><img src="assets/trace/cs336-17-s126.webp" width="2456" height="1049" alt="讲义插图 · llava_onevision 第 175 行 · 换了一张圆环，也换了分母。这里按单图、多图、视频分组。红色多图部分能找到找不同之类的任务。不能把上一张图中某类任务的百分比，直接套到这 160 万条上。" /></figure>
+<span>换了一张圆环，也换了分母 · llava_onevision</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_17&amp;step=126" title="在斯坦福讲义中查看 step 126，编号从 0 起">step 126 · L175</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=26FtD08ZpOU&amp;t=2540" title="从 42:20 打开原片（新标签页，原站可能有声音）" aria-label="从 42:20 打开原片（新标签页，原站可能有声音）"><time>42:20</time></a> · OneVision 1.6M 混合数据</span></div></header>
 <div>
 <h4 id="one-mix-title">换了一张圆环，也换了分母</h4>
 <p>这里按单图、多图、视频分组。红色多图部分能找到找不同之类的任务。不能把上一张图中某类任务的百分比，直接套到这 160 万条上。</p>
@@ -727,8 +726,8 @@ LLaVA 论文是 2023 年的。那会儿一些闭源模型已经能做视觉推�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="one-train-trace" title="讲义插图 · step 129 · 三段训练，表里却有四列"><img src="assets/slides.local/s129.webp" width="2213" height="1216" alt="讲义插图 · llava_onevision 第 179 行 · 三段训练，表里却有四列。表头叫 1、1.5、2；最后一段又分单图与混合训练。先看可训练模块：仅投影器，接着全模型。数据行是 558K、4M、3.2M、1.6M；不要把开头的 558K 换成初代 LLaVA 的 595K。" /></figure>
-<span>三段训练，表里却有四列 · llava_onevision</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_17&amp;step=129" title="在斯坦福讲义中查看 step 129，编号从 0 起">step 129 · L179</a><span>预览约 <time class="recording">43:00</time> · 三个阶段与可训练参数表</span></div></header>
+<figure class="diagram" id="one-train-trace" title="讲义插图 · step 129 · 三段训练，表里却有四列"><img src="assets/trace/cs336-17-s129.webp" width="2213" height="1216" alt="讲义插图 · llava_onevision 第 179 行 · 三段训练，表里却有四列。表头叫 1、1.5、2；最后一段又分单图与混合训练。先看可训练模块：仅投影器，接着全模型。数据行是 558K、4M、3.2M、1.6M；不要把开头的 558K 换成初代 LLaVA 的 595K。" /></figure>
+<span>三段训练，表里却有四列 · llava_onevision</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_17&amp;step=129" title="在斯坦福讲义中查看 step 129，编号从 0 起">step 129 · L179</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=26FtD08ZpOU&amp;t=2580" title="从 43:00 打开原片（新标签页，原站可能有声音）" aria-label="从 43:00 打开原片（新标签页，原站可能有声音）"><time>43:00</time></a> · 三个阶段与可训练参数表</span></div></header>
 <div>
 <h4 id="one-train-title">三段训练，表里却有四列</h4>
 <p>表头叫 1、1.5、2；最后一段又分单图与混合训练。先看可训练模块：仅投影器，接着全模型。数据行是 558K、4M、3.2M、1.6M；不要把开头的 558K 换成初代 LLaVA 的 595K。</p>
@@ -745,8 +744,8 @@ LLaVA 论文是 2023 年的。那会儿一些闭源模型已经能做视觉推�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="sector-trace" title="讲义插图 · step 132 · 读出两个条件，别顺手接受最后一行"><img src="assets/slides.local/s132.webp" width="1883" height="1044" alt="讲义插图 · llava_onevision 第 183 行 · 读出两个条件，别顺手接受最后一行。左边半径 11、圆心角 40°，右边 Allstate 每单位面积 63。模型选对了公式与价格，但它写出的面积 38.01 和末尾 2,386.03 美元都经不起复算。" /></figure>
-<span>读出两个条件，别顺手接受最后一行 · llava_onevision</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_17&amp;step=132" title="在斯坦福讲义中查看 step 132，编号从 0 起">step 132 · L183</a><span>预览约 <time class="recording">43:50</time> · 扇形和保险价目表</span></div></header>
+<figure class="diagram" id="sector-trace" title="讲义插图 · step 132 · 读出两个条件，别顺手接受最后一行"><img src="assets/trace/cs336-17-s132.webp" width="1883" height="1044" alt="讲义插图 · llava_onevision 第 183 行 · 读出两个条件，别顺手接受最后一行。左边半径 11、圆心角 40°，右边 Allstate 每单位面积 63。模型选对了公式与价格，但它写出的面积 38.01 和末尾 2,386.03 美元都经不起复算。" /></figure>
+<span>读出两个条件，别顺手接受最后一行 · llava_onevision</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_17&amp;step=132" title="在斯坦福讲义中查看 step 132，编号从 0 起">step 132 · L183</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=26FtD08ZpOU&amp;t=2630" title="从 43:50 打开原片（新标签页，原站可能有声音）" aria-label="从 43:50 打开原片（新标签页，原站可能有声音）"><time>43:50</time></a> · 扇形和保险价目表</span></div></header>
 <div>
 <h4 id="sector-title">读出两个条件，别顺手接受最后一行</h4>
 <p>左边半径 11、圆心角 40°，右边 Allstate 每单位面积 63。模型选对了公式与价格，但它写出的面积 38.01 和末尾 2,386.03 美元都经不起复算。</p>
@@ -769,8 +768,8 @@ LLaVA 论文是 2023 年的。那会儿一些闭源模型已经能做视觉推�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="ui-steps-trace" title="讲义插图 · step 134 · 四张截图之间有三次变化"><img src="assets/slides.local/s134.webp" width="1545" height="1485" alt="讲义插图 · llava_onevision 第 185 行 · 四张截图之间有三次变化。从应用商店搜索页，到键入查询、进入应用详情，再到启动画面。任务要求从相邻画面推测操作。生成一段描述，并不代表模型实际按过按钮。" /></figure>
-<span>四张截图之间有三次变化 · llava_onevision</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_17&amp;step=134" title="在斯坦福讲义中查看 step 134，编号从 0 起">step 134 · L185</a><span>预览约 <time class="recording">44:30</time> · 四张手机画面和动作说明</span></div></header>
+<figure class="diagram" id="ui-steps-trace" title="讲义插图 · step 134 · 四张截图之间有三次变化"><img src="assets/trace/cs336-17-s134.webp" width="1545" height="1485" alt="讲义插图 · llava_onevision 第 185 行 · 四张截图之间有三次变化。从应用商店搜索页，到键入查询、进入应用详情，再到启动画面。任务要求从相邻画面推测操作。生成一段描述，并不代表模型实际按过按钮。" /></figure>
+<span>四张截图之间有三次变化 · llava_onevision</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_17&amp;step=134" title="在斯坦福讲义中查看 step 134，编号从 0 起">step 134 · L185</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=26FtD08ZpOU&amp;t=2670" title="从 44:30 打开原片（新标签页，原站可能有声音）" aria-label="从 44:30 打开原片（新标签页，原站可能有声音）"><time>44:30</time></a> · 四张手机画面和动作说明</span></div></header>
 <div>
 <h4 id="ui-steps-title">四张截图之间有三次变化</h4>
 <p>从应用商店搜索页，到键入查询、进入应用详情，再到启动画面。任务要求从相邻画面推测操作。生成一段描述，并不代表模型实际按过按钮。</p>
@@ -785,8 +784,8 @@ LLaVA 论文是 2023 年的。那会儿一些闭源模型已经能做视觉推�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="player-trace" title="讲义插图 · step 136 · 提示位置会跟着画面移动"><img src="assets/slides.local/s136.webp" width="1190" height="1624" alt="讲义插图 · llava_onevision 第 187 行 · 提示位置会跟着画面移动。从上往下看，标记在不同帧中指向同一位球员。只在某一帧找一个圈不够，还得把随后的位置和动作联系起来。" /></figure>
-<span>提示位置会跟着画面移动 · llava_onevision</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_17&amp;step=136" title="在斯坦福讲义中查看 step 136，编号从 0 起">step 136 · L187</a><span>预览约 <time class="recording">44:50</time> · 球场与被标出的球员</span></div></header>
+<figure class="diagram" id="player-trace" title="讲义插图 · step 136 · 提示位置会跟着画面移动"><img src="assets/trace/cs336-17-s136.webp" width="1190" height="1624" alt="讲义插图 · llava_onevision 第 187 行 · 提示位置会跟着画面移动。从上往下看，标记在不同帧中指向同一位球员。只在某一帧找一个圈不够，还得把随后的位置和动作联系起来。" /></figure>
+<span>提示位置会跟着画面移动 · llava_onevision</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_17&amp;step=136" title="在斯坦福讲义中查看 step 136，编号从 0 起">step 136 · L187</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=26FtD08ZpOU&amp;t=2690" title="从 44:50 打开原片（新标签页，原站可能有声音）" aria-label="从 44:50 打开原片（新标签页，原站可能有声音）"><time>44:50</time></a> · 球场与被标出的球员</span></div></header>
 <div>
 <h4 id="player-title">提示位置会跟着画面移动</h4>
 <p>从上往下看，标记在不同帧中指向同一位球员。只在某一帧找一个圈不够，还得把随后的位置和动作联系起来。</p>
@@ -805,8 +804,8 @@ LLaVA 论文是 2023 年的。那会儿一些闭源模型已经能做视觉推�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="one-summary-trace" title="讲义选段 · step 139 · 把部件清单和训练任务对着读"><img src="assets/slides.local/s139.webp" width="1728" height="360" alt="讲义选段 · llava_onevision 第 191 行 · 把部件清单和训练任务对着读。同一套连接方式，能拿到哪些训练问题、这些问题能否组合，很大程度上决定了能检验什么。三个展示案例不是对整套测试集的正确率保证，公开获取也不等于所有上游样本都可再发布。" /></figure>
-<span>把部件清单和训练任务对着读 · llava_onevision</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_17&amp;step=139" title="在斯坦福讲义中查看 step 139，编号从 0 起">step 139 · L191</a><span>预览约 <time class="recording">45:40</time> · 数据策划一行</span></div></header>
+<figure class="diagram" id="one-summary-trace" title="讲义选段 · step 139 · 把部件清单和训练任务对着读"><img src="assets/trace/cs336-17-s139.webp" width="1728" height="360" alt="讲义选段 · llava_onevision 第 191 行 · 把部件清单和训练任务对着读。同一套连接方式，能拿到哪些训练问题、这些问题能否组合，很大程度上决定了能检验什么。三个展示案例不是对整套测试集的正确率保证，公开获取也不等于所有上游样本都可再发布。" /></figure>
+<span>把部件清单和训练任务对着读 · llava_onevision</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_17&amp;step=139" title="在斯坦福讲义中查看 step 139，编号从 0 起">step 139 · L191</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=26FtD08ZpOU&amp;t=2740" title="从 45:40 打开原片（新标签页，原站可能有声音）" aria-label="从 45:40 打开原片（新标签页，原站可能有声音）"><time>45:40</time></a> · 数据策划一行</span></div></header>
 <div>
 <h4 id="one-summary-title">把部件清单和训练任务对着读</h4>
 <p>同一套连接方式，能拿到哪些训练问题、这些问题能否组合，很大程度上决定了能检验什么。三个展示案例不是对整套测试集的正确率保证，公开获取也不等于所有上游样本都可再发布。</p>
@@ -825,8 +824,8 @@ Qwen 也在 2023 年开始做这一批多模态模型。第一版叫 Qwen-VL。�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="queries-trace" title="讲义选段 · step 147 · 谁向谁发出查询？"><img src="assets/slides.local/s147.webp" width="1728" height="468" alt="讲义选段 · qwen_vl 第 200 行 · 谁向谁发出查询？。学习出来的一组查询向量去读图像特征，查询的数目固定，输出长度也就固定。这里保留讲义源码中的尖括号；屏幕上恰好是这些符号不见了。" /></figure>
-<span>谁向谁发出查询？ · qwen_vl</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_17&amp;step=147" title="在斯坦福讲义中查看 step 147，编号从 0 起">step 147 · L200</a><span>预览约 <time class="recording">47:00</time> · 特殊标记一行在投影上显示不全</span></div></header>
+<figure class="diagram" id="queries-trace" title="讲义选段 · step 147 · 谁向谁发出查询？"><img src="assets/trace/cs336-17-s147.webp" width="1728" height="468" alt="讲义选段 · qwen_vl 第 200 行 · 谁向谁发出查询？。学习出来的一组查询向量去读图像特征，查询的数目固定，输出长度也就固定。这里保留讲义源码中的尖括号；屏幕上恰好是这些符号不见了。" /></figure>
+<span>谁向谁发出查询？ · qwen_vl</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_17&amp;step=147" title="在斯坦福讲义中查看 step 147，编号从 0 起">step 147 · L200</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=26FtD08ZpOU&amp;t=2820" title="从 47:00 打开原片（新标签页，原站可能有声音）" aria-label="从 47:00 打开原片（新标签页，原站可能有声音）"><time>47:00</time></a> · 特殊标记一行在投影上显示不全</span></div></header>
 <div>
 <h4 id="queries-title">谁向谁发出查询？</h4>
 <p>学习出来的一组查询向量去读图像特征，查询的数目固定，输出长度也就固定。这里保留讲义源码中的尖括号；屏幕上恰好是这些符号不见了。</p>
@@ -836,6 +835,20 @@ Qwen 也在 2023 年开始做这一批多模态模型。第一版叫 Qwen-VL。�
 </section>
 
 不太灵活，对吧？后面就会改。不过这一代的视觉编码器本身也不怎么动态。诶，这里像是被截掉了。还有几个特别的标记：`<img>` 标图像，`<box>` 标框，`<ref>` 用来指称所说的东西。讲者打趣，拿 HTML 当幻灯片就会碰上这种事。
+
+<section class="lecture-slide rag-ppt" id="tokens-missing" aria-labelledby="tokens-missing-title" tabindex="-1">
+<div class="slide-copy">
+<div class="rag-pair">
+<header>
+<figure class="diagram" id="tokens-missing-original" title="课堂截图 · 47:00 · 源码里的三个标记，在投影上只剩分隔符"><img src="assets/screen/cs336-17-t2820.webp" width="1920" height="1080" alt="47:00 课堂截图：源码里的三个标记，在投影上只剩分隔符。看黄色的第 201 行。Special tokens 后面能见到逗号，却读不到讲者正在解释的三个标记。与上面保留尖括号的讲义选段对照，就能看出是页面显示漏了字，不是模型没有这些标记。" /></figure>
+<span>源码里的三个标记，在投影上只剩分隔符</span><div><span>课堂截图</span><a class="recording-time" href="https://www.youtube.com/watch?v=26FtD08ZpOU&amp;t=2820" title="从 47:00 打开原片（新标签页，原站可能有声音）" aria-label="从 47:00 打开原片（新标签页，原站可能有声音）"><time>47:00</time></a></div></header>
+<div>
+<h4 id="tokens-missing-title">源码里的三个标记，在投影上只剩分隔符</h4>
+<p>看黄色的第 201 行。Special tokens 后面能见到逗号，却读不到讲者正在解释的三个标记。与上面保留尖括号的讲义选段对照，就能看出是页面显示漏了字，不是模型没有这些标记。</p>
+</div>
+</div>
+</div>
+</section>
 
 > **编注**　讲义第 199 行写作 ViT-bigC。Qwen-VL v3 模型部分与附录配置表写的是 OpenCLIP 的 **ViT-bigG**。输入从 224 边长到 448，视觉序列由 256 到 1,024；可学习查询仍是 256 个。不能把读出长度当成原图只切出了这么多块。
 
@@ -847,8 +860,8 @@ Qwen 也在 2023 年开始做这一批多模态模型。第一版叫 Qwen-VL。�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="qwen-stages-trace" title="讲义插图 · step 150 · 从左到右追踪同一个模块"><img src="assets/slides.local/s150.webp" width="2427" height="1064" alt="讲义插图 · qwen_vl 第 204 行 · 从左到右追踪同一个模块。第一列语言模型不更新，视觉端与交叉注意力更新；第二列三者都更新；第三列视觉端停住，另外两块继续学。读阶段名称之前，先看各格子上的训练或冻结符号。" /></figure>
-<span>从左到右追踪同一个模块 · qwen_vl</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_17&amp;step=150" title="在斯坦福讲义中查看 step 150，编号从 0 起">step 150 · L204</a><span>预览约 <time class="recording">47:40</time> · 三列训练路线</span></div></header>
+<figure class="diagram" id="qwen-stages-trace" title="讲义插图 · step 150 · 从左到右追踪同一个模块"><img src="assets/trace/cs336-17-s150.webp" width="2427" height="1064" alt="讲义插图 · qwen_vl 第 204 行 · 从左到右追踪同一个模块。第一列语言模型不更新，视觉端与交叉注意力更新；第二列三者都更新；第三列视觉端停住，另外两块继续学。读阶段名称之前，先看各格子上的训练或冻结符号。" /></figure>
+<span>从左到右追踪同一个模块 · qwen_vl</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_17&amp;step=150" title="在斯坦福讲义中查看 step 150，编号从 0 起">step 150 · L204</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=26FtD08ZpOU&amp;t=2860" title="从 47:40 打开原片（新标签页，原站可能有声音）" aria-label="从 47:40 打开原片（新标签页，原站可能有声音）"><time>47:40</time></a> · 三列训练路线</span></div></header>
 <div>
 <h4 id="qwen-stages-title">从左到右追踪同一个模块</h4>
 <p>第一列语言模型不更新，视觉端与交叉注意力更新；第二列三者都更新；第三列视觉端停住，另外两块继续学。读阶段名称之前，先看各格子上的训练或冻结符号。</p>
@@ -865,8 +878,8 @@ Qwen 也在 2023 年开始做这一批多模态模型。第一版叫 Qwen-VL。�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="qwen-data-trace" title="讲义插图 · step 152 · 先分清哪一列才进入训练"><img src="assets/slides.local/s152.webp" width="1190" height="794" alt="讲义插图 · qwen_vl 第 206 行 · 先分清哪一列才进入训练。最后一行用约数写成 5B 到 1.4B，保留 28%。各个子集的保留率相差很大，不能把 28% 当成所有行统一抽样的概率。" /></figure>
-<span>先分清哪一列才进入训练 · qwen_vl</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_17&amp;step=152" title="在斯坦福讲义中查看 step 152，编号从 0 起">step 152 · L206</a><span>预览约 <time class="recording">48:00</time> · 原量与清理后两栏</span></div></header>
+<figure class="diagram" id="qwen-data-trace" title="讲义插图 · step 152 · 先分清哪一列才进入训练"><img src="assets/trace/cs336-17-s152.webp" width="1190" height="794" alt="讲义插图 · qwen_vl 第 206 行 · 先分清哪一列才进入训练。最后一行用约数写成 5B 到 1.4B，保留 28%。各个子集的保留率相差很大，不能把 28% 当成所有行统一抽样的概率。" /></figure>
+<span>先分清哪一列才进入训练 · qwen_vl</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_17&amp;step=152" title="在斯坦福讲义中查看 step 152，编号从 0 起">step 152 · L206</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=26FtD08ZpOU&amp;t=2880" title="从 48:00 打开原片（新标签页，原站可能有声音）" aria-label="从 48:00 打开原片（新标签页，原站可能有声音）"><time>48:00</time></a> · 原量与清理后两栏</span></div></header>
 <div>
 <h4 id="qwen-data-title">先分清哪一列才进入训练</h4>
 <p>最后一行用约数写成 5B 到 1.4B，保留 28%。各个子集的保留率相差很大，不能把 28% 当成所有行统一抽样的概率。</p>
@@ -881,8 +894,8 @@ Qwen 也在 2023 年开始做这一批多模态模型。第一版叫 Qwen-VL。�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="qwen-tasks-trace" title="讲义插图 · step 154 · 最后一行为什么没有图像？"><img src="assets/slides.local/s154.webp" width="1962" height="734" alt="讲义插图 · qwen_vl 第 208 行 · 最后一行为什么没有图像？。除了描述、回答、指物定位和 OCR，表里还列出纯文字自回归任务。扩展视觉能力的时候，仍希望保住原有的语言能力。" /></figure>
-<span>最后一行为什么没有图像？ · qwen_vl</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_17&amp;step=154" title="在斯坦福讲义中查看 step 154，编号从 0 起">step 154 · L208</a><span>预览约 <time class="recording">48:10</time> · 第二阶段的任务表</span></div></header>
+<figure class="diagram" id="qwen-tasks-trace" title="讲义插图 · step 154 · 最后一行为什么没有图像？"><img src="assets/trace/cs336-17-s154.webp" width="1962" height="734" alt="讲义插图 · qwen_vl 第 208 行 · 最后一行为什么没有图像？。除了描述、回答、指物定位和 OCR，表里还列出纯文字自回归任务。扩展视觉能力的时候，仍希望保住原有的语言能力。" /></figure>
+<span>最后一行为什么没有图像？ · qwen_vl</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_17&amp;step=154" title="在斯坦福讲义中查看 step 154，编号从 0 起">step 154 · L208</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=26FtD08ZpOU&amp;t=2890" title="从 48:10 打开原片（新标签页，原站可能有声音）" aria-label="从 48:10 打开原片（新标签页，原站可能有声音）"><time>48:10</time></a> · 第二阶段的任务表</span></div></header>
 <div>
 <h4 id="qwen-tasks-title">最后一行为什么没有图像？</h4>
 <p>除了描述、回答、指物定位和 OCR，表里还列出纯文字自回归任务。扩展视觉能力的时候，仍希望保住原有的语言能力。</p>
@@ -899,8 +912,8 @@ Qwen 也在 2023 年开始做这一批多模态模型。第一版叫 Qwen-VL。�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="boxes-trace" title="讲义插图 · step 156 · 答案里带坐标，为什么仍算文字输出？"><img src="assets/slides.local/s156.webp" width="2089" height="1404" alt="讲义插图 · qwen_vl 第 211 行 · 答案里带坐标，为什么仍算文字输出？。中间下方先给拥挤的图片，再把答出的框坐标画回原图。左下从代码截图找错，右上比较城市，右下识别长段文字。界面把框画出来，不意味着模型重画了照片。" /></figure>
-<span>答案里带坐标，为什么仍算文字输出？ · qwen_vl</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_17&amp;step=156" title="在斯坦福讲义中查看 step 156，编号从 0 起">step 156 · L211</a><span>预览约 <time class="recording">49:00</time> · 代码、楼层、人物和两座城市</span></div></header>
+<figure class="diagram" id="boxes-trace" title="讲义插图 · step 156 · 答案里带坐标，为什么仍算文字输出？"><img src="assets/trace/cs336-17-s156.webp" width="2089" height="1404" alt="讲义插图 · qwen_vl 第 211 行 · 答案里带坐标，为什么仍算文字输出？。中间下方先给拥挤的图片，再把答出的框坐标画回原图。左下从代码截图找错，右上比较城市，右下识别长段文字。界面把框画出来，不意味着模型重画了照片。" /></figure>
+<span>答案里带坐标，为什么仍算文字输出？ · qwen_vl</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_17&amp;step=156" title="在斯坦福讲义中查看 step 156，编号从 0 起">step 156 · L211</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=26FtD08ZpOU&amp;t=2940" title="从 49:00 打开原片（新标签页，原站可能有声音）" aria-label="从 49:00 打开原片（新标签页，原站可能有声音）"><time>49:00</time></a> · 代码、楼层、人物和两座城市</span></div></header>
 <div>
 <h4 id="boxes-title">答案里带坐标，为什么仍算文字输出？</h4>
 <p>中间下方先给拥挤的图片，再把答出的框坐标画回原图。左下从代码截图找错，右上比较城市，右下识别长段文字。界面把框画出来，不意味着模型重画了照片。</p>
@@ -919,8 +932,8 @@ Qwen 也在 2023 年开始做这一批多模态模型。第一版叫 Qwen-VL。�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="native-trace" title="讲义插图 · step 162 · 横着数的是视觉内容，不是文件个数"><img src="assets/slides.local/s162.webp" width="2239" height="1503" alt="讲义插图 · qwen2_vl 第 218 行 · 横着数的是视觉内容，不是文件个数。图中网页标 11,427 格，小公式只标 8 格，另一张照片 1,125 格，视频 2,208 格。第一幅长图高 8,204、宽 1,092；把两边各除以 28，得到 293 × 39。这个数法还没算边界标记。" /></figure>
-<span>横着数的是视觉内容，不是文件个数 · qwen2_vl</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_17&amp;step=162" title="在斯坦福讲义中查看 step 162，编号从 0 起">step 162 · L218</a><span>预览约 <time class="recording">49:50</time> · 长网页、小公式、风景和视频</span></div></header>
+<figure class="diagram" id="native-trace" title="讲义插图 · step 162 · 横着数的是视觉内容，不是文件个数"><img src="assets/trace/cs336-17-s162.webp" width="2239" height="1503" alt="讲义插图 · qwen2_vl 第 218 行 · 横着数的是视觉内容，不是文件个数。图中网页标 11,427 格，小公式只标 8 格，另一张照片 1,125 格，视频 2,208 格。第一幅长图高 8,204、宽 1,092；把两边各除以 28，得到 293 × 39。这个数法还没算边界标记。" /></figure>
+<span>横着数的是视觉内容，不是文件个数 · qwen2_vl</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_17&amp;step=162" title="在斯坦福讲义中查看 step 162，编号从 0 起">step 162 · L218</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=26FtD08ZpOU&amp;t=2990" title="从 49:50 打开原片（新标签页，原站可能有声音）" aria-label="从 49:50 打开原片（新标签页，原站可能有声音）"><time>49:50</time></a> · 长网页、小公式、风景和视频</span></div></header>
 <div>
 <h4 id="native-title">横着数的是视觉内容，不是文件个数</h4>
 <p>图中网页标 11,427 格，小公式只标 8 格，另一张照片 1,125 格，视频 2,208 格。第一幅长图高 8,204、宽 1,092；把两边各除以 28，得到 293 × 39。这个数法还没算边界标记。</p>
@@ -941,8 +954,8 @@ Qwen 也在 2023 年开始做这一批多模态模型。第一版叫 Qwen-VL。�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="merge-trace" title="讲义选段 · step 164 · 64 是网格数，66 是带首尾的长度"><img src="assets/slides.local/s164.webp" width="1728" height="306" alt="讲义选段 · qwen2_vl 第 220 行 · 64 是网格数，66 是带首尾的长度。224 ÷ 14 得到每边 16 格，四格并成一格后是 8 × 8 = 64。Qwen2-VL 原文另在整张图的视觉序列前后各放一个标记，64 + 2 = 66。不要每合并四格就加两个标记。" /></figure>
-<span>64 是网格数，66 是带首尾的长度 · qwen2_vl</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_17&amp;step=164" title="在斯坦福讲义中查看 step 164，编号从 0 起">step 164 · L220</a><span>预览约 <time class="recording">50:40</time> · 2 × 2 与 66 一行</span></div></header>
+<figure class="diagram" id="merge-trace" title="讲义选段 · step 164 · 64 是网格数，66 是带首尾的长度"><img src="assets/trace/cs336-17-s164.webp" width="1728" height="306" alt="讲义选段 · qwen2_vl 第 220 行 · 64 是网格数，66 是带首尾的长度。224 ÷ 14 得到每边 16 格，四格并成一格后是 8 × 8 = 64。Qwen2-VL 原文另在整张图的视觉序列前后各放一个标记，64 + 2 = 66。不要每合并四格就加两个标记。" /></figure>
+<span>64 是网格数，66 是带首尾的长度 · qwen2_vl</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_17&amp;step=164" title="在斯坦福讲义中查看 step 164，编号从 0 起">step 164 · L220</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=26FtD08ZpOU&amp;t=3040" title="从 50:40 打开原片（新标签页，原站可能有声音）" aria-label="从 50:40 打开原片（新标签页，原站可能有声音）"><time>50:40</time></a> · 2 × 2 与 66 一行</span></div></header>
 <div>
 <h4 id="merge-title">64 是网格数，66 是带首尾的长度</h4>
 <p>224 ÷ 14 得到每边 16 格，四格并成一格后是 8 × 8 = 64。Qwen2-VL 原文另在整张图的视觉序列前后各放一个标记，64 + 2 = 66。不要每合并四格就加两个标记。</p>
@@ -961,8 +974,8 @@ Qwen 也在 2023 年开始做这一批多模态模型。第一版叫 Qwen-VL。�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="three-axes-trace" title="讲义插图 · step 167 · 同一帧内改变行列，下一帧再推时间"><img src="assets/slides.local/s167.webp" width="2121" height="632" alt="讲义插图 · qwen2_vl 第 224 行 · 同一帧内改变行列，下一帧再推时间。左边同一帧中的小块共享时间索引，空间索引却不同；文字段用同步递增的三项。右边把三个轴分给旋转的不同分量，不是把每个图块复制成三份。" /></figure>
-<span>同一帧内改变行列，下一帧再推时间 · qwen2_vl</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_17&amp;step=167" title="在斯坦福讲义中查看 step 167，编号从 0 起">step 167 · L224</a><span>预览约 <time class="recording">51:40</time> · 戴帽小狗与三轴位置</span></div></header>
+<figure class="diagram" id="three-axes-trace" title="讲义插图 · step 167 · 同一帧内改变行列，下一帧再推时间"><img src="assets/trace/cs336-17-s167.webp" width="2121" height="632" alt="讲义插图 · qwen2_vl 第 224 行 · 同一帧内改变行列，下一帧再推时间。左边同一帧中的小块共享时间索引，空间索引却不同；文字段用同步递增的三项。右边把三个轴分给旋转的不同分量，不是把每个图块复制成三份。" /></figure>
+<span>同一帧内改变行列，下一帧再推时间 · qwen2_vl</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_17&amp;step=167" title="在斯坦福讲义中查看 step 167，编号从 0 起">step 167 · L224</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=26FtD08ZpOU&amp;t=3100" title="从 51:40 打开原片（新标签页，原站可能有声音）" aria-label="从 51:40 打开原片（新标签页，原站可能有声音）"><time>51:40</time></a> · 戴帽小狗与三轴位置</span></div></header>
 <div>
 <h4 id="three-axes-title">同一帧内改变行列，下一帧再推时间</h4>
 <p>左边同一帧中的小块共享时间索引，空间索引却不同；文字段用同步递增的三项。右边把三个轴分给旋转的不同分量，不是把每个图块复制成三份。</p>
@@ -981,8 +994,8 @@ Qwen 也在 2023 年开始做这一批多模态模型。第一版叫 Qwen-VL。�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="q2-train-trace" title="讲义选段 · step 172 · 不要把上一代的 OpenCLIP 搬到这里"><img src="assets/slides.local/s172.webp" width="1728" height="414" alt="讲义选段 · qwen2_vl 第 230 行 · 不要把上一代的 OpenCLIP 搬到这里。Qwen2-VL v2 §2.2 与这组讲义文字一致：语言侧从 Qwen2 起步，视觉侧来自 DFN 的 ViT。先只训练视觉端，再全参训练，最后固定 ViT 做语言侧指令微调。" /></figure>
-<span>不要把上一代的 OpenCLIP 搬到这里 · qwen2_vl</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_17&amp;step=172" title="在斯坦福讲义中查看 step 172，编号从 0 起">step 172 · L230</a><span>预览约 <time class="recording">52:30</time> · 三阶段全部展开</span></div></header>
+<figure class="diagram" id="q2-train-trace" title="讲义选段 · step 172 · 不要把上一代的 OpenCLIP 搬到这里"><img src="assets/trace/cs336-17-s172.webp" width="1728" height="414" alt="讲义选段 · qwen2_vl 第 230 行 · 不要把上一代的 OpenCLIP 搬到这里。Qwen2-VL v2 §2.2 与这组讲义文字一致：语言侧从 Qwen2 起步，视觉侧来自 DFN 的 ViT。先只训练视觉端，再全参训练，最后固定 ViT 做语言侧指令微调。" /></figure>
+<span>不要把上一代的 OpenCLIP 搬到这里 · qwen2_vl</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_17&amp;step=172" title="在斯坦福讲义中查看 step 172，编号从 0 起">step 172 · L230</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=26FtD08ZpOU&amp;t=3150" title="从 52:30 打开原片（新标签页，原站可能有声音）" aria-label="从 52:30 打开原片（新标签页，原站可能有声音）"><time>52:30</time></a> · 三阶段全部展开</span></div></header>
 <div>
 <h4 id="q2-train-title">不要把上一代的 OpenCLIP 搬到这里</h4>
 <p>Qwen2-VL v2 §2.2 与这组讲义文字一致：语言侧从 Qwen2 起步，视觉侧来自 DFN 的 ViT。先只训练视觉端，再全参训练，最后固定 ViT 做语言侧指令微调。</p>
@@ -995,8 +1008,8 @@ Qwen 也在 2023 年开始做这一批多模态模型。第一版叫 Qwen-VL。�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="q2-examples-trace" title="讲义插图 · step 174 · 同一个入口，答案可能完全不同"><img src="assets/slides.local/s174.webp" width="2229" height="1338" alt="讲义插图 · qwen2_vl 第 233 行 · 同一个入口，答案可能完全不同。从画面读出公式、读多语文档、看视频、给出函数调用，要求模型保留的线索不一样。示例说明任务形式，不是各项正确率。" /></figure>
-<span>同一个入口，答案可能完全不同 · qwen2_vl</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_17&amp;step=174" title="在斯坦福讲义中查看 step 174，编号从 0 起">step 174 · L233</a><span>预览约 <time class="recording">52:40</time> · 放射状任务图</span></div></header>
+<figure class="diagram" id="q2-examples-trace" title="讲义插图 · step 174 · 同一个入口，答案可能完全不同"><img src="assets/trace/cs336-17-s174.webp" width="2229" height="1338" alt="讲义插图 · qwen2_vl 第 233 行 · 同一个入口，答案可能完全不同。从画面读出公式、读多语文档、看视频、给出函数调用，要求模型保留的线索不一样。示例说明任务形式，不是各项正确率。" /></figure>
+<span>同一个入口，答案可能完全不同 · qwen2_vl</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_17&amp;step=174" title="在斯坦福讲义中查看 step 174，编号从 0 起">step 174 · L233</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=26FtD08ZpOU&amp;t=3160" title="从 52:40 打开原片（新标签页，原站可能有声音）" aria-label="从 52:40 打开原片（新标签页，原站可能有声音）"><time>52:40</time></a> · 放射状任务图</span></div></header>
 <div>
 <h4 id="q2-examples-title">同一个入口，答案可能完全不同</h4>
 <p>从画面读出公式、读多语文档、看视频、给出函数调用，要求模型保留的线索不一样。示例说明任务形式，不是各项正确率。</p>
@@ -1015,8 +1028,8 @@ Qwen 也在 2023 年开始做这一批多模态模型。第一版叫 Qwen-VL。�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="q3-map-trace" title="讲义插图 · step 179 · 记住两处，稍后会放大看"><img src="assets/slides.local/s179.webp" width="2018" height="1261" alt="讲义插图 · qwen3_vl 第 238 行 · 记住两处，稍后会放大看。视频那一串小格旁有文字时间。右边虚线框还有几根从视觉塔不同深度接入语言层的线。前者解决何时发生，后者改变视觉信息从哪里进入。" /></figure>
-<span>记住两处，稍后会放大看 · qwen3_vl</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_17&amp;step=179" title="在斯坦福讲义中查看 step 179，编号从 0 起">step 179 · L238</a><span>预览约 <time class="recording">53:10</time> · 橙色主干与右侧小框</span></div></header>
+<figure class="diagram" id="q3-map-trace" title="讲义插图 · step 179 · 记住两处，稍后会放大看"><img src="assets/trace/cs336-17-s179.webp" width="2018" height="1261" alt="讲义插图 · qwen3_vl 第 238 行 · 记住两处，稍后会放大看。视频那一串小格旁有文字时间。右边虚线框还有几根从视觉塔不同深度接入语言层的线。前者解决何时发生，后者改变视觉信息从哪里进入。" /></figure>
+<span>记住两处，稍后会放大看 · qwen3_vl</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_17&amp;step=179" title="在斯坦福讲义中查看 step 179，编号从 0 起">step 179 · L238</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=26FtD08ZpOU&amp;t=3190" title="从 53:10 打开原片（新标签页，原站可能有声音）" aria-label="从 53:10 打开原片（新标签页，原站可能有声音）"><time>53:10</time></a> · 橙色主干与右侧小框</span></div></header>
 <div>
 <h4 id="q3-map-title">记住两处，稍后会放大看</h4>
 <p>视频那一串小格旁有文字时间。右边虚线框还有几根从视觉塔不同深度接入语言层的线。前者解决何时发生，后者改变视觉信息从哪里进入。</p>
@@ -1035,8 +1048,8 @@ Qwen 也在 2023 年开始做这一批多模态模型。第一版叫 Qwen-VL。�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="interleave-trace" title="讲义选段 · step 186 · 把三根轴都摊到高低频上"><img src="assets/slides.local/s186.webp" width="1728" height="414" alt="讲义选段 · qwen3_vl 第 247 行 · 把三根轴都摊到高低频上。讲义用 t、w、h 表示时间、宽度、高度。比较成段排列和轮流排列：每根轴仍拿到若干分量，但在频率表上覆盖的区间不同。字母序是简图，不是模型权重的逐维清单。" /></figure>
-<span>把三根轴都摊到高低频上 · qwen3_vl</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_17&amp;step=186" title="在斯坦福讲义中查看 step 186，编号从 0 起">step 186 · L247</a><span>预览约 <time class="recording">54:30</time> · 两种轴排列写在同一行</span></div></header>
+<figure class="diagram" id="interleave-trace" title="讲义选段 · step 186 · 把三根轴都摊到高低频上"><img src="assets/trace/cs336-17-s186.webp" width="1728" height="414" alt="讲义选段 · qwen3_vl 第 247 行 · 把三根轴都摊到高低频上。讲义用 t、w、h 表示时间、宽度、高度。比较成段排列和轮流排列：每根轴仍拿到若干分量，但在频率表上覆盖的区间不同。字母序是简图，不是模型权重的逐维清单。" /></figure>
+<span>把三根轴都摊到高低频上 · qwen3_vl</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_17&amp;step=186" title="在斯坦福讲义中查看 step 186，编号从 0 起">step 186 · L247</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=26FtD08ZpOU&amp;t=3270" title="从 54:30 打开原片（新标签页，原站可能有声音）" aria-label="从 54:30 打开原片（新标签页，原站可能有声音）"><time>54:30</time></a> · 两种轴排列写在同一行</span></div></header>
 <div>
 <h4 id="interleave-title">把三根轴都摊到高低频上</h4>
 <p>讲义用 t、w、h 表示时间、宽度、高度。比较成段排列和轮流排列：每根轴仍拿到若干分量，但在频率表上覆盖的区间不同。字母序是简图，不是模型权重的逐维清单。</p>
@@ -1057,8 +1070,8 @@ Qwen 也在 2023 年开始做这一批多模态模型。第一版叫 Qwen-VL。�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="timestamps-trace" title="讲义选段 · step 187 · 帧在第几格，和时间写成什么，是两回事"><img src="assets/slides.local/s187.webp" width="1728" height="360" alt="讲义选段 · qwen3_vl 第 248 行 · 帧在第几格，和时间写成什么，是两回事。论文 §2.3 举的是在一组视频位置前放表示时间的文字串。它会占上下文，不保证在分词器里恰好只占一格。下一行转向另一笔账：长样本在损失里占多少分量。" /></figure>
-<span>帧在第几格，和时间写成什么，是两回事 · qwen3_vl</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_17&amp;step=187" title="在斯坦福讲义中查看 step 187，编号从 0 起">step 187 · L248</a><span>预览约 <time class="recording">56:20</time> · 时间戳和下一条损失说明同屏</span></div></header>
+<figure class="diagram" id="timestamps-trace" title="讲义选段 · step 187 · 帧在第几格，和时间写成什么，是两回事"><img src="assets/trace/cs336-17-s187.webp" width="1728" height="360" alt="讲义选段 · qwen3_vl 第 248 行 · 帧在第几格，和时间写成什么，是两回事。论文 §2.3 举的是在一组视频位置前放表示时间的文字串。它会占上下文，不保证在分词器里恰好只占一格。下一行转向另一笔账：长样本在损失里占多少分量。" /></figure>
+<span>帧在第几格，和时间写成什么，是两回事 · qwen3_vl</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_17&amp;step=187" title="在斯坦福讲义中查看 step 187，编号从 0 起">step 187 · L248</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=26FtD08ZpOU&amp;t=3380" title="从 56:20 打开原片（新标签页，原站可能有声音）" aria-label="从 56:20 打开原片（新标签页，原站可能有声音）"><time>56:20</time></a> · 时间戳和下一条损失说明同屏</span></div></header>
 <div>
 <h4 id="timestamps-title">帧在第几格，和时间写成什么，是两回事</h4>
 <p>论文 §2.3 举的是在一组视频位置前放表示时间的文字串。它会占上下文，不保证在分词器里恰好只占一格。下一行转向另一笔账：长样本在损失里占多少分量。</p>
@@ -1081,8 +1094,8 @@ Qwen 也在 2023 年开始做这一批多模态模型。第一版叫 Qwen-VL。�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="deep-stack-trace" title="讲义选段 · step 190 · 输入层不再是唯一的门"><img src="assets/slides.local/s190.webp" width="1728" height="306" alt="讲义选段 · qwen3_vl 第 252 行 · 输入层不再是唯一的门。57:20 的预览又回到结构图右边的虚线框。Qwen3-VL §2.2 说，从 ViT 三个深度取出特征，经各自的合并模块，分别加到语言模型前三层相应的隐藏状态中。" /></figure>
-<span>输入层不再是唯一的门 · qwen3_vl</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_17&amp;step=190" title="在斯坦福讲义中查看 step 190，编号从 0 起">step 190 · L252</a><span>预览约 <time class="recording">57:00</time> · 跨层融合与文献一行</span></div></header>
+<figure class="diagram" id="deep-stack-trace" title="讲义选段 · step 190 · 输入层不再是唯一的门"><img src="assets/trace/cs336-17-s190.webp" width="1728" height="306" alt="讲义选段 · qwen3_vl 第 252 行 · 输入层不再是唯一的门。57:20 的预览又回到结构图右边的虚线框。Qwen3-VL §2.2 说，从 ViT 三个深度取出特征，经各自的合并模块，分别加到语言模型前三层相应的隐藏状态中。" /></figure>
+<span>输入层不再是唯一的门 · qwen3_vl</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_17&amp;step=190" title="在斯坦福讲义中查看 step 190，编号从 0 起">step 190 · L252</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=26FtD08ZpOU&amp;t=3420" title="从 57:00 打开原片（新标签页，原站可能有声音）" aria-label="从 57:00 打开原片（新标签页，原站可能有声音）"><time>57:00</time></a> · 跨层融合与文献一行</span></div></header>
 <div>
 <h4 id="deep-stack-title">输入层不再是唯一的门</h4>
 <p>57:20 的预览又回到结构图右边的虚线框。Qwen3-VL §2.2 说，从 ViT 三个深度取出特征，经各自的合并模块，分别加到语言模型前三层相应的隐藏状态中。</p>
@@ -1103,8 +1116,8 @@ Qwen 也在 2023 年开始做这一批多模态模型。第一版叫 Qwen-VL。�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="q3-budget-trace" title="讲义插图 · step 193 · 按行数是第二、三行，按编号则是 S1、S2"><img src="assets/slides.local/s193.webp" width="1874" height="453" alt="讲义插图 · qwen3_vl 第 256 行 · 按行数是第二、三行，按编号则是 S1、S2。S0 只训合并模块，用 67B 个 token；S1、S2 都约 1T，长度是 8,192、32,768；S3 长到 262,144，预算却是 100B。最长的序列不等于最大的训练总量。" /></figure>
-<span>按行数是第二、三行，按编号则是 S1、S2 · qwen3_vl</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_17&amp;step=193" title="在斯坦福讲义中查看 step 193，编号从 0 起">step 193 · L256</a><span>预览约 <time class="recording">58:20</time> · 四行预训练预算</span></div></header>
+<figure class="diagram" id="q3-budget-trace" title="讲义插图 · step 193 · 按行数是第二、三行，按编号则是 S1、S2"><img src="assets/trace/cs336-17-s193.webp" width="1874" height="453" alt="讲义插图 · qwen3_vl 第 256 行 · 按行数是第二、三行，按编号则是 S1、S2。S0 只训合并模块，用 67B 个 token；S1、S2 都约 1T，长度是 8,192、32,768；S3 长到 262,144，预算却是 100B。最长的序列不等于最大的训练总量。" /></figure>
+<span>按行数是第二、三行，按编号则是 S1、S2 · qwen3_vl</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_17&amp;step=193" title="在斯坦福讲义中查看 step 193，编号从 0 起">step 193 · L256</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=26FtD08ZpOU&amp;t=3500" title="从 58:20 打开原片（新标签页，原站可能有声音）" aria-label="从 58:20 打开原片（新标签页，原站可能有声音）"><time>58:20</time></a> · 四行预训练预算</span></div></header>
 <div>
 <h4 id="q3-budget-title">按行数是第二、三行，按编号则是 S1、S2</h4>
 <p>S0 只训合并模块，用 67B 个 token；S1、S2 都约 1T，长度是 8,192、32,768；S3 长到 262,144，预算却是 100B。最长的序列不等于最大的训练总量。</p>
@@ -1123,8 +1136,8 @@ Qwen 也在 2023 年开始做这一批多模态模型。第一版叫 Qwen-VL。�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="q3-table-trace" title="讲义插图 · step 195 · 有粗体，也有下划线"><img src="assets/slides.local/s195.webp" width="1190" height="1607" alt="讲义插图 · qwen3_vl 第 259 行 · 有粗体，也有下划线。原报告表 2 的两种标记分属推理和非推理两组。例如 MMMU 行，推理组粗体是 84.2，非推理组下划线是 80.9。别拿整栏的粗体个数当作一个统一测验成绩。" /></figure>
-<span>有粗体，也有下划线 · qwen3_vl</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_17&amp;step=195" title="在斯坦福讲义中查看 step 195，编号从 0 起">step 195 · L259</a><span>预览约 <time class="recording">59:00</time> · 结果表的上半部</span></div></header>
+<figure class="diagram" id="q3-table-trace" title="讲义插图 · step 195 · 有粗体，也有下划线"><img src="assets/trace/cs336-17-s195.webp" width="1190" height="1607" alt="讲义插图 · qwen3_vl 第 259 行 · 有粗体，也有下划线。原报告表 2 的两种标记分属推理和非推理两组。例如 MMMU 行，推理组粗体是 84.2，非推理组下划线是 80.9。别拿整栏的粗体个数当作一个统一测验成绩。" /></figure>
+<span>有粗体，也有下划线 · qwen3_vl</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_17&amp;step=195" title="在斯坦福讲义中查看 step 195，编号从 0 起">step 195 · L259</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=26FtD08ZpOU&amp;t=3540" title="从 59:00 打开原片（新标签页，原站可能有声音）" aria-label="从 59:00 打开原片（新标签页，原站可能有声音）"><time>59:00</time></a> · 结果表的上半部</span></div></header>
 <div>
 <h4 id="q3-table-title">有粗体，也有下划线</h4>
 <p>原报告表 2 的两种标记分属推理和非推理两组。例如 MMMU 行，推理组粗体是 84.2，非推理组下划线是 80.9。别拿整栏的粗体个数当作一个统一测验成绩。</p>
@@ -1211,8 +1224,8 @@ Qwen 也在 2023 年开始做这一批多模态模型。第一版叫 Qwen-VL。�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="family-trace" title="讲义选段 · step 200 · 把几处细小变化放回同一结构"><img src="assets/slides.local/s200.webp" width="1728" height="414" alt="讲义选段 · qwen3_vl 第 265 行 · 把几处细小变化放回同一结构。输入处理、序列长度、接入层次都能改；仅凭架构图却还原不了各阶段采样比例。分数表也不能单独解释是哪一处改动贡献了增益。" /></figure>
-<span>把几处细小变化放回同一结构 · qwen3_vl</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_17&amp;step=200" title="在斯坦福讲义中查看 step 200，编号从 0 起">step 200 · L265</a><span>预览约 <time class="recording">67:10</time> · 小结末行谈扩大规模</span></div></header>
+<figure class="diagram" id="family-trace" title="讲义选段 · step 200 · 把几处细小变化放回同一结构"><img src="assets/trace/cs336-17-s200.webp" width="1728" height="414" alt="讲义选段 · qwen3_vl 第 265 行 · 把几处细小变化放回同一结构。输入处理、序列长度、接入层次都能改；仅凭架构图却还原不了各阶段采样比例。分数表也不能单独解释是哪一处改动贡献了增益。" /></figure>
+<span>把几处细小变化放回同一结构 · qwen3_vl</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_17&amp;step=200" title="在斯坦福讲义中查看 step 200，编号从 0 起">step 200 · L265</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=26FtD08ZpOU&amp;t=4030" title="从 67:10 打开原片（新标签页，原站可能有声音）" aria-label="从 67:10 打开原片（新标签页，原站可能有声音）"><time>67:10</time></a> · 小结末行谈扩大规模</span></div></header>
 <div>
 <h4 id="family-title">把几处细小变化放回同一结构</h4>
 <p>输入处理、序列长度、接入层次都能改；仅凭架构图却还原不了各阶段采样比例。分数表也不能单独解释是哪一处改动贡献了增益。</p>
@@ -1235,8 +1248,8 @@ Qwen 也在 2023 年开始做这一批多模态模型。第一版叫 Qwen-VL。�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="outlet-trace" title="讲义选段 · step 206 · 图像走进了模型，未必走得出来"><img src="assets/slides.local/s206.webp" width="1728" height="306" alt="讲义选段 · chameleon 第 272 行 · 图像走进了模型，未必走得出来。前面几种系统把图像当条件，回答端却没有把结果变成像素的步骤。扩散生成头是讲者先举的一个选择，接下来要看不同的办法。" /></figure>
-<span>图像走进了模型，未必走得出来 · chameleon</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_17&amp;step=206" title="在斯坦福讲义中查看 step 206，编号从 0 起">step 206 · L272</a><span>预览约 <time class="recording">68:00</time> · 旧式 VLM 的生成限制</span></div></header>
+<figure class="diagram" id="outlet-trace" title="讲义选段 · step 206 · 图像走进了模型，未必走得出来"><img src="assets/trace/cs336-17-s206.webp" width="1728" height="306" alt="讲义选段 · chameleon 第 272 行 · 图像走进了模型，未必走得出来。前面几种系统把图像当条件，回答端却没有把结果变成像素的步骤。扩散生成头是讲者先举的一个选择，接下来要看不同的办法。" /></figure>
+<span>图像走进了模型，未必走得出来 · chameleon</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_17&amp;step=206" title="在斯坦福讲义中查看 step 206，编号从 0 起">step 206 · L272</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=26FtD08ZpOU&amp;t=4080" title="从 68:00 打开原片（新标签页，原站可能有声音）" aria-label="从 68:00 打开原片（新标签页，原站可能有声音）"><time>68:00</time></a> · 旧式 VLM 的生成限制</span></div></header>
 <div>
 <h4 id="outlet-title">图像走进了模型，未必走得出来</h4>
 <p>前面几种系统把图像当条件，回答端却没有把结果变成像素的步骤。扩散生成头是讲者先举的一个选择，接下来要看不同的办法。</p>
@@ -1255,8 +1268,8 @@ Qwen 也在 2023 年开始做这一批多模态模型。第一版叫 Qwen-VL。�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="mixed-trace" title="讲义插图 · step 209 · 把视线从左图的入口移到右图的出口"><img src="assets/slides.local/s209.webp" width="1190" height="669" alt="讲义插图 · chameleon 第 276 行 · 把视线从左图的入口移到右图的出口。左边香蕉和文字都进入同一条序列；图像有起止标记。右边不止能续写香蕉面包的说明，还能生成一段蓝色编号，经过图像解码器再看到面包。" /></figure>
-<span>把视线从左图的入口移到右图的出口 · chameleon</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_17&amp;step=209" title="在斯坦福讲义中查看 step 209，编号从 0 起">step 209 · L276</a><span>预览约 <time class="recording">68:30</time> · 绿色文字与蓝色图像码</span></div></header>
+<figure class="diagram" id="mixed-trace" title="讲义插图 · step 209 · 把视线从左图的入口移到右图的出口"><img src="assets/trace/cs336-17-s209.webp" width="1190" height="669" alt="讲义插图 · chameleon 第 276 行 · 把视线从左图的入口移到右图的出口。左边香蕉和文字都进入同一条序列；图像有起止标记。右边不止能续写香蕉面包的说明，还能生成一段蓝色编号，经过图像解码器再看到面包。" /></figure>
+<span>把视线从左图的入口移到右图的出口 · chameleon</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_17&amp;step=209" title="在斯坦福讲义中查看 step 209，编号从 0 起">step 209 · L276</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=26FtD08ZpOU&amp;t=4110" title="从 68:30 打开原片（新标签页，原站可能有声音）" aria-label="从 68:30 打开原片（新标签页，原站可能有声音）"><time>68:30</time></a> · 绿色文字与蓝色图像码</span></div></header>
 <div>
 <h4 id="mixed-title">把视线从左图的入口移到右图的出口</h4>
 <p>左边香蕉和文字都进入同一条序列；图像有起止标记。右边不止能续写香蕉面包的说明，还能生成一段蓝色编号，经过图像解码器再看到面包。</p>
@@ -1271,8 +1284,8 @@ Qwen 也在 2023 年开始做这一批多模态模型。第一版叫 Qwen-VL。�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="birds-trace" title="讲义插图 · step 210 · 为什么不是把一篇文章写完再配图？"><img src="assets/slides.local/s210.webp" width="1190" height="1123" alt="讲义插图 · chameleon 第 277 行 · 为什么不是把一篇文章写完再配图？。例子中巨嘴鸟、海鹦和红腹锦鸡各有说明，中间插进相应图像。模型允许在文字与一段视觉码之间来回切换，图像不是单独放在回答末尾的附件。" /></figure>
-<span>为什么不是把一篇文章写完再配图？ · chameleon</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_17&amp;step=210" title="在斯坦福讲义中查看 step 210，编号从 0 起">step 210 · L277</a><span>预览约 <time class="recording">69:00</time> · 鸟图与逐段文字相间</span></div></header>
+<figure class="diagram" id="birds-trace" title="讲义插图 · step 210 · 为什么不是把一篇文章写完再配图？"><img src="assets/trace/cs336-17-s210.webp" width="1190" height="1123" alt="讲义插图 · chameleon 第 277 行 · 为什么不是把一篇文章写完再配图？。例子中巨嘴鸟、海鹦和红腹锦鸡各有说明，中间插进相应图像。模型允许在文字与一段视觉码之间来回切换，图像不是单独放在回答末尾的附件。" /></figure>
+<span>为什么不是把一篇文章写完再配图？ · chameleon</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_17&amp;step=210" title="在斯坦福讲义中查看 step 210，编号从 0 起">step 210 · L277</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=26FtD08ZpOU&amp;t=4140" title="从 69:00 打开原片（新标签页，原站可能有声音）" aria-label="从 69:00 打开原片（新标签页，原站可能有声音）"><time>69:00</time></a> · 鸟图与逐段文字相间</span></div></header>
 <div>
 <h4 id="birds-title">为什么不是把一篇文章写完再配图？</h4>
 <p>例子中巨嘴鸟、海鹦和红腹锦鸡各有说明，中间插进相应图像。模型允许在文字与一段视觉码之间来回切换，图像不是单独放在回答末尾的附件。</p>
@@ -1291,8 +1304,8 @@ Qwen 也在 2023 年开始做这一批多模态模型。第一版叫 Qwen-VL。�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="quantize-trace" title="讲义插图 · step 215 · 离散选择夹在两个连续过程之间"><img src="assets/slides.local/s215.webp" width="1753" height="1057" alt="讲义插图 · chameleon 第 283 行 · 离散选择夹在两个连续过程之间。先得到一张连续特征网格，每个位置在码本里找最近的原型，记下编号。重建时按这些编号取回原型，送给解码器。下方列出的量化项与重建误差不是同一项。" /></figure>
-<span>离散选择夹在两个连续过程之间 · chameleon</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_17&amp;step=215" title="在斯坦福讲义中查看 step 215，编号从 0 起">step 215 · L283</a><span>预览约 <time class="recording">70:20</time> · 编码器、码本、解码器</span></div></header>
+<figure class="diagram" id="quantize-trace" title="讲义插图 · step 215 · 离散选择夹在两个连续过程之间"><img src="assets/trace/cs336-17-s215.webp" width="1753" height="1057" alt="讲义插图 · chameleon 第 283 行 · 离散选择夹在两个连续过程之间。先得到一张连续特征网格，每个位置在码本里找最近的原型，记下编号。重建时按这些编号取回原型，送给解码器。下方列出的量化项与重建误差不是同一项。" /></figure>
+<span>离散选择夹在两个连续过程之间 · chameleon</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_17&amp;step=215" title="在斯坦福讲义中查看 step 215，编号从 0 起">step 215 · L283</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=26FtD08ZpOU&amp;t=4220" title="从 70:20 打开原片（新标签页，原站可能有声音）" aria-label="从 70:20 打开原片（新标签页，原站可能有声音）"><time>70:20</time></a> · 编码器、码本、解码器</span></div></header>
 <div>
 <h4 id="quantize-title">离散选择夹在两个连续过程之间</h4>
 <p>先得到一张连续特征网格，每个位置在码本里找最近的原型，记下编号。重建时按这些编号取回原型，送给解码器。下方列出的量化项与重建误差不是同一项。</p>
@@ -1313,8 +1326,8 @@ Qwen 也在 2023 年开始做这一批多模态模型。第一版叫 Qwen-VL。�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="code-size-trace" title="讲义选段 · step 216 · 1,024 个位置，每个有 8,192 种视觉码可选"><img src="assets/slides.local/s216.webp" width="1728" height="252" alt="讲义选段 · chameleon 第 284 行 · 1,024 个位置，每个有 8,192 种视觉码可选。前一个数是每张图展开后的长度，后一个数是图像码本的容量。同一个编号可以出现多次。混合词表还要容纳文字，并不只有这 8,192 个词条。" /></figure>
-<span>1,024 个位置，每个有 8,192 种视觉码可选 · chameleon</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_17&amp;step=216" title="在斯坦福讲义中查看 step 216，编号从 0 起">step 216 · L284</a><span>预览约 <time class="recording">71:20</time> · 码本数字与 BPE 两行</span></div></header>
+<figure class="diagram" id="code-size-trace" title="讲义选段 · step 216 · 1,024 个位置，每个有 8,192 种视觉码可选"><img src="assets/trace/cs336-17-s216.webp" width="1728" height="252" alt="讲义选段 · chameleon 第 284 行 · 1,024 个位置，每个有 8,192 种视觉码可选。前一个数是每张图展开后的长度，后一个数是图像码本的容量。同一个编号可以出现多次。混合词表还要容纳文字，并不只有这 8,192 个词条。" /></figure>
+<span>1,024 个位置，每个有 8,192 种视觉码可选 · chameleon</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_17&amp;step=216" title="在斯坦福讲义中查看 step 216，编号从 0 起">step 216 · L284</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=26FtD08ZpOU&amp;t=4280" title="从 71:20 打开原片（新标签页，原站可能有声音）" aria-label="从 71:20 打开原片（新标签页，原站可能有声音）"><time>71:20</time></a> · 码本数字与 BPE 两行</span></div></header>
 <div>
 <h4 id="code-size-title">1,024 个位置，每个有 8,192 种视觉码可选</h4>
 <p>前一个数是每张图展开后的长度，后一个数是图像码本的容量。同一个编号可以出现多次。混合词表还要容纳文字，并不只有这 8,192 个词条。</p>
@@ -1333,8 +1346,8 @@ Qwen 也在 2023 年开始做这一批多模态模型。第一版叫 Qwen-VL。�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="recipe-trace" title="讲义选段 · step 220 · 先分训练进度，再分阶段内部的数据"><img src="assets/slides.local/s220.webp" width="1728" height="360" alt="讲义选段 · chameleon 第 289 行 · 先分训练进度，再分阶段内部的数据。讲义把时间分成前 80% 和后 20%。前一段列出纯文字、配对图文、交错图文；后一段降低旧数据权重并加入高质量数据。后段的对半混合不能倒读成全程各占一半。" /></figure>
-<span>先分训练进度，再分阶段内部的数据 · chameleon</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_17&amp;step=220" title="在斯坦福讲义中查看 step 220，编号从 0 起">step 220 · L289</a><span>预览约 <time class="recording">72:00</time> · 第二阶段混入高质量数据</span></div></header>
+<figure class="diagram" id="recipe-trace" title="讲义选段 · step 220 · 先分训练进度，再分阶段内部的数据"><img src="assets/trace/cs336-17-s220.webp" width="1728" height="360" alt="讲义选段 · chameleon 第 289 行 · 先分训练进度，再分阶段内部的数据。讲义把时间分成前 80% 和后 20%。前一段列出纯文字、配对图文、交错图文；后一段降低旧数据权重并加入高质量数据。后段的对半混合不能倒读成全程各占一半。" /></figure>
+<span>先分训练进度，再分阶段内部的数据 · chameleon</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_17&amp;step=220" title="在斯坦福讲义中查看 step 220，编号从 0 起">step 220 · L289</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=26FtD08ZpOU&amp;t=4320" title="从 72:00 打开原片（新标签页，原站可能有声音）" aria-label="从 72:00 打开原片（新标签页，原站可能有声音）"><time>72:00</time></a> · 第二阶段混入高质量数据</span></div></header>
 <div>
 <h4 id="recipe-title">先分训练进度，再分阶段内部的数据</h4>
 <p>讲义把时间分成前 80% 和后 20%。前一段列出纯文字、配对图文、交错图文；后一段降低旧数据权重并加入高质量数据。后段的对半混合不能倒读成全程各占一半。</p>
@@ -1355,8 +1368,8 @@ Qwen 也在 2023 年开始做这一批多模态模型。第一版叫 Qwen-VL。�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="drift-trace" title="讲义选段 · step 223 · 两种手段管的不是同一处"><img src="assets/slides.local/s223.webp" width="1728" height="360" alt="讲义选段 · chameleon 第 293 行 · 两种手段管的不是同一处。QK 归一化约束注意力里做点积的查询和键；z-loss 给输出端的对数归一化常数加代价。同一批数据可以同时碰到内部注意力和最终输出的稳定性问题。" /></figure>
-<span>两种手段管的不是同一处 · chameleon</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_17&amp;step=223" title="在斯坦福讲义中查看 step 223，编号从 0 起">step 223 · L293</a><span>预览约 <time class="recording">73:10</time> · 范数增长与两种处理</span></div></header>
+<figure class="diagram" id="drift-trace" title="讲义选段 · step 223 · 两种手段管的不是同一处"><img src="assets/trace/cs336-17-s223.webp" width="1728" height="360" alt="讲义选段 · chameleon 第 293 行 · 两种手段管的不是同一处。QK 归一化约束注意力里做点积的查询和键；z-loss 给输出端的对数归一化常数加代价。同一批数据可以同时碰到内部注意力和最终输出的稳定性问题。" /></figure>
+<span>两种手段管的不是同一处 · chameleon</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_17&amp;step=223" title="在斯坦福讲义中查看 step 223，编号从 0 起">step 223 · L293</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=26FtD08ZpOU&amp;t=4390" title="从 73:10 打开原片（新标签页，原站可能有声音）" aria-label="从 73:10 打开原片（新标签页，原站可能有声音）"><time>73:10</time></a> · 范数增长与两种处理</span></div></header>
 <div>
 <h4 id="drift-title">两种手段管的不是同一处</h4>
 <p>QK 归一化约束注意力里做点积的查询和键；z-loss 给输出端的对数归一化常数加代价。同一批数据可以同时碰到内部注意力和最终输出的稳定性问题。</p>
@@ -1375,8 +1388,8 @@ Qwen 也在 2023 年开始做这一批多模态模型。第一版叫 Qwen-VL。�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="trade-trace" title="讲义选段 · step 226 · 先问两种笔画会不会落到同一个码"><img src="assets/slides.local/s226.webp" width="1728" height="360" alt="讲义选段 · chameleon 第 297 行 · 先问两种笔画会不会落到同一个码。如果区别它们的最后一点细节在量化时被抹掉，后面的模型只能根据周围信息猜。能重建一张像原图的图片，比保住每一个数字容易得多。" /></figure>
-<span>先问两种笔画会不会落到同一个码 · chameleon</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_17&amp;step=226" title="在斯坦福讲义中查看 step 226，编号从 0 起">step 226 · L297</a><span>预览约 <time class="recording">73:50</time> · 小结中点出 OCR</span></div></header>
+<figure class="diagram" id="trade-trace" title="讲义选段 · step 226 · 先问两种笔画会不会落到同一个码"><img src="assets/trace/cs336-17-s226.webp" width="1728" height="360" alt="讲义选段 · chameleon 第 297 行 · 先问两种笔画会不会落到同一个码。如果区别它们的最后一点细节在量化时被抹掉，后面的模型只能根据周围信息猜。能重建一张像原图的图片，比保住每一个数字容易得多。" /></figure>
+<span>先问两种笔画会不会落到同一个码 · chameleon</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_17&amp;step=226" title="在斯坦福讲义中查看 step 226，编号从 0 起">step 226 · L297</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=26FtD08ZpOU&amp;t=4430" title="从 73:50 打开原片（新标签页，原站可能有声音）" aria-label="从 73:50 打开原片（新标签页，原站可能有声音）"><time>73:50</time></a> · 小结中点出 OCR</span></div></header>
 <div>
 <h4 id="trade-title">先问两种笔画会不会落到同一个码</h4>
 <p>如果区别它们的最后一点细节在量化时被抹掉，后面的模型只能根据周围信息猜。能重建一张像原图的图片，比保住每一个数字容易得多。</p>
@@ -1401,8 +1414,8 @@ VQ-VAE 一类办法有一段时间很流行，很多人拿它做图像生成。�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="omni-trace" title="讲义选段 · step 231 · 回到开场的两条方向"><img src="assets/slides.local/s231.webp" width="1728" height="414" alt="讲义选段 · main 第 42 行 · 回到开场的两条方向。理解的入口和生成的出口可以不对称。讲义在这里提的是语义与细节之间的取舍；不能单凭“全模态”就判定某家公司用了哪种编码器。" /></figure>
-<span>回到开场的两条方向 · main</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_17&amp;step=231" title="在斯坦福讲义中查看 step 231，编号从 0 起">step 231 · L42</a><span>预览约 <time class="recording">75:50</time> · 理解与生成并列</span></div></header>
+<figure class="diagram" id="omni-trace" title="讲义选段 · step 231 · 回到开场的两条方向"><img src="assets/trace/cs336-17-s231.webp" width="1728" height="414" alt="讲义选段 · main 第 42 行 · 回到开场的两条方向。理解的入口和生成的出口可以不对称。讲义在这里提的是语义与细节之间的取舍；不能单凭“全模态”就判定某家公司用了哪种编码器。" /></figure>
+<span>回到开场的两条方向 · main</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_17&amp;step=231" title="在斯坦福讲义中查看 step 231，编号从 0 起">step 231 · L42</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=26FtD08ZpOU&amp;t=4550" title="从 75:50 打开原片（新标签页，原站可能有声音）" aria-label="从 75:50 打开原片（新标签页，原站可能有声音）"><time>75:50</time></a> · 理解与生成并列</span></div></header>
 <div>
 <h4 id="omni-title">回到开场的两条方向</h4>
 <p>理解的入口和生成的出口可以不对称。讲义在这里提的是语义与细节之间的取舍；不能单凭“全模态”就判定某家公司用了哪种编码器。</p>
@@ -1425,8 +1438,8 @@ VQ-VAE 一类办法有一段时间很流行，很多人拿它做图像生成。�
 <div class="slide-copy">
 <div class="rag-pair">
 <header>
-<figure class="diagram" id="ending-trace" title="讲义选段 · step 234 · 把三件事分别检查"><img src="assets/slides.local/s234.webp" width="1728" height="414" alt="讲义选段 · main 第 45 行 · 把三件事分别检查。编码器保留了什么，Transformer 怎样利用上下文，生成模块最后输出什么。连续输入和扩散出口是一种组合，不是对所有系统的必要条件。" /></figure>
-<span>把三件事分别检查 · main</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_17&amp;step=234" title="在斯坦福讲义中查看 step 234，编号从 0 起">step 234 · L45</a><span>预览约 <time class="recording">77:00</time> · 最后一条关于生成的路线</span></div></header>
+<figure class="diagram" id="ending-trace" title="讲义选段 · step 234 · 把三件事分别检查"><img src="assets/trace/cs336-17-s234.webp" width="1728" height="414" alt="讲义选段 · main 第 45 行 · 把三件事分别检查。编码器保留了什么，Transformer 怎样利用上下文，生成模块最后输出什么。连续输入和扩散出口是一种组合，不是对所有系统的必要条件。" /></figure>
+<span>把三件事分别检查 · main</span><div><a href="https://cs336.stanford.edu/lectures/?trace=lecture_17&amp;step=234" title="在斯坦福讲义中查看 step 234，编号从 0 起">step 234 · L45</a><span>预览约 <a class="recording-time" href="https://www.youtube.com/watch?v=26FtD08ZpOU&amp;t=4620" title="从 77:00 打开原片（新标签页，原站可能有声音）" aria-label="从 77:00 打开原片（新标签页，原站可能有声音）"><time>77:00</time></a> · 最后一条关于生成的路线</span></div></header>
 <div>
 <h4 id="ending-title">把三件事分别检查</h4>
 <p>编码器保留了什么，Transformer 怎样利用上下文，生成模块最后输出什么。连续输入和扩散出口是一种组合，不是对所有系统的必要条件。</p>
@@ -1512,6 +1525,6 @@ VQ-VAE 一类办法有一段时间很流行，很多人拿它做图像生成。�
 ## 来源与读图说明
 
 - Stanford CS336，Spring 2026，官方排课为 Percy Liang，5 月 27 日。[Stanford Online 单片](https://www.youtube.com/watch?v=26FtD08ZpOU) 6 月 4 日发布，时长 77:39。标题沿用 Alignment - Multimodality；开场实际转入多模态总览。按 en-US 英文字幕 1,264 条整理实质讲解、例子和问答，合并口头重复，无人工核音。学生说不清的地方只记录可辨内容和讲者复述。
-- [官方交互讲义](https://cs336.stanford.edu/lectures/?trace=lecture_17)与[固定脚本](https://github.com/stanford-cs336/lectures/blob/de53a9f979a6ee35f7d13a5e1aadee5ea1afc58e/lecture_17.py)及[事件序列](https://github.com/stanford-cs336/lectures/blob/de53a9f979a6ee35f7d13a5e1aadee5ea1afc58e/var/traces/lecture_17.json)，固定于学期后的 2026-09-12 快照。step 0–234 包括函数进入与返回；32 个带图事件就近各列一次，纯文字取相邻步重排，行号对应固定讲义。预览为该片原站 320 × 180、十秒间隔抽样，按画面选代表时刻；不代表每处文字当时都可读，不推断精确换步时间。英文原件归原权利人，仅限本地自学；缺图时可按标题、译注和 step 回官方讲义。
+- [官方交互讲义](https://cs336.stanford.edu/lectures/?trace=lecture_17)与[固定脚本](https://github.com/stanford-cs336/lectures/blob/de53a9f979a6ee35f7d13a5e1aadee5ea1afc58e/lecture_17.py)及[事件序列](https://github.com/stanford-cs336/lectures/blob/de53a9f979a6ee35f7d13a5e1aadee5ea1afc58e/var/traces/lecture_17.json)，固定于学期后的 2026-09-12 快照。step 0–234 包括函数进入与返回；32 个带图事件就近各列一次，纯文字取相邻步重排，行号对应固定讲义。预览为该片原站 320 × 180、十秒间隔抽样，按画面选代表时刻；不代表每处文字当时都可读，不推断精确换步时间。课堂截图取自 Stanford Online 本讲原片。英文讲义、录像及所引图表归各自权利人。
 - **编者核对**　Radford 等，[CLIP v1](https://arxiv.org/pdf/2103.00020v1#page=3)，§§2.1–2.5、3.1.2–3.1.4；Liu 等，[LLaVA v2](https://arxiv.org/pdf/2304.08485v2#page=3)，§§3、4.1–4.2，见[课程资料](#/c/stanford-cs336-2026/lec/lec17?v=materials)的原文精读与许可。Dosovitskiy 等，[ViT v2](https://arxiv.org/pdf/2010.11929v2#page=17)，附录 D.4 表 8；Zhai 等，[Sigmoid Loss for Language Image Pre-Training v4](https://arxiv.org/pdf/2303.15343v4#page=3)，§§3.2–3.3、图 1–2、§§4.1–4.3 的批次对照。
 - **编者核对**　Li 等，[LLaVA-OneVision v3](https://arxiv.org/pdf/2408.03326v3#page=4)，引言、视觉表示图 2–3、训练阶段与文献 [82]；Bai 等，[Qwen-VL v3](https://arxiv.org/pdf/2308.12966v3#page=3)，模型设计、表 1 和附录配置；Wang 等，[Qwen2-VL v2](https://arxiv.org/pdf/2409.12191v2#page=4)，表 1、§§2.1–2.2；Qwen Team，[Qwen3-VL 报告 v2](https://arxiv.org/pdf/2511.21631v2#page=3)，引言、§§2.1–2.3、预训练表与表 2；Chameleon Team，[Chameleon v2](https://arxiv.org/pdf/2405.09818v2#page=4)，图像分词、预训练数据、稳定性与优化。以上仅用于辨析相应段落，不把论文补充当成讲者原话。
