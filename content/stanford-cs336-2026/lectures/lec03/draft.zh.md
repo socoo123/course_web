@@ -21,6 +21,8 @@ main > .max-w-prose:has(.rag-ppt) {max-width:54rem}
 .reading .rag-pair .study-figure {margin:0}
 .reading .rag-pair .figure-open img {width:100%; height:auto; max-height:none; border:1px solid rgb(var(--line)); border-radius:6px}
 .rag-pair .figure-open:focus-visible {outline:2px solid rgb(var(--course)); outline-offset:3px}
+.rag-pair .figure-canvas {min-height:min(92dvh, 42rem)}
+.rag-pair .figure-canvas [aria-live="polite"] {max-height:min(18dvh, 10rem); overflow-y:auto; overscroll-behavior:contain}
 .rag-pair .figure-open > span, .rag-pair header:has(.figure-open) > span {display:none}
 .rag-pair header:has(.figure-open) > div::after {content:"点图放大"; margin-left:auto; color:rgb(var(--course))}
 .reading .rag-pair > div,
