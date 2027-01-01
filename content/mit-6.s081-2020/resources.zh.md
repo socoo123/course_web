@@ -6,8 +6,91 @@ status: 工具页为 2020 年原文的翻译，安装步骤未在本机验证
 
 # 公共资料
 
-各讲、各实验都会用到的资料集中在这一章：教材、实验环境、代码仓库和课程网站。每讲专属的讲义和指定阅读，放在该讲的「课程资料」里。
+查概念时，按 `Ctrl+F` 或 `⌘F` 搜中文名、英文缩写或函数名。点讲次看笔记，点实验名看指导。第一次读 xv6，可以从一个问题开始：**在 shell 里敲下 `echo hello > out`，谁把屏幕上的输出改到了文件里？**
 
+<style>
+#xv6-keywords .reading-table :is(th, td):first-child {width:9.25rem; white-space:nowrap}
+#xv6-keywords .reading-table a {display:block}
+#xv6-keywords .reading-table a span {margin-inline-start:.35em}
+#xv6-keywords p a {display:inline-block}
+@media (max-width: 640px) {
+  #xv6-keywords .reading-table :is(th, td):first-child {width:6.5rem}
+  #xv6-keywords .reading-table a span {display:block; margin-inline-start:0}
+}
+.reading :not(pre) > code {overflow-wrap:anywhere}
+</style>
+
+<section id="xv6-keywords" tabindex="-1" aria-label="课程关键词速查">
+
+## 课程关键词速查
+
+### 进程、系统调用与栈
+
+| 讲次 | 关键词与自测 |
+|---|---|
+| [L1 <span>Unix 接口</span>](#/c/mit-6.s081-2020/lec/lec01?v=notes) | 文件描述符（fd）、管道（pipe）、重定向、`fork`、`exec`、`wait`。<br>子进程换了程序，为什么仍能写进 `out`？ |
+| [L2 <span>C 与 GDB</span>](#/c/mit-6.s081-2020/lec/lec02?v=notes) | 指针（pointer）、数组、结构体、断点、`p`、`x`。<br>`p + 1` 跨过几个字节，取决于什么？ |
+| [L3 <span>内核组织</span>](#/c/mit-6.s081-2020/lec/lec03?v=notes) | 用户态、内核态、隔离、系统调用（system call）、`ecall`、`syscall`。<br>用户程序能决定内核从哪条指令开始执行吗？ |
+| [L5 <span>调用约定</span>](#/c/mit-6.s081-2020/lec/lec05?v=notes) | RISC-V ABI、栈帧（stack frame）、`ra`、`sp`、`fp`。<br>一个函数还要调用别的函数，原返回地址由谁保管？ |
+| [L6 <span>陷阱</span>](#/c/mit-6.s081-2020/lec/lec06?v=notes) | trap、`trampoline`、`trapframe`、`stvec`、`sepc`、`sret`。<br>刚进入内核、还没切页表时，为什么能取到下一条指令？ |
+
+动手：[Unix 工具 · util](#/c/mit-6.s081-2020/lab/util?v=guide) · [追踪系统调用 · syscall](#/c/mit-6.s081-2020/lab/syscall?v=guide) · [栈回溯与定时回调 · traps](#/c/mit-6.s081-2020/lab/traps?v=guide)
+
+### 虚拟内存与缺页
+
+| 讲次 | 关键词与自测 |
+|---|---|
+| [L4 <span>页表</span>](#/c/mit-6.s081-2020/lec/lec04?v=notes) | Sv39、虚拟地址（VA）、物理地址（PA）、页表项（PTE）、TLB、`satp`、`walk`。<br>翻译地址时，哪几位始终不变？ |
+| [L7 <span>页表答疑</span>](#/c/mit-6.s081-2020/lec/lec07?v=notes) | 每进程内核页表、`vmprint`、`copyin`、`copyinstr`、`PTE_U`。<br>复制一份映射，是否也复制了物理页？ |
+| [L8 <span>缺页异常</span>](#/c/mit-6.s081-2020/lec/lec08?v=notes) | page fault、惰性分配（lazy allocation）、`sbrk`、`scause`、`stval`。<br>补好映射后，为什么要重试原指令？ |
+| [L12 <span>写时复制</span>](#/c/mit-6.s081-2020/lec/lec12?v=notes) | copy-on-write（COW）、只读共享、引用计数、`copyout`。<br>同样是只读页，为什么有的能复制后写入，有的必须拒绝？ |
+| [L17 <span>文件映射</span>](#/c/mit-6.s081-2020/lec/lec17?v=notes) | 虚拟内存区域（VMA）、`mmap`、`munmap`、`mprotect`、`SIGSEGV`。<br>地址在合法范围里，为什么还会缺页？ |
+
+动手：[页表 · pgtbl](#/c/mit-6.s081-2020/lab/pgtbl?v=guide) · [惰性分配 · lazy](#/c/mit-6.s081-2020/lab/lazy?v=guide) · [写时复制 · cow](#/c/mit-6.s081-2020/lab/cow?v=guide) · [映射文件 · mmap](#/c/mit-6.s081-2020/lab/mmap?v=guide)
+
+**同一次缺页，先判断该做什么。** 已承诺但尚未分配的堆页要补零页；COW 写缺页要让写者得到独占的可写页；文件映射首次访问可能要从文件读入。越界访问或写入真正的只读代码页，不能靠补页放行。
+
+### 中断、调度与并发
+
+| 讲次 | 关键词与自测 |
+|---|---|
+| [L9 <span>设备中断</span>](#/c/mit-6.s081-2020/lec/lec09?v=notes) | interrupt、PLIC、UART、环形缓冲区。<br>`write` 返回时，字符一定已经发送完了吗？ |
+| [L10 <span>多核与锁</span>](#/c/mit-6.s081-2020/lec/lec10?v=notes) | 竞态（race）、自旋锁（spinlock）、原子交换、内存屏障、死锁。<br>关掉本核中断，为什么挡不住另一个核？ |
+| [L11 <span>线程切换</span>](#/c/mit-6.s081-2020/lec/lec11?v=notes) | 调度器（scheduler）、上下文切换（context switch）、`swtch`、内核栈。<br>`context` 和 `trapframe` 各自保存哪一次返回？ |
+| [L13 <span>睡眠与唤醒</span>](#/c/mit-6.s081-2020/lec/lec13?v=notes) | `sleep`、`wakeup`、等待通道（channel）、丢失唤醒（lost wakeup）。<br>检查完条件再睡，中间的空隙由哪把锁保护？ |
+| [L23 <span>RCU</span>](#/c/mit-6.s081-2020/lec/lec23?v=notes) | 读复制更新（read-copy update）、宽限期（grace period）、延迟回收。<br>节点已经从链表摘掉，为什么还不能释放？ |
+
+动手：[用户线程与屏障 · thread](#/c/mit-6.s081-2020/lab/thread?v=guide) · [减少锁竞争 · lock](#/c/mit-6.s081-2020/lab/lock?v=guide)
+
+### 文件系统与崩溃恢复
+
+| 讲次 | 关键词与自测 |
+|---|---|
+| [L14 <span>文件系统</span>](#/c/mit-6.s081-2020/lec/lec14?v=notes) | 索引节点（inode）、目录项、间接块、`bmap`、块缓存（buffer cache）。<br>文件名删掉以后，已打开的文件还能读吗？ |
+| [L15 <span>xv6 日志</span>](#/c/mit-6.s081-2020/lec/lec15?v=notes) | 预写日志（WAL）、事务、提交点、重放（redo）、`log_write`。<br>写完日志数据但还没写提交头就掉电，重启后怎么判断？ |
+| [L16 <span>日志性能</span>](#/c/mit-6.s081-2020/lec/lec16?v=notes) | journaling、批量提交（group commit）、检查点（checkpoint）、ordered data、`fsync`。<br>应用返回、日志提交、写回原位是同一时刻吗？ |
+
+动手：[大文件与符号链接 · fs](#/c/mit-6.s081-2020/lab/fs?v=guide)
+
+### 内核设计与隔离
+
+| 讲次 | 关键词与自测 |
+|---|---|
+| [L18 <span>微内核</span>](#/c/mit-6.s081-2020/lec/lec18?v=notes) | microkernel、进程间通信（IPC）、L4、L4Linux。<br>把服务移到用户态后，一次请求要跨几次保护边界？ |
+| [L19 <span>虚拟机</span>](#/c/mit-6.s081-2020/lec/lec19?v=notes) | 虚拟机监控器（VMM）、VM exit、影子页表、扩展页表（EPT）、Dune。<br>客体认为的物理地址，谁再翻译一次？ |
+| [L20 <span>Go 内核</span>](#/c/mit-6.s081-2020/lec/lec20?v=notes) | Biscuit、垃圾回收（GC）、内存不足（OOM）、资源预留、MAXLIVE。<br>对象都能正确回收，为什么仍可能耗尽内存？ |
+| [L22 <span>Meltdown</span>](#/c/mit-6.s081-2020/lec/lec22?v=notes) | 瞬态执行（transient execution）、缓存侧信道、内核页表隔离（KPTI）。<br>指令结果被撤销，缓存状态也会恢复吗？ |
+
+### 网络与驱动
+
+| 讲次 | 关键词与自测 |
+|---|---|
+| [L21 <span>网络栈</span>](#/c/mit-6.s081-2020/lec/lec21?v=notes) | Ethernet、ARP、IPv4、UDP、接收活锁（receive livelock）。<br>CPU 忙着接包，为什么应用反而收不到数据？ |
+| [L24 <span>网卡答疑</span>](#/c/mit-6.s081-2020/lec/lec24?v=notes) | E1000、DMA、描述符环（descriptor ring）、`mbuf`、TX/RX、完成位 DD。<br>一次中断对应几个包？谁有权复用缓冲区？ |
+
+动手：[网卡收发 · net](#/c/mit-6.s081-2020/lab/net?v=guide)。回看这一讲后半段的 `mmap` 问答时，注意区分共享可见、文件写回与断电后仍然保留。
+
+</section>
 ## 教材：xv6 book
 
 课程教材是 *xv6: a simple, Unix-like teaching operating system*（Russ Cox、Frans Kaashoek、Robert Morris 著，2020-08-31 rev1）。全书约 100 页，按内核子系统组织，每章对照 xv6 源码讲解。每讲指定读哪一章，以该讲页面的「指定阅读」为准。
@@ -246,7 +329,7 @@ $ make grade             # 在 qemu 外运行，跑本实验全部测试
 
 ## 引用
 
-- MIT 6.S081 课程团队，[Fall 2020 课表](https://pdos.csail.mit.edu/6.S081/2020/schedule.html)：讲次、视频、实验链接。
+- MIT 6.S081 课程团队，[Fall 2020 课表](https://pdos.csail.mit.edu/6.S081/2020/schedule.html)：讲次、视频、实验链接。关键词按课程主题归组，自测问题由本站整理；实验入口是学习建议，不代表当周发布时间。
 - MIT 6.S081 课程团队，[Tools Used in 6.S081](https://pdos.csail.mit.edu/6.S081/2020/tools.html)：本章「实验环境」的原文，页面标注 CC BY 3.0 US；译文保留全部步骤与命令，命令未改动。
 - Russ Cox、Frans Kaashoek、Robert Morris，[xv6 教材 rev1](https://pdos.csail.mit.edu/6.S081/2020/xv6/book-riscv-rev1.pdf)，2020-08-31：目录与页码取自该版 PDF；教材采用 MIT 许可。
 - MIT PDOS，[xv6-riscv 固定参考提交](https://github.com/mit-pdos/xv6-riscv/tree/e23d53f27f6e187732a92a2b4705639d1c260f05)，2020-08-28：教材源码核对基准；归档记录见 `sources/code-snapshot.json`。
