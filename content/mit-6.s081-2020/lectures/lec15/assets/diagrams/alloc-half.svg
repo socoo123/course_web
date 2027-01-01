@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 360" width="480" height="360" role="img" aria-labelledby="name desc">
+<title id="name">全图 · 分叉点是第一次落盘</title><desc id="desc">文件 x 想追加一块。暂时只看两个元数据块，故意不用日志，分别在第一步后断电。</desc>
+<rect width="480" height="360" fill="#fff"/>
+<g font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',sans-serif" style="font-variant-numeric:tabular-nums">
+<text x="18" y="32.14" fill="#182f46" font-size="21" font-weight="690" text-anchor="start">第 595 块归谁？</text>
+<text x="462" y="30.44" fill="#4f657a" font-size="16" font-weight="580" text-anchor="end">两条落盘路径</text>
+<path d="M18 48 L462 48" stroke="#bdccda" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<rect x="137" y="62" width="206" height="44" rx="7" fill="#eef3f8" stroke="#182f46" stroke-width="1.6"/>
+<text x="240" y="90.12" fill="#182f46" font-size="18" font-weight="630" text-anchor="middle">无指针 · 位图 0</text>
+<path d="M240 106 L240 124 L123 124 L123 146" stroke="#974a0b" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M123 146 L118.764 138.059 L127.236 138.059 Z" stroke="#974a0b" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#974a0b"/>
+<rect x="20" y="148" width="206" height="45" rx="7" fill="#fff0d9" stroke="#974a0b" stroke-width="1.6"/>
+<text x="123" y="176.62" fill="#974a0b" font-size="18" font-weight="630" text-anchor="middle">先把位设为 1</text>
+<path d="M123 195 L123 226" stroke="#974a0b" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M123 226 L118.764 218.059 L127.236 218.059 Z" stroke="#974a0b" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#974a0b"/>
+<rect x="20" y="228" width="206" height="45" rx="7" fill="#974a0b" stroke="#974a0b" stroke-width="1.6"/>
+<text x="123" y="256.62" fill="#ffffff" font-size="18" font-weight="630" text-anchor="middle">无主的已用块</text>
+<path d="M240 106 L240 124 L357 124 L357 146" stroke="#a52e3e" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M357 146 L352.764 138.059 L361.236 138.059 Z" stroke="#a52e3e" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#a52e3e"/>
+<rect x="254" y="148" width="206" height="45" rx="7" fill="#fce8ea" stroke="#a52e3e" stroke-width="1.6"/>
+<text x="357" y="176.62" fill="#a52e3e" font-size="18" font-weight="630" text-anchor="middle">先让 inode 指向它</text>
+<path d="M357 195 L357 226" stroke="#a52e3e" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M357 226 L352.764 218.059 L361.236 218.059 Z" stroke="#a52e3e" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#a52e3e"/>
+<rect x="254" y="228" width="206" height="45" rx="7" fill="#a52e3e" stroke="#a52e3e" stroke-width="1.6"/>
+<text x="357" y="256.62" fill="#ffffff" font-size="18" font-weight="630" text-anchor="middle">可再次分配</text>
+<rect x="15" y="306" width="450" height="41" rx="7" fill="#eef3f8" stroke="#182f46" stroke-width="1.6"/>
+<text x="240" y="332.62" fill="#182f46" font-size="18" font-weight="630" text-anchor="middle">两步要一起生效，交换次序还不够</text>
+</g></svg>

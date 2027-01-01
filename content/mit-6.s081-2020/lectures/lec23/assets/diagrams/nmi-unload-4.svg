@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 360" width="480" height="360" role="img" aria-labelledby="name desc">
+<title id="name">4 / 4　再等旧调用完成</title><desc id="desc">当相关旧读侧区间都结束，且没有其他来源持有代码引用，才满足这里讨论的卸载条件。图 4 本身没有画出卸载实现。</desc>
+<rect width="480" height="360" fill="#fff"/>
+<g font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',sans-serif" style="font-variant-numeric:tabular-nums">
+<text x="18" y="32.14" fill="#182f46" font-size="21" font-weight="690" text-anchor="start">注销一个中断处理函数</text>
+<text x="462" y="30.44" fill="#4f657a" font-size="16" font-weight="580" text-anchor="end">论文 §4.1 · 图 4</text>
+<path d="M18 48 L462 48" stroke="#bdccda" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="23" y="86.78" fill="#4f657a" font-size="17" font-weight="580" text-anchor="start">处理器链表</text>
+<rect x="26" y="112" width="90" height="43" rx="7" fill="#e5f0ff" stroke="#205996" stroke-width="1.6"/>
+<text x="71" y="139.62" fill="#205996" font-size="18" font-weight="630" text-anchor="middle">入口</text>
+<rect x="362" y="112" width="90" height="43" rx="7" fill="#e5f0ff" stroke="#205996" stroke-width="1.6"/>
+<text x="407" y="139.62" fill="#205996" font-size="18" font-weight="630" text-anchor="middle">G</text>
+<path d="M116 134 L147 134 L147 79 L330 79 L330 134 L362 134" stroke="#046e61" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M362 134 L354.059 138.236 L354.059 129.764 Z" stroke="#046e61" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#046e61"/>
+<text x="240" y="137.78" fill="#4f657a" font-size="17" font-weight="580" text-anchor="middle">H 已摘除</text>
+<rect x="19" y="218" width="118" height="51" rx="7" fill="#def6eb" stroke="#046e61" stroke-width="1.6"/>
+<text x="78" y="249.62" fill="#046e61" font-size="18" font-weight="630" text-anchor="middle">A 退出</text>
+<path d="M137 243 L177 243" stroke="#046e61" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M177 243 L169.059 247.236 L169.059 238.764 Z" stroke="#046e61" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#046e61"/>
+<rect x="177" y="218" width="122" height="51" rx="7" fill="#def6eb" stroke="#046e61" stroke-width="1.6"/>
+<text x="238" y="249.62" fill="#046e61" font-size="18" font-weight="630" text-anchor="middle">同步返回</text>
+<path d="M299 243 L337 243" stroke="#046e61" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M337 243 L329.059 247.236 L329.059 238.764 Z" stroke="#046e61" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#046e61"/>
+<rect x="337" y="218" width="124" height="51" rx="7" fill="#def6eb" stroke="#046e61" stroke-width="1.6"/>
+<text x="399" y="249.62" fill="#046e61" font-size="18" font-weight="630" text-anchor="middle">才可卸载</text>
+<rect x="15" y="306" width="450" height="41" rx="7" fill="#eef3f8" stroke="#182f46" stroke-width="1.6"/>
+<text x="240" y="332.62" fill="#182f46" font-size="18" font-weight="630" text-anchor="middle">图 4 只画到等待，卸载是后续条件</text>
+</g></svg>

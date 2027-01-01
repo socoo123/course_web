@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 388" width="480" height="388" role="img" aria-labelledby="name desc">
+<title id="name">2 / 5　把返回值停在旁边</title><desc id="desc">从 F+112 读到 5，经 t0 放进 sscratch，保留 a0=F。若先令 a0=5，再取 120(a0) 就会读地址 125。</desc>
+<rect width="480" height="388" fill="#fff"/>
+<g font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',sans-serif" style="font-variant-numeric:tabular-nums">
+<text x="18" y="32.14" fill="#182f46" font-size="21" font-weight="690" text-anchor="start">userret 的最后一次交换</text>
+<text x="462" y="30.44" fill="#4f657a" font-size="16" font-weight="580" text-anchor="end">自拟：成功写 5 字节</text>
+<path d="M18 48 L462 48" stroke="#bdccda" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<rect x="22" y="68" width="164" height="55" rx="7" fill="#def6eb" stroke="#046e61" stroke-width="1.6"/>
+<text x="104" y="90.78" fill="#046e61" font-size="17" font-weight="630" text-anchor="middle">陷入帧 +112</text>
+<text x="104" y="111.78" fill="#046e61" font-size="17" font-weight="630" text-anchor="middle">结果 5</text>
+<rect x="287" y="68" width="170" height="55" rx="7" fill="#e5f0ff" stroke="#205996" stroke-width="1.6"/>
+<text x="372" y="90.78" fill="#205996" font-size="17" font-weight="630" text-anchor="middle">陷入帧 +120</text>
+<text x="372" y="111.78" fill="#205996" font-size="17" font-weight="630" text-anchor="middle">原用户 a1</text>
+<text x="86" y="219.12" fill="#60419b" font-size="18" font-weight="580" text-anchor="middle">a0</text>
+<rect x="21" y="234" width="130" height="44" rx="7" fill="#60419b" stroke="#60419b" stroke-width="1.6"/>
+<text x="86" y="261.78" fill="#ffffff" font-size="17" font-weight="630" text-anchor="middle">F</text>
+<text x="240" y="219.12" fill="#046e61" font-size="18" font-weight="580" text-anchor="middle">sscratch</text>
+<rect x="175" y="234" width="130" height="44" rx="7" fill="#046e61" stroke="#046e61" stroke-width="1.6"/>
+<text x="240" y="261.78" fill="#ffffff" font-size="17" font-weight="630" text-anchor="middle">5</text>
+<text x="394" y="219.12" fill="#205996" font-size="18" font-weight="580" text-anchor="middle">a1</text>
+<rect x="329" y="234" width="130" height="44" rx="7" fill="#205996" stroke="#205996" stroke-width="1.6"/>
+<text x="394" y="261.78" fill="#ffffff" font-size="17" font-weight="630" text-anchor="middle">用户 satp</text>
+<path d="M105 124 L105 165 L240 165 L240 192" stroke="#046e61" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M240 192 L235.764 184.059 L244.236 184.059 Z" stroke="#046e61" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#046e61"/>
+<rect x="15" y="334" width="450" height="41" rx="7" fill="#f1eaff" stroke="#60419b" stroke-width="1.6"/>
+<text x="240" y="360.62" fill="#60419b" font-size="18" font-weight="630" text-anchor="middle">从陷入帧经 t0 暂存 5</text>
+</g></svg>

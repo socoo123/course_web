@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 397" width="480" height="397" role="img" aria-labelledby="name desc">
+<title id="name">全图 · 比较每条负载的四种版本</title><desc id="desc">按执行时间归一化重绘。虚线是各自普通版的 100%；超过虚线表示更慢。</desc>
+<rect width="480" height="397" fill="#fff"/>
+<g font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',sans-serif" style="font-variant-numeric:tabular-nums">
+<text x="18" y="32.14" fill="#182f46" font-size="21" font-weight="690" text-anchor="start">以普通版时间为 100%</text>
+<text x="462" y="30.44" fill="#4f657a" font-size="16" font-weight="580" text-anchor="end">表 6 · 越短越好</text>
+<path d="M18 48 L462 48" stroke="#bdccda" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<rect x="119" y="63" width="17" height="16" rx="1" fill="#205996" stroke="#205996" stroke-width="1.6"/>
+<text x="145" y="76.44" fill="#205996" font-size="16" font-weight="580" text-anchor="start">HashMap</text>
+<rect x="273" y="63" width="17" height="16" rx="1" fill="#046e61" stroke="#046e61" stroke-width="1.6"/>
+<text x="299" y="76.44" fill="#046e61" font-size="16" font-weight="580" text-anchor="start">XML 单文件</text>
+<path d="M348 91 L348 323" stroke="#4f657a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="6 5"/>
+<text x="100" y="131.78" fill="#182f46" font-size="17" font-weight="580" text-anchor="end">普通版</text>
+<rect x="110" y="105" width="238" height="18" rx="2" fill="#205996" stroke="#205996" stroke-width="1.6"/>
+<text x="340" y="119.1" fill="#ffffff" font-size="15" font-weight="580" text-anchor="end">100.0%</text>
+<rect x="110" y="128" width="238" height="18" rx="2" fill="#046e61" stroke="#046e61" stroke-width="1.6"/>
+<text x="340" y="142.1" fill="#ffffff" font-size="15" font-weight="580" text-anchor="end">100.0%</text>
+<text x="100" y="188.78" fill="#182f46" font-size="17" font-weight="580" text-anchor="end">直接移植</text>
+<rect x="110" y="162" width="230.52" height="18" rx="2" fill="#205996" stroke="#205996" stroke-width="1.6"/>
+<text x="332.52" y="176.1" fill="#ffffff" font-size="15" font-weight="580" text-anchor="end">96.9%</text>
+<rect x="110" y="185" width="283.257" height="18" rx="2" fill="#046e61" stroke="#046e61" stroke-width="1.6"/>
+<text x="385.257" y="199.1" fill="#ffffff" font-size="15" font-weight="580" text-anchor="end">119.0%</text>
+<text x="100" y="245.78" fill="#182f46" font-size="17" font-weight="580" text-anchor="end">调 TLB</text>
+<rect x="110" y="219" width="186.971" height="18" rx="2" fill="#205996" stroke="#205996" stroke-width="1.6"/>
+<text x="288.971" y="233.1" fill="#ffffff" font-size="15" font-weight="580" text-anchor="end">78.6%</text>
+<rect x="110" y="242" width="266.969" height="18" rx="2" fill="#046e61" stroke="#046e61" stroke-width="1.6"/>
+<text x="368.969" y="256.1" fill="#ffffff" font-size="15" font-weight="580" text-anchor="end">112.2%</text>
+<text x="100" y="302.78" fill="#182f46" font-size="17" font-weight="580" text-anchor="end">读脏位</text>
+<rect x="110" y="276" width="141.035" height="18" rx="2" fill="#205996" stroke="#205996" stroke-width="1.6"/>
+<text x="243.035" y="290.1" fill="#ffffff" font-size="15" font-weight="580" text-anchor="end">59.3%</text>
+<rect x="110" y="299" width="238.429" height="18" rx="2" fill="#046e61" stroke="#046e61" stroke-width="1.6"/>
+<text x="340.429" y="313.1" fill="#ffffff" font-size="15" font-weight="580" text-anchor="end">100.2%</text>
+<rect x="15" y="343" width="450" height="41" rx="7" fill="#eef3f8" stroke="#182f46" stroke-width="1.6"/>
+<text x="240" y="369.62" fill="#182f46" font-size="18" font-weight="630" text-anchor="middle">两个负载各用自己的分母，不能横比毫秒数</text>
+</g></svg>

@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 374" width="480" height="374" role="img" aria-labelledby="name desc">
+<title id="name">全图 · 按 stvec 划出两个危险窗口</title><desc id="desc">橙色两段都在执行内核代码，向量却针对用户现场。图中只讨论送往 S 态的可屏蔽设备中断。</desc>
+<rect width="480" height="374" fill="#fff"/>
+<g font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',sans-serif" style="font-variant-numeric:tabular-nums">
+<text x="18" y="32.14" fill="#182f46" font-size="21" font-weight="690" text-anchor="start">设备中断该走哪个入口？</text>
+<text x="462" y="30.44" fill="#4f657a" font-size="16" font-weight="580" text-anchor="end">仅看 S 态这段</text>
+<path d="M18 48 L462 48" stroke="#bdccda" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<rect x="20" y="82" width="127" height="47" rx="2" fill="#fff0d9" stroke="#974a0b" stroke-width="1.6"/>
+<text x="83.5" y="110.78" fill="#974a0b" font-size="17" font-weight="580" text-anchor="middle">刚进来</text>
+<rect x="147" y="82" width="185" height="47" rx="2" fill="#def6eb" stroke="#046e61" stroke-width="1.6"/>
+<text x="239.5" y="110.78" fill="#046e61" font-size="17" font-weight="580" text-anchor="middle">服务可中断</text>
+<rect x="332" y="82" width="128" height="47" rx="2" fill="#fff0d9" stroke="#974a0b" stroke-width="1.6"/>
+<text x="396" y="110.78" fill="#974a0b" font-size="17" font-weight="580" text-anchor="middle">准备出去</text>
+<text x="83" y="160.12" fill="#974a0b" font-size="18" font-weight="580" text-anchor="middle">uservec</text>
+<text x="239" y="160.12" fill="#046e61" font-size="18" font-weight="580" text-anchor="middle">kernelvec</text>
+<text x="396" y="160.12" fill="#974a0b" font-size="18" font-weight="580" text-anchor="middle">uservec</text>
+<path d="M20 176 L460 176" stroke="#bdccda" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<rect x="20" y="218" width="127" height="28" rx="2" fill="#fce8ea" stroke="#a52e3e" stroke-width="1.6"/>
+<text x="83.5" y="237.44" fill="#a52e3e" font-size="16" font-weight="580" text-anchor="middle">关</text>
+<rect x="147" y="218" width="185" height="28" rx="2" fill="#def6eb" stroke="#046e61" stroke-width="1.6"/>
+<text x="239.5" y="237.44" fill="#046e61" font-size="16" font-weight="580" text-anchor="middle">可开</text>
+<rect x="332" y="218" width="128" height="28" rx="2" fill="#fce8ea" stroke="#a52e3e" stroke-width="1.6"/>
+<text x="396" y="237.44" fill="#a52e3e" font-size="16" font-weight="580" text-anchor="middle">关</text>
+<circle cx="83" cy="196" r="14" fill="#60419b" stroke="none" stroke-width="1.6"/>
+<text x="83" y="201.78" fill="#ffffff" font-size="17" font-weight="700" text-anchor="middle">中</text>
+<path d="M83 249 L83 260" stroke="#a52e3e" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M75 262 L91 278" stroke="#a52e3e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M75 278 L91 262" stroke="#a52e3e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<circle cx="240" cy="196" r="14" fill="#60419b" stroke="none" stroke-width="1.6"/>
+<text x="240" y="201.78" fill="#ffffff" font-size="17" font-weight="700" text-anchor="middle">中</text>
+<path d="M240 249 L240 267" stroke="#046e61" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M240 267 L235.764 259.059 L244.236 259.059 Z" stroke="#046e61" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#046e61"/>
+<rect x="163" y="269" width="154" height="34" rx="7" fill="#def6eb" stroke="#046e61" stroke-width="1.6"/>
+<text x="240" y="291.44" fill="#046e61" font-size="16" font-weight="630" text-anchor="middle">当前内核栈</text>
+<circle cx="396" cy="196" r="14" fill="#60419b" stroke="none" stroke-width="1.6"/>
+<text x="396" y="201.78" fill="#ffffff" font-size="17" font-weight="700" text-anchor="middle">中</text>
+<path d="M396 249 L396 260" stroke="#a52e3e" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M388 262 L404 278" stroke="#a52e3e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M388 278 L404 262" stroke="#a52e3e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<rect x="15" y="320" width="450" height="41" rx="7" fill="#fff0d9" stroke="#974a0b" stroke-width="1.6"/>
+<text x="240" y="346.62" fill="#974a0b" font-size="18" font-weight="630" text-anchor="middle">两端关中断，中间才有匹配的内核入口</text>
+</g></svg>

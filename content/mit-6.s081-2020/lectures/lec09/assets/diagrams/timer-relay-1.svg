@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 506 376" width="506" height="376" role="img" aria-labelledby="name desc">
+<title id="name">1 / 4　先关闭 S 级中断</title><desc id="desc">假设在核 0 的内核线程中，原先允许中断。最外层自旋锁的 push_off 清掉本核 sstatus.SIE。</desc>
+<rect width="506" height="376" fill="#fff"/>
+<g font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',sans-serif" style="font-variant-numeric:tabular-nums">
+<text x="18" y="32.14" fill="#182f46" font-size="21" font-weight="690" text-anchor="start">时钟到了，临界区还没结束</text>
+<text x="488" y="30.44" fill="#4f657a" font-size="16" font-weight="580" text-anchor="end">hart 0</text>
+<path d="M18 48 L488 48" stroke="#bdccda" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="14" y="95.78" fill="#4f657a" font-size="17" font-weight="580" text-anchor="start">M 模式</text>
+<path d="M91 90 L488 90" stroke="#bdccda" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="6 5"/>
+<text x="14" y="169.78" fill="#4f657a" font-size="17" font-weight="580" text-anchor="start">SSIP</text>
+<path d="M91 164 L488 164" stroke="#bdccda" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="6 5"/>
+<text x="14" y="239.78" fill="#4f657a" font-size="17" font-weight="580" text-anchor="start">S 模式</text>
+<path d="M91 234 L488 234" stroke="#bdccda" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="6 5"/>
+<text x="14" y="298.78" fill="#4f657a" font-size="17" font-weight="580" text-anchor="start">SIE</text>
+<path d="M91 293 L488 293" stroke="#bdccda" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="6 5"/>
+<rect x="93" y="214" width="97" height="40" rx="7" fill="#e5f0ff" stroke="#205996" stroke-width="1.6"/>
+<text x="141.5" y="240.12" fill="#205996" font-size="18" font-weight="630" text-anchor="middle">持有锁</text>
+<path d="M92 293 L190 293" stroke="#a52e3e" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="142" y="281.44" fill="#a52e3e" font-size="16" font-weight="580" text-anchor="middle">0</text>
+<rect x="15" y="322" width="476" height="41" rx="7" fill="#fff0d9" stroke="#974a0b" stroke-width="1.6"/>
+<text x="253" y="348.62" fill="#974a0b" font-size="18" font-weight="630" text-anchor="middle">持自旋锁期间，SIE 为 0</text>
+</g></svg>

@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 360" width="480" height="360" role="img" aria-labelledby="name desc">
+<title id="name">全图 · 先画文件游标，再画内存</title><desc id="desc">普通文件打开偏移从零开始，不是追加模式，无其他并发 I/O。图中两个箭头分别表示读取与随后写回的位置。</desc>
+<rect width="480" height="360" fill="#fff"/>
+<g font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',sans-serif" style="font-variant-numeric:tabular-nums">
+<text x="18" y="32.14" fill="#182f46" font-size="21" font-weight="690" text-anchor="start">文件是两条 16 字节记录</text>
+<text x="462" y="30.44" fill="#4f657a" font-size="16" font-weight="580" text-anchor="end">假设 I/O 足量成功</text>
+<path d="M18 48 L462 48" stroke="#bdccda" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<rect x="55" y="124" width="184" height="54" rx="7" fill="#e5f0ff" stroke="#205996" stroke-width="1.6"/>
+<text x="147" y="157.12" fill="#205996" font-size="18" font-weight="630" text-anchor="middle">记录 A</text>
+<rect x="239" y="124" width="184" height="54" rx="7" fill="#f1eaff" stroke="#60419b" stroke-width="1.6"/>
+<text x="331" y="157.12" fill="#60419b" font-size="18" font-weight="630" text-anchor="middle">记录 B</text>
+<text x="55" y="197.44" fill="#4f657a" font-size="16" font-weight="580" text-anchor="middle">0</text>
+<text x="239" y="197.44" fill="#4f657a" font-size="16" font-weight="580" text-anchor="middle">16</text>
+<text x="423" y="197.44" fill="#4f657a" font-size="16" font-weight="580" text-anchor="middle">32</text>
+<text x="238" y="80.78" fill="#182f46" font-size="17" font-weight="580" text-anchor="middle">read 从 0 开始，随后 write 从 16 开始</text>
+<path d="M147 179 L147 232" stroke="#205996" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M147 232 L142.764 224.059 L151.236 224.059 Z" stroke="#205996" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#205996"/>
+<rect x="91" y="232" width="168" height="48" rx="7" fill="#fff0d9" stroke="#974a0b" stroke-width="1.6"/>
+<text x="175" y="262.12" fill="#974a0b" font-size="18" font-weight="630" text-anchor="middle">修改内存副本</text>
+<path d="M259 257 L330 257 L330 179" stroke="#a52e3e" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M330 179 L334.236 186.941 L325.764 186.941 Z" stroke="#a52e3e" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#a52e3e"/>
+<rect x="15" y="306" width="450" height="41" rx="7" fill="#eef3f8" stroke="#182f46" stroke-width="1.6"/>
+<text x="240" y="332.62" fill="#182f46" font-size="18" font-weight="630" text-anchor="middle">缓冲来自 A，写入目标却是 B</text>
+</g></svg>

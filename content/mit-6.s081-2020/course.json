@@ -3,29 +3,49 @@
   "year": 2020,
   "instructors": ["Robert Morris", "Frans Kaashoek"],
   "versions": [
-    { "label": "学期", "value": "Fall 2020（课程 / 视频 / 实验）" },
-    { "label": "教材", "value": "xv6 RISC-V rev1" }
+    { "label": "学期", "value": "MIT Fall 2020" },
+    { "label": "教材", "value": "xv6 RISC-V rev1 · 2020-08-31" },
+    { "label": "实验", "value": "xv6-labs-2020 · 11 个独立分支" }
   ],
-  "intro": "读 xv6 源码、看 2020 年的课堂录像，再亲手给内核加系统调用、页表、写时复制、锁和文件系统功能。每讲有课程笔记、中文译稿和课程资料三部分；实验有中文说明和实验指导。教材、工具链等各讲共用的资料放在「公共资料」。",
+  "intro": "从 echo 的输出为什么能进文件开始，沿一次系统调用读进 xv6 内核。先用动画预测页表、栈、锁和磁盘块的下一步，再到 2020 年课堂找板书与调试现场，对照 rev1 教材和当年的实验分支检验推理。后半程用论文比较不同内核的设计取舍。",
   "links": [
     { "label": "2020 官方课表", "url": "https://pdos.csail.mit.edu/6.S081/2020/schedule.html" },
     { "label": "xv6 教材 rev1", "url": "https://pdos.csail.mit.edu/6.S081/2020/xv6/book-riscv-rev1.pdf" },
-    { "label": "2020 工具页", "url": "https://pdos.csail.mit.edu/6.S081/2020/tools.html" }
+    { "label": "2020 工具页", "url": "https://pdos.csail.mit.edu/6.S081/2020/tools.html" },
+    { "label": "实验与调试建议", "url": "https://pdos.csail.mit.edu/6.S081/2020/labs/guidance.html" },
+    { "label": "教材辅助源码 · e23d53f", "url": "https://github.com/mit-pdos/xv6-riscv/tree/e23d53f27f6e187732a92a2b4705639d1c260f05" }
   ],
   "workflow": ["git clone git://g.csail.mit.edu/xv6-labs-2020", "cd xv6-labs-2020", "git checkout util", "make qemu", "make grade"],
+  "weeks": [
+    { "n": 1, "date": "2020-08-31", "lectures": ["lec01"], "events": [] },
+    { "n": 2, "date": "2020-09-07", "lectures": ["lec02"], "events": [] },
+    { "n": 3, "date": "2020-09-14", "lectures": ["lec03", "lec04"], "events": [] },
+    { "n": 4, "date": "2020-09-21", "lectures": ["lec05", "lec06"], "events": [] },
+    { "n": 5, "date": "2020-09-28", "lectures": ["lec07", "lec08"], "events": [] },
+    { "n": 6, "date": "2020-10-05", "lectures": ["lec09", "lec10"], "events": [] },
+    { "n": 7, "date": "2020-10-12", "lectures": ["lec11"], "events": [] },
+    { "n": 8, "date": "2020-10-19", "lectures": ["lec12", "lec13"], "events": [] },
+    { "n": 9, "date": "2020-10-26", "lectures": ["lec14", "lec15"], "events": [] },
+    { "n": 10, "date": "2020-11-02", "lectures": ["lec16", "lec17"], "events": [] },
+    { "n": 11, "date": "2020-11-09", "lectures": ["lec18"], "events": [] },
+    { "n": 12, "date": "2020-11-16", "lectures": ["lec19", "lec20"], "events": [] },
+    { "n": 13, "date": "2020-11-23", "lectures": [], "events": [] },
+    { "n": 14, "date": "2020-11-30", "lectures": ["lec21", "lec22"], "events": [] },
+    { "n": 15, "date": "2020-12-07", "lectures": ["lec23", "lec24"], "events": [] }
+  ],
   "lectures": [
     { "id": "lec01", "num": "1", "title": "课程导论与 Unix 系统调用", "titleEn": "Introduction and examples", "video": { "label": "2020 L1", "youtube": "https://youtu.be/L6YqHxYHa7A", "duration": "1:19:57" }, "readings": ["xv6 教材 rev1 第 1 章"], "lab": "util" },
-    { "id": "lec02", "num": "2", "title": "C 与 GDB", "titleEn": "C and gdb", "readings": ["K&R §2.9、§5.1–5.6、§6.4", "C slides（2020）、GDB slides（课表所链 2018 版）、pointers.c"], "note": "官方课表无视频；提供书面资料与笔记。GDB 讲义使用 2018 x86/JOS 示例，正文已区分 2020 RISC-V 环境。" },
+    { "id": "lec02", "num": "2", "title": "C 与 GDB", "titleEn": "C and gdb", "readings": ["K&R §2.9、§5.1–5.6、§6.4", "C slides（2020）、GDB slides（课表所链 2018 版）、pointers.c"], "lab": "syscall", "note": "课表没有本讲录像。中文译稿按原课件页序译读；GDB 的 2018 x86/JOS 示例与 2020 RISC-V 环境分列。" },
     { "id": "lec03", "num": "3", "title": "操作系统组织与系统调用", "titleEn": "OS organization and system calls", "video": { "label": "2020 L3", "youtube": "https://youtu.be/o44d---Dk4o", "duration": "80:47" }, "readings": ["xv6 教材 rev1 第 2 章（导言、§2.1–2.8，含图表与习题）", "kernel/proc.h、defs.h、entry.S、main.c；user/initcode.S、init.c；略读 proc.c、exec.c"], "lab": "syscall" },
     { "id": "lec04", "num": "4", "title": "页表", "titleEn": "Page tables", "video": { "label": "2020 L4", "youtube": "https://youtu.be/f1Hpjty3TT8", "duration": "93:05" }, "readings": ["xv6 教材 rev1 第 3 章（导言、§3.1–3.10，含六道习题）", "kernel/memlayout.h、vm.c、kalloc.c、riscv.h、exec.c"], "lab": "pgtbl" },
     { "id": "lec05", "num": "5", "title": "RISC-V 调用约定与栈帧", "titleEn": "Calling conventions and stack frames", "video": { "label": "2020 L5", "youtube": "https://youtu.be/s-Z5t_yTyTM", "duration": "75:08" }, "readings": ["RISC-V Calling Convention（V2.1draft 第 18 章，课表指定 PDF）"], "lab": "traps" },
     { "id": "lec06", "num": "6", "title": "隔离与系统调用进入/退出", "titleEn": "Isolation & system call entry/exit", "video": { "label": "2020 L6", "youtube": "https://youtu.be/T26UuauaxWA", "duration": "87:30" }, "readings": ["xv6 教材 rev1 第 4 章（除 §4.6）", "kernel/riscv.h、trampoline.S、trap.c"], "lab": "traps" },
-    { "id": "lec07", "num": "7", "title": "实验问答（一）", "titleEn": "Q&A labs", "video": { "label": "2020 L7", "youtube": "https://youtu.be/_WWjNIJAfVg", "duration": "87:14" }, "lab": "pgtbl" },
+    { "id": "lec07", "num": "7", "title": "实验问答（一）：每进程内核页表", "titleEn": "Q&A labs", "video": { "label": "2020 L7", "youtube": "https://youtu.be/_WWjNIJAfVg", "duration": "87:14" }, "lab": "pgtbl", "note": "课表未列指定阅读；课程资料是编者选读的 2020 pgtbl 分支。" },
     { "id": "lec08", "num": "8", "title": "缺页异常", "titleEn": "Page faults", "video": { "label": "2020 L8", "youtube": "https://youtu.be/KSYO-gTZo0A", "duration": "82:08" }, "readings": ["xv6 教材 rev1 §4.6（印刷页 46–47）"], "lab": "lazy" },
     { "id": "lec09", "num": "9", "title": "中断", "titleEn": "Interrupts", "video": { "label": "2020 L9", "youtube": "https://youtu.be/zRnGNndcVEA", "duration": "97:18" }, "readings": ["xv6 教材 rev1 第 5 章", "kernel/kernelvec.S、plic.c、console.c、uart.c、printf.c"] },
     { "id": "lec10", "num": "10", "title": "多处理器与锁", "titleEn": "Multiprocessors and locking", "video": { "label": "2020 L10", "youtube": "https://youtu.be/NGXu3vN7yAk", "duration": "92:56" }, "readings": ["xv6 教材 rev1 第 6 章 Locking（导言、§6.1–6.9，55–66 页）", "kernel/spinlock.h、spinlock.c"], "lab": "lock" },
     { "id": "lec11", "num": "11", "title": "线程切换", "titleEn": "Thread switching", "video": { "label": "2020 L11", "youtube": "https://youtu.be/vsgrTHY5tkg", "duration": "91:27" }, "readings": ["xv6 教材 rev1 第 7 章导言、§7.1–7.4（67–71 页，止于 §7.5 前）", "kernel/proc.c、swtch.S"], "lab": "thread" },
-    { "id": "lec12", "num": "12", "title": "实验问答（二）", "titleEn": "Q&A labs", "video": { "label": "2020 L12", "youtube": "https://youtu.be/S8ZTJKzhQao", "duration": "87:26" }, "lab": "cow" },
+    { "id": "lec12", "num": "12", "title": "实验问答（二）：写时复制与排错", "titleEn": "Q&A labs", "video": { "label": "2020 L12", "youtube": "https://youtu.be/S8ZTJKzhQao", "duration": "87:26" }, "lab": "cow", "note": "课表未列指定阅读；课程资料选读原始 cow 分支，区别于课堂正在改写的版本。" },
     { "id": "lec13", "num": "13", "title": "sleep 与 wakeup", "titleEn": "sleep & wakeup", "video": { "label": "2020 L13", "youtube": "https://youtu.be/gP67sJ4PTnc", "duration": "85:26" }, "readings": ["xv6 教材 rev1 §7.5–7.10（印刷页 71–80）", "kernel/proc.c、sleeplock.c"] },
     { "id": "lec14", "num": "14", "title": "文件系统", "titleEn": "File systems", "video": { "label": "2020 L14", "youtube": "https://youtu.be/ADzLv1nRtR8", "duration": "85:38" }, "readings": ["xv6 教材 rev1 第 8 章导言、§8.1–8.3、§8.7–8.16（81–84、87–98 页，排除日志专节）", "kernel/bio.c、fs.c、sysfile.c、file.c"], "lab": "fs" },
     { "id": "lec15", "num": "15", "title": "崩溃恢复", "titleEn": "Crash recovery", "video": { "label": "2020 L15", "youtube": "https://youtu.be/7Hk2dIorDkk", "duration": "90:30" }, "readings": ["xv6 教材 rev1 §8.4–8.6（84–87 页，止于 §8.7 前）", "kernel/log.c"], "lab": "fs" },
@@ -37,7 +57,7 @@
     { "id": "lec21", "num": "21", "title": "网络", "titleEn": "Networking", "video": { "label": "2020 L21", "youtube": "https://youtu.be/Fcjychg4Tvk", "duration": "93:14" }, "readings": ["Receive Livelock (1996)"], "lab": "net" },
     { "id": "lec22", "num": "22", "title": "Meltdown", "titleEn": "Meltdown", "video": { "label": "2020 L22", "youtube": "https://youtu.be/WpKVr3p5rjE", "duration": "90:47" }, "readings": ["Meltdown (2018)"] },
     { "id": "lec23", "num": "23", "title": "RCU", "titleEn": "Read-copy update", "video": { "label": "2020 L23", "youtube": "https://youtu.be/KUwyCGMTeq8", "duration": "88:06" }, "readings": ["RCU paper (2013；现存 PDF 含 2014/Linux 3.16 统计)", "RCU FAQ（文件头标 2012）"], "note": "2020 课表指定 2018 slides；课堂采用非抢占 RCU 教学模型。论文与 FAQ 版本差异见课程资料。" },
-    { "id": "lec24", "num": "24", "title": "课程问答：网络驱动与 mmap", "titleEn": "Final Q&A lecture", "video": { "label": "2020 L24", "youtube": "https://youtu.be/W9m6m0OGNB8", "duration": "84:49" } }
+    { "id": "lec24", "num": "24", "title": "课程问答：网络驱动与 mmap", "titleEn": "Final Q&A lecture", "video": { "label": "2020 L24", "youtube": "https://youtu.be/W9m6m0OGNB8", "duration": "84:49" }, "lab": "net", "note": "课表未列指定阅读；课程资料选读 net 和 mmap 两条独立的 2020 分支。" }
   ],
   "labs": [
     {
@@ -128,6 +148,6 @@
   "resources": [
     { "group": "课程", "label": "完整 2020 课表", "url": "https://pdos.csail.mit.edu/6.S081/2020/schedule.html", "desc": "24 讲、11 个实验；讲座关联按知识主题选择，实验发布日期以官方课表为准" },
     { "group": "教材", "label": "xv6 book rev1", "url": "https://pdos.csail.mit.edu/6.S081/2020/xv6/book-riscv-rev1.pdf", "desc": "第 1 章中文译文在第 1 讲的「课程资料」；印刷页码 9–20" },
-    { "group": "课程", "label": "Lecture 1 官方示例", "url": "https://pdos.csail.mit.edu/6.S081/2020/lec/l-overview/", "desc": "已抓取 10 个 C 文件；目录显示 2025 修改时间" }
+    { "group": "课程", "label": "Lecture 1 官方示例", "url": "https://pdos.csail.mit.edu/6.S081/2020/lec/l-overview/", "desc": "10 个 C 程序；官网存档与课堂终端中的临时修改分开阅读" }
   ]
 }

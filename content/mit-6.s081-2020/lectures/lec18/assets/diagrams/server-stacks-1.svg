@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 392" width="480" height="392" role="img" aria-labelledby="name desc">
+<title id="name">1 / 4　A 的读请求遇到缺块</title><desc id="desc">主线程在 A 的内核栈上发起磁盘访问，保存尚未做完的工作。</desc>
+<rect width="480" height="392" fill="#fff"/>
+<g font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',sans-serif" style="font-variant-numeric:tabular-nums">
+<text x="18" y="32.14" fill="#182f46" font-size="21" font-weight="690" text-anchor="start">单核上的两套调度</text>
+<text x="462" y="30.44" fill="#4f657a" font-size="16" font-weight="580" text-anchor="end">示意时序</text>
+<path d="M18 48 L462 48" stroke="#bdccda" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M106 85 L455 85" stroke="#4f657a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M455 85 L447.059 89.2356 L447.059 80.7644 Z" stroke="#4f657a" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#4f657a"/>
+<text x="52" y="90.44" fill="#4f657a" font-size="16" font-weight="580" text-anchor="middle">时间</text>
+<text x="92" y="125.78" fill="#4f657a" font-size="17" font-weight="580" text-anchor="end">用户线程</text>
+<path d="M106 144 L457 144" stroke="#bdccda" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="92" y="176.78" fill="#4f657a" font-size="17" font-weight="580" text-anchor="end">主线程</text>
+<path d="M106 195 L457 195" stroke="#bdccda" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="92" y="227.78" fill="#4f657a" font-size="17" font-weight="580" text-anchor="end">中断线程</text>
+<path d="M106 246 L457 246" stroke="#bdccda" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="92" y="278.78" fill="#4f657a" font-size="17" font-weight="580" text-anchor="end">内部协程</text>
+<path d="M106 297 L457 297" stroke="#bdccda" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<rect x="103" y="252" width="352" height="46" rx="6" fill="#f1eaff" stroke="#60419b" stroke-width="1.4" stroke-dasharray="6 4"/>
+<rect x="110" y="101" width="52" height="38" rx="7" fill="#205996" stroke="#205996" stroke-width="1.6"/>
+<text x="136" y="125.44" fill="#ffffff" font-size="16" font-weight="630" text-anchor="middle">A</text>
+<rect x="167" y="152" width="52" height="38" rx="7" fill="#046e61" stroke="#046e61" stroke-width="1.6"/>
+<text x="193" y="176.44" fill="#ffffff" font-size="16" font-weight="630" text-anchor="middle">服务</text>
+<path d="M193 192 L193 252" stroke="#60419b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="6 5"/>
+<rect x="167" y="255" width="52" height="38" rx="7" fill="#f1eaff" stroke="#60419b" stroke-width="1.6"/>
+<text x="193" y="280.12" fill="#60419b" font-size="18" font-weight="630" text-anchor="middle">A</text>
+<rect x="15" y="338" width="450" height="41" rx="7" fill="#eef3f8" stroke="#182f46" stroke-width="1.6"/>
+<text x="240" y="364.62" fill="#182f46" font-size="18" font-weight="630" text-anchor="middle">A 发出请求，主线程用 A 的栈处理</text>
+</g></svg>

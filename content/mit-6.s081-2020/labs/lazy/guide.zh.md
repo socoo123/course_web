@@ -1,9 +1,74 @@
 ---
-source: 2020 lazy 官方要求、xv6 book rev1 §4.6、固定 2020 xv6 参考源码及 LEC 4 已完成资料
-status: 机制、实现思路、边界与自测已完成；非完整解答；未运行实验，未取得 lazy 分支专用测试源码
+source: MIT 6.S081 2020 lazy 题面、xv6-labs-2020 lazy b34ddc9、教材 rev1 §4.6
+license: 编者推导与原创图解；实验分支 MIT 许可，课程网站 CC BY 3.0 US
+status: 静态核对 lazytests、usertests、评分脚本与内核路径；未运行实验
 ---
 
-# Lab lazy 实验指导
+# Lazy：谁第一次碰到了这页？
+
+**把 `sbrk` 改得不再分配物理页，输入 `echo hi` 却先死在 `0x4008`。到底是 `echo` 写坏了一个指针，还是 shell 连命令都没解析完？** 先不要改地址常数。用题面给出的 `sepc` 和 `stval` 分别找一条指令和一个字节，然后再查是谁试图收回根本没分配的页。
+
+以下按 `lazy` 分支 `b34ddc9` 推理，正式任务见[实验说明](#/c/mit-6.s081-2020/lab/lazy?v=zh)。三轮验证依次问：谁申请、谁触碰、谁最终释放？
+
+<style>
+.reading .katex-display {max-width:100%; overflow-x:auto; padding-block:.2em}
+.reading .katex-display > .katex {width:max-content; min-width:100%}
+.reading :not(pre) > code {overflow-wrap:anywhere}
+.rag-reel {margin:1.45em 0; padding:1.2em 0; border-block:1px solid rgb(var(--line)); scroll-margin-top:4.5rem; container-type:inline-size}
+.rag-toolbar {display:flex; align-items:center; flex-wrap:wrap; gap:.65rem; margin-bottom:1rem}
+.rag-toolbar strong {flex:1 1 12rem; text-wrap:balance}
+.rag-toolbar button[type=reset] {min-height:44px}
+.rag-controls,.rag-frames {display:grid; min-width:0}
+.rag-reel .figure-open:focus-visible {outline:2px solid rgb(var(--course)); outline-offset:4px}
+.rag-frames .study-figure > button > span {font-size:13px; line-height:1.5}
+.rag-frames .study-figure > button > span > span:first-child {overflow-wrap:anywhere}
+.rag-reel .rag-frames p {line-height:1.8; text-wrap:pretty}
+.rag-reel .rag-frames figure img {border-radius:10px}
+.rag-frames > div > p {align-self:center}
+.rag-controls > div,.rag-frames > div {grid-area:1/1; display:grid; align-items:center; min-width:0}
+.rag-controls > div {grid-template-columns:repeat(3,1fr); gap:.4rem}
+.rag-controls :is(label,button) {display:grid; place-items:center; position:relative; min-width:4.5rem; min-height:2.75rem; border:1px solid rgb(var(--line-strong)); border-radius:7px; font-size:14px; color:rgb(var(--ink)); font-weight:500}
+.rag-controls label:hover {background:rgb(var(--surface-2))}
+.rag-controls label.rag-action {background:rgb(var(--ink)); color:rgb(var(--bg)); border-color:transparent; font-weight:600}
+.rag-controls label.rag-action:hover {opacity:.88}
+.rag-controls button:disabled {opacity:.45}
+.rag-controls input {position:absolute; inset:0; width:100%; height:100%; margin:0; opacity:0; cursor:pointer}
+.rag-controls label:has(:focus-visible) {outline:2px solid rgb(var(--course)); outline-offset:2px}
+.rag-frames > div {grid-template-columns:54% minmax(0,1fr); gap:1.5rem}
+.reading .rag-frames .study-figure {margin:0}
+.reading .rag-frames .figure-open img {background:none; border:0}
+.rag-frames p strong {display:block; margin-bottom:.55em}
+@container (max-width:31rem) {
+.rag-controls {width:100%}
+.rag-frames > div {grid-template-columns:minmax(0,1fr); gap:.5rem; align-content:start}
+.reading .rag-frames p {margin:.5em 0}
+}
+/* 步进与暂停都定格在指定帧。继续时从这一帧开始，控件、图和解说共用时钟。 */
+.rag-reel :is(.rag-step,.rag-keys),.rag-reel:has(:checked) :is(.rag-overview,.rag-initial) {visibility:hidden}
+.rag-reel:not(:has(:checked)) button[type=reset] {visibility:hidden}
+.rag-reel:has([value^=hold]:checked) .rag-pause,.rag-reel:not(:has([value^=hold]:checked)) .rag-resume,
+.rag-reel:has([value=again]:checked) .rag-again,.rag-reel:not(:has([value=again]:checked)) .rag-repeat {display:none}
+@keyframes rag-run {from,to {visibility:visible}}
+@keyframes rag-again {from,to {visibility:visible}}
+@keyframes rag-still {from,to {visibility:visible}}
+.rag-reel:has([value=again]:checked) {--take:rag-again}
+.rag-reel:has([value^=hold]:checked) {--take:rag-still; --state:paused}
+.rag-reel:has([value$="-2"]:checked) {--from:5s}
+.rag-reel:has([value$="-3"]:checked) {--from:10s}
+.rag-reel:has([value$="-4"]:checked) {--from:15s}
+.rag-reel:has([value$="-5"]:checked) {--from:20s}
+.rag-reel:has([value$="-6"]:checked) {--from:25s}
+.rag-reel:has(:checked) :is(.rag-step,.rag-keys) {animation:var(--take,rag-run) 5s step-end calc(var(--at) - var(--from,0s)) var(--state,running)}
+.rag-reel:has(:checked) :is(.rag-step,.rag-keys):last-child {animation-fill-mode:forwards}
+.rag-reel:has(dialog[open]) :is(.rag-step,.rag-keys) {animation-play-state:paused}
+@media (prefers-reduced-motion:no-preference) {
+.rag-reel:has([value=start]:checked,[value^=run]:checked,[value=again]:checked,[value=repeat]:checked) .rag-frames .rag-step .figure-open img {animation:mit-read-frame 280ms cubic-bezier(.19,1,.22,1) calc(var(--at) - var(--from,0s)) both}
+@keyframes mit-read-frame {from {clip-path:inset(0 0 3% 0);opacity:.75} to {clip-path:inset(0);opacity:1}}
+}
+@media (prefers-reduced-motion:reduce) {.rag-reel .btn {transition:none}}
+.reading .rag-reel :is(.rag-frames,.rag-controls,.rag-toolbar) {overflow-wrap:anywhere}
+.rag-frames img {display:block;width:100%;height:auto}
+</style>
 
 ## 1. 把“获准使用”与“已经有物理页”分开
 
@@ -13,14 +78,14 @@ status: 机制、实现思路、边界与自测已完成；非完整解答；未
 |---|---|---|
 | 合法、尚未触碰的堆页 | 地址已获准使用，尚无数据页 | 叶 PTE 无效，甚至整段中间页表都不存在 |
 | 已实际分配的用户页 | 数据页已存在 | 有效叶项，具有用户及所需访问权限 |
-| 栈保护页 | 明确不允许用户访问 | 本次核对的 2020 快照中 V=1、U=0 |
+| 栈保护页 | 明确不允许用户访问 | 本分支 `exec → uvmclear` 使 V=1、U=0 |
 | 申请范围之外 | 没有分配依据 | 不应因为缺页就补成合法内存 |
 
 “没有找到用户可访问的 PA”并不能唯一说明是第一种情况。惰性分配需要结合**地址范围、页表状态与访问类型**判断。
 
 假设编者示例中旧堆顶是 `0x4000`，调用 `sbrk(3 * 4096)` 后新堆顶为 `0x7000`。此时三页都可保持未映射。第一次写 `0x5008`，只需为 `[0x5000, 0x6000)` 补一个数据页；另外两页仍可为空。页表路径缺失时，还要分配管理映射的页表页，它们不能与数据页混为一谈。
 
-页表、`walk` 与直接映射的基础见 [LEC 4 笔记 §4](#/c/mit-6.s081-2020/lec/lec04?v=notes)；教材原有 `sbrk` 与栈布局见 [LEC 4 资料 §3.6–3.8](#/c/mit-6.s081-2020/lec/lec04?v=materials)。
+页表、`walk` 与直接映射见 [LEC 4 资料](#/c/mit-6.s081-2020/lec/lec04?v=materials)；对照 [LEC 8 · 15:00 延迟分配](#/c/mit-6.s081-2020/lec/lec08?v=draft&section=t0900)与 [§4.6 教材精读](#/c/mit-6.s081-2020/lec/lec08?v=materials)。
 
 ## 2. 先沿调用链找旧假设
 
@@ -33,6 +98,50 @@ status: 机制、实现思路、边界与自测已完成；非完整解答；未
 | 系统调用数据传递 | `copyin/copyout → walkaddr` | 合法用户缓冲区一定已存在物理页 |
 
 第一阶段只拆掉申请路径上的立即分配，用失败来观察后续依赖。第二阶段让一次真实访问成功，第三阶段才把同一规则带到复制、回收与系统调用。不要以 `echo hi` 成功代替完整验收。
+
+### 任务一 · 从故障字节追到分配器
+
+`user/sh.c:167–169` 是关键顺序：子进程先把 `parsecmd(buf)` 算出来，才进入 `runcmd` 的 `exec` 分支。接着看 `parseexec → execcmd`（约 426、200 行），创建命令对象要 `malloc`。在 `user/umalloc.c:47–61` 的 `morecore` 中，`sbrk` 返回后很快就要写块头；用户还没有主动写堆，分配器自己已经写了。
+
+按本分支 RV64 布局，`Header` 中一个 8 字节指针后接 4 字节的 `size`，补齐到 16 字节。小请求会取至少 **4096 个 Header**，不是 4096 字节。若旧堆顶恰为 `0x4000`，一次扩展就是 `0x10000` 字节，块头字段落在 `0x4008`；分配器再从空闲块高端切走一小块，可能触及另一页。这解释了示例数值，不能替代你自己构建的指令证据。
+
+宿主执行 `make qemu`，在 xv6 中输入 `echo hi`。记录 PID、进程名、`sepc`、`stval`、旧新 `sz`，退出后在 `user/sh.asm` 中查实际 `sepc` 附近的 store；若已成功 `exec`，则改查新映像。注意 `usertrap` 的未处理异常先使子进程退出，`wait → freeproc → proc_freepagetable` 才可能因空洞再 panic。即使补上第一次 fault，成功 `exec` 丢弃旧映像也会调用 `proc_freepagetable`。这两种故障需要分别解释。[LEC 8 · 24:00 故障定位](#/c/mit-6.s081-2020/lec/lec08?v=draft&section=t1440)与 [30:00 解除映射](#/c/mit-6.s081-2020/lec/lec08?v=draft&section=t1800)可并读。
+
+<form class="rag-reel" id="lazy-header" tabindex="-1" aria-labelledby="lazy-header-title">
+<div class="rag-toolbar">
+<strong id="lazy-header-title">从 echo hi 追到分配器的块头</strong>
+<button type="reset" class="btn">全图</button>
+<div class="rag-controls">
+<div class="rag-initial"><button type="button" disabled>上一步</button><label class="rag-action rag-start"><input type="radio" name="seek" value="start" />播放</label><label><input type="radio" name="seek" value="hold-1" />下一步</label></div>
+<div class="rag-keys" style="--at:0s"><button type="button" disabled>上一步</button><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-1" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-1" />继续</label><label><input type="radio" name="seek" value="hold-2" />下一步</label></div>
+<div class="rag-keys" style="--at:5s"><label><input type="radio" name="seek" value="hold-1" />上一步</label><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-2" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-2" />继续</label><label><input type="radio" name="seek" value="hold-3" />下一步</label></div>
+<div class="rag-keys" style="--at:10s"><label><input type="radio" name="seek" value="hold-2" />上一步</label><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-3" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-3" />继续</label><label><input type="radio" name="seek" value="hold-4" />下一步</label></div>
+<div class="rag-keys" style="--at:15s"><label><input type="radio" name="seek" value="hold-3" />上一步</label><label class="rag-action rag-again"><input type="radio" name="seek" value="again" />重播</label><label class="rag-action rag-repeat"><input type="radio" name="seek" value="repeat" />重播</label><button type="button" disabled>下一步</button></div>
+</div>
+</div>
+<div class="rag-frames">
+<div class="rag-overview">
+<figure class="diagram" id="lazy-header-full" title="全图 · 把首尾两次写放回同一段申请"><img src="assets/diagrams/lazy-header.svg" width="480" height="360" alt="以 16 字节 Header 为例。画的是允许补页后的访问轨迹；没有补页逻辑的初版会在第一次写时中断。" /></figure>
+<p><strong>把首尾两次写放回同一段申请</strong>以 16 字节 Header 为例。画的是允许补页后的访问轨迹；没有补页逻辑的初版会在第一次写时中断。</p>
+</div>
+<div class="rag-step" style="--at:0s">
+<figure class="diagram" id="lazy-header-1" title="1 / 4　谁在申请？"><img src="assets/diagrams/lazy-header-1.svg" width="480" height="360" alt="shell 的孩子还在构造命令对象。先找它的 malloc，不要一开始就去翻 echo 的反汇编。" /></figure>
+<p><strong>谁在申请？</strong>shell 的孩子还在构造命令对象。先找它的 malloc，不要一开始就去翻 echo 的反汇编。</p>
+</div>
+<div class="rag-step" style="--at:5s">
+<figure class="diagram" id="lazy-header-2" title="2 / 4　把单位换成字节"><img src="assets/diagrams/lazy-header-2.svg" width="480" height="360" alt="4096 个 16 字节单位相当于 16 页。仅改变逻辑长度时，这些新地址还没有数据页。" /></figure>
+<p><strong>把单位换成字节</strong>4096 个 16 字节单位相当于 16 页。仅改变逻辑长度时，这些新地址还没有数据页。</p>
+</div>
+<div class="rag-step" style="--at:10s">
+<figure class="diagram" id="lazy-header-3" title="3 / 4　定位 0x4008"><img src="assets/diagrams/lazy-header-3.svg" width="480" height="360" alt="块头的第一个字段是指针。紧随它的 size 字段会让第一页先发生写缺页。" /></figure>
+<p><strong>定位 0x4008</strong>块头的第一个字段是指针。紧随它的 size 字段会让第一页先发生写缺页。</p>
+</div>
+<div class="rag-step" style="--at:15s">
+<figure class="diagram" id="lazy-header-4" title="4 / 4　另一端也可能被碰到"><img src="assets/diagrams/lazy-header-4.svg" width="480" height="360" alt="修好并重试后，分配器可从高端切出对象。若只触及两端，退出却要越过整段。" /></figure>
+<p><strong>另一端也可能被碰到</strong>修好并重试后，分配器可从高端切出对象。若只触及两端，退出却要越过整段。</p>
+</div>
+</div>
+</form>
 
 ## 3. 一次缺页处理应做什么？
 
@@ -70,7 +179,9 @@ status: 机制、实现思路、边界与自测已完成；非完整解答；未
 
 页粒度有一个实际限制：最后一页一旦映射，CPU 不知道字节级 `sz`，页内超过堆顶的访问未必再次缺页。上面的原始地址检查针对**进入缺页处理器的访问**，不能被描述成完整的字节级内存保护。
 
-本次核对的普通 2020 参考 `uvmalloc` 使用 R/W/X/U；这与新版本细分代码、数据权限的实现不同。本实验要求处理 13/15，不等于要求把取指缺页 12 也当作惰性堆分配。设置新页权限时，应明确自己的设计与实验起始代码，不要无意中扩大既有映射权限。
+本版 `kernel/vm.c` 的 `uvmalloc` 固定使用 R/W/X/U，`exec` 不给它传 ELF 分段权限；不要套用后续版本带额外权限参数的签名。本实验要求处理 13/15，不等于要求把取指缺页 12 也当作堆分配。`walk` 遇到 `va >= MAXVA` 会 panic，而 `walkaddr` 会返回 0。比较原始地址时先问高位有没有在中途被截掉。
+
+**任务二的最小反例。** 对一张新页先读一个字节，应为 0；再写入 `0x53` 读回，应该只在首次访问时补这一页。若首次直接读出 `5`，对照 `kernel/kalloc.c` 的分配填充值；若读到 0 却总写不进，检查原指令是否真的重试、权限是否正确。在补页入口和 `usertrapret` 之前成对记录同一 PID、原 `epc`、原始地址和对齐后的 PTE，别把 `ecall` 和这次 fault 的 PC 混在一起。
 
 ## 4. 稀疏页表怎样回收？
 
@@ -89,6 +200,8 @@ status: 机制、实现思路、边界与自测已完成；非完整解答；未
 
 `sbrk(0)` 应继续返回当前堆顶。正负增量与无符号大小混合计算时，要避免下溢或回绕把小范围变成巨大范围；失败后应保留原来的逻辑大小。这里只需维护正确边界，不必引入新的通用虚拟内存框架。
 
+这里存在一个容易被小样本藏住的**宽度差异**：`kernel/proc.h` 的 `sz` 是 `uint64`；`sysproc.c:42` 起的旧 `sys_sbrk` 却用 `int addr` 保存旧值，`proc.c` 的 `growproc` 还用 `uint sz`。正增量本来就是有符号 `int`，不代表旧地址也适合放在 32 位里。纸上从 `0x4000` 连续加两次 `0x40000000`，再查询旧值；`0x80004000` 经有符号 32 位再扩到 64 位可能变成 `0xffffffff80004000`，并非同一地址。再跨 4 GiB，`uint` 也装不下。惰性扩展使虚拟用量远超物理内存，这条路径现在可达。检查保留页上界、负增量绝对值的表示范围及出错后 `sz` 是否不变；`usertests sbrkbugs` 还会把大小缩到 0、3500，以及在同一页内只退 10 字节，不能把返回的新大小 0 一概解释为分配失败。
+
 ## 5. fork 复制什么，保留什么？
 
 `fork` 的语义仍是：子进程观察到与父进程相同的初始内容，之后各自写入互不干扰。
@@ -104,6 +217,44 @@ status: 机制、实现思路、边界与自测已完成；非完整解答；未
 不要把所有 `!PTE_U` 页直接当作空洞：保护页虽不可被用户读写，仍是有效映射。也不要直接让父子共享普通可写物理页；本实验不是 COW 实验。
 
 复制中途失败时，回滚路径同样面对稀疏区间。检查已经建立的子进程映射是否被释放，空洞是否被安全跳过，避免只有正常退出能用、失败清理却 panic。
+
+试画 `[实页 A，空洞，实页 B]`：复制 B 时数据页已分到，但建子 PTE 失败。`vm.c:309–335` 的当前临时页还不在子页表里；`err` 撤的是当前地址**之前**的区间，跨过空洞，只能撤 A 的副本。`proc.c:271` 的 `fork` 要等 `uvmcopy` 成功后才设 `np->sz`，所以不能指望随后 `freeproc(np)` 用完整子长度找回遗漏的 A。它还会通过 `freewalk` 收掉已经挂到树上的下层页表；若仍有叶项，就会报 `freewalk: leaf`。这是验证失败清理最小的一组所有权变化。
+
+<form class="rag-reel" id="lazy-shrink" tabindex="-1" aria-labelledby="lazy-shrink-title">
+<div class="rag-toolbar">
+<strong id="lazy-shrink-title">缩小地址空间：对子进程做一次反证</strong>
+<button type="reset" class="btn">全图</button>
+<div class="rag-controls">
+<div class="rag-initial"><button type="button" disabled>上一步</button><label class="rag-action rag-start"><input type="radio" name="seek" value="start" />播放</label><label><input type="radio" name="seek" value="hold-1" />下一步</label></div>
+<div class="rag-keys" style="--at:0s"><button type="button" disabled>上一步</button><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-1" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-1" />继续</label><label><input type="radio" name="seek" value="hold-2" />下一步</label></div>
+<div class="rag-keys" style="--at:5s"><label><input type="radio" name="seek" value="hold-1" />上一步</label><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-2" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-2" />继续</label><label><input type="radio" name="seek" value="hold-3" />下一步</label></div>
+<div class="rag-keys" style="--at:10s"><label><input type="radio" name="seek" value="hold-2" />上一步</label><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-3" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-3" />继续</label><label><input type="radio" name="seek" value="hold-4" />下一步</label></div>
+<div class="rag-keys" style="--at:15s"><label><input type="radio" name="seek" value="hold-3" />上一步</label><label class="rag-action rag-again"><input type="radio" name="seek" value="again" />重播</label><label class="rag-action rag-repeat"><input type="radio" name="seek" value="repeat" />重播</label><button type="button" disabled>下一步</button></div>
+</div>
+</div>
+<div class="rag-frames">
+<div class="rag-overview">
+<figure class="diagram" id="lazy-shrink-full" title="全图 · 把 1 GiB 压缩为三页"><img src="assets/diagrams/lazy-shrink.svg" width="480" height="360" alt="父进程只写中间页，子进程 fork 后撤销整段，再写旧地址。图里只统计这段申请的数据页。" /></figure>
+<p><strong>把 1 GiB 压缩为三页</strong>父进程只写中间页，子进程 fork 后撤销整段，再写旧地址。图里只统计这段申请的数据页。</p>
+</div>
+<div class="rag-step" style="--at:0s">
+<figure class="diagram" id="lazy-shrink-1" title="1 / 4　先留下两个洞"><img src="assets/diagrams/lazy-shrink-1.svg" width="480" height="360" alt="用中间的实际写入保证之后确实有页要回收。若一页也没碰，无法识别只减 sz 却漏撤 PTE 的错误。" /></figure>
+<p><strong>先留下两个洞</strong>用中间的实际写入保证之后确实有页要回收。若一页也没碰，无法识别只减 sz 却漏撤 PTE 的错误。</p>
+</div>
+<div class="rag-step" style="--at:5s">
+<figure class="diagram" id="lazy-shrink-2" title="2 / 4　子进程继承逻辑范围"><img src="assets/diagrams/lazy-shrink-2.svg" width="480" height="360" alt="普通 lazy 分支复制 A 的内容为 B，地址相同但页不同，不能把两边空洞提前填满。" /></figure>
+<p><strong>子进程继承逻辑范围</strong>普通 lazy 分支复制 A 的内容为 B，地址相同但页不同，不能把两边空洞提前填满。</p>
+</div>
+<div class="rag-step" style="--at:10s">
+<figure class="diagram" id="lazy-shrink-3" title="3 / 4　只撤销子进程的页"><img src="assets/diagrams/lazy-shrink-3.svg" width="480" height="360" alt="从 0x7000 退至 0x4000，跨两个洞，释放的是 B。父进程仍可读 A。" /></figure>
+<p><strong>只撤销子进程的页</strong>从 0x7000 退至 0x4000，跨两个洞，释放的是 B。父进程仍可读 A。</p>
+</div>
+<div class="rag-step" style="--at:15s">
+<figure class="diagram" id="lazy-shrink-4" title="4 / 4　死亡原因要能解释"><img src="assets/diagrams/lazy-shrink-4.svg" width="480" height="360" alt="若子进程写入成功，先查旧 PTE 是否仍有效，再查缺页时是否错误地重新分配了 B。" /></figure>
+<p><strong>死亡原因要能解释</strong>若子进程写入成功，先查旧 PTE 是否仍有效，再查缺页时是否错误地重新分配了 B。</p>
+</div>
+</div>
+</form>
 
 ## 6. 为什么只改 usertrap 还不够？
 
@@ -125,7 +276,51 @@ status: 机制、实现思路、边界与自测已完成；非完整解答；未
 
 `copyinstr` 另负责以零结尾的字符串；梳理调用路径时也应理解它与按长度复制的差别。原页没有将修改它单列为一个额外评分任务，这里也不虚构这一要求。
 
+### 一次系统调用里谁先碰到第二页？
+
+`usertests.c:2222` 的 **`sbrkarg` 并不只是 `read/write`**：先把未触碰的新页传给文件 `write`，随后把另一页交给 `pipe((int *)a)`。前者沿 `filewrite → writei → either_copyin → copyin` 读用户数据；后者在 `kernel/sysfile.c:477–484` 用两次 `copyout` 写回两个 fd。只修复 `sys_read` 的实现会漏掉整条路径。另试一个跨页文件 `read`：让已知内容的文件至少有 8 字节，目标从 `0x5ffc` 开始，且 `sz=0x7000`，第二页从未碰过。核对读回数和两页交界的 8 个字节，再把第二页整页退回，观察第一次不合法访问是否被拒绝。这是编者边界练习，不是原测试地址。
+
+还有三处要查：`wait` 在持有父子进程锁时经 `copyout` 写状态，`piperead`/`pipewrite` 持管道锁逐字节复制，`filestat` 也直接 `copyout`。所以低层分配失败要允许上层释放锁、撤销 fd 或返回错误。以 `pipe` 为例，若第一个 fd 写成而第二个失败，起始代码会撤销两项 `ofile` 和文件引用，但不会回滚第一个用户字。不要把“资源回收”误读为“用户缓冲区原子更新”。`exec` 还会先用 `fetchaddr/fetchstr` 从旧表取入参数，再用新表 `copyout`；`loadseg` 直接调用 `walkaddr` 查已分配的页。让所有查表失败都隐式分配，会同时改变这些接口。
+
+<form class="rag-reel" id="lazy-split" tabindex="-1" aria-labelledby="lazy-split-title">
+<div class="rag-toolbar">
+<strong id="lazy-split-title">内核先碰页：跨页文件 read</strong>
+<button type="reset" class="btn">全图</button>
+<div class="rag-controls">
+<div class="rag-initial"><button type="button" disabled>上一步</button><label class="rag-action rag-start"><input type="radio" name="seek" value="start" />播放</label><label><input type="radio" name="seek" value="hold-1" />下一步</label></div>
+<div class="rag-keys" style="--at:0s"><button type="button" disabled>上一步</button><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-1" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-1" />继续</label><label><input type="radio" name="seek" value="hold-2" />下一步</label></div>
+<div class="rag-keys" style="--at:5s"><label><input type="radio" name="seek" value="hold-1" />上一步</label><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-2" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-2" />继续</label><label><input type="radio" name="seek" value="hold-3" />下一步</label></div>
+<div class="rag-keys" style="--at:10s"><label><input type="radio" name="seek" value="hold-2" />上一步</label><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-3" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-3" />继续</label><label><input type="radio" name="seek" value="hold-4" />下一步</label></div>
+<div class="rag-keys" style="--at:15s"><label><input type="radio" name="seek" value="hold-3" />上一步</label><label class="rag-action rag-again"><input type="radio" name="seek" value="again" />重播</label><label class="rag-action rag-repeat"><input type="radio" name="seek" value="repeat" />重播</label><button type="button" disabled>下一步</button></div>
+</div>
+</div>
+<div class="rag-frames">
+<div class="rag-overview">
+<figure class="diagram" id="lazy-split-full" title="全图 · 一段缓冲区，两个目的页"><img src="assets/diagrams/lazy-split.svg" width="480" height="360" alt="设 sz 为 0x7000。八个已知字节从 0x5ffc 开始落入用户内存；第二页从未在用户态触碰。" /></figure>
+<p><strong>一段缓冲区，两个目的页</strong>设 sz 为 0x7000。八个已知字节从 0x5ffc 开始落入用户内存；第二页从未在用户态触碰。</p>
+</div>
+<div class="rag-step" style="--at:0s">
+<figure class="diagram" id="lazy-split-1" title="1 / 4　先看偏移"><img src="assets/diagrams/lazy-split-1.svg" width="480" height="360" alt="当前文件块里有全部八字节，但 copyout 需要按目标用户页重新切分。" /></figure>
+<p><strong>先看偏移</strong>当前文件块里有全部八字节，但 copyout 需要按目标用户页重新切分。</p>
+</div>
+<div class="rag-step" style="--at:5s">
+<figure class="diagram" id="lazy-split-2" title="2 / 4　只搬前四字节"><img src="assets/diagrams/lazy-split-2.svg" width="480" height="360" alt="第一页末尾接住 ABCD。四个字节已经复制成功，不说明下一页也有物理地址。" /></figure>
+<p><strong>只搬前四字节</strong>第一页末尾接住 ABCD。四个字节已经复制成功，不说明下一页也有物理地址。</p>
+</div>
+<div class="rag-step" style="--at:10s">
+<figure class="diagram" id="lazy-split-3" title="3 / 4　软件查表遇到洞"><img src="assets/diagrams/lazy-split-3.svg" width="480" height="360" alt="第二次查表不能把返回的零当 PA。若这页刚被 sbrk 退回，此处就应报错而非分配。" /></figure>
+<p><strong>软件查表遇到洞</strong>第二次查表不能把返回的零当 PA。若这页刚被 sbrk 退回，此处就应报错而非分配。</p>
+</div>
+<div class="rag-step" style="--at:15s">
+<figure class="diagram" id="lazy-split-4" title="4 / 4　查到新 PA 后再搬"><img src="assets/diagrams/lazy-split-4.svg" width="480" height="360" alt="补齐合法空洞后，EFGH 从新页偏移零开始。验证用户读回八字节的顺序，不能只看返回长度。" /></figure>
+<p><strong>查到新 PA 后再搬</strong>补齐合法空洞后，EFGH 从新页偏移零开始。验证用户读回八字节的顺序，不能只看返回长度。</p>
+</div>
+</div>
+</form>
+
 ### 选做：简化 copyin 的额外难点
+
+对照[实验 pgtbl 的指导](#/c/mit-6.s081-2020/lab/pgtbl?v=guide)，做一组区分两张页表的练习：分别在从未触碰时、用户首次写入后、整页退回后查同一 VA 的用户 PTE 和内核侧映射。退回后用户访问失败、内核还能读到旧内容，就说明两边没有同步撤销。
 
 若采用 pgtbl 实验中“内核页表也映射用户内存，再直接复制”的方案，用户页表补齐并不保证内核使用的对应映射同步存在。需要考虑映射建立、缩小与释放的一致性，以及复制发生时使用的页表。
 
@@ -142,6 +337,18 @@ status: 机制、实现思路、边界与自测已完成；非完整解答；未
 
 物理页必须在暴露给用户前清零。`kalloc` 返回的页不是“天然零页”；遗漏清零既破坏首次读取应有的内容，也可能暴露旧数据。
 
+### 任务三 · 用测试源码决定观察哪个进程
+
+| `user/lazytests.c` | 按循环界限推算 | 能证伪什么 |
+|---|---|---|
+| `sparse_memory` | 从旧堆顶加 1 页开始，遍历 1 GiB，每隔 64 页写一次自身地址再读回，共 4096 个位置；页对齐起点下只涉及 16 MiB 的新数据页。 | 立即分完整 1 GiB，或把不同 VA 全映到同一张可写零页。 |
+| `sparse_memory_unmap` | 步长是 `PGSIZE * PGSIZE` **字节**，即 16 MiB；共 64 个位置。每轮 `fork`，孩子先退完整个 1 GiB 再尝试写旧位置，父亲把状态 0 当失败。 | 只改 `sz` 而保留叶映射；删除 PTE 却因越界判断错误又把它补回来。 |
+| `oom` | 内层子进程反复 `malloc(4096*4096)`，把前一个块的地址写在新块开头。它没有逐页填满这 16 MiB。外层 `wait` 后用 `exit(xstatus == 0)` 反转成败。 | 只让 `malloc` 正常返回空指针不算通过；非零状态本身也不能证明是正确处理了 OOM，须排除地址截断等提前死亡。 |
+
+手算第一行：总页数 `262144`，采样页号 `1 + 64k < 262144`，最后一个是 `262081`。若管理结构开销比想象大，别忘了 Sv39 每张底层表只有 512 项，稀疏触碰也会消耗页表页。对 OOM 只在失败出口记录 `pid`、`stval`、`sz` 和“数据页失败／`walk` 建表失败”，避免逐页打印淹没第一个错误。用 `usertests sbrkfail` 对照：其中一次子进程会逐页**读**一大片地址，不只是写。
+
+在 xv6 依次试 `usertests sbrkarg`、`usertests rwsbrk`、`usertests stacktest`、`usertests pgbug`、`usertests sbrkmuch`。分别检查未触碰的合法缓冲区、已退回缓冲区、栈下保护页、保留高位的野指针、缩掉再长回一整页后的旧数据。核对目标名确实出现在输出中：`lazytests` 接受单个**完整名称**作为筛选条件，名称含空格，而原版 xv6 shell 不按常见宿主 shell 方式处理引号；无匹配可能根本没运行子项。直接跑不带参数的 `lazytests`，看三条 `OK` 和汇总；这个版本在打印汇总后甚至无条件 `exit(1)`，不要拿程序最终退出码替代子项结果。
+
 ## 8. 按现象定位，而不是不断加例外
 
 | 现象 | 优先检查 |
@@ -155,7 +362,7 @@ status: 机制、实现思路、边界与自测已完成；非完整解答；未
 | 收缩后数据异常或重复释放 | 最后一页的取整、PTE 清除、数据页所有权 |
 | 耗尽内存时内核 panic | 分配失败、映射失败和退出清理是否均有正确路径 |
 
-这些诊断字符串中，第一阶段报错来自官方原页，其余函数断言来自已读的固定 2020 参考源码；实际 lazy 分支日志以自己的构建为准。
+第一阶段日志来自官方原页，断言对照 `lazy` 分支 `kernel/vm.c`。`grade-lab-lazy` 前两个标签和成功行恰好互换，另以「当前用例、OK、下一用例」的模式分段检查 `usertests`，而非直接断言三项 `lazytests` 与两条总通过行。`user/usertests.c` 还在运行前后用 `countfree` 让子进程每申请一页就实际写页末并经管道报告；`FAILED -- lost some free pages` 应追清理而不是放宽测试。`time.txt` 由 `check_time` 检查。
 
 动手验收顺序见[实验说明](#/c/mit-6.s081-2020/lab/lazy?v=zh)：阶段一观察失败，阶段二使 `echo hi` 工作，最终运行 `lazytests`、`usertests`，再按[公共资料](#/c/mit-6.s081-2020)执行 `make grade`。这里没有把任何一项标作已运行或通过。
 
@@ -207,6 +414,5 @@ status: 机制、实现思路、边界与自测已完成；非完整解答；未
 
 - MIT 6.S081 课程团队：[2020 lazy 实验](https://pdos.csail.mit.edu/6.S081/2020/labs/lazy.html)，按 [CC BY 3.0 US](https://creativecommons.org/licenses/by/3.0/us/) 署名。本页为独立编写的机制讲解，官方要求全文在「实验说明」。
 - Russ Cox、Frans Kaashoek、Robert Morris：xv6 教材 **rev1（2020-08-31）§4.6，印刷页 46–47，止于 §4.7 前**。已读文字，用于缺页、惰性分配及重新执行指令的原理；不在此重复教材全文译文。
-- [固定 2020 参考快照 e23d53f27f6e187732a92a2b4705639d1c260f05](https://github.com/mit-pdos/xv6-riscv/tree/e23d53f27f6e187732a92a2b4705639d1c260f05)：核对 `kernel/{vm,trap,sysproc,proc,exec}.c`。**这不是 lazy 实验分支**；文件职责与边界分析据此说明，不能据此声称已审阅 lazy 专用测试。
-- [LEC 4 课程资料](#/c/mit-6.s081-2020/lec/lec04?v=materials)提供已完成的页表基础与保护页版本校注；教材译文归属按共享 `reading-ownership.json`。
-- 补充源码的有限抓取失败记录在 `sources/manifest.json`。本页不提供完整内核补丁，不推断测试内部逻辑与分值；未运行实验、评分或站点构建。
+- MIT PDOS `git://g.csail.mit.edu/xv6-labs-2020`，`lazy` 提交 `b34ddc999a5554d62d981971dd35b63c0c311c5c`。程序与接口据其 `user/{sh,umalloc,lazytests,usertests}.c`，`kernel/{vm,trap,sysproc,proc,exec,kalloc,sysfile,syscall,fs,file,pipe}.c`、`proc.h`、`riscv.h`，及 `Makefile`、`grade-lab-lazy`、`gradelib.py`；源码按仓库 `LICENSE`（MIT，© 2006–2019 Frans Kaashoek、Robert Morris、Russ Cox / MIT）。不是教材快照或课堂工作树。
+- 图为编者自绘，地址除题面示例外均用于推导；测试条件来自源码，不是运行结果。未编译、启动 QEMU、评分或提交。

@@ -1,10 +1,74 @@
 ---
 source: Russ Cox、Frans Kaashoek、Robert Morris，xv6 book rev1（2020-08-31），第 3 章，印刷页 29–40
 license: 教材 MIT 许可，版权与许可全文见页底
-status: 第 3 章导言、§3.1–3.10 全文中文译文，含四幅原图和六道习题；原书与 2020 源码差异另作校注
+status: rev1 第 3 章译文、原图及六道习题；另附物理页分配、映射和装载的源码伴读。
 ---
 
 # 第 3 章 · 页表
+
+**一张 4096 字节的页，何时算“属于进程”？** 图 3.3 里的直接映射、§3.5 的空闲链、图 3.4 里的栈都可能指到这同一张物理页。阅读时分别记下谁能寻址、谁在管理、谁能读写。三列答案不一定相同。
+
+以下保留 rev1 全章中译、原图与六道原题。标为“编者精读”的推导、分步图和核对题不属于原文。课表指定的五个文件可随章使用：§3.1 读 `riscv.h` 的掩码和移位，§3.2–3.3 用 `memlayout.h` 对照 `vm.c` 的映射区间，§3.5 看 `kalloc.c`，§3.6–3.8 回到 `vm.c` 和 `exec.c`。
+
+<style>
+.reading .katex-display {max-width:100%; overflow-x:auto; padding-block:.2em}
+.reading .katex-display > .katex {width:max-content; min-width:100%}
+.reading :not(pre) > code {overflow-wrap:anywhere}
+.rag-reel {margin:1.45em 0; padding:1.2em 0; border-block:1px solid rgb(var(--line)); scroll-margin-top:4.5rem; container-type:inline-size}
+.rag-toolbar {display:flex; align-items:center; flex-wrap:wrap; gap:.65rem; margin-bottom:1rem}
+.rag-toolbar strong {flex:1 1 12rem; text-wrap:balance}
+.rag-toolbar button[type=reset] {min-height:44px}
+.rag-controls,.rag-frames {display:grid; min-width:0}
+.rag-reel .figure-open:focus-visible {outline:2px solid rgb(var(--course)); outline-offset:4px}
+.rag-frames .study-figure > button > span {font-size:13px; line-height:1.5}
+.rag-frames .study-figure > button > span > span:first-child {overflow-wrap:anywhere}
+.rag-reel .rag-frames p {line-height:1.8; text-wrap:pretty}
+.rag-reel .rag-frames figure img {border-radius:10px}
+.rag-frames > div > p {align-self:center}
+.rag-controls > div,.rag-frames > div {grid-area:1/1; display:grid; align-items:center; min-width:0}
+.rag-controls > div {grid-template-columns:repeat(3,1fr); gap:.4rem}
+.rag-controls :is(label,button) {display:grid; place-items:center; position:relative; min-width:4.5rem; min-height:2.75rem; border:1px solid rgb(var(--line-strong)); border-radius:7px; font-size:14px; color:rgb(var(--ink)); font-weight:500}
+.rag-controls label:hover {background:rgb(var(--surface-2))}
+.rag-controls label.rag-action {background:rgb(var(--ink)); color:rgb(var(--bg)); border-color:transparent; font-weight:600}
+.rag-controls label.rag-action:hover {opacity:.88}
+.rag-controls button:disabled {opacity:.45}
+.rag-controls input {position:absolute; inset:0; width:100%; height:100%; margin:0; opacity:0; cursor:pointer}
+.rag-controls label:has(:focus-visible) {outline:2px solid rgb(var(--course)); outline-offset:2px}
+.rag-frames > div {grid-template-columns:54% minmax(0,1fr); gap:1.5rem}
+.reading .rag-frames .study-figure {margin:0}
+.reading .rag-frames .figure-open img {background:none; border:0}
+.rag-frames p strong {display:block; margin-bottom:.55em}
+@container (max-width:31rem) {
+.rag-controls {width:100%}
+.rag-frames > div {grid-template-columns:minmax(0,1fr); gap:.5rem; align-content:start}
+.reading .rag-frames p {margin:.5em 0}
+}
+/* 步进与暂停都定格在指定帧。继续时从这一帧开始，控件、图和解说共用时钟。 */
+.rag-reel :is(.rag-step,.rag-keys),.rag-reel:has(:checked) :is(.rag-overview,.rag-initial) {visibility:hidden}
+.rag-reel:not(:has(:checked)) button[type=reset] {visibility:hidden}
+.rag-reel:has([value^=hold]:checked) .rag-pause,.rag-reel:not(:has([value^=hold]:checked)) .rag-resume,
+.rag-reel:has([value=again]:checked) .rag-again,.rag-reel:not(:has([value=again]:checked)) .rag-repeat {display:none}
+@keyframes rag-run {from,to {visibility:visible}}
+@keyframes rag-again {from,to {visibility:visible}}
+@keyframes rag-still {from,to {visibility:visible}}
+.rag-reel:has([value=again]:checked) {--take:rag-again}
+.rag-reel:has([value^=hold]:checked) {--take:rag-still; --state:paused}
+.rag-reel:has([value$="-2"]:checked) {--from:5s}
+.rag-reel:has([value$="-3"]:checked) {--from:10s}
+.rag-reel:has([value$="-4"]:checked) {--from:15s}
+.rag-reel:has([value$="-5"]:checked) {--from:20s}
+.rag-reel:has([value$="-6"]:checked) {--from:25s}
+.rag-reel:has(:checked) :is(.rag-step,.rag-keys) {animation:var(--take,rag-run) 5s step-end calc(var(--at) - var(--from,0s)) var(--state,running)}
+.rag-reel:has(:checked) :is(.rag-step,.rag-keys):last-child {animation-fill-mode:forwards}
+.rag-reel:has(dialog[open]) :is(.rag-step,.rag-keys) {animation-play-state:paused}
+@media (prefers-reduced-motion:no-preference) {
+.rag-reel:has([value=start]:checked,[value^=run]:checked,[value=again]:checked,[value=repeat]:checked) .rag-frames .rag-step .figure-open img {animation:mit-read-frame 280ms cubic-bezier(.19,1,.22,1) calc(var(--at) - var(--from,0s)) both}
+@keyframes mit-read-frame {from {clip-path:inset(0 0 3% 0);opacity:.75} to {clip-path:inset(0);opacity:1}}
+}
+@media (prefers-reduced-motion:reduce) {.rag-reel .btn {transition:none}}
+.reading .rag-reel :is(.rag-frames,.rag-controls,.rag-toolbar) {overflow-wrap:anywhere}
+.rag-frames img {display:block;width:100%;height:auto}
+</style>
 
 ## 第 3 章导言
 
@@ -45,6 +109,18 @@ Sv39 RISC-V 不把虚拟地址高 25 位用于翻译；未来 RISC-V 可以利�
 > **编者校注：寄存器编码。** 上述“写入物理地址”是概念性表述。源码实际执行 `w_satp(MAKE_SATP(kernel_pagetable))`：`MAKE_SATP` 写入 Sv39 模式及根页表的**物理页号**，不是把未经编码的字节地址直接塞进寄存器。
 
 最后澄清几个术语。物理内存指 DRAM 中的存储单元，每个字节有一个物理地址。指令使用虚拟地址，由分页硬件翻译为物理地址，再交给 DRAM 硬件读写。与物理内存和虚拟地址不同，**虚拟内存不是一个物理对象**，而是内核用于管理物理内存和虚拟地址的一组抽象与机制。
+
+### 编者精读 · 图 3.2 右下角的 D、A 不是地址位
+
+印刷页 31 把 PPN 放在位 53–10。沿 `riscv.h:329–345` 读：`PTE_FLAGS` 保留低十位，不是只留 V/R/W/X/U；这组宏没有逐一命名所有硬件标志。硬件更新 A（访问过）与 D（写过）时，即使页号、权限和访问地址都不变，原始 PTE 数字仍可能不同。不能只因两次打印不一样就断言物理页换了。
+
+<details><summary>若普通叶项的低十位从 0x17 变成 0xd7，页基址变了吗？</summary>
+
+异或差为 `0xc0`，对应位 6、7，即 A、D。右移十位后这些差异消失，页号相同。这里只演算位布局，不能由两个时刻的快照反推确切写入次数。
+
+</details>
+
+需要手算从页号到字节地址的完整过程，可打开[笔记的三级非零索引例](#/c/mit-6.s081-2020/lec/lec04?v=notes&section=walk-bytes)；课堂的设备例见 [72:00 UART 的三级索引](#/c/mit-6.s081-2020/lec/lec04?v=draft&section=t4320)。
 
 ## §3.2 内核地址空间
 
@@ -93,6 +169,12 @@ RISC-V 的 `sfence.vma` 指令用于刷新当前 CPU 的相应地址翻译缓存
 
 > **编者校注：修改页表与刷新缓存。** `satp` 指向的仍然是内存中的页表，不是把页表内容复制进寄存器。重写 `satp` 本身不能替代所需的 `sfence.vma`；后者针对当前 hart，不是自动刷新其他 hart 的 TLB。
 
+### 编者精读 · 图 3.3 上的同数值映射有多大？
+
+`memlayout.h:47–56` 与 `vm.c` 的 `kvminit` 给出连续两段 RAM 映射：`[KERNBASE, etext)` 为 RX，`[etext, PHYSTOP)` 为 RW。`kernel.ld` 在 trampoline 所在的一页之后提供 `etext`，在数据和 BSS 之后才提供 `end`。若从 `etext` 而非向上取整的 `end` 开始发放空闲页，就可能把内核数据也发出去。
+
+按这个上界，128 MiB 一共是 32,768 个 4 KiB 页框。这个数还没扣掉内核映像、页表和各内核栈等消耗，**不能**拿来当 `kinit` 之后或启动完成时的空闲页数。KSTACK 区域每个槽的虚拟步距是两页，但只在其中一页安装有效映射。
+
 ## §3.4 物理内存分配
 
 内核运行时必须为页表、用户内存、内核栈及管道缓冲区分配和释放物理内存。
@@ -112,6 +194,54 @@ xv6 用内核末尾与 `PHYSTOP` 之间的物理内存满足运行时分配。�
 分配器有时把地址当整数以进行运算，例如 `freerange` 遍历页；有时把地址当指针以读写内存，例如操作每页中的 `run`。这种双重用法是分配器代码中有大量 C 类型转换的主要原因；另一个原因是分配、释放本来就改变了这块内存的用途与类型。
 
 `kfree` 先把待释放内存的每个字节设为 1。如果代码在释放后仍通过悬空引用使用它，就会读到垃圾而非原来的有效内容，从而有希望更早暴露错误。随后 `kfree` 把页插到空闲链表头部：把 `pa` 转为 `struct run *`，把旧链表头写入 `r->next`，再让链表头指向 `r`。`kalloc` 则摘下并返回链表的第一个元素。
+
+### 编者精读 · 同一个地址，什么时候能把它当 next？
+
+印刷页 34–35 的叙述到“取下第一项”为止。固定快照在此之后还有填充动作。沿 `kalloc.c:47–81` 看相邻的两次内存写，顺序不能调换。
+
+<form class="rag-reel" id="free-page" tabindex="-1" aria-labelledby="free-page-title">
+<div class="rag-toolbar">
+<strong id="free-page-title">精读 §3.5：free 之后，页里第一个字还是 0x0101… 吗？</strong>
+<button type="reset" class="btn">全图</button>
+<div class="rag-controls">
+<div class="rag-initial"><button type="button" disabled>上一步</button><label class="rag-action rag-start"><input type="radio" name="seek" value="start" />播放</label><label><input type="radio" name="seek" value="hold-1" />下一步</label></div>
+<div class="rag-keys" style="--at:0s"><button type="button" disabled>上一步</button><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-1" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-1" />继续</label><label><input type="radio" name="seek" value="hold-2" />下一步</label></div>
+<div class="rag-keys" style="--at:5s"><label><input type="radio" name="seek" value="hold-1" />上一步</label><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-2" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-2" />继续</label><label><input type="radio" name="seek" value="hold-3" />下一步</label></div>
+<div class="rag-keys" style="--at:10s"><label><input type="radio" name="seek" value="hold-2" />上一步</label><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-3" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-3" />继续</label><label><input type="radio" name="seek" value="hold-4" />下一步</label></div>
+<div class="rag-keys" style="--at:15s"><label><input type="radio" name="seek" value="hold-3" />上一步</label><label class="rag-action rag-again"><input type="radio" name="seek" value="again" />重播</label><label class="rag-action rag-repeat"><input type="radio" name="seek" value="repeat" />重播</label><button type="button" disabled>下一步</button></div>
+</div>
+</div>
+<div class="rag-frames">
+<div class="rag-overview">
+<figure class="diagram" id="free-page-full" title="全图 · 同一块内存有三种用途"><img src="assets/diagrams/free-page.svg" width="480" height="360" alt="先是对象，释放时页头成为链表节点，再分配后又能作为用户页。图中 01、05、00 表示重复填充的十六进制字节。" /></figure>
+<p><strong>同一块内存有三种用途</strong>先是对象，释放时页头成为链表节点，再分配后又能作为用户页。图中 01、05、00 表示重复填充的十六进制字节。</p>
+</div>
+<div class="rag-step" style="--at:0s">
+<figure class="diagram" id="free-page-1" title="1 / 4　先看没有 A 的链表"><img src="assets/diagrams/free-page-1.svg" width="480" height="360" alt="假设 B、C 两页空闲。链表头指 B，B 的第一个指针指 C，C 的第一个指针为空。" /></figure>
+<p><strong>先看没有 A 的链表</strong>假设 B、C 两页空闲。链表头指 B，B 的第一个指针指 C，C 的第一个指针为空。</p>
+</div>
+<div class="rag-step" style="--at:5s">
+<figure class="diagram" id="free-page-2" title="2 / 4　释放 A，插在头部"><img src="assets/diagrams/free-page-2.svg" width="480" height="360" alt="kfree 先把整页写成 01，然后才在锁内写入原链表头 B 的地址，最后把头改成 A。页头不再全是 01。" /></figure>
+<p><strong>释放 A，插在头部</strong>kfree 先把整页写成 01，然后才在锁内写入原链表头 B 的地址，最后把头改成 A。页头不再全是 01。</p>
+</div>
+<div class="rag-step" style="--at:10s">
+<figure class="diagram" id="free-page-3" title="3 / 4　取出 A，头回到 B"><img src="assets/diagrams/free-page-3.svg" width="480" height="360" alt="kalloc 在锁内取 A 并读它的 next。只有将头改为 B 后，才能把取出的整页写成 05，返回给调用者。" /></figure>
+<p><strong>取出 A，头回到 B</strong>kalloc 在锁内取 A 并读它的 next。只有将头改为 B 后，才能把取出的整页写成 05，返回给调用者。</p>
+</div>
+<div class="rag-step" style="--at:15s">
+<figure class="diagram" id="free-page-4" title="4 / 4　再看其中一位调用者"><img src="assets/diagrams/free-page-4.svg" width="480" height="360" alt="uvmalloc 在把 A 映射给用户前另做一次清零。得到零页是上层的动作，不能假设所有 kalloc 结果天然为零。" /></figure>
+<p><strong>再看其中一位调用者</strong>uvmalloc 在把 A 映射给用户前另做一次清零。得到零页是上层的动作，不能假设所有 kalloc 结果天然为零。</p>
+</div>
+</div>
+</form>
+
+**为什么只在改链表时持锁？** `kfree` 开始填充时，按接口约定页已经不由旧调用者使用，还未发布给其他分配者；`kalloc` 填充时，页已从共享链中摘出。锁保护的是共享链，不是承诺让一个已经交还的旧指针继续有效。若释放后仍访问它，旧使用者可能碰到链表指针，也可能碰到新对象。
+
+<details><summary>若 kalloc 在读 next 之前就先把整页填成 05，会怎样？</summary>
+
+next 也存放在页内，读到的就不再是原链表的下一页地址。先保存后继并改头，再把已脱链的页当作普通存储。填充值只用于更早暴露错误，不提供内存安全保证。
+
+</details>
 
 ## §3.6 进程地址空间
 
@@ -142,6 +272,56 @@ xv6 用内核末尾与 `PHYSTOP` 之间的物理内存满足运行时分配。�
 `uvmalloc` 用 `kalloc` 分配物理内存，再通过 `mappages` 向用户页表添加 PTE。`uvmdealloc` 调用 `uvmunmap`；后者通过 `walk` 找到 PTE，再用 `kfree` 释放它们指向的物理内存。
 
 xv6 不仅用进程页表告诉硬件如何翻译用户地址，也把它作为记录“哪些物理页已分配给该进程”的唯一记录。因此，`uvmunmap` 释放用户内存时必须检查用户页表。
+
+### 编者精读 · 每增加一个字节都要 kalloc 吗？
+
+印刷页 36 的 `growproc` 接收的是字节变化量。下面是人为选择的堆边界，假定前面有合法映射、可分配内存充足，使用本章的立即分配实现。
+
+<form class="rag-reel" id="break-edge" tabindex="-1" aria-labelledby="break-edge-title">
+<div class="rag-toolbar">
+<strong id="break-edge-title">精读 §3.7：连续两次 sbrk(1)，为何只有一次要新页？</strong>
+<button type="reset" class="btn">全图</button>
+<div class="rag-controls">
+<div class="rag-initial"><button type="button" disabled>上一步</button><label class="rag-action rag-start"><input type="radio" name="seek" value="start" />播放</label><label><input type="radio" name="seek" value="hold-1" />下一步</label></div>
+<div class="rag-keys" style="--at:0s"><button type="button" disabled>上一步</button><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-1" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-1" />继续</label><label><input type="radio" name="seek" value="hold-2" />下一步</label></div>
+<div class="rag-keys" style="--at:5s"><label><input type="radio" name="seek" value="hold-1" />上一步</label><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-2" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-2" />继续</label><label><input type="radio" name="seek" value="hold-3" />下一步</label></div>
+<div class="rag-keys" style="--at:10s"><label><input type="radio" name="seek" value="hold-2" />上一步</label><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-3" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-3" />继续</label><label><input type="radio" name="seek" value="hold-4" />下一步</label></div>
+<div class="rag-keys" style="--at:15s"><label><input type="radio" name="seek" value="hold-3" />上一步</label><label class="rag-action rag-again"><input type="radio" name="seek" value="again" />重播</label><label class="rag-action rag-repeat"><input type="radio" name="seek" value="repeat" />重播</label><button type="button" disabled>下一步</button></div>
+</div>
+</div>
+<div class="rag-frames">
+<div class="rag-overview">
+<figure class="diagram" id="break-edge-full" title="全图 · 区分三件事：字节数、页数、表页数"><img src="assets/diagrams/break-edge.svg" width="480" height="360" alt="只画堆的最后几个字节，深色格表示落在 sz 之下。假定下一页没有旧映射，且同一张 L0 表已有空槽。" /></figure>
+<p><strong>区分三件事：字节数、页数、表页数</strong>只画堆的最后几个字节，深色格表示落在 sz 之下。假定下一页没有旧映射，且同一张 L0 表已有空槽。</p>
+</div>
+<div class="rag-step" style="--at:0s">
+<figure class="diagram" id="break-edge-1" title="1 / 4　从 0x3fff 开始"><img src="assets/diagrams/break-edge-1.svg" width="480" height="360" alt="sz 是不含在内的上界。0x3ffe 是逻辑上的最后一个字节，但包含它的整张物理页已经映射。" /></figure>
+<p><strong>从 0x3fff 开始</strong>sz 是不含在内的上界。0x3ffe 是逻辑上的最后一个字节，但包含它的整张物理页已经映射。</p>
+</div>
+<div class="rag-step" style="--at:5s">
+<figure class="diagram" id="break-edge-2" title="2 / 4　把上界移到 0x4000"><img src="assets/diagrams/break-edge-2.svg" width="480" height="360" alt="新增的是 0x3fff 这个字节。向上取整前后的页界相同，不需要增加数据页。" /></figure>
+<p><strong>把上界移到 0x4000</strong>新增的是 0x3fff 这个字节。向上取整前后的页界相同，不需要增加数据页。</p>
+</div>
+<div class="rag-step" style="--at:10s">
+<figure class="diagram" id="break-edge-3" title="3 / 4　把上界再推一个字节"><img src="assets/diagrams/break-edge-3.svg" width="480" height="360" alt="这次新包含的 0x4000 位于下一页，必须增加数据页、清零并装入映射。映射的粒度仍是 4096 字节。" /></figure>
+<p><strong>把上界再推一个字节</strong>这次新包含的 0x4000 位于下一页，必须增加数据页、清零并装入映射。映射的粒度仍是 4096 字节。</p>
+</div>
+<div class="rag-step" style="--at:15s">
+<figure class="diagram" id="break-edge-4" title="4 / 4　反向缩小一个字节"><img src="assets/diagrams/break-edge-4.svg" width="480" height="360" alt="上界退到 0x4000，后一整页已经不需要。解除它的叶项并释放对应数据页，并不自动回收那张 L0 表。" /></figure>
+<p><strong>反向缩小一个字节</strong>上界退到 0x4000，后一整页已经不需要。解除它的叶项并释放对应数据页，并不自动回收那张 L0 表。</p>
+</div>
+</div>
+</form>
+
+令 `R(x)=PGROUNDUP(x)`。连续普通用户区增长时，新增**数据页**数为 `(R(newsz) − R(oldsz)) / 4096`。缩小时二者反过来算。`sysproc.c:42–52` 在成功时返回旧上界，`vm.c` 则以页为步长安装或撤销映射。`sz` 在最后一页内部变化，硬件不会因此在页中间插入字节级权限边界。
+
+<details><summary>将同一个例子平移到 2 MiB 边界，数据页增量和总分配量还相同吗？</summary>
+
+数据页增量仍按上式算。若此前只映射到边界之前，新的 L1 分支尚无 L0 表，那么首次越界还会分配一张表页。若曾经缩小而保留了空表，结果又会不同。
+
+</details>
+
+这也说明为什么原题第 2 题要同时观察调用前后的页表。该推导不预设你那次实验调用之前的 `sz`，也不适用于后来改成惰性分配的版本。
 
 ## §3.8 代码：exec
 
@@ -182,6 +362,56 @@ xv6 做了若干检查来避免这些风险。例如，`if(ph.vaddr + ph.memsz <
 
 内核开发者很容易遗漏关键检查。现实内核长期存在这类问题，用户程序能利用缺少检查之处取得内核权限。xv6 也很可能没有完整验证所有用户输入，恶意程序可能利用它绕过 xv6 的隔离。
 
+### 编者精读 · 用印刷页 37 的段大小重画图 3.4
+
+这里借用书中 `/init` 的段大小，不假定复现了相同二进制。令参数数组为 `{"/init", 0}`。按 `exec.c` 的 `PGROUNDUP → uvmalloc → uvmclear → copyout` 逐项检查：
+
+<form class="rag-reel" id="image-stack" tabindex="-1" aria-labelledby="image-stack-title">
+<div class="rag-toolbar">
+<strong id="image-stack-title">精读图 3.4：按 2020 年的代码，栈顶究竟放了什么？</strong>
+<button type="reset" class="btn">全图</button>
+<div class="rag-controls">
+<div class="rag-initial"><button type="button" disabled>上一步</button><label class="rag-action rag-start"><input type="radio" name="seek" value="start" />播放</label><label><input type="radio" name="seek" value="hold-1" />下一步</label></div>
+<div class="rag-keys" style="--at:0s"><button type="button" disabled>上一步</button><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-1" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-1" />继续</label><label><input type="radio" name="seek" value="hold-2" />下一步</label></div>
+<div class="rag-keys" style="--at:5s"><label><input type="radio" name="seek" value="hold-1" />上一步</label><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-2" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-2" />继续</label><label><input type="radio" name="seek" value="hold-3" />下一步</label></div>
+<div class="rag-keys" style="--at:10s"><label><input type="radio" name="seek" value="hold-2" />上一步</label><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-3" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-3" />继续</label><label><input type="radio" name="seek" value="hold-4" />下一步</label></div>
+<div class="rag-keys" style="--at:15s"><label><input type="radio" name="seek" value="hold-3" />上一步</label><label class="rag-action rag-again"><input type="radio" name="seek" value="again" />重播</label><label class="rag-action rag-repeat"><input type="radio" name="seek" value="repeat" />重播</label><button type="button" disabled>下一步</button></div>
+</div>
+</div>
+<div class="rag-frames">
+<div class="rag-overview">
+<figure class="diagram" id="image-stack-full" title="全图 · 把原书的段尺寸与这版参数布局合在一起"><img src="assets/diagrams/image-stack.svg" width="480" height="360" alt="假设只有一个字符串 /init。两格指针按从左到右的地址递增顺序画。a0、a1 是寄存器，不是再压入栈中的两格。" /></figure>
+<p><strong>把原书的段尺寸与这版参数布局合在一起</strong>假设只有一个字符串 /init。两格指针按从左到右的地址递增顺序画。a0、a1 是寄存器，不是再压入栈中的两格。</p>
+</div>
+<div class="rag-step" style="--at:0s">
+<figure class="diagram" id="image-stack-1" title="1 / 4　从 ELF 段的结尾算起"><img src="assets/diagrams/image-stack-1.svg" width="480" height="360" alt="LOAD 从 VA 0 开始，文件给出 0x840 字节，内存需要 0x858 字节。余下的 24 字节保持为零；整段用一页。" /></figure>
+<p><strong>从 ELF 段的结尾算起</strong>LOAD 从 VA 0 开始，文件给出 0x840 字节，内存需要 0x858 字节。余下的 24 字节保持为零；整段用一页。</p>
+</div>
+<div class="rag-step" style="--at:5s">
+<figure class="diagram" id="image-stack-2" title="2 / 4　再取两页"><img src="assets/diagrams/image-stack-2.svg" width="480" height="360" alt="从 0x1000 开始分配两页，清除下面那一页的 U。栈底是 0x2000，栈顶的排他上界是 0x3000。" /></figure>
+<p><strong>再取两页</strong>从 0x1000 开始分配两页，清除下面那一页的 U。栈底是 0x2000，栈顶的排他上界是 0x3000。</p>
+</div>
+<div class="rag-step" style="--at:10s">
+<figure class="diagram" id="image-stack-3" title="3 / 4　先放字符串"><img src="assets/diagrams/image-stack-3.svg" width="480" height="360" alt="斜杠和 init 共五个字符，再算一个终止零。0x3000 减 6 得到 0x2ffa，向下按 16 对齐得到 0x2ff0。" /></figure>
+<p><strong>先放字符串</strong>斜杠和 init 共五个字符，再算一个终止零。0x3000 减 6 得到 0x2ffa，向下按 16 对齐得到 0x2ff0。</p>
+</div>
+<div class="rag-step" style="--at:15s">
+<figure class="diagram" id="image-stack-4" title="4 / 4　最后放指针数组"><img src="assets/diagrams/image-stack-4.svg" width="480" height="360" alt="两个 8 字节槽依次存字符串地址与空指针。sp 和 a1 指向数组开头 0x2fe0；exec 的返回值 1 经分派写到 a0。" /></figure>
+<p><strong>最后放指针数组</strong>两个 8 字节槽依次存字符串地址与空指针。sp 和 a1 指向数组开头 0x2fe0；exec 的返回值 1 经分派写到 a0。</p>
+</div>
+</div>
+</form>
+
+令 `down16(x) = x − x % 16`。复制字符串后 `sp = down16(0x3000 − 6) = 0x2ff0`，不是 `0x2ffa`。指针数组有 `argc+1` 项，所以第二次得到 `down16(0x2ff0 − 2×8) = 0x2fe0`。在这版代码里，压字符串和压指针表时都会**先**检查 `sp < stackbase`，然后才调用 `copyout`；不能由原文推出所有越界都必然在 `copyout` 内首次发现。
+
+还有一个容易忽略的时点：新表里的普通用户映像是新的，但 `proc_pagetable(p)` 仍给同一进程的 trapframe 建立映射。`exec` 在栈准备完毕后才写 `trapframe->a1`，接着提交新表、写入 `epc/sp` 并释放旧表；`syscall.c:138–144` 把系统调用的返回值放进 `a0`。成功与失败返回的是两个不同的执行环境。
+
+<details><summary>再添一个字符串 x，指针数组会只多占 8 字节栈空间吗？</summary>
+
+第二个字符串含终止符需 2 字节，对齐后 sp 到 `0x2fe0`。三个指针占 24 字节，再向下对齐后 sp 到 `0x2fc0`。与单参数的 `0x2fe0` 相比共多占 32 字节，其中有两处对齐开销。
+
+</details>
+
 ## §3.9 真实世界
 
 和多数操作系统一样，xv6 使用分页硬件进行内存保护与映射。多数系统把分页与缺页异常结合起来，比 xv6 使用得复杂得多；第 4 章讨论这种组合。
@@ -214,6 +444,8 @@ xv6 内核缺少类似 `malloc` 的小对象分配器，因此不便使用需要
 课堂以硬件翻译和内核页表启动演示为主，详见[中文译稿](#/c/mit-6.s081-2020/lec/lec04?v=draft)。物理页分配器、`sbrk`、完整 `exec` 加载流程和上述习题在本页展开；不要把这些指定阅读当作课堂已经逐项演示的内容。概念推导与自测见[课程笔记](#/c/mit-6.s081-2020/lec/lec04?v=notes)。
 
 ## 来源、校订与许可
+
+- [Fall 2020 课表 · 9 月 16 日](https://pdos.csail.mit.edu/6.S081/2020/schedule.html)列出本讲指定章节与五份源码。编者图按[固定快照](https://github.com/mit-pdos/xv6-riscv/tree/e23d53f27f6e187732a92a2b4705639d1c260f05)推演；未运行示例或实验，原书输出与推导分别标示。
 
 - Russ Cox、Frans Kaashoek、Robert Morris，[*xv6: a simple, Unix-like teaching operating system*，rev1，2020-08-31](https://pdos.csail.mit.edu/6.S081/2020/xv6/book-riscv-rev1.pdf)，第 3 章，印刷页 29–39（第 40 页为空白）。本页为全章中文翻译；段内技术修正单列为编者校注。
 - 图 3.1–3.4 来自同版 PDF 第 30、31、32、36 页，已实际查看原页并裁图，英文标签已在正文解释。

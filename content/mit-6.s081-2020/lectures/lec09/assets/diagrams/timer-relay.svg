@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 506 376" width="506" height="376" role="img" aria-labelledby="name desc">
+<title id="name">全图 · 区分打断和抢占</title><desc id="desc">这是一条允许的执行序列，横向为时间。M 层可打断 S 层临界区，但不获取内核锁；要等 S 层可以处理中断，才有机会执行 yield。</desc>
+<rect width="506" height="376" fill="#fff"/>
+<g font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',sans-serif" style="font-variant-numeric:tabular-nums">
+<text x="18" y="32.14" fill="#182f46" font-size="21" font-weight="690" text-anchor="start">时钟到了，临界区还没结束</text>
+<text x="488" y="30.44" fill="#4f657a" font-size="16" font-weight="580" text-anchor="end">hart 0</text>
+<path d="M18 48 L488 48" stroke="#bdccda" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="14" y="95.78" fill="#4f657a" font-size="17" font-weight="580" text-anchor="start">M 模式</text>
+<path d="M91 90 L488 90" stroke="#bdccda" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="6 5"/>
+<text x="14" y="169.78" fill="#4f657a" font-size="17" font-weight="580" text-anchor="start">SSIP</text>
+<path d="M91 164 L488 164" stroke="#bdccda" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="6 5"/>
+<text x="14" y="239.78" fill="#4f657a" font-size="17" font-weight="580" text-anchor="start">S 模式</text>
+<path d="M91 234 L488 234" stroke="#bdccda" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="6 5"/>
+<text x="14" y="298.78" fill="#4f657a" font-size="17" font-weight="580" text-anchor="start">SIE</text>
+<path d="M91 293 L488 293" stroke="#bdccda" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="6 5"/>
+<rect x="93" y="214" width="97" height="40" rx="7" fill="#e5f0ff" stroke="#205996" stroke-width="1.6"/>
+<text x="141.5" y="240.12" fill="#205996" font-size="18" font-weight="630" text-anchor="middle">持有锁</text>
+<path d="M92 293 L322 293" stroke="#a52e3e" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="142" y="281.44" fill="#a52e3e" font-size="16" font-weight="580" text-anchor="middle">0</text>
+<path d="M190 233 L190 91 L201 91" stroke="#974a0b" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M201 91 L193.059 95.2356 L193.059 86.7644 Z" stroke="#974a0b" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#974a0b"/>
+<rect x="202" y="70" width="93" height="42" rx="7" fill="#974a0b" stroke="#974a0b" stroke-width="1.6"/>
+<text x="248.5" y="97.12" fill="#ffffff" font-size="18" font-weight="630" text-anchor="middle">timervec</text>
+<path d="M241 113 L241 148" stroke="#974a0b" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M241 148 L236.764 140.059 L245.236 140.059 Z" stroke="#974a0b" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#974a0b"/>
+<path d="M241 161 L435 161" stroke="#974a0b" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="276" y="148.44" fill="#974a0b" font-size="16" font-weight="580" text-anchor="middle">置 1</text>
+<path d="M297 90 L306 90 L306 209" stroke="#205996" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M306 209 L301.764 201.059 L310.236 201.059 Z" stroke="#205996" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#205996"/>
+<rect x="267" y="214" width="94" height="40" rx="7" fill="#e5f0ff" stroke="#205996" stroke-width="1.6"/>
+<text x="314" y="240.12" fill="#205996" font-size="18" font-weight="630" text-anchor="middle">释放锁</text>
+<path d="M322 294 L322 273" stroke="#046e61" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M322 273 L397 273" stroke="#046e61" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="368" y="300.44" fill="#046e61" font-size="16" font-weight="580" text-anchor="middle">1</text>
+<path d="M435 165 L435 210" stroke="#974a0b" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M435 210 L430.764 202.059 L439.236 202.059 Z" stroke="#974a0b" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#974a0b"/>
+<rect x="389" y="213" width="98" height="42" rx="7" fill="#046e61" stroke="#046e61" stroke-width="1.6"/>
+<text x="438" y="240.12" fill="#ffffff" font-size="18" font-weight="630" text-anchor="middle">devintr</text>
+<text x="443" y="145.44" fill="#046e61" font-size="16" font-weight="580" text-anchor="middle">清 0</text>
+<path d="M397 273 L397 293" stroke="#a52e3e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M397 293 L484 293" stroke="#a52e3e" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="447" y="281.44" fill="#a52e3e" font-size="16" font-weight="580" text-anchor="middle">0</text>
+<rect x="15" y="322" width="476" height="41" rx="7" fill="#fff0d9" stroke="#974a0b" stroke-width="1.6"/>
+<text x="253" y="348.62" fill="#974a0b" font-size="18" font-weight="630" text-anchor="middle">SIE 挡住 S 级处理，不挡 M 级入口</text>
+</g></svg>

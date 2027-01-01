@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 360" width="480" height="360" role="img" aria-labelledby="name desc">
+<title id="name">1 / 4　只有一份缓存</title><desc id="desc">常规描述记录着目标 H。新版本 v1 尚未提交，不能直接覆盖 H 中的 v0。</desc>
+<rect width="480" height="360" fill="#fff"/>
+<g font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',sans-serif" style="font-variant-numeric:tabular-nums">
+<text x="18" y="32.14" fill="#182f46" font-size="21" font-weight="690" text-anchor="start">一次日志 I/O 的两种复制</text>
+<text x="462" y="30.44" fill="#4f657a" font-size="16" font-weight="580" text-anchor="end">常规描述</text>
+<path d="M18 48 L462 48" stroke="#bdccda" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<rect x="28" y="72" width="185" height="54" rx="7" fill="#def6eb" stroke="#046e61" stroke-width="1.6"/>
+<text x="120.5" y="94.44" fill="#046e61" font-size="16" font-weight="630" text-anchor="middle">原 buffer_head</text>
+<text x="120.5" y="114.44" fill="#046e61" font-size="16" font-weight="630" text-anchor="middle">目标 H</text>
+<path d="M120 128 L182 168" stroke="#046e61" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M182 168 L173.031 167.254 L177.623 160.136 Z" stroke="#046e61" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#046e61"/>
+<rect x="126" y="171" width="227" height="51" rx="7" fill="#60419b" stroke="#60419b" stroke-width="1.6"/>
+<text x="239.5" y="202.62" fill="#ffffff" font-size="18" font-weight="630" text-anchor="middle">一份内容 v1</text>
+<rect x="29" y="255" width="183" height="36" rx="7" fill="#f1f5f8" stroke="#4f657a" stroke-width="1.6"/>
+<text x="120.5" y="278.44" fill="#4f657a" font-size="16" font-weight="630" text-anchor="middle">原位 H · v0</text>
+<rect x="15" y="306" width="450" height="41" rx="7" fill="#eef3f8" stroke="#182f46" stroke-width="1.6"/>
+<text x="240" y="332.62" fill="#182f46" font-size="18" font-weight="630" text-anchor="middle">描述决定通常的写入地址</text>
+</g></svg>

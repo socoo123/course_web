@@ -1,10 +1,10 @@
 ---
 source: MIT 6.S081 Fall 2020 · Lab Multithreading 官方实验页
 license: CC BY 3.0 US；MIT 课程团队署名及原页链接见页底
-status: 官方任务、提示、问题、样例、验收与选做完整中译；共同提交流程链接公共资料；未取得 thread 分支及评分器，未运行实验
+status: 完整中译；已对照 2020 thread 分支 023d4a1 的起点与评分脚本，未运行实验
 ---
 
-# 多线程
+# 多线程：用户级切换、并行哈希表与屏障
 
 本实验帮助你熟悉多线程：为用户级线程库实现线程切换，使用多个线程加速程序，并实现一个屏障（barrier）。
 
@@ -12,7 +12,7 @@ status: 官方任务、提示、问题、样例、验收与选做完整中译；
 
 开始编写代码前，确保读过 xv6 教材第 7 章「调度」，并研究对应代码。
 
-> **编者阅读导航：**第 7 章至 §7.4 的中文译文在[第 11 讲课程资料](#/c/mit-6.s081-2020/lec/lec11?v=materials)，§7.5–7.10 在[第 13 讲课程资料](#/c/mit-6.s081-2020/lec/lec13?v=materials)。环境和实验仓库见[公共资料](#/c/mit-6.s081-2020)。
+> **编者阅读导航：** 第 7 章至 §7.4 的中文译文在[第 11 讲课程资料](#/c/mit-6.s081-2020/lec/lec11?v=materials)，§7.5–7.10 在[第 13 讲课程资料](#/c/mit-6.s081-2020/lec/lec13?v=materials)。环境和实验仓库见[公共资料](#/c/mit-6.s081-2020)。只有第一题的 `uthread` 在 xv6 里运行；后两题的 `./ph`、`./barrier` 都在宿主机运行。栈切换、计时与跨轮等待的演示见[实验指导](#/c/mit-6.s081-2020/lab/thread?v=guide)。
 
 切换到 `thread` 分支，开始本实验：
 
@@ -26,7 +26,7 @@ $ make clean
 
 本题要求你设计并实现用户级线程系统的上下文切换机制。起始代码提供了 `user/uthread.c`、`user/uthread_switch.S`，以及 Makefile 中用于构建 `uthread` 程序的规则。`uthread.c` 已包含用户级线程库的大部分代码和三个简单测试线程，但缺少创建线程和切换线程的一部分代码。
 
-**任务：**设计创建线程、保存和恢复寄存器以切换线程的方案，然后实现它。完成后，`make grade` 应报告你的程序通过了 `uthread` 测试。
+**任务：** 设计创建线程、保存和恢复寄存器以切换线程的方案，然后实现它。完成后，`make grade` 应报告你的程序通过了 `uthread` 测试。
 
 在 xv6 中运行 `uthread`，应看到如下输出；三个线程开始执行的顺序可能不同：
 
@@ -55,6 +55,8 @@ $
 ```
 
 这段输出来自三个测试线程：每个线程在循环中打印一行，然后把 CPU 让给其他线程。此时若还没有实现上下文切换代码，则不会看到输出。
+
+> **编者校注 · 题面与评分器的差别：**原页允许启动顺序不同，但 `grade-lab-thread` 在输出中查找一段**连续**的文本：按 a、b、c 启动，每个数字按 c、a、b 输出，退出也是 c、a、b，最后紧接 `thread_schedule: no runnable threads`。这是该版脚本的实际匹配条件，并非用户级线程的一般规则。保留起始调度策略，调试时插入的打印不要混进验收输出。
 
 你需要补充以下位置：
 
@@ -168,7 +170,7 @@ pthread_mutex_unlock(&lock);     // 释放锁
 
 有些并发 `put()` 对哈希表所读写的内存没有重叠，因此彼此之间不需要用同一把锁互斥。能否修改 `ph.c`，利用这些情况让一部分 `put()` 并行执行？提示：为每个哈希桶安排一把锁怎么样？
 
-**任务：**在保持正确性的同时，让部分 put 操作并行执行。`make grade` 同时通过 `ph_safe` 和 `ph_fast` 才算完成。`ph_fast` 要求双线程的每秒 put 次数至少为单线程的 **1.25 倍**。
+**任务：** 在保持正确性的同时，让部分 put 操作并行执行。`make grade` 同时通过 `ph_safe` 和 `ph_fast` 才算完成。`ph_fast` 要求双线程的每秒 put 次数至少为单线程的 **1.25 倍**。
 
 ## 屏障 Barrier（中等）
 
@@ -186,7 +188,7 @@ barrier: notxv6/barrier.c:42: thread: Assertion `i == t' failed.
 
 参数 2 指定参与屏障同步的线程数，也就是 `barrier.c` 中的 `nthread`。每个线程执行一个循环：每轮调用 `barrier()`，然后睡眠随机数量的微秒。断言失败，是因为一个线程在另一个线程到达屏障之前就离开了。期望行为是：每个线程都阻塞在 `barrier()` 中，直到全部参与线程都已调用它。
 
-**任务：**实现上述屏障行为。除了 ph 题中使用的锁原语，还需要以下 pthread 原语；文档见页底：
+**任务：** 实现上述屏障行为。除了 ph 题中使用的锁原语，还需要以下 pthread 原语；文档见页底：
 
 ```c
 pthread_cond_wait(&cond, &mutex);  // 在 cond 上睡眠：释放 mutex，醒来返回前重新获取它
@@ -204,13 +206,15 @@ pthread_cond_broadcast(&cond);     // 唤醒所有正在 cond 上睡眠的线程
 
 分别用 1 个、2 个以及多于 2 个线程测试代码。
 
+> **编者核对 · 脚本范围：**`grade-lab-thread` 的 `barrier` 只启动 `./barrier 2`，匹配 `OK; passed`。题面仍要求自己用 1 个和多于 2 个线程测试。`ph_safe` 检查两个线程各自报告零丢失；`ph_fast` 另跑双线程和单线程，只比较输出的总 `puts/second`，不比较 `gets/second`。
+
 ## 验收与提交
 
 完成全部实验后，确保通过所有 `make grade` 测试。本实验明确要求提交的问答文件是 **`answers-thread.txt`**；将它和代码修改一起纳入 Git。
 
 随后执行[公共资料中的「实验的共同验收与提交步骤」](#/c/mit-6.s081-2020)：填写整数小时数的 `time.txt`、跟踪新增文件并提交修改、按 2020 课程流程使用 `make handin`。该节也包括 API key、`myapi.key` 不含换行符的要求、未跟踪文件检查、curl/Git 排错、`make tarball` 网页上传及提交状态查询。
 
-> **编者核对：**本页官方提交段与公共资料所依据的 2020 pgtbl 页面没有实质流程差异。原文的 `answers-lab-name.txt` 是模板，本实验前文已明确为 `answers-thread.txt`；原文终端记录中的 `[util c2e3c8b]` 是沿用的示例输出，不改变本实验应使用 `thread` 分支的要求。
+> **编者核对：** 本页官方提交段与公共资料所依据的 2020 pgtbl 页面没有实质流程差异。原文的 `answers-lab-name.txt` 是模板，本实验前文已明确为 `answers-thread.txt`；原文终端记录中的 `[util c2e3c8b]` 是沿用的示例输出，不改变本实验应使用 `thread` 分支的要求。
 
 ## Uthread 选做挑战
 
@@ -228,4 +232,4 @@ pthread_cond_broadcast(&cond);     // 唤醒所有正在 cond 上睡眠的线程
 - 已逐项读取共享 HTML 与文本，抓取时间为 2026-11-06，核对时间为 2026-11-07；出处及行号映射见本实验 `sources/manifest.json`、`sources/coverage.json`。
 - 官方链接的 [GDB 手册](https://sourceware.org/gdb/current/onlinedocs/gdb/)、[pthread_mutex_lock](https://pubs.opengroup.org/onlinepubs/007908799/xsh/pthread_mutex_lock.html)、[pthread_mutex_init](https://pubs.opengroup.org/onlinepubs/007908799/xsh/pthread_mutex_init.html)、[pthread_create](https://pubs.opengroup.org/onlinepubs/007908799/xsh/pthread_create.html)、[pthread_cond_wait](https://pubs.opengroup.org/onlinepubs/007908799/xsh/pthread_cond_wait.html)、[pthread_cond_broadcast](https://pubs.opengroup.org/onlinepubs/007908799/xsh/pthread_cond_broadcast.html) 保留为查阅入口，未在本次获取或全文核验。
 - 官方扩展链接：[Barrier](https://en.wikipedia.org/wiki/Barrier_(computer_science))、[Scheduler activations](https://en.wikipedia.org/wiki/Scheduler_activations)，未另行读取；HTTP 链接改为 HTTPS。
-- 未取得 `thread` 实验分支、专用起始文件及评分器；测试名、命令、阈值和样例均取自官方页面，不代表已经执行或验证通过。未运行 xv6、QEMU、GDB、pthread 程序或 `make grade`。
+- **实验版本：** MIT `git://g.csail.mit.edu/xv6-labs-2020`，`thread` 分支 `023d4a1d444ad34f375c1a5e7aa90e97bae183c6`（2020-10-13）。静态对照 `Makefile`、`user/uthread.c`、`user/uthread_switch.S`、`notxv6/ph.c`、`notxv6/barrier.c`、`grade-lab-thread`；代码许可见仓库 `LICENSE`（MIT）。终端样例来自原页，未运行 xv6、QEMU、GDB、pthread 程序或 `make grade`，未验证历史提交服务。

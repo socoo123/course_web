@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 388" width="480" height="388" role="img" aria-labelledby="name desc">
+<title id="name">3 / 4　只补这一页</title><desc id="desc">确认是合法的懒分配空洞后，给 0x4000 这页安排清零的物理页 P 与适当权限。若映射失败，不能假装修好了。</desc>
+<rect width="480" height="388" fill="#fff"/>
+<g font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',sans-serif" style="font-variant-numeric:tabular-nums">
+<text x="18" y="32.14" fill="#182f46" font-size="21" font-weight="690" text-anchor="start">0x12a4 与 0x4008</text>
+<text x="462" y="30.44" fill="#4f657a" font-size="16" font-weight="580" text-anchor="end">课堂 shell · pid 3</text>
+<path d="M18 48 L462 48" stroke="#bdccda" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="125" y="78.12" fill="#205996" font-size="18" font-weight="580" text-anchor="middle">指令地址</text>
+<text x="355" y="78.12" fill="#60419b" font-size="18" font-weight="580" text-anchor="middle">访问地址</text>
+<rect x="23" y="93" width="205" height="63" rx="7" fill="#205996" stroke="#205996" stroke-width="1.6"/>
+<text x="125.5" y="119.62" fill="#ffffff" font-size="18" font-weight="630" text-anchor="middle">0x12a4</text>
+<text x="125.5" y="141.62" fill="#ffffff" font-size="18" font-weight="630" text-anchor="middle">sw s6, 8(a0)</text>
+<rect x="252" y="93" width="205" height="63" rx="7" fill="#f1eaff" stroke="#60419b" stroke-width="1.6"/>
+<text x="354.5" y="119.62" fill="#60419b" font-size="18" font-weight="630" text-anchor="middle">0x4008</text>
+<text x="354.5" y="141.62" fill="#60419b" font-size="18" font-weight="630" text-anchor="middle">页 4 · 偏移 8</text>
+<path d="M230 125 L249 125" stroke="#60419b" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M249 125 L241.059 129.236 L241.059 120.764 Z" stroke="#60419b" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#60419b"/>
+<path d="M125 157 L125 193" stroke="#205996" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M125 193 L120.764 185.059 L129.236 185.059 Z" stroke="#205996" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#205996"/>
+<rect x="23" y="197" width="205" height="66" rx="7" fill="#e5f0ff" stroke="#205996" stroke-width="1.6"/>
+<text x="125.5" y="225.12" fill="#205996" font-size="18" font-weight="630" text-anchor="middle">sepc → epc</text>
+<text x="125.5" y="247.12" fill="#205996" font-size="18" font-weight="630" text-anchor="middle">0x12a4</text>
+<path d="M355 157 L355 193" stroke="#60419b" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M355 193 L350.764 185.059 L359.236 185.059 Z" stroke="#60419b" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#60419b"/>
+<rect x="252" y="197" width="205" height="66" rx="7" fill="#def6eb" stroke="#046e61" stroke-width="1.6"/>
+<text x="354.5" y="225.28" fill="#046e61" font-size="17" font-weight="630" text-anchor="middle">物理页 P</text>
+<text x="354.5" y="246.28" fill="#046e61" font-size="17" font-weight="630" text-anchor="middle">已清零，可写</text>
+<text x="271" y="301.44" fill="#4f657a" font-size="16" font-weight="580" text-anchor="middle">映射 0x4000，不改偏移</text>
+<rect x="15" y="334" width="450" height="41" rx="7" fill="#def6eb" stroke="#046e61" stroke-width="1.6"/>
+<text x="240" y="360.62" fill="#046e61" font-size="18" font-weight="630" text-anchor="middle">前提：范围、用途与写权限都合法</text>
+</g></svg>

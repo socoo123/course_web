@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 360" width="480" height="360" role="img" aria-labelledby="name desc">
+<title id="name">2 / 4　试一次过早解锁</title><desc id="desc">若此刻让 CPU 1 的调度器选中 T，它可能在 CPU 0 尚未保存完上下文时就恢复同一线程。</desc>
+<rect width="480" height="360" fill="#fff"/>
+<g font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',sans-serif" style="font-variant-numeric:tabular-nums">
+<text x="18" y="32.14" fill="#182f46" font-size="21" font-weight="690" text-anchor="start">谁正在使用线程栈？</text>
+<text x="462" y="30.44" fill="#4f657a" font-size="16" font-weight="580" text-anchor="end">以 yield 为例</text>
+<path d="M18 48 L462 48" stroke="#bdccda" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<rect x="28" y="72" width="144" height="47" rx="7" fill="#e5f0ff" stroke="#205996" stroke-width="1.6"/>
+<text x="100" y="101.62" fill="#205996" font-size="18" font-weight="630" text-anchor="middle">CPU 0</text>
+<rect x="305" y="72" width="144" height="47" rx="7" fill="#def6eb" stroke="#046e61" stroke-width="1.6"/>
+<text x="377" y="101.62" fill="#046e61" font-size="18" font-weight="630" text-anchor="middle">CPU 1</text>
+<rect x="35" y="206" width="164" height="12" rx="1" fill="#e5f0ff" stroke="#205996" stroke-width="1.4"/>
+<rect x="35" y="218" width="164" height="12" rx="1" fill="#e5f0ff" stroke="#205996" stroke-width="1.4"/>
+<rect x="35" y="230" width="164" height="12" rx="1" fill="#e5f0ff" stroke="#205996" stroke-width="1.4"/>
+<rect x="35" y="242" width="164" height="12" rx="1" fill="#e5f0ff" stroke="#205996" stroke-width="1.4"/>
+<text x="117" y="282.78" fill="#205996" font-size="17" font-weight="580" text-anchor="middle">线程 T 的栈</text>
+<rect x="281" y="206" width="164" height="12" rx="1" fill="#f1f5f8" stroke="#4f657a" stroke-width="1.4"/>
+<rect x="281" y="218" width="164" height="12" rx="1" fill="#f1f5f8" stroke="#4f657a" stroke-width="1.4"/>
+<rect x="281" y="230" width="164" height="12" rx="1" fill="#f1f5f8" stroke="#4f657a" stroke-width="1.4"/>
+<rect x="281" y="242" width="164" height="12" rx="1" fill="#f1f5f8" stroke="#4f657a" stroke-width="1.4"/>
+<text x="363" y="282.78" fill="#4f657a" font-size="17" font-weight="580" text-anchor="middle">调度器 0 的栈</text>
+<path d="M100 119 L115 204" stroke="#205996" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M115 204 L109.449 196.916 L117.791 195.444 Z" stroke="#205996" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#205996"/>
+<path d="M363 119 L139 204" stroke="#a52e3e" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M139 204 L144.922 197.223 L147.927 205.143 Z" stroke="#a52e3e" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#a52e3e"/>
+<path d="M119 181 L137 199" stroke="#a52e3e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M119 199 L137 181" stroke="#a52e3e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<rect x="15" y="306" width="450" height="41" rx="7" fill="#eef3f8" stroke="#182f46" stroke-width="1.6"/>
+<text x="240" y="332.62" fill="#182f46" font-size="18" font-weight="630" text-anchor="middle">反例：提前放锁，两核可能用同一栈</text>
+</g></svg>

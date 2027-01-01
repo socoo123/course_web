@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 387" width="520" height="387" role="img" aria-labelledby="name desc">
+<title id="name">4 / 4　进入用户侧</title><desc id="desc">usertrapret 安排地址空间、权限和用户 PC。trampoline 恢复寄存器并 sret，子进程从 fork 的用户返回路径看到 0。</desc>
+<rect width="520" height="387" fill="#fff"/>
+<g font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',sans-serif" style="font-variant-numeric:tabular-nums">
+<text x="18" y="32.14" fill="#182f46" font-size="21" font-weight="690" text-anchor="start">新子进程的两个入口</text>
+<text x="502" y="30.44" fill="#4f657a" font-size="16" font-weight="580" text-anchor="end">成功 fork 路径</text>
+<path d="M18 48 L502 48" stroke="#bdccda" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="128" y="87.12" fill="#60419b" font-size="18" font-weight="580" text-anchor="middle">内核 context</text>
+<text x="392" y="87.12" fill="#046e61" font-size="18" font-weight="580" text-anchor="middle">用户 trapframe</text>
+<rect x="20" y="104" width="215" height="76" rx="7" fill="#f1eaff" stroke="#60419b" stroke-width="1.6"/>
+<text x="127.5" y="137.28" fill="#60419b" font-size="17" font-weight="630" text-anchor="middle">ra = forkret</text>
+<text x="127.5" y="158.28" fill="#60419b" font-size="17" font-weight="630" text-anchor="middle">sp = 子进程内核栈顶</text>
+<rect x="285" y="104" width="215" height="76" rx="7" fill="#def6eb" stroke="#046e61" stroke-width="1.6"/>
+<text x="392.5" y="137.28" fill="#046e61" font-size="17" font-weight="630" text-anchor="middle">epc = ecall 后一条</text>
+<text x="392.5" y="158.28" fill="#046e61" font-size="17" font-weight="630" text-anchor="middle">a0 = 0</text>
+<path d="M260 72 L260 199" stroke="#bdccda" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="6 5"/>
+<path d="M124 183 L124 236" stroke="#60419b" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M124 236 L119.764 228.059 L128.236 228.059 Z" stroke="#60419b" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#60419b"/>
+<text x="157" y="216.78" fill="#60419b" font-size="17" font-weight="580" text-anchor="middle">ret</text>
+<rect x="20" y="239" width="215" height="55" rx="7" fill="#60419b" stroke="#60419b" stroke-width="1.6"/>
+<text x="127.5" y="272.62" fill="#ffffff" font-size="18" font-weight="630" text-anchor="middle">forkret · 先放锁</text>
+<path d="M393 183 L393 236" stroke="#046e61" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M393 236 L388.764 228.059 L397.236 228.059 Z" stroke="#046e61" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#046e61"/>
+<text x="431" y="216.78" fill="#046e61" font-size="17" font-weight="580" text-anchor="middle">sret</text>
+<rect x="285" y="239" width="215" height="55" rx="7" fill="#046e61" stroke="#046e61" stroke-width="1.6"/>
+<text x="392.5" y="272.62" fill="#ffffff" font-size="18" font-weight="630" text-anchor="middle">用户侧看到 0</text>
+<path d="M236 267 L283 267" stroke="#046e61" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M283 267 L275.059 271.236 L275.059 262.764 Z" stroke="#046e61" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#046e61"/>
+<rect x="15" y="333" width="490" height="41" rx="7" fill="#f1eaff" stroke="#60419b" stroke-width="1.6"/>
+<text x="260" y="359.62" fill="#60419b" font-size="18" font-weight="630" text-anchor="middle">经 usertrapret 和 trampoline 恢复用户态</text>
+</g></svg>

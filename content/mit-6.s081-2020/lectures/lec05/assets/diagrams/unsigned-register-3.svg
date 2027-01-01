@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 360" width="480" height="360" role="img" aria-labelledby="name desc">
+<title id="name">3 / 3　真正转换成 unsigned long</title><desc id="desc">转换后的值仍是 2147483649，64 位的高半必须为零。不能把上排整串位直接当成已经转好的 64 位结果。</desc>
+<rect width="480" height="360" fill="#fff"/>
+<g font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',sans-serif" style="font-variant-numeric:tabular-nums">
+<text x="18" y="32.14" fill="#182f46" font-size="21" font-weight="690" text-anchor="start">RV64 · unsigned int</text>
+<text x="462" y="30.44" fill="#4f657a" font-size="16" font-weight="580" text-anchor="end">0x80000001</text>
+<path d="M18 48 L462 48" stroke="#bdccda" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="130" y="82.78" fill="#4f657a" font-size="17" font-weight="580" text-anchor="middle">位 63–32</text>
+<text x="349" y="82.78" fill="#4f657a" font-size="17" font-weight="580" text-anchor="middle">位 31–0</text>
+<rect x="21" y="104" width="218" height="52" rx="1" fill="#f1eaff" stroke="#60419b" stroke-width="1.6"/>
+<text x="130" y="136.12" fill="#60419b" font-size="18" font-weight="580" text-anchor="middle">ffffffff</text>
+<rect x="239" y="104" width="220" height="52" rx="1" fill="#e5f0ff" stroke="#205996" stroke-width="1.6"/>
+<text x="349" y="136.12" fill="#205996" font-size="18" font-weight="580" text-anchor="middle">80000001</text>
+<text x="248" y="179.1" fill="#205996" font-size="15" font-weight="580" text-anchor="middle">31</text>
+<circle cx="248" cy="146" r="4" fill="#205996" stroke="none" stroke-width="1.6"/>
+<path d="M248 182 L248 199 L130 199 L130 157" stroke="#60419b" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M130 157 L134.236 164.941 L125.764 164.941 Z" stroke="#60419b" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#60419b"/>
+<path d="M350 157 L350 232" stroke="#205996" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M350 232 L345.764 224.059 L354.236 224.059 Z" stroke="#205996" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#205996"/>
+<rect x="21" y="232" width="218" height="49" rx="1" fill="#def6eb" stroke="#046e61" stroke-width="1.6"/>
+<text x="130" y="262.62" fill="#046e61" font-size="18" font-weight="580" text-anchor="middle">00000000</text>
+<rect x="239" y="232" width="220" height="49" rx="1" fill="#def6eb" stroke="#046e61" stroke-width="1.6"/>
+<text x="349" y="262.62" fill="#046e61" font-size="18" font-weight="580" text-anchor="middle">80000001</text>
+<text x="126" y="221.1" fill="#046e61" font-size="15" font-weight="580" text-anchor="middle">转为 unsigned long</text>
+<rect x="15" y="306" width="450" height="41" rx="7" fill="#f1eaff" stroke="#60419b" stroke-width="1.6"/>
+<text x="240" y="332.62" fill="#60419b" font-size="18" font-weight="630" text-anchor="middle">按 C 值转换，得到 2147483649</text>
+</g></svg>

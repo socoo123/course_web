@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 370" width="500" height="370" role="img" aria-labelledby="name desc">
+<title id="name">全图 · 一份身份，两份引用</title><desc id="desc">两次查找都没命中，之后却只能有一名创建者。播放按时间向下读，图示采用允许串行化淘汰的方案。</desc>
+<rect width="500" height="370" fill="#fff"/>
+<g font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',sans-serif" style="font-variant-numeric:tabular-nums">
+<text x="18" y="32.14" fill="#182f46" font-size="21" font-weight="690" text-anchor="start">两人同时查找磁盘块 X</text>
+<text x="482" y="30.44" fill="#4f657a" font-size="16" font-weight="580" text-anchor="end">X = (1, 40)</text>
+<path d="M18 48 L482 48" stroke="#bdccda" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<rect x="28" y="91" width="125" height="50" rx="7" fill="#e5f0ff" stroke="#205996" stroke-width="1.6"/>
+<text x="90.5" y="122.12" fill="#205996" font-size="18" font-weight="630" text-anchor="middle">调用者 A</text>
+<rect x="28" y="201" width="125" height="50" rx="7" fill="#f1eaff" stroke="#60419b" stroke-width="1.6"/>
+<text x="90.5" y="232.12" fill="#60419b" font-size="18" font-weight="630" text-anchor="middle">调用者 B</text>
+<path d="M154 116 L192 116 L192 149 L224 149" stroke="#205996" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M224 149 L216.059 153.236 L216.059 144.764 Z" stroke="#205996" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#205996"/>
+<path d="M154 226 L192 226 L192 191 L224 191" stroke="#60419b" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M224 191 L216.059 195.236 L216.059 186.764 Z" stroke="#60419b" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#60419b"/>
+<rect x="226" y="129" width="116" height="84" rx="7" fill="#046e61" stroke="#046e61" stroke-width="1.6"/>
+<text x="284" y="166.12" fill="#ffffff" font-size="18" font-weight="630" text-anchor="middle">槽 a</text>
+<text x="284" y="188.12" fill="#ffffff" font-size="18" font-weight="630" text-anchor="middle">引用 2</text>
+<path d="M343 171 L380 171" stroke="#046e61" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M380 171 L372.059 175.236 L372.059 166.764 Z" stroke="#046e61" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#046e61"/>
+<rect x="382" y="148" width="99" height="46" rx="7" fill="#def6eb" stroke="#046e61" stroke-width="1.6"/>
+<text x="431.5" y="177.12" fill="#046e61" font-size="18" font-weight="630" text-anchor="middle">块 X</text>
+<text x="250" y="294.12" fill="#182f46" font-size="18" font-weight="580" text-anchor="middle">未装入内容，也已有唯一身份</text>
+<rect x="15" y="316" width="470" height="41" rx="7" fill="#def6eb" stroke="#046e61" stroke-width="1.6"/>
+<text x="250" y="342.62" fill="#046e61" font-size="18" font-weight="630" text-anchor="middle">调用者有两个，缓存映射只有一个</text>
+</g></svg>

@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 360" width="480" height="360" role="img" aria-labelledby="name desc">
+<title id="name">3 / 4　输入 8750 包／秒</title><desc id="desc">前段仍抢先服务每个包，0.7 秒花在接收。后级可用 0.3 秒，输出上界回到 2500，和第一步一样。</desc>
+<rect width="480" height="360" fill="#fff"/>
+<g font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',sans-serif" style="font-variant-numeric:tabular-nums">
+<text x="18" y="32.14" fill="#182f46" font-size="21" font-weight="690" text-anchor="start">让接收永远插队</text>
+<text x="462" y="30.44" fill="#4f657a" font-size="16" font-weight="580" text-anchor="end">编者模型 · 千包 / 秒</text>
+<path d="M18 48 L462 48" stroke="#bdccda" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M55 239 L438 239" stroke="#bdccda" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="33" y="244.44" fill="#4f657a" font-size="16" font-weight="580" text-anchor="middle">0</text>
+<path d="M55 164 L438 164" stroke="#bdccda" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="33" y="169.44" fill="#4f657a" font-size="16" font-weight="580" text-anchor="middle">2.5</text>
+<path d="M55 89 L438 89" stroke="#bdccda" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="33" y="94.44" fill="#4f657a" font-size="16" font-weight="580" text-anchor="middle">5</text>
+<text x="55" y="262.1" fill="#4f657a" font-size="15" font-weight="580" text-anchor="middle">0</text>
+<text x="130" y="262.1" fill="#4f657a" font-size="15" font-weight="580" text-anchor="middle">2.5</text>
+<text x="205" y="262.1" fill="#4f657a" font-size="15" font-weight="580" text-anchor="middle">5</text>
+<text x="317.5" y="262.1" fill="#4f657a" font-size="15" font-weight="580" text-anchor="middle">8.75</text>
+<text x="430" y="262.1" fill="#4f657a" font-size="15" font-weight="580" text-anchor="middle">12.5</text>
+<text x="30" y="70.1" fill="#4f657a" font-size="15" font-weight="580" text-anchor="middle">输出</text>
+<text x="449" y="281.1" fill="#4f657a" font-size="15" font-weight="580" text-anchor="middle">输入</text>
+<path d="M55 239 L205 89 L430 89" stroke="#046e61" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="6 5"/>
+<text x="363" y="75.1" fill="#046e61" font-size="15" font-weight="580" text-anchor="middle">早丢的理想上界</text>
+<path d="M55 239 L130 164" stroke="#205996" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<circle cx="130" cy="164" r="5" fill="#205996" stroke="none" stroke-width="1.6"/>
+<path d="M130 164 L205 89" stroke="#205996" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<circle cx="205" cy="89" r="5" fill="#205996" stroke="none" stroke-width="1.6"/>
+<path d="M205 89 L317.5 164" stroke="#a52e3e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<circle cx="317.5" cy="164" r="5" fill="#a52e3e" stroke="none" stroke-width="1.6"/>
+<circle cx="317.5" cy="164" r="9" fill="#ffffff" stroke="#a52e3e" stroke-width="3"/>
+<circle cx="317.5" cy="164" r="4" fill="#a52e3e" stroke="none" stroke-width="1.6"/>
+<path d="M317.5 173 L317.5 239" stroke="#a52e3e" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="6 5"/>
+<rect x="43" y="278" width="336" height="15" rx="1" fill="#ffffff" stroke="#bdccda" stroke-width="1.6"/>
+<rect x="43" y="278" width="235.2" height="15" rx="1" fill="#974a0b" stroke="#974a0b" stroke-width="1.6"/>
+<rect x="278.2" y="278" width="100.8" height="15" rx="1" fill="#205996" stroke="#205996" stroke-width="1.6"/>
+<text x="190" y="212.44" fill="#182f46" font-size="16" font-weight="580" text-anchor="middle">接收 70%　后级 30%</text>
+<rect x="15" y="306" width="450" height="41" rx="7" fill="#fce8ea" stroke="#a52e3e" stroke-width="1.6"/>
+<text x="240" y="332.62" fill="#a52e3e" font-size="18" font-weight="630" text-anchor="middle">后级只剩 0.3 秒，最多完成 2500 包</text>
+</g></svg>

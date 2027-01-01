@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 360" width="480" height="360" role="img" aria-labelledby="name desc">
+<title id="name">4 / 4　第二问：上一帧从哪里量</title><desc id="desc">从 C 的 fp 减 16 得到 0x8fd0。里面保存的 0x9000 才是 B 的 fp，下一轮从它重新计算两个偏移。</desc>
+<rect width="480" height="360" fill="#fff"/>
+<g font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',sans-serif" style="font-variant-numeric:tabular-nums">
+<text x="18" y="32.14" fill="#182f46" font-size="21" font-weight="690" text-anchor="start">两帧大小不同</text>
+<text x="462" y="30.44" fill="#4f657a" font-size="16" font-weight="580" text-anchor="end">高地址在上 · RV64</text>
+<path d="M18 48 L462 48" stroke="#bdccda" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="93" y="71.44" fill="#4f657a" font-size="16" font-weight="580" text-anchor="end">0x9000</text>
+<path d="M99 66 L341 66" stroke="#4f657a" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="6 5"/>
+<text x="93" y="147.44" fill="#4f657a" font-size="16" font-weight="580" text-anchor="end">0x8fe0</text>
+<path d="M99 154 L341 154" stroke="#4f657a" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="6 5"/>
+<text x="93" y="291.44" fill="#4f657a" font-size="16" font-weight="580" text-anchor="end">0x8fb0</text>
+<path d="M99 286 L341 286" stroke="#4f657a" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="6 5"/>
+<rect x="122" y="66" width="200" height="88" rx="1" fill="#e5f0ff" stroke="#205996" stroke-width="1.6"/>
+<text x="222" y="116.12" fill="#205996" font-size="18" font-weight="580" text-anchor="middle">B · 32 字节</text>
+<text x="358" y="81.44" fill="#205996" font-size="16" font-weight="580" text-anchor="start">B 的 fp</text>
+<text x="358" y="154.44" fill="#60419b" font-size="16" font-weight="580" text-anchor="start">C 的 fp</text>
+<path d="M401 285 L324 285" stroke="#60419b" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M324 285 L331.941 280.764 L331.941 289.236 Z" stroke="#60419b" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#60419b"/>
+<text x="423" y="290.78" fill="#60419b" font-size="17" font-weight="580" text-anchor="middle">sp</text>
+<rect x="122" y="154" width="200" height="22" rx="1" fill="#f1eaff" stroke="#60419b" stroke-width="1.6"/>
+<text x="222" y="170.1" fill="#60419b" font-size="15" font-weight="580" text-anchor="middle">返回到 B</text>
+<rect x="122" y="176" width="200" height="22" rx="1" fill="#f1eaff" stroke="#60419b" stroke-width="1.6"/>
+<text x="222" y="192.1" fill="#60419b" font-size="15" font-weight="580" text-anchor="middle">旧 fp = 0x9000</text>
+<rect x="122" y="198" width="200" height="88" rx="1" fill="#f1f5f8" stroke="#4f657a" stroke-width="1.6"/>
+<text x="222" y="247.44" fill="#4f657a" font-size="16" font-weight="580" text-anchor="middle">C 的其余 32 字节</text>
+<text x="39" y="170.44" fill="#60419b" font-size="16" font-weight="580" text-anchor="middle">fp − 8</text>
+<path d="M74 165 L121 165" stroke="#60419b" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M121 165 L113.059 169.236 L113.059 160.764 Z" stroke="#60419b" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#60419b"/>
+<path d="M323 187 L344 187 L344 66 L323 66" stroke="#046e61" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M323 66 L330.941 61.7644 L330.941 70.2356 Z" stroke="#046e61" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#046e61"/>
+<text x="39" y="200.44" fill="#046e61" font-size="16" font-weight="580" text-anchor="middle">fp − 16</text>
+<path d="M76 195 L121 186" stroke="#046e61" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M121 186 L114.044 191.711 L112.383 183.404 Z" stroke="#046e61" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#046e61"/>
+<rect x="15" y="306" width="450" height="41" rx="7" fill="#f1eaff" stroke="#60419b" stroke-width="1.6"/>
+<text x="240" y="332.62" fill="#60419b" font-size="18" font-weight="630" text-anchor="middle">在 0x8fd0 读 B 的 fp：0x9000</text>
+</g></svg>

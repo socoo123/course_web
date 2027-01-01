@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 405" width="480" height="405" role="img" aria-labelledby="name desc">
+<title id="name">4 / 4　P 以后写 4</title><desc id="desc">若能安全确认这是可写来源的 COW 映射且已独占，P 可复用 A、恢复写权限再重试。B 上的 9 不受影响。</desc>
+<rect width="480" height="405" fill="#fff"/>
+<g font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',sans-serif" style="font-variant-numeric:tabular-nums">
+<text x="18" y="32.14" fill="#182f46" font-size="21" font-weight="690" text-anchor="start">只数这两个物理页</text>
+<text x="462" y="30.44" fill="#4f657a" font-size="16" font-weight="580" text-anchor="end">初始内容均记为 7</text>
+<path d="M18 48 L462 48" stroke="#bdccda" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<rect x="20" y="80" width="161" height="50" rx="7" fill="#046e61" stroke="#046e61" stroke-width="1.6"/>
+<text x="100.5" y="110.78" fill="#ffffff" font-size="17" font-weight="630" text-anchor="middle">P · RW</text>
+<path d="M183 105 L306 114" stroke="#205996" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M306 114 L297.771 117.645 L298.389 109.196 Z" stroke="#205996" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#205996"/>
+<rect x="20" y="170" width="161" height="50" rx="7" fill="#046e61" stroke="#046e61" stroke-width="1.6"/>
+<text x="100.5" y="200.78" fill="#ffffff" font-size="17" font-weight="630" text-anchor="middle">C1 · RW</text>
+<path d="M182 195 L258 195 L258 273 L306 273" stroke="#046e61" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M306 273 L298.059 277.236 L298.059 268.764 Z" stroke="#046e61" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#046e61"/>
+<rect x="20" y="260" width="161" height="50" rx="7" fill="#ffffff" stroke="#4f657a" stroke-width="1.6" stroke-dasharray="6 4"/>
+<text x="100.5" y="290.44" fill="#4f657a" font-size="16" font-weight="630" text-anchor="middle">C2 已退出</text>
+<rect x="309" y="77" width="151" height="94" rx="7" fill="#e5f0ff" stroke="#205996" stroke-width="1.6"/>
+<text x="384.5" y="119.12" fill="#205996" font-size="18" font-weight="630" text-anchor="middle">A · 引用 1</text>
+<text x="384.5" y="141.12" fill="#205996" font-size="18" font-weight="630" text-anchor="middle">值 4</text>
+<rect x="309" y="229" width="151" height="88" rx="7" fill="#def6eb" stroke="#046e61" stroke-width="1.6"/>
+<text x="384.5" y="268.12" fill="#046e61" font-size="18" font-weight="630" text-anchor="middle">B · 引用 1</text>
+<text x="384.5" y="290.12" fill="#046e61" font-size="18" font-weight="630" text-anchor="middle">值 9</text>
+<circle cx="155" cy="105" r="6" fill="#ffffff" stroke="none" stroke-width="1.6"/>
+<rect x="15" y="351" width="450" height="41" rx="7" fill="#def6eb" stroke="#046e61" stroke-width="1.6"/>
+<text x="240" y="377.62" fill="#046e61" font-size="18" font-weight="630" text-anchor="middle">P 再写时确认独占，原页可以复用</text>
+</g></svg>

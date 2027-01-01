@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 360" width="480" height="360" role="img" aria-labelledby="name desc">
+<title id="name">全图 · 队列只借到了时间</title><desc id="desc">编者把到达和服务视为均匀连续的流，按毫秒看净积压。蓝线是留在队里的包，红色虚线是超过容量的需求。</desc>
+<rect width="480" height="360" fill="#fff"/>
+<g font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',sans-serif" style="font-variant-numeric:tabular-nums">
+<text x="18" y="32.14" fill="#182f46" font-size="21" font-weight="690" text-anchor="start">一毫秒结一次账</text>
+<text x="462" y="30.44" fill="#4f657a" font-size="16" font-weight="580" text-anchor="end">抽象缓冲 · 6 个空位</text>
+<path d="M18 48 L462 48" stroke="#bdccda" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="40" y="79.1" fill="#4f657a" font-size="15" font-weight="580" text-anchor="middle">包数</text>
+<path d="M55 270 L437 270" stroke="#bdccda" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="35" y="275.44" fill="#4f657a" font-size="16" font-weight="580" text-anchor="middle">0</text>
+<path d="M55 226 L437 226" stroke="#bdccda" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="35" y="231.44" fill="#4f657a" font-size="16" font-weight="580" text-anchor="middle">2</text>
+<path d="M55 182 L437 182" stroke="#bdccda" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="35" y="187.44" fill="#4f657a" font-size="16" font-weight="580" text-anchor="middle">4</text>
+<path d="M55 138 L437 138" stroke="#bdccda" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="35" y="143.44" fill="#4f657a" font-size="16" font-weight="580" text-anchor="middle">6</text>
+<path d="M55 94 L437 94" stroke="#bdccda" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="35" y="99.44" fill="#4f657a" font-size="16" font-weight="580" text-anchor="middle">8</text>
+<text x="63" y="292.44" fill="#4f657a" font-size="16" font-weight="580" text-anchor="middle">0</text>
+<text x="153" y="292.44" fill="#4f657a" font-size="16" font-weight="580" text-anchor="middle">1</text>
+<text x="243" y="292.44" fill="#4f657a" font-size="16" font-weight="580" text-anchor="middle">2</text>
+<text x="333" y="292.44" fill="#4f657a" font-size="16" font-weight="580" text-anchor="middle">3</text>
+<text x="423" y="292.44" fill="#4f657a" font-size="16" font-weight="580" text-anchor="middle">4</text>
+<text x="451" y="292.1" fill="#4f657a" font-size="15" font-weight="580" text-anchor="middle">ms</text>
+<path d="M55 138 L440 138" stroke="#a52e3e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="6 5"/>
+<path d="M63 270 L153 226 L243 182 L333 138 L423 138" stroke="#205996" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<circle cx="63" cy="270" r="5" fill="#205996" stroke="none" stroke-width="1.6"/>
+<circle cx="153" cy="226" r="5" fill="#205996" stroke="none" stroke-width="1.6"/>
+<circle cx="243" cy="182" r="5" fill="#205996" stroke="none" stroke-width="1.6"/>
+<circle cx="333" cy="138" r="5" fill="#205996" stroke="none" stroke-width="1.6"/>
+<circle cx="423" cy="138" r="5" fill="#205996" stroke="none" stroke-width="1.6"/>
+<path d="M333 138 L423 94" stroke="#a52e3e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="6 5"/>
+<path d="M423 94 L417.726 101.293 L414.006 93.6825 Z" stroke="#a52e3e" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#a52e3e"/>
+<text x="334" y="93.44" fill="#a52e3e" font-size="16" font-weight="580" text-anchor="middle">溢出 2 包</text>
+<rect x="15" y="306" width="450" height="41" rx="7" fill="#eef3f8" stroke="#182f46" stroke-width="1.6"/>
+<text x="240" y="332.62" fill="#182f46" font-size="18" font-weight="630" text-anchor="middle">第 3 ms 填满，此后每毫秒溢出 2 包</text>
+</g></svg>

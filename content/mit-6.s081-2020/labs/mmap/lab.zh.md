@@ -1,7 +1,7 @@
 ---
 source: MIT 6.S081 Fall 2020 · Lab mmap · https://pdos.csail.mit.edu/6.S081/2020/labs/mmap.html
 license: MIT 6.S081 课程网站 CC BY 3.0 US；中文翻译与编者注
-status: 官方要求、9 条提示、完整测试示例及 5 项选做已译；共同提交段见公共资料；未运行实验
+status: 题面全译；编者对读 mmap 82bc3d5 的测试与评分脚本，未运行实验
 ---
 
 # 内存映射文件
@@ -19,6 +19,8 @@ $ make clean
 ```
 
 仓库和工具链见[公共资料](#/c/mit-6.s081-2020)「实验环境」「实验代码与 11 个实验」。
+
+> **编者核对 · `mmap`，2020-10-28。** `xv6-labs-2020` 中的 `conf/lab.mk` 选中 `LAB=mmap`，`kernel/fcntl.h` 的常量受 `LAB_MMAP` 条件控制。`user/mmaptest.c` 已在树中，但 `_mmaptest` 还没有加入镜像。接口、文件偏移与分阶段的排查见[实验指导](#/c/mit-6.s081-2020/lab/mmap?v=guide)。
 
 ## 2. mmap：本实验支持的接口子集
 
@@ -109,7 +111,7 @@ $
 
 由于 xv6 内核没有通用动态内存分配器，可以声明一个固定大小的 VMA 数组，按需从中分配；大小为 16 应当足够。
 
-> 编者注：原页确实写的是 Lecture 15，保留这一称呼。但本站 2020 LEC 15 的主题是崩溃恢复，不能把它当成该句的 VMA 阅读定位。相关虚拟内存背景见 [LEC 17](#/c/mit-6.s081-2020/lec/lec17?v=notes)；[LEC 24](#/c/mit-6.s081-2020/lec/lec24?v=notes) §5 讨论 mmap 的接口动机，并非完整实现教程。这里的“没有分配器”指没有通用的 malloc 式内核分配器；xv6 仍有 `kalloc` 页分配器。
+> 编者注：原页确实写的是 Lecture 15。但本站 2020 LEC 15 的主题是崩溃恢复。VMA 讨论见 [LEC 8 · 75:00](#/c/mit-6.s081-2020/lec/lec08?v=draft&section=t4500)，虚拟内存应用背景见 [LEC 17](#/c/mit-6.s081-2020/lec/lec17?v=notes)，接口动机见 [LEC 24 · 75:00](#/c/mit-6.s081-2020/lec/lec24?v=draft&section=t4500)。这里的“没有分配器”指没有通用的 malloc 式内核分配器；xv6 仍有 `kalloc` 页分配器。
 
 ### 提示 4：实现 mmap 的区域登记
 
@@ -159,6 +161,8 @@ VMA 应保存指向被映射文件的 `struct file` 指针。`mmap` 应增加文
 
 实验专用验收是在 xv6 shell 中运行 `mmaptest` 和 `usertests`，达到上面的成功输出；随后在宿主机实验目录运行 `make grade`，确认全部评分测试通过。
 
+> **编者核对。** `grade-lab-mmap` 分别匹配 `mmap_test` 的七项 `: OK` 与 `fork_test OK`，再检查 `usertests` 的 `ALL TESTS PASSED` 行和 `time.txt`。上面展示的是完整运行目标；脚本并不逐字比较整段日志。
+
 原页的 **Submit the lab、Time spent、Submit** 与其他实验共用。完整要求归[公共资料](#/c/mit-6.s081-2020)「实验的共同验收与提交步骤」：包括条件式答案文件说明、`time.txt`、Git 跟踪与提交、`make handin`、API key 与 `myapi.key`、未跟踪文件提醒、`make tarball` 备用提交及网页状态查询。
 
 > 编者注：本页没有独立书面问题，也没有指定 `answers-mmap.txt`；原文的 `answers-lab-name.txt` 是“如果本实验有问题”的通用模板。提交示例中的 `[util c2e3c8b]` 同样是通用样例，不改变本实验的 `mmap` 分支。共同提交段已与公共资料使用的 pgtbl 原文核对一致。
@@ -178,4 +182,5 @@ VMA 应保存指向被映射文件的 `struct file` 指针。`mmap` 应增加文
 - **[M1] MIT 6.S081 课程团队，Fall 2020，[Lab: mmap](https://pdos.csail.mit.edu/6.S081/2020/labs/mmap.html)。** 本文为该页要求、全部提示、实验测试示例及选做题的中文翻译；通用提交内容按本站归属集中于公共资料，编者注显式标识。
 - 课程网站采用 [CC BY 3.0 US](https://creativecommons.org/licenses/by/3.0/us/)，许可标识见 [2020 课表页底](https://pdos.csail.mit.edu/6.S081/2020/schedule.html)。保留 MIT 课程团队署名；本译文未获官方审校。
 - 本地原页于 2026-11-06 抓取，已全文核对 HTML 与文本，并校验 HTML SHA-256；历史 URL 不证明内容自 2020 年起从未更新。来源和逐段覆盖记录见本目录 `sources/manifest.json`、`sources/coverage.json`。
+- 分支核对：MIT PDOS `git://g.csail.mit.edu/xv6-labs-2020`，`mmap` 提交 `82bc3d5ee6564de79889bdd146c580399bdf04e6`，`user/mmaptest.c`、`Makefile`、`kernel/fcntl.h`、`grade-lab-mmap` 与 `gradelib.py`。源码依仓库 `LICENSE`（MIT）。
 - `man 2 mmap` 保留为原页建议的手册查阅命令；未翻译外部手册，也未把官网许可套用于手册或课堂视频。未运行 QEMU、`mmaptest`、`usertests`、`make grade` 或提交命令。

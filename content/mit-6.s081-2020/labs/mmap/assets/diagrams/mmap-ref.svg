@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 360" width="480" height="360" role="img" aria-labelledby="name desc">
+<title id="name">全图 · 数线，不数格</title><desc id="desc">左右各持有一个 fd、两条 VMA。这里按每条映射单独持有 file 的方案推演；蓝格表示区域，非驻留状态。</desc>
+<rect width="480" height="360" fill="#fff"/>
+<g font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',sans-serif" style="font-variant-numeric:tabular-nums">
+<text x="18" y="32.14" fill="#182f46" font-size="21" font-weight="690" text-anchor="start">同一个文件的六份持有</text>
+<text x="462" y="30.44" fill="#4f657a" font-size="16" font-weight="580" text-anchor="end">fork_test</text>
+<path d="M18 48 L462 48" stroke="#bdccda" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<rect x="174" y="141" width="132" height="68" rx="7" fill="#046e61" stroke="#046e61" stroke-width="1.6"/>
+<text x="240" y="170.12" fill="#ffffff" font-size="18" font-weight="630" text-anchor="middle">同一 file</text>
+<text x="240" y="192.12" fill="#ffffff" font-size="18" font-weight="630" text-anchor="middle">ref = 6</text>
+<text x="73" y="77.78" fill="#182f46" font-size="17" font-weight="580" text-anchor="middle">父进程</text>
+<path d="M133 110 L170 158" stroke="#974a0b" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M170 158 L161.797 154.297 L168.507 149.125 Z" stroke="#974a0b" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#974a0b"/>
+<rect x="17" y="87" width="112" height="46" rx="7" fill="#fff0d9" stroke="#974a0b" stroke-width="1.6"/>
+<text x="73" y="116.12" fill="#974a0b" font-size="18" font-weight="580" text-anchor="middle">fd</text>
+<path d="M133 174 L170 176" stroke="#205996" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M170 176 L161.842 179.801 L162.299 171.342 Z" stroke="#205996" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#205996"/>
+<rect x="17" y="151" width="112" height="46" rx="7" fill="#e5f0ff" stroke="#205996" stroke-width="1.6"/>
+<text x="37" y="179.44" fill="#205996" font-size="16" font-weight="580" text-anchor="middle">p1</text>
+<rect x="58" y="161" width="25" height="26" rx="3" fill="#205996" stroke="#205996" stroke-width="1.6"/>
+<rect x="90" y="161" width="25" height="26" rx="3" fill="#205996" stroke="#205996" stroke-width="1.6"/>
+<path d="M133 238 L170 194" stroke="#205996" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M170 194 L168.131 202.804 L161.647 197.352 Z" stroke="#205996" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#205996"/>
+<rect x="17" y="215" width="112" height="46" rx="7" fill="#e5f0ff" stroke="#205996" stroke-width="1.6"/>
+<text x="37" y="243.44" fill="#205996" font-size="16" font-weight="580" text-anchor="middle">p2</text>
+<rect x="58" y="225" width="25" height="26" rx="3" fill="#205996" stroke="#205996" stroke-width="1.6"/>
+<rect x="90" y="225" width="25" height="26" rx="3" fill="#205996" stroke="#205996" stroke-width="1.6"/>
+<text x="407" y="77.78" fill="#182f46" font-size="17" font-weight="580" text-anchor="middle">子进程</text>
+<path d="M347 110 L310 158" stroke="#974a0b" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M310 158 L311.493 149.125 L318.203 154.297 Z" stroke="#974a0b" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#974a0b"/>
+<rect x="351" y="87" width="112" height="46" rx="7" fill="#fff0d9" stroke="#974a0b" stroke-width="1.6"/>
+<text x="407" y="116.12" fill="#974a0b" font-size="18" font-weight="580" text-anchor="middle">fd</text>
+<path d="M347 174 L310 176" stroke="#205996" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M310 176 L317.701 171.342 L318.158 179.801 Z" stroke="#205996" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#205996"/>
+<rect x="351" y="151" width="112" height="46" rx="7" fill="#e5f0ff" stroke="#205996" stroke-width="1.6"/>
+<text x="371" y="179.44" fill="#205996" font-size="16" font-weight="580" text-anchor="middle">p1</text>
+<path d="M397 167 L411 181" stroke="#a52e3e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M397 181 L411 167" stroke="#a52e3e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<rect x="424" y="161" width="25" height="26" rx="3" fill="#205996" stroke="#205996" stroke-width="1.6"/>
+<path d="M347 238 L310 194" stroke="#205996" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M310 194 L318.353 197.352 L311.869 202.804 Z" stroke="#205996" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#205996"/>
+<rect x="351" y="215" width="112" height="46" rx="7" fill="#e5f0ff" stroke="#205996" stroke-width="1.6"/>
+<text x="371" y="243.44" fill="#205996" font-size="16" font-weight="580" text-anchor="middle">p2</text>
+<rect x="392" y="225" width="25" height="26" rx="3" fill="#205996" stroke="#205996" stroke-width="1.6"/>
+<rect x="424" y="225" width="25" height="26" rx="3" fill="#205996" stroke="#205996" stroke-width="1.6"/>
+<text x="239" y="288.78" fill="#4f657a" font-size="17" font-weight="580" text-anchor="middle">叉号只删一页范围，不删整条 p1</text>
+<rect x="15" y="306" width="450" height="41" rx="7" fill="#eef3f8" stroke="#182f46" stroke-width="1.6"/>
+<text x="240" y="332.62" fill="#182f46" font-size="18" font-weight="630" text-anchor="middle">每条线算一份，蓝格表示 VMA 范围</text>
+</g></svg>

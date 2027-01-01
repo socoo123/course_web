@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 388" width="480" height="388" role="img" aria-labelledby="name desc">
+<title id="name">4 / 4　试着只改变低十位</title><desc id="desc">单看提取算式，生成的 PA 不会变化；但权限甚至是否仍是非叶项都可能变化。脚本能验证地址关系，不等于验证了每一个标志。</desc>
+<rect width="480" height="388" fill="#fff"/>
+<g font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',sans-serif" style="font-variant-numeric:tabular-nums">
+<text x="18" y="32.14" fill="#182f46" font-size="21" font-weight="690" text-anchor="start">先判形状，再核实地址</text>
+<text x="462" y="30.44" fill="#4f657a" font-size="16" font-weight="580" text-anchor="end">脚本样例 · 根项 0</text>
+<path d="M18 48 L462 48" stroke="#bdccda" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="240" y="80.12" fill="#182f46" font-size="18" font-weight="580" text-anchor="middle">原始 PTE = 0x21fda801</text>
+<rect x="30" y="97" width="300" height="48" rx="2" fill="#e5f0ff" stroke="#205996" stroke-width="1.6"/>
+<rect x="330" y="97" width="120" height="48" rx="2" fill="#fff0d9" stroke="#974a0b" stroke-width="1.6"/>
+<text x="180" y="127.12" fill="#205996" font-size="18" font-weight="580" text-anchor="middle">物理页号 0x87f6a</text>
+<text x="390" y="126.44" fill="#974a0b" font-size="16" font-weight="580" text-anchor="middle">低 10 位</text>
+<path d="M180 146 L180 178" stroke="#205996" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M180 178 L175.764 170.059 L184.236 170.059 Z" stroke="#205996" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#205996"/>
+<rect x="31" y="182" width="298" height="47" rx="7" fill="#205996" stroke="#205996" stroke-width="1.6"/>
+<text x="180" y="211.62" fill="#ffffff" font-size="18" font-weight="630" text-anchor="middle">0x87f6a</text>
+<rect x="330" y="97" width="120" height="48" rx="2" fill="none" stroke="#a52e3e" stroke-width="3"/>
+<path d="M390 146 L390 177" stroke="#a52e3e" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M390 177 L385.764 169.059 L394.236 169.059 Z" stroke="#a52e3e" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#a52e3e"/>
+<rect x="335" y="181" width="116" height="48" rx="7" fill="#fce8ea" stroke="#a52e3e" stroke-width="1.6"/>
+<text x="393" y="210.1" fill="#a52e3e" font-size="15" font-weight="630" text-anchor="middle">若改标志</text>
+<path d="M180 231 L180 252" stroke="#205996" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M180 252 L175.764 244.059 L184.236 244.059 Z" stroke="#205996" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#205996"/>
+<rect x="31" y="256" width="297" height="49" rx="7" fill="#046e61" stroke="#046e61" stroke-width="1.6"/>
+<text x="179.5" y="286.62" fill="#ffffff" font-size="18" font-weight="630" text-anchor="middle">0x87f6a000</text>
+<rect x="335" y="256" width="116" height="49" rx="7" fill="#f1f5f8" stroke="#4f657a" stroke-width="1.6"/>
+<text x="393" y="285.94" fill="#4f657a" font-size="16" font-weight="630" text-anchor="middle">低 12 位 0</text>
+<rect x="15" y="334" width="450" height="41" rx="7" fill="#fce8ea" stroke="#a52e3e" stroke-width="1.6"/>
+<text x="240" y="360.62" fill="#a52e3e" font-size="18" font-weight="630" text-anchor="middle">相同 PA 不保证原来的权限和类型</text>
+</g></svg>

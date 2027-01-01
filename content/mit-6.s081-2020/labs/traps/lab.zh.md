@@ -1,7 +1,7 @@
 ---
 source: MIT 6.S081 Fall 2020 Lab traps 官方实验页
 license: 课程网站 CC BY 3.0 US；中文翻译，编者说明单独标出
-status: 已覆盖原页全部任务、问题、提示、实验输出与选做；通用提交段转公共资料；未运行实验
+status: 题面全译；编者对读 traps 2455162 的程序与评分脚本，未编译或运行实验
 ---
 
 # Lab traps · 陷阱
@@ -25,7 +25,7 @@ $ git checkout traps
 $ make clean
 ```
 
-> 编者说明：以下文件名和命令针对 `xv6-labs-2020` 的 `traps` 分支。本站用于阅读的固定 2020 上游源码快照不是该实验分支，其中没有 `user/call.c`、`user/bttest.c`、`user/alarmtest.c`，也没有本实验评分脚本。
+> **编者核对 · `traps`，2020-09-26。** 请用 `xv6-labs-2020`，不是教材快照。`conf/lab.mk` 选中 `LAB=traps`；此时 `Makefile:187–191` 已把 `_call`、`_bttest` 加入镜像，但尚未加入 `_alarmtest`。第一项交六组书面回答，第二项查内核栈，第三项改系统调用与中断返回。分阶段观察办法见[实验指导](#/c/mit-6.s081-2020/lab/traps?v=guide)。
 
 ## RISC-V 汇编（简单）
 
@@ -101,7 +101,7 @@ kernel/trap.c:85
    }
    ```
 
-3. 原页所链的课堂 slides 给出了栈帧布局图。注意：返回地址位于帧指针的固定偏移 **`-8`** 处，保存的上一帧帧指针位于固定偏移 **`-16`** 处。相关讲解见 [LEC 5 笔记 §4](#/c/mit-6.s081-2020/lec/lec05?v=notes)。
+3. 原页所链的课堂 slides 给出了栈帧布局图。注意：返回地址位于帧指针的固定偏移 **`-8`** 处，保存的上一帧帧指针位于固定偏移 **`-16`** 处。相关讲解见 [LEC 5 · 48:00 栈帧与函数序言](#/c/mit-6.s081-2020/lec/lec05?v=draft&section=t2880)。
 4. xv6 为每个内核栈分配一页，起始地址按页对齐。可以利用 `PGROUNDDOWN(fp)` 和 `PGROUNDUP(fp)` 计算栈页的下、上边界，帮助终止回溯循环；宏定义在 `kernel/riscv.h` 中。
 
 > 编者说明：上述固定偏移针对本实验采用的、保留帧指针和标准帧记录的 RV64 布局，不是任意函数或手写汇编都具有的结构。页边界的使用细节见实验指导。
@@ -205,7 +205,9 @@ $
 
 ## 完成与提交
 
-本实验的问答文件是 **`answers-traps.txt`**；保留全部六组汇编问题的回答，并与代码一起纳入提交。先完成 `bttest`、地址解析、`alarmtest` 和 `usertests` 的专用检查，再按[公共资料中的「实验的共同验收与提交步骤」](#/c/mit-6.s081-2020)完成 `make grade`、`time.txt`、Git 提交及原课程的 `make handin` 流程。
+本实验的问答文件是 **`answers-traps.txt`**；保留全部六组汇编问题的回答，并与代码一起纳入提交。先完成 `bttest`、地址解析、`alarmtest` 和 `usertests` 的专用检查，再按[公共资料中的「实验的共同验收与提交步骤」](#/c/mit-6.s081-2020)准备 `time.txt`、运行 `make grade`、提交 Git 修改并按原课程执行 `make handin`。
+
+> **编者核对 · 验收边界。** `grade-lab-traps` 对答案文件只做基本检查，注释另说人工评阅；它对 `bttest` 提取到的地址数与解析出的文件顺序有检查，并匹配原版 `alarmtest` 的三项通过行和 `usertests` 的总通过行。能打印一次 `alarm!` 只是中途目标；`panic` 中的回溯仍是题面要求。
 
 原页后续关于 API key、`myapi.key`、未跟踪文件、`make tarball`、提交状态查询与代码下载的共同说明，均见该公共章节。原文通用模板 `answers-lab-name.txt` 在这里具体对应 `answers-traps.txt`。
 
@@ -219,4 +221,4 @@ $
 - 原页的前置阅读：[xv6 教材 rev1，第 4 章，2020-08-31](https://pdos.csail.mit.edu/6.S081/2020/xv6/book-riscv-rev1.pdf)。教材有独立 MIT 许可，此处只作阅读定位。
 - 原页提供的辅助链接：[RISC-V 指令手册入口](https://pdos.csail.mit.edu/6.S081/2020/reference.html)、[ASCII 表](http://web.cs.mun.ca/~michael/c/ascii-table.html)、[大小端说明](http://www.webopedia.com/TERM/b/big_endian.html)、[趣味大小端说明](http://www.networksorcery.com/enp/ien/ien137.txt)、[GCC 内联汇编说明](https://gcc.gnu.org/onlinedocs/gcc/Using-Assembly-Language-with-C.html)、[栈帧课堂 slides](https://pdos.csail.mit.edu/6.828/2020/lec/l-riscv-slides.pdf)。保留原链接，不代表已重新验证这些外部页面当前可用。
 - 本页代码块为官方题面给出的片段，并非实验解答。未引用视频或课堂截图；课程网站许可不用于推定视频、外链文档或 xv6 源码的许可。
-- 未获取实验分支的测试源码或生成反汇编，未运行编译、QEMU、实验测试或提交命令。上面的终端输出均来自官方题面，不是本站的实测结果。覆盖映射见本目录 `sources/coverage.json`。
+- 分支核对：MIT PDOS `git://g.csail.mit.edu/xv6-labs-2020`，`traps` 提交 `2455162885c4218ec4b1311ceff30b9c97717404`，`user/{call,bttest,alarmtest}.c`、`Makefile`、`grade-lab-traps` 与 `gradelib.py`；代码依仓库 `LICENSE`（MIT）。原页快照为 `sources/lab-traps.html`（课程根目录）。未生成反汇编，未运行 QEMU、评分或提交。终端输出均为题面示例。

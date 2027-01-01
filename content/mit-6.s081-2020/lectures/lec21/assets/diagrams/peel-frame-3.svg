@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 360" width="480" height="360" role="img" aria-labelledby="name desc">
+<title id="name">3 / 4　从偏移 34 读 UDP</title><desc id="desc">两个端口、长度、校验和各 2 字节。UDP 长度 27 与 IP 总长减头长 47 − 20 相符。</desc>
+<rect width="480" height="360" fill="#fff"/>
+<g font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',sans-serif" style="font-variant-numeric:tabular-nums">
+<text x="18" y="32.14" fill="#182f46" font-size="21" font-weight="690" text-anchor="start">从左向右拆一帧</text>
+<text x="462" y="30.44" fill="#4f657a" font-size="16" font-weight="580" text-anchor="end">字节偏移 · 左闭右开</text>
+<path d="M18 48 L462 48" stroke="#bdccda" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="26" y="138.44" fill="#4f657a" font-size="16" font-weight="580" text-anchor="middle">0</text>
+<path d="M26 146 L26 154" stroke="#bdccda" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<rect x="26" y="156" width="98" height="56" rx="2" fill="#ffffff" stroke="#bdccda" stroke-width="1.6"/>
+<text x="75" y="189.78" fill="#4f657a" font-size="17" font-weight="580" text-anchor="middle">·</text>
+<text x="124" y="138.44" fill="#4f657a" font-size="16" font-weight="580" text-anchor="middle">14</text>
+<path d="M124 146 L124 154" stroke="#bdccda" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<rect x="124" y="156" width="140" height="56" rx="2" fill="#ffffff" stroke="#bdccda" stroke-width="1.6"/>
+<text x="194" y="189.78" fill="#4f657a" font-size="17" font-weight="580" text-anchor="middle">·</text>
+<text x="264" y="138.44" fill="#4f657a" font-size="16" font-weight="580" text-anchor="middle">34</text>
+<path d="M264 146 L264 154" stroke="#bdccda" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<rect x="264" y="156" width="56" height="56" rx="2" fill="#fff0d9" stroke="#974a0b" stroke-width="1.6"/>
+<text x="292" y="189.78" fill="#974a0b" font-size="17" font-weight="580" text-anchor="middle">UDP</text>
+<text x="320" y="138.44" fill="#4f657a" font-size="16" font-weight="580" text-anchor="middle">42</text>
+<path d="M320 146 L320 154" stroke="#bdccda" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<rect x="320" y="156" width="133" height="56" rx="2" fill="#def6eb" stroke="#046e61" stroke-width="1.6"/>
+<text x="386.5" y="189.78" fill="#046e61" font-size="17" font-weight="580" text-anchor="middle">应用数据</text>
+<text x="453" y="138.44" fill="#4f657a" font-size="16" font-weight="580" text-anchor="middle">61</text>
+<path d="M453 146 L453 154" stroke="#bdccda" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M264 102 L264 121" stroke="#205996" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M264 121 L259.764 113.059 L268.236 113.059 Z" stroke="#205996" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#205996"/>
+<text x="240" y="85.12" fill="#205996" font-size="18" font-weight="580" text-anchor="middle">00 1b：UDP 头和数据共 27 字节</text>
+<path d="M264 220 L264 234 L453 234 L453 220" stroke="#046e61" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="240" y="275.46" fill="#046e61" font-size="19" font-weight="580" text-anchor="middle">未拆的部分：61 − 34 = 27 字节</text>
+<rect x="15" y="306" width="450" height="41" rx="7" fill="#def6eb" stroke="#046e61" stroke-width="1.6"/>
+<text x="240" y="332.62" fill="#046e61" font-size="18" font-weight="630" text-anchor="middle">27 减去头部 8，剩下 19</text>
+</g></svg>

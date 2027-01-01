@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 388" width="480" height="388" role="img" aria-labelledby="name desc">
+<title id="name">1 / 4　先确定 115 的统计单位</title><desc id="desc">这是全部受测分配里，单次调用承担收集工作产生的最大延迟。论文没有说每个请求都遇到了这一次分配。</desc>
+<rect width="480" height="388" fill="#fff"/>
+<g font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',sans-serif" style="font-variant-numeric:tabular-nums">
+<text x="18" y="32.14" fill="#182f46" font-size="21" font-weight="690" text-anchor="start">最慢请求的 GC 延迟</text>
+<text x="462" y="30.44" fill="#4f657a" font-size="16" font-weight="580" text-anchor="end">论文 §8.5 · µs</text>
+<path d="M18 48 L462 48" stroke="#bdccda" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="19" y="82.78" fill="#182f46" font-size="17" font-weight="580" text-anchor="start">一次请求</text>
+<rect x="22" y="98" width="436" height="54" rx="4" fill="#e5f0ff" stroke="#205996" stroke-width="1.6"/>
+<text x="240" y="131.12" fill="#205996" font-size="18" font-weight="580" text-anchor="middle">请求横跨多次系统调用</text>
+<rect x="25" y="202" width="86" height="36" rx="2" fill="#974a0b" stroke="#974a0b" stroke-width="1.6"/>
+<text x="68" y="225.44" fill="#ffffff" font-size="16" font-weight="580" text-anchor="middle">115</text>
+<text x="125" y="225.44" fill="#974a0b" font-size="16" font-weight="580" text-anchor="start">单次分配的全局观测最大值</text>
+<text x="240" y="289.44" fill="#4f657a" font-size="16" font-weight="580" text-anchor="middle">该分配花在收集上的时间，不是整次请求</text>
+<rect x="15" y="334" width="450" height="41" rx="7" fill="#eef3f8" stroke="#182f46" stroke-width="1.6"/>
+<text x="240" y="360.62" fill="#182f46" font-size="18" font-weight="630" text-anchor="middle">115 是所有被测分配中的最大延迟</text>
+</g></svg>

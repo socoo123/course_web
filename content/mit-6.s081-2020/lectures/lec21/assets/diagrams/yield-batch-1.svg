@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 360" width="480" height="360" role="img" aria-labelledby="name desc">
+<title id="name">1 / 4　有包才醒</title><desc id="desc">一个接口触发中断。登记需要服务，必要时唤醒线程，不再让同一设备的中断持续抢占。设线程开始前已有三包。</desc>
+<rect width="480" height="360" fill="#fff"/>
+<g font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',sans-serif" style="font-variant-numeric:tabular-nums">
+<text x="18" y="32.14" fill="#182f46" font-size="21" font-weight="690" text-anchor="start">接收有上限，轮询有出口</text>
+<text x="462" y="30.44" fill="#4f657a" font-size="16" font-weight="580" text-anchor="end">每次至多取 2 包</text>
+<path d="M18 48 L462 48" stroke="#bdccda" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<rect x="32" y="75" width="140" height="49" rx="7" fill="#f1f5f8" stroke="#4f657a" stroke-width="1.6"/>
+<text x="102" y="105.62" fill="#4f657a" font-size="18" font-weight="630" text-anchor="middle">等待中断</text>
+<rect x="308" y="75" width="140" height="49" rx="7" fill="#60419b" stroke="#60419b" stroke-width="1.6"/>
+<text x="378" y="105.62" fill="#ffffff" font-size="18" font-weight="630" text-anchor="middle">登记待办</text>
+<rect x="308" y="208" width="140" height="49" rx="7" fill="#e5f0ff" stroke="#205996" stroke-width="1.6"/>
+<text x="378" y="238.62" fill="#205996" font-size="18" font-weight="630" text-anchor="middle">收包并处理</text>
+<rect x="32" y="208" width="140" height="49" rx="7" fill="#def6eb" stroke="#046e61" stroke-width="1.6"/>
+<text x="102" y="238.62" fill="#046e61" font-size="18" font-weight="630" text-anchor="middle">发送等服务</text>
+<path d="M172 99 L308 99" stroke="#205996" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M308 99 L300.059 103.236 L300.059 94.7644 Z" stroke="#205996" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#205996"/>
+<circle cx="240" cy="99" r="7" fill="#205996" stroke="none" stroke-width="1.6"/>
+<path d="M378 124 L378 208" stroke="#bdccda" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M378 208 L373.764 200.059 L382.236 200.059 Z" stroke="#bdccda" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#bdccda"/>
+<path d="M308 233 L172 233" stroke="#bdccda" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M172 233 L179.941 228.764 L179.941 237.236 Z" stroke="#bdccda" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#bdccda"/>
+<path d="M102 208 L102 124" stroke="#bdccda" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M102 124 L106.236 131.941 L97.7644 131.941 Z" stroke="#bdccda" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#bdccda"/>
+<text x="240" y="82.1" fill="#182f46" font-size="15" font-weight="580" text-anchor="middle">设备唤醒</text>
+<text x="240" y="260.1" fill="#182f46" font-size="15" font-weight="580" text-anchor="middle">到配额就还权</text>
+<text x="65" y="172.44" fill="#046e61" font-size="16" font-weight="580" text-anchor="middle">空闲</text>
+<text x="414" y="172.44" fill="#60419b" font-size="16" font-weight="580" text-anchor="middle">抑制</text>
+<path d="M171 216 L197 185 L282 185 L308 216" stroke="#974a0b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="6 5"/>
+<path d="M308 216 L299.652 212.638 L306.142 207.194 Z" stroke="#974a0b" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#974a0b"/>
+<text x="240" y="169.44" fill="#974a0b" font-size="16" font-weight="580" text-anchor="middle">忙则再轮转</text>
+<text x="140" y="288.44" fill="#4f657a" font-size="16" font-weight="580" text-anchor="middle">设备剩余</text>
+<rect x="195" y="272" width="25" height="21" rx="3" fill="#205996" stroke="#205996" stroke-width="1.6"/>
+<rect x="224" y="272" width="25" height="21" rx="3" fill="#205996" stroke="#205996" stroke-width="1.6"/>
+<rect x="253" y="272" width="25" height="21" rx="3" fill="#205996" stroke="#205996" stroke-width="1.6"/>
+<text x="344" y="288.78" fill="#205996" font-size="17" font-weight="580" text-anchor="middle">3 包</text>
+<rect x="15" y="306" width="450" height="41" rx="7" fill="#eef3f8" stroke="#182f46" stroke-width="1.6"/>
+<text x="240" y="332.62" fill="#182f46" font-size="18" font-weight="630" text-anchor="middle">中断只负责请线程来工作</text>
+</g></svg>

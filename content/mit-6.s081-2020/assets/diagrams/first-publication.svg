@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 368" width="480" height="368" role="img" aria-labelledby="name desc">
+<title id="name">全图 · 分开检查两件事</title><desc id="desc">一是避免同时改动，二是保证交接后看见先前的写。这里省略调度器的其他扫描，只看第一次选中该子进程的路径。</desc>
+<rect width="480" height="368" fill="#fff"/>
+<g font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',sans-serif" style="font-variant-numeric:tabular-nums">
+<text x="18" y="32.14" fill="#182f46" font-size="21" font-weight="690" text-anchor="start">首次运行以前</text>
+<text x="462" y="30.44" fill="#4f657a" font-size="16" font-weight="580" text-anchor="end">父进程与调度器</text>
+<path d="M18 48 L462 48" stroke="#bdccda" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="119" y="80.78" fill="#205996" font-size="17" font-weight="580" text-anchor="middle">CPU 0 · 父进程</text>
+<text x="363" y="80.78" fill="#046e61" font-size="17" font-weight="580" text-anchor="middle">CPU 1 · 调度器</text>
+<path d="M236 66 L236 293" stroke="#bdccda" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="6 5"/>
+<rect x="23" y="98" width="191" height="47" rx="7" fill="#e5f0ff" stroke="#205996" stroke-width="1.6"/>
+<text x="118.5" y="127.62" fill="#205996" font-size="18" font-weight="630" text-anchor="middle">填充子进程的页</text>
+<path d="M119 149 L119 176" stroke="#205996" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M119 176 L114.764 168.059 L123.236 168.059 Z" stroke="#205996" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#205996"/>
+<rect x="23" y="181" width="191" height="45" rx="7" fill="#e5f0ff" stroke="#205996" stroke-width="1.6"/>
+<text x="118.5" y="209.62" fill="#205996" font-size="18" font-weight="630" text-anchor="middle">置 RUNNABLE</text>
+<path d="M119 229 L119 251" stroke="#205996" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M119 251 L114.764 243.059 L123.236 243.059 Z" stroke="#205996" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#205996"/>
+<rect x="23" y="255" width="191" height="42" rx="7" fill="#fff0d9" stroke="#974a0b" stroke-width="1.6"/>
+<text x="118.5" y="282.12" fill="#974a0b" font-size="18" font-weight="630" text-anchor="middle">release</text>
+<path d="M220 276 L261 276" stroke="#974a0b" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M261 276 L253.059 280.236 L253.059 271.764 Z" stroke="#974a0b" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#974a0b"/>
+<rect x="267" y="255" width="191" height="42" rx="7" fill="#def6eb" stroke="#046e61" stroke-width="1.6"/>
+<text x="362.5" y="282.12" fill="#046e61" font-size="18" font-weight="630" text-anchor="middle">acquire</text>
+<path d="M361 251 L361 228" stroke="#046e61" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M361 228 L365.236 235.941 L356.764 235.941 Z" stroke="#046e61" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#046e61"/>
+<rect x="267" y="179" width="191" height="45" rx="7" fill="#def6eb" stroke="#046e61" stroke-width="1.6"/>
+<text x="362.5" y="207.62" fill="#046e61" font-size="18" font-weight="630" text-anchor="middle">见到可运行</text>
+<path d="M361 174 L361 150" stroke="#046e61" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M361 150 L365.236 157.941 L356.764 157.941 Z" stroke="#046e61" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#046e61"/>
+<rect x="267" y="98" width="191" height="47" rx="7" fill="#046e61" stroke="#046e61" stroke-width="1.6"/>
+<text x="362.5" y="127.62" fill="#ffffff" font-size="18" font-weight="630" text-anchor="middle">切入子进程</text>
+<rect x="15" y="314" width="450" height="41" rx="7" fill="#eef3f8" stroke="#182f46" stroke-width="1.6"/>
+<text x="240" y="340.62" fill="#182f46" font-size="18" font-weight="630" text-anchor="middle">沿左列向下，再沿右列向上</text>
+</g></svg>

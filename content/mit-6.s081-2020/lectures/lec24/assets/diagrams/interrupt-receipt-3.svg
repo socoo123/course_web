@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 360" width="480" height="360" role="img" aria-labelledby="name desc">
+<title id="name">3 / 4　设备侧确认</title><desc id="desc">e1000_intr 写 ICR，再调用接收函数。设备原因已被确认，并不表示接收工作已经做完，更不是把 CPU 中断使能位置一。</desc>
+<rect width="480" height="360" fill="#fff"/>
+<g font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',sans-serif" style="font-variant-numeric:tabular-nums">
+<text x="18" y="32.14" fill="#182f46" font-size="21" font-weight="690" text-anchor="start">谁收到了哪一个确认？</text>
+<text x="462" y="30.44" fill="#4f657a" font-size="16" font-weight="580" text-anchor="end">net 分支控制流</text>
+<path d="M18 48 L462 48" stroke="#bdccda" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="68" y="82.78" fill="#4f657a" font-size="17" font-weight="580" text-anchor="middle">E1000</text>
+<path d="M68 96 L68 284" stroke="#bdccda" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="6 5"/>
+<text x="237" y="82.78" fill="#4f657a" font-size="17" font-weight="580" text-anchor="middle">PLIC</text>
+<path d="M237 96 L237 284" stroke="#bdccda" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="6 5"/>
+<text x="407" y="82.78" fill="#4f657a" font-size="17" font-weight="580" text-anchor="middle">CPU / 驱动</text>
+<path d="M407 96 L407 284" stroke="#bdccda" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="6 5"/>
+<path d="M68 116 L237 116" stroke="#60419b" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M237 116 L229.059 120.236 L229.059 111.764 Z" stroke="#60419b" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#60419b"/>
+<text x="153" y="107.1" fill="#60419b" font-size="15" font-weight="580" text-anchor="middle">请求</text>
+<path d="M237 133 L407 133" stroke="#60419b" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M407 133 L399.059 137.236 L399.059 128.764 Z" stroke="#60419b" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#60419b"/>
+<text x="321" y="123.1" fill="#60419b" font-size="15" font-weight="580" text-anchor="middle">外部中断</text>
+<path d="M407 162 L237 162" stroke="#205996" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M237 162 L244.941 157.764 L244.941 166.236 Z" stroke="#205996" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#205996"/>
+<text x="319" y="155.1" fill="#205996" font-size="15" font-weight="580" text-anchor="middle">claim</text>
+<path d="M407 197 L68 197" stroke="#974a0b" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M68 197 L75.941 192.764 L75.941 201.236 Z" stroke="#974a0b" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#974a0b"/>
+<text x="175" y="187.1" fill="#974a0b" font-size="15" font-weight="580" text-anchor="middle">写 ICR</text>
+<rect x="342" y="209" width="127" height="33" rx="7" fill="#def6eb" stroke="#046e61" stroke-width="1.6"/>
+<text x="405.5" y="230.94" fill="#046e61" font-size="16" font-weight="630" text-anchor="middle">接收处理</text>
+<circle cx="68" cy="197" r="13" fill="#182f46" stroke="none" stroke-width="1.6"/>
+<text x="68" y="202.44" fill="#ffffff" font-size="16" font-weight="660" text-anchor="middle">3</text>
+<rect x="15" y="306" width="450" height="41" rx="7" fill="#eef3f8" stroke="#182f46" stroke-width="1.6"/>
+<text x="240" y="332.62" fill="#182f46" font-size="18" font-weight="630" text-anchor="middle">先确认设备原因，再进入接收处理</text>
+</g></svg>

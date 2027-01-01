@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 360" width="480" height="360" role="img" aria-labelledby="name desc">
+<title id="name">全图 · 沿旧映像查悬空页</title><desc id="desc">只画未发生过写入的指令页 A。子进程换映像，父进程并没有取消映射；此时连填垃圾也不能做。</desc>
+<rect width="480" height="360" fill="#fff"/>
+<g font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',sans-serif" style="font-variant-numeric:tabular-nums">
+<text x="18" y="32.14" fill="#182f46" font-size="21" font-weight="690" text-anchor="start">A 页还剩几份所有权？</text>
+<text x="462" y="30.44" fill="#4f657a" font-size="16" font-weight="580" text-anchor="end">只跟踪一页</text>
+<path d="M18 48 L462 48" stroke="#bdccda" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<rect x="15" y="74" width="126" height="48" rx="7" fill="#e5f0ff" stroke="#205996" stroke-width="1.6"/>
+<text x="78" y="104.12" fill="#205996" font-size="18" font-weight="630" text-anchor="middle">父 shell</text>
+<rect x="335" y="74" width="128" height="48" rx="7" fill="#def6eb" stroke="#046e61" stroke-width="1.6"/>
+<text x="399" y="104.12" fill="#046e61" font-size="18" font-weight="630" text-anchor="middle">子 新映像</text>
+<rect x="30" y="187" width="162" height="64" rx="7" fill="#e5f0ff" stroke="#205996" stroke-width="1.6"/>
+<text x="111" y="214.12" fill="#205996" font-size="18" font-weight="630" text-anchor="middle">A · 指令页</text>
+<text x="111" y="236.12" fill="#205996" font-size="18" font-weight="630" text-anchor="middle">r = 1</text>
+<path d="M80 122 L100 187" stroke="#205996" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M100 187 L93.6163 180.656 L101.713 178.165 Z" stroke="#205996" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#205996"/>
+<rect x="287" y="187" width="161" height="64" rx="7" fill="#def6eb" stroke="#046e61" stroke-width="1.6"/>
+<text x="367.5" y="225.12" fill="#046e61" font-size="18" font-weight="630" text-anchor="middle">B · 新指令页</text>
+<path d="M397 122 L376 187" stroke="#046e61" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M376 187 L374.411 178.141 L382.472 180.746 Z" stroke="#046e61" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#046e61"/>
+<path d="M258 277 L110 277 L110 254" stroke="#a52e3e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="6 5"/>
+<path d="M110 254 L114.236 261.941 L105.764 261.941 Z" stroke="#a52e3e" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#a52e3e"/>
+<text x="349" y="282.78" fill="#a52e3e" font-size="17" font-weight="580" text-anchor="middle">提前填垃圾</text>
+<path d="M188 269 L204 285" stroke="#a52e3e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M188 285 L204 269" stroke="#a52e3e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<rect x="15" y="306" width="450" height="41" rx="7" fill="#eef3f8" stroke="#182f46" stroke-width="1.6"/>
+<text x="240" y="332.62" fill="#182f46" font-size="18" font-weight="630" text-anchor="middle">exec 撤销一条边，不是让整页消失</text>
+</g></svg>

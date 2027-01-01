@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 360" width="480" height="360" role="img" aria-labelledby="name desc">
+<title id="name">1 / 4　先让 A 拒绝合作</title><desc id="desc">A 只跳回自己的循环。若调度只是需要 A 主动调用的库函数，下面三条轨道都不会开始。</desc>
+<rect width="480" height="360" fill="#fff"/>
+<g font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',sans-serif" style="font-variant-numeric:tabular-nums">
+<text x="18" y="32.14" fill="#182f46" font-size="21" font-weight="690" text-anchor="start">一颗核上只有一条时间线</text>
+<text x="462" y="30.44" fill="#4f657a" font-size="16" font-weight="580" text-anchor="end">横向为先后顺序</text>
+<path d="M18 48 L462 48" stroke="#bdccda" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="86" y="88.78" fill="#205996" font-size="17" font-weight="580" text-anchor="end">A · U</text>
+<path d="M99 83 L458 83" stroke="#bdccda" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="6 5"/>
+<text x="86" y="143.78" fill="#974a0b" font-size="17" font-weight="580" text-anchor="end">时钟 · M</text>
+<path d="M99 138 L458 138" stroke="#bdccda" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="6 5"/>
+<text x="86" y="198.78" fill="#60419b" font-size="17" font-weight="580" text-anchor="end">内核 · S</text>
+<path d="M99 193 L458 193" stroke="#bdccda" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="6 5"/>
+<text x="86" y="253.78" fill="#046e61" font-size="17" font-weight="580" text-anchor="end">B · U</text>
+<path d="M99 248 L458 248" stroke="#bdccda" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="6 5"/>
+<rect x="101" y="64" width="108" height="38" rx="1" fill="#e5f0ff" stroke="#205996" stroke-width="1.6"/>
+<text x="155" y="89.12" fill="#205996" font-size="18" font-weight="580" text-anchor="middle">死循环</text>
+<path d="M118 102 C118 116 188 116 188 103" stroke="#205996" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M188 109 L188 101" stroke="#205996" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M188 101 L192.236 108.941 L183.764 108.941 Z" stroke="#205996" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#205996"/>
+<path d="M100 285 L460 285" stroke="#4f657a" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M460 285 L452.059 289.236 L452.059 280.764 Z" stroke="#4f657a" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#4f657a"/>
+<rect x="15" y="306" width="450" height="41" rx="7" fill="#eef3f8" stroke="#182f46" stroke-width="1.6"/>
+<text x="240" y="332.62" fill="#182f46" font-size="18" font-weight="630" text-anchor="middle">A 不再调用任何库函数</text>
+</g></svg>

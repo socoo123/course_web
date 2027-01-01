@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 360" width="480" height="360" role="img" aria-labelledby="name desc">
+<title id="name">1 / 4　第一版：等时占 CPU</title><desc id="desc">生产者若迟迟不动，P 就在第 116 行反复读共享变量。教材先限定了 CPU 数、参与者和编译器行为。</desc>
+<rect width="480" height="360" fill="#fff"/>
+<g font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',sans-serif" style="font-variant-numeric:tabular-nums">
+<text x="18" y="32.14" fill="#182f46" font-size="21" font-weight="690" text-anchor="start">同一个初值：count = 0</text>
+<text x="462" y="30.44" fill="#4f657a" font-size="16" font-weight="580" text-anchor="end">教材四版 P / V</text>
+<path d="M18 48 L462 48" stroke="#bdccda" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="100" y="83.12" fill="#205996" font-size="18" font-weight="580" text-anchor="middle">消费者 P</text>
+<text x="380" y="83.12" fill="#046e61" font-size="18" font-weight="580" text-anchor="middle">生产者 V</text>
+<rect x="15" y="100" width="163" height="48" rx="7" fill="#e5f0ff" stroke="#205996" stroke-width="1.6"/>
+<text x="96.5" y="130.12" fill="#205996" font-size="18" font-weight="630" text-anchor="middle">反复读 0</text>
+<rect x="302" y="100" width="161" height="48" rx="7" fill="#def6eb" stroke="#046e61" stroke-width="1.6"/>
+<text x="382.5" y="130.12" fill="#046e61" font-size="18" font-weight="630" text-anchor="middle">可加 1</text>
+<circle cx="237" cy="210" r="35" fill="#eef3f8" stroke="#182f46" stroke-width="2"/>
+<text x="237" y="215.78" fill="#182f46" font-size="17" font-weight="670" text-anchor="middle">0</text>
+<path d="M81 151 L81 234 L21 234 L21 157" stroke="#a52e3e" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M21 157 L25.2356 164.941 L16.7644 164.941 Z" stroke="#a52e3e" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#a52e3e"/>
+<text x="111" y="270.78" fill="#a52e3e" font-size="17" font-weight="580" text-anchor="middle">CPU 忙等</text>
+<rect x="15" y="306" width="450" height="41" rx="7" fill="#eef3f8" stroke="#182f46" stroke-width="1.6"/>
+<text x="240" y="332.62" fill="#182f46" font-size="18" font-weight="630" text-anchor="middle">第 116 行：白白消耗 CPU</text>
+</g></svg>

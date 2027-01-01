@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 392" width="480" height="392" role="img" aria-labelledby="name desc">
+<title id="name">3 / 4　中断先找独立线程</title><desc id="desc">L4 把设备事件送到中断线程。图中 IRQ 合并了相关上、下半部的工作；此刻服务 A 的栈仍未运行。</desc>
+<rect width="480" height="392" fill="#fff"/>
+<g font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',sans-serif" style="font-variant-numeric:tabular-nums">
+<text x="18" y="32.14" fill="#182f46" font-size="21" font-weight="690" text-anchor="start">单核上的两套调度</text>
+<text x="462" y="30.44" fill="#4f657a" font-size="16" font-weight="580" text-anchor="end">示意时序</text>
+<path d="M18 48 L462 48" stroke="#bdccda" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M106 85 L455 85" stroke="#4f657a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M455 85 L447.059 89.2356 L447.059 80.7644 Z" stroke="#4f657a" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#4f657a"/>
+<text x="52" y="90.44" fill="#4f657a" font-size="16" font-weight="580" text-anchor="middle">时间</text>
+<text x="92" y="125.78" fill="#4f657a" font-size="17" font-weight="580" text-anchor="end">用户线程</text>
+<path d="M106 144 L457 144" stroke="#bdccda" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="92" y="176.78" fill="#4f657a" font-size="17" font-weight="580" text-anchor="end">主线程</text>
+<path d="M106 195 L457 195" stroke="#bdccda" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="92" y="227.78" fill="#4f657a" font-size="17" font-weight="580" text-anchor="end">中断线程</text>
+<path d="M106 246 L457 246" stroke="#bdccda" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="92" y="278.78" fill="#4f657a" font-size="17" font-weight="580" text-anchor="end">内部协程</text>
+<path d="M106 297 L457 297" stroke="#bdccda" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<rect x="103" y="252" width="352" height="46" rx="6" fill="#f1eaff" stroke="#60419b" stroke-width="1.4" stroke-dasharray="6 4"/>
+<rect x="110" y="101" width="52" height="38" rx="7" fill="#205996" stroke="#205996" stroke-width="1.6"/>
+<text x="136" y="125.44" fill="#ffffff" font-size="16" font-weight="630" text-anchor="middle">A</text>
+<rect x="167" y="152" width="52" height="38" rx="7" fill="#046e61" stroke="#046e61" stroke-width="1.6"/>
+<text x="193" y="176.44" fill="#ffffff" font-size="16" font-weight="630" text-anchor="middle">服务</text>
+<path d="M193 192 L193 252" stroke="#60419b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="6 5"/>
+<rect x="167" y="255" width="52" height="38" rx="7" fill="#f1eaff" stroke="#60419b" stroke-width="1.6"/>
+<text x="193" y="280.12" fill="#60419b" font-size="18" font-weight="630" text-anchor="middle">A</text>
+<rect x="224" y="101" width="52" height="38" rx="7" fill="#205996" stroke="#205996" stroke-width="1.6"/>
+<text x="250" y="125.44" fill="#ffffff" font-size="16" font-weight="630" text-anchor="middle">B</text>
+<rect x="281" y="152" width="52" height="38" rx="7" fill="#046e61" stroke="#046e61" stroke-width="1.6"/>
+<text x="307" y="176.44" fill="#ffffff" font-size="16" font-weight="630" text-anchor="middle">服务</text>
+<path d="M307 192 L307 252" stroke="#60419b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="6 5"/>
+<rect x="281" y="255" width="52" height="38" rx="7" fill="#f1eaff" stroke="#60419b" stroke-width="1.6"/>
+<text x="307" y="280.12" fill="#60419b" font-size="18" font-weight="630" text-anchor="middle">B</text>
+<rect x="338" y="203" width="52" height="38" rx="7" fill="#974a0b" stroke="#974a0b" stroke-width="1.6"/>
+<text x="364" y="227.44" fill="#ffffff" font-size="16" font-weight="630" text-anchor="middle">IRQ</text>
+<path d="M194 313 L363 313" stroke="#974a0b" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="6 5"/>
+<path d="M363 313 L355.059 317.236 L355.059 308.764 Z" stroke="#974a0b" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#974a0b"/>
+<text x="93" y="319.44" fill="#974a0b" font-size="16" font-weight="580" text-anchor="end">A 等盘</text>
+<path d="M393 244 L393 310 L424 310" stroke="#974a0b" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M424 310 L416.059 314.236 L416.059 305.764 Z" stroke="#974a0b" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#974a0b"/>
+<rect x="15" y="338" width="450" height="41" rx="7" fill="#eef3f8" stroke="#182f46" stroke-width="1.6"/>
+<text x="240" y="364.62" fill="#182f46" font-size="18" font-weight="630" text-anchor="middle">设备通知中断线程，不直接返回到 A</text>
+</g></svg>

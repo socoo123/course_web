@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 360" width="480" height="360" role="img" aria-labelledby="name desc">
+<title id="name">4 / 4　设备读走数据</title><desc id="desc">设备获取描述符并按地址 DMA 读包。图中画的是接口关系，不表示每次必然发起两笔独立总线事务。</desc>
+<rect width="480" height="360" fill="#fff"/>
+<g font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',sans-serif" style="font-variant-numeric:tabular-nums">
+<text x="18" y="32.14" fill="#182f46" font-size="21" font-weight="690" text-anchor="start">谁拿着哪一种地址？</text>
+<text x="462" y="30.44" fill="#4f657a" font-size="16" font-weight="580" text-anchor="end">发送方向</text>
+<path d="M18 48 L462 48" stroke="#bdccda" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<rect x="22" y="77" width="112" height="60" rx="7" fill="#e5f0ff" stroke="#205996" stroke-width="1.6"/>
+<text x="78" y="113.12" fill="#205996" font-size="18" font-weight="630" text-anchor="middle">CPU</text>
+<rect x="332" y="77" width="126" height="60" rx="7" fill="#def6eb" stroke="#046e61" stroke-width="1.6"/>
+<text x="395" y="113.12" fill="#046e61" font-size="18" font-weight="630" text-anchor="middle">E1000</text>
+<rect x="20" y="192" width="440" height="100" rx="7" fill="#f1f5f8" stroke="#bdccda" stroke-width="1.6"/>
+<text x="62" y="249.78" fill="#4f657a" font-size="17" font-weight="580" text-anchor="middle">RAM</text>
+<rect x="105" y="219" width="134" height="51" rx="7" fill="#f1eaff" stroke="#60419b" stroke-width="1.6"/>
+<text x="172" y="250.62" fill="#60419b" font-size="18" font-weight="630" text-anchor="middle">描述符环</text>
+<rect x="310" y="219" width="130" height="51" rx="7" fill="#fff0d9" stroke="#974a0b" stroke-width="1.6"/>
+<text x="375" y="250.62" fill="#974a0b" font-size="18" font-weight="630" text-anchor="middle">包的字节</text>
+<path d="M354 137 L354 166 L172 166 L172 219" stroke="#60419b" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M172 219 L167.764 211.059 L176.236 211.059 Z" stroke="#60419b" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#60419b"/>
+<text x="250" y="152.44" fill="#60419b" font-size="16" font-weight="580" text-anchor="middle">取描述符</text>
+<path d="M402 219 L402 137" stroke="#046e61" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M402 137 L406.236 144.941 L397.764 144.941 Z" stroke="#046e61" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#046e61"/>
+<text x="433" y="171.1" fill="#046e61" font-size="15" font-weight="580" text-anchor="middle">DMA</text>
+<rect x="15" y="306" width="450" height="41" rx="7" fill="#eef3f8" stroke="#182f46" stroke-width="1.6"/>
+<text x="240" y="332.62" fill="#182f46" font-size="18" font-weight="630" text-anchor="middle">网卡按描述符给出的地址读包</text>
+</g></svg>

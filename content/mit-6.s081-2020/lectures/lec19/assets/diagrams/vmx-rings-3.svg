@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 373" width="480" height="373" role="img" aria-labelledby="name desc">
+<title id="name">3 / 4　在进程内降低权限</title><desc id="desc">runtime 安排页和异常入口，再把控制交给 ring 3 的插件。Linux 并不替插件做每一个本地权限决定。</desc>
+<rect width="480" height="373" fill="#fff"/>
+<g font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',sans-serif" style="font-variant-numeric:tabular-nums">
+<text x="18" y="32.14" fill="#182f46" font-size="21" font-weight="690" text-anchor="start">VMX 模式与权限环</text>
+<text x="462" y="30.44" fill="#4f657a" font-size="16" font-weight="580" text-anchor="end">x86-64</text>
+<path d="M18 48 L462 48" stroke="#bdccda" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="172" y="82.12" fill="#205996" font-size="18" font-weight="580" text-anchor="middle">root</text>
+<text x="370" y="82.12" fill="#046e61" font-size="18" font-weight="580" text-anchor="middle">non-root</text>
+<rect x="88" y="100" width="167" height="190" rx="7" fill="#e5f0ff" stroke="#bdccda" stroke-width="1.6"/>
+<rect x="287" y="100" width="167" height="190" rx="7" fill="#def6eb" stroke="#bdccda" stroke-width="1.6"/>
+<text x="74" y="138.12" fill="#4f657a" font-size="18" font-weight="580" text-anchor="end">ring 3</text>
+<text x="74" y="265.12" fill="#4f657a" font-size="18" font-weight="580" text-anchor="end">ring 0</text>
+<rect x="93" y="109" width="157" height="50" rx="7" fill="#e5f0ff" stroke="#205996" stroke-width="1.6"/>
+<text x="171.5" y="139.78" fill="#205996" font-size="17" font-weight="630" text-anchor="middle">普通 Linux 进程</text>
+<rect x="93" y="232" width="157" height="50" rx="7" fill="#e5f0ff" stroke="#205996" stroke-width="1.6"/>
+<text x="171.5" y="262.78" fill="#205996" font-size="17" font-weight="630" text-anchor="middle">Linux + 模块</text>
+<rect x="292" y="232" width="157" height="50" rx="7" fill="#046e61" stroke="#046e61" stroke-width="1.6"/>
+<text x="370.5" y="262.78" fill="#ffffff" font-size="17" font-weight="630" text-anchor="middle">Dune runtime</text>
+<rect x="292" y="109" width="157" height="50" rx="7" fill="#fff0d9" stroke="#974a0b" stroke-width="1.6"/>
+<text x="370.5" y="139.78" fill="#974a0b" font-size="17" font-weight="630" text-anchor="middle">不可信插件</text>
+<path d="M393 232 L393 159" stroke="#046e61" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M393 159 L397.236 166.941 L388.764 166.941 Z" stroke="#046e61" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#046e61"/>
+<text x="408" y="199.44" fill="#046e61" font-size="16" font-weight="580" text-anchor="start">降权</text>
+<rect x="15" y="319" width="450" height="41" rx="7" fill="#eef3f8" stroke="#182f46" stroke-width="1.6"/>
+<text x="240" y="345.62" fill="#182f46" font-size="18" font-weight="630" text-anchor="middle">进入插件只换环，没有离开 non-root</text>
+</g></svg>

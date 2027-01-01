@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 360" width="480" height="360" role="img" aria-labelledby="name desc">
+<title id="name">3 / 4　出口满后丢掉 E</title><desc id="desc">E 已通过 IP 才发现排不进去。每个被丢的包比在入口丢花更多 CPU，而 B、C、D 根本没有获得可用的发送描述符。</desc>
+<rect width="480" height="360" fill="#fff"/>
+<g font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',sans-serif" style="font-variant-numeric:tabular-nums">
+<text x="18" y="32.14" fill="#182f46" font-size="21" font-weight="690" text-anchor="start">堵点从入口移到出口</text>
+<text x="462" y="30.44" fill="#4f657a" font-size="16" font-weight="580" text-anchor="end">§6.6 · 示例队列</text>
+<path d="M18 48 L462 48" stroke="#bdccda" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="125" y="90.78" fill="#205996" font-size="17" font-weight="580" text-anchor="middle">取包并做 IP</text>
+<text x="360" y="90.78" fill="#974a0b" font-size="17" font-weight="580" text-anchor="middle">出口队列（3 格）</text>
+<rect x="48" y="109" width="154" height="48" rx="7" fill="#e5f0ff" stroke="#205996" stroke-width="1.6"/>
+<text x="125" y="139.12" fill="#205996" font-size="18" font-weight="630" text-anchor="middle">再处理 E</text>
+<path d="M202 133 L262 133" stroke="#974a0b" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M262 133 L254.059 137.236 L254.059 128.764 Z" stroke="#974a0b" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#974a0b"/>
+<path d="M233 124 L251 142" stroke="#a52e3e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M233 142 L251 124" stroke="#a52e3e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<rect x="265" y="110" width="57" height="46" rx="7" fill="#ffffff" stroke="#974a0b" stroke-width="1.6"/>
+<circle cx="293" cy="133" r="15" fill="#974a0b" stroke="none" stroke-width="1.6"/>
+<text x="293" y="138.44" fill="#ffffff" font-size="16" font-weight="660" text-anchor="middle">B</text>
+<rect x="329" y="110" width="57" height="46" rx="7" fill="#ffffff" stroke="#974a0b" stroke-width="1.6"/>
+<circle cx="357" cy="133" r="15" fill="#974a0b" stroke="none" stroke-width="1.6"/>
+<text x="357" y="138.44" fill="#ffffff" font-size="16" font-weight="660" text-anchor="middle">C</text>
+<rect x="393" y="110" width="57" height="46" rx="7" fill="#ffffff" stroke="#974a0b" stroke-width="1.6"/>
+<circle cx="421" cy="133" r="15" fill="#974a0b" stroke="none" stroke-width="1.6"/>
+<text x="421" y="138.44" fill="#ffffff" font-size="16" font-weight="660" text-anchor="middle">D</text>
+<text x="123" y="207.78" fill="#046e61" font-size="17" font-weight="580" text-anchor="middle">发送完成回调</text>
+<rect x="39" y="226" width="168" height="43" rx="7" fill="#f1f5f8" stroke="#4f657a" stroke-width="1.6"/>
+<text x="123" y="253.62" fill="#4f657a" font-size="18" font-weight="630" text-anchor="middle">等待轮转</text>
+<text x="356" y="207.78" fill="#4f657a" font-size="17" font-weight="580" text-anchor="middle">仅一个 TX 槽</text>
+<rect x="271" y="226" width="169" height="43" rx="7" fill="#fce8ea" stroke="#a52e3e" stroke-width="1.6"/>
+<text x="355.5" y="253.62" fill="#a52e3e" font-size="18" font-weight="630" text-anchor="middle">A 完成未收回</text>
+<path d="M207 247 L271 247" stroke="#bdccda" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M271 247 L263.059 251.236 L263.059 242.764 Z" stroke="#bdccda" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#bdccda"/>
+<path d="M231 239 L247 255" stroke="#a52e3e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M231 255 L247 239" stroke="#a52e3e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<rect x="15" y="306" width="450" height="41" rx="7" fill="#eef3f8" stroke="#182f46" stroke-width="1.6"/>
+<text x="240" y="332.62" fill="#182f46" font-size="18" font-weight="630" text-anchor="middle">E 做完 IP 才丢，代价更高</text>
+</g></svg>

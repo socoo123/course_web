@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 360" width="480" height="360" role="img" aria-labelledby="name desc">
+<title id="name">4 / 4　再看一个故意共享的例子</title><desc id="desc">进程的用户页表都映射了 trampoline，却未设 U 位。这样陷入 S 模式后能取指，普通用户代码不能随意执行它。</desc>
+<rect width="480" height="360" fill="#fff"/>
+<g font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',sans-serif" style="font-variant-numeric:tabular-nums">
+<text x="18" y="32.14" fill="#182f46" font-size="21" font-weight="690" text-anchor="start">先选地址空间，再选字节</text>
+<text x="462" y="30.44" fill="#4f657a" font-size="16" font-weight="580" text-anchor="end">4 KiB 页</text>
+<path d="M18 48 L462 48" stroke="#bdccda" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="80" y="79.78" fill="#4f657a" font-size="17" font-weight="580" text-anchor="middle">虚拟地址</text>
+<text x="235" y="79.78" fill="#4f657a" font-size="17" font-weight="580" text-anchor="middle">页表</text>
+<text x="402" y="79.78" fill="#4f657a" font-size="17" font-weight="580" text-anchor="middle">物理页</text>
+<rect x="17" y="101" width="128" height="55" rx="7" fill="#e5f0ff" stroke="#205996" stroke-width="1.6"/>
+<text x="81" y="134.62" fill="#205996" font-size="18" font-weight="630" text-anchor="middle">A · 0x34</text>
+<rect x="181" y="101" width="108" height="55" rx="7" fill="#e5f0ff" stroke="#205996" stroke-width="1.6"/>
+<text x="235" y="134.62" fill="#205996" font-size="18" font-weight="630" text-anchor="middle">根 A</text>
+<rect x="346" y="95" width="113" height="68" rx="2" fill="#e5f0ff" stroke="#205996" stroke-width="1.6"/>
+<text x="404" y="118.12" fill="#205996" font-size="18" font-weight="580" text-anchor="middle">P</text>
+<path d="M146 128 L180 128" stroke="#205996" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M180 128 L172.059 132.236 L172.059 123.764 Z" stroke="#205996" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#205996"/>
+<path d="M290 128 L345 128" stroke="#205996" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M345 128 L337.059 132.236 L337.059 123.764 Z" stroke="#205996" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#205996"/>
+<rect x="347" y="127" width="111" height="31" rx="1" fill="#e5f0ff" stroke="#205996" stroke-width="1.6"/>
+<text x="402.5" y="147.94" fill="#205996" font-size="16" font-weight="580" text-anchor="middle">+0x34</text>
+<rect x="17" y="197" width="128" height="55" rx="7" fill="#def6eb" stroke="#046e61" stroke-width="1.6"/>
+<text x="81" y="230.62" fill="#046e61" font-size="18" font-weight="630" text-anchor="middle">B · 0x34</text>
+<rect x="181" y="197" width="108" height="55" rx="7" fill="#def6eb" stroke="#046e61" stroke-width="1.6"/>
+<text x="235" y="230.62" fill="#046e61" font-size="18" font-weight="630" text-anchor="middle">根 B</text>
+<rect x="346" y="191" width="113" height="68" rx="2" fill="#def6eb" stroke="#046e61" stroke-width="1.6"/>
+<text x="404" y="214.12" fill="#046e61" font-size="18" font-weight="580" text-anchor="middle">Q</text>
+<path d="M146 224 L180 224" stroke="#046e61" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M180 224 L172.059 228.236 L172.059 219.764 Z" stroke="#046e61" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#046e61"/>
+<path d="M290 224 L345 224" stroke="#046e61" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M345 224 L337.059 228.236 L337.059 219.764 Z" stroke="#046e61" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#046e61"/>
+<rect x="347" y="223" width="111" height="31" rx="1" fill="#def6eb" stroke="#046e61" stroke-width="1.6"/>
+<text x="402.5" y="243.94" fill="#046e61" font-size="16" font-weight="580" text-anchor="middle">+0x34</text>
+<rect x="150" y="261" width="162" height="34" rx="7" fill="#f1eaff" stroke="#60419b" stroke-width="1.6"/>
+<text x="231" y="283.44" fill="#60419b" font-size="16" font-weight="630" text-anchor="middle">共用跳板 · U=0</text>
+<path d="M181 143 L161 143 L161 260" stroke="#60419b" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M161 260 L156.764 252.059 L165.236 252.059 Z" stroke="#60419b" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#60419b"/>
+<path d="M240 253 L240 261" stroke="#60419b" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M240 261 L235.764 253.059 L244.236 253.059 Z" stroke="#60419b" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#60419b"/>
+<rect x="15" y="306" width="450" height="41" rx="7" fill="#eef3f8" stroke="#182f46" stroke-width="1.6"/>
+<text x="240" y="332.62" fill="#182f46" font-size="18" font-weight="630" text-anchor="middle">另一个高地址映射到同一份代码</text>
+</g></svg>

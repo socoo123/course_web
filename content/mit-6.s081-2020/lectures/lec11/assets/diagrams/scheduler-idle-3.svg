@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 514 373" width="514" height="373" role="img" aria-labelledby="name desc">
+<title id="name">3 / 4　换行到来</title><desc id="desc">假设这一轮刚看过 Q，且不在持锁区。输入中断在调度器当前栈上处理，wakeup 把 Q 改成 RUNNABLE。</desc>
+<rect width="514" height="373" fill="#fff"/>
+<g font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',sans-serif" style="font-variant-numeric:tabular-nums">
+<text x="18" y="32.14" fill="#182f46" font-size="21" font-weight="690" text-anchor="start">看一轮进程表扫描</text>
+<text x="496" y="30.44" fill="#4f657a" font-size="16" font-weight="580" text-anchor="end">只画三个相关槽位</text>
+<path d="M18 48 L496 48" stroke="#bdccda" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="95" y="102.8" fill="#4f657a" font-size="20" font-weight="580" text-anchor="middle">P</text>
+<rect x="30" y="116" width="131" height="54" rx="7" fill="#f1f5f8" stroke="#4f657a" stroke-width="1.6"/>
+<text x="95.5" y="149.12" fill="#4f657a" font-size="18" font-weight="630" text-anchor="middle">睡眠</text>
+<text x="256" y="102.8" fill="#046e61" font-size="20" font-weight="580" text-anchor="middle">Q</text>
+<rect x="191" y="116" width="131" height="54" rx="7" fill="#def6eb" stroke="#046e61" stroke-width="1.6"/>
+<text x="256.5" y="149.12" fill="#046e61" font-size="18" font-weight="630" text-anchor="middle">可运行</text>
+<text x="417" y="102.8" fill="#4f657a" font-size="20" font-weight="580" text-anchor="middle">R</text>
+<rect x="352" y="116" width="131" height="54" rx="7" fill="#f1f5f8" stroke="#4f657a" stroke-width="1.6"/>
+<text x="417.5" y="149.12" fill="#4f657a" font-size="18" font-weight="630" text-anchor="middle">睡眠</text>
+<path d="M418 63 L418 81" stroke="#60419b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M418 81 L413.764 73.059 L422.236 73.059 Z" stroke="#60419b" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#60419b"/>
+<rect x="27" y="233" width="143" height="50" rx="7" fill="#60419b" stroke="#60419b" stroke-width="1.6"/>
+<text x="98.5" y="264.12" fill="#ffffff" font-size="18" font-weight="630" text-anchor="middle">调度器栈</text>
+<rect x="348" y="233" width="139" height="50" rx="7" fill="#def6eb" stroke="#046e61" stroke-width="1.6"/>
+<text x="417.5" y="264.12" fill="#046e61" font-size="18" font-weight="630" text-anchor="middle">Q 的栈</text>
+<rect x="189" y="234" width="137" height="49" rx="7" fill="#fff0d9" stroke="#974a0b" stroke-width="1.6"/>
+<text x="257.5" y="264.62" fill="#974a0b" font-size="18" font-weight="630" text-anchor="middle">输入中断</text>
+<path d="M257 232 L257 173" stroke="#974a0b" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M257 173 L261.236 180.941 L252.764 180.941 Z" stroke="#974a0b" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#974a0b"/>
+<text x="256" y="308.44" fill="#182f46" font-size="16" font-weight="580" text-anchor="middle">扫描已越过 Q，Q 在下一轮仍有机会</text>
+<rect x="15" y="319" width="484" height="41" rx="7" fill="#f1eaff" stroke="#60419b" stroke-width="1.6"/>
+<text x="257" y="345.62" fill="#60419b" font-size="18" font-weight="630" text-anchor="middle">wakeup 把睡眠改为可运行，不直接换栈</text>
+</g></svg>

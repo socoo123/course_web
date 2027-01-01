@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 504 365" width="504" height="365" role="img" aria-labelledby="name desc">
+<title id="name">2 / 4　错误做法露出空档</title><desc id="desc">先删 x 再释放 d1 的锁，还没添加 y。R 这时能同时锁住两处目录，得到一个不该被看见的快照。</desc>
+<rect width="504" height="365" fill="#fff"/>
+<g font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',sans-serif" style="font-variant-numeric:tabular-nums">
+<text x="18" y="32.14" fill="#182f46" font-size="21" font-weight="690" text-anchor="start">移动同一文件 F</text>
+<text x="486" y="30.44" fill="#4f657a" font-size="16" font-weight="580" text-anchor="end">假设原来只有一个名字</text>
+<path d="M18 48 L486 48" stroke="#bdccda" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="114" y="86.12" fill="#205996" font-size="18" font-weight="580" text-anchor="middle">d1</text>
+<rect x="26" y="100" width="178" height="85" rx="7" fill="#e5f0ff" stroke="#205996" stroke-width="1.6"/>
+<text x="114" y="147.78" fill="#4f657a" font-size="17" font-weight="580" text-anchor="middle">无此项</text>
+<text x="384" y="86.12" fill="#046e61" font-size="18" font-weight="580" text-anchor="middle">d2</text>
+<rect x="296" y="100" width="178" height="85" rx="7" fill="#def6eb" stroke="#046e61" stroke-width="1.6"/>
+<text x="384" y="147.78" fill="#4f657a" font-size="17" font-weight="580" text-anchor="middle">无此项</text>
+<rect x="173" y="244" width="160" height="43" rx="7" fill="#eef3f8" stroke="#182f46" stroke-width="1.6"/>
+<text x="253" y="271.62" fill="#182f46" font-size="18" font-weight="630" text-anchor="middle">观察者 R</text>
+<path d="M174 266 L116 266 L116 188" stroke="#a52e3e" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M116 188 L120.236 195.941 L111.764 195.941 Z" stroke="#a52e3e" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#a52e3e"/>
+<path d="M333 266 L385 266 L385 188" stroke="#a52e3e" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M385 188 L389.236 195.941 L380.764 195.941 Z" stroke="#a52e3e" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#a52e3e"/>
+<rect x="15" y="311" width="474" height="41" rx="7" fill="#fce8ea" stroke="#a52e3e" stroke-width="1.6"/>
+<text x="252" y="337.62" fill="#a52e3e" font-size="18" font-weight="630" text-anchor="middle">逐个改、逐个放：R 两处都找不到 F</text>
+</g></svg>

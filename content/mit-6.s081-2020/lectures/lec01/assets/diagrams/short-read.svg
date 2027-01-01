@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 364" width="480" height="364" role="img" aria-labelledby="name desc">
+<title id="name">全图 · 最后一次写几个字节？</title><desc id="desc">把演示的数组缩为 6 字节，普通文件恰有 ORANGEhi 八个字节。假设连续两次成功读取 6、2 字节，不含换行。</desc>
+<rect width="480" height="364" fill="#fff"/>
+<g font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',sans-serif" style="font-variant-numeric:tabular-nums">
+<text x="18" y="32.14" fill="#182f46" font-size="21" font-weight="690" text-anchor="start">只看 6 字节缓冲区</text>
+<text x="462" y="30.44" fill="#4f657a" font-size="16" font-weight="580" text-anchor="end">自拟短读</text>
+<path d="M18 48 L462 48" stroke="#bdccda" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="17" y="83.78" fill="#4f657a" font-size="17" font-weight="580" text-anchor="start">原文件</text>
+<rect x="100" y="60" width="40" height="36" rx="7" fill="#e5f0ff" stroke="#205996" stroke-width="1.6"/>
+<text x="120" y="84.46" fill="#205996" font-size="19" font-weight="630" text-anchor="middle">O</text>
+<rect x="145" y="60" width="40" height="36" rx="7" fill="#e5f0ff" stroke="#205996" stroke-width="1.6"/>
+<text x="165" y="84.46" fill="#205996" font-size="19" font-weight="630" text-anchor="middle">R</text>
+<rect x="190" y="60" width="40" height="36" rx="7" fill="#e5f0ff" stroke="#205996" stroke-width="1.6"/>
+<text x="210" y="84.46" fill="#205996" font-size="19" font-weight="630" text-anchor="middle">A</text>
+<rect x="235" y="60" width="40" height="36" rx="7" fill="#e5f0ff" stroke="#205996" stroke-width="1.6"/>
+<text x="255" y="84.46" fill="#205996" font-size="19" font-weight="630" text-anchor="middle">N</text>
+<rect x="280" y="60" width="40" height="36" rx="7" fill="#e5f0ff" stroke="#205996" stroke-width="1.6"/>
+<text x="300" y="84.46" fill="#205996" font-size="19" font-weight="630" text-anchor="middle">G</text>
+<rect x="325" y="60" width="40" height="36" rx="7" fill="#e5f0ff" stroke="#205996" stroke-width="1.6"/>
+<text x="345" y="84.46" fill="#205996" font-size="19" font-weight="630" text-anchor="middle">E</text>
+<rect x="370" y="60" width="40" height="36" rx="7" fill="#046e61" stroke="#046e61" stroke-width="1.6"/>
+<text x="390" y="84.46" fill="#ffffff" font-size="19" font-weight="630" text-anchor="middle">h</text>
+<rect x="415" y="60" width="40" height="36" rx="7" fill="#046e61" stroke="#046e61" stroke-width="1.6"/>
+<text x="435" y="84.46" fill="#ffffff" font-size="19" font-weight="630" text-anchor="middle">i</text>
+<text x="17" y="176.78" fill="#4f657a" font-size="17" font-weight="580" text-anchor="start">buf</text>
+<rect x="100" y="151" width="40" height="40" rx="7" fill="#046e61" stroke="#046e61" stroke-width="1.6"/>
+<text x="120" y="177.12" fill="#ffffff" font-size="18" font-weight="630" text-anchor="middle">h</text>
+<rect x="145" y="151" width="40" height="40" rx="7" fill="#046e61" stroke="#046e61" stroke-width="1.6"/>
+<text x="165" y="177.12" fill="#ffffff" font-size="18" font-weight="630" text-anchor="middle">i</text>
+<rect x="190" y="151" width="40" height="40" rx="7" fill="#fff0d9" stroke="#974a0b" stroke-width="1.6"/>
+<text x="210" y="177.12" fill="#974a0b" font-size="18" font-weight="630" text-anchor="middle">A</text>
+<rect x="235" y="151" width="40" height="40" rx="7" fill="#fff0d9" stroke="#974a0b" stroke-width="1.6"/>
+<text x="255" y="177.12" fill="#974a0b" font-size="18" font-weight="630" text-anchor="middle">N</text>
+<rect x="280" y="151" width="40" height="40" rx="7" fill="#fff0d9" stroke="#974a0b" stroke-width="1.6"/>
+<text x="300" y="177.12" fill="#974a0b" font-size="18" font-weight="630" text-anchor="middle">G</text>
+<rect x="325" y="151" width="40" height="40" rx="7" fill="#fff0d9" stroke="#974a0b" stroke-width="1.6"/>
+<text x="345" y="177.12" fill="#974a0b" font-size="18" font-weight="630" text-anchor="middle">E</text>
+<path d="M390 100 L390 113 L120 113 L120 145" stroke="#046e61" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M120 145 L115.764 137.059 L124.236 137.059 Z" stroke="#046e61" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#046e61"/>
+<path d="M435 100 L435 129 L165 129 L165 145" stroke="#046e61" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M165 145 L160.764 137.059 L169.236 137.059 Z" stroke="#046e61" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#046e61"/>
+<text x="407" y="177.78" fill="#182f46" font-size="17" font-weight="580" text-anchor="middle">n = 2</text>
+<text x="17" y="259.78" fill="#4f657a" font-size="17" font-weight="580" text-anchor="start">写出</text>
+<path d="M120 196 L120 229" stroke="#046e61" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M120 229 L115.764 221.059 L124.236 221.059 Z" stroke="#046e61" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#046e61"/>
+<rect x="100" y="235" width="40" height="38" rx="7" fill="#def6eb" stroke="#046e61" stroke-width="1.6"/>
+<text x="120" y="260.12" fill="#046e61" font-size="18" font-weight="630" text-anchor="middle">h</text>
+<path d="M165 196 L165 229" stroke="#046e61" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M165 229 L160.764 221.059 L169.236 221.059 Z" stroke="#046e61" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#046e61"/>
+<rect x="145" y="235" width="40" height="38" rx="7" fill="#def6eb" stroke="#046e61" stroke-width="1.6"/>
+<text x="165" y="260.12" fill="#046e61" font-size="18" font-weight="630" text-anchor="middle">i</text>
+<text x="298" y="260.78" fill="#4f657a" font-size="17" font-weight="580" text-anchor="middle">尾部四格不送出</text>
+<rect x="15" y="310" width="450" height="41" rx="7" fill="#eef3f8" stroke="#182f46" stroke-width="1.6"/>
+<text x="240" y="336.62" fill="#182f46" font-size="18" font-weight="630" text-anchor="middle">这次只读 2 字节，尾部还在</text>
+</g></svg>

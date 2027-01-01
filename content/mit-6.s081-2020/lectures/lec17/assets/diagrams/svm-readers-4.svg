@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 402" width="480" height="402" role="img" aria-labelledby="name desc">
+<title id="name">4 / 4　只给节点 2 写权</title><desc id="desc">重试后，最新值是 8。节点 1 下次要读，必须重新取得有效内容；把剩下那份 7 解保护是不够的。</desc>
+<rect width="480" height="402" fill="#fff"/>
+<g font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',sans-serif" style="font-variant-numeric:tabular-nums">
+<text x="18" y="32.14" fill="#182f46" font-size="21" font-weight="690" text-anchor="start">图 1 的节点与通信关系</text>
+<text x="462" y="30.44" fill="#4f657a" font-size="16" font-weight="580" text-anchor="end">写出新值</text>
+<path d="M18 48 L462 48" stroke="#bdccda" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<rect x="24" y="65" width="122" height="42" rx="7" fill="#205996" stroke="#205996" stroke-width="1.6"/>
+<text x="85" y="91.78" fill="#ffffff" font-size="17" font-weight="630" text-anchor="middle">CPU 1</text>
+<rect x="24" y="112" width="122" height="48" rx="7" fill="#f1f5f8" stroke="#4f657a" stroke-width="1.6" stroke-dasharray="6 4"/>
+<text x="85" y="141.44" fill="#4f657a" font-size="16" font-weight="630" text-anchor="middle">无副本</text>
+<path d="M76 162 L76 195" stroke="#205996" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M76 195 L71.7644 187.059 L80.2356 187.059 Z" stroke="#205996" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#205996"/>
+<path d="M94 195 L94 162" stroke="#205996" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M94 162 L98.2356 169.941 L89.7644 169.941 Z" stroke="#205996" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#205996"/>
+<rect x="24" y="198" width="122" height="42" rx="7" fill="#e5f0ff" stroke="#205996" stroke-width="1.6"/>
+<text x="85" y="224.44" fill="#205996" font-size="16" font-weight="630" text-anchor="middle">映射管理器</text>
+<path d="M85 242 L85 265" stroke="#bdccda" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<rect x="179" y="65" width="122" height="42" rx="7" fill="#046e61" stroke="#046e61" stroke-width="1.6"/>
+<text x="240" y="91.78" fill="#ffffff" font-size="17" font-weight="630" text-anchor="middle">CPU 2</text>
+<rect x="179" y="112" width="122" height="48" rx="7" fill="#def6eb" stroke="#046e61" stroke-width="1.6"/>
+<text x="240" y="141.44" fill="#046e61" font-size="16" font-weight="630" text-anchor="middle">写 · 8</text>
+<path d="M231 162 L231 195" stroke="#046e61" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M231 195 L226.764 187.059 L235.236 187.059 Z" stroke="#046e61" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#046e61"/>
+<path d="M249 195 L249 162" stroke="#046e61" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M249 162 L253.236 169.941 L244.764 169.941 Z" stroke="#046e61" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#046e61"/>
+<rect x="179" y="198" width="122" height="42" rx="7" fill="#def6eb" stroke="#046e61" stroke-width="1.6"/>
+<text x="240" y="224.44" fill="#046e61" font-size="16" font-weight="630" text-anchor="middle">映射管理器</text>
+<path d="M240 242 L240 265" stroke="#bdccda" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<rect x="334" y="65" width="122" height="42" rx="7" fill="#60419b" stroke="#60419b" stroke-width="1.6"/>
+<text x="395" y="91.78" fill="#ffffff" font-size="17" font-weight="630" text-anchor="middle">CPU N</text>
+<rect x="334" y="112" width="122" height="48" rx="7" fill="#f1f5f8" stroke="#4f657a" stroke-width="1.6" stroke-dasharray="6 4"/>
+<text x="395" y="141.44" fill="#4f657a" font-size="16" font-weight="630" text-anchor="middle">无副本</text>
+<path d="M386 162 L386 195" stroke="#60419b" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M386 195 L381.764 187.059 L390.236 187.059 Z" stroke="#60419b" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#60419b"/>
+<path d="M404 195 L404 162" stroke="#60419b" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M404 162 L408.236 169.941 L399.764 169.941 Z" stroke="#60419b" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#60419b"/>
+<rect x="334" y="198" width="122" height="42" rx="7" fill="#f1eaff" stroke="#60419b" stroke-width="1.6"/>
+<text x="395" y="224.44" fill="#60419b" font-size="16" font-weight="630" text-anchor="middle">映射管理器</text>
+<path d="M395 242 L395 265" stroke="#bdccda" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M27 265 L453 265" stroke="#4f657a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="240" y="289.1" fill="#182f46" font-size="15" font-weight="580" text-anchor="middle">最新值现在是 8</text>
+<rect x="42" y="300" width="396" height="35" rx="7" fill="#eef3f8" stroke="#182f46" stroke-width="1.6"/>
+<text x="240" y="322.94" fill="#182f46" font-size="16" font-weight="630" text-anchor="middle">共享虚拟地址空间 · 同一页 P</text>
+<rect x="15" y="348" width="450" height="41" rx="7" fill="#eef3f8" stroke="#182f46" stroke-width="1.6"/>
+<text x="240" y="374.62" fill="#182f46" font-size="18" font-weight="630" text-anchor="middle">节点 2 持独占权限，完成写入</text>
+</g></svg>

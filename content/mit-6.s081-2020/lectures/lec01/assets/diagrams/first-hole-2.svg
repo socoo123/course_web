@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 343" width="480" height="343" role="img" aria-labelledby="name desc">
+<title id="name">2 / 4　两边一起 close(1)</title><desc id="desc">两边的 1 现在都空着。分配器没有“刚关闭的编号”这个偏好，它只看从左向右遇到的第一个空位。</desc>
+<rect width="480" height="343" fill="#fff"/>
+<g font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',sans-serif" style="font-variant-numeric:tabular-nums">
+<text x="18" y="32.14" fill="#182f46" font-size="21" font-weight="690" text-anchor="start">最低空位</text>
+<text x="462" y="30.44" fill="#4f657a" font-size="16" font-weight="580" text-anchor="end">两种起点</text>
+<path d="M18 48 L462 48" stroke="#bdccda" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="20" y="129.12" fill="#182f46" font-size="18" font-weight="580" text-anchor="start">正常</text>
+<text x="145" y="86.1" fill="#4f657a" font-size="15" font-weight="580" text-anchor="middle">fd 0</text>
+<rect x="88" y="96" width="114" height="50" rx="7" fill="#e5f0ff" stroke="#205996" stroke-width="1.6"/>
+<text x="145" y="127.12" fill="#205996" font-size="18" font-weight="630" text-anchor="middle">控制台</text>
+<text x="271" y="86.1" fill="#4f657a" font-size="15" font-weight="580" text-anchor="middle">fd 1</text>
+<rect x="214" y="96" width="114" height="50" rx="7" fill="#f1f5f8" stroke="#4f657a" stroke-width="1.6" stroke-dasharray="6 4"/>
+<text x="271" y="127.12" fill="#4f657a" font-size="18" font-weight="630" text-anchor="middle">空</text>
+<text x="397" y="86.1" fill="#4f657a" font-size="15" font-weight="580" text-anchor="middle">fd 2</text>
+<rect x="340" y="96" width="114" height="50" rx="7" fill="#e5f0ff" stroke="#205996" stroke-width="1.6"/>
+<text x="397" y="127.12" fill="#205996" font-size="18" font-weight="630" text-anchor="middle">控制台</text>
+<path d="M95 163 L271 163" stroke="#974a0b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M271 163 L263.059 167.236 L263.059 158.764 Z" stroke="#974a0b" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#974a0b"/>
+<text x="20" y="242.12" fill="#182f46" font-size="18" font-weight="580" text-anchor="start">反例</text>
+<text x="145" y="199.1" fill="#4f657a" font-size="15" font-weight="580" text-anchor="middle">fd 0</text>
+<rect x="88" y="209" width="114" height="50" rx="7" fill="#f1f5f8" stroke="#4f657a" stroke-width="1.6" stroke-dasharray="6 4"/>
+<text x="145" y="240.12" fill="#4f657a" font-size="18" font-weight="630" text-anchor="middle">空</text>
+<text x="271" y="199.1" fill="#4f657a" font-size="15" font-weight="580" text-anchor="middle">fd 1</text>
+<rect x="214" y="209" width="114" height="50" rx="7" fill="#f1f5f8" stroke="#4f657a" stroke-width="1.6" stroke-dasharray="6 4"/>
+<text x="271" y="240.12" fill="#4f657a" font-size="18" font-weight="630" text-anchor="middle">空</text>
+<text x="397" y="199.1" fill="#4f657a" font-size="15" font-weight="580" text-anchor="middle">fd 2</text>
+<rect x="340" y="209" width="114" height="50" rx="7" fill="#e5f0ff" stroke="#205996" stroke-width="1.6"/>
+<text x="397" y="240.12" fill="#205996" font-size="18" font-weight="630" text-anchor="middle">控制台</text>
+<path d="M95 276 L145 276" stroke="#974a0b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M145 276 L137.059 280.236 L137.059 271.764 Z" stroke="#974a0b" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#974a0b"/>
+<rect x="15" y="289" width="450" height="41" rx="7" fill="#eef3f8" stroke="#182f46" stroke-width="1.6"/>
+<text x="240" y="315.62" fill="#182f46" font-size="18" font-weight="630" text-anchor="middle">关闭 1 后，从 0 开始找</text>
+</g></svg>

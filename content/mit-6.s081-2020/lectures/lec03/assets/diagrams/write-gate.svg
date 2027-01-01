@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 360" width="480" height="360" role="img" aria-labelledby="name desc">
+<title id="name">全图 · 把进入、分派、授权拆开</title><desc id="desc">假定进程有可读但不可写的普通文件 fd 3。即使 buf 有效，最后也会返回 −1。箭头省略了保存寄存器与返回汇编。</desc>
+<rect width="480" height="360" fill="#fff"/>
+<g font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',sans-serif" style="font-variant-numeric:tabular-nums">
+<text x="18" y="32.14" fill="#182f46" font-size="21" font-weight="690" text-anchor="start">write(3, buf, 2)</text>
+<text x="462" y="30.44" fill="#4f657a" font-size="16" font-weight="580" text-anchor="end">假定 fd 3 只读</text>
+<path d="M18 48 L462 48" stroke="#bdccda" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="21" y="94.46" fill="#205996" font-size="19" font-weight="580" text-anchor="start">U</text>
+<rect x="56" y="68" width="100.5" height="40" rx="0" fill="#e5f0ff" stroke="#205996" stroke-width="1.6"/>
+<text x="106.25" y="94.12" fill="#205996" font-size="18" font-weight="580" text-anchor="middle">a7 = 16</text>
+<rect x="156.5" y="68" width="100.5" height="40" rx="0" fill="#e5f0ff" stroke="#205996" stroke-width="1.6"/>
+<text x="206.75" y="94.12" fill="#205996" font-size="18" font-weight="580" text-anchor="middle">a0 = 3</text>
+<rect x="257" y="68" width="100.5" height="40" rx="0" fill="#e5f0ff" stroke="#205996" stroke-width="1.6"/>
+<text x="307.25" y="94.12" fill="#205996" font-size="18" font-weight="580" text-anchor="middle">a1 = buf</text>
+<rect x="357.5" y="68" width="100.5" height="40" rx="0" fill="#e5f0ff" stroke="#205996" stroke-width="1.6"/>
+<text x="407.75" y="94.12" fill="#205996" font-size="18" font-weight="580" text-anchor="middle">a2 = 2</text>
+<path d="M20 149 L460 149" stroke="#4f657a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="6 5"/>
+<text x="22" y="187.46" fill="#60419b" font-size="19" font-weight="580" text-anchor="start">S</text>
+<path d="M104 109 L104 171" stroke="#60419b" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M104 171 L99.7644 163.059 L108.236 163.059 Z" stroke="#60419b" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#60419b"/>
+<rect x="114" y="123" width="72" height="35" rx="7" fill="#f1eaff" stroke="#60419b" stroke-width="1.6"/>
+<text x="150" y="145.94" fill="#60419b" font-size="16" font-weight="630" text-anchor="middle">ecall</text>
+<rect x="53" y="173" width="118" height="46" rx="7" fill="#f1eaff" stroke="#60419b" stroke-width="1.6"/>
+<text x="112" y="202.12" fill="#60419b" font-size="18" font-weight="630" text-anchor="middle">uservec</text>
+<path d="M172 196 L212 196" stroke="#60419b" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M212 196 L204.059 200.236 L204.059 191.764 Z" stroke="#60419b" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#60419b"/>
+<rect x="214" y="173" width="190" height="46" rx="7" fill="#f1eaff" stroke="#60419b" stroke-width="1.6"/>
+<text x="309" y="202.12" fill="#60419b" font-size="18" font-weight="630" text-anchor="middle">syscalls[16]</text>
+<path d="M309 220 L309 246" stroke="#60419b" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M309 246 L304.764 238.059 L313.236 238.059 Z" stroke="#60419b" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#60419b"/>
+<rect x="213" y="248" width="191" height="42" rx="7" fill="#fce8ea" stroke="#a52e3e" stroke-width="1.6"/>
+<text x="308.5" y="275.12" fill="#a52e3e" font-size="18" font-weight="630" text-anchor="middle">writable = 0</text>
+<path d="M212 269 L202 269 L202 113" stroke="#a52e3e" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M202 113 L206.236 120.941 L197.764 120.941 Z" stroke="#a52e3e" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#a52e3e"/>
+<text x="122" y="275.12" fill="#a52e3e" font-size="18" font-weight="580" text-anchor="middle">a0 = −1</text>
+<rect x="15" y="306" width="450" height="41" rx="7" fill="#fce8ea" stroke="#a52e3e" stroke-width="1.6"/>
+<text x="240" y="332.62" fill="#a52e3e" font-size="18" font-weight="630" text-anchor="middle">进入成功，写入失败</text>
+</g></svg>

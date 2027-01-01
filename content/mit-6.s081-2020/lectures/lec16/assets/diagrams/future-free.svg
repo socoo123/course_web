@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 360" width="480" height="360" role="img" aria-labelledby="name desc">
+<title id="name">全图 · 两个名字，一枚 inode</title><desc id="desc">这不是合法的硬链接请求。为了让反例最小，设两个目录项不共享同一块，删 y 会释放它的最后一个有效引用。</desc>
+<rect width="480" height="360" fill="#fff"/>
+<g font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',sans-serif" style="font-variant-numeric:tabular-nums">
+<text x="18" y="32.14" fill="#182f46" font-size="21" font-weight="690" text-anchor="start">让 T1 读到 T2 会怎样？</text>
+<text x="462" y="30.44" fill="#4f657a" font-size="16" font-weight="580" text-anchor="end">错误的恢复结果</text>
+<path d="M18 48 L462 48" stroke="#bdccda" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="87" y="84.44" fill="#4f657a" font-size="16" font-weight="580" text-anchor="middle">目录项</text>
+<text x="246" y="84.44" fill="#4f657a" font-size="16" font-weight="580" text-anchor="middle">inode</text>
+<text x="397" y="84.44" fill="#4f657a" font-size="16" font-weight="580" text-anchor="middle">哪笔提交？</text>
+<circle cx="246" cy="174" r="36" fill="#def6eb" stroke="#046e61" stroke-width="2"/>
+<text x="246" y="180.12" fill="#046e61" font-size="18" font-weight="580" text-anchor="middle">17</text>
+<rect x="27" y="105" width="118" height="43" rx="7" fill="#60419b" stroke="#60419b" stroke-width="1.6"/>
+<text x="86" y="132.62" fill="#ffffff" font-size="18" font-weight="630" text-anchor="middle">y</text>
+<path d="M147 126 L211 160" stroke="#60419b" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M211 160 L202 160.015 L205.974 152.534 Z" stroke="#60419b" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#60419b"/>
+<rect x="27" y="210" width="118" height="43" rx="7" fill="#205996" stroke="#205996" stroke-width="1.6"/>
+<text x="86" y="237.62" fill="#ffffff" font-size="18" font-weight="630" text-anchor="middle">x</text>
+<path d="M147 231 L211 190" stroke="#205996" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M211 190 L206.598 197.85 L202.029 190.717 Z" stroke="#205996" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#205996"/>
+<text x="246" y="246.44" fill="#046e61" font-size="16" font-weight="580" text-anchor="middle">已分配</text>
+<rect x="327" y="104" width="135" height="45" rx="7" fill="#fce8ea" stroke="#a52e3e" stroke-width="1.6" stroke-dasharray="6 4"/>
+<text x="394.5" y="132.62" fill="#a52e3e" font-size="18" font-weight="630" text-anchor="middle">T2 未提交</text>
+<rect x="327" y="209" width="135" height="45" rx="7" fill="#205996" stroke="#205996" stroke-width="1.6"/>
+<text x="394.5" y="237.62" fill="#ffffff" font-size="18" font-weight="630" text-anchor="middle">T1 已提交</text>
+<rect x="15" y="306" width="450" height="41" rx="7" fill="#fce8ea" stroke="#a52e3e" stroke-width="1.6"/>
+<text x="240" y="332.62" fill="#a52e3e" font-size="18" font-weight="630" text-anchor="middle">恢复保留了两个独立名字到 17 的边</text>
+</g></svg>

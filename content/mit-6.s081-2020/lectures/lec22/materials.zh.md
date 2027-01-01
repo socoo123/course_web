@@ -1,10 +1,70 @@
 ---
 source: Moritz Lipp 等，Meltdown Reading Kernel Memory from User Space，2018；MIT 2020 课表指定的18页PDF快照
-license: 未确认论文全文翻译授权；本页为自主中文精读与图表解读，不是逐字全文译文
-status: 已读PDF第1–18页抽取文本，实际查看12页原页；图1–5、表1、Listing1–4及评测条件已核对，未运行论文实验
+license: Lipp 等作者保留原有权利；按个人非商业学习范围自主精读，图表释义和推演为编者整理
+status: 已读PDF第1–18页抽取文本，实际查看12页原页；分开讨论图 1–5、表 1、正文与附录的证据。着重隔离与防御，不是复现实验步骤。
 ---
 
 # Meltdown（2018）· 课程资料
+
+<style>
+.reading .katex-display {max-width:100%; overflow-x:auto; padding-block:.2em}
+.reading .katex-display > .katex {width:max-content; min-width:100%}
+.reading :not(pre) > code {overflow-wrap:anywhere}
+.rag-reel {margin:1.45em 0; padding:1.2em 0; border-block:1px solid rgb(var(--line)); scroll-margin-top:4.5rem; container-type:inline-size}
+.rag-toolbar {display:flex; align-items:center; flex-wrap:wrap; gap:.65rem; margin-bottom:1rem}
+.rag-toolbar strong {flex:1 1 12rem; text-wrap:balance}
+.rag-toolbar button[type=reset] {min-height:44px}
+.rag-controls,.rag-frames {display:grid; min-width:0}
+.rag-reel .figure-open:focus-visible {outline:2px solid rgb(var(--course)); outline-offset:4px}
+.rag-frames .study-figure > button > span {font-size:13px; line-height:1.5}
+.rag-frames .study-figure > button > span > span:first-child {overflow-wrap:anywhere}
+.rag-reel .rag-frames p {line-height:1.8; text-wrap:pretty}
+.rag-reel .rag-frames figure img {border-radius:10px}
+.rag-frames > div > p {align-self:center}
+.rag-controls > div,.rag-frames > div {grid-area:1/1; display:grid; align-items:center; min-width:0}
+.rag-controls > div {grid-template-columns:repeat(3,1fr); gap:.4rem}
+.rag-controls :is(label,button) {display:grid; place-items:center; position:relative; min-width:4.5rem; min-height:2.75rem; border:1px solid rgb(var(--line-strong)); border-radius:7px; font-size:14px; color:rgb(var(--ink)); font-weight:500}
+.rag-controls label:hover {background:rgb(var(--surface-2))}
+.rag-controls label.rag-action {background:rgb(var(--ink)); color:rgb(var(--bg)); border-color:transparent; font-weight:600}
+.rag-controls label.rag-action:hover {opacity:.88}
+.rag-controls button:disabled {opacity:.45}
+.rag-controls input {position:absolute; inset:0; width:100%; height:100%; margin:0; opacity:0; cursor:pointer}
+.rag-controls label:has(:focus-visible) {outline:2px solid rgb(var(--course)); outline-offset:2px}
+.rag-frames > div {grid-template-columns:54% minmax(0,1fr); gap:1.5rem}
+.reading .rag-frames .study-figure {margin:0}
+.reading .rag-frames .figure-open img {background:none; border:0}
+.rag-frames p strong {display:block; margin-bottom:.55em}
+@container (max-width:31rem) {
+.rag-controls {width:100%}
+.rag-frames > div {grid-template-columns:minmax(0,1fr); gap:.5rem; align-content:start}
+.reading .rag-frames p {margin:.5em 0}
+}
+/* 步进与暂停都定格在指定帧。继续时从这一帧开始，控件、图和解说共用时钟。 */
+.rag-reel :is(.rag-step,.rag-keys),.rag-reel:has(:checked) :is(.rag-overview,.rag-initial) {visibility:hidden}
+.rag-reel:not(:has(:checked)) button[type=reset] {visibility:hidden}
+.rag-reel:has([value^=hold]:checked) .rag-pause,.rag-reel:not(:has([value^=hold]:checked)) .rag-resume,
+.rag-reel:has([value=again]:checked) .rag-again,.rag-reel:not(:has([value=again]:checked)) .rag-repeat {display:none}
+@keyframes rag-run {from,to {visibility:visible}}
+@keyframes rag-again {from,to {visibility:visible}}
+@keyframes rag-still {from,to {visibility:visible}}
+.rag-reel:has([value=again]:checked) {--take:rag-again}
+.rag-reel:has([value^=hold]:checked) {--take:rag-still; --state:paused}
+.rag-reel:has([value$="-2"]:checked) {--from:5s}
+.rag-reel:has([value$="-3"]:checked) {--from:10s}
+.rag-reel:has([value$="-4"]:checked) {--from:15s}
+.rag-reel:has([value$="-5"]:checked) {--from:20s}
+.rag-reel:has([value$="-6"]:checked) {--from:25s}
+.rag-reel:has(:checked) :is(.rag-step,.rag-keys) {animation:var(--take,rag-run) 5s step-end calc(var(--at) - var(--from,0s)) var(--state,running)}
+.rag-reel:has(:checked) :is(.rag-step,.rag-keys):last-child {animation-fill-mode:forwards}
+.rag-reel:has(dialog[open]) :is(.rag-step,.rag-keys) {animation-play-state:paused}
+@media (prefers-reduced-motion:no-preference) {
+.rag-reel:has([value=start]:checked,[value^=run]:checked,[value=again]:checked,[value=repeat]:checked) .rag-frames .rag-step .figure-open img {animation:mit-read-frame 280ms cubic-bezier(.19,1,.22,1) calc(var(--at) - var(--from,0s)) both}
+@keyframes mit-read-frame {from {clip-path:inset(0 0 3% 0);opacity:.75} to {clip-path:inset(0);opacity:1}}
+}
+@media (prefers-reduced-motion:reduce) {.rag-reel .btn {transition:none}}
+.reading .rag-reel :is(.rag-frames,.rag-controls,.rag-toolbar) {overflow-wrap:anywhere}
+.rag-frames img {display:block;width:100%;height:auto}
+</style>
 
 ## §1 论文究竟证明了什么
 
@@ -16,7 +76,7 @@ status: 已读PDF第1–18页抽取文本，实际查看12页原页；图1–5�
 
 作者还把它与 Spectre 区分：Meltdown 在攻击者自己的指令流中暂态使用无权限数据；Spectre 则诱使受害代码用它本来有权访问的秘密产生可观察效果，通常更依赖受害程序的具体结构。KAISER 对前一种映射前提有用，不是对两类攻击的统一修复。
 
-**阅读边界：** 这里讨论的是课程指定历史论文与其中的实验。文中有关 Intel、AMD、ARM、Windows、Linux、Android 的陈述均按该快照理解，不据此判断 2026 年某台机器的漏洞状况。
+**阅读边界：** 这里讨论的是课程指定历史论文与其中的实验。文中有关 Intel、AMD、ARM、Windows、Linux、Android 的陈述均按该快照理解，不据此判断 今天某台机器的漏洞状况。
 
 ## §2 背景图怎样把“执行”与“提交”分开
 
@@ -31,13 +91,49 @@ PDF 第 3 页图 1 是一个简化的 Skylake 核心。前端取出 x86 指令�
 
 寄存器重命名解决的是复用寄存器名字造成的假依赖；真正需要前一条 load 结果的操作仍需等结果可用。Meltdown 也不违背这条依赖：秘密先暂时到达，后面的编码才利用它。
 
+<form class="rag-reel" id="true-dependence" tabindex="-1" aria-labelledby="true-dependence-title">
+<div class="rag-toolbar">
+<strong id="true-dependence-title">伴读图 1 · 两次写 x，中间那次读该等谁？</strong>
+<button type="reset" class="btn">全图</button>
+<div class="rag-controls">
+<div class="rag-initial"><button type="button" disabled>上一步</button><label class="rag-action rag-start"><input type="radio" name="seek" value="start" />播放</label><label><input type="radio" name="seek" value="hold-1" />下一步</label></div>
+<div class="rag-keys" style="--at:0s"><button type="button" disabled>上一步</button><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-1" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-1" />继续</label><label><input type="radio" name="seek" value="hold-2" />下一步</label></div>
+<div class="rag-keys" style="--at:5s"><label><input type="radio" name="seek" value="hold-1" />上一步</label><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-2" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-2" />继续</label><label><input type="radio" name="seek" value="hold-3" />下一步</label></div>
+<div class="rag-keys" style="--at:10s"><label><input type="radio" name="seek" value="hold-2" />上一步</label><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-3" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-3" />继续</label><label><input type="radio" name="seek" value="hold-4" />下一步</label></div>
+<div class="rag-keys" style="--at:15s"><label><input type="radio" name="seek" value="hold-3" />上一步</label><label class="rag-action rag-again"><input type="radio" name="seek" value="again" />重播</label><label class="rag-action rag-repeat"><input type="radio" name="seek" value="repeat" />重播</label><button type="button" disabled>下一步</button></div>
+</div>
+</div>
+<div class="rag-frames">
+<div class="rag-overview">
+<figure class="diagram" id="true-dependence-full" title="全图 · P5、P6 是虚构的物理寄存器号"><img src="assets/diagrams/true-dependence.svg" width="480" height="369" alt="图中的箭头沿数据方向走。分配给丙的新版本不能覆盖乙尚未读取的旧版本；按序提交是另一个问题。" /></figure>
+<p><strong>P5、P6 是虚构的物理寄存器号</strong>图中的箭头沿数据方向走。分配给丙的新版本不能覆盖乙尚未读取的旧版本；按序提交是另一个问题。</p>
+</div>
+<div class="rag-step" style="--at:0s">
+<figure class="diagram" id="true-dependence-1" title="1 / 4　先把指令按原序排好"><img src="assets/diagrams/true-dependence-1.svg" width="480" height="369" alt="甲的结果可能很晚才到。乙要它的值，丙只想让之后读到的 x 变成 7。两个写操作用的是同一个架构名字。" /></figure>
+<p><strong>先把指令按原序排好</strong>甲的结果可能很晚才到。乙要它的值，丙只想让之后读到的 x 变成 7。两个写操作用的是同一个架构名字。</p>
+</div>
+<div class="rag-step" style="--at:5s">
+<figure class="diagram" id="true-dependence-2" title="2 / 4　绑定乙的操作数"><img src="assets/diagrams/true-dependence-2.svg" width="480" height="369" alt="乙读 x 时，把它要等的来源记为甲分到的 P5。甲没有产生结果以前，乙不能凭空算出正确答案。" /></figure>
+<p><strong>绑定乙的操作数</strong>乙读 x 时，把它要等的来源记为甲分到的 P5。甲没有产生结果以前，乙不能凭空算出正确答案。</p>
+</div>
+<div class="rag-step" style="--at:10s">
+<figure class="diagram" id="true-dependence-3" title="3 / 4　丙使用另一个版本"><img src="assets/diagrams/true-dependence-3.svg" width="480" height="369" alt="丙得到新的物理位置 P6。只要执行资源允许，丙的结果可以先就绪，并不会破坏 P5 向乙提供的值。" /></figure>
+<p><strong>丙使用另一个版本</strong>丙得到新的物理位置 P6。只要执行资源允许，丙的结果可以先就绪，并不会破坏 P5 向乙提供的值。</p>
+</div>
+<div class="rag-step" style="--at:15s">
+<figure class="diagram" id="true-dependence-4" title="4 / 4　等到旧版本到达"><img src="assets/diagrams/true-dependence-4.svg" width="480" height="369" alt="假定甲最终产生 40，乙应当得到 41 而不是 8。最终架构 x 仍是 7。早算完不意味着越过前面的异常先提交。" /></figure>
+<p><strong>等到旧版本到达</strong>假定甲最终产生 40，乙应当得到 41 而不是 8。最终架构 x 仍是 7。早算完不意味着越过前面的异常先提交。</p>
+</div>
+</div>
+</form>
+
 论文特别约定术语：这里的 speculative execution 较窄地指分支之后的推测路径，而 out-of-order execution 更广泛地指前面结果未提交时就先执行后续操作。课堂用“推测执行”统称了一些暂态行为；理解论文时，不能因此认定每个 Meltdown 序列必须包含一次分支预测错误。
 
 ### §2.2 图2：同一物理页的两个入口
 
 PDF 第 4 页图 2 上方是物理内存，下方是用户／内核虚拟地址区域。一块物理页既可能通过某个用户映射访问，也可能通过内核 direct map 中的另一地址访问。图中不是复制出两份数据，而是**两个虚拟地址指向同一份物理内容**。
 
-这解释了为什么“泄漏内核虚拟地址”会影响其他进程：内核为了管理物理内存，会建立到那些物理页的映射。攻击者不需要当前用户页表直接拥有受害进程原来的用户虚拟地址，只要能够利用相应内核映射，就可能观察到背后的数据。
+**知道一个虚拟地址的数值与读出那个地址的内容是两回事。** 图 2 要说明的是别名关系：若两个入口确实落到同一物理页，那么设计隔离时就不能只检查其中一个虚拟地址。不同系统实际建立的映射不同。
 
 论文对 Linux／OS X 的 direct map 和 Windows 的 pools、system cache 作了区别。后者不是把全部物理内存统一线性映射进去，因此不能把“Linux 上可扫描的物理范围”原样移植成 Windows 上的承诺。
 
@@ -47,9 +143,11 @@ PDF 第 4 页图 2 上方是物理内存，下方是用户／内核虚拟地址�
 
 发送方和接收方甚至不必是同一个线程。它们跨越的关键边界，是无法直接保留的暂态状态与可以正常使用的架构状态。论文选择 Flush+Reload，是因为它便于实现且信噪比较好，不是说只有这一种微架构通道才可能泄漏。
 
-## §3 玩具实验：图3与图4证明了哪一步
+<span id="fig34" tabindex="-1"></span>
 
-PDF 第 5 页的 Listing 1 先触发异常，再在正常控制流绝不会到达的位置访问探测数组。图 3 将正式控制流画成转向异常处理器，而把后续提前执行的指令放进另一块阴影区域。后者没有退休，不会留下正式寄存器结果，但能够改变缓存。
+## §3 玩具实验：图 3 与图 4 证明了哪一步
+
+PDF 第 5 页把两种图放在一起。图 3 中，普通控制流转向异常处理器，阴影区域的工作不应成为正式结果。阴影只是“最后被取消”的标记，不是把一切物理活动从历史上抹去。Listing 1 配套的例子用一个已知输入来区分这两件事。
 
 图 4 则把这种改变测出来：
 
@@ -61,43 +159,39 @@ PDF 第 5 页的 Listing 1 先触发异常，再在正常控制流绝不会到�
 | 主要曲线 | 大多数候选页约在 400 多周期附近 |
 | 明显向下的谷值 | 页 84 附近读取更快，约落到 200 多周期；这是看图的近似值，不是原始数据表 |
 
-探测位置的间隔是 4096 字节。在原文假设的 1 字节元素与 4 KB 页条件下，256 个值分别落到 256 页的相同偏移处。这样可以减少相邻预取造成的假阳性；访问的是每页里的特定缓存行，不是一次把整页都读进 cache。
+读横轴时要注意，Page 是试验编号所对应的页，不是物理页框号。读纵轴时要找的是**向下**的谷而不是向上的峰。即便用肉眼就能辨认最突出的差值，也不能由这张插图恢复每个数据点的原始精度。
 
 这个实验只证明“被取消的指令仍可留下可测缓存效果”。若 `data` 本来就是合法可读的输入，它还没有独立证明可以越过用户／内核权限。完整攻击还要补上：如何让无权限秘密真的进入这段暂态依赖链。
 
 > 编者说明：图 4 的周期数来自特定测量路径，不能把课堂口头所说的“L1 几周期”拿来要求这个图一定降到几周期。计时序列、序列化和实验设置都有额外成本。
 
-## §4 图5：把异常控制与信息传输组合起来
+## §4 图 5：哪两种“恢复”不能混为一谈？
 
-PDF 第 6 页图 5 上半部分画出异常处理／抑制包围的暂态指令，它读取秘密并改变微架构状态；下半部分把这个状态转回正常程序可用的信息。这是论文的方法结构图，而不是一款 CPU 的电路图。
+把图注遮住，先看两条时间线。程序恢复控制，说的是异常之后仍有一个符合架构语义的执行位置；状态恢复原状，则要求内部发生过的工作不再影响随后可见的现象。第一条是功能正确性，第二条要另拿证据。
 
-### §4.1 异常处理不等于“异常没有发生”
+### §4.1 操作系统看见什么
 
-作者讨论两种处理真实异常的方法。其一，先创建子进程，让它执行会失败的访问，父进程随后观察相关缓存状态；其二，安装相应信号处理程序，避免每次都创建新进程，并在错误后继续执行测量。
+异常交付时，架构现场必须可解释。此前成功执行的工作可以留下；出错指令不能把受保护值作为一次合法读取交给用户。异常处理改变控制流，不负责替处理器逆转此前所有缓存、队列和共享资源的变化。
 
-这些机制不赋予正常读取内核数据的权限。它们只解决“完成一次暂态尝试后，谁来继续读出痕迹”的控制流问题。异常本身仍然按架构规则阻止非法 load 正常提交。
+### §4.2 事务的承诺又是什么
 
-### §4.2 抑制异常也不等于“什么都没留下”
+论文另讨论事务中止。在事务语义下，外部不应看见一笔已经提交的事务写集。这个约束仍然没有逐项承诺共享资源的等待时间。把没有提交、没有交付同一种异常、没有任何可观察差别写成同一命题，会误读实验。
 
-硬件事务内存允许一次事务失败后回到备用路径，不必把事务里的故障作为普通异常一路传给 OS。论文使用 Intel TSX 来降低恢复成本。但事务回滚保证的架构原子性，不要求把缓存状态恢复成进入事务前的每一个细节；因此发送端留下的缓存信号仍可能被接收端观察。
+### §4.3 为什么结论不只关乎缓存
 
-论文还讨论把非法访问放在错误预测的路径中：正常路径不走它，因而异常可被取消。但这里可能需要对分支预测器作专门安排，论文没有用它替代所有评测里的 TSX 方案。不能把“存在另一种构造”与“本表数据是在该构造上测的”混为一谈。
+同一处理器上的执行资源也会产生竞争。论文将其作为理解其他潜在观察面的例子，实际的定量结论仍来自文中给出的实验条件。不能因为作者讨论了一种可能性，就把它列为另一项已经验证的泄漏结果。
 
-### §4.3 为什么通道不局限于 cache
+<details><summary>读图题：若图 4 存在明显差异，而图 5 涉及的特权数据始终被隔离，这两份证据冲突吗？</summary>
 
-作者举出执行端口占用之类的可能状态：如果暂态指令根据秘密占用某个资源，另一段代码可以通过竞争延迟观察它。本文采用缓存通道，是实现选择；更深的安全问题是暂态信息能否进入任何持久、可观察的共享状态。
+不冲突。取消的合法计算也可能留下时间差。要把这个现象提升为越权结论，还需证明差异与本不该提供给用户的数据有关。论文后面“某些核心上玩具实验成立而完整结论未复现”的观察正好检验这一区分。
 
-## §5 完整攻击的关键条件与权衡
+</details>
 
-### §5.1 从读取到恢复：关注数据流而非照抄汇编
+## §5 读懂负结果与误差
 
-PDF 第 8 页 Listing 2 用 x86 汇编表达三件事：从一个用户无权限的映射加载字节，使用这个暂态值选择探测数组的一页，随后通过正常测量辨认哪一页变热。课堂已经按时间逐步推导了单比特版本，见中文译稿 48:00–58:00；这里补足论文特有的条件。
+### §5.1 异常在何时出现，数据在何时被允许使用
 
-在相关 load 执行时，地址转换与权限检查可以并行推进。CPU 可能已把后续微操作放入等待队列；秘密一到内部数据通路，依赖它的操作便可能执行。只要编码访问在异常撤销效果前留下缓存痕迹，架构回滚就不能抹去接收方将来能看到的全部信息。
-
-因此，应该说“无权限数据未被及时阻断”，而不是把内部过程武断画成“CPU 完全不查权限，直到退休才开始查”。论文并没有公开受影响芯片所有门级细节。
-
-发送端还要快：探测数组的地址转换若已在 TLB 中，某些机器上的成功率会更高。读取目标离核心的远近、前面指令拖延退休的程度、缓存和预取行为，都会影响是否赶得上暂态窗口。
+论文用翻译、权限与数据路径中可能存在的重叠解释差异。图中的先后依赖不等于公开的芯片布线图。至少分开记三件事：何时得知权限、何时允许后续操作使用数据、何时把错误正式交给程序。课堂用退休解释最后一个时刻，不能拿它代替前两个。
 
 ### §5.2 零值偏置与失败不能混为一谈
 
@@ -107,19 +201,13 @@ PDF 第 8 页 Listing 2 用 x86 汇编表达三件事：从一个用户无权限
 
 PDF 第 10 页给出的示例也要带上上下文：i5-6200U 使用异常处理的未优化版本，读到零的平均比例为 5.25%（标准差 4.15），简单重试后为 0.67%（标准差 1.47）；i7-8700K 的对应报告为 1.78%（标准差 3.07），使用 TSX 后降到 0.008%。这组“零值偏置”观察不应直接替代后面 §6.2 的端到端字节错误率。
 
-### §5.3 一字节一页号，还是一次只传一位
+### §5.3 一次传的信息量与端到端速率
 
-若一次传 $k$ 位，并把每个值编码为一个不同候选缓存位置，就有 $2^k$ 个候选需要辨认。传一个字节的通用方案需要 256 个候选位置；按 4096 字节跨度计，数组大小为 $256\times4096=1{,}048{,}576$ 字节，即 1 MiB。
+前者是表达能力，后者还取决于完成一次观察要做多少工作、有多少样本不确定、是否需要重做。只报一次事件能区分几种情况，无法推出每秒能够可靠确认多少字节。尤其要分清没有答案、给出了错误答案和碰巧答对这三类情况。
 
-更多位会减少发送次数，却增加接收扫描成本。论文发现通用方案几乎把时间都花在 Flush+Reload 上，因此评测采用单比特传输。进一步可只测代表一的候选：测到命中表示一，没有命中暂按零处理，配合重试降低误判。
+### §5.4 地址随机化不是权限检查
 
-代价是零值歧义更突出：普通数据中的一个 bit 大约有一半机会为零，而若一次编码多位，“所有位都为零”的比例可能更低。这是信号可靠性与测量开销的权衡，不是“一个 bit 信息少，所以一定慢”。
-
-### §5.4 地址随机化会增加工作，但不是权限检查
-
-论文分别讨论 direct map 的搜索和附录中的内核位置恢复，两者不可合并成一个随机化位数。正文的示例假设 direct map 搜索空间约 $2^{40}$ 字节，目标有至少 8 GB 物理内存，按 8 GB 跨度取候选，最坏约需 $2^{40}/2^{33}=128$ 次测试。这个计算依赖线性、连续映射等设定，不表示任意现代内核都只有 128 个可能布局。
-
-附录 A.2 使用特定内核构建的已知字符串与符号信息，给出另一个 6 位、64 个偏移的历史配置。它与正文 40 位 direct-map 空间是不同对象、不同前提。二者都说明地址隐蔽可被额外工作削弱，不能代替数据访问边界。
+正文的直接映射与附录里的特定内核位置不是同一随机变量，不能把两个示例的位数相加或互换。位置不确定让确认对象变难；访问控制要求即便位置已知，不该看到的内容仍受保护。一个合理的防御论证不能只靠对方缺少布局知识。
 
 ## §6 评测：把“可以泄漏”与“多快、多准”分开读
 
@@ -140,15 +228,53 @@ PDF 第 11 页表 1 列出实验室、云端和手机共 12 项配置。实验�
 
 原文写“LineageOS Android 14.1”容易误读：14.1 是这里记录的 LineageOS 版本，不应写成后来发布的 Android 14.1。论文的实验时间也决定了不能作这种跨年代解释。
 
-### §6.2 没在 L1、不缓存、不可缓存是三种情况
+<form class="rag-reel" id="which-kernel" tabindex="-1" aria-labelledby="which-kernel-title">
+<div class="rag-toolbar">
+<strong id="which-kernel-title">伴读表 1 · 同一台机器，为什么不能把容器结果直接写成 VM 结论？</strong>
+<button type="reset" class="btn">全图</button>
+<div class="rag-controls">
+<div class="rag-initial"><button type="button" disabled>上一步</button><label class="rag-action rag-start"><input type="radio" name="seek" value="start" />播放</label><label><input type="radio" name="seek" value="hold-1" />下一步</label></div>
+<div class="rag-keys" style="--at:0s"><button type="button" disabled>上一步</button><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-1" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-1" />继续</label><label><input type="radio" name="seek" value="hold-2" />下一步</label></div>
+<div class="rag-keys" style="--at:5s"><label><input type="radio" name="seek" value="hold-1" />上一步</label><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-2" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-2" />继续</label><label><input type="radio" name="seek" value="hold-3" />下一步</label></div>
+<div class="rag-keys" style="--at:10s"><label><input type="radio" name="seek" value="hold-2" />上一步</label><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-3" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-3" />继续</label><label><input type="radio" name="seek" value="hold-4" />下一步</label></div>
+<div class="rag-keys" style="--at:15s"><label><input type="radio" name="seek" value="hold-3" />上一步</label><label class="rag-action rag-again"><input type="radio" name="seek" value="again" />重播</label><label class="rag-action rag-repeat"><input type="radio" name="seek" value="repeat" />重播</label><button type="button" disabled>下一步</button></div>
+</div>
+</div>
+<div class="rag-frames">
+<div class="rag-overview">
+<figure class="diagram" id="which-kernel-full" title="全图 · 先把软件边界补上"><img src="assets/diagrams/which-kernel.svg" width="480" height="394" alt="示意图只画两种典型配置。具体实现还会有不同的地址转换和共享机制，论文又单独讨论了半虚拟化。" /></figure>
+<p><strong>先把软件边界补上</strong>示意图只画两种典型配置。具体实现还会有不同的地址转换和共享机制，论文又单独讨论了半虚拟化。</p>
+</div>
+<div class="rag-step" style="--at:0s">
+<figure class="diagram" id="which-kernel-1" title="1 / 4　只知共用硬件"><img src="assets/diagrams/which-kernel-1.svg" width="480" height="394" alt="仅凭两份应用都在同一台机器上，无法推出系统调用进入的是同一个内核，更不能直接确定任一地址空间的映射范围。" /></figure>
+<p><strong>只知共用硬件</strong>仅凭两份应用都在同一台机器上，无法推出系统调用进入的是同一个内核，更不能直接确定任一地址空间的映射范围。</p>
+</div>
+<div class="rag-step" style="--at:5s">
+<figure class="diagram" id="which-kernel-2" title="2 / 4　在一种部署里"><img src="assets/diagrams/which-kernel-2.svg" width="480" height="394" alt="两个容器里的进程都调用宿主内核。命名空间等隔离并不等于每个容器都启动了一份内核。作者在自己控制的环境中做了这类实验。" /></figure>
+<p><strong>在一种部署里</strong>两个容器里的进程都调用宿主内核。命名空间等隔离并不等于每个容器都启动了一份内核。作者在自己控制的环境中做了这类实验。</p>
+</div>
+<div class="rag-step" style="--at:10s">
+<figure class="diagram" id="which-kernel-3" title="3 / 4　换一种部署重新画"><img src="assets/diagrams/which-kernel-3.svg" width="480" height="394" alt="若两边各运行一台完整虚拟机，应用访问的是各自的客户内核。再下面还有虚拟机监控器和宿主资源的管理层。" /></figure>
+<p><strong>换一种部署重新画</strong>若两边各运行一台完整虚拟机，应用访问的是各自的客户内核。再下面还有虚拟机监控器和宿主资源的管理层。</p>
+</div>
+<div class="rag-step" style="--at:15s">
+<figure class="diagram" id="which-kernel-4" title="4 / 4　检验外推是否越界"><img src="assets/diagrams/which-kernel-4.svg" width="480" height="394" alt="观察到本客户内部的现象，不自动证明可以跨过客户与宿主的边界。读表时必须同时保留机器、运行模式、实际观测对象三个限定。" /></figure>
+<p><strong>检验外推是否越界</strong>观察到本客户内部的现象，不自动证明可以跨过客户与宿主的边界。读表时必须同时保留机器、运行模式、实际观测对象三个限定。</p>
+</div>
+</div>
+</form>
 
-PDF 第 12 页 §6.1.6 专门验证“目标必须在攻击者 L1”是否成立。作者把两个进程固定在不同物理核：刷出目标，再只让另一个核重新读取。即使目标不在攻击者核心自己的 L1，仍能在较低速率下恢复。因此“L1 命中有利”不能改写成“L1 命中是必要条件”。
+### §6.2 没在本核 L1、未缓存、不可缓存是三种情况
 
-**Uncached** 是目标数据此时没有缓存副本；**uncacheable** 是页面被标记为不按正常方式缓存。这两个词并不等价。后者的实验还有额外条件：若攻击者能在同一核心触发对目标地址的合法读取，例如通过系统调用，作者观察到某些不可缓存页也能泄漏。他们怀疑与 line fill buffer 有关，但明确留下进一步研究。
+PDF 第 12 页 §6.1.6 专门验证“目标必须在攻击者 L1”是否成立。作者用跨物理核对照说明，即使目标不在本核的 L1，仍观察到较低速率下的结果。因此“L1 命中有利”不能改写成“L1 命中是必要条件”。
+
+**Uncached** 指当时没有缓存副本；**uncacheable** 指内存区域的缓存策略。瞬时状态与页面属性并不等价。原文报告了一种附带额外前提的不可缓存页现象，提出 line fill buffer 可能参与，明确把原因留作后续研究。没有足够证据把这一猜想改写成已验证的电路设计。
 
 论文还限定，这一观察不意味着 memory-mapped I/O 区域也可同样操作；原文在第 13 页说明该方式不适用于其所述 MMIO 区域。不能把“普通未缓存 DRAM”“设置内存类型的不可缓存页”“设备寄存器”合成一个类别。
 
-### §6.3 吞吐与错误率：必须连条件一起引用
+<span id="paired-results" tabindex="-1"></span>
+
+### §6.3 吞吐与错误率：要保留配对条件
 
 §6.2 使用已知内核数据，才能同时计算恢复速度与字节错误率。该节说明使用 Flush+Reload 通道和 Intel TSX 异常抑制；i7-8700K 的描述明确给出 10 次、每次 10 秒的运行。下面按原文保留 **KB/s、B/s** 写法；它没有在此澄清 KB 的十进制或二进制口径，不能擅自换成 KiB/s。
 
@@ -164,6 +290,42 @@ PDF 第 12 页 §6.1.6 专门验证“目标必须在攻击者 L1”是否成立
 
 “最高速度”与“最低错误率”不一定来自同一轮；表中没有将两者包装成一个可同时保证的配置。尤其不能拿 582 KB/s 去描述冷内存扫描，也不能忽略 Xeon 快版本超过 10% 的错误率。
 
+<form class="rag-reel" id="keep-pairs" tabindex="-1" aria-labelledby="keep-pairs-title">
+<div class="rag-toolbar">
+<strong id="keep-pairs-title">伴读 §6.2 · 两个都真实的极值，能拼成一台机器的表现吗？</strong>
+<button type="reset" class="btn">全图</button>
+<div class="rag-controls">
+<div class="rag-initial"><button type="button" disabled>上一步</button><label class="rag-action rag-start"><input type="radio" name="seek" value="start" />播放</label><label><input type="radio" name="seek" value="hold-1" />下一步</label></div>
+<div class="rag-keys" style="--at:0s"><button type="button" disabled>上一步</button><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-1" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-1" />继续</label><label><input type="radio" name="seek" value="hold-2" />下一步</label></div>
+<div class="rag-keys" style="--at:5s"><label><input type="radio" name="seek" value="hold-1" />上一步</label><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-2" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-2" />继续</label><label><input type="radio" name="seek" value="hold-3" />下一步</label></div>
+<div class="rag-keys" style="--at:10s"><label><input type="radio" name="seek" value="hold-2" />上一步</label><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-3" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-3" />继续</label><label><input type="radio" name="seek" value="hold-4" />下一步</label></div>
+<div class="rag-keys" style="--at:15s"><label><input type="radio" name="seek" value="hold-3" />上一步</label><label class="rag-action rag-again"><input type="radio" name="seek" value="again" />重播</label><label class="rag-action rag-repeat"><input type="radio" name="seek" value="repeat" />重播</label><button type="button" disabled>下一步</button></div>
+</div>
+</div>
+<div class="rag-frames">
+<div class="rag-overview">
+<figure class="diagram" id="keep-pairs-full" title="全图 · 编者反例，与论文机型无关"><img src="assets/diagrams/keep-pairs.svg" width="480" height="365" alt="蓝条单位是每秒完成的任务数，红条单位是百分比。两种颜色各有自己的刻度，只在同色之间比较。" /></figure>
+<p><strong>编者反例，与论文机型无关</strong>蓝条单位是每秒完成的任务数，红条单位是百分比。两种颜色各有自己的刻度，只在同色之间比较。</p>
+</div>
+<div class="rag-step" style="--at:0s">
+<figure class="diagram" id="keep-pairs-1" title="1 / 4　先读一个指标"><img src="assets/diagrams/keep-pairs-1.svg" width="480" height="365" alt="甲完成 80 项，乙完成 40 项。若只摘录最高吞吐，会抄下甲的数据。" /></figure>
+<p><strong>先读一个指标</strong>甲完成 80 项，乙完成 40 项。若只摘录最高吞吐，会抄下甲的数据。</p>
+</div>
+<div class="rag-step" style="--at:5s">
+<figure class="diagram" id="keep-pairs-2" title="2 / 4　加上每轮的错误率"><img src="assets/diagrams/keep-pairs-2.svg" width="480" height="365" alt="甲有 8% 的错误，乙只有 1%。最低错误率来自另一轮。" /></figure>
+<p><strong>加上每轮的错误率</strong>甲有 8% 的错误，乙只有 1%。最低错误率来自另一轮。</p>
+</div>
+<div class="rag-step" style="--at:10s">
+<figure class="diagram" id="keep-pairs-3" title="3 / 4　试着拼在一起"><img src="assets/diagrams/keep-pairs-3.svg" width="480" height="365" alt="写成“每秒 80 项且错误率仅 1%”就虚构出了一次更好的测量。分别达成两个极值不能推出同时达成。" /></figure>
+<p><strong>试着拼在一起</strong>写成“每秒 80 项且错误率仅 1%”就虚构出了一次更好的测量。分别达成两个极值不能推出同时达成。</p>
+</div>
+<div class="rag-step" style="--at:15s">
+<figure class="diagram" id="keep-pairs-4" title="4 / 4　保留每次观测的配对"><img src="assets/diagrams/keep-pairs-4.svg" width="480" height="365" alt="有每轮配对才可以讨论联合表现；只有分列统计，就按原文分别报告。在论文中还必须连同机型、缓存层次和单位一起保留。" /></figure>
+<p><strong>保留每次观测的配对</strong>有每轮配对才可以讨论联合表现；只有分列统计，就按原文分别报告。在论文中还必须连同机型、缓存层次和单位一起保留。</p>
+</div>
+</div>
+</form>
+
 该 PDF 的导言和结论仍写 3.2–503 KB/s／最高 503 KB/s，而 §6.2 出现最高 582 KB/s。这是**同一快照内部的口径不一致**，不是本页测量得出的修正。引用性能时应定位到具体小节与条件，不能悄悄统一成一个“论文速度”。
 
 ### §6.4 未复现的机器说明什么
@@ -173,6 +335,8 @@ PDF 第 12 页 §6.1.6 专门验证“目标必须在攻击者 L1”是否成立
 PDF 第 13 页存在一句 AMD 描述的双重否定笔误。结合前后明确的“未能在 AMD 上复现”和“实现差异可能阻断数据”讨论，应理解为转述 AMD 当时声明其处理器不受这项 Meltdown 影响，而不是反向读成所有 AMD 都受影响。
 
 还要区分两种实验：无权限内核读取失败，不代表所有乱序执行的缓存副作用都消失。作者说明第 3 节玩具实验在这些平台上仍可工作。这再次证明“有暂态痕迹”与“能读取受保护秘密”需要分开验证。
+
+<span id="mitigation" tabindex="-1"></span>
 
 ## §7 防御：撤映射、阻传播，以及残余边界
 
@@ -196,13 +360,19 @@ KAISER 原本为妨碍针对 KASLR 的侧信道而提出：用户态页表尽量
 
 课堂后来讨论“不给无权限暂态操作提供真实数据”，属于理解修复目标的另一种抽象说法。无论具体如何实现，重要的是在秘密影响可观察微架构状态以前阻止传播，同时保留正确的异常语义。
 
+<details><summary>读图题：一份补丁仅在内核运行时去掉用户映射，能据此判定它等价于 KPTI 吗？</summary>
+
+不能。先在时间线上圈出不可信代码运行的区间，只检查该区间的活动页表根。若那时广泛的内核映射仍在，这份补丁就没有移除文章讨论的映射前提。还得单独检查必须保留的过渡代码和数据，而非只数有几张表。可对照[拆表前后的两列图](#/c/mit-6.s081-2020/lec/lec22?v=notes&section=remove-mapping)。
+
+</details>
+
 ## §8 附录：能恢复部分字节与能定位目标不是一回事
 
 附录 A.1 在 PDF 第 17–18 页说明两份转储：Ubuntu 16.10、Linux 4.8.0、i7-6700K 上的 HTTP 数据，以及同机 Firefox 56 密码管理器相关内容。第 18 页 Listing 3／4 的右侧是可读字符，左侧是恢复的字节；`XX` 表示本轮通道没有给出结果。它不是零字节，也不是原始数据的掩码格式。
 
 这些转储展示了部分敏感信息足以产生实际影响，也暴露了读取不连续、需要重试的局限。单凭几段可读文字，不能推导整块内存已被无误转储。
 
-附录 A.2 讨论从已知内核构建定位特定进程的端到端示范：先恢复必要的布局信息，再利用内核进程结构找到目标，最后借助其页表解释目标虚拟页。它把“读某个地址的原语”与“找到有价值的数据”之间的空隙补起来，但依赖具体内核二进制／符号和结构布局。本文只解释这条论证链，没有复现或执行相关程序。
+附录 A.2 对特定内核构建又作了一组端到端演示。它使用的额外布局知识本身就是证据条件。即便在受控实验中可以辨认一些字节，也不能因此宣称在未知版本上能够自动辨认它们属于哪个对象。
 
 研究人员在受控条件下证明了可用性，不等于论文记录了真实恶意攻击事件；课堂的泛化猜测也不能代替事件证据。
 
@@ -217,7 +387,7 @@ KAISER 原本为妨碍针对 KASLR 的侧信道而提出：用户态页表尽量
 3. **实用性证据：** 在明确硬件、缓存位置、恢复方式下测了吞吐与错误率。
 4. **外推边界：** 某个配置成功，不能保证所有处理器、所有虚拟化方式、所有缓存状态都一样。
 
-课堂机制逐步讲解见[中文译稿](#/c/mit-6.s081-2020/lec/lec22?v=draft) 12:00–58:00；如何从这些证据提炼隔离不变量，见[课程笔记](#/c/mit-6.s081-2020/lec/lec22?v=notes)。
+课堂的推测、退休与异常见[12:00 起的普通条件例子](#/c/mit-6.s081-2020/lec/lec22?v=draft&section=t0720)，硬件修复见[70:45 的权限批注](#/c/mit-6.s081-2020/lec/lec22?v=draft&section=s4245)；如何从这些证据提炼隔离不变量，见[课程笔记](#/c/mit-6.s081-2020/lec/lec22?v=notes)。
 
 ## 来源、许可与原页核对
 

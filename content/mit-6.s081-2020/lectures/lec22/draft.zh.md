@@ -1,44 +1,99 @@
 ---
 source: MIT 6.S081 Fall 2020 LEC22 英文自动字幕；官方课堂提纲用于校对术语
 video: 6.S081 Fall 2020 Lecture 22 Meltdown · 90:47
-license: 未确认视频全文翻译许可；以下为自主中文译述
-status: 30 个连续语义窗口，覆盖全部 2435 条字幕；未逐句听音，微架构推测与编者校订另行标明
+license: MIT 6.S081 Fall 2020 课程团队与原讲者；录像画面按授权仅供个人非商业学习，保留原权利归属。译述与读图说明为中文整理。
+status: 据英文自动字幕按原序整理 30 个时段，保留演示、提问与校注。原片时码标识取样秒，不是首次出现时间；未逐句听音。
 ---
 
 # 第 22 讲 · Meltdown 中文译述
 
-## 00:00–03:00｜页表隔离为什么还值得怀疑
+**一条读取最终产生了正确的权限异常。** 如果它在被取消以前就做过一些事，谁能保证那些事也一起消失了？跟着 Robert Morris 从一页条件语句读到两幅缓存图，再回到第 6 讲学过的页表切换。
+
+<style>
+main > .max-w-prose:has(.rag-ppt) {max-width:54rem}
+.reading .rag-ppt {border:0; border-radius:0; background:none; color:rgb(var(--ink-2))}
+.rag-ppt .slide-copy {padding:0; font-size:.9em; line-height:1.75}
+.rag-pair header {line-height:1.45; color:rgb(var(--ink)); overflow-wrap:anywhere}
+.rag-pair header > div {display:flex; align-items:center; flex-wrap:wrap; gap:0 .9rem; min-height:2.5rem; font-size:14px; color:rgb(var(--ink-2))}
+.reading .rag-pair .study-figure {margin:0}
+.reading .rag-pair .figure-open img {width:100%; height:auto; max-height:none; border:1px solid rgb(var(--line)); border-radius:6px}
+.rag-pair .figure-open:focus-visible {outline:2px solid rgb(var(--course)); outline-offset:3px}
+.rag-pair .figure-canvas {min-height:min(92dvh, 42rem)}
+.rag-pair .figure-canvas [aria-live="polite"] {max-height:min(18dvh, 10rem); overflow-y:auto; overscroll-behavior:contain}
+.rag-pair .figure-open > span, .rag-pair header:has(.figure-open) > span {display:none}
+.rag-pair header:has(.figure-open) > div::after {content:"点图放大"; margin-left:auto; color:rgb(var(--course))}
+.reading .rag-pair > div,
+.reading .rag-ppt .slide-copy > :not(.rag-pair) {margin-block:0; padding:.45em 1em; border-inline-start:3px solid rgb(var(--course) / .6); background:rgb(var(--course) / .05)}
+.reading .rag-pair > div {padding-top:.75em}
+.reading .rag-pair h4 {color:rgb(var(--ink)); font-size:1.04em; text-wrap:pretty}
+.reading .rag-pair :is(p,ul):last-child {margin-bottom:0}
+.reading .rag-ppt .text-sm {line-height:1.7}
+.reading .rag-ppt, .reading .lecture-point {scroll-margin-top:4.5rem}
+.reading .lecture-point {display:block; height:0}
+.reading .rag-pair .figure-open {display:block; width:100%}
+.reading .rag-pair header:has(img[src^="assets/screen.local/"],img[src^="assets/slides.local/"]) .study-figure {display:none}
+.reading .rag-pair header:has(img[src^="assets/screen.local/"],img[src^="assets/slides.local/"]) > div::after {content:""}
+.reading .rag-pair header > div a {min-height:2.5rem;display:inline-flex;align-items:center}
+.reading .rag-pair code {overflow-wrap:anywhere}
+.reading .rag-pair > div p {margin-top:.4em}
+.reading .rag-pair summary {cursor:pointer;color:rgb(var(--course))}
+</style>
+
+## 用户态看不见结果，隔离就成立了吗？
+
+<span class="lecture-point" id="t0000" tabindex="-1"></span>
+
+### <a class="recording-time" href="https://youtu.be/WpKVr3p5rjE?t=0" title="从 00:00 打开原片（新标签页，原站可能有声音）">00:00</a>–03:00　页表隔离为什么还值得怀疑
 
 操作系统的安全并不是第一次出现在课程里。此前讨论用户态与监督态、页表、系统调用参数检查，都是为了建立隔离：用户程序不能读取内核中的秘密，也不能随意读取其他用户的进程。内核既依赖硬件限制访问，也需要谨慎处理用户传来的地址，避免自己成为越权访问的帮手。
+
+<section class="lecture-slide rag-ppt" id="s0024" aria-labelledby="s0024-title" tabindex="-1">
+<div class="slide-copy">
+<div class="rag-pair">
+<header>
+<figure class="diagram" id="s0024-original" title="课堂板书 00:24 · 先问上一章没有回答的问题"><img src="assets/screen.local/s081-22-s0024.webp" width="1079" height="198" alt="课堂板书 00:24：白板上是课程号和 Meltdown。" /></figure>
+<div><span>课堂板书</span><a class="recording-time" href="https://youtu.be/WpKVr3p5rjE?t=24" title="从 00:24 打开原片（新标签页，原站可能有声音）" aria-label="从 00:24 打开原片（新标签页，原站可能有声音）"><time>00:24</time></a></div></header>
+<div>
+<h4 id="s0024-title">先问上一章没有回答的问题</h4>
+<p>白板上是课程号和 <code>Meltdown</code>。此前用页表解释的是一次操作最终被允许还是被拒绝；今天要追问的是，拒绝返回以前发生过的工作还能不能被人察觉。</p>
+</div>
+</div>
+</div>
+</section>
 
 Robert 从这个熟悉的基础引入 Meltdown：只学习保护机制的正常工作方式还不够，还应看它们如何失效。2018 年初公开的这个攻击尤其令人不安，因为它挑战的不是某个系统调用里漏了一次检查，而是“正确设置页表就能保证用户／内核隔离”这一基本信念。
 
 攻击属于微架构攻击。这里的“微架构”指处理器内部的实现细节，而不是程序员从指令手册看到的抽象规则。许多细节没有完整公开，研究人员通过实验和推断了解它们，再把这些隐藏行为组合起来。讲者以录课时的认识说明，Meltdown 本身已有有效修复；更令人担心的是，是否还存在一长串同类问题。这也是这篇论文值得放进操作系统课程的原因。
 
-## 03:00–06:00｜先看一个看起来必然失败的程序
+<span class="lecture-point" id="t0180" tabindex="-1"></span>
 
-假设攻击者已经能在目标机器上运行普通用户程序，例如有一个分时系统账户，或者购买了托管服务。机器里还有不属于他的秘密，可能位于内核，也可能属于其他进程。攻击者没有直接读取这些秘密的权限。
+### <a class="recording-time" href="https://youtu.be/WpKVr3p5rjE?t=180" title="从 03:00 打开原片（新标签页，原站可能有声音）">03:00</a>–06:00　先看一个看起来必然失败的程序
 
-讲者给出一个 C 与汇编混合风格的教学片段。`r1`、`r2`、`r3` 表示寄存器，`buf` 是攻击者自己合法拥有的用户内存。它表达的是以下数据依赖：
+先限定场景：讲者假定一个分时系统允许普通用户在本机运行程序。这个程序可以读自己的数据，却没有读取其他用户或内核数据的权限。这不是只向一台陌生服务器发出一次请求的场景。
 
-```text
-用户缓冲区 buf：8192 字节
-r1 ← 希望观察的内核虚拟地址
-r2 ← 该地址中的数据
-r2 ← r2 的最低一位
-r2 ← r2 × 4096
-r3 ← buf[r2]
-```
+Robert 把一页带行号的教学片段放在镜头下。纸上用 `r1`、`r2`、`r3` 表示寄存器。先不要把它看成一段能够顺利执行到底的 C 程序。按之前学过的规则，其中一条读取就应该失败，那么讨论它后面的语句还有什么意义？
 
-最低位只有两种值，因此最后一次读取只可能落在 `buf[0]` 或 `buf[4096]`。这一次只试图观察一个 bit，并不是一次恢复整个寄存器。
+<section class="lecture-slide rag-ppt" id="s0195" aria-labelledby="s0195-title" tabindex="-1">
+<div class="slide-copy">
+<div class="rag-pair">
+<header>
+<figure class="diagram" id="s0195-original" title="课堂纸稿 · 题头 03:15 · 开场摆到镜头下的是纸上的问题，不是一次运行结果"><img src="assets/screen.local/s081-22-s0195.webp" width="622" height="103" alt="课堂纸稿 · 题头 03:15：标题把这一页称为核心例子。" /></figure>
+<div><span>课堂纸稿 · 题头</span><a class="recording-time" href="https://youtu.be/WpKVr3p5rjE?t=195" title="从 03:15 打开原片（新标签页，原站可能有声音）" aria-label="从 03:15 打开原片（新标签页，原站可能有声音）"><time>03:15</time></a></div></header>
+<div>
+<h4 id="s0195-title">开场摆到镜头下的是纸上的问题，不是一次运行结果</h4>
+<p>标题把这一页称为核心例子。读它先回到已学过的权限规则：一条指令如果必须报错，用户程序能指望哪一样结果正式保留下来？这张纸不能充当一次机器测试。</p>
+</div>
+</div>
+</div>
+</section>
 
-![原片05:00：单比特编码的课堂片段](assets/classroom-300s.jpg)
+错误来自特权边界。课程用 RISC-V 的 `PTE_U` 来提醒大家用户访问资格如何表示；这不是在给 x86 页表位起正式名称，更不是说论文的测试对象就是本课的 xv6。
 
-*原片 05:00，已实际查看：纸上第 4 行 `r2 & 1` 提取最低位，第 5 行乘以 4096，第 6 行用它选择用户缓冲区位置。保留原帧，未裁剪。*
+现在把手册和真实处理器分开看。手册告诉我们这次访问不会合法地返回一个值，却未必完整说明在异常正式出现以前，处理器内部会做多少工作。后半讲的实验正是用来检查这两类结论能不能画等号。
 
-首先需要回答的却是：用户程序怎么可能执行第二步？大家已有的页表知识告诉我们，它应当失败。内核地址对应的页表项不允许用户访问；CPU 查到权限不匹配后，应当产生 page fault。讲者借用本课程 RISC-V 的 `PTE_U` 名称说明这个权限边界，但论文主要讨论的处理器是 x86，不能把这个名称当成 x86 页表位的正式写法。
+<span class="lecture-point" id="t0360" tabindex="-1"></span>
 
-## 06:00–09:00｜映射存在和允许访问是两回事
+### <a class="recording-time" href="https://youtu.be/WpKVr3p5rjE?t=360" title="从 06:00 打开原片（新标签页，原站可能有声音）">06:00</a>–09:00　映射存在和允许访问是两回事
 
 如果在片段后面加一条打印寄存器的语句，会发生什么？程序会在访问内核地址时异常，根本不会正常走到打印位置。所以 Meltdown 并不是“普通 load 已经可以合法返回内核数据”。问题在于，这串最终会失败的指令，仍然能够留下可利用的信息。
 
@@ -50,27 +105,63 @@ r3 ← buf[r2]
 
 > 编者校订：此处关于切换页表会清缓存的讨论，主要应理解为 TLB／地址转换管理成本；不能概括成所有处理器每次换页表都清空全部数据缓存。后面的缓存图也是教学简化。
 
-## 09:00–12:00｜为什么知道内核地址不是可靠防线
+<span class="lecture-point" id="t0540" tabindex="-1"></span>
+
+### <a class="recording-time" href="https://youtu.be/WpKVr3p5rjE?t=540" title="从 09:00 打开原片（新标签页，原站可能有声音）">09:00</a>–12:00　为什么知道内核地址不是可靠防线
 
 Robert 继续解释共用页表：系统调用一进入监督态，同一组内核页表项立刻可用；操作系统过去广泛采用这种方式，也符合当时硬件接口鼓励的设计。移除用户页表中的内核映射，恰好会成为后面讨论的修复方法。
 
 **学生问：攻击者必须知道自己想读的地址吧？** 是的，这确实是额外工作。攻击者拿到的必须是相应内核虚拟地址，不能只说“我要找密码”就自动知道位置。
 
-但讲者提醒，不应把“地址难找”当作完整的安全论证。高价值秘密可能值得攻击者花几个月研究。他可以检查内核源码和编译结果，在自己的机器上增加诊断输出，了解数据结构的位置；也可能反复扫描候选地址，寻找有意义的数据。防御设计不能只依赖对方没有耐心。
+但讲者提醒，不应把“地址难找”当作完整的安全论证。研究者可以掌握特定软件版本的布局知识，秘密本身的价值也会改变对方愿意付出的代价。权限机制必须能在地址已经公开的条件下独立成立。
 
 内核并非没有意识到这个问题。为增加猜地址的难度，系统早已使用内核地址空间布局随机化 KASLR：在不同启动中改变内核的位置。它出现得比 Meltdown 更早，本来就是为了妨碍其他依赖地址的攻击。接下来讨论机制时，课堂暂时假定攻击者知道、能够猜中，或能通过搜索得到一个有价值的地址。
 
-## 12:00–15:00｜转向处理器内部：条件尚未算完时怎么办
+## 一个本来不该报错的程序
+
+<span class="lecture-point" id="t0720" tabindex="-1"></span>
+
+### <a class="recording-time" href="https://youtu.be/WpKVr3p5rjE?t=720" title="从 12:00 打开原片（新标签页，原站可能有声音）">12:00</a>–15:00　转向处理器内部：条件尚未算完时怎么办
+
+<section class="lecture-slide rag-ppt" id="s0737" aria-labelledby="s0737-title" tabindex="-1">
+<div class="slide-copy">
+<div class="rag-pair">
+<header>
+<figure class="diagram" id="s0737-original" title="课堂板书 12:17 · 页表权限和地址随机化各自负责什么"><img src="assets/screen.local/s081-22-s0737.webp" width="420" height="218" alt="课堂板书 12:17：上一页右侧新写的 KASLR，回答的是内核放在什么位置；访问者是否有权使用那里的数据，仍要由隔离机制回答。" /></figure>
+<div><span>课堂板书</span><a class="recording-time" href="https://youtu.be/WpKVr3p5rjE?t=737" title="从 12:17 打开原片（新标签页，原站可能有声音）" aria-label="从 12:17 打开原片（新标签页，原站可能有声音）"><time>12:17</time></a></div></header>
+<div>
+<h4 id="s0737-title">页表权限和地址随机化各自负责什么</h4>
+<p>上一页右侧新写的 <code>KASLR</code>，回答的是内核放在什么位置；访问者是否有权使用那里的数据，仍要由隔离机制回答。讲者接下来换纸，暂时把安全问题放到一边。</p>
+</div>
+</div>
+</div>
+</section>
 
 如果 CPU 真像指令手册描述得那么简单，刚才的攻击没有意义：非法 load 触发异常，故事就结束了。要理解它为什么仍有效，需要两块背景：推测执行，以及缓存。Robert 先暂时放下安全，解释推测执行原本解决的性能问题。
 
 他构造一个普通程序：`r0` 保存一个可能有效、也可能尚未初始化的地址；内存中的变量 `valid` 说明该地址能否使用。程序先把 `valid` 读进 `r1`，只有它等于 1 才读取 `*r0`，然后对读出的数加一；否则走另一条路径，把结果设成零。
 
+<section class="lecture-slide rag-ppt" id="s0871" aria-labelledby="s0871-title" tabindex="-1">
+<div class="slide-copy">
+<div class="rag-pair">
+<header>
+<figure class="diagram" id="s0871-original" title="课堂纸稿 14:31 · 先看正常程序中的那条分支"><img src="assets/screen.local/s081-22-s0871.webp" width="862" height="374" alt="课堂纸稿 14:31：看第 1、2 行：r0 和 r1 扮演不同角色。" /></figure>
+<div><span>课堂纸稿</span><a class="recording-time" href="https://youtu.be/WpKVr3p5rjE?t=871" title="从 14:31 打开原片（新标签页，原站可能有声音）" aria-label="从 14:31 打开原片（新标签页，原站可能有声音）"><time>14:31</time></a></div></header>
+<div>
+<h4 id="s0871-title">先看正常程序中的那条分支</h4>
+<p>看第 1、2 行：<code>r0</code> 和 <code>r1</code> 扮演不同角色。前者已经保存一个地址，后者要从内存拿到 <code>valid</code>。只有后者表明有效，第 4 行才应该执行。</p>
+</div>
+</div>
+</div>
+</section>
+
 这里的条件检查在正常程序中完全合理。`valid=0` 时，程序根本不应该解引用 `r0`，即使 `r0` 是坏指针，也不应出错。困难是 `valid` 自己位于内存，CPU 可能很久以后才知道它的值。
 
 读这个例子时，要分别追踪条件、地址和数据：CPU 还不知道条件是否成立，不等于它不知道 `r0` 的内容；而知道一个地址，也不等于已经拿到那个地址所指的数据。这些独立的等待正是并行执行能够发挥作用的地方。
 
-## 15:00–18:00｜分支预测怎样填补访存等待
+<span class="lecture-point" id="t0900" tabindex="-1"></span>
+
+### <a class="recording-time" href="https://youtu.be/WpKVr3p5rjE?t=900" title="从 15:00 打开原片（新标签页，原站可能有声音）">15:00</a>–18:00　分支预测怎样填补访存等待
 
 若读取 `valid` 真要访问 DRAM，可能耗费几百个周期。讲者用约 2 GHz 的处理器作数量级示例：核心本来可以很快执行指令，却因为一项慢速内存请求而空等大量周期。这会严重浪费执行资源。
 
@@ -78,33 +169,123 @@ Robert 继续解释共用页表：系统调用一进入监督态，同一组内�
 
 假设它预测 `valid==1`，便可以在 `valid` 返回前发起 `*r0` 的读取。这个 load 得到数据后，还可以继续算加一，把后续依赖链向前推进。它此时不知道这些工作最终是否有用，但猜对时就提前完成了大量工作。
 
+<section class="lecture-slide rag-ppt" id="s1035" aria-labelledby="s1035-title" tabindex="-1">
+<div class="slide-copy">
+<div class="rag-pair">
+<header>
+<figure class="diagram" id="s1035-original" title="指读纸稿 17:15 · 红笔停在慢的那一步"><img src="assets/screen.local/s081-22-s1035.webp" width="1035" height="219" alt="指读纸稿 17:15：第 2 行右边特意注明 valid 在 RAM 里。" /></figure>
+<div><span>指读纸稿</span><a class="recording-time" href="https://youtu.be/WpKVr3p5rjE?t=1035" title="从 17:15 打开原片（新标签页，原站可能有声音）" aria-label="从 17:15 打开原片（新标签页，原站可能有声音）"><time>17:15</time></a></div></header>
+<div>
+<h4 id="s1035-title">红笔停在慢的那一步</h4>
+<p>第 2 行右边特意注明 <code>valid</code> 在 RAM 里。决定走哪条路的值还没有回来，而两条路各自要做的工作已经能在纸上列出。猜测只是为了填补这段等待。</p>
+</div>
+</div>
+</div>
+</section>
+
 等 `valid` 真正从内存返回，CPU 再核对预测。如果猜对，已经完成的计算可以继续使用；如果猜错，就必须撤销错误路径的效果，转到正确分支。核心思想是把“已经做了工作”与“这项工作已经成为程序的正式结果”分开。
 
-## 18:00–21:00｜撤销推测需要保留什么状态
+<span class="lecture-point" id="t1080" tabindex="-1"></span>
+
+### <a class="recording-time" href="https://youtu.be/WpKVr3p5rjE?t=1080" title="从 18:00 打开原片（新标签页，原站可能有声音）">18:00</a>–21:00　撤销推测需要保留什么状态
 
 当 `valid=0`，原先沿 `valid=1` 路径执行的读取和加一都不应成为正式结果。CPU 会取消它们对寄存器的修改，并从正确分支重新开始。从普通程序的最终行为看，应该像从未走错一样。
 
 Robert 用“影子寄存器”解释这个机制：推测阶段写入的是暂时的寄存器状态，成功后才成为正式结果；失败则丢弃这些暂态值。因而 `r2`、`r3` 赋值可以被撤销。这是帮助理解提交与回滚的模型，不是在公开某款处理器的全部电路设计。
 
+<section class="lecture-slide rag-ppt" id="s1155" aria-labelledby="s1155-title" tabindex="-1">
+<div class="slide-copy">
+<div class="rag-pair">
+<header>
+<figure class="diagram" id="s1155-original" title="课堂板书 19:15 · 先在空白处写出 speculation"><img src="assets/screen.local/s081-22-s1155.webp" width="937" height="457" alt="课堂板书 19:15：左边的八行没有改。" /></figure>
+<div><span>课堂板书</span><a class="recording-time" href="https://youtu.be/WpKVr3p5rjE?t=1155" title="从 19:15 打开原片（新标签页，原站可能有声音）" aria-label="从 19:15 打开原片（新标签页，原站可能有声音）"><time>19:15</time></a></div></header>
+<div>
+<h4 id="s1155-title">先在空白处写出 speculation</h4>
+<p>左边的八行没有改。右边新写的词解释了为什么机器内部可能已经开始读对象，而程序还没有得到执行该分支的许可。分支预测的“开始算”和指令语义的“算数”是两回事。</p>
+</div>
+</div>
+</div>
+</section>
+
 讲者特别强调，支持这些动作的硬件非常复杂，很多实现细节并不公开。围绕 Meltdown 的解释中，有一部分是通过外部现象推测 CPU 内部发生了什么。不能把每一句“可能这样实现”都改写成已被厂商确认的事实。
 
 接下来把问题推进一步：如果 CPU 提前执行 `*r0` 时，`r0` 恰好是无效指针，该怎么办？普通指针有效时，处理器可以先读取数据；但坏指针所导致的异常不能像一个普通计算结果那样不加判断就暴露出来。否则预测错误也会让本来正确的程序崩溃。
 
-## 21:00–24:00｜异常为什么也必须等到正确时刻
+<section class="lecture-slide rag-ppt" id="s1245" aria-labelledby="s1245-title" tabindex="-1">
+<div class="slide-copy">
+<div class="rag-pair">
+<header>
+<figure class="diagram" id="s1245-original" title="指读纸稿 20:45 · 如果这个地址一开始就无效呢？"><img src="assets/screen.local/s081-22-s1245.webp" width="1024" height="101" alt="指读纸稿 20:45：笔尖折回第 1 行的 r0。" /></figure>
+<div><span>指读纸稿</span><a class="recording-time" href="https://youtu.be/WpKVr3p5rjE?t=1245" title="从 20:45 打开原片（新标签页，原站可能有声音）" aria-label="从 20:45 打开原片（新标签页，原站可能有声音）"><time>20:45</time></a></div></header>
+<div>
+<h4 id="s1245-title">如果这个地址一开始就无效呢？</h4>
+<p>笔尖折回第 1 行的 <code>r0</code>。这次把条件设为假来读：即使地址无效，正确路径也只要求把结果设成零。若提前报告异常，处理器自己猜错就会使正确程序失败。</p>
+</div>
+</div>
+</div>
+</section>
+
+<span class="lecture-point" id="t1260" tabindex="-1"></span>
+
+### <a class="recording-time" href="https://youtu.be/WpKVr3p5rjE?t=1260" title="从 21:00 打开原片（新标签页，原站可能有声音）">21:00</a>–24:00　异常为什么也必须等到正确时刻
 
 假如 `r0` 非法，但 `valid` 最后是零，那么解引用发生在一条本来不该走的路径上。CPU 必须抛弃它，不能对程序报告这个 page fault。只有 `valid=1`、这条读取确实属于正确执行路径时，才应报告异常。
+
+<section class="lecture-slide rag-ppt" id="s1275" aria-labelledby="s1275-title" tabindex="-1">
+<div class="slide-copy">
+<div class="rag-pair">
+<header>
+<figure class="diagram" id="s1275-original" title="指读纸稿 21:15 · 第 4 行的异常要不要报告"><img src="assets/screen.local/s081-22-s1275.webp" width="988" height="156" alt="指读纸稿 21:15：笔尖沿着 if 下方的读取移动。" /></figure>
+<div><span>指读纸稿</span><a class="recording-time" href="https://youtu.be/WpKVr3p5rjE?t=1275" title="从 21:15 打开原片（新标签页，原站可能有声音）" aria-label="从 21:15 打开原片（新标签页，原站可能有声音）"><time>21:15</time></a></div></header>
+<div>
+<h4 id="s1275-title">第 4 行的异常要不要报告</h4>
+<p>笔尖沿着 <code>if</code> 下方的读取移动。此处不是在判断坏地址能不能变成好地址，而是在判断这一次读取最终是否属于程序真正走过的路径。</p>
+</div>
+</div>
+</div>
+</section>
 
 这就引出了 retirement，即指令退休／提交。课堂的关键规则是：一条指令不仅要执行完，而且所有更早的指令也必须已经退休，它才可能正式提交。这样才能知道前面的分支没有把它排除，也没有更早的异常使后续执行失效。
 
 因此，执行单元已经尝试了一次内存访问，与操作系统真正收到异常之间，可能隔着相当长的时间。前面的 `valid` 读取还没结束，后面的非法访问就不能先改变程序可见的控制流。
 
+<section class="lecture-slide rag-ppt" id="s1425" aria-labelledby="s1425-title" tabindex="-1">
+<div class="slide-copy">
+<div class="rag-pair">
+<header>
+<figure class="diagram" id="s1425-original" title="课堂板书 23:45 · 第二个红字是 retired"><img src="assets/screen.local/s081-22-s1425.webp" width="1022" height="553" alt="课堂板书 23:45：把上面的 speculation 和下面的 retired 分开读。" /></figure>
+<div><span>课堂板书</span><a class="recording-time" href="https://youtu.be/WpKVr3p5rjE?t=1425" title="从 23:45 打开原片（新标签页，原站可能有声音）" aria-label="从 23:45 打开原片（新标签页，原站可能有声音）"><time>23:45</time></a></div></header>
+<div>
+<h4 id="s1425-title">第二个红字是 retired</h4>
+<p>把上面的 <code>speculation</code> 和下面的 <code>retired</code> 分开读。某项工作可以提前完成，却还没有资格改变正式状态；更早的分支或异常仍可能让它作废。</p>
+</div>
+</div>
+</div>
+</section>
+
 这不是为了让攻击有机可乘而额外发明的机制，而是为了让推测执行仍遵守程序语义。安全问题出现在另一个层面：**在异常正式报告以前，处理器是否已经把不该给出的值传给了后续计算，以及这些计算留下了什么。**
 
-## 24:00–27:00｜数据暂时流入寄存器，为什么仍可能危险
+<span class="lecture-point" id="t1440" tabindex="-1"></span>
+
+### <a class="recording-time" href="https://youtu.be/WpKVr3p5rjE?t=1440" title="从 24:00 打开原片（新标签页，原站可能有声音）">24:00</a>–27:00　数据暂时流入寄存器，为什么仍可能危险
 
 Robert 把“非法地址”进一步拆成两种：没有任何页表映射，以及有映射但当前用户没有权限。对于第一种，他明确没有给出完整内部行为解释；对第二种，受影响 Intel 处理器表现出关键现象：即便用户权限不允许，数据仍可能暂时流入内部寄存器，并被后续指令使用。
 
 在教学例子里，`*r0` 暂时进入 `r2`，随后加一产生 `r3`。等到这条 load 要退休时，CPU 报告权限异常，撤销相关寄存器结果。从最终寄存器状态看，用户并没有成功读到秘密。
+
+<section class="lecture-slide rag-ppt" id="s1515" aria-labelledby="s1515-title" tabindex="-1">
+<div class="slide-copy">
+<div class="rag-pair">
+<header>
+<figure class="diagram" id="s1515-original" title="指读纸稿 25:15 · 相邻两行里有一条真正的数据依赖"><img src="assets/screen.local/s081-22-s1515.webp" width="988" height="156" alt="指读纸稿 25:15：看第 4、5 行。" /></figure>
+<div><span>指读纸稿</span><a class="recording-time" href="https://youtu.be/WpKVr3p5rjE?t=1515" title="从 25:15 打开原片（新标签页，原站可能有声音）" aria-label="从 25:15 打开原片（新标签页，原站可能有声音）"><time>25:15</time></a></div></header>
+<div>
+<h4 id="s1515-title">相邻两行里有一条真正的数据依赖</h4>
+<p>看第 4、5 行。后一行的加法需要前一行的结果，乱序执行也不能忽略这条依赖。能否让后续运算过早接触不允许使用的值，正是学生接下来要确认的问题。</p>
+</div>
+</div>
+</div>
+</section>
 
 因此有两种不同的“先做再决定”：一是猜分支该往哪里走；二是在更早的操作还没有正式完成、异常结果尚未对程序生效时，继续执行后面的指令。Meltdown 真正需要的是后者所产生的暂态窗口，不一定需要一个写在攻击代码里的 `if`。
 
@@ -112,7 +293,9 @@ Robert 把“非法地址”进一步拆成两种：没有任何页表映射，�
 
 > 编者校订：不能由“异常在退休时交付”推出“权限位一定直到退休才开始检查”。论文 §5.1 描述地址转换与权限检查可并行发生；漏洞的核心是检查失败仍未及时阻断秘密向暂态依赖指令传播。
 
-## 27:00–30:00｜能否更早阻止不合法的数据传播
+<span class="lecture-point" id="t1620" tabindex="-1"></span>
+
+### <a class="recording-time" href="https://youtu.be/WpKVr3p5rjE?t=1620" title="从 27:00 打开原片（新标签页，原站可能有声音）">27:00</a>–30:00　能否更早阻止不合法的数据传播
 
 对前一个问题，Robert 补充：最终出现异常时，错误路径的寄存器修改已经撤销，异常处理看到的仍是符合指令语义的状态。
 
@@ -122,21 +305,83 @@ Robert 把“非法地址”进一步拆成两种：没有任何页表映射，�
 
 这段回答的重要性不是记住某个品牌永远安全，而是理解：**同样的指令集语义，可以由安全性质不同的微架构实现。** Robert 随后再次提醒，厂商公开的信息有限，关于检查究竟安排在哪一级、性能影响多大，课堂里包含推测。
 
-## 30:00–33:00｜架构正确不等于所有可观察行为都安全
+<section class="lecture-slide rag-ppt" id="s1785" aria-labelledby="s1785-title" tabindex="-1">
+<div class="slide-copy">
+<div class="rag-pair">
+<header>
+<figure class="diagram" id="s1785-original" title="答疑 · 纸稿 29:45 · 阻止数据传播不必改变这八行的正常含义"><img src="assets/screen.local/s081-22-s1785.webp" width="988" height="156" alt="答疑 · 纸稿 29:45：红笔再次指向读取。" /></figure>
+<div><span>答疑 · 纸稿</span><a class="recording-time" href="https://youtu.be/WpKVr3p5rjE?t=1785" title="从 29:45 打开原片（新标签页，原站可能有声音）" aria-label="从 29:45 打开原片（新标签页，原站可能有声音）"><time>29:45</time></a></div></header>
+<div>
+<h4 id="s1785-title">阻止数据传播不必改变这八行的正常含义</h4>
+<p>红笔再次指向读取。可以让程序仍在正确时刻收到异常，同时不把无权使用的真实值交给下一条运算。这是对实现的要求，不是在源码里再添一条分支。</p>
+</div>
+</div>
+</div>
+</section>
+
+## 时间为什么也算观察结果
+
+<span class="lecture-point" id="t1800" tabindex="-1"></span>
+
+### <a class="recording-time" href="https://youtu.be/WpKVr3p5rjE?t=1800" title="从 30:00 打开原片（新标签页，原站可能有声音）">30:00</a>–33:00　架构正确不等于所有可观察行为都安全
 
 讲者给两个词下定义。Architectural 指手册承诺给程序的行为，例如加法使用哪些寄存器、无权限访问会产生什么异常；microarchitectural 指内部怎样实现这些承诺，例如缓存、推测执行和暂时寄存器。
 
 优化的原始目标是透明：内部可以做非常复杂的事情，但程序计算出来的结果，应该与一台按指令顺序直接执行的简单机器一致。非法读取最终触发异常，并撤销不应存在的寄存器值，乍看已经实现这种透明性。
 
+<section class="lecture-slide rag-ppt" id="s1918" aria-labelledby="s1918-title" tabindex="-1">
+<div class="slide-copy">
+<div class="rag-pair">
+<header>
+<figure class="diagram" id="s1918-original" title="课堂板书 31:58 · 把四行红字分成两对"><img src="assets/screen.local/s081-22-s1918.webp" width="938" height="866" alt="课堂板书 31:58：上两行区分工作什么时候开始、什么时候成为正式结果。" /></figure>
+<div><span>课堂板书</span><a class="recording-time" href="https://youtu.be/WpKVr3p5rjE?t=1918" title="从 31:58 打开原片（新标签页，原站可能有声音）" aria-label="从 31:58 打开原片（新标签页，原站可能有声音）"><time>31:58</time></a></div></header>
+<div>
+<h4 id="s1918-title">把四行红字分成两对</h4>
+<p>上两行区分工作什么时候开始、什么时候成为正式结果。下两行区分对程序作出的承诺和芯片内部兑现承诺的方法。课堂绘制的影子寄存器属于后一层的解释。</p>
+</div>
+</div>
+</div>
+</section>
+
 Meltdown 恰好利用了这个“乍看”。架构层面不允许用户获得的值，曾经影响过微架构状态；如果这些状态还有别的观察方法，最终撤销寄存器就不够了。换句话说，安全边界不能只检查最后留在通用寄存器中的数。
 
 讲者接着转向第二块背景——缓存。缓存本来也被当作不会改变程序含义的优化，但它显著改变指令耗时。接下来的推导会把这种耗时差别变成读取隐藏状态的工具。
 
-## 33:00–36:00｜核心、L1、TLB 和更远的存储层
+<span class="lecture-point" id="t1980" tabindex="-1"></span>
+
+### <a class="recording-time" href="https://youtu.be/WpKVr3p5rjE?t=1980" title="从 33:00 打开原片（新标签页，原站可能有声音）">33:00</a>–36:00　核心、L1、TLB 和更远的存储层
 
 Robert 画出一幅简化缓存图。最上面是 core：解释指令、保存寄存器、执行加法和除法等操作的部分；load／store 则与内存系统交互。
 
+<section class="lecture-slide rag-ppt" id="s2025" aria-labelledby="s2025-title" tabindex="-1">
+<div class="slide-copy">
+<div class="rag-pair">
+<header>
+<figure class="diagram" id="s2025-original" title="课堂板书 33:45 · 新的图从核心开始"><img src="assets/screen.local/s081-22-s2025.webp" width="678" height="399" alt="课堂板书 33:45：CACHES 下面先圈出 CORE，把执行指令的一侧与向它供应数据的一侧分开。" /></figure>
+<div><span>课堂板书</span><a class="recording-time" href="https://youtu.be/WpKVr3p5rjE?t=2025" title="从 33:45 打开原片（新标签页，原站可能有声音）" aria-label="从 33:45 打开原片（新标签页，原站可能有声音）"><time>33:45</time></a></div></header>
+<div>
+<h4 id="s2025-title">新的图从核心开始</h4>
+<p><code>CACHES</code> 下面先圈出 <code>CORE</code>，把执行指令的一侧与向它供应数据的一侧分开。后面不断增加的栏目都在回答：核心等待一次访问时，什么信息可以更早得到？</p>
+</div>
+</div>
+</div>
+</section>
+
 靠近核心的是小而快的 L1 数据缓存。他以几十 KB、每行大约 64 字节说明数量级。板书把 L1 画成含虚拟地址、数据、权限的信息表，并用“可能包含从页表复制的权限”解释为什么缓存命中仍须受访问控制约束。命中时几周期就能得到数据。
+
+<section class="lecture-slide rag-ppt" id="s2115" aria-labelledby="s2115-title" tabindex="-1">
+<div class="slide-copy">
+<div class="rag-pair">
+<header>
+<figure class="diagram" id="s2115-original" title="课堂板书 35:15 · 一级缓存旁为什么还有一列权限"><img src="assets/screen.local/s081-22-s2115.webp" width="1154" height="579" alt="课堂板书 35:15：从左到右是 va、data、perms。" /></figure>
+<div><span>课堂板书</span><a class="recording-time" href="https://youtu.be/WpKVr3p5rjE?t=2115" title="从 35:15 打开原片（新标签页，原站可能有声音）" aria-label="从 35:15 打开原片（新标签页，原站可能有声音）"><time>35:15</time></a></div></header>
+<div>
+<h4 id="s2115-title">一级缓存旁为什么还有一列权限</h4>
+<p>从左到右是 <code>va</code>、<code>data</code>、<code>perms</code>。这是把查哪一项、取什么、能否使用并排写成一行的教学画法，不是从具体 CPU 上读出的缓存标签格式。</p>
+</div>
+</div>
+</div>
+</section>
 
 若在 L1 找不到，教学图接着经过 TLB：它缓存页表转换，帮助获得物理地址。TLB 本身未命中时，需要进一步读取页表；命中则有了查询更低层缓存和主存所需的物理地址。后面是更大的缓存，再后面才是 RAM。
 
@@ -144,13 +389,39 @@ Robert 画出一幅简化缓存图。最上面是 core：解释指令、保存�
 
 > 编者校订：现代 x86 L1 常用虚拟索引、物理标记，TLB 与 L1 查询可以并行。图中的 `VA | data | perms` 是课堂推演模型，不能据此认定实际 L1 完全按虚拟地址标记，或权限位必定存放在每条缓存行内。课后问答也补充了并行查询。
 
-## 36:00–39:00｜缓存中的内核数据与权限检查
+<span class="lecture-point" id="t2160" tabindex="-1"></span>
 
-![原片36:00：核心、L1和TLB简化板书](assets/classroom-2160s.jpg)
+### <a class="recording-time" href="https://youtu.be/WpKVr3p5rjE?t=2160" title="从 36:00 打开原片（新标签页，原站可能有声音）">36:00</a>–39:00　缓存中的内核数据与权限检查
 
-*原片 36:00，已实际查看：`CORE` 为核心，L1 被画作 `va | data | perms`，下方写出 TLB。这一帧尚未画完更低层缓存；权限与寻址栏是课堂解释模型，不是实际芯片结构规格。*
+<section class="lecture-slide rag-ppt" id="s2160" aria-labelledby="s2160-title" tabindex="-1">
+<div class="slide-copy">
+<div class="rag-pair">
+<header>
+<figure class="diagram" id="s2160-original" title="课堂板书 36:00 · 此时图刚画到 TLB"><img src="assets/screen.local/s081-22-s2160.webp" width="1149" height="677" alt="课堂板书 36:00：TLB 出现在 L1 的下面。" /></figure>
+<div><span>课堂板书</span><a class="recording-time" href="https://youtu.be/WpKVr3p5rjE?t=2160" title="从 36:00 打开原片（新标签页，原站可能有声音）" aria-label="从 36:00 打开原片（新标签页，原站可能有声音）"><time>36:00</time></a></div></header>
+<div>
+<h4 id="s2160-title">此时图刚画到 TLB</h4>
+<p><code>TLB</code> 出现在 <code>L1</code> 的下面。缓存翻译结果和缓存用户数据是两件事；这里的上下位置不能推出两次查询必须严格先后发生。</p>
+</div>
+</div>
+</div>
+</section>
 
 L1 未命中但更低层命中，会比 L1 慢；一直到 RAM 才找到数据，则慢得多。返回的数据会进入缓存，供后续访问使用。课堂给出的量级是：L1 几周期，L2 十几到几十周期，主存几百周期；2 GHz 时一个周期约半纳秒。这些是帮助理解的示例，不是论文所有机器共享的测量值。
+
+<section class="lecture-slide rag-ppt" id="s2205" aria-labelledby="s2205-title" tabindex="-1">
+<div class="slide-copy">
+<div class="rag-pair">
+<header>
+<figure class="diagram" id="s2205-original" title="课堂板书 36:45 · 画到 RAM，再沿原路看回来"><img src="assets/screen.local/s081-22-s2205.webp" width="1141" height="979" alt="课堂板书 36:45：下面的 L2 一行用 pa 表示物理地址，底下是 RAM。" /></figure>
+<div><span>课堂板书</span><a class="recording-time" href="https://youtu.be/WpKVr3p5rjE?t=2205" title="从 36:45 打开原片（新标签页，原站可能有声音）" aria-label="从 36:45 打开原片（新标签页，原站可能有声音）"><time>36:45</time></a></div></header>
+<div>
+<h4 id="s2205-title">画到 RAM，再沿原路看回来</h4>
+<p>下面的 <code>L2</code> 一行用 <code>pa</code> 表示物理地址，底下是 <code>RAM</code>。读延迟时从核心向外看，读数据返回时从下往上看。课堂省掉了某些机器还有的中间层。</p>
+</div>
+</div>
+</div>
+</section>
 
 缓存会同时保留不同来源的数据。例如系统调用执行过内核代码后，即使已经回到用户态，一些内核数据仍可能留在 CPU 缓存里。保持这些热数据，是重复系统调用能够更快的原因之一。
 
@@ -158,7 +429,23 @@ L1 未命中但更低层命中，会比 L1 慢；一直到 RAM 才找到数据�
 
 课堂也讨论了虚拟地址随页表切换而改变含义的问题，并以清缓存说明如何避免误用旧条目。但这里应沿用上一节的限定：真实系统可用物理标记、地址空间标识等方法管理缓存；“切页表必清 L1”不是对所有现代 CPU 都成立的结论。
 
-## 39:00–42:00｜时间让微架构不再透明
+<section class="lecture-slide rag-ppt" id="s2325" aria-labelledby="s2325-title" tabindex="-1">
+<div class="slide-copy">
+<div class="rag-pair">
+<header>
+<figure class="diagram" id="s2325-original" title="指读板书 38:45 · 同一串虚拟地址还能认作同一份数据吗？"><img src="assets/screen.local/s081-22-s2325.webp" width="1102" height="549" alt="指读板书 38:45：笔尖指出 va。" /></figure>
+<div><span>指读板书</span><a class="recording-time" href="https://youtu.be/WpKVr3p5rjE?t=2325" title="从 38:45 打开原片（新标签页，原站可能有声音）" aria-label="从 38:45 打开原片（新标签页，原站可能有声音）"><time>38:45</time></a></div></header>
+<div>
+<h4 id="s2325-title">同一串虚拟地址还能认作同一份数据吗？</h4>
+<p>笔尖指出 <code>va</code>。切换地址空间后，同一个虚拟地址可能翻译到不同物理页；反过来也可能有两个虚拟地址指向同一物理页。于是要分清如何辨认数据，和怎样作废旧翻译。</p>
+</div>
+</div>
+</div>
+</section>
+
+<span class="lecture-point" id="t2340" tabindex="-1"></span>
+
+### <a class="recording-time" href="https://youtu.be/WpKVr3p5rjE?t=2340" title="从 39:00 打开原片（新标签页，原站可能有声音）">39:00</a>–42:00　时间让微架构不再透明
 
 Robert 指出，性能优化不可能在所有意义上透明，因为它的目的本来就是改变时间。如果有缓存和没有缓存完全无法区分，那它就没有带来速度收益。类似地，只要计时够精细，一次 load 很快返回，便暗示数据很可能已缓存；等待很久则暗示它要从更远处取得。
 
@@ -168,78 +455,155 @@ Robert 指出，性能优化不可能在所有意义上透明，因为它的目�
 
 下一步不是立刻窃取秘密，而是先解决更小的问题：给定一个自己有权访问的地址，能不能判断某段代码刚才是否访问过它？这正是 Flush+Reload 在课堂里的用途。
 
-## 42:00–45:00｜Flush+Reload 先建立一个已知的起点
+## 课堂纸稿、时间差与一处现场勘误
 
-假设想知道函数 `f()` 有没有访问地址 X。X 必须是测量者可读取的内存；如果它只是别的进程完全私有的内存，用户代码不能凭空读取它来测时。若进程之间存在共享内存，情况可以不同，但本例只用攻击者自己的缓冲区。
+<span class="lecture-point" id="t2520" tabindex="-1"></span>
 
-第一步是确保 X 当前不在缓存里。Intel 提供 `clflush`，可以将指定缓存行刷出。这样，在调用函数以前，我们先建立一个明确的“未缓存”状态。
+### <a class="recording-time" href="https://youtu.be/WpKVr3p5rjE?t=2520" title="从 42:00 打开原片（新标签页，原站可能有声音）">42:00</a>–45:00　Flush+Reload 先建立一个已知的起点
 
-即使没有这条便利指令，也可能通过访问足够多其他数据，挤掉缓存里的旧内容。Robert 用一个容量有限的缓存解释直觉：新数据越来越多，旧数据总会被替换。实际怎样保证特定行被驱逐，还依赖缓存组织和替换策略，课堂没有给出普适实现。
+Robert 换上白板，先问一个不涉及内核权限的问题：一个普通函数 `f()` 是否碰过一份我们本来就能访问的数据？他把这份数据的地址叫作 `X`。这比问“函数内部具体干了什么”窄得多。
 
-第二步调用 `f()`。它可能读取 X，也可能不读。调用结束后，如果 X 又出现在缓存里，就可能是函数访问留下的痕迹。剩下的问题是：怎样在不直接查看缓存表的情况下，判断 X 是否已经缓存？
+<section class="lecture-slide rag-ppt" id="s2570" aria-labelledby="s2570-title" tabindex="-1">
+<div class="slide-copy">
+<div class="rag-pair">
+<header>
+<figure class="diagram" id="s2570-original" title="课堂板书 42:50 · 白板换题：时间差究竟说明了什么"><img src="assets/screen.local/s081-22-s2570.webp" width="920" height="224" alt="课堂板书 42:50：写下的 Flush + Reload 是文中讨论的一种缓存观察方法。" /></figure>
+<div><span>课堂板书</span><a class="recording-time" href="https://youtu.be/WpKVr3p5rjE?t=2570" title="从 42:50 打开原片（新标签页，原站可能有声音）" aria-label="从 42:50 打开原片（新标签页，原站可能有声音）"><time>42:50</time></a></div></header>
+<div>
+<h4 id="s2570-title">白板换题：时间差究竟说明了什么</h4>
+<p>写下的 <code>Flush + Reload</code> 是文中讨论的一种缓存观察方法。它先把问题缩小到一份合法数据有没有留下可辨的访问痕迹；光凭这一层还不能推出发生了越权。</p>
+</div>
+</div>
+</div>
+</section>
 
-## 45:00–48:00｜Reload 用访问时间读取痕迹
+课堂把这类观察称为 Flush+Reload。解释一段耗时变化时，需要把原来就处于缓存中的数据，和这段计算留下的效果区分开。否则同一份数据早就离核心很近，即使 `f()` 什么也没做，观察者也可能把以前的状态错算在它头上。
 
-第三步开始测时间。CPU 提供精细时间戳指令，课堂使用 x86 的 `rdtsc` 作说明：先记录一个时间，读取 X，再记录一次时间，计算差值。差值小，意味着这次访问很可能命中缓存；差值大，则可能需要访问更远的存储层。
+这里有两层不同的共享。两个进程都能合法看到同一份内存，是一种共享；它们在机器内部利用相同的资源，又是另一种共享。既不能假定一方能直接读取另一方的私有页，也不能因为不能直接读取，就断言它们一定没有相互影响。
 
-讲者用几周期与约 150 周期作直观对比，并提醒不能把测量结果看成无条件真理。函数可能访问过 X，后来又访问冲突的数据，把 X 挤走；也可能存在其他活动影响缓存。所以“未命中”不严格等于“从未访问”，它是在受控条件下很有用的信号。
+于是问题变成：不用打开处理器机箱查看内部的缓存表，外面有没有什么量会跟着变化？
 
-目前仍没有越权读取：被测地址属于自己，得到的是“哪块合法内存被访问”的信息，而不是直接读出了内核。真正的攻击要把这个观察方法与前面的暂态执行组合起来。
+<span class="lecture-point" id="t2700" tabindex="-1"></span>
 
-讲者回到最初片段，这次加上完整的 Flush 和 Reload 两部分。缓冲区仍有两个候选位置，区别在于执行前先刷出它们，异常恢复后再分别测量。
+### <a class="recording-time" href="https://youtu.be/WpKVr3p5rjE?t=2700" title="从 45:00 打开原片（新标签页，原站可能有声音）">45:00</a>–48:00　Reload 用访问时间读取痕迹
 
-> 编者校订：这里是计时思想，不是可直接运行的测量程序。编译器优化、指令重排和时间戳序列化会影响结果，实际实现需要相应屏障及校准；`rdtsc` 的计数也不应简单等同于动态变化的核心实际周期数。
+讲者把注意力从返回的数值移到等待时间。读出的数据可以完全相同，第一次从远处取得和已经留在近处的耗时却不一样。这里讨论的是一段相对时间，不是某个寄存器中可直接看见的“缓存命中”标志。
 
-## 48:00–51:00｜为什么相隔一页，为什么先放慢指令
+图里的两个字母是两个时刻。它们的差才是一个时间间隔；差值较小与数据离核心较近相容，但还要考虑别的活动、测量本身和处理器内部的重排。一次快或慢不是对内部原因的唯一证明。
 
-两个候选地址为什么是 `buf[0]` 和 `buf[4096]`，而不是相邻字节？一方面，相邻字节可能根本在同一条缓存行里；另一方面，硬件预取器可能把邻近缓存行也一起取来。如果两个候选点都因此变热，就分不清哪一个是秘密实际选中的。课堂把它们相隔整页，以减少这种干扰。
+<section class="lecture-slide rag-ppt" id="s2835" aria-labelledby="s2835-title" tabindex="-1">
+<div class="slide-copy">
+<div class="rag-pair">
+<header>
+<figure class="diagram" id="s2835-original" title="课堂板书 47:15 · 划线的是差值，不是读取所得的内容"><img src="assets/screen.local/s081-22-s2835.webp" width="491" height="230" alt="课堂板书 47:15：纸上保留下来的是一个时间间隔。" /></figure>
+<div><span>课堂板书</span><a class="recording-time" href="https://youtu.be/WpKVr3p5rjE?t=2835" title="从 47:15 打开原片（新标签页，原站可能有声音）" aria-label="从 47:15 打开原片（新标签页，原站可能有声音）"><time>47:15</time></a></div></header>
+<div>
+<h4 id="s2835-title">划线的是差值，不是读取所得的内容</h4>
+<p>纸上保留下来的是一个时间间隔。访问返回的数值即便一样，耗时也可能不同；相反，时间差又会受干扰，不能把一个数当作芯片内部状态的完整读数。</p>
+</div>
+</div>
+</div>
+</section>
 
-执行暂态链之前，先对刷出这两个候选位置。接下来，讲者在示意代码里放了一条代价较高的指令。他明确说，这一行未必是每个实现都必需的；它的目的，是延迟后面非法 load 的退休，让秘密依赖的后续读取有时间发生。
+到这一步仍没有证明用户能读内核。例子只涉及已经允许访问的数据，回答的是另一段计算的效果能否在返回以后留下。若要提出更强的越权主张，论证中必须另外给出受保护数据确实参与了暂态活动的证据。
 
-推导依据仍是顺序退休：较早指令没结束，较晚指令就不能先退休。因此可设想先做一次必须等 RAM 的读取，或者某种耗时计算，再让后续执行单元提前处理攻击片段。若非法 load 太早报告异常，最后一次 `buf[...]` 访问还没来得及产生缓存效果，攻击就失败了。
+> 编者校订：课堂借 x86 时间戳说明“能观察时间”这件事。时间戳计数与动态频率下的实际核心周期数不能不加条件地画等号。
 
-这里争取的不是“让非法访问变合法”，而是让最终被取消的几条指令有足够长的暂态执行窗口。
+<span class="lecture-point" id="t2880" tabindex="-1"></span>
 
-## 51:00–54:00｜秘密不留在寄存器，却留在缓存选择中
+### <a class="recording-time" href="https://youtu.be/WpKVr3p5rjE?t=2880" title="从 48:00 打开原片（新标签页，原站可能有声音）">48:00</a>–51:00　为什么相隔一页，为什么先放慢指令
 
-现在逐步合起来看。当前页表能把选定内核地址转换到物理位置；受影响处理器暂时把该位置的数据交给后续计算。随后取最低位，乘以 4096，并读取对应的用户缓冲区位置。
+讲者翻回纸稿。纸上特意把同一页内的地址和不同页中的地址分开写，是要提醒大家：比较两个观察对象时，不能假设它们的缓存状态一定独立。相邻数据可能一同被带入，一页也不等于一条缓存行。
 
-最低位为零时，最后一次读取使 `buf[0]` 对应缓存行变热；最低位为一时，变热的是 `buf[4096]`。稍后权限异常真正发生，寄存器里的暂态结果被撤销。可是缓存内容没有随之完全恢复为执行前的样子，这就是攻击留下的通道。
+再看纸上相邻几行旁边的英文。老师刻意标出哪些工作是在结果尚未确定时做的。提前发生和最终生效之间的距离受许多因素影响，无法从这张纸读出一个固定的周期数。
 
-异常也不是攻击过程的终点。讲者说明，用户程序可以通过系统提供的异常／信号处理安排重新获得控制，论文还有其他处理方式。这里没有展示可运行程序，而是在解释：为什么“发生过 page fault”不意味着“之后不可能再观测缓存”。
+<section class="lecture-slide rag-ppt" id="s3045" aria-labelledby="s3045-title" tabindex="-1">
+<div class="slide-copy">
+<div class="rag-pair">
+<header>
+<figure class="diagram" id="s3045-original" title="纸稿边注 50:45 · 右栏的三次注记是对指令状态的判断"><img src="assets/screen.local/s081-22-s3045.webp" width="280" height="98" alt="纸稿边注 50:45：只看页边并排的 speculated：这些行是在讲暂态活动。" /></figure>
+<div><span>纸稿边注</span><a class="recording-time" href="https://youtu.be/WpKVr3p5rjE?t=3045" title="从 50:45 打开原片（新标签页，原站可能有声音）" aria-label="从 50:45 打开原片（新标签页，原站可能有声音）"><time>50:45</time></a></div></header>
+<div>
+<h4 id="s3045-title">右栏的三次注记是对指令状态的判断</h4>
+<p>只看页边并排的 <code>speculated</code>：这些行是在讲暂态活动。注释本身并不证明某个型号的每一级流水线都按讲者的设想实现。</p>
+</div>
+</div>
+</div>
+</section>
 
-恢复后，测量第一个候选位置耗时 `b-a`，再测第二个候选位置耗时 `c-b`，比较谁更快。**53:47 左右，学生指出示例判断的方向写反了：如果 `b-a < c-b`，不正是 `buf[0]` 已缓存吗？** 这个问题接入下一窗口，不能照抄官方提纲中把这种情况写成最低位为 1 的错误。
+关于例子中较慢的指令，Robert 明确说它不是每个实现都必需的条件。它让“先做了工作”和“稍后才承认结果”在教学上容易分开。性能差异不能让本来不合法的访问变成合法。
 
-## 54:00–57:00｜现场纠错，以及为什么不需要那个 if
+这一轮讨论的作用，是把两个看似独立的结论接起来：机器可能取消一部分已经做过的工作，做过的工作又可能改变以后的耗时。
 
-**Robert 确认学生说得对：更快的是 `buf[0]`，最低位应当是 0。** 他检查并修改了例子，感谢学生发现问题。正确对应关系是：
+<span class="lecture-point" id="t3060" tabindex="-1"></span>
 
-![原片54:20：教师已将最低位结论由1改成0](assets/classroom-3260s.jpg)
+### <a class="recording-time" href="https://youtu.be/WpKVr3p5rjE?t=3060" title="从 51:00 打开原片（新标签页，原站可能有声音）">51:00</a>–54:00　秘密不留在寄存器，却留在缓存选择中
 
-*原片 54:20，已实际查看：第 19 行先读 `buf[0]`，第 21 行再读 `buf[4096]`；第 23 行比较 `b-a < c-b`，第 24 行原来的 1 已被红笔划改，右侧补上 0。这个画面和前一窗口的学生纠错相互印证。*
+再从功能正确性的角度读这页：异常交付以后，寄存器里并没有多出一个本不该有的合法结果。如果只看这份现场，最初的隔离检查似乎已经结束了。
 
-| 观察到的较快位置 | 暂态编码的最低位 |
-|---|---:|
-| `buf[0]` | 0 |
-| `buf[4096]` | 1 |
+可是假如内部曾作过不应有的数据传播，后面的时间观察就还需要单独解释。讲者说明，即使控制流已经转到异常处理一侧，也不能由此推出所有共享状态都回到了原样。纸稿最下面一行写着对观察结果的判断，末尾印了一个 `1`。
 
-这只是在假设信号清楚时的解码关系；两处都慢或都快，不能机械硬判。
+<section class="lecture-slide rag-ppt" id="s3225" aria-labelledby="s3225-title" tabindex="-1">
+<div class="slide-copy">
+<div class="rag-pair">
+<header>
+<figure class="diagram" id="s3225-original" title="课堂勘误 · 改前 53:45 · 先把印刷版的结论记下来"><img src="assets/screen.local/s081-22-s3225.webp" width="547" height="78" alt="课堂勘误 · 改前 53:45：第 24 行末尾印着 1。" /></figure>
+<div><span>课堂勘误 · 改前</span><a class="recording-time" href="https://youtu.be/WpKVr3p5rjE?t=3225" title="从 53:45 打开原片（新标签页，原站可能有声音）" aria-label="从 53:45 打开原片（新标签页，原站可能有声音）"><time>53:45</time></a></div></header>
+<div>
+<h4 id="s3225-title">先把印刷版的结论记下来</h4>
+<p>第 24 行末尾印着 <code>1</code>。这里的 <code>probably</code> 也很重要：即使先不管下一刻要改的标号，讲者写的仍是对观测的解释，不是没有误差的硬件输出。</p>
+</div>
+</div>
+</div>
+</section>
 
-**学生又问：前面解释推测执行的代码有 `if`，现在为什么没有？** Robert 澄清，那个条件分支用于展示合法程序中为什么需要推测执行。本攻击中，CPU 是在尚未正式处理前面 load 的异常时继续执行，不需要显式加入同样的 `if`。只要更早指令尚未退休，后续执行就可能仍是可撤销的。
+**约 53:47，学生指出这里的对应关系是不是反了？** 他重新检查了哪一段间隔更短，认为按例子原先的标号应该得到另一个结论。不要只记纸上的排字；这个问题在下一段得到确认。
 
-**另一位学生问：现在只读一个 bit，怎样读出一个完整寄存器？能否一次读 64 位？** 最直接的方法是分别观察各个位。若用“每种值对应缓冲区一个不同位置”的编码，一次处理 64 位就需要 $2^{64}$ 个候选位置，空间根本不可行。一次读 8 位则只需 256 个候选位置，是另一个可以讨论的选择。
+<span class="lecture-point" id="t3240" tabindex="-1"></span>
 
-## 57:00–60:00｜读得更多不一定更快；攻击程序在哪里运行
+### <a class="recording-time" href="https://youtu.be/WpKVr3p5rjE?t=3240" title="从 54:00 打开原片（新标签页，原站可能有声音）">54:00</a>–57:00　现场纠错，以及为什么不需要那个 if
 
-一次泄漏一个字节时，缓冲区可以有 $256\times4096$ 字节，但接收方必须判断 256 个候选页中的哪一个被访问。课堂强调，耗时的大头往往是 Flush+Reload 测量，而不是短暂的数据编码链。
+**Robert 确认学生说得对：本例最后应当写成 0。** 他低头看了看纸稿，划去印错的数字，在旁边改写并感谢学生指出问题。这里修正的是结果的解释，不是重新运行一次实验。
 
-反而一次只编码一位，课堂的双候选方案对一个字节只需约 16 次候选探测；一次编码一个字节，却要扫描 256 个候选。因而“每次传更多位”不自动等于更高吞吐量。论文还有省掉零候选测量的优化，详细权衡见课程资料。
+<section class="lecture-slide rag-ppt" id="s3260" aria-labelledby="s3260-title" tabindex="-1">
+<div class="slide-copy">
+<div class="rag-pair">
+<header>
+<figure class="diagram" id="s3260-original" title="课堂勘误 · 改后 54:20 · 提问之后，纸上多了一个红色的 0"><img src="assets/screen.local/s081-22-s3260.webp" width="547" height="78" alt="课堂勘误 · 改后 54:20：对照上一张，印刷的 1 被划过，右边补写了 0。" /></figure>
+<div><span>课堂勘误 · 改后</span><a class="recording-time" href="https://youtu.be/WpKVr3p5rjE?t=3260" title="从 54:20 打开原片（新标签页，原站可能有声音）" aria-label="从 54:20 打开原片（新标签页，原站可能有声音）"><time>54:20</time></a></div></header>
+<div>
+<h4 id="s3260-title">提问之后，纸上多了一个红色的 0</h4>
+<p>对照上一张，印刷的 <code>1</code> 被划过，右边补写了 <code>0</code>。老师改的是对这次观察的解释，不是重新测出了一组数值。若只按课前提纲读，会把这个结论读反。</p>
+</div>
+</div>
+</div>
+</section>
 
-**学生问：这种用户程序要放在哪里运行，是否需要特别的位置或权限？** Robert 用分时机器举例：攻击者只是普通登录用户，同一台机器还有很多其他用户。若系统使用受影响硬件与旧式共用页表布局，攻击者可以尝试观察内核中的 I/O 缓冲区、网络缓冲区等，其中可能暂时包含其他人的敏感数据。
+一个重要的限定是，这段讨论假设观察差异足够清楚。若结果含混，就不能因为纸上只列了两种判断而强迫每一次观测都得出确定答案。
 
-更广的影响来自内核对物理内存的映射。如果内核地址空间还映射了其他进程所使用的物理页，泄漏范围就不仅是内核自己创建的数据，也可能包括其他进程的编辑器内容等。这里说的是存在相应映射时的后果，不是用户进程突然获得了任意物理地址访问指令。
+**学生又问：前面解释推测执行的代码有 `if`，现在为什么没有？** Robert 澄清，前面的普通条件分支是为了说明合法程序为什么需要推测执行。指令尚未退休、异常还未正式交付时，也可能存在暂态工作；二者不需要同一段显式条件语句。
 
-## 60:00–63:00｜云、浏览器，以及失败的内存转储
+**另一位学生问：为什么只讨论一位，能一次讨论整个 64 位寄存器吗？** 讲者用可能性数目作答：一位只有两种可能，一个字节有 256 种，64 位有 $2^{64}$ 种。要求每个值都能单独辨认时，资源需求会迅速变得不现实。
+
+> 字幕在约 55:51–56:02 有一段空隙。不能据此判断现场是否无声，也不替提问者补写原话。
+
+## 实验能证明什么，不能外推到哪里
+
+<span class="lecture-point" id="t3420" tabindex="-1"></span>
+
+### <a class="recording-time" href="https://youtu.be/WpKVr3p5rjE?t=3420" title="从 57:00 打开原片（新标签页，原站可能有声音）">57:00</a>–60:00　读得更多不一定更快；攻击程序在哪里运行
+
+继续上一问，Robert 区分了一次表示多少信息和单位时间可以可靠辨认多少信息。扩大一次讨论的取值范围，也会扩大分辨这些值所需的工作。只算第一次内部活动耗去的时间，会漏掉后续辨认和处理不确定结果的代价。
+
+**学生问：这样的程序在什么地方运行？是不是要放进一个有特殊权限的环境？** 讲者回到分时系统的例子。论文讨论的主体是本机普通用户，而不是已经能直接读内核的超级用户。若先假定它拥有内核权限，论文的核心问题反而消失了。
+
+内核负责多个进程的 I/O，内核管理的数据因而可能关系到不止一个用户。不同虚拟地址也可能是同一物理页的不同入口。这说明了为什么后果会超出单个进程，但不是说用户程序获得了一条可以任意访问物理地址的指令。
+
+接下来要问的是，换成云服务和浏览器以后，这些前提里究竟保留了哪些。
+
+<span class="lecture-point" id="t3600" tabindex="-1"></span>
+
+### <a class="recording-time" href="https://youtu.be/WpKVr3p5rjE?t=3600" title="从 60:00 打开原片（新标签页，原站可能有声音）">60:00</a>–63:00　云、浏览器，以及失败的内存转储
 
 课堂把场景扩展到云服务：多个客户共享硬件时，是否能互相观察，取决于虚拟机监控器或容器如何组织隔离。Robert 使用“可能”“取决于细节”的表述，并没有说所有虚拟化模式都能被同一种 Meltdown 直接跨越。
 
@@ -247,19 +611,53 @@ Robert 指出，性能优化不可能在所有意义上透明，因为它的目�
 
 随后转向论文最后一页的转储输出。研究人员确实从自己的测试机器读取出了数据，但输出里也有大量 `XX`。这些标记表示没有成功恢复相应字节，并不是原始秘密就包含字母 X。课堂开始用这些“洞”说明，机制能够成立，不等于每次读取都稳定成功。
 
-## 63:00–66:00｜低速、重试和未完全解释的成功条件
+<section class="lecture-slide rag-ppt" id="s3770" aria-labelledby="s3770-title" tabindex="-1">
+<div class="slide-copy">
+<div class="rag-pair">
+<header>
+<figure class="diagram" id="s3770-original" title="课堂翻阅论文 62:50 · 老师拿出的不是现场终端，而是论文最后一页"><img src="assets/screen.local/s081-22-s3770.webp" width="861" height="309" alt="课堂翻阅论文 62:50：纸上方左右并列两份列表。" /></figure>
+<div><span>课堂翻阅论文</span><a class="recording-time" href="https://youtu.be/WpKVr3p5rjE?t=3770" title="从 62:50 打开原片（新标签页，原站可能有声音）" aria-label="从 62:50 打开原片（新标签页，原站可能有声音）"><time>62:50</time></a></div></header>
+<div>
+<h4 id="s3770-title">老师拿出的不是现场终端，而是论文最后一页</h4>
+<p>纸上方左右并列两份列表。左边每一行都留有空缺，右表涉及敏感示例，遮去数据区。讲者在解释作者已经发表的结果，并没有在课堂又运行一次程序。</p>
+</div>
+</div>
+</div>
+</section>
+
+<span class="lecture-point" id="t3780" tabindex="-1"></span>
+
+### <a class="recording-time" href="https://youtu.be/WpKVr3p5rjE?t=3780" title="从 63:00 打开原片（新标签页，原站可能有声音）">63:00</a>–66:00　低速、重试和未完全解释的成功条件
 
 Robert 指出，论文讨论过只有每秒约十字节的情形。如此低的有效速率说明，攻击需要很多次尝试，才偶尔得到可辨别的缓存信号；附录中连续的 `XX` 则显示，某些字节即使重试也未在那次转储里恢复出来。
 
+<section class="lecture-slide rag-ppt" id="s3810" aria-labelledby="s3810-title" tabindex="-1">
+<div class="slide-copy">
+<div class="rag-pair">
+<header>
+<figure class="diagram" id="s3810-original" title="论文现场批注 63:30 · 左表新划的红线穿过一段缺测区域"><img src="assets/screen.local/s081-22-s3810.webp" width="409" height="244" alt="论文现场批注 63:30：列表中的 XX 是没有得到可辨结果的位置，不是十六进制的零，也不表示原文里有两个字母 X。" /></figure>
+<div><span>论文现场批注</span><a class="recording-time" href="https://youtu.be/WpKVr3p5rjE?t=3810" title="从 63:30 打开原片（新标签页，原站可能有声音）" aria-label="从 63:30 打开原片（新标签页，原站可能有声音）"><time>63:30</time></a></div></header>
+<div>
+<h4 id="s3810-title">左表新划的红线穿过一段缺测区域</h4>
+<p>列表中的 <code>XX</code> 是没有得到可辨结果的位置，不是十六进制的零，也不表示原文里有两个字母 X。转储能读出片段与整段都正确，是强弱不同的结论。</p>
+</div>
+</div>
+</div>
+</section>
+
 一个容易想到的解释是，目标内核数据已经位于 L1 时更容易成功，因为距离核心近；不在 L1 时需要更多访存工作，可能赶不上异常取消前的窗口。但讲者马上限定：不能简单归纳成“不在 L1 就永远不行”。论文报告重试后仍可能成功，说明还有更复杂的时序竞争。
 
-他建议阅读论文附录，那里补充了定位目标进程、寻找数据地址等实用层面的工作。课堂把它作为研究人员自有机器上的完整示范讨论，而非已知恶意攻击案例。
+他建议阅读论文附录，尤其注意作者究竟在什么环境中取得了哪些结果。附录研究的是作者自己控制的机器，不是已知恶意攻击事件的记录。
 
 最后进入修复。Meltdown 与 Spectre 在相近时间公开，引发强烈反应，是因为它们触及了长期依赖的隔离基础。即使操作系统软件没有常见内存错误，硬件优化仍可能让秘密跨出边界。
 
 > 编者校订：共享论文 §6.1.6 明确用跨物理核实验说明目标无需位于攻击者 L1；§6.2 对未缓存数据写的是多数系统 **低于 10 B/s**，还有特定优化后的 3.2 KB/s。课堂的“约十字节”和 L1 猜测不能替代这些带条件的实测结果。
 
-## 66:00–69:00｜KAISER／KPTI：把映射本身拿走
+## 拆页表与硬件修复各自解决什么
+
+<span class="lecture-point" id="t3960" tabindex="-1"></span>
+
+### <a class="recording-time" href="https://youtu.be/WpKVr3p5rjE?t=3960" title="从 66:00 打开原片（新标签页，原站可能有声音）">66:00</a>–69:00　KAISER／KPTI：把映射本身拿走
 
 短期软件修复的想法直接对应攻击前提：不要让完整内核映射出现在用户态所用页表里。论文称为 KAISER，Linux 后来的名称是 KPTI。课堂用 xv6 的进入过程类比：用户态运行时使用用户页表，系统调用经过少量过渡代码后，切换到包含内核映射的页表。
 
@@ -269,17 +667,63 @@ Robert 指出，论文讨论过只有每秒约十字节的情形。如此低的�
 
 讲者接着提到 PCID 一类机制，可以让不同地址空间的转换带上标识，减轻切换时的冲刷成本。它不能让切换完全免费，但能避免把所有有用转换都丢掉。
 
-## 69:00–72:00｜软件代价与硬件修复的设计取舍
+<span class="lecture-point" id="t4140" tabindex="-1"></span>
+
+### <a class="recording-time" href="https://youtu.be/WpKVr3p5rjE?t=4140" title="从 69:00 打开原片（新标签页，原站可能有声音）">69:00</a>–72:00　软件代价与硬件修复的设计取舍
 
 Robert 回顾当时对软件补丁性能的担忧：人们一开始怕拆分页表会太慢，而实际影响与工作负载有关。课堂以约 5% 说明一些常见负载的估计值，并提醒大量应用并不是一直进入、退出内核。这里没有课堂实测，也不能把它当成论文给所有机器测出的固定损失。
 
 硬件修复则是更早阻止不允许的数据交给暂态指令。即使最终异常交付仍要保持精确顺序，也可以让无权限 load 无法把真实秘密供给依赖操作。讲者认为 AMD 原有实现和当时较新的 Intel 改动体现了这一方向，但保持了实现细节不完全公开的限定。
 
+<section class="lecture-slide rag-ppt" id="s4245" aria-labelledby="s4245-title" tabindex="-1">
+<div class="slide-copy">
+<div class="rag-pair">
+<header>
+<figure class="diagram" id="s4245-original" title="防御讨论 70:45 · 这一次在权限栏画了双下划线"><img src="assets/screen.local/s081-22-s4245.webp" width="1096" height="391" alt="防御讨论 70:45：白板又换回先前的缓存图，perms 被强调，笔停在 data 上。" /></figure>
+<div><span>防御讨论</span><a class="recording-time" href="https://youtu.be/WpKVr3p5rjE?t=4245" title="从 70:45 打开原片（新标签页，原站可能有声音）" aria-label="从 70:45 打开原片（新标签页，原站可能有声音）"><time>70:45</time></a></div></header>
+<div>
+<h4 id="s4245-title">这一次在权限栏画了双下划线</h4>
+<p>白板又换回先前的缓存图，<code>perms</code> 被强调，笔停在 <code>data</code> 上。关键问题从“是否最终抛错”移到“在结果交出去以前，有没有阻止不允许的数据传播”。</p>
+</div>
+</div>
+</div>
+</section>
+
 **学生问：如果多做这个检查似乎不难，Intel 当初为什么不做？** Robert 只能猜测：设计者可能认为寄存器最终会回滚，用户看不到秘密，提前阻断就没有架构层面的额外收益；而 L1 到核心的数据通路又极其关键，多几级逻辑也可能影响时钟或延迟。
+
+<section class="lecture-slide rag-ppt" id="s4275" aria-labelledby="s4275-title" tabindex="-1">
+<div class="slide-copy">
+<div class="rag-pair">
+<header>
+<figure class="diagram" id="s4275-original" title="防御讨论 71:15 · 从数据一栏指回 CORE 的箭头"><img src="assets/screen.local/s081-22-s4275.webp" width="1141" height="983" alt="防御讨论 71:15：顺着弯箭头回到核心，可看出为什么学生的问题会涉及性能：这里处于高频读取的关键路径。" /></figure>
+<div><span>防御讨论</span><a class="recording-time" href="https://youtu.be/WpKVr3p5rjE?t=4275" title="从 71:15 打开原片（新标签页，原站可能有声音）" aria-label="从 71:15 打开原片（新标签页，原站可能有声音）"><time>71:15</time></a></div></header>
+<div>
+<h4 id="s4275-title">从数据一栏指回 CORE 的箭头</h4>
+<p>顺着弯箭头回到核心，可看出为什么学生的问题会涉及性能：这里处于高频读取的关键路径。图只标出需要约束的关系，没有给某款处理器标流水级或具体门延时。</p>
+</div>
+</div>
+</div>
+</section>
 
 他不是在报告厂商内部决策，而是在解释这种错误判断如何发生：如果只把最终寄存器结果当作观察范围，内部暂态传播就显得无害；一旦把缓存时间纳入观察，结论就不同了。
 
-## 72:00–75:00｜硬件修好后是否还拆页表，漏洞又是怎样找到的
+<section class="lecture-slide rag-ppt" id="s4305" aria-labelledby="s4305-title" tabindex="-1">
+<div class="slide-copy">
+<div class="rag-pair">
+<header>
+<figure class="diagram" id="s4305-original" title="答疑 · 板书 71:45 · 笔换成手指，解释仍是设计推测"><img src="assets/screen.local/s081-22-s4305.webp" width="1369" height="392" alt="答疑 · 板书 71:45：手指点着核心，右侧是已加双线的权限栏。" /></figure>
+<div><span>答疑 · 板书</span><a class="recording-time" href="https://youtu.be/WpKVr3p5rjE?t=4305" title="从 71:45 打开原片（新标签页，原站可能有声音）" aria-label="从 71:45 打开原片（新标签页，原站可能有声音）"><time>71:45</time></a></div></header>
+<div>
+<h4 id="s4305-title">笔换成手指，解释仍是设计推测</h4>
+<p>手指点着核心，右侧是已加双线的权限栏。可以从公开的行为提出设计要求，却不能倒过来把这张示意图当成厂商当年为什么这样决策的证据。</p>
+</div>
+</div>
+</div>
+</section>
+
+<span class="lecture-point" id="t4320" tabindex="-1"></span>
+
+### <a class="recording-time" href="https://youtu.be/WpKVr3p5rjE?t=4320" title="从 72:00 打开原片（新标签页，原站可能有声音）">72:00</a>–75:00　硬件修好后是否还拆页表，漏洞又是怎样找到的
 
 前一个回答还有一个细节：即便提前阻断秘密，退休阶段的异常处理机制仍然必需。提前阻断不是把所有后面的精确异常逻辑删掉，因此在旧的思维框架里，它可能被当成一份额外工作。
 
@@ -289,7 +733,11 @@ Robert 回顾当时对软件补丁性能的担忧：人们一开始怕拆分页�
 
 这一窗口中的问题都指向同一件事：攻击与防御不是静止的产品标签，而是研究、处理器实现和操作系统策略之间持续变化的关系。
 
-## 75:00–78:00｜还会不会有下一个 Meltdown
+## 共享机器上还有哪些观察面
+
+<span class="lecture-point" id="t4500" tabindex="-1"></span>
+
+### <a class="recording-time" href="https://youtu.be/WpKVr3p5rjE?t=4500" title="从 75:00 打开原片（新标签页，原站可能有声音）">75:00</a>–78:00　还会不会有下一个 Meltdown
 
 **学生问：微架构优化这么多，是不是很可能还有类似漏洞？** Robert 的回答并不乐观，也没有给一个可量化概率。几十年来，CPU 厂商不断加入提高性能的巧妙机制；现在安全研究意识到了新的观察方式，就需要重新检查这些积累下来的设计。
 
@@ -299,7 +747,9 @@ Robert 回顾当时对软件补丁性能的担忧：人们一开始怕拆分页�
 
 Robert 并没有宣布隔离完全不可行。他认为它大概仍能做好，但这些攻击削弱了那种“权限位设置正确就不必再考虑底层”的简单故事。后面的问题会进一步把视野扩展到缓存以外的共享资源。
 
-## 78:00–81:00｜安全代价不只发生在 CPU 内部
+<span class="lecture-point" id="t4680" tabindex="-1"></span>
+
+### <a class="recording-time" href="https://youtu.be/WpKVr3p5rjE?t=4680" title="从 78:00 打开原片（新标签页，原站可能有声音）">78:00</a>–81:00　安全代价不只发生在 CPU 内部
 
 **学生问：能不能把处理器做得更直白，少用复杂微架构，同时保留高性能？** 讲者把具体漏洞与广泛问题分开。Meltdown 这种禁止数据过早传播的修复，可能不需要明显损失性能；但其他侧信道并不都这么容易消除。
 
@@ -309,29 +759,107 @@ Robert 并没有宣布隔离完全不可行。他认为它大概仍能做好，�
 
 一位学生还提到通过 CPU 电磁辐射与机器学习推断执行活动的研究。课堂把它作为更广的侧信道例子，并未核实特定论文、精度或实验设置。这里的收获是认识观察面很多，而不是把这一提问当成一条已经验证的性能结论。
 
-## 81:00–84:00｜威胁模型会变化；课后补充缓存层次
+## 课后白板：分别画出两颗核心
+
+<span class="lecture-point" id="t4860" tabindex="-1"></span>
+
+### <a class="recording-time" href="https://youtu.be/WpKVr3p5rjE?t=4860" title="从 81:00 打开原片（新标签页，原站可能有声音）">81:00</a>–84:00　威胁模型会变化；课后补充缓存层次
 
 Robert 用“现实可行的攻击”和“理论上可以但代价太高的攻击”之间的边界收束主讲。系统往往不能不计成本地防御每一个物理上可能的观察方式；但秘密价值提高、攻击技术进步、共享环境更普遍，都会移动这条边界。
 
 约 82 分钟，他宣布主讲结束并继续接受问题。**学生问：L1 是每个 CPU 独有的吗，L2 是否共享？** 他说明不同型号结构不同，前面的图是简化。常见组织是每个核心有自己的小型 L1 和更大的 L2，再共享一个 L3；也有让各核心利用其他核心缓存、使总体缓存容量更容易共享的设计。
 
+<section class="lecture-slide rag-ppt" id="s4982" aria-labelledby="s4982-title" tabindex="-1">
+<div class="slide-copy">
+<div class="rag-pair">
+<header>
+<figure class="diagram" id="s4982-original" title="课后问答 83:02 · 主讲结束以后，又从一颗核画起"><img src="assets/screen.local/s081-22-s4982.webp" width="753" height="259" alt="课后问答 83:02：上排沿 C 向右是紧邻的一小块 L1 和一块更大的 L2。" /></figure>
+<div><span>课后问答</span><a class="recording-time" href="https://youtu.be/WpKVr3p5rjE?t=4982" title="从 83:02 打开原片（新标签页，原站可能有声音）" aria-label="从 83:02 打开原片（新标签页，原站可能有声音）"><time>83:02</time></a></div></header>
+<div>
+<h4 id="s4982-title">主讲结束以后，又从一颗核画起</h4>
+<p>上排沿 <code>C</code> 向右是紧邻的一小块 <code>L1</code> 和一块更大的 <code>L2</code>。先看这一个核心旁边的部分，再和下图比较：哪些资源离一颗核更近，哪些可能共用？</p>
+</div>
+</div>
+</div>
+</section>
+
+<section class="lecture-slide rag-ppt" id="s5025" aria-labelledby="s5025-title" tabindex="-1">
+<div class="slide-copy">
+<div class="rag-pair">
+<header>
+<figure class="diagram" id="s5025-original" title="课后问答 83:45 · 两份较小的缓存与一块 L3"><img src="assets/screen.local/s081-22-s5025.webp" width="1267" height="883" alt="课后问答 83:45：左边上下各有一套近核缓存，右边才是单独画出的大块 L3。" /></figure>
+<div><span>课后问答</span><a class="recording-time" href="https://youtu.be/WpKVr3p5rjE?t=5025" title="从 83:45 打开原片（新标签页，原站可能有声音）" aria-label="从 83:45 打开原片（新标签页，原站可能有声音）"><time>83:45</time></a></div></header>
+<div>
+<h4 id="s5025-title">两份较小的缓存与一块 L3</h4>
+<p>左边上下各有一套近核缓存，右边才是单独画出的大块 <code>L3</code>。前半讲没有画 L3，原因是简化，不是断言机器只有两级缓存。两排之间的箭头也不是所有型号共有的固定布线。</p>
+</div>
+</div>
+</div>
+</section>
+
 **学生又问：使用物理地址的缓存有什么好处，是为了处理不同进程吗？** Robert 用别名解释：同一份物理数据可能通过不同虚拟地址访问。若只按虚拟地址辨认，原先以另一个虚拟地址缓存的副本就不容易直接找到；按物理地址辨认则能跨这些不同映射复用数据。
 
 这组问答修正了把一幅课堂图当作所有 CPU 结构的误解。L1、L2、L3 的存在、共享范围、索引与标记方式，都要结合具体实现讨论。
 
-## 84:00–87:00｜MMU 不是一个孤立方块；页表也是内存数据
+<span class="lecture-point" id="t5040" tabindex="-1"></span>
+
+### <a class="recording-time" href="https://youtu.be/WpKVr3p5rjE?t=5040" title="从 84:00 打开原片（新标签页，原站可能有声音）">84:00</a>–87:00　MMU 不是一个孤立方块；页表也是内存数据
 
 **学生问：MMU 在这些缓存和 TLB 的什么位置？** Robert 回答，不能把它想成只放在某一处、所有请求都串行穿过的单一盒子。地址转换、TLB、缓存查询和权限相关逻辑分布在访存路径上。他补充，实际机器常常同时查询 TLB 与 L1：若 L1 没找到数据，物理地址可能已经准备好了，可以继续后续查询。
+
+<section class="lecture-slide rag-ppt" id="s5055" aria-labelledby="s5055-title" tabindex="-1">
+<div class="slide-copy">
+<div class="rag-pair">
+<header>
+<figure class="diagram" id="s5055-original" title="答疑 · 指读 84:15 · 画到哪一层才算经过了 MMU？"><img src="assets/screen.local/s081-22-s5055.webp" width="1246" height="789" alt="答疑 · 指读 84:15：红笔指向上排的 L2。" /></figure>
+<div><span>答疑 · 指读</span><a class="recording-time" href="https://youtu.be/WpKVr3p5rjE?t=5055" title="从 84:15 打开原片（新标签页，原站可能有声音）" aria-label="从 84:15 打开原片（新标签页，原站可能有声音）"><time>84:15</time></a></div></header>
+<div>
+<h4 id="s5055-title">画到哪一层才算经过了 MMU？</h4>
+<p>红笔指向上排的 <code>L2</code>。把前一张图中的翻译问题带回来：下一级要用物理地址，转换工作却可以更早开始，并不需要在这一层单独插一个串行盒子。</p>
+</div>
+</div>
+</div>
+</section>
+
+<section class="lecture-slide rag-ppt" id="s5115" aria-labelledby="s5115-title" tabindex="-1">
+<div class="slide-copy">
+<div class="rag-pair">
+<header>
+<figure class="diagram" id="s5115-original" title="课后问答 85:15 · 上排补上了一个小小的 TLB"><img src="assets/screen.local/s081-22-s5115.webp" width="1259" height="923" alt="课后问答 85:15：新增的方框在 L1 上方，箭头落在走向下一级的位置。" /></figure>
+<div><span>课后问答</span><a class="recording-time" href="https://youtu.be/WpKVr3p5rjE?t=5115" title="从 85:15 打开原片（新标签页，原站可能有声音）" aria-label="从 85:15 打开原片（新标签页，原站可能有声音）"><time>85:15</time></a></div></header>
+<div>
+<h4 id="s5115-title">上排补上了一个小小的 TLB</h4>
+<p>新增的方框在 <code>L1</code> 上方，箭头落在走向下一级的位置。把这张图和 36:00 的竖排图合起来看，就不会把书写顺序错当成硬件的强制时间顺序。</p>
+</div>
+</div>
+</div>
+</section>
 
 **学生确认：但这些仍然是硬件吧？** 是的，但“硬件”不代表简单。芯片有极多晶体管，利用复杂设计工具和结构化方式实现，其内部行为可以像大型软件系统一样复杂。
 
 **另一个问题：页表项本身会进入普通缓存，还是只存在 TLB 里？** Robert 解释，TLB 未命中后需要读取内存中的页表；从更低层缓存的角度，这也是内存访问，所以页表内容可以被缓存。TLB 保存的是翻译结果，普通数据缓存保存的是页表在内存里的字节，两者不是同一类对象。
 
+<section class="lecture-slide rag-ppt" id="s5175" aria-labelledby="s5175-title" tabindex="-1">
+<div class="slide-copy">
+<div class="rag-pair">
+<header>
+<figure class="diagram" id="s5175-original" title="课后问答 86:15 · 页表的字节和已经算好的翻译"><img src="assets/screen.local/s081-22-s5175.webp" width="699" height="440" alt="课后问答 86:15：放大刚补过的左上角：从 TLB 出来的箭头和数据路径会合。" /></figure>
+<div><span>课后问答</span><a class="recording-time" href="https://youtu.be/WpKVr3p5rjE?t=5175" title="从 86:15 打开原片（新标签页，原站可能有声音）" aria-label="从 86:15 打开原片（新标签页，原站可能有声音）"><time>86:15</time></a></div></header>
+<div>
+<h4 id="s5175-title">页表的字节和已经算好的翻译</h4>
+<p>放大刚补过的左上角：从 <code>TLB</code> 出来的箭头和数据路径会合。页表本身也是内存对象，遍历时可以利用普通缓存；这不等于 TLB 直接装下整张页表。</p>
+</div>
+</div>
+</div>
+</section>
+
 他对 L1 是否参与这条路径仍使用简化模型表达推测，不应推广为所有实现的定律。窗口末尾，学生转问 Spectre 与 Meltdown 的关系，课堂进入最后一组机制比较。
 
-## 87:00–90:47｜Spectre 的区别与披露问答
+<span class="lecture-point" id="t5220" tabindex="-1"></span>
 
-Robert 以一种 Spectre 场景作解释：攻击者与受害者共享某些微架构资源，例如分支预测器的状态。攻击者先影响预测行为，受害者后来运行时可能沿错误路径暂态执行，访问它自己有权读取的数据，再在缓存中留下痕迹。如果还存在合适的共享内存，攻击者可以用 Flush+Reload 一类观察方法解码。
+### <a class="recording-time" href="https://youtu.be/WpKVr3p5rjE?t=5220" title="从 87:00 打开原片（新标签页，原站可能有声音）">87:00</a>–90:47　Spectre 的区别与披露问答
+
+Robert 以一种 Spectre 场景作解释：一个程序有权使用自己的数据，但处理器可能沿着错误预测的路径提前处理它们。若由此造成的共享状态差异能被其他程序观察到，程序间的隔离仍然可能出问题。讲者提到预测器和缓存，是为了说明两种不同的共享资源，不是说所有变体都以同一种方式使用它们。
 
 这与课堂的 Meltdown 例子不同：Meltdown 的非法 load 在攻击者自己执行的指令中；这里则是诱导受害者的代码访问秘密。两者都可能利用暂态执行与缓存，但越过安全边界的方式不同。课堂没有完整展开所有 Spectre 变体。
 
@@ -344,8 +872,12 @@ Robert 以一种 Spectre 场景作解释：攻击者与受害者共享某些微�
 ## 来源与校订说明
 
 - Robert Morris 主讲，MIT 6.S081 Fall 2020 Lecture 22，课程课表所链视频，David Morejon 频道于 2020-12-02 上传，90:47。英文自动字幕 2,435 条全部阅读，按原片顺序自主改写；没有做全片听音或全画面核对。
-- 官方课堂提纲：[l-meltdown.txt](https://pdos.csail.mit.edu/6.S081/2020/lec/l-meltdown.txt)，用于核对 `buf`、4096、retirement、KAISER／KPTI 等术语。提纲计时结论写反；课堂 53:47–54:14 的学生提问和教师确认已经纠正，本文保留该过程。
+- 官方课堂提纲：[l-meltdown.txt](https://pdos.csail.mit.edu/6.S081/2020/lec/l-meltdown.txt)，用于核对 retirement、KAISER／KPTI 等术语。提纲计时结论写反；课堂 53:47–54:14 的学生提问和教师确认已经纠正，本文保留该过程。
 - 字幕里的 `colonels`、`risk 5`、`flesh and reload`、`cash`、`default` 等，按上下文分别校为 kernel、RISC-V、Flush+Reload、cache、fault；不可靠的说话人统一写作“课堂参与者”，未猜测 Linux 命令名。
-- 三张课堂图取自 05:00、36:00、54:20 的真实单帧，均已实际查看，未裁剪；只为取得单帧远程定位媒体，没有下载或听看全片。
+- 画面读法：开头是纸稿，第 14 分钟前后换成合法条件读取示例，约 33 分钟重新画缓存；第 54 分钟的红笔改动与附录上的横线都是现场批注。第 72–82 分钟以同一幅图上的口头问答为主，不把静止画面重复排成新板书。
 - 课堂对缓存组织、权限检查位置、AMD／Intel 内部原因、浏览器可行性和约 5% 补丁代价的说法，保留其示意或推测性质。历史结论不作为当前所有处理器、操作系统的安全判断。
 - 论文的实际环境、单位、统计口径、未缓存与不可缓存内存、KAISER 残余映射，详见[课程资料](#/c/mit-6.s081-2020/lec/lec22?v=materials)；机制提炼与自测见[课程笔记](#/c/mit-6.s081-2020/lec/lec22?v=notes)。
+
+
+- **画面与定位**：MIT 6.S081 Fall 2020，[第 22 讲实录](https://youtu.be/WpKVr3p5rjE)，取自 2020 [官方课表](https://pdos.csail.mit.edu/6.S081/2020/schedule.html)。画面按讲解需要裁切或遮去会议窗口等无关信息；图下的时间只指这一次取样。中文读图说明是编者解说，不是补造的课堂发言。
+- 以体系结构、隔离边界和防御为主线，纸稿中的实验操作只保留论证、观察结果及讨论，不提供越权程序、复现步骤或敏感转储内容。

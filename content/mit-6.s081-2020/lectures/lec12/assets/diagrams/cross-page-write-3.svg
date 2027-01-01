@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 360" width="480" height="360" role="img" aria-labelledby="name desc">
+<title id="name">3 / 4　换页时换问题</title><desc id="desc">旧翻译的危险在左侧用虚线标出。右侧 0x5000 指向另一共享页，不能从左页 PA 顺延。</desc>
+<rect width="480" height="360" fill="#fff"/>
+<g font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',sans-serif" style="font-variant-numeric:tabular-nums">
+<text x="18" y="32.14" fill="#182f46" font-size="21" font-weight="690" text-anchor="start">一次 copyout 横跨两页</text>
+<text x="462" y="30.44" fill="#4f657a" font-size="16" font-weight="580" text-anchor="end">示例：从 0x4ffe 写 4 字节</text>
+<path d="M18 48 L462 48" stroke="#bdccda" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="124" y="75.78" fill="#182f46" font-size="17" font-weight="580" text-anchor="middle">页尾 · 0x4ffe</text>
+<text x="355" y="75.78" fill="#182f46" font-size="17" font-weight="580" text-anchor="middle">页首 · 0x5000</text>
+<rect x="20" y="89" width="53" height="36" rx="3" fill="#f1f5f8" stroke="#4f657a" stroke-width="1.6"/>
+<rect x="75" y="89" width="53" height="36" rx="3" fill="#f1f5f8" stroke="#4f657a" stroke-width="1.6"/>
+<rect x="130" y="89" width="53" height="36" rx="3" fill="#fff0d9" stroke="#974a0b" stroke-width="1.6"/>
+<text x="156.5" y="112.78" fill="#974a0b" font-size="17" font-weight="580" text-anchor="middle">A</text>
+<rect x="185" y="89" width="53" height="36" rx="3" fill="#fff0d9" stroke="#974a0b" stroke-width="1.6"/>
+<text x="211.5" y="112.78" fill="#974a0b" font-size="17" font-weight="580" text-anchor="middle">B</text>
+<rect x="240" y="89" width="53" height="36" rx="3" fill="#fff0d9" stroke="#974a0b" stroke-width="1.6"/>
+<text x="266.5" y="112.78" fill="#974a0b" font-size="17" font-weight="580" text-anchor="middle">C</text>
+<rect x="295" y="89" width="53" height="36" rx="3" fill="#fff0d9" stroke="#974a0b" stroke-width="1.6"/>
+<text x="321.5" y="112.78" fill="#974a0b" font-size="17" font-weight="580" text-anchor="middle">D</text>
+<rect x="350" y="89" width="53" height="36" rx="3" fill="#f1f5f8" stroke="#4f657a" stroke-width="1.6"/>
+<rect x="405" y="89" width="53" height="36" rx="3" fill="#f1f5f8" stroke="#4f657a" stroke-width="1.6"/>
+<path d="M239 57 L239 289" stroke="#182f46" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="6 5"/>
+<rect x="22" y="211" width="95" height="62" rx="7" fill="#f1f5f8" stroke="#4f657a" stroke-width="1.6"/>
+<text x="69.5" y="237.28" fill="#4f657a" font-size="17" font-weight="630" text-anchor="middle">旧页</text>
+<text x="69.5" y="258.28" fill="#4f657a" font-size="17" font-weight="630" text-anchor="middle">不可改</text>
+<rect x="128" y="211" width="98" height="62" rx="7" fill="#def6eb" stroke="#046e61" stroke-width="1.6"/>
+<text x="177" y="237.28" fill="#046e61" font-size="17" font-weight="630" text-anchor="middle">新页</text>
+<text x="177" y="258.28" fill="#046e61" font-size="17" font-weight="630" text-anchor="middle">AB</text>
+<path d="M184 128 L177 209" stroke="#046e61" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M177 209 L173.464 200.724 L181.904 201.453 Z" stroke="#046e61" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#046e61"/>
+<path d="M184 128 L70 209" stroke="#a52e3e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="6 5"/>
+<path d="M70 209 L74.02 200.948 L78.9267 207.853 Z" stroke="#a52e3e" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#a52e3e"/>
+<path d="M111 166 L127 182" stroke="#a52e3e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M111 182 L127 166" stroke="#a52e3e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<rect x="255" y="211" width="95" height="62" rx="7" fill="#f1f5f8" stroke="#4f657a" stroke-width="1.6"/>
+<text x="302.5" y="237.28" fill="#4f657a" font-size="17" font-weight="630" text-anchor="middle">旧页</text>
+<text x="302.5" y="258.28" fill="#4f657a" font-size="17" font-weight="630" text-anchor="middle">共享</text>
+<path d="M295 128 L304 209" stroke="#974a0b" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M304 209 L298.913 201.575 L307.333 200.64 Z" stroke="#974a0b" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#974a0b"/>
+<rect x="15" y="306" width="450" height="41" rx="7" fill="#eef3f8" stroke="#182f46" stroke-width="1.6"/>
+<text x="240" y="332.62" fill="#182f46" font-size="18" font-weight="630" text-anchor="middle">新 PTE 不会更新手里的旧 PA</text>
+</g></svg>

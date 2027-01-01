@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 360" width="480" height="360" role="img" aria-labelledby="name desc">
+<title id="name">1 / 5　先记住被打断的数值</title><desc id="desc">假设到期时原 PC 为 0x288，a0 为 11。下一次用户执行将临时偏离这个继续点。</desc>
+<rect width="480" height="360" fill="#fff"/>
+<g font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',sans-serif" style="font-variant-numeric:tabular-nums">
+<text x="18" y="32.14" fill="#182f46" font-size="21" font-weight="690" text-anchor="start">定时器打断用户计算</text>
+<text x="462" y="30.44" fill="#4f657a" font-size="16" font-weight="580" text-anchor="end">慢回调 · 自拟值</text>
+<path d="M18 48 L462 48" stroke="#bdccda" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M51 104 L429 104" stroke="#bdccda" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="54" y="79.78" fill="#205996" font-size="17" font-weight="580" text-anchor="middle">原计算</text>
+<text x="232" y="79.78" fill="#974a0b" font-size="17" font-weight="580" text-anchor="middle">慢回调</text>
+<text x="422" y="79.78" fill="#205996" font-size="17" font-weight="580" text-anchor="middle">继续</text>
+<circle cx="54" cy="104" r="9" fill="#205996" stroke="#205996" stroke-width="1.6"/>
+<circle cx="232" cy="104" r="9" fill="#ffffff" stroke="#974a0b" stroke-width="1.6"/>
+<circle cx="422" cy="104" r="9" fill="#ffffff" stroke="#205996" stroke-width="1.6"/>
+<text x="105" y="159.78" fill="#205996" font-size="17" font-weight="580" text-anchor="middle">活动 trapframe</text>
+<text x="366" y="159.78" fill="#046e61" font-size="17" font-weight="580" text-anchor="middle">独立备份</text>
+<rect x="15" y="176" width="183" height="74" rx="7" fill="#e5f0ff" stroke="#205996" stroke-width="1.6"/>
+<text x="106.5" y="208.12" fill="#205996" font-size="18" font-weight="630" text-anchor="middle">PC 0x288</text>
+<text x="106.5" y="230.12" fill="#205996" font-size="18" font-weight="630" text-anchor="middle">a0 = 11</text>
+<rect x="278" y="176" width="185" height="74" rx="7" fill="#f1f5f8" stroke="#4f657a" stroke-width="1.6" stroke-dasharray="6 4"/>
+<text x="370.5" y="219.12" fill="#4f657a" font-size="18" font-weight="630" text-anchor="middle">尚未保存</text>
+<text x="240" y="284.78" fill="#4f657a" font-size="17" font-weight="580" text-anchor="middle">间隔 2  ·  本次已到期</text>
+<rect x="15" y="306" width="450" height="41" rx="7" fill="#eef3f8" stroke="#182f46" stroke-width="1.6"/>
+<text x="240" y="332.62" fill="#182f46" font-size="18" font-weight="630" text-anchor="middle">先读定时器中断留下的 PC</text>
+</g></svg>

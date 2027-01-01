@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 360" width="480" height="360" role="img" aria-labelledby="name desc">
+<title id="name">4 / 4　换个交错：写 J 时又要改块</title><desc id="desc">T2 若要改成 v2，描述的分身不能保护字节。给 T1 留下稳定的 v1 供日志读取，才不会把半笔 T2 带入。</desc>
+<rect width="480" height="360" fill="#fff"/>
+<g font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',sans-serif" style="font-variant-numeric:tabular-nums">
+<text x="18" y="32.14" fill="#182f46" font-size="21" font-weight="690" text-anchor="start">一次日志 I/O 的两种复制</text>
+<text x="462" y="30.44" fill="#4f657a" font-size="16" font-weight="580" text-anchor="end">遇到版本冲突</text>
+<path d="M18 48 L462 48" stroke="#bdccda" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<rect x="28" y="72" width="185" height="54" rx="7" fill="#def6eb" stroke="#046e61" stroke-width="1.6"/>
+<text x="120.5" y="94.44" fill="#046e61" font-size="16" font-weight="630" text-anchor="middle">原 buffer_head</text>
+<text x="120.5" y="114.44" fill="#046e61" font-size="16" font-weight="630" text-anchor="middle">目标 H</text>
+<rect x="265" y="72" width="185" height="54" rx="7" fill="#e5f0ff" stroke="#205996" stroke-width="1.6"/>
+<text x="357.5" y="94.44" fill="#205996" font-size="16" font-weight="630" text-anchor="middle">临时 buffer_head</text>
+<text x="357.5" y="114.44" fill="#205996" font-size="16" font-weight="630" text-anchor="middle">目标 J</text>
+<path d="M120 128 L120 168" stroke="#046e61" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M120 168 L115.764 160.059 L124.236 160.059 Z" stroke="#046e61" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#046e61"/>
+<rect x="28" y="171" width="185" height="51" rx="7" fill="#046e61" stroke="#046e61" stroke-width="1.6"/>
+<text x="120.5" y="202.62" fill="#ffffff" font-size="18" font-weight="630" text-anchor="middle">活动内容 v2</text>
+<path d="M357 128 L357 168" stroke="#205996" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M357 168 L352.764 160.059 L361.236 160.059 Z" stroke="#205996" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#205996"/>
+<rect x="265" y="171" width="185" height="51" rx="7" fill="#205996" stroke="#205996" stroke-width="1.6"/>
+<text x="357.5" y="202.62" fill="#ffffff" font-size="18" font-weight="630" text-anchor="middle">冻结内容 v1</text>
+<rect x="29" y="255" width="183" height="36" rx="7" fill="#f1f5f8" stroke="#4f657a" stroke-width="1.6"/>
+<text x="120.5" y="278.44" fill="#4f657a" font-size="16" font-weight="630" text-anchor="middle">原位 H · v0</text>
+<path d="M357 225 L357 253" stroke="#205996" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M357 253 L352.764 245.059 L361.236 245.059 Z" stroke="#205996" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#205996"/>
+<rect x="266" y="255" width="182" height="36" rx="7" fill="#e5f0ff" stroke="#205996" stroke-width="1.6"/>
+<text x="357" y="278.44" fill="#205996" font-size="16" font-weight="630" text-anchor="middle">日志 J · v1</text>
+<rect x="15" y="306" width="450" height="41" rx="7" fill="#eef3f8" stroke="#182f46" stroke-width="1.6"/>
+<text x="240" y="332.62" fill="#182f46" font-size="18" font-weight="630" text-anchor="middle">若写日志时又要改内容，需分离版本</text>
+</g></svg>

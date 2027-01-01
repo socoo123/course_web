@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 396" width="520" height="396" role="img" aria-labelledby="name desc">
+<title id="name">2 / 4　再算核 1</title><desc id="desc">第二段的起点恰是第一段终点。核 1 从 B + 8192 向低地址使用第二段，而不是同核 0 共用第一段。</desc>
+<rect width="520" height="396" fill="#fff"/>
+<g font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',sans-serif" style="font-variant-numeric:tabular-nums">
+<text x="18" y="32.14" fill="#182f46" font-size="21" font-weight="690" text-anchor="start">把图 7.1 扩成两个核</text>
+<text x="502" y="30.44" fill="#4f657a" font-size="16" font-weight="580" text-anchor="end">B 表示 stack0 的基址</text>
+<path d="M18 48 L502 48" stroke="#bdccda" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="20" y="84.78" fill="#4f657a" font-size="17" font-weight="580" text-anchor="start">启动栈数组：地址向右增大</text>
+<rect x="32" y="108" width="220" height="43" rx="7" fill="#f1eaff" stroke="#60419b" stroke-width="1.6"/>
+<text x="142" y="135.28" fill="#60419b" font-size="17" font-weight="630" text-anchor="middle">核 0 的调度器栈</text>
+<rect x="252" y="108" width="220" height="43" rx="7" fill="#974a0b" stroke="#974a0b" stroke-width="1.6"/>
+<text x="362" y="135.28" fill="#ffffff" font-size="17" font-weight="630" text-anchor="middle">核 1 的调度器栈</text>
+<text x="32" y="176.1" fill="#4f657a" font-size="15" font-weight="580" text-anchor="middle">B</text>
+<text x="251" y="176.1" fill="#4f657a" font-size="15" font-weight="580" text-anchor="middle">B+4096</text>
+<text x="469" y="176.1" fill="#4f657a" font-size="15" font-weight="580" text-anchor="middle">B+8192</text>
+<path d="M242 100 L100 100" stroke="#60419b" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M100 100 L107.941 95.7644 L107.941 104.236 Z" stroke="#60419b" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#60419b"/>
+<path d="M467 100 L319 100" stroke="#974a0b" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M319 100 L326.941 95.7644 L326.941 104.236 Z" stroke="#974a0b" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#974a0b"/>
+<text x="257" y="253.12" fill="#182f46" font-size="18" font-weight="580" text-anchor="middle">每核 4096 字节，栈向低地址生长</text>
+<rect x="15" y="342" width="490" height="41" rx="7" fill="#f1eaff" stroke="#60419b" stroke-width="1.6"/>
+<text x="260" y="368.62" fill="#60419b" font-size="18" font-weight="630" text-anchor="middle">核 1 的初始 sp 是 B + 8192</text>
+</g></svg>

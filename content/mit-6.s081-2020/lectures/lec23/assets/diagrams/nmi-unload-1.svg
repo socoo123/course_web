@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 360" width="480" height="360" role="img" aria-labelledby="name desc">
+<title id="name">1 / 4　反例：遍历也拿写锁</title><desc id="desc">若 NMI 打断了正持有 L 的代码，随后也等待 L，原持锁者无法继续到解锁处。多加一把普通读侧路径上的锁不一定更安全。</desc>
+<rect width="480" height="360" fill="#fff"/>
+<g font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',sans-serif" style="font-variant-numeric:tabular-nums">
+<text x="18" y="32.14" fill="#182f46" font-size="21" font-weight="690" text-anchor="start">注销一个中断处理函数</text>
+<text x="462" y="30.44" fill="#4f657a" font-size="16" font-weight="580" text-anchor="end">论文 §4.1 · 图 4</text>
+<path d="M18 48 L462 48" stroke="#bdccda" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<rect x="32" y="83" width="176" height="55" rx="7" fill="#f1eaff" stroke="#60419b" stroke-width="1.6"/>
+<text x="120" y="116.62" fill="#60419b" font-size="18" font-weight="630" text-anchor="middle">普通代码持锁 L</text>
+<rect x="32" y="198" width="176" height="55" rx="7" fill="#fce8ea" stroke="#a52e3e" stroke-width="1.6"/>
+<text x="120" y="231.62" fill="#a52e3e" font-size="18" font-weight="630" text-anchor="middle">NMI 也要 L</text>
+<path d="M120 138 L120 198" stroke="#a52e3e" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M120 198 L115.764 190.059 L124.236 190.059 Z" stroke="#a52e3e" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#a52e3e"/>
+<text x="167" y="172.44" fill="#a52e3e" font-size="16" font-weight="580" text-anchor="middle">打断</text>
+<path d="M208 225 L377 225 L377 111 L208 111" stroke="#a52e3e" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="6 5"/>
+<path d="M208 111 L215.941 106.764 L215.941 115.236 Z" stroke="#a52e3e" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#a52e3e"/>
+<text x="294" y="202.78" fill="#a52e3e" font-size="17" font-weight="580" text-anchor="middle">要等它释放</text>
+<path d="M366 156 L388 178" stroke="#a52e3e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M366 178 L388 156" stroke="#a52e3e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="240" y="286.78" fill="#182f46" font-size="17" font-weight="580" text-anchor="middle">同一个核，持锁者无法继续</text>
+<rect x="15" y="306" width="450" height="41" rx="7" fill="#eef3f8" stroke="#182f46" stroke-width="1.6"/>
+<text x="240" y="332.62" fill="#182f46" font-size="18" font-weight="630" text-anchor="middle">危险：被打断者永远等不到返回</text>
+</g></svg>

@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 510 376" width="510" height="376" role="img" aria-labelledby="name desc">
+<title id="name">3 / 4　CPU 0 发布 A</title><desc id="desc">此刻沿共享头可以找到 A，归还 A 看似已经成功。观察一次中间结果不足以判断两次归还的整体效果。</desc>
+<rect width="510" height="376" fill="#fff"/>
+<g font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',sans-serif" style="font-variant-numeric:tabular-nums">
+<text x="18" y="32.14" fill="#182f46" font-size="21" font-weight="690" text-anchor="start">空闲链：H → T</text>
+<text x="492" y="30.44" fill="#4f657a" font-size="16" font-weight="580" text-anchor="end">两核各归还一页</text>
+<path d="M18 48 L492 48" stroke="#bdccda" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<rect x="17" y="147" width="112" height="46" rx="7" fill="#182f46" stroke="#182f46" stroke-width="1.6"/>
+<text x="73" y="176.12" fill="#ffffff" font-size="18" font-weight="630" text-anchor="middle">freelist</text>
+<rect x="179" y="68" width="73" height="49" rx="7" fill="#205996" stroke="#205996" stroke-width="1.6"/>
+<text x="215.5" y="99.3" fill="#ffffff" font-size="20" font-weight="630" text-anchor="middle">A</text>
+<rect x="179" y="226" width="73" height="49" rx="7" fill="#def6eb" stroke="#046e61" stroke-width="1.6"/>
+<text x="215.5" y="257.3" fill="#046e61" font-size="20" font-weight="630" text-anchor="middle">B</text>
+<rect x="317" y="147" width="64" height="46" rx="7" fill="#eef3f8" stroke="#182f46" stroke-width="1.6"/>
+<text x="349" y="176.12" fill="#182f46" font-size="18" font-weight="630" text-anchor="middle">H</text>
+<path d="M384 170 L418 170" stroke="#182f46" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M418 170 L410.059 174.236 L410.059 165.764 Z" stroke="#182f46" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#182f46"/>
+<rect x="422" y="147" width="62" height="46" rx="7" fill="#eef3f8" stroke="#182f46" stroke-width="1.6"/>
+<text x="453" y="176.12" fill="#182f46" font-size="18" font-weight="630" text-anchor="middle">T</text>
+<text x="76" y="98.78" fill="#205996" font-size="17" font-weight="580" text-anchor="middle">CPU 0</text>
+<text x="76" y="255.78" fill="#046e61" font-size="17" font-weight="580" text-anchor="middle">CPU 1</text>
+<path d="M130 170 L149 170 L149 92 L176 92" stroke="#205996" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M176 92 L168.059 96.2356 L168.059 87.7644 Z" stroke="#205996" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#205996"/>
+<path d="M254 93 L349 93 L349 144" stroke="#205996" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M349 144 L344.764 136.059 L353.236 136.059 Z" stroke="#205996" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#205996"/>
+<path d="M254 249 L349 249 L349 196" stroke="#046e61" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M349 196 L353.236 203.941 L344.764 203.941 Z" stroke="#046e61" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#046e61"/>
+<text x="252" y="307.12" fill="#182f46" font-size="18" font-weight="580" text-anchor="middle">从头走：A、H、T</text>
+<rect x="15" y="322" width="480" height="41" rx="7" fill="#e5f0ff" stroke="#205996" stroke-width="1.6"/>
+<text x="255" y="348.62" fill="#205996" font-size="18" font-weight="630" text-anchor="middle">A 暂时成为可分配的页</text>
+</g></svg>

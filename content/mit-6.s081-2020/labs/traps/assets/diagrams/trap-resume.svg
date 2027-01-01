@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 360" width="480" height="360" role="img" aria-labelledby="name desc">
+<title id="name">全图 · 沿时间线看两份值</title><desc id="desc">上方是用户执行次序，下方两条箭头分别发生在进入和返回时。活动区可反复变，备份只供本次恢复。</desc>
+<rect width="480" height="360" fill="#fff"/>
+<g font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',sans-serif" style="font-variant-numeric:tabular-nums">
+<text x="18" y="32.14" fill="#182f46" font-size="21" font-weight="690" text-anchor="start">两份现场，一次恢复</text>
+<text x="462" y="30.44" fill="#4f657a" font-size="16" font-weight="580" text-anchor="end">慢回调 · 自拟值</text>
+<path d="M18 48 L462 48" stroke="#bdccda" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M51 104 L429 104" stroke="#bdccda" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="54" y="79.78" fill="#205996" font-size="17" font-weight="580" text-anchor="middle">原计算</text>
+<text x="232" y="79.78" fill="#974a0b" font-size="17" font-weight="580" text-anchor="middle">慢回调</text>
+<text x="422" y="79.78" fill="#205996" font-size="17" font-weight="580" text-anchor="middle">继续</text>
+<circle cx="54" cy="104" r="9" fill="#205996" stroke="#205996" stroke-width="1.6"/>
+<circle cx="232" cy="104" r="9" fill="#974a0b" stroke="#974a0b" stroke-width="1.6"/>
+<circle cx="422" cy="104" r="9" fill="#205996" stroke="#205996" stroke-width="1.6"/>
+<path d="M68 104 L217 104" stroke="#974a0b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M217 104 L209.059 108.236 L209.059 99.7644 Z" stroke="#974a0b" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#974a0b"/>
+<path d="M246 104 L408 104" stroke="#205996" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M408 104 L400.059 108.236 L400.059 99.7644 Z" stroke="#205996" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#205996"/>
+<text x="105" y="159.78" fill="#205996" font-size="17" font-weight="580" text-anchor="middle">活动 trapframe</text>
+<text x="366" y="159.78" fill="#046e61" font-size="17" font-weight="580" text-anchor="middle">独立备份</text>
+<rect x="15" y="176" width="183" height="74" rx="7" fill="#e5f0ff" stroke="#205996" stroke-width="1.6"/>
+<text x="106.5" y="208.12" fill="#205996" font-size="18" font-weight="630" text-anchor="middle">handler 的现场</text>
+<text x="106.5" y="230.12" fill="#205996" font-size="18" font-weight="630" text-anchor="middle">a0 可改变</text>
+<rect x="278" y="176" width="185" height="74" rx="7" fill="#def6eb" stroke="#046e61" stroke-width="1.6"/>
+<text x="370.5" y="208.12" fill="#046e61" font-size="18" font-weight="630" text-anchor="middle">PC 0x288</text>
+<text x="370.5" y="230.12" fill="#046e61" font-size="18" font-weight="630" text-anchor="middle">a0 = 11</text>
+<path d="M202 195 L274 195" stroke="#046e61" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M274 195 L266.059 199.236 L266.059 190.764 Z" stroke="#046e61" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#046e61"/>
+<text x="238" y="186.1" fill="#046e61" font-size="15" font-weight="580" text-anchor="middle">先存</text>
+<path d="M274 233 L202 233" stroke="#205996" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M202 233 L209.941 228.764 L209.941 237.236 Z" stroke="#205996" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#205996"/>
+<text x="238" y="223.1" fill="#205996" font-size="15" font-weight="580" text-anchor="middle">后取</text>
+<text x="240" y="284.78" fill="#4f657a" font-size="17" font-weight="580" text-anchor="middle">回调可以改寄存器，不能改备份</text>
+<rect x="15" y="306" width="450" height="41" rx="7" fill="#eef3f8" stroke="#182f46" stroke-width="1.6"/>
+<text x="240" y="332.62" fill="#182f46" font-size="18" font-weight="630" text-anchor="middle">保存 → 借用活动区 → 按原值恢复</text>
+</g></svg>

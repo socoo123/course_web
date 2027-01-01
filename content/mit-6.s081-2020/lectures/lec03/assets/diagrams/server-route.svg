@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 360" width="480" height="360" role="img" aria-labelledby="name desc">
+<title id="name">全图 · 同一项服务，两种组织方式</title><desc id="desc">实线画微内核的一次请求和回复。两个用户进程之间也有地址空间边界；在 xv6 中，文件系统本来就是内核代码。</desc>
+<rect width="480" height="360" fill="#fff"/>
+<g font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',sans-serif" style="font-variant-numeric:tabular-nums">
+<text x="18" y="32.14" fill="#182f46" font-size="21" font-weight="690" text-anchor="start">一次读文件请求</text>
+<text x="462" y="30.44" fill="#4f657a" font-size="16" font-weight="580" text-anchor="end">虚线是特权边界</text>
+<path d="M18 48 L462 48" stroke="#bdccda" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M15 161 L465 161" stroke="#4f657a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="6 5"/>
+<text x="19" y="105.46" fill="#205996" font-size="19" font-weight="580" text-anchor="start">U</text>
+<text x="19" y="231.46" fill="#60419b" font-size="19" font-weight="580" text-anchor="start">S</text>
+<rect x="53" y="70" width="129" height="61" rx="7" fill="#e5f0ff" stroke="#205996" stroke-width="1.6"/>
+<text x="117.5" y="106.62" fill="#205996" font-size="18" font-weight="630" text-anchor="middle">应用</text>
+<text x="240" y="287.44" fill="#4f657a" font-size="16" font-weight="580" text-anchor="middle">宏内核：文件系统在 S 内直接受调用</text>
+<rect x="306" y="70" width="143" height="61" rx="7" fill="#def6eb" stroke="#046e61" stroke-width="1.6"/>
+<text x="377.5" y="106.62" fill="#046e61" font-size="18" font-weight="630" text-anchor="middle">文件服务器</text>
+<rect x="52" y="193" width="396" height="60" rx="7" fill="#f1eaff" stroke="#60419b" stroke-width="1.6"/>
+<text x="248" y="242.78" fill="#60419b" font-size="17" font-weight="580" text-anchor="middle">微内核 · IPC</text>
+<path d="M244 63 L244 140" stroke="#4f657a" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="6 5"/>
+<path d="M94 132 L94 209 L344 209 L344 132" stroke="#205996" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M344 132 L348.236 139.941 L339.764 139.941 Z" stroke="#205996" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#205996"/>
+<text x="125" y="177.44" fill="#205996" font-size="16" font-weight="580" text-anchor="middle">请求</text>
+<path d="M412 132 L412 238 L365 238 L365 221 L151 221 L151 132" stroke="#046e61" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M151 132 L155.236 139.941 L146.764 139.941 Z" stroke="#046e61" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#046e61"/>
+<text x="379" y="177.44" fill="#046e61" font-size="16" font-weight="580" text-anchor="middle">回复</text>
+<rect x="15" y="306" width="450" height="41" rx="7" fill="#f1eaff" stroke="#60419b" stroke-width="1.6"/>
+<text x="240" y="332.62" fill="#60419b" font-size="18" font-weight="630" text-anchor="middle">保护边界不同，通信路径也改变</text>
+</g></svg>

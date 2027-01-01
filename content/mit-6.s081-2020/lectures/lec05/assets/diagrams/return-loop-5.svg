@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 360" width="480" height="360" role="img" aria-labelledby="name desc">
+<title id="name">5 / 5　从头保留 A 再比较</title><desc id="desc">若外层在内部调用前存好 A，等拿到 15、乘二后再恢复 A，就能把 30 带回 demo2。此图用字母而非跨构建复用地址。</desc>
+<rect width="480" height="360" fill="#fff"/>
+<g font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',sans-serif" style="font-variant-numeric:tabular-nums">
+<text x="18" y="32.14" fill="#182f46" font-size="21" font-weight="690" text-anchor="start">demo2 → 外层 → 求和</text>
+<text x="462" y="30.44" fill="#4f657a" font-size="16" font-weight="580" text-anchor="end">损坏版与修复版</text>
+<path d="M18 48 L462 48" stroke="#bdccda" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<rect x="20" y="67" width="143" height="47" rx="7" fill="#e5f0ff" stroke="#205996" stroke-width="1.6"/>
+<text x="91.5" y="96.62" fill="#205996" font-size="18" font-weight="630" text-anchor="middle">demo2</text>
+<rect x="310" y="67" width="146" height="47" rx="7" fill="#e5f0ff" stroke="#205996" stroke-width="1.6"/>
+<text x="383" y="96.62" fill="#205996" font-size="18" font-weight="630" text-anchor="middle">续点 A</text>
+<rect x="20" y="143" width="143" height="47" rx="7" fill="#f1eaff" stroke="#60419b" stroke-width="1.6"/>
+<text x="91.5" y="172.62" fill="#60419b" font-size="18" font-weight="630" text-anchor="middle">外层：乘二</text>
+<rect x="310" y="143" width="146" height="47" rx="7" fill="#f1eaff" stroke="#60419b" stroke-width="1.6"/>
+<text x="383" y="172.62" fill="#60419b" font-size="18" font-weight="630" text-anchor="middle">续点 B</text>
+<rect x="20" y="219" width="143" height="47" rx="7" fill="#def6eb" stroke="#046e61" stroke-width="1.6"/>
+<text x="91.5" y="248.62" fill="#046e61" font-size="18" font-weight="630" text-anchor="middle">sum_to</text>
+<rect x="310" y="219" width="146" height="47" rx="7" fill="#def6eb" stroke="#046e61" stroke-width="1.6"/>
+<text x="383" y="248.62" fill="#046e61" font-size="18" font-weight="630" text-anchor="middle">结果 15</text>
+<path d="M91 115 L91 142" stroke="#205996" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M91 142 L86.7644 134.059 L95.2356 134.059 Z" stroke="#205996" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#205996"/>
+<path d="M91 191 L91 218" stroke="#60419b" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M91 218 L86.7644 210.059 L95.2356 210.059 Z" stroke="#60419b" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#60419b"/>
+<path d="M164 242 L309 242" stroke="#046e61" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M309 242 L301.059 246.236 L301.059 237.764 Z" stroke="#046e61" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#046e61"/>
+<path d="M386 218 L386 191" stroke="#046e61" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M386 191 L390.236 198.941 L381.764 198.941 Z" stroke="#046e61" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#046e61"/>
+<path d="M384 142 L384 115" stroke="#205996" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M384 115 L388.236 122.941 L379.764 122.941 Z" stroke="#205996" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#205996"/>
+<text x="269" y="131.44" fill="#205996" font-size="16" font-weight="580" text-anchor="middle">恢复 A</text>
+<rect x="15" y="306" width="450" height="41" rx="7" fill="#eef3f8" stroke="#182f46" stroke-width="1.6"/>
+<text x="240" y="332.62" fill="#182f46" font-size="18" font-weight="630" text-anchor="middle">重走正确版本：恢复 A 再返回</text>
+</g></svg>

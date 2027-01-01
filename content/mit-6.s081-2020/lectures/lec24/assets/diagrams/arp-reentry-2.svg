@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 360" width="480" height="360" role="img" aria-labelledby="name desc">
+<title id="name">2 / 4　ARP 把路径折回来</title><desc id="desc">网络栈识别出询问本机地址的请求，需要立刻回复。调用协议栈并没有自动切换到另一个线程。</desc>
+<rect width="480" height="360" fill="#fff"/>
+<g font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',sans-serif" style="font-variant-numeric:tabular-nums">
+<text x="18" y="32.14" fill="#182f46" font-size="21" font-weight="690" text-anchor="start">一次中断，一条调用栈</text>
+<text x="462" y="30.44" fill="#4f657a" font-size="16" font-weight="580" text-anchor="end">错误假设：共用锁 L</text>
+<path d="M18 48 L462 48" stroke="#bdccda" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<rect x="20" y="66" width="176" height="33" rx="7" fill="#e5f0ff" stroke="#205996" stroke-width="1.6"/>
+<text x="108" y="87.94" fill="#205996" font-size="16" font-weight="630" text-anchor="middle">e1000_recv</text>
+<path d="M30 98 L30 127 L39 127" stroke="#205996" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M39 127 L31.059 131.236 L31.059 122.764 Z" stroke="#205996" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#205996"/>
+<rect x="39" y="112" width="176" height="33" rx="7" fill="#e5f0ff" stroke="#205996" stroke-width="1.6"/>
+<text x="127" y="133.94" fill="#205996" font-size="16" font-weight="630" text-anchor="middle">net_rx</text>
+<path d="M49 144 L49 173 L58 173" stroke="#205996" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M58 173 L50.059 177.236 L50.059 168.764 Z" stroke="#205996" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#205996"/>
+<rect x="58" y="158" width="176" height="33" rx="7" fill="#e5f0ff" stroke="#205996" stroke-width="1.6"/>
+<text x="146" y="179.94" fill="#205996" font-size="16" font-weight="630" text-anchor="middle">net_rx_arp</text>
+<rect x="325" y="132" width="128" height="69" rx="7" fill="#f1eaff" stroke="#60419b" stroke-width="1.6"/>
+<text x="389" y="161.62" fill="#60419b" font-size="18" font-weight="630" text-anchor="middle">L</text>
+<text x="389" y="183.62" fill="#60419b" font-size="18" font-weight="630" text-anchor="middle">外层持有</text>
+<path d="M196 82 L389 82 L389 132" stroke="#60419b" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M389 132 L384.764 124.059 L393.236 124.059 Z" stroke="#60419b" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#60419b"/>
+<text x="291" y="73.1" fill="#60419b" font-size="15" font-weight="580" text-anchor="middle">第一次取锁</text>
+<text x="180" y="240.78" fill="#4f657a" font-size="17" font-weight="580" text-anchor="middle">请求目标是本机，要回复</text>
+<rect x="15" y="306" width="450" height="41" rx="7" fill="#eef3f8" stroke="#182f46" stroke-width="1.6"/>
+<text x="240" y="332.62" fill="#182f46" font-size="18" font-weight="630" text-anchor="middle">协议栈在这次中断里决定回复</text>
+</g></svg>

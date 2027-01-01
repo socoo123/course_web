@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 373" width="480" height="373" role="img" aria-labelledby="name desc">
+<title id="name">1 / 5　先取得对象</title><desc id="desc">sys_link 已沿 old 找到一个非目录 inode，持有它的指针。此时 old 贡献一份链接计数。</desc>
+<rect width="480" height="373" fill="#fff"/>
+<g font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',sans-serif" style="font-variant-numeric:tabular-nums">
+<text x="18" y="32.14" fill="#182f46" font-size="21" font-weight="690" text-anchor="start">link 的两种结局</text>
+<text x="462" y="30.44" fill="#4f657a" font-size="16" font-weight="580" text-anchor="end">普通文件，无其他名字</text>
+<path d="M18 48 L462 48" stroke="#bdccda" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<rect x="143" y="126" width="194" height="81" rx="7" fill="#def6eb" stroke="#046e61" stroke-width="1.6"/>
+<text x="240" y="161.62" fill="#046e61" font-size="18" font-weight="630" text-anchor="middle">原文件 inode</text>
+<text x="240" y="183.62" fill="#046e61" font-size="18" font-weight="630" text-anchor="middle">nlink = 1</text>
+<rect x="13" y="69" width="99" height="42" rx="7" fill="#e5f0ff" stroke="#205996" stroke-width="1.6"/>
+<text x="62.5" y="96.12" fill="#205996" font-size="18" font-weight="630" text-anchor="middle">old</text>
+<path d="M105 113 L145 133" stroke="#205996" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M145 133 L136.003 133.237 L139.792 125.66 Z" stroke="#205996" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#205996"/>
+<rect x="91" y="253" width="299" height="41" rx="7" fill="#fff0d9" stroke="#974a0b" stroke-width="1.6"/>
+<text x="240.5" y="279.62" fill="#974a0b" font-size="18" font-weight="630" text-anchor="middle">sys_link 仍握有 ip 指针</text>
+<path d="M240 251 L240 209" stroke="#974a0b" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M240 209 L244.236 216.941 L235.764 216.941 Z" stroke="#974a0b" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#974a0b"/>
+<rect x="15" y="319" width="450" height="41" rx="7" fill="#eef3f8" stroke="#182f46" stroke-width="1.6"/>
+<text x="240" y="345.62" fill="#182f46" font-size="18" font-weight="630" text-anchor="middle">sys_link 已有原 inode 的内存引用</text>
+</g></svg>

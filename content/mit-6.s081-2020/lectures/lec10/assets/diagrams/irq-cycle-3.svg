@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 510 380" width="510" height="380" role="img" aria-labelledby="name desc">
+<title id="name">3 / 4　重新安排两条边界</title><desc id="desc">先 push_off，再尝试获取 L；释放锁字后才允许 pop_off 恢复中断。设备本身依然在工作，请求可以待决。</desc>
+<rect width="510" height="380" fill="#fff"/>
+<g font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',sans-serif" style="font-variant-numeric:tabular-nums">
+<text x="18" y="32.14" fill="#182f46" font-size="21" font-weight="690" text-anchor="start">同一个核的两层执行</text>
+<text x="492" y="30.44" fill="#4f657a" font-size="16" font-weight="580" text-anchor="end">横向是时间</text>
+<path d="M18 48 L492 48" stroke="#bdccda" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="18" y="112.78" fill="#4f657a" font-size="17" font-weight="580" text-anchor="start">线程</text>
+<path d="M81 107 L490 107" stroke="#bdccda" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="6 5"/>
+<text x="18" y="206.78" fill="#4f657a" font-size="17" font-weight="580" text-anchor="start">中断</text>
+<path d="M81 201 L490 201" stroke="#bdccda" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="6 5"/>
+<text x="18" y="287.78" fill="#4f657a" font-size="17" font-weight="580" text-anchor="start">锁 L</text>
+<path d="M81 282 L490 282" stroke="#bdccda" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="6 5"/>
+<rect x="87" y="86" width="99" height="42" rx="7" fill="#205996" stroke="#205996" stroke-width="1.6"/>
+<text x="136.5" y="113.12" fill="#ffffff" font-size="18" font-weight="630" text-anchor="middle">取得 L</text>
+<rect x="88" y="267" width="219" height="30" rx="4" fill="#e5f0ff" stroke="#205996" stroke-width="1.6"/>
+<text x="185" y="287.44" fill="#205996" font-size="16" font-weight="580" text-anchor="middle">uartputc 持有</text>
+<rect x="222" y="86" width="100" height="42" rx="7" fill="#046e61" stroke="#046e61" stroke-width="1.6"/>
+<text x="272" y="113.12" fill="#ffffff" font-size="18" font-weight="630" text-anchor="middle">释放 L</text>
+<path d="M188 107 L219 107" stroke="#205996" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M219 107 L211.059 111.236 L211.059 102.764 Z" stroke="#205996" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#205996"/>
+<path d="M82 67 L325 67" stroke="#974a0b" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="412" y="72.44" fill="#974a0b" font-size="16" font-weight="580" text-anchor="middle">先屏蔽本核</text>
+<text x="193" y="206.78" fill="#974a0b" font-size="17" font-weight="580" text-anchor="middle">请求暂挂</text>
+<circle cx="129" cy="201" r="7" fill="#974a0b" stroke="none" stroke-width="1.6"/>
+<rect x="15" y="326" width="480" height="41" rx="7" fill="#def6eb" stroke="#046e61" stroke-width="1.6"/>
+<text x="255" y="352.62" fill="#046e61" font-size="18" font-weight="630" text-anchor="middle">正确：在尝试取锁前先 push_off</text>
+</g></svg>

@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 374" width="480" height="374" role="img" aria-labelledby="name desc">
+<title id="name">1 / 4　默认数据读</title><desc id="desc">S 态、SUM=0。即使一个用户可访问页带 R 位，普通内核 load 也不能直接读取这条 U=1 映射。</desc>
+<rect width="480" height="374" fill="#fff"/>
+<g font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',sans-serif" style="font-variant-numeric:tabular-nums">
+<text x="18" y="32.14" fill="#182f46" font-size="21" font-weight="690" text-anchor="start">S 态访问的两道门</text>
+<text x="462" y="30.44" fill="#4f657a" font-size="16" font-weight="580" text-anchor="end">假定 PTE 有效，MXR=0</text>
+<path d="M18 48 L462 48" stroke="#bdccda" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<rect x="16" y="90" width="83" height="40" rx="7" fill="#fce8ea" stroke="#a52e3e" stroke-width="1.6"/>
+<text x="57.5" y="115.44" fill="#a52e3e" font-size="16" font-weight="630" text-anchor="middle">读</text>
+<rect x="144" y="88" width="117" height="44" rx="7" fill="#e5f0ff" stroke="#205996" stroke-width="1.6"/>
+<text x="202.5" y="115.1" fill="#205996" font-size="15" font-weight="630" text-anchor="middle">U=1 · SUM=0</text>
+<rect x="306" y="90" width="73" height="40" rx="7" fill="#f1eaff" stroke="#60419b" stroke-width="1.6"/>
+<text x="342.5" y="115.44" fill="#60419b" font-size="16" font-weight="630" text-anchor="middle">R=1</text>
+<path d="M102 110 L140 110" stroke="#a52e3e" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M140 110 L132.059 114.236 L132.059 105.764 Z" stroke="#a52e3e" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#a52e3e"/>
+<path d="M264 110 L278 110" stroke="#a52e3e" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M275 102 L291 118" stroke="#a52e3e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M275 118 L291 102" stroke="#a52e3e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="58" y="74.44" fill="#4f657a" font-size="16" font-weight="580" text-anchor="middle">访问</text>
+<text x="201" y="74.44" fill="#4f657a" font-size="16" font-weight="580" text-anchor="middle">模式与 U</text>
+<text x="343" y="74.44" fill="#4f657a" font-size="16" font-weight="580" text-anchor="middle">页权限</text>
+<text x="438" y="74.44" fill="#4f657a" font-size="16" font-weight="580" text-anchor="middle">结果</text>
+<rect x="37" y="237" width="406" height="46" rx="7" fill="#fff0d9" stroke="#974a0b" stroke-width="1.6"/>
+<text x="240" y="265.78" fill="#974a0b" font-size="17" font-weight="630" text-anchor="middle">默认拒绝读取用户页</text>
+<rect x="15" y="320" width="450" height="41" rx="7" fill="#e5f0ff" stroke="#205996" stroke-width="1.6"/>
+<text x="240" y="346.62" fill="#205996" font-size="18" font-weight="630" text-anchor="middle">CPU 不会因正在运行内核就忽略 U</text>
+</g></svg>

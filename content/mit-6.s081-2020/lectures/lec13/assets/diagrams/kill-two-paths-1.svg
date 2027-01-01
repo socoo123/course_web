@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 386" width="480" height="386" role="img" aria-labelledby="name desc">
+<title id="name">1 / 4　阻塞点不同</title><desc id="desc">读者在等一个字节，磁盘请求者在等设备归还缓冲区。两者都暂时不占 CPU。</desc>
+<rect width="480" height="386" fill="#fff"/>
+<g font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',sans-serif" style="font-variant-numeric:tabular-nums">
+<text x="18" y="32.14" fill="#182f46" font-size="21" font-weight="690" text-anchor="start">同一个终止请求</text>
+<text x="462" y="30.44" fill="#4f657a" font-size="16" font-weight="580" text-anchor="end">两条可达路径</text>
+<path d="M18 48 L462 48" stroke="#bdccda" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="119" y="78.12" fill="#205996" font-size="18" font-weight="580" text-anchor="middle">空管道 · 可放弃</text>
+<text x="358" y="78.12" fill="#046e61" font-size="18" font-weight="580" text-anchor="middle">磁盘 · 等完成</text>
+<rect x="15" y="91" width="207" height="43" rx="7" fill="#e5f0ff" stroke="#205996" stroke-width="1.6"/>
+<text x="118.5" y="118.62" fill="#205996" font-size="18" font-weight="630" text-anchor="middle">SLEEPING</text>
+<rect x="255" y="91" width="207" height="43" rx="7" fill="#def6eb" stroke="#046e61" stroke-width="1.6"/>
+<text x="358.5" y="118.62" fill="#046e61" font-size="18" font-weight="630" text-anchor="middle">SLEEPING</text>
+<text x="240" y="223.12" fill="#4f657a" font-size="18" font-weight="580" text-anchor="middle">kill 尚未到达</text>
+<rect x="15" y="332" width="450" height="41" rx="7" fill="#eef3f8" stroke="#182f46" stroke-width="1.6"/>
+<text x="240" y="358.62" fill="#182f46" font-size="18" font-weight="630" text-anchor="middle">都在睡眠，调用栈里仍有未完成的工作</text>
+</g></svg>

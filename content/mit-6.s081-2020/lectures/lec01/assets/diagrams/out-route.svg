@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 364" width="480" height="364" role="img" aria-labelledby="name desc">
+<title id="name">全图 · 先猜两行输出的去向</title><desc id="desc">终端发来一条命令。文件里要出现 hello，下一次提示符却仍要显示在终端。沿两条线看，每个 1 属于谁？</desc>
+<rect width="480" height="364" fill="#fff"/>
+<g font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',sans-serif" style="font-variant-numeric:tabular-nums">
+<text x="18" y="32.14" fill="#182f46" font-size="21" font-weight="690" text-anchor="start">echo hello &gt; out</text>
+<text x="462" y="30.44" fill="#4f657a" font-size="16" font-weight="580" text-anchor="end">只画 fd 1</text>
+<path d="M18 48 L462 48" stroke="#bdccda" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<rect x="310" y="81" width="145" height="58" rx="7" fill="#e5f0ff" stroke="#205996" stroke-width="1.6"/>
+<text x="382.5" y="116.12" fill="#205996" font-size="18" font-weight="630" text-anchor="middle">控制台</text>
+<rect x="310" y="200" width="145" height="58" rx="7" fill="#def6eb" stroke="#046e61" stroke-width="1.6"/>
+<text x="382.5" y="235.12" fill="#046e61" font-size="18" font-weight="630" text-anchor="middle">文件 out</text>
+<rect x="24" y="81" width="136" height="58" rx="7" fill="#e5f0ff" stroke="#205996" stroke-width="1.6"/>
+<text x="92" y="116.12" fill="#205996" font-size="18" font-weight="630" text-anchor="middle">父 · sh   1</text>
+<path d="M164 110 L304 110" stroke="#205996" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M304 110 L296.059 114.236 L296.059 105.764 Z" stroke="#205996" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#205996"/>
+<text x="235" y="92.44" fill="#4f657a" font-size="16" font-weight="580" text-anchor="middle">始终不改</text>
+<rect x="24" y="200" width="136" height="58" rx="7" fill="#def6eb" stroke="#046e61" stroke-width="1.6"/>
+<text x="92" y="235.12" fill="#046e61" font-size="18" font-weight="630" text-anchor="middle">子 · echo   1</text>
+<path d="M164 229 L304 229" stroke="#046e61" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M304 229 L296.059 233.236 L296.059 224.764 Z" stroke="#046e61" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#046e61"/>
+<text x="234" y="209.44" fill="#046e61" font-size="16" font-weight="580" text-anchor="middle">hello + 换行</text>
+<rect x="15" y="310" width="450" height="41" rx="7" fill="#def6eb" stroke="#046e61" stroke-width="1.6"/>
+<text x="240" y="336.62" fill="#046e61" font-size="18" font-weight="630" text-anchor="middle">同一个 1，两张表，两条路</text>
+</g></svg>

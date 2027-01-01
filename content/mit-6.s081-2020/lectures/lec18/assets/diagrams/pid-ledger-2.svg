@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 373" width="480" height="373" role="img" aria-labelledby="name desc">
+<title id="name">2 / 4　在快路径上按先后排队</title><desc id="desc">L4Linux 的两段通信包围着 131 个周期的 Linux 逻辑。首尾紫色窄条是兼容库的固定工作。</desc>
+<rect width="480" height="373" fill="#fff"/>
+<g font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',sans-serif" style="font-variant-numeric:tabular-nums">
+<text x="18" y="32.14" fill="#182f46" font-size="21" font-weight="690" text-anchor="start">getpid 的两种分解</text>
+<text x="462" y="30.44" fill="#4f657a" font-size="16" font-weight="580" text-anchor="end">133 MHz · 周期</text>
+<path d="M18 48 L462 48" stroke="#bdccda" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="20" y="83.12" fill="#182f46" font-size="18" font-weight="580" text-anchor="start">原生 Linux　223</text>
+<rect x="23" y="98" width="65.6" height="35" rx="2" fill="#974a0b" stroke="#974a0b" stroke-width="1.6"/>
+<text x="55.8" y="120.44" fill="#ffffff" font-size="16" font-weight="580" text-anchor="middle">82</text>
+<rect x="88.6" y="98" width="112.8" height="35" rx="2" fill="#4f657a" stroke="#4f657a" stroke-width="1.6"/>
+<text x="145" y="120.44" fill="#ffffff" font-size="16" font-weight="580" text-anchor="middle">141</text>
+<text x="234" y="120.44" fill="#4f657a" font-size="16" font-weight="580" text-anchor="start">模式切换 + 其余</text>
+<text x="20" y="167.12" fill="#182f46" font-size="18" font-weight="580" text-anchor="start">L4Linux　526</text>
+<rect x="23" y="182" width="16" height="43" rx="1" fill="#60419b" stroke="#60419b" stroke-width="1.6"/>
+<rect x="39" y="182" width="134.4" height="43" rx="1" fill="#205996" stroke="#205996" stroke-width="1.6"/>
+<text x="106.2" y="208.44" fill="#ffffff" font-size="16" font-weight="580" text-anchor="middle">请求 168</text>
+<rect x="173.4" y="182" width="104.8" height="43" rx="1" fill="#046e61" stroke="#046e61" stroke-width="1.6"/>
+<text x="225.8" y="208.44" fill="#ffffff" font-size="16" font-weight="580" text-anchor="middle">工作 131</text>
+<rect x="278.2" y="182" width="150.4" height="43" rx="1" fill="#205996" stroke="#205996" stroke-width="1.6"/>
+<text x="353.4" y="208.44" fill="#ffffff" font-size="16" font-weight="580" text-anchor="middle">回复 188</text>
+<rect x="428.6" y="182" width="15.2" height="43" rx="1" fill="#60419b" stroke="#60419b" stroke-width="1.6"/>
+<text x="24" y="249.44" fill="#60419b" font-size="16" font-weight="580" text-anchor="start">入库 20</text>
+<text x="445" y="249.44" fill="#60419b" font-size="16" font-weight="580" text-anchor="end">出库 19</text>
+<rect x="15" y="319" width="450" height="41" rx="7" fill="#eef3f8" stroke="#182f46" stroke-width="1.6"/>
+<text x="240" y="345.62" fill="#182f46" font-size="18" font-weight="630" text-anchor="middle">按图 5 顺序相加：20 + 168 + 131 + 188 + 19</text>
+</g></svg>

@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 360" width="480" height="360" role="img" aria-labelledby="name desc">
+<title id="name">2 / 4　准备某一个槽</title><desc id="desc">CPU 准备包和描述符。槽内有数据地址、长度和命令；软件自己另外记住需要回收哪个 mbuf。</desc>
+<rect width="480" height="360" fill="#fff"/>
+<g font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',sans-serif" style="font-variant-numeric:tabular-nums">
+<text x="18" y="32.14" fill="#182f46" font-size="21" font-weight="690" text-anchor="start">谁拿着哪一种地址？</text>
+<text x="462" y="30.44" fill="#4f657a" font-size="16" font-weight="580" text-anchor="end">发送方向</text>
+<path d="M18 48 L462 48" stroke="#bdccda" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<rect x="22" y="77" width="112" height="60" rx="7" fill="#e5f0ff" stroke="#205996" stroke-width="1.6"/>
+<text x="78" y="113.12" fill="#205996" font-size="18" font-weight="630" text-anchor="middle">CPU</text>
+<rect x="332" y="77" width="126" height="60" rx="7" fill="#def6eb" stroke="#046e61" stroke-width="1.6"/>
+<text x="395" y="113.12" fill="#046e61" font-size="18" font-weight="630" text-anchor="middle">E1000</text>
+<rect x="20" y="192" width="440" height="100" rx="7" fill="#f1f5f8" stroke="#bdccda" stroke-width="1.6"/>
+<text x="62" y="249.78" fill="#4f657a" font-size="17" font-weight="580" text-anchor="middle">RAM</text>
+<rect x="105" y="219" width="134" height="51" rx="7" fill="#f1eaff" stroke="#60419b" stroke-width="1.6"/>
+<text x="172" y="250.62" fill="#60419b" font-size="18" font-weight="630" text-anchor="middle">描述符环</text>
+<rect x="310" y="219" width="130" height="51" rx="7" fill="#fff0d9" stroke="#974a0b" stroke-width="1.6"/>
+<text x="375" y="250.62" fill="#974a0b" font-size="18" font-weight="630" text-anchor="middle">包的字节</text>
+<path d="M78 137 L78 168 L172 168 L172 219" stroke="#205996" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M172 219 L167.764 211.059 L176.236 211.059 Z" stroke="#205996" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#205996"/>
+<text x="128" y="155.44" fill="#205996" font-size="16" font-weight="580" text-anchor="middle">填槽位</text>
+<path d="M239 245 L310 245" stroke="#974a0b" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M310 245 L302.059 249.236 L302.059 240.764 Z" stroke="#974a0b" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#974a0b"/>
+<text x="276" y="230.1" fill="#974a0b" font-size="15" font-weight="580" text-anchor="middle">addr</text>
+<rect x="15" y="306" width="450" height="41" rx="7" fill="#eef3f8" stroke="#182f46" stroke-width="1.6"/>
+<text x="240" y="332.62" fill="#182f46" font-size="18" font-weight="630" text-anchor="middle">槽内 addr 指数据，不是整个 mbuf</text>
+</g></svg>

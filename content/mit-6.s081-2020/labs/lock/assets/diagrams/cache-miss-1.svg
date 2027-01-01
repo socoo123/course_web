@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 370" width="500" height="370" role="img" aria-labelledby="name desc">
+<title id="name">1 / 4　两次观察都是真的</title><desc id="desc">A 和 B 先后查过同一桶，释放桶锁时 X 都不存在。这样的观察不能当作未来创建 X 的许可证。</desc>
+<rect width="500" height="370" fill="#fff"/>
+<g font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',sans-serif" style="font-variant-numeric:tabular-nums">
+<text x="18" y="32.14" fill="#182f46" font-size="21" font-weight="690" text-anchor="start">两人同时查找磁盘块 X</text>
+<text x="482" y="30.44" fill="#4f657a" font-size="16" font-weight="580" text-anchor="end">X = (1, 40)</text>
+<path d="M18 48 L482 48" stroke="#bdccda" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="96" y="81.78" fill="#205996" font-size="17" font-weight="580" text-anchor="middle">调用者 A</text>
+<text x="404" y="81.78" fill="#60419b" font-size="17" font-weight="580" text-anchor="middle">调用者 B</text>
+<path d="M96 92 L96 297" stroke="#bdccda" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="6 5"/>
+<path d="M404 92 L404 297" stroke="#bdccda" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="6 5"/>
+<circle cx="96" cy="117" r="18" fill="#205996" stroke="none" stroke-width="1.6"/>
+<text x="96" y="123.12" fill="#ffffff" font-size="18" font-weight="680" text-anchor="middle">查</text>
+<path d="M116 117 L186 117" stroke="#205996" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M186 117 L178.059 121.236 L178.059 112.764 Z" stroke="#205996" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#205996"/>
+<circle cx="404" cy="117" r="18" fill="#60419b" stroke="none" stroke-width="1.6"/>
+<text x="404" y="123.12" fill="#ffffff" font-size="18" font-weight="680" text-anchor="middle">查</text>
+<path d="M384 117 L314 117" stroke="#60419b" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M314 117 L321.941 112.764 L321.941 121.236 Z" stroke="#60419b" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#60419b"/>
+<rect x="189" y="96" width="122" height="42" rx="7" fill="#f1f5f8" stroke="#4f657a" stroke-width="1.6" stroke-dasharray="6 4"/>
+<text x="250" y="123.12" fill="#4f657a" font-size="18" font-weight="630" text-anchor="middle">没有 X</text>
+<rect x="15" y="316" width="470" height="41" rx="7" fill="#eef3f8" stroke="#182f46" stroke-width="1.6"/>
+<text x="250" y="342.62" fill="#182f46" font-size="18" font-weight="630" text-anchor="middle">两次未命中，都只是当时的观察</text>
+</g></svg>

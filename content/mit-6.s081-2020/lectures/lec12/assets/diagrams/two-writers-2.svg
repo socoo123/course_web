@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 360" width="480" height="360" role="img" aria-labelledby="name desc">
+<title id="name">2 / 4　两份映射共享 A</title><desc id="desc">只复制映射，不复制 4096 字节内容。若父项仍可写，父在此刻写 8，子也会读到 8。</desc>
+<rect width="480" height="360" fill="#fff"/>
+<g font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',sans-serif" style="font-variant-numeric:tabular-nums">
+<text x="18" y="32.14" fill="#182f46" font-size="21" font-weight="690" text-anchor="start">同一虚页，谁能写？</text>
+<text x="462" y="30.44" fill="#4f657a" font-size="16" font-weight="580" text-anchor="end">示例：页内一格</text>
+<path d="M18 48 L462 48" stroke="#bdccda" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<rect x="20" y="74" width="180" height="52" rx="7" fill="#e5f0ff" stroke="#205996" stroke-width="1.6"/>
+<text x="110" y="106.12" fill="#205996" font-size="18" font-weight="630" text-anchor="middle">父 PTE   W=0</text>
+<path d="M110 126 L195 210" stroke="#205996" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M195 210 L186.374 207.431 L192.329 201.405 Z" stroke="#205996" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#205996"/>
+<rect x="280" y="74" width="180" height="52" rx="7" fill="#def6eb" stroke="#046e61" stroke-width="1.6"/>
+<text x="370" y="106.12" fill="#046e61" font-size="18" font-weight="630" text-anchor="middle">子 PTE   W=0</text>
+<path d="M370 126 L285 210" stroke="#046e61" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M285 210 L287.671 201.405 L293.626 207.431 Z" stroke="#046e61" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#046e61"/>
+<rect x="150" y="210" width="180" height="77" rx="7" fill="#ffffff" stroke="#205996" stroke-width="1.6"/>
+<text x="240" y="233.78" fill="#205996" font-size="17" font-weight="580" text-anchor="middle">物理页 A</text>
+<rect x="160" y="246" width="31" height="32" rx="3" fill="#f1f5f8" stroke="#4f657a" stroke-width="1.6"/>
+<rect x="192" y="246" width="31" height="32" rx="3" fill="#f1f5f8" stroke="#4f657a" stroke-width="1.6"/>
+<rect x="224" y="246" width="31" height="32" rx="3" fill="#e5f0ff" stroke="#205996" stroke-width="1.6"/>
+<text x="239.5" y="267.78" fill="#205996" font-size="17" font-weight="580" text-anchor="middle">7</text>
+<rect x="256" y="246" width="31" height="32" rx="3" fill="#f1f5f8" stroke="#4f657a" stroke-width="1.6"/>
+<rect x="288" y="246" width="31" height="32" rx="3" fill="#f1f5f8" stroke="#4f657a" stroke-width="1.6"/>
+<rect x="15" y="306" width="450" height="41" rx="7" fill="#eef3f8" stroke="#182f46" stroke-width="1.6"/>
+<text x="240" y="332.62" fill="#182f46" font-size="18" font-weight="630" text-anchor="middle">同一页 A，两条写通路都被截住</text>
+</g></svg>

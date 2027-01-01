@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 360" width="480" height="360" role="img" aria-labelledby="name desc">
+<title id="name">4 / 4　换成内核栈下方的空洞</title><desc id="desc">用内核页表查这个保护区时没有有效映射。即使处于 S 模式也不能凭空通过这次翻译。</desc>
+<rect width="480" height="360" fill="#fff"/>
+<g font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',sans-serif" style="font-variant-numeric:tabular-nums">
+<text x="18" y="32.14" fill="#182f46" font-size="21" font-weight="690" text-anchor="start">四种访问，三次拒绝</text>
+<text x="462" y="30.44" fill="#4f657a" font-size="16" font-weight="580" text-anchor="end">假定 A/D 条件满足</text>
+<path d="M18 48 L462 48" stroke="#bdccda" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="73" y="76.44" fill="#4f657a" font-size="16" font-weight="580" text-anchor="middle">请求</text>
+<text x="194" y="76.44" fill="#4f657a" font-size="16" font-weight="580" text-anchor="middle">V</text>
+<text x="265" y="76.44" fill="#4f657a" font-size="16" font-weight="580" text-anchor="middle">U</text>
+<text x="338" y="76.44" fill="#4f657a" font-size="16" font-weight="580" text-anchor="middle">操作位</text>
+<text x="426" y="76.44" fill="#4f657a" font-size="16" font-weight="580" text-anchor="middle">结果</text>
+<text x="13" y="114.78" fill="#182f46" font-size="17" font-weight="580" text-anchor="start">U 取指</text>
+<path d="M137 109 L336 109" stroke="#046e61" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<rect x="166" y="93" width="56" height="32" rx="7" fill="#def6eb" stroke="#046e61" stroke-width="1.6"/>
+<text x="194" y="114.44" fill="#046e61" font-size="16" font-weight="630" text-anchor="middle">1</text>
+<rect x="237" y="93" width="56" height="32" rx="7" fill="#def6eb" stroke="#046e61" stroke-width="1.6"/>
+<text x="265" y="114.44" fill="#046e61" font-size="16" font-weight="630" text-anchor="middle">1</text>
+<rect x="308" y="93" width="56" height="32" rx="7" fill="#def6eb" stroke="#046e61" stroke-width="1.6"/>
+<text x="336" y="114.44" fill="#046e61" font-size="16" font-weight="630" text-anchor="middle">X=1</text>
+<path d="M367 109 L390 109" stroke="#046e61" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M390 109 L382.059 113.236 L382.059 104.764 Z" stroke="#046e61" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#046e61"/>
+<text x="430" y="114.78" fill="#046e61" font-size="17" font-weight="580" text-anchor="middle">取指</text>
+<text x="13" y="165.78" fill="#182f46" font-size="17" font-weight="580" text-anchor="start">U 写入</text>
+<path d="M137 160 L336 160" stroke="#a52e3e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<rect x="166" y="144" width="56" height="32" rx="7" fill="#def6eb" stroke="#046e61" stroke-width="1.6"/>
+<text x="194" y="165.44" fill="#046e61" font-size="16" font-weight="630" text-anchor="middle">1</text>
+<rect x="237" y="144" width="56" height="32" rx="7" fill="#def6eb" stroke="#046e61" stroke-width="1.6"/>
+<text x="265" y="165.44" fill="#046e61" font-size="16" font-weight="630" text-anchor="middle">1</text>
+<rect x="308" y="144" width="56" height="32" rx="7" fill="#fce8ea" stroke="#a52e3e" stroke-width="1.6"/>
+<text x="336" y="165.44" fill="#a52e3e" font-size="16" font-weight="630" text-anchor="middle">W=0</text>
+<path d="M374 153 L388 167" stroke="#a52e3e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M374 167 L388 153" stroke="#a52e3e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="435" y="165.44" fill="#a52e3e" font-size="16" font-weight="580" text-anchor="middle">异常</text>
+<text x="13" y="216.78" fill="#182f46" font-size="17" font-weight="580" text-anchor="start">U 读保护页</text>
+<path d="M137 211 L265 211" stroke="#a52e3e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<rect x="166" y="195" width="56" height="32" rx="7" fill="#def6eb" stroke="#046e61" stroke-width="1.6"/>
+<text x="194" y="216.44" fill="#046e61" font-size="16" font-weight="630" text-anchor="middle">1</text>
+<rect x="237" y="195" width="56" height="32" rx="7" fill="#fce8ea" stroke="#a52e3e" stroke-width="1.6"/>
+<text x="265" y="216.44" fill="#a52e3e" font-size="16" font-weight="630" text-anchor="middle">0</text>
+<path d="M303 204 L317 218" stroke="#a52e3e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M303 218 L317 204" stroke="#a52e3e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="435" y="216.44" fill="#a52e3e" font-size="16" font-weight="580" text-anchor="middle">异常</text>
+<text x="13" y="267.78" fill="#182f46" font-size="17" font-weight="580" text-anchor="start">S 读空洞</text>
+<path d="M137 262 L194 262" stroke="#a52e3e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<rect x="166" y="246" width="56" height="32" rx="7" fill="#fce8ea" stroke="#a52e3e" stroke-width="1.6"/>
+<text x="194" y="267.44" fill="#a52e3e" font-size="16" font-weight="630" text-anchor="middle">0</text>
+<path d="M232 255 L246 269" stroke="#a52e3e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M232 269 L246 255" stroke="#a52e3e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="435" y="267.44" fill="#a52e3e" font-size="16" font-weight="580" text-anchor="middle">异常</text>
+<rect x="15" y="306" width="450" height="41" rx="7" fill="#eef3f8" stroke="#182f46" stroke-width="1.6"/>
+<text x="240" y="332.62" fill="#182f46" font-size="18" font-weight="630" text-anchor="middle">内核栈下：没有有效映射</text>
+</g></svg>

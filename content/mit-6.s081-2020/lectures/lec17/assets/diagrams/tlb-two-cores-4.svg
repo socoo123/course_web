@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 360" width="480" height="360" role="img" aria-labelledby="name desc">
+<title id="name">4 / 4　现在改为允许写</title><desc id="desc">若有核仍缓存只读翻译，最坏会多拦一次。必须让故障路径识别并刷新，不能无限次重试同一旧翻译。</desc>
+<rect width="480" height="360" fill="#fff"/>
+<g font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',sans-serif" style="font-variant-numeric:tabular-nums">
+<text x="18" y="32.14" fill="#182f46" font-size="21" font-weight="690" text-anchor="start">谁还记得旧权限？</text>
+<text x="462" y="30.44" fill="#4f657a" font-size="16" font-weight="580" text-anchor="end">恢复写权限</text>
+<path d="M18 48 L462 48" stroke="#bdccda" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<rect x="158" y="66" width="164" height="49" rx="7" fill="#205996" stroke="#205996" stroke-width="1.6"/>
+<text x="240" y="96.62" fill="#ffffff" font-size="18" font-weight="630" text-anchor="middle">PTE · 可写</text>
+<rect x="30" y="169" width="180" height="51" rx="7" fill="#def6eb" stroke="#046e61" stroke-width="1.6"/>
+<text x="120" y="199.94" fill="#046e61" font-size="16" font-weight="630" text-anchor="middle">核 0 · TLB 可写</text>
+<path d="M211 117 L120 166" stroke="#046e61" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M120 166 L124.984 158.506 L129 165.965 Z" stroke="#046e61" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#046e61"/>
+<text x="120" y="270.78" fill="#046e61" font-size="17" font-weight="580" text-anchor="middle">写入通过</text>
+<rect x="270" y="169" width="180" height="51" rx="7" fill="#974a0b" stroke="#974a0b" stroke-width="1.6"/>
+<text x="360" y="199.94" fill="#ffffff" font-size="16" font-weight="630" text-anchor="middle">核 1 · TLB 只读</text>
+<path d="M271 118 L360 166" stroke="#974a0b" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="6 5"/>
+<path d="M308 134 L322 148" stroke="#974a0b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M308 148 L322 134" stroke="#974a0b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="360" y="270.78" fill="#974a0b" font-size="17" font-weight="580" text-anchor="middle">多拦一次</text>
+<rect x="15" y="306" width="450" height="41" rx="7" fill="#eef3f8" stroke="#182f46" stroke-width="1.6"/>
+<text x="240" y="332.62" fill="#182f46" font-size="18" font-weight="630" text-anchor="middle">旧只读项偏严，异常路径须能刷新</text>
+</g></svg>

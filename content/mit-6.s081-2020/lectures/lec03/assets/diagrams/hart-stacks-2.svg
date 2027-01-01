@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 360" width="480" height="360" role="img" aria-labelledby="name desc">
+<title id="name">2 / 3　再把 hartid = 1 代入</title><desc id="desc">同一段指令算出第二个栈顶 S + 8192。它向下增长时使用的是第二个区间，不是第一段的尾部。</desc>
+<rect width="480" height="360" fill="#fff"/>
+<g font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',sans-serif" style="font-variant-numeric:tabular-nums">
+<text x="18" y="32.14" fill="#182f46" font-size="21" font-weight="690" text-anchor="start">stack0 的两个 4096 字节区间</text>
+<text x="462" y="30.44" fill="#4f657a" font-size="16" font-weight="580" text-anchor="end">S 是数组基址</text>
+<path d="M18 48 L462 48" stroke="#bdccda" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="19" y="94.44" fill="#4f657a" font-size="16" font-weight="580" text-anchor="start">高</text>
+<text x="19" y="273.44" fill="#4f657a" font-size="16" font-weight="580" text-anchor="start">低</text>
+<path d="M37 106 L37 248" stroke="#4f657a" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M37 248 L32.7644 240.059 L41.2356 240.059 Z" stroke="#4f657a" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#4f657a"/>
+<rect x="146" y="172" width="170" height="92" rx="1" fill="#e5f0ff" stroke="#205996" stroke-width="1.6"/>
+<text x="231" y="224.12" fill="#205996" font-size="18" font-weight="580" text-anchor="middle">hart 0</text>
+<text x="136" y="177.44" fill="#182f46" font-size="16" font-weight="580" text-anchor="end">S + 4096</text>
+<path d="M385 172 L317 172" stroke="#205996" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M317 172 L324.941 167.764 L324.941 176.236 Z" stroke="#205996" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#205996"/>
+<text x="391" y="178.12" fill="#205996" font-size="18" font-weight="580" text-anchor="start">sp0</text>
+<path d="M291 180 L291 242" stroke="#205996" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M291 242 L286.764 234.059 L295.236 234.059 Z" stroke="#205996" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#205996"/>
+<rect x="146" y="80" width="170" height="92" rx="1" fill="#def6eb" stroke="#046e61" stroke-width="1.6"/>
+<text x="231" y="132.12" fill="#046e61" font-size="18" font-weight="580" text-anchor="middle">hart 1</text>
+<text x="136" y="85.44" fill="#182f46" font-size="16" font-weight="580" text-anchor="end">S + 8192</text>
+<path d="M385 80 L317 80" stroke="#046e61" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M317 80 L324.941 75.7644 L324.941 84.2356 Z" stroke="#046e61" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#046e61"/>
+<text x="391" y="86.12" fill="#046e61" font-size="18" font-weight="580" text-anchor="start">sp1</text>
+<path d="M291 88 L291 150" stroke="#046e61" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M291 150 L286.764 142.059 L295.236 142.059 Z" stroke="#046e61" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#046e61"/>
+<text x="136" y="269.44" fill="#182f46" font-size="16" font-weight="580" text-anchor="end">S</text>
+<rect x="15" y="306" width="450" height="41" rx="7" fill="#def6eb" stroke="#046e61" stroke-width="1.6"/>
+<text x="240" y="332.62" fill="#046e61" font-size="18" font-weight="630" text-anchor="middle">hart 1 的栈顶在 S + 8192</text>
+</g></svg>

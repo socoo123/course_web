@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 518 383" width="518" height="383" role="img" aria-labelledby="name desc">
+<title id="name">2 / 5　先走完 14 次保存</title><desc id="desc">sd 没有把 sp 改成另一个值。此刻 P 的内核返回地址和栈指针等已经保存在内存里。</desc>
+<rect width="518" height="383" fill="#fff"/>
+<g font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',sans-serif" style="font-variant-numeric:tabular-nums">
+<text x="18" y="32.14" fill="#182f46" font-size="21" font-weight="690" text-anchor="start">从 sched 切进 scheduler</text>
+<text x="500" y="30.44" fill="#4f657a" font-size="16" font-weight="580" text-anchor="end">只列 ra、sp，省略 s 寄存器</text>
+<path d="M18 48 L500 48" stroke="#bdccda" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="128" y="84.12" fill="#205996" font-size="18" font-weight="580" text-anchor="middle">P 的内核栈</text>
+<text x="394" y="84.12" fill="#60419b" font-size="18" font-weight="580" text-anchor="middle">本核 stack0</text>
+<rect x="45" y="104" width="158" height="39" rx="7" fill="#e5f0ff" stroke="#205996" stroke-width="1.6"/>
+<text x="124" y="129.28" fill="#205996" font-size="17" font-weight="630" text-anchor="middle">usertrap</text>
+<rect x="317" y="104" width="158" height="39" rx="7" fill="#f1eaff" stroke="#60419b" stroke-width="1.6"/>
+<text x="396" y="129.28" fill="#60419b" font-size="17" font-weight="630" text-anchor="middle">main</text>
+<rect x="45" y="147" width="158" height="39" rx="7" fill="#e5f0ff" stroke="#205996" stroke-width="1.6"/>
+<text x="124" y="172.28" fill="#205996" font-size="17" font-weight="630" text-anchor="middle">yield</text>
+<rect x="317" y="147" width="158" height="39" rx="7" fill="#f1eaff" stroke="#60419b" stroke-width="1.6"/>
+<text x="396" y="172.28" fill="#60419b" font-size="17" font-weight="630" text-anchor="middle">scheduler</text>
+<rect x="45" y="190" width="158" height="39" rx="7" fill="#e5f0ff" stroke="#205996" stroke-width="1.6"/>
+<text x="124" y="215.28" fill="#205996" font-size="17" font-weight="630" text-anchor="middle">sched</text>
+<path d="M124 255 L124 232" stroke="#205996" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M124 232 L128.236 239.941 L119.764 239.941 Z" stroke="#205996" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#205996"/>
+<text x="155" y="252.12" fill="#205996" font-size="18" font-weight="580" text-anchor="middle">sp</text>
+<rect x="29" y="273" width="178" height="38" rx="7" fill="#205996" stroke="#205996" stroke-width="1.6"/>
+<text x="118" y="297.44" fill="#ffffff" font-size="16" font-weight="630" text-anchor="middle">已存 P.context</text>
+<rect x="271" y="273" width="222" height="38" rx="7" fill="#205996" stroke="#205996" stroke-width="1.6"/>
+<text x="382" y="297.78" fill="#ffffff" font-size="17" font-weight="630" text-anchor="middle">ra → sched 内</text>
+<path d="M270 291 L239 291 L239 209 L206 209" stroke="#205996" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="6 5"/>
+<path d="M206 209 L213.941 204.764 L213.941 213.236 Z" stroke="#205996" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#205996"/>
+<text x="260" y="128.1" fill="#4f657a" font-size="15" font-weight="580" text-anchor="middle">PC 仍在</text>
+<text x="260" y="153.78" fill="#4f657a" font-size="17" font-weight="580" text-anchor="middle">swtch</text>
+<rect x="15" y="329" width="488" height="41" rx="7" fill="#f1eaff" stroke="#60419b" stroke-width="1.6"/>
+<text x="259" y="355.62" fill="#60419b" font-size="18" font-weight="630" text-anchor="middle">14 条 sd 后，寄存器组仍是 P 的</text>
+</g></svg>

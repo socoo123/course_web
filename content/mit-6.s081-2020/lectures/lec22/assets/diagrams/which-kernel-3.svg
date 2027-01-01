@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 394" width="480" height="394" role="img" aria-labelledby="name desc">
+<title id="name">3 / 4　换一种部署重新画</title><desc id="desc">若两边各运行一台完整虚拟机，应用访问的是各自的客户内核。再下面还有虚拟机监控器和宿主资源的管理层。</desc>
+<rect width="480" height="394" fill="#fff"/>
+<g font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',sans-serif" style="font-variant-numeric:tabular-nums">
+<text x="18" y="32.14" fill="#182f46" font-size="21" font-weight="690" text-anchor="start">相同的主机</text>
+<text x="462" y="30.44" fill="#4f657a" font-size="16" font-weight="580" text-anchor="end">不同的隔离层</text>
+<path d="M18 48 L462 48" stroke="#bdccda" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<rect x="20" y="76" width="207" height="43" rx="7" fill="#e5f0ff" stroke="#205996" stroke-width="1.6"/>
+<text x="123.5" y="103.62" fill="#205996" font-size="18" font-weight="630" text-anchor="middle">应用 甲</text>
+<path d="M123 123 L123 149" stroke="#205996" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M123 149 L118.764 141.059 L127.236 141.059 Z" stroke="#205996" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#205996"/>
+<rect x="20" y="155" width="207" height="43" rx="7" fill="#205996" stroke="#205996" stroke-width="1.6"/>
+<text x="123.5" y="182.62" fill="#ffffff" font-size="18" font-weight="630" text-anchor="middle">客户内核 甲</text>
+<path d="M123 202 L123 225" stroke="#60419b" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M123 225 L118.764 217.059 L127.236 217.059 Z" stroke="#60419b" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#60419b"/>
+<rect x="253" y="76" width="207" height="43" rx="7" fill="#def6eb" stroke="#046e61" stroke-width="1.6"/>
+<text x="356.5" y="103.62" fill="#046e61" font-size="18" font-weight="630" text-anchor="middle">应用 乙</text>
+<path d="M356 123 L356 149" stroke="#046e61" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M356 149 L351.764 141.059 L360.236 141.059 Z" stroke="#046e61" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#046e61"/>
+<rect x="253" y="155" width="207" height="43" rx="7" fill="#046e61" stroke="#046e61" stroke-width="1.6"/>
+<text x="356.5" y="182.62" fill="#ffffff" font-size="18" font-weight="630" text-anchor="middle">客户内核 乙</text>
+<path d="M356 202 L356 225" stroke="#60419b" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M356 225 L351.764 217.059 L360.236 217.059 Z" stroke="#60419b" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#60419b"/>
+<rect x="20" y="230" width="440" height="42" rx="7" fill="#f1eaff" stroke="#60419b" stroke-width="1.6"/>
+<text x="240" y="257.12" fill="#60419b" font-size="18" font-weight="630" text-anchor="middle">虚拟机监控器 · 另一层边界</text>
+<path d="M240 276 L240 291" stroke="#60419b" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M240 291 L235.764 283.059 L244.236 283.059 Z" stroke="#60419b" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#60419b"/>
+<rect x="20" y="295" width="440" height="34" rx="7" fill="#f1f5f8" stroke="#4f657a" stroke-width="1.6"/>
+<text x="240" y="317.78" fill="#4f657a" font-size="17" font-weight="630" text-anchor="middle">共享硬件</text>
+<rect x="15" y="340" width="450" height="41" rx="7" fill="#eef3f8" stroke="#182f46" stroke-width="1.6"/>
+<text x="240" y="366.62" fill="#182f46" font-size="18" font-weight="630" text-anchor="middle">对照例：各虚拟机有独立的客户内核</text>
+</g></svg>

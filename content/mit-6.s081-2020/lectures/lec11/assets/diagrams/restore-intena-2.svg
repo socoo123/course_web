@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 516 391" width="516" height="391" role="img" aria-labelledby="name desc">
+<title id="name">2 / 4　把旧值留给 P</title><desc id="desc">sched 把 0 存进局部变量，并切回本核调度器。这个值按调用约定随 P 的内核执行状态保存，不限定必须存在某个栈槽。</desc>
+<rect width="516" height="391" fill="#fff"/>
+<g font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',sans-serif" style="font-variant-numeric:tabular-nums">
+<text x="18" y="32.14" fill="#182f46" font-size="21" font-weight="690" text-anchor="start">同一个 intena 字段，谁的旧值？</text>
+<text x="498" y="30.44" fill="#4f657a" font-size="16" font-weight="580" text-anchor="end">P 从核 0 迁到核 1</text>
+<path d="M18 48 L498 48" stroke="#bdccda" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="129" y="83.12" fill="#205996" font-size="18" font-weight="580" text-anchor="middle">核 0 · 让出</text>
+<text x="390" y="83.12" fill="#046e61" font-size="18" font-weight="580" text-anchor="middle">核 1 · 接回</text>
+<rect x="22" y="100" width="210" height="67" rx="7" fill="#e5f0ff" stroke="#205996" stroke-width="1.6"/>
+<text x="127" y="128.62" fill="#205996" font-size="18" font-weight="630" text-anchor="middle">noff = 1</text>
+<text x="127" y="150.62" fill="#205996" font-size="18" font-weight="630" text-anchor="middle">intena = 0</text>
+<rect x="149" y="217" width="219" height="55" rx="7" fill="#60419b" stroke="#60419b" stroke-width="1.6"/>
+<text x="258.5" y="250.62" fill="#ffffff" font-size="18" font-weight="630" text-anchor="middle">P 的局部值 = 0</text>
+<path d="M120 169 L120 244 L146 244" stroke="#60419b" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M146 244 L138.059 248.236 L138.059 239.764 Z" stroke="#60419b" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#60419b"/>
+<text x="390" y="140.78" fill="#4f657a" font-size="17" font-weight="580" text-anchor="middle">尚未调度 P</text>
+<rect x="15" y="337" width="486" height="41" rx="7" fill="#def6eb" stroke="#046e61" stroke-width="1.6"/>
+<text x="258" y="363.62" fill="#046e61" font-size="18" font-weight="630" text-anchor="middle">sched 保存 intena，然后才调用 swtch</text>
+</g></svg>

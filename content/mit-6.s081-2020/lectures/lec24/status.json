@@ -3,6 +3,52 @@
   "year": 2020,
   "lecture": "lec24",
   "title": "课程问答：网络驱动与 mmap",
+  "lectureDate": "2020-12-09",
+  "parts": {
+    "notes": {
+      "status": "done",
+      "file": "notes.zh.md",
+      "interactiveDiagrams": 7,
+      "steps": 28,
+      "answerPanels": 7
+    },
+    "draft": {
+      "status": "done",
+      "file": "draft.zh.md",
+      "kind": "recording",
+      "windows": 28,
+      "stills": 47,
+      "pdfPages": 0
+    },
+    "materials": {
+      "status": "done",
+      "file": "materials.zh.md",
+      "interactiveDiagrams": 3,
+      "steps": 12,
+      "kind": "editor-selection",
+      "labBranches": [
+        "net",
+        "mmap"
+      ]
+    }
+  },
+  "versionNote": "编者选读独立的 net 和 mmap 两条分支，不是课前指定阅读。",
+  "video": {
+    "id": "W9m6m0OGNB8",
+    "url": "https://youtu.be/W9m6m0OGNB8",
+    "duration_seconds": 5089,
+    "duration_display": "84:49",
+    "full_audio_review": false
+  },
+  "status": "done",
+  "visualEdition": "2027-01-02",
+  "inventory": "../../sources/visual-inventory-2020.json",
+  "history": "textEdition 保留原文字版的来源、当时的检查和缺口；其中页数、视频抽帧、标签状态和构建记录不描述本次图文版。",
+  "textEdition": {
+  "course": "mit-6.s081-2020",
+  "year": 2020,
+  "lecture": "lec24",
+  "title": "课程问答：网络驱动与 mmap",
   "status": "done",
   "updated_on": "2026-11-07",
   "main_acceptance": {"result":"reviewed-and-build-passed","review":"../../sources/review-lec24.json","structure":"passed","caption_evidence":"raw-json3/normalized/coverage/draft matched","build":{"command":"npm run build","runs":1,"result":"passed","modules":2506,"vite_seconds":5.06},"experiments_run":false},
@@ -56,4 +102,5 @@
     "limit": "结构与哈希检查不等同于全文音频或课堂语义自动验证"
   },
   "next_action": "主审、元数据整合和本批唯一构建均通过；已暂停，等待用户启动下一轮mmap/net"
+}
 }

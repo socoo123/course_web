@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 360" width="480" height="360" role="img" aria-labelledby="name desc">
+<title id="name">3 / 4　先阻止后续查找</title><desc id="desc">核 B 摘掉 H，释放更新锁，随后调用同步等待。此后新遍历可以越过 H，已经进入 H 的旧执行不能被强行抹掉。</desc>
+<rect width="480" height="360" fill="#fff"/>
+<g font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',sans-serif" style="font-variant-numeric:tabular-nums">
+<text x="18" y="32.14" fill="#182f46" font-size="21" font-weight="690" text-anchor="start">注销一个中断处理函数</text>
+<text x="462" y="30.44" fill="#4f657a" font-size="16" font-weight="580" text-anchor="end">论文 §4.1 · 图 4</text>
+<path d="M18 48 L462 48" stroke="#bdccda" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="23" y="86.78" fill="#4f657a" font-size="17" font-weight="580" text-anchor="start">处理器链表</text>
+<rect x="26" y="112" width="90" height="43" rx="7" fill="#e5f0ff" stroke="#205996" stroke-width="1.6"/>
+<text x="71" y="139.62" fill="#205996" font-size="18" font-weight="630" text-anchor="middle">入口</text>
+<rect x="362" y="112" width="90" height="43" rx="7" fill="#e5f0ff" stroke="#205996" stroke-width="1.6"/>
+<text x="407" y="139.62" fill="#205996" font-size="18" font-weight="630" text-anchor="middle">G</text>
+<rect x="190" y="112" width="100" height="43" rx="7" fill="#f1eaff" stroke="#60419b" stroke-width="1.6"/>
+<text x="240" y="139.62" fill="#60419b" font-size="18" font-weight="630" text-anchor="middle">H</text>
+<path d="M116 134 L147 134 L147 79 L330 79 L330 134 L362 134" stroke="#046e61" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M362 134 L354.059 138.236 L354.059 129.764 Z" stroke="#046e61" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#046e61"/>
+<rect x="22" y="221" width="130" height="48" rx="7" fill="#f1eaff" stroke="#60419b" stroke-width="1.6"/>
+<text x="87" y="251.12" fill="#60419b" font-size="18" font-weight="630" text-anchor="middle">核 A · NMI</text>
+<rect x="190" y="221" width="100" height="48" rx="7" fill="#60419b" stroke="#60419b" stroke-width="1.6"/>
+<text x="240" y="251.12" fill="#ffffff" font-size="18" font-weight="630" text-anchor="middle">执行 H</text>
+<path d="M152 245 L190 245" stroke="#60419b" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M190 245 L182.059 249.236 L182.059 240.764 Z" stroke="#60419b" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#60419b"/>
+<path d="M240 221 L240 155" stroke="#60419b" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M240 155 L244.236 162.941 L235.764 162.941 Z" stroke="#60419b" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#60419b"/>
+<rect x="320" y="221" width="139" height="48" rx="7" fill="#fff0d9" stroke="#974a0b" stroke-width="1.6"/>
+<text x="389.5" y="251.12" fill="#974a0b" font-size="18" font-weight="630" text-anchor="middle">核 B 等待</text>
+<rect x="15" y="306" width="450" height="41" rx="7" fill="#eef3f8" stroke="#182f46" stroke-width="1.6"/>
+<text x="240" y="332.62" fill="#182f46" font-size="18" font-weight="630" text-anchor="middle">摘掉 H 后解写锁，再等旧调用</text>
+</g></svg>

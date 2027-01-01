@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 360" width="480" height="360" role="img" aria-labelledby="name desc">
+<title id="name">1 / 4　从同一段堆开始</title><desc id="desc">先申请 32 MiB，随后出现三代。以下按角色叠加操作范围，不表示真实先后顺序。</desc>
+<rect width="480" height="360" fill="#fff"/>
+<g font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',sans-serif" style="font-variant-numeric:tabular-nums">
+<text x="18" y="32.14" fill="#182f46" font-size="21" font-weight="690" text-anchor="start">three 的三个写入前缀</text>
+<text x="462" y="30.44" fill="#4f657a" font-size="16" font-weight="580" text-anchor="end">单位：页</text>
+<path d="M18 48 L462 48" stroke="#bdccda" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M78 251 L448 251" stroke="#182f46" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M78 247 L78 256" stroke="#182f46" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="78" y="275.44" fill="#182f46" font-size="16" font-weight="580" text-anchor="middle">0</text>
+<path d="M263 247 L263 256" stroke="#182f46" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="263" y="275.44" fill="#182f46" font-size="16" font-weight="580" text-anchor="middle">4096</text>
+<path d="M374.018 247 L374.018 256" stroke="#182f46" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="374.018" y="275.44" fill="#182f46" font-size="16" font-weight="580" text-anchor="middle">6554</text>
+<path d="M448 247 L448 256" stroke="#182f46" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="448" y="275.44" fill="#182f46" font-size="16" font-weight="580" text-anchor="middle">8192</text>
+<text x="52" y="102.46" fill="#205996" font-size="19" font-weight="580" text-anchor="middle">父</text>
+<rect x="78" y="77" width="370" height="38" rx="2" fill="#ffffff" stroke="#bdccda" stroke-width="1.6"/>
+<text x="52" y="159.46" fill="#974a0b" font-size="19" font-weight="580" text-anchor="middle">子</text>
+<rect x="78" y="134" width="370" height="38" rx="2" fill="#ffffff" stroke="#bdccda" stroke-width="1.6"/>
+<text x="52" y="216.46" fill="#046e61" font-size="19" font-weight="580" text-anchor="middle">孙</text>
+<rect x="78" y="191" width="370" height="38" rx="2" fill="#ffffff" stroke="#bdccda" stroke-width="1.6"/>
+<rect x="15" y="306" width="450" height="41" rx="7" fill="#eef3f8" stroke="#182f46" stroke-width="1.6"/>
+<text x="240" y="332.62" fill="#182f46" font-size="18" font-weight="630" text-anchor="middle">fork 两次：父生子，子再生孙</text>
+</g></svg>

@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 360" width="480" height="360" role="img" aria-labelledby="name desc">
+<title id="name">3 / 4　再提交元数据</title><desc id="desc">提交记录持久化后，恢复可安全地让 inode 指向该块。新字节已在它应该在的地方。</desc>
+<rect width="480" height="360" fill="#fff"/>
+<g font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',sans-serif" style="font-variant-numeric:tabular-nums">
+<text x="18" y="32.14" fill="#182f46" font-size="21" font-weight="690" text-anchor="start">内容直写的边界</text>
+<text x="462" y="30.44" fill="#4f657a" font-size="16" font-weight="580" text-anchor="end">元数据提交</text>
+<path d="M18 48 L462 48" stroke="#bdccda" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<rect x="21" y="92" width="137" height="56" rx="7" fill="#e5f0ff" stroke="#205996" stroke-width="1.6"/>
+<text x="89.5" y="115.44" fill="#205996" font-size="16" font-weight="630" text-anchor="middle">盘上 inode</text>
+<text x="89.5" y="135.44" fill="#205996" font-size="16" font-weight="630" text-anchor="middle">重放后可达</text>
+<rect x="281" y="92" width="173" height="56" rx="7" fill="#046e61" stroke="#046e61" stroke-width="1.6"/>
+<text x="367.5" y="115.44" fill="#ffffff" font-size="16" font-weight="630" text-anchor="middle">数据块</text>
+<text x="367.5" y="135.44" fill="#ffffff" font-size="16" font-weight="630" text-anchor="middle">新文件的内容</text>
+<path d="M160 120 L278 120" stroke="#046e61" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M278 120 L270.059 124.236 L270.059 115.764 Z" stroke="#046e61" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#046e61"/>
+<rect x="22" y="220" width="157" height="53" rx="7" fill="#60419b" stroke="#60419b" stroke-width="1.6"/>
+<text x="100.5" y="241.94" fill="#ffffff" font-size="16" font-weight="630" text-anchor="middle">元数据日志</text>
+<text x="100.5" y="261.94" fill="#ffffff" font-size="16" font-weight="630" text-anchor="middle">C 已持久化</text>
+<path d="M92 218 L92 151" stroke="#60419b" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M92 151 L96.2356 158.941 L87.7644 158.941 Z" stroke="#60419b" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#60419b"/>
+<rect x="15" y="306" width="450" height="41" rx="7" fill="#eef3f8" stroke="#182f46" stroke-width="1.6"/>
+<text x="240" y="332.62" fill="#182f46" font-size="18" font-weight="630" text-anchor="middle">恢复可发布指针，读到的是新内容</text>
+</g></svg>

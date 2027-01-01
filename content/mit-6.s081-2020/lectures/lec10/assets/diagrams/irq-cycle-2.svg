@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 510 380" width="510" height="380" role="img" aria-labelledby="name desc">
+<title id="name">2 / 4　等待自己的返回</title><desc id="desc">处理程序若自旋等 L，持有 L 的线程就无法恢复。这是去掉重入检查后的依赖环；固定实现若已记录本核为持有者，会先报错。</desc>
+<rect width="510" height="380" fill="#fff"/>
+<g font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',sans-serif" style="font-variant-numeric:tabular-nums">
+<text x="18" y="32.14" fill="#182f46" font-size="21" font-weight="690" text-anchor="start">同一个核的两层执行</text>
+<text x="492" y="30.44" fill="#4f657a" font-size="16" font-weight="580" text-anchor="end">横向是时间</text>
+<path d="M18 48 L492 48" stroke="#bdccda" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="18" y="112.78" fill="#4f657a" font-size="17" font-weight="580" text-anchor="start">线程</text>
+<path d="M81 107 L490 107" stroke="#bdccda" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="6 5"/>
+<text x="18" y="206.78" fill="#4f657a" font-size="17" font-weight="580" text-anchor="start">中断</text>
+<path d="M81 201 L490 201" stroke="#bdccda" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="6 5"/>
+<text x="18" y="287.78" fill="#4f657a" font-size="17" font-weight="580" text-anchor="start">锁 L</text>
+<path d="M81 282 L490 282" stroke="#bdccda" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="6 5"/>
+<rect x="87" y="86" width="99" height="42" rx="7" fill="#205996" stroke="#205996" stroke-width="1.6"/>
+<text x="136.5" y="113.12" fill="#ffffff" font-size="18" font-weight="630" text-anchor="middle">取得 L</text>
+<rect x="88" y="267" width="352" height="30" rx="4" fill="#e5f0ff" stroke="#205996" stroke-width="1.6"/>
+<text x="185" y="287.44" fill="#205996" font-size="16" font-weight="580" text-anchor="middle">uartputc 持有</text>
+<path d="M188 107 L221 107 L221 177" stroke="#a52e3e" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M221 177 L216.764 169.059 L225.236 169.059 Z" stroke="#a52e3e" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#a52e3e"/>
+<rect x="175" y="180" width="105" height="42" rx="7" fill="#a52e3e" stroke="#a52e3e" stroke-width="1.6"/>
+<text x="227.5" y="207.12" fill="#ffffff" font-size="18" font-weight="630" text-anchor="middle">uartintr</text>
+<rect x="319" y="86" width="154" height="42" rx="7" fill="#f1f5f8" stroke="#4f657a" stroke-width="1.6" stroke-dasharray="6 4"/>
+<text x="396" y="112.78" fill="#4f657a" font-size="17" font-weight="630" text-anchor="middle">恢复后释放 L</text>
+<path d="M282 201 L316 201" stroke="#a52e3e" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M316 201 L308.059 205.236 L308.059 196.764 Z" stroke="#a52e3e" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#a52e3e"/>
+<rect x="318" y="180" width="155" height="42" rx="7" fill="#fce8ea" stroke="#a52e3e" stroke-width="1.6"/>
+<text x="395.5" y="207.12" fill="#a52e3e" font-size="18" font-weight="630" text-anchor="middle">也要取得 L</text>
+<path d="M394 223 L394 264" stroke="#a52e3e" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M394 264 L389.764 256.059 L398.236 256.059 Z" stroke="#a52e3e" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#a52e3e"/>
+<path d="M392 85 L392 65 L229 65 L229 103" stroke="#a52e3e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="6 5"/>
+<path d="M229 103 L224.764 95.059 L233.236 95.059 Z" stroke="#a52e3e" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#a52e3e"/>
+<path d="M221 99 L237 115" stroke="#a52e3e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M221 115 L237 99" stroke="#a52e3e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<rect x="15" y="326" width="480" height="41" rx="7" fill="#fce8ea" stroke="#a52e3e" stroke-width="1.6"/>
+<text x="255" y="352.62" fill="#a52e3e" font-size="18" font-weight="630" text-anchor="middle">中断等锁，释放锁的线程等中断返回</text>
+</g></svg>

@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 398" width="480" height="398" role="img" aria-labelledby="name desc">
+<title id="name">3 / 4　取得正确的初始内容</title><desc id="desc">从文件 0x3000 处读入物理页框 P。本例假设文件足够长、读取成功，不把文件偏移当作物理地址。</desc>
+<rect width="480" height="398" fill="#fff"/>
+<g font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',sans-serif" style="font-variant-numeric:tabular-nums">
+<text x="18" y="32.14" fill="#182f46" font-size="21" font-weight="690" text-anchor="start">同一个位移，两个坐标系</text>
+<text x="462" y="30.44" fill="#4f657a" font-size="16" font-weight="580" text-anchor="end">整页对齐 · 自拟文件</text>
+<path d="M18 48 L462 48" stroke="#bdccda" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="235" y="74.78" fill="#205996" font-size="17" font-weight="580" text-anchor="middle">进程虚拟地址</text>
+<rect x="25" y="94" width="141" height="52" rx="7" fill="#e5f0ff" stroke="#205996" stroke-width="1.6"/>
+<text x="95.5" y="126.12" fill="#205996" font-size="18" font-weight="630" text-anchor="middle">0x8000</text>
+<rect x="169" y="94" width="141" height="52" rx="7" fill="#205996" stroke="#205996" stroke-width="1.6"/>
+<text x="239.5" y="126.12" fill="#ffffff" font-size="18" font-weight="630" text-anchor="middle">0x9000</text>
+<rect x="313" y="94" width="141" height="52" rx="7" fill="#e5f0ff" stroke="#205996" stroke-width="1.6"/>
+<text x="383.5" y="126.12" fill="#205996" font-size="18" font-weight="630" text-anchor="middle">0xa000</text>
+<text x="158" y="230.78" fill="#60419b" font-size="17" font-weight="580" text-anchor="middle">文件内偏移</text>
+<rect x="25" y="250" width="141" height="52" rx="7" fill="#f1eaff" stroke="#60419b" stroke-width="1.6"/>
+<text x="95.5" y="282.12" fill="#60419b" font-size="18" font-weight="630" text-anchor="middle">0x2000</text>
+<rect x="169" y="250" width="141" height="52" rx="7" fill="#60419b" stroke="#60419b" stroke-width="1.6"/>
+<text x="239.5" y="282.12" fill="#ffffff" font-size="18" font-weight="630" text-anchor="middle">0x3000</text>
+<rect x="313" y="250" width="141" height="52" rx="7" fill="#f1eaff" stroke="#60419b" stroke-width="1.6"/>
+<text x="383.5" y="282.12" fill="#60419b" font-size="18" font-weight="630" text-anchor="middle">0x4000</text>
+<rect x="135" y="164" width="203" height="47" rx="7" fill="#def6eb" stroke="#046e61" stroke-width="1.6"/>
+<text x="236.5" y="193.28" fill="#046e61" font-size="17" font-weight="630" text-anchor="middle">页框 P · 装入中</text>
+<path d="M240 248 L240 214" stroke="#046e61" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M240 214 L244.236 221.941 L235.764 221.941 Z" stroke="#046e61" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#046e61"/>
+<text x="240" y="327.44" fill="#4f657a" font-size="16" font-weight="580" text-anchor="middle">取文件页 0x3000 起的内容</text>
+<rect x="15" y="344" width="450" height="41" rx="7" fill="#def6eb" stroke="#046e61" stroke-width="1.6"/>
+<text x="240" y="370.62" fill="#046e61" font-size="18" font-weight="630" text-anchor="middle">I/O 完成前不能把未初始化内容交给进程</text>
+</g></svg>

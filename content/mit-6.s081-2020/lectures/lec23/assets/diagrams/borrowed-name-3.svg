@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 360" width="480" height="360" role="img" aria-labelledby="name desc">
+<title id="name">3 / 4　改为复制内容</title><desc id="desc">换一个接口，让调用者提供存储，在退出前复制字符并按约定处理长度和结尾。上路的悬空风险不再属于下路。</desc>
+<rect width="480" height="360" fill="#fff"/>
+<g font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',sans-serif" style="font-variant-numeric:tabular-nums">
+<text x="18" y="32.14" fill="#182f46" font-size="21" font-weight="690" text-anchor="start">返回一个地址，还是一份数据？</text>
+<text x="462" y="30.44" fill="#4f657a" font-size="16" font-weight="580" text-anchor="end">对象寿命</text>
+<path d="M18 48 L462 48" stroke="#bdccda" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<rect x="26" y="82" width="200" height="200" rx="9" fill="#ffffff" stroke="#bdccda" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text x="126" y="71.44" fill="#4f657a" font-size="16" font-weight="580" text-anchor="middle">读侧保护内</text>
+<text x="354" y="71.44" fill="#4f657a" font-size="16" font-weight="580" text-anchor="middle">调用者持有</text>
+<rect x="44" y="99" width="166" height="56" rx="7" fill="#f1eaff" stroke="#60419b" stroke-width="1.6"/>
+<text x="127" y="133.12" fill="#60419b" font-size="18" font-weight="630" text-anchor="middle">旧节点 · CAT</text>
+<rect x="279" y="101" width="171" height="52" rx="7" fill="#fce8ea" stroke="#a52e3e" stroke-width="1.6"/>
+<text x="364.5" y="133.12" fill="#a52e3e" font-size="18" font-weight="630" text-anchor="middle">节点内的地址</text>
+<path d="M279 128 L210 128" stroke="#a52e3e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="6 5"/>
+<path d="M210 128 L217.941 123.764 L217.941 132.236 Z" stroke="#a52e3e" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#a52e3e"/>
+<path d="M235 118 L255 138" stroke="#a52e3e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M235 138 L255 118" stroke="#a52e3e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<rect x="279" y="207" width="171" height="52" rx="7" fill="#def6eb" stroke="#046e61" stroke-width="1.6"/>
+<text x="364.5" y="239.12" fill="#046e61" font-size="18" font-weight="630" text-anchor="middle">自有副本 CAT</text>
+<path d="M126 155 L126 233 L279 233" stroke="#046e61" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M279 233 L271.059 237.236 L271.059 228.764 Z" stroke="#046e61" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#046e61"/>
+<text x="156" y="199.44" fill="#046e61" font-size="16" font-weight="580" text-anchor="middle">复制</text>
+<rect x="15" y="306" width="450" height="41" rx="7" fill="#eef3f8" stroke="#182f46" stroke-width="1.6"/>
+<text x="240" y="332.62" fill="#182f46" font-size="18" font-weight="630" text-anchor="middle">另一种接口：在保护内复制字节</text>
+</g></svg>

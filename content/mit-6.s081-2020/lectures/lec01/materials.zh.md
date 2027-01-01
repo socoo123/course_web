@@ -1,12 +1,72 @@
 ---
 source: xv6 book rev1 第 1 章（2020-08-31）
 license: 教材 MIT 许可（全文附在页底）
-status: 教材第 1 章全文中文译文
+status: 教材第 1 章中文译文、原图与习题；四处编者伴读分别追踪回收、偏移、管线与文件寿命。
 ---
 
 # 第 1 讲 · 课程资料
 
-本讲的指定阅读是 xv6 教材第 1 章「操作系统接口」，下面是全章中文译文。课上演示过的 `fork`、`exec`、文件描述符和重定向，教材讲得更系统；课上没讲到的管道、文件系统与 inode、`cd` 为什么必须由 shell 自己实现，以及章末习题，只在这里出现。课堂原话见「中文译稿」。
+先找出四个容易混淆的时刻：[子进程退出](#exit-reap)、[文件位置改变](#offset-owner)、[管线建好](#pipeline-tree)、[最后一个名字消失](#inode-names)。读到这里可以停下来，沿图找出此时还有谁能访问这个对象。带「编者伴读」的图解和校注不属于教材原文。
+
+<style>
+.reading .katex-display {max-width:100%; overflow-x:auto; padding-block:.2em}
+.reading .katex-display > .katex {width:max-content; min-width:100%}
+.reading :not(pre) > code {overflow-wrap:anywhere}
+.rag-reel {margin:1.45em 0; padding:1.2em 0; border-block:1px solid rgb(var(--line)); scroll-margin-top:4.5rem; container-type:inline-size}
+.rag-toolbar {display:flex; align-items:center; flex-wrap:wrap; gap:.65rem; margin-bottom:1rem}
+.rag-toolbar strong {flex:1 1 12rem; text-wrap:balance}
+.rag-toolbar button[type=reset] {min-height:44px}
+.rag-controls,.rag-frames {display:grid; min-width:0}
+.rag-reel .figure-open:focus-visible {outline:2px solid rgb(var(--course)); outline-offset:4px}
+.rag-frames .study-figure > button > span {font-size:13px; line-height:1.5}
+.rag-frames .study-figure > button > span > span:first-child {overflow-wrap:anywhere}
+.rag-reel .rag-frames p {line-height:1.8; text-wrap:pretty}
+.rag-reel .rag-frames figure img {border-radius:10px}
+.rag-frames > div > p {align-self:center}
+.rag-controls > div,.rag-frames > div {grid-area:1/1; display:grid; align-items:center; min-width:0}
+.rag-controls > div {grid-template-columns:repeat(3,1fr); gap:.4rem}
+.rag-controls :is(label,button) {display:grid; place-items:center; position:relative; min-width:4.5rem; min-height:2.75rem; border:1px solid rgb(var(--line-strong)); border-radius:7px; font-size:14px; color:rgb(var(--ink)); font-weight:500}
+.rag-controls label:hover {background:rgb(var(--surface-2))}
+.rag-controls label.rag-action {background:rgb(var(--ink)); color:rgb(var(--bg)); border-color:transparent; font-weight:600}
+.rag-controls label.rag-action:hover {opacity:.88}
+.rag-controls button:disabled {opacity:.45}
+.rag-controls input {position:absolute; inset:0; width:100%; height:100%; margin:0; opacity:0; cursor:pointer}
+.rag-controls label:has(:focus-visible) {outline:2px solid rgb(var(--course)); outline-offset:2px}
+.rag-frames > div {grid-template-columns:54% minmax(0,1fr); gap:1.5rem}
+.reading .rag-frames .study-figure {margin:0}
+.reading .rag-frames .figure-open img {background:none; border:0}
+.rag-frames p strong {display:block; margin-bottom:.55em}
+@container (max-width:31rem) {
+.rag-controls {width:100%}
+.rag-frames > div {grid-template-columns:minmax(0,1fr); gap:.5rem; align-content:start}
+.reading .rag-frames p {margin:.5em 0}
+}
+/* 步进与暂停都定格在指定帧。继续时从这一帧开始，控件、图和解说共用时钟。 */
+.rag-reel :is(.rag-step,.rag-keys),.rag-reel:has(:checked) :is(.rag-overview,.rag-initial) {visibility:hidden}
+.rag-reel:not(:has(:checked)) button[type=reset] {visibility:hidden}
+.rag-reel:has([value^=hold]:checked) .rag-pause,.rag-reel:not(:has([value^=hold]:checked)) .rag-resume,
+.rag-reel:has([value=again]:checked) .rag-again,.rag-reel:not(:has([value=again]:checked)) .rag-repeat {display:none}
+@keyframes rag-run {from,to {visibility:visible}}
+@keyframes rag-again {from,to {visibility:visible}}
+@keyframes rag-still {from,to {visibility:visible}}
+.rag-reel:has([value=again]:checked) {--take:rag-again}
+.rag-reel:has([value^=hold]:checked) {--take:rag-still; --state:paused}
+.rag-reel:has([value$="-2"]:checked) {--from:5s}
+.rag-reel:has([value$="-3"]:checked) {--from:10s}
+.rag-reel:has([value$="-4"]:checked) {--from:15s}
+.rag-reel:has([value$="-5"]:checked) {--from:20s}
+.rag-reel:has([value$="-6"]:checked) {--from:25s}
+.rag-reel:has(:checked) :is(.rag-step,.rag-keys) {animation:var(--take,rag-run) 5s step-end calc(var(--at) - var(--from,0s)) var(--state,running)}
+.rag-reel:has(:checked) :is(.rag-step,.rag-keys):last-child {animation-fill-mode:forwards}
+.rag-reel:has(dialog[open]) :is(.rag-step,.rag-keys) {animation-play-state:paused}
+@media (prefers-reduced-motion:no-preference) {
+.rag-reel:has([value=start]:checked,[value^=run]:checked,[value=again]:checked,[value=repeat]:checked) .rag-frames .rag-step .figure-open img {animation:mit-read-frame 280ms cubic-bezier(.19,1,.22,1) calc(var(--at) - var(--from,0s)) both}
+@keyframes mit-read-frame {from {clip-path:inset(0 0 3% 0);opacity:.75} to {clip-path:inset(0);opacity:1}}
+}
+@media (prefers-reduced-motion:reduce) {.rag-reel .btn {transition:none}}
+.reading .rag-reel :is(.rag-frames,.rag-controls,.rag-toolbar) {overflow-wrap:anywhere}
+.rag-frames img {display:block;width:100%;height:auto}
+</style>
 
 ## 第 1 章导言：操作系统接口
 
@@ -66,6 +126,8 @@ status: 教材第 1 章全文中文译文
 
 Shell 是普通用户程序，它读取用户命令并执行。它不是内核的一部分，也没有特殊身份；这说明系统调用接口已经足够强大，也意味着 shell 容易替换。因此现代 Unix 有多种 shell，各自带有不同的用户界面和脚本功能。xv6 shell 是 Unix Bourne shell 核心功能的简单实现，代码在 `user/sh.c`。
 
+<span class="lecture-point" id="book-1-1" tabindex="-1"></span>
+
 ## §1.1 进程与内存
 
 xv6 进程由用户空间内存（指令、数据和栈）以及内核私有的每进程状态组成。xv6 在进程间分时共享 CPU：它会在等待执行的进程之间透明地切换可用 CPU。进程暂停执行时，xv6 保存它的 CPU 寄存器；下次再运行时恢复这些寄存器。内核为每个进程关联一个进程标识符 PID。
@@ -101,6 +163,44 @@ child: exiting
 
 尽管子进程的初始内存内容和父进程相同，它们使用的是不同的内存和寄存器；一个进程修改变量不会影响另一个。例如，父进程把 wait 返回值存入 pid，不会修改子进程的 pid，子进程中的值仍是 0。
 
+<form class="rag-reel" id="exit-reap" tabindex="-1" aria-labelledby="exit-reap-title">
+<div class="rag-toolbar">
+<strong id="exit-reap-title">编者伴读 · 哪些资源能在 exit 内立刻放掉？</strong>
+<button type="reset" class="btn">全图</button>
+<div class="rag-controls">
+<div class="rag-initial"><button type="button" disabled>上一步</button><label class="rag-action rag-start"><input type="radio" name="seek" value="start" />播放</label><label><input type="radio" name="seek" value="hold-1" />下一步</label></div>
+<div class="rag-keys" style="--at:0s"><button type="button" disabled>上一步</button><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-1" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-1" />继续</label><label><input type="radio" name="seek" value="hold-2" />下一步</label></div>
+<div class="rag-keys" style="--at:5s"><label><input type="radio" name="seek" value="hold-1" />上一步</label><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-2" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-2" />继续</label><label><input type="radio" name="seek" value="hold-3" />下一步</label></div>
+<div class="rag-keys" style="--at:10s"><label><input type="radio" name="seek" value="hold-2" />上一步</label><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-3" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-3" />继续</label><label><input type="radio" name="seek" value="hold-4" />下一步</label></div>
+<div class="rag-keys" style="--at:15s"><label><input type="radio" name="seek" value="hold-3" />上一步</label><label class="rag-action rag-again"><input type="radio" name="seek" value="again" />重播</label><label class="rag-action rag-repeat"><input type="radio" name="seek" value="repeat" />重播</label><button type="button" disabled>下一步</button></div>
+</div>
+</div>
+<div class="rag-frames">
+<div class="rag-overview">
+<figure class="diagram" id="exit-reap-full" title="全图 · 把“退出”一词拆成两步"><img src="assets/diagrams/exit-reap.svg" width="480" height="343" alt="第 1 章讲调用者看到的效果。对照 2020 年 proc.c，把过程分为自己放下资源和被父进程回收。" /></figure>
+<p><strong>把“退出”一词拆成两步</strong>第 1 章讲调用者看到的效果。对照 2020 年 proc.c，把过程分为自己放下资源和被父进程回收。</p>
+</div>
+<div class="rag-step" style="--at:0s">
+<figure class="diagram" id="exit-reap-1" title="1 / 4　最后一次在运行"><img src="assets/diagrams/exit-reap-1.svg" width="480" height="343" alt="选一个普通子进程，既有文件，又有用户页。图中的 19 是自拟 PID，不是教材输出中的 1234。" /></figure>
+<p><strong>最后一次在运行</strong>选一个普通子进程，既有文件，又有用户页。图中的 19 是自拟 PID，不是教材输出中的 1234。</p>
+</div>
+<div class="rag-step" style="--at:5s">
+<figure class="diagram" id="exit-reap-2" title="2 / 4　不再需要文件"><img src="assets/diagrams/exit-reap-2.svg" width="480" height="343" alt="exit 逐个关闭本进程的 fd，并放下对当前目录的持有。别的进程仍可能持有同一个文件。" /></figure>
+<p><strong>不再需要文件</strong>exit 逐个关闭本进程的 fd，并放下对当前目录的持有。别的进程仍可能持有同一个文件。</p>
+</div>
+<div class="rag-step" style="--at:10s">
+<figure class="diagram" id="exit-reap-3" title="3 / 4　先留下可交接的结果"><img src="assets/diagrams/exit-reap-3.svg" width="480" height="343" alt="内核记下 xstate，置 ZOMBIE，切到调度器。父进程还得知道究竟哪个孩子退出、状态是多少。" /></figure>
+<p><strong>先留下可交接的结果</strong>内核记下 xstate，置 ZOMBIE，切到调度器。父进程还得知道究竟哪个孩子退出、状态是多少。</p>
+</div>
+<div class="rag-step" style="--at:15s">
+<figure class="diagram" id="exit-reap-4" title="4 / 4　父进程成功回收"><img src="assets/diagrams/exit-reap-4.svg" width="480" height="343" alt="wait 找到这个孩子，按需复制状态并调用 freeproc 回收页面和进程槽。若状态地址无效导致复制失败，这一轮并不把它当成已成功回收。" /></figure>
+<p><strong>父进程成功回收</strong>wait 找到这个孩子，按需复制状态并调用 freeproc 回收页面和进程槽。若状态地址无效导致复制失败，这一轮并不把它当成已成功回收。</p>
+</div>
+</div>
+</form>
+
+> **编者注 · 印刷页 11–12。** 接口层的“释放资源”不表示 `exit` 自己回收了内核保存的一切。沿 `kernel/proc.c` 依次找 `exit`、`wait` 和 `freeproc`。谁保存状态、谁读取状态、谁会最后释放用户页，这三个问题要分开。
+
 ### exec：替换内存映像
 
 `exec` 从文件系统中的文件加载新的内存映像，替换调用进程的内存。该文件必须具有特定格式，用来说明哪些部分是指令、哪些是数据、从哪条指令开始执行等。xv6 使用 ELF 格式，第 3 章会进一步讨论。
@@ -129,6 +229,8 @@ Shell 的主结构很简单，见 `user/sh.c` 的 `main`。主循环通过 `getc
 你也许会问，为什么不把 fork 与 exec 合成一次调用？稍后会看到 shell 利用二者分离来实现 I/O 重定向。为了避免复制出一个进程后立刻又用 exec 替换它造成的浪费，操作系统内核可以利用写时复制等虚拟内存技术优化 fork，见教材 §4.6。
 
 xv6 隐式分配了大部分用户空间内存：fork 为子进程复制父进程所需的内存，exec 分配容纳可执行文件所需的内存。如果进程在运行中需要更多内存，例如供 malloc 使用，可以调用 `sbrk(n)`，把数据内存扩大 n 字节；返回值是新内存的位置。
+
+<span class="lecture-point" id="book-1-2" tabindex="-1"></span>
 
 ## §1.2 I/O 与文件描述符
 
@@ -218,6 +320,44 @@ write(fd, "world\n", 6);
 
 只有从同一个原始 fd 经一系列 fork、dup 派生的描述符才共享偏移。分别 open 同一个文件得到的描述符，不会因此共享偏移。
 
+<form class="rag-reel" id="offset-owner" tabindex="-1" aria-labelledby="offset-owner-title">
+<div class="rag-toolbar">
+<strong id="offset-owner-title">编者伴读 · dup 和第二次 open 得到的 4 有何不同？</strong>
+<button type="reset" class="btn">全图</button>
+<div class="rag-controls">
+<div class="rag-initial"><button type="button" disabled>上一步</button><label class="rag-action rag-start"><input type="radio" name="seek" value="start" />播放</label><label><input type="radio" name="seek" value="hold-1" />下一步</label></div>
+<div class="rag-keys" style="--at:0s"><button type="button" disabled>上一步</button><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-1" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-1" />继续</label><label><input type="radio" name="seek" value="hold-2" />下一步</label></div>
+<div class="rag-keys" style="--at:5s"><label><input type="radio" name="seek" value="hold-1" />上一步</label><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-2" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-2" />继续</label><label><input type="radio" name="seek" value="hold-3" />下一步</label></div>
+<div class="rag-keys" style="--at:10s"><label><input type="radio" name="seek" value="hold-2" />上一步</label><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-3" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-3" />继续</label><label><input type="radio" name="seek" value="hold-4" />下一步</label></div>
+<div class="rag-keys" style="--at:15s"><label><input type="radio" name="seek" value="hold-3" />上一步</label><label class="rag-action rag-again"><input type="radio" name="seek" value="again" />重播</label><label class="rag-action rag-repeat"><input type="radio" name="seek" value="repeat" />重播</label><button type="button" disabled>下一步</button></div>
+</div>
+</div>
+<div class="rag-frames">
+<div class="rag-overview">
+<figure class="diagram" id="offset-owner-full" title="全图 · 四个字节做一次判别"><img src="assets/diagrams/offset-owner.svg" width="480" height="367" alt="文件 ABCD 初始没有其他改动。让 3 先读两个字节，再让 4 读一个。结果是 A 还是 C？" /></figure>
+<p><strong>四个字节做一次判别</strong>文件 ABCD 初始没有其他改动。让 3 先读两个字节，再让 4 读一个。结果是 A 还是 C？</p>
+</div>
+<div class="rag-step" style="--at:0s">
+<figure class="diagram" id="offset-owner-1" title="1 / 4　建立打开项"><img src="assets/diagrams/offset-owner-1.svg" width="480" height="367" alt="从 fd 3 找到普通文件打开项 F。off 标记下一次从哪里开始，0 表示开头 A。" /></figure>
+<p><strong>建立打开项</strong>从 fd 3 找到普通文件打开项 F。off 标记下一次从哪里开始，0 表示开头 A。</p>
+</div>
+<div class="rag-step" style="--at:5s">
+<figure class="diagram" id="offset-owner-2" title="2 / 4　先试 dup"><img src="assets/diagrams/offset-owner-2.svg" width="480" height="367" alt="假设最低可用槽是 4。dup(3) 让 4 指向 F，增加的是一条连线，没有创建第二个 off。" /></figure>
+<p><strong>先试 dup</strong>假设最低可用槽是 4。dup(3) 让 4 指向 F，增加的是一条连线，没有创建第二个 off。</p>
+</div>
+<div class="rag-step" style="--at:10s">
+<figure class="diagram" id="offset-owner-3" title="3 / 4　先读两个字节"><img src="assets/diagrams/offset-owner-3.svg" width="480" height="367" alt="经 3 读出 AB，F 的 off 前进到 2。此时若从 4 再读一个字节，起点是 C。" /></figure>
+<p><strong>先读两个字节</strong>经 3 读出 AB，F 的 off 前进到 2。此时若从 4 再读一个字节，起点是 C。</p>
+</div>
+<div class="rag-step" style="--at:15s">
+<figure class="diagram" id="offset-owner-4" title="4 / 4　换成另一次 open"><img src="assets/diagrams/offset-owner-4.svg" width="480" height="367" alt="从相同条件重做，用第二次 open 代替 dup。即使两个打开项指向相同 inode，G 的位置仍为 0，经 4 读到的是 A。" /></figure>
+<p><strong>换成另一次 open</strong>从相同条件重做，用第二次 open 代替 dup。即使两个打开项指向相同 inode，G 的位置仍为 0，经 4 读到的是 A。</p>
+</div>
+</div>
+</form>
+
+> **编者注 · 印刷页 15。** 找到 `kernel/file.c` 里的 `fileread`：传给 `readi` 的是 `f->off`，返回正数才把这个位置向前推。`filedup` 增加的是同一打开项的 `ref`。如果在 `sys_open` 里重新拿一份打开项，初始位置才另起一份。
+
 dup 使 shell 能实现：
 
 ```sh
@@ -227,6 +367,8 @@ ls existing-file non-existing-file > tmp1 2>&1
 `2>&1` 要求把 fd 2 设置为 fd 1 的副本。于是，已存在文件的名字与不存在文件的错误消息都会写入 tmp1。xv6 shell 原本不支持错误描述符重定向，但现在你已经知道怎样实现。
 
 文件描述符是强有力的抽象，因为它隐藏连接对象的具体细节：向 fd 1 写入，可能是在写文件、控制台设备或管道。
+
+<span class="lecture-point" id="book-1-3" tabindex="-1"></span>
 
 ## §1.3 管道
 
@@ -270,6 +412,48 @@ xv6 shell 用相似方式实现 `grep fork sh.c | wc -l`，见 `user/sh.c` 的�
 
 右边也可能是另一条管线，比如 `a | b | c`，这时又会为 b、c 创建子进程。Shell 因而可能构造出一棵进程树：叶子执行命令，内部节点等待左右子进程结束。
 
+<form class="rag-reel" id="pipeline-tree" tabindex="-1" aria-labelledby="pipeline-tree-title">
+<div class="rag-toolbar">
+<strong id="pipeline-tree-title">编者伴读 · 三条命令，为什么可能有五个进程？</strong>
+<button type="reset" class="btn">全图</button>
+<div class="rag-controls">
+<div class="rag-initial"><button type="button" disabled>上一步</button><label class="rag-action rag-start"><input type="radio" name="seek" value="start" />播放</label><label><input type="radio" name="seek" value="hold-1" />下一步</label></div>
+<div class="rag-keys" style="--at:0s"><button type="button" disabled>上一步</button><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-1" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-1" />继续</label><label><input type="radio" name="seek" value="hold-2" />下一步</label></div>
+<div class="rag-keys" style="--at:5s"><label><input type="radio" name="seek" value="hold-1" />上一步</label><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-2" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-2" />继续</label><label><input type="radio" name="seek" value="hold-3" />下一步</label></div>
+<div class="rag-keys" style="--at:10s"><label><input type="radio" name="seek" value="hold-2" />上一步</label><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-3" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-3" />继续</label><label><input type="radio" name="seek" value="hold-4" />下一步</label></div>
+<div class="rag-keys" style="--at:15s"><label><input type="radio" name="seek" value="hold-3" />上一步</label><label class="rag-action rag-again"><input type="radio" name="seek" value="again" />重播</label><label class="rag-action rag-repeat"><input type="radio" name="seek" value="repeat" />重播</label><button type="button" disabled>下一步</button></div>
+</div>
+</div>
+<div class="rag-frames">
+<div class="rag-overview">
+<figure class="diagram" id="pipeline-tree-full" title="全图 · 只数运行命令的子树"><img src="assets/diagrams/pipeline-tree.svg" width="480" height="367" alt="不算外层交互 shell，也不算命令内部再派生的进程。沿 2020 版 runcmd 读，分清进程树和字节流。" /></figure>
+<p><strong>只数运行命令的子树</strong>不算外层交互 shell，也不算命令内部再派生的进程。沿 2020 版 runcmd 读，分清进程树和字节流。</p>
+</div>
+<div class="rag-step" style="--at:0s">
+<figure class="diagram" id="pipeline-tree-1" title="1 / 4　先处理第一个竖线"><img src="assets/diagrams/pipeline-tree-1.svg" width="480" height="367" alt="进入 runcmd 的 P 已经是外层 shell 的子进程。它建立管道，把左边的 a 和右边的整棵子树分开。" /></figure>
+<p><strong>先处理第一个竖线</strong>进入 runcmd 的 P 已经是外层 shell 的子进程。它建立管道，把左边的 a 和右边的整棵子树分开。</p>
+</div>
+<div class="rag-step" style="--at:5s">
+<figure class="diagram" id="pipeline-tree-2" title="2 / 4　再展开右侧"><img src="assets/diagrams/pipeline-tree-2.svg" width="480" height="367" alt="左孩子执行 a，右孩子 Q 要处理 b 和 c。Q 不能直接变成 b 就忘记右边还有一个读者。" /></figure>
+<p><strong>再展开右侧</strong>左孩子执行 a，右孩子 Q 要处理 b 和 c。Q 不能直接变成 b 就忘记右边还有一个读者。</p>
+</div>
+<div class="rag-step" style="--at:10s">
+<figure class="diagram" id="pipeline-tree-3" title="3 / 4　从左向右走两次"><img src="assets/diagrams/pipeline-tree-3.svg" width="480" height="367" alt="Q 创建第二条管道和 b、c 两个孩子。b 的标准输入接第一条管道，输出接第二条。横线表示字节流，不是新的父子关系。" /></figure>
+<p><strong>从左向右走两次</strong>Q 创建第二条管道和 b、c 两个孩子。b 的标准输入接第一条管道，输出接第二条。横线表示字节流，不是新的父子关系。</p>
+</div>
+<div class="rag-step" style="--at:15s">
+<figure class="diagram" id="pipeline-tree-4" title="4 / 4　中间节点还有工作"><img src="assets/diagrams/pipeline-tree-4.svg" width="480" height="367" alt="P、Q 各自关掉不再需要的端点并等待两个孩子。三片叶子加两个内部节点得到五个进程，这不是说五个进程必在同一时刻运行。" /></figure>
+<p><strong>中间节点还有工作</strong>P、Q 各自关掉不再需要的端点并等待两个孩子。三片叶子加两个内部节点得到五个进程，这不是说五个进程必在同一时刻运行。</p>
+</div>
+</div>
+</form>
+
+<details><summary>编者伴读 · 推到 n 条命令，fork 的次数怎样数？</summary>
+
+只考虑普通外部命令组成的管线，不计交互 shell，自身也不另起孙进程。每片叶子是一条命令，每处竖线形成一个二叉内部节点。`n` 片叶子需要 `n−1` 个内部节点，因此这一命令子树共有 `2n−1` 个进程，包括最初由 shell 创建的那个。换个角度：先做一次 `fork`，每个内部节点再做两次，得到 `1 + 2(n−1)`。这说的是全部成功时的累计创建数，不是峰值并发数。
+
+</details>
+
 原则上也能让内部节点直接运行管线左边的命令，但正确实现会更复杂。假如只把 `sh.c` 改成不再为 `p->left` fork，而是直接在内部进程里运行 `runcmd(p->left)`，那么 `echo hi | wc` 不会产生预期输出：echo hi 在 runcmd 中退出时，内部进程也退出了，根本没机会 fork 运行右边。
 
 可以让内部进程的 runcmd 不执行 exit 来修复，但这又要求 runcmd 知道自己是不是内部进程，增加复杂性。不为 `runcmd(p->right)` fork 也会带来问题。原书用 `sleep 10 | echo hi` 说明右边执行并退出后不再等待左边的情形。`sh.c` 的目标是尽量简单，因此没有刻意消除这些内部进程。
@@ -296,6 +480,8 @@ echo hello world > /tmp/xyz; wc < /tmp/xyz
 2. 管道可以传递任意长的数据流；临时文件方案要求磁盘能容纳全部中间数据。
 3. 管道让各阶段并行执行；临时文件方案要等第一个程序完成，第二个才能开始。
 4. 用于进程间通信时，管道的阻塞式读写，比普通文件的非阻塞等待语义更有效率。
+
+<span class="lecture-point" id="book-1-4" tabindex="-1"></span>
 
 ## §1.4 文件系统
 
@@ -372,11 +558,56 @@ unlink("/tmp/xyz");
 
 它创建一个没有名字、但仍然由 fd 持有的临时 inode，进程关闭 fd 或退出时会自动清理。
 
+<form class="rag-reel" id="inode-names" tabindex="-1" aria-labelledby="inode-names-title">
+<div class="rag-toolbar">
+<strong id="inode-names-title">编者伴读 · 名字全删掉了，读路径还在吗？</strong>
+<button type="reset" class="btn">全图</button>
+<div class="rag-controls">
+<div class="rag-initial"><button type="button" disabled>上一步</button><label class="rag-action rag-start"><input type="radio" name="seek" value="start" />播放</label><label><input type="radio" name="seek" value="hold-1" />下一步</label></div>
+<div class="rag-keys" style="--at:0s"><button type="button" disabled>上一步</button><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-1" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-1" />继续</label><label><input type="radio" name="seek" value="hold-2" />下一步</label></div>
+<div class="rag-keys" style="--at:5s"><label><input type="radio" name="seek" value="hold-1" />上一步</label><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-2" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-2" />继续</label><label><input type="radio" name="seek" value="hold-3" />下一步</label></div>
+<div class="rag-keys" style="--at:10s"><label><input type="radio" name="seek" value="hold-2" />上一步</label><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-3" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-3" />继续</label><label><input type="radio" name="seek" value="hold-4" />下一步</label></div>
+<div class="rag-keys" style="--at:15s"><label><input type="radio" name="seek" value="hold-3" />上一步</label><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-4" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-4" />继续</label><label><input type="radio" name="seek" value="hold-5" />下一步</label></div>
+<div class="rag-keys" style="--at:20s"><label><input type="radio" name="seek" value="hold-4" />上一步</label><label class="rag-action rag-again"><input type="radio" name="seek" value="again" />重播</label><label class="rag-action rag-repeat"><input type="radio" name="seek" value="repeat" />重播</label><button type="button" disabled>下一步</button></div>
+</div>
+</div>
+<div class="rag-frames">
+<div class="rag-overview">
+<figure class="diagram" id="inode-names-full" title="全图 · 蓝线和棕线分开数"><img src="assets/diagrams/inode-names.svg" width="480" height="350" alt="蓝线从目录到文件，棕线从已打开的描述符到文件。只数蓝线得到链接数，不能用它替代内存里的持有关系。" /></figure>
+<p><strong>蓝线和棕线分开数</strong>蓝线从目录到文件，棕线从已打开的描述符到文件。只数蓝线得到链接数，不能用它替代内存里的持有关系。</p>
+</div>
+<div class="rag-step" style="--at:0s">
+<figure class="diagram" id="inode-names-1" title="1 / 5　用 a 打开"><img src="assets/diagrams/inode-names-1.svg" width="480" height="350" alt="设目录里只有 a 这一个名字，成功打开得到 3。多开一次并不会给目录增加一个名字。" /></figure>
+<p><strong>用 a 打开</strong>设目录里只有 a 这一个名字，成功打开得到 3。多开一次并不会给目录增加一个名字。</p>
+</div>
+<div class="rag-step" style="--at:5s">
+<figure class="diagram" id="inode-names-2" title="2 / 5　增加一个硬链接"><img src="assets/diagrams/inode-names-2.svg" width="480" height="350" alt="link 给同一个文件又起了名字 b。两个目录项都指向 42，nlink 变成 2。" /></figure>
+<p><strong>增加一个硬链接</strong>link 给同一个文件又起了名字 b。两个目录项都指向 42，nlink 变成 2。</p>
+</div>
+<div class="rag-step" style="--at:10s">
+<figure class="diagram" id="inode-names-3" title="3 / 5　先删掉 a"><img src="assets/diagrams/inode-names-3.svg" width="480" height="350" alt="通过 a 重新查找会失败，但目录里的 b 还在。进程也没有丢失先前拿到的 3。" /></figure>
+<p><strong>先删掉 a</strong>通过 a 重新查找会失败，但目录里的 b 还在。进程也没有丢失先前拿到的 3。</p>
+</div>
+<div class="rag-step" style="--at:15s">
+<figure class="diagram" id="inode-names-4" title="4 / 5　再删掉 b"><img src="assets/diagrams/inode-names-4.svg" width="480" height="350" alt="nlink 现在是 0。不过查表使用的是原来的打开项，不必重新解析路径；尚能访问原文件。" /></figure>
+<p><strong>再删掉 b</strong>nlink 现在是 0。不过查表使用的是原来的打开项，不必重新解析路径；尚能访问原文件。</p>
+</div>
+<div class="rag-step" style="--at:20s">
+<figure class="diagram" id="inode-names-5" title="5 / 5　关闭最后的 fd"><img src="assets/diagrams/inode-names-5.svg" width="480" height="350" alt="假设没有其他打开项或临时持有者。最后一条内存路径消失，才具备回收条件；不要把目录项删除、对象回收和写盘当成同一动作。" /></figure>
+<p><strong>关闭最后的 fd</strong>假设没有其他打开项或临时持有者。最后一条内存路径消失，才具备回收条件；不要把目录项删除、对象回收和写盘当成同一动作。</p>
+</div>
+</div>
+</form>
+
+> **编者注 · 印刷页 18。** `nlink` 是磁盘目录中名字的数量，`file.ref` 则是一个打开项被多少处持有。重新 `open` 与 `dup` 都能多得一个 fd，但并不都增加同一个打开项的计数。若还有内核临时持有 inode，回收也要等它放手。
+
 ### 为什么 cd 必须由 shell 自己实现？
 
 Unix 把 mkdir、ln、rm 等文件工具实现为可从 shell 调用的用户程序。任何人都能通过新增用户程序扩展命令行界面。今天看起来很自然，但 Unix 同时代的其他系统，常把这些命令内建到 shell，甚至把 shell 内建到内核。
 
 一个例外是 cd，它内建在 shell 中，见 `user/sh.c` 的主循环。原因是 cd 必须改变 shell 自己的当前目录。如果它是普通外部命令，shell 就会 fork 子进程来执行；cd 只改变子进程当前目录，父 shell 的当前目录不会变化。
+
+<span class="lecture-point" id="book-1-5" tabindex="-1"></span>
 
 ## §1.5 真实世界
 
@@ -394,9 +625,17 @@ xv6 不提供多用户概念，也不保护某个用户免受另一个用户影�
 
 本书研究 xv6 如何实现类 Unix 接口，但其思想不限于 Unix。任何操作系统都必须在底层硬件上复用进程、隔离进程，并提供受控的进程间通信。学完 xv6，你应该能在更复杂的其他操作系统中认出这些基本概念。
 
+<span class="lecture-point" id="book-1-6" tabindex="-1"></span>
+
 ## §1.6 习题
 
 编写一个程序，使用 Unix 系统调用，通过两条方向相反的管道在两个进程之间往返传递一个字节（ping-pong）。测量性能，以每秒交换次数表示。
+
+<details><summary>编者伴读 · “每秒交换次数”中的一次，究竟数几段？</summary>
+
+先定义一来一回为一次，数据从 A 到 B 再回到 A 才算结束。若用单程传输条数作分子，数值会多一倍。假设计时器每秒走 H 个 tick，在相同环境中累计了 N 个完整往返，结束与起始读数相差 T 个 tick，则每秒完成 $N H/T$ 个往返。`T = 0` 说明采样窗口太短，不是速度无穷大。重复足够多轮再报告计时器频率和 CPU 配置。
+
+</details>
 
 > 编者注：这是教材习题；本学期 util 实验中的 pingpong 任务要求一次往返及规定输出，性能测量属于这里的教材练习，不要误当成实验评分要求。
 
@@ -406,11 +645,11 @@ xv6 不提供多用户概念，也不保护某个用户免受另一个用户影�
 
 | 遇到的问题 | 教材（本页） | 课堂（中文译稿） |
 |---|---|---|
-| 系统调用与普通函数调用有什么不同？ | 导言的图 1.1 | 15:00–18:00 |
-| fork 后从哪里继续执行？父子变量会互相影响吗？ | §1.1 | 51:00–57:00 |
-| 为什么 exec 下面的 printf 不执行？ | §1.1 | 60:00–69:00 |
-| fd 表独立与共享文件偏移是否矛盾？ | §1.2 的 fork / dup 例子 | 57:00–60:00 |
-| 重定向到底改变了谁？ | §1.2 | 72:00–78:00 |
+| 系统调用与普通函数调用有什么不同？ | 导言的图 1.1 | [15:00–18:00](#/c/mit-6.s081-2020/lec/lec01?v=draft&section=t0900) |
+| fork 后从哪里继续执行？父子变量会互相影响吗？ | §1.1 | [51:00–57:00](#/c/mit-6.s081-2020/lec/lec01?v=draft&section=t3060) |
+| 为什么 exec 下面的 printf 不执行？ | §1.1 | [60:00–69:00](#/c/mit-6.s081-2020/lec/lec01?v=draft&section=t3600) |
+| fd 表独立与共享文件偏移是否矛盾？ | §1.2 的 fork / dup 例子 | [57:00–60:00](#/c/mit-6.s081-2020/lec/lec01?v=draft&section=t3420) |
+| 重定向到底改变了谁？ | §1.2 | [72:00–78:00](#/c/mit-6.s081-2020/lec/lec01?v=draft&section=t4320) |
 | 为什么管道读取一直不结束？ | §1.3 | 课上未讲 |
 | 为什么删除文件名后仍然可以读？为什么 cd 是内建命令？ | §1.4 | 课上未讲 |
 
@@ -422,6 +661,7 @@ xv6 不提供多用户概念，也不保护某个用户免受另一个用户影�
 
 - 指定教材：Russ Cox、Frans Kaashoek、Robert Morris，2020-08-31 rev1，第 1 章；全章中文翻译，代码保留原文，注释译成中文，个别原书问题通过编者注明示。
 - 教材图 1.1 / 1.2：从本地保存的同版本 PDF 第 10 / 11 页裁出，已查看图片；英文标签及表格说明已在正文翻译。
+- 源码伴读：MIT PDOS，[2020-08-28 教材辅助快照](https://github.com/mit-pdos/xv6-riscv/tree/e23d53f27f6e187732a92a2b4705639d1c260f05)，`user/sh.c`、`kernel/{proc,file,sysfile,pipe}.c`；并对照 `xv6-labs-2020` 的 `util` 分支 `40db4f085bf3b28df45858ff8bbf084743b2c03c`，`user/{sh,echo,ls}.c`。配图为自拟例子与机制推演，不是运行日志或录课源码的复刻。
 - 抓取时间和对应文件见 `sources/manifest.json`、`lectures/lec01/sources/figures.json`。
 
 <details><summary>教材原始许可（MIT）：版权声明与许可全文</summary>

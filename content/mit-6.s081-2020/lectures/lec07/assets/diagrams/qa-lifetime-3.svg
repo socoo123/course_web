@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 391" width="480" height="391" role="img" aria-labelledby="name desc">
+<title id="name">3 / 4　另一个 hart 完成回收</title><desc id="desc">若 KP 已释放，旧的物理页可以被覆盖或复用。还依赖它的执行流不保证立刻出错，更不保证下一次查表正确。</desc>
+<rect width="480" height="391" fill="#fff"/>
+<g font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',sans-serif" style="font-variant-numeric:tabular-nums">
+<text x="18" y="32.14" fill="#182f46" font-size="21" font-weight="690" text-anchor="start">谁还拿着旧根？</text>
+<text x="462" y="30.44" fill="#4f657a" font-size="16" font-weight="580" text-anchor="end">两条时间线 · 先后示意</text>
+<path d="M18 48 L462 48" stroke="#bdccda" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="72" y="85.12" fill="#205996" font-size="18" font-weight="580" text-anchor="middle">hart 0</text>
+<text x="405" y="85.12" fill="#60419b" font-size="18" font-weight="580" text-anchor="middle">另一 hart</text>
+<path d="M70 103 L70 302" stroke="#205996" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M408 103 L408 302" stroke="#60419b" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<circle cx="70" cy="112" r="18" fill="#205996" stroke="none" stroke-width="1.6"/>
+<text x="70" y="117.78" fill="#ffffff" font-size="17" font-weight="700" text-anchor="middle">P</text>
+<circle cx="70" cy="184" r="18" fill="#205996" stroke="none" stroke-width="1.6"/>
+<text x="70" y="189.78" fill="#ffffff" font-size="17" font-weight="700" text-anchor="middle">调</text>
+<circle cx="408" cy="250" r="18" fill="#60419b" stroke="none" stroke-width="1.6"/>
+<text x="408" y="255.78" fill="#ffffff" font-size="17" font-weight="700" text-anchor="middle">回</text>
+<text x="157" y="117.44" fill="#205996" font-size="16" font-weight="580" text-anchor="middle">退出让出</text>
+<text x="162" y="189.44" fill="#205996" font-size="16" font-weight="580" text-anchor="middle">调度器接手</text>
+<text x="311" y="255.44" fill="#60419b" font-size="16" font-weight="580" text-anchor="middle">wait 回收</text>
+<path d="M90 199 L113 220 L408 220 L408 228" stroke="#4f657a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="6 5"/>
+<path d="M408 228 L403.764 220.059 L412.236 220.059 Z" stroke="#4f657a" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#4f657a"/>
+<rect x="246" y="92" width="135" height="49" rx="7" fill="#974a0b" stroke="#974a0b" stroke-width="1.6"/>
+<text x="313.5" y="122.62" fill="#ffffff" font-size="18" font-weight="630" text-anchor="middle">根 KP</text>
+<path d="M89 170 L118 149 L265 149 L265 144" stroke="#974a0b" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M265 144 L269.236 151.941 L260.764 151.941 Z" stroke="#974a0b" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#974a0b"/>
+<path d="M408 269 L408 293 L359 293 L359 145" stroke="#a52e3e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="6 5"/>
+<path d="M359 145 L363.236 152.941 L354.764 152.941 Z" stroke="#a52e3e" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#a52e3e"/>
+<circle cx="363" cy="116" r="14" fill="#ffffff" stroke="none" stroke-width="1.6"/>
+<path d="M355 108 L371 124" stroke="#a52e3e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M355 124 L371 108" stroke="#a52e3e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="194" y="300.44" fill="#a52e3e" font-size="16" font-weight="580" text-anchor="middle">旧翻译可能暂时掩盖错误</text>
+<rect x="15" y="337" width="450" height="41" rx="7" fill="#fce8ea" stroke="#a52e3e" stroke-width="1.6"/>
+<text x="240" y="363.62" fill="#a52e3e" font-size="18" font-weight="630" text-anchor="middle">错误路径：satp 仍选择已回收的 KP</text>
+</g></svg>

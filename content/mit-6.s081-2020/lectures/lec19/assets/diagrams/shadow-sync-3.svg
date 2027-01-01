@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 390" width="480" height="390" role="img" aria-labelledby="name desc">
+<title id="name">3 / 4　先改了客体的表</title><desc id="desc">客体把页 4 指向页 3。此处画的是软件还没更新影子项的一种中间状态，不是假定所有机器都只能看到旧值。</desc>
+<rect width="480" height="390" fill="#fff"/>
+<g font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',sans-serif" style="font-variant-numeric:tabular-nums">
+<text x="18" y="32.14" fill="#182f46" font-size="21" font-weight="690" text-anchor="start">一张影子表的来历</text>
+<text x="462" y="30.44" fill="#4f657a" font-size="16" font-weight="580" text-anchor="end">4 KiB 页 · 页号</text>
+<path d="M18 48 L462 48" stroke="#bdccda" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="78" y="82.78" fill="#205996" font-size="17" font-weight="580" text-anchor="middle">GVA</text>
+<text x="239" y="82.78" fill="#60419b" font-size="17" font-weight="580" text-anchor="middle">GPA</text>
+<text x="402" y="82.78" fill="#046e61" font-size="17" font-weight="580" text-anchor="middle">HPA</text>
+<rect x="25" y="137" width="104" height="52" rx="7" fill="#e5f0ff" stroke="#205996" stroke-width="1.6"/>
+<text x="77" y="169.12" fill="#205996" font-size="18" font-weight="630" text-anchor="middle">页 4</text>
+<rect x="188" y="99" width="102" height="50" rx="7" fill="#f1eaff" stroke="#60419b" stroke-width="1.6"/>
+<text x="239" y="130.12" fill="#60419b" font-size="18" font-weight="630" text-anchor="middle">页 2</text>
+<rect x="351" y="99" width="102" height="50" rx="7" fill="#def6eb" stroke="#046e61" stroke-width="1.6"/>
+<text x="402" y="130.12" fill="#046e61" font-size="18" font-weight="630" text-anchor="middle">页 9</text>
+<path d="M290 124 L351 124" stroke="#046e61" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M351 124 L343.059 128.236 L343.059 119.764 Z" stroke="#046e61" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#046e61"/>
+<rect x="188" y="183" width="102" height="50" rx="7" fill="#f1eaff" stroke="#60419b" stroke-width="1.6"/>
+<text x="239" y="214.12" fill="#60419b" font-size="18" font-weight="630" text-anchor="middle">页 3</text>
+<rect x="351" y="183" width="102" height="50" rx="7" fill="#def6eb" stroke="#046e61" stroke-width="1.6"/>
+<text x="402" y="214.12" fill="#046e61" font-size="18" font-weight="630" text-anchor="middle">页 12</text>
+<path d="M290 208 L351 208" stroke="#046e61" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M351 208 L343.059 212.236 L343.059 203.764 Z" stroke="#046e61" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#046e61"/>
+<text x="319" y="84.44" fill="#046e61" font-size="16" font-weight="580" text-anchor="middle">H</text>
+<path d="M129 176 L188 208" stroke="#205996" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M188 208 L179 207.937 L183.039 200.491 Z" stroke="#205996" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#205996"/>
+<text x="153" y="118.44" fill="#205996" font-size="16" font-weight="580" text-anchor="middle">G</text>
+<path d="M19 252 L461 252" stroke="#bdccda" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="25" y="291.44" fill="#4f657a" font-size="16" font-weight="580" text-anchor="start">真实表</text>
+<rect x="113" y="266" width="92" height="44" rx="7" fill="#e5f0ff" stroke="#205996" stroke-width="1.6"/>
+<text x="159" y="294.12" fill="#205996" font-size="18" font-weight="630" text-anchor="middle">页 4</text>
+<rect x="343" y="266" width="103" height="44" rx="7" fill="#def6eb" stroke="#046e61" stroke-width="1.6"/>
+<text x="394.5" y="294.12" fill="#046e61" font-size="18" font-weight="630" text-anchor="middle">页 9</text>
+<path d="M205 288 L343 288" stroke="#a52e3e" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="6 5"/>
+<path d="M343 288 L335.059 292.236 L335.059 283.764 Z" stroke="#a52e3e" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#a52e3e"/>
+<path d="M262 278 L282 298" stroke="#a52e3e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M262 298 L282 278" stroke="#a52e3e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="272" y="316.1" fill="#a52e3e" font-size="15" font-weight="580" text-anchor="middle">待同步</text>
+<rect x="15" y="336" width="450" height="41" rx="7" fill="#eef3f8" stroke="#182f46" stroke-width="1.6"/>
+<text x="240" y="362.62" fill="#182f46" font-size="18" font-weight="630" text-anchor="middle">只改 G，已合成的 4 → 9 不会自己改变</text>
+</g></svg>

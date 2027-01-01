@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 384" width="480" height="384" role="img" aria-labelledby="name desc">
+<title id="name">3 / 4　放 L，但 P 还没放</title><desc id="desc">W 可以持 L 更新条件。它在 wakeup 中检查 R 的状态前还得拿 P，这一步被挡住了。</desc>
+<rect width="480" height="384" fill="#fff"/>
+<g font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',sans-serif" style="font-variant-numeric:tabular-nums">
+<text x="18" y="32.14" fill="#182f46" font-size="21" font-weight="690" text-anchor="start">等待者手里是哪把锁？</text>
+<text x="462" y="30.44" fill="#4f657a" font-size="16" font-weight="580" text-anchor="end">L ≠ P</text>
+<path d="M18 48 L462 48" stroke="#bdccda" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M72 88 L456 88" stroke="#4f657a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M456 88 L448.059 92.2356 L448.059 83.7644 Z" stroke="#4f657a" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#4f657a"/>
+<text x="88" y="73.44" fill="#182f46" font-size="16" font-weight="580" text-anchor="middle">检查</text>
+<path d="M88 84 L88 95" stroke="#4f657a" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="185" y="73.44" fill="#182f46" font-size="16" font-weight="580" text-anchor="middle">取 P</text>
+<path d="M185 84 L185 95" stroke="#4f657a" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="253" y="73.44" fill="#182f46" font-size="16" font-weight="580" text-anchor="middle">放 L</text>
+<path d="M253 84 L253 95" stroke="#4f657a" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="336" y="73.44" fill="#182f46" font-size="16" font-weight="580" text-anchor="middle">登记</text>
+<path d="M336 84 L336 95" stroke="#4f657a" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="420" y="73.44" fill="#182f46" font-size="16" font-weight="580" text-anchor="middle">切出</text>
+<path d="M420 84 L420 95" stroke="#4f657a" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="42" y="140.8" fill="#205996" font-size="20" font-weight="580" text-anchor="middle">L</text>
+<text x="42" y="200.8" fill="#046e61" font-size="20" font-weight="580" text-anchor="middle">P</text>
+<rect x="67" y="112" width="186" height="43" rx="3" fill="#e5f0ff" stroke="#205996" stroke-width="1.6"/>
+<text x="160" y="139.28" fill="#205996" font-size="17" font-weight="580" text-anchor="middle">条件锁</text>
+<rect x="185" y="172" width="125" height="43" rx="3" fill="#def6eb" stroke="#046e61" stroke-width="1.6"/>
+<text x="247.5" y="199.28" fill="#046e61" font-size="17" font-weight="580" text-anchor="middle">进程锁</text>
+<rect x="253" y="112" width="175" height="43" rx="3" fill="#fff0d9" stroke="#974a0b" stroke-width="1.6"/>
+<text x="340.5" y="139.28" fill="#974a0b" font-size="17" font-weight="580" text-anchor="middle">通知方已拿到 L</text>
+<path d="M283 269 L283 220" stroke="#a52e3e" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M283 220 L287.236 227.941 L278.764 227.941 Z" stroke="#a52e3e" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#a52e3e"/>
+<path d="M275 234 L291 250" stroke="#a52e3e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M275 250 L291 234" stroke="#a52e3e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="209" y="296.12" fill="#a52e3e" font-size="18" font-weight="580" text-anchor="middle">唤醒扫描在 P 前等待</text>
+<rect x="15" y="330" width="450" height="41" rx="7" fill="#eef3f8" stroke="#182f46" stroke-width="1.6"/>
+<text x="240" y="356.62" fill="#182f46" font-size="18" font-weight="630" text-anchor="middle">允许改变条件，但还不能查看此进程</text>
+</g></svg>

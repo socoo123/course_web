@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 389" width="480" height="389" role="img" aria-labelledby="name desc">
+<title id="name">1 / 4　先固定旧状态</title><desc id="desc">假设旧的末页已驻留并可写。按整页建立的映射并不止于旧上界 0x4ff8，还涵盖后面八个字节。</desc>
+<rect width="480" height="389" fill="#fff"/>
+<g font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',sans-serif" style="font-variant-numeric:tabular-nums">
+<text x="18" y="32.14" fill="#182f46" font-size="21" font-weight="690" text-anchor="start">把“扩展”放回字节坐标</text>
+<text x="462" y="30.44" fill="#4f657a" font-size="16" font-weight="580" text-anchor="end">每格 4 字节 · 局部放大</text>
+<path d="M18 48 L462 48" stroke="#bdccda" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="126" y="80.12" fill="#205996" font-size="18" font-weight="580" text-anchor="middle">原页尾部</text>
+<text x="345" y="80.12" fill="#60419b" font-size="18" font-weight="580" text-anchor="middle">下一页开头</text>
+<text x="130" y="115.1" fill="#4f657a" font-size="15" font-weight="580" text-anchor="middle">0x4ff8</text>
+<text x="240" y="115.1" fill="#4f657a" font-size="15" font-weight="580" text-anchor="middle">0x5000</text>
+<text x="350" y="115.1" fill="#4f657a" font-size="15" font-weight="580" text-anchor="middle">0x5008</text>
+<rect x="20" y="138" width="55" height="48" rx="0" fill="#e5f0ff" stroke="#205996" stroke-width="1.6"/>
+<text x="47.5" y="167.78" fill="#205996" font-size="17" font-weight="580" text-anchor="middle">旧</text>
+<rect x="75" y="138" width="55" height="48" rx="0" fill="#e5f0ff" stroke="#205996" stroke-width="1.6"/>
+<text x="102.5" y="167.78" fill="#205996" font-size="17" font-weight="580" text-anchor="middle">旧</text>
+<rect x="130" y="138" width="55" height="48" rx="0" fill="#f1f5f8" stroke="#4f657a" stroke-width="1.6"/>
+<text x="157.5" y="167.78" fill="#4f657a" font-size="17" font-weight="580" text-anchor="middle">外</text>
+<rect x="185" y="138" width="55" height="48" rx="0" fill="#f1f5f8" stroke="#4f657a" stroke-width="1.6"/>
+<text x="212.5" y="167.78" fill="#4f657a" font-size="17" font-weight="580" text-anchor="middle">外</text>
+<rect x="240" y="138" width="55" height="48" rx="0" fill="#f1f5f8" stroke="#4f657a" stroke-width="1.6"/>
+<text x="267.5" y="167.78" fill="#4f657a" font-size="17" font-weight="580" text-anchor="middle">外</text>
+<rect x="295" y="138" width="55" height="48" rx="0" fill="#f1f5f8" stroke="#4f657a" stroke-width="1.6"/>
+<text x="322.5" y="167.78" fill="#4f657a" font-size="17" font-weight="580" text-anchor="middle">外</text>
+<rect x="350" y="138" width="55" height="48" rx="0" fill="#f1f5f8" stroke="#4f657a" stroke-width="1.6"/>
+<text x="377.5" y="167.78" fill="#4f657a" font-size="17" font-weight="580" text-anchor="middle">外</text>
+<rect x="405" y="138" width="55" height="48" rx="0" fill="#f1f5f8" stroke="#4f657a" stroke-width="1.6"/>
+<text x="432.5" y="167.78" fill="#4f657a" font-size="17" font-weight="580" text-anchor="middle">外</text>
+<path d="M240 120 L240 285" stroke="#182f46" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="6 5"/>
+<path d="M122 125h16l-8 11Z" stroke="#a52e3e" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" fill="#a52e3e"/>
+<rect x="23" y="222" width="207" height="55" rx="7" fill="#e5f0ff" stroke="#205996" stroke-width="1.6"/>
+<text x="126.5" y="255.62" fill="#205996" font-size="18" font-weight="630" text-anchor="middle">原有映射</text>
+<rect x="250" y="222" width="207" height="55" rx="7" fill="#ffffff" stroke="#4f657a" stroke-width="1.6" stroke-dasharray="6 4"/>
+<text x="353.5" y="254.94" fill="#4f657a" font-size="16" font-weight="630" text-anchor="middle">没有映射</text>
+<text x="240" y="311.44" fill="#4f657a" font-size="16" font-weight="580" text-anchor="middle">上界在 0x4ff8，还没到页尾</text>
+<rect x="15" y="335" width="450" height="41" rx="7" fill="#def6eb" stroke="#046e61" stroke-width="1.6"/>
+<text x="240" y="361.62" fill="#046e61" font-size="18" font-weight="630" text-anchor="middle">旧页早已覆盖到 0x4fff</text>
+</g></svg>

@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 360" width="480" height="360" role="img" aria-labelledby="name desc">
+<title id="name">2 / 4　把上界移到 0x4000</title><desc id="desc">新增的是 0x3fff 这个字节。向上取整前后的页界相同，不需要增加数据页。</desc>
+<rect width="480" height="360" fill="#fff"/>
+<g font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',sans-serif" style="font-variant-numeric:tabular-nums">
+<text x="18" y="32.14" fill="#182f46" font-size="21" font-weight="690" text-anchor="start">把堆末端放到页边上</text>
+<text x="462" y="30.44" fill="#4f657a" font-size="16" font-weight="580" text-anchor="end">局部放大</text>
+<path d="M18 48 L462 48" stroke="#bdccda" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="118" y="83.78" fill="#205996" font-size="17" font-weight="580" text-anchor="middle">前一页</text>
+<text x="348" y="83.78" fill="#046e61" font-size="17" font-weight="580" text-anchor="middle">后一页</text>
+<rect x="22" y="107" width="217" height="48" rx="1" fill="#e5f0ff" stroke="#205996" stroke-width="1.6"/>
+<text x="130.5" y="137.12" fill="#205996" font-size="18" font-weight="580" text-anchor="middle">已映射</text>
+<rect x="239" y="107" width="217" height="48" rx="1" fill="#f1f5f8" stroke="#4f657a" stroke-width="1.6"/>
+<text x="347.5" y="137.12" fill="#4f657a" font-size="18" font-weight="580" text-anchor="middle">未映射</text>
+<path d="M239 89 L239 250" stroke="#4f657a" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="6 5"/>
+<rect x="50" y="203" width="63" height="41" rx="1" fill="#e5f0ff" stroke="#205996" stroke-width="1.6"/>
+<text x="81.5" y="228.94" fill="#205996" font-size="16" font-weight="580" text-anchor="middle">3ffd</text>
+<rect x="113" y="203" width="63" height="41" rx="1" fill="#e5f0ff" stroke="#205996" stroke-width="1.6"/>
+<text x="144.5" y="228.94" fill="#205996" font-size="16" font-weight="580" text-anchor="middle">3ffe</text>
+<rect x="176" y="203" width="63" height="41" rx="1" fill="#e5f0ff" stroke="#205996" stroke-width="1.6"/>
+<text x="207.5" y="228.94" fill="#205996" font-size="16" font-weight="580" text-anchor="middle">3fff</text>
+<rect x="239" y="203" width="63" height="41" rx="1" fill="#f1f5f8" stroke="#4f657a" stroke-width="1.6"/>
+<text x="270.5" y="228.94" fill="#4f657a" font-size="16" font-weight="580" text-anchor="middle">4000</text>
+<rect x="302" y="203" width="63" height="41" rx="1" fill="#f1f5f8" stroke="#4f657a" stroke-width="1.6"/>
+<text x="333.5" y="228.94" fill="#4f657a" font-size="16" font-weight="580" text-anchor="middle">4001</text>
+<rect x="365" y="203" width="63" height="41" rx="1" fill="#f1f5f8" stroke="#4f657a" stroke-width="1.6"/>
+<text x="396.5" y="228.94" fill="#4f657a" font-size="16" font-weight="580" text-anchor="middle">4002</text>
+<path d="M239 166 L239 202" stroke="#974a0b" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M239 202 L234.764 194.059 L243.236 194.059 Z" stroke="#974a0b" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#974a0b"/>
+<text x="239" y="274.78" fill="#974a0b" font-size="17" font-weight="580" text-anchor="middle">sz = 0x4000</text>
+<rect x="15" y="306" width="450" height="41" rx="7" fill="#fff0d9" stroke="#974a0b" stroke-width="1.6"/>
+<text x="240" y="332.62" fill="#974a0b" font-size="18" font-weight="630" text-anchor="middle">0x4000 仍不是可用的最后一个字节</text>
+</g></svg>

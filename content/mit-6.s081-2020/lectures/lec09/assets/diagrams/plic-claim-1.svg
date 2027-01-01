@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 373" width="500" height="373" role="img" aria-labelledby="name desc">
+<title id="name">1 / 4　一个请求，两处通知</title><desc id="desc">来源优先级 1 高于两个 S 上下文的门限 0。两核都可能进入外部中断处理，尚不能据此确定服务者。</desc>
+<rect width="500" height="373" fill="#fff"/>
+<g font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',sans-serif" style="font-variant-numeric:tabular-nums">
+<text x="18" y="32.14" fill="#182f46" font-size="21" font-weight="690" text-anchor="start">外部中断的归属</text>
+<text x="482" y="30.44" fill="#4f657a" font-size="16" font-weight="580" text-anchor="end">假定只有 UART 请求</text>
+<path d="M18 48 L482 48" stroke="#bdccda" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<rect x="18" y="69" width="119" height="53" rx="7" fill="#e5f0ff" stroke="#205996" stroke-width="1.6"/>
+<text x="77.5" y="90.62" fill="#205996" font-size="18" font-weight="630" text-anchor="middle">UART</text>
+<text x="77.5" y="112.62" fill="#205996" font-size="18" font-weight="630" text-anchor="middle">源 10</text>
+<rect x="192" y="69" width="132" height="53" rx="7" fill="#f1eaff" stroke="#60419b" stroke-width="1.6"/>
+<text x="258" y="90.62" fill="#60419b" font-size="18" font-weight="630" text-anchor="middle">PLIC</text>
+<text x="258" y="112.62" fill="#60419b" font-size="18" font-weight="630" text-anchor="middle">待认领</text>
+<path d="M138 96 L189 96" stroke="#205996" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M189 96 L181.059 100.236 L181.059 91.7644 Z" stroke="#205996" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#205996"/>
+<rect x="24" y="207" width="150" height="48" rx="7" fill="#def6eb" stroke="#046e61" stroke-width="1.6"/>
+<text x="99" y="237.12" fill="#046e61" font-size="18" font-weight="630" text-anchor="middle">核 0 · S 模式</text>
+<rect x="321" y="207" width="155" height="48" rx="7" fill="#fff0d9" stroke="#974a0b" stroke-width="1.6"/>
+<text x="398.5" y="237.12" fill="#974a0b" font-size="18" font-weight="630" text-anchor="middle">核 1 · S 模式</text>
+<path d="M214 123 L214 151 L69 151 L69 204" stroke="#60419b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="6 5"/>
+<path d="M69 204 L64.7644 196.059 L73.2356 196.059 Z" stroke="#60419b" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#60419b"/>
+<path d="M300 123 L300 151 L428 151 L428 204" stroke="#60419b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="6 5"/>
+<path d="M428 204 L423.764 196.059 L432.236 196.059 Z" stroke="#60419b" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#60419b"/>
+<text x="248" y="288.12" fill="#60419b" font-size="18" font-weight="580" text-anchor="middle">两核都可能看到外部通知</text>
+<rect x="15" y="319" width="470" height="41" rx="7" fill="#f1eaff" stroke="#60419b" stroke-width="1.6"/>
+<text x="250" y="345.62" fill="#60419b" font-size="18" font-weight="630" text-anchor="middle">scause 的中断位为 1，原因码为 9</text>
+</g></svg>

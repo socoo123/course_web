@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 375" width="480" height="375" role="img" aria-labelledby="name desc">
+<title id="name">1 / 4　两个线程分别读</title><desc id="desc">18 和 19 都在块 33。A、B 若可以各自锁住一份副本，彼此都读到两个旧值。</desc>
+<rect width="480" height="375" fill="#fff"/>
+<g font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',sans-serif" style="font-variant-numeric:tabular-nums">
+<text x="18" y="32.14" fill="#182f46" font-size="21" font-weight="690" text-anchor="start">两把锁，两个旧副本</text>
+<text x="462" y="30.44" fill="#4f657a" font-size="16" font-weight="580" text-anchor="end">反例 · 整块写回</text>
+<path d="M18 48 L462 48" stroke="#bdccda" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="117" y="80.12" fill="#205996" font-size="18" font-weight="580" text-anchor="middle">副本 A</text>
+<rect x="14" y="97" width="101" height="41" rx="3" fill="#f1f5f8" stroke="#4f657a" stroke-width="1.6"/>
+<text x="64.5" y="123.28" fill="#4f657a" font-size="17" font-weight="580" text-anchor="middle">18 · 旧</text>
+<rect x="117" y="97" width="101" height="41" rx="3" fill="#f1f5f8" stroke="#4f657a" stroke-width="1.6"/>
+<text x="167.5" y="123.28" fill="#4f657a" font-size="17" font-weight="580" text-anchor="middle">19 · 旧</text>
+<text x="363" y="80.12" fill="#046e61" font-size="18" font-weight="580" text-anchor="middle">副本 B</text>
+<rect x="260" y="97" width="101" height="41" rx="3" fill="#f1f5f8" stroke="#4f657a" stroke-width="1.6"/>
+<text x="310.5" y="123.28" fill="#4f657a" font-size="17" font-weight="580" text-anchor="middle">18 · 旧</text>
+<rect x="363" y="97" width="101" height="41" rx="3" fill="#f1f5f8" stroke="#4f657a" stroke-width="1.6"/>
+<text x="413.5" y="123.28" fill="#4f657a" font-size="17" font-weight="580" text-anchor="middle">19 · 旧</text>
+<text x="240" y="228.12" fill="#182f46" font-size="18" font-weight="580" text-anchor="middle">块 33</text>
+<rect x="137" y="245" width="101" height="41" rx="3" fill="#f1f5f8" stroke="#4f657a" stroke-width="1.6"/>
+<text x="187.5" y="271.28" fill="#4f657a" font-size="17" font-weight="580" text-anchor="middle">18 · 旧</text>
+<rect x="240" y="245" width="101" height="41" rx="3" fill="#f1f5f8" stroke="#4f657a" stroke-width="1.6"/>
+<text x="290.5" y="271.28" fill="#4f657a" font-size="17" font-weight="580" text-anchor="middle">19 · 旧</text>
+<path d="M179 244 L98 141" stroke="#205996" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M98 141 L106.238 144.624 L99.5794 149.86 Z" stroke="#205996" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#205996"/>
+<path d="M302 244 L383 141" stroke="#046e61" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M383 141 L381.421 149.86 L374.762 144.624 Z" stroke="#046e61" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#046e61"/>
+<rect x="15" y="321" width="450" height="41" rx="7" fill="#eef3f8" stroke="#182f46" stroke-width="1.6"/>
+<text x="240" y="347.62" fill="#182f46" font-size="18" font-weight="630" text-anchor="middle">同一磁盘块，假设能在内存中出现两份</text>
+</g></svg>

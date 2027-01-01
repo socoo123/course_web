@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 360" width="480" height="360" role="img" aria-labelledby="name desc">
+<title id="name">5 / 5　写回 A 的最终版本</title><desc id="desc">B 已拥有 x，A 可以删掉 x。这个例子只展示如何避免名字暂时全丢，不证明每次改名均具日志原子性。</desc>
+<rect width="480" height="360" fill="#fff"/>
+<g font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',sans-serif" style="font-variant-numeric:tabular-nums">
+<text x="18" y="32.14" fill="#182f46" font-size="21" font-weight="690" text-anchor="start">跨目录的双向改名</text>
+<text x="462" y="30.44" fill="#4f657a" font-size="16" font-weight="580" text-anchor="end">完成回写</text>
+<path d="M18 48 L462 48" stroke="#bdccda" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="99" y="89.78" fill="#205996" font-size="17" font-weight="580" text-anchor="middle">目录块 A</text>
+<rect x="18" y="106" width="162" height="134" rx="7" fill="#e5f0ff" stroke="#205996" stroke-width="1.6"/>
+<rect x="37" y="120" width="124" height="46" rx="7" fill="#f1f5f8" stroke="#4f657a" stroke-width="1.6" stroke-dasharray="6 4"/>
+<text x="99" y="149.12" fill="#4f657a" font-size="18" font-weight="630" text-anchor="middle">空</text>
+<rect x="37" y="178" width="124" height="46" rx="7" fill="#205996" stroke="#205996" stroke-width="1.6"/>
+<text x="99" y="207.12" fill="#ffffff" font-size="18" font-weight="630" text-anchor="middle">y</text>
+<text x="381" y="89.78" fill="#046e61" font-size="17" font-weight="580" text-anchor="middle">目录块 B</text>
+<rect x="300" y="106" width="162" height="134" rx="7" fill="#def6eb" stroke="#046e61" stroke-width="1.6"/>
+<rect x="319" y="120" width="124" height="46" rx="7" fill="#046e61" stroke="#046e61" stroke-width="1.6"/>
+<text x="381" y="149.12" fill="#ffffff" font-size="18" font-weight="630" text-anchor="middle">x</text>
+<rect x="319" y="178" width="124" height="46" rx="7" fill="#f1f5f8" stroke="#4f657a" stroke-width="1.6" stroke-dasharray="6 4"/>
+<text x="381" y="207.12" fill="#4f657a" font-size="18" font-weight="630" text-anchor="middle">空</text>
+<path d="M295 171 L184 171" stroke="#205996" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M184 171 L191.941 166.764 L191.941 175.236 Z" stroke="#205996" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#205996"/>
+<text x="240" y="279.78" fill="#205996" font-size="17" font-weight="580" text-anchor="middle">B 已有 x，A 可删 x</text>
+<rect x="15" y="306" width="450" height="41" rx="7" fill="#eef3f8" stroke="#182f46" stroke-width="1.6"/>
+<text x="240" y="332.62" fill="#182f46" font-size="18" font-weight="630" text-anchor="middle">写 A 的最终版本，依赖解开</text>
+</g></svg>

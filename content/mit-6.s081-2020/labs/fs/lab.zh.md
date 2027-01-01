@@ -1,10 +1,10 @@
 ---
 source: MIT 6.S081 Fall 2020 · Lab file system · https://pdos.csail.mit.edu/6.S081/2020/labs/fs.html
 license: MIT 课程网站 CC BY 3.0 US；中文翻译，原页笔误以编者注明示
-status: 官方要求完整中译；共同提交段链接公共资料；未取得 fs 分支专用测试与评分器，未运行实验
+status: 完整中译；已对照 fs 分支 74a81c6 的磁盘格式、镜像构建、专用测试与评分脚本，未运行实验
 ---
 
-# 文件系统实验
+# 文件系统：大文件与符号链接
 
 本实验为 xv6 文件系统加入**大文件**与**符号链接**支持。
 
@@ -20,7 +20,7 @@ $ git checkout fs
 $ make clean
 ```
 
-> **编者注：** 原页此处的说明文字误写为 `util` 分支，但同一段命令明确是 `git checkout fs`，本译文按命令标注。共用仓库与工具链见[公共资料](#/c/mit-6.s081-2020)；第 8 章可先读该页所链 rev1 教材原文，LEC 14–15 的中文材料尚未制作。
+> **编者注：** 原页此处的说明文字误写为 `util` 分支，但同一段命令明确是 `git checkout fs`，本译文按命令标注。共用仓库与工具链见[公共资料](#/c/mit-6.s081-2020)；第 8 章的文件组织与日志分别见[第 14 讲](#/c/mit-6.s081-2020/lec/lec14?v=materials)和[第 15 讲](#/c/mit-6.s081-2020/lec/lec15?v=materials)。磁盘边界、截断与链接查找的演示见[实验指导](#/c/mit-6.s081-2020/lab/fs?v=guide)。
 
 ## 大文件（Large files，难度 moderate）
 
@@ -96,6 +96,8 @@ $
 
 `bigfile` 运行至少需要一分半钟。
 
+> **编者校注 · 输出差异：** 网页样例末行是 `done; ok`，本分支 `user/bigfile.c` 实际打印 `bigfile done; ok`。`grade-lab-fs` 同时检查 `wrote 65803 blocks` 和带 `bigfile` 前缀的成功行。前者只说明写入循环的计数，后者还要求重新打开并读回检查。网页的时间是当时的运行提示，不是评分器的超时设置。
+
 ### 官方提示
 
 1. 确保理解 `bmap()`。画出 `ip->addrs[]`、一级间接块、二级间接块及其指向的一级间接块、数据块之间的关系。弄清楚为什么二级间接块会把文件最大长度增加 `256 * 256` 个块——严格说是再减 1，因为直接块数减少了一个。
@@ -161,4 +163,4 @@ $
 - MIT 6.S081 课程团队，[Lab: file system，Fall 2020](https://pdos.csail.mit.edu/6.S081/2020/labs/fs.html)。原页于 2026-11-06 抓取；本译文按课程网站 [CC BY 3.0 US](https://creativecommons.org/licenses/by/3.0/us/) 署名，保留全部任务、提示、命令、预期输出与选做要求；共用提交内容归公共资料。编辑说明均单独标明。
 - 原页致谢：感谢华盛顿大学 **CSEP551（2019 年秋季）课程团队**提供符号链接练习。
 - 官方前置阅读为 Russ Cox、Frans Kaashoek、Robert Morris 的 *xv6: a simple, Unix-like teaching operating system*，2020-08-31 rev1，第 8 章。教材与代码入口见公共资料；本页不重复翻译教材。
-- 上面的终端输出均为**官方预期或初始失败示例**，不是本站实测。未取得 `fs` 实验分支的 `bigfile`、`symlinktest` 和评分器源码；未运行 xv6、QEMU、`usertests`、`make grade` 或提交命令。
+- **实验版本：**MIT `git://g.csail.mit.edu/xv6-labs-2020`，`fs` 分支 `74a81c619dcb9f5daad16b227d799c30c4d563ab`（2020-10-24），代码按仓库 `LICENSE`（MIT）。核对 `Makefile`、`mkfs/mkfs.c`、`kernel/{fs,file,param}.h`、`kernel/{fs,sysfile}.c`、`user/{bigfile,symlinktest}.c` 和 `grade-lab-fs`。上面的终端输出均为**官方预期或初始失败示例**，未运行 xv6、QEMU、`usertests`、`make grade` 或提交命令。

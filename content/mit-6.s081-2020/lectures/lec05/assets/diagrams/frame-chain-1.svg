@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 360" width="480" height="360" role="img" aria-labelledby="name desc">
+<title id="name">1 / 4　先进入 B</title><desc id="desc">B 的入口 sp 为 0x9000。预留 32 字节后，sp 到 0x8fe0，fp 留在 0x9000。</desc>
+<rect width="480" height="360" fill="#fff"/>
+<g font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',sans-serif" style="font-variant-numeric:tabular-nums">
+<text x="18" y="32.14" fill="#182f46" font-size="21" font-weight="690" text-anchor="start">两帧大小不同</text>
+<text x="462" y="30.44" fill="#4f657a" font-size="16" font-weight="580" text-anchor="end">高地址在上 · RV64</text>
+<path d="M18 48 L462 48" stroke="#bdccda" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="93" y="71.44" fill="#4f657a" font-size="16" font-weight="580" text-anchor="end">0x9000</text>
+<path d="M99 66 L341 66" stroke="#4f657a" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="6 5"/>
+<text x="93" y="147.44" fill="#4f657a" font-size="16" font-weight="580" text-anchor="end">0x8fe0</text>
+<path d="M99 154 L341 154" stroke="#4f657a" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="6 5"/>
+<text x="93" y="291.44" fill="#4f657a" font-size="16" font-weight="580" text-anchor="end">0x8fb0</text>
+<path d="M99 286 L341 286" stroke="#4f657a" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="6 5"/>
+<rect x="122" y="66" width="200" height="88" rx="1" fill="#e5f0ff" stroke="#205996" stroke-width="1.6"/>
+<text x="222" y="116.12" fill="#205996" font-size="18" font-weight="580" text-anchor="middle">B · 32 字节</text>
+<text x="358" y="81.44" fill="#205996" font-size="16" font-weight="580" text-anchor="start">B 的 fp</text>
+<path d="M401 155 L324 155" stroke="#205996" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M324 155 L331.941 150.764 L331.941 159.236 Z" stroke="#205996" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#205996"/>
+<text x="423" y="160.78" fill="#205996" font-size="17" font-weight="580" text-anchor="middle">sp</text>
+<rect x="15" y="306" width="450" height="41" rx="7" fill="#f1eaff" stroke="#60419b" stroke-width="1.6"/>
+<text x="240" y="332.62" fill="#60419b" font-size="18" font-weight="630" text-anchor="middle">B 从 0x9000 向下分配 32 字节</text>
+</g></svg>

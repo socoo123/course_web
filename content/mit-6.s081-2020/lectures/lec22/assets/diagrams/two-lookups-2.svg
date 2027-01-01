@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 377" width="480" height="377" role="img" aria-labelledby="name desc">
+<title id="name">2 / 4　两路准备不同的答案</title><desc id="desc">左侧准备地址转换和访问权限；右侧在缓存中找可能的候选行。TLB 中没有整页用户数据，L1 中的候选也不等于已经获准访问。</desc>
+<rect width="480" height="377" fill="#fff"/>
+<g font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',sans-serif" style="font-variant-numeric:tabular-nums">
+<text x="18" y="32.14" fill="#182f46" font-size="21" font-weight="690" text-anchor="start">一次普通访存</text>
+<text x="462" y="30.44" fill="#4f657a" font-size="16" font-weight="580" text-anchor="end">并行查询示意</text>
+<path d="M18 48 L462 48" stroke="#bdccda" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<rect x="149" y="62" width="182" height="43" rx="7" fill="#eef3f8" stroke="#182f46" stroke-width="1.6"/>
+<text x="240" y="89.62" fill="#182f46" font-size="18" font-weight="630" text-anchor="middle">虚拟地址</text>
+<rect x="20" y="151" width="181" height="47" rx="7" fill="#205996" stroke="#205996" stroke-width="1.6"/>
+<text x="110.5" y="180.28" fill="#ffffff" font-size="17" font-weight="630" text-anchor="middle">TLB · 翻译与权限</text>
+<rect x="272" y="151" width="187" height="47" rx="7" fill="#046e61" stroke="#046e61" stroke-width="1.6"/>
+<text x="365.5" y="180.28" fill="#ffffff" font-size="17" font-weight="630" text-anchor="middle">L1 · 候选数据行</text>
+<path d="M240 109 L240 126 L111 126 L111 145" stroke="#205996" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M111 145 L106.764 137.059 L115.236 137.059 Z" stroke="#205996" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#205996"/>
+<path d="M240 109 L240 126 L366 126 L366 145" stroke="#046e61" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M366 145 L361.764 137.059 L370.236 137.059 Z" stroke="#046e61" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#046e61"/>
+<text x="240" y="259.78" fill="#4f657a" font-size="17" font-weight="580" text-anchor="middle">各回答一个问题，还不能交出结果</text>
+<rect x="15" y="323" width="450" height="41" rx="7" fill="#eef3f8" stroke="#182f46" stroke-width="1.6"/>
+<text x="240" y="349.62" fill="#182f46" font-size="18" font-weight="630" text-anchor="middle">翻译结果与数据副本不是一回事</text>
+</g></svg>

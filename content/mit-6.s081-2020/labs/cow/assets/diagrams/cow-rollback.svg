@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 360" width="480" height="360" role="img" aria-labelledby="name desc">
+<title id="name">全图 · 一笔在表内，一笔在表外</title><desc id="desc">图只画边界两页，页号从 0 算。假设先取得共享引用，再试装子映射。B 的第二份并没有对应的子 PTE。</desc>
+<rect width="480" height="360" fill="#fff"/>
+<g font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',sans-serif" style="font-variant-numeric:tabular-nums">
+<text x="18" y="32.14" fill="#182f46" font-size="21" font-weight="690" text-anchor="start">第 513 个映射未装上</text>
+<text x="462" y="30.44" fill="#4f657a" font-size="16" font-weight="580" text-anchor="end">假设先增计数</text>
+<path d="M18 48 L462 48" stroke="#bdccda" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="125" y="82.12" fill="#182f46" font-size="18" font-weight="580" text-anchor="middle">第 511 号页</text>
+<rect x="37" y="99" width="176" height="40" rx="7" fill="#205996" stroke="#205996" stroke-width="1.6"/>
+<text x="125" y="124.78" fill="#ffffff" font-size="17" font-weight="630" text-anchor="middle">父  ·  A</text>
+<path d="M125 142 L125 167" stroke="#205996" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M125 167 L120.764 159.059 L129.236 159.059 Z" stroke="#205996" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#205996"/>
+<rect x="56" y="171" width="138" height="46" rx="7" fill="#fff0d9" stroke="#974a0b" stroke-width="1.6"/>
+<text x="125" y="200.46" fill="#974a0b" font-size="19" font-weight="630" text-anchor="middle">A  ×  2</text>
+<text x="331" y="82.12" fill="#182f46" font-size="18" font-weight="580" text-anchor="middle">第 512 号页</text>
+<rect x="243" y="99" width="176" height="40" rx="7" fill="#205996" stroke="#205996" stroke-width="1.6"/>
+<text x="331" y="124.78" fill="#ffffff" font-size="17" font-weight="630" text-anchor="middle">父  ·  B</text>
+<path d="M331 142 L331 167" stroke="#205996" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M331 167 L326.764 159.059 L335.236 159.059 Z" stroke="#205996" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#205996"/>
+<rect x="262" y="171" width="138" height="46" rx="7" fill="#fff0d9" stroke="#974a0b" stroke-width="1.6"/>
+<text x="331" y="200.46" fill="#974a0b" font-size="19" font-weight="630" text-anchor="middle">B  ×  2</text>
+<rect x="37" y="251" width="176" height="37" rx="7" fill="#046e61" stroke="#046e61" stroke-width="1.6"/>
+<text x="125" y="275.28" fill="#ffffff" font-size="17" font-weight="630" text-anchor="middle">子 PTE 511</text>
+<path d="M125 248 L125 220" stroke="#046e61" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M125 220 L129.236 227.941 L120.764 227.941 Z" stroke="#046e61" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#046e61"/>
+<rect x="243" y="251" width="176" height="37" rx="7" fill="#fff0d9" stroke="#974a0b" stroke-width="1.6" stroke-dasharray="6 4"/>
+<text x="331" y="275.28" fill="#974a0b" font-size="17" font-weight="630" text-anchor="middle">临时持有 B</text>
+<path d="M331 248 L331 220" stroke="#974a0b" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="6 5"/>
+<path d="M331 220 L335.236 227.941 L326.764 227.941 Z" stroke="#974a0b" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#974a0b"/>
+<path d="M410 260 L428 278" stroke="#a52e3e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M410 278 L428 260" stroke="#a52e3e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M429 266 L450 266 L450 221 L407 202" stroke="#a52e3e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="6 5"/>
+<path d="M407 202 L415.975 201.335 L412.552 209.084 Z" stroke="#a52e3e" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#a52e3e"/>
+<text x="439" y="205.44" fill="#a52e3e" font-size="16" font-weight="580" text-anchor="middle">退</text>
+<rect x="15" y="306" width="450" height="41" rx="7" fill="#fce8ea" stroke="#a52e3e" stroke-width="1.6"/>
+<text x="240" y="332.62" fill="#a52e3e" font-size="18" font-weight="630" text-anchor="middle">实线已装；虚线没有 PTE 可替它退账</text>
+</g></svg>

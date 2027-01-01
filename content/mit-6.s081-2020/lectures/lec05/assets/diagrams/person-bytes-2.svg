@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 360" width="480" height="360" role="img" aria-labelledby="name desc">
+<title id="name">2 / 4　试一个可解释负数的假设</title><desc id="desc">若只读一个有符号字节，0xbf 表示 −65。这说明出现负数不必然意味着字段被写坏，不能证明当时的默认宽度。</desc>
+<rect width="480" height="360" fill="#fff"/>
+<g font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',sans-serif" style="font-variant-numeric:tabular-nums">
+<text x="18" y="32.14" fill="#182f46" font-size="21" font-weight="690" text-anchor="start">id = 1215，age = 22</text>
+<text x="462" y="30.44" fill="#4f657a" font-size="16" font-weight="580" text-anchor="end">小端 · 两个 int</text>
+<path d="M18 48 L462 48" stroke="#bdccda" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="47" y="91.44" fill="#4f657a" font-size="16" font-weight="580" text-anchor="middle">+0</text>
+<rect x="20" y="108" width="55" height="52" rx="1" fill="#e5f0ff" stroke="#205996" stroke-width="1.6"/>
+<text x="47.5" y="140.12" fill="#205996" font-size="18" font-weight="580" text-anchor="middle">bf</text>
+<text x="102" y="91.44" fill="#4f657a" font-size="16" font-weight="580" text-anchor="middle">+1</text>
+<rect x="75" y="108" width="55" height="52" rx="1" fill="#e5f0ff" stroke="#205996" stroke-width="1.6"/>
+<text x="102.5" y="140.12" fill="#205996" font-size="18" font-weight="580" text-anchor="middle">04</text>
+<text x="157" y="91.44" fill="#4f657a" font-size="16" font-weight="580" text-anchor="middle">+2</text>
+<rect x="130" y="108" width="55" height="52" rx="1" fill="#e5f0ff" stroke="#205996" stroke-width="1.6"/>
+<text x="157.5" y="140.12" fill="#205996" font-size="18" font-weight="580" text-anchor="middle">00</text>
+<text x="212" y="91.44" fill="#4f657a" font-size="16" font-weight="580" text-anchor="middle">+3</text>
+<rect x="185" y="108" width="55" height="52" rx="1" fill="#e5f0ff" stroke="#205996" stroke-width="1.6"/>
+<text x="212.5" y="140.12" fill="#205996" font-size="18" font-weight="580" text-anchor="middle">00</text>
+<text x="267" y="91.44" fill="#4f657a" font-size="16" font-weight="580" text-anchor="middle">+4</text>
+<rect x="240" y="108" width="55" height="52" rx="1" fill="#def6eb" stroke="#046e61" stroke-width="1.6"/>
+<text x="267.5" y="140.12" fill="#046e61" font-size="18" font-weight="580" text-anchor="middle">16</text>
+<text x="322" y="91.44" fill="#4f657a" font-size="16" font-weight="580" text-anchor="middle">+5</text>
+<rect x="295" y="108" width="55" height="52" rx="1" fill="#def6eb" stroke="#046e61" stroke-width="1.6"/>
+<text x="322.5" y="140.12" fill="#046e61" font-size="18" font-weight="580" text-anchor="middle">00</text>
+<text x="377" y="91.44" fill="#4f657a" font-size="16" font-weight="580" text-anchor="middle">+6</text>
+<rect x="350" y="108" width="55" height="52" rx="1" fill="#def6eb" stroke="#046e61" stroke-width="1.6"/>
+<text x="377.5" y="140.12" fill="#046e61" font-size="18" font-weight="580" text-anchor="middle">00</text>
+<text x="432" y="91.44" fill="#4f657a" font-size="16" font-weight="580" text-anchor="middle">+7</text>
+<rect x="405" y="108" width="55" height="52" rx="1" fill="#def6eb" stroke="#046e61" stroke-width="1.6"/>
+<text x="432.5" y="140.12" fill="#046e61" font-size="18" font-weight="580" text-anchor="middle">00</text>
+<path d="M21 165 L21 184 L74 184 L74 165" stroke="#a52e3e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M48 184 L48 207" stroke="#a52e3e" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M48 207 L43.7644 199.059 L52.2356 199.059 Z" stroke="#a52e3e" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#a52e3e"/>
+<text x="60" y="231.12" fill="#a52e3e" font-size="18" font-weight="580" text-anchor="middle">−65</text>
+<text x="264" y="226.78" fill="#a52e3e" font-size="17" font-weight="580" text-anchor="middle">0xbf = 191；191 − 256 = −65</text>
+<rect x="15" y="306" width="450" height="41" rx="7" fill="#def6eb" stroke="#046e61" stroke-width="1.6"/>
+<text x="240" y="332.62" fill="#046e61" font-size="18" font-weight="630" text-anchor="middle">只看首字节，并按有符号数解释</text>
+</g></svg>

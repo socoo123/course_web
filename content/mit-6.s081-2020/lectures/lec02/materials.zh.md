@@ -1,18 +1,78 @@
 ---
-source: MIT 6.S081 Fall 2020 的 C slides、课表所链 2018 GDB slides 与 pointers.c
-license: 课程官网 CC BY 3.0 US；K&R 不作全文翻译；补充文档仅用于技术核对
-status: 书面课程资料整理，覆盖 C 17 页、GDB 44 个 PDF 页（16 个逻辑页）及 pointers.c 全文件；无视频译稿
+source: MIT 6.S081 Fall 2020 课表所链 pointers.c、K&R 指定节、C 与 2018 GDB 课件；另对照 2020 xv6 代码及 GNU GDB 观察点手册
+license: 课程网站 CC BY 3.0 US；K&R 只作阅读定位与自主讲解；其余资料保留各自署名
+status: 书面材料精读：复算指针示例，区分语言保证、目标架构与调试工具。原页见中文译稿，不是课堂录像。
 ---
 
-# 第 2 讲 · C 与 GDB 书面课程资料
+# 读 pointers.c：类型、地址和对象寿命要分别证明
 
-## §1 C：从变量走到内存
+一段程序打印了六行数字，其中哪些可以凭 C 的规则推出来？先看[原例的逐段分析](#pointer-walk)，再回查[数组类型](#array-types)、[位标志](#flag-width)、[固定位置观察点](#gdb-watch)和[K&R 节号](#kr-index)。
 
-### §1.1 赋值是否复制对象？（C p.1–2）
+<style>
+.reading .katex-display {max-width:100%; overflow-x:auto; padding-block:.2em}
+.reading .katex-display > .katex {width:max-content; min-width:100%}
+.reading :not(pre) > code {overflow-wrap:anywhere}
+.rag-reel {margin:1.45em 0; padding:1.2em 0; border-block:1px solid rgb(var(--line)); scroll-margin-top:4.5rem; container-type:inline-size}
+.rag-toolbar {display:flex; align-items:center; flex-wrap:wrap; gap:.65rem; margin-bottom:1rem}
+.rag-toolbar strong {flex:1 1 12rem; text-wrap:balance}
+.rag-toolbar button[type=reset] {min-height:44px}
+.rag-controls,.rag-frames {display:grid; min-width:0}
+.rag-reel .figure-open:focus-visible {outline:2px solid rgb(var(--course)); outline-offset:4px}
+.rag-frames .study-figure > button > span {font-size:13px; line-height:1.5}
+.rag-frames .study-figure > button > span > span:first-child {overflow-wrap:anywhere}
+.rag-reel .rag-frames p {line-height:1.8; text-wrap:pretty}
+.rag-reel .rag-frames figure img {border-radius:10px}
+.rag-frames > div > p {align-self:center}
+.rag-controls > div,.rag-frames > div {grid-area:1/1; display:grid; align-items:center; min-width:0}
+.rag-controls > div {grid-template-columns:repeat(3,1fr); gap:.4rem}
+.rag-controls :is(label,button) {display:grid; place-items:center; position:relative; min-width:4.5rem; min-height:2.75rem; border:1px solid rgb(var(--line-strong)); border-radius:7px; font-size:14px; color:rgb(var(--ink)); font-weight:500}
+.rag-controls label:hover {background:rgb(var(--surface-2))}
+.rag-controls label.rag-action {background:rgb(var(--ink)); color:rgb(var(--bg)); border-color:transparent; font-weight:600}
+.rag-controls label.rag-action:hover {opacity:.88}
+.rag-controls button:disabled {opacity:.45}
+.rag-controls input {position:absolute; inset:0; width:100%; height:100%; margin:0; opacity:0; cursor:pointer}
+.rag-controls label:has(:focus-visible) {outline:2px solid rgb(var(--course)); outline-offset:2px}
+.rag-frames > div {grid-template-columns:54% minmax(0,1fr); gap:1.5rem}
+.reading .rag-frames .study-figure {margin:0}
+.reading .rag-frames .figure-open img {background:none; border:0}
+.rag-frames p strong {display:block; margin-bottom:.55em}
+@container (max-width:31rem) {
+.rag-controls {width:100%}
+.rag-frames > div {grid-template-columns:minmax(0,1fr); gap:.5rem; align-content:start}
+.reading .rag-frames p {margin:.5em 0}
+}
+/* 步进与暂停都定格在指定帧。继续时从这一帧开始，控件、图和解说共用时钟。 */
+.rag-reel :is(.rag-step,.rag-keys),.rag-reel:has(:checked) :is(.rag-overview,.rag-initial) {visibility:hidden}
+.rag-reel:not(:has(:checked)) button[type=reset] {visibility:hidden}
+.rag-reel:has([value^=hold]:checked) .rag-pause,.rag-reel:not(:has([value^=hold]:checked)) .rag-resume,
+.rag-reel:has([value=again]:checked) .rag-again,.rag-reel:not(:has([value=again]:checked)) .rag-repeat {display:none}
+@keyframes rag-run {from,to {visibility:visible}}
+@keyframes rag-again {from,to {visibility:visible}}
+@keyframes rag-still {from,to {visibility:visible}}
+.rag-reel:has([value=again]:checked) {--take:rag-again}
+.rag-reel:has([value^=hold]:checked) {--take:rag-still; --state:paused}
+.rag-reel:has([value$="-2"]:checked) {--from:5s}
+.rag-reel:has([value$="-3"]:checked) {--from:10s}
+.rag-reel:has([value$="-4"]:checked) {--from:15s}
+.rag-reel:has([value$="-5"]:checked) {--from:20s}
+.rag-reel:has([value$="-6"]:checked) {--from:25s}
+.rag-reel:has(:checked) :is(.rag-step,.rag-keys) {animation:var(--take,rag-run) 5s step-end calc(var(--at) - var(--from,0s)) var(--state,running)}
+.rag-reel:has(:checked) :is(.rag-step,.rag-keys):last-child {animation-fill-mode:forwards}
+.rag-reel:has(dialog[open]) :is(.rag-step,.rag-keys) {animation-play-state:paused}
+@media (prefers-reduced-motion:no-preference) {
+.rag-reel:has([value=start]:checked,[value^=run]:checked,[value=again]:checked,[value=repeat]:checked) .rag-frames .rag-step .figure-open img {animation:mit-read-frame 280ms cubic-bezier(.19,1,.22,1) calc(var(--at) - var(--from,0s)) both}
+@keyframes mit-read-frame {from {clip-path:inset(0 0 3% 0);opacity:.75} to {clip-path:inset(0);opacity:1}}
+}
+@media (prefers-reduced-motion:reduce) {.rag-reel .btn {transition:none}}
+.reading .rag-reel :is(.rag-frames,.rag-controls,.rag-toolbar) {overflow-wrap:anywhere}
+.rag-frames img {display:block;width:100%;height:auto}
+</style>
 
-先区分“名字的绑定改变”和“原对象的内容改变”。讲义用两个 Python 例子作对照：整数 `one = 1`，随后 `two = one; two += 1`，最终分别是 1、2；列表 `abc` 和 `abcdef` 指向同一个列表，`abcdef += [...]` 原地扩展它，两个名字看到的列表都变长。
+读代码时把纸分成三栏。**语言**一栏写对象类型、边界和存储期；**机器**一栏写 `int` 宽度、对齐和字节序等额外假设；**实测**一栏只填自己在相同版本、相同构建上的观察。前两栏推不出唯一输出时，第三栏只是一轮记录，不会倒过来变成语言保证。
 
-这不是说 C 变量都具有 Python 的行为，而是引出同一个问题：**你复制的是数据，还是访问数据的地址？** 在 C 中，把一个指针赋给另一个指针，不会自动复制其指向的对象。后面的 `pointers.c` 会用多个指针修改同一数组。
+## §1 从课件简写回到 C 的对象规则
+
+对照[课件里 Python 的两个 +=](#/c/mit-6.s081-2020/lec/lec02?v=draft&section=c-p02)。若在 C 中执行一次指针赋值，先画出两个指针对象，再画它们共同指向的第三个对象。任何一笔写入都要能圈定一个具体的目标。下文保留课件小节定位，重点是哪些说法必须补上条件。
 
 ### §1.2 三种常见存储期（C p.3）
 
@@ -54,6 +114,8 @@ status: 书面课程资料整理，覆盖 C 17 页、GDB 44 个 PDF 页（16 个
 
 **编者校正：** 这张表只展示步长，原例中的 `0x100002` 不满足常见的 4 字节 `int` 对齐要求，不能拿它当作合法解引用示例。有效的指针运算还受对象边界限制：通常只能在同一数组内部及其尾后一位之间移动；尾后一位可作循环终止标记，不能解引用。转成别的类型并不扩大对象范围。
 
+<span id="array-types" tabindex="-1"></span>
+
 ### §1.6 数组、下标与边界（C p.9–11）
 
 数组是在内存中连续排列的同类型元素。讲义用 `arr[2] = 50`、`*(arr + 2) = 50`、`2[arr] = 50` 展示下标规则：`E1[E2]` 等价于 `*((E1) + (E2))`。因此第三种写法在这个例子中合法，但日常代码不应以难读为目标。
@@ -69,6 +131,8 @@ status: 书面课程资料整理，覆盖 C 17 页、GDB 44 个 PDF 页（16 个
 例如对数组直接使用 `sizeof`，得到整个数组的字节大小；取 `&counting`，得到指向整个数组的指针，而不是 `int *`。数组不是一个可随意重新赋值的指针变量。
 
 p.11 提醒 C 不自动进行普通数组下标的运行时边界检查，程序员要跟踪长度。越界访问是未定义行为，不是语言允许访问“邻居变量”的特性；可能崩溃，也可能悄悄改坏数据，不能根据一次成功运行认定合法。
+
+<span id="flag-width" tabindex="-1"></span>
 
 ### §1.7 按位运算与标志（C p.12–14）
 
@@ -107,21 +171,99 @@ C 的显式转换写成 `(目标类型)表达式`。讲义列出 `void *` 到 `c
 
 **编者说明：** 这属于 xv6 在特定编译器、RV64 与内存布局上的系统代码，不是“任意 C 指针都可以当整数随便操作”的证明。固定 2020 快照中的检查与 slides 一致。通过这些检查也不意味着能检测重复释放等所有错误。有关分配器与页表的完整机制留给相应后续讲次。
 
+<form class="rag-reel" id="page-as-link" tabindex="-1" aria-labelledby="page-as-link-title">
+<div class="rag-toolbar">
+<strong id="page-as-link-title">编者伴读 · 强制转换之前和之后，物理地址变过吗？</strong>
+<button type="reset" class="btn">全图</button>
+<div class="rag-controls">
+<div class="rag-initial"><button type="button" disabled>上一步</button><label class="rag-action rag-start"><input type="radio" name="seek" value="start" />播放</label><label><input type="radio" name="seek" value="hold-1" />下一步</label></div>
+<div class="rag-keys" style="--at:0s"><button type="button" disabled>上一步</button><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-1" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-1" />继续</label><label><input type="radio" name="seek" value="hold-2" />下一步</label></div>
+<div class="rag-keys" style="--at:5s"><label><input type="radio" name="seek" value="hold-1" />上一步</label><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-2" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-2" />继续</label><label><input type="radio" name="seek" value="hold-3" />下一步</label></div>
+<div class="rag-keys" style="--at:10s"><label><input type="radio" name="seek" value="hold-2" />上一步</label><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-3" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-3" />继续</label><label><input type="radio" name="seek" value="hold-4" />下一步</label></div>
+<div class="rag-keys" style="--at:15s"><label><input type="radio" name="seek" value="hold-3" />上一步</label><label class="rag-action rag-again"><input type="radio" name="seek" value="again" />重播</label><label class="rag-action rag-repeat"><input type="radio" name="seek" value="repeat" />重播</label><button type="button" disabled>下一步</button></div>
+</div>
+</div>
+<div class="rag-frames">
+<div class="rag-overview">
+<figure class="diagram" id="page-as-link-full" title="全图 · 先认出两个不同的地址"><img src="assets/diagrams/page-as-link.svg" width="480" height="345" alt="图只画表头和新页 P，旧表头指向的 Q 可能还有后继。页首的小框被放大了，并不按字节比例绘制。" /></figure>
+<p><strong>先认出两个不同的地址</strong>图只画表头和新页 P，旧表头指向的 Q 可能还有后继。页首的小框被放大了，并不按字节比例绘制。</p>
+</div>
+<div class="rag-step" style="--at:0s">
+<figure class="diagram" id="page-as-link-1" title="1 / 4　传入一页待释放内存"><img src="assets/diagrams/page-as-link-1.svg" width="480" height="345" alt="先通过对齐和范围检查。白色的待用区域已经存在，不是强制转换新分配出来的。" /></figure>
+<p><strong>传入一页待释放内存</strong>先通过对齐和范围检查。白色的待用区域已经存在，不是强制转换新分配出来的。</p>
+</div>
+<div class="rag-step" style="--at:5s">
+<figure class="diagram" id="page-as-link-2" title="2 / 4　用填充值暴露悬空使用"><img src="assets/diagrams/page-as-link-2.svg" width="480" height="345" alt="这个版本在取得分配器锁以前就用 1 填满整页。此时原使用者必须已放弃该页，否则填充本身就会破坏仍在用的数据。" /></figure>
+<p><strong>用填充值暴露悬空使用</strong>这个版本在取得分配器锁以前就用 1 填满整页。此时原使用者必须已放弃该页，否则填充本身就会破坏仍在用的数据。</p>
+</div>
+<div class="rag-step" style="--at:10s">
+<figure class="diagram" id="page-as-link-3" title="3 / 4　先接后继"><img src="assets/diagrams/page-as-link-3.svg" width="480" height="345" alt="本地指针 r 指到同一页。持锁后，将当时的表头写到 r 的 next 字段，覆盖页首少数字节。" /></figure>
+<p><strong>先接后继</strong>本地指针 r 指到同一页。持锁后，将当时的表头写到 r 的 next 字段，覆盖页首少数字节。</p>
+</div>
+<div class="rag-step" style="--at:15s">
+<figure class="diagram" id="page-as-link-4" title="4 / 4　再发布新表头"><img src="assets/diagrams/page-as-link-4.svg" width="480" height="345" alt="freelist 改为 P，然后释放锁。下一次取 P 时能顺着 next 找回 Q；只有转换而没有这两次写入，链表不会自己改变。" /></figure>
+<p><strong>再发布新表头</strong>freelist 改为 P，然后释放锁。下一次取 P 时能顺着 next 找回 Q；只有转换而没有这两次写入，链表不会自己改变。</p>
+</div>
+</div>
+</form>
+
+<details><summary>思考：为什么不能先替空闲页写好 next，再取锁？</summary>
+
+填入调试字节只需要对该页已有独占权，读旧表头却会接触其他 CPU 也能修改的共享状态。若先在锁外读到 Q，别人随后把 R 挂在 Q 前，你最后再让 P 指向旧 Q 并发布 P，新到的 R 就可能从链上消失。检查对齐、转换指针和保护共享状态是三个独立问题。
+
+</details>
+
 ### §1.9 头文件、定义与 extern（C p.17）
 
 讲义建议 `.h` 放接口声明，`.c` 放实现定义；通常不要 `#include` 一个 `.c` 文件。头文件可能间接或重复被包含，include guard 可避免重复引入相同定义。
 
 **编者校正：** `extern` 不是把某个名字“自动广播到所有文件”。其他翻译单元仍需要看到声明，链接时还必须找到相应定义。`extern int total;` 一般是声明，而不是分配第二份 `total`；普通函数声明通常已具有外部链接，不必一律加 `extern`。文件作用域 `static` 则可把对象或函数限制为本翻译单元内部链接。
 
-## §2 GDB：控制执行并检查现场
+## §2 换到 RISC-V 之前，先把旧例算通
 
-这份讲义有 16 个逻辑页，分步揭示的幻灯片被保存为 **44 个 PDF 页**。下面合并同一逻辑页的增量内容。页码同时给出逻辑页和 PDF 页，便于回查。
+先对照[旧版栈快照](#/c/mit-6.s081-2020/lec/lec02?v=draft&section=gdb-p10)，亲手核算两处返回地址，再把工具命令迁移到本学期。下文使用的是 PDF 物理页号，页脚的 16 页是逻辑页数。
 
 ### §2.1 旧版启动示例与栈表（逻辑 1–4；PDF p.1–10）
 
 讲义封面标注 **6.828 Fall 2018，2018-09-12**。开头的作业解析是 x86 启动示例：`bootasm.S` 把 `%esp` 设为 `start`，随后 `call bootmain`；`bootmain` 从 ELF 头取得入口，将其转成无参数、无返回值的函数指针，再调用 `entry()`。
 
 在这个 x86 示例里，`call bootmain` 先把返回地址压栈。`bootmain` 的函数序言保存 `%ebp`，把 `%esp` 复制到 `%ebp`，再保存 `%edi`、`%esi`、`%ebx`，最后 `sub $0x1c,%esp` 为局部数据留空间；调用 `entry()` 又压入一个返回地址。
+
+<form class="rag-reel" id="x86-stack" tabindex="-1" aria-labelledby="x86-stack-title">
+<div class="rag-toolbar">
+<strong id="x86-stack-title">编者伴读 · 不看表格，能反推出最后的栈顶吗？</strong>
+<button type="reset" class="btn">全图</button>
+<div class="rag-controls">
+<div class="rag-initial"><button type="button" disabled>上一步</button><label class="rag-action rag-start"><input type="radio" name="seek" value="start" />播放</label><label><input type="radio" name="seek" value="hold-1" />下一步</label></div>
+<div class="rag-keys" style="--at:0s"><button type="button" disabled>上一步</button><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-1" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-1" />继续</label><label><input type="radio" name="seek" value="hold-2" />下一步</label></div>
+<div class="rag-keys" style="--at:5s"><label><input type="radio" name="seek" value="hold-1" />上一步</label><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-2" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-2" />继续</label><label><input type="radio" name="seek" value="hold-3" />下一步</label></div>
+<div class="rag-keys" style="--at:10s"><label><input type="radio" name="seek" value="hold-2" />上一步</label><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-3" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-3" />继续</label><label><input type="radio" name="seek" value="hold-4" />下一步</label></div>
+<div class="rag-keys" style="--at:15s"><label><input type="radio" name="seek" value="hold-3" />上一步</label><label class="rag-action rag-again"><input type="radio" name="seek" value="again" />重播</label><label class="rag-action rag-repeat"><input type="radio" name="seek" value="repeat" />重播</label><button type="button" disabled>下一步</button></div>
+</div>
+</div>
+<div class="rag-frames">
+<div class="rag-overview">
+<figure class="diagram" id="x86-stack-full" title="全图 · 32 位旧例，不能移植地址"><img src="assets/diagrams/x86-stack.svg" width="480" height="391" alt="左边列出各阶段 esp 的值。按区间下沿读地址，两个绿色区分别对应两次 call 留下的返回地址。" /></figure>
+<p><strong>32 位旧例，不能移植地址</strong>左边列出各阶段 esp 的值。按区间下沿读地址，两个绿色区分别对应两次 call 留下的返回地址。</p>
+</div>
+<div class="rag-step" style="--at:0s">
+<figure class="diagram" id="x86-stack-1" title="1 / 4　第一层调用"><img src="assets/diagrams/x86-stack-1.svg" width="480" height="391" alt="从 0x7c00 往低地址挪四字节，0x7bfc 这一格才是第一个返回地址的位置。" /></figure>
+<p><strong>第一层调用</strong>从 0x7c00 往低地址挪四字节，0x7bfc 这一格才是第一个返回地址的位置。</p>
+</div>
+<div class="rag-step" style="--at:5s">
+<figure class="diagram" id="x86-stack-2" title="2 / 4　保留寄存器"><img src="assets/diagrams/x86-stack-2.svg" width="480" height="391" alt="保存 ebp、edi、esi、ebx，一共十六字节。中间设置帧指针的 mov 并不再减四。" /></figure>
+<p><strong>保留寄存器</strong>保存 ebp、edi、esi、ebx，一共十六字节。中间设置帧指针的 mov 并不再减四。</p>
+</div>
+<div class="rag-step" style="--at:10s">
+<figure class="diagram" id="x86-stack-3" title="3 / 4　为局部变量预留空间"><img src="assets/diagrams/x86-stack-3.svg" width="480" height="391" alt="0x7bec 减 0x1c 落到 0x7bd0。注意这里的 1c 是十六进制，图上把这整段空间合成了一块。" /></figure>
+<p><strong>为局部变量预留空间</strong>0x7bec 减 0x1c 落到 0x7bd0。注意这里的 1c 是十六进制，图上把这整段空间合成了一块。</p>
+</div>
+<div class="rag-step" style="--at:15s">
+<figure class="diagram" id="x86-stack-4" title="4 / 4　进入 ELF 入口"><img src="assets/diagrams/x86-stack-4.svg" width="480" height="391" alt="调用 entry 又压入四字节，得到表里最后一行的地址。RISC-V 一般把返回地址交给 ra，不会照此轨迹自动压栈。" /></figure>
+<p><strong>进入 ELF 入口</strong>调用 entry 又压入四字节，得到表里最后一行的地址。RISC-V 一般把返回地址交给 ra，不会照此轨迹自动压栈。</p>
+</div>
+</div>
+</form>
 
 原页 p.10 的表格是到达 `0x0010000c` 时的快照，按地址从高到低排列：
 
@@ -140,6 +282,8 @@ C 的显式转换写成 `(目标类型)表达式`。讲义列出 `void *` 到 `c
 
 **版本边界：** 这些固定地址、寄存器和 `bootasm.S` 属于旧 x86 环境，不是 2020 RISC-V xv6 的启动步骤。RISC-V 调用一般把返回地址放入 `ra`，不会由一条 x86 式 `call` 自动把返回地址压栈；函数是否保存 `ra` 取决于生成的代码。RISC-V 栈帧另见第 5 讲。
 
+<span id="gdb-target" tabindex="-1"></span>
+
 ### §2.2 把 GDB 连到模拟器（逻辑 5；PDF p.11–12）
 
 原讲义依靠实验目录里的 `.gdbinit` 设置 QEMU 连接，要求从实验或 xv6 目录启动 GDB；如果 GDB 拒绝自动加载，需允许相应初始化文件。2018 命令写作 `make qemu[-nox]-gdb`，不调试时用 `make qemu[-nox]`。
@@ -147,6 +291,17 @@ C 的显式转换写成 `(目标类型)表达式`。讲义列出 `void *` 到 `c
 **2020 适配：** 已核对本课固定参考快照的 Makefile：对应目标是 `make qemu-gdb`，普通运行是 `make qemu`，这里没有 `qemu-nox-gdb` 目标。`qemu-gdb` 使用 QEMU 的 `-S` 暂停 CPU，等待调试器继续；另一个终端从同一 xv6 根目录启动支持 RISC-V 的 GDB。`.gdbinit` 从 `.gdbinit.tmpl-riscv` 生成，设置 `riscv:rv64`、远程连接与 `symbol-file kernel/kernel`。
 
 模板写 `127.0.0.1:1234`，Makefile 会替换成依据用户 ID 计算的端口；不要脱离生成文件硬填 1234。若出现 auto-load 拒绝，按 GDB 的诊断为这份可信的 `.gdbinit` 添加确切路径。工具链安装与公共环境说明见[公共资料](#/c/mit-6.s081-2020)。本页没有执行这些命令。
+
+<details><summary>用 2020 util 分支复核：连上的是目标，还是只读进了符号？</summary>
+
+打开 `Makefile` 的 `qemu-gdb` 目标和生成出来的 `.gdbinit`，逐项对照：
+
+1. `-S` 让模拟 CPU 停在起点。若看到 xv6 已经自行启动并出现提示符，先排查是否误用了 `make qemu` 或连接的是残留实例。
+2. `.gdbinit` 模板中的 `:1234` 要被 `GDBPORT` 替换。用 `make print-gdbport` 检查当前用户的端口，别把其他同学的数字写死。
+3. `target remote ...` 负责连接，`symbol-file kernel/kernel` 负责解释地址。前者成功时检查 `info registers`，后者用 `info address main` 等命令看符号。能显示函数名不等于调试器正在控制那台虚拟机。
+4. 先在 `main` 设断点，再继续。多核启动时几个 hart 可能先后走到同一位置。需要隔离时单独比较单核和默认配置，别把单核现象当作并发正确性的证明。
+
+</details>
 
 ### §2.3 帮助、缩写与单步（逻辑 6–7；PDF p.13–18）
 
@@ -176,6 +331,8 @@ C 的显式转换写成 `(目标类型)表达式`。讲义列出 `void *` 到 `c
 使用 `delete` 删除断点，`disable` 暂时停用，`enable` 再启用。`break 位置 if 条件` 只在条件满足时停下；也可对已有断点使用 `condition 编号 条件`，讲义简写为 `cond`。
 
 条件断点适合反复执行的代码：例如只在某个 PID、下标或输入值出现时暂停，不必每次手动略过正常情况。断点位置上的语句通常尚未执行，读变量时要分清“执行前”和“执行后”。
+
+<span id="gdb-watch" tabindex="-1"></span>
 
 ### §2.6 观察点：找到谁修改了数据（逻辑 11；PDF p.27–31）
 
@@ -219,6 +376,8 @@ GDB 提供文本界面 TUI，可在同一窗口显示源码、反汇编或寄存
 
 最后三张增量页的结论是：使用 `help` 和手册；这些命令只是 GDB 功能的一小部分，值得专门花时间练习。面向一个具体错误的调试路线见笔记 §5。
 
+<span id="pointer-walk" tabindex="-1"></span>
+
 ## §3 pointers.c：逐阶段读代码
 
 这份示例包含宿主机标准库头文件 `<stdio.h>`、`<stdlib.h>`，不是直接按 xv6 用户头文件编写的程序。它的目的在于展示指针与字节布局，也故意含有不安全用法。以下行号来自保存的原始 47 行文件。
@@ -256,6 +415,42 @@ GDB 提供文本界面 TUI，可在同一窗口显示源码、反汇编或寄存
 写后          90 f4 01 00         00 01 00 00
 ```
 
+<form class="rag-reel" id="unaligned-window" tabindex="-1" aria-labelledby="unaligned-window-title">
+<div class="rag-toolbar">
+<strong id="unaligned-window-title">编者伴读 · 假定机器真的按这个地址写入，会覆盖哪几格？</strong>
+<button type="reset" class="btn">全图</button>
+<div class="rag-controls">
+<div class="rag-initial"><button type="button" disabled>上一步</button><label class="rag-action rag-start"><input type="radio" name="seek" value="start" />播放</label><label><input type="radio" name="seek" value="hold-1" />下一步</label></div>
+<div class="rag-keys" style="--at:0s"><button type="button" disabled>上一步</button><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-1" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-1" />继续</label><label><input type="radio" name="seek" value="hold-2" />下一步</label></div>
+<div class="rag-keys" style="--at:5s"><label><input type="radio" name="seek" value="hold-1" />上一步</label><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-2" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-2" />继续</label><label><input type="radio" name="seek" value="hold-3" />下一步</label></div>
+<div class="rag-keys" style="--at:10s"><label><input type="radio" name="seek" value="hold-2" />上一步</label><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-3" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-3" />继续</label><label><input type="radio" name="seek" value="hold-4" />下一步</label></div>
+<div class="rag-keys" style="--at:15s"><label><input type="radio" name="seek" value="hold-3" />上一步</label><label class="rag-action rag-again"><input type="radio" name="seek" value="again" />重播</label><label class="rag-action rag-repeat"><input type="radio" name="seek" value="repeat" />重播</label><button type="button" disabled>下一步</button></div>
+</div>
+</div>
+<div class="rag-frames">
+<div class="rag-overview">
+<figure class="diagram" id="unaligned-window-full" title="全图 · 别把模型当作执行保证"><img src="assets/diagrams/unaligned-window.svg" width="480" height="340" alt="上行是语句前的局部状态，中行是假设发出的写入，下行是按原边界重新分组。数字都是十六进制字节。" /></figure>
+<p><strong>别把模型当作执行保证</strong>上行是语句前的局部状态，中行是假设发出的写入，下行是按原边界重新分组。数字都是十六进制字节。</p>
+</div>
+<div class="rag-step" style="--at:0s">
+<figure class="diagram" id="unaligned-window-1" title="1 / 4　先写出两格原值"><img src="assets/diagrams/unaligned-window-1.svg" width="480" height="340" alt="从数组起点编号，偏移 4 至 7 是 400，下一组 8 至 11 是 301。小端下两者的低字节分别为 90 和 2d。" /></figure>
+<p><strong>先写出两格原值</strong>从数组起点编号，偏移 4 至 7 是 400，下一组 8 至 11 是 301。小端下两者的低字节分别为 90 和 2d。</p>
+</div>
+<div class="rag-step" style="--at:5s">
+<figure class="diagram" id="unaligned-window-2" title="2 / 4　将 500 拆开"><img src="assets/diagrams/unaligned-window-2.svg" width="480" height="340" alt="500 的十六进制是 0x1f4。低字节在前，中间条从偏移 5 开始放 f4、01、00、00。" /></figure>
+<p><strong>将 500 拆开</strong>500 的十六进制是 0x1f4。低字节在前，中间条从偏移 5 开始放 f4、01、00、00。</p>
+</div>
+<div class="rag-step" style="--at:10s">
+<figure class="diagram" id="unaligned-window-3" title="3 / 4　只替换覆盖范围"><img src="assets/diagrams/unaligned-window-3.svg" width="480" height="340" alt="旧的 90 完全没被写到，而右边原来为 2d 的低字节被最后一个 00 替换。一次写跨了两个对象的原始分界。" /></figure>
+<p><strong>只替换覆盖范围</strong>旧的 90 完全没被写到，而右边原来为 2d 的低字节被最后一个 00 替换。一次写跨了两个对象的原始分界。</p>
+</div>
+<div class="rag-step" style="--at:15s">
+<figure class="diagram" id="unaligned-window-4" title="4 / 4　重新按四字节合并"><img src="assets/diagrams/unaligned-window-4.svg" width="480" height="340" alt="左侧变成 0x0001f490，右侧为 0x00000100。这个计算只解释一种可能的字节布局，不保证编译器会执行该写入。" /></figure>
+<p><strong>重新按四字节合并</strong>左侧变成 0x0001f490，右侧为 0x00000100。这个计算只解释一种可能的字节布局，不保证编译器会执行该写入。</p>
+</div>
+</div>
+</form>
+
 按这组额外假设重新解释，`a[1]` 成为 `0x0001f490`（128144），`a[2]` 成为 256，另外两项仍是 200、302。**这不是语言保证的第五行输出，也不是在 RISC-V 上实测的结果。** 示例的教学重点是：一个类型转换不能把错位的地址修成合法对象。
 
 ### §3.5 两种加 1 与函数结束（L37–47）
@@ -264,6 +459,8 @@ GDB 提供文本界面 TUI，可在同一窗口显示源码、反汇编或寄存
 - `c = (int *)((char *)a + 1)`：先按 `char` 步长，相对 `a` 前进 1 字节；转回后的对齐仍可能不成立。
 
 最后一条打印想对比这三个地址。原来保存在 `b` 中的 `malloc` 返回值被覆盖，又没有其他地方保留它，也没有 `free`，于是产生泄漏。不能用 `free(b)` 补救，因为此时 `b` 已经指向栈数组内部。`f` 返回后数组 `a` 的生命周期结束，`main` 返回 0。
+
+<span id="kr-index" tabindex="-1"></span>
 
 ## §4 K&R 指定阅读定位
 
@@ -280,16 +477,27 @@ GDB 提供文本界面 TUI，可在同一窗口显示源码、反汇编或寄存
 | §5.6 指针数组与多级指针 | `argv` 的每层地址和两个结束约定是什么？ | 笔记 §3 |
 | §6.4 指向结构体的指针 | `p->field` 修改的是哪个对象？复制结构体是否深拷贝？ | 笔记 §3 |
 
+### 换一个完全有定义的例子来验证
+
+不需要运行有未定义行为的原程序，仍可检验步长和别名。用同一个 `int a[4] = {10,20,30,40}`，在纸上令 `p = &a[1]`、`q = p`，再依次做 `++p`、`*q = 9`。预测 `p - a`、`q - a` 和四个元素，然后才看答案。
+
+<details><summary>展开：两个指针的距离和四个元素</summary>
+
+`p - a = 2`，`q - a = 1`，数组为 `{10,9,30,40}`。两次减法都在同一数组中进行，单位是元素。若将地址差改成字节差，就必须再说明元素宽度。若改由 `p` 写，命中的是 `a[2]`，而固定观察 `a[1]` 不会因为 `p` 的改写就自动换目标。
+
+</details>
+
 ## 引用、来源性质与许可
 
 - **S0**：MIT 课程团队，[6.S081 Fall 2020 课表](https://pdos.csail.mit.edu/6.S081/2020/schedule.html)，2020-09-09 LEC 2，讲师栏 `TAs/dm`。该行没有视频链接。
-- **C**：MIT 6.S081 课程团队，[C, Pointers, gdb](https://pdos.csail.mit.edu/6.S081/2020/lec/l-c-slides.pdf)，封面标为 Fall 2020，17 页。本文为按页组织的中文书面整理，合并重复表达，并明确标出技术校正。
+- **C**：MIT 6.S081 课程团队，[C, Pointers, gdb](https://pdos.csail.mit.edu/6.S081/2020/lec/l-c-slides.pdf)，封面标为 Fall 2020，17 页。[逐页译读](#/c/mit-6.s081-2020/lec/lec02?v=draft)与本页的条件分析互补。
 - **G**：MIT 6.828 课程团队，[Using the GNU Debugger](https://pdos.csail.mit.edu/6.S081/2020/lec/gdb_slides.pdf)，封面标为 2018-09-12，由 2020 课表链接；44 个 PDF 页对应 16 个逻辑页。保留其历史示例，同时区分 2020 适配。
 - **P**：MIT 课程团队，[pointers.c](https://pdos.csail.mit.edu/6.S081/2020/lec/pointers.c)，完整读取 L1–47，本文以分段分析代替整段照贴代码。
 - **X**：MIT PDOS，[xv6-riscv 固定参考提交 e23d53f](https://github.com/mit-pdos/xv6-riscv/tree/e23d53f27f6e187732a92a2b4705639d1c260f05) 的 `kernel/kalloc.c`、`Makefile`、`.gdbinit.tmpl-riscv`；用于核对转换、调试目标与符号路径，不代表录课工作树。
+- **U**：MIT `xv6-labs-2020` 的 `util` 起点 `40db4f085bf3b28df45858ff8bbf084743b2c03c`，`Makefile` 与 `.gdbinit.tmpl-riscv`。
 - **GW**：GNU GDB，[Setting Watchpoints](https://sourceware.org/gdb/current/onlinedocs/gdb.html/Set-Watchpoints.html)，本次抓取的当前文档，仅自主概括观察点语义，用于校正讲义；不冒充 2020 文档或对该手册作全文翻译。
 - **KR**：Brian W. Kernighan、Dennis M. Ritchie，*The C Programming Language*，课表指定 §2.9、§5.1–5.6、§6.4。未获取可全文再利用的授权版本，仅提供节号与自主学习讲解。
 
-课程官网页脚采用 [CC BY 3.0 US](https://creativecommons.org/licenses/by/3.0/us/)。本站对同站课程 slides 和示例的整理保留 MIT 课程团队署名、原始链接、许可链接及修改说明；这不把许可延伸至 K&R。本文是**无视频讲次的书面课程资料**，不是课堂讲授、口述或问答的重建。PDF 原页仅存于来源审阅档案，没有作为课堂截图嵌入正文。
+课程官网页脚采用 [CC BY 3.0 US](https://creativecommons.org/licenses/by/3.0/us/)。本站对同站课程 slides 和示例的整理保留 MIT 课程团队署名、原始链接、许可链接及修改说明；这不把许可延伸至 K&R。本文是**无视频讲次的书面课程资料**，不是课堂讲授、口述或问答的重建。两套课件的原页在中文译稿按序展示，不把存档页说成课堂实拍。
 
 来源获取于 2026-11-06，原始文件、SHA-256、实际阅读范围和图片检查记录见本讲 `sources/manifest.json`、`sources/coverage.json`。三个课程文件的 HTTP Last-Modified 均显示 2025-09-05，不能保证与 2020 发布时逐字相同。未运行 `pointers.c`、GDB 或 xv6 实验。

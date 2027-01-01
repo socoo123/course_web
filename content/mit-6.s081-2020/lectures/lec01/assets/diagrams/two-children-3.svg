@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 350" width="480" height="350" role="img" aria-labelledby="name desc">
+<title id="name">3 / 4　第一次拿到一对值</title><desc id="desc">wait 的返回值为 20，父进程的 status 被填成 3。还不能据此打印“所有工作结束”。</desc>
+<rect width="480" height="350" fill="#fff"/>
+<g font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',sans-serif" style="font-variant-numeric:tabular-nums">
+<text x="18" y="32.14" fill="#182f46" font-size="21" font-weight="690" text-anchor="start">wait(&amp;status)</text>
+<text x="462" y="30.44" fill="#4f657a" font-size="16" font-weight="580" text-anchor="end">两个子进程</text>
+<path d="M18 48 L462 48" stroke="#bdccda" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<rect x="123" y="64" width="234" height="43" rx="7" fill="#205996" stroke="#205996" stroke-width="1.6"/>
+<text x="240" y="91.62" fill="#ffffff" font-size="18" font-weight="630" text-anchor="middle">父 · PID 7</text>
+<rect x="27" y="160" width="196" height="57" rx="7" fill="#def6eb" stroke="#046e61" stroke-width="1.6"/>
+<text x="125" y="183.78" fill="#046e61" font-size="17" font-weight="630" text-anchor="middle">PID 19</text>
+<text x="125" y="204.78" fill="#046e61" font-size="17" font-weight="630" text-anchor="middle">运行中</text>
+<path d="M169 114 L125 154" stroke="#046e61" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M125 154 L128.027 145.524 L133.725 151.792 Z" stroke="#046e61" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#046e61"/>
+<rect x="256" y="160" width="196" height="57" rx="7" fill="#f1f5f8" stroke="#4f657a" stroke-width="1.6" stroke-dasharray="6 4"/>
+<text x="354" y="183.78" fill="#4f657a" font-size="17" font-weight="630" text-anchor="middle">PID 20</text>
+<text x="354" y="204.78" fill="#4f657a" font-size="17" font-weight="630" text-anchor="middle">已回收</text>
+<path d="M354 154 L311 114" stroke="#205996" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M311 114 L319.699 116.307 L313.929 122.51 Z" stroke="#205996" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#205996"/>
+<rect x="256" y="234" width="196" height="39" rx="7" fill="#205996" stroke="#205996" stroke-width="1.6"/>
+<text x="354" y="258.94" fill="#ffffff" font-size="16" font-weight="630" text-anchor="middle">返回 20 · 状态 3</text>
+<rect x="15" y="296" width="450" height="41" rx="7" fill="#eef3f8" stroke="#182f46" stroke-width="1.6"/>
+<text x="240" y="322.62" fill="#182f46" font-size="18" font-weight="630" text-anchor="middle">第一次返回 20，不是 3</text>
+</g></svg>

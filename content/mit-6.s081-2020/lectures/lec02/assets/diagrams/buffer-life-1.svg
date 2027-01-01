@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 354" width="480" height="354" role="img" aria-labelledby="name desc">
+<title id="name">1 / 4　错误设计：在被调函数里放数组</title><desc id="desc">局部数组在这次调用期间能装下 o、k 和结尾零。即使此刻三个字节都正确，也还没有回答返回后谁提供存储。</desc>
+<rect width="480" height="354" fill="#fff"/>
+<g font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',sans-serif" style="font-variant-numeric:tabular-nums">
+<text x="18" y="32.14" fill="#182f46" font-size="21" font-weight="690" text-anchor="start">返回两个字符</text>
+<text x="462" y="30.44" fill="#4f657a" font-size="16" font-weight="580" text-anchor="end">存储期</text>
+<path d="M18 48 L462 48" stroke="#bdccda" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<rect x="19" y="67" width="442" height="86" rx="7" fill="#e5f0ff" stroke="#bdccda" stroke-width="1.6"/>
+<text x="33" y="95.78" fill="#205996" font-size="17" font-weight="580" text-anchor="start">调用者</text>
+<rect x="19" y="171" width="442" height="102" rx="7" fill="#def6eb" stroke="#bdccda" stroke-width="1.6"/>
+<text x="33" y="199.78" fill="#046e61" font-size="17" font-weight="580" text-anchor="start">被调函数</text>
+<rect x="231" y="198" width="64" height="46" rx="7" fill="#def6eb" stroke="#046e61" stroke-width="1.6"/>
+<text x="263" y="227.12" fill="#046e61" font-size="18" font-weight="630" text-anchor="middle">o</text>
+<rect x="301" y="198" width="64" height="46" rx="7" fill="#def6eb" stroke="#046e61" stroke-width="1.6"/>
+<text x="333" y="227.12" fill="#046e61" font-size="18" font-weight="630" text-anchor="middle">k</text>
+<rect x="371" y="198" width="64" height="46" rx="7" fill="#046e61" stroke="#046e61" stroke-width="1.6"/>
+<text x="403" y="227.12" fill="#ffffff" font-size="18" font-weight="630" text-anchor="middle">0</text>
+<text x="150" y="128.44" fill="#205996" font-size="16" font-weight="580" text-anchor="middle">接收地址</text>
+<path d="M142 141 L142 221 L225 221" stroke="#046e61" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M225 221 L217.059 225.236 L217.059 216.764 Z" stroke="#046e61" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#046e61"/>
+<rect x="15" y="300" width="450" height="41" rx="7" fill="#eef3f8" stroke="#182f46" stroke-width="1.6"/>
+<text x="240" y="326.62" fill="#182f46" font-size="18" font-weight="630" text-anchor="middle">局部数组在函数执行期间有效</text>
+</g></svg>

@@ -1,144 +1,405 @@
 ---
-source: LEC14英文字幕、xv6 rev1非日志部分及e23d53f固定源码
-video: File Systems · 85:38 · Frans Kaashoek
-status: 机制提炼、推导与自测；课堂演示详见中文译稿，指定阅读全文见课程资料；未运行xv6或实验
+source: Frans Kaashoek，MIT 6.S081 Fall 2020 LEC 14；rev1 文件系统非日志部分及固定源码 e23d53f
+video: File Systems · 85:38
+license: 编者中文笔记与机制图；教材 MIT 许可见课程资料，课堂实拍按授权用于个人非商业学习。
+status: 块号、目录与打开文件的例子按不同生命周期推演，不是磁盘轨迹复现。
 ---
 
-# 第 14 讲 · 文件系统是怎样让“名字”变成“磁盘字节”的？
+# 第 14 讲 · 写了三个字节，为什么会出现十一条块记录？
 
-理解文件系统，可以抓住两条主线：**一条把名字解析为字节位置，另一条保证这些对象在并发访问时既不被误回收，也不被互相覆盖。** inode、目录项、块缓存和各种计数，都是这两条主线上的工具。
+`echo hi > x`，假设 `x` 还不存在。你也许会猜：写入 `h`、`i` 和换行，所以盘上改三次。课堂打印的却是：
 
-## 1. 先分清四种“文件”
+```text
+33  33  46  32  33
+45  595 595 33
+595 33
+```
 
-`open("x/y", ...)` 返回 fd，并不意味着 fd 里保存了字符串 `x/y`。否则原名字被 unlink 后，fd 就无法继续访问原对象了。
+先别给两个 595 分配两个字母。要想解释这张单子，得先弄清三件事：**名字放在哪里，文件里的偏移怎么变成盘块号，两个线程为什么不能各拿一份块副本。** 下面沿一个普通文件走到块缓存，最后回到这 11 条记录。打印位置在 `log_write`，它不是硬件的物理写入记录。
 
-| 层次 | 表示什么 | 关键字段/关系 | 生命周期由什么控制 |
-|---|---|---|---|
-| 目录项 | 一个名字指向哪个 inode | `name → inum` | `link/unlink` |
-| 磁盘 inode | 与名字无关的文件身份、长度、数据地址 | `type/nlink/size/addrs` | 链接和内存使用者都消失后回收 |
-| 内存 inode | 内核当前使用的 inode 对象 | `dev/inum/ref/lock/valid`，加磁盘字段副本 | `iget/idup/iput` |
-| 打开文件对象 | 一次打开所持有的访问模式和偏移 | `struct file` 的 `off/readable/writable/ref/ip` | `filealloc/filedup/fileclose` |
+<style>
+.reading .katex-display {max-width:100%; overflow-x:auto; padding-block:.2em}
+.reading .katex-display > .katex {width:max-content; min-width:100%}
+.reading :not(pre) > code {overflow-wrap:anywhere}
+.rag-reel {margin:1.45em 0; padding:1.2em 0; border-block:1px solid rgb(var(--line)); scroll-margin-top:4.5rem; container-type:inline-size}
+.rag-toolbar {display:flex; align-items:center; flex-wrap:wrap; gap:.65rem; margin-bottom:1rem}
+.rag-toolbar strong {flex:1 1 12rem; text-wrap:balance}
+.rag-toolbar button[type=reset] {min-height:44px}
+.rag-controls,.rag-frames {display:grid; min-width:0}
+.rag-reel .figure-open:focus-visible {outline:2px solid rgb(var(--course)); outline-offset:4px}
+.rag-frames .study-figure > button > span {font-size:13px; line-height:1.5}
+.rag-frames .study-figure > button > span > span:first-child {overflow-wrap:anywhere}
+.rag-reel .rag-frames p {line-height:1.8; text-wrap:pretty}
+.rag-reel .rag-frames figure img {border-radius:10px}
+.rag-frames > div > p {align-self:center}
+.rag-controls > div,.rag-frames > div {grid-area:1/1; display:grid; align-items:center; min-width:0}
+.rag-controls > div {grid-template-columns:repeat(3,1fr); gap:.4rem}
+.rag-controls :is(label,button) {display:grid; place-items:center; position:relative; min-width:4.5rem; min-height:2.75rem; border:1px solid rgb(var(--line-strong)); border-radius:7px; font-size:14px; color:rgb(var(--ink)); font-weight:500}
+.rag-controls label:hover {background:rgb(var(--surface-2))}
+.rag-controls label.rag-action {background:rgb(var(--ink)); color:rgb(var(--bg)); border-color:transparent; font-weight:600}
+.rag-controls label.rag-action:hover {opacity:.88}
+.rag-controls button:disabled {opacity:.45}
+.rag-controls input {position:absolute; inset:0; width:100%; height:100%; margin:0; opacity:0; cursor:pointer}
+.rag-controls label:has(:focus-visible) {outline:2px solid rgb(var(--course)); outline-offset:2px}
+.rag-frames > div {grid-template-columns:54% minmax(0,1fr); gap:1.5rem}
+.reading .rag-frames .study-figure {margin:0}
+.reading .rag-frames .figure-open img {background:none; border:0}
+.rag-frames p strong {display:block; margin-bottom:.55em}
+@container (max-width:31rem) {
+.rag-controls {width:100%}
+.rag-frames > div {grid-template-columns:minmax(0,1fr); gap:.5rem; align-content:start}
+.reading .rag-frames p {margin:.5em 0}
+}
+/* 步进与暂停都定格在指定帧。继续时从这一帧开始，控件、图和解说共用时钟。 */
+.rag-reel :is(.rag-step,.rag-keys),.rag-reel:has(:checked) :is(.rag-overview,.rag-initial) {visibility:hidden}
+.rag-reel:not(:has(:checked)) button[type=reset] {visibility:hidden}
+.rag-reel:has([value^=hold]:checked) .rag-pause,.rag-reel:not(:has([value^=hold]:checked)) .rag-resume,
+.rag-reel:has([value=again]:checked) .rag-again,.rag-reel:not(:has([value=again]:checked)) .rag-repeat {display:none}
+@keyframes rag-run {from,to {visibility:visible}}
+@keyframes rag-again {from,to {visibility:visible}}
+@keyframes rag-still {from,to {visibility:visible}}
+.rag-reel:has([value=again]:checked) {--take:rag-again}
+.rag-reel:has([value^=hold]:checked) {--take:rag-still; --state:paused}
+.rag-reel:has([value$="-2"]:checked) {--from:5s}
+.rag-reel:has([value$="-3"]:checked) {--from:10s}
+.rag-reel:has([value$="-4"]:checked) {--from:15s}
+.rag-reel:has([value$="-5"]:checked) {--from:20s}
+.rag-reel:has([value$="-6"]:checked) {--from:25s}
+.rag-reel:has(:checked) :is(.rag-step,.rag-keys) {animation:var(--take,rag-run) 5s step-end calc(var(--at) - var(--from,0s)) var(--state,running)}
+.rag-reel:has(:checked) :is(.rag-step,.rag-keys):last-child {animation-fill-mode:forwards}
+.rag-reel:has(dialog[open]) :is(.rag-step,.rag-keys) {animation-play-state:paused}
+@media (prefers-reduced-motion:no-preference) {
+.rag-reel:has([value=start]:checked,[value^=run]:checked,[value=again]:checked,[value=repeat]:checked) .rag-frames .rag-step .figure-open img {animation:mit-read-frame 280ms cubic-bezier(.19,1,.22,1) calc(var(--at) - var(--from,0s)) both}
+@keyframes mit-read-frame {from {clip-path:inset(0 0 3% 0);opacity:.75} to {clip-path:inset(0);opacity:1}}
+}
+@media (prefers-reduced-motion:reduce) {.rag-reel .btn {transition:none}}
+.reading .rag-reel :is(.rag-frames,.rag-controls,.rag-toolbar) {overflow-wrap:anywhere}
+.rag-frames img {display:block;width:100%;height:auto}
+</style>
 
-fd 本身还在这四层之外：它只是**当前进程 `ofile[]` 的下标**，表项指向 `struct file`。
+## 1. 文件名消失以后，还能找到原来的字节吗？
 
-![名字路径与打开路径汇合到inode](assets/identity.svg)
+[09:00 从 open 推断状态](#/c/mit-6.s081-2020/lec/lec14?v=draft&section=t0540) · [12:00 删掉名字后仍可写](#/c/mit-6.s081-2020/lec/lec14?v=draft&section=t0720) · [15:00 硬链接](#/c/mit-6.s081-2020/lec/lec14?v=draft&section=t0900) · [资料 §8.8、§8.13–8.14](#/c/mit-6.s081-2020/lec/lec14?v=materials)
 
-*编者根据教材 §8.8、§8.13 重绘。名字路径和打开文件路径都能维持文件可用，但 `nlink`、`inode.ref`、`file.ref` 含义不同。*
+从一个更短的问题开始。只有 `x` 这个名字，`open` 得 fd 3，再 `dup` 得 fd 4。现在 `unlink("x")`，再向 4 写数据。这需要重新查根目录里的 `x` 吗？
 
-### 三种计数不能互换
+<form class="rag-reel" id="unlink-open" tabindex="-1" aria-labelledby="unlink-open-title">
+<div class="rag-toolbar">
+<strong id="unlink-open-title">删掉唯一名字，为什么已有 fd 仍然能读？</strong>
+<button type="reset" class="btn">全图</button>
+<div class="rag-controls">
+<div class="rag-initial"><button type="button" disabled>上一步</button><label class="rag-action rag-start"><input type="radio" name="seek" value="start" />播放</label><label><input type="radio" name="seek" value="hold-1" />下一步</label></div>
+<div class="rag-keys" style="--at:0s"><button type="button" disabled>上一步</button><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-1" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-1" />继续</label><label><input type="radio" name="seek" value="hold-2" />下一步</label></div>
+<div class="rag-keys" style="--at:5s"><label><input type="radio" name="seek" value="hold-1" />上一步</label><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-2" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-2" />继续</label><label><input type="radio" name="seek" value="hold-3" />下一步</label></div>
+<div class="rag-keys" style="--at:10s"><label><input type="radio" name="seek" value="hold-2" />上一步</label><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-3" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-3" />继续</label><label><input type="radio" name="seek" value="hold-4" />下一步</label></div>
+<div class="rag-keys" style="--at:15s"><label><input type="radio" name="seek" value="hold-3" />上一步</label><label class="rag-action rag-again"><input type="radio" name="seek" value="again" />重播</label><label class="rag-action rag-repeat"><input type="radio" name="seek" value="repeat" />重播</label><button type="button" disabled>下一步</button></div>
+</div>
+</div>
+<div class="rag-frames">
+<div class="rag-overview">
+<figure class="diagram" id="unlink-open-full" title="全图 · 沿仍然存在的边走"><img src="assets/diagrams/unlink-open.svg" width="480" height="380" alt="只取普通文件 18，没有其他名字或临时引用。橙色是打开路径，蓝色是目录路径，它们有不同的寿命。" /></figure>
+<p><strong>沿仍然存在的边走</strong>只取普通文件 18，没有其他名字或临时引用。橙色是打开路径，蓝色是目录路径，它们有不同的寿命。</p>
+</div>
+<div class="rag-step" style="--at:0s">
+<figure class="diagram" id="unlink-open-1" title="1 / 4　打开 x"><img src="assets/diagrams/unlink-open-1.svg" width="480" height="380" alt="名字已存在，open 新建一个打开文件对象，把返回的 fd 3 接到它。这个对象持有 inode 的一份内存引用。" /></figure>
+<p><strong>打开 x</strong>名字已存在，open 新建一个打开文件对象，把返回的 fd 3 接到它。这个对象持有 inode 的一份内存引用。</p>
+</div>
+<div class="rag-step" style="--at:5s">
+<figure class="diagram" id="unlink-open-2" title="2 / 4　复制描述符"><img src="assets/diagrams/unlink-open-2.svg" width="480" height="380" alt="dup 再给一个槽 4。增加的是打开文件对象的 ref；它仍只用一个 ip 指针持有 inode。" /></figure>
+<p><strong>复制描述符</strong>dup 再给一个槽 4。增加的是打开文件对象的 ref；它仍只用一个 ip 指针持有 inode。</p>
+</div>
+<div class="rag-step" style="--at:10s">
+<figure class="diagram" id="unlink-open-3" title="3 / 4　删除最后的名字"><img src="assets/diagrams/unlink-open-3.svg" width="480" height="380" alt="unlink 使 nlink 归零。重新按名字找不到旧对象，但已有 fd 仍沿打开路径到达它。" /></figure>
+<p><strong>删除最后的名字</strong>unlink 使 nlink 归零。重新按名字找不到旧对象，但已有 fd 仍沿打开路径到达它。</p>
+</div>
+<div class="rag-step" style="--at:15s">
+<figure class="diagram" id="unlink-open-4" title="4 / 4　顺次关闭两个 fd"><img src="assets/diagrams/unlink-open-4.svg" width="480" height="380" alt="第一个 close 使打开对象少一份引用。最后一个 close 才放下 ip；没有其他持有者时可以截断、回收。" /></figure>
+<p><strong>顺次关闭两个 fd</strong>第一个 close 使打开对象少一份引用。最后一个 close 才放下 ip；没有其他持有者时可以截断、回收。</p>
+</div>
+</div>
+</form>
 
-- `inode.nlink`：磁盘名字关系的计数，重启后仍有意义。
-- `inode.ref`：当前内核里对内存 inode 的引用，包括打开文件、当前目录和临时查找引用；不是磁盘上的打开次数。
-- `file.ref`：同一个打开文件对象被多少 fd 引用。`dup/fork` 可增加它，不需要重新 open，也不意味着 inode 的硬链接增加。
-
-因此，`link` 不增加 fd 数；`dup` 不创建新名字；`close` 不直接删目录项。课堂用接口推导这些区别，见[中文译稿](#/c/mit-6.s081-2020/lec/lec14?v=draft) 09:00–18:00；完整实现见[课程资料](#/c/mit-6.s081-2020/lec/lec14?v=materials) §8.8、§8.13–8.14。
-
-## 2. 一个偏移，需要做两次坐标变换
-
-不要把“文件第 7 块”与“磁盘块 7”混为一谈。这里至少有三套坐标：字节偏移、文件逻辑块号、设备磁盘块号。
-
-给定字节偏移 $o$ 和块大小 $B=1024$：
-
-$$q=\lfloor o/B\rfloor,\qquad r=o\bmod B.$$
-
-先用 $q$ 查文件的块地址映射，再在查到的磁盘块内取偏移 $r$。如果 $q<12$，取 `addrs[q]`；否则用 `addrs[12]` 找间接块，在其中取第 $q-12$ 个块号。最后拿到的才是可交给 `bread(dev, blockno)` 的地址。
-
-课堂的偏移 8000 例子完整推导见译稿 39:00–45:00。另做一个跨边界推导：偏移 12288 恰好等于 $12\times1024$，所以 $q=12,r=0$，需要查间接块第 0 项；不能访问“第 13 个直接块”。
-
-### 为什么最大文件是 268 KiB？
-
-一个块号占 4 字节，一个间接块可存 $1024/4=256$ 个地址，因此原始布局容量为
-
-$$\left(12+\frac{1024}{4}\right)\times1024=274432\ \text{字节}=268\ \text{KiB}.$$
-
-保存这些地址的间接块要占磁盘空间，但不计入用户文件长度。这与页表页不算进用户数据容量是同类区分。
-
-增加一层间接不是“自动多读一次”这么简单：磁盘格式、`bmap` 的索引计算和 `itrunc` 的回收逻辑必须共同认识它。[fs 实验指导](#/c/mit-6.s081-2020/lab/fs?v=guide)提供扩展骨架；不要把本页 12 个直接块的原始布局直接套到实验修改后的结构上。
-
-## 3. 目录只是另一种内容，但路径解析不是纯字符串操作
-
-目录 inode 和普通文件 inode 使用相同的块寻址机制。区别在于 `type == T_DIR`，以及内容被解释为 16 字节目录项：2 字节 `inum`，14 字节 `name`。`inum == 0` 是空槽；名字恰好 14 字节时可以没有结尾 NUL。
-
-解析 `/y/x` 的过程是：根 inode → 根目录内容里寻找 `y` → 得到 `y` 的 inode → 检查是目录 → 在其内容中寻找 `x` → 得到目标 inode。其中任何一步都可能触发磁盘读，目录也可能被别的进程修改。
-
-**引用与锁必须分开：**
-
-1. 锁住当前目录，查出下一 inode，并用 `iget` 增加它的引用。
-2. 解锁、释放当前目录引用。
-3. 锁下一 inode，继续查找。
-
-拿到引用之后，即使另一线程 unlink 了目标名字，目标也不会立刻被回收；而先放当前锁、再拿下一锁，可以避免 `.` 指向自己时重复锁同一 inode。
-
-这里不是“路径上的所有目录同时冻结”，而是每一步安全持有将要访问的对象。完整 `namex` 并发代码只在教材 §8.12 展开；课堂讲了路径解析原理（45:00–51:00），未继续逐行讲完这段并发协议。
-
-## 4. 唯一缓存副本，本身就是正确性条件
-
-块缓存有性能作用，也有同步作用。假设同一个磁盘块在内存中有两个副本，即使每个副本各有一把锁，也仍然错误：
-
-1. A、B 都读到旧版本，分别锁住自己的副本。
-2. A 修改块内 inode 18，B 修改块内 inode 19。
-3. A 整块写回。
-4. B 整块写回，顺带把它副本里旧的 inode 18 覆盖回去。
-
-**不同 inode 不意味着不同磁盘块。** 多个 64 字节 inode 可打包在同一 1024 字节块内，所以不能只盯着逻辑对象，忘记实际写回粒度。
-
-`bget` 的基本契约是：同一个 `(dev, blockno)` 只有一个缓存身份。查找命中与未命中后的新身份登记，必须在同一个 `bcache.lock` 临界区内完成；否则两条线程都观察到“没有”，都可以各建一份。
-
-### 两把锁、一个引用数
-
-| 机制 | 保证 | 不保证 |
+| 哪种“文件”？ | 实际怎样定位 | 什么时候不再需要它？ |
 |---|---|---|
-| `bcache.lock` | 查找、分配身份、引用计数和链表操作受保护 | 整段 I/O 期间独占块内容 |
-| `b->lock` 睡眠锁 | 当前线程独占缓冲区内容 | 仅凭它阻止出现另一份缓存副本 |
-| `b->refcnt > 0` | 缓冲区不被回收改派 | 内容不会被更早拿到睡眠锁的人修改 |
+| 目录项 | 当前目录内容中的 `name → inum` | 删除这个名字时清槽 |
+| 磁盘 inode | 按设备和 inode 编号定位槽；含 `type/nlink/size/addrs` | 普通文件的最后名字和内存使用者都消失后可回收 |
+| 内存 inode | `dev/inum` 标识，另有 `ref/lock/valid` 与磁盘字段的副本 | `iget/idup` 取得，`iput` 放下；无引用后可复用 |
+| 打开文件对象 | `struct file` 保存模式、`ip`、偏移 `off` | `filealloc/filedup/fileclose` 维护 `file.ref` |
 
-命中路径可以概括为：**缓存锁下找到并引用 → 放缓存锁 → 等待内容锁**。中间那段空隙之所以安全，是引用已固定了对象身份；内容可以变化，但成功取得锁之后，读者看到的就是同一份新内容。
+fd 还在这四层之外，只是当前进程 `ofile[]` 的索引。`link` 多一个名字，`dup` 或 `fork` 能多一份指向同一打开对象的引用，独立 `open` 另建一个打开对象。`inode.ref` 还可能包括当前目录、查找和 `exec` 的临时引用；它不是进程数，也不能从 `nlink` 推出来。目录另有规则，例如创建子目录会为 `..` 增加父目录的链接计数，却不为新目录自己的 `.` 再加一次。
 
-释放顺序反过来为什么也安全？`brelse` 先放内容锁，再在缓存锁下减引用。它自己的引用尚在，缓冲区就不会突然变成无引用；其他等待者也提前加过引用。如果最后真的降为 0，才允许把它作为最近使用的空闲候选。详细课堂问答见 69:00–75:00、81:00–84:00。
+<details><summary>把名字路径与打开路径并排看</summary>
 
-## 5. 睡眠锁不是“不加自旋锁”，而是不长时间自旋
+![名字路径与打开路径汇合到 inode](assets/identity.svg)
 
-磁盘 I/O 可能让持有者等待很久。若用普通自旋锁包围整个操作，等待者会浪费 CPU；在 xv6 中还涉及关中断以及不能随意持锁调度的问题。
+文件系统通过目录项找 inode，应用也能沿已有 fd 找到同一对象。图中计数分属于不同层。
 
-睡眠锁内部仍用一个短期自旋锁保护 `locked` 等状态，但不在整个文件访问期间持有它。拿不到睡眠锁时，线程通过 `sleep` 让出 CPU；真正取得睡眠锁后，可以在操作中等待磁盘。
+</details>
 
-所以应问“哪段状态转换要求短期原子性”，以及“哪段资源占用可能持续很久”，不能只凭出现了 `acquire` 就断定“全程都在自旋”。本讲讨论见 72:00–78:00，睡眠/唤醒背景见[第 13 讲](#/c/mit-6.s081-2020/lec/lec13?v=notes)。
+**做一次有区分力的读。** 文件内容是 `abcd`，在 unlink 前把它独立打开两次为 F、G，再给 F 做一个别名 H。F 先读两字节得 `ab`；接着 H 读一字节得 `c`，G 读一字节仍得 `a`。若 `x` 被删除后又被别人创建成新文件，旧 fd 也不会自动转向同名新对象。
 
-## 6. 用修改集合理解一次创建，而不是背块号
+## 2. 从编号 18 到偏移 8000，要换几次单位？
 
-课堂 `echo hi > x` 的 11 条记录见译稿 51:00–63:00；不必背 33、46、595。应能回答一次操作可能涉及哪些对象：
+[21:00 sector 和 block](#/c/mit-6.s081-2020/lec/lec14?v=draft&section=t1260) · [27:00 课堂磁盘布局](#/c/mit-6.s081-2020/lec/lec14?v=draft&section=t1620) · [30:00 inode 编号换算](#/c/mit-6.s081-2020/lec/lec14?v=draft&section=t1800) · [42:00 偏移 8000](#/c/mit-6.s081-2020/lec/lec14?v=draft&section=t2520)
 
-| 操作阶段 | 必须考虑的状态 |
-|---|---|
-| 创建文件 | 分配 inode；初始化类型与链接；向父目录加入名字；必要时更新父目录长度 |
-| 第一次写内容 | 分配数据块并修改位图；初始化新块；写内容；更新 inode 地址和长度 |
-| 继续写内容 | 在现有块写入；必要时分配后续块；更新长度/地址 |
-| 删除最后一个名字 | 清目录项；减链接数；最后使用者退出时才释放数据块与 inode |
+xv6 把盘看成块数组；该版 `BSIZE=1024`，`virtio_disk_rw` 用 `blockno × (BSIZE/512)` 算起始扇区。盘块 595 对应扇区 1190 和 1191。设备可以异步完成请求，调用线程在等待期间把 CPU 交出去；同步返回的一次 `bread` 不等于设备立即完成，更不保证每次都访问硬件。
 
-“这次写 2 字节”完全可能引起多个整块的逻辑更新。更重要的是，这些更新必须作为一致状态变化来考虑：inode 不能指向被标为空闲的块，目录项不能意外指到可复用 inode。
-
-缓存锁解决并发访问，不解决断电后只写了一半的问题。课堂打印位于 `log_write`，也不是磁盘已完成每次物理写入的证据。这正是[第 15 讲崩溃恢复](#/c/mit-6.s081-2020/lec/lec15?v=notes)要补上的问题。
-
-### 教材补充：删除以后继续打开，崩溃时怎么办？
-
-`nlink == 0` 但还有内存引用时，文件继续存在，这是正确 Unix 语义。可是断电会消灭内存引用，盘上可能留下没有目录项的已分配 inode。rev1 的 xv6 没有全盘扫描回收或持久孤儿列表，因此可能泄漏这部分空间。完整论述见课程资料 §8.9。
-
-这个例子提示：运行时引用计数正确，并不自动等于崩溃恢复完整。它是指定教材的补充，本视频没有展开孤儿 inode 恢复方案。
-
-## 7. 阅读与实验路线
-
-| 要解决的问题 | 中文译稿 | 课程资料 |
+| 课堂镜像中的块号 | 内容 | 用这个范围能推断什么？ |
 |---|---|---|
-| 名字消失后 fd 为什么仍有效？ | 09:00–18:00 | §8.8、§8.13–8.14 |
-| sector、block、inode 编号如何换算？ | 21:00–33:00 | §8.1、§8.8 |
-| 文件偏移如何找实际块？ | 33:00–45:00 | §8.10、图8.3 |
-| 目录如何逐级解析？ | 45:00–51:00 | §8.11–8.12 |
-| 创建为何更新多个块？ | 51:00–66:00 | §8.7、§8.9、§8.14 |
-| 两级锁与引用数如何配合？ | 66:00–85:38 | §8.2–8.3 |
+| 0、1 | 引导保留、超级块 | `-kernel` 让 QEMU 直接加载内核，不能由块 0 推断内核放进了这个镜像 |
+| 2–31 | 日志区域 | 共 30 块，本讲只用其边界 |
+| 32–44 | 磁盘 inode 区 | 每个 64 字节，每块 16 个；13 块可容纳 200 个槽 |
+| 45 | 位图 | 每位对应一个盘块，包括已占用的元数据块 |
+| 46–999 | 数据区 | 共 954 块，还要容纳目录内容、间接块和初始程序 |
 
-官方文字提纲还准备了 `rm x` 的逐块轨迹、完整 `namex` 并发分析，以及双重拷贝/缓存内存配额问题。课堂因时间在块缓存处结束；删除与查找的实现见教材对应小节，不把提纲中的所有计划内容冒充已经讲过。
+这些是课堂的 **1000 块镜像**，不是所有 xv6 变体的常数。实际计算读超级块中的 `inodestart`、`bmapstart` 等字段。`dinode` 的 4 个 short、1 个 uint、13 个 uint 地址合计 $8+4+52=64$ 字节。inode 18 这个例子落在块 $32+\lfloor18/16\rfloor=33$，块内起点 $(18\bmod16)\times64=128$ 字节。10 仍在块 32，17 已在 33。**盘上 `dinode` 自己不再存一个编号**，编号由位置给出；[84:00 的宽度追问](#/c/mit-6.s081-2020/lec/lec14?v=draft&section=t5040)针对的是 `dirent.inum` 为 16 位而内存 `inode.inum` 为 32 位。
 
-动手入口：[fs 实验说明](#/c/mit-6.s081-2020/lab/fs?v=zh)与[实验指导](#/c/mit-6.s081-2020/lab/fs?v=guide)。其中大文件任务训练多级块索引，符号链接任务训练路径解析；块缓存锁的优化另见 [lock 实验](#/c/mit-6.s081-2020/lab/lock?v=guide)。环境、教材及仓库统一见[公共资料](#/c/mit-6.s081-2020)。
+找到 inode 后，还要把文件字节偏移 $o$ 拆成逻辑块和块内字节：
+
+$$q=\lfloor o/1024\rfloor,\qquad r=o\bmod1024.$$
+
+课堂的 $8000=7\times1024+832$，查 `addrs[7]` 得到真正的盘块号，再取偏移 832。**不是读磁盘块 7**。若一段读取恰好从第 12 个直接块的最后一字节开始呢？
+
+<form class="rag-reel" id="direct-boundary" tabindex="-1" aria-labelledby="direct-boundary-title">
+<div class="rag-toolbar">
+<strong id="direct-boundary-title">偏移 12287 开始读 4 字节，会经过哪些块？</strong>
+<button type="reset" class="btn">全图</button>
+<div class="rag-controls">
+<div class="rag-initial"><button type="button" disabled>上一步</button><label class="rag-action rag-start"><input type="radio" name="seek" value="start" />播放</label><label><input type="radio" name="seek" value="hold-1" />下一步</label></div>
+<div class="rag-keys" style="--at:0s"><button type="button" disabled>上一步</button><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-1" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-1" />继续</label><label><input type="radio" name="seek" value="hold-2" />下一步</label></div>
+<div class="rag-keys" style="--at:5s"><label><input type="radio" name="seek" value="hold-1" />上一步</label><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-2" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-2" />继续</label><label><input type="radio" name="seek" value="hold-3" />下一步</label></div>
+<div class="rag-keys" style="--at:10s"><label><input type="radio" name="seek" value="hold-2" />上一步</label><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-3" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-3" />继续</label><label><input type="radio" name="seek" value="hold-4" />下一步</label></div>
+<div class="rag-keys" style="--at:15s"><label><input type="radio" name="seek" value="hold-3" />上一步</label><label class="rag-action rag-again"><input type="radio" name="seek" value="again" />重播</label><label class="rag-action rag-repeat"><input type="radio" name="seek" value="repeat" />重播</label><button type="button" disabled>下一步</button></div>
+</div>
+</div>
+<div class="rag-frames">
+<div class="rag-overview">
+<figure class="diagram" id="direct-boundary-full" title="全图 · 按文件坐标切成两段"><img src="assets/diagrams/direct-boundary.svg" width="480" height="394" alt="假设文件足够长，直接槽 11 指向 90，间接入口指向 300，它的首项为 77。上面只画边界附近八个字节。" /></figure>
+<p><strong>按文件坐标切成两段</strong>假设文件足够长，直接槽 11 指向 90，间接入口指向 300，它的首项为 77。上面只画边界附近八个字节。</p>
+</div>
+<div class="rag-step" style="--at:0s">
+<figure class="diagram" id="direct-boundary-1" title="1 / 4　先求商和余数"><img src="assets/diagrams/direct-boundary-1.svg" width="480" height="394" alt="起点的商是 11，仍属最后一个直接块。余数已经是 1023，直接地址数组用零起始下标。" /></figure>
+<p><strong>先求商和余数</strong>起点的商是 11，仍属最后一个直接块。余数已经是 1023，直接地址数组用零起始下标。</p>
+</div>
+<div class="rag-step" style="--at:5s">
+<figure class="diagram" id="direct-boundary-2" title="2 / 4　第一段到此为止"><img src="assets/diagrams/direct-boundary-2.svg" width="480" height="394" alt="从数据块 90 只取最后一字节 A。下一个文件偏移是 12288，不能把磁盘块号也机械地加一。" /></figure>
+<p><strong>第一段到此为止</strong>从数据块 90 只取最后一字节 A。下一个文件偏移是 12288，不能把磁盘块号也机械地加一。</p>
+</div>
+<div class="rag-step" style="--at:10s">
+<figure class="diagram" id="direct-boundary-3" title="3 / 4　下一段要多查一层"><img src="assets/diagrams/direct-boundary-3.svg" width="480" height="394" alt="逻辑块 12 对应间接表下标 0。块 300 装的是地址表，表里的 77 才是数据块号。" /></figure>
+<p><strong>下一段要多查一层</strong>逻辑块 12 对应间接表下标 0。块 300 装的是地址表，表里的 77 才是数据块号。</p>
+</div>
+<div class="rag-step" style="--at:15s">
+<figure class="diagram" id="direct-boundary-4" title="4 / 4　重新拼成文件顺序"><img src="assets/diagrams/direct-boundary-4.svg" width="480" height="394" alt="从 77 的开头取 BCD。这里数的是需要查的对象，不是断言磁盘实际完成了三次 I/O。" /></figure>
+<p><strong>重新拼成文件顺序</strong>从 77 的开头取 BCD。这里数的是需要查的对象，不是断言磁盘实际完成了三次 I/O。</p>
+</div>
+</div>
+</form>
+
+每轮最多读 $\min(\text{剩余长度},1024-r)$ 字节，读到 EOF 还需先缩短请求。`q < 12` 直接查槽，否则先减 12，再用 `addrs[12]` 指向的间接块查表。一个块号 4 字节，一张表容纳 256 项，所以原始格式最大数据长度为
+
+$$(12+1024/4)\times1024=274432\ \text{字节}=268\ \text{KiB}.$$
+
+最后可寻址字节的偏移是 274431，落在间接项 255、块内 1023。满文件另需一个间接块存表，它不计入用户长度。32 位盘块号的取值空间也不是单文件的容量，层数和入口数还约束了能走到哪些块。要扩层，磁盘格式、查找/分配与 `itrunc` 回收三处都要认识它，见 [36:00 上限](#/c/mit-6.s081-2020/lec/lec14?v=draft&section=t2160) 与 [fs 实验指导](#/c/mit-6.s081-2020/lab/fs?v=guide)。
+
+## 3. 目录里的 x 只有 16 字节，为什么不能只切字符串？
+
+[45:00 逐级查 `/y/x`](#/c/mit-6.s081-2020/lec/lec14?v=draft&section=t2700) · [48:00 类型检查](#/c/mit-6.s081-2020/lec/lec14?v=draft&section=t2880) · [教材 §8.11–8.12](#/c/mit-6.s081-2020/lec/lec14?v=materials)
+
+目录也是带块映射的 inode，但其类型是 `T_DIR`，内容按 16 字节一项解释。2 字节 `inum` 加 14 字节 `name`，即每块 64 个槽；`inum=0` 是空槽，名字若恰为 14 字节不需要尾随 NUL。这里是字节上限，不能当作能放 14 个任意汉字。相对路径从当前目录开始，绝对路径从根开始；每个中间分量都得确认是目录。
+
+<form class="rag-reel" id="walk-directory" tabindex="-1" aria-labelledby="walk-directory-title">
+<div class="rag-toolbar">
+<strong id="walk-directory-title">namei 和 nameiparent 在哪里分手？</strong>
+<button type="reset" class="btn">全图</button>
+<div class="rag-controls">
+<div class="rag-initial"><button type="button" disabled>上一步</button><label class="rag-action rag-start"><input type="radio" name="seek" value="start" />播放</label><label><input type="radio" name="seek" value="hold-1" />下一步</label></div>
+<div class="rag-keys" style="--at:0s"><button type="button" disabled>上一步</button><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-1" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-1" />继续</label><label><input type="radio" name="seek" value="hold-2" />下一步</label></div>
+<div class="rag-keys" style="--at:5s"><label><input type="radio" name="seek" value="hold-1" />上一步</label><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-2" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-2" />继续</label><label><input type="radio" name="seek" value="hold-3" />下一步</label></div>
+<div class="rag-keys" style="--at:10s"><label><input type="radio" name="seek" value="hold-2" />上一步</label><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-3" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-3" />继续</label><label><input type="radio" name="seek" value="hold-4" />下一步</label></div>
+<div class="rag-keys" style="--at:15s"><label><input type="radio" name="seek" value="hold-3" />上一步</label><label class="rag-action rag-again"><input type="radio" name="seek" value="again" />重播</label><label class="rag-action rag-repeat"><input type="radio" name="seek" value="repeat" />重播</label><button type="button" disabled>下一步</button></div>
+</div>
+</div>
+<div class="rag-frames">
+<div class="rag-overview">
+<figure class="diagram" id="walk-directory-full" title="全图 · 一条路径，两个停止点"><img src="assets/diagrams/walk-directory.svg" width="480" height="382" alt="当前目录的内容决定下一步编号。假设 y 是目录 7，x 是普通文件 18。图示不是某个 fs.img 的实测目录。" /></figure>
+<p><strong>一条路径，两个停止点</strong>当前目录的内容决定下一步编号。假设 y 是目录 7，x 是普通文件 18。图示不是某个 fs.img 的实测目录。</p>
+</div>
+<div class="rag-step" style="--at:0s">
+<figure class="diagram" id="walk-directory-1" title="1 / 4　选起点"><img src="assets/diagrams/walk-directory-1.svg" width="480" height="382" alt="路径首字节为斜杠，取得根 inode 1。锁住并检查类型后，才能把内容当目录项扫描。" /></figure>
+<p><strong>选起点</strong>路径首字节为斜杠，取得根 inode 1。锁住并检查类型后，才能把内容当目录项扫描。</p>
+</div>
+<div class="rag-step" style="--at:5s">
+<figure class="diagram" id="walk-directory-2" title="2 / 4　走过 y"><img src="assets/diagrams/walk-directory-2.svg" width="480" height="382" alt="找到 y 对应 7，dirlookup 先经 iget 拿到引用。当前目录仍锁住，此时不必同时取得下一把锁。" /></figure>
+<p><strong>走过 y</strong>找到 y 对应 7，dirlookup 先经 iget 拿到引用。当前目录仍锁住，此时不必同时取得下一把锁。</p>
+</div>
+<div class="rag-step" style="--at:10s">
+<figure class="diagram" id="walk-directory-3" title="3 / 4　准备处理 x"><img src="assets/diagrams/walk-directory-3.svg" width="480" height="382" alt="交还根，再锁 7。如果调用的是 nameiparent，到最后分量就返回解锁后的目录 7 和名字 x。" /></figure>
+<p><strong>准备处理 x</strong>交还根，再锁 7。如果调用的是 nameiparent，到最后分量就返回解锁后的目录 7 和名字 x。</p>
+</div>
+<div class="rag-step" style="--at:15s">
+<figure class="diagram" id="walk-directory-4" title="4 / 4　查到文件"><img src="assets/diagrams/walk-directory-4.svg" width="480" height="382" alt="namei 继续搜索 x，取得 18 的引用后交还目录 7。它返回未加锁的目标，使用内容前还得 ilock。" /></figure>
+<p><strong>查到文件</strong>namei 继续搜索 x，取得 18 的引用后交还目录 7。它返回未加锁的目标，使用内容前还得 ilock。</p>
+</div>
+</div>
+</form>
+
+如果查找 `.`，下一项就是正在锁住的目录。若 `dirlookup` 已经帮你加下一把锁，就可能把自己锁死。若连引用也不拿，等放开当前目录锁再去找对象，别人可以在空隙里删掉名字、回收再复用槽。`iget` 与 `ilock` 分开正是为了同时避免这两个错误：**先固定下一对象的身份，再放当前锁与引用，使用下一对象前才锁它。**
+
+这不是整个目录树的快照。其他进程可以在查找的不同阶段修改名字；获得引用只保证手中对象不因名字删除而消失。`nameiparent` 也只交回父目录和最后分量，不担保该名字已存在或一定能创建。这部分并发推理由教材补足，课堂只展开了逐级查找。
+
+## 4. 把 echo 的 11 条记录逐组还原
+
+[51:00 完整轨迹](#/c/mit-6.s081-2020/lec/lec14?v=draft&section=t3060) · [54:00 两次 33](#/c/mit-6.s081-2020/lec/lec14?v=draft&section=t3240) · [57:00 目录和位图](#/c/mit-6.s081-2020/lec/lec14?v=draft&section=t3420) · [60:00 两次 595](#/c/mit-6.s081-2020/lec/lec14?v=draft&section=t3600) · [63:00 打印点](#/c/mit-6.s081-2020/lec/lec14?v=draft&section=t3780)
+
+`>` 把标准输出重定向到目标，创建或打开在 `echo` 写以前就发生。固定版 `user/echo.c` 对每个参数按 `strlen(argv[i])` 一次写入，最后一个参数之后再写换行。参数只有 `hi` 时，对内容是 **2 字节 + 1 字节** 两次 write。
+
+<form class="rag-reel" id="eleven-writes" tabindex="-1" aria-labelledby="eleven-writes-title">
+<div class="rag-toolbar">
+<strong id="eleven-writes-title">为什么写 hi 的那一组有两个 595？</strong>
+<button type="reset" class="btn">全图</button>
+<div class="rag-controls">
+<div class="rag-initial"><button type="button" disabled>上一步</button><label class="rag-action rag-start"><input type="radio" name="seek" value="start" />播放</label><label><input type="radio" name="seek" value="hold-1" />下一步</label></div>
+<div class="rag-keys" style="--at:0s"><button type="button" disabled>上一步</button><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-1" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-1" />继续</label><label><input type="radio" name="seek" value="hold-2" />下一步</label></div>
+<div class="rag-keys" style="--at:5s"><label><input type="radio" name="seek" value="hold-1" />上一步</label><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-2" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-2" />继续</label><label><input type="radio" name="seek" value="hold-3" />下一步</label></div>
+<div class="rag-keys" style="--at:10s"><label><input type="radio" name="seek" value="hold-2" />上一步</label><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-3" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-3" />继续</label><label><input type="radio" name="seek" value="hold-4" />下一步</label></div>
+<div class="rag-keys" style="--at:15s"><label><input type="radio" name="seek" value="hold-3" />上一步</label><label class="rag-action rag-again"><input type="radio" name="seek" value="again" />重播</label><label class="rag-action rag-repeat"><input type="radio" name="seek" value="repeat" />重播</label><button type="button" disabled>下一步</button></div>
+</div>
+</div>
+<div class="rag-frames">
+<div class="rag-overview">
+<figure class="diagram" id="eleven-writes-full" title="全图 · 把轨迹还给调用者"><img src="assets/diagrams/eleven-writes.svg" width="480" height="382" alt="数字按课堂打印分组。下方划线的一对 595 是同一块的两个逻辑动作，不是两个不同的数据块。" /></figure>
+<p><strong>把轨迹还给调用者</strong>数字按课堂打印分组。下方划线的一对 595 是同一块的两个逻辑动作，不是两个不同的数据块。</p>
+</div>
+<div class="rag-step" style="--at:0s">
+<figure class="diagram" id="eleven-writes-1" title="1 / 4　先创建并打开"><img src="assets/diagrams/eleven-writes-1.svg" width="480" height="382" alt="块 33 给新 inode，块 46 装目录项，块 32 装根 inode。按固定源码，最后的 33 可由截断路径解释。" /></figure>
+<p><strong>先创建并打开</strong>块 33 给新 inode，块 46 装目录项，块 32 装根 inode。按固定源码，最后的 33 可由截断路径解释。</p>
+</div>
+<div class="rag-step" style="--at:5s">
+<figure class="diagram" id="eleven-writes-2" title="2 / 4　首次分配数据块"><img src="assets/diagrams/eleven-writes-2.svg" width="480" height="382" alt="位图块 45 对应的位变为已占用。balloc 还要先清零这块新分配的 595，留下第一条 595。" /></figure>
+<p><strong>首次分配数据块</strong>位图块 45 对应的位变为已占用。balloc 还要先清零这块新分配的 595，留下第一条 595。</p>
+</div>
+<div class="rag-step" style="--at:10s">
+<figure class="diagram" id="eleven-writes-3" title="3 / 4　紧接着写入 hi"><img src="assets/diagrams/eleven-writes-3.svg" width="480" height="382" alt="按同版 echo 源码，一个参数调用一次 write。writei 把 hi 放入 595，再把地址和长度更新到 inode。" /></figure>
+<p><strong>紧接着写入 hi</strong>按同版 echo 源码，一个参数调用一次 write。writei 把 hi 放入 595，再把地址和长度更新到 inode。</p>
+</div>
+<div class="rag-step" style="--at:15s">
+<figure class="diagram" id="eleven-writes-4" title="4 / 4　另一次写换行"><img src="assets/diagrams/eleven-writes-4.svg" width="480" height="382" alt="第三个字节仍在第一块内，无需再找空闲块。新长度要记录到 inode，又出现 33。" /></figure>
+<p><strong>另一次写换行</strong>第三个字节仍在第一块内，无需再找空闲块。新长度要记录到 inode，又出现 33。</p>
+</div>
+</div>
+</form>
+
+| 记录 | 课堂位置能告诉我们什么？ | 提纲与固定 `e23d53f` 源码给出的解释 |
+|---|---|---|
+| `33 33` | 命中新文件所在 inode 块 | `ialloc` 占用空槽、写类型；`create` 填字段并令 `nlink=1`，再 `iupdate` |
+| `46 32` | 根目录内容与根 inode | `dirlink → writei` 写入 16 字节目录项，更新父 inode 的磁盘表示 |
+| `33` | 又碰到新文件的 inode | `O_TRUNC → itrunc → iupdate`，即使原来就是空文件 |
+| `45 595 595 33` | 第一次数据写入 | 位图中对应的位置为 1、新块清零、写整段 `hi`、更新地址 `addrs[0]=595` 及 `size=2` |
+| `595 33` | 第二次写沿用同一数据块 | 写 `\n`，更新长度为 3 |
+
+两点值得保留原先的分歧。第一，课堂一度把两个 595 猜成先写 `h` 再写 `i`，但提纲与参考代码符合**先 `bzero`、再 `writei`**；只看重复块号无法识别调用者。提纲这一行括号另有 `524`，与本行主编号及打印轨迹的 595 不合，不能当成另一次访问。第二，课堂把 32 解释为目录增长，**但记录本身不能证明 size 增长**。固定 `mkfs` 会把根目录尺寸扩到块边界，`dirlink` 可复用 `inum=0` 的空槽；该版 `writei` 对非零请求会更新 inode，即使长度没有增加。要判别是哪一种，得再观察写入位置和旧 `size`。
+
+数一遍：$5+4+2=11$ 条，去重只有 `{32,33,45,46,595}` 五个块。十一、五、两个 write、三个字节是四种统计口径，都不是物理落盘次数。反过来做删除也不只是逆放这些动作：删除名字清目录项并减 `nlink`，最后使用者放手时才释放数据块和 inode。
+
+## 5. 每个 buf 都有锁，为何还要保证同一块只有一个 buf？
+
+[66:00 块缓存与两层锁](#/c/mit-6.s081-2020/lec/lec14?v=draft&section=t3960) · [69:00 空隙问题](#/c/mit-6.s081-2020/lec/lec14?v=draft&section=t4140) · [72:00 其他线程怎样看见新值](#/c/mit-6.s081-2020/lec/lec14?v=draft&section=t4320)
+
+刚才算出的 18 号 inode 从块 33 的偏移 128 开始，19 号从 192 开始，两个 64 字节区间完全不相交。若按 inode 看，两个线程各改各的没有数据重叠；若按底层**整块写回**看，结论正好相反。
+
+<form class="rag-reel" id="double-cache" tabindex="-1" aria-labelledby="double-cache-title">
+<div class="rag-toolbar">
+<strong id="double-cache-title">两个线程改不同的 inode，怎么还会互相覆盖？</strong>
+<button type="reset" class="btn">全图</button>
+<div class="rag-controls">
+<div class="rag-initial"><button type="button" disabled>上一步</button><label class="rag-action rag-start"><input type="radio" name="seek" value="start" />播放</label><label><input type="radio" name="seek" value="hold-1" />下一步</label></div>
+<div class="rag-keys" style="--at:0s"><button type="button" disabled>上一步</button><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-1" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-1" />继续</label><label><input type="radio" name="seek" value="hold-2" />下一步</label></div>
+<div class="rag-keys" style="--at:5s"><label><input type="radio" name="seek" value="hold-1" />上一步</label><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-2" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-2" />继续</label><label><input type="radio" name="seek" value="hold-3" />下一步</label></div>
+<div class="rag-keys" style="--at:10s"><label><input type="radio" name="seek" value="hold-2" />上一步</label><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-3" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-3" />继续</label><label><input type="radio" name="seek" value="hold-4" />下一步</label></div>
+<div class="rag-keys" style="--at:15s"><label><input type="radio" name="seek" value="hold-3" />上一步</label><label class="rag-action rag-again"><input type="radio" name="seek" value="again" />重播</label><label class="rag-action rag-repeat"><input type="radio" name="seek" value="repeat" />重播</label><button type="button" disabled>下一步</button></div>
+</div>
+</div>
+<div class="rag-frames">
+<div class="rag-overview">
+<figure class="diagram" id="double-cache-full" title="全图 · 放大块里相邻的两项"><img src="assets/diagrams/double-cache.svg" width="480" height="375" alt="故意假设同一个磁盘块能取得两份独立可写的缓存副本。只显示 16 个 inode 槽中的两个，旧、新代表两个版本。" /></figure>
+<p><strong>放大块里相邻的两项</strong>故意假设同一个磁盘块能取得两份独立可写的缓存副本。只显示 16 个 inode 槽中的两个，旧、新代表两个版本。</p>
+</div>
+<div class="rag-step" style="--at:0s">
+<figure class="diagram" id="double-cache-1" title="1 / 4　两个线程分别读"><img src="assets/diagrams/double-cache-1.svg" width="480" height="375" alt="18 和 19 都在块 33。A、B 若可以各自锁住一份副本，彼此都读到两个旧值。" /></figure>
+<p><strong>两个线程分别读</strong>18 和 19 都在块 33。A、B 若可以各自锁住一份副本，彼此都读到两个旧值。</p>
+</div>
+<div class="rag-step" style="--at:5s">
+<figure class="diagram" id="double-cache-2" title="2 / 4　各改一处"><img src="assets/diagrams/double-cache-2.svg" width="480" height="375" alt="A 只改 18，B 只改 19。两把内容锁都没被违反，但没有哪份副本同时含有两个新值。" /></figure>
+<p><strong>各改一处</strong>A 只改 18，B 只改 19。两把内容锁都没被违反，但没有哪份副本同时含有两个新值。</p>
+</div>
+<div class="rag-step" style="--at:10s">
+<figure class="diagram" id="double-cache-3" title="3 / 4　A 先写回"><img src="assets/diagrams/double-cache-3.svg" width="480" height="375" alt="一次写回的单位是块。A 连同自己那份旧的 19 一起写出，当前结果暂时可以解释。" /></figure>
+<p><strong>A 先写回</strong>一次写回的单位是块。A 连同自己那份旧的 19 一起写出，当前结果暂时可以解释。</p>
+</div>
+<div class="rag-step" style="--at:15s">
+<figure class="diagram" id="double-cache-4" title="4 / 4　B 再写回"><img src="assets/diagrams/double-cache-4.svg" width="480" height="375" alt="B 的 19 虽然是新的，18 却还是旧的。观察块 33，A 的成果消失了。这说明唯一副本是同步前提。" /></figure>
+<p><strong>B 再写回</strong>B 的 19 虽然是新的，18 却还是旧的。观察块 33，A 的成果消失了。这说明唯一副本是同步前提。</p>
+</div>
+</div>
+</form>
+
+`bget` 查找的是 `(dev, blockno)`。从第一轮判断是否存在到未命中后的第二轮登记新身份，必须处在同一个 `bcache.lock` 临界区。若查完先松锁再安装，A 和 B 都可能得到“不存在”的结果并各建一份，以上反例就成立。缓存不仅省读盘，它还让同一设备上的同一块拥有唯一的同步位置。
+
+## 6. refcnt 已经大于 0，为什么还要等另一把锁？
+
+[75:00 为什么不能自旋等磁盘](#/c/mit-6.s081-2020/lec/lec14?v=draft&section=t4500) · [78:00 LRU](#/c/mit-6.s081-2020/lec/lec14?v=draft&section=t4680) · [81:00 brelse 先解哪把锁](#/c/mit-6.s081-2020/lec/lec14?v=draft&section=t4860)
+
+| 机制 | 保护什么 | 不保证什么 |
+|---|---|---|
+| `bcache.lock` | 身份、查找与改派、计数和链表 | 不能拿着它跨越可能睡眠的磁盘 I/O |
+| `b->refcnt > 0` | 还不能改派这个槽 | 此人已独占块内字节 |
+| `b->lock` 睡眠锁 | 获得锁的执行者可以独占内容 | 单凭这把锁阻止另建副本 |
+| `valid` | 字节是否已经对应当前身份 | 设备是否仍在处理本次请求，那是 `disk` 字段 |
+
+<form class="rag-reel" id="pin-before-sleep" tabindex="-1" aria-labelledby="pin-before-sleep-title">
+<div class="rag-toolbar">
+<strong id="pin-before-sleep-title">释放 bcache.lock 到拿到睡眠锁之间，谁保护块号？</strong>
+<button type="reset" class="btn">全图</button>
+<div class="rag-controls">
+<div class="rag-initial"><button type="button" disabled>上一步</button><label class="rag-action rag-start"><input type="radio" name="seek" value="start" />播放</label><label><input type="radio" name="seek" value="hold-1" />下一步</label></div>
+<div class="rag-keys" style="--at:0s"><button type="button" disabled>上一步</button><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-1" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-1" />继续</label><label><input type="radio" name="seek" value="hold-2" />下一步</label></div>
+<div class="rag-keys" style="--at:5s"><label><input type="radio" name="seek" value="hold-1" />上一步</label><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-2" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-2" />继续</label><label><input type="radio" name="seek" value="hold-3" />下一步</label></div>
+<div class="rag-keys" style="--at:10s"><label><input type="radio" name="seek" value="hold-2" />上一步</label><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-3" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-3" />继续</label><label><input type="radio" name="seek" value="hold-4" />下一步</label></div>
+<div class="rag-keys" style="--at:15s"><label><input type="radio" name="seek" value="hold-3" />上一步</label><label class="rag-action rag-again"><input type="radio" name="seek" value="again" />重播</label><label class="rag-action rag-repeat"><input type="radio" name="seek" value="repeat" />重播</label><button type="button" disabled>下一步</button></div>
+</div>
+</div>
+<div class="rag-frames">
+<div class="rag-overview">
+<figure class="diagram" id="pin-before-sleep-full" title="全图 · 箭头分成两类"><img src="assets/diagrams/pin-before-sleep.svg" width="480" height="380" alt="左格数已持引用，右格表示谁能动内容。这里只追踪 A、B 两个普通使用者，没有其他固定请求。" /></figure>
+<p><strong>箭头分成两类</strong>左格数已持引用，右格表示谁能动内容。这里只追踪 A、B 两个普通使用者，没有其他固定请求。</p>
+</div>
+<div class="rag-step" style="--at:0s">
+<figure class="diagram" id="pin-before-sleep-1" title="1 / 4　A 先进入"><img src="assets/diagrams/pin-before-sleep-1.svg" width="480" height="380" alt="A 已从 bread 拿到缓冲区。只要这份引用在，别的未命中查找就不能拿它装其他块。" /></figure>
+<p><strong>A 先进入</strong>A 已从 bread 拿到缓冲区。只要这份引用在，别的未命中查找就不能拿它装其他块。</p>
+</div>
+<div class="rag-step" style="--at:5s">
+<figure class="diagram" id="pin-before-sleep-2" title="2 / 4　B 命中但还没拿到内容"><img src="assets/diagrams/pin-before-sleep-2.svg" width="480" height="380" alt="B 在缓存锁下确认身份并加计数，然后放缓存锁，才尝试获取睡眠锁。内容可能仍被 A 更新。" /></figure>
+<p><strong>B 命中但还没拿到内容</strong>B 在缓存锁下确认身份并加计数，然后放缓存锁，才尝试获取睡眠锁。内容可能仍被 A 更新。</p>
+</div>
+<div class="rag-step" style="--at:10s">
+<figure class="diagram" id="pin-before-sleep-3" title="3 / 4　所有权交给 B"><img src="assets/diagrams/pin-before-sleep-3.svg" width="480" height="380" alt="选择一种合法顺序：A 先放内容锁、再减到 1，随后 B 获得睡眠锁。B 看到的是同一份已更新的内容。" /></figure>
+<p><strong>所有权交给 B</strong>选择一种合法顺序：A 先放内容锁、再减到 1，随后 B 获得睡眠锁。B 看到的是同一份已更新的内容。</p>
+</div>
+<div class="rag-step" style="--at:15s">
+<figure class="diagram" id="pin-before-sleep-4" title="4 / 4　最后一个使用者离开"><img src="assets/diagrams/pin-before-sleep-4.svg" width="480" height="380" alt="B 释放内容锁并在缓存锁下减为 0，这次 brelse 才把条目移到表头。内容有效不等于有人在用。" /></figure>
+<p><strong>最后一个使用者离开</strong>B 释放内容锁并在缓存锁下减为 0，这次 brelse 才把条目移到表头。内容有效不等于有人在用。</p>
+</div>
+</div>
+</form>
+
+命中时先加引用，再放缓存锁，最后才等内容；**名字相同的 buf 能从等待前稳定到等待后，不保证字节也不变**。反向看 `brelse`，先放内容锁到减引用之间，自己那一份还算着，别人即使已经进入内容临界区也不会让块被意外改派。只有这次 `brelse` 把计数减到 0 时才移到表头。找牺牲者从尾往前，还得跳过所有在用项，[资料页用四格 LRU 算一次](#/c/mit-6.s081-2020/lec/lec14?v=materials)。
+
+睡眠锁内部仍有短期自旋锁，但逻辑持有者可以等待磁盘；若把普通自旋锁拿过整段等待，就与调度规则冲突。设备完成后是谁通知了谁，可回看[第 13 讲等待协议](#/c/mit-6.s081-2020/lec/lec13?v=notes)。
+
+### 运行时没有竞争，断电后就一定正确吗？
+
+不一定。新数据块若被 inode 指向却仍在位图中标为空闲，会被再次分配；锁不能替你在断电后完成余下动作。另一个更隐蔽的例子是开头 `unlink` 后的文件：没有名字，但仍被打开，是合法状态。此时断电，内存引用消失，最后一次 `iput` 没有机会执行。rev1 没有全盘扫描回收或持久孤儿列表，空间可能泄漏。这个区别在教材 §8.9，不能把它误归为本视频已经讲完的恢复算法。
 
 ## 自测：用不变量回答
 
@@ -190,10 +451,18 @@ $13000=12\times1024+712$，所以查间接块的第 0 项，块内偏移 712。�
 
 </details>
 
-## 来源与版本说明
+<details><summary>9. 从日志中只看到 46、32，能否推出根目录恰好增大了 16 字节？</summary>
 
-- [MIT 6.S081 2020 课表](https://pdos.csail.mit.edu/6.S081/2020/schedule.html)的 10 月 26 日 LEC14，Frans Kaashoek 主讲。视频元数据和英文自动字幕已获取，29 窗口译述覆盖至 85:38；未逐句听音。
-- [官方文字提纲](https://pdos.csail.mit.edu/6.S081/2020/lec/l-fs.txt)、[板书](https://pdos.csail.mit.edu/6.S081/2020/lec/l-fs.pdf)全部已读/查看；两张真实课堂帧只用于中文译稿。提纲文件显示 2025 年修改时间，保留历史 URL 快照差异。
-- [xv6 book rev1](https://pdos.csail.mit.edu/6.S081/2020/xv6/book-riscv-rev1.pdf)第8章导言、§8.1–8.3、§8.7–8.16，MIT 许可，全文译文及完整许可在课程资料；日志专节属于第 15 讲。
-- 代码固定为 [e23d53f](https://github.com/mit-pdos/xv6-riscv/tree/e23d53f27f6e187732a92a2b4705639d1c260f05)，已读 `bio.c/fs.c/sysfile.c/file.c`，并核对 `fs.h/file.h/sleeplock.c/user/echo.c`。它不是录课工作树，也不是实验分支。
-- 本文为自主提炼。自绘图无课堂画面；未运行实验、未本地复现演示。数据源散列、阅读范围与最小检查见本讲 `sources/manifest.json`、`sources/coverage.json`、`status.json`。
+不能。若旧目录第 5 个槽是空槽，写到偏移 64 就可复用它，长度不一定变；若没有空槽且在末尾追加，才会增长。两种情形的 `writei` 都可能触发父 inode 更新。应比较写入偏移与旧长度，而不只看块号。
+
+</details>
+
+## 继续读哪一条路径？
+
+[本讲资料](#/c/mit-6.s081-2020/lec/lec14?v=materials)保留非日志部分完整译文、图 8.1–8.3 和 11 道习题。提纲另准备了 `rm x`、完整的 `namex` 并发分析、双重拷贝与缓存内存配额，课堂没有全部展开。崩溃时怎样处理多块更新见[第 15 讲](#/c/mit-6.s081-2020/lec/lec15?v=notes)；扩展文件和符号链接见 [fs 实验](#/c/mit-6.s081-2020/lab/fs?v=zh)，减少块缓存锁竞争见 [lock 实验](#/c/mit-6.s081-2020/lab/lock?v=guide)。
+
+## 来源、版本与许可
+
+- [MIT 2020 课表](https://pdos.csail.mit.edu/6.S081/2020/schedule.html) 10 月 26 日，Frans Kaashoek，[File Systems](https://www.youtube.com/watch?v=ADzLv1nRtR8)。课堂现象据译稿与存档资料，未重新核音；视频许可未明确。[官方文字提纲](https://pdos.csail.mit.edu/6.S081/2020/lec/l-fs.txt)与[板书](https://pdos.csail.mit.edu/6.S081/2020/lec/l-fs.pdf)为历史 URL 存档，服务器报告 2025 年修改时间，不把它们当成课堂现场源码。
+- [教材 rev1](https://pdos.csail.mit.edu/6.S081/2020/xv6/book-riscv-rev1.pdf)，第 8 章导言、§8.1–8.3、§8.7–8.16；MIT 许可全文在资料页。[固定源码 e23d53f](https://github.com/mit-pdos/xv6-riscv/tree/e23d53f27f6e187732a92a2b4705639d1c260f05)：`kernel/bio.c`、`fs.c`、`fs.h`、`sysfile.c`、`file.c`、`file.h`、`virtio_disk.c`，另对照 `mkfs/mkfs.c`、`user/echo.c`。不是录课工作树或实验分支。
+- 机制图为编者自绘，示例编号与课堂打印分开标注。未运行 xv6、实验或重放磁盘轨迹。

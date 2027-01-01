@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 395" width="480" height="395" role="img" aria-labelledby="name desc">
+<title id="name">1 / 4　先约定计数口径</title><desc id="desc">只计四个原本可写的私有数据页，每页 4096 字节。页表页、陷入帧和将要装入的新程序不在这个数里。</desc>
+<rect width="480" height="395" fill="#fff"/>
+<g font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',sans-serif" style="font-variant-numeric:tabular-nums">
+<text x="18" y="32.14" fill="#182f46" font-size="21" font-weight="690" text-anchor="start">fork → 一次写 → exec</text>
+<text x="462" y="30.44" fill="#4f657a" font-size="16" font-weight="580" text-anchor="end">只数旧映像的数据页</text>
+<path d="M18 48 L462 48" stroke="#bdccda" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="57" y="103.44" fill="#182f46" font-size="16" font-weight="580" text-anchor="middle">父页</text>
+<text x="57" y="184.44" fill="#182f46" font-size="16" font-weight="580" text-anchor="middle">急复制</text>
+<text x="57" y="265.44" fill="#182f46" font-size="16" font-weight="580" text-anchor="middle">COW</text>
+<rect x="111" y="75" width="76" height="46" rx="7" fill="#205996" stroke="#205996" stroke-width="1.6"/>
+<text x="149" y="104.12" fill="#ffffff" font-size="18" font-weight="630" text-anchor="middle">A</text>
+<rect x="111" y="156" width="76" height="46" rx="7" fill="#ffffff" stroke="#4f657a" stroke-width="1.6" stroke-dasharray="6 4"/>
+<text x="149" y="184.44" fill="#4f657a" font-size="16" font-weight="630" text-anchor="middle">待建</text>
+<rect x="111" y="237" width="76" height="46" rx="7" fill="#ffffff" stroke="#4f657a" stroke-width="1.6" stroke-dasharray="6 4"/>
+<text x="149" y="265.44" fill="#4f657a" font-size="16" font-weight="630" text-anchor="middle">待建</text>
+<rect x="199" y="75" width="76" height="46" rx="7" fill="#205996" stroke="#205996" stroke-width="1.6"/>
+<text x="237" y="104.12" fill="#ffffff" font-size="18" font-weight="630" text-anchor="middle">B</text>
+<rect x="199" y="156" width="76" height="46" rx="7" fill="#ffffff" stroke="#4f657a" stroke-width="1.6" stroke-dasharray="6 4"/>
+<text x="237" y="184.44" fill="#4f657a" font-size="16" font-weight="630" text-anchor="middle">待建</text>
+<rect x="199" y="237" width="76" height="46" rx="7" fill="#ffffff" stroke="#4f657a" stroke-width="1.6" stroke-dasharray="6 4"/>
+<text x="237" y="265.44" fill="#4f657a" font-size="16" font-weight="630" text-anchor="middle">待建</text>
+<rect x="287" y="75" width="76" height="46" rx="7" fill="#205996" stroke="#205996" stroke-width="1.6"/>
+<text x="325" y="104.12" fill="#ffffff" font-size="18" font-weight="630" text-anchor="middle">C</text>
+<rect x="287" y="156" width="76" height="46" rx="7" fill="#ffffff" stroke="#4f657a" stroke-width="1.6" stroke-dasharray="6 4"/>
+<text x="325" y="184.44" fill="#4f657a" font-size="16" font-weight="630" text-anchor="middle">待建</text>
+<rect x="287" y="237" width="76" height="46" rx="7" fill="#ffffff" stroke="#4f657a" stroke-width="1.6" stroke-dasharray="6 4"/>
+<text x="325" y="265.44" fill="#4f657a" font-size="16" font-weight="630" text-anchor="middle">待建</text>
+<rect x="375" y="75" width="76" height="46" rx="7" fill="#205996" stroke="#205996" stroke-width="1.6"/>
+<text x="413" y="104.12" fill="#ffffff" font-size="18" font-weight="630" text-anchor="middle">D</text>
+<rect x="375" y="156" width="76" height="46" rx="7" fill="#ffffff" stroke="#4f657a" stroke-width="1.6" stroke-dasharray="6 4"/>
+<text x="413" y="184.44" fill="#4f657a" font-size="16" font-weight="630" text-anchor="middle">待建</text>
+<rect x="375" y="237" width="76" height="46" rx="7" fill="#ffffff" stroke="#4f657a" stroke-width="1.6" stroke-dasharray="6 4"/>
+<text x="413" y="265.44" fill="#4f657a" font-size="16" font-weight="630" text-anchor="middle">待建</text>
+<text x="240" y="318.44" fill="#4f657a" font-size="16" font-weight="580" text-anchor="middle">初始：父持有四页，子尚未建立</text>
+<rect x="15" y="341" width="450" height="41" rx="7" fill="#def6eb" stroke="#046e61" stroke-width="1.6"/>
+<text x="240" y="367.62" fill="#046e61" font-size="18" font-weight="630" text-anchor="middle">只考虑四页原本可写的私有数据</text>
+</g></svg>

@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 379" width="480" height="379" role="img" aria-labelledby="name desc">
+<title id="name">3 / 4　发布后再切换</title><desc id="desc">子写 xstate 和 ZOMBIE，放父锁，再持子锁进 sched。父就算已经切回来，也不能越过子锁。</desc>
+<rect width="480" height="379" fill="#fff"/>
+<g font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',sans-serif" style="font-variant-numeric:tabular-nums">
+<text x="18" y="32.14" fill="#182f46" font-size="21" font-weight="690" text-anchor="start">子进程先通知，再成为僵尸</text>
+<text x="462" y="30.44" fill="#4f657a" font-size="16" font-weight="580" text-anchor="end">2020 版</text>
+<path d="M18 48 L462 48" stroke="#bdccda" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="97" y="79.46" fill="#205996" font-size="19" font-weight="580" text-anchor="middle">父 · wait</text>
+<text x="361" y="79.46" fill="#046e61" font-size="19" font-weight="580" text-anchor="middle">子 · exit</text>
+<path d="M224 64 L224 298" stroke="#bdccda" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="6 5"/>
+<rect x="18" y="101" width="166" height="49" rx="7" fill="#e5f0ff" stroke="#205996" stroke-width="1.6"/>
+<text x="101" y="131.62" fill="#205996" font-size="18" font-weight="630" text-anchor="middle">等待子锁</text>
+<rect x="275" y="101" width="179" height="49" rx="7" fill="#def6eb" stroke="#046e61" stroke-width="1.6"/>
+<text x="364.5" y="131.62" fill="#046e61" font-size="18" font-weight="630" text-anchor="middle">ZOMBIE</text>
+<rect x="104" y="260" width="269" height="39" rx="7" fill="#eef3f8" stroke="#182f46" stroke-width="1.6"/>
+<text x="238.5" y="285.62" fill="#182f46" font-size="18" font-weight="630" text-anchor="middle">子仍持子锁</text>
+<path d="M100 151 L100 206 L250 206" stroke="#a52e3e" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M250 206 L242.059 210.236 L242.059 201.764 Z" stroke="#a52e3e" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#a52e3e"/>
+<path d="M251 198 L267 214" stroke="#a52e3e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M251 214 L267 198" stroke="#a52e3e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="347" y="211.78" fill="#a52e3e" font-size="17" font-weight="580" text-anchor="middle">等切出</text>
+<rect x="15" y="325" width="450" height="41" rx="7" fill="#eef3f8" stroke="#182f46" stroke-width="1.6"/>
+<text x="240" y="351.62" fill="#182f46" font-size="18" font-weight="630" text-anchor="middle">先放父锁；子锁要交给调度器释放</text>
+</g></svg>

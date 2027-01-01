@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 346" width="480" height="346" role="img" aria-labelledby="name desc">
+<title id="name">全图 · 先数对象</title><desc id="desc">调用者有 p 和 x，被调函数有一个形参 dst。三者是不同的对象，p 和 dst 可以有相同的值。</desc>
+<rect width="480" height="346" fill="#fff"/>
+<g font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',sans-serif" style="font-variant-numeric:tabular-nums">
+<text x="18" y="32.14" fill="#182f46" font-size="21" font-weight="690" text-anchor="start">按值传地址</text>
+<text x="462" y="30.44" fill="#4f657a" font-size="16" font-weight="580" text-anchor="end">两个指针变量</text>
+<path d="M18 48 L462 48" stroke="#bdccda" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="99" y="82.78" fill="#4f657a" font-size="17" font-weight="580" text-anchor="middle">调用者</text>
+<text x="374" y="82.78" fill="#4f657a" font-size="17" font-weight="580" text-anchor="middle">被调函数</text>
+<rect x="21" y="99" width="156" height="54" rx="7" fill="#e5f0ff" stroke="#205996" stroke-width="1.6"/>
+<text x="99" y="132.12" fill="#205996" font-size="18" font-weight="630" text-anchor="middle">p = &amp;x</text>
+<rect x="295" y="99" width="162" height="54" rx="7" fill="#def6eb" stroke="#046e61" stroke-width="1.6"/>
+<text x="376" y="132.12" fill="#046e61" font-size="18" font-weight="630" text-anchor="middle">dst = &amp;x</text>
+<rect x="157" y="214" width="166" height="55" rx="7" fill="#fff0d9" stroke="#974a0b" stroke-width="1.6"/>
+<text x="240" y="247.62" fill="#974a0b" font-size="18" font-weight="630" text-anchor="middle">x = 7</text>
+<path d="M96 158 L96 183 L196 183 L196 208" stroke="#205996" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M196 208 L191.764 200.059 L200.236 200.059 Z" stroke="#205996" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#205996"/>
+<path d="M376 158 L376 183 L282 183 L282 208" stroke="#046e61" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M282 208 L277.764 200.059 L286.236 200.059 Z" stroke="#046e61" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#046e61"/>
+<rect x="15" y="292" width="450" height="41" rx="7" fill="#eef3f8" stroke="#182f46" stroke-width="1.6"/>
+<text x="240" y="318.62" fill="#182f46" font-size="18" font-weight="630" text-anchor="middle">两个指针，一份整数</text>
+</g></svg>

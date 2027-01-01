@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 360" width="480" height="360" role="img" aria-labelledby="name desc">
+<title id="name">3 / 4　比较 long double scale</title><desc id="desc">16 字节大于 RV32 的两槽，改用 a4 传地址。在 RV64 正好两槽，a2 与 a3 各存一半。</desc>
+<rect width="480" height="360" fill="#fff"/>
+<g font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',sans-serif" style="font-variant-numeric:tabular-nums">
+<text x="18" y="32.14" fill="#182f46" font-size="21" font-weight="690" text-anchor="start">同一组参数，换一种 XLEN</text>
+<text x="462" y="30.44" fill="#4f657a" font-size="16" font-weight="580" text-anchor="end">V2.1draft · soft-float</text>
+<path d="M18 48 L462 48" stroke="#bdccda" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="21" y="75.78" fill="#205996" font-size="17" font-weight="580" text-anchor="start">RV32 · 每槽 4 字节</text>
+<rect x="20" y="91" width="88" height="40" rx="1" fill="#e5f0ff" stroke="#205996" stroke-width="1.6"/>
+<text x="64" y="116.44" fill="#205996" font-size="16" font-weight="580" text-anchor="middle">mode</text>
+<text x="64" y="151.1" fill="#4f657a" font-size="15" font-weight="580" text-anchor="middle">a0</text>
+<rect x="108" y="91" width="88" height="40" rx="1" fill="#f1f5f8" stroke="#4f657a" stroke-width="1.6"/>
+<text x="152" y="116.44" fill="#4f657a" font-size="16" font-weight="580" text-anchor="middle">空</text>
+<text x="152" y="151.1" fill="#4f657a" font-size="15" font-weight="580" text-anchor="middle">a1</text>
+<rect x="196" y="91" width="88" height="40" rx="1" fill="#e5f0ff" stroke="#205996" stroke-width="1.6"/>
+<text x="240" y="116.44" fill="#205996" font-size="16" font-weight="580" text-anchor="middle">x 低</text>
+<text x="240" y="151.1" fill="#4f657a" font-size="15" font-weight="580" text-anchor="middle">a2</text>
+<rect x="284" y="91" width="88" height="40" rx="1" fill="#e5f0ff" stroke="#205996" stroke-width="1.6"/>
+<text x="328" y="116.44" fill="#205996" font-size="16" font-weight="580" text-anchor="middle">x 高</text>
+<text x="328" y="151.1" fill="#4f657a" font-size="15" font-weight="580" text-anchor="middle">a3</text>
+<rect x="372" y="91" width="88" height="40" rx="1" fill="#e5f0ff" stroke="#205996" stroke-width="1.6"/>
+<text x="416" y="116.44" fill="#205996" font-size="16" font-weight="580" text-anchor="middle">&amp;scale</text>
+<text x="416" y="151.1" fill="#4f657a" font-size="15" font-weight="580" text-anchor="middle">a4</text>
+<text x="21" y="184.78" fill="#046e61" font-size="17" font-weight="580" text-anchor="start">RV64 · 每槽 8 字节</text>
+<rect x="20" y="200" width="88" height="40" rx="1" fill="#def6eb" stroke="#046e61" stroke-width="1.6"/>
+<text x="64" y="225.44" fill="#046e61" font-size="16" font-weight="580" text-anchor="middle">mode</text>
+<text x="64" y="260.1" fill="#4f657a" font-size="15" font-weight="580" text-anchor="middle">a0</text>
+<rect x="108" y="200" width="88" height="40" rx="1" fill="#def6eb" stroke="#046e61" stroke-width="1.6"/>
+<text x="152" y="225.44" fill="#046e61" font-size="16" font-weight="580" text-anchor="middle">x</text>
+<text x="152" y="260.1" fill="#4f657a" font-size="15" font-weight="580" text-anchor="middle">a1</text>
+<rect x="196" y="200" width="88" height="40" rx="1" fill="#def6eb" stroke="#046e61" stroke-width="1.6"/>
+<text x="240" y="225.44" fill="#046e61" font-size="16" font-weight="580" text-anchor="middle">scale 低</text>
+<text x="240" y="260.1" fill="#4f657a" font-size="15" font-weight="580" text-anchor="middle">a2</text>
+<rect x="284" y="200" width="88" height="40" rx="1" fill="#def6eb" stroke="#046e61" stroke-width="1.6"/>
+<text x="328" y="225.44" fill="#046e61" font-size="16" font-weight="580" text-anchor="middle">scale 高</text>
+<text x="328" y="260.1" fill="#4f657a" font-size="15" font-weight="580" text-anchor="middle">a3</text>
+<rect x="372" y="200" width="88" height="40" rx="1" fill="#f1f5f8" stroke="#4f657a" stroke-width="1.6"/>
+<text x="416" y="225.44" fill="#4f657a" font-size="16" font-weight="580" text-anchor="middle">空</text>
+<text x="416" y="260.1" fill="#4f657a" font-size="15" font-weight="580" text-anchor="middle">a4</text>
+<rect x="15" y="306" width="450" height="41" rx="7" fill="#f1eaff" stroke="#60419b" stroke-width="1.6"/>
+<text x="240" y="332.62" fill="#60419b" font-size="18" font-weight="630" text-anchor="middle">scale 占 16 字节：一边传地址，一边传值</text>
+</g></svg>

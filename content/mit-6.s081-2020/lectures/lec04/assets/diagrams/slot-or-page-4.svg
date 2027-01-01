@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 360" width="480" height="360" role="img" aria-labelledby="name desc">
+<title id="name">4 / 4　由调用者填写叶项</title><desc id="desc">mappages 把传进来的目标 PA 编码到槽中，合上权限和 V。上两次分配都为了页表，并没有替调用者分配目标页。</desc>
+<rect width="480" height="360" fill="#fff"/>
+<g font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',sans-serif" style="font-variant-numeric:tabular-nums">
+<text x="18" y="32.14" fill="#182f46" font-size="21" font-weight="690" text-anchor="start">把映射装进第 1 个叶槽</text>
+<text x="462" y="30.44" fill="#4f657a" font-size="16" font-weight="580" text-anchor="end">VA = 0x1000</text>
+<path d="M18 48 L462 48" stroke="#bdccda" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="79" y="81.46" fill="#182f46" font-size="19" font-weight="580" text-anchor="middle">L2</text>
+<rect x="25" y="97" width="110" height="42" rx="1" fill="#e5f0ff" stroke="#205996" stroke-width="1.6"/>
+<text x="80" y="123.44" fill="#205996" font-size="16" font-weight="580" text-anchor="middle">下级表</text>
+<rect x="25" y="139" width="110" height="42" rx="1" fill="#f1f5f8" stroke="#4f657a" stroke-width="1.6"/>
+<text x="80" y="165.44" fill="#4f657a" font-size="16" font-weight="580" text-anchor="middle">···</text>
+<rect x="25" y="181" width="110" height="42" rx="1" fill="#f1f5f8" stroke="#4f657a" stroke-width="1.6"/>
+<text x="80" y="207.44" fill="#4f657a" font-size="16" font-weight="580" text-anchor="middle">···</text>
+<path d="M137 118 L183 118" stroke="#205996" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M183 118 L175.059 122.236 L175.059 113.764 Z" stroke="#205996" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#205996"/>
+<text x="238" y="81.46" fill="#182f46" font-size="19" font-weight="580" text-anchor="middle">L1</text>
+<rect x="184" y="97" width="110" height="42" rx="1" fill="#e5f0ff" stroke="#205996" stroke-width="1.6"/>
+<text x="239" y="123.44" fill="#205996" font-size="16" font-weight="580" text-anchor="middle">下级表</text>
+<rect x="184" y="139" width="110" height="42" rx="1" fill="#f1f5f8" stroke="#4f657a" stroke-width="1.6"/>
+<text x="239" y="165.44" fill="#4f657a" font-size="16" font-weight="580" text-anchor="middle">···</text>
+<rect x="184" y="181" width="110" height="42" rx="1" fill="#f1f5f8" stroke="#4f657a" stroke-width="1.6"/>
+<text x="239" y="207.44" fill="#4f657a" font-size="16" font-weight="580" text-anchor="middle">···</text>
+<path d="M296 118 L342 118" stroke="#205996" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M342 118 L334.059 122.236 L334.059 113.764 Z" stroke="#205996" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#205996"/>
+<text x="396" y="81.46" fill="#182f46" font-size="19" font-weight="580" text-anchor="middle">L0</text>
+<rect x="342" y="97" width="110" height="42" rx="1" fill="#f1f5f8" stroke="#4f657a" stroke-width="1.6"/>
+<text x="397" y="123.44" fill="#4f657a" font-size="16" font-weight="580" text-anchor="middle">···</text>
+<rect x="342" y="139" width="110" height="42" rx="1" fill="#def6eb" stroke="#046e61" stroke-width="1.6"/>
+<text x="397" y="165.44" fill="#046e61" font-size="16" font-weight="580" text-anchor="middle">数据页</text>
+<rect x="342" y="181" width="110" height="42" rx="1" fill="#f1f5f8" stroke="#4f657a" stroke-width="1.6"/>
+<text x="397" y="207.44" fill="#4f657a" font-size="16" font-weight="580" text-anchor="middle">···</text>
+<path d="M342 160 L320 160 L320 245" stroke="#046e61" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M320 245 L315.764 237.059 L324.236 237.059 Z" stroke="#046e61" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#046e61"/>
+<rect x="292" y="247" width="169" height="43" rx="7" fill="#def6eb" stroke="#046e61" stroke-width="1.6"/>
+<text x="376.5" y="273.94" fill="#046e61" font-size="16" font-weight="630" text-anchor="middle">已备好的物理页</text>
+<rect x="15" y="306" width="450" height="41" rx="7" fill="#eef3f8" stroke="#182f46" stroke-width="1.6"/>
+<text x="240" y="332.62" fill="#182f46" font-size="18" font-weight="630" text-anchor="middle">写入目标页号、权限与 V</text>
+</g></svg>

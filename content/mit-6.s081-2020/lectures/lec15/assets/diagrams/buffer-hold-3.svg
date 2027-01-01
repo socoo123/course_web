@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 360" width="480" height="360" role="img" aria-labelledby="name desc">
+<title id="name">3 / 5　brelse 后还剩一个</title><desc id="desc">清零函数返回，释放访问权。另一个操作能加锁访问同一块，但回收器不能拿走它。</desc>
+<rect width="480" height="360" fill="#fff"/>
+<g font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',sans-serif" style="font-variant-numeric:tabular-nums">
+<text x="18" y="32.14" fill="#182f46" font-size="21" font-weight="690" text-anchor="start">块 595 的缓存寿命</text>
+<text x="462" y="30.44" fill="#4f657a" font-size="16" font-weight="580" text-anchor="end">调用者离开</text>
+<path d="M18 48 L462 48" stroke="#bdccda" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<rect x="105" y="135" width="270" height="102" rx="7" fill="#def6eb" stroke="#046e61" stroke-width="1.6"/>
+<text x="240" y="168.8" fill="#046e61" font-size="20" font-weight="580" text-anchor="middle">buffer 595</text>
+<text x="240" y="211.12" fill="#182f46" font-size="18" font-weight="580" text-anchor="middle">全零   ·   refcnt = 1</text>
+<rect x="285" y="67" width="169" height="40" rx="7" fill="#f1eaff" stroke="#60419b" stroke-width="1.6"/>
+<text x="369.5" y="93.12" fill="#60419b" font-size="18" font-weight="630" text-anchor="middle">日志 pin × 1</text>
+<path d="M364 108 L330 132" stroke="#60419b" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M330 132 L334.045 123.96 L338.93 130.881 Z" stroke="#60419b" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#60419b"/>
+<text x="54" y="276.44" fill="#4f657a" font-size="16" font-weight="580" text-anchor="middle">登记表</text>
+<rect x="105" y="251" width="83" height="40" rx="7" fill="#e5f0ff" stroke="#205996" stroke-width="1.6"/>
+<text x="146.5" y="277.12" fill="#205996" font-size="18" font-weight="630" text-anchor="middle">45</text>
+<rect x="196" y="251" width="83" height="40" rx="7" fill="#e5f0ff" stroke="#205996" stroke-width="1.6"/>
+<text x="237.5" y="277.12" fill="#205996" font-size="18" font-weight="630" text-anchor="middle">595</text>
+<rect x="287" y="251" width="83" height="40" rx="7" fill="#f1f5f8" stroke="#4f657a" stroke-width="1.6" stroke-dasharray="6 4"/>
+<text x="328.5" y="277.12" fill="#4f657a" font-size="18" font-weight="630" text-anchor="middle">—</text>
+<rect x="15" y="306" width="450" height="41" rx="7" fill="#eef3f8" stroke="#182f46" stroke-width="1.6"/>
+<text x="240" y="332.62" fill="#182f46" font-size="18" font-weight="630" text-anchor="middle">锁已放开，但不能回收</text>
+</g></svg>

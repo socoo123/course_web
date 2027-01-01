@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 394" width="480" height="394" role="img" aria-labelledby="name desc">
+<title id="name">3 / 4　下一段要多查一层</title><desc id="desc">逻辑块 12 对应间接表下标 0。块 300 装的是地址表，表里的 77 才是数据块号。</desc>
+<rect width="480" height="394" fill="#fff"/>
+<g font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',sans-serif" style="font-variant-numeric:tabular-nums">
+<text x="18" y="32.14" fill="#182f46" font-size="21" font-weight="690" text-anchor="start">四字节越过 12 KiB 边界</text>
+<text x="462" y="30.44" fill="#4f657a" font-size="16" font-weight="580" text-anchor="end">自拟块号</text>
+<path d="M18 48 L462 48" stroke="#bdccda" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="123" y="77.78" fill="#205996" font-size="17" font-weight="580" text-anchor="middle">直接区尾</text>
+<text x="352" y="77.78" fill="#046e61" font-size="17" font-weight="580" text-anchor="middle">间接区头</text>
+<rect x="24" y="93" width="52" height="42" rx="3" fill="#f1f5f8" stroke="#4f657a" stroke-width="1.6"/>
+<rect x="78" y="93" width="52" height="42" rx="3" fill="#f1f5f8" stroke="#4f657a" stroke-width="1.6"/>
+<rect x="132" y="93" width="52" height="42" rx="3" fill="#f1f5f8" stroke="#4f657a" stroke-width="1.6"/>
+<rect x="186" y="93" width="52" height="42" rx="3" fill="#e5f0ff" stroke="#205996" stroke-width="1.6"/>
+<text x="212" y="119.78" fill="#205996" font-size="17" font-weight="580" text-anchor="middle">A</text>
+<rect x="240" y="93" width="52" height="42" rx="3" fill="#def6eb" stroke="#046e61" stroke-width="1.6"/>
+<text x="266" y="119.78" fill="#046e61" font-size="17" font-weight="580" text-anchor="middle">B</text>
+<rect x="294" y="93" width="52" height="42" rx="3" fill="#def6eb" stroke="#046e61" stroke-width="1.6"/>
+<text x="320" y="119.78" fill="#046e61" font-size="17" font-weight="580" text-anchor="middle">C</text>
+<rect x="348" y="93" width="52" height="42" rx="3" fill="#def6eb" stroke="#046e61" stroke-width="1.6"/>
+<text x="374" y="119.78" fill="#046e61" font-size="17" font-weight="580" text-anchor="middle">D</text>
+<rect x="402" y="93" width="52" height="42" rx="3" fill="#f1f5f8" stroke="#4f657a" stroke-width="1.6"/>
+<path d="M239 56 L239 321" stroke="#4f657a" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="6 5"/>
+<path d="M319 138 L359 151" stroke="#046e61" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M359 151 L350.139 152.574 L352.757 144.517 Z" stroke="#046e61" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#046e61"/>
+<rect x="258" y="152" width="204" height="39" rx="7" fill="#def6eb" stroke="#046e61" stroke-width="1.6"/>
+<text x="360" y="177.62" fill="#046e61" font-size="18" font-weight="630" text-anchor="middle">addrs[12] = 300</text>
+<path d="M359 192 L359 211" stroke="#046e61" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M359 211 L354.764 203.059 L363.236 203.059 Z" stroke="#046e61" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#046e61"/>
+<rect x="258" y="212" width="204" height="39" rx="7" fill="#fff0d9" stroke="#974a0b" stroke-width="1.6"/>
+<text x="360" y="237.62" fill="#974a0b" font-size="18" font-weight="630" text-anchor="middle">块 300 的 [0] = 77</text>
+<rect x="15" y="340" width="450" height="41" rx="7" fill="#eef3f8" stroke="#182f46" stroke-width="1.6"/>
+<text x="240" y="366.62" fill="#182f46" font-size="18" font-weight="630" text-anchor="middle">逻辑块 12 先减 12，再查间接块</text>
+</g></svg>

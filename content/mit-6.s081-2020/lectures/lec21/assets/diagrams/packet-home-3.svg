@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 360" width="480" height="360" role="img" aria-labelledby="name desc">
+<title id="name">3 / 4　下路由设备搬</title><desc id="desc">设只抑制通知，接收与 DMA 仍开启，且描述符可用。设备把 B 写入主存，不必先等 CPU 响应中断。</desc>
+<rect width="480" height="360" fill="#fff"/>
+<g font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',sans-serif" style="font-variant-numeric:tabular-nums">
+<text x="18" y="32.14" fill="#182f46" font-size="21" font-weight="690" text-anchor="start">包先落在哪里？</text>
+<text x="462" y="30.44" fill="#4f657a" font-size="16" font-weight="580" text-anchor="end">通知与搬运分开</text>
+<path d="M18 48 L462 48" stroke="#bdccda" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="87" y="69.78" fill="#4f657a" font-size="17" font-weight="580" text-anchor="middle">网卡</text>
+<text x="236" y="69.78" fill="#4f657a" font-size="17" font-weight="580" text-anchor="middle">CPU</text>
+<text x="395" y="69.78" fill="#4f657a" font-size="17" font-weight="580" text-anchor="middle">主存</text>
+<rect x="20" y="102" width="132" height="52" rx="7" fill="#ffffff" stroke="#60419b" stroke-width="1.6"/>
+<rect x="325" y="102" width="135" height="52" rx="7" fill="#ffffff" stroke="#60419b" stroke-width="1.6"/>
+<text x="86" y="93.1" fill="#60419b" font-size="15" font-weight="580" text-anchor="middle">旧式复制</text>
+<rect x="20" y="212" width="132" height="52" rx="7" fill="#ffffff" stroke="#205996" stroke-width="1.6"/>
+<rect x="325" y="212" width="135" height="52" rx="7" fill="#ffffff" stroke="#205996" stroke-width="1.6"/>
+<text x="86" y="203.1" fill="#205996" font-size="15" font-weight="580" text-anchor="middle">E1000</text>
+<text x="235" y="133.44" fill="#4f657a" font-size="16" font-weight="580" text-anchor="middle">主机执行复制</text>
+<path d="M152 238 L325 238" stroke="#205996" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M325 238 L317.059 242.236 L317.059 233.764 Z" stroke="#205996" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#205996"/>
+<text x="238" y="224.44" fill="#205996" font-size="16" font-weight="580" text-anchor="middle">设备 DMA</text>
+<circle cx="396" cy="238" r="15" fill="#205996" stroke="none" stroke-width="1.6"/>
+<text x="396" y="243.44" fill="#ffffff" font-size="16" font-weight="660" text-anchor="middle">B</text>
+<path d="M85 264 L85 282 L240 282" stroke="#a52e3e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="6 5"/>
+<path d="M240 282 L232.059 286.236 L232.059 277.764 Z" stroke="#a52e3e" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#a52e3e"/>
+<path d="M243 274 L259 290" stroke="#a52e3e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M243 290 L259 274" stroke="#a52e3e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="337" y="287.44" fill="#a52e3e" font-size="16" font-weight="580" text-anchor="middle">通知受抑制</text>
+<rect x="15" y="306" width="450" height="41" rx="7" fill="#eef3f8" stroke="#182f46" stroke-width="1.6"/>
+<text x="240" y="332.62" fill="#182f46" font-size="18" font-weight="630" text-anchor="middle">不报中断，也可以完成一次 DMA</text>
+</g></svg>

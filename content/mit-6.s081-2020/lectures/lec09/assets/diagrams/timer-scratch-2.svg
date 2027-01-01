@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 510 381" width="510" height="381" role="img" aria-labelledby="name desc">
+<title id="name">2 / 4　交换出一只空手</title><desc id="desc">csrrw 同时令 a0 取到 B，旧 a0 暂放进 mscratch。随后用 a0 作基址，在偏移 0、8、16 保存 a1、a2、a3。</desc>
+<rect width="510" height="381" fill="#fff"/>
+<g font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',sans-serif" style="font-variant-numeric:tabular-nums">
+<text x="18" y="32.14" fill="#182f46" font-size="21" font-weight="690" text-anchor="start">hart 1 的机器态暂存区</text>
+<text x="492" y="30.44" fill="#4f657a" font-size="16" font-weight="580" text-anchor="end">图中偏移均为字节</text>
+<path d="M18 48 L492 48" stroke="#bdccda" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<rect x="19" y="65" width="161" height="40" rx="7" fill="#f1f5f8" stroke="#4f657a" stroke-width="1.6"/>
+<text x="99.5" y="91.12" fill="#4f657a" font-size="18" font-weight="630" text-anchor="middle">hart 0 · 256 B</text>
+<rect x="181" y="65" width="166" height="40" rx="7" fill="#205996" stroke="#205996" stroke-width="1.6"/>
+<text x="264" y="91.12" fill="#ffffff" font-size="18" font-weight="630" text-anchor="middle">hart 1 · 256 B</text>
+<rect x="348" y="65" width="144" height="40" rx="7" fill="#f1f5f8" stroke="#4f657a" stroke-width="1.6"/>
+<text x="420" y="91.12" fill="#4f657a" font-size="18" font-weight="630" text-anchor="middle">hart 2 …</text>
+<path d="M181 107 L30 147" stroke="#205996" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="6 5"/>
+<text x="314" y="134.44" fill="#205996" font-size="16" font-weight="580" text-anchor="middle">基址 B = &amp;mscratch0[32]</text>
+<text x="60" y="168.44" fill="#4f657a" font-size="16" font-weight="580" text-anchor="middle">+0</text>
+<rect x="22" y="181" width="74" height="43" rx="7" fill="#046e61" stroke="#046e61" stroke-width="1.6"/>
+<text x="59" y="208.28" fill="#ffffff" font-size="17" font-weight="630" text-anchor="middle">a1</text>
+<text x="137" y="168.44" fill="#4f657a" font-size="16" font-weight="580" text-anchor="middle">+8</text>
+<rect x="99" y="181" width="74" height="43" rx="7" fill="#046e61" stroke="#046e61" stroke-width="1.6"/>
+<text x="136" y="208.28" fill="#ffffff" font-size="17" font-weight="630" text-anchor="middle">a2</text>
+<text x="214" y="168.44" fill="#4f657a" font-size="16" font-weight="580" text-anchor="middle">+16</text>
+<rect x="176" y="181" width="74" height="43" rx="7" fill="#046e61" stroke="#046e61" stroke-width="1.6"/>
+<text x="213" y="208.28" fill="#ffffff" font-size="17" font-weight="630" text-anchor="middle">a3</text>
+<text x="291" y="168.44" fill="#4f657a" font-size="16" font-weight="580" text-anchor="middle">+24</text>
+<rect x="253" y="181" width="74" height="43" rx="7" fill="#f1f5f8" stroke="#4f657a" stroke-width="1.6"/>
+<text x="290" y="208.28" fill="#4f657a" font-size="17" font-weight="630" text-anchor="middle">未用</text>
+<text x="368" y="168.44" fill="#4f657a" font-size="16" font-weight="580" text-anchor="middle">+32</text>
+<rect x="330" y="181" width="74" height="43" rx="7" fill="#fff0d9" stroke="#974a0b" stroke-width="1.6"/>
+<text x="367" y="207.634" fill="#974a0b" font-size="15.1" font-weight="630" text-anchor="middle">cmp 地址</text>
+<text x="445" y="168.44" fill="#4f657a" font-size="16" font-weight="580" text-anchor="middle">+40</text>
+<rect x="407" y="181" width="74" height="43" rx="7" fill="#fff0d9" stroke="#974a0b" stroke-width="1.6"/>
+<text x="444" y="208.28" fill="#974a0b" font-size="17" font-weight="630" text-anchor="middle">间隔</text>
+<rect x="26" y="258" width="157" height="38" rx="7" fill="#e5f0ff" stroke="#205996" stroke-width="1.6"/>
+<text x="104.5" y="283.12" fill="#205996" font-size="18" font-weight="630" text-anchor="middle">a0 = B</text>
+<rect x="211" y="258" width="180" height="38" rx="7" fill="#def6eb" stroke="#046e61" stroke-width="1.6"/>
+<text x="301" y="283.12" fill="#046e61" font-size="18" font-weight="630" text-anchor="middle">mscratch = 旧 a0</text>
+<path d="M104 257 L104 228" stroke="#046e61" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M104 228 L108.236 235.941 L99.7644 235.941 Z" stroke="#046e61" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#046e61"/>
+<path d="M186 270 L206 270" stroke="#046e61" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M206 270 L198.059 274.236 L198.059 265.764 Z" stroke="#046e61" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#046e61"/>
+<path d="M207 285 L187 285" stroke="#205996" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M187 285 L194.941 280.764 L194.941 289.236 Z" stroke="#205996" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#205996"/>
+<rect x="15" y="327" width="480" height="41" rx="7" fill="#def6eb" stroke="#046e61" stroke-width="1.6"/>
+<text x="255" y="353.62" fill="#046e61" font-size="18" font-weight="630" text-anchor="middle">a0 由 CSR 暂存，a1 至 a3 写入内存</text>
+</g></svg>

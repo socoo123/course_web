@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 504 365" width="504" height="365" role="img" aria-labelledby="name desc">
+<title id="name">全图 · 比较改名前和改名后</title><desc id="desc">这是教学用的重命名语义，不是 xv6 的系统调用。左右画的是前后两个时刻，F 没有复制；观察者按约定同时保护两处再读。</desc>
+<rect width="504" height="365" fill="#fff"/>
+<g font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',sans-serif" style="font-variant-numeric:tabular-nums">
+<text x="18" y="32.14" fill="#182f46" font-size="21" font-weight="690" text-anchor="start">移动同一文件 F</text>
+<text x="486" y="30.44" fill="#4f657a" font-size="16" font-weight="580" text-anchor="end">假设原来只有一个名字</text>
+<path d="M18 48 L486 48" stroke="#bdccda" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="114" y="86.12" fill="#205996" font-size="18" font-weight="580" text-anchor="middle">d1</text>
+<rect x="26" y="100" width="178" height="85" rx="7" fill="#e5f0ff" stroke="#205996" stroke-width="1.6"/>
+<rect x="46" y="121" width="139" height="44" rx="7" fill="#205996" stroke="#205996" stroke-width="1.6"/>
+<text x="115.5" y="149.12" fill="#ffffff" font-size="18" font-weight="630" text-anchor="middle">x → F</text>
+<text x="384" y="86.12" fill="#046e61" font-size="18" font-weight="580" text-anchor="middle">d2</text>
+<rect x="296" y="100" width="178" height="85" rx="7" fill="#def6eb" stroke="#046e61" stroke-width="1.6"/>
+<rect x="316" y="121" width="139" height="44" rx="7" fill="#046e61" stroke="#046e61" stroke-width="1.6"/>
+<text x="385.5" y="149.12" fill="#ffffff" font-size="18" font-weight="630" text-anchor="middle">y → F</text>
+<path d="M209 142 L289 142" stroke="#182f46" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M289 142 L281.059 146.236 L281.059 137.764 Z" stroke="#182f46" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#182f46"/>
+<text x="251" y="124.44" fill="#182f46" font-size="16" font-weight="580" text-anchor="middle">改名</text>
+<text x="115" y="210.78" fill="#205996" font-size="17" font-weight="580" text-anchor="middle">改名前</text>
+<text x="385" y="210.78" fill="#046e61" font-size="17" font-weight="580" text-anchor="middle">改名后</text>
+<rect x="173" y="244" width="160" height="43" rx="7" fill="#eef3f8" stroke="#182f46" stroke-width="1.6"/>
+<text x="253" y="271.62" fill="#182f46" font-size="18" font-weight="630" text-anchor="middle">观察者 R</text>
+<rect x="15" y="311" width="474" height="41" rx="7" fill="#def6eb" stroke="#046e61" stroke-width="1.6"/>
+<text x="252" y="337.62" fill="#046e61" font-size="18" font-weight="630" text-anchor="middle">同一观察要么见旧名，要么见新名</text>
+</g></svg>

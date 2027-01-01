@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 488 362" width="488" height="362" role="img" aria-labelledby="name desc">
+<title id="name">全图 · 把程序名和进程分开</title><desc id="desc">这里假设自写的小程序 P 先设 32，子进程 C 再设 2。右边的 P 和 grep 是同一个进程的不同时刻。</desc>
+<rect width="488" height="362" fill="#fff"/>
+<g font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',sans-serif" style="font-variant-numeric:tabular-nums">
+<text x="18" y="32.14" fill="#182f46" font-size="21" font-weight="690" text-anchor="start">掩码属于进程</text>
+<text x="470" y="30.44" fill="#4f657a" font-size="16" font-weight="580" text-anchor="end">示例进程树</text>
+<path d="M18 48 L470 48" stroke="#bdccda" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<rect x="17" y="58" width="130" height="44" rx="7" fill="#f1f5f8" stroke="#4f657a" stroke-width="1.6"/>
+<text x="82" y="86.12" fill="#4f657a" font-size="18" font-weight="630" text-anchor="middle">sh · 0</text>
+<path d="M148 80 L202 80" stroke="#4f657a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M202 80 L194.059 84.2356 L194.059 75.7644 Z" stroke="#4f657a" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#4f657a"/>
+<rect x="205" y="58" width="162" height="44" rx="7" fill="#205996" stroke="#205996" stroke-width="1.6"/>
+<text x="286" y="86.12" fill="#ffffff" font-size="18" font-weight="630" text-anchor="middle">P · 32</text>
+<text x="408" y="85.44" fill="#205996" font-size="16" font-weight="580" text-anchor="middle">read</text>
+<path d="M286 103 L286 124 L127 124 L127 145" stroke="#205996" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M127 145 L122.764 137.059 L131.236 137.059 Z" stroke="#205996" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#205996"/>
+<text x="65" y="128.44" fill="#205996" font-size="16" font-weight="580" text-anchor="middle">fork</text>
+<rect x="46" y="148" width="162" height="44" rx="7" fill="#046e61" stroke="#046e61" stroke-width="1.6"/>
+<text x="127" y="176.12" fill="#ffffff" font-size="18" font-weight="630" text-anchor="middle">C · 2</text>
+<path d="M286 125 L286 167" stroke="#205996" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M286 167 L307 167" stroke="#205996" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<rect x="309" y="146" width="139" height="44" rx="7" fill="#e5f0ff" stroke="#205996" stroke-width="1.6"/>
+<text x="378.5" y="174.12" fill="#205996" font-size="18" font-weight="630" text-anchor="middle">P · 32</text>
+<rect x="61" y="200" width="44" height="33" rx="7" fill="#f1f5f8" stroke="#4f657a" stroke-width="1.6"/>
+<text x="83" y="221.94" fill="#4f657a" font-size="16" font-weight="630" text-anchor="middle">32</text>
+<path d="M109 216 L144 216" stroke="#046e61" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M144 216 L136.059 220.236 L136.059 211.764 Z" stroke="#046e61" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#046e61"/>
+<rect x="148" y="200" width="44" height="33" rx="7" fill="#046e61" stroke="#046e61" stroke-width="1.6"/>
+<text x="170" y="221.94" fill="#ffffff" font-size="16" font-weight="630" text-anchor="middle">2</text>
+<path d="M45 170 L24 170 L24 269 L44 269" stroke="#046e61" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M44 269 L36.059 273.236 L36.059 264.764 Z" stroke="#046e61" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#046e61"/>
+<rect x="46" y="246" width="162" height="44" rx="7" fill="#def6eb" stroke="#046e61" stroke-width="1.6"/>
+<text x="127" y="274.12" fill="#046e61" font-size="18" font-weight="630" text-anchor="middle">孙进程 · 2</text>
+<path d="M378 191 L378 242" stroke="#205996" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M378 242 L373.764 234.059 L382.236 234.059 Z" stroke="#205996" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#205996"/>
+<rect x="309" y="246" width="139" height="44" rx="7" fill="#e5f0ff" stroke="#205996" stroke-width="1.6"/>
+<text x="378.5" y="274.12" fill="#205996" font-size="18" font-weight="630" text-anchor="middle">grep · 32</text>
+<text x="416" y="221.44" fill="#205996" font-size="16" font-weight="580" text-anchor="middle">exec</text>
+<rect x="15" y="308" width="458" height="41" rx="7" fill="#def6eb" stroke="#046e61" stroke-width="1.6"/>
+<text x="244" y="334.62" fill="#046e61" font-size="18" font-weight="630" text-anchor="middle">fork 给副本，exec 留在同一进程</text>
+</g></svg>

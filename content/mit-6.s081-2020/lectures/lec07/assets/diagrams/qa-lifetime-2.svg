@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 391" width="480" height="391" role="img" aria-labelledby="name desc">
+<title id="name">2 / 4　故意漏掉切回动作</title><desc id="desc">调度器仍靠 KP 取指。与 G 相同的内核映射让这一步看似正常，释放锁却让另一个执行流有机会回收 P。</desc>
+<rect width="480" height="391" fill="#fff"/>
+<g font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',sans-serif" style="font-variant-numeric:tabular-nums">
+<text x="18" y="32.14" fill="#182f46" font-size="21" font-weight="690" text-anchor="start">谁还拿着旧根？</text>
+<text x="462" y="30.44" fill="#4f657a" font-size="16" font-weight="580" text-anchor="end">两条时间线 · 先后示意</text>
+<path d="M18 48 L462 48" stroke="#bdccda" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="72" y="85.12" fill="#205996" font-size="18" font-weight="580" text-anchor="middle">hart 0</text>
+<text x="405" y="85.12" fill="#60419b" font-size="18" font-weight="580" text-anchor="middle">另一 hart</text>
+<path d="M70 103 L70 302" stroke="#205996" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M408 103 L408 302" stroke="#60419b" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<circle cx="70" cy="112" r="18" fill="#205996" stroke="none" stroke-width="1.6"/>
+<text x="70" y="117.78" fill="#ffffff" font-size="17" font-weight="700" text-anchor="middle">P</text>
+<circle cx="70" cy="184" r="18" fill="#205996" stroke="none" stroke-width="1.6"/>
+<text x="70" y="189.78" fill="#ffffff" font-size="17" font-weight="700" text-anchor="middle">调</text>
+<circle cx="408" cy="250" r="18" fill="#60419b" stroke="none" stroke-width="1.6"/>
+<text x="408" y="255.78" fill="#ffffff" font-size="17" font-weight="700" text-anchor="middle">回</text>
+<text x="157" y="117.44" fill="#205996" font-size="16" font-weight="580" text-anchor="middle">退出让出</text>
+<text x="162" y="189.44" fill="#205996" font-size="16" font-weight="580" text-anchor="middle">调度器接手</text>
+<text x="311" y="255.44" fill="#60419b" font-size="16" font-weight="580" text-anchor="middle">wait 回收</text>
+<path d="M90 199 L113 220 L408 220 L408 228" stroke="#4f657a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="6 5"/>
+<path d="M408 228 L403.764 220.059 L412.236 220.059 Z" stroke="#4f657a" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#4f657a"/>
+<rect x="246" y="92" width="135" height="49" rx="7" fill="#974a0b" stroke="#974a0b" stroke-width="1.6"/>
+<text x="313.5" y="122.62" fill="#ffffff" font-size="18" font-weight="630" text-anchor="middle">根 KP</text>
+<path d="M89 170 L118 149 L265 149 L265 144" stroke="#974a0b" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M265 144 L269.236 151.941 L260.764 151.941 Z" stroke="#974a0b" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#974a0b"/>
+<rect x="15" y="337" width="450" height="41" rx="7" fill="#def6eb" stroke="#046e61" stroke-width="1.6"/>
+<text x="240" y="363.62" fill="#046e61" font-size="18" font-weight="630" text-anchor="middle">虚线：释放进程锁后，对方才能回收</text>
+</g></svg>

@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 402" width="480" height="402" role="img" aria-labelledby="name desc">
+<title id="name">4 / 4　A 结束，B 到门口</title><desc id="desc">A 的累计分配只有 6，移走 20 的预留，补记 6。此时 42 加 6 加 20 是 68。B 要 32，图 2 的严格小于号让它先等。</desc>
+<rect width="480" height="402" fill="#fff"/>
+<g font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',sans-serif" style="font-variant-numeric:tabular-nums">
+<text x="18" y="32.14" fill="#182f46" font-size="21" font-weight="690" text-anchor="start">一次 GC 横穿两个调用</text>
+<text x="462" y="30.44" fill="#4f657a" font-size="16" font-weight="580" text-anchor="end">自拟容量 100</text>
+<path d="M18 48 L462 48" stroke="#bdccda" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="29" y="81.44" fill="#205996" font-size="16" font-weight="580" text-anchor="start">g 基线</text>
+<text x="152" y="81.44" fill="#974a0b" font-size="16" font-weight="580" text-anchor="start">c 已结束</text>
+<text x="282" y="81.44" fill="#60419b" font-size="16" font-weight="580" text-anchor="start">n 执行中</text>
+<path d="M429 93 L429 315" stroke="#a52e3e" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="6 5"/>
+<text x="448" y="100.44" fill="#a52e3e" font-size="16" font-weight="580" text-anchor="middle">M</text>
+<text x="79" y="125.44" fill="#182f46" font-size="16" font-weight="580" text-anchor="end">起点</text>
+<rect x="91" y="105" width="135.2" height="30" rx="2" fill="#205996" stroke="#205996" stroke-width="1.2"/>
+<text x="158.6" y="125.1" fill="#ffffff" font-size="15" font-weight="580" text-anchor="middle">40</text>
+<rect x="226.2" y="105" width="50.7" height="30" rx="2" fill="#974a0b" stroke="#974a0b" stroke-width="1.2"/>
+<text x="251.55" y="125.1" fill="#ffffff" font-size="15" font-weight="580" text-anchor="middle">15</text>
+<rect x="276.9" y="105" width="67.6" height="30" rx="2" fill="#60419b" stroke="#60419b" stroke-width="1.2"/>
+<text x="310.7" y="125.1" fill="#ffffff" font-size="15" font-weight="580" text-anchor="middle">20</text>
+<text x="349.5" y="125.44" fill="#4f657a" font-size="16" font-weight="580" text-anchor="start">75</text>
+<text x="79" y="169.44" fill="#182f46" font-size="16" font-weight="580" text-anchor="end">A 加入</text>
+<rect x="91" y="149" width="135.2" height="30" rx="2" fill="#205996" stroke="#205996" stroke-width="1.2"/>
+<text x="158.6" y="169.1" fill="#ffffff" font-size="15" font-weight="580" text-anchor="middle">40</text>
+<rect x="226.2" y="149" width="50.7" height="30" rx="2" fill="#974a0b" stroke="#974a0b" stroke-width="1.2"/>
+<text x="251.55" y="169.1" fill="#ffffff" font-size="15" font-weight="580" text-anchor="middle">15</text>
+<rect x="276.9" y="149" width="135.2" height="30" rx="2" fill="#60419b" stroke="#60419b" stroke-width="1.2"/>
+<text x="344.5" y="169.1" fill="#ffffff" font-size="15" font-weight="580" text-anchor="middle">40</text>
+<text x="438" y="169.44" fill="#4f657a" font-size="16" font-weight="580" text-anchor="start">95</text>
+<text x="79" y="213.44" fill="#182f46" font-size="16" font-weight="580" text-anchor="end">GC 后</text>
+<rect x="91" y="193" width="141.96" height="30" rx="2" fill="#205996" stroke="#205996" stroke-width="1.2"/>
+<text x="161.98" y="213.1" fill="#ffffff" font-size="15" font-weight="580" text-anchor="middle">42</text>
+<rect x="232.96" y="193" width="135.2" height="30" rx="2" fill="#60419b" stroke="#60419b" stroke-width="1.2"/>
+<text x="300.56" y="213.1" fill="#ffffff" font-size="15" font-weight="580" text-anchor="middle">40</text>
+<text x="373.16" y="213.44" fill="#4f657a" font-size="16" font-weight="580" text-anchor="start">82</text>
+<text x="79" y="257.44" fill="#182f46" font-size="16" font-weight="580" text-anchor="end">A 结束</text>
+<rect x="91" y="237" width="141.96" height="30" rx="2" fill="#205996" stroke="#205996" stroke-width="1.2"/>
+<text x="161.98" y="257.1" fill="#ffffff" font-size="15" font-weight="580" text-anchor="middle">42</text>
+<rect x="232.96" y="237" width="20.28" height="30" rx="2" fill="#974a0b" stroke="#974a0b" stroke-width="1.2"/>
+<text x="243.1" y="257.1" fill="#ffffff" font-size="15" font-weight="580" text-anchor="middle">6</text>
+<rect x="253.24" y="237" width="67.6" height="30" rx="2" fill="#60419b" stroke="#60419b" stroke-width="1.2"/>
+<text x="287.04" y="257.1" fill="#ffffff" font-size="15" font-weight="580" text-anchor="middle">20</text>
+<text x="325.84" y="257.44" fill="#4f657a" font-size="16" font-weight="580" text-anchor="start">68</text>
+<text x="79" y="301.44" fill="#182f46" font-size="16" font-weight="580" text-anchor="end">试 B</text>
+<rect x="91" y="281" width="141.96" height="30" rx="2" fill="#205996" stroke="#205996" stroke-width="1.2"/>
+<text x="161.98" y="301.1" fill="#ffffff" font-size="15" font-weight="580" text-anchor="middle">42</text>
+<rect x="232.96" y="281" width="20.28" height="30" rx="2" fill="#974a0b" stroke="#974a0b" stroke-width="1.2"/>
+<text x="243.1" y="301.1" fill="#ffffff" font-size="15" font-weight="580" text-anchor="middle">6</text>
+<rect x="253.24" y="281" width="67.6" height="30" rx="2" fill="#60419b" stroke="#60419b" stroke-width="1.2"/>
+<text x="287.04" y="301.1" fill="#ffffff" font-size="15" font-weight="580" text-anchor="middle">20</text>
+<rect x="320.84" y="281" width="108.16" height="30" rx="2" fill="#fce8ea" stroke="#a52e3e" stroke-width="1.2" stroke-dasharray="6 4"/>
+<text x="374.92" y="301.1" fill="#a52e3e" font-size="15" font-weight="580" text-anchor="middle">32</text>
+<rect x="15" y="348" width="450" height="41" rx="7" fill="#eef3f8" stroke="#182f46" stroke-width="1.6"/>
+<text x="240" y="374.62" fill="#182f46" font-size="18" font-weight="630" text-anchor="middle">A 只分配 6；撤 20 记 6。B 恰好顶格要等</text>
+</g></svg>

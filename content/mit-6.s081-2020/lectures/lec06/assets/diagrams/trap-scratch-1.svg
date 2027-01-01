@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 383" width="480" height="383" role="img" aria-labelledby="name desc">
+<title id="name">1 / 4　没有空寄存器</title><desc id="desc">假定用户传来 fd 2。F 在受保护的 CSR 里；随便覆盖 a0 或 t0 都可能丢失用户状态。</desc>
+<rect width="480" height="383" fill="#fff"/>
+<g font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',sans-serif" style="font-variant-numeric:tabular-nums">
+<text x="18" y="32.14" fill="#182f46" font-size="21" font-weight="690" text-anchor="start">借寄存器，不丢寄存器</text>
+<text x="462" y="30.44" fill="#4f657a" font-size="16" font-weight="580" text-anchor="end">F = TRAPFRAME</text>
+<path d="M18 48 L462 48" stroke="#bdccda" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="106" y="82.12" fill="#205996" font-size="18" font-weight="580" text-anchor="middle">a0</text>
+<rect x="26" y="94" width="160" height="45" rx="7" fill="#205996" stroke="#205996" stroke-width="1.6"/>
+<text x="106" y="123.64" fill="#ffffff" font-size="21" font-weight="630" text-anchor="middle">2</text>
+<text x="373" y="82.12" fill="#60419b" font-size="18" font-weight="580" text-anchor="middle">sscratch</text>
+<rect x="293" y="94" width="160" height="45" rx="7" fill="#60419b" stroke="#60419b" stroke-width="1.6"/>
+<text x="373" y="123.64" fill="#ffffff" font-size="21" font-weight="630" text-anchor="middle">F</text>
+<text x="239" y="121.44" fill="#4f657a" font-size="16" font-weight="580" text-anchor="middle">待交换</text>
+<text x="89" y="238.12" fill="#4f657a" font-size="18" font-weight="580" text-anchor="middle">+48</text>
+<rect x="17" y="250" width="144" height="49" rx="7" fill="#ffffff" stroke="#4f657a" stroke-width="1.6" stroke-dasharray="6 4"/>
+<text x="89" y="279.94" fill="#4f657a" font-size="16" font-weight="630" text-anchor="middle">待存</text>
+<text x="240" y="238.12" fill="#4f657a" font-size="18" font-weight="580" text-anchor="middle">+72</text>
+<rect x="168" y="250" width="144" height="49" rx="7" fill="#ffffff" stroke="#4f657a" stroke-width="1.6" stroke-dasharray="6 4"/>
+<text x="240" y="279.94" fill="#4f657a" font-size="16" font-weight="630" text-anchor="middle">待存</text>
+<text x="391" y="238.12" fill="#4f657a" font-size="18" font-weight="580" text-anchor="middle">+112</text>
+<rect x="319" y="250" width="144" height="49" rx="7" fill="#ffffff" stroke="#4f657a" stroke-width="1.6" stroke-dasharray="6 4"/>
+<text x="391" y="279.94" fill="#4f657a" font-size="16" font-weight="630" text-anchor="middle">待存</text>
+<rect x="15" y="329" width="450" height="41" rx="7" fill="#def6eb" stroke="#046e61" stroke-width="1.6"/>
+<text x="240" y="355.62" fill="#046e61" font-size="18" font-weight="630" text-anchor="middle">所有可变寄存器都有主人</text>
+</g></svg>

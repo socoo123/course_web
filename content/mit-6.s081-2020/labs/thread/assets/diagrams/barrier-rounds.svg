@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 354" width="500" height="354" role="img" aria-labelledby="name desc">
+<title id="name">全图 · 两道门，一份可复用的计数</title><desc id="desc">门边的圆点是已经到达的线程。图中 B 比 A 慢，旧门虽然已开，B 仍没从等待调用返回。</desc>
+<rect width="500" height="354" fill="#fff"/>
+<g font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',sans-serif" style="font-variant-numeric:tabular-nums">
+<text x="18" y="32.14" fill="#182f46" font-size="21" font-weight="690" text-anchor="start">同一计数，不同轮次</text>
+<text x="482" y="30.44" fill="#4f657a" font-size="16" font-weight="580" text-anchor="end">3 名参与者</text>
+<path d="M18 48 L482 48" stroke="#bdccda" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="189" y="81.78" fill="#205996" font-size="17" font-weight="580" text-anchor="middle">第 7 轮</text>
+<text x="393" y="81.78" fill="#046e61" font-size="17" font-weight="580" text-anchor="middle">第 8 轮</text>
+<path d="M189 96 L189 103" stroke="#205996" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M189 139 L189 146" stroke="#205996" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M189 160 L189 167" stroke="#205996" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M189 203 L189 210" stroke="#205996" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M189 224 L189 231" stroke="#205996" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M189 267 L189 274" stroke="#205996" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M393 96 L393 146" stroke="#046e61" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M393 160 L393 210" stroke="#046e61" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M393 224 L393 274" stroke="#046e61" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="28" y="127.12" fill="#205996" font-size="18" font-weight="580" text-anchor="middle">A</text>
+<path d="M50 121 L461 121" stroke="#bdccda" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="6 5"/>
+<path d="M49 121 L348 121" stroke="#205996" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M348 121 L340.059 125.236 L340.059 116.764 Z" stroke="#205996" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#205996"/>
+<circle cx="366" cy="121" r="16" fill="#205996" stroke="none" stroke-width="1.6"/>
+<text x="366" y="127.12" fill="#ffffff" font-size="18" font-weight="680" text-anchor="middle">A</text>
+<text x="28" y="191.12" fill="#60419b" font-size="18" font-weight="580" text-anchor="middle">B</text>
+<path d="M50 185 L461 185" stroke="#bdccda" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="6 5"/>
+<path d="M49 185 L144 185" stroke="#60419b" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M144 185 L136.059 189.236 L136.059 180.764 Z" stroke="#60419b" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#60419b"/>
+<circle cx="162" cy="185" r="16" fill="#60419b" stroke="none" stroke-width="1.6"/>
+<text x="162" y="191.12" fill="#ffffff" font-size="18" font-weight="680" text-anchor="middle">B</text>
+<text x="28" y="255.12" fill="#974a0b" font-size="18" font-weight="580" text-anchor="middle">C</text>
+<path d="M50 249 L461 249" stroke="#bdccda" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="6 5"/>
+<path d="M49 249 L250 249" stroke="#974a0b" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M250 249 L242.059 253.236 L242.059 244.764 Z" stroke="#974a0b" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#974a0b"/>
+<circle cx="268" cy="249" r="16" fill="#974a0b" stroke="none" stroke-width="1.6"/>
+<text x="268" y="255.12" fill="#ffffff" font-size="18" font-weight="680" text-anchor="middle">C</text>
+<text x="266" y="169.44" fill="#60419b" font-size="16" font-weight="580" text-anchor="middle">B 还没拿回锁</text>
+<rect x="15" y="300" width="470" height="41" rx="7" fill="#def6eb" stroke="#046e61" stroke-width="1.6"/>
+<text x="250" y="326.62" fill="#046e61" font-size="18" font-weight="630" text-anchor="middle">第 8 轮已有 1 人，B 仍在第 7 轮门边</text>
+</g></svg>

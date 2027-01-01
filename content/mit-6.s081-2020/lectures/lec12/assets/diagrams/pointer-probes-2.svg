@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 360" width="480" height="360" role="img" aria-labelledby="name desc">
+<title id="name">2 / 4　走用户页表</title><desc id="desc">页表路径可能不存在，也可能没有有效用户叶项。原版 walkaddr 把这些情形都报告为失败。</desc>
+<rect width="480" height="360" fill="#fff"/>
+<g font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',sans-serif" style="font-variant-numeric:tabular-nums">
+<text x="18" y="32.14" fill="#182f46" font-size="21" font-weight="690" text-anchor="start">两种坏地址，拒绝点不同</text>
+<text x="462" y="30.44" fill="#4f657a" font-size="16" font-weight="580" text-anchor="end">MAXVA = 2^38</text>
+<path d="M18 48 L462 48" stroke="#bdccda" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M44 98 L440 98" stroke="#182f46" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M219 83 L219 113" stroke="#182f46" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="44" y="82.44" fill="#182f46" font-size="16" font-weight="580" text-anchor="middle">0</text>
+<text x="219" y="72.78" fill="#182f46" font-size="17" font-weight="580" text-anchor="middle">MAXVA</text>
+<text x="440" y="82.44" fill="#182f46" font-size="16" font-weight="580" text-anchor="middle">全 1</text>
+<circle cx="96" cy="98" r="6" fill="#205996" stroke="none" stroke-width="1.6"/>
+<path d="M96 106 L96 139" stroke="#205996" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M96 139 L91.7644 131.059 L100.236 131.059 Z" stroke="#205996" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#205996"/>
+<rect x="15" y="141" width="165" height="43" rx="7" fill="#e5f0ff" stroke="#205996" stroke-width="1.6"/>
+<text x="97.5" y="168.62" fill="#205996" font-size="18" font-weight="630" text-anchor="middle">0x80000000</text>
+<path d="M96 185 L96 224" stroke="#205996" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M96 224 L91.7644 216.059 L100.236 216.059 Z" stroke="#205996" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#205996"/>
+<rect x="16" y="226" width="177" height="54" rx="7" fill="#e5f0ff" stroke="#205996" stroke-width="1.6"/>
+<text x="104.5" y="259.12" fill="#205996" font-size="18" font-weight="630" text-anchor="middle">没有用户映射</text>
+<rect x="15" y="306" width="450" height="41" rx="7" fill="#eef3f8" stroke="#182f46" stroke-width="1.6"/>
+<text x="240" y="332.62" fill="#182f46" font-size="18" font-weight="630" text-anchor="middle">没有可用的 V、U 映射，也应失败</text>
+</g></svg>

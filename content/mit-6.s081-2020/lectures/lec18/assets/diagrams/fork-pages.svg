@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 374" width="480" height="374" role="img" aria-labelledby="name desc">
+<title id="name">全图 · 在两个地址空间里看同一个 x</title><desc id="desc">父子起初都读 7。子进程写入 9 之后，父亲还应该读到 7。图中虚线是需要撤换的旧关系。</desc>
+<rect width="480" height="374" fill="#fff"/>
+<g font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',sans-serif" style="font-variant-numeric:tabular-nums">
+<text x="18" y="32.14" fill="#182f46" font-size="21" font-weight="690" text-anchor="start">子进程第一次写 x</text>
+<text x="462" y="30.44" fill="#4f657a" font-size="16" font-weight="580" text-anchor="end">策略推演</text>
+<path d="M18 48 L462 48" stroke="#bdccda" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<rect x="23" y="68" width="138" height="50" rx="7" fill="#e5f0ff" stroke="#205996" stroke-width="1.6"/>
+<text x="92" y="99.12" fill="#205996" font-size="18" font-weight="630" text-anchor="middle">父 · x 只读</text>
+<rect x="319" y="68" width="138" height="50" rx="7" fill="#def6eb" stroke="#046e61" stroke-width="1.6"/>
+<text x="388" y="99.12" fill="#046e61" font-size="18" font-weight="630" text-anchor="middle">子 · x 可写</text>
+<rect x="23" y="231" width="138" height="55" rx="7" fill="#205996" stroke="#205996" stroke-width="1.6"/>
+<text x="92" y="264.62" fill="#ffffff" font-size="18" font-weight="630" text-anchor="middle">页 P　值 7</text>
+<path d="M92 118 L92 231" stroke="#205996" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M92 231 L87.7644 223.059 L96.2356 223.059 Z" stroke="#205996" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#205996"/>
+<rect x="319" y="231" width="138" height="55" rx="7" fill="#046e61" stroke="#046e61" stroke-width="1.6"/>
+<text x="388" y="264.62" fill="#ffffff" font-size="18" font-weight="630" text-anchor="middle">页 Q　值 9</text>
+<path d="M161 259 L319 259" stroke="#4f657a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="6 5"/>
+<path d="M319 259 L311.059 263.236 L311.059 254.764 Z" stroke="#4f657a" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#4f657a"/>
+<text x="240" y="242.44" fill="#4f657a" font-size="16" font-weight="580" text-anchor="middle">复制原值</text>
+<path d="M389 118 L389 231" stroke="#046e61" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M389 231 L384.764 223.059 L393.236 223.059 Z" stroke="#046e61" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#046e61"/>
+<text x="367" y="183.78" fill="#046e61" font-size="17" font-weight="580" text-anchor="end">重试写 9</text>
+<path d="M335 118 L335 145 L146 145 L146 231" stroke="#4f657a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="6 5"/>
+<path d="M146 231 L141.764 223.059 L150.236 223.059 Z" stroke="#4f657a" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#4f657a"/>
+<path d="M221 136 L239 154" stroke="#a52e3e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M221 154 L239 136" stroke="#a52e3e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="230" y="127.44" fill="#a52e3e" font-size="16" font-weight="580" text-anchor="middle">撤旧映射</text>
+<rect x="15" y="320" width="450" height="41" rx="7" fill="#eef3f8" stroke="#182f46" stroke-width="1.6"/>
+<text x="240" y="346.62" fill="#182f46" font-size="18" font-weight="630" text-anchor="middle">父读 7，子读 9；复制发生在写故障后</text>
+</g></svg>

@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 383" width="480" height="383" role="img" aria-labelledby="name desc">
+<title id="name">4 / 4　再填暂时空下的槽</title><desc id="desc">csrr t0, sscratch 读出 2，sd t0, 112(a0) 写入 F+112。硬件没有替内核做这次存储。</desc>
+<rect width="480" height="383" fill="#fff"/>
+<g font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',sans-serif" style="font-variant-numeric:tabular-nums">
+<text x="18" y="32.14" fill="#182f46" font-size="21" font-weight="690" text-anchor="start">借寄存器，不丢寄存器</text>
+<text x="462" y="30.44" fill="#4f657a" font-size="16" font-weight="580" text-anchor="end">F = TRAPFRAME</text>
+<path d="M18 48 L462 48" stroke="#bdccda" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="106" y="82.12" fill="#205996" font-size="18" font-weight="580" text-anchor="middle">a0</text>
+<rect x="26" y="94" width="160" height="45" rx="7" fill="#205996" stroke="#205996" stroke-width="1.6"/>
+<text x="106" y="123.64" fill="#ffffff" font-size="21" font-weight="630" text-anchor="middle">F</text>
+<text x="373" y="82.12" fill="#60419b" font-size="18" font-weight="580" text-anchor="middle">sscratch</text>
+<rect x="293" y="94" width="160" height="45" rx="7" fill="#60419b" stroke="#60419b" stroke-width="1.6"/>
+<text x="373" y="123.64" fill="#ffffff" font-size="21" font-weight="630" text-anchor="middle">2</text>
+<rect x="190" y="159" width="100" height="39" rx="7" fill="#fff0d9" stroke="#974a0b" stroke-width="1.6"/>
+<text x="240" y="183.94" fill="#974a0b" font-size="16" font-weight="630" text-anchor="middle">t0 = 2</text>
+<text x="89" y="238.12" fill="#4f657a" font-size="18" font-weight="580" text-anchor="middle">+48</text>
+<rect x="17" y="250" width="144" height="49" rx="7" fill="#def6eb" stroke="#046e61" stroke-width="1.6"/>
+<text x="89" y="280.62" fill="#046e61" font-size="18" font-weight="630" text-anchor="middle">用户 sp</text>
+<text x="240" y="238.12" fill="#4f657a" font-size="18" font-weight="580" text-anchor="middle">+72</text>
+<rect x="168" y="250" width="144" height="49" rx="7" fill="#def6eb" stroke="#046e61" stroke-width="1.6"/>
+<text x="240" y="280.62" fill="#046e61" font-size="18" font-weight="630" text-anchor="middle">原 t0</text>
+<text x="391" y="238.12" fill="#4f657a" font-size="18" font-weight="580" text-anchor="middle">+112</text>
+<rect x="319" y="250" width="144" height="49" rx="7" fill="#def6eb" stroke="#046e61" stroke-width="1.6"/>
+<text x="391" y="280.62" fill="#046e61" font-size="18" font-weight="630" text-anchor="middle">原 a0 = 2</text>
+<path d="M65 139 L65 202 L25 202 L25 244" stroke="#205996" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M25 244 L20.7644 236.059 L29.2356 236.059 Z" stroke="#205996" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#205996"/>
+<path d="M374 139 L374 179 L294 179" stroke="#60419b" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M294 179 L301.941 174.764 L301.941 183.236 Z" stroke="#60419b" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#60419b"/>
+<path d="M286 200 L316 214 L333 244" stroke="#974a0b" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M333 244 L325.4 239.179 L332.77 235.003 Z" stroke="#974a0b" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#974a0b"/>
+<rect x="15" y="329" width="450" height="41" rx="7" fill="#def6eb" stroke="#046e61" stroke-width="1.6"/>
+<text x="240" y="355.62" fill="#046e61" font-size="18" font-weight="630" text-anchor="middle">112(a0) 用 F 作基址，写入的是 2</text>
+</g></svg>

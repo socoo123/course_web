@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 392" width="480" height="392" role="img" aria-labelledby="name desc">
+<title id="name">全图 · 把虚拟页与页框拆开</title><desc id="desc">只画系统中的一个可用页框 R。A 原来占 R，后来 B 占 R。A 的内容归属没有随页框一起转给 B。</desc>
+<rect width="480" height="392" fill="#fff"/>
+<g font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',sans-serif" style="font-variant-numeric:tabular-nums">
+<text x="18" y="32.14" fill="#182f46" font-size="21" font-weight="690" text-anchor="start">页框复用的先后顺序</text>
+<text x="462" y="30.44" fill="#4f657a" font-size="16" font-weight="580" text-anchor="end">仅展示一个可用页框</text>
+<path d="M18 48 L462 48" stroke="#bdccda" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="122" y="86.12" fill="#205996" font-size="18" font-weight="580" text-anchor="middle">换出 A</text>
+<rect x="20" y="107" width="205" height="58" rx="7" fill="#205996" stroke="#205996" stroke-width="1.6"/>
+<text x="122.5" y="142.12" fill="#ffffff" font-size="18" font-weight="630" text-anchor="middle">R 中是新 A</text>
+<rect x="20" y="241" width="205" height="50" rx="7" fill="#e5f0ff" stroke="#205996" stroke-width="1.6"/>
+<text x="122.5" y="271.78" fill="#205996" font-size="17" font-weight="630" text-anchor="middle">把新 A 存入槽 a</text>
+<text x="357" y="86.12" fill="#60419b" font-size="18" font-weight="580" text-anchor="middle">装入 B</text>
+<rect x="255" y="107" width="205" height="58" rx="7" fill="#60419b" stroke="#60419b" stroke-width="1.6"/>
+<text x="357.5" y="142.12" fill="#ffffff" font-size="18" font-weight="630" text-anchor="middle">R 中改放 B</text>
+<rect x="255" y="241" width="205" height="50" rx="7" fill="#f1eaff" stroke="#60419b" stroke-width="1.6"/>
+<text x="357.5" y="271.78" fill="#60419b" font-size="17" font-weight="630" text-anchor="middle">从槽 b 读出 B</text>
+<path d="M122 167 L122 238" stroke="#205996" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M122 238 L117.764 230.059 L126.236 230.059 Z" stroke="#205996" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#205996"/>
+<path d="M357 238 L357 167" stroke="#60419b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M357 167 L361.236 174.941 L352.764 174.941 Z" stroke="#60419b" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#60419b"/>
+<path d="M226 136 L253 136" stroke="#046e61" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M253 136 L245.059 140.236 L245.059 131.764 Z" stroke="#046e61" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#046e61"/>
+<text x="240" y="318.44" fill="#4f657a" font-size="16" font-weight="580" text-anchor="middle">先撤销 A 的旧翻译，才让 B 复用 R</text>
+<rect x="15" y="338" width="450" height="41" rx="7" fill="#def6eb" stroke="#046e61" stroke-width="1.6"/>
+<text x="240" y="364.62" fill="#046e61" font-size="18" font-weight="630" text-anchor="middle">两个时刻，同一个物理页框 R</text>
+</g></svg>

@@ -6,6 +6,75 @@ status: 分配范围全文中译，保留寄存器清单、硬件步骤及三道
 
 # 第 4 章 · 陷入与系统调用
 
+**读到“恢复”时，先停一下：恢复到哪条指令，所需的字节现在在哪里？** 本页保留 rev1 的原章顺序与术语。以“编者精读”标出的图解是对照源码的推演，图后回到译文。教材按印刷页计；文件行号按页底所列上游 2020 快照计，不混用实验分支。
+
+| 原书位置 | 阅读时拿什么核实 | 课堂入口 |
+|---|---|---|
+| pp.41–43 · 导言、§4.1 | 在八步里找出硬件**没做**的事 | [30:00 受控入口](#/c/mit-6.s081-2020/lec/lec06?v=draft&section=t1800) |
+| pp.43–44 · §4.2 | 将 C 调用参数与汇编消费位置配对 | [45:00 第一次返回](#/c/mit-6.s081-2020/lec/lec06?v=draft&section=t2700) |
+| pp.44–45 · §4.3–4.4 | 对比分派号、参数值、参数所指内存 | [66:00 分派号与保存槽](#/c/mit-6.s081-2020/lec/lec06?v=draft&section=t3960) |
+| pp.46、48 · §4.5、§4.7–4.8 | 判断嵌套现场归谁，换一种地址布局又要付什么代价 | [69:00 再次布置向量](#/c/mit-6.s081-2020/lec/lec06?v=draft&section=t4140) |
+
+<style>
+.reading .katex-display {max-width:100%; overflow-x:auto; padding-block:.2em}
+.reading .katex-display > .katex {width:max-content; min-width:100%}
+.reading :not(pre) > code {overflow-wrap:anywhere}
+.rag-reel {margin:1.45em 0; padding:1.2em 0; border-block:1px solid rgb(var(--line)); scroll-margin-top:4.5rem; container-type:inline-size}
+.rag-toolbar {display:flex; align-items:center; flex-wrap:wrap; gap:.65rem; margin-bottom:1rem}
+.rag-toolbar strong {flex:1 1 12rem; text-wrap:balance}
+.rag-toolbar button[type=reset] {min-height:44px}
+.rag-controls,.rag-frames {display:grid; min-width:0}
+.rag-reel .figure-open:focus-visible {outline:2px solid rgb(var(--course)); outline-offset:4px}
+.rag-frames .study-figure > button > span {font-size:13px; line-height:1.5}
+.rag-frames .study-figure > button > span > span:first-child {overflow-wrap:anywhere}
+.rag-reel .rag-frames p {line-height:1.8; text-wrap:pretty}
+.rag-reel .rag-frames figure img {border-radius:10px}
+.rag-frames > div > p {align-self:center}
+.rag-controls > div,.rag-frames > div {grid-area:1/1; display:grid; align-items:center; min-width:0}
+.rag-controls > div {grid-template-columns:repeat(3,1fr); gap:.4rem}
+.rag-controls :is(label,button) {display:grid; place-items:center; position:relative; min-width:4.5rem; min-height:2.75rem; border:1px solid rgb(var(--line-strong)); border-radius:7px; font-size:14px; color:rgb(var(--ink)); font-weight:500}
+.rag-controls label:hover {background:rgb(var(--surface-2))}
+.rag-controls label.rag-action {background:rgb(var(--ink)); color:rgb(var(--bg)); border-color:transparent; font-weight:600}
+.rag-controls label.rag-action:hover {opacity:.88}
+.rag-controls button:disabled {opacity:.45}
+.rag-controls input {position:absolute; inset:0; width:100%; height:100%; margin:0; opacity:0; cursor:pointer}
+.rag-controls label:has(:focus-visible) {outline:2px solid rgb(var(--course)); outline-offset:2px}
+.rag-frames > div {grid-template-columns:54% minmax(0,1fr); gap:1.5rem}
+.reading .rag-frames .study-figure {margin:0}
+.reading .rag-frames .figure-open img {background:none; border:0}
+.rag-frames p strong {display:block; margin-bottom:.55em}
+@container (max-width:31rem) {
+.rag-controls {width:100%}
+.rag-frames > div {grid-template-columns:minmax(0,1fr); gap:.5rem; align-content:start}
+.reading .rag-frames p {margin:.5em 0}
+}
+/* 步进与暂停都定格在指定帧。继续时从这一帧开始，控件、图和解说共用时钟。 */
+.rag-reel :is(.rag-step,.rag-keys),.rag-reel:has(:checked) :is(.rag-overview,.rag-initial) {visibility:hidden}
+.rag-reel:not(:has(:checked)) button[type=reset] {visibility:hidden}
+.rag-reel:has([value^=hold]:checked) .rag-pause,.rag-reel:not(:has([value^=hold]:checked)) .rag-resume,
+.rag-reel:has([value=again]:checked) .rag-again,.rag-reel:not(:has([value=again]:checked)) .rag-repeat {display:none}
+@keyframes rag-run {from,to {visibility:visible}}
+@keyframes rag-again {from,to {visibility:visible}}
+@keyframes rag-still {from,to {visibility:visible}}
+.rag-reel:has([value=again]:checked) {--take:rag-again}
+.rag-reel:has([value^=hold]:checked) {--take:rag-still; --state:paused}
+.rag-reel:has([value$="-2"]:checked) {--from:5s}
+.rag-reel:has([value$="-3"]:checked) {--from:10s}
+.rag-reel:has([value$="-4"]:checked) {--from:15s}
+.rag-reel:has([value$="-5"]:checked) {--from:20s}
+.rag-reel:has([value$="-6"]:checked) {--from:25s}
+.rag-reel:has(:checked) :is(.rag-step,.rag-keys) {animation:var(--take,rag-run) 5s step-end calc(var(--at) - var(--from,0s)) var(--state,running)}
+.rag-reel:has(:checked) :is(.rag-step,.rag-keys):last-child {animation-fill-mode:forwards}
+.rag-reel:has(dialog[open]) :is(.rag-step,.rag-keys) {animation-play-state:paused}
+@media (prefers-reduced-motion:no-preference) {
+.rag-reel:has([value=start]:checked,[value^=run]:checked,[value=again]:checked,[value=repeat]:checked) .rag-frames .rag-step .figure-open img {animation:mit-read-frame 280ms cubic-bezier(.19,1,.22,1) calc(var(--at) - var(--from,0s)) both}
+@keyframes mit-read-frame {from {clip-path:inset(0 0 3% 0);opacity:.75} to {clip-path:inset(0);opacity:1}}
+}
+@media (prefers-reduced-motion:reduce) {.rag-reel .btn {transition:none}}
+.reading .rag-reel :is(.rag-frames,.rag-controls,.rag-toolbar) {overflow-wrap:anywhere}
+.rag-frames img {display:block;width:100%;height:auto}
+</style>
+
 ## 第 4 章导言：哪些事件会打断正常执行？
 
 有三类事件会让 CPU 暂时放下通常的指令执行，强制转移到处理事件的特殊代码。第一类是**系统调用**：用户程序执行 `ecall` 指令，请求内核替它完成某项工作。第二类是**异常（exception）**：用户或内核中的某条指令执行了非法操作，例如除以零或使用无效虚拟地址。第三类是**设备中断（device interrupt）**：设备发出信号，表示需要处理，例如磁盘硬件完成一次读写请求。
@@ -49,6 +118,20 @@ xv6 的陷入处理分成四个阶段：RISC-V CPU 执行硬件动作；汇编�
 
 能不能进一步简化硬件步骤？假设 CPU 不切换程序计数器，那么陷入就可能在仍执行用户指令时进入监管者模式。那些用户指令可以破坏用户与内核的隔离，例如修改 `satp`，让它指向允许访问全部物理内存的页表。因此，CPU 必须切换到**内核指定的指令地址**，也就是 `stvec` 所指定的位置。
 
+### 编者精读 · 在 riscv.h 中分清三个“中断开关”
+
+原书 p.42 的寄存器清单适合记用途，写代码前还要确认操作对象。`kernel/riscv.h` 把读写 CSR 封装为短内联函数；同一个位号在**不同寄存器**中可以完全不是一回事。
+
+| 看哪处 | 在这里做什么 | 不会替你做什么 |
+|---|---|---|
+| `riscv.h:41–61,260–279` | `intr_off` 用读改写清 `sstatus.SIE`（位 1）；`intr_on` 置这一位 | 不修改各类中断各自的使能位，也不屏蔽同步异常 |
+| `riscv.h:78–88` | `sie` 中的 `SEIE`、`STIE`、`SSIE` 分别涉及外部、定时器、软件中断 | `sie` 中的位 5 并不是 `sstatus.SPIE` |
+| `trap.c:90–120` | 退出时清 `SPP`（位 8）、置 `SPIE`（位 5），准备让 `sret` 回到 U 态 | 此时尚未执行 `sret`，不会立刻在半切换的内核现场开中断 |
+
+只投影到 `SPP/SPIE/SIE` 三个位，假定准备返回前读到 `0x102`。`intr_off` 去掉 `0x2`，留下 `0x100`；清 `SPP`、置 `SPIE` 后得到 `0x20`。执行 `sret` 时使用旧 `SPP=0` 选择用户态，`SIE` 取原 `SPIE` 的 1。这个例子只算所列位，**不是**在报告某次真实的完整 `sstatus`。对照[84:00 课尾关于 UIE 的追问](#/c/mit-6.s081-2020/lec/lec06?v=draft&section=t5040)。
+
+再看 `riscv.h:160–174`：`stvec` 低两位表示向量模式。书里“把 `stvec` 复制给 PC”描述此处的直接入口布置，不是说所有向量模式的所有中断都采用相同地址计算。把入口地址、返回位置和中断使能分开，才能解释为什么改了其中一个不等于另外两个也准备好了。
+
 ## §4.2 来自用户空间的陷入
 
 用户程序执行系统调用指令 `ecall`、执行非法操作，或遭遇设备中断，都可能在用户空间执行期间触发陷入。总体路径是先执行 `kernel/trampoline.S` 中的 `uservec`，再执行 `kernel/trap.c` 中的 `usertrap`；返回时先执行 `usertrapret`，再执行 `userret`。
@@ -89,9 +172,52 @@ Trapframe 还保存当前进程内核栈的地址、当前 CPU 的 hartid、`use
 
 **原书此处的参数叙述是：把用户页表指针放入 `a0`，把 `TRAPFRAME` 放入 `a1`。** `userret` 切换 `satp` 到用户页表。用户页表映射了 trampoline 与 trapframe，而没有映射内核其他内容；trampoline 在两张页表中的虚拟地址相同，使切换 `satp` 后仍能继续执行。
 
-> **编者校注——rev1 p.44 参数次序与源码相反：** 已核对 PDF 原页，原书确实写为“页表在 a0、TRAPFRAME 在 a1”，不是文本抽取错误。固定参考提交 `e23d53f27f6e187732a92a2b4705639d1c260f05` 的 `kernel/trap.c:128` 调用的是 `fn(TRAPFRAME, satp)`；`kernel/trampoline.S:89–96` 明写 `userret(TRAPFRAME, pagetable)`，并用 `csrw satp, a1` 切换。所以阅读该源码时，应采用 **`a0 = TRAPFRAME`，`a1 = MAKE_SATP(p->pagetable)`**。课堂 45:00–48:00、75:00–78:00 的讲解也采用这个次序。另外，原书这里说“使 uservec 继续执行”，按返回路径上下文应为 **userret**。这些差异单独标出，不暗改成原书没有写过的话。
+> **编者校注——rev1 p.44 参数次序与源码相反：** 原书 p.44 正文写为“页表在 a0、TRAPFRAME 在 a1”，不是文本抽取错误。固定参考提交 `e23d53f27f6e187732a92a2b4705639d1c260f05` 的 `kernel/trap.c:128` 调用的是 `fn(TRAPFRAME, satp)`；`kernel/trampoline.S:89–96` 明写 `userret(TRAPFRAME, pagetable)`，并用 `csrw satp, a1` 切换。所以阅读该源码时，应采用 **`a0 = TRAPFRAME`，`a1 = MAKE_SATP(p->pagetable)`**。课堂 [45:00–48:00](#/c/mit-6.s081-2020/lec/lec06?v=draft&section=t2700)、[75:00–78:00](#/c/mit-6.s081-2020/lec/lec06?v=draft&section=t4500) 的讲解也采用这个次序。另外，原书这里说“使 uservec 继续执行”，按返回路径上下文应为 **userret**。这些差异单独标出，不暗改成原书没有写过的话。
 
 `userret` 把 trapframe 中保存的用户 `a0` 复制到 `sscratch`，为稍后的交换做准备。从此时起，它能依靠的只有寄存器和 trapframe 的内容。接着，它从 trapframe 恢复用户寄存器，最后交换 `a0` 与 `sscratch`，既恢复用户的 `a0`，又把 `TRAPFRAME` 留给下一次陷入；最后执行 `sret` 返回用户空间。
+
+### 编者精读 · 以两处使用点复核 p.44
+
+把 `kernel/trap.c:119–128`、`kernel/trampoline.S:88–105` 和 `kernel/proc.h:59` 并排看。若只看形参类型，两个参数都是 64 位整数，颠倒后未必有类型错误。现在暂且不看参数名，问每一次读寄存器究竟要求什么。
+
+<form class="rag-reel" id="trap-abi" tabindex="-1" aria-labelledby="trap-abi-title">
+<div class="rag-toolbar">
+<strong id="trap-abi-title">校读 §4.2：不看注释，能否判定参数顺序？</strong>
+<button type="reset" class="btn">全图</button>
+<div class="rag-controls">
+<div class="rag-initial"><button type="button" disabled>上一步</button><label class="rag-action rag-start"><input type="radio" name="seek" value="start" />播放</label><label><input type="radio" name="seek" value="hold-1" />下一步</label></div>
+<div class="rag-keys" style="--at:0s"><button type="button" disabled>上一步</button><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-1" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-1" />继续</label><label><input type="radio" name="seek" value="hold-2" />下一步</label></div>
+<div class="rag-keys" style="--at:5s"><label><input type="radio" name="seek" value="hold-1" />上一步</label><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-2" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-2" />继续</label><label><input type="radio" name="seek" value="hold-3" />下一步</label></div>
+<div class="rag-keys" style="--at:10s"><label><input type="radio" name="seek" value="hold-2" />上一步</label><label class="rag-action rag-again"><input type="radio" name="seek" value="again" />重播</label><label class="rag-action rag-repeat"><input type="radio" name="seek" value="repeat" />重播</label><button type="button" disabled>下一步</button></div>
+</div>
+</div>
+<div class="rag-frames">
+<div class="rag-overview">
+<figure class="diagram" id="trap-abi-full" title="全图 · 让两条指令当证人"><img src="assets/diagrams/trap-abi.svg" width="480" height="380" alt="右边只接受页表控制寄存器的编码，左边需要能参与字节寻址的基址。箭头由右向左表示先后。" /></figure>
+<p><strong>让两条指令当证人</strong>右边只接受页表控制寄存器的编码，左边需要能参与字节寻址的基址。箭头由右向左表示先后。</p>
+</div>
+<div class="rag-step" style="--at:0s">
+<figure class="diagram" id="trap-abi-1" title="1 / 3　按原书反过来传"><img src="assets/diagrams/trap-abi-1.svg" width="480" height="380" alt="这样一来，写 satp 时会把 F 当作控制字，后续又会将控制字当作地址。不能指望它完成预定的切表和装载。" /></figure>
+<p><strong>按原书反过来传</strong>这样一来，写 satp 时会把 F 当作控制字，后续又会将控制字当作地址。不能指望它完成预定的切表和装载。</p>
+</div>
+<div class="rag-step" style="--at:5s">
+<figure class="diagram" id="trap-abi-2" title="2 / 3　先查 a1 的用途"><img src="assets/diagrams/trap-abi-2.svg" width="480" height="380" alt="在固定版汇编中，csrw satp, a1 消费的是 MAKE_SATP 的结果。对齐后的物理根页地址仍要右移 12 位。" /></figure>
+<p><strong>先查 a1 的用途</strong>在固定版汇编中，csrw satp, a1 消费的是 MAKE_SATP 的结果。对齐后的物理根页地址仍要右移 12 位。</p>
+</div>
+<div class="rag-step" style="--at:10s">
+<figure class="diagram" id="trap-abi-3" title="3 / 3　再查 a0 的用途"><img src="assets/diagrams/trap-abi-3.svg" width="480" height="380" alt="翻译同步后用 112(a0) 读用户 a0。偏移与 proc.h 中的字段一致，故 a0 必须保留 F。" /></figure>
+<p><strong>再查 a0 的用途</strong>翻译同步后用 112(a0) 读用户 a0。偏移与 proc.h 中的字段一致，故 a0 必须保留 F。</p>
+</div>
+</div>
+</form>
+
+例如取物理根地址 `0x87f6e000` 作算例。按 `kernel/riscv.h:187`，根页号是 `0x87f6e`，本版 Sv39、ASID 为 0 的编码是 `0x8000000000087f6e`。另一个参数 F 是 `0x3fffffe000`，于是汇编读的地址为 `0x3fffffe070`。这两个 64 位数的构造规则完全不同。`TRAMPOLINE + (userret - trampoline)` 同样不是传给 `satp` 的数；它是当前指令要跳到的**高虚拟地址**。
+
+<details><summary>这里能否把内核指针 p->trapframe 作为第一个实参？</summary>
+
+不能以此取代 F。它在内核直接映射中能找到同一物理页，但等 userret 读字段时已在用户表下。两处地址指向同页，适用的页表却不同。对照 [返回的最后一次交换](#/c/mit-6.s081-2020/lec/lec06?v=notes&section=trap-rearm)。
+
+</details>
 
 ## §4.3 代码：调用系统调用
 
@@ -104,6 +230,18 @@ Trapframe 还保存当前进程内核栈的地址、当前 CPU 的 hartid、`use
 系统调用实现函数返回后，`syscall` 把返回值记录到 `p->trapframe->a0`。这样，用户空间调用就会得到这个返回值，因为 RISC-V 的 C 调用约定使用 `a0` 传递返回值。系统调用通常以负数表示错误，以零或正数表示成功。系统调用号无效时，`syscall` 打印错误并返回 -1。
 
 > **编者校注：** 原书用 `exec()` 解释通用返回机制，但 `exec` 成功时已经替换用户映像，用户执行不会回到原来的 `exec` 调用点。这里的“返回值写入 a0”描述内核分派及返回寄存器机制，不改变第 1 章“exec 仅失败才返回原调用者”的接口语义。
+
+### 编者精读 · p.44 的 exec 究竟“返回”给谁？
+
+把第一次调用与课堂的 `write` 并列。`user/initcode.S:6–18` 先把路径和参数向量的地址分别放入 `a0`、`a1`，把 `SYS_exec` 放进 `a7`；`kernel/syscall.h:8` 的编号是 7。这里先有一次 U 态 `ecall`，异常码为 8，然后才在 `syscalls[7]` 找到服务。**异常码回答为什么进内核，调用号回答进来后要哪项服务。**
+
+| 观察处 | 成功替换映像 | 装载失败且原进程仍可返回 |
+|---|---|---|
+| `kernel/sysfile.c:416–454` | `sys_exec` 收集参数，调用内核 `exec`，释放参数暂存页 | 获取路径、向量或某个字符串也可能在装载前就失败 |
+| `kernel/exec.c:84–123` | 新栈中放参数串和指针数组；保存的 `a1` 指向新 `argv`，`epc` 改为 `elf.entry` | 没有提交新页表和入口，沿原映像的返回点继续 |
+| `kernel/syscall.c:133–145` | `exec` 给出的 `argc` 经分派写到保存的 `a0` | 写入错误值 `-1`；这段 `initcode` 在 `ecall` 之后安排的是 `exit` 路径 |
+
+因此，“`usertrap` 在系统调用分支将 PC 加四”与“成功 `exec` 不回原程序”不矛盾。前一个写入只是默认续点，后一个提交新映像时改写了同一保存槽。对照[普通 write 的保存槽](#/c/mit-6.s081-2020/lec/lec06?v=notes&section=trap-dispatch)。
 
 ## §4.4 代码：系统调用参数
 
@@ -126,6 +264,61 @@ Trapframe 还保存当前进程内核栈的地址、当前 CPU 的 hartid、`use
 
 > **编者补充：** `pa0` 是页起始地址；实际复制还要加上 `srcva` 的页内偏移，并在跨页时重新查表。固定源码的 `walkaddr` 检查 `MAXVA`、`PTE_V` 和 `PTE_U`。不要把“拿到一个 uint64 地址”与“验证并读取该地址”混为一件事。
 
+### 编者精读 · 参数合法性会不会随复制进度改变？
+
+先把 `argv` 分成两层：`kernel/sysfile.c:422–440` 先从已保存的参数寄存器取得数组首地址 `uargv`，用 `fetchaddr(uargv + 8*i, …)` 拷出一个 64 位指针；若其值不为零，才用 `fetchstr` 取它所指的字符串。**数组里的空指针**结束指针序列，**字符串里的零字节**结束单个参数，任何一层都不能靠另一层代替。`kernel/syscall.c:11–33` 还区分了存储与长度：`copyinstr` 必须容纳 NUL，而 `fetchstr` 成功时返回的 `strlen` 不计 NUL。
+
+原书 p.45 的“最多 max 个字节”包括终止符存放的位置。固定版 `kernel/vm.c:95–110,406–末尾` 中，`walkaddr` 返回页首，`copyinstr` 再算 `n` 和页内起点。取一个自拟文件名 `ABC`，把 A 放在 `0x4ffe`。
+
+<form class="rag-reel" id="trap-copyinstr" tabindex="-1" aria-labelledby="trap-copyinstr-title">
+<div class="rag-toolbar">
+<strong id="trap-copyinstr-title">精读 §4.4：拿到了第一个物理地址，能直接读完文件名吗？</strong>
+<button type="reset" class="btn">全图</button>
+<div class="rag-controls">
+<div class="rag-initial"><button type="button" disabled>上一步</button><label class="rag-action rag-start"><input type="radio" name="seek" value="start" />播放</label><label><input type="radio" name="seek" value="hold-1" />下一步</label></div>
+<div class="rag-keys" style="--at:0s"><button type="button" disabled>上一步</button><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-1" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-1" />继续</label><label><input type="radio" name="seek" value="hold-2" />下一步</label></div>
+<div class="rag-keys" style="--at:5s"><label><input type="radio" name="seek" value="hold-1" />上一步</label><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-2" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-2" />继续</label><label><input type="radio" name="seek" value="hold-3" />下一步</label></div>
+<div class="rag-keys" style="--at:10s"><label><input type="radio" name="seek" value="hold-2" />上一步</label><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-3" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-3" />继续</label><label><input type="radio" name="seek" value="hold-4" />下一步</label></div>
+<div class="rag-keys" style="--at:15s"><label><input type="radio" name="seek" value="hold-3" />上一步</label><label class="rag-action rag-again"><input type="radio" name="seek" value="again" />重播</label><label class="rag-action rag-repeat"><input type="radio" name="seek" value="repeat" />重播</label><button type="button" disabled>下一步</button></div>
+</div>
+</div>
+<div class="rag-frames">
+<div class="rag-overview">
+<figure class="diagram" id="trap-copyinstr-full" title="全图 · 连续的是虚拟地址"><img src="assets/diagrams/trap-copyinstr.svg" width="480" height="381" alt="四格依次是用户字符串的四个字节。图中 P、Q 是物理页的符号名；最下排才是内核目的缓冲区。" /></figure>
+<p><strong>连续的是虚拟地址</strong>四格依次是用户字符串的四个字节。图中 P、Q 是物理页的符号名；最下排才是内核目的缓冲区。</p>
+</div>
+<div class="rag-step" style="--at:0s">
+<figure class="diagram" id="trap-copyinstr-1" title="1 / 4　先算可读上限"><img src="assets/diagrams/trap-copyinstr-1.svg" width="480" height="381" alt="第一个字节距页首 4094 字节，本页至多取 4096−4094=2 字节。还要与剩余 max 取较小值。" /></figure>
+<p><strong>先算可读上限</strong>第一个字节距页首 4094 字节，本页至多取 4096−4094=2 字节。还要与剩余 max 取较小值。</p>
+</div>
+<div class="rag-step" style="--at:5s">
+<figure class="diagram" id="trap-copyinstr-2" title="2 / 4　复制 P 的尾部"><img src="assets/diagrams/trap-copyinstr-2.svg" width="480" height="381" alt="检查映射后从 P+4094 开始取 A、B。它们都不是终止符，把用户地址推进到 0x5000。" /></figure>
+<p><strong>复制 P 的尾部</strong>检查映射后从 P+4094 开始取 A、B。它们都不是终止符，把用户地址推进到 0x5000。</p>
+</div>
+<div class="rag-step" style="--at:10s">
+<figure class="diagram" id="trap-copyinstr-3" title="3 / 4　重查 Q"><img src="assets/diagrams/trap-copyinstr-3.svg" width="480" height="381" alt="下一次 walkaddr 找的是另一页。C 消耗一个名额，最后一个位置足以放下 NUL，返回成功。" /></figure>
+<p><strong>重查 Q</strong>下一次 walkaddr 找的是另一页。C 消耗一个名额，最后一个位置足以放下 NUL，返回成功。</p>
+</div>
+<div class="rag-step" style="--at:15s">
+<figure class="diagram" id="trap-copyinstr-4" title="4 / 4　反例：第二页不向用户开放"><img src="assets/diagrams/trap-copyinstr-4.svg" width="480" height="381" alt="改成第二页 U=0。即使第一轮成功，第二轮也会失败；调用者不能把已经写入的 AB 当作完整文件名。" /></figure>
+<p><strong>反例：第二页不向用户开放</strong>改成第二页 U=0。即使第一轮成功，第二轮也会失败；调用者不能把已经写入的 AB 当作完整文件名。</p>
+</div>
+</div>
+</form>
+
+| 本轮 | 从哪里开始 | 页内余量 | 剩余预算 | 停止条件 |
+|---|---|---:|---:|---|
+| 1 | `P+0xffe` | 2 | 4 | 本页读完，还没遇到 NUL |
+| 2 | `Q+0` | 4096 | 2 | 放下 C 与 NUL 后成功 |
+
+<details><summary>若两页都合法，把 max 从 4 改为 3，能否因为已经拿到 ABC 而算成功？</summary>
+
+不能。第二轮只有一个可读位置，拿到 C 时预算已尽，源码中的 got_null 仍为 0。失败不保证目的缓冲区没变。这里没有声称旧版 walkaddr 会单独检查每一种 R/W/X 组合。
+
+</details>
+
+这里采用内核直接映射读取物理页。对照 [12:00 直接映射的疑问](#/c/mit-6.s081-2020/lec/lec06?v=draft&section=t0720) 与[下一讲对软件 walk 的讨论](#/c/mit-6.s081-2020/lec/lec07?v=draft&section=t3060)，区分访问数据所用的映射和取指所用的映射。
+
 ## §4.5 来自内核空间的陷入
 
 xv6 根据 CPU 正在执行用户代码还是内核代码，以不同方式配置陷入寄存器。执行内核代码时，`stvec` 指向 `kernel/kernelvec.S` 中的 `kernelvec`。因为已经位于内核，`kernelvec` 可以依赖两件事：`satp` 已设置为内核页表，栈指针指向有效的内核栈。它保存寄存器，使被打断的代码稍后能够不受干扰地继续执行。
@@ -140,6 +333,54 @@ xv6 根据 CPU 正在执行用户代码还是内核代码，以不同方式配�
 
 xv6 从用户空间进入内核时，会在 `usertrap` 中把 `stvec` 设置为 `kernelvec`。进入内核之后、完成这一设置之前，有一个短暂窗口：CPU 已在执行内核代码，但 `stvec` 仍指向 `uservec`。此时必须禁用设备中断。RISC-V 在开始处理陷入时会关闭中断，xv6 则等设置好 `stvec` 以后才重新启用。
 
+### 编者精读 · p.46 留下的 yield 问题
+
+沿 `kernel/kernelvec.S:10–83` 与 `kernel/trap.c:134–158` 分两次走：先让同一线程立即返回，再让它暂时交出 CPU。教材说“保存所有寄存器”，不要据此推断另一个线程会从这块内存中取回自己的值。
+
+<form class="rag-reel" id="trap-nested" tabindex="-1" aria-labelledby="trap-nested-title">
+<div class="rag-toolbar">
+<strong id="trap-nested-title">精读 §4.5：P 中途 yield，谁来弹掉它的中断帧？</strong>
+<button type="reset" class="btn">全图</button>
+<div class="rag-controls">
+<div class="rag-initial"><button type="button" disabled>上一步</button><label class="rag-action rag-start"><input type="radio" name="seek" value="start" />播放</label><label><input type="radio" name="seek" value="hold-1" />下一步</label></div>
+<div class="rag-keys" style="--at:0s"><button type="button" disabled>上一步</button><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-1" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-1" />继续</label><label><input type="radio" name="seek" value="hold-2" />下一步</label></div>
+<div class="rag-keys" style="--at:5s"><label><input type="radio" name="seek" value="hold-1" />上一步</label><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-2" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-2" />继续</label><label><input type="radio" name="seek" value="hold-3" />下一步</label></div>
+<div class="rag-keys" style="--at:10s"><label><input type="radio" name="seek" value="hold-2" />上一步</label><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-3" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-3" />继续</label><label><input type="radio" name="seek" value="hold-4" />下一步</label></div>
+<div class="rag-keys" style="--at:15s"><label><input type="radio" name="seek" value="hold-3" />上一步</label><label class="rag-action rag-again"><input type="radio" name="seek" value="again" />重播</label><label class="rag-action rag-repeat"><input type="radio" name="seek" value="repeat" />重播</label><button type="button" disabled>下一步</button></div>
+</div>
+</div>
+<div class="rag-frames">
+<div class="rag-overview">
+<figure class="diagram" id="trap-nested-full" title="全图 · 看栈的归属，不看时间先后"><img src="assets/diagrams/trap-nested.svg" width="480" height="396" alt="上箭头是 P 让出后 Q 获得运行机会，下箭头是以后 P 再被调度；都省略中间的调度器栈。K 指 P 应继续的内核 PC。" /></figure>
+<p><strong>看栈的归属，不看时间先后</strong>上箭头是 P 让出后 Q 获得运行机会，下箭头是以后 P 再被调度；都省略中间的调度器栈。K 指 P 应继续的内核 PC。</p>
+</div>
+<div class="rag-step" style="--at:0s">
+<figure class="diagram" id="trap-nested-1" title="1 / 4　进的是 kernelvec"><img src="assets/diagrams/trap-nested-1.svg" width="480" height="396" alt="设 P 的内核线程收到定时器引起的中断。向量在 P 的内核栈上留出 256 字节保存现场，用户陷入帧另在一页。" /></figure>
+<p><strong>进的是 kernelvec</strong>设 P 的内核线程收到定时器引起的中断。向量在 P 的内核栈上留出 256 字节保存现场，用户陷入帧另在一页。</p>
+</div>
+<div class="rag-step" style="--at:5s">
+<figure class="diagram" id="trap-nested-2" title="2 / 4　连硬件寄存器也要照看"><img src="assets/diagrams/trap-nested-2.svg" width="480" height="396" alt="kerneltrap 把 sepc、sstatus 存到自己的局部状态。这是逻辑归属图，不指定编译器把局部变量放在哪个槽。" /></figure>
+<p><strong>连硬件寄存器也要照看</strong>kerneltrap 把 sepc、sstatus 存到自己的局部状态。这是逻辑归属图，不指定编译器把局部变量放在哪个槽。</p>
+</div>
+<div class="rag-step" style="--at:10s">
+<figure class="diagram" id="trap-nested-3" title="3 / 4　换人不等于拆栈"><img src="assets/diagrams/trap-nested-3.svg" width="480" height="396" alt="yield 之后，Q 可以在自己的栈上继续，也可能改变 hart 的 CSR。P 的中断路径尚未返回。" /></figure>
+<p><strong>换人不等于拆栈</strong>yield 之后，Q 可以在自己的栈上继续，也可能改变 hart 的 CSR。P 的中断路径尚未返回。</p>
+</div>
+<div class="rag-step" style="--at:15s">
+<figure class="diagram" id="trap-nested-4" title="4 / 4　回到 P 才能收尾"><img src="assets/diagrams/trap-nested-4.svg" width="480" height="396" alt="P 的 kerneltrap 继续，写回控制寄存器。kernelvec 恢复所需寄存器、收回 256 字节，再由 sret 回到 K。" /></figure>
+<p><strong>回到 P 才能收尾</strong>P 的 kerneltrap 继续，写回控制寄存器。kernelvec 恢复所需寄存器、收回 256 字节，再由 sret 回到 K。</p>
+</div>
+</div>
+</form>
+
+注意一个非对称处：向量有 `sd tp, 24(sp)`，恢复段却特意没有执行对应的 `ld tp`。如果 P 迁移了，内核 `tp` 要指示**现在**的 hart，不能恢复成旧编号。等真正回到用户态，用户 `tp` 则从用户陷入帧恢复。`kerneltrap` 中还要求定时器事件、当前进程非空且状态为 `RUNNING` 才走这条 `yield` 路径；不能把图中让出推广到每次中断。
+
+<details><summary>若进入 kerneltrap 时 SPP=0，这是否是另一种正常的用户返回路径？</summary>
+
+不是。固定版先核对 SPP，又核对当前中断使能状态；这个处理器预期从 S 态且在硬件关闭中断后进入。对照 [stvec 切换窗口](#/c/mit-6.s081-2020/lec/lec06?v=notes&section=trap-windows)。
+
+</details>
+
 ## §4.6 阅读位置
 
 “缺页异常”按课程分工单独放在[第 8 讲课程资料](#/c/mit-6.s081-2020/lec/lec08?v=materials)。这里直接接续 §4.7，不重复翻译该节。
@@ -149,6 +390,8 @@ xv6 从用户空间进入内核时，会在 `usertrap` 中把 `stvec` 设置为 
 如果把内核内存以适当的 PTE 权限映射到每个进程的用户页表里，就可以消除特殊 trampoline 页的需要，也不必在从用户空间陷入内核时切换页表。进一步说，当前进程的用户内存仍然映射着，内核中的系统调用实现便可以直接解引用用户指针。
 
 许多操作系统曾用这些办法提高效率。xv6 没有采用它们，是为了减少内核意外使用用户指针而造成安全错误的机会，也为了减少确保用户与内核虚拟地址不重叠所需的复杂性。
+
+> **编者精读：**“可直接解引用”首先要求地址在当前表内，其次仍有权限和长度约束。§4.7 设想把内核映射并入用户表；§4.8 第 1 题则明确说把用户映射放进内核表。两句话不能互换，后者仍可保留用户与内核两张根。参看[第 7 讲的分支选读](#/c/mit-6.s081-2020/lec/lec07?v=materials)。
 
 ## §4.8 习题
 
@@ -160,10 +403,12 @@ xv6 从用户空间进入内核时，会在 `usertrap` 中把 `stvec` 设置为 
 
 ## 来源、版本与教材许可
 
-- **B4：** Russ Cox、Frans Kaashoek、Robert Morris，*xv6: a simple, Unix-like teaching operating system*，2020-08-31 rev1，[官方 PDF](https://pdos.csail.mit.edu/6.S081/2020/xv6/book-riscv-rev1.pdf)。本页翻译第 4 章导言、§4.1–4.5、§4.7–4.8；已读文本并实际查看印刷页 41、42、43、44、45、46、48 的原页渲染。本范围没有新增编号图表，保留寄存器项目、八步硬件序列及三道习题。
+- **B4：** Russ Cox、Frans Kaashoek、Robert Morris，*xv6: a simple, Unix-like teaching operating system*，2020-08-31 rev1，[官方 PDF](https://pdos.csail.mit.edu/6.S081/2020/xv6/book-riscv-rev1.pdf)。本页翻译第 4 章导言、§4.1–4.5、§4.7–4.8；核对印刷页 41–46、48 的章界和正文。本范围没有新增编号图表，保留寄存器项目、八步硬件序列及三道习题。
 - **C2020：** [固定参考提交](https://github.com/mit-pdos/xv6-riscv/tree/e23d53f27f6e187732a92a2b4705639d1c260f05)，重点核对 `kernel/trampoline.S`、`kernel/trap.c`、`kernel/riscv.h`、`kernel/proc.h`、`kernel/syscall.c`、`kernel/sysfile.c`、`kernel/vm.c`。这是上游 2020 快照，**不声称是录课工作树或任一实验分支**。教材行号不作为其他版本的定位依据。
 - **修改说明：** 中文翻译与编者校注；rev1 `userret` 参数反序、返回路径函数名、`exec` 成功不返回、RISC-V 除零及中断位的边界均显式区分。源文件与摘要见本讲 `sources/manifest.json`。
 - **R-S / R-M（编者校核）：** RISC-V International，[Supervisor-Level ISA](https://docs.riscv.org/reference/isa/v20260120/priv/supervisor.html) 的 `sstatus`、`SUM` 和中断条件，以及 [M 扩展 Division Operations](https://docs.riscv.org/reference/isa/v20260120/unpriv/m-st-ext.html)。使用明确标识的 20260120 文档核对基础规则，不将其冒充 2020 指定阅读，不把较新扩展加入本课 xv6。
+- **精读边界：** 课堂链接定位到相应讨论，不代表课上逐行讲过本页算例。自绘动图、算例与折叠题为编者补充；未运行 xv6 或逐句核音。
+
 - **许可依据：** [教材仓库 LICENSE](https://github.com/mit-pdos/xv6-riscv-book/blob/xv6-riscv/LICENSE)，本地复用 `sources/xv6-book-license.txt`。下列版权年份保留实际取得的许可文本，不把它改写成 2020 原页的版权年份；教材许可不延伸到视频。
 
 <details><summary>教材 MIT 版权及许可全文</summary>

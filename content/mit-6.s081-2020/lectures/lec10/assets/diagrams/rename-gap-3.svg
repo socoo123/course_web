@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 504 365" width="504" height="365" role="img" aria-labelledby="name desc">
+<title id="name">3 / 4　重放一次，先锁住两处</title><desc id="desc">写者按共同顺序取得两把锁，删掉 x 后暂不释放。虽然数据仍会经过空档，合规的 R 却无法进来。</desc>
+<rect width="504" height="365" fill="#fff"/>
+<g font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',sans-serif" style="font-variant-numeric:tabular-nums">
+<text x="18" y="32.14" fill="#182f46" font-size="21" font-weight="690" text-anchor="start">移动同一文件 F</text>
+<text x="486" y="30.44" fill="#4f657a" font-size="16" font-weight="580" text-anchor="end">假设原来只有一个名字</text>
+<path d="M18 48 L486 48" stroke="#bdccda" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="114" y="86.12" fill="#205996" font-size="18" font-weight="580" text-anchor="middle">d1</text>
+<rect x="26" y="100" width="178" height="85" rx="7" fill="#e5f0ff" stroke="#205996" stroke-width="1.6"/>
+<text x="114" y="147.78" fill="#4f657a" font-size="17" font-weight="580" text-anchor="middle">无此项</text>
+<text x="384" y="86.12" fill="#046e61" font-size="18" font-weight="580" text-anchor="middle">d2</text>
+<rect x="296" y="100" width="178" height="85" rx="7" fill="#def6eb" stroke="#046e61" stroke-width="1.6"/>
+<text x="384" y="147.78" fill="#4f657a" font-size="17" font-weight="580" text-anchor="middle">无此项</text>
+<rect x="14" y="62" width="474" height="139" rx="9" fill="none" stroke="#974a0b" stroke-width="2.7" stroke-dasharray="6 4"/>
+<text x="250" y="225.78" fill="#974a0b" font-size="17" font-weight="580" text-anchor="middle">两把锁在修改开始前都已拿到</text>
+<rect x="173" y="244" width="160" height="43" rx="7" fill="#fff0d9" stroke="#974a0b" stroke-width="1.6"/>
+<text x="253" y="271.62" fill="#974a0b" font-size="18" font-weight="630" text-anchor="middle">观察者 R</text>
+<path d="M117 241 L117 216" stroke="#974a0b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M109 193 L125 209" stroke="#a52e3e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M109 209 L125 193" stroke="#a52e3e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M384 241 L384 216" stroke="#974a0b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M376 193 L392 209" stroke="#a52e3e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M376 209 L392 193" stroke="#a52e3e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<rect x="15" y="311" width="474" height="41" rx="7" fill="#def6eb" stroke="#046e61" stroke-width="1.6"/>
+<text x="252" y="337.62" fill="#046e61" font-size="18" font-weight="630" text-anchor="middle">两处暂时都空，R 进不了观察区间</text>
+</g></svg>

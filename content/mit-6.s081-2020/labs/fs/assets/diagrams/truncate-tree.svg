@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 365" width="500" height="365" role="img" aria-labelledby="name desc">
+<title id="name">全图 · 先数磁盘块</title><desc id="desc">画的是仍需处理的依赖，虚线表示已处理，并非逐项清零的盘面快照。四个位按 268、267、S、R 排列，不要求实际相邻。</desc>
+<rect width="500" height="365" fill="#fff"/>
+<g font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',sans-serif" style="font-variant-numeric:tabular-nums">
+<text x="18" y="32.14" fill="#182f46" font-size="21" font-weight="690" text-anchor="start">只画二级子树</text>
+<text x="482" y="30.44" fill="#4f657a" font-size="16" font-weight="580" text-anchor="end">文件共有 269 个内容块</text>
+<path d="M18 48 L482 48" stroke="#bdccda" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M250 107 L250 123" stroke="#60419b" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M250 123 L245.764 115.059 L254.236 115.059 Z" stroke="#60419b" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#60419b"/>
+<path d="M250 162 L250 181" stroke="#205996" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M250 181 L245.764 173.059 L254.236 173.059 Z" stroke="#205996" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#205996"/>
+<path d="M250 220 L139 247" stroke="#046e61" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M139 247 L145.715 241.008 L147.717 249.239 Z" stroke="#046e61" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#046e61"/>
+<path d="M250 220 L361 247" stroke="#046e61" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M361 247 L352.283 249.239 L354.285 241.008 Z" stroke="#046e61" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#046e61"/>
+<rect x="187" y="70" width="126" height="36" rx="7" fill="#eef3f8" stroke="#182f46" stroke-width="1.6"/>
+<text x="250" y="93.78" fill="#182f46" font-size="17" font-weight="630" text-anchor="middle">槽 12</text>
+<rect x="187" y="125" width="126" height="36" rx="7" fill="#f1eaff" stroke="#60419b" stroke-width="1.6"/>
+<text x="250" y="148.78" fill="#60419b" font-size="17" font-weight="630" text-anchor="middle">根表 R</text>
+<rect x="187" y="183" width="126" height="36" rx="7" fill="#e5f0ff" stroke="#205996" stroke-width="1.6"/>
+<text x="250" y="206.78" fill="#205996" font-size="17" font-weight="630" text-anchor="middle">子表 S</text>
+<rect x="76" y="249" width="126" height="36" rx="7" fill="#def6eb" stroke="#046e61" stroke-width="1.6"/>
+<text x="139" y="272.78" fill="#046e61" font-size="17" font-weight="630" text-anchor="middle">数据 267</text>
+<rect x="298" y="249" width="126" height="36" rx="7" fill="#def6eb" stroke="#046e61" stroke-width="1.6"/>
+<text x="361" y="272.78" fill="#046e61" font-size="17" font-weight="630" text-anchor="middle">数据 268</text>
+<text x="100" y="130.44" fill="#4f657a" font-size="16" font-weight="580" text-anchor="middle">回收位图</text>
+<rect x="31" y="149" width="30" height="34" rx="3" fill="#def6eb" stroke="#046e61" stroke-width="1.6"/>
+<text x="46" y="171.78" fill="#046e61" font-size="17" font-weight="580" text-anchor="middle">1</text>
+<rect x="66" y="149" width="30" height="34" rx="3" fill="#def6eb" stroke="#046e61" stroke-width="1.6"/>
+<text x="81" y="171.78" fill="#046e61" font-size="17" font-weight="580" text-anchor="middle">1</text>
+<rect x="101" y="149" width="30" height="34" rx="3" fill="#def6eb" stroke="#046e61" stroke-width="1.6"/>
+<text x="116" y="171.78" fill="#046e61" font-size="17" font-weight="580" text-anchor="middle">1</text>
+<rect x="136" y="149" width="30" height="34" rx="3" fill="#def6eb" stroke="#046e61" stroke-width="1.6"/>
+<text x="151" y="171.78" fill="#046e61" font-size="17" font-weight="580" text-anchor="middle">1</text>
+<text x="99" y="207.1" fill="#4f657a" font-size="15" font-weight="580" text-anchor="middle">1 表示占用</text>
+<rect x="15" y="311" width="470" height="41" rx="7" fill="#eef3f8" stroke="#182f46" stroke-width="1.6"/>
+<text x="250" y="337.62" fill="#182f46" font-size="18" font-weight="630" text-anchor="middle">两块数据，另有两张地址表</text>
+</g></svg>

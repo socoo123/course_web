@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 399" width="480" height="399" role="img" aria-labelledby="name desc">
+<title id="name">2 / 4　前四轮不再留指针</title><desc id="desc">第五轮开始时旧对象都已不可达。浅格表示过去的阶段，不代表此刻又占用了四份活跃空间。</desc>
+<rect width="480" height="399" fill="#fff"/>
+<g font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',sans-serif" style="font-variant-numeric:tabular-nums">
+<text x="18" y="32.14" fill="#182f46" font-size="21" font-weight="690" text-anchor="start">十轮各申请 4 kB</text>
+<text x="462" y="30.44" fill="#4f657a" font-size="16" font-weight="580" text-anchor="end">编者例子</text>
+<path d="M18 48 L462 48" stroke="#bdccda" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="20" y="81.44" fill="#4f657a" font-size="16" font-weight="580" text-anchor="start">每格 = 4 kB</text>
+<text x="459" y="81.44" fill="#4f657a" font-size="16" font-weight="580" text-anchor="end">横轴：阶段</text>
+<text x="71" y="315.1" fill="#4f657a" font-size="15" font-weight="580" text-anchor="middle">1</text>
+<text x="215" y="315.1" fill="#4f657a" font-size="15" font-weight="580" text-anchor="middle">5</text>
+<text x="395" y="315.1" fill="#4f657a" font-size="15" font-weight="580" text-anchor="middle">10</text>
+<path d="M47 291 L445 291" stroke="#4f657a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M445 291 L437.059 295.236 L437.059 286.764 Z" stroke="#4f657a" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#4f657a"/>
+<text x="19" y="111.1" fill="#205996" font-size="15" font-weight="580" text-anchor="start">临时</text>
+<rect x="55" y="113" width="32" height="10" rx="1" fill="#e5f0ff" stroke="#205996" stroke-width="0.8"/>
+<rect x="91" y="113" width="32" height="10" rx="1" fill="#e5f0ff" stroke="#205996" stroke-width="0.8"/>
+<rect x="127" y="113" width="32" height="10" rx="1" fill="#e5f0ff" stroke="#205996" stroke-width="0.8"/>
+<rect x="163" y="113" width="32" height="10" rx="1" fill="#e5f0ff" stroke="#205996" stroke-width="0.8"/>
+<rect x="199" y="113" width="32" height="10" rx="1" fill="#205996" stroke="#205996" stroke-width="0.8"/>
+<text x="19" y="260.1" fill="#974a0b" font-size="15" font-weight="580" text-anchor="start">保留</text>
+<text x="57" y="100.44" fill="#205996" font-size="16" font-weight="580" text-anchor="start">上一轮不可达，工作区可复用</text>
+<text x="239" y="222.14" fill="#205996" font-size="21" font-weight="580" text-anchor="middle">前四轮已不可达</text>
+<rect x="15" y="345" width="450" height="41" rx="7" fill="#eef3f8" stroke="#182f46" stroke-width="1.6"/>
+<text x="240" y="371.62" fill="#182f46" font-size="18" font-weight="630" text-anchor="middle">第 5 轮累计 20 kB，同时仍只需 4 kB</text>
+</g></svg>

@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 360" width="480" height="360" role="img" aria-labelledby="name desc">
+<title id="name">1 / 5　先建立全局边界</title><desc id="desc">保存线程必要状态，批量撤销写权限。应用恢复后仍能读，不能直接改掉尚未保存的页。</desc>
+<rect width="480" height="360" fill="#fff"/>
+<g font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',sans-serif" style="font-variant-numeric:tabular-nums">
+<text x="18" y="32.14" fill="#182f46" font-size="21" font-weight="690" text-anchor="start">并发 checkpoint</text>
+<text x="462" y="30.44" fill="#4f657a" font-size="16" font-weight="580" text-anchor="end">冻结边界</text>
+<path d="M18 48 L462 48" stroke="#bdccda" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="85" y="85.78" fill="#205996" font-size="17" font-weight="580" text-anchor="middle">应用页</text>
+<text x="389" y="85.78" fill="#60419b" font-size="17" font-weight="580" text-anchor="middle">快照页</text>
+<rect x="18" y="109" width="134" height="55" rx="7" fill="#e5f0ff" stroke="#205996" stroke-width="1.6"/>
+<text x="85" y="131.94" fill="#205996" font-size="16" font-weight="630" text-anchor="middle">A = 7</text>
+<text x="85" y="151.94" fill="#205996" font-size="16" font-weight="630" text-anchor="middle">只读</text>
+<rect x="322" y="109" width="136" height="55" rx="7" fill="#f1f5f8" stroke="#4f657a" stroke-width="1.6" stroke-dasharray="6 4"/>
+<text x="390" y="142.62" fill="#4f657a" font-size="18" font-weight="630" text-anchor="middle">待复制</text>
+<rect x="18" y="207" width="134" height="55" rx="7" fill="#e5f0ff" stroke="#205996" stroke-width="1.6"/>
+<text x="85" y="229.94" fill="#205996" font-size="16" font-weight="630" text-anchor="middle">B = 9</text>
+<text x="85" y="249.94" fill="#205996" font-size="16" font-weight="630" text-anchor="middle">只读</text>
+<rect x="322" y="207" width="136" height="55" rx="7" fill="#f1f5f8" stroke="#4f657a" stroke-width="1.6" stroke-dasharray="6 4"/>
+<text x="390" y="240.62" fill="#4f657a" font-size="18" font-weight="630" text-anchor="middle">待复制</text>
+<rect x="15" y="306" width="450" height="41" rx="7" fill="#eef3f8" stroke="#182f46" stroke-width="1.6"/>
+<text x="240" y="332.62" fill="#182f46" font-size="18" font-weight="630" text-anchor="middle">先停线程，保存状态并建立只读边界</text>
+</g></svg>

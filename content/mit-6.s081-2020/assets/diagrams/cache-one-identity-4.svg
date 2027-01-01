@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 355" width="480" height="355" role="img" aria-labelledby="name desc">
+<title id="name">4 / 4　再解决“谁能动内容”</title><desc id="desc">X 的睡眠锁串行化数据访问。先取得块锁的一方发现 valid 为零时才去读盘；登记在先不等于一定先拿到块锁。</desc>
+<rect width="480" height="355" fill="#fff"/>
+<g font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',sans-serif" style="font-variant-numeric:tabular-nums">
+<text x="18" y="32.14" fill="#182f46" font-size="21" font-weight="690" text-anchor="start">设备 1 · 块 8</text>
+<text x="462" y="30.44" fill="#4f657a" font-size="16" font-weight="580" text-anchor="end">两次 bget</text>
+<path d="M18 48 L462 48" stroke="#bdccda" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<rect x="23" y="69" width="199" height="44" rx="7" fill="#e5f0ff" stroke="#205996" stroke-width="1.6"/>
+<text x="122.5" y="97.12" fill="#205996" font-size="18" font-weight="630" text-anchor="middle">请求 A  ·  (1, 8)</text>
+<rect x="256" y="69" width="199" height="44" rx="7" fill="#def6eb" stroke="#046e61" stroke-width="1.6"/>
+<text x="355.5" y="97.12" fill="#046e61" font-size="18" font-weight="630" text-anchor="middle">请求 B  ·  (1, 8)</text>
+<rect x="111" y="157" width="258" height="45" rx="7" fill="#eef3f8" stroke="#182f46" stroke-width="1.6"/>
+<text x="240" y="185.62" fill="#182f46" font-size="18" font-weight="630" text-anchor="middle">在集合中找身份</text>
+<rect x="30" y="248" width="191" height="41" rx="7" fill="#e5f0ff" stroke="#205996" stroke-width="1.6"/>
+<text x="125.5" y="274.62" fill="#205996" font-size="18" font-weight="630" text-anchor="middle">槽 X · (1, 8)</text>
+<rect x="260" y="248" width="191" height="41" rx="7" fill="#f1f5f8" stroke="#4f657a" stroke-width="1.6"/>
+<text x="355.5" y="274.62" fill="#4f657a" font-size="18" font-weight="630" text-anchor="middle">槽 Y · 其他块</text>
+<path d="M122 117 L172 151" stroke="#205996" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M172 151 L163.052 150.037 L167.815 143.032 Z" stroke="#205996" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#205996"/>
+<path d="M355 117 L308 151" stroke="#046e61" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M308 151 L311.951 142.914 L316.917 149.777 Z" stroke="#046e61" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#046e61"/>
+<path d="M174 206 L137 242" stroke="#205996" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M137 242 L139.738 233.427 L145.645 239.498 Z" stroke="#205996" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#205996"/>
+<path d="M308 206 L308 224 L192 224 L192 242" stroke="#046e61" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M192 242 L187.764 234.059 L196.236 234.059 Z" stroke="#046e61" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#046e61"/>
+<rect x="24" y="241" width="204" height="54" rx="9" fill="none" stroke="#974a0b" stroke-width="2.6"/>
+<text x="351" y="228.44" fill="#4f657a" font-size="16" font-weight="580" text-anchor="middle"></text>
+<rect x="15" y="301" width="450" height="41" rx="7" fill="#fff0d9" stroke="#974a0b" stroke-width="1.6"/>
+<text x="240" y="327.62" fill="#974a0b" font-size="18" font-weight="630" text-anchor="middle">两条路径到同一把块锁</text>
+</g></svg>

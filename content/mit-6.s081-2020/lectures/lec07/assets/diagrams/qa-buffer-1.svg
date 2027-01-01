@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 384" width="480" height="384" role="img" aria-labelledby="name desc">
+<title id="name">1 / 4　只用虚拟地址切分</title><desc id="desc">距下一虚拟页还有 0x5000−0x4ffc=4 字节。因此一次请求分成 4 和 2，而不是两段各 3。</desc>
+<rect width="480" height="384" fill="#fff"/>
+<g font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',sans-serif" style="font-variant-numeric:tabular-nums">
+<text x="18" y="32.14" fill="#182f46" font-size="21" font-weight="690" text-anchor="start">虚拟连续 ≠ 物理连续</text>
+<text x="462" y="30.44" fill="#4f657a" font-size="16" font-weight="580" text-anchor="end">6 字节 · 0x4ffc 起</text>
+<path d="M18 48 L462 48" stroke="#bdccda" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<rect x="49" y="87" width="54" height="40" rx="7" fill="#205996" stroke="#205996" stroke-width="1.6"/>
+<text x="76" y="113.12" fill="#ffffff" font-size="18" font-weight="630" text-anchor="middle">A</text>
+<text x="76" y="150.76" fill="#4f657a" font-size="14" font-weight="580" text-anchor="middle">4ffc</text>
+<rect x="114" y="87" width="54" height="40" rx="7" fill="#205996" stroke="#205996" stroke-width="1.6"/>
+<text x="141" y="113.12" fill="#ffffff" font-size="18" font-weight="630" text-anchor="middle">B</text>
+<text x="141" y="150.76" fill="#4f657a" font-size="14" font-weight="580" text-anchor="middle">4ffd</text>
+<rect x="179" y="87" width="54" height="40" rx="7" fill="#205996" stroke="#205996" stroke-width="1.6"/>
+<text x="206" y="113.12" fill="#ffffff" font-size="18" font-weight="630" text-anchor="middle">C</text>
+<text x="206" y="150.76" fill="#4f657a" font-size="14" font-weight="580" text-anchor="middle">4ffe</text>
+<rect x="244" y="87" width="54" height="40" rx="7" fill="#205996" stroke="#205996" stroke-width="1.6"/>
+<text x="271" y="113.12" fill="#ffffff" font-size="18" font-weight="630" text-anchor="middle">D</text>
+<text x="271" y="150.76" fill="#4f657a" font-size="14" font-weight="580" text-anchor="middle">4fff</text>
+<rect x="309" y="87" width="54" height="40" rx="7" fill="#60419b" stroke="#60419b" stroke-width="1.6"/>
+<text x="336" y="113.12" fill="#ffffff" font-size="18" font-weight="630" text-anchor="middle">E</text>
+<text x="336" y="150.76" fill="#4f657a" font-size="14" font-weight="580" text-anchor="middle">5000</text>
+<rect x="374" y="87" width="54" height="40" rx="7" fill="#60419b" stroke="#60419b" stroke-width="1.6"/>
+<text x="401" y="113.12" fill="#ffffff" font-size="18" font-weight="630" text-anchor="middle">F</text>
+<text x="401" y="150.76" fill="#4f657a" font-size="14" font-weight="580" text-anchor="middle">5001</text>
+<path d="M303 58 L303 164" stroke="#a52e3e" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="6 5"/>
+<text x="175" y="71.44" fill="#205996" font-size="16" font-weight="580" text-anchor="middle">第一页末 4 字节</text>
+<text x="373" y="71.44" fill="#60419b" font-size="16" font-weight="580" text-anchor="middle">下页开头</text>
+<rect x="18" y="206" width="182" height="43" rx="7" fill="#e5f0ff" stroke="#205996" stroke-width="1.6"/>
+<text x="109" y="232.94" fill="#205996" font-size="16" font-weight="630" text-anchor="middle">物理 A + 4092</text>
+<rect x="205" y="206" width="119" height="43" rx="7" fill="#f1f5f8" stroke="#4f657a" stroke-width="1.6"/>
+<text x="264.5" y="232.94" fill="#4f657a" font-size="16" font-weight="630" text-anchor="middle">相邻页 X</text>
+<rect x="330" y="206" width="133" height="43" rx="7" fill="#f1eaff" stroke="#60419b" stroke-width="1.6"/>
+<text x="396.5" y="232.94" fill="#60419b" font-size="16" font-weight="630" text-anchor="middle">物理 B + 0</text>
+<rect x="95" y="280" width="44" height="37" rx="7" fill="#ffffff" stroke="#4f657a" stroke-width="1.6" stroke-dasharray="6 4"/>
+<text x="117" y="303.94" fill="#4f657a" font-size="16" font-weight="630" text-anchor="middle">·</text>
+<rect x="144" y="280" width="44" height="37" rx="7" fill="#ffffff" stroke="#4f657a" stroke-width="1.6" stroke-dasharray="6 4"/>
+<text x="166" y="303.94" fill="#4f657a" font-size="16" font-weight="630" text-anchor="middle">·</text>
+<rect x="193" y="280" width="44" height="37" rx="7" fill="#ffffff" stroke="#4f657a" stroke-width="1.6" stroke-dasharray="6 4"/>
+<text x="215" y="303.94" fill="#4f657a" font-size="16" font-weight="630" text-anchor="middle">·</text>
+<rect x="242" y="280" width="44" height="37" rx="7" fill="#ffffff" stroke="#4f657a" stroke-width="1.6" stroke-dasharray="6 4"/>
+<text x="264" y="303.94" fill="#4f657a" font-size="16" font-weight="630" text-anchor="middle">·</text>
+<rect x="291" y="280" width="44" height="37" rx="7" fill="#ffffff" stroke="#4f657a" stroke-width="1.6" stroke-dasharray="6 4"/>
+<text x="313" y="303.94" fill="#4f657a" font-size="16" font-weight="630" text-anchor="middle">·</text>
+<rect x="340" y="280" width="44" height="37" rx="7" fill="#ffffff" stroke="#4f657a" stroke-width="1.6" stroke-dasharray="6 4"/>
+<text x="362" y="303.94" fill="#4f657a" font-size="16" font-weight="630" text-anchor="middle">·</text>
+<rect x="15" y="330" width="450" height="41" rx="7" fill="#def6eb" stroke="#046e61" stroke-width="1.6"/>
+<text x="240" y="356.62" fill="#046e61" font-size="18" font-weight="630" text-anchor="middle">4 + 2；不能一次取六个连续物理字节</text>
+</g></svg>

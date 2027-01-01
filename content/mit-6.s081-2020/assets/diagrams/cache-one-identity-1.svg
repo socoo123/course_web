@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 355" width="480" height="355" role="img" aria-labelledby="name desc">
+<title id="name">1 / 4　先锁住“有哪些块”</title><desc id="desc">A 持有 bcache.lock 扫描。B 不能也在此刻得出“没有副本，我来建一个”的结论。</desc>
+<rect width="480" height="355" fill="#fff"/>
+<g font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',sans-serif" style="font-variant-numeric:tabular-nums">
+<text x="18" y="32.14" fill="#182f46" font-size="21" font-weight="690" text-anchor="start">设备 1 · 块 8</text>
+<text x="462" y="30.44" fill="#4f657a" font-size="16" font-weight="580" text-anchor="end">两次 bget</text>
+<path d="M18 48 L462 48" stroke="#bdccda" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<rect x="23" y="69" width="199" height="44" rx="7" fill="#205996" stroke="#205996" stroke-width="1.6"/>
+<text x="122.5" y="97.12" fill="#ffffff" font-size="18" font-weight="630" text-anchor="middle">请求 A  ·  (1, 8)</text>
+<rect x="256" y="69" width="199" height="44" rx="7" fill="#def6eb" stroke="#046e61" stroke-width="1.6"/>
+<text x="355.5" y="97.12" fill="#046e61" font-size="18" font-weight="630" text-anchor="middle">请求 B  ·  (1, 8)</text>
+<rect x="111" y="157" width="258" height="45" rx="7" fill="#182f46" stroke="#182f46" stroke-width="1.6"/>
+<text x="240" y="185.62" fill="#ffffff" font-size="18" font-weight="630" text-anchor="middle">在集合中找身份</text>
+<rect x="30" y="248" width="191" height="41" rx="7" fill="#f1f5f8" stroke="#4f657a" stroke-width="1.6" stroke-dasharray="6 4"/>
+<text x="125.5" y="274.62" fill="#4f657a" font-size="18" font-weight="630" text-anchor="middle">槽 X · 未使用</text>
+<rect x="260" y="248" width="191" height="41" rx="7" fill="#f1f5f8" stroke="#4f657a" stroke-width="1.6"/>
+<text x="355.5" y="274.62" fill="#4f657a" font-size="18" font-weight="630" text-anchor="middle">槽 Y · 其他块</text>
+<path d="M122 117 L172 151" stroke="#205996" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M172 151 L163.052 150.037 L167.815 143.032 Z" stroke="#205996" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#205996"/>
+<path d="M303 122 L319 138" stroke="#a52e3e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M303 138 L319 122" stroke="#a52e3e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<rect x="15" y="301" width="450" height="41" rx="7" fill="#eef3f8" stroke="#182f46" stroke-width="1.6"/>
+<text x="240" y="327.62" fill="#182f46" font-size="18" font-weight="630" text-anchor="middle">A 查找时，B 不能同时认领空槽</text>
+</g></svg>

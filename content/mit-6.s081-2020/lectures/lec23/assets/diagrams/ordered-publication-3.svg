@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 360" width="480" height="360" role="img" aria-labelledby="name desc">
+<title id="name">3 / 4　约束写侧的顺序</title><desc id="desc">用 rcu_assign_pointer 一类正式发布接口，确保新版本的初始化在发布前完成。这里不是让读者等待某个布尔标志。</desc>
+<rect width="480" height="360" fill="#fff"/>
+<g font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',sans-serif" style="font-variant-numeric:tabular-nums">
+<text x="18" y="32.14" fill="#182f46" font-size="21" font-weight="690" text-anchor="start">看到入口，不该看到半成品</text>
+<text x="462" y="30.44" fill="#4f657a" font-size="16" font-weight="580" text-anchor="end">可见性示意</text>
+<path d="M18 48 L462 48" stroke="#bdccda" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="120" y="81.78" fill="#4f657a" font-size="17" font-weight="580" text-anchor="middle">写者一侧</text>
+<text x="361" y="81.78" fill="#4f657a" font-size="17" font-weight="580" text-anchor="middle">读者一侧</text>
+<rect x="24" y="102" width="182" height="46" rx="7" fill="#e5f0ff" stroke="#205996" stroke-width="1.6"/>
+<text x="115" y="131.12" fill="#205996" font-size="18" font-weight="630" text-anchor="middle">N 内容与 next</text>
+<path d="M115 149 L115 226" stroke="#205996" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M115 226 L110.764 218.059 L119.236 218.059 Z" stroke="#205996" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#205996"/>
+<rect x="24" y="227" width="182" height="46" rx="7" fill="#e5f0ff" stroke="#205996" stroke-width="1.6"/>
+<text x="115" y="256.12" fill="#205996" font-size="18" font-weight="630" text-anchor="middle">发布入口 N</text>
+<text x="156" y="191.44" fill="#205996" font-size="16" font-weight="580" text-anchor="middle">先于</text>
+<rect x="276" y="102" width="179" height="46" rx="7" fill="#f1f5f8" stroke="#4f657a" stroke-width="1.6"/>
+<text x="365.5" y="131.12" fill="#4f657a" font-size="18" font-weight="630" text-anchor="middle">还未取得 N</text>
+<text x="365" y="254.44" fill="#4f657a" font-size="16" font-weight="580" text-anchor="middle">等待读取入口</text>
+<rect x="15" y="306" width="450" height="41" rx="7" fill="#eef3f8" stroke="#182f46" stroke-width="1.6"/>
+<text x="240" y="332.62" fill="#182f46" font-size="18" font-weight="630" text-anchor="middle">正确：初始化先于发布</text>
+</g></svg>

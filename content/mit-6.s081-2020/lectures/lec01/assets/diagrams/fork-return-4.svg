@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 363" width="480" height="363" role="img" aria-labelledby="name desc">
+<title id="name">4 / 4　谁先运行都不改变这个结论</title><desc id="desc">父亲读 4，孩子读 5。可能交错的是输出字符，变量没有合并成一个；若改成共享的打开文件偏移，结论就不同。</desc>
+<rect width="480" height="363" fill="#fff"/>
+<g font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',sans-serif" style="font-variant-numeric:tabular-nums">
+<text x="18" y="32.14" fill="#182f46" font-size="21" font-weight="690" text-anchor="start">同一条返回点</text>
+<text x="462" y="30.44" fill="#4f657a" font-size="16" font-weight="580" text-anchor="end">父 PID 7</text>
+<path d="M18 48 L462 48" stroke="#bdccda" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<rect x="137" y="62" width="206" height="48" rx="7" fill="#e5f0ff" stroke="#205996" stroke-width="1.6"/>
+<text x="240" y="92.12" fill="#205996" font-size="18" font-weight="630" text-anchor="middle">原进程 · x = 4</text>
+<path d="M240 114 L240 132 L116 132 L116 154" stroke="#205996" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M116 154 L111.764 146.059 L120.236 146.059 Z" stroke="#205996" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#205996"/>
+<path d="M240 114 L240 132 L362 132 L362 154" stroke="#046e61" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M362 154 L357.764 146.059 L366.236 146.059 Z" stroke="#046e61" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#046e61"/>
+<rect x="18" y="160" width="197" height="54" rx="7" fill="#e5f0ff" stroke="#205996" stroke-width="1.6"/>
+<text x="116.5" y="193.12" fill="#205996" font-size="18" font-weight="630" text-anchor="middle">父：返回 19</text>
+<rect x="264" y="160" width="197" height="54" rx="7" fill="#def6eb" stroke="#046e61" stroke-width="1.6"/>
+<text x="362.5" y="193.12" fill="#046e61" font-size="18" font-weight="630" text-anchor="middle">子：返回 0</text>
+<path d="M116 219 L116 244" stroke="#205996" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M116 244 L111.764 236.059 L120.236 236.059 Z" stroke="#205996" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#205996"/>
+<path d="M362 219 L362 244" stroke="#046e61" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M362 244 L357.764 236.059 L366.236 236.059 Z" stroke="#046e61" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#046e61"/>
+<rect x="35" y="249" width="162" height="40" rx="7" fill="#e5f0ff" stroke="#205996" stroke-width="1.6"/>
+<text x="116" y="275.12" fill="#205996" font-size="18" font-weight="630" text-anchor="middle">x = 4</text>
+<rect x="281" y="249" width="162" height="40" rx="7" fill="#def6eb" stroke="#046e61" stroke-width="1.6"/>
+<text x="362" y="275.12" fill="#046e61" font-size="18" font-weight="630" text-anchor="middle">x = 5</text>
+<path d="M239 153 L239 288" stroke="#a52e3e" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="6 5"/>
+<path d="M231 236 L247 252" stroke="#a52e3e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M231 252 L247 236" stroke="#a52e3e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<rect x="15" y="309" width="450" height="41" rx="7" fill="#eef3f8" stroke="#182f46" stroke-width="1.6"/>
+<text x="240" y="335.62" fill="#182f46" font-size="18" font-weight="630" text-anchor="middle">写的是两份内存，不由先后决定</text>
+</g></svg>

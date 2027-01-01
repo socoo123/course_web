@@ -1,120 +1,373 @@
 ---
-source: 本讲完整英文 ASR、六张已查看课堂关键帧、2020 cow 实验原页与固定 xv6 基础源码
-video: "Lecture 12: Q&A #2 (COW lab) · 87:26"
-license: 自主中文学习笔记；视频未取得明确开放许可，不沿用课程网站 CC 许可
-status: 问题、机制、排错方法与自测已整理；无指定阅读；未全片听音、未运行实验
+source: Robert Morris，MIT 6.S081 Fall 2020 LEC 12 课堂、cow 起点 f7e8bfc 与官方实验页
+video: Lecture 12: Q&A #2 (COW lab) · 87:26
+license: 编者中文笔记与机制图；课堂实拍按授权用于个人非商业学习，xv6 软件许可见资料页。
+status: 核对课堂两次通过标志及后续故障重现；没有在本地评分。
 ---
 
-# 第 12 讲 · COW 难在保持语义，不只在推迟复制
+# 第 12 讲 · COW 排错：写缺页来了，为什么反而是好消息？
 
-这一讲最值得学的，不是一份最终补丁，而是怎样从**一个与预期不符的现象，走到可验证的原因**。同一个不完整的 COW 实现，先后表现为 fork 失败、写缺页、非法指令、启动 panic、内存耗尽、错误的文件描述符，以及非法用户指针导致内核 panic。它们并不是彼此无关的偶然故障。
+**PID 3，`scause=0xf`，`sepc=0x9da`，`stval=0x3f98`。翻开 `cowtest.asm`，对应指令是根本不写内存的 `auipc`。** 你会改异常处理程序，还是先换一本反汇编？
 
-## 1. 带着哪几个问题读这场答疑？
+先把这场答疑看成几次相互独立的实验。每次只改变一个条件，写下一个可以被下一条观测推翻的预测。最初的 `simple: fork() failed`、后来的非法指令、内存耗尽和 fd 9，甚至不属于同一版内核。以下六幅动画按课堂现象或另标的算例自绘，不是执行录像。
 
-| 核心问题 | 中文译稿定位 | 应当抓住的证据 |
+<style>
+.reading .katex-display {max-width:100%; overflow-x:auto; padding-block:.2em}
+.reading .katex-display > .katex {width:max-content; min-width:100%}
+.reading :not(pre) > code {overflow-wrap:anywhere}
+.rag-reel {margin:1.45em 0; padding:1.2em 0; border-block:1px solid rgb(var(--line)); scroll-margin-top:4.5rem; container-type:inline-size}
+.rag-toolbar {display:flex; align-items:center; flex-wrap:wrap; gap:.65rem; margin-bottom:1rem}
+.rag-toolbar strong {flex:1 1 12rem; text-wrap:balance}
+.rag-toolbar button[type=reset] {min-height:44px}
+.rag-controls,.rag-frames {display:grid; min-width:0}
+.rag-reel .figure-open:focus-visible {outline:2px solid rgb(var(--course)); outline-offset:4px}
+.rag-frames .study-figure > button > span {font-size:13px; line-height:1.5}
+.rag-frames .study-figure > button > span > span:first-child {overflow-wrap:anywhere}
+.rag-reel .rag-frames p {line-height:1.8; text-wrap:pretty}
+.rag-reel .rag-frames figure img {border-radius:10px}
+.rag-frames > div > p {align-self:center}
+.rag-controls > div,.rag-frames > div {grid-area:1/1; display:grid; align-items:center; min-width:0}
+.rag-controls > div {grid-template-columns:repeat(3,1fr); gap:.4rem}
+.rag-controls :is(label,button) {display:grid; place-items:center; position:relative; min-width:4.5rem; min-height:2.75rem; border:1px solid rgb(var(--line-strong)); border-radius:7px; font-size:14px; color:rgb(var(--ink)); font-weight:500}
+.rag-controls label:hover {background:rgb(var(--surface-2))}
+.rag-controls label.rag-action {background:rgb(var(--ink)); color:rgb(var(--bg)); border-color:transparent; font-weight:600}
+.rag-controls label.rag-action:hover {opacity:.88}
+.rag-controls button:disabled {opacity:.45}
+.rag-controls input {position:absolute; inset:0; width:100%; height:100%; margin:0; opacity:0; cursor:pointer}
+.rag-controls label:has(:focus-visible) {outline:2px solid rgb(var(--course)); outline-offset:2px}
+.rag-frames > div {grid-template-columns:54% minmax(0,1fr); gap:1.5rem}
+.reading .rag-frames .study-figure {margin:0}
+.reading .rag-frames .figure-open img {background:none; border:0}
+.rag-frames p strong {display:block; margin-bottom:.55em}
+@container (max-width:31rem) {
+.rag-controls {width:100%}
+.rag-frames > div {grid-template-columns:minmax(0,1fr); gap:.5rem; align-content:start}
+.reading .rag-frames p {margin:.5em 0}
+}
+/* 步进与暂停都定格在指定帧。继续时从这一帧开始，控件、图和解说共用时钟。 */
+.rag-reel :is(.rag-step,.rag-keys),.rag-reel:has(:checked) :is(.rag-overview,.rag-initial) {visibility:hidden}
+.rag-reel:not(:has(:checked)) button[type=reset] {visibility:hidden}
+.rag-reel:has([value^=hold]:checked) .rag-pause,.rag-reel:not(:has([value^=hold]:checked)) .rag-resume,
+.rag-reel:has([value=again]:checked) .rag-again,.rag-reel:not(:has([value=again]:checked)) .rag-repeat {display:none}
+@keyframes rag-run {from,to {visibility:visible}}
+@keyframes rag-again {from,to {visibility:visible}}
+@keyframes rag-still {from,to {visibility:visible}}
+.rag-reel:has([value=again]:checked) {--take:rag-again}
+.rag-reel:has([value^=hold]:checked) {--take:rag-still; --state:paused}
+.rag-reel:has([value$="-2"]:checked) {--from:5s}
+.rag-reel:has([value$="-3"]:checked) {--from:10s}
+.rag-reel:has([value$="-4"]:checked) {--from:15s}
+.rag-reel:has([value$="-5"]:checked) {--from:20s}
+.rag-reel:has([value$="-6"]:checked) {--from:25s}
+.rag-reel:has(:checked) :is(.rag-step,.rag-keys) {animation:var(--take,rag-run) 5s step-end calc(var(--at) - var(--from,0s)) var(--state,running)}
+.rag-reel:has(:checked) :is(.rag-step,.rag-keys):last-child {animation-fill-mode:forwards}
+.rag-reel:has(dialog[open]) :is(.rag-step,.rag-keys) {animation-play-state:paused}
+@media (prefers-reduced-motion:no-preference) {
+.rag-reel:has([value=start]:checked,[value^=run]:checked,[value=again]:checked,[value=repeat]:checked) .rag-frames .rag-step .figure-open img {animation:mit-read-frame 280ms cubic-bezier(.19,1,.22,1) calc(var(--at) - var(--from,0s)) both}
+@keyframes mit-read-frame {from {clip-path:inset(0 0 3% 0);opacity:.75} to {clip-path:inset(0);opacity:1}}
+}
+@media (prefers-reduced-motion:reduce) {.rag-reel .btn {transition:none}}
+.reading .rag-reel :is(.rag-frames,.rag-controls,.rag-toolbar) {overflow-wrap:anywhere}
+.rag-frames img {display:block;width:100%;height:auto}
+</style>
+
+## 1. 先给异常地址找对程序
+
+[06:00 原始 fork 的成本](#/c/mit-6.s081-2020/lec/lec12?v=draft&section=t0360) · [09:00 意外出现的 2](#/c/mit-6.s081-2020/lec/lec12?v=draft&section=t0540) · [15:00 两份反汇编](#/c/mit-6.s081-2020/lec/lec12?v=draft&section=t0900) · [18:00 写栈正是预期](#/c/mit-6.s081-2020/lec/lec12?v=draft&section=t1080)
+
+普通 `uvmcopy` 要为堆中每一页另分配并复制 4096 字节。`simple` 让父进程先占用超过物理内存一半的空间，复制到一半就会遇到容量限制；[资料页的 simpletest 算式](#/c/mit-6.s081-2020/lec/lec12?v=materials)给出精确下界。把子页表直接指向原页可以省掉复制，却也让两边都能写对方的数据。课堂第一版因此没拦住写，反而看到了非法指令。清掉双方写位后，再来看这次 `0xf`：
+
+<form class="rag-reel" id="which-binary" tabindex="-1" aria-labelledby="which-binary-title">
+<div class="rag-toolbar">
+<strong id="which-binary-title">scause 是写缺页，为什么 0x9da 处却不是写指令？</strong>
+<button type="reset" class="btn">全图</button>
+<div class="rag-controls">
+<div class="rag-initial"><button type="button" disabled>上一步</button><label class="rag-action rag-start"><input type="radio" name="seek" value="start" />播放</label><label><input type="radio" name="seek" value="hold-1" />下一步</label></div>
+<div class="rag-keys" style="--at:0s"><button type="button" disabled>上一步</button><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-1" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-1" />继续</label><label><input type="radio" name="seek" value="hold-2" />下一步</label></div>
+<div class="rag-keys" style="--at:5s"><label><input type="radio" name="seek" value="hold-1" />上一步</label><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-2" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-2" />继续</label><label><input type="radio" name="seek" value="hold-3" />下一步</label></div>
+<div class="rag-keys" style="--at:10s"><label><input type="radio" name="seek" value="hold-2" />上一步</label><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-3" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-3" />继续</label><label><input type="radio" name="seek" value="hold-4" />下一步</label></div>
+<div class="rag-keys" style="--at:15s"><label><input type="radio" name="seek" value="hold-3" />上一步</label><label class="rag-action rag-again"><input type="radio" name="seek" value="again" />重播</label><label class="rag-action rag-repeat"><input type="radio" name="seek" value="repeat" />重播</label><button type="button" disabled>下一步</button></div>
+</div>
+</div>
+<div class="rag-frames">
+<div class="rag-overview">
+<figure class="diagram" id="which-binary-full" title="全图 · 沿 fork 和 exec 分段"><img src="assets/diagrams/which-binary.svg" width="480" height="360" alt="实线是已到达的位置，虚线是尚未成功的 exec。只有当前映像中的反汇编才解释得了这次异常。" /></figure>
+<p><strong>沿 fork 和 exec 分段</strong>实线是已到达的位置，虚线是尚未成功的 exec。只有当前映像中的反汇编才解释得了这次异常。</p>
+</div>
+<div class="rag-step" style="--at:0s">
+<figure class="diagram" id="which-binary-1" title="1 / 4　先画进程分叉"><img src="assets/diagrams/which-binary-1.svg" width="480" height="360" alt="提示符属于 PID 2。它生出 PID 3，后者还要剖析命令、准备参数，才会执行目标程序。" /></figure>
+<p><strong>先画进程分叉</strong>提示符属于 PID 2。它生出 PID 3，后者还要剖析命令、准备参数，才会执行目标程序。</p>
+</div>
+<div class="rag-step" style="--at:5s">
+<figure class="diagram" id="which-binary-2" title="2 / 4　试着查错文件"><img src="assets/diagrams/which-binary-2.svg" width="480" height="360" alt="把 PID 3 当成 cowtest，查到 auipc。它计算寄存器值，解释不了 scause=0xf。" /></figure>
+<p><strong>试着查错文件</strong>把 PID 3 当成 cowtest，查到 auipc。它计算寄存器值，解释不了 scause=0xf。</p>
+</div>
+<div class="rag-step" style="--at:10s">
+<figure class="diagram" id="which-binary-3" title="3 / 4　退回到 shell"><img src="assets/diagrams/which-binary-3.svg" width="480" height="360" alt="同一条 sepc 在 sh.asm 中对应 sd。保存返回地址要写栈，正好碰到 fork 留下的写保护。" /></figure>
+<p><strong>退回到 shell</strong>同一条 sepc 在 sh.asm 中对应 sd。保存返回地址要写栈，正好碰到 fork 留下的写保护。</p>
+</div>
+<div class="rag-step" style="--at:15s">
+<figure class="diagram" id="which-binary-4" title="4 / 4　核算目标地址"><img src="assets/diagrams/which-binary-4.svg" width="480" height="360" alt="stval 是 0x3f98。若 sd 的位移是十进制 40，倒推当时 sp 应为 0x3f70，可以另查寄存器验证。" /></figure>
+<p><strong>核算目标地址</strong>stval 是 0x3f98。若 sd 的位移是十进制 40，倒推当时 sp 应为 0x3f70，可以另查寄存器验证。</p>
+</div>
+</div>
+</form>
+
+`sepc` 指向正在执行的指令；**本次** `stval` 指向要写的数据。十进制 40 是十六进制 `0x28`，所以 `0x3f98 − 0x28 = 0x3f70`。再把目标地址拆成页首 `0x3000` 和偏移 `0xf98`，就知道该查哪个虚页。这里的栈指针是倒推预测，不是课堂另打印的寄存器。重编译也可能改变指令地址，不能把 `0x9da` 当成永久断点。
+
+| 异常号（同步异常） | 含义 | 下一项证据 |
 |---|---|---|
-| 清掉写位后出现 fault，究竟算成功还是失败？ | 09:00–21:00 | `scause=0xf`；查对程序后，`0x9da` 确实是写栈的 `sd` |
-| 为什么改 fork 会让别的进程执行非法指令？ | 33:00–42:00 | 一个映射被撤销，不表示共享物理页已无人使用 |
-| 引用计数该在哪里增减？ | 42:00–63:00 | 分配、共享、退出/exec、COW 分裂和启动初始化各有不同角色 |
-| 错误 fd 为什么竟然是 COW 的 bug？ | 63:00–72:00 | `fileread` 没失败；更早的 pipe 写回污染了共享的 `fds` |
-| 为什么换一个辅助函数后内核突然 panic？ | 27:00–30:00、75:00–81:00 | `walkaddr` 与 `walk` 的输入契约不同 |
-| 教师不能马上解释的现象怎么办？ | 81:00–87:26 | 回到早期中间版本重现，查看 init 的 wait/fork 生命周期 |
+| `0xf` = 15 | store/AMO 页错误 | 此次是否真是 store？目标映射原来允许写吗？ |
+| `0x2` = 2 | 非法指令 | 取到的字节真与当前程序的 `.asm` 相同吗？ |
+| `0xc` = 12 | 取指页错误 | 指令所在 VA 的页表路径、有效位和执行权限还在吗？ |
 
-前置机制可查[第 8 讲课程资料 §4.6](#/c/mit-6.s081-2020/lec/lec08?v=materials)；trap 寄存器与返回路径见[第 6 讲课程资料](#/c/mit-6.s081-2020/lec/lec06?v=materials)。本讲不重复这些教材译文。
+不要把三者统一送去做 COW。寄存器保存与返回路径见[第 6 讲精读](#/c/mit-6.s081-2020/lec/lec06?v=materials)，页故障背景见[第 8 讲 §4.6](#/c/mit-6.s081-2020/lec/lec08?v=materials)。
 
-## 2. COW 要同时守住三条约定
+## 2. 如果只改 flags，父亲还可以改谁的数据？
 
-### 约定一：共享的是初始内容，不能共享未经允许的修改
+[12:00 写保护的两边](#/c/mit-6.s081-2020/lec/lec12?v=draft&section=t0720) · [21:00 无法修复的 fault](#/c/mit-6.s081-2020/lec/lec12?v=draft&section=t1260) · [27:00 只读页与地址上界](#/c/mit-6.s081-2020/lec/lec12?v=draft&section=t1620) · [30:00 改哪一项](#/c/mit-6.s081-2020/lec/lec12?v=draft&section=t1800)
 
-fork 的应用语义仍然是：父子初始内容相同，但各自修改普通内存不会改变对方。COW 只是把“立即复制”换成“先共享，必要时分裂”。因此，只把子页表指向父物理页是不够的。
+`fork` 的语义是初值相同、后续普通内存的修改互不可见。这里有三个不同的对象：父页表中的条目、用来构造子条目的局部变量、物理页中的字节。**清局部副本的 W 不会回写父 PTE**；别把“复制了 flags”读成“复制了内存”。
 
-必须让所有相关写入路径都遵循分裂规则：
+<form class="rag-reel" id="two-writers" tabindex="-1" aria-labelledby="two-writers-title">
+<div class="rag-toolbar">
+<strong id="two-writers-title">若只保护孩子，谁还可以绕过隔离？</strong>
+<button type="reset" class="btn">全图</button>
+<div class="rag-controls">
+<div class="rag-initial"><button type="button" disabled>上一步</button><label class="rag-action rag-start"><input type="radio" name="seek" value="start" />播放</label><label><input type="radio" name="seek" value="hold-1" />下一步</label></div>
+<div class="rag-keys" style="--at:0s"><button type="button" disabled>上一步</button><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-1" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-1" />继续</label><label><input type="radio" name="seek" value="hold-2" />下一步</label></div>
+<div class="rag-keys" style="--at:5s"><label><input type="radio" name="seek" value="hold-1" />上一步</label><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-2" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-2" />继续</label><label><input type="radio" name="seek" value="hold-3" />下一步</label></div>
+<div class="rag-keys" style="--at:10s"><label><input type="radio" name="seek" value="hold-2" />上一步</label><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-3" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-3" />继续</label><label><input type="radio" name="seek" value="hold-4" />下一步</label></div>
+<div class="rag-keys" style="--at:15s"><label><input type="radio" name="seek" value="hold-3" />上一步</label><label class="rag-action rag-again"><input type="radio" name="seek" value="again" />重播</label><label class="rag-action rag-repeat"><input type="radio" name="seek" value="repeat" />重播</label><button type="button" disabled>下一步</button></div>
+</div>
+</div>
+<div class="rag-frames">
+<div class="rag-overview">
+<figure class="diagram" id="two-writers-full" title="全图 · 把写权限标在边上"><img src="assets/diagrams/two-writers.svg" width="480" height="360" alt="图中同一虚页在父、子页表各有一项。复制发生在写者一边，另一边无需换页。" /></figure>
+<p><strong>把写权限标在边上</strong>图中同一虚页在父、子页表各有一项。复制发生在写者一边，另一边无需换页。</p>
+</div>
+<div class="rag-step" style="--at:0s">
+<figure class="diagram" id="two-writers-1" title="1 / 4　原来可以写"><img src="assets/diagrams/two-writers-1.svg" width="480" height="360" alt="选一个原本可写的普通用户页，先让父进程把这个位置写成 7。" /></figure>
+<p><strong>原来可以写</strong>选一个原本可写的普通用户页，先让父进程把这个位置写成 7。</p>
+</div>
+<div class="rag-step" style="--at:5s">
+<figure class="diagram" id="two-writers-2" title="2 / 4　两份映射共享 A"><img src="assets/diagrams/two-writers-2.svg" width="480" height="360" alt="只复制映射，不复制 4096 字节内容。若父项仍可写，父在此刻写 8，子也会读到 8。" /></figure>
+<p><strong>两份映射共享 A</strong>只复制映射，不复制 4096 字节内容。若父项仍可写，父在此刻写 8，子也会读到 8。</p>
+</div>
+<div class="rag-step" style="--at:10s">
+<figure class="diagram" id="two-writers-3" title="3 / 4　写 9 被拦下"><img src="assets/diagrams/two-writers-3.svg" width="480" height="360" alt="子执行用户态 store，硬件先报告写缺页。还要验证该页确实允许按 COW 语义写入。" /></figure>
+<p><strong>写 9 被拦下</strong>子执行用户态 store，硬件先报告写缺页。还要验证该页确实允许按 COW 语义写入。</p>
+</div>
+<div class="rag-step" style="--at:15s">
+<figure class="diagram" id="two-writers-4" title="4 / 4　改映射，再重试"><img src="assets/diagrams/two-writers-4.svg" width="480" height="360" alt="为子保留完整初值副本，改向 B，恢复应有写权限。重新执行 store 后，其他字节也仍符合 fork 的约定。" /></figure>
+<p><strong>改映射，再重试</strong>为子保留完整初值副本，改向 B，恢复应有写权限。重新执行 store 后，其他字节也仍符合 fork 的约定。</p>
+</div>
+</div>
+</form>
 
-- **父进程与子进程的用户态 store：**两边的共享映射都要受到写保护。只保护子进程，父进程仍能直接破坏子进程看到的内容。
-- **内核代用户写数据：**`copyout` 不能通过内核直接映射偷偷绕开 COW。必须先确保目标映射可按其语义写入，再执行复制。
+把一个写故障判成可恢复之前，依次问：地址范围对吗？走完页表了吗？叶项有效且用户可达吗？这张只读映射为什么应当变回可写？`PTE_V`、`PTE_U`、`PTE_W` 分别回答不同问题。栈保护页可有物理页却没有 U；本来就禁止写的代码页不能因为 W 为零而获准修改。实验页提示可用 RSW 软件位记录 COW，**提示不等于规定唯一编码**。课堂 [72:00 的简化判据](#/c/mit-6.s081-2020/lec/lec12?v=draft&section=t4320) 有版本背景：`cow` 起点的 `uvmalloc` 给普通新页 R/W/X/U，`uvmclear` 另撤保护页的 U；不能把所有系统的只读页都按此解释，更不能无条件给新页加 X。
 
-课堂 `file` 测试揭示第二点的后果：被污染的不一定是最后一次 `read` 的数据缓冲区，也可能是**更早由 pipe 写回的 fd 数组**。错误发生在 A 操作，直到 B 操作使用被污染的数据时才显现。详见译稿 63:00–72:00。
+恢复成功后应当重试造成错误的指令。`trap.c` 对 `ecall` 把保存的 PC 加 4，是因为系统调用已经替它完成工作；挪到 store 故障上就会跳过未完成的写入。还要让处理器看到新翻译：该分支的 `trampoline.S:userret` 在切回用户页表后有 `sfence.vma`。这是这个返回路径的事实，不是说改 PTE 在所有系统都自动刷新缓存。若真正的用户 COW 缺页无内存可分配，原题要求终止该进程，不能假装已经写入。
 
-### 约定二：放弃一个映射，不等于释放物理页
+## 3. 一次 exec，谁还在从旧页取指？
 
-把一个用户页的共享引用数记作 $r$，一个最小例子是：
+[33:00 暂缓释放旧页](#/c/mit-6.s081-2020/lec/lec12?v=draft&section=t1980) · [36:00 别的进程受损](#/c/mit-6.s081-2020/lec/lec12?v=draft&section=t2160) · [39:00 何时该查实际内存](#/c/mit-6.s081-2020/lec/lec12?v=draft&section=t2340)
 
-| 事件 | 旧物理页 | 新物理页 |
+写栈已经分裂成功，却又出现 `scause=2`。一个可检验的解释是：指令页并没有像栈页那样分裂，子进程却把它当独占页交还了分配器。沿一个物理页追，不沿一个 PID 追。
+
+<form class="rag-reel" id="exec-drops-one" tabindex="-1" aria-labelledby="exec-drops-one-title">
+<div class="rag-toolbar">
+<strong id="exec-drops-one-title">子进程成功 exec，为什么倒下的是父 shell？</strong>
+<button type="reset" class="btn">全图</button>
+<div class="rag-controls">
+<div class="rag-initial"><button type="button" disabled>上一步</button><label class="rag-action rag-start"><input type="radio" name="seek" value="start" />播放</label><label><input type="radio" name="seek" value="hold-1" />下一步</label></div>
+<div class="rag-keys" style="--at:0s"><button type="button" disabled>上一步</button><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-1" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-1" />继续</label><label><input type="radio" name="seek" value="hold-2" />下一步</label></div>
+<div class="rag-keys" style="--at:5s"><label><input type="radio" name="seek" value="hold-1" />上一步</label><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-2" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-2" />继续</label><label><input type="radio" name="seek" value="hold-3" />下一步</label></div>
+<div class="rag-keys" style="--at:10s"><label><input type="radio" name="seek" value="hold-2" />上一步</label><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-3" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-3" />继续</label><label><input type="radio" name="seek" value="hold-4" />下一步</label></div>
+<div class="rag-keys" style="--at:15s"><label><input type="radio" name="seek" value="hold-3" />上一步</label><label class="rag-action rag-again"><input type="radio" name="seek" value="again" />重播</label><label class="rag-action rag-repeat"><input type="radio" name="seek" value="repeat" />重播</label><button type="button" disabled>下一步</button></div>
+</div>
+</div>
+<div class="rag-frames">
+<div class="rag-overview">
+<figure class="diagram" id="exec-drops-one-full" title="全图 · 沿旧映像查悬空页"><img src="assets/diagrams/exec-drops-one.svg" width="480" height="360" alt="只画未发生过写入的指令页 A。子进程换映像，父进程并没有取消映射；此时连填垃圾也不能做。" /></figure>
+<p><strong>沿旧映像查悬空页</strong>只画未发生过写入的指令页 A。子进程换映像，父进程并没有取消映射；此时连填垃圾也不能做。</p>
+</div>
+<div class="rag-step" style="--at:0s">
+<figure class="diagram" id="exec-drops-one-1" title="1 / 4　先共享只读页"><img src="assets/diagrams/exec-drops-one-1.svg" width="480" height="360" alt="子写栈走过 COW，不等于指令页也分裂了。A 可能一直被父子共用。" /></figure>
+<p><strong>先共享只读页</strong>子写栈走过 COW，不等于指令页也分裂了。A 可能一直被父子共用。</p>
+</div>
+<div class="rag-step" style="--at:5s">
+<figure class="diagram" id="exec-drops-one-2" title="2 / 4　exec 成功才换树"><img src="assets/diagrams/exec-drops-one-2.svg" width="480" height="360" alt="新页表就绪后，子提交新映像并撤销旧页表。A 从两份所有权降到一份。" /></figure>
+<p><strong>exec 成功才换树</strong>新页表就绪后，子提交新映像并撤销旧页表。A 从两份所有权降到一份。</p>
+</div>
+<div class="rag-step" style="--at:10s">
+<figure class="diagram" id="exec-drops-one-3" title="3 / 4　反事实：仍按旧规则释放"><img src="assets/diagrams/exec-drops-one-3.svg" width="480" height="360" alt="若无条件按字节填 1 或把 A 分给别人，父下一次取指可能读到完全不同的字节。图中的 r 原本应为 1。" /></figure>
+<p><strong>反事实：仍按旧规则释放</strong>若无条件按字节填 1 或把 A 分给别人，父下一次取指可能读到完全不同的字节。图中的 r 原本应为 1。</p>
+</div>
+<div class="rag-step" style="--at:15s">
+<figure class="diagram" id="exec-drops-one-4" title="4 / 4　保留还在用的页"><img src="assets/diagrams/exec-drops-one-4.svg" width="480" height="360" alt="撤销子映射只该放弃它的那一份。即使父仍然只读，也有权继续取指。" /></figure>
+<p><strong>保留还在用的页</strong>撤销子映射只该放弃它的那一份。即使父仍然只读，也有权继续取指。</p>
+</div>
+</div>
+</form>
+
+`exec` 并非一开始就毁掉旧地址空间。`cow` 起点 `kernel/exec.c` 先用新页表装好映像和参数，成功后换入它、再销毁旧表；失败则处置尚未提交的新表。`exit` 也不等于用户页马上归还：2020 的末尾清理由 `wait → freeproc` 执行。这两种撤销映射都必须尊重其他进程的所有权。
+
+`.asm` 能描述原文件，不能证明正在运行的字节还相同。若怀疑误回收，应把该 PID 当时的映像、PTE 指出的 PA、内存里的指令字节与分配和回收时刻对应起来。踩坏的字节也可能碰巧仍是合法指令，晚得多才出错。课堂提出了可解释故障的生命周期错误，**没有逐字节证明每次非法指令的具体来源**。
+
+## 4. 如何既不提前释放，又不留下永远用不上的页？
+
+[42:00 按物理页记账](#/c/mit-6.s081-2020/lec/lec12?v=draft&section=t2520) · [48:00 分配与断言](#/c/mit-6.s081-2020/lec/lec12?v=draft&section=t2880) · [51:00 垃圾填充](#/c/mit-6.s081-2020/lec/lec12?v=draft&section=t3060) · [57:00 启动 panic](#/c/mit-6.s081-2020/lec/lec12?v=draft&section=t3420) · [60:00 three 第二轮](#/c/mit-6.s081-2020/lec/lec12?v=draft&section=t3600)
+
+设 A 最初只有父使用，r 为分配器记下的拥有份数。先忽略失败路径，用下面四个稳定时刻检查收支：
+
+| 事件 | A | 新页 B | 还能破坏哪页的内容？ |
+|---|---:|---:|---|
+| 父获得 A | 1 | — | 不能当空闲页处理 |
+| fork 共享 | 2 | — | 双方都不能就地写 A |
+| 子写后改指 B | 1 | 1 | 子可以按权限写 B，不能破坏 A |
+| 父放弃 A | 0 | 1 | 可以回收 A，不能回收 B |
+
+<form class="rag-reel" id="ghost-reference" tabindex="-1" aria-labelledby="ghost-reference-title">
+<div class="rag-toolbar">
+<strong id="ghost-reference-title">同一项遗漏为什么到下一轮 three 才暴露？</strong>
+<button type="reset" class="btn">全图</button>
+<div class="rag-controls">
+<div class="rag-initial"><button type="button" disabled>上一步</button><label class="rag-action rag-start"><input type="radio" name="seek" value="start" />播放</label><label><input type="radio" name="seek" value="hold-1" />下一步</label></div>
+<div class="rag-keys" style="--at:0s"><button type="button" disabled>上一步</button><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-1" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-1" />继续</label><label><input type="radio" name="seek" value="hold-2" />下一步</label></div>
+<div class="rag-keys" style="--at:5s"><label><input type="radio" name="seek" value="hold-1" />上一步</label><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-2" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-2" />继续</label><label><input type="radio" name="seek" value="hold-3" />下一步</label></div>
+<div class="rag-keys" style="--at:10s"><label><input type="radio" name="seek" value="hold-2" />上一步</label><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-3" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-3" />继续</label><label><input type="radio" name="seek" value="hold-4" />下一步</label></div>
+<div class="rag-keys" style="--at:15s"><label><input type="radio" name="seek" value="hold-3" />上一步</label><label class="rag-action rag-again"><input type="radio" name="seek" value="again" />重播</label><label class="rag-action rag-repeat"><input type="radio" name="seek" value="repeat" />重播</label><button type="button" disabled>下一步</button></div>
+</div>
+</div>
+<div class="rag-frames">
+<div class="rag-overview">
+<figure class="diagram" id="ghost-reference-full" title="全图 · 多出来的一份账"><img src="assets/diagrams/ghost-reference.svg" width="480" height="360" alt="只数稳定时刻的一个用户页。即使没有进程再能访问 A，只要计数为 1，分配器就不应把它拿走。" /></figure>
+<p><strong>多出来的一份账</strong>只数稳定时刻的一个用户页。即使没有进程再能访问 A，只要计数为 1，分配器就不应把它拿走。</p>
+</div>
+<div class="rag-step" style="--at:0s">
+<figure class="diagram" id="ghost-reference-1" title="1 / 4　起点正确"><img src="assets/diagrams/ghost-reference-1.svg" width="480" height="360" alt="共享后 A 的两条拥有关系和计数恰好相等。内核直接映射不算一份用户所有权。" /></figure>
+<p><strong>起点正确</strong>共享后 A 的两条拥有关系和计数恰好相等。内核直接映射不算一份用户所有权。</p>
+</div>
+<div class="rag-step" style="--at:5s">
+<figure class="diagram" id="ghost-reference-2" title="2 / 4　一次分裂漏减"><img src="assets/diagrams/ghost-reference-2.svg" width="480" height="360" alt="子已经得到新页，旧计数仍为 2。程序当前读到的内容甚至可能完全正确。" /></figure>
+<p><strong>一次分裂漏减</strong>子已经得到新页，旧计数仍为 2。程序当前读到的内容甚至可能完全正确。</p>
+</div>
+<div class="rag-step" style="--at:10s">
+<figure class="diagram" id="ghost-reference-3" title="3 / 4　父也离开"><img src="assets/diagrams/ghost-reference-3.svg" width="480" height="360" alt="父撤销映射后只减一次，A 变成不可达却不能分配的页。每轮留下的一批页挤占下一轮预算。" /></figure>
+<p><strong>父也离开</strong>父撤销映射后只减一次，A 变成不可达却不能分配的页。每轮留下的一批页挤占下一轮预算。</p>
+</div>
+<div class="rag-step" style="--at:15s">
+<figure class="diagram" id="ghost-reference-4" title="4 / 4　对照正确的结束状态"><img src="assets/diagrams/ghost-reference-4.svg" width="480" height="360" alt="重新按两次放弃各记一次，A 才回到空闲链表。这个小例子不预测机器恰好在哪一轮耗尽。" /></figure>
+<p><strong>对照正确的结束状态</strong>重新按两次放弃各记一次，A 才回到空闲链表。这个小例子不预测机器恰好在哪一轮耗尽。</p>
+</div>
+</div>
+</form>
+
+**账本的身份是物理页，不是 VA。** 同一个 VA 已在不同进程里指向 A、B 两页。课堂把账本放在分配器层，所以 `kalloc` 交出页时已经建立第一份，即便尚未装入用户 PTE；页表页、内核栈等也走此接口。内核长期的直接映射不是每页都再加一份需要释放的所有权。以 `pa / PGSIZE` 为下标时，要问最大下标是否真的容得下，不能把“有多少页”与“从零开始的物理页号范围”混用。
+
+**锁保护整次判断。** 两核各自读到 2、各自写回 1，会把两次放弃记成一次。反过来，在得知最后一份已消失之前先 `memset` 填垃圾，哪怕最后根本没入链表，别人的指令也已被破坏。课堂讨论了专锁和 `kmem.lock` 两种选择；要统一的是哪些操作受保护、何时可以转移页的所有权，见 [54:00](#/c/mit-6.s081-2020/lec/lec12?v=draft&section=t3240) 与[第 10 讲锁精读](#/c/mit-6.s081-2020/lec/lec10?v=materials)。
+
+**第一个合法调用者可能还没有执行过分配。** `kinit → freerange → kfree` 从内核末端向上取整，把页交给空闲链表；它没有先 `kalloc`。若把 `kfree` 改为“入口至少有一份、减至零才回收”，启动前就可能触发断言。应核对初始化为何满足新约定，而非删掉暴露问题的断言。同样追问：若 fork 只装好一半子页表就失败，会撤销哪一批已经建立的关系？
+
+## 5. 为什么 read 失败时，先别碰读缓冲区？
+
+[63:00 验证 −1 来自哪一层](#/c/mit-6.s081-2020/lec/lec12?v=draft&section=t3780) · [66:00 查到 fd 9](#/c/mit-6.s081-2020/lec/lec12?v=draft&section=t3960) · [69:00 pipe 更早的写回](#/c/mit-6.s081-2020/lec/lec12?v=draft&section=t4140)
+
+`filetest` 报告的第一件事只是 `read` 没拿到一个整数。它**没有**说是哪一个内核函数失败。每次加一条观测，看看哪条路径被排除：
+
+| 观测 | 排除了什么 | 还要查什么 |
 |---|---|---|
-| 父进程最初拥有页 | $r=1$ | 无 |
-| fork 让子进程也映射它 | $r=2$ | 无 |
-| 子进程写入，复制并改用新页 | $r=1$ | $r=1$ |
-| 父进程放弃旧映射 | $r=0$，可回收 | 仍由子进程拥有 |
+| 用户态返回 −1 | 不是简单的 0 字节或短读 | 哪一层产生负值？ |
+| 没有对应的 `fileread` 失败返回，另见正常的 4 | 不能把所有错误都归到读数据阶段 | `sys_read` 的参数检查 |
+| `argfd` 报 9，`NOFILE=16` | 不是负数，也不是索引越界 | 该进程的 `ofile[9]` 是否为空？ |
+| 早期子进程也看见 9 | 要解释整数的来历 | 追 `fds[0] ← pipe ← copyout` |
 
-这张表是机制推导，不是课堂新执行的一组测试。它说明：
+<form class="rag-reel" id="wrong-descriptor" tabindex="-1" aria-labelledby="wrong-descriptor-title">
+<div class="rag-toolbar">
+<strong id="wrong-descriptor-title">从 read = −1 倒追到上一次 pipe</strong>
+<button type="reset" class="btn">全图</button>
+<div class="rag-controls">
+<div class="rag-initial"><button type="button" disabled>上一步</button><label class="rag-action rag-start"><input type="radio" name="seek" value="start" />播放</label><label><input type="radio" name="seek" value="hold-1" />下一步</label></div>
+<div class="rag-keys" style="--at:0s"><button type="button" disabled>上一步</button><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-1" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-1" />继续</label><label><input type="radio" name="seek" value="hold-2" />下一步</label></div>
+<div class="rag-keys" style="--at:5s"><label><input type="radio" name="seek" value="hold-1" />上一步</label><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-2" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-2" />继续</label><label><input type="radio" name="seek" value="hold-3" />下一步</label></div>
+<div class="rag-keys" style="--at:10s"><label><input type="radio" name="seek" value="hold-2" />上一步</label><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-3" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-3" />继续</label><label><input type="radio" name="seek" value="hold-4" />下一步</label></div>
+<div class="rag-keys" style="--at:15s"><label><input type="radio" name="seek" value="hold-3" />上一步</label><label class="rag-action rag-again"><input type="radio" name="seek" value="again" />重播</label><label class="rag-action rag-repeat"><input type="radio" name="seek" value="repeat" />重播</label><button type="button" disabled>下一步</button></div>
+</div>
+</div>
+<div class="rag-frames">
+<div class="rag-overview">
+<figure class="diagram" id="wrong-descriptor-full" title="全图 · 两个同名的“描述符”"><img src="assets/diagrams/wrong-descriptor.svg" width="480" height="360" alt="父子可以共享同一打开文件对象，但每个进程有自己的槽表。用户数组只是两个整数，改整数不会安装新槽。" /></figure>
+<p><strong>两个同名的“描述符”</strong>父子可以共享同一打开文件对象，但每个进程有自己的槽表。用户数组只是两个整数，改整数不会安装新槽。</p>
+</div>
+<div class="rag-step" style="--at:0s">
+<figure class="diagram" id="wrong-descriptor-1" title="1 / 4　从槽 3 开始"><img src="assets/diagrams/wrong-descriptor-1.svg" width="480" height="360" alt="假设只有 0、1、2 已占用。第一次 pipe 装入 3、4，首个子 fork 时继承到这里。" /></figure>
+<p><strong>从槽 3 开始</strong>假设只有 0、1、2 已占用。第一次 pipe 装入 3、4，首个子 fork 时继承到这里。</p>
+</div>
+<div class="rag-step" style="--at:5s">
+<figure class="diagram" id="wrong-descriptor-2" title="2 / 4　第二次 pipe"><img src="assets/diagrams/wrong-descriptor-2.svg" width="480" height="360" alt="父下一对是 5、6。若内核错写仍共享的 fds 页，首个子也会读到 5、6，但它的内核表没有变。" /></figure>
+<p><strong>第二次 pipe</strong>父下一对是 5、6。若内核错写仍共享的 fds 页，首个子也会读到 5、6，但它的内核表没有变。</p>
+</div>
+<div class="rag-step" style="--at:10s">
+<figure class="diagram" id="wrong-descriptor-3" title="3 / 4　父连续完成四轮"><img src="assets/diagrams/wrong-descriptor-3.svg" width="480" height="360" alt="测试循环没有逐轮关闭父的管道。若早期子尚未读取数组，错误路径可以让它们读到最后的 9、10。" /></figure>
+<p><strong>父连续完成四轮</strong>测试循环没有逐轮关闭父的管道。若早期子尚未读取数组，错误路径可以让它们读到最后的 9、10。</p>
+</div>
+<div class="rag-step" style="--at:15s">
+<figure class="diagram" id="wrong-descriptor-4" title="4 / 4　进入参数检查"><img src="assets/diagrams/wrong-descriptor-4.svg" width="480" height="360" alt="首个子拿 9 读，argfd 发现这个槽为空。还没调用 fileread，便已返回 −1。" /></figure>
+<p><strong>进入参数检查</strong>首个子拿 9 读，argfd 发现这个槽为空。还没调用 fileread，便已返回 −1。</p>
+</div>
+</div>
+</form>
 
-1. **过早回收**会让别人的映射变成悬空引用，物理页内容可能被垃圾填充值或其他分配者覆盖。
-2. **只增加、不完整地减少**会泄漏；课堂 `three` 第二轮耗尽内存，就是 COW 分裂遗漏旧页减引用造成的。
-3. **计数是物理页层面的信息。** 同一个虚拟地址在不同进程中可以指向不同页，不能拿用户虚拟地址直接当全局物理页计数的身份。
+这是一种能解释重复 9 的交错，不是对现场“三败一成”的调度复原。判断先后时要给日志带 PID 和操作轮次，不能把别的进程返回的 4 当作失败进程也进过 `fileread` 的证据。更重要的是，`pipe` 安装文件对象和向用户数组写两个整数是两项操作。**内核还有一条绕过用户写保护的路径**：原 `copyout` 在用户页表查到 PA 后，通过内核可写的直接映射复制；CPU 此时不会再按用户 PTE 的 W 拦截这次写。
 
-还要注意计数的实现口径：课堂把计数放入整个物理页分配器，因此 `kalloc` 把页交给调用方时就设置初始引用，即使调用方还没把它放入用户页表。页表页、内核栈等分配器对象也会经过这套接口。不要机械地把每一时刻的计数都解释为“只数用户 PTE”，更不要把内核长期存在的直接映射也当成每页都多一个必须释放的用户引用。
+## 6. 通过 cowtest 后，怎样让坏参数只伤及调用者？
 
-### 约定三：新增的使用方式要满足旧函数的契约
+[75:00 旧 PA 与下一轮测试](#/c/mit-6.s081-2020/lec/lec12?v=draft&section=t4500) · [78:00 walk 的调用契约](#/c/mit-6.s081-2020/lec/lec12?v=draft&section=t4680) · [84:00 回到早期版本重现](#/c/mit-6.s081-2020/lec/lec12?v=draft&section=t5040)
 
-原 `kfree` 接受一页并把它回收到空闲链表。课堂把它改成“减引用，归零才回收”，就改变了所有调用者共同依赖的约定。
+即使分裂成功，之前保存的物理地址也不会自动变化。`copyout` 还可能面对不是当前进程活动表的目标，例如 `exec` 正在构造尚未提交的地址空间。判断依据应是这一次传入的目标页表，以及这一次实际写到的页。
 
-最容易漏的是启动过程：`freerange` 在没有先调用 `kalloc` 的情况下调用 `kfree`，本来就是分配器的特殊入口。新 `kfree` 却要求计数至少为 1，所以启动就 panic。修复不是删除断言，而是让初始化流程也满足新的记账规则。
+<form class="rag-reel" id="cross-page-write" tabindex="-1" aria-labelledby="cross-page-write-title">
+<div class="rag-toolbar">
+<strong id="cross-page-write-title">第一页已经分裂，为什么还可能写错第二页？</strong>
+<button type="reset" class="btn">全图</button>
+<div class="rag-controls">
+<div class="rag-initial"><button type="button" disabled>上一步</button><label class="rag-action rag-start"><input type="radio" name="seek" value="start" />播放</label><label><input type="radio" name="seek" value="hold-1" />下一步</label></div>
+<div class="rag-keys" style="--at:0s"><button type="button" disabled>上一步</button><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-1" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-1" />继续</label><label><input type="radio" name="seek" value="hold-2" />下一步</label></div>
+<div class="rag-keys" style="--at:5s"><label><input type="radio" name="seek" value="hold-1" />上一步</label><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-2" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-2" />继续</label><label><input type="radio" name="seek" value="hold-3" />下一步</label></div>
+<div class="rag-keys" style="--at:10s"><label><input type="radio" name="seek" value="hold-2" />上一步</label><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-3" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-3" />继续</label><label><input type="radio" name="seek" value="hold-4" />下一步</label></div>
+<div class="rag-keys" style="--at:15s"><label><input type="radio" name="seek" value="hold-3" />上一步</label><label class="rag-action rag-again"><input type="radio" name="seek" value="again" />重播</label><label class="rag-action rag-repeat"><input type="radio" name="seek" value="repeat" />重播</label><button type="button" disabled>下一步</button></div>
+</div>
+</div>
+<div class="rag-frames">
+<div class="rag-overview">
+<figure class="diagram" id="cross-page-write-full" title="全图 · 两段复制各有目的地"><img src="assets/diagrams/cross-page-write.svg" width="480" height="360" alt="横轴只放大交界的八个字节。设两页都是共享的 COW 页，实际物理页可以完全不相邻。" /></figure>
+<p><strong>两段复制各有目的地</strong>横轴只放大交界的八个字节。设两页都是共享的 COW 页，实际物理页可以完全不相邻。</p>
+</div>
+<div class="rag-step" style="--at:0s">
+<figure class="diagram" id="cross-page-write-1" title="1 / 4　先算能写多远"><img src="assets/diagrams/cross-page-write-1.svg" width="480" height="360" alt="0x4ffe 在页内偏移 4094。本轮上限是 4096 减 4094，只容纳 A、B。" /></figure>
+<p><strong>先算能写多远</strong>0x4ffe 在页内偏移 4094。本轮上限是 4096 减 4094，只容纳 A、B。</p>
+</div>
+<div class="rag-step" style="--at:5s">
+<figure class="diagram" id="cross-page-write-2" title="2 / 4　使用新翻译"><img src="assets/diagrams/cross-page-write-2.svg" width="480" height="360" alt="第一页可写以后，用新的页首物理地址加 4094。别把原来读出的旧 PA 留作写入目的地。" /></figure>
+<p><strong>使用新翻译</strong>第一页可写以后，用新的页首物理地址加 4094。别把原来读出的旧 PA 留作写入目的地。</p>
+</div>
+<div class="rag-step" style="--at:10s">
+<figure class="diagram" id="cross-page-write-3" title="3 / 4　换页时换问题"><img src="assets/diagrams/cross-page-write-3.svg" width="480" height="360" alt="旧翻译的危险在左侧用虚线标出。右侧 0x5000 指向另一共享页，不能从左页 PA 顺延。" /></figure>
+<p><strong>换页时换问题</strong>旧翻译的危险在左侧用虚线标出。右侧 0x5000 指向另一共享页，不能从左页 PA 顺延。</p>
+</div>
+<div class="rag-step" style="--at:15s">
+<figure class="diagram" id="cross-page-write-4" title="4 / 4　第二次检查"><img src="assets/diagrams/cross-page-write-4.svg" width="480" height="360" alt="对第二页也满足写入条件后，才能把 C、D 放到页首。这不是一次跨页写入的全有或全无保证。" /></figure>
+<p><strong>第二次检查</strong>对第二页也满足写入条件后，才能把 C、D 放到页首。这不是一次跨页写入的全有或全无保证。</p>
+</div>
+</div>
+</form>
 
-同理，从 `walkaddr` 改成 `walk` 不只是“得到更多信息”。前者会对过大的地址返回失败，后者在 `va >= MAXVA` 时 panic。使用更底层的接口，就要接过其调用前提。详见译稿 27:00–30:00、57:00–60:00、75:00–81:00。
+`walkaddr` 把超界、缺映射、无 V、无 U 转为失败，却不替调用者判断 COW。改用能看见 PTE 的 `walk` 后，要接管那些前提：它遇到 `va >= MAXVA` 会 panic。课堂在一个入口挡住了超大地址，又在另一个入口重犯；[资料页对照两枚原始测试指针](#/c/mit-6.s081-2020/lec/lec12?v=materials)。**普通坏指针导致复制失败，与合法的写时复制故障却耗尽内存，不是同一错误。**
 
-## 3. 一张 PTE 中的“只读”，不能回答所有问题
+最后回到 [81:00 下课后的追问](#/c/mit-6.s081-2020/lec/lec12?v=draft&section=t4860)。现场退回只有共享和写保护的早期版本：PID 3 写缺页、PID 2 非法指令，PID 1 却取指缺页。`user/init.c` 中 `wait` 回收孤儿后继续等，等到 shell 自身结束才跳回外层，再 fork 一个 shell。这给出 init 再次接触故障路径的机会，**不是对 PID 1 那次取指的完整因果证明**。不能把这一轮故意恢复的崩溃，说成后期版本又失败了。
 
-读 PTE 时，应分开问：
-
-1. 这个地址有没有映射，映射是否有效？
-2. 用户是否有权访问？
-3. 当前是否允许写？
-4. 不允许写，是因为 COW，还是本来就必须只读？
-
-前三问与 PTE 的存在性、V/U/W 位相关；第四问是页的语义。成熟系统可能需要额外的软件元数据。2020 COW 原页提示可用 PTE 的 RSW 位标记 COW，正是为了表达硬件权限位本身不直接表达的信息。
-
-课堂 72:00–75:00 使用了“有效用户页且没有 W，就按 COW 处理”的捷径。这与它使用的简化地址空间相关。固定基础快照的 `uvmalloc` 给用户页分配 R/W/X/U 权限，能帮助理解背景；但固定快照**不是录课工作树或实验分支**，也不能证明另一年份代码具备相同假设。
-
-同样，引用数与权限是不同维度：
-
-- 引用数为 1，不说明 PTE 已自动恢复 W。其他共享者离开后，剩下的只读映射可能还在。
-- 引用数大于 1，也不单独证明应该把某个映射变成可写。共享只读文本页未必允许修改。
-- 替换物理页时，应维护该映射本来的权限语义；课堂直接组合 R/W/X/U 的中间代码不能作为普遍的权限策略。
-
-这些是读懂课堂假设的边界，不是要求把本讲扩展成包含所有虚拟内存特性的系统。2020 原页明确要求从新鲜的 `cow` 分支开始，合并 lazy allocation 属于选做。
-
-## 4. 为什么引用计数的锁必须放在正确位置？
-
-设共享页计数为 2，两个核各放弃一次引用。如果两边都读到 2、各自计算 1、再写回 1，就丢失了一次减少。页已无人使用，计数却永远不是 0。这是共享的“读—改—写”操作需要同步的原因，和计算 `pa / PGSIZE` 本身无关。
-
-同时，**任何破坏页面内容的操作都必须等到最后引用消失以后**。旧 `kfree` 为排错填充垃圾的 `memset`，不是无害的日志；把它放在引用检查之前，即使最后没有真正入空闲链表，也已经损坏了其他进程的数据。
-
-课堂允许为计数单设一把锁，也允许用已有的 `kmem.lock`。关键是所有共享计数的访问遵循一致的同步和所有权规则。这里不重复锁教材，详见[第 10 讲课程资料](#/c/mit-6.s081-2020/lec/lec10?v=materials)；课堂具体提问在译稿 51:00–57:00。
-
-## 5. 从本讲提炼一套排错动作
-
-### 先写清“应该看到什么”，再读报错
-
-清除写位之后，合理预期是用户 store 触发 `scause=15`（十六进制 `f`）。实际若是 `scause=2`，就不能把它泛称为“又一次 page fault”然后进入 COW 复制逻辑：2 是非法指令，12（十六进制 `c`）才是取指缺页。
-
-把 `scause`、PID、`sepc`、`stval` 放在一起解释。`sepc` 是出问题的指令地址，`stval` 在这次写缺页里是目标地址；查哪一个 `.asm`，还取决于这个 PID 此刻是在 fork 后、exec 前，还是已经完成 exec。
-
-### 静态文件与运行中内存是两种证据
-
-第一次 `0x9da` 对不上 store，是查错了程序；切换 `sh.asm` 就能解释。后面的非法指令则可能来自内存已被踩坏，原文件的反汇编未必还对应 CPU 实际看到的字节。此时应查看实际内存，而不是强行用 `.asm` 解释一切。
-
-### 每次观测只回答一个明确问题
-
-`file` 排错链可以压缩为四个可检验的问题：
-
-1. `read` 到底返回多少？——打印发现是 -1。
-2. -1 来自 `fileread` 吗？——对应调用没走到那里，看到的正常值是 4。
-3. 哪个参数检查失败？——`argfd` 发现当前进程没有 fd 9。
-4. 9 从哪里来，为什么多个进程都看到它？——沿 `fds ← pipe ← copyout` 回溯，发现共享页被内核写回污染。
-
-这比一开始就根据测试名修改 `read` 更有解释力。课堂没有逐个证明所有并发进程的精确执行顺序；“三败一成”为何恰好这样，不能靠补写一个未经观测的调度故事来伪装确定性。
-
-## 6. 自测：判断机制，而不是背补丁
+## 自测：判断机制，而不是背补丁
 
 <details><summary>子进程清除了 PTE_W，父进程保留可写，共享页仍能正确实现 fork 吗？</summary>
 
@@ -158,17 +411,20 @@ PID 表示进程身份，不直接说明当前执行映像。shell 的子进程�
 
 </details>
 
-## 继续动手
+<details><summary>假设第二页没有 U 权限，第一段 AB 一定会回滚吗？</summary>
 
-按 [COW 实验说明](#/c/mit-6.s081-2020/lab/cow?v=zh)与[实验指导](#/c/mit-6.s081-2020/lab/cow?v=guide)安排实现和验收。把每次失败写成“预期—观察—假设—验证”的短记录；不要把课堂某一中间帧视为可直接提交的完整解答。
+不能这样推断。原始 `copyout` 在循环里逐段查表、逐段复制，后段返回失败不会撤销已完成的前段。若上层接口要求更强的原子性，必须另有保证。
 
-若要回看具体讨论，使用[本讲中文译稿](#/c/mit-6.s081-2020/lec/lec12?v=draft)的时间标题。本讲没有独立指定阅读，已有教材译文保留在所属讲次。
+</details>
 
-## 引用、版本与实际检查
+## 带着证据继续读
 
-- **V12：**Robert Morris，[Lecture 12 视频](https://www.youtube.com/watch?v=S8ZTJKzhQao)，2020-10-19，David Morejon 频道，87:26。已读完整英文自动字幕，实际查看六张关键帧；未逐句听音，未核查全片画面。
-- **S12：**[MIT 2020 官方课表](https://pdos.csail.mit.edu/6.S081/2020/schedule.html)的 LEC 12：Q&A labs，未列指定阅读。本站 `lecture-index.json` 与阅读归属表已核对。
-- **L12：**[2020 COW 实验原页](https://pdos.csail.mit.edu/6.S081/2020/labs/cow.html)，复用课程已抓取的 `sources/lab-cow.html/.txt` 与 manifest，核对基础分支、测试、计数、copyout、RSW 提示和选做边界。实验网页的署名许可不用于视频。
-- **C12：**[xv6 固定源码快照](https://github.com/mit-pdos/xv6-riscv/tree/e23d53f27f6e187732a92a2b4705639d1c260f05)，核对 `kernel/vm.c` 的 walk/walkaddr、uvmalloc、uvmcopy、copyout，`kalloc.c`，`exec.c`，`trap.c`，`sysfile.c` 的 argfd/sys_read/sys_pipe，以及 `user/init.c`。基础快照不含课堂新增的 cowfault/incref，不是录课工作树或实验答案。
-- 教材机制只跨讲链接，未新增教材翻译或原图。真实课堂截图只放中文译稿。
-- 未在本地运行 xv6、`cowtest`、`usertests` 或 `make grade`；课堂最终 usertests 完整成功输出未核实。状态、逐段证据和来源哈希见本讲 `status.json` 与 `sources/`。
+[原始测试选读](#/c/mit-6.s081-2020/lec/lec12?v=materials)把程序写了哪些位置、验证了哪些位置分开；[实验说明](#/c/mit-6.s081-2020/lab/cow?v=zh)与[实验指导](#/c/mit-6.s081-2020/lab/cow?v=guide)负责实现与验收要求。可以先写下一条预期、一个会推翻它的观测，再决定下一处断点。
+
+课堂终端留下了两个不同的结束标志：[76:48 的 `ALL COW TESTS PASSED`](#/c/mit-6.s081-2020/lec/lec12?v=draft&section=s4608) 对应专用测试，[80:15 的 `ALL TESTS PASSED`](#/c/mit-6.s081-2020/lec/lec12?v=draft&section=s4815) 对应通用测试。两帧之间，右侧 `copyout` 多了一道 `va0 >= MAXVA` 的检查。不能把两张图拼成同一版代码一次跑完的证明，也不要把左下角保留的旧 GDB 回溯当成左上角这轮测试又崩溃了。
+
+## 来源、版本与许可
+
+- Robert Morris，[Lecture 12: Q&A #2](https://www.youtube.com/watch?v=S8ZTJKzhQao)，2020-10-19。课堂细节据本讲译稿与留存资料整理，未重新核音；视频未明确开放许可。本页机制图与算例均为编者绘制，不是实测输出。
+- [MIT 2020 课表](https://pdos.csail.mit.edu/6.S081/2020/schedule.html)未列本讲指定阅读；[实验原页](https://pdos.csail.mit.edu/6.S081/2020/labs/cow.html)。核对 `xv6-labs-2020` 的 `cow` 起点 `f7e8bfc8393ac6e43ba2dd48e021ba68ce827d8b`，尤其 `vm.c`、`kalloc.c`、`exec.c`、`trap.c`、`trampoline.S`、`sysfile.c`、`proc.c`、`cowtest.c`、`init.c`。该起点与[教材核对树](https://github.com/mit-pdos/xv6-riscv/tree/e23d53f27f6e187732a92a2b4705639d1c260f05)都不是录课工作树；前者无课堂新增的 `cowfault`。
+- 两处完成标志来自课堂原片，不是本地复现或 `make grade` 成绩。本页没有运行 xv6、`cowtest`、`usertests` 或评分脚本。软件许可见本讲资料页。

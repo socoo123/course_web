@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 389" width="480" height="389" role="img" aria-labelledby="name desc">
+<title id="name">全图 · 先定位加一，再看两次快照</title><desc id="desc">左右两列是给定的两个新函数，实色块是计数点。图中只列与本问题有关的步骤，不能把这两个数当作成功字节数。</desc>
+<rect width="480" height="389" fill="#fff"/>
+<g font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',sans-serif" style="font-variant-numeric:tabular-nums">
+<text x="18" y="32.14" fill="#182f46" font-size="21" font-weight="690" text-anchor="start">从计数到快照</text>
+<text x="462" y="30.44" fill="#4f657a" font-size="16" font-weight="580" text-anchor="end">C = copyin，S = copyinstr</text>
+<path d="M18 48 L462 48" stroke="#bdccda" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="117" y="79.12" fill="#205996" font-size="18" font-weight="580" text-anchor="middle">C</text>
+<rect x="25" y="98" width="184" height="37" rx="7" fill="#e5f0ff" stroke="#205996" stroke-width="1.6"/>
+<text x="117" y="122.28" fill="#205996" font-size="17" font-weight="630" text-anchor="middle">检查范围</text>
+<path d="M117 136 L117 152" stroke="#205996" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M117 152 L112.764 144.059 L121.236 144.059 Z" stroke="#205996" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#205996"/>
+<rect x="25" y="154" width="184" height="37" rx="7" fill="#e5f0ff" stroke="#205996" stroke-width="1.6"/>
+<text x="117" y="178.28" fill="#205996" font-size="17" font-weight="630" text-anchor="middle">复制完成</text>
+<path d="M117 192 L117 208" stroke="#205996" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M117 208 L112.764 200.059 L121.236 200.059 Z" stroke="#205996" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#205996"/>
+<rect x="25" y="210" width="184" height="37" rx="7" fill="#205996" stroke="#205996" stroke-width="1.6"/>
+<text x="117" y="234.28" fill="#ffffff" font-size="17" font-weight="630" text-anchor="middle">加一</text>
+<text x="343" y="79.12" fill="#60419b" font-size="18" font-weight="580" text-anchor="middle">S</text>
+<rect x="251" y="98" width="184" height="37" rx="7" fill="#60419b" stroke="#60419b" stroke-width="1.6"/>
+<text x="343" y="122.28" fill="#ffffff" font-size="17" font-weight="630" text-anchor="middle">加一</text>
+<path d="M343 136 L343 152" stroke="#60419b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M343 152 L338.764 144.059 L347.236 144.059 Z" stroke="#60419b" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#60419b"/>
+<rect x="251" y="154" width="184" height="37" rx="7" fill="#f1eaff" stroke="#60419b" stroke-width="1.6"/>
+<text x="343" y="178.28" fill="#60419b" font-size="17" font-weight="630" text-anchor="middle">逐字节读</text>
+<path d="M343 192 L343 208" stroke="#60419b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M343 208 L338.764 200.059 L347.236 200.059 Z" stroke="#60419b" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#60419b"/>
+<rect x="251" y="210" width="184" height="37" rx="7" fill="#f1eaff" stroke="#60419b" stroke-width="1.6"/>
+<text x="343" y="234.28" fill="#60419b" font-size="17" font-weight="630" text-anchor="middle">见 NUL</text>
+<rect x="25" y="272" width="184" height="41" rx="7" fill="#def6eb" stroke="#046e61" stroke-width="1.6"/>
+<text x="117" y="298.28" fill="#046e61" font-size="17" font-weight="630" text-anchor="middle">快照一 · C₁，S₁</text>
+<path d="M210 293 L248 293" stroke="#046e61" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M248 293 L240.059 297.236 L240.059 288.764 Z" stroke="#046e61" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#046e61"/>
+<rect x="251" y="272" width="184" height="41" rx="7" fill="#def6eb" stroke="#046e61" stroke-width="1.6"/>
+<text x="343" y="298.28" fill="#046e61" font-size="17" font-weight="630" text-anchor="middle">快照二 · C₂，S₂</text>
+<rect x="15" y="335" width="450" height="41" rx="7" fill="#def6eb" stroke="#046e61" stroke-width="1.6"/>
+<text x="240" y="361.62" fill="#046e61" font-size="18" font-weight="630" text-anchor="middle">比较差值，不是测耗时或拷贝字节数</text>
+</g></svg>

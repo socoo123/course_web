@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 360" width="480" height="360" role="img" aria-labelledby="name desc">
+<title id="name">4 / 4　恢复忠实执行错误指令</title><desc id="desc">把 hi 所在的完整块拷进 inode 区。即使甲的原位置早已写完，旧头仍能破坏下一轮。</desc>
+<rect width="480" height="360" fill="#fff"/>
+<g font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',sans-serif" style="font-variant-numeric:tabular-nums">
+<text x="18" y="32.14" fill="#182f46" font-size="21" font-weight="690" text-anchor="start">错配旧头与新槽</text>
+<text x="462" y="30.44" fill="#4f657a" font-size="16" font-weight="580" text-anchor="end">重启误装</text>
+<path d="M18 48 L462 48" stroke="#bdccda" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<rect x="91" y="67" width="297" height="47" rx="7" fill="#60419b" stroke="#60419b" stroke-width="1.6"/>
+<text x="239.5" y="96.62" fill="#ffffff" font-size="18" font-weight="630" text-anchor="middle">块 2 · n = 1 · 目的 33</text>
+<path d="M240 115 L240 144" stroke="#60419b" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M240 144 L235.764 136.059 L244.236 136.059 Z" stroke="#60419b" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#60419b"/>
+<rect x="120" y="146" width="240" height="55" rx="7" fill="#a52e3e" stroke="#a52e3e" stroke-width="1.6"/>
+<text x="240" y="179.62" fill="#ffffff" font-size="18" font-weight="630" text-anchor="middle">槽 3 · 乙的内容 hi</text>
+<rect x="29" y="243" width="191" height="47" rx="7" fill="#fce8ea" stroke="#a52e3e" stroke-width="1.6"/>
+<text x="124.5" y="272.62" fill="#a52e3e" font-size="18" font-weight="630" text-anchor="middle">33 · inode 被破坏</text>
+<rect x="263" y="243" width="188" height="47" rx="7" fill="#f1f5f8" stroke="#4f657a" stroke-width="1.6"/>
+<text x="357" y="272.62" fill="#4f657a" font-size="18" font-weight="630" text-anchor="middle">595 · 旧内容</text>
+<path d="M187 203 L130 240" stroke="#a52e3e" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M130 240 L134.355 232.124 L138.967 239.229 Z" stroke="#a52e3e" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#a52e3e"/>
+<path d="M298 203 L352 240" stroke="#4f657a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="6 5"/>
+<path d="M352 240 L343.055 239.006 L347.843 232.017 Z" stroke="#4f657a" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#4f657a"/>
+<path d="M317 212 L333 228" stroke="#a52e3e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M317 228 L333 212" stroke="#a52e3e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<rect x="15" y="306" width="450" height="41" rx="7" fill="#fce8ea" stroke="#a52e3e" stroke-width="1.6"/>
+<text x="240" y="332.62" fill="#a52e3e" font-size="18" font-weight="630" text-anchor="middle">旧块号把新内容送错位置</text>
+</g></svg>

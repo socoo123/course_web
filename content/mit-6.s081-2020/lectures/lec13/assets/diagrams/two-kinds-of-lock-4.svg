@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 360" width="480" height="360" role="img" aria-labelledby="name desc">
+<title id="name">4 / 4　一个可能的赢家</title><desc id="desc">若 B 先重获内部锁且仍见空闲，它才能登记自己。acquiresleep 在返回前释放内部自旋锁。</desc>
+<rect width="480" height="360" fill="#fff"/>
+<g font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',sans-serif" style="font-variant-numeric:tabular-nums">
+<text x="18" y="32.14" fill="#182f46" font-size="21" font-weight="690" text-anchor="start">两种“拿着锁”</text>
+<text x="462" y="30.44" fill="#4f657a" font-size="16" font-weight="580" text-anchor="end">sleeplock.c</text>
+<path d="M18 48 L462 48" stroke="#bdccda" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<rect x="18" y="70" width="114" height="43" rx="7" fill="#e5f0ff" stroke="#205996" stroke-width="1.6"/>
+<text x="75" y="97.62" fill="#205996" font-size="18" font-weight="630" text-anchor="middle">线程 A</text>
+<rect x="348" y="70" width="114" height="43" rx="7" fill="#def6eb" stroke="#046e61" stroke-width="1.6"/>
+<text x="405" y="97.62" fill="#046e61" font-size="18" font-weight="630" text-anchor="middle">线程 B</text>
+<rect x="129" y="145" width="222" height="130" rx="7" fill="#f2f6fa" stroke="#bdccda" stroke-width="1.6"/>
+<text x="240" y="166.44" fill="#4f657a" font-size="16" font-weight="580" text-anchor="middle">睡眠锁对象 lk</text>
+<rect x="141" y="181" width="198" height="36" rx="7" fill="#def6eb" stroke="#046e61" stroke-width="1.6"/>
+<text x="240" y="205.12" fill="#046e61" font-size="18" font-weight="630" text-anchor="middle">locked = 1</text>
+<rect x="141" y="227" width="198" height="36" rx="7" fill="#fff0d9" stroke="#974a0b" stroke-width="1.6"/>
+<text x="240" y="250.44" fill="#974a0b" font-size="16" font-weight="630" text-anchor="middle">内部自旋锁 lk-&gt;lk</text>
+<path d="M405 113 L405 199 L340 199" stroke="#046e61" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M340 199 L347.941 194.764 L347.941 203.236 Z" stroke="#046e61" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#046e61"/>
+<path d="M441 114 L441 245 L341 245" stroke="#974a0b" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M341 245 L348.941 240.764 L348.941 249.236 Z" stroke="#974a0b" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#974a0b"/>
+<rect x="15" y="306" width="450" height="41" rx="7" fill="#eef3f8" stroke="#182f46" stroke-width="1.6"/>
+<text x="240" y="332.62" fill="#182f46" font-size="18" font-weight="630" text-anchor="middle">B 重查为闲，登记自己，随后放内部锁</text>
+</g></svg>

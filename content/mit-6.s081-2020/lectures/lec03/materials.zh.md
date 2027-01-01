@@ -1,10 +1,74 @@
 ---
 source: Russ Cox、Frans Kaashoek、Robert Morris，xv6 book rev1（2020-08-31），第 2 章，印刷页 21–28
 license: 教材 MIT 许可；版权与许可全文见页底
-status: 第 2 章导言、§2.1–2.8 全文中译，含全部图表及习题；已查看图 2.1–2.3 原页，源码差异另注
+status: rev1 第 2 章译文、图表和习题；另附启动与特权切换的源码伴读。
 ---
 
 # 第 2 章 · 操作系统的组织
+
+**读到“返回”时，先问返回给谁。** §2.5 的 `sret` 可以让一次系统调用结束，也能让一个从没跑过的程序第一次运行；§2.6 的 `mret` 甚至没有对应的那次先前调用。沿着“哪个状态由谁设定”去读，这些词就不再矛盾。
+
+以下保留 rev1 第 2 章译文、三幅原图表和原题。标作“编者精读”的段落、动画和核对题是另加的推导。课表指定代码中，`proc.h` 与 `defs.h` 用于识别状态和模块接口，`entry.S`、`main.c`、`user/initcode.S`、`user/init.c` 串起启动；`proc.c`、`exec.c` 要求略读。其他文件仅用于核查解释。
+
+<style>
+.reading .katex-display {max-width:100%; overflow-x:auto; padding-block:.2em}
+.reading .katex-display > .katex {width:max-content; min-width:100%}
+.reading :not(pre) > code {overflow-wrap:anywhere}
+.rag-reel {margin:1.45em 0; padding:1.2em 0; border-block:1px solid rgb(var(--line)); scroll-margin-top:4.5rem; container-type:inline-size}
+.rag-toolbar {display:flex; align-items:center; flex-wrap:wrap; gap:.65rem; margin-bottom:1rem}
+.rag-toolbar strong {flex:1 1 12rem; text-wrap:balance}
+.rag-toolbar button[type=reset] {min-height:44px}
+.rag-controls,.rag-frames {display:grid; min-width:0}
+.rag-reel .figure-open:focus-visible {outline:2px solid rgb(var(--course)); outline-offset:4px}
+.rag-frames .study-figure > button > span {font-size:13px; line-height:1.5}
+.rag-frames .study-figure > button > span > span:first-child {overflow-wrap:anywhere}
+.rag-reel .rag-frames p {line-height:1.8; text-wrap:pretty}
+.rag-reel .rag-frames figure img {border-radius:10px}
+.rag-frames > div > p {align-self:center}
+.rag-controls > div,.rag-frames > div {grid-area:1/1; display:grid; align-items:center; min-width:0}
+.rag-controls > div {grid-template-columns:repeat(3,1fr); gap:.4rem}
+.rag-controls :is(label,button) {display:grid; place-items:center; position:relative; min-width:4.5rem; min-height:2.75rem; border:1px solid rgb(var(--line-strong)); border-radius:7px; font-size:14px; color:rgb(var(--ink)); font-weight:500}
+.rag-controls label:hover {background:rgb(var(--surface-2))}
+.rag-controls label.rag-action {background:rgb(var(--ink)); color:rgb(var(--bg)); border-color:transparent; font-weight:600}
+.rag-controls label.rag-action:hover {opacity:.88}
+.rag-controls button:disabled {opacity:.45}
+.rag-controls input {position:absolute; inset:0; width:100%; height:100%; margin:0; opacity:0; cursor:pointer}
+.rag-controls label:has(:focus-visible) {outline:2px solid rgb(var(--course)); outline-offset:2px}
+.rag-frames > div {grid-template-columns:54% minmax(0,1fr); gap:1.5rem}
+.reading .rag-frames .study-figure {margin:0}
+.reading .rag-frames .figure-open img {background:none; border:0}
+.rag-frames p strong {display:block; margin-bottom:.55em}
+@container (max-width:31rem) {
+.rag-controls {width:100%}
+.rag-frames > div {grid-template-columns:minmax(0,1fr); gap:.5rem; align-content:start}
+.reading .rag-frames p {margin:.5em 0}
+}
+/* 步进与暂停都定格在指定帧。继续时从这一帧开始，控件、图和解说共用时钟。 */
+.rag-reel :is(.rag-step,.rag-keys),.rag-reel:has(:checked) :is(.rag-overview,.rag-initial) {visibility:hidden}
+.rag-reel:not(:has(:checked)) button[type=reset] {visibility:hidden}
+.rag-reel:has([value^=hold]:checked) .rag-pause,.rag-reel:not(:has([value^=hold]:checked)) .rag-resume,
+.rag-reel:has([value=again]:checked) .rag-again,.rag-reel:not(:has([value=again]:checked)) .rag-repeat {display:none}
+@keyframes rag-run {from,to {visibility:visible}}
+@keyframes rag-again {from,to {visibility:visible}}
+@keyframes rag-still {from,to {visibility:visible}}
+.rag-reel:has([value=again]:checked) {--take:rag-again}
+.rag-reel:has([value^=hold]:checked) {--take:rag-still; --state:paused}
+.rag-reel:has([value$="-2"]:checked) {--from:5s}
+.rag-reel:has([value$="-3"]:checked) {--from:10s}
+.rag-reel:has([value$="-4"]:checked) {--from:15s}
+.rag-reel:has([value$="-5"]:checked) {--from:20s}
+.rag-reel:has([value$="-6"]:checked) {--from:25s}
+.rag-reel:has(:checked) :is(.rag-step,.rag-keys) {animation:var(--take,rag-run) 5s step-end calc(var(--at) - var(--from,0s)) var(--state,running)}
+.rag-reel:has(:checked) :is(.rag-step,.rag-keys):last-child {animation-fill-mode:forwards}
+.rag-reel:has(dialog[open]) :is(.rag-step,.rag-keys) {animation-play-state:paused}
+@media (prefers-reduced-motion:no-preference) {
+.rag-reel:has([value=start]:checked,[value^=run]:checked,[value=again]:checked,[value=repeat]:checked) .rag-frames .rag-step .figure-open img {animation:mit-read-frame 280ms cubic-bezier(.19,1,.22,1) calc(var(--at) - var(--from,0s)) both}
+@keyframes mit-read-frame {from {clip-path:inset(0 0 3% 0);opacity:.75} to {clip-path:inset(0);opacity:1}}
+}
+@media (prefers-reduced-motion:reduce) {.rag-reel .btn {transition:none}}
+.reading .rag-reel :is(.rag-frames,.rag-controls,.rag-toolbar) {overflow-wrap:anywhere}
+.rag-frames img {display:block;width:100%;height:auto}
+</style>
 
 ## 第 2 章导言：复用、隔离与交互
 
@@ -35,6 +99,54 @@ Unix 进程之间的许多交互通过文件描述符完成。文件描述符不
 > 编者注：这里的“文件结束”指读到 EOF，不是 Unix 的异步 signal。结合第 1 章的管道语义，须等所有写端关闭且缓冲数据读完，后继进程的 `read` 才返回 0；若还有其他写端引用，不能仅由某一个进程退出推出已经 EOF。磁盘换出是对一般 Unix 实现的说明，初始 xv6 没有交换区机制。
 
 图 1.2 的系统调用接口经过精心设计，既方便程序员，又为强隔离提供实现条件。Unix 接口并不是抽象资源的唯一方式，但已经证明是一种非常好的方式。
+
+### 编者精读 · 一个失败事件为何还不够？
+
+印刷页 22 把上游失败和下游 EOF 连在了一起。先做个反向实验：把真正的写者拿掉，父进程忘关自己的写端。[06:00 课堂上 fork 继承的端点](#/c/mit-6.s081-2020/lec/lec03?v=draft&section=t0360)正是缺失的那一环。
+
+<form class="rag-reel" id="pipe-end" tabindex="-1" aria-labelledby="pipe-end-title">
+<div class="rag-toolbar">
+<strong id="pipe-end-title">精读 §2.1：上游失败是否等于下游立即读到 0？</strong>
+<button type="reset" class="btn">全图</button>
+<div class="rag-controls">
+<div class="rag-initial"><button type="button" disabled>上一步</button><label class="rag-action rag-start"><input type="radio" name="seek" value="start" />播放</label><label><input type="radio" name="seek" value="hold-1" />下一步</label></div>
+<div class="rag-keys" style="--at:0s"><button type="button" disabled>上一步</button><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-1" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-1" />继续</label><label><input type="radio" name="seek" value="hold-2" />下一步</label></div>
+<div class="rag-keys" style="--at:5s"><label><input type="radio" name="seek" value="hold-1" />上一步</label><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-2" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-2" />继续</label><label><input type="radio" name="seek" value="hold-3" />下一步</label></div>
+<div class="rag-keys" style="--at:10s"><label><input type="radio" name="seek" value="hold-2" />上一步</label><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-3" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-3" />继续</label><label><input type="radio" name="seek" value="hold-4" />下一步</label></div>
+<div class="rag-keys" style="--at:15s"><label><input type="radio" name="seek" value="hold-3" />上一步</label><label class="rag-action rag-again"><input type="radio" name="seek" value="again" />重播</label><label class="rag-action rag-repeat"><input type="radio" name="seek" value="repeat" />重播</label><button type="button" disabled>下一步</button></div>
+</div>
+</div>
+<div class="rag-frames">
+<div class="rag-overview">
+<figure class="diagram" id="pipe-end-full" title="全图 · 用两个字节检验原文的前提"><img src="assets/diagrams/pipe-end.svg" width="480" height="360" alt="假设读缓冲区有效、请求长度大于零，且没有其他错误。写端引用归零后，读端仍要先读完 x 和 y。" /></figure>
+<p><strong>用两个字节检验原文的前提</strong>假设读缓冲区有效、请求长度大于零，且没有其他错误。写端引用归零后，读端仍要先读完 x 和 y。</p>
+</div>
+<div class="rag-step" style="--at:0s">
+<figure class="diagram" id="pipe-end-1" title="1 / 4　fork 留下另一份写端"><img src="assets/diagrams/pipe-end-1.svg" width="480" height="360" alt="父进程和写进程各有一个描述符，指向同一个写端文件对象。管道里已有两个字节。" /></figure>
+<p><strong>fork 留下另一份写端</strong>父进程和写进程各有一个描述符，指向同一个写端文件对象。管道里已有两个字节。</p>
+</div>
+<div class="rag-step" style="--at:5s">
+<figure class="diagram" id="pipe-end-2" title="2 / 4　写进程退出"><img src="assets/diagrams/pipe-end-2.svg" width="480" height="360" alt="文件对象的引用从 2 减到 1。即使这时把数据全读走，再读也可能睡眠，因为父进程仍能写。" /></figure>
+<p><strong>写进程退出</strong>文件对象的引用从 2 减到 1。即使这时把数据全读走，再读也可能睡眠，因为父进程仍能写。</p>
+</div>
+<div class="rag-step" style="--at:10s">
+<figure class="diagram" id="pipe-end-3" title="3 / 4　父进程也关闭写端"><img src="assets/diagrams/pipe-end-3.svg" width="480" height="360" alt="最后一次 fileclose 才进入 pipeclose，清掉 writeopen 并唤醒读端。它不会丢掉缓冲中的字节。" /></figure>
+<p><strong>父进程也关闭写端</strong>最后一次 fileclose 才进入 pipeclose，清掉 writeopen 并唤醒读端。它不会丢掉缓冲中的字节。</p>
+</div>
+<div class="rag-step" style="--at:15s">
+<figure class="diagram" id="pipe-end-4" title="4 / 4　读完再读"><img src="assets/diagrams/pipe-end-4.svg" width="480" height="360" alt="假定一次请求能装下两个字节，这次返回 2；下一次发现管道为空且没有写端，才返回 0。" /></figure>
+<p><strong>读完再读</strong>假定一次请求能装下两个字节，这次返回 2；下一次发现管道为空且没有写端，才返回 0。</p>
+</div>
+</div>
+</form>
+
+**核对路径。** `kernel/file.c:58–78` 先减文件对象引用，计数未归零就返回。`kernel/pipe.c:59–69,103–126` 操作的却是管道的 `writeopen` 和 `nread/nwrite`。两个判断分属不同对象；不能从“某个进程没了”直接推出两者的值。例子假定 `read` 目标合法且未被打断，不把所有返回 0 的情形都解释成对端退出。
+
+<details><summary>如果写端引用已清零，但请求长度只有 1，接下来三次正常 read 的返回值呢？</summary>
+
+缓冲中还有 x、y；两次各取 1 字节，然后才返回 0。若把长度改成 0，就不能用这次的 0 证明缓冲区为空。
+
+</details>
 
 ## §2.2 用户模式、监管者模式与系统调用
 
@@ -106,6 +218,10 @@ xv6 的内核源码位于 `kernel/` 子目录。源码按大致的模块划分�
 | `virtio_disk.c` | 磁盘设备驱动。 |
 | `vm.c` | 管理页表与地址空间。 |
 
+### 编者精读 · 图 2.2 不是用户可调用函数表
+
+对照印刷页 25 与 `kernel/defs.h:99–109`：这里同时声明了 `userinit`、`wait`、`yield`、`swtch`。它们让不同内核文件能彼此调用。再翻 `kernel/syscall.c:108–130`，可见用户 `wait` 请求有对应分派项，`swtch` 却不是用户可直接发起的服务。判定入口要找实际的分派链，不能仅凭一个 C 声明。
+
 ## §2.5 进程概述
 
 与其他 Unix 操作系统一样，xv6 的隔离单位是**进程**。进程抽象防止一个进程破坏或窥探另一个进程的内存、CPU、文件描述符等，也防止进程破坏内核本身，进而颠覆内核的隔离机制。内核必须小心实现进程抽象，因为有缺陷或恶意的应用可能诱使内核或硬件做坏事，例如绕过隔离。实现进程所使用的机制包括用户／监管者模式标志、地址空间，以及线程的时间片调度。
@@ -138,6 +254,60 @@ xv6 内核为每个进程保存许多状态，集中在 `struct proc`（`kernel/
 
 > 编者说明：上面的阶段描述保留原书措辞，不是一份枚举常量表。固定 2020 快照的 `enum procstate` 为 `UNUSED, SLEEPING, RUNNABLE, RUNNING, ZOMBIE`。
 
+### 编者精读 · 两份寄存器记录各自承诺什么？
+
+印刷页 26–27 提到线程会暂停、恢复。假设上面那条管道暂时为空，写端还开着。读者在内核里睡着时，用户寄存器并不是唯一要保存的东西。
+
+<form class="rag-reel" id="sleep-resume" tabindex="-1" aria-labelledby="sleep-resume-title">
+<div class="rag-toolbar">
+<strong id="sleep-resume-title">精读 §2.5：同一次 read，为什么要保存两个 sp？</strong>
+<button type="reset" class="btn">全图</button>
+<div class="rag-controls">
+<div class="rag-initial"><button type="button" disabled>上一步</button><label class="rag-action rag-start"><input type="radio" name="seek" value="start" />播放</label><label><input type="radio" name="seek" value="hold-1" />下一步</label></div>
+<div class="rag-keys" style="--at:0s"><button type="button" disabled>上一步</button><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-1" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-1" />继续</label><label><input type="radio" name="seek" value="hold-2" />下一步</label></div>
+<div class="rag-keys" style="--at:5s"><label><input type="radio" name="seek" value="hold-1" />上一步</label><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-2" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-2" />继续</label><label><input type="radio" name="seek" value="hold-3" />下一步</label></div>
+<div class="rag-keys" style="--at:10s"><label><input type="radio" name="seek" value="hold-2" />上一步</label><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-3" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-3" />继续</label><label><input type="radio" name="seek" value="hold-4" />下一步</label></div>
+<div class="rag-keys" style="--at:15s"><label><input type="radio" name="seek" value="hold-3" />上一步</label><label class="rag-action rag-again"><input type="radio" name="seek" value="again" />重播</label><label class="rag-action rag-repeat"><input type="radio" name="seek" value="repeat" />重播</label><button type="button" disabled>下一步</button></div>
+</div>
+</div>
+<div class="rag-frames">
+<div class="rag-overview">
+<figure class="diagram" id="sleep-resume-full" title="全图 · 上下两行不能互换"><img src="assets/diagrams/sleep-resume.svg" width="480" height="360" alt="上行是陷入前的用户现场，下行是阻塞在内核时的调度现场。蓝、紫箭头表示保存，绿箭头表示以后恢复。" /></figure>
+<p><strong>上下两行不能互换</strong>上行是陷入前的用户现场，下行是阻塞在内核时的调度现场。蓝、紫箭头表示保存，绿箭头表示以后恢复。</p>
+</div>
+<div class="rag-step" style="--at:0s">
+<figure class="diagram" id="sleep-resume-1" title="1 / 4　调用之前"><img src="assets/diagrams/sleep-resume-1.svg" width="480" height="360" alt="用户线程正在用户栈上运行，sp 指向自己的活动帧。内核栈已经分配，但此刻并不承载用户的调用链。" /></figure>
+<p><strong>调用之前</strong>用户线程正在用户栈上运行，sp 指向自己的活动帧。内核栈已经分配，但此刻并不承载用户的调用链。</p>
+</div>
+<div class="rag-step" style="--at:5s">
+<figure class="diagram" id="sleep-resume-2" title="2 / 4　把用户寄存器留在 trapframe"><img src="assets/diagrams/sleep-resume-2.svg" width="480" height="360" alt="陷阱入口先存用户 sp，再从受保护的数据取内核栈顶。用户 PC 由 usertrap 从 sepc 取得。" /></figure>
+<p><strong>把用户寄存器留在 trapframe</strong>陷阱入口先存用户 sp，再从受保护的数据取内核栈顶。用户 PC 由 usertrap 从 sepc 取得。</p>
+</div>
+<div class="rag-step" style="--at:10s">
+<figure class="diagram" id="sleep-resume-3" title="3 / 4　空管道让 read 睡眠"><img src="assets/diagrams/sleep-resume-3.svg" width="480" height="360" alt="写端仍开着却无数据时，读者会睡眠。swtch 记录内核 sp 和 ra 等，调用链仍在内核栈中。" /></figure>
+<p><strong>空管道让 read 睡眠</strong>写端仍开着却无数据时，读者会睡眠。swtch 记录内核 sp 和 ra 等，调用链仍在内核栈中。</p>
+</div>
+<div class="rag-step" style="--at:15s">
+<figure class="diagram" id="sleep-resume-4" title="4 / 4　先接着读，再接着跑用户代码"><img src="assets/diagrams/sleep-resume-4.svg" width="480" height="360" alt="唤醒后还要被调度，才从内核续点恢复并复查条件。系统调用完成后，最后才借 trapframe 恢复用户寄存器。" /></figure>
+<p><strong>先接着读，再接着跑用户代码</strong>唤醒后还要被调度，才从内核续点恢复并复查条件。系统调用完成后，最后才借 trapframe 恢复用户寄存器。</p>
+</div>
+</div>
+</form>
+
+| 查阅位置 | 要填回的状态 | 它没做的事 |
+|---|---|---|
+| `proc.h:44–81`，`trampoline.S:29–68` | trapframe 的用户 `sp` 在偏移 48；偏移 8 则是准备好的 `kernel_sp` | 没有把用户栈整页复制到内核栈 |
+| `trap.c:50–67` | `epc` 取自 `sepc`；正常系统调用把它推进 4 字节，越过 `ecall` | 不能把所有陷阱都无条件加 4 |
+| `proc.h:2–19`，`swtch.S` | context 偏移 0、8 是内核 `ra`、`sp`，再后面是 `s0–s11` | 不负责恢复用户 PC |
+
+<details><summary>同样是偏移 8，context 和 trapframe 里的内容能否交换？</summary>
+
+不能。context.sp 是内核线程被切走那一刻的栈位置，可能已有多层活动帧；trapframe.kernel_sp 为下一次从用户态陷入准备的是这份内核栈的顶端。地址属于同一栈也不代表数值或用途相同。
+
+</details>
+
+回到[笔记中的单核时间线](#/c/mit-6.s081-2020/lec/lec03?v=notes&section=one-hart)：一次时钟中断和一次读阻塞都可能让执行切走；前者可以立即重新成为候选，后者还在等事件。
+
 ## §2.6 代码：启动 xv6 和第一个进程
 
 为了让 xv6 更具体，本节概述内核如何启动并运行第一个进程。后续章节会详细讨论这里出现的机制。
@@ -160,6 +330,49 @@ RISC-V 计算机上电后，先初始化自身，运行存储在只读存储器�
 
 内核完成 `exec` 后，返回用户空间，运行 `/init`。`init`（`user/init.c`）在需要时创建设备文件 console，再把它打开为文件描述符 0、1、2，随后在控制台上启动 shell。至此，系统运行起来了。
 
+### 编者精读 · 从一条加一指令，到第一次“返回”
+
+印刷页 27 的 `stack0 + 4096` 代入的是 0 号 hart。`kernel/entry.S:10` 旁注容易使人漏掉 `+1`；顺着第 11–16 行的 `csrr → addi → mul → add`，才能得到执行结果。
+
+<form class="rag-reel" id="hart-stacks" tabindex="-1" aria-labelledby="hart-stacks-title">
+<div class="rag-toolbar">
+<strong id="hart-stacks-title">精读 §2.6：同一个 _entry 为何不会共用一份栈？</strong>
+<button type="reset" class="btn">全图</button>
+<div class="rag-controls">
+<div class="rag-initial"><button type="button" disabled>上一步</button><label class="rag-action rag-start"><input type="radio" name="seek" value="start" />播放</label><label><input type="radio" name="seek" value="hold-1" />下一步</label></div>
+<div class="rag-keys" style="--at:0s"><button type="button" disabled>上一步</button><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-1" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-1" />继续</label><label><input type="radio" name="seek" value="hold-2" />下一步</label></div>
+<div class="rag-keys" style="--at:5s"><label><input type="radio" name="seek" value="hold-1" />上一步</label><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-2" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-2" />继续</label><label><input type="radio" name="seek" value="hold-3" />下一步</label></div>
+<div class="rag-keys" style="--at:10s"><label><input type="radio" name="seek" value="hold-2" />上一步</label><label class="rag-action rag-again"><input type="radio" name="seek" value="again" />重播</label><label class="rag-action rag-repeat"><input type="radio" name="seek" value="repeat" />重播</label><button type="button" disabled>下一步</button></div>
+</div>
+</div>
+<div class="rag-frames">
+<div class="rag-overview">
+<figure class="diagram" id="hart-stacks-full" title="全图 · 栈顶是排他上界"><img src="assets/diagrams/hart-stacks.svg" width="480" height="360" alt="图只画前两个 hart。两段大小相同，顶部各留出示意的活动帧；各自从自己的上边界向下用空间。" /></figure>
+<p><strong>栈顶是排他上界</strong>图只画前两个 hart。两段大小相同，顶部各留出示意的活动帧；各自从自己的上边界向下用空间。</p>
+</div>
+<div class="rag-step" style="--at:0s">
+<figure class="diagram" id="hart-stacks-1" title="1 / 3　把 hartid = 0 代入"><img src="assets/diagrams/hart-stacks-1.svg" width="480" height="360" alt="读取 mhartid 后还有一条加一。乘以 4096 得到第一个栈顶的偏移，绝不是把 sp 直接设成 S。" /></figure>
+<p><strong>把 hartid = 0 代入</strong>读取 mhartid 后还有一条加一。乘以 4096 得到第一个栈顶的偏移，绝不是把 sp 直接设成 S。</p>
+</div>
+<div class="rag-step" style="--at:5s">
+<figure class="diagram" id="hart-stacks-2" title="2 / 3　再把 hartid = 1 代入"><img src="assets/diagrams/hart-stacks-2.svg" width="480" height="360" alt="同一段指令算出第二个栈顶 S + 8192。它向下增长时使用的是第二个区间，不是第一段的尾部。" /></figure>
+<p><strong>再把 hartid = 1 代入</strong>同一段指令算出第二个栈顶 S + 8192。它向下增长时使用的是第二个区间，不是第一段的尾部。</p>
+</div>
+<div class="rag-step" style="--at:10s">
+<figure class="diagram" id="hart-stacks-3" title="3 / 3　各自建立第一帧"><img src="assets/diagrams/hart-stacks-3.svg" width="480" height="360" alt="假设两边都要 16 字节，则首个栈帧基址分别是 S + 4080 与 S + 8176。这是演算，不是 start 的反汇编尺寸。" /></figure>
+<p><strong>各自建立第一帧</strong>假设两边都要 16 字节，则首个栈帧基址分别是 S + 4080 与 S + 8176。这是演算，不是 start 的反汇编尺寸。</p>
+</div>
+</div>
+</form>
+
+启动时再分三次停笔，逐一找出“先写状态、后消费状态”的配对：
+
+1. `start.c:23–49` 设置 `MPP=S` 和 `mepc=main`，以 `mret` 使用它们。`main.c:13–44` 只有 0 号 hart 做全局初始化；其他 hart 等待 `started`，经屏障后分别启用分页和本核中断路径。不是每颗核都创建一个 init。
+2. `proc.c` 的 `allocproc` 设置 `context.ra=forkret`、`context.sp=kstack+PGSIZE`；调度器切入这个从未运行过的现场，`swtch` 的普通 `ret` 落到 `forkret`。首次文件系统初始化可能睡眠，故放在进程上下文中，而非直接塞进 `main`。
+3. `userinit` 另设 `trapframe.epc=0`、`trapframe.sp=4096`。`usertrapret` 选择 U 模式并写 `sepc`，跳板 `userret` 换页表、恢复寄存器、执行 `sret`。`0x1000` 是初始用户栈的排他上界，并不要求 `0x1000` 本身可写。
+
+**再看指定的两个用户文件。** `user/initcode.S:8–18` 在 `ecall` 后备有退出路径；成功替换后并不走这里。`user/init.c:19–50` 先取得控制台的 fd 0，随后两次 `dup(0)` 取得 1、2。父进程的 `wait` 也可能先回收别的孤儿进程，只有回来的是所等 shell 的 PID，才跳出内层循环重新启动它。对照 [69:00 启动入口](#/c/mit-6.s081-2020/lec/lec03?v=draft&section=t4140) 与 [75:00 第一次 exec](#/c/mit-6.s081-2020/lec/lec03?v=draft&section=t4500)。
+
 ## §2.7 真实世界
 
 现实中既有宏内核，也有微内核。许多 Unix 内核是宏内核。例如，Linux 采用宏内核，尽管一些操作系统功能，例如窗口系统，也作为用户级服务器运行。L4、Minix 和 QNX 等则组织成微内核与服务器，在嵌入式环境中得到广泛使用。
@@ -180,7 +393,19 @@ break *0x3ffffff10e
 
 > 编者注：这是原书给出的**具体构建地址**，保留以完整呈现习题。工具链或代码版本变化后，`sret` 的偏移可能不同；应按本机反汇编和 trampoline 映射核实，不能把这个地址当成所有版本都固定不变的 ABI。本次内容制作未运行该实验。
 
+### 编者核对 · 把固定断点拆成基址和偏移
+
+按 `memlayout.h:52`，`TRAMPOLINE = 2^38 − 4096 = 0x3ffffff000`。习题中的地址减去它得到 `0x10e`。这只是**原书那次构建的页内偏移**。另一个构建应从本次 `kernel.asm` 找到 `trampoline` 和末尾 `sret` 的链接地址并相减，再加回高地址映射的基址。先在该地址核对指令，再单步；不要把链接地址和当前 PC 所在的别名混用。
+
+<details><summary>第一次 sret 前，satp 已经指向用户表，是否说明当时已在 U 模式？</summary>
+
+没有。userret 在 S 模式下先切页表，靠同一高地址的 trampoline 继续执行；到 sret 才按 sstatus.SPP 和 sepc 切换特权级与 PC。页表选择和当前特权级是两项独立状态。
+
+</details>
+
 ## 来源、版本与许可
+
+- [Fall 2020 课表 · 9 月 14 日](https://pdos.csail.mit.edu/6.S081/2020/schedule.html)列出本讲指定文件；编者精读与分步图按 [2020 源码快照](https://github.com/mit-pdos/xv6-riscv/tree/e23d53f27f6e187732a92a2b4705639d1c260f05) 推导，不是课堂截图或本地运行结果。
 
 - Russ Cox、Frans Kaashoek、Robert Morris，[*xv6: a simple, Unix-like teaching operating system*，rev1，2020-08-31](https://pdos.csail.mit.edu/6.S081/2020/xv6/book-riscv-rev1.pdf)，第 2 章印刷页 21–28。以上是导言、全部八节、三幅图表和唯一一道习题的中文翻译；编者补充单独标明。
 - 图 2.1、2.2、2.3 分别从同版本 PDF 的第 24、25、26 页裁出；已查看原页与裁图。英语图注、标签和表格全部在正文译出。

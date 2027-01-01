@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 360" width="480" height="360" role="img" aria-labelledby="name desc">
+<title id="name">2 / 4　继承的是地址范围</title><desc id="desc">子进程起初还没执行测试读取。它必须能使用继承来的区间；这并不要求两边此刻有相同的物理页号。</desc>
+<rect width="480" height="360" fill="#fff"/>
+<g font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',sans-serif" style="font-variant-numeric:tabular-nums">
+<text x="18" y="32.14" fill="#182f46" font-size="21" font-weight="690" text-anchor="start">一份文件，两段地址，两代进程</text>
+<text x="462" y="30.44" fill="#4f657a" font-size="16" font-weight="580" text-anchor="end">fork_test</text>
+<path d="M18 48 L462 48" stroke="#bdccda" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="179" y="86.78" fill="#182f46" font-size="17" font-weight="580" text-anchor="middle">映射 p1</text>
+<text x="139" y="115.1" fill="#4f657a" font-size="15" font-weight="580" text-anchor="middle">页 0</text>
+<text x="219" y="115.1" fill="#4f657a" font-size="15" font-weight="580" text-anchor="middle">页 1</text>
+<text x="361" y="86.78" fill="#182f46" font-size="17" font-weight="580" text-anchor="middle">映射 p2</text>
+<text x="321" y="115.1" fill="#4f657a" font-size="15" font-weight="580" text-anchor="middle">页 0</text>
+<text x="401" y="115.1" fill="#4f657a" font-size="15" font-weight="580" text-anchor="middle">页 1</text>
+<text x="48" y="154.12" fill="#182f46" font-size="18" font-weight="580" text-anchor="middle">父</text>
+<rect x="102" y="128" width="74" height="40" rx="7" fill="#f1f5f8" stroke="#4f657a" stroke-width="1.6" stroke-dasharray="6 4"/>
+<text x="139" y="153.44" fill="#4f657a" font-size="16" font-weight="630" text-anchor="middle">未读</text>
+<rect x="182" y="128" width="74" height="40" rx="7" fill="#e5f0ff" stroke="#205996" stroke-width="1.6"/>
+<text x="219" y="153.44" fill="#205996" font-size="16" font-weight="630" text-anchor="middle">已读</text>
+<rect x="284" y="128" width="74" height="40" rx="7" fill="#f1f5f8" stroke="#4f657a" stroke-width="1.6" stroke-dasharray="6 4"/>
+<text x="321" y="153.44" fill="#4f657a" font-size="16" font-weight="630" text-anchor="middle">未读</text>
+<rect x="364" y="128" width="74" height="40" rx="7" fill="#f1f5f8" stroke="#4f657a" stroke-width="1.6" stroke-dasharray="6 4"/>
+<text x="401" y="153.44" fill="#4f657a" font-size="16" font-weight="630" text-anchor="middle">未读</text>
+<text x="48" y="245.12" fill="#182f46" font-size="18" font-weight="580" text-anchor="middle">子</text>
+<rect x="102" y="219" width="74" height="40" rx="7" fill="#f1f5f8" stroke="#4f657a" stroke-width="1.6" stroke-dasharray="6 4"/>
+<text x="139" y="244.44" fill="#4f657a" font-size="16" font-weight="630" text-anchor="middle">未读</text>
+<rect x="182" y="219" width="74" height="40" rx="7" fill="#f1f5f8" stroke="#4f657a" stroke-width="1.6" stroke-dasharray="6 4"/>
+<text x="219" y="244.44" fill="#4f657a" font-size="16" font-weight="630" text-anchor="middle">未读</text>
+<rect x="284" y="219" width="74" height="40" rx="7" fill="#f1f5f8" stroke="#4f657a" stroke-width="1.6" stroke-dasharray="6 4"/>
+<text x="321" y="244.44" fill="#4f657a" font-size="16" font-weight="630" text-anchor="middle">未读</text>
+<rect x="364" y="219" width="74" height="40" rx="7" fill="#f1f5f8" stroke="#4f657a" stroke-width="1.6" stroke-dasharray="6 4"/>
+<text x="401" y="244.44" fill="#4f657a" font-size="16" font-weight="630" text-anchor="middle">未读</text>
+<path d="M177 168 L177 218" stroke="#046e61" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M177 218 L172.764 210.059 L181.236 210.059 Z" stroke="#046e61" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#046e61"/>
+<path d="M359 168 L359 218" stroke="#046e61" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M359 218 L354.764 210.059 L363.236 210.059 Z" stroke="#046e61" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#046e61"/>
+<rect x="15" y="306" width="450" height="41" rx="7" fill="#eef3f8" stroke="#182f46" stroke-width="1.6"/>
+<text x="240" y="332.62" fill="#182f46" font-size="18" font-weight="630" text-anchor="middle">子继承两个范围，未读不等于不能读</text>
+</g></svg>

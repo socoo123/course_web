@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 510 395" width="510" height="395" role="img" aria-labelledby="name desc">
+<title id="name">4 / 4　才回用户空间</title><desc id="desc">PID 4 沿自己的 yield、usertrap 返回，最后由 sret 继续它自己的用户循环。PID 3 还在等以后的某次调度。</desc>
+<rect width="510" height="395" fill="#fff"/>
+<g font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',sans-serif" style="font-variant-numeric:tabular-nums">
+<text x="18" y="32.14" fill="#182f46" font-size="21" font-weight="690" text-anchor="start">同一颗 CPU，一次进程切换</text>
+<text x="492" y="30.44" fill="#4f657a" font-size="16" font-weight="580" text-anchor="end">课堂单核示例</text>
+<path d="M18 48 L492 48" stroke="#bdccda" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="79" y="81.46" fill="#205996" font-size="19" font-weight="580" text-anchor="middle">PID 3</text>
+<path d="M79 91 L79 311" stroke="#bdccda" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="6 5"/>
+<text x="255" y="81.46" fill="#60419b" font-size="19" font-weight="580" text-anchor="middle">调度器</text>
+<path d="M255 91 L255 311" stroke="#bdccda" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="6 5"/>
+<text x="431" y="81.46" fill="#046e61" font-size="19" font-weight="580" text-anchor="middle">PID 4</text>
+<path d="M431 91 L431 311" stroke="#bdccda" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="6 5"/>
+<rect x="23" y="99" width="111" height="40" rx="7" fill="#205996" stroke="#205996" stroke-width="1.6"/>
+<text x="78.5" y="125.12" fill="#ffffff" font-size="18" font-weight="630" text-anchor="middle">用户 0x62</text>
+<path d="M79 141 L79 170" stroke="#205996" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M79 170 L74.7644 162.059 L83.2356 162.059 Z" stroke="#205996" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#205996"/>
+<rect x="23" y="173" width="111" height="43" rx="7" fill="#e5f0ff" stroke="#205996" stroke-width="1.6"/>
+<text x="78.5" y="200.62" fill="#205996" font-size="18" font-weight="630" text-anchor="middle">sched</text>
+<text x="140" y="160.44" fill="#205996" font-size="16" font-weight="580" text-anchor="middle">trap</text>
+<path d="M136 194 L191 194" stroke="#60419b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M191 194 L183.059 198.236 L183.059 189.764 Z" stroke="#60419b" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#60419b"/>
+<rect x="194" y="173" width="122" height="43" rx="7" fill="#60419b" stroke="#60419b" stroke-width="1.6"/>
+<text x="255" y="200.62" fill="#ffffff" font-size="18" font-weight="630" text-anchor="middle">scheduler</text>
+<text x="204" y="150.78" fill="#60419b" font-size="17" font-weight="580" text-anchor="middle">① swtch</text>
+<path d="M318 194 L374 194" stroke="#046e61" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M374 194 L366.059 198.236 L366.059 189.764 Z" stroke="#046e61" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#046e61"/>
+<rect x="377" y="173" width="111" height="43" rx="7" fill="#def6eb" stroke="#046e61" stroke-width="1.6"/>
+<text x="432.5" y="200.62" fill="#046e61" font-size="18" font-weight="630" text-anchor="middle">sched</text>
+<text x="356" y="150.78" fill="#046e61" font-size="17" font-weight="580" text-anchor="middle">② swtch</text>
+<path d="M432 218 L432 263" stroke="#046e61" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M432 263 L427.764 255.059 L436.236 255.059 Z" stroke="#046e61" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#046e61"/>
+<rect x="377" y="266" width="111" height="40" rx="7" fill="#046e61" stroke="#046e61" stroke-width="1.6"/>
+<text x="432.5" y="292.12" fill="#ffffff" font-size="18" font-weight="630" text-anchor="middle">用户循环</text>
+<text x="376" y="248.44" fill="#046e61" font-size="16" font-weight="580" text-anchor="middle">sret</text>
+<text x="24" y="290.78" fill="#182f46" font-size="17" font-weight="580" text-anchor="start">PID 3 的 0x62 仍留在原处</text>
+<rect x="15" y="341" width="480" height="41" rx="7" fill="#f1eaff" stroke="#60419b" stroke-width="1.6"/>
+<text x="255" y="367.62" fill="#60419b" font-size="18" font-weight="630" text-anchor="middle">最后恢复的是 PID 4 自己的用户状态</text>
+</g></svg>

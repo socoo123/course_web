@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 373" width="480" height="373" role="img" aria-labelledby="name desc">
+<title id="name">全图 · 区分稳定状态和中间状态</title><desc id="desc">假设 old 原本是唯一名字。new 成功发布时只剩这个新名字。最后两步是同一交错的两个结局，不是先成功后撤销。</desc>
+<rect width="480" height="373" fill="#fff"/>
+<g font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',sans-serif" style="font-variant-numeric:tabular-nums">
+<text x="18" y="32.14" fill="#182f46" font-size="21" font-weight="690" text-anchor="start">link 的两种结局</text>
+<text x="462" y="30.44" fill="#4f657a" font-size="16" font-weight="580" text-anchor="end">普通文件，无其他名字</text>
+<path d="M18 48 L462 48" stroke="#bdccda" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<rect x="143" y="126" width="194" height="81" rx="7" fill="#def6eb" stroke="#046e61" stroke-width="1.6"/>
+<text x="240" y="161.62" fill="#046e61" font-size="18" font-weight="630" text-anchor="middle">原文件 inode</text>
+<text x="240" y="183.62" fill="#046e61" font-size="18" font-weight="630" text-anchor="middle">nlink = 1</text>
+<rect x="13" y="69" width="99" height="42" rx="7" fill="#f1f5f8" stroke="#4f657a" stroke-width="1.6"/>
+<text x="62.5" y="95.44" fill="#4f657a" font-size="16" font-weight="630" text-anchor="middle">old 已删</text>
+<path d="M114 114 L128 128" stroke="#a52e3e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M114 128 L128 114" stroke="#a52e3e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<rect x="366" y="69" width="99" height="42" rx="7" fill="#e5f0ff" stroke="#205996" stroke-width="1.6"/>
+<text x="415.5" y="96.12" fill="#205996" font-size="18" font-weight="630" text-anchor="middle">new</text>
+<path d="M367 113 L333 133" stroke="#205996" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M333 133 L337.697 125.323 L341.992 132.625 Z" stroke="#205996" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#205996"/>
+<path d="M24 235 L24 263 L449 263 L449 235" stroke="#182f46" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="240" y="292.78" fill="#182f46" font-size="17" font-weight="580" text-anchor="middle">中间曾经没有任何已发布的名字</text>
+<rect x="15" y="319" width="450" height="41" rx="7" fill="#eef3f8" stroke="#182f46" stroke-width="1.6"/>
+<text x="240" y="345.62" fill="#182f46" font-size="18" font-weight="630" text-anchor="middle">临时增加的 nlink 与持有的 ip 各有用途</text>
+</g></svg>

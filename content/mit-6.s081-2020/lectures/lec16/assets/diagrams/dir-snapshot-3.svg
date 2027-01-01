@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 360" width="480" height="360" role="img" aria-labelledby="name desc">
+<title id="name">3 / 4　T1 写快照，T2 写活动版本</title><desc id="desc">若改写最新缓存进 T1 的日志，恢复可能得到 g 的目录项，却没有 g 所需的已初始化 inode。</desc>
+<rect width="480" height="360" fill="#fff"/>
+<g font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',sans-serif" style="font-variant-numeric:tabular-nums">
+<text x="18" y="32.14" fill="#182f46" font-size="21" font-weight="690" text-anchor="start">目录块 d 的两个版本</text>
+<text x="462" y="30.44" fill="#4f657a" font-size="16" font-weight="580" text-anchor="end">各取所需</text>
+<path d="M18 48 L462 48" stroke="#bdccda" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="94" y="82.78" fill="#205996" font-size="17" font-weight="580" text-anchor="middle">旧事务 T1</text>
+<text x="385" y="82.78" fill="#046e61" font-size="17" font-weight="580" text-anchor="middle">新事务 T2</text>
+<rect x="24" y="98" width="140" height="40" rx="7" fill="#e5f0ff" stroke="#205996" stroke-width="1.6"/>
+<text x="94" y="124.12" fill="#205996" font-size="18" font-weight="630" text-anchor="middle">create d/f</text>
+<rect x="313" y="98" width="144" height="40" rx="7" fill="#def6eb" stroke="#046e61" stroke-width="1.6"/>
+<text x="385" y="124.12" fill="#046e61" font-size="18" font-weight="630" text-anchor="middle">create d/g</text>
+<rect x="20" y="174" width="170" height="46" rx="7" fill="#e5f0ff" stroke="#205996" stroke-width="1.6"/>
+<text x="105" y="203.12" fill="#205996" font-size="18" font-weight="630" text-anchor="middle">快照 [ f ]</text>
+<path d="M94 139 L94 171" stroke="#205996" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M94 171 L89.7644 163.059 L98.2356 163.059 Z" stroke="#205996" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#205996"/>
+<rect x="283" y="174" width="174" height="46" rx="7" fill="#def6eb" stroke="#046e61" stroke-width="1.6"/>
+<text x="370" y="203.12" fill="#046e61" font-size="18" font-weight="630" text-anchor="middle">活动 [ f, g ]</text>
+<path d="M383 139 L383 171" stroke="#046e61" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M383 171 L378.764 163.059 L387.236 163.059 Z" stroke="#046e61" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#046e61"/>
+<rect x="21" y="252" width="204" height="40" rx="7" fill="#60419b" stroke="#60419b" stroke-width="1.6"/>
+<text x="123" y="278.12" fill="#ffffff" font-size="18" font-weight="630" text-anchor="middle">T1 日志：[ f ]</text>
+<path d="M104 222 L104 249" stroke="#60419b" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M104 249 L99.7644 241.059 L108.236 241.059 Z" stroke="#60419b" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#60419b"/>
+<rect x="258" y="252" width="201" height="40" rx="7" fill="#f1f5f8" stroke="#4f657a" stroke-width="1.6" stroke-dasharray="6 4"/>
+<text x="358.5" y="278.12" fill="#4f657a" font-size="18" font-weight="630" text-anchor="middle">g 的 inode 未提交</text>
+<rect x="15" y="306" width="450" height="41" rx="7" fill="#eef3f8" stroke="#182f46" stroke-width="1.6"/>
+<text x="240" y="332.62" fill="#182f46" font-size="18" font-weight="630" text-anchor="middle">两个独立的字节版本</text>
+</g></svg>

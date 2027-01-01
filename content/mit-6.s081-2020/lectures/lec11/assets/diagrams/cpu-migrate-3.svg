@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 510 383" width="510" height="383" role="img" aria-labelledby="name desc">
+<title id="name">3 / 4　核 1 选中 P</title><desc id="desc">恢复后的 P 还是同一进程，内核 tp 却应为 1。若继续拿之前的 c 当本核，就会误读或误写核 0 的字段。</desc>
+<rect width="510" height="383" fill="#fff"/>
+<g font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',sans-serif" style="font-variant-numeric:tabular-nums">
+<text x="18" y="32.14" fill="#182f46" font-size="21" font-weight="690" text-anchor="start">迁移的是 P，不是 hart ID</text>
+<text x="492" y="30.44" fill="#4f657a" font-size="16" font-weight="580" text-anchor="end">两核 · 内核态</text>
+<path d="M18 48 L492 48" stroke="#bdccda" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="107" y="87.12" fill="#205996" font-size="18" font-weight="580" text-anchor="middle">核 0 · tp = 0</text>
+<rect x="23" y="106" width="168" height="75" rx="7" fill="#e5f0ff" stroke="#205996" stroke-width="1.6"/>
+<text x="107" y="138.62" fill="#205996" font-size="18" font-weight="630" text-anchor="middle">cpus[0]</text>
+<text x="107" y="160.62" fill="#205996" font-size="18" font-weight="630" text-anchor="middle">proc = 0</text>
+<text x="403" y="87.12" fill="#046e61" font-size="18" font-weight="580" text-anchor="middle">核 1 · tp = 1</text>
+<rect x="319" y="106" width="168" height="75" rx="7" fill="#046e61" stroke="#046e61" stroke-width="1.6"/>
+<text x="403" y="138.62" fill="#ffffff" font-size="18" font-weight="630" text-anchor="middle">cpus[1]</text>
+<text x="403" y="160.62" fill="#ffffff" font-size="18" font-weight="630" text-anchor="middle">proc = P</text>
+<path d="M403 184 L403 221 L278 221 L278 246" stroke="#046e61" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M278 246 L273.764 238.059 L282.236 238.059 Z" stroke="#046e61" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#046e61"/>
+<rect x="168" y="249" width="174" height="58" rx="7" fill="#182f46" stroke="#182f46" stroke-width="1.6"/>
+<text x="255" y="273.28" fill="#ffffff" font-size="17" font-weight="630" text-anchor="middle">struct proc</text>
+<text x="255" y="294.28" fill="#ffffff" font-size="17" font-weight="630" text-anchor="middle">进程 P</text>
+<text x="79" y="290.44" fill="#a52e3e" font-size="16" font-weight="580" text-anchor="middle">旧 c</text>
+<path d="M79 265 L79 184" stroke="#a52e3e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="6 5"/>
+<path d="M79 184 L83.2356 191.941 L74.7644 191.941 Z" stroke="#a52e3e" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#a52e3e"/>
+<path d="M72 232 L86 246" stroke="#a52e3e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M72 246 L86 232" stroke="#a52e3e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<rect x="15" y="329" width="480" height="41" rx="7" fill="#def6eb" stroke="#046e61" stroke-width="1.6"/>
+<text x="255" y="355.62" fill="#046e61" font-size="18" font-weight="630" text-anchor="middle">P 在核 1 恢复；旧 c 没有跟着变</text>
+</g></svg>

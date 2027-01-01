@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 380" width="480" height="380" role="img" aria-labelledby="name desc">
+<title id="name">4 / 4　顺次关闭两个 fd</title><desc id="desc">第一个 close 使打开对象少一份引用。最后一个 close 才放下 ip；没有其他持有者时可以截断、回收。</desc>
+<rect width="480" height="380" fill="#fff"/>
+<g font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',sans-serif" style="font-variant-numeric:tabular-nums">
+<text x="18" y="32.14" fill="#182f46" font-size="21" font-weight="690" text-anchor="start">名字和 fd 是两条路</text>
+<text x="462" y="30.44" fill="#4f657a" font-size="16" font-weight="580" text-anchor="end">普通文件 · 无其他持有者</text>
+<path d="M18 48 L462 48" stroke="#bdccda" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<rect x="276" y="134" width="177" height="95" rx="7" fill="#f1f5f8" stroke="#4f657a" stroke-width="1.6"/>
+<text x="364.5" y="176.62" fill="#4f657a" font-size="18" font-weight="630" text-anchor="middle">旧对象已回收</text>
+<text x="364.5" y="198.62" fill="#4f657a" font-size="18" font-weight="630" text-anchor="middle">槽可复用</text>
+<rect x="19" y="74" width="94" height="42" rx="7" fill="#f1f5f8" stroke="#4f657a" stroke-width="1.6"/>
+<text x="66" y="100.78" fill="#4f657a" font-size="17" font-weight="630" text-anchor="middle">空目录项</text>
+<rect x="19" y="175" width="176" height="51" rx="7" fill="#f1f5f8" stroke="#4f657a" stroke-width="1.6"/>
+<text x="107" y="206.62" fill="#4f657a" font-size="18" font-weight="630" text-anchor="middle">fd 3、4 已关闭</text>
+<path d="M198 200 L261 200" stroke="#4f657a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="6 5"/>
+<path d="M261 200 L253.059 204.236 L253.059 195.764 Z" stroke="#4f657a" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#4f657a"/>
+<path d="M228 192 L244 208" stroke="#a52e3e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M228 208 L244 192" stroke="#a52e3e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<rect x="15" y="326" width="450" height="41" rx="7" fill="#eef3f8" stroke="#182f46" stroke-width="1.6"/>
+<text x="240" y="352.62" fill="#182f46" font-size="18" font-weight="630" text-anchor="middle">最后一个文件引用放下，才轮到 iput</text>
+</g></svg>

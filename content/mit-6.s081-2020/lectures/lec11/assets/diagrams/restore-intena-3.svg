@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 516 391" width="516" height="391" role="img" aria-labelledby="name desc">
+<title id="name">3 / 4　另一颗核准备运行 P</title><desc id="desc">假设核 1 的调度器原先允许中断。它取得 P.lock 后，自己的 noff 为 1，intena 却是 1。这是调度器的旧状态。</desc>
+<rect width="516" height="391" fill="#fff"/>
+<g font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',sans-serif" style="font-variant-numeric:tabular-nums">
+<text x="18" y="32.14" fill="#182f46" font-size="21" font-weight="690" text-anchor="start">同一个 intena 字段，谁的旧值？</text>
+<text x="498" y="30.44" fill="#4f657a" font-size="16" font-weight="580" text-anchor="end">P 从核 0 迁到核 1</text>
+<path d="M18 48 L498 48" stroke="#bdccda" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="129" y="83.12" fill="#205996" font-size="18" font-weight="580" text-anchor="middle">核 0 · 让出</text>
+<text x="390" y="83.12" fill="#046e61" font-size="18" font-weight="580" text-anchor="middle">核 1 · 接回</text>
+<rect x="22" y="100" width="210" height="67" rx="7" fill="#e5f0ff" stroke="#205996" stroke-width="1.6"/>
+<text x="127" y="128.62" fill="#205996" font-size="18" font-weight="630" text-anchor="middle">noff = 1</text>
+<text x="127" y="150.62" fill="#205996" font-size="18" font-weight="630" text-anchor="middle">intena = 0</text>
+<rect x="149" y="217" width="219" height="55" rx="7" fill="#60419b" stroke="#60419b" stroke-width="1.6"/>
+<text x="258.5" y="250.62" fill="#ffffff" font-size="18" font-weight="630" text-anchor="middle">P 的局部值 = 0</text>
+<path d="M120 169 L120 244 L146 244" stroke="#60419b" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M146 244 L138.059 248.236 L138.059 239.764 Z" stroke="#60419b" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#60419b"/>
+<rect x="287" y="100" width="210" height="67" rx="7" fill="#def6eb" stroke="#046e61" stroke-width="1.6"/>
+<text x="392" y="128.62" fill="#046e61" font-size="18" font-weight="630" text-anchor="middle">noff = 1</text>
+<text x="392" y="150.62" fill="#046e61" font-size="18" font-weight="630" text-anchor="middle">intena = 1</text>
+<path d="M370 244 L405 244" stroke="#60419b" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="6 5"/>
+<path d="M398 237 L412 251" stroke="#a52e3e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M398 251 L412 237" stroke="#a52e3e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="411" y="296.44" fill="#4f657a" font-size="16" font-weight="580" text-anchor="middle">尚未恢复</text>
+<rect x="15" y="337" width="486" height="41" rx="7" fill="#def6eb" stroke="#046e61" stroke-width="1.6"/>
+<text x="258" y="363.62" fill="#046e61" font-size="18" font-weight="630" text-anchor="middle">核 1 从允许中断的调度循环进入临界区</text>
+</g></svg>

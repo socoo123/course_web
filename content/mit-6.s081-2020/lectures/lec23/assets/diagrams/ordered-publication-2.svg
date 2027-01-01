@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 360" width="480" height="360" role="img" aria-labelledby="name desc">
+<title id="name">2 / 4　合法地址也能指到半成品</title><desc id="desc">读者取得完整的地址，但它看到的 next 还没有按要求就绪。没有任何一位地址被撕裂，这个反例仍成立。</desc>
+<rect width="480" height="360" fill="#fff"/>
+<g font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',sans-serif" style="font-variant-numeric:tabular-nums">
+<text x="18" y="32.14" fill="#182f46" font-size="21" font-weight="690" text-anchor="start">看到入口，不该看到半成品</text>
+<text x="462" y="30.44" fill="#4f657a" font-size="16" font-weight="580" text-anchor="end">可见性示意</text>
+<path d="M18 48 L462 48" stroke="#bdccda" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="120" y="81.78" fill="#4f657a" font-size="17" font-weight="580" text-anchor="middle">写者一侧</text>
+<text x="361" y="81.78" fill="#4f657a" font-size="17" font-weight="580" text-anchor="middle">读者一侧</text>
+<rect x="24" y="104" width="182" height="45" rx="7" fill="#fce8ea" stroke="#a52e3e" stroke-width="1.6"/>
+<text x="115" y="132.62" fill="#a52e3e" font-size="18" font-weight="630" text-anchor="middle">入口已指向 N</text>
+<rect x="24" y="228" width="182" height="45" rx="7" fill="#f1f5f8" stroke="#4f657a" stroke-width="1.6"/>
+<text x="115" y="256.62" fill="#4f657a" font-size="18" font-weight="630" text-anchor="middle">N 的字段才可见</text>
+<path d="M115 150 L115 228" stroke="#a52e3e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="6 5"/>
+<path d="M115 228 L110.764 220.059 L119.236 220.059 Z" stroke="#a52e3e" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#a52e3e"/>
+<text x="149" y="194.1" fill="#a52e3e" font-size="15" font-weight="580" text-anchor="middle">过晚</text>
+<path d="M206 126 L272 126" stroke="#a52e3e" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M272 126 L264.059 130.236 L264.059 121.764 Z" stroke="#a52e3e" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#a52e3e"/>
+<rect x="272" y="104" width="182" height="45" rx="7" fill="#fce8ea" stroke="#a52e3e" stroke-width="1.6"/>
+<text x="363" y="132.62" fill="#a52e3e" font-size="18" font-weight="630" text-anchor="middle">取得 N</text>
+<path d="M363 150 L363 176" stroke="#a52e3e" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M363 176 L358.764 168.059 L367.236 168.059 Z" stroke="#a52e3e" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#a52e3e"/>
+<rect x="272" y="176" width="182" height="44" rx="7" fill="#a52e3e" stroke="#a52e3e" stroke-width="1.6"/>
+<text x="363" y="204.12" fill="#ffffff" font-size="18" font-weight="630" text-anchor="middle">读出未就绪字段</text>
+<rect x="15" y="306" width="450" height="41" rx="7" fill="#fce8ea" stroke="#a52e3e" stroke-width="1.6"/>
+<text x="240" y="332.62" fill="#a52e3e" font-size="18" font-weight="630" text-anchor="middle">地址无撕裂，依旧可能读到坏内容</text>
+</g></svg>

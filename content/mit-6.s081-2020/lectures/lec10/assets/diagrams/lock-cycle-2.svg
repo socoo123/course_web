@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 376" width="500" height="376" role="img" aria-labelledby="name desc">
+<title id="name">2 / 4　另一方从相反方向来</title><desc id="desc">乙先取得 B。当前没有谁在等待，但这次交错已经具备环的两个持有关系。</desc>
+<rect width="500" height="376" fill="#fff"/>
+<g font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',sans-serif" style="font-variant-numeric:tabular-nums">
+<text x="18" y="32.14" fill="#182f46" font-size="21" font-weight="690" text-anchor="start">资源等待图</text>
+<text x="482" y="30.44" fill="#4f657a" font-size="16" font-weight="580" text-anchor="end">锁 → 持有者，线程 → 所求锁</text>
+<path d="M18 48 L482 48" stroke="#bdccda" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<rect x="42" y="78" width="119" height="50" rx="7" fill="#e5f0ff" stroke="#205996" stroke-width="1.6"/>
+<text x="101.5" y="109.12" fill="#205996" font-size="18" font-weight="630" text-anchor="middle">锁 A</text>
+<rect x="42" y="241" width="119" height="50" rx="7" fill="#eef3f8" stroke="#182f46" stroke-width="1.6"/>
+<text x="101.5" y="272.12" fill="#182f46" font-size="18" font-weight="630" text-anchor="middle">线程 甲</text>
+<rect x="339" y="78" width="119" height="50" rx="7" fill="#def6eb" stroke="#046e61" stroke-width="1.6"/>
+<text x="398.5" y="109.12" fill="#046e61" font-size="18" font-weight="630" text-anchor="middle">锁 B</text>
+<rect x="339" y="241" width="119" height="50" rx="7" fill="#eef3f8" stroke="#182f46" stroke-width="1.6"/>
+<text x="398.5" y="272.12" fill="#182f46" font-size="18" font-weight="630" text-anchor="middle">线程 乙</text>
+<path d="M101 129 L101 238" stroke="#205996" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M101 238 L96.7644 230.059 L105.236 230.059 Z" stroke="#205996" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#205996"/>
+<path d="M399 129 L399 238" stroke="#046e61" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M399 238 L394.764 230.059 L403.236 230.059 Z" stroke="#046e61" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#046e61"/>
+<text x="247" y="192.78" fill="#4f657a" font-size="17" font-weight="580" text-anchor="middle">各占一把</text>
+<rect x="15" y="322" width="470" height="41" rx="7" fill="#def6eb" stroke="#046e61" stroke-width="1.6"/>
+<text x="250" y="348.62" fill="#046e61" font-size="18" font-weight="630" text-anchor="middle">乙反过来，先取了 B</text>
+</g></svg>

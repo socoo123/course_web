@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 379" width="480" height="379" role="img" aria-labelledby="name desc">
+<title id="name">4 / 4　把复杂工作交给正常线程</title><desc id="desc">示意一次可能的调度次序：原执行流先释放 L，驱动线程后来得到机会。关键是它不再阻止被打断者继续。</desc>
+<rect width="480" height="379" fill="#fff"/>
+<g font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',sans-serif" style="font-variant-numeric:tabular-nums">
+<text x="18" y="32.14" fill="#182f46" font-size="21" font-weight="690" text-anchor="start">设备到达时，谁拿着锁？</text>
+<text x="462" y="30.44" fill="#4f657a" font-size="16" font-weight="580" text-anchor="end">单核示意</text>
+<path d="M18 48 L462 48" stroke="#bdccda" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M118 74 L459 74" stroke="#4f657a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M459 74 L451.059 78.2356 L451.059 69.7644 Z" stroke="#4f657a" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#4f657a"/>
+<text x="213" y="66.1" fill="#974a0b" font-size="15" font-weight="580" text-anchor="middle">设备中断</text>
+<text x="100" y="127.78" fill="#182f46" font-size="17" font-weight="580" text-anchor="end">运行时</text>
+<path d="M111 122 L462 122" stroke="#bdccda" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="6 5"/>
+<text x="100" y="198.78" fill="#182f46" font-size="17" font-weight="580" text-anchor="end">中断入口</text>
+<path d="M111 193 L462 193" stroke="#bdccda" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="6 5"/>
+<text x="100" y="269.78" fill="#182f46" font-size="17" font-weight="580" text-anchor="end">驱动线程</text>
+<path d="M111 264 L462 264" stroke="#bdccda" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="6 5"/>
+<rect x="118" y="99" width="89" height="46" rx="7" fill="#205996" stroke="#205996" stroke-width="1.6"/>
+<text x="162.5" y="128.12" fill="#ffffff" font-size="18" font-weight="630" text-anchor="middle">持锁 L</text>
+<path d="M206 122 L211 122 L211 170" stroke="#974a0b" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M211 170 L206.764 162.059 L215.236 162.059 Z" stroke="#974a0b" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#974a0b"/>
+<rect x="178" y="170" width="92" height="46" rx="7" fill="#974a0b" stroke="#974a0b" stroke-width="1.6"/>
+<text x="224" y="199.12" fill="#ffffff" font-size="18" font-weight="630" text-anchor="middle">记事件</text>
+<path d="M270 193 L284 193 L284 145" stroke="#974a0b" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M284 145 L288.236 152.941 L279.764 152.941 Z" stroke="#974a0b" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#974a0b"/>
+<rect x="269" y="99" width="93" height="46" rx="7" fill="#205996" stroke="#205996" stroke-width="1.6"/>
+<text x="315.5" y="128.12" fill="#ffffff" font-size="18" font-weight="630" text-anchor="middle">释放 L</text>
+<path d="M226 216 L226 264 L335 264" stroke="#4f657a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="6 5"/>
+<path d="M335 264 L327.059 268.236 L327.059 259.764 Z" stroke="#4f657a" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#4f657a"/>
+<rect x="336" y="240" width="119" height="48" rx="7" fill="#046e61" stroke="#046e61" stroke-width="1.6"/>
+<text x="395.5" y="270.12" fill="#ffffff" font-size="18" font-weight="630" text-anchor="middle">再取 L</text>
+<path d="M362 122 L397 122 L397 240" stroke="#046e61" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M397 240 L392.764 232.059 L401.236 232.059 Z" stroke="#046e61" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#046e61"/>
+<rect x="15" y="325" width="450" height="41" rx="7" fill="#eef3f8" stroke="#182f46" stroke-width="1.6"/>
+<text x="240" y="351.62" fill="#182f46" font-size="18" font-weight="630" text-anchor="middle">此后按正常线程规则竞争锁、处理数据</text>
+</g></svg>

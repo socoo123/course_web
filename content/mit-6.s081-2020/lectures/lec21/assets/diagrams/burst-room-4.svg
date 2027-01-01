@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 360" width="480" height="360" role="img" aria-labelledby="name desc">
+<title id="name">4 / 4　继续输入</title><desc id="desc">第四毫秒末累计来了二十包，完成十二，缓存六，另两包无处可去。吞吐仍是每毫秒三包，尚不是活锁。</desc>
+<rect width="480" height="360" fill="#fff"/>
+<g font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',sans-serif" style="font-variant-numeric:tabular-nums">
+<text x="18" y="32.14" fill="#182f46" font-size="21" font-weight="690" text-anchor="start">一毫秒结一次账</text>
+<text x="462" y="30.44" fill="#4f657a" font-size="16" font-weight="580" text-anchor="end">抽象缓冲 · 6 个空位</text>
+<path d="M18 48 L462 48" stroke="#bdccda" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="20" y="86.78" fill="#205996" font-size="17" font-weight="580" text-anchor="start">新到</text>
+<text x="460" y="86.44" fill="#205996" font-size="16" font-weight="580" text-anchor="end">每毫秒 5 包</text>
+<rect x="140" y="67" width="31" height="26" rx="3" fill="#205996" stroke="#205996" stroke-width="1.6"/>
+<rect x="175" y="67" width="31" height="26" rx="3" fill="#205996" stroke="#205996" stroke-width="1.6"/>
+<rect x="210" y="67" width="31" height="26" rx="3" fill="#205996" stroke="#205996" stroke-width="1.6"/>
+<rect x="245" y="67" width="31" height="26" rx="3" fill="#205996" stroke="#205996" stroke-width="1.6"/>
+<rect x="280" y="67" width="31" height="26" rx="3" fill="#205996" stroke="#205996" stroke-width="1.6"/>
+<path d="M224 98 L224 132" stroke="#205996" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M224 132 L219.764 124.059 L228.236 124.059 Z" stroke="#205996" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#205996"/>
+<text x="20" y="159.78" fill="#182f46" font-size="17" font-weight="580" text-anchor="start">缓冲</text>
+<rect x="90" y="136" width="44" height="36" rx="3" fill="#046e61" stroke="#046e61" stroke-width="1.6"/>
+<rect x="140" y="136" width="44" height="36" rx="3" fill="#046e61" stroke="#046e61" stroke-width="1.6"/>
+<rect x="190" y="136" width="44" height="36" rx="3" fill="#046e61" stroke="#046e61" stroke-width="1.6"/>
+<rect x="240" y="136" width="44" height="36" rx="3" fill="#046e61" stroke="#046e61" stroke-width="1.6"/>
+<rect x="290" y="136" width="44" height="36" rx="3" fill="#046e61" stroke="#046e61" stroke-width="1.6"/>
+<rect x="340" y="136" width="44" height="36" rx="3" fill="#046e61" stroke="#046e61" stroke-width="1.6"/>
+<path d="M90 179 L384 179" stroke="#046e61" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="432" y="159.78" fill="#046e61" font-size="17" font-weight="580" text-anchor="middle">6 / 6</text>
+<path d="M224 181 L224 213" stroke="#046e61" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M224 213 L219.764 205.059 L228.236 205.059 Z" stroke="#046e61" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#046e61"/>
+<text x="20" y="238.78" fill="#046e61" font-size="17" font-weight="580" text-anchor="start">完成</text>
+<rect x="174" y="220" width="31" height="26" rx="3" fill="#046e61" stroke="#046e61" stroke-width="1.6"/>
+<rect x="209" y="220" width="31" height="26" rx="3" fill="#046e61" stroke="#046e61" stroke-width="1.6"/>
+<rect x="244" y="220" width="31" height="26" rx="3" fill="#046e61" stroke="#046e61" stroke-width="1.6"/>
+<text x="460" y="238.44" fill="#046e61" font-size="16" font-weight="580" text-anchor="end">每毫秒 3 包</text>
+<path d="M313 93 L324 109 L399 109" stroke="#a52e3e" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M399 109 L391.059 113.236 L391.059 104.764 Z" stroke="#a52e3e" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#a52e3e"/>
+<path d="M408 101 L424 117" stroke="#a52e3e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M408 117 L424 101" stroke="#a52e3e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="446" y="114.44" fill="#a52e3e" font-size="16" font-weight="580" text-anchor="middle">2</text>
+<text x="240" y="282.12" fill="#182f46" font-size="18" font-weight="580" text-anchor="middle">累计到达 20　完成 12　丢弃 2</text>
+<rect x="15" y="306" width="450" height="41" rx="7" fill="#fce8ea" stroke="#a52e3e" stroke-width="1.6"/>
+<text x="240" y="332.62" fill="#a52e3e" font-size="18" font-weight="630" text-anchor="middle">第 4 ms：满队列没法再多保留两包</text>
+</g></svg>

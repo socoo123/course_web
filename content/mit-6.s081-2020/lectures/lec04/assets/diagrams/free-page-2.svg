@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 360" width="480" height="360" role="img" aria-labelledby="name desc">
+<title id="name">2 / 4　释放 A，插在头部</title><desc id="desc">kfree 先把整页写成 01，然后才在锁内写入原链表头 B 的地址，最后把头改成 A。页头不再全是 01。</desc>
+<rect width="480" height="360" fill="#fff"/>
+<g font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',sans-serif" style="font-variant-numeric:tabular-nums">
+<text x="18" y="32.14" fill="#182f46" font-size="21" font-weight="690" text-anchor="start">空闲页自己保存 next</text>
+<text x="462" y="30.44" fill="#4f657a" font-size="16" font-weight="580" text-anchor="end">页内数据非等比</text>
+<path d="M18 48 L462 48" stroke="#bdccda" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<rect x="18" y="67" width="126" height="43" rx="7" fill="#eef3f8" stroke="#182f46" stroke-width="1.6"/>
+<text x="81" y="94.62" fill="#182f46" font-size="18" font-weight="630" text-anchor="middle">freelist</text>
+<rect x="19" y="147" width="125" height="132" rx="3" fill="#e5f0ff" stroke="#205996" stroke-width="1.6"/>
+<text x="81" y="219.12" fill="#205996" font-size="18" font-weight="580" text-anchor="middle">页 A</text>
+<rect x="19" y="147" width="125" height="36" rx="1" fill="#e5f0ff" stroke="#205996" stroke-width="1.6"/>
+<text x="81.5" y="170.44" fill="#205996" font-size="16" font-weight="580" text-anchor="middle">next = B</text>
+<path d="M144 165 L172 165" stroke="#205996" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M172 165 L164.059 169.236 L164.059 160.764 Z" stroke="#205996" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#205996"/>
+<text x="81" y="255.44" fill="#205996" font-size="16" font-weight="580" text-anchor="middle">01 …</text>
+<rect x="173" y="147" width="125" height="132" rx="3" fill="#e5f0ff" stroke="#205996" stroke-width="1.6"/>
+<text x="235" y="219.12" fill="#205996" font-size="18" font-weight="580" text-anchor="middle">页 B</text>
+<rect x="173" y="147" width="125" height="36" rx="1" fill="#e5f0ff" stroke="#205996" stroke-width="1.6"/>
+<text x="235.5" y="170.44" fill="#205996" font-size="16" font-weight="580" text-anchor="middle">next = C</text>
+<path d="M298 165 L326 165" stroke="#205996" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M326 165 L318.059 169.236 L318.059 160.764 Z" stroke="#205996" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#205996"/>
+<rect x="327" y="147" width="125" height="132" rx="3" fill="#e5f0ff" stroke="#205996" stroke-width="1.6"/>
+<text x="389" y="219.12" fill="#205996" font-size="18" font-weight="580" text-anchor="middle">页 C</text>
+<rect x="327" y="147" width="125" height="36" rx="1" fill="#e5f0ff" stroke="#205996" stroke-width="1.6"/>
+<text x="389.5" y="170.44" fill="#205996" font-size="16" font-weight="580" text-anchor="middle">next = 0</text>
+<path d="M80 110 L80 146" stroke="#205996" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M80 146 L75.7644 138.059 L84.2356 138.059 Z" stroke="#205996" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#205996"/>
+<rect x="15" y="306" width="450" height="41" rx="7" fill="#def6eb" stroke="#046e61" stroke-width="1.6"/>
+<text x="240" y="332.62" fill="#046e61" font-size="18" font-weight="630" text-anchor="middle">先填 01，再用页头存 B 的地址</text>
+</g></svg>

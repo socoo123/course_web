@@ -1,12 +1,14 @@
 ---
 source: MIT 6.S081 Fall 2020 · Lab page tables（2020 官方实验页）
 license: MIT 课程团队，CC BY 3.0 US；中文翻译与校注，许可链接见页底
-status: 三个任务、全部提示、两组问答和三项选做已译；通用提交步骤链接公共资料；未运行实验
+status: 2020 实验说明中译；按 pgtbl 分支 773d70b 校注。样例来自原题，未运行实验。
 ---
 
 # 页表实验
 
 本实验通过观察和修改页表，简化把数据从用户空间复制到内核空间的函数。
+
+> **编者导读**　请以 2020 年的三项任务为准。`vmprint` 是观测工具；第二项先改变页表的组织和切换；第三项才要求接入给定的新复制函数。分阶段排错见[实验指导](#/c/mit-6.s081-2020/lab/pgtbl?v=guide)，对照实际测试的选读见[第 7 讲资料](#/c/mit-6.s081-2020/lec/lec07?v=materials)。
 
 ## 开始之前
 
@@ -135,7 +137,7 @@ xv6 原本只有一张内核页表，在内核执行时使用。其直接映射�
 
 代价是用户进程的最大大小受内核最低所用虚拟地址限制。官方页指出，xv6 启动后这一地址是 PLIC 寄存器的 **`0x0c000000`**（原文写作 `0xC000000`）。参看 `kernel/vm.c` 的 `kvminit()`、`kernel/memlayout.h` 和教材图 3.4。必须修改 xv6，防止用户进程增长到越过 PLIC 地址的范围。
 
-> 编者校注：这是虚拟地址布局限制，不是 `PHYSTOP` 或 `MAXVA`。所有普通用户映射的地址都必须低于 PLIC；不要在 `0x0c000000` 本身建立用户页映射。固定教学参考快照另有 CLINT 映射，版本差异与核对办法见[实验指导](#/c/mit-6.s081-2020/lab/pgtbl?v=guide)「PLIC 上界与参考快照差异」。
+> 编者校注：这是虚拟地址布局限制，不是 `PHYSTOP` 或 `MAXVA`。所有普通用户映射的地址都必须低于 PLIC；不要在 `0x0c000000` 本身建立用户页映射。**2020 `pgtbl` 分支的初始 `kvminit()` 还映射了更低的 CLINT**（从 `0x02000000` 起，长 `0x10000`）。原文说的是启动后内核所需的最低地址，不等于初始全局表里最低的有效映射。分析见[实验指导](#/c/mit-6.s081-2020/lab/pgtbl?v=guide)。
 
 ### 官方提示
 
@@ -157,11 +159,13 @@ xv6 原本只有一张内核页表，在内核执行时使用。其直接映射�
 
 为什么 `copyin_new()` 的第三项检查 `srcva + len < srcva` 是必要的？给出一组 `srcva` 和 `len`：前两项检查都不成立（不会导致返回 -1），但第三项检查成立（从而返回 -1）。
 
-回答时应对照自己 **2020 `pgtbl` 实验分支**中的 `kernel/vmcopyin.c`，写清所用类型以及每项检查的结果。
+> 编者建议：对照 **2020 `pgtbl` 实验分支**的 `kernel/vmcopyin.c`，写清所用类型以及每项检查的结果。
 
 ## 验收与提交
 
-完成上述专用测试，并把本页两组问题的答案保存为 `answers-pgtbl.txt`；这是将官方通用文件名 `answers-lab-name.txt` 中的实验名替换为 `pgtbl`，不是额外的编程任务。
+完成上述专用测试，通过所有 `make grade` 检查，并把本页两组问题的回答写入 `answers-pgtbl.txt`，随代码一起提交。
+
+> 编者核对：`grade-lab-pgtbl` 明列 `answers-pgtbl.txt`；脚本做基本检查，内容由人工评阅。除了 `pte printout`，还有连续两次运行 `stats` 的 `count copyin`、各项 `usertests` 检查和 `time`。统计的判据和运行顺序见[实验指导](#/c/mit-6.s081-2020/lab/pgtbl?v=guide)。
 
 通用的 `make grade`、`time.txt`、Git 跟踪与提交、`make handin`、API key、未跟踪文件检查和 `make tarball` 备用提交流程，统一见[公共资料：实验的共同验收与提交步骤](#/c/mit-6.s081-2020)。该节也说明原课程提交网站的查询、下载功能及本地自学用法。
 
@@ -173,7 +177,7 @@ xv6 原本只有一张内核页表，在内核执行时使用。其直接映射�
 
 ## 来源、许可与覆盖状态
 
-- MIT 6.S081 课程团队，[Lab: page tables，Fall 2020](https://pdos.csail.mit.edu/6.S081/2020/labs/pgtbl.html)。本页为其中文翻译与明确标记的校注，采用课程网站的 [CC BY 3.0 US](https://creativecommons.org/licenses/by/3.0/us/) 署名许可。共享原页抓取于 2026-11-06；未取得 Last-Modified。
+- MIT 6.S081 课程团队，[Lab: page tables，Fall 2020](https://pdos.csail.mit.edu/6.S081/2020/labs/pgtbl.html)。据课程 `sources/lab-pgtbl.html` 翻译与校注，采用课程网站的 [CC BY 3.0 US](https://creativecommons.org/licenses/by/3.0/us/) 署名许可。
 - Russ Cox、Frans Kaashoek、Robert Morris，xv6 教材 rev1（2020-08-31），第 3 章；全文及教材 MIT 许可见 [LEC 4 课程资料](#/c/mit-6.s081-2020/lec/lec04?v=materials)，本页不重复翻译。
 - 全部三项任务、提示、样例、两组问题和三项选做均已覆盖；官方页「Submit the lab」「Time spent」「Submit」及末尾提交提醒转入公共资料，具体范围见 `sources/coverage.json`。
-- 辅助核对使用 `mit-pdos/xv6-riscv` 提交 `e23d53f27f6e187732a92a2b4705639d1c260f05`，不是 `xv6-labs-2020` 的 `pgtbl` 分支。参考快照中没有 `vmcopyin.c`，未获取或逐行核验该实验专用实现及评分器。未运行 xv6、`usertests` 或 `make grade`。
+- 校注依据：`git://g.csail.mit.edu/xv6-labs-2020` 的 `pgtbl`，`773d70bb9c12e6e39932fce95228ced8b0fd58df`，包括 `kernel/vm.c`、`kernel/memlayout.h`、`kernel/vmcopyin.c`、`user/usertests.c`、`grade-lab-pgtbl` 和 `gradelib.py`。xv6 源码版权归 Frans Kaashoek、Robert Morris、Russ Cox 与 MIT，按仓库 `LICENSE`（MIT）授权。未运行 xv6、`usertests`、评分或提交命令。

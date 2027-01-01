@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 387" width="480" height="387" role="img" aria-labelledby="name desc">
+<title id="name">4 / 4　重试写入 6</title><desc id="desc">B 的第 8 字节变为 6，其余字节仍是零。A 和 C 不变；此后 B 页内其他普通合法写入不必每次都陷入。</desc>
+<rect width="480" height="387" fill="#fff"/>
+<g font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',sans-serif" style="font-variant-numeric:tabular-nums">
+<text x="18" y="32.14" fill="#182f46" font-size="21" font-weight="690" text-anchor="start">一页零服务多个虚拟页</text>
+<text x="462" y="30.44" fill="#4f657a" font-size="16" font-weight="580" text-anchor="end">只观察同一偏移</text>
+<path d="M18 48 L462 48" stroke="#bdccda" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<rect x="21" y="88" width="135" height="55" rx="7" fill="#e5f0ff" stroke="#205996" stroke-width="1.6"/>
+<text x="88.5" y="121.62" fill="#205996" font-size="18" font-weight="630" text-anchor="middle">A · R</text>
+<rect x="172" y="88" width="135" height="55" rx="7" fill="#f1eaff" stroke="#60419b" stroke-width="1.6"/>
+<text x="239.5" y="121.62" fill="#60419b" font-size="18" font-weight="630" text-anchor="middle">B · RW</text>
+<rect x="323" y="88" width="135" height="55" rx="7" fill="#e5f0ff" stroke="#205996" stroke-width="1.6"/>
+<text x="390.5" y="121.62" fill="#205996" font-size="18" font-weight="630" text-anchor="middle">C · R</text>
+<rect x="35" y="222" width="172" height="69" rx="7" fill="#205996" stroke="#205996" stroke-width="1.6"/>
+<text x="121" y="251.78" fill="#ffffff" font-size="17" font-weight="630" text-anchor="middle">共享 Z</text>
+<text x="121" y="272.78" fill="#ffffff" font-size="17" font-weight="630" text-anchor="middle">全部为 0</text>
+<path d="M88 144 L88 218" stroke="#205996" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M88 218 L83.7644 210.059 L92.2356 210.059 Z" stroke="#205996" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#205996"/>
+<path d="M390 143 L390 174 L190 174 L190 218" stroke="#205996" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M190 218 L185.764 210.059 L194.236 210.059 Z" stroke="#205996" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#205996"/>
+<rect x="270" y="222" width="176" height="69" rx="7" fill="#60419b" stroke="#60419b" stroke-width="1.6"/>
+<text x="358" y="251.94" fill="#ffffff" font-size="16" font-weight="630" text-anchor="middle">私有 Y</text>
+<text x="358" y="271.94" fill="#ffffff" font-size="16" font-weight="630" text-anchor="middle">第 8 字节为 6</text>
+<path d="M239 144 L239 196 L356 196 L356 218" stroke="#60419b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M356 218 L351.764 210.059 L360.236 210.059 Z" stroke="#60419b" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#60419b"/>
+<text x="240" y="70.1" fill="#a52e3e" font-size="15" font-weight="580" text-anchor="middle">写 B 的第 8 字节</text>
+<path d="M239 76 L239 86" stroke="#a52e3e" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M239 86 L234.764 78.059 L243.236 78.059 Z" stroke="#a52e3e" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#a52e3e"/>
+<circle cx="422" cy="237" r="6" fill="#ffffff" stroke="none" stroke-width="1.6"/>
+<rect x="15" y="333" width="450" height="41" rx="7" fill="#f1eaff" stroke="#60419b" stroke-width="1.6"/>
+<text x="240" y="359.62" fill="#60419b" font-size="18" font-weight="630" text-anchor="middle">重试写入；A、C 同一偏移仍读 0</text>
+</g></svg>

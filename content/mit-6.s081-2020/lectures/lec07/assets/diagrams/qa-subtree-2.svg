@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 397" width="480" height="397" role="img" aria-labelledby="name desc">
+<title id="name">2 / 4　只复制根页</title><desc id="desc">现在根页有两份，下面的 L、H 仍各一份。通过红色虚线改动 L 中的项，另一个根也能看见。</desc>
+<rect width="480" height="397" fill="#fff"/>
+<g font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',sans-serif" style="font-variant-numeric:tabular-nums">
+<text x="18" y="32.14" fill="#182f46" font-size="21" font-weight="690" text-anchor="start">一个根项覆盖 1 GiB</text>
+<text x="462" y="30.44" fill="#4f657a" font-size="16" font-weight="580" text-anchor="end">只画根项 0 与 2</text>
+<path d="M18 48 L462 48" stroke="#bdccda" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="114" y="77.12" fill="#205996" font-size="18" font-weight="580" text-anchor="middle">全局根</text>
+<rect x="22" y="90" width="86" height="42" rx="7" fill="#205996" stroke="#205996" stroke-width="1.6"/>
+<text x="65" y="117.12" fill="#ffffff" font-size="18" font-weight="630" text-anchor="middle">[0]</text>
+<rect x="122" y="90" width="86" height="42" rx="7" fill="#205996" stroke="#205996" stroke-width="1.6"/>
+<text x="165" y="117.12" fill="#ffffff" font-size="18" font-weight="630" text-anchor="middle">[2]</text>
+<text x="366" y="77.12" fill="#60419b" font-size="18" font-weight="580" text-anchor="middle">进程根</text>
+<rect x="274" y="90" width="86" height="42" rx="7" fill="#60419b" stroke="#60419b" stroke-width="1.6"/>
+<text x="317" y="117.12" fill="#ffffff" font-size="18" font-weight="630" text-anchor="middle">[0]</text>
+<rect x="374" y="90" width="86" height="42" rx="7" fill="#60419b" stroke="#60419b" stroke-width="1.6"/>
+<text x="417" y="117.12" fill="#ffffff" font-size="18" font-weight="630" text-anchor="middle">[2]</text>
+<rect x="20" y="197" width="128" height="45" rx="7" fill="#e5f0ff" stroke="#205996" stroke-width="1.6"/>
+<text x="84" y="225.62" fill="#205996" font-size="18" font-weight="630" text-anchor="middle">低区 L</text>
+<rect x="173" y="197" width="129" height="45" rx="7" fill="#def6eb" stroke="#046e61" stroke-width="1.6"/>
+<text x="237.5" y="225.62" fill="#046e61" font-size="18" font-weight="630" text-anchor="middle">内核 H</text>
+<path d="M65 134 L65 194" stroke="#205996" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M65 194 L60.7644 186.059 L69.2356 186.059 Z" stroke="#205996" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#205996"/>
+<path d="M165 134 L221 193" stroke="#205996" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M221 193 L212.461 190.156 L218.605 184.324 Z" stroke="#205996" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#205996"/>
+<path d="M417 134 L417 164 L276 164 L276 194" stroke="#60419b" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M276 194 L271.764 186.059 L280.236 186.059 Z" stroke="#60419b" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#60419b"/>
+<path d="M317 134 L317 148 L119 148 L119 194" stroke="#a52e3e" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="6 5"/>
+<path d="M119 194 L114.764 186.059 L123.236 186.059 Z" stroke="#a52e3e" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#a52e3e"/>
+<path d="M84 242 L84 267" stroke="#205996" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M84 267 L79.7644 259.059 L88.2356 259.059 Z" stroke="#205996" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#205996"/>
+<rect x="20" y="270" width="128" height="45" rx="7" fill="#e5f0ff" stroke="#205996" stroke-width="1.6"/>
+<text x="84" y="298.62" fill="#205996" font-size="18" font-weight="630" text-anchor="middle">设备区</text>
+<path d="M238 242 L238 267" stroke="#046e61" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M238 267 L233.764 259.059 L242.236 259.059 Z" stroke="#046e61" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#046e61"/>
+<rect x="173" y="270" width="129" height="45" rx="7" fill="#def6eb" stroke="#046e61" stroke-width="1.6"/>
+<text x="237.5" y="298.62" fill="#046e61" font-size="18" font-weight="630" text-anchor="middle">内核正文</text>
+<rect x="15" y="343" width="450" height="41" rx="7" fill="#fce8ea" stroke="#a52e3e" stroke-width="1.6"/>
+<text x="240" y="369.62" fill="#a52e3e" font-size="18" font-weight="630" text-anchor="middle">浅拷贝：低区也还指向同一 L</text>
+</g></svg>

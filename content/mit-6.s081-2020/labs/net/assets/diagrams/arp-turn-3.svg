@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 365" width="500" height="365" role="img" aria-labelledby="name desc">
+<title id="name">3 / 4　接收触发发送</title><desc id="desc">网络栈识别 ARP 后会再发一帧。如果此处出现重复加锁错误，沿 net_rx_arp 到发送驱动检查锁依赖。</desc>
+<rect width="500" height="365" fill="#fff"/>
+<g font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',sans-serif" style="font-variant-numeric:tabular-nums">
+<text x="18" y="32.14" fill="#182f46" font-size="21" font-weight="690" text-anchor="start">官方首轮抓包示意</text>
+<text x="482" y="30.44" fill="#4f657a" font-size="16" font-weight="580" text-anchor="end">不是 ICMP ping</text>
+<path d="M18 48 L482 48" stroke="#bdccda" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="61" y="84.12" fill="#205996" font-size="18" font-weight="580" text-anchor="middle">xv6</text>
+<path d="M61 97 L61 291" stroke="#205996" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="6 5"/>
+<text x="259" y="84.12" fill="#60419b" font-size="18" font-weight="580" text-anchor="middle">QEMU</text>
+<path d="M259 97 L259 291" stroke="#60419b" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="6 5"/>
+<text x="436" y="84.12" fill="#046e61" font-size="18" font-weight="580" text-anchor="middle">服务器</text>
+<path d="M436 97 L436 291" stroke="#046e61" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="6 5"/>
+<path d="M61 132 L259 132" stroke="#205996" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M259 132 L251.059 136.236 L251.059 127.764 Z" stroke="#205996" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#205996"/>
+<text x="157" y="120.44" fill="#205996" font-size="16" font-weight="580" text-anchor="middle">UDP 请求 19 B</text>
+<path d="M259 182 L61 182" stroke="#974a0b" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M61 182 L68.941 177.764 L68.941 186.236 Z" stroke="#974a0b" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#974a0b"/>
+<text x="157" y="170.44" fill="#974a0b" font-size="16" font-weight="580" text-anchor="middle">ARP 请求</text>
+<path d="M61 232 L259 232" stroke="#974a0b" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M259 232 L251.059 236.236 L251.059 227.764 Z" stroke="#974a0b" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#974a0b"/>
+<text x="157" y="220.44" fill="#974a0b" font-size="16" font-weight="580" text-anchor="middle">ARP 应答</text>
+<path d="M259 132 L435 132" stroke="#205996" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M435 132 L427.059 136.236 L427.059 127.764 Z" stroke="#205996" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#205996"/>
+<text x="347" y="119.1" fill="#205996" font-size="15" font-weight="580" text-anchor="middle">送入 socket</text>
+<path d="M436 182 L260 182" stroke="#046e61" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M260 182 L267.941 177.764 L267.941 186.236 Z" stroke="#046e61" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#046e61"/>
+<text x="347" y="169.1" fill="#046e61" font-size="15" font-weight="580" text-anchor="middle">服务器回复</text>
+<text x="350" y="239.44" fill="#4f657a" font-size="16" font-weight="580" text-anchor="middle">已获访客 MAC</text>
+<rect x="15" y="311" width="470" height="41" rx="7" fill="#eef3f8" stroke="#182f46" stroke-width="1.6"/>
+<text x="250" y="337.62" fill="#182f46" font-size="18" font-weight="630" text-anchor="middle">接收请求会反过来调用发送路径</text>
+</g></svg>

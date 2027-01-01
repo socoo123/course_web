@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 360" width="480" height="360" role="img" aria-labelledby="name desc">
+<title id="name">4 / 4　D 还要找到应用</title><desc id="desc">D 收到 IPv4 包，按协议号转给 UDP，再按端口等信息找 socket。只有进程用本地 fd 访问它。</desc>
+<rect width="480" height="360" fill="#fff"/>
+<g font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',sans-serif" style="font-variant-numeric:tabular-nums">
+<text x="18" y="32.14" fill="#182f46" font-size="21" font-weight="690" text-anchor="start">下一跳和终点</text>
+<text x="462" y="30.44" fill="#4f657a" font-size="16" font-weight="580" text-anchor="end">普通单播 · 不做 NAT</text>
+<path d="M18 48 L462 48" stroke="#bdccda" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="141" y="80.44" fill="#4f657a" font-size="16" font-weight="580" text-anchor="middle">链路一</text>
+<text x="339" y="80.44" fill="#4f657a" font-size="16" font-weight="580" text-anchor="middle">链路二</text>
+<rect x="15" y="100" width="86" height="54" rx="7" fill="#e5f0ff" stroke="#205996" stroke-width="1.6"/>
+<text x="58" y="133.12" fill="#205996" font-size="18" font-weight="630" text-anchor="middle">主机 H</text>
+<rect x="197" y="100" width="86" height="54" rx="7" fill="#f1eaff" stroke="#60419b" stroke-width="1.6"/>
+<text x="240" y="133.12" fill="#60419b" font-size="18" font-weight="630" text-anchor="middle">路由 R</text>
+<rect x="379" y="100" width="86" height="54" rx="7" fill="#def6eb" stroke="#046e61" stroke-width="1.6"/>
+<text x="422" y="133.12" fill="#046e61" font-size="18" font-weight="630" text-anchor="middle">主机 D</text>
+<path d="M101 127 L197 127" stroke="#bdccda" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M283 127 L379 127" stroke="#bdccda" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M422 154 L422 184 L304 184" stroke="#046e61" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M304 184 L311.941 179.764 L311.941 188.236 Z" stroke="#046e61" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#046e61"/>
+<rect x="175" y="164" width="128" height="40" rx="7" fill="#def6eb" stroke="#046e61" stroke-width="1.6"/>
+<text x="239" y="190.12" fill="#046e61" font-size="18" font-weight="630" text-anchor="middle">D 的 UDP</text>
+<path d="M240 204 L240 224 L75 224 L75 248" stroke="#205996" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M75 248 L70.7644 240.059 L79.2356 240.059 Z" stroke="#205996" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#205996"/>
+<rect x="20" y="248" width="110" height="40" rx="7" fill="#205996" stroke="#205996" stroke-width="1.6"/>
+<text x="75" y="274.12" fill="#ffffff" font-size="18" font-weight="630" text-anchor="middle">端口 53</text>
+<path d="M240 204 L240 224 L240 224 L240 248" stroke="#bdccda" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M240 248 L235.764 240.059 L244.236 240.059 Z" stroke="#bdccda" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#bdccda"/>
+<rect x="185" y="248" width="110" height="40" rx="7" fill="#f1f5f8" stroke="#4f657a" stroke-width="1.6"/>
+<text x="240" y="274.12" fill="#4f657a" font-size="18" font-weight="630" text-anchor="middle">端口 123</text>
+<path d="M240 204 L240 224 L404 224 L404 248" stroke="#bdccda" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M404 248 L399.764 240.059 L408.236 240.059 Z" stroke="#bdccda" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#bdccda"/>
+<rect x="349" y="248" width="110" height="40" rx="7" fill="#f1f5f8" stroke="#4f657a" stroke-width="1.6"/>
+<text x="404" y="274.12" fill="#4f657a" font-size="18" font-weight="630" text-anchor="middle">其他端口</text>
+<rect x="15" y="306" width="450" height="41" rx="7" fill="#eef3f8" stroke="#182f46" stroke-width="1.6"/>
+<text x="240" y="332.62" fill="#182f46" font-size="18" font-weight="630" text-anchor="middle">端口参与分派，fd 不上网</text>
+</g></svg>

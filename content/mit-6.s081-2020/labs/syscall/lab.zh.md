@@ -1,12 +1,14 @@
 ---
 source: MIT 6.S081 Fall 2020 · Lab System calls · https://pdos.csail.mit.edu/6.S081/2020/labs/syscall.html
 license: MIT 课程团队；课程网站 CC BY 3.0 US；中文翻译，编者校注另标
-status: 2020 官方任务、提示、完整追踪样例、验收条件与两项选做已译；共同提交段转公共资料；未运行实验
+status: 2020 实验说明中译；按 syscall 分支 8813049 校注。样例来自原题，未运行实验。
 ---
 
 # 系统调用实验
 
 上一个实验使用系统调用编写了几个工具。本实验要为 xv6 添加新的系统调用，从而理解系统调用的工作方式，并接触 xv6 内核的一些内部结构。后续实验还会添加更多系统调用。
+
+> **编者导读**　要实现的是内核调用 `trace` 和 `sysinfo`。启动被追踪程序的命令和检查系统信息的程序都已提供，分别是 `user/trace.c` 和 `user/sysinfotest.c`。它们不是要你从头写的两个工具。分派、掩码继承和系统信息测试的分步推导见[实验指导](#/c/mit-6.s081-2020/lab/syscall?v=guide)。
 
 ## 开始之前
 
@@ -18,7 +20,7 @@ status: 2020 官方任务、提示、完整追踪样例、验收条件与两项�
 | 内核空间系统调用代码 | `kernel/syscall.h`、`kernel/syscall.c` |
 | 进程相关代码 | `kernel/proc.h`、`kernel/proc.c` |
 
-> **编者阅读导航：** 第 2 章中译见 [LEC 3 课程资料](#/c/mit-6.s081-2020/lec/lec03?v=materials)；第 4 章请按 rev1 的 §4.3「调用系统调用」与 §4.4「系统调用参数」阅读，教材入口及实验仓库见[公共资料](#/c/mit-6.s081-2020)。本实验指导中的内存分配背景另可参阅 [LEC 4 课程资料](#/c/mit-6.s081-2020/lec/lec04?v=materials) §3.4–3.5。
+> **编者阅读导航：** 第 2 章中译见[第 3 讲资料](#/c/mit-6.s081-2020/lec/lec03?v=materials)；第 4 章请按 rev1 的 §4.3「调用系统调用」与 §4.4「系统调用参数」阅读，参见[第 6 讲资料](#/c/mit-6.s081-2020/lec/lec06?v=materials)。教材入口及实验仓库见[公共资料](#/c/mit-6.s081-2020)。内存分配背景可另读[第 4 讲资料](#/c/mit-6.s081-2020/lec/lec04?v=materials) §3.4–3.5。
 
 在实验仓库中切换到 `syscall` 分支：
 
@@ -132,6 +134,8 @@ $
 
 两项任务完成后，必须通过全部 `make grade` 测试。
 
+> **编者核对：** `grade-lab-syscall` 列出 `trace 32 grep`、`trace all grep`、`trace nothing`、`trace children`、`sysinfotest` 和 `time`。演示中的 PID 可以不同；评分器在自己启动的环境中还会查找特定 PID 的父子关系。应保留原程序行为，不要照抄某次运行的号码。
+
 `time.txt`、Git 跟踪与提交、`make handin`、API key、未跟踪文件检查，以及失败时的 `make tarball` 网页上传流程，统一见[公共资料 →「实验的共同验收与提交步骤」](#/c/mit-6.s081-2020)。本页已核对该公共流程与 2020 syscall 原页一致。
 
 > **编者说明：** 原页提交模板写“如果本实验有问题”，才要求把回答写入 `answers-lab-name.txt`。本实验正文没有单列需书面作答的问题，也没有指定专属答案文件；不要把通用模板误读成额外必做题。原提交日志示例中的 `[util ...]` 也是通用示例，本实验分支仍是 `syscall`。
@@ -146,5 +150,5 @@ $
 ## 来源与许可
 
 - MIT 6.S081 课程团队，[Lab: System calls，Fall 2020](https://pdos.csail.mit.edu/6.S081/2020/labs/syscall.html)。按课程网站 [CC BY 3.0 US](https://creativecommons.org/licenses/by/3.0/us/) 署名翻译；内容变更为中文表述、重排小节、标记原页数字笔误，并把共用提交段集中到公共资料。
-- 共享原页存档抓取于 2026-11-06；本页覆盖正文起止、全部提示、完整追踪输出样例、测试与两项选做。对应范围见 `sources/coverage.json`，来源哈希见 `sources/manifest.json`。
-- 本文没有运行 QEMU、`sysinfotest`、`make grade` 或提交命令。实验分支测试源码未在本次资料中读取；原页仅公布上述验收命令与结果，不据此宣称已知评分脚本的每个内部用例。
+- 原文存档：课程 `sources/lab-syscall.html`。核对分支：`git://g.csail.mit.edu/xv6-labs-2020`，`syscall`，`8813049eec419b343e7ccd8d72e36491053e0903`，包括 `user/trace.c`、`user/sysinfotest.c`、`kernel/sysinfo.h`、`Makefile`、`grade-lab-syscall`。xv6 源码版权归 Frans Kaashoek、Robert Morris、Russ Cox 与 MIT，按仓库 `LICENSE`（MIT）授权。
+- 全部追踪输出均为原题示例。未运行 QEMU、`sysinfotest`、`make grade` 或提交命令。

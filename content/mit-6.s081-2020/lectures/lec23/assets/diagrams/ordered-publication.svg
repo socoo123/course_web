@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 360" width="480" height="360" role="img" aria-labelledby="name desc">
+<title id="name">全图 · 只有读到这次发布，才接上这条链</title><desc id="desc">沿箭头而非纵向时间读。写者先初始化，读者按配对的取指针规则访问。这里谈新对象就绪，不谈旧对象什么时候释放。</desc>
+<rect width="480" height="360" fill="#fff"/>
+<g font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',sans-serif" style="font-variant-numeric:tabular-nums">
+<text x="18" y="32.14" fill="#182f46" font-size="21" font-weight="690" text-anchor="start">看到入口，不该看到半成品</text>
+<text x="462" y="30.44" fill="#4f657a" font-size="16" font-weight="580" text-anchor="end">可见性示意</text>
+<path d="M18 48 L462 48" stroke="#bdccda" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="120" y="81.78" fill="#4f657a" font-size="17" font-weight="580" text-anchor="middle">写者一侧</text>
+<text x="361" y="81.78" fill="#4f657a" font-size="17" font-weight="580" text-anchor="middle">读者一侧</text>
+<rect x="24" y="102" width="182" height="46" rx="7" fill="#e5f0ff" stroke="#205996" stroke-width="1.6"/>
+<text x="115" y="131.12" fill="#205996" font-size="18" font-weight="630" text-anchor="middle">N 内容与 next</text>
+<path d="M115 149 L115 226" stroke="#205996" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M115 226 L110.764 218.059 L119.236 218.059 Z" stroke="#205996" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#205996"/>
+<rect x="24" y="227" width="182" height="46" rx="7" fill="#e5f0ff" stroke="#205996" stroke-width="1.6"/>
+<text x="115" y="256.12" fill="#205996" font-size="18" font-weight="630" text-anchor="middle">发布入口 N</text>
+<text x="156" y="191.44" fill="#205996" font-size="16" font-weight="580" text-anchor="middle">先于</text>
+<path d="M206 250 L274 250" stroke="#046e61" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M274 250 L266.059 254.236 L266.059 245.764 Z" stroke="#046e61" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#046e61"/>
+<rect x="274" y="227" width="181" height="46" rx="7" fill="#def6eb" stroke="#046e61" stroke-width="1.6"/>
+<text x="364.5" y="256.12" fill="#046e61" font-size="18" font-weight="630" text-anchor="middle">取得 N</text>
+<path d="M365 227 L365 149" stroke="#046e61" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M365 149 L369.236 156.941 L360.764 156.941 Z" stroke="#046e61" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#046e61"/>
+<rect x="274" y="102" width="181" height="46" rx="7" fill="#def6eb" stroke="#046e61" stroke-width="1.6"/>
+<text x="364.5" y="131.12" fill="#046e61" font-size="18" font-weight="630" text-anchor="middle">使用已初始化值</text>
+<text x="405" y="191.44" fill="#046e61" font-size="16" font-weight="580" text-anchor="middle">先于</text>
+<text x="240" y="186.44" fill="#182f46" font-size="16" font-weight="580" text-anchor="middle">读到</text>
+<text x="240" y="208.44" fill="#182f46" font-size="16" font-weight="580" text-anchor="middle">此发布</text>
+<rect x="15" y="306" width="450" height="41" rx="7" fill="#eef3f8" stroke="#182f46" stroke-width="1.6"/>
+<text x="240" y="332.62" fill="#182f46" font-size="18" font-weight="630" text-anchor="middle">沿 U 形读：初始化 → 发布 → 取得 → 使用</text>
+</g></svg>

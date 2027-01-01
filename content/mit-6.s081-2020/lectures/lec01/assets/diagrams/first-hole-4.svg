@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 343" width="480" height="343" role="img" aria-labelledby="name desc">
+<title id="name">4 / 4　追踪下一次写入</title><desc id="desc">echo 仍按约定写 1，于是下排失败。标准 shell 会先补齐三个标准 fd；手写启动器不能忽略同一前提。</desc>
+<rect width="480" height="343" fill="#fff"/>
+<g font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',sans-serif" style="font-variant-numeric:tabular-nums">
+<text x="18" y="32.14" fill="#182f46" font-size="21" font-weight="690" text-anchor="start">最低空位</text>
+<text x="462" y="30.44" fill="#4f657a" font-size="16" font-weight="580" text-anchor="end">两种起点</text>
+<path d="M18 48 L462 48" stroke="#bdccda" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="20" y="129.12" fill="#182f46" font-size="18" font-weight="580" text-anchor="start">正常</text>
+<text x="145" y="86.1" fill="#4f657a" font-size="15" font-weight="580" text-anchor="middle">fd 0</text>
+<rect x="88" y="96" width="114" height="50" rx="7" fill="#e5f0ff" stroke="#205996" stroke-width="1.6"/>
+<text x="145" y="127.12" fill="#205996" font-size="18" font-weight="630" text-anchor="middle">控制台</text>
+<text x="271" y="86.1" fill="#4f657a" font-size="15" font-weight="580" text-anchor="middle">fd 1</text>
+<rect x="214" y="96" width="114" height="50" rx="7" fill="#046e61" stroke="#046e61" stroke-width="1.6"/>
+<text x="271" y="127.12" fill="#ffffff" font-size="18" font-weight="630" text-anchor="middle">out</text>
+<text x="397" y="86.1" fill="#4f657a" font-size="15" font-weight="580" text-anchor="middle">fd 2</text>
+<rect x="340" y="96" width="114" height="50" rx="7" fill="#e5f0ff" stroke="#205996" stroke-width="1.6"/>
+<text x="397" y="127.12" fill="#205996" font-size="18" font-weight="630" text-anchor="middle">控制台</text>
+<path d="M271 168 L271 151" stroke="#046e61" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M271 151 L275.236 158.941 L266.764 158.941 Z" stroke="#046e61" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#046e61"/>
+<text x="20" y="242.12" fill="#182f46" font-size="18" font-weight="580" text-anchor="start">反例</text>
+<text x="145" y="199.1" fill="#4f657a" font-size="15" font-weight="580" text-anchor="middle">fd 0</text>
+<rect x="88" y="209" width="114" height="50" rx="7" fill="#046e61" stroke="#046e61" stroke-width="1.6"/>
+<text x="145" y="240.12" fill="#ffffff" font-size="18" font-weight="630" text-anchor="middle">out</text>
+<text x="271" y="199.1" fill="#4f657a" font-size="15" font-weight="580" text-anchor="middle">fd 1</text>
+<rect x="214" y="209" width="114" height="50" rx="7" fill="#f1f5f8" stroke="#4f657a" stroke-width="1.6" stroke-dasharray="6 4"/>
+<text x="271" y="240.12" fill="#4f657a" font-size="18" font-weight="630" text-anchor="middle">空</text>
+<text x="397" y="199.1" fill="#4f657a" font-size="15" font-weight="580" text-anchor="middle">fd 2</text>
+<rect x="340" y="209" width="114" height="50" rx="7" fill="#e5f0ff" stroke="#205996" stroke-width="1.6"/>
+<text x="397" y="240.12" fill="#205996" font-size="18" font-weight="630" text-anchor="middle">控制台</text>
+<path d="M271 281 L271 264" stroke="#a52e3e" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M271 264 L275.236 271.941 L266.764 271.941 Z" stroke="#a52e3e" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#a52e3e"/>
+<path d="M286 266 L298 278" stroke="#a52e3e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M286 278 L298 266" stroke="#a52e3e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<rect x="15" y="289" width="450" height="41" rx="7" fill="#fce8ea" stroke="#a52e3e" stroke-width="1.6"/>
+<text x="240" y="315.62" fill="#a52e3e" font-size="18" font-weight="630" text-anchor="middle">echo 仍写 1，下排写入失败</text>
+</g></svg>

@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 380" width="480" height="380" role="img" aria-labelledby="name desc">
+<title id="name">全图 · 让两条指令当证人</title><desc id="desc">右边只接受页表控制寄存器的编码，左边需要能参与字节寻址的基址。箭头由右向左表示先后。</desc>
+<rect width="480" height="380" fill="#fff"/>
+<g font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',sans-serif" style="font-variant-numeric:tabular-nums">
+<text x="18" y="32.14" fill="#182f46" font-size="21" font-weight="690" text-anchor="start">按消费者反推参数</text>
+<text x="462" y="30.44" fill="#4f657a" font-size="16" font-weight="580" text-anchor="end">rev1 · 印刷页 44</text>
+<path d="M18 48 L462 48" stroke="#bdccda" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<rect x="20" y="72" width="196" height="61" rx="7" fill="#f1eaff" stroke="#60419b" stroke-width="1.6"/>
+<text x="118" y="97.78" fill="#60419b" font-size="17" font-weight="630" text-anchor="middle">a0</text>
+<text x="118" y="118.78" fill="#60419b" font-size="17" font-weight="630" text-anchor="middle">F = TRAPFRAME</text>
+<rect x="264" y="72" width="196" height="61" rx="7" fill="#e5f0ff" stroke="#205996" stroke-width="1.6"/>
+<text x="362" y="97.78" fill="#205996" font-size="17" font-weight="630" text-anchor="middle">a1</text>
+<text x="362" y="118.78" fill="#205996" font-size="17" font-weight="630" text-anchor="middle">satp 编码</text>
+<rect x="20" y="195" width="196" height="49" rx="7" fill="#f1eaff" stroke="#60419b" stroke-width="1.6"/>
+<text x="118" y="225.62" fill="#60419b" font-size="18" font-weight="630" text-anchor="middle">ld t0, 112(a0)</text>
+<rect x="264" y="195" width="196" height="49" rx="7" fill="#e5f0ff" stroke="#205996" stroke-width="1.6"/>
+<text x="362" y="225.62" fill="#205996" font-size="18" font-weight="630" text-anchor="middle">csrw satp, a1</text>
+<path d="M118 135 L118 191" stroke="#60419b" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M118 191 L113.764 183.059 L122.236 183.059 Z" stroke="#60419b" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#60419b"/>
+<path d="M362 135 L362 191" stroke="#205996" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M362 191 L357.764 183.059 L366.236 183.059 Z" stroke="#205996" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#205996"/>
+<path d="M262 219 L219 219" stroke="#046e61" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M219 219 L226.941 214.764 L226.941 223.236 Z" stroke="#046e61" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#046e61"/>
+<text x="240" y="303.12" fill="#4f657a" font-size="18" font-weight="580" text-anchor="middle">先用右边换表，再用左边读槽</text>
+<rect x="15" y="326" width="450" height="41" rx="7" fill="#f1eaff" stroke="#60419b" stroke-width="1.6"/>
+<text x="240" y="352.62" fill="#60419b" font-size="18" font-weight="630" text-anchor="middle">调用者 fn(F, satp) 与汇编一致</text>
+</g></svg>

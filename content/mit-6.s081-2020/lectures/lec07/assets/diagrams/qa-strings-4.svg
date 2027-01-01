@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 387" width="480" height="387" role="img" aria-labelledby="name desc">
+<title id="name">4 / 4　只改最后一字节</title><desc id="desc">若 top−1 本身是 NUL，在本例允许读取这一字节的条件下，空字符串复制成功。这不保证拿空文件名去 open 会成功。</desc>
+<rect width="480" height="387" fill="#fff"/>
+<g font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',sans-serif" style="font-variant-numeric:tabular-nums">
+<text x="18" y="32.14" fill="#182f46" font-size="21" font-weight="690" text-anchor="start">字符串有两道独立边界</text>
+<text x="462" y="30.44" fill="#4f657a" font-size="16" font-weight="580" text-anchor="end">缩尺模型 · 一格一字节</text>
+<path d="M18 48 L462 48" stroke="#bdccda" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="66" y="93.12" fill="#4f657a" font-size="18" font-weight="580" text-anchor="middle">0</text>
+<rect x="36" y="110" width="60" height="53" rx="7" fill="#def6eb" stroke="#046e61" stroke-width="1.6"/>
+<text x="66" y="142.28" fill="#046e61" font-size="17" font-weight="630" text-anchor="middle">NUL</text>
+<text x="135" y="93.12" fill="#4f657a" font-size="18" font-weight="580" text-anchor="middle">1</text>
+<rect x="105" y="110" width="60" height="53" rx="7" fill="#f1f5f8" stroke="#4f657a" stroke-width="1.6"/>
+<text x="135" y="142.28" fill="#4f657a" font-size="17" font-weight="630" text-anchor="middle">·</text>
+<text x="204" y="93.12" fill="#4f657a" font-size="18" font-weight="580" text-anchor="middle">2</text>
+<rect x="174" y="110" width="60" height="53" rx="7" fill="#f1f5f8" stroke="#4f657a" stroke-width="1.6"/>
+<text x="204" y="142.28" fill="#4f657a" font-size="17" font-weight="630" text-anchor="middle">·</text>
+<text x="273" y="93.12" fill="#4f657a" font-size="18" font-weight="580" text-anchor="middle">3</text>
+<rect x="243" y="110" width="60" height="53" rx="7" fill="#f1f5f8" stroke="#4f657a" stroke-width="1.6"/>
+<text x="273" y="142.28" fill="#4f657a" font-size="17" font-weight="630" text-anchor="middle">·</text>
+<text x="342" y="93.12" fill="#4f657a" font-size="18" font-weight="580" text-anchor="middle">4</text>
+<rect x="312" y="110" width="60" height="53" rx="7" fill="#f1f5f8" stroke="#4f657a" stroke-width="1.6"/>
+<text x="342" y="142.28" fill="#4f657a" font-size="17" font-weight="630" text-anchor="middle">·</text>
+<text x="411" y="93.12" fill="#4f657a" font-size="18" font-weight="580" text-anchor="middle">5</text>
+<rect x="381" y="110" width="60" height="53" rx="7" fill="#f1f5f8" stroke="#4f657a" stroke-width="1.6"/>
+<text x="411" y="142.28" fill="#4f657a" font-size="17" font-weight="630" text-anchor="middle">·</text>
+<rect x="36" y="195" width="267" height="28" rx="3" fill="#f1eaff" stroke="#60419b" stroke-width="1.6"/>
+<text x="169.5" y="214.1" fill="#60419b" font-size="15" font-weight="580" text-anchor="middle">max</text>
+<path d="M307 175 L307 226" stroke="#60419b" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<rect x="36" y="249" width="60" height="28" rx="3" fill="#fff0d9" stroke="#974a0b" stroke-width="1.6"/>
+<text x="66" y="268.1" fill="#974a0b" font-size="15" font-weight="580" text-anchor="middle">sz 内</text>
+<path d="M100 229 L100 280" stroke="#974a0b" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M58 97h16l-8 11Z" stroke="#046e61" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" fill="#046e61"/>
+<text x="241" y="313.44" fill="#182f46" font-size="16" font-weight="580" text-anchor="middle">最后一个合法字节自己就是 NUL</text>
+<rect x="15" y="333" width="450" height="41" rx="7" fill="#def6eb" stroke="#046e61" stroke-width="1.6"/>
+<text x="240" y="359.62" fill="#046e61" font-size="18" font-weight="630" text-anchor="middle">对照：空串只需一个合法位置</text>
+</g></svg>

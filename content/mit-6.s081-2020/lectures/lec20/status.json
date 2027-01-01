@@ -1,4 +1,46 @@
 {
+  "course": "mit-6.s081-2020",
+  "year": 2020,
+  "lecture": "lec20",
+  "title": "内核与高级语言",
+  "lectureDate": "2020-11-18",
+  "parts": {
+    "notes": {
+      "status": "done",
+      "file": "notes.zh.md",
+      "interactiveDiagrams": 5,
+      "steps": 20,
+      "answerPanels": 8
+    },
+    "draft": {
+      "status": "done",
+      "file": "draft.zh.md",
+      "kind": "recording",
+      "windows": 32,
+      "stills": 51,
+      "pdfPages": 67
+    },
+    "materials": {
+      "status": "done",
+      "file": "materials.zh.md",
+      "interactiveDiagrams": 2,
+      "steps": 8,
+      "kind": "assigned-reading"
+    }
+  },
+  "versionNote": "课件页脚为 62 个逻辑页；PDF 物理页 21–25 共用 21/62，30–31 共用 26/62，总计 67 个物理页。实拍和增量页分列。",
+  "video": {
+    "id": "AAtXWGwxI9k",
+    "url": "https://youtu.be/AAtXWGwxI9k",
+    "duration_seconds": 5668,
+    "duration_display": "94:28",
+    "full_audio_review": false
+  },
+  "status": "done",
+  "visualEdition": "2027-01-02",
+  "inventory": "../../sources/visual-inventory-2020.json",
+  "history": "textEdition 保留原文字版的来源、当时的检查和缺口；其中页数、视频抽帧、标签状态和构建记录不描述本次图文版。",
+  "textEdition": {
   "course":"mit-6.s081-2020",
   "year":2020,
   "lecture":"lec20",
@@ -58,4 +100,5 @@
   "metadata_proposal":"course.json lectures[lec20].video.duration = 94:28；必要元数据见sources/metadata-proposal.json",
   "main_review_focus":["42:00–48:00入口预留与逃逸","66:00–72:00两种比值分母及115微秒校订","81:00–94:28课后问答完整性","materials §2.5未实现边界与§4实验单位/条件"],
   "completed_on":"2026-11-07"
+}
 }

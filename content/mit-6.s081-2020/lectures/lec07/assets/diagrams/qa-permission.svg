@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 374" width="480" height="374" role="img" aria-labelledby="name desc">
+<title id="name">全图 · 分开做两项检查</title><desc id="desc">先比较模式、访问类型、U 与 SUM，再看所需的读或执行权限。图只列本例相关条件，不代替完整页表遍历。</desc>
+<rect width="480" height="374" fill="#fff"/>
+<g font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',sans-serif" style="font-variant-numeric:tabular-nums">
+<text x="18" y="32.14" fill="#182f46" font-size="21" font-weight="690" text-anchor="start">S 态访问的两道门</text>
+<text x="462" y="30.44" fill="#4f657a" font-size="16" font-weight="580" text-anchor="end">假定 PTE 有效，MXR=0</text>
+<path d="M18 48 L462 48" stroke="#bdccda" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<rect x="16" y="90" width="83" height="40" rx="7" fill="#fce8ea" stroke="#a52e3e" stroke-width="1.6"/>
+<text x="57.5" y="115.44" fill="#a52e3e" font-size="16" font-weight="630" text-anchor="middle">读</text>
+<rect x="144" y="88" width="117" height="44" rx="7" fill="#e5f0ff" stroke="#205996" stroke-width="1.6"/>
+<text x="202.5" y="115.1" fill="#205996" font-size="15" font-weight="630" text-anchor="middle">U=1 · SUM=0</text>
+<rect x="306" y="90" width="73" height="40" rx="7" fill="#f1eaff" stroke="#60419b" stroke-width="1.6"/>
+<text x="342.5" y="115.44" fill="#60419b" font-size="16" font-weight="630" text-anchor="middle">R=1</text>
+<path d="M102 110 L140 110" stroke="#a52e3e" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M140 110 L132.059 114.236 L132.059 105.764 Z" stroke="#a52e3e" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#a52e3e"/>
+<path d="M264 110 L278 110" stroke="#a52e3e" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M275 102 L291 118" stroke="#a52e3e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M275 118 L291 102" stroke="#a52e3e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<rect x="16" y="146" width="83" height="40" rx="7" fill="#def6eb" stroke="#046e61" stroke-width="1.6"/>
+<text x="57.5" y="171.44" fill="#046e61" font-size="16" font-weight="630" text-anchor="middle">读</text>
+<rect x="144" y="144" width="117" height="44" rx="7" fill="#e5f0ff" stroke="#205996" stroke-width="1.6"/>
+<text x="202.5" y="171.1" fill="#205996" font-size="15" font-weight="630" text-anchor="middle">U=1 · SUM=1</text>
+<rect x="306" y="146" width="73" height="40" rx="7" fill="#f1eaff" stroke="#60419b" stroke-width="1.6"/>
+<text x="342.5" y="171.44" fill="#60419b" font-size="16" font-weight="630" text-anchor="middle">R=1</text>
+<path d="M102 166 L140 166" stroke="#046e61" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M140 166 L132.059 170.236 L132.059 161.764 Z" stroke="#046e61" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#046e61"/>
+<path d="M264 166 L303 166" stroke="#046e61" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M303 166 L295.059 170.236 L295.059 161.764 Z" stroke="#046e61" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#046e61"/>
+<path d="M383 166 L419 166" stroke="#046e61" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M419 166 L411.059 170.236 L411.059 161.764 Z" stroke="#046e61" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#046e61"/>
+<circle cx="439" cy="166" r="18" fill="#046e61" stroke="none" stroke-width="1.6"/>
+<text x="439" y="171.78" fill="#ffffff" font-size="17" font-weight="700" text-anchor="middle">通</text>
+<rect x="16" y="202" width="83" height="40" rx="7" fill="#fce8ea" stroke="#a52e3e" stroke-width="1.6"/>
+<text x="57.5" y="227.44" fill="#a52e3e" font-size="16" font-weight="630" text-anchor="middle">取指</text>
+<rect x="144" y="200" width="117" height="44" rx="7" fill="#e5f0ff" stroke="#205996" stroke-width="1.6"/>
+<text x="202.5" y="227.1" fill="#205996" font-size="15" font-weight="630" text-anchor="middle">U=1 · SUM=1</text>
+<rect x="306" y="202" width="73" height="40" rx="7" fill="#f1eaff" stroke="#60419b" stroke-width="1.6"/>
+<text x="342.5" y="227.44" fill="#60419b" font-size="16" font-weight="630" text-anchor="middle">X=1</text>
+<path d="M102 222 L140 222" stroke="#a52e3e" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M140 222 L132.059 226.236 L132.059 217.764 Z" stroke="#a52e3e" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#a52e3e"/>
+<path d="M264 222 L278 222" stroke="#a52e3e" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M275 214 L291 230" stroke="#a52e3e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M275 230 L291 214" stroke="#a52e3e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<rect x="16" y="258" width="83" height="40" rx="7" fill="#def6eb" stroke="#046e61" stroke-width="1.6"/>
+<text x="57.5" y="283.44" fill="#046e61" font-size="16" font-weight="630" text-anchor="middle">读别名</text>
+<rect x="144" y="256" width="117" height="44" rx="7" fill="#e5f0ff" stroke="#205996" stroke-width="1.6"/>
+<text x="202.5" y="283.1" fill="#205996" font-size="15" font-weight="630" text-anchor="middle">U=0 · SUM=0</text>
+<rect x="306" y="258" width="73" height="40" rx="7" fill="#f1eaff" stroke="#60419b" stroke-width="1.6"/>
+<text x="342.5" y="283.44" fill="#60419b" font-size="16" font-weight="630" text-anchor="middle">R=1</text>
+<path d="M102 278 L140 278" stroke="#046e61" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M140 278 L132.059 282.236 L132.059 273.764 Z" stroke="#046e61" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#046e61"/>
+<path d="M264 278 L303 278" stroke="#046e61" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M303 278 L295.059 282.236 L295.059 273.764 Z" stroke="#046e61" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#046e61"/>
+<path d="M383 278 L419 278" stroke="#046e61" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M419 278 L411.059 282.236 L411.059 273.764 Z" stroke="#046e61" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#046e61"/>
+<circle cx="439" cy="278" r="18" fill="#046e61" stroke="none" stroke-width="1.6"/>
+<text x="439" y="283.78" fill="#ffffff" font-size="17" font-weight="700" text-anchor="middle">通</text>
+<text x="58" y="74.44" fill="#4f657a" font-size="16" font-weight="580" text-anchor="middle">访问</text>
+<text x="201" y="74.44" fill="#4f657a" font-size="16" font-weight="580" text-anchor="middle">模式与 U</text>
+<text x="343" y="74.44" fill="#4f657a" font-size="16" font-weight="580" text-anchor="middle">页权限</text>
+<text x="438" y="74.44" fill="#4f657a" font-size="16" font-weight="580" text-anchor="middle">结果</text>
+<rect x="15" y="320" width="450" height="41" rx="7" fill="#e5f0ff" stroke="#205996" stroke-width="1.6"/>
+<text x="240" y="346.62" fill="#205996" font-size="18" font-weight="630" text-anchor="middle">S 态配置权不等于每次访问自动获准</text>
+</g></svg>

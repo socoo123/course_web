@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 358" width="500" height="358" role="img" aria-labelledby="name desc">
+<title id="name">4 / 4　互斥对象跟着数据走</title><desc id="desc">下一对键是 16 和 9。访问者没变，仍要重新确定桶。分桶能提供并行机会，不保证双倍吞吐。</desc>
+<rect width="500" height="358" fill="#fff"/>
+<g font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',sans-serif" style="font-variant-numeric:tabular-nums">
+<text x="18" y="32.14" fill="#182f46" font-size="21" font-weight="690" text-anchor="start">锁保护哪一条链？</text>
+<text x="482" y="30.44" fill="#4f657a" font-size="16" font-weight="580" text-anchor="end">5 个桶</text>
+<path d="M18 48 L482 48" stroke="#bdccda" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="53" y="78.78" fill="#4f657a" font-size="17" font-weight="580" text-anchor="middle">线程</text>
+<text x="170" y="78.78" fill="#4f657a" font-size="17" font-weight="580" text-anchor="middle">键</text>
+<text x="324" y="78.78" fill="#4f657a" font-size="17" font-weight="580" text-anchor="middle">桶号</text>
+<text x="432" y="78.78" fill="#4f657a" font-size="17" font-weight="580" text-anchor="middle">链表</text>
+<rect x="301" y="88" width="47" height="34" rx="2" fill="#f1f5f8" stroke="#4f657a" stroke-width="1.6"/>
+<text x="324" y="111.12" fill="#4f657a" font-size="18" font-weight="580" text-anchor="middle">0</text>
+<path d="M348 105 L380 105" stroke="#4f657a" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M380 105 L372.059 109.236 L372.059 100.764 Z" stroke="#4f657a" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#4f657a"/>
+<circle cx="396" cy="105" r="13" fill="#f1f5f8" stroke="#4f657a" stroke-width="1.6"/>
+<path d="M409 105 L428 105" stroke="#4f657a" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<circle cx="441" cy="105" r="13" fill="#f1f5f8" stroke="#4f657a" stroke-width="1.6"/>
+<rect x="301" y="130" width="47" height="34" rx="2" fill="#def6eb" stroke="#046e61" stroke-width="1.6"/>
+<text x="324" y="153.12" fill="#046e61" font-size="18" font-weight="580" text-anchor="middle">1</text>
+<path d="M348 147 L380 147" stroke="#046e61" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M380 147 L372.059 151.236 L372.059 142.764 Z" stroke="#046e61" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#046e61"/>
+<circle cx="396" cy="147" r="13" fill="#def6eb" stroke="#046e61" stroke-width="1.6"/>
+<path d="M409 147 L428 147" stroke="#046e61" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<circle cx="441" cy="147" r="13" fill="#def6eb" stroke="#046e61" stroke-width="1.6"/>
+<rect x="301" y="172" width="47" height="34" rx="2" fill="#f1f5f8" stroke="#4f657a" stroke-width="1.6"/>
+<text x="324" y="195.12" fill="#4f657a" font-size="18" font-weight="580" text-anchor="middle">2</text>
+<path d="M348 189 L380 189" stroke="#4f657a" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M380 189 L372.059 193.236 L372.059 184.764 Z" stroke="#4f657a" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#4f657a"/>
+<circle cx="396" cy="189" r="13" fill="#f1f5f8" stroke="#4f657a" stroke-width="1.6"/>
+<path d="M409 189 L428 189" stroke="#4f657a" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<circle cx="441" cy="189" r="13" fill="#f1f5f8" stroke="#4f657a" stroke-width="1.6"/>
+<rect x="301" y="214" width="47" height="34" rx="2" fill="#f1f5f8" stroke="#4f657a" stroke-width="1.6"/>
+<text x="324" y="237.12" fill="#4f657a" font-size="18" font-weight="580" text-anchor="middle">3</text>
+<path d="M348 231 L380 231" stroke="#4f657a" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M380 231 L372.059 235.236 L372.059 226.764 Z" stroke="#4f657a" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#4f657a"/>
+<circle cx="396" cy="231" r="13" fill="#f1f5f8" stroke="#4f657a" stroke-width="1.6"/>
+<path d="M409 231 L428 231" stroke="#4f657a" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<circle cx="441" cy="231" r="13" fill="#f1f5f8" stroke="#4f657a" stroke-width="1.6"/>
+<rect x="301" y="256" width="47" height="34" rx="2" fill="#def6eb" stroke="#046e61" stroke-width="1.6"/>
+<text x="324" y="279.12" fill="#046e61" font-size="18" font-weight="580" text-anchor="middle">4</text>
+<path d="M348 273 L380 273" stroke="#046e61" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M380 273 L372.059 277.236 L372.059 268.764 Z" stroke="#046e61" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#046e61"/>
+<circle cx="396" cy="273" r="13" fill="#def6eb" stroke="#046e61" stroke-width="1.6"/>
+<path d="M409 273 L428 273" stroke="#046e61" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<circle cx="441" cy="273" r="13" fill="#def6eb" stroke="#046e61" stroke-width="1.6"/>
+<circle cx="53" cy="134" r="22" fill="#205996" stroke="none" stroke-width="1.6"/>
+<text x="53" y="140.12" fill="#ffffff" font-size="18" font-weight="680" text-anchor="middle">A</text>
+<path d="M77 134 L117 134" stroke="#205996" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M117 134 L109.059 138.236 L109.059 129.764 Z" stroke="#205996" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#205996"/>
+<rect x="119" y="112" width="102" height="44" rx="7" fill="#e5f0ff" stroke="#205996" stroke-width="1.6"/>
+<text x="170" y="140.12" fill="#205996" font-size="18" font-weight="630" text-anchor="middle">键 16</text>
+<path d="M221 134 L243 134 L243 147 L299 147" stroke="#205996" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M299 147 L291.059 151.236 L291.059 142.764 Z" stroke="#205996" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#205996"/>
+<circle cx="53" cy="238" r="22" fill="#60419b" stroke="none" stroke-width="1.6"/>
+<text x="53" y="244.12" fill="#ffffff" font-size="18" font-weight="680" text-anchor="middle">B</text>
+<path d="M77 238 L117 238" stroke="#60419b" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M117 238 L109.059 242.236 L109.059 233.764 Z" stroke="#60419b" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#60419b"/>
+<rect x="119" y="216" width="102" height="44" rx="7" fill="#f1eaff" stroke="#60419b" stroke-width="1.6"/>
+<text x="170" y="244.12" fill="#60419b" font-size="18" font-weight="630" text-anchor="middle">键 9</text>
+<path d="M221 238 L243 238 L243 273 L299 273" stroke="#60419b" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M299 273 L291.059 277.236 L291.059 268.764 Z" stroke="#60419b" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#60419b"/>
+<rect x="15" y="304" width="470" height="41" rx="7" fill="#def6eb" stroke="#046e61" stroke-width="1.6"/>
+<text x="250" y="330.62" fill="#046e61" font-size="18" font-weight="630" text-anchor="middle">换一对键，仍按共享桶判断</text>
+</g></svg>

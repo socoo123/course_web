@@ -1,5 +1,47 @@
 {
   "course": "mit-6.s081-2020",
+  "year": 2020,
+  "lecture": "lec23",
+  "title": "RCU",
+  "lectureDate": "2020-12-07",
+  "parts": {
+    "notes": {
+      "status": "done",
+      "file": "notes.zh.md",
+      "interactiveDiagrams": 6,
+      "steps": 24,
+      "answerPanels": 9
+    },
+    "draft": {
+      "status": "done",
+      "file": "draft.zh.md",
+      "kind": "recording",
+      "windows": 30,
+      "stills": 49,
+      "pdfPages": 35
+    },
+    "materials": {
+      "status": "done",
+      "file": "materials.zh.md",
+      "interactiveDiagrams": 3,
+      "steps": 12,
+      "kind": "assigned-reading"
+    }
+  },
+  "versionNote": "实拍取自 2020；课表明确注明 2018 slides。课表相对链接失效，35 页对照使用 MIT 6.828 2018 教师课件原址。论文及 FAQ 的年代另注。",
+  "video": {
+    "id": "KUwyCGMTeq8",
+    "url": "https://youtu.be/KUwyCGMTeq8",
+    "duration_seconds": 5286,
+    "duration_display": "88:06",
+    "full_audio_review": false
+  },
+  "status": "done",
+  "visualEdition": "2027-01-02",
+  "inventory": "../../sources/visual-inventory-2020.json",
+  "history": "textEdition 保留原文字版的来源、当时的检查和缺口；其中页数、视频抽帧、标签状态和构建记录不描述本次图文版。",
+  "textEdition": {
+  "course": "mit-6.s081-2020",
   "lecture": "lec23",
   "year": 2020,
   "title": "RCU 与多核读密集共享数据",
@@ -38,4 +80,5 @@
   ],
   "checks": {"record": "sources/validation.json", "build": "not-run; main agent统一一次", "experiments": "not-run"},
   "handoff": {"coverage": "sources/coverage.json", "manifest": "sources/manifest.json", "metadata_proposal": "sources/metadata-proposal.json", "shared_metadata_modified": false}
+}
 }

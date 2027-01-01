@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 360" width="480" height="360" role="img" aria-labelledby="name desc">
+<title id="name">全图 · 沿 fork 和 exec 分段</title><desc id="desc">实线是已到达的位置，虚线是尚未成功的 exec。只有当前映像中的反汇编才解释得了这次异常。</desc>
+<rect width="480" height="360" fill="#fff"/>
+<g font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',sans-serif" style="font-variant-numeric:tabular-nums">
+<text x="18" y="32.14" fill="#182f46" font-size="21" font-weight="690" text-anchor="start">PID 3 的第一条写缺页</text>
+<text x="462" y="30.44" fill="#4f657a" font-size="16" font-weight="580" text-anchor="end">录课地址</text>
+<path d="M18 48 L462 48" stroke="#bdccda" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<rect x="14" y="68" width="100" height="43" rx="7" fill="#e5f0ff" stroke="#205996" stroke-width="1.6"/>
+<text x="64" y="95.348" fill="#205996" font-size="17.2" font-weight="630" text-anchor="middle">PID 2 · sh</text>
+<path d="M114 90 L450 90" stroke="#205996" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M450 90 L442.059 94.2356 L442.059 85.7644 Z" stroke="#205996" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#205996"/>
+<text x="383" y="78.44" fill="#205996" font-size="16" font-weight="580" text-anchor="middle">父进程</text>
+<path d="M138 90 L138 147 L171 147" stroke="#046e61" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M171 147 L163.059 151.236 L163.059 142.764 Z" stroke="#046e61" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#046e61"/>
+<text x="114" y="129.44" fill="#046e61" font-size="16" font-weight="580" text-anchor="middle">fork</text>
+<rect x="174" y="126" width="113" height="42" rx="7" fill="#def6eb" stroke="#046e61" stroke-width="1.6"/>
+<text x="230.5" y="153.12" fill="#046e61" font-size="18" font-weight="630" text-anchor="middle">PID 3 · sh</text>
+<path d="M287 147 L350 147" stroke="#4f657a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="6 5"/>
+<path d="M350 147 L342.059 151.236 L342.059 142.764 Z" stroke="#4f657a" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#4f657a"/>
+<rect x="352" y="126" width="111" height="42" rx="7" fill="#f1f5f8" stroke="#4f657a" stroke-width="1.6" stroke-dasharray="6 4"/>
+<text x="407.5" y="153.12" fill="#4f657a" font-size="18" font-weight="630" text-anchor="middle">cowtest</text>
+<text x="320" y="129.44" fill="#4f657a" font-size="16" font-weight="580" text-anchor="middle">exec</text>
+<path d="M230 168 L230 192" stroke="#046e61" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M230 192 L225.764 184.059 L234.236 184.059 Z" stroke="#046e61" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#046e61"/>
+<rect x="74" y="194" width="228" height="42" rx="7" fill="#def6eb" stroke="#046e61" stroke-width="1.6"/>
+<text x="188" y="221.12" fill="#046e61" font-size="18" font-weight="630" text-anchor="middle">0x9da   sd ra,40(sp)</text>
+<path d="M302 215 L377 215 L377 245" stroke="#974a0b" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M377 245 L372.764 237.059 L381.236 237.059 Z" stroke="#974a0b" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#974a0b"/>
+<rect x="279" y="246" width="181" height="44" rx="7" fill="#fff0d9" stroke="#974a0b" stroke-width="1.6"/>
+<text x="369.5" y="274.12" fill="#974a0b" font-size="18" font-weight="630" text-anchor="middle">栈   0x3f98</text>
+<text x="139" y="276.12" fill="#182f46" font-size="18" font-weight="580" text-anchor="middle">sp + 40 字节</text>
+<rect x="15" y="306" width="450" height="41" rx="7" fill="#eef3f8" stroke="#182f46" stroke-width="1.6"/>
+<text x="240" y="332.62" fill="#182f46" font-size="18" font-weight="630" text-anchor="middle">指令地址 ≠ 访存地址</text>
+</g></svg>

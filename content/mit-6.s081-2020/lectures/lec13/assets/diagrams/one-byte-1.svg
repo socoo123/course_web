@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 360" width="480" height="360" role="img" aria-labelledby="name desc">
+<title id="name">1 / 4　都在等数据</title><desc id="desc">没有数据且仍有写端，A、B 都在相同 channel 睡眠，没谁占着管道锁。</desc>
+<rect width="480" height="360" fill="#fff"/>
+<g font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',sans-serif" style="font-variant-numeric:tabular-nums">
+<text x="18" y="32.14" fill="#182f46" font-size="21" font-weight="690" text-anchor="start">两个读者，共一个字节</text>
+<text x="462" y="30.44" fill="#4f657a" font-size="16" font-weight="580" text-anchor="end">管道写端未关</text>
+<path d="M18 48 L462 48" stroke="#bdccda" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="240" y="80.78" fill="#182f46" font-size="17" font-weight="580" text-anchor="middle">缓冲区</text>
+<rect x="126" y="96" width="43" height="38" rx="3" fill="#f1f5f8" stroke="#4f657a" stroke-width="1.6"/>
+<rect x="172" y="96" width="43" height="38" rx="3" fill="#f1f5f8" stroke="#4f657a" stroke-width="1.6"/>
+<rect x="218" y="96" width="43" height="38" rx="3" fill="#f1f5f8" stroke="#4f657a" stroke-width="1.6"/>
+<rect x="264" y="96" width="43" height="38" rx="3" fill="#f1f5f8" stroke="#4f657a" stroke-width="1.6"/>
+<rect x="310" y="96" width="43" height="38" rx="3" fill="#f1f5f8" stroke="#4f657a" stroke-width="1.6"/>
+<text x="86" y="189.78" fill="#182f46" font-size="17" font-weight="580" text-anchor="middle">睡眠</text>
+<path d="M24 201 L148 201" stroke="#bdccda" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="241" y="189.78" fill="#182f46" font-size="17" font-weight="580" text-anchor="middle">可运行</text>
+<path d="M179 201 L303 201" stroke="#bdccda" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="395" y="189.78" fill="#182f46" font-size="17" font-weight="580" text-anchor="middle">拿到 L</text>
+<path d="M333 201 L457 201" stroke="#bdccda" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<circle cx="52" cy="247" r="27" fill="#e5f0ff" stroke="#205996" stroke-width="2"/>
+<text x="52" y="252.78" fill="#205996" font-size="17" font-weight="670" text-anchor="middle">A</text>
+<circle cx="119" cy="247" r="27" fill="#fff0d9" stroke="#974a0b" stroke-width="2"/>
+<text x="119" y="252.78" fill="#974a0b" font-size="17" font-weight="670" text-anchor="middle">B</text>
+<rect x="15" y="306" width="450" height="41" rx="7" fill="#eef3f8" stroke="#182f46" stroke-width="1.6"/>
+<text x="240" y="332.62" fill="#182f46" font-size="18" font-weight="630" text-anchor="middle">管道空，两个读者都在等 nread 通道</text>
+</g></svg>

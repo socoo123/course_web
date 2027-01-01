@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 382" width="480" height="382" role="img" aria-labelledby="name desc">
+<title id="name">全图 · 两个紫框其实是同一页</title><desc id="desc">图中两列只挑出讨论所需的条目，不是从高到低的完整虚拟地址表。TRAMPOLINE 在两边落到同一物理代码页。</desc>
+<rect width="480" height="382" fill="#fff"/>
+<g font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',sans-serif" style="font-variant-numeric:tabular-nums">
+<text x="18" y="32.14" fill="#182f46" font-size="21" font-weight="690" text-anchor="start">xv6 · 2020 快照</text>
+<text x="462" y="30.44" fill="#4f657a" font-size="16" font-weight="580" text-anchor="end">只画入口</text>
+<path d="M18 48 L462 48" stroke="#bdccda" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="111" y="80.12" fill="#205996" font-size="18" font-weight="580" text-anchor="middle">用户页表</text>
+<text x="369" y="80.12" fill="#046e61" font-size="18" font-weight="580" text-anchor="middle">内核页表</text>
+<rect x="15" y="99" width="193" height="44" rx="7" fill="#f1eaff" stroke="#60419b" stroke-width="1.6"/>
+<text x="111.5" y="126.78" fill="#60419b" font-size="17" font-weight="630" text-anchor="middle">TRAMPOLINE</text>
+<rect x="15" y="176" width="193" height="44" rx="7" fill="#e5f0ff" stroke="#205996" stroke-width="1.6"/>
+<text x="111.5" y="203.78" fill="#205996" font-size="17" font-weight="630" text-anchor="middle">TRAPFRAME</text>
+<rect x="15" y="258" width="193" height="44" rx="7" fill="#e5f0ff" stroke="#205996" stroke-width="1.6"/>
+<text x="111.5" y="285.78" fill="#205996" font-size="17" font-weight="630" text-anchor="middle">用户程序</text>
+<rect x="272" y="99" width="193" height="44" rx="7" fill="#f1eaff" stroke="#60419b" stroke-width="1.6"/>
+<text x="368.5" y="126.78" fill="#60419b" font-size="17" font-weight="630" text-anchor="middle">TRAMPOLINE</text>
+<rect x="272" y="176" width="193" height="44" rx="7" fill="#def6eb" stroke="#046e61" stroke-width="1.6"/>
+<text x="368.5" y="203.78" fill="#046e61" font-size="17" font-weight="630" text-anchor="middle">内核数据与栈</text>
+<rect x="272" y="258" width="193" height="44" rx="7" fill="#def6eb" stroke="#046e61" stroke-width="1.6"/>
+<text x="368.5" y="285.78" fill="#046e61" font-size="17" font-weight="630" text-anchor="middle">usertrap()</text>
+<path d="M111 251 L111 241 L222 241 L222 150 L174 150 L174 145" stroke="#205996" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M174 145 L178.236 152.941 L169.764 152.941 Z" stroke="#205996" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#205996"/>
+<path d="M215 120 L267 120" stroke="#60419b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M267 120 L259.059 124.236 L259.059 115.764 Z" stroke="#60419b" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#60419b"/>
+<path d="M310 149 L310 157 L248 157 L248 278 L267 278" stroke="#046e61" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M267 278 L259.059 282.236 L259.059 273.764 Z" stroke="#046e61" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#046e61"/>
+<rect x="15" y="328" width="450" height="41" rx="7" fill="#eef3f8" stroke="#182f46" stroke-width="1.6"/>
+<text x="240" y="354.62" fill="#182f46" font-size="18" font-weight="630" text-anchor="middle">入口先换特权，再由软件换根</text>
+</g></svg>

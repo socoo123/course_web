@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 360" width="480" height="360" role="img" aria-labelledby="name desc">
+<title id="name">1 / 4　先看 14 字节</title><desc id="desc">两个 6 字节 MAC 加 2 字节类型。此处值为 0x0800；若是 0x0806，应走 ARP，不能接着拆 IP。</desc>
+<rect width="480" height="360" fill="#fff"/>
+<g font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',sans-serif" style="font-variant-numeric:tabular-nums">
+<text x="18" y="32.14" fill="#182f46" font-size="21" font-weight="690" text-anchor="start">从左向右拆一帧</text>
+<text x="462" y="30.44" fill="#4f657a" font-size="16" font-weight="580" text-anchor="end">字节偏移 · 左闭右开</text>
+<path d="M18 48 L462 48" stroke="#bdccda" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="26" y="138.44" fill="#4f657a" font-size="16" font-weight="580" text-anchor="middle">0</text>
+<path d="M26 146 L26 154" stroke="#bdccda" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<rect x="26" y="156" width="98" height="56" rx="2" fill="#e5f0ff" stroke="#205996" stroke-width="1.6"/>
+<text x="75" y="189.78" fill="#205996" font-size="17" font-weight="580" text-anchor="middle">以太网</text>
+<text x="124" y="138.44" fill="#4f657a" font-size="16" font-weight="580" text-anchor="middle">14</text>
+<path d="M124 146 L124 154" stroke="#bdccda" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<rect x="124" y="156" width="140" height="56" rx="2" fill="#f1eaff" stroke="#60419b" stroke-width="1.6"/>
+<text x="194" y="189.78" fill="#60419b" font-size="17" font-weight="580" text-anchor="middle">IPv4</text>
+<text x="264" y="138.44" fill="#4f657a" font-size="16" font-weight="580" text-anchor="middle">34</text>
+<path d="M264 146 L264 154" stroke="#bdccda" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<rect x="264" y="156" width="56" height="56" rx="2" fill="#fff0d9" stroke="#974a0b" stroke-width="1.6"/>
+<text x="292" y="189.78" fill="#974a0b" font-size="17" font-weight="580" text-anchor="middle">UDP</text>
+<text x="320" y="138.44" fill="#4f657a" font-size="16" font-weight="580" text-anchor="middle">42</text>
+<path d="M320 146 L320 154" stroke="#bdccda" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<rect x="320" y="156" width="133" height="56" rx="2" fill="#def6eb" stroke="#046e61" stroke-width="1.6"/>
+<text x="386.5" y="189.78" fill="#046e61" font-size="17" font-weight="580" text-anchor="middle">应用数据</text>
+<text x="453" y="138.44" fill="#4f657a" font-size="16" font-weight="580" text-anchor="middle">61</text>
+<path d="M453 146 L453 154" stroke="#bdccda" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M26 102 L26 121" stroke="#205996" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M26 121 L21.7644 113.059 L30.2356 113.059 Z" stroke="#205996" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#205996"/>
+<text x="240" y="85.12" fill="#205996" font-size="18" font-weight="580" text-anchor="middle">类型 08 00：后面是 IPv4</text>
+<path d="M26 220 L26 234 L453 234 L453 220" stroke="#046e61" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="240" y="275.46" fill="#046e61" font-size="19" font-weight="580" text-anchor="middle">未拆的部分：61 − 0 = 61 字节</text>
+<rect x="15" y="306" width="450" height="41" rx="7" fill="#def6eb" stroke="#046e61" stroke-width="1.6"/>
+<text x="240" y="332.62" fill="#046e61" font-size="18" font-weight="630" text-anchor="middle">EtherType 不是 UDP 协议号</text>
+</g></svg>

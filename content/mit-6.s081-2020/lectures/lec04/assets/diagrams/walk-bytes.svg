@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 360" width="480" height="360" role="img" aria-labelledby="name desc">
+<title id="name">全图 · 追踪一次没有命中 TLB 的读</title><desc id="desc">左列是 PTE 本身所在的物理地址，右列是读出并解码后的页基址。假定各级有效、叶项准许这次访问。</desc>
+<rect width="480" height="360" fill="#fff"/>
+<g font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',sans-serif" style="font-variant-numeric:tabular-nums">
+<text x="18" y="32.14" fill="#182f46" font-size="21" font-weight="690" text-anchor="start">VA 0x40403678</text>
+<text x="462" y="30.44" fill="#4f657a" font-size="16" font-weight="580" text-anchor="end">自拟的 4 KiB 映射</text>
+<path d="M18 48 L462 48" stroke="#bdccda" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<rect x="20" y="64" width="110" height="41" rx="0" fill="#e5f0ff" stroke="#205996" stroke-width="1.6"/>
+<text x="75" y="90.62" fill="#205996" font-size="18" font-weight="580" text-anchor="middle">L2 = 1</text>
+<rect x="130" y="64" width="110" height="41" rx="0" fill="#e5f0ff" stroke="#205996" stroke-width="1.6"/>
+<text x="185" y="90.62" fill="#205996" font-size="18" font-weight="580" text-anchor="middle">L1 = 2</text>
+<rect x="240" y="64" width="110" height="41" rx="0" fill="#e5f0ff" stroke="#205996" stroke-width="1.6"/>
+<text x="295" y="90.62" fill="#205996" font-size="18" font-weight="580" text-anchor="middle">L0 = 3</text>
+<rect x="350" y="64" width="110" height="41" rx="0" fill="#fff0d9" stroke="#974a0b" stroke-width="1.6"/>
+<text x="405" y="90.62" fill="#974a0b" font-size="18" font-weight="580" text-anchor="middle">+ 0x678</text>
+<text x="14" y="146.1" fill="#205996" font-size="15" font-weight="580" text-anchor="start">1×8 = 8</text>
+<rect x="91" y="124" width="145" height="35" rx="7" fill="#e5f0ff" stroke="#205996" stroke-width="1.6"/>
+<text x="163.5" y="146.94" fill="#205996" font-size="16" font-weight="630" text-anchor="middle">0x81000008</text>
+<path d="M237 141 L278 141" stroke="#205996" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M278 141 L270.059 145.236 L270.059 136.764 Z" stroke="#205996" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#205996"/>
+<rect x="280" y="124" width="145" height="35" rx="7" fill="#f1eaff" stroke="#60419b" stroke-width="1.6"/>
+<text x="352.5" y="146.94" fill="#60419b" font-size="16" font-weight="630" text-anchor="middle">0x81234000</text>
+<path d="M354 159 L354 165 L161 165 L161 170" stroke="#60419b" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="14" y="193.1" fill="#205996" font-size="15" font-weight="580" text-anchor="start">2×8 = 16</text>
+<rect x="91" y="171" width="145" height="35" rx="7" fill="#e5f0ff" stroke="#205996" stroke-width="1.6"/>
+<text x="163.5" y="193.94" fill="#205996" font-size="16" font-weight="630" text-anchor="middle">0x81234010</text>
+<path d="M237 188 L278 188" stroke="#205996" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M278 188 L270.059 192.236 L270.059 183.764 Z" stroke="#205996" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#205996"/>
+<rect x="280" y="171" width="145" height="35" rx="7" fill="#f1eaff" stroke="#60419b" stroke-width="1.6"/>
+<text x="352.5" y="193.94" fill="#60419b" font-size="16" font-weight="630" text-anchor="middle">0x81456000</text>
+<path d="M354 206 L354 212 L161 212 L161 217" stroke="#60419b" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="14" y="240.1" fill="#205996" font-size="15" font-weight="580" text-anchor="start">3×8 = 24</text>
+<rect x="91" y="218" width="145" height="35" rx="7" fill="#e5f0ff" stroke="#205996" stroke-width="1.6"/>
+<text x="163.5" y="240.94" fill="#205996" font-size="16" font-weight="630" text-anchor="middle">0x81456018</text>
+<path d="M237 235 L278 235" stroke="#205996" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M278 235 L270.059 239.236 L270.059 230.764 Z" stroke="#205996" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#205996"/>
+<rect x="280" y="218" width="145" height="35" rx="7" fill="#def6eb" stroke="#046e61" stroke-width="1.6"/>
+<text x="352.5" y="240.94" fill="#046e61" font-size="16" font-weight="630" text-anchor="middle">0x82345000</text>
+<path d="M446 105 L446 281 L408 281" stroke="#974a0b" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M408 281 L415.941 276.764 L415.941 285.236 Z" stroke="#974a0b" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#974a0b"/>
+<path d="M348 253 L348 264" stroke="#046e61" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M348 264 L343.764 256.059 L352.236 256.059 Z" stroke="#046e61" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#046e61"/>
+<rect x="251" y="265" width="155" height="32" rx="7" fill="#def6eb" stroke="#046e61" stroke-width="1.6"/>
+<text x="328.5" y="286.78" fill="#046e61" font-size="17" font-weight="630" text-anchor="middle">0x82345678</text>
+<rect x="15" y="306" width="450" height="41" rx="7" fill="#def6eb" stroke="#046e61" stroke-width="1.6"/>
+<text x="240" y="332.62" fill="#046e61" font-size="18" font-weight="630" text-anchor="middle">左列：PTE 地址　右列：解码后的页基址</text>
+</g></svg>

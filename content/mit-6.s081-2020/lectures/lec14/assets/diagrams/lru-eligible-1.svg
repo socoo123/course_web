@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 365" width="480" height="365" role="img" aria-labelledby="name desc">
+<title id="name">1 / 4　先确认没有副本</title><desc id="desc">请求块 77。从头查到尾，即使块 9 的引用为零也不能停；后面可能已有 77。</desc>
+<rect width="480" height="365" fill="#fff"/>
+<g font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',sans-serif" style="font-variant-numeric:tabular-nums">
+<text x="18" y="32.14" fill="#182f46" font-size="21" font-weight="690" text-anchor="start">四个 buf 的缩小模型</text>
+<text x="462" y="30.44" fill="#4f657a" font-size="16" font-weight="580" text-anchor="end">同一设备</text>
+<path d="M18 48 L462 48" stroke="#bdccda" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="26" y="84.78" fill="#182f46" font-size="17" font-weight="580" text-anchor="start">表头 · 最近释放</text>
+<text x="455" y="84.78" fill="#182f46" font-size="17" font-weight="580" text-anchor="end">表尾</text>
+<path d="M191 78 L392 78" stroke="#4f657a" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M392 78 L384.059 82.2356 L384.059 73.7644 Z" stroke="#4f657a" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#4f657a"/>
+<rect x="14" y="126" width="107" height="86" rx="7" fill="#f1f5f8" stroke="#4f657a" stroke-width="1.6"/>
+<text x="67.5" y="164.12" fill="#4f657a" font-size="18" font-weight="630" text-anchor="middle">块 9</text>
+<text x="67.5" y="186.12" fill="#4f657a" font-size="18" font-weight="630" text-anchor="middle">ref 0</text>
+<rect x="129" y="126" width="107" height="86" rx="7" fill="#e5f0ff" stroke="#205996" stroke-width="1.6"/>
+<text x="182.5" y="164.12" fill="#205996" font-size="18" font-weight="630" text-anchor="middle">块 6</text>
+<text x="182.5" y="186.12" fill="#205996" font-size="18" font-weight="630" text-anchor="middle">ref 1</text>
+<rect x="244" y="126" width="107" height="86" rx="7" fill="#f1f5f8" stroke="#4f657a" stroke-width="1.6"/>
+<text x="297.5" y="164.12" fill="#4f657a" font-size="18" font-weight="630" text-anchor="middle">块 8</text>
+<text x="297.5" y="186.12" fill="#4f657a" font-size="18" font-weight="630" text-anchor="middle">ref 0</text>
+<rect x="359" y="126" width="107" height="86" rx="7" fill="#e5f0ff" stroke="#205996" stroke-width="1.6"/>
+<text x="412.5" y="164.12" fill="#205996" font-size="18" font-weight="630" text-anchor="middle">块 4</text>
+<text x="412.5" y="186.12" fill="#205996" font-size="18" font-weight="630" text-anchor="middle">ref 1</text>
+<path d="M29 110 L449 110" stroke="#205996" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M449 110 L441.059 114.236 L441.059 105.764 Z" stroke="#205996" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#205996"/>
+<text x="235" y="275.12" fill="#205996" font-size="18" font-weight="580" text-anchor="middle">顺向找 77：未命中</text>
+<rect x="15" y="311" width="450" height="41" rx="7" fill="#eef3f8" stroke="#182f46" stroke-width="1.6"/>
+<text x="240" y="337.62" fill="#182f46" font-size="18" font-weight="630" text-anchor="middle">第一轮不因找到空闲项而提前返回</text>
+</g></svg>

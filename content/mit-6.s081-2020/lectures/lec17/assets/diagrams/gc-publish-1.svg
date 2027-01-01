@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 360" width="480" height="360" role="img" aria-labelledby="name desc">
+<title id="name">1 / 4　先批量保护</title><desc id="desc">新空间的应用视图暂时不可访问。甲′ 已经有新地址，但字段里还可能藏着旧乙。</desc>
+<rect width="480" height="360" fill="#fff"/>
+<g font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',sans-serif" style="font-variant-numeric:tabular-nums">
+<text x="18" y="32.14" fill="#182f46" font-size="21" font-weight="690" text-anchor="start">同一物理页，两个入口</text>
+<text x="462" y="30.44" fill="#4f657a" font-size="16" font-weight="580" text-anchor="end">收紧权限</text>
+<path d="M18 48 L462 48" stroke="#bdccda" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<rect x="21" y="65" width="174" height="50" rx="7" fill="#205996" stroke="#205996" stroke-width="1.6"/>
+<text x="108" y="96.12" fill="#ffffff" font-size="18" font-weight="630" text-anchor="middle">应用视图 M</text>
+<rect x="282" y="65" width="174" height="50" rx="7" fill="#046e61" stroke="#046e61" stroke-width="1.6"/>
+<text x="369" y="96.12" fill="#ffffff" font-size="18" font-weight="630" text-anchor="middle">收集器视图 C</text>
+<rect x="21" y="142" width="174" height="39" rx="7" fill="#fce8ea" stroke="#a52e3e" stroke-width="1.6"/>
+<text x="108" y="166.94" fill="#a52e3e" font-size="16" font-weight="630" text-anchor="middle">M + δ   不可访问</text>
+<rect x="282" y="142" width="174" height="39" rx="7" fill="#def6eb" stroke="#046e61" stroke-width="1.6"/>
+<text x="369" y="166.94" fill="#046e61" font-size="16" font-weight="630" text-anchor="middle">C + δ   可读写</text>
+<path d="M108 117 L108 139" stroke="#205996" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M108 139 L103.764 131.059 L112.236 131.059 Z" stroke="#205996" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#205996"/>
+<path d="M369 117 L369 139" stroke="#046e61" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M369 139 L364.764 131.059 L373.236 131.059 Z" stroke="#046e61" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#046e61"/>
+<rect x="67" y="222" width="345" height="68" rx="7" fill="#eef3f8" stroke="#4f657a" stroke-width="1.6"/>
+<text x="152" y="261.78" fill="#182f46" font-size="17" font-weight="580" text-anchor="middle">唯一物理页</text>
+<rect x="217" y="234" width="176" height="44" rx="7" fill="#974a0b" stroke="#974a0b" stroke-width="1.6"/>
+<text x="305" y="261.78" fill="#ffffff" font-size="17" font-weight="630" text-anchor="middle">甲′ → 旧乙</text>
+<path d="M108 182 L133 216" stroke="#a52e3e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="6 5"/>
+<path d="M110 191 L130 211" stroke="#a52e3e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M110 211 L130 191" stroke="#a52e3e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<rect x="15" y="306" width="450" height="41" rx="7" fill="#eef3f8" stroke="#182f46" stroke-width="1.6"/>
+<text x="240" y="332.62" fill="#182f46" font-size="18" font-weight="630" text-anchor="middle">先使应用碰不到未扫描字段</text>
+</g></svg>

@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 360" width="480" height="360" role="img" aria-labelledby="name desc">
+<title id="name">全图 · 把特权级和进程数分开看</title><desc id="desc">前三条轨道表示机器、监管者、用户模式。底部的 exec 和 fork 箭头只画进程关系，省去它们各自进出内核的往返。</desc>
+<rect width="480" height="360" fill="#fff"/>
+<g font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',sans-serif" style="font-variant-numeric:tabular-nums">
+<text x="18" y="32.14" fill="#182f46" font-size="21" font-weight="690" text-anchor="start">从内核入口到 shell</text>
+<text x="462" y="30.44" fill="#4f657a" font-size="16" font-weight="580" text-anchor="end">成功路径</text>
+<path d="M18 48 L462 48" stroke="#bdccda" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="27" y="87.46" fill="#974a0b" font-size="19" font-weight="580" text-anchor="middle">M</text>
+<path d="M49 81 L463 81" stroke="#bdccda" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="6 5"/>
+<text x="27" y="162.46" fill="#60419b" font-size="19" font-weight="580" text-anchor="middle">S</text>
+<path d="M49 156 L463 156" stroke="#bdccda" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="6 5"/>
+<text x="27" y="247.46" fill="#205996" font-size="19" font-weight="580" text-anchor="middle">U</text>
+<path d="M49 241 L463 241" stroke="#bdccda" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="6 5"/>
+<rect x="50" y="59" width="138" height="44" rx="7" fill="#fff0d9" stroke="#974a0b" stroke-width="1.6"/>
+<text x="119" y="87.12" fill="#974a0b" font-size="18" font-weight="630" text-anchor="middle">_entry · start</text>
+<path d="M115 104 L115 134" stroke="#60419b" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M115 134 L110.764 126.059 L119.236 126.059 Z" stroke="#60419b" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#60419b"/>
+<text x="146" y="123.1" fill="#60419b" font-size="15" font-weight="580" text-anchor="middle">mret</text>
+<rect x="51" y="135" width="131" height="43" rx="7" fill="#f1eaff" stroke="#60419b" stroke-width="1.6"/>
+<text x="116.5" y="162.62" fill="#60419b" font-size="18" font-weight="630" text-anchor="middle">main</text>
+<path d="M183 156 L212 156" stroke="#60419b" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M212 156 L204.059 160.236 L204.059 151.764 Z" stroke="#60419b" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#60419b"/>
+<rect x="214" y="135" width="120" height="43" rx="7" fill="#f1eaff" stroke="#60419b" stroke-width="1.6"/>
+<text x="274" y="162.62" fill="#60419b" font-size="18" font-weight="630" text-anchor="middle">userinit</text>
+<path d="M274 178 L274 198 L120 198 L120 220" stroke="#205996" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M120 220 L115.764 212.059 L124.236 212.059 Z" stroke="#205996" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#205996"/>
+<text x="157" y="216.1" fill="#205996" font-size="15" font-weight="580" text-anchor="middle">sret</text>
+<rect x="51" y="221" width="135" height="42" rx="7" fill="#e5f0ff" stroke="#205996" stroke-width="1.6"/>
+<text x="118.5" y="248.12" fill="#205996" font-size="18" font-weight="630" text-anchor="middle">initcode</text>
+<text x="277" y="100.78" fill="#4f657a" font-size="17" font-weight="580" text-anchor="middle">调度后经 forkret</text>
+<path d="M187 242 L235 242" stroke="#205996" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M235 242 L227.059 246.236 L227.059 237.764 Z" stroke="#205996" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#205996"/>
+<text x="211" y="273.1" fill="#205996" font-size="15" font-weight="580" text-anchor="middle">exec</text>
+<rect x="237" y="221" width="88" height="42" rx="7" fill="#e5f0ff" stroke="#205996" stroke-width="1.6"/>
+<text x="281" y="248.12" fill="#205996" font-size="18" font-weight="630" text-anchor="middle">/init</text>
+<path d="M325 242 L355 242 L355 282 L384 282" stroke="#046e61" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M384 282 L376.059 286.236 L376.059 277.764 Z" stroke="#046e61" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#046e61"/>
+<rect x="386" y="265" width="75" height="33" rx="7" fill="#def6eb" stroke="#046e61" stroke-width="1.6"/>
+<text x="423.5" y="287.62" fill="#046e61" font-size="18" font-weight="630" text-anchor="middle">sh</text>
+<text x="404" y="207.44" fill="#046e61" font-size="16" font-weight="580" text-anchor="middle">fork</text>
+<text x="404" y="229.44" fill="#046e61" font-size="16" font-weight="580" text-anchor="middle">+ exec</text>
+<path d="M355 242 L453 242" stroke="#205996" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M453 242 L445.059 246.236 L445.059 237.764 Z" stroke="#205996" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#205996"/>
+<rect x="15" y="306" width="450" height="41" rx="7" fill="#def6eb" stroke="#046e61" stroke-width="1.6"/>
+<text x="240" y="332.62" fill="#046e61" font-size="18" font-weight="630" text-anchor="middle">换映像不增进程；fork 才分叉</text>
+</g></svg>

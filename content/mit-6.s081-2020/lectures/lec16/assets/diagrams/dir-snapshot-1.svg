@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 360" width="480" height="360" role="img" aria-labelledby="name desc">
+<title id="name">1 / 4　T1 交出控制权</title><desc id="desc">缓存块里已经有 f。若 T2 只读，仍可共享；T1 的磁盘日志尚未拿到稳定字节。</desc>
+<rect width="480" height="360" fill="#fff"/>
+<g font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',sans-serif" style="font-variant-numeric:tabular-nums">
+<text x="18" y="32.14" fill="#182f46" font-size="21" font-weight="690" text-anchor="start">目录块 d 的两个版本</text>
+<text x="462" y="30.44" fill="#4f657a" font-size="16" font-weight="580" text-anchor="end">T1 已关</text>
+<path d="M18 48 L462 48" stroke="#bdccda" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="94" y="82.78" fill="#205996" font-size="17" font-weight="580" text-anchor="middle">旧事务 T1</text>
+<text x="385" y="82.78" fill="#046e61" font-size="17" font-weight="580" text-anchor="middle">新事务 T2</text>
+<rect x="24" y="98" width="140" height="40" rx="7" fill="#e5f0ff" stroke="#205996" stroke-width="1.6"/>
+<text x="94" y="124.12" fill="#205996" font-size="18" font-weight="630" text-anchor="middle">create d/f</text>
+<rect x="313" y="98" width="144" height="40" rx="7" fill="#def6eb" stroke="#046e61" stroke-width="1.6" stroke-dasharray="6 4"/>
+<text x="385" y="124.12" fill="#046e61" font-size="18" font-weight="630" text-anchor="middle">create d/g</text>
+<rect x="128" y="174" width="225" height="48" rx="7" fill="#e5f0ff" stroke="#205996" stroke-width="1.6"/>
+<text x="240.5" y="204.12" fill="#205996" font-size="18" font-weight="630" text-anchor="middle">缓存 d：[ f ]</text>
+<path d="M95 139 L169 172" stroke="#205996" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M169 172 L160.022 172.634 L163.473 164.897 Z" stroke="#205996" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#205996"/>
+<rect x="15" y="306" width="450" height="41" rx="7" fill="#eef3f8" stroke="#182f46" stroke-width="1.6"/>
+<text x="240" y="332.62" fill="#182f46" font-size="18" font-weight="630" text-anchor="middle">共享到第一次要写为止</text>
+</g></svg>

@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 360" width="480" height="360" role="img" aria-labelledby="name desc">
+<title id="name">3 / 5　再传一代</title><desc id="desc">孩子页表中 W 已是零。仅凭当前 W 决定孙子能不能在写时复制，会漏掉这个已标记的页。</desc>
+<rect width="480" height="360" fill="#fff"/>
+<g font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',sans-serif" style="font-variant-numeric:tabular-nums">
+<text x="18" y="32.14" fill="#182f46" font-size="21" font-weight="690" text-anchor="start">孩子又 fork</text>
+<text x="462" y="30.44" fill="#4f657a" font-size="16" font-weight="580" text-anchor="end">同一个 VA</text>
+<path d="M18 48 L462 48" stroke="#bdccda" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="96" y="73.44" fill="#4f657a" font-size="16" font-weight="580" text-anchor="middle">各自的 PTE</text>
+<text x="377" y="73.44" fill="#4f657a" font-size="16" font-weight="580" text-anchor="middle">物理页 · 计数</text>
+<rect x="17" y="84" width="141" height="52" rx="7" fill="#e5f0ff" stroke="#205996" stroke-width="1.6"/>
+<text x="87.5" y="116.12" fill="#205996" font-size="18" font-weight="630" text-anchor="middle">父  ·  COW</text>
+<path d="M161 110 L306 110" stroke="#205996" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M306 110 L298.059 114.236 L298.059 105.764 Z" stroke="#205996" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#205996"/>
+<rect x="17" y="159" width="141" height="52" rx="7" fill="#e5f0ff" stroke="#205996" stroke-width="1.6"/>
+<text x="87.5" y="191.12" fill="#205996" font-size="18" font-weight="630" text-anchor="middle">子  ·  COW</text>
+<path d="M161 185 L306 110" stroke="#205996" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M306 110 L300.893 117.41 L297.001 109.886 Z" stroke="#205996" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#205996"/>
+<rect x="17" y="234" width="141" height="52" rx="7" fill="#e5f0ff" stroke="#205996" stroke-width="1.6"/>
+<text x="87.5" y="266.12" fill="#205996" font-size="18" font-weight="630" text-anchor="middle">孙  ·  COW</text>
+<path d="M161 260 L306 110" stroke="#205996" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M306 110 L303.526 118.653 L297.435 112.766 Z" stroke="#205996" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#205996"/>
+<rect x="310" y="84" width="150" height="52" rx="7" fill="#e5f0ff" stroke="#205996" stroke-width="1.6"/>
+<text x="385" y="116.46" fill="#205996" font-size="19" font-weight="630" text-anchor="middle">A  ·  3 份</text>
+<rect x="15" y="306" width="450" height="41" rx="7" fill="#eef3f8" stroke="#182f46" stroke-width="1.6"/>
+<text x="240" y="332.62" fill="#182f46" font-size="18" font-weight="630" text-anchor="middle">原来的 W 已清，COW 资格仍需传递</text>
+</g></svg>

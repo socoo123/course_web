@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 360" width="480" height="360" role="img" aria-labelledby="name desc">
+<title id="name">4 / 4　最后放指针数组</title><desc id="desc">两个 8 字节槽依次存字符串地址与空指针。sp 和 a1 指向数组开头 0x2fe0；exec 的返回值 1 经分派写到 a0。</desc>
+<rect width="480" height="360" fill="#fff"/>
+<g font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',sans-serif" style="font-variant-numeric:tabular-nums">
+<text x="18" y="32.14" fill="#182f46" font-size="21" font-weight="690" text-anchor="start">按书中 /init 的 LOAD 大小</text>
+<text x="462" y="30.44" fill="#4f657a" font-size="16" font-weight="580" text-anchor="end">用户 VA</text>
+<path d="M18 48 L462 48" stroke="#bdccda" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="93" y="74.44" fill="#4f657a" font-size="16" font-weight="580" text-anchor="end">0x3000</text>
+<rect x="104" y="69" width="128" height="72" rx="1" fill="#def6eb" stroke="#046e61" stroke-width="1.6"/>
+<text x="168" y="110.78" fill="#046e61" font-size="17" font-weight="580" text-anchor="middle">栈</text>
+<text x="93" y="146.44" fill="#4f657a" font-size="16" font-weight="580" text-anchor="end">0x2000</text>
+<rect x="104" y="141" width="128" height="72" rx="1" fill="#fce8ea" stroke="#a52e3e" stroke-width="1.6"/>
+<text x="168" y="182.78" fill="#a52e3e" font-size="17" font-weight="580" text-anchor="middle">保护页</text>
+<text x="93" y="218.44" fill="#4f657a" font-size="16" font-weight="580" text-anchor="end">0x1000</text>
+<rect x="104" y="213" width="128" height="72" rx="1" fill="#e5f0ff" stroke="#205996" stroke-width="1.6"/>
+<text x="168" y="254.78" fill="#205996" font-size="17" font-weight="580" text-anchor="middle">程序段</text>
+<text x="93" y="290.44" fill="#4f657a" font-size="16" font-weight="580" text-anchor="end">0</text>
+<path d="M233 69 L291 69" stroke="#046e61" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="6 5"/>
+<path d="M233 82 L291 194" stroke="#046e61" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="6 5"/>
+<rect x="292" y="69" width="169" height="52" rx="1" fill="#def6eb" stroke="#046e61" stroke-width="1.6"/>
+<text x="376.5" y="100.44" fill="#046e61" font-size="16" font-weight="580" text-anchor="middle">/init + NUL</text>
+<text x="376" y="139.1" fill="#046e61" font-size="15" font-weight="580" text-anchor="middle">0x2ff0</text>
+<rect x="292" y="149" width="84.5" height="45" rx="0" fill="#f1eaff" stroke="#60419b" stroke-width="1.6"/>
+<text x="334.25" y="176.94" fill="#60419b" font-size="16" font-weight="580" text-anchor="middle">0x2ff0</text>
+<rect x="376.5" y="149" width="84.5" height="45" rx="0" fill="#f1eaff" stroke="#60419b" stroke-width="1.6"/>
+<text x="418.75" y="176.94" fill="#60419b" font-size="16" font-weight="580" text-anchor="middle">0</text>
+<text x="376" y="218.1" fill="#60419b" font-size="15" font-weight="580" text-anchor="middle">0x2fe0</text>
+<text x="345" y="249.78" fill="#182f46" font-size="17" font-weight="580" text-anchor="middle">a0 = 1</text>
+<text x="345" y="278.44" fill="#182f46" font-size="16" font-weight="580" text-anchor="middle">a1 = sp = 0x2fe0</text>
+<rect x="15" y="306" width="450" height="41" rx="7" fill="#f1eaff" stroke="#60419b" stroke-width="1.6"/>
+<text x="240" y="332.62" fill="#60419b" font-size="18" font-weight="630" text-anchor="middle">指针与空指针，共占 16 字节</text>
+</g></svg>

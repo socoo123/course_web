@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 360" width="480" height="360" role="img" aria-labelledby="name desc">
+<title id="name">2 / 4　交还给用户代码</title><desc id="desc">在此例中内核安排已注册的 SIGSEGV handler 执行。用户只拿到自己这次出错的信息，并未获得改任意页表的权力。</desc>
+<rect width="480" height="360" fill="#fff"/>
+<g font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',sans-serif" style="font-variant-numeric:tabular-nums">
+<text x="18" y="32.14" fill="#182f46" font-size="21" font-weight="690" text-anchor="start">让同一条 load 完成</text>
+<text x="462" y="30.44" fill="#4f657a" font-size="16" font-weight="580" text-anchor="end">递交事件</text>
+<path d="M18 48 L462 48" stroke="#bdccda" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<rect x="14" y="58" width="450" height="104" rx="7" fill="#e5f0ff" stroke="#bdccda" stroke-width="1.6"/>
+<rect x="14" y="179" width="450" height="111" rx="7" fill="#def6eb" stroke="#bdccda" stroke-width="1.6"/>
+<text x="25" y="83.44" fill="#205996" font-size="16" font-weight="580" text-anchor="start">用户态</text>
+<text x="25" y="204.44" fill="#046e61" font-size="16" font-weight="580" text-anchor="start">内核态</text>
+<rect x="30" y="99" width="108" height="41" rx="7" fill="#205996" stroke="#205996" stroke-width="1.6"/>
+<text x="84" y="125.62" fill="#ffffff" font-size="18" font-weight="630" text-anchor="middle">load [p]</text>
+<path d="M84 142 L84 219" stroke="#205996" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M84 219 L79.7644 211.059 L88.2356 211.059 Z" stroke="#205996" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#205996"/>
+<rect x="30" y="222" width="108" height="43" rx="7" fill="#def6eb" stroke="#046e61" stroke-width="1.6"/>
+<text x="84" y="249.62" fill="#046e61" font-size="18" font-weight="630" text-anchor="middle">保存现场</text>
+<path d="M141 243 L176 243" stroke="#046e61" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M176 243 L168.059 247.236 L168.059 238.764 Z" stroke="#046e61" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#046e61"/>
+<rect x="179" y="222" width="112" height="43" rx="7" fill="#def6eb" stroke="#046e61" stroke-width="1.6"/>
+<text x="235" y="249.62" fill="#046e61" font-size="18" font-weight="630" text-anchor="middle">检查 VMA</text>
+<path d="M235 219 L235 143" stroke="#60419b" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M235 143 L239.236 150.941 L230.764 150.941 Z" stroke="#60419b" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#60419b"/>
+<rect x="177" y="99" width="114" height="41" rx="7" fill="#60419b" stroke="#60419b" stroke-width="1.6"/>
+<text x="234" y="125.62" fill="#ffffff" font-size="18" font-weight="630" text-anchor="middle">handler</text>
+<rect x="15" y="306" width="450" height="41" rx="7" fill="#eef3f8" stroke="#182f46" stroke-width="1.6"/>
+<text x="240" y="332.62" fill="#182f46" font-size="18" font-weight="630" text-anchor="middle">信号处理函数仍是用户代码</text>
+</g></svg>

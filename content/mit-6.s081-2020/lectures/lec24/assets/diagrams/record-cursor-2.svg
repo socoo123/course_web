@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 360" width="480" height="360" role="img" aria-labelledby="name desc">
+<title id="name">2 / 4　修改内存副本</title><desc id="desc">程序修改缓冲中的一个字段。文件还没有被写，偏移仍然是 16。缓冲里没有一条能让 write 自动回到原处的指令。</desc>
+<rect width="480" height="360" fill="#fff"/>
+<g font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',sans-serif" style="font-variant-numeric:tabular-nums">
+<text x="18" y="32.14" fill="#182f46" font-size="21" font-weight="690" text-anchor="start">文件是两条 16 字节记录</text>
+<text x="462" y="30.44" fill="#4f657a" font-size="16" font-weight="580" text-anchor="end">假设 I/O 足量成功</text>
+<path d="M18 48 L462 48" stroke="#bdccda" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<rect x="55" y="124" width="184" height="54" rx="7" fill="#e5f0ff" stroke="#205996" stroke-width="1.6"/>
+<text x="147" y="157.12" fill="#205996" font-size="18" font-weight="630" text-anchor="middle">记录 A</text>
+<rect x="239" y="124" width="184" height="54" rx="7" fill="#f1eaff" stroke="#60419b" stroke-width="1.6"/>
+<text x="331" y="157.12" fill="#60419b" font-size="18" font-weight="630" text-anchor="middle">记录 B</text>
+<text x="55" y="197.44" fill="#4f657a" font-size="16" font-weight="580" text-anchor="middle">0</text>
+<text x="239" y="197.44" fill="#4f657a" font-size="16" font-weight="580" text-anchor="middle">16</text>
+<text x="423" y="197.44" fill="#4f657a" font-size="16" font-weight="580" text-anchor="middle">32</text>
+<text x="239" y="100.78" fill="#974a0b" font-size="17" font-weight="580" text-anchor="middle">off = 16</text>
+<path d="M239 108 L239 123" stroke="#974a0b" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M239 123 L234.764 115.059 L243.236 115.059 Z" stroke="#974a0b" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#974a0b"/>
+<rect x="109" y="231" width="219" height="52" rx="7" fill="#fff0d9" stroke="#974a0b" stroke-width="1.6"/>
+<text x="218.5" y="263.12" fill="#974a0b" font-size="18" font-weight="630" text-anchor="middle">内存副本 A 已改</text>
+<path d="M413 257 L328 257" stroke="#974a0b" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M328 257 L335.941 252.764 L335.941 261.236 Z" stroke="#974a0b" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#974a0b"/>
+<text x="371" y="240.44" fill="#974a0b" font-size="16" font-weight="580" text-anchor="middle">改字段</text>
+<rect x="118" y="242" width="12" height="30" rx="2" fill="#974a0b" stroke="#974a0b" stroke-width="1.6"/>
+<rect x="15" y="306" width="450" height="41" rx="7" fill="#eef3f8" stroke="#182f46" stroke-width="1.6"/>
+<text x="240" y="332.62" fill="#182f46" font-size="18" font-weight="630" text-anchor="middle">改内存不回拨文件偏移</text>
+</g></svg>

@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 389" width="480" height="389" role="img" aria-labelledby="name desc">
+<title id="name">全图 · 看调用返回后还能留下什么</title><desc id="desc">早期设计为每位客户准备一个大服务器空间。下面三个小格只示意 TLB 内容的变化，并非实测容量。</desc>
+<rect width="480" height="389" fill="#fff"/>
+<g font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',sans-serif" style="font-variant-numeric:tabular-nums">
+<text x="18" y="32.14" fill="#182f46" font-size="21" font-weight="690" text-anchor="start">一次 copyin 的后续代价</text>
+<text x="462" y="30.44" fill="#4f657a" font-size="16" font-weight="580" text-anchor="end">示意，不按比例</text>
+<path d="M18 48 L462 48" stroke="#bdccda" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="18" y="94.78" fill="#205996" font-size="17" font-weight="580" text-anchor="start">A 版</text>
+<rect x="78" y="69" width="117" height="40" rx="7" fill="#e5f0ff" stroke="#205996" stroke-width="1.6"/>
+<text x="136.5" y="95.12" fill="#205996" font-size="18" font-weight="630" text-anchor="middle">共享内核</text>
+<rect x="199" y="69" width="255" height="40" rx="7" fill="#fff0d9" stroke="#974a0b" stroke-width="1.6"/>
+<text x="326.5" y="95.12" fill="#974a0b" font-size="18" font-weight="630" text-anchor="middle">客户 A 的虚拟空间</text>
+<text x="18" y="148.78" fill="#205996" font-size="17" font-weight="580" text-anchor="start">B 版</text>
+<rect x="78" y="123" width="117" height="40" rx="7" fill="#e5f0ff" stroke="#205996" stroke-width="1.6"/>
+<text x="136.5" y="149.12" fill="#205996" font-size="18" font-weight="630" text-anchor="middle">共享内核</text>
+<rect x="199" y="123" width="255" height="40" rx="7" fill="#fff0d9" stroke="#974a0b" stroke-width="1.6"/>
+<text x="326.5" y="149.12" fill="#974a0b" font-size="18" font-weight="630" text-anchor="middle">客户 B 的虚拟空间</text>
+<text x="240" y="198.78" fill="#974a0b" font-size="17" font-weight="580" text-anchor="middle">两个 2.5 GB 客户装不进 3 GB</text>
+<text x="82" y="237.44" fill="#205996" font-size="16" font-weight="580" text-anchor="middle">进入前</text>
+<rect x="24" y="251" width="35" height="43" rx="3" fill="#e5f0ff" stroke="#205996" stroke-width="1.6"/>
+<rect x="63" y="251" width="35" height="43" rx="3" fill="#e5f0ff" stroke="#205996" stroke-width="1.6"/>
+<rect x="102" y="251" width="35" height="43" rx="3" fill="#e5f0ff" stroke="#205996" stroke-width="1.6"/>
+<path d="M144 272 L173 272" stroke="#4f657a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M173 272 L165.059 276.236 L165.059 267.764 Z" stroke="#4f657a" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#4f657a"/>
+<text x="239" y="237.44" fill="#a52e3e" font-size="16" font-weight="580" text-anchor="middle">切换后</text>
+<rect x="181" y="251" width="35" height="43" rx="3" fill="#ffffff" stroke="#a52e3e" stroke-width="1.6" stroke-dasharray="6 4"/>
+<rect x="220" y="251" width="35" height="43" rx="3" fill="#ffffff" stroke="#a52e3e" stroke-width="1.6" stroke-dasharray="6 4"/>
+<rect x="259" y="251" width="35" height="43" rx="3" fill="#ffffff" stroke="#a52e3e" stroke-width="1.6" stroke-dasharray="6 4"/>
+<path d="M227 262 L247 282" stroke="#a52e3e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M227 282 L247 262" stroke="#a52e3e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M301 272 L330 272" stroke="#4f657a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M330 272 L322.059 276.236 L322.059 267.764 Z" stroke="#4f657a" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#4f657a"/>
+<text x="396" y="237.44" fill="#974a0b" font-size="16" font-weight="580" text-anchor="middle">再填入</text>
+<rect x="338" y="251" width="35" height="43" rx="3" fill="#fff0d9" stroke="#974a0b" stroke-width="1.6"/>
+<rect x="377" y="251" width="35" height="43" rx="3" fill="#fff0d9" stroke="#974a0b" stroke-width="1.6"/>
+<rect x="416" y="251" width="35" height="43" rx="3" fill="#fff0d9" stroke="#974a0b" stroke-width="1.6"/>
+<rect x="15" y="335" width="450" height="41" rx="7" fill="#eef3f8" stroke="#182f46" stroke-width="1.6"/>
+<text x="240" y="361.62" fill="#182f46" font-size="18" font-weight="630" text-anchor="middle">大空间交接：失去下次调用本可复用的翻译</text>
+</g></svg>

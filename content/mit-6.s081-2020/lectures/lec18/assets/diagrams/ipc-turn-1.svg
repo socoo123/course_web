@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 388" width="480" height="388" role="img" aria-labelledby="name desc">
+<title id="name">1 / 4　从两条队列开始</title><desc id="desc">每个方向都复制进队、再复制出队。四个独立的 send 或 receive，加起来四次消息复制。</desc>
+<rect width="480" height="388" fill="#fff"/>
+<g font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',sans-serif" style="font-variant-numeric:tabular-nums">
+<text x="18" y="32.14" fill="#182f46" font-size="21" font-weight="690" text-anchor="start">一次请求，一次回复</text>
+<text x="462" y="30.44" fill="#4f657a" font-size="16" font-weight="580" text-anchor="end">时间向下</text>
+<path d="M18 48 L462 48" stroke="#bdccda" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<rect x="10" y="65" width="94" height="40" rx="7" fill="#e5f0ff" stroke="#205996" stroke-width="1.6"/>
+<text x="57" y="91.12" fill="#205996" font-size="18" font-weight="630" text-anchor="middle">客户</text>
+<path d="M57 105 L57 315" stroke="#bdccda" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="6 5"/>
+<rect x="193" y="65" width="94" height="40" rx="7" fill="#f1f5f8" stroke="#4f657a" stroke-width="1.6"/>
+<text x="240" y="91.12" fill="#4f657a" font-size="18" font-weight="630" text-anchor="middle">L4</text>
+<path d="M240 105 L240 315" stroke="#bdccda" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="6 5"/>
+<rect x="376" y="65" width="94" height="40" rx="7" fill="#def6eb" stroke="#046e61" stroke-width="1.6"/>
+<text x="423" y="91.12" fill="#046e61" font-size="18" font-weight="630" text-anchor="middle">服务器</text>
+<path d="M423 105 L423 315" stroke="#bdccda" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="6 5"/>
+<rect x="183" y="138" width="114" height="49" rx="7" fill="#fff0d9" stroke="#974a0b" stroke-width="1.6"/>
+<text x="240" y="168.62" fill="#974a0b" font-size="18" font-weight="630" text-anchor="middle">请求队列</text>
+<rect x="183" y="248" width="114" height="49" rx="7" fill="#fff0d9" stroke="#974a0b" stroke-width="1.6"/>
+<text x="240" y="278.62" fill="#974a0b" font-size="18" font-weight="630" text-anchor="middle">回复队列</text>
+<path d="M57 118 L183 149" stroke="#974a0b" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M183 149 L174.277 151.216 L176.301 142.99 Z" stroke="#974a0b" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#974a0b"/>
+<text x="120" y="123.94" fill="#974a0b" font-size="16" font-weight="580" text-anchor="middle">发送</text>
+<path d="M297 171 L423 200" stroke="#974a0b" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M423 200 L414.311 202.347 L416.211 194.091 Z" stroke="#974a0b" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#974a0b"/>
+<text x="360" y="175.94" fill="#974a0b" font-size="16" font-weight="580" text-anchor="middle">取出</text>
+<path d="M423 225 L297 257" stroke="#974a0b" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M297 257 L303.654 250.94 L305.739 259.151 Z" stroke="#974a0b" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#974a0b"/>
+<text x="360" y="231.44" fill="#974a0b" font-size="16" font-weight="580" text-anchor="middle">回复</text>
+<path d="M183 279 L57 311" stroke="#974a0b" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M57 311 L63.654 304.94 L65.7393 313.151 Z" stroke="#974a0b" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#974a0b"/>
+<text x="120" y="285.44" fill="#974a0b" font-size="16" font-weight="580" text-anchor="middle">取出</text>
+<rect x="15" y="334" width="450" height="41" rx="7" fill="#eef3f8" stroke="#182f46" stroke-width="1.6"/>
+<text x="240" y="360.62" fill="#182f46" font-size="18" font-weight="630" text-anchor="middle">朴素方案：四次复制，四个调用</text>
+</g></svg>

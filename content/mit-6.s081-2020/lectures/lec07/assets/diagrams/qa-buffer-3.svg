@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 384" width="480" height="384" role="img" aria-labelledby="name desc">
+<title id="name">3 / 4　旧路径的第二轮</title><desc id="desc">从 0x5000 重新 walk 得到 B，页内偏移归零。把这两个字节接到目的缓冲区末尾。</desc>
+<rect width="480" height="384" fill="#fff"/>
+<g font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',sans-serif" style="font-variant-numeric:tabular-nums">
+<text x="18" y="32.14" fill="#182f46" font-size="21" font-weight="690" text-anchor="start">虚拟连续 ≠ 物理连续</text>
+<text x="462" y="30.44" fill="#4f657a" font-size="16" font-weight="580" text-anchor="end">6 字节 · 0x4ffc 起</text>
+<path d="M18 48 L462 48" stroke="#bdccda" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<rect x="49" y="87" width="54" height="40" rx="7" fill="#205996" stroke="#205996" stroke-width="1.6"/>
+<text x="76" y="113.12" fill="#ffffff" font-size="18" font-weight="630" text-anchor="middle">A</text>
+<text x="76" y="150.76" fill="#4f657a" font-size="14" font-weight="580" text-anchor="middle">4ffc</text>
+<rect x="114" y="87" width="54" height="40" rx="7" fill="#205996" stroke="#205996" stroke-width="1.6"/>
+<text x="141" y="113.12" fill="#ffffff" font-size="18" font-weight="630" text-anchor="middle">B</text>
+<text x="141" y="150.76" fill="#4f657a" font-size="14" font-weight="580" text-anchor="middle">4ffd</text>
+<rect x="179" y="87" width="54" height="40" rx="7" fill="#205996" stroke="#205996" stroke-width="1.6"/>
+<text x="206" y="113.12" fill="#ffffff" font-size="18" font-weight="630" text-anchor="middle">C</text>
+<text x="206" y="150.76" fill="#4f657a" font-size="14" font-weight="580" text-anchor="middle">4ffe</text>
+<rect x="244" y="87" width="54" height="40" rx="7" fill="#205996" stroke="#205996" stroke-width="1.6"/>
+<text x="271" y="113.12" fill="#ffffff" font-size="18" font-weight="630" text-anchor="middle">D</text>
+<text x="271" y="150.76" fill="#4f657a" font-size="14" font-weight="580" text-anchor="middle">4fff</text>
+<rect x="309" y="87" width="54" height="40" rx="7" fill="#60419b" stroke="#60419b" stroke-width="1.6"/>
+<text x="336" y="113.12" fill="#ffffff" font-size="18" font-weight="630" text-anchor="middle">E</text>
+<text x="336" y="150.76" fill="#4f657a" font-size="14" font-weight="580" text-anchor="middle">5000</text>
+<rect x="374" y="87" width="54" height="40" rx="7" fill="#60419b" stroke="#60419b" stroke-width="1.6"/>
+<text x="401" y="113.12" fill="#ffffff" font-size="18" font-weight="630" text-anchor="middle">F</text>
+<text x="401" y="150.76" fill="#4f657a" font-size="14" font-weight="580" text-anchor="middle">5001</text>
+<path d="M303 58 L303 164" stroke="#a52e3e" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="6 5"/>
+<text x="175" y="71.44" fill="#205996" font-size="16" font-weight="580" text-anchor="middle">第一页末 4 字节</text>
+<text x="373" y="71.44" fill="#60419b" font-size="16" font-weight="580" text-anchor="middle">下页开头</text>
+<rect x="18" y="206" width="182" height="43" rx="7" fill="#e5f0ff" stroke="#205996" stroke-width="1.6"/>
+<text x="109" y="232.94" fill="#205996" font-size="16" font-weight="630" text-anchor="middle">物理 A + 4092</text>
+<rect x="205" y="206" width="119" height="43" rx="7" fill="#f1f5f8" stroke="#4f657a" stroke-width="1.6"/>
+<text x="264.5" y="232.94" fill="#4f657a" font-size="16" font-weight="630" text-anchor="middle">相邻页 X</text>
+<rect x="330" y="206" width="133" height="43" rx="7" fill="#f1eaff" stroke="#60419b" stroke-width="1.6"/>
+<text x="396.5" y="232.94" fill="#60419b" font-size="16" font-weight="630" text-anchor="middle">物理 B + 0</text>
+<path d="M155 156 L108 203" stroke="#205996" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M108 203 L110.62 194.39 L116.61 200.38 Z" stroke="#205996" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#205996"/>
+<path d="M372 156 L397 203" stroke="#60419b" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M397 203 L389.531 197.978 L397.01 194 Z" stroke="#60419b" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#60419b"/>
+<rect x="95" y="280" width="44" height="37" rx="7" fill="#def6eb" stroke="#046e61" stroke-width="1.6"/>
+<text x="117" y="303.94" fill="#046e61" font-size="16" font-weight="630" text-anchor="middle">A</text>
+<rect x="144" y="280" width="44" height="37" rx="7" fill="#def6eb" stroke="#046e61" stroke-width="1.6"/>
+<text x="166" y="303.94" fill="#046e61" font-size="16" font-weight="630" text-anchor="middle">B</text>
+<rect x="193" y="280" width="44" height="37" rx="7" fill="#def6eb" stroke="#046e61" stroke-width="1.6"/>
+<text x="215" y="303.94" fill="#046e61" font-size="16" font-weight="630" text-anchor="middle">C</text>
+<rect x="242" y="280" width="44" height="37" rx="7" fill="#def6eb" stroke="#046e61" stroke-width="1.6"/>
+<text x="264" y="303.94" fill="#046e61" font-size="16" font-weight="630" text-anchor="middle">D</text>
+<rect x="291" y="280" width="44" height="37" rx="7" fill="#def6eb" stroke="#046e61" stroke-width="1.6"/>
+<text x="313" y="303.94" fill="#046e61" font-size="16" font-weight="630" text-anchor="middle">E</text>
+<rect x="340" y="280" width="44" height="37" rx="7" fill="#def6eb" stroke="#046e61" stroke-width="1.6"/>
+<text x="362" y="303.94" fill="#046e61" font-size="16" font-weight="630" text-anchor="middle">F</text>
+<path d="M112 251 L165 277" stroke="#205996" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M165 277 L156.005 277.305 L159.736 269.7 Z" stroke="#205996" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#205996"/>
+<path d="M390 251 L354 277" stroke="#60419b" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M354 277 L357.958 268.917 L362.918 275.784 Z" stroke="#60419b" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#60419b"/>
+<rect x="15" y="330" width="450" height="41" rx="7" fill="#def6eb" stroke="#046e61" stroke-width="1.6"/>
+<text x="240" y="356.62" fill="#046e61" font-size="18" font-weight="630" text-anchor="middle">软件查第二页：从 B 起点再取两个</text>
+</g></svg>

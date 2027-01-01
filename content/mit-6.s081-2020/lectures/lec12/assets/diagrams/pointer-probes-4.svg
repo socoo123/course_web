@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 360" width="480" height="360" role="img" aria-labelledby="name desc">
+<title id="name">4 / 4　区分输入错误与内核错误</title><desc id="desc">walkaddr 先检查上界。外部传入的坏指针不应触发 walk 针对内核调用者的前提断言。</desc>
+<rect width="480" height="360" fill="#fff"/>
+<g font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',sans-serif" style="font-variant-numeric:tabular-nums">
+<text x="18" y="32.14" fill="#182f46" font-size="21" font-weight="690" text-anchor="start">两种坏地址，拒绝点不同</text>
+<text x="462" y="30.44" fill="#4f657a" font-size="16" font-weight="580" text-anchor="end">MAXVA = 2^38</text>
+<path d="M18 48 L462 48" stroke="#bdccda" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M44 98 L440 98" stroke="#182f46" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M219 83 L219 113" stroke="#182f46" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="44" y="82.44" fill="#182f46" font-size="16" font-weight="580" text-anchor="middle">0</text>
+<text x="219" y="72.78" fill="#182f46" font-size="17" font-weight="580" text-anchor="middle">MAXVA</text>
+<text x="440" y="82.44" fill="#182f46" font-size="16" font-weight="580" text-anchor="middle">全 1</text>
+<circle cx="430" cy="98" r="6" fill="#a52e3e" stroke="none" stroke-width="1.6"/>
+<path d="M430 105 L430 138" stroke="#a52e3e" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M430 138 L425.764 130.059 L434.236 130.059 Z" stroke="#a52e3e" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#a52e3e"/>
+<rect x="265" y="141" width="199" height="43" rx="7" fill="#fce8ea" stroke="#a52e3e" stroke-width="1.6"/>
+<text x="364.5" y="168.62" fill="#a52e3e" font-size="18" font-weight="630" text-anchor="middle">0xffff…ffff</text>
+<path d="M369 185 L369 223" stroke="#a52e3e" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M369 223 L364.764 215.059 L373.236 215.059 Z" stroke="#a52e3e" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#a52e3e"/>
+<rect x="275" y="226" width="188" height="54" rx="7" fill="#def6eb" stroke="#046e61" stroke-width="1.6"/>
+<text x="369" y="259.12" fill="#046e61" font-size="18" font-weight="630" text-anchor="middle">先拒绝越界</text>
+<path d="M362 201 L376 215" stroke="#a52e3e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M362 215 L376 201" stroke="#a52e3e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M96 99 L96 221" stroke="#205996" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M96 221 L91.7644 213.059 L100.236 213.059 Z" stroke="#205996" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#205996"/>
+<rect x="16" y="226" width="177" height="54" rx="7" fill="#e5f0ff" stroke="#205996" stroke-width="1.6"/>
+<text x="104.5" y="259.12" fill="#205996" font-size="18" font-weight="630" text-anchor="middle">界内仍需查表</text>
+<rect x="15" y="306" width="450" height="41" rx="7" fill="#eef3f8" stroke="#182f46" stroke-width="1.6"/>
+<text x="240" y="332.62" fill="#182f46" font-size="18" font-weight="630" text-anchor="middle">越界先拒绝；界内另查有效映射</text>
+</g></svg>

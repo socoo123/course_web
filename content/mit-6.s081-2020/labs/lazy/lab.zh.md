@@ -1,7 +1,7 @@
 ---
 source: MIT 6.S081 Fall 2020 · Lab xv6 lazy page allocation
 license: CC BY 3.0 US；MIT 课程团队署名，中文翻译与编者说明见页底
-status: 官方任务、提示、问题、报错、测试与选做已译；共同提交步骤链接公共资料；未运行实验
+status: 题面全译；编者对读 lazy b34ddc9 的测试与评分脚本，未运行实验
 ---
 
 # Lab lazy：xv6 惰性页分配
@@ -18,7 +18,7 @@ status: 官方任务、提示、问题、报错、测试与选做已译；共同
 - `kernel/vm.c`
 - `kernel/sysproc.c`
 
-教材译文位置见[公共资料的教材索引](#/c/mit-6.s081-2020)；页表基础可复习 [LEC 4 课程资料 §3.3、§3.6–3.8](#/c/mit-6.s081-2020/lec/lec04?v=materials)。
+教材译文见 [LEC 6 · 第 4 章](#/c/mit-6.s081-2020/lec/lec06?v=materials) 和 [LEC 8 · §4.6 缺页异常](#/c/mit-6.s081-2020/lec/lec08?v=materials)；页表基础可复习 [LEC 4 · 第 3 章](#/c/mit-6.s081-2020/lec/lec04?v=materials)。
 
 在实验仓库中切换到 `lazy` 分支：
 
@@ -27,6 +27,8 @@ $ git fetch
 $ git checkout lazy
 $ make clean
 ```
+
+> **编者核对 · `lazy`，2020-10-06。** 本分支 `conf/lab.mk` 指定 `LAB=lazy`，`Makefile:193–196` 已加入 `_lazytests`。不要把教材快照、课堂临时修改或自己做过的 pgtbl 分支当作本题起点。[实验指导](#/c/mit-6.s081-2020/lab/lazy?v=guide)按“先观察失败 → 恢复一次访问 → 检查复制与回收”展开。
 
 ## 任务一：取消 sbrk() 中的立即分配（easy）
 
@@ -49,7 +51,7 @@ panic: uvmunmap: not mapped
 
 `usertrap(): ...` 来自 `trap.c` 的用户陷阱处理函数，表示它捕获了一个尚不懂得如何处理的异常。请确认自己能解释为什么发生这次缺页。`stval=0x...4008` 表明引发异常的虚拟地址是 `0x4008`。
 
-> 编者提示：这是原页的阶段性失败示例，不是本站运行记录。此阶段的简单修改还没有处理负数 `sbrk`；最终要求见任务三。
+> **编者核对。** 这是原页的阶段性失败示例，不是本站运行记录。该分支的 `kernel/vm.c:174–196` 有 `not mapped` 断言，但没有示例里那条 `va=... pte=...` 打印；不要把日志逐字相同当成验收条件。此阶段还没有处理负数 `sbrk`；最终要求见任务三。
 
 ## 任务二：缺页时惰性分配（moderate）
 
@@ -101,7 +103,7 @@ ALL TESTS PASSED
 $
 ```
 
-> 上述是官方示例，不是本次测试结果。出现某条 `usertrap()` 输出本身既不能证明失败，也不能证明通过；应结合具体测试及最终结果判断。
+> **编者核对。** 以上是官方示例。`user/lazytests.c` 在 `running test` 后直接打印测试名，未照抄示例省略号。某些子进程本就应被终止。`grade-lab-lazy` 的 `lazy: map` 项实际匹配 `lazy unmap` 成功行，`lazy: unmap` 反而匹配 `lazy alloc`；没有独立匹配 `out of memory` 成功行。另有多项 `usertests` 的分段检查。请按题面通跑并核对**两套**程序，不要以脚本标签代替测试结果。
 
 ## 验收、思考题与提交
 
@@ -122,4 +124,4 @@ $
 - MIT 6.S081 课程团队，[Lab: xv6 lazy page allocation（Fall 2020）](https://pdos.csail.mit.edu/6.S081/2020/labs/lazy.html)，依据 2026-11-06 抓取的共享 HTML 全页翻译；原始快照与哈希见 `sources/manifest.json`。
 - 课程网站采用 [CC BY 3.0 US](https://creativecommons.org/licenses/by/3.0/us/)。本页为非官方中文翻译；标题、排版和提交章节做了适配，补充说明均明确标作编者文字。所有报错、命令和测试输出保留其原页示例性质。
 - 三阶段任务、八项提示、六项边界要求、思考问题与选做已覆盖；共同提交段转至公共资料，范围映射见 `sources/coverage.json`。
-- 未运行 xv6、实验测试或评分脚本；未获取到 lazy 分支的专用测试源码，不据此推断测试内部实现或分值。
+- 分支核对：MIT PDOS `git://g.csail.mit.edu/xv6-labs-2020`，`lazy` 提交 `b34ddc999a5554d62d981971dd35b63c0c311c5c`，`user/{lazytests,usertests}.c`、`kernel/vm.c`、`Makefile`、`grade-lab-lazy` 与 `gradelib.py`。源码依仓库 `LICENSE`（MIT）。未运行 xv6、评分脚本或提交命令。

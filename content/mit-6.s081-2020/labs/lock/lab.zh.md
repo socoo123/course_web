@@ -1,7 +1,7 @@
 ---
 source: MIT 6.S081 Fall 2020 · Lab locks · https://pdos.csail.mit.edu/6.S081/2020/labs/lock.html
 license: MIT 课程网站 CC BY 3.0 US；中文翻译，通用提交段链接公共资料
-status: 官方两项任务、全部提示、四组测试输出与选做已核对；未取得 lock 分支专用测试及评分器，未运行实验
+status: 两题、完整提示、四组样例和选做中译；已对照 lock 分支 a4eaf20 的测试、计数器与评分脚本，未运行实验
 ---
 
 # 实验 8 · 锁与并行
@@ -24,7 +24,7 @@ $ git checkout lock
 $ make clean
 ```
 
-> **编者阅读指引：** 教材与实验环境见[公共资料](#/c/mit-6.s081-2020)。第 6 章中文译文在[第 10 讲课程资料](#/c/mit-6.s081-2020/lec/lec10?v=materials)，§3.5 在[第 4 讲课程资料](#/c/mit-6.s081-2020/lec/lec04?v=materials)。§8.1–8.3 先读公共资料链接的 rev1 原书。本实验的机制分析与调试思路见[实验指导](#/c/mit-6.s081-2020/lab/lock?v=guide)。
+> **编者阅读指引：** 教材与实验环境见[公共资料](#/c/mit-6.s081-2020)。第 6 章、§3.5、§8.1–8.3 分别见[第 10 讲](#/c/mit-6.s081-2020/lec/lec10?v=materials)、[第 4 讲](#/c/mit-6.s081-2020/lec/lec04?v=materials)、[第 14 讲](#/c/mit-6.s081-2020/lec/lec14?v=materials)的课程资料。两个测试都在 xv6 内运行，宿主机负责运行 QEMU 与评分器。怎样读累计计数、检查偷页与缓存唯一性，见[实验指导](#/c/mit-6.s081-2020/lab/lock?v=guide)。
 
 ## 内存分配器（Memory allocator，难度 moderate）
 
@@ -50,6 +50,8 @@ test1 FAIL
 ```
 
 `acquire` 为每把锁维护两项计数：调用 `acquire` 的次数，以及循环尝试设置锁却失败的次数。`kalloctest` 调用一个系统调用，让内核打印 `kmem`、`bcache`（本实验关注的锁）以及争用最严重的五把锁的计数。存在锁争用时，`acquire` 的循环次数会很大。这个系统调用返回 `kmem` 与 `bcache` 锁的失败循环次数之和。
+
+> **编者校注 · 2020 实验分支：**原页上文说“三个进程”并将统计简述为系统调用返回总和。`user/kalloctest.c` 的 `test1` 实际由父进程创建 **2** 个执行伸缩循环的子进程，父进程等待；`user/statistics.c` 打开并读取 `statistics` 设备，返回读到的字节数，由测试的 `ntas` 解析文本里的 `tot=`。`test1` 要求测量前后总数的**增量小于 10**，并非末行累计值一定小于 10。
 
 本实验必须使用一台**有多个核、没有其他负载、专供此次测试使用的机器**。如果机器还在做其他事情，`kalloctest` 打印的计数就没有意义。可以使用专用 Athena 工作站或自己的笔记本，但不要使用共享的 dialup 登录机器。
 
@@ -176,7 +178,7 @@ ALL TESTS PASSED
 $
 ```
 
-> **编者校注：** 上例忠实保留官方数字。列出的 `kmem/bcache` 行均为 0，末尾却写 `tot= 128`；该展示本身不能据此还原总数计算细节，也不要把 128 当成必须得到的结果。原页明确要求的是相关争用总数小于 500。
+> **编者校注 · 如何读 `tot`：** 上例忠实保留官方数字。列出的 `kmem/bcache` 失败数均为 0，末尾却写 `tot= 128`；单靠这份样例解释不了差额。按本分支 `kernel/spinlock.c:statslock`，`tot` 累加的是 `kmem` 和 `bcache` 两类前缀锁的失败次数，`top 5` 不再加一次。`user/bcachetest.c:test0` 比较的是两次采样之差 **小于 500**，不是拿末行累计值或某一把锁与 500 比。题目可分别实现，但两类锁的计数并未在测试中隔离。
 
 请为这里的所有锁使用以 **`bcache`** 开头的名字：逐一调用 `initlock`，传入以 `bcache` 开头的名称。
 
@@ -220,4 +222,4 @@ $
 - **L-lock**：MIT 6.S081 课程团队，[Lab: locks（2020）](https://pdos.csail.mit.edu/6.S081/2020/labs/lock.html)。本文为官方要求的完整中文翻译；共同提交段按站点约定转至公共资料，明确标出的编者指引与校注不属于原文。原页四组实验输出完整保留，未把示例输出冒充实际运行记录。
 - 课程网站按 [CC BY 3.0 US](https://creativecommons.org/licenses/by/3.0/us/) 使用并署名；翻译、排版及站内指引为本站修改。
 - 共享 HTML 于 2026-11-06 抓取，2026-11-07 全文核对；文件 SHA-256 与抓取元数据见 `sources/manifest.json`，逐项覆盖见 `sources/coverage.json`。历史 URL 的抓取件不等于证明自 2020 年以来从未改动。
-- 未取得 2020 `lock` 分支的 `kalloctest`、`bcachetest`、专用评分器及 `kernel/sprintf.c`；其名称与行为以本次已读官方页为依据，未逐行核对专用实现。未运行 xv6、QEMU、GDB、实验测试或提交命令。
+- **实验版本：** MIT `git://g.csail.mit.edu/xv6-labs-2020`，`lock` 分支 `a4eaf20da42a8777be05502dc342633ec97c3029`（2020-10-23），代码按仓库 `LICENSE`（MIT）。对照 `user/` 下的 `kalloctest.c`、`bcachetest.c`、`statistics.c`，`kernel/` 下的 `spinlock.c`、`stats.c`、`sprintf.c`、`kalloc.c`、`bio.c`，以及 `Makefile` 和 `grade-lab-lock`。未运行 xv6、QEMU、GDB、实验测试或提交命令。

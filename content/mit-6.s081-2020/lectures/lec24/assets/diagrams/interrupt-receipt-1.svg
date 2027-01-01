@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 360" width="480" height="360" role="img" aria-labelledby="name desc">
+<title id="name">1 / 4　设备提出请求</title><desc id="desc">在满足相关使能和优先级条件时，设备请求可经平台中断控制器到达相应 CPU。图不表示每个包必然单独进入一次。</desc>
+<rect width="480" height="360" fill="#fff"/>
+<g font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',sans-serif" style="font-variant-numeric:tabular-nums">
+<text x="18" y="32.14" fill="#182f46" font-size="21" font-weight="690" text-anchor="start">谁收到了哪一个确认？</text>
+<text x="462" y="30.44" fill="#4f657a" font-size="16" font-weight="580" text-anchor="end">net 分支控制流</text>
+<path d="M18 48 L462 48" stroke="#bdccda" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="68" y="82.78" fill="#4f657a" font-size="17" font-weight="580" text-anchor="middle">E1000</text>
+<path d="M68 96 L68 284" stroke="#bdccda" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="6 5"/>
+<text x="237" y="82.78" fill="#4f657a" font-size="17" font-weight="580" text-anchor="middle">PLIC</text>
+<path d="M237 96 L237 284" stroke="#bdccda" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="6 5"/>
+<text x="407" y="82.78" fill="#4f657a" font-size="17" font-weight="580" text-anchor="middle">CPU / 驱动</text>
+<path d="M407 96 L407 284" stroke="#bdccda" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="6 5"/>
+<path d="M68 116 L237 116" stroke="#60419b" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M237 116 L229.059 120.236 L229.059 111.764 Z" stroke="#60419b" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#60419b"/>
+<text x="153" y="107.1" fill="#60419b" font-size="15" font-weight="580" text-anchor="middle">请求</text>
+<path d="M237 133 L407 133" stroke="#60419b" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M407 133 L399.059 137.236 L399.059 128.764 Z" stroke="#60419b" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#60419b"/>
+<text x="321" y="123.1" fill="#60419b" font-size="15" font-weight="580" text-anchor="middle">外部中断</text>
+<circle cx="68" cy="116" r="13" fill="#182f46" stroke="none" stroke-width="1.6"/>
+<text x="68" y="121.44" fill="#ffffff" font-size="16" font-weight="660" text-anchor="middle">1</text>
+<rect x="15" y="306" width="450" height="41" rx="7" fill="#eef3f8" stroke="#182f46" stroke-width="1.6"/>
+<text x="240" y="332.62" fill="#182f46" font-size="18" font-weight="630" text-anchor="middle">这里只画一条可能被 CPU 响应的请求</text>
+</g></svg>

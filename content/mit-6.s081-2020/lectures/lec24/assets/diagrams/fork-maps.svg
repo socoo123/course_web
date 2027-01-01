@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 360" width="480" height="360" role="img" aria-labelledby="name desc">
+<title id="name">全图 · 格子表示测试操作，不表示物理页号</title><desc id="desc">同一个已打开文件被映射两次。父子各有一张地址空间图。蓝色标出父先前访问过的页，红格是子进程请求撤掉的范围。</desc>
+<rect width="480" height="360" fill="#fff"/>
+<g font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',sans-serif" style="font-variant-numeric:tabular-nums">
+<text x="18" y="32.14" fill="#182f46" font-size="21" font-weight="690" text-anchor="start">一份文件，两段地址，两代进程</text>
+<text x="462" y="30.44" fill="#4f657a" font-size="16" font-weight="580" text-anchor="end">fork_test</text>
+<path d="M18 48 L462 48" stroke="#bdccda" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="179" y="86.78" fill="#182f46" font-size="17" font-weight="580" text-anchor="middle">映射 p1</text>
+<text x="139" y="115.1" fill="#4f657a" font-size="15" font-weight="580" text-anchor="middle">页 0</text>
+<text x="219" y="115.1" fill="#4f657a" font-size="15" font-weight="580" text-anchor="middle">页 1</text>
+<text x="361" y="86.78" fill="#182f46" font-size="17" font-weight="580" text-anchor="middle">映射 p2</text>
+<text x="321" y="115.1" fill="#4f657a" font-size="15" font-weight="580" text-anchor="middle">页 0</text>
+<text x="401" y="115.1" fill="#4f657a" font-size="15" font-weight="580" text-anchor="middle">页 1</text>
+<text x="48" y="154.12" fill="#182f46" font-size="18" font-weight="580" text-anchor="middle">父</text>
+<rect x="102" y="128" width="74" height="40" rx="7" fill="#f1f5f8" stroke="#4f657a" stroke-width="1.6" stroke-dasharray="6 4"/>
+<text x="139" y="153.44" fill="#4f657a" font-size="16" font-weight="630" text-anchor="middle">未读</text>
+<rect x="182" y="128" width="74" height="40" rx="7" fill="#e5f0ff" stroke="#205996" stroke-width="1.6"/>
+<text x="219" y="153.44" fill="#205996" font-size="16" font-weight="630" text-anchor="middle">已读</text>
+<rect x="284" y="128" width="74" height="40" rx="7" fill="#f1f5f8" stroke="#4f657a" stroke-width="1.6" stroke-dasharray="6 4"/>
+<text x="321" y="153.44" fill="#4f657a" font-size="16" font-weight="630" text-anchor="middle">未读</text>
+<rect x="364" y="128" width="74" height="40" rx="7" fill="#f1f5f8" stroke="#4f657a" stroke-width="1.6" stroke-dasharray="6 4"/>
+<text x="401" y="153.44" fill="#4f657a" font-size="16" font-weight="630" text-anchor="middle">未读</text>
+<text x="48" y="245.12" fill="#182f46" font-size="18" font-weight="580" text-anchor="middle">子</text>
+<rect x="102" y="219" width="74" height="40" rx="7" fill="#fce8ea" stroke="#a52e3e" stroke-width="1.6" stroke-dasharray="6 4"/>
+<text x="139" y="244.44" fill="#a52e3e" font-size="16" font-weight="630" text-anchor="middle">撤销</text>
+<rect x="182" y="219" width="74" height="40" rx="7" fill="#def6eb" stroke="#046e61" stroke-width="1.6"/>
+<text x="219" y="244.44" fill="#046e61" font-size="16" font-weight="630" text-anchor="middle">已读</text>
+<rect x="284" y="219" width="74" height="40" rx="7" fill="#f1f5f8" stroke="#4f657a" stroke-width="1.6" stroke-dasharray="6 4"/>
+<text x="321" y="244.44" fill="#4f657a" font-size="16" font-weight="630" text-anchor="middle">未读</text>
+<rect x="364" y="219" width="74" height="40" rx="7" fill="#f1f5f8" stroke="#4f657a" stroke-width="1.6" stroke-dasharray="6 4"/>
+<text x="401" y="244.44" fill="#4f657a" font-size="16" font-weight="630" text-anchor="middle">未读</text>
+<text x="241" y="199.44" fill="#a52e3e" font-size="16" font-weight="580" text-anchor="middle">子进程只撤 p1 第一页</text>
+<path d="M102 175 L438 175" stroke="#205996" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<rect x="15" y="306" width="450" height="41" rx="7" fill="#eef3f8" stroke="#182f46" stroke-width="1.6"/>
+<text x="240" y="332.62" fill="#182f46" font-size="18" font-weight="630" text-anchor="middle">撤的是子进程的区间，不是文件的一页</text>
+</g></svg>

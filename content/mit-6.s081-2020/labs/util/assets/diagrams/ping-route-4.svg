@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 488 362" width="488" height="362" role="img" aria-labelledby="name desc">
+<title id="name">4 / 4　打印回信</title><desc id="desc">P 从 B 读到同一个 x，再打印自己的 PID 和 pong。顺序来自数据依赖，不来自 PID 大小。</desc>
+<rect width="488" height="362" fill="#fff"/>
+<g font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',sans-serif" style="font-variant-numeric:tabular-nums">
+<text x="18" y="32.14" fill="#182f46" font-size="21" font-weight="690" text-anchor="start">两条单向管道</text>
+<text x="470" y="30.44" fill="#4f657a" font-size="16" font-weight="580" text-anchor="end">时间向下</text>
+<path d="M18 48 L470 48" stroke="#bdccda" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="85" y="79.46" fill="#205996" font-size="19" font-weight="580" text-anchor="middle">父进程 P</text>
+<text x="403" y="79.46" fill="#046e61" font-size="19" font-weight="580" text-anchor="middle">子进程 C</text>
+<path d="M85 111 L85 269" stroke="#bdccda" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M403 111 L403 192" stroke="#bdccda" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M403 220 L403 268" stroke="#bdccda" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<rect x="17" y="92" width="136" height="36" rx="7" fill="#e5f0ff" stroke="#205996" stroke-width="1.6"/>
+<text x="85" y="115.44" fill="#205996" font-size="16" font-weight="630" text-anchor="middle">A 写  /  B 读</text>
+<rect x="335" y="92" width="136" height="36" rx="7" fill="#def6eb" stroke="#046e61" stroke-width="1.6"/>
+<text x="403" y="115.44" fill="#046e61" font-size="16" font-weight="630" text-anchor="middle">A 读  /  B 写</text>
+<path d="M86 143 L401 184" stroke="#205996" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M401 184 L392.579 187.175 L393.672 178.775 Z" stroke="#205996" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#205996"/>
+<circle cx="85" cy="143" r="5" fill="#205996" stroke="none" stroke-width="1.6"/>
+<text x="244" y="140.44" fill="#205996" font-size="16" font-weight="580" text-anchor="middle">A：1 字节</text>
+<circle cx="372" cy="180" r="13" fill="#205996" stroke="none" stroke-width="1.6"/>
+<text x="372" y="186.12" fill="#ffffff" font-size="18" font-weight="660" text-anchor="middle">x</text>
+<circle cx="403" cy="186" r="5" fill="#046e61" stroke="none" stroke-width="1.6"/>
+<text x="388" y="212.44" fill="#046e61" font-size="16" font-weight="580" text-anchor="middle">打印 ping</text>
+<path d="M401 224 L86 264" stroke="#046e61" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M86 264 L93.3442 258.798 L94.4113 267.202 Z" stroke="#046e61" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#046e61"/>
+<text x="245" y="281.44" fill="#046e61" font-size="16" font-weight="580" text-anchor="middle">B：1 字节</text>
+<circle cx="114" cy="260" r="13" fill="#046e61" stroke="none" stroke-width="1.6"/>
+<text x="114" y="266.12" fill="#ffffff" font-size="18" font-weight="660" text-anchor="middle">x</text>
+<circle cx="85" cy="265" r="5" fill="#205996" stroke="none" stroke-width="1.6"/>
+<text x="87" y="293.44" fill="#205996" font-size="16" font-weight="580" text-anchor="middle">打印 pong</text>
+<rect x="15" y="308" width="458" height="41" rx="7" fill="#def6eb" stroke="#046e61" stroke-width="1.6"/>
+<text x="244" y="334.62" fill="#046e61" font-size="18" font-weight="630" text-anchor="middle">父进程收到回信，才轮到它打印</text>
+</g></svg>

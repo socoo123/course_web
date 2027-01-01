@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 360" width="480" height="360" role="img" aria-labelledby="name desc">
+<title id="name">全图 · 把百分比换成刻度</title><desc id="desc">以 10 ms 为窗口，假设每轮正好花 1 ms 处理五包。蓝格是已记账时间，空格只表示不在这几批中，未必全归用户。</desc>
+<rect width="480" height="360" fill="#fff"/>
+<g font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',sans-serif" style="font-variant-numeric:tabular-nums">
+<text x="18" y="32.14" fill="#182f46" font-size="21" font-weight="690" text-anchor="start">预算检查在一批结束后</text>
+<text x="462" y="30.44" fill="#4f657a" font-size="16" font-weight="580" text-anchor="end">§7 · 10 ms 窗口</text>
+<path d="M18 48 L462 48" stroke="#bdccda" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="22" y="92.12" fill="#974a0b" font-size="18" font-weight="580" text-anchor="start">网络阈值 25% = 2.5 ms</text>
+<rect x="30" y="136" width="39" height="44" rx="3" fill="#205996" stroke="#205996" stroke-width="1.6"/>
+<text x="50" y="163.78" fill="#ffffff" font-size="17" font-weight="580" text-anchor="middle">1</text>
+<rect x="72" y="136" width="39" height="44" rx="3" fill="#205996" stroke="#205996" stroke-width="1.6"/>
+<text x="92" y="163.78" fill="#ffffff" font-size="17" font-weight="580" text-anchor="middle">2</text>
+<rect x="114" y="136" width="39" height="44" rx="3" fill="#205996" stroke="#205996" stroke-width="1.6"/>
+<text x="134" y="163.78" fill="#ffffff" font-size="17" font-weight="580" text-anchor="middle">3</text>
+<rect x="156" y="136" width="39" height="44" rx="3" fill="#ffffff" stroke="#bdccda" stroke-width="1.6"/>
+<rect x="198" y="136" width="39" height="44" rx="3" fill="#ffffff" stroke="#bdccda" stroke-width="1.6"/>
+<rect x="240" y="136" width="39" height="44" rx="3" fill="#ffffff" stroke="#bdccda" stroke-width="1.6"/>
+<rect x="282" y="136" width="39" height="44" rx="3" fill="#ffffff" stroke="#bdccda" stroke-width="1.6"/>
+<rect x="324" y="136" width="39" height="44" rx="3" fill="#ffffff" stroke="#bdccda" stroke-width="1.6"/>
+<rect x="366" y="136" width="39" height="44" rx="3" fill="#ffffff" stroke="#bdccda" stroke-width="1.6"/>
+<rect x="408" y="136" width="39" height="44" rx="3" fill="#ffffff" stroke="#bdccda" stroke-width="1.6"/>
+<path d="M135 109 L135 139" stroke="#974a0b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M135 177 L135 192" stroke="#974a0b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="135" y="212.44" fill="#974a0b" font-size="16" font-weight="580" text-anchor="middle">2.5</text>
+<text x="30" y="211.44" fill="#182f46" font-size="16" font-weight="580" text-anchor="middle">0</text>
+<text x="450" y="211.44" fill="#182f46" font-size="16" font-weight="580" text-anchor="middle">10</text>
+<path d="M135 223 L135 237 L156 237 L156 223" stroke="#a52e3e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="240" y="272.78" fill="#a52e3e" font-size="17" font-weight="580" text-anchor="middle">示例超额 0.5 ms；不等于实测误差</text>
+<rect x="15" y="306" width="450" height="41" rx="7" fill="#eef3f8" stroke="#182f46" stroke-width="1.6"/>
+<text x="240" y="332.62" fill="#182f46" font-size="18" font-weight="630" text-anchor="middle">累计过线后才停输入，不会切断半批</text>
+</g></svg>

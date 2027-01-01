@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 518 383" width="518" height="383" role="img" aria-labelledby="name desc">
+<title id="name">全图 · 栈都留在原地</title><desc id="desc">左边是进程 P，右边是本核调度器。图中每个框表示一层调用关系，不表示真实帧大小。箭头标活动 sp 和返回后的 PC。</desc>
+<rect width="518" height="383" fill="#fff"/>
+<g font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',sans-serif" style="font-variant-numeric:tabular-nums">
+<text x="18" y="32.14" fill="#182f46" font-size="21" font-weight="690" text-anchor="start">从 sched 切进 scheduler</text>
+<text x="500" y="30.44" fill="#4f657a" font-size="16" font-weight="580" text-anchor="end">只列 ra、sp，省略 s 寄存器</text>
+<path d="M18 48 L500 48" stroke="#bdccda" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="128" y="84.12" fill="#205996" font-size="18" font-weight="580" text-anchor="middle">P 的内核栈</text>
+<text x="394" y="84.12" fill="#60419b" font-size="18" font-weight="580" text-anchor="middle">本核 stack0</text>
+<rect x="45" y="104" width="158" height="39" rx="7" fill="#e5f0ff" stroke="#205996" stroke-width="1.6"/>
+<text x="124" y="129.28" fill="#205996" font-size="17" font-weight="630" text-anchor="middle">usertrap</text>
+<rect x="317" y="104" width="158" height="39" rx="7" fill="#f1eaff" stroke="#60419b" stroke-width="1.6"/>
+<text x="396" y="129.28" fill="#60419b" font-size="17" font-weight="630" text-anchor="middle">main</text>
+<rect x="45" y="147" width="158" height="39" rx="7" fill="#e5f0ff" stroke="#205996" stroke-width="1.6"/>
+<text x="124" y="172.28" fill="#205996" font-size="17" font-weight="630" text-anchor="middle">yield</text>
+<rect x="317" y="147" width="158" height="39" rx="7" fill="#f1eaff" stroke="#60419b" stroke-width="1.6"/>
+<text x="396" y="172.28" fill="#60419b" font-size="17" font-weight="630" text-anchor="middle">scheduler</text>
+<rect x="45" y="190" width="158" height="39" rx="7" fill="#e5f0ff" stroke="#205996" stroke-width="1.6"/>
+<text x="124" y="215.28" fill="#205996" font-size="17" font-weight="630" text-anchor="middle">sched</text>
+<path d="M396 212 L396 189" stroke="#60419b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M396 189 L400.236 196.941 L391.764 196.941 Z" stroke="#60419b" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#60419b"/>
+<text x="427" y="209.12" fill="#60419b" font-size="18" font-weight="580" text-anchor="middle">sp</text>
+<rect x="29" y="273" width="178" height="38" rx="7" fill="#205996" stroke="#205996" stroke-width="1.6"/>
+<text x="118" y="297.44" fill="#ffffff" font-size="16" font-weight="630" text-anchor="middle">已存 P.context</text>
+<rect x="271" y="273" width="222" height="38" rx="7" fill="#60419b" stroke="#60419b" stroke-width="1.6"/>
+<text x="382" y="297.78" fill="#ffffff" font-size="17" font-weight="630" text-anchor="middle">ra → scheduler 内</text>
+<path d="M295 272 L295 167 L314 167" stroke="#60419b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="6 5"/>
+<path d="M314 167 L306.059 171.236 L306.059 162.764 Z" stroke="#60419b" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#60419b"/>
+<path d="M476 251 L493 251 L493 166 L478 166" stroke="#046e61" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M478 166 L485.941 161.764 L485.941 170.236 Z" stroke="#046e61" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#046e61"/>
+<text x="418" y="256.78" fill="#046e61" font-size="17" font-weight="580" text-anchor="middle">PC</text>
+<rect x="15" y="329" width="488" height="41" rx="7" fill="#f1eaff" stroke="#60419b" stroke-width="1.6"/>
+<text x="259" y="355.62" fill="#60419b" font-size="18" font-weight="630" text-anchor="middle">先换 sp，执行 ret 后 PC 才去新位置</text>
+</g></svg>

@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 366" width="500" height="366" role="img" aria-labelledby="name desc">
+<title id="name">1 / 4　先写美元符</title><desc id="desc">用户库把提示符拆成两次单字节写。第一字节经过 consolewrite，由 uartputc 存入软件发送队列。</desc>
+<rect width="500" height="366" fill="#fff"/>
+<g font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',sans-serif" style="font-variant-numeric:tabular-nums">
+<text x="18" y="32.14" fill="#182f46" font-size="21" font-weight="690" text-anchor="start">提示符的两次写入</text>
+<text x="482" y="30.44" fill="#4f657a" font-size="16" font-weight="580" text-anchor="end">一种可能的时序</text>
+<path d="M18 48 L482 48" stroke="#bdccda" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="16" y="90.78" fill="#4f657a" font-size="17" font-weight="580" text-anchor="start">用户态</text>
+<path d="M103 85 L479 85" stroke="#bdccda" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="6 5"/>
+<text x="16" y="156.78" fill="#4f657a" font-size="17" font-weight="580" text-anchor="start">发送队列</text>
+<path d="M103 151 L479 151" stroke="#bdccda" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="6 5"/>
+<text x="16" y="221.78" fill="#4f657a" font-size="17" font-weight="580" text-anchor="start">THR 写入</text>
+<path d="M103 216 L479 216" stroke="#bdccda" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="6 5"/>
+<text x="16" y="283.78" fill="#4f657a" font-size="17" font-weight="580" text-anchor="start">终端可见</text>
+<path d="M103 278 L479 278" stroke="#bdccda" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="6 5"/>
+<rect x="108" y="66" width="82" height="38" rx="7" fill="#e5f0ff" stroke="#205996" stroke-width="1.6"/>
+<text x="149" y="91.12" fill="#205996" font-size="18" font-weight="630" text-anchor="middle">写 $</text>
+<path d="M149 105 L149 130" stroke="#205996" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M149 130 L144.764 122.059 L153.236 122.059 Z" stroke="#205996" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#205996"/>
+<rect x="118" y="132" width="62" height="38" rx="7" fill="#205996" stroke="#205996" stroke-width="1.6"/>
+<text x="149" y="157.12" fill="#ffffff" font-size="18" font-weight="630" text-anchor="middle">$</text>
+<rect x="15" y="312" width="470" height="41" rx="7" fill="#def6eb" stroke="#046e61" stroke-width="1.6"/>
+<text x="250" y="338.62" fill="#046e61" font-size="18" font-weight="630" text-anchor="middle">用户库先对 fd 2 写一个字节</text>
+</g></svg>

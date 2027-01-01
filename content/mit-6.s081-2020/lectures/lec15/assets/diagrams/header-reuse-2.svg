@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 360" width="480" height="360" role="img" aria-labelledby="name desc">
+<title id="name">2 / 4　故意省掉一步</title><desc id="desc">只在 RAM 清零，漏掉写回块 2，却错误地准许乙开始。这不是 xv6 的正常流程。</desc>
+<rect width="480" height="360" fill="#fff"/>
+<g font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',sans-serif" style="font-variant-numeric:tabular-nums">
+<text x="18" y="32.14" fill="#182f46" font-size="21" font-weight="690" text-anchor="start">错配旧头与新槽</text>
+<text x="462" y="30.44" fill="#4f657a" font-size="16" font-weight="580" text-anchor="end">漏写清零</text>
+<path d="M18 48 L462 48" stroke="#bdccda" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<rect x="91" y="67" width="297" height="47" rx="7" fill="#60419b" stroke="#60419b" stroke-width="1.6"/>
+<text x="239.5" y="96.62" fill="#ffffff" font-size="18" font-weight="630" text-anchor="middle">块 2 · n = 1 · 目的 33</text>
+<path d="M240 115 L240 144" stroke="#60419b" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M240 144 L235.764 136.059 L244.236 136.059 Z" stroke="#60419b" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#60419b"/>
+<rect x="120" y="146" width="240" height="55" rx="7" fill="#e5f0ff" stroke="#205996" stroke-width="1.6"/>
+<text x="240" y="179.62" fill="#205996" font-size="18" font-weight="630" text-anchor="middle">槽 3 · 甲的 inode</text>
+<rect x="29" y="243" width="191" height="47" rx="7" fill="#def6eb" stroke="#046e61" stroke-width="1.6"/>
+<text x="124.5" y="272.62" fill="#046e61" font-size="18" font-weight="630" text-anchor="middle">33 · 新 inode</text>
+<rect x="263" y="243" width="188" height="47" rx="7" fill="#f1f5f8" stroke="#4f657a" stroke-width="1.6"/>
+<text x="357" y="272.62" fill="#4f657a" font-size="18" font-weight="630" text-anchor="middle">595 · 旧内容</text>
+<rect x="13" y="133" width="97" height="57" rx="7" fill="#fce8ea" stroke="#a52e3e" stroke-width="1.6"/>
+<text x="61.5" y="166.668" fill="#a52e3e" font-size="15.2" font-weight="630" text-anchor="middle">RAM\nn = 0</text>
+<path d="M55 130 L101 99" stroke="#a52e3e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="6 5"/>
+<path d="M101 99 L96.7819 106.95 L92.0477 99.9254 Z" stroke="#a52e3e" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#a52e3e"/>
+<path d="M72 106 L88 122" stroke="#a52e3e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M72 122 L88 106" stroke="#a52e3e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="240" y="227.78" fill="#a52e3e" font-size="17" font-weight="580" text-anchor="middle">盘上 n 没变</text>
+<rect x="15" y="306" width="450" height="41" rx="7" fill="#fce8ea" stroke="#a52e3e" stroke-width="1.6"/>
+<text x="240" y="332.62" fill="#a52e3e" font-size="18" font-weight="630" text-anchor="middle">反事实：只把内存 n 设成 0</text>
+</g></svg>

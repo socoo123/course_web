@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 360" width="480" height="360" role="img" aria-labelledby="name desc">
+<title id="name">2 / 4　子进程继承逻辑范围</title><desc id="desc">普通 lazy 分支复制 A 的内容为 B，地址相同但页不同，不能把两边空洞提前填满。</desc>
+<rect width="480" height="360" fill="#fff"/>
+<g font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',sans-serif" style="font-variant-numeric:tabular-nums">
+<text x="18" y="32.14" fill="#182f46" font-size="21" font-weight="690" text-anchor="start">子进程复制实页</text>
+<text x="462" y="30.44" fill="#4f657a" font-size="16" font-weight="580" text-anchor="end">三页缩例</text>
+<path d="M18 48 L462 48" stroke="#bdccda" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="144" y="76.1" fill="#4f657a" font-size="15" font-weight="580" text-anchor="middle">0x4000</text>
+<text x="236" y="76.1" fill="#4f657a" font-size="15" font-weight="580" text-anchor="middle">0x5000</text>
+<text x="328" y="76.1" fill="#4f657a" font-size="15" font-weight="580" text-anchor="middle">0x6000</text>
+<text x="420" y="76.1" fill="#4f657a" font-size="15" font-weight="580" text-anchor="middle">0x7000</text>
+<text x="25" y="128.8" fill="#182f46" font-size="20" font-weight="580" text-anchor="start">父</text>
+<rect x="60" y="98" width="79" height="50" rx="7" fill="#eef3f8" stroke="#182f46" stroke-width="1.6"/>
+<text x="99.5" y="128.44" fill="#182f46" font-size="16" font-weight="630" text-anchor="middle">原区</text>
+<rect x="145" y="98" width="88" height="50" rx="7" fill="#f1f5f8" stroke="#4f657a" stroke-width="1.6" stroke-dasharray="6 4"/>
+<text x="189" y="128.78" fill="#4f657a" font-size="17" font-weight="630" text-anchor="middle">空洞</text>
+<rect x="237" y="98" width="88" height="50" rx="7" fill="#046e61" stroke="#046e61" stroke-width="1.6"/>
+<text x="281" y="128.78" fill="#ffffff" font-size="17" font-weight="630" text-anchor="middle">页 A</text>
+<rect x="329" y="98" width="88" height="50" rx="7" fill="#f1f5f8" stroke="#4f657a" stroke-width="1.6" stroke-dasharray="6 4"/>
+<text x="373" y="128.78" fill="#4f657a" font-size="17" font-weight="630" text-anchor="middle">空洞</text>
+<path d="M420 89 L420 158" stroke="#a52e3e" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="429" y="127.44" fill="#a52e3e" font-size="16" font-weight="580" text-anchor="start">sz</text>
+<text x="25" y="239.8" fill="#182f46" font-size="20" font-weight="580" text-anchor="start">子</text>
+<rect x="60" y="209" width="79" height="50" rx="7" fill="#eef3f8" stroke="#182f46" stroke-width="1.6"/>
+<text x="99.5" y="239.44" fill="#182f46" font-size="16" font-weight="630" text-anchor="middle">原区</text>
+<rect x="145" y="209" width="88" height="50" rx="7" fill="#f1f5f8" stroke="#4f657a" stroke-width="1.6" stroke-dasharray="6 4"/>
+<text x="189" y="239.78" fill="#4f657a" font-size="17" font-weight="630" text-anchor="middle">空洞</text>
+<rect x="237" y="209" width="88" height="50" rx="7" fill="#046e61" stroke="#046e61" stroke-width="1.6"/>
+<text x="281" y="239.78" fill="#ffffff" font-size="17" font-weight="630" text-anchor="middle">副本 B</text>
+<rect x="329" y="209" width="88" height="50" rx="7" fill="#f1f5f8" stroke="#4f657a" stroke-width="1.6" stroke-dasharray="6 4"/>
+<text x="373" y="239.78" fill="#4f657a" font-size="17" font-weight="630" text-anchor="middle">空洞</text>
+<path d="M420 200 L420 269" stroke="#a52e3e" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="429" y="238.44" fill="#a52e3e" font-size="16" font-weight="580" text-anchor="start">sz</text>
+<path d="M281 151 L281 205" stroke="#046e61" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M281 205 L276.764 197.059 L285.236 197.059 Z" stroke="#046e61" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#046e61"/>
+<text x="296" y="184.44" fill="#046e61" font-size="16" font-weight="580" text-anchor="start">独立复制</text>
+<rect x="15" y="306" width="450" height="41" rx="7" fill="#eef3f8" stroke="#182f46" stroke-width="1.6"/>
+<text x="240" y="332.62" fill="#182f46" font-size="18" font-weight="630" text-anchor="middle">两条空洞也属于孩子的合法范围</text>
+</g></svg>

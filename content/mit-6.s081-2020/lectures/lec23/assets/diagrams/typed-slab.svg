@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 360" width="480" height="360" role="img" aria-labelledby="name desc">
+<title id="name">全图 · 这里改变了保护单位</title><desc id="desc">图按历史论文的类型安全内存模型画，不是普通 RCU 节点的存在性保证。整页受保护；同一槽内的实例身份未必保持。</desc>
+<rect width="480" height="360" fill="#fff"/>
+<g font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',sans-serif" style="font-variant-numeric:tabular-nums">
+<text x="18" y="32.14" fill="#182f46" font-size="21" font-weight="690" text-anchor="start">槽位身份和整页类型</text>
+<text x="462" y="30.44" fill="#4f657a" font-size="16" font-weight="580" text-anchor="end">论文 §4.3</text>
+<path d="M18 48 L462 48" stroke="#bdccda" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="60" y="103.44" fill="#205996" font-size="16" font-weight="580" text-anchor="middle">原页</text>
+<rect x="114" y="72" width="332" height="52" rx="7" fill="#ffffff" stroke="#205996" stroke-width="1.6"/>
+<rect x="120" y="79" width="75" height="38" rx="7" fill="#e5f0ff" stroke="#205996" stroke-width="1.6"/>
+<text x="157.5" y="104.12" fill="#205996" font-size="18" font-weight="630" text-anchor="middle">甲</text>
+<rect x="200" y="79" width="75" height="38" rx="7" fill="#e5f0ff" stroke="#205996" stroke-width="1.6"/>
+<text x="237.5" y="104.12" fill="#205996" font-size="18" font-weight="630" text-anchor="middle">乙</text>
+<rect x="280" y="79" width="75" height="38" rx="7" fill="#e5f0ff" stroke="#205996" stroke-width="1.6"/>
+<text x="317.5" y="104.12" fill="#205996" font-size="18" font-weight="630" text-anchor="middle">丙</text>
+<rect x="360" y="79" width="75" height="38" rx="7" fill="#e5f0ff" stroke="#205996" stroke-width="1.6"/>
+<text x="397.5" y="104.12" fill="#205996" font-size="18" font-weight="630" text-anchor="middle">丁</text>
+<text x="60" y="181.44" fill="#60419b" font-size="16" font-weight="580" text-anchor="middle">同类型</text>
+<rect x="114" y="150" width="332" height="52" rx="7" fill="#ffffff" stroke="#60419b" stroke-width="1.6"/>
+<rect x="120" y="157" width="75" height="38" rx="7" fill="#f1eaff" stroke="#60419b" stroke-width="1.6"/>
+<text x="157.5" y="182.12" fill="#60419b" font-size="18" font-weight="630" text-anchor="middle">甲</text>
+<rect x="200" y="157" width="75" height="38" rx="7" fill="#f1eaff" stroke="#60419b" stroke-width="1.6"/>
+<text x="237.5" y="182.12" fill="#60419b" font-size="18" font-weight="630" text-anchor="middle">戊</text>
+<rect x="280" y="157" width="75" height="38" rx="7" fill="#f1eaff" stroke="#60419b" stroke-width="1.6"/>
+<text x="317.5" y="182.12" fill="#60419b" font-size="18" font-weight="630" text-anchor="middle">丙</text>
+<rect x="360" y="157" width="75" height="38" rx="7" fill="#f1eaff" stroke="#60419b" stroke-width="1.6"/>
+<text x="397.5" y="182.12" fill="#60419b" font-size="18" font-weight="630" text-anchor="middle">丁</text>
+<text x="60" y="259.44" fill="#046e61" font-size="16" font-weight="580" text-anchor="middle">换类型</text>
+<rect x="114" y="228" width="332" height="52" rx="7" fill="#ffffff" stroke="#046e61" stroke-width="1.6"/>
+<rect x="120" y="235" width="155" height="38" rx="7" fill="#def6eb" stroke="#046e61" stroke-width="1.6"/>
+<text x="197.5" y="260.12" fill="#046e61" font-size="18" font-weight="630" text-anchor="middle">X</text>
+<rect x="280" y="235" width="155" height="38" rx="7" fill="#def6eb" stroke="#046e61" stroke-width="1.6"/>
+<text x="357.5" y="260.12" fill="#046e61" font-size="18" font-weight="630" text-anchor="middle">Y</text>
+<path d="M239 125 L239 150" stroke="#60419b" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M239 150 L234.764 142.059 L243.236 142.059 Z" stroke="#60419b" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#60419b"/>
+<text x="320" y="142.1" fill="#60419b" font-size="15" font-weight="580" text-anchor="middle">槽可复用</text>
+<path d="M239 203 L239 228" stroke="#046e61" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M239 228 L234.764 220.059 L243.236 220.059 Z" stroke="#046e61" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#046e61"/>
+<text x="337" y="221.1" fill="#046e61" font-size="15" font-weight="580" text-anchor="middle">整页空且等完</text>
+<rect x="15" y="306" width="450" height="41" rx="7" fill="#eef3f8" stroke="#182f46" stroke-width="1.6"/>
+<text x="240" y="332.62" fill="#182f46" font-size="18" font-weight="630" text-anchor="middle">宽限期推迟跨类型复用，不冻结每个槽</text>
+</g></svg>

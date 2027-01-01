@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 360" width="480" height="360" role="img" aria-labelledby="name desc">
+<title id="name">2 / 3　段界落在同一个块中</title><desc id="desc">第二段从块 3 的偏移 768 处开始，结束在块 6。若两段分别提交，块 3 会在两个事务各登记一次。</desc>
+<rect width="480" height="360" fill="#fff"/>
+<g font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',sans-serif" style="font-variant-numeric:tabular-nums">
+<text x="18" y="32.14" fill="#182f46" font-size="21" font-weight="690" text-anchor="start">从字节 768 写 6400 B</text>
+<text x="462" y="30.44" fill="#4f657a" font-size="16" font-weight="580" text-anchor="end">再写 3072 B</text>
+<path d="M18 48 L462 48" stroke="#bdccda" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="109" y="82.44" fill="#4f657a" font-size="16" font-weight="580" text-anchor="middle">0</text>
+<path d="M82 97 L82 263" stroke="#bdccda" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="6 5"/>
+<text x="163" y="82.44" fill="#4f657a" font-size="16" font-weight="580" text-anchor="middle">1</text>
+<path d="M136 97 L136 263" stroke="#bdccda" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="6 5"/>
+<text x="217" y="82.44" fill="#4f657a" font-size="16" font-weight="580" text-anchor="middle">2</text>
+<path d="M190 97 L190 263" stroke="#bdccda" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="6 5"/>
+<text x="271" y="82.44" fill="#4f657a" font-size="16" font-weight="580" text-anchor="middle">3</text>
+<path d="M244 97 L244 263" stroke="#bdccda" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="6 5"/>
+<text x="325" y="82.44" fill="#4f657a" font-size="16" font-weight="580" text-anchor="middle">4</text>
+<path d="M298 97 L298 263" stroke="#bdccda" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="6 5"/>
+<text x="379" y="82.44" fill="#4f657a" font-size="16" font-weight="580" text-anchor="middle">5</text>
+<path d="M352 97 L352 263" stroke="#bdccda" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="6 5"/>
+<text x="433" y="82.44" fill="#4f657a" font-size="16" font-weight="580" text-anchor="middle">6</text>
+<path d="M406 97 L406 263" stroke="#bdccda" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="6 5"/>
+<text x="43" y="82.44" fill="#4f657a" font-size="16" font-weight="580" text-anchor="middle">块号</text>
+<path d="M460 97 L460 263" stroke="#bdccda" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="6 5"/>
+<text x="39" y="128.44" fill="#205996" font-size="16" font-weight="580" text-anchor="middle">段1</text>
+<rect x="122.5" y="105" width="162" height="36" rx="2" fill="#e5f0ff" stroke="#205996" stroke-width="1.6"/>
+<text x="203.5" y="128.44" fill="#205996" font-size="16" font-weight="580" text-anchor="middle">768–3839</text>
+<text x="39" y="182.44" fill="#046e61" font-size="16" font-weight="580" text-anchor="middle">段2</text>
+<rect x="284.5" y="159" width="162" height="36" rx="2" fill="#def6eb" stroke="#046e61" stroke-width="1.6"/>
+<text x="365.5" y="182.44" fill="#046e61" font-size="16" font-weight="580" text-anchor="middle">3840–6911</text>
+<text x="240" y="284.78" fill="#4f657a" font-size="17" font-weight="580" text-anchor="middle">每列是一个 1024 B 的逻辑数据块</text>
+<rect x="15" y="306" width="450" height="41" rx="7" fill="#eef3f8" stroke="#182f46" stroke-width="1.6"/>
+<text x="240" y="332.62" fill="#182f46" font-size="18" font-weight="630" text-anchor="middle">段 2：块 3、4、5、6</text>
+</g></svg>

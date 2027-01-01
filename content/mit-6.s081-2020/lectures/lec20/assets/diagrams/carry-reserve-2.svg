@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 402" width="480" height="402" role="img" aria-labelledby="name desc">
+<title id="name">2 / 4　让 A 执行</title><desc id="desc">A 上界为 20。新的总账 95 严格小于 100；执行中那一栏变成 40。</desc>
+<rect width="480" height="402" fill="#fff"/>
+<g font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',sans-serif" style="font-variant-numeric:tabular-nums">
+<text x="18" y="32.14" fill="#182f46" font-size="21" font-weight="690" text-anchor="start">一次 GC 横穿两个调用</text>
+<text x="462" y="30.44" fill="#4f657a" font-size="16" font-weight="580" text-anchor="end">自拟容量 100</text>
+<path d="M18 48 L462 48" stroke="#bdccda" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="29" y="81.44" fill="#205996" font-size="16" font-weight="580" text-anchor="start">g 基线</text>
+<text x="152" y="81.44" fill="#974a0b" font-size="16" font-weight="580" text-anchor="start">c 已结束</text>
+<text x="282" y="81.44" fill="#60419b" font-size="16" font-weight="580" text-anchor="start">n 执行中</text>
+<path d="M429 93 L429 315" stroke="#a52e3e" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="6 5"/>
+<text x="448" y="100.44" fill="#a52e3e" font-size="16" font-weight="580" text-anchor="middle">M</text>
+<text x="79" y="125.44" fill="#182f46" font-size="16" font-weight="580" text-anchor="end">起点</text>
+<rect x="91" y="105" width="135.2" height="30" rx="2" fill="#205996" stroke="#205996" stroke-width="1.2"/>
+<text x="158.6" y="125.1" fill="#ffffff" font-size="15" font-weight="580" text-anchor="middle">40</text>
+<rect x="226.2" y="105" width="50.7" height="30" rx="2" fill="#974a0b" stroke="#974a0b" stroke-width="1.2"/>
+<text x="251.55" y="125.1" fill="#ffffff" font-size="15" font-weight="580" text-anchor="middle">15</text>
+<rect x="276.9" y="105" width="67.6" height="30" rx="2" fill="#60419b" stroke="#60419b" stroke-width="1.2"/>
+<text x="310.7" y="125.1" fill="#ffffff" font-size="15" font-weight="580" text-anchor="middle">20</text>
+<text x="349.5" y="125.44" fill="#4f657a" font-size="16" font-weight="580" text-anchor="start">75</text>
+<text x="79" y="169.44" fill="#182f46" font-size="16" font-weight="580" text-anchor="end">A 加入</text>
+<rect x="91" y="149" width="135.2" height="30" rx="2" fill="#205996" stroke="#205996" stroke-width="1.2"/>
+<text x="158.6" y="169.1" fill="#ffffff" font-size="15" font-weight="580" text-anchor="middle">40</text>
+<rect x="226.2" y="149" width="50.7" height="30" rx="2" fill="#974a0b" stroke="#974a0b" stroke-width="1.2"/>
+<text x="251.55" y="169.1" fill="#ffffff" font-size="15" font-weight="580" text-anchor="middle">15</text>
+<rect x="276.9" y="149" width="135.2" height="30" rx="2" fill="#60419b" stroke="#60419b" stroke-width="1.2"/>
+<text x="344.5" y="169.1" fill="#ffffff" font-size="15" font-weight="580" text-anchor="middle">40</text>
+<text x="438" y="169.44" fill="#4f657a" font-size="16" font-weight="580" text-anchor="start">95</text>
+<rect x="15" y="348" width="450" height="41" rx="7" fill="#eef3f8" stroke="#182f46" stroke-width="1.6"/>
+<text x="240" y="374.62" fill="#182f46" font-size="18" font-weight="630" text-anchor="middle">A 再要 20；95 &lt; 100，可以承诺</text>
+</g></svg>

@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 360" width="480" height="360" role="img" aria-labelledby="name desc">
+<title id="name">全图 · 比较同类整数结构体的两种大小</title><desc id="desc">上排画小结果返回后的寄存器。下面画大结果在调用前的参数和返回后落在内存中的三个字段；两排属于不同调用。</desc>
+<rect width="480" height="360" fill="#fff"/>
+<g font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',sans-serif" style="font-variant-numeric:tabular-nums">
+<text x="18" y="32.14" fill="#182f46" font-size="21" font-weight="690" text-anchor="start">两个 long 与三个 long</text>
+<text x="462" y="30.44" fill="#4f657a" font-size="16" font-weight="580" text-anchor="end">RV64 · 每格 8 字节</text>
+<path d="M18 48 L462 48" stroke="#bdccda" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="26" y="82.78" fill="#4f657a" font-size="17" font-weight="580" text-anchor="start">返回两个 long</text>
+<text x="450" y="82.44" fill="#4f657a" font-size="16" font-weight="580" text-anchor="end">寄存器</text>
+<rect x="20" y="94" width="220" height="40" rx="0" fill="#e5f0ff" stroke="#205996" stroke-width="1.6"/>
+<text x="130" y="120.12" fill="#205996" font-size="18" font-weight="580" text-anchor="middle">a0：x</text>
+<rect x="240" y="94" width="220" height="40" rx="0" fill="#e5f0ff" stroke="#205996" stroke-width="1.6"/>
+<text x="350" y="120.12" fill="#205996" font-size="18" font-weight="580" text-anchor="middle">a1：y</text>
+<text x="21" y="170.44" fill="#046e61" font-size="16" font-weight="580" text-anchor="start">三个 long：调用者预留 24 字节</text>
+<rect x="20" y="182" width="146.667" height="40" rx="0" fill="#def6eb" stroke="#046e61" stroke-width="1.6"/>
+<text x="93.3333" y="208.12" fill="#046e61" font-size="18" font-weight="580" text-anchor="middle">x</text>
+<rect x="166.667" y="182" width="146.667" height="40" rx="0" fill="#def6eb" stroke="#046e61" stroke-width="1.6"/>
+<text x="240" y="208.12" fill="#046e61" font-size="18" font-weight="580" text-anchor="middle">y</text>
+<rect x="313.333" y="182" width="146.667" height="40" rx="0" fill="#def6eb" stroke="#046e61" stroke-width="1.6"/>
+<text x="386.667" y="208.12" fill="#046e61" font-size="18" font-weight="580" text-anchor="middle">z</text>
+<rect x="20" y="254" width="220" height="39" rx="0" fill="#f1eaff" stroke="#60419b" stroke-width="1.6"/>
+<text x="130" y="279.28" fill="#60419b" font-size="17" font-weight="580" text-anchor="middle">a0：结果地址</text>
+<rect x="240" y="254" width="220" height="39" rx="0" fill="#e5f0ff" stroke="#205996" stroke-width="1.6"/>
+<text x="350" y="279.28" fill="#205996" font-size="17" font-weight="580" text-anchor="middle">a1：tag</text>
+<path d="M95 253 L95 222" stroke="#60419b" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M95 222 L99.2356 229.941 L90.7644 229.941 Z" stroke="#60419b" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#60419b"/>
+<path d="M95 239 L388 239 L388 223" stroke="#046e61" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M388 223 L392.236 230.941 L383.764 230.941 Z" stroke="#046e61" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#046e61"/>
+<path d="M240 239 L240 223" stroke="#046e61" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M240 223 L244.236 230.941 L235.764 230.941 Z" stroke="#046e61" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#046e61"/>
+<rect x="15" y="306" width="450" height="41" rx="7" fill="#def6eb" stroke="#046e61" stroke-width="1.6"/>
+<text x="240" y="332.62" fill="#046e61" font-size="18" font-weight="630" text-anchor="middle">上面直接返回；下面先传存储区地址</text>
+</g></svg>

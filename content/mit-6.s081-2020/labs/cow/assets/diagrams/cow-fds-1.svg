@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 360" width="480" height="360" role="img" aria-labelledby="name desc">
+<title id="name">1 / 5　第一轮 pipe</title><desc id="desc">初始只有 0、1、2 打开。内核先分配两个槽，再把编号写回用户数组。</desc>
+<rect width="480" height="360" fill="#fff"/>
+<g font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',sans-serif" style="font-variant-numeric:tabular-nums">
+<text x="18" y="32.14" fill="#182f46" font-size="21" font-weight="690" text-anchor="start">先创建第一条管道</text>
+<text x="462" y="30.44" fill="#4f657a" font-size="16" font-weight="580" text-anchor="end">前两轮 · 自拟调度</text>
+<path d="M18 48 L462 48" stroke="#bdccda" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="85" y="75.44" fill="#4f657a" font-size="16" font-weight="580" text-anchor="middle">进程的 fd 表</text>
+<text x="372" y="75.44" fill="#4f657a" font-size="16" font-weight="580" text-anchor="middle">用户数组 fds</text>
+<text x="30" y="125.12" fill="#182f46" font-size="18" font-weight="580" text-anchor="middle">父</text>
+<rect x="53" y="100" width="31" height="38" rx="7" fill="#046e61" stroke="#046e61" stroke-width="1.6"/>
+<text x="68.5" y="124.78" fill="#ffffff" font-size="17" font-weight="630" text-anchor="middle">3</text>
+<rect x="88" y="100" width="31" height="38" rx="7" fill="#046e61" stroke="#046e61" stroke-width="1.6"/>
+<text x="103.5" y="124.78" fill="#ffffff" font-size="17" font-weight="630" text-anchor="middle">4</text>
+<path d="M124 119 L298 119" stroke="#046e61" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M298 119 L290.059 123.236 L290.059 114.764 Z" stroke="#046e61" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#046e61"/>
+<rect x="303" y="97" width="140" height="44" rx="7" fill="#def6eb" stroke="#046e61" stroke-width="1.6"/>
+<text x="373" y="125.12" fill="#046e61" font-size="18" font-weight="630" text-anchor="middle">[ 3, 4 ]</text>
+<text x="240" y="230.78" fill="#4f657a" font-size="17" font-weight="580" text-anchor="middle">此时还没有第一轮子进程</text>
+<rect x="15" y="306" width="450" height="41" rx="7" fill="#eef3f8" stroke="#182f46" stroke-width="1.6"/>
+<text x="240" y="332.62" fill="#182f46" font-size="18" font-weight="630" text-anchor="middle">只画新增的 3、4，省略标准描述符</text>
+</g></svg>

@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 360" width="480" height="360" role="img" aria-labelledby="name desc">
+<title id="name">2 / 3　用第一页的基址</title><desc id="desc">假定查得物理页基址 0x81a00000。加上偏移，先复制到该页末尾，目的缓冲区向前推进 2。</desc>
+<rect width="480" height="360" fill="#fff"/>
+<g font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',sans-serif" style="font-variant-numeric:tabular-nums">
+<text x="18" y="32.14" fill="#182f46" font-size="21" font-weight="690" text-anchor="start">从 VA 0x1ffe 复制 6 字节</text>
+<text x="462" y="30.44" fill="#4f657a" font-size="16" font-weight="580" text-anchor="end">字节地址</text>
+<path d="M18 48 L462 48" stroke="#bdccda" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="32" y="81.78" fill="#182f46" font-size="17" font-weight="580" text-anchor="start">用户虚拟页</text>
+<rect x="30" y="99" width="155" height="44" rx="1" fill="#e5f0ff" stroke="#205996" stroke-width="1.6"/>
+<text x="107.5" y="127.12" fill="#205996" font-size="18" font-weight="580" text-anchor="middle">0x1000</text>
+<rect x="325" y="99" width="125" height="44" rx="1" fill="#def6eb" stroke="#046e61" stroke-width="1.6"/>
+<text x="387.5" y="127.12" fill="#046e61" font-size="18" font-weight="580" text-anchor="middle">0x2000</text>
+<rect x="185" y="99" width="51" height="44" rx="1" fill="#fff0d9" stroke="#974a0b" stroke-width="1.6"/>
+<text x="210.5" y="127.12" fill="#974a0b" font-size="18" font-weight="580" text-anchor="middle">2</text>
+<rect x="236" y="99" width="89" height="44" rx="1" fill="#fff0d9" stroke="#974a0b" stroke-width="1.6"/>
+<text x="280.5" y="127.12" fill="#974a0b" font-size="18" font-weight="580" text-anchor="middle">4</text>
+<text x="236" y="84.44" fill="#974a0b" font-size="16" font-weight="580" text-anchor="middle">页界</text>
+<path d="M236 90 L236 154" stroke="#974a0b" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="31" y="225.78" fill="#182f46" font-size="17" font-weight="580" text-anchor="start">物理页</text>
+<rect x="30" y="243" width="151" height="44" rx="1" fill="#e5f0ff" stroke="#205996" stroke-width="1.6"/>
+<text x="105.5" y="270.78" fill="#205996" font-size="17" font-weight="580" text-anchor="middle">0x81a00000</text>
+<rect x="264" y="243" width="187" height="44" rx="1" fill="#def6eb" stroke="#046e61" stroke-width="1.6"/>
+<text x="357.5" y="270.78" fill="#046e61" font-size="17" font-weight="580" text-anchor="middle">0x80600000</text>
+<path d="M210 144 L201 242" stroke="#205996" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M201 242 L197.508 233.705 L205.944 234.48 Z" stroke="#205996" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#205996"/>
+<rect x="181" y="243" width="40" height="44" rx="1" fill="#fff0d9" stroke="#974a0b" stroke-width="1.6"/>
+<text x="201" y="271.12" fill="#974a0b" font-size="18" font-weight="580" text-anchor="middle">2</text>
+<text x="239" y="270.12" fill="#4f657a" font-size="18" font-weight="580" text-anchor="middle">⋯</text>
+<rect x="15" y="306" width="450" height="41" rx="7" fill="#fff0d9" stroke="#974a0b" stroke-width="1.6"/>
+<text x="240" y="332.62" fill="#974a0b" font-size="18" font-weight="630" text-anchor="middle">先取 0x81a00ffe 与 0x81a00fff</text>
+</g></svg>

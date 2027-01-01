@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 374" width="500" height="374" role="img" aria-labelledby="name desc">
+<title id="name">3 / 4　读者仍会受害</title><desc id="desc">读者先看见 L，接着读到未初始化的后继。下图冻结在读取瞬间；右上角迟到的第 4 行无法修正这个结果。</desc>
+<rect width="500" height="374" fill="#fff"/>
+<g font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',sans-serif" style="font-variant-numeric:tabular-nums">
+<text x="18" y="32.14" fill="#182f46" font-size="21" font-weight="690" text-anchor="start">锁字与链表的可见顺序</text>
+<text x="482" y="30.44" fill="#4f657a" font-size="16" font-weight="580" text-anchor="end">§6.6 · 第 4、5、6 行</text>
+<path d="M18 48 L482 48" stroke="#bdccda" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="17" y="86.78" fill="#4f657a" font-size="17" font-weight="580" text-anchor="start">核 A</text>
+<text x="17" y="158.78" fill="#4f657a" font-size="17" font-weight="580" text-anchor="start">核 B</text>
+<path d="M79 82 L479 82" stroke="#bdccda" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="6 5"/>
+<path d="M79 154 L479 154" stroke="#bdccda" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="6 5"/>
+<rect x="85" y="62" width="91" height="40" rx="7" fill="#205996" stroke="#205996" stroke-width="1.6"/>
+<text x="130.5" y="87.44" fill="#ffffff" font-size="16" font-weight="630" text-anchor="middle">5 新头</text>
+<rect x="185" y="62" width="91" height="40" rx="7" fill="#974a0b" stroke="#974a0b" stroke-width="1.6"/>
+<text x="230.5" y="87.44" fill="#ffffff" font-size="16" font-weight="630" text-anchor="middle">6 释放</text>
+<path d="M280 57 L280 175" stroke="#974a0b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="6 5"/>
+<rect x="285" y="134" width="91" height="40" rx="7" fill="#046e61" stroke="#046e61" stroke-width="1.6"/>
+<text x="330.5" y="159.44" fill="#ffffff" font-size="16" font-weight="630" text-anchor="middle">取锁读</text>
+<rect x="385" y="62" width="91" height="40" rx="7" fill="#205996" stroke="#205996" stroke-width="1.6"/>
+<text x="430.5" y="87.44" fill="#ffffff" font-size="16" font-weight="630" text-anchor="middle">4 后继</text>
+<rect x="26" y="213" width="95" height="47" rx="7" fill="#eef3f8" stroke="#182f46" stroke-width="1.6"/>
+<text x="73.5" y="242.62" fill="#182f46" font-size="18" font-weight="630" text-anchor="middle">list</text>
+<path d="M124 236 L179 236" stroke="#205996" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M179 236 L171.059 240.236 L171.059 231.764 Z" stroke="#205996" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#205996"/>
+<rect x="182" y="213" width="110" height="47" rx="7" fill="#e5f0ff" stroke="#205996" stroke-width="1.6"/>
+<text x="237" y="242.62" fill="#205996" font-size="18" font-weight="630" text-anchor="middle">L.next</text>
+<path d="M295 236 L349 236" stroke="#a52e3e" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="6 5"/>
+<path d="M347 229 L361 243" stroke="#a52e3e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M347 243 L361 229" stroke="#a52e3e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<rect x="378" y="213" width="92" height="47" rx="7" fill="#fce8ea" stroke="#a52e3e" stroke-width="1.6"/>
+<text x="424" y="242.62" fill="#a52e3e" font-size="18" font-weight="630" text-anchor="middle">?</text>
+<text x="250" y="296.78" fill="#182f46" font-size="17" font-weight="580" text-anchor="middle">核 B 读到的是第 4 行生效前的瞬间</text>
+<rect x="15" y="320" width="470" height="41" rx="7" fill="#fce8ea" stroke="#a52e3e" stroke-width="1.6"/>
+<text x="250" y="346.62" fill="#a52e3e" font-size="18" font-weight="630" text-anchor="middle">第 4 行最终生效，也救不回更早的读取</text>
+</g></svg>

@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 516 391" width="516" height="391" role="img" aria-labelledby="name desc">
+<title id="name">1 / 4　第一段临界区</title><desc id="desc">陷入 S 模式时 SIE 已清零。P 在 yield 中首次 push_off，记录先前为关，故 noff 为 1、intena 为 0。</desc>
+<rect width="516" height="391" fill="#fff"/>
+<g font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',sans-serif" style="font-variant-numeric:tabular-nums">
+<text x="18" y="32.14" fill="#182f46" font-size="21" font-weight="690" text-anchor="start">同一个 intena 字段，谁的旧值？</text>
+<text x="498" y="30.44" fill="#4f657a" font-size="16" font-weight="580" text-anchor="end">P 从核 0 迁到核 1</text>
+<path d="M18 48 L498 48" stroke="#bdccda" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="129" y="83.12" fill="#205996" font-size="18" font-weight="580" text-anchor="middle">核 0 · 让出</text>
+<text x="390" y="83.12" fill="#046e61" font-size="18" font-weight="580" text-anchor="middle">核 1 · 接回</text>
+<rect x="22" y="100" width="210" height="67" rx="7" fill="#205996" stroke="#205996" stroke-width="1.6"/>
+<text x="127" y="128.62" fill="#ffffff" font-size="18" font-weight="630" text-anchor="middle">noff = 1</text>
+<text x="127" y="150.62" fill="#ffffff" font-size="18" font-weight="630" text-anchor="middle">intena = 0</text>
+<text x="390" y="140.78" fill="#4f657a" font-size="17" font-weight="580" text-anchor="middle">尚未调度 P</text>
+<rect x="15" y="337" width="486" height="41" rx="7" fill="#def6eb" stroke="#046e61" stroke-width="1.6"/>
+<text x="258" y="363.62" fill="#046e61" font-size="18" font-weight="630" text-anchor="middle">P 从关着中断的 trap 里进入 yield</text>
+</g></svg>

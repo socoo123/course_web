@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 373" width="480" height="373" role="img" aria-labelledby="name desc">
+<title id="name">5 / 5　若失败</title><desc id="desc">从第三步另走一支：例如新父目录找不到。bad 路径减去预记的 1；无其他内存使用者时，最后的 iput 可以回收。</desc>
+<rect width="480" height="373" fill="#fff"/>
+<g font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',sans-serif" style="font-variant-numeric:tabular-nums">
+<text x="18" y="32.14" fill="#182f46" font-size="21" font-weight="690" text-anchor="start">link 的两种结局</text>
+<text x="462" y="30.44" fill="#4f657a" font-size="16" font-weight="580" text-anchor="end">普通文件，无其他名字</text>
+<path d="M18 48 L462 48" stroke="#bdccda" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<rect x="143" y="126" width="194" height="81" rx="7" fill="#f1f5f8" stroke="#4f657a" stroke-width="1.6"/>
+<text x="240" y="161.62" fill="#4f657a" font-size="18" font-weight="630" text-anchor="middle">原文件 inode</text>
+<text x="240" y="183.62" fill="#4f657a" font-size="18" font-weight="630" text-anchor="middle">nlink = 0</text>
+<rect x="13" y="69" width="99" height="42" rx="7" fill="#f1f5f8" stroke="#4f657a" stroke-width="1.6"/>
+<text x="62.5" y="95.44" fill="#4f657a" font-size="16" font-weight="630" text-anchor="middle">old 已删</text>
+<path d="M114 114 L128 128" stroke="#a52e3e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M114 128 L128 114" stroke="#a52e3e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<rect x="341" y="69" width="129" height="42" rx="7" fill="#fce8ea" stroke="#a52e3e" stroke-width="1.6" stroke-dasharray="6 4"/>
+<text x="405.5" y="95.44" fill="#a52e3e" font-size="16" font-weight="630" text-anchor="middle">建名失败</text>
+<path d="M362 113 L338 140" stroke="#974a0b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="6 5"/>
+<path d="M338 140 L340.11 131.251 L346.441 136.879 Z" stroke="#974a0b" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#974a0b"/>
+<path d="M240 208 L240 240" stroke="#a52e3e" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M240 240 L235.764 232.059 L244.236 232.059 Z" stroke="#a52e3e" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#a52e3e"/>
+<text x="240" y="271.12" fill="#a52e3e" font-size="18" font-weight="580" text-anchor="middle">失败：回退后交给 iput 判断回收</text>
+<rect x="15" y="319" width="450" height="41" rx="7" fill="#eef3f8" stroke="#182f46" stroke-width="1.6"/>
+<text x="240" y="345.62" fill="#182f46" font-size="18" font-weight="630" text-anchor="middle">分支二：失败显式减回，不留下虚假链接</text>
+</g></svg>

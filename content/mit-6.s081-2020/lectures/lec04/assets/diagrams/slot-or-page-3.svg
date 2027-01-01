@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 360" width="480" height="360" role="img" aria-labelledby="name desc">
+<title id="name">3 / 4　指针非空，叶项仍空</title><desc id="desc">同法再建一张 L0 表。walk 返回第 1 个叶槽的地址，这时读取槽内容仍得到 0。硬件不能据此访问数据。</desc>
+<rect width="480" height="360" fill="#fff"/>
+<g font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',sans-serif" style="font-variant-numeric:tabular-nums">
+<text x="18" y="32.14" fill="#182f46" font-size="21" font-weight="690" text-anchor="start">把映射装进第 1 个叶槽</text>
+<text x="462" y="30.44" fill="#4f657a" font-size="16" font-weight="580" text-anchor="end">VA = 0x1000</text>
+<path d="M18 48 L462 48" stroke="#bdccda" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="79" y="81.46" fill="#182f46" font-size="19" font-weight="580" text-anchor="middle">L2</text>
+<rect x="25" y="97" width="110" height="42" rx="1" fill="#e5f0ff" stroke="#205996" stroke-width="1.6"/>
+<text x="80" y="123.44" fill="#205996" font-size="16" font-weight="580" text-anchor="middle">下级表</text>
+<rect x="25" y="139" width="110" height="42" rx="1" fill="#f1f5f8" stroke="#4f657a" stroke-width="1.6"/>
+<text x="80" y="165.44" fill="#4f657a" font-size="16" font-weight="580" text-anchor="middle">···</text>
+<rect x="25" y="181" width="110" height="42" rx="1" fill="#f1f5f8" stroke="#4f657a" stroke-width="1.6"/>
+<text x="80" y="207.44" fill="#4f657a" font-size="16" font-weight="580" text-anchor="middle">···</text>
+<path d="M137 118 L183 118" stroke="#205996" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M183 118 L175.059 122.236 L175.059 113.764 Z" stroke="#205996" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#205996"/>
+<text x="238" y="81.46" fill="#182f46" font-size="19" font-weight="580" text-anchor="middle">L1</text>
+<rect x="184" y="97" width="110" height="42" rx="1" fill="#e5f0ff" stroke="#205996" stroke-width="1.6"/>
+<text x="239" y="123.44" fill="#205996" font-size="16" font-weight="580" text-anchor="middle">下级表</text>
+<rect x="184" y="139" width="110" height="42" rx="1" fill="#f1f5f8" stroke="#4f657a" stroke-width="1.6"/>
+<text x="239" y="165.44" fill="#4f657a" font-size="16" font-weight="580" text-anchor="middle">···</text>
+<rect x="184" y="181" width="110" height="42" rx="1" fill="#f1f5f8" stroke="#4f657a" stroke-width="1.6"/>
+<text x="239" y="207.44" fill="#4f657a" font-size="16" font-weight="580" text-anchor="middle">···</text>
+<path d="M296 118 L342 118" stroke="#205996" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M342 118 L334.059 122.236 L334.059 113.764 Z" stroke="#205996" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#205996"/>
+<text x="396" y="81.46" fill="#182f46" font-size="19" font-weight="580" text-anchor="middle">L0</text>
+<rect x="342" y="97" width="110" height="42" rx="1" fill="#f1f5f8" stroke="#4f657a" stroke-width="1.6"/>
+<text x="397" y="123.44" fill="#4f657a" font-size="16" font-weight="580" text-anchor="middle">···</text>
+<rect x="342" y="139" width="110" height="42" rx="1" fill="#f1f5f8" stroke="#4f657a" stroke-width="1.6"/>
+<text x="397" y="165.44" fill="#4f657a" font-size="16" font-weight="580" text-anchor="middle">V = 0</text>
+<rect x="342" y="181" width="110" height="42" rx="1" fill="#f1f5f8" stroke="#4f657a" stroke-width="1.6"/>
+<text x="397" y="207.44" fill="#4f657a" font-size="16" font-weight="580" text-anchor="middle">···</text>
+<path d="M240 272 L240 243 L323 243 L323 160 L342 160" stroke="#974a0b" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M342 160 L334.059 164.236 L334.059 155.764 Z" stroke="#974a0b" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#974a0b"/>
+<text x="180" y="276.78" fill="#974a0b" font-size="17" font-weight="580" text-anchor="middle">pte 指针</text>
+<rect x="15" y="306" width="450" height="41" rx="7" fill="#eef3f8" stroke="#182f46" stroke-width="1.6"/>
+<text x="240" y="332.62" fill="#182f46" font-size="18" font-weight="630" text-anchor="middle">补出 L0，返回仍无效的槽位地址</text>
+</g></svg>

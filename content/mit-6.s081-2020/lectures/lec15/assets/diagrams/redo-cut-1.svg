@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 360" width="480" height="360" role="img" aria-labelledby="name desc">
+<title id="name">1 / 5　前三次：日志有了新字节</title><desc id="desc">槽 3 到 5 是暂存地址。若此时重启，盘上 n 仍是 0，原位置也还是旧的。</desc>
+<rect width="480" height="360" fill="#fff"/>
+<g font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',sans-serif" style="font-variant-numeric:tabular-nums">
+<text x="18" y="32.14" fill="#182f46" font-size="21" font-weight="690" text-anchor="start">写 hi 的三份新值</text>
+<text x="462" y="30.44" fill="#4f657a" font-size="16" font-weight="580" text-anchor="end">先写 3、4、5</text>
+<path d="M18 48 L462 48" stroke="#bdccda" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<rect x="20" y="63" width="440" height="43" rx="7" fill="#f1f5f8" stroke="#4f657a" stroke-width="1.6"/>
+<text x="240" y="90.62" fill="#4f657a" font-size="18" font-weight="630" text-anchor="middle">#2   n = 0       不采用槽中内容</text>
+<rect x="22" y="132" width="128" height="46" rx="7" fill="#e5f0ff" stroke="#205996" stroke-width="1.6"/>
+<text x="86" y="161.12" fill="#205996" font-size="18" font-weight="630" text-anchor="middle">#3   位 = 1</text>
+<rect x="22" y="227" width="128" height="58" rx="7" fill="#f1f5f8" stroke="#4f657a" stroke-width="1.6"/>
+<text x="86" y="251.28" fill="#4f657a" font-size="17" font-weight="630" text-anchor="middle">原位 45</text>
+<text x="86" y="272.28" fill="#4f657a" font-size="17" font-weight="630" text-anchor="middle">位 = 0</text>
+<rect x="176" y="132" width="128" height="46" rx="7" fill="#e5f0ff" stroke="#205996" stroke-width="1.6"/>
+<text x="240" y="161.12" fill="#205996" font-size="18" font-weight="630" text-anchor="middle">#4   hi</text>
+<rect x="176" y="227" width="128" height="58" rx="7" fill="#f1f5f8" stroke="#4f657a" stroke-width="1.6"/>
+<text x="240" y="251.28" fill="#4f657a" font-size="17" font-weight="630" text-anchor="middle">原位 595</text>
+<text x="240" y="272.28" fill="#4f657a" font-size="17" font-weight="630" text-anchor="middle">旧字节</text>
+<rect x="330" y="132" width="128" height="46" rx="7" fill="#e5f0ff" stroke="#205996" stroke-width="1.6"/>
+<text x="394" y="161.12" fill="#205996" font-size="18" font-weight="630" text-anchor="middle">#5   长度 2</text>
+<rect x="330" y="227" width="128" height="58" rx="7" fill="#f1f5f8" stroke="#4f657a" stroke-width="1.6"/>
+<text x="394" y="251.28" fill="#4f657a" font-size="17" font-weight="630" text-anchor="middle">原位 33</text>
+<text x="394" y="272.28" fill="#4f657a" font-size="17" font-weight="630" text-anchor="middle">长度 0</text>
+<rect x="15" y="306" width="450" height="41" rx="7" fill="#eef3f8" stroke="#182f46" stroke-width="1.6"/>
+<text x="240" y="332.62" fill="#182f46" font-size="18" font-weight="630" text-anchor="middle">日志齐了，旧头仍有效</text>
+</g></svg>

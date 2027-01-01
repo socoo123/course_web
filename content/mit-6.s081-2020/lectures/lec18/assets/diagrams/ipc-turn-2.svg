@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 388" width="480" height="388" role="img" aria-labelledby="name desc">
+<title id="name">2 / 4　把接收动作提前</title><desc id="desc">闲置的服务器先阻塞在接收点。以后客户到达时，内核已经知道下一步该由谁执行。</desc>
+<rect width="480" height="388" fill="#fff"/>
+<g font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',sans-serif" style="font-variant-numeric:tabular-nums">
+<text x="18" y="32.14" fill="#182f46" font-size="21" font-weight="690" text-anchor="start">一次请求，一次回复</text>
+<text x="462" y="30.44" fill="#4f657a" font-size="16" font-weight="580" text-anchor="end">时间向下</text>
+<path d="M18 48 L462 48" stroke="#bdccda" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<rect x="10" y="65" width="94" height="40" rx="7" fill="#e5f0ff" stroke="#205996" stroke-width="1.6"/>
+<text x="57" y="91.12" fill="#205996" font-size="18" font-weight="630" text-anchor="middle">客户</text>
+<path d="M57 105 L57 315" stroke="#bdccda" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="6 5"/>
+<rect x="193" y="65" width="94" height="40" rx="7" fill="#f1f5f8" stroke="#4f657a" stroke-width="1.6"/>
+<text x="240" y="91.12" fill="#4f657a" font-size="18" font-weight="630" text-anchor="middle">L4</text>
+<path d="M240 105 L240 315" stroke="#bdccda" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="6 5"/>
+<rect x="376" y="65" width="94" height="40" rx="7" fill="#def6eb" stroke="#046e61" stroke-width="1.6"/>
+<text x="423" y="91.12" fill="#046e61" font-size="18" font-weight="630" text-anchor="middle">服务器</text>
+<path d="M423 105 L423 315" stroke="#bdccda" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="6 5"/>
+<path d="M423 116 L240 139" stroke="#046e61" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M240 139 L247.351 133.807 L248.407 142.212 Z" stroke="#046e61" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#046e61"/>
+<text x="328" y="113.44" fill="#046e61" font-size="16" font-weight="580" text-anchor="middle">等请求</text>
+<rect x="189" y="152" width="102" height="48" rx="7" fill="#f1f5f8" stroke="#4f657a" stroke-width="1.6"/>
+<text x="240" y="182.12" fill="#4f657a" font-size="18" font-weight="630" text-anchor="middle">等待会合</text>
+<rect x="14" y="229" width="87" height="40" rx="7" fill="#e5f0ff" stroke="#205996" stroke-width="1.6"/>
+<text x="57.5" y="255.12" fill="#205996" font-size="18" font-weight="630" text-anchor="middle">准备中</text>
+<rect x="15" y="334" width="450" height="41" rx="7" fill="#eef3f8" stroke="#182f46" stroke-width="1.6"/>
+<text x="240" y="360.62" fill="#182f46" font-size="18" font-weight="630" text-anchor="middle">接收方已在等，才有机会走快路径</text>
+</g></svg>

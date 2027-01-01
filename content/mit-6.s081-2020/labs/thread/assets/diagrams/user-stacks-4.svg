@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 380" width="500" height="380" role="img" aria-labelledby="name desc">
+<title id="name">4 / 4　再见 A</title><desc id="desc">恢复 A 的返回位置与栈。A 从原来的等待循环继续，看见条件满足才打印 0。若再次出现 started，检查恢复入口。</desc>
+<rect width="500" height="380" fill="#fff"/>
+<g font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',sans-serif" style="font-variant-numeric:tabular-nums">
+<text x="18" y="32.14" fill="#182f46" font-size="21" font-weight="690" text-anchor="start">同一个进程，三条栈</text>
+<text x="482" y="30.44" fill="#4f657a" font-size="16" font-weight="580" text-anchor="end">高地址在上</text>
+<path d="M18 48 L482 48" stroke="#bdccda" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="250" y="78.12" fill="#182f46" font-size="18" font-weight="580" text-anchor="middle">A 从 yield 后继续</text>
+<text x="88" y="109.12" fill="#205996" font-size="18" font-weight="580" text-anchor="middle">A 栈</text>
+<rect x="29" y="123" width="118" height="141" rx="3" fill="#ffffff" stroke="#bdccda" stroke-width="1.6"/>
+<rect x="30" y="124" width="116" height="37" rx="2" fill="#e5f0ff" stroke="#205996" stroke-width="1.6"/>
+<text x="88" y="147.44" fill="#205996" font-size="16" font-weight="580" text-anchor="middle">thread_a</text>
+<path d="M88 248 L88 163" stroke="#205996" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M88 163 L92.2356 170.941 L83.7644 170.941 Z" stroke="#205996" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#205996"/>
+<text x="110" y="244.78" fill="#205996" font-size="17" font-weight="580" text-anchor="middle">sp</text>
+<rect x="23" y="278" width="130" height="34" rx="7" fill="#205996" stroke="#205996" stroke-width="1.6"/>
+<text x="88" y="300.44" fill="#ffffff" font-size="16" font-weight="630" text-anchor="middle">正在执行</text>
+<text x="250" y="109.12" fill="#60419b" font-size="18" font-weight="580" text-anchor="middle">B 栈</text>
+<rect x="191" y="123" width="118" height="141" rx="3" fill="#ffffff" stroke="#bdccda" stroke-width="1.6"/>
+<rect x="192" y="124" width="116" height="37" rx="2" fill="#f1eaff" stroke="#60419b" stroke-width="1.6"/>
+<text x="250" y="147.44" fill="#60419b" font-size="16" font-weight="580" text-anchor="middle">thread_b</text>
+<rect x="192" y="162" width="116" height="34" rx="2" fill="#f1eaff" stroke="#60419b" stroke-width="1.6"/>
+<text x="250" y="184.44" fill="#60419b" font-size="16" font-weight="580" text-anchor="middle">yield</text>
+<rect x="192" y="197" width="116" height="35" rx="2" fill="#f1eaff" stroke="#60419b" stroke-width="1.6"/>
+<text x="250" y="219.44" fill="#60419b" font-size="16" font-weight="580" text-anchor="middle">schedule</text>
+<rect x="185" y="278" width="130" height="34" rx="7" fill="#f1eaff" stroke="#60419b" stroke-width="1.6"/>
+<text x="250" y="300.44" fill="#60419b" font-size="16" font-weight="630" text-anchor="middle">已保存</text>
+<text x="412" y="109.12" fill="#046e61" font-size="18" font-weight="580" text-anchor="middle">C 栈</text>
+<rect x="353" y="123" width="118" height="141" rx="3" fill="#ffffff" stroke="#bdccda" stroke-width="1.6"/>
+<rect x="354" y="124" width="116" height="37" rx="2" fill="#def6eb" stroke="#046e61" stroke-width="1.6"/>
+<text x="412" y="147.44" fill="#046e61" font-size="16" font-weight="580" text-anchor="middle">thread_c</text>
+<rect x="354" y="162" width="116" height="34" rx="2" fill="#def6eb" stroke="#046e61" stroke-width="1.6"/>
+<text x="412" y="184.44" fill="#046e61" font-size="16" font-weight="580" text-anchor="middle">yield</text>
+<rect x="354" y="197" width="116" height="35" rx="2" fill="#def6eb" stroke="#046e61" stroke-width="1.6"/>
+<text x="412" y="219.44" fill="#046e61" font-size="16" font-weight="580" text-anchor="middle">schedule</text>
+<rect x="347" y="278" width="130" height="34" rx="7" fill="#def6eb" stroke="#046e61" stroke-width="1.6"/>
+<text x="412" y="300.44" fill="#046e61" font-size="16" font-weight="630" text-anchor="middle">已保存</text>
+<path d="M350 207 L333 207 L333 270 L169 270 L169 201 L150 201" stroke="#205996" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M150 201 L157.941 196.764 L157.941 205.236 Z" stroke="#205996" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#205996"/>
+<rect x="15" y="326" width="470" height="41" rx="7" fill="#e5f0ff" stroke="#205996" stroke-width="1.6"/>
+<text x="250" y="352.62" fill="#205996" font-size="18" font-weight="630" text-anchor="middle">A 重新检查条件，不重走启动入口</text>
+</g></svg>

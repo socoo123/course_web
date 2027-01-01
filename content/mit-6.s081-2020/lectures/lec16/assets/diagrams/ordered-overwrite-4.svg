@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 360" width="480" height="360" role="img" aria-labelledby="name desc">
+<title id="name">4 / 4　改成覆盖两个旧块</title><desc id="desc">另一个文件本来就使用 A、B。A 写完而 B 尚未写就断电，旧指针已经能看到 A 新、B 旧。</desc>
+<rect width="480" height="360" fill="#fff"/>
+<g font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',sans-serif" style="font-variant-numeric:tabular-nums">
+<text x="18" y="32.14" fill="#182f46" font-size="21" font-weight="690" text-anchor="start">内容直写的边界</text>
+<text x="462" y="30.44" fill="#4f657a" font-size="16" font-weight="580" text-anchor="end">覆盖旧文件</text>
+<path d="M18 48 L462 48" stroke="#bdccda" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<rect x="21" y="97" width="119" height="49" rx="7" fill="#e5f0ff" stroke="#205996" stroke-width="1.6"/>
+<text x="80.5" y="127.62" fill="#205996" font-size="18" font-weight="630" text-anchor="middle">新分配</text>
+<path d="M142 122 L248 122" stroke="#4f657a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="6 5"/>
+<path d="M248 122 L240.059 126.236 L240.059 117.764 Z" stroke="#4f657a" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#4f657a"/>
+<path d="M189 114 L205 130" stroke="#a52e3e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M189 130 L205 114" stroke="#a52e3e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<rect x="251" y="97" width="202" height="49" rx="7" fill="#def6eb" stroke="#046e61" stroke-width="1.6"/>
+<text x="352" y="127.62" fill="#046e61" font-size="18" font-weight="630" text-anchor="middle">新内容 · 不可达</text>
+<rect x="21" y="213" width="119" height="49" rx="7" fill="#e5f0ff" stroke="#205996" stroke-width="1.6"/>
+<text x="80.5" y="243.62" fill="#205996" font-size="18" font-weight="630" text-anchor="middle">原已占用</text>
+<path d="M142 238 L248 238" stroke="#a52e3e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M248 238 L240.059 242.236 L240.059 233.764 Z" stroke="#a52e3e" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#a52e3e"/>
+<rect x="251" y="213" width="97" height="49" rx="7" fill="#046e61" stroke="#046e61" stroke-width="1.6"/>
+<text x="299.5" y="243.62" fill="#ffffff" font-size="18" font-weight="630" text-anchor="middle">A 新</text>
+<rect x="356" y="213" width="97" height="49" rx="7" fill="#974a0b" stroke="#974a0b" stroke-width="1.6"/>
+<text x="404.5" y="243.62" fill="#ffffff" font-size="18" font-weight="630" text-anchor="middle">B 旧</text>
+<text x="240" y="183.78" fill="#a52e3e" font-size="17" font-weight="580" text-anchor="middle">同样在元数据提交前断电</text>
+<rect x="15" y="306" width="450" height="41" rx="7" fill="#fce8ea" stroke="#a52e3e" stroke-width="1.6"/>
+<text x="240" y="332.62" fill="#a52e3e" font-size="18" font-weight="630" text-anchor="middle">决定差异的是旧指针是否已经存在</text>
+</g></svg>

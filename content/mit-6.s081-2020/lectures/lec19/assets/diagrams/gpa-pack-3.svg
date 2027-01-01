@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 393" width="480" height="393" role="img" aria-labelledby="name desc">
+<title id="name">3 / 4　用第一阶段恢复原视图</title><desc id="desc">第一阶段把原 GVA 落到紧凑的 GPA 区间。第二阶段再按 Linux 给出的实际映射和权限找 RAM。</desc>
+<rect width="480" height="393" fill="#fff"/>
+<g font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',sans-serif" style="font-variant-numeric:tabular-nums">
+<text x="18" y="32.14" fill="#182f46" font-size="21" font-weight="690" text-anchor="start">三块地址区，中间留洞吗？</text>
+<text x="462" y="30.44" fill="#4f657a" font-size="16" font-weight="580" text-anchor="end">论文 §3.4</text>
+<path d="M18 48 L462 48" stroke="#bdccda" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="20" y="85.78" fill="#205996" font-size="17" font-weight="580" text-anchor="start">原进程地址 · 省略巨大间隙</text>
+<rect x="20" y="101" width="100" height="42" rx="7" fill="#e5f0ff" stroke="#205996" stroke-width="1.6"/>
+<text x="70" y="128.12" fill="#205996" font-size="18" font-weight="630" text-anchor="middle">低区</text>
+<path d="M123 122 L186 122" stroke="#4f657a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="6 5"/>
+<rect x="48" y="221" width="122" height="48" rx="7" fill="#205996" stroke="#205996" stroke-width="1.6"/>
+<text x="109" y="251.12" fill="#ffffff" font-size="18" font-weight="630" text-anchor="middle">低区</text>
+<path d="M70 143 L109 221" stroke="#205996" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M109 221 L101.66 215.792 L109.237 212.003 Z" stroke="#205996" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#205996"/>
+<rect x="190" y="101" width="100" height="42" rx="7" fill="#f1eaff" stroke="#60419b" stroke-width="1.6"/>
+<text x="240" y="128.12" fill="#60419b" font-size="18" font-weight="630" text-anchor="middle">mmap</text>
+<path d="M293 122 L356 122" stroke="#4f657a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="6 5"/>
+<rect x="179" y="221" width="122" height="48" rx="7" fill="#60419b" stroke="#60419b" stroke-width="1.6"/>
+<text x="240" y="251.12" fill="#ffffff" font-size="18" font-weight="630" text-anchor="middle">mmap</text>
+<path d="M240 143 L240 221" stroke="#60419b" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M240 221 L235.764 213.059 L244.236 213.059 Z" stroke="#60419b" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#60419b"/>
+<rect x="360" y="101" width="100" height="42" rx="7" fill="#def6eb" stroke="#046e61" stroke-width="1.6"/>
+<text x="410" y="128.12" fill="#046e61" font-size="18" font-weight="630" text-anchor="middle">栈</text>
+<rect x="310" y="221" width="122" height="48" rx="7" fill="#046e61" stroke="#046e61" stroke-width="1.6"/>
+<text x="371" y="251.12" fill="#ffffff" font-size="18" font-weight="630" text-anchor="middle">栈</text>
+<path d="M410 143 L371 221" stroke="#046e61" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M371 221 L370.763 212.003 L378.34 215.792 Z" stroke="#046e61" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#046e61"/>
+<text x="45" y="294.44" fill="#182f46" font-size="16" font-weight="580" text-anchor="middle">0</text>
+<text x="176" y="294.44" fill="#182f46" font-size="16" font-weight="580" text-anchor="middle">4</text>
+<text x="307" y="294.44" fill="#182f46" font-size="16" font-weight="580" text-anchor="middle">8</text>
+<text x="438" y="294.44" fill="#182f46" font-size="16" font-weight="580" text-anchor="middle">12 GB</text>
+<text x="240" y="317.44" fill="#4f657a" font-size="16" font-weight="580" text-anchor="middle">GPA · 每区最多 4 GB</text>
+<rect x="15" y="339" width="450" height="41" rx="7" fill="#eef3f8" stroke="#182f46" stroke-width="1.6"/>
+<text x="240" y="365.62" fill="#182f46" font-size="18" font-weight="630" text-anchor="middle">同一偏移可以安放在较低的中间地址</text>
+</g></svg>

@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 360" width="480" height="360" role="img" aria-labelledby="name desc">
+<title id="name">1 / 4　先构造一个错误的观察次序</title><desc id="desc">没有正确约束时，即使源码把初始化写在前面，也不能仅据源码假设另一核必然按此顺序观察。</desc>
+<rect width="480" height="360" fill="#fff"/>
+<g font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',sans-serif" style="font-variant-numeric:tabular-nums">
+<text x="18" y="32.14" fill="#182f46" font-size="21" font-weight="690" text-anchor="start">看到入口，不该看到半成品</text>
+<text x="462" y="30.44" fill="#4f657a" font-size="16" font-weight="580" text-anchor="end">可见性示意</text>
+<path d="M18 48 L462 48" stroke="#bdccda" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="120" y="81.78" fill="#4f657a" font-size="17" font-weight="580" text-anchor="middle">写者一侧</text>
+<text x="361" y="81.78" fill="#4f657a" font-size="17" font-weight="580" text-anchor="middle">读者一侧</text>
+<rect x="24" y="104" width="182" height="45" rx="7" fill="#fce8ea" stroke="#a52e3e" stroke-width="1.6"/>
+<text x="115" y="132.62" fill="#a52e3e" font-size="18" font-weight="630" text-anchor="middle">入口已指向 N</text>
+<rect x="24" y="228" width="182" height="45" rx="7" fill="#f1f5f8" stroke="#4f657a" stroke-width="1.6"/>
+<text x="115" y="256.62" fill="#4f657a" font-size="18" font-weight="630" text-anchor="middle">N 的字段才可见</text>
+<path d="M115 150 L115 228" stroke="#a52e3e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="6 5"/>
+<path d="M115 228 L110.764 220.059 L119.236 220.059 Z" stroke="#a52e3e" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#a52e3e"/>
+<text x="149" y="194.1" fill="#a52e3e" font-size="15" font-weight="580" text-anchor="middle">过晚</text>
+<rect x="272" y="103" width="182" height="170" rx="7" fill="#ffffff" stroke="#bdccda" stroke-width="1.6" stroke-dasharray="6 4"/>
+<text x="363" y="194.78" fill="#4f657a" font-size="17" font-weight="580" text-anchor="middle">此时能查到了</text>
+<rect x="15" y="306" width="450" height="41" rx="7" fill="#fce8ea" stroke="#a52e3e" stroke-width="1.6"/>
+<text x="240" y="332.62" fill="#a52e3e" font-size="18" font-weight="630" text-anchor="middle">错误：入口先可见，内容还不可见</text>
+</g></svg>

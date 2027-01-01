@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 377" width="500" height="377" role="img" aria-labelledby="name desc">
+<title id="name">3 / 4　核 0 离开</title><desc id="desc">先清除调试用的持有者记录，满足释放顺序要求，再让锁字变回 0。</desc>
+<rect width="500" height="377" fill="#fff"/>
+<g font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',sans-serif" style="font-variant-numeric:tabular-nums">
+<text x="18" y="32.14" fill="#182f46" font-size="21" font-weight="690" text-anchor="start">同一个 locked 地址</text>
+<text x="482" y="30.44" fill="#4f657a" font-size="16" font-weight="580" text-anchor="end">每次交换都写入 1</text>
+<path d="M18 48 L482 48" stroke="#bdccda" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="47" y="82.78" fill="#4f657a" font-size="17" font-weight="580" text-anchor="middle">执行者</text>
+<text x="132" y="82.78" fill="#4f657a" font-size="17" font-weight="580" text-anchor="middle">动作</text>
+<text x="245" y="82.78" fill="#4f657a" font-size="17" font-weight="580" text-anchor="middle">锁字变化</text>
+<text x="353" y="82.78" fill="#4f657a" font-size="17" font-weight="580" text-anchor="middle">读出</text>
+<text x="446" y="82.78" fill="#4f657a" font-size="17" font-weight="580" text-anchor="middle">结果</text>
+<path d="M21 97 L479 97" stroke="#bdccda" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="47" y="132.78" fill="#205996" font-size="17" font-weight="580" text-anchor="middle">核 0</text>
+<text x="132" y="132.78" fill="#205996" font-size="17" font-weight="580" text-anchor="middle">交换</text>
+<circle cx="210" cy="127" r="15" fill="#e5f0ff" stroke="#205996" stroke-width="1.6"/>
+<text x="210" y="132.78" fill="#205996" font-size="17" font-weight="580" text-anchor="middle">0</text>
+<path d="M227 127 L260 127" stroke="#205996" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M260 127 L252.059 131.236 L252.059 122.764 Z" stroke="#205996" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#205996"/>
+<circle cx="278" cy="127" r="15" fill="#205996" stroke="none" stroke-width="1.6"/>
+<text x="278" y="132.78" fill="#ffffff" font-size="17" font-weight="580" text-anchor="middle">1</text>
+<text x="353" y="133.46" fill="#205996" font-size="19" font-weight="580" text-anchor="middle">0</text>
+<rect x="405" y="109" width="78" height="36" rx="7" fill="#205996" stroke="#205996" stroke-width="1.6"/>
+<text x="444" y="132.78" fill="#ffffff" font-size="17" font-weight="630" text-anchor="middle">进入</text>
+<text x="47" y="185.78" fill="#974a0b" font-size="17" font-weight="580" text-anchor="middle">核 1</text>
+<text x="132" y="185.78" fill="#974a0b" font-size="17" font-weight="580" text-anchor="middle">交换</text>
+<circle cx="210" cy="180" r="15" fill="#fff0d9" stroke="#974a0b" stroke-width="1.6"/>
+<text x="210" y="185.78" fill="#974a0b" font-size="17" font-weight="580" text-anchor="middle">1</text>
+<path d="M227 180 L260 180" stroke="#974a0b" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M260 180 L252.059 184.236 L252.059 175.764 Z" stroke="#974a0b" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#974a0b"/>
+<circle cx="278" cy="180" r="15" fill="#974a0b" stroke="none" stroke-width="1.6"/>
+<text x="278" y="185.78" fill="#ffffff" font-size="17" font-weight="580" text-anchor="middle">1</text>
+<text x="353" y="186.46" fill="#974a0b" font-size="19" font-weight="580" text-anchor="middle">1</text>
+<rect x="405" y="162" width="78" height="36" rx="7" fill="#fff0d9" stroke="#974a0b" stroke-width="1.6"/>
+<text x="444" y="185.78" fill="#974a0b" font-size="17" font-weight="630" text-anchor="middle">重试</text>
+<text x="47" y="238.78" fill="#4f657a" font-size="17" font-weight="580" text-anchor="middle">核 0</text>
+<text x="132" y="238.78" fill="#4f657a" font-size="17" font-weight="580" text-anchor="middle">释放</text>
+<circle cx="210" cy="233" r="15" fill="#f1f5f8" stroke="#4f657a" stroke-width="1.6"/>
+<text x="210" y="238.78" fill="#4f657a" font-size="17" font-weight="580" text-anchor="middle">1</text>
+<path d="M227 233 L260 233" stroke="#4f657a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M260 233 L252.059 237.236 L252.059 228.764 Z" stroke="#4f657a" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#4f657a"/>
+<circle cx="278" cy="233" r="15" fill="#4f657a" stroke="none" stroke-width="1.6"/>
+<text x="278" y="238.78" fill="#ffffff" font-size="17" font-weight="580" text-anchor="middle">0</text>
+<text x="353" y="239.46" fill="#4f657a" font-size="19" font-weight="580" text-anchor="middle">—</text>
+<rect x="405" y="215" width="78" height="36" rx="7" fill="#f1f5f8" stroke="#4f657a" stroke-width="1.6"/>
+<text x="444" y="238.78" fill="#4f657a" font-size="17" font-weight="630" text-anchor="middle">离开</text>
+<path d="M22 286 L479 286" stroke="#bdccda" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="6 5"/>
+<rect x="15" y="323" width="470" height="41" rx="7" fill="#def6eb" stroke="#046e61" stroke-width="1.6"/>
+<text x="250" y="349.62" fill="#046e61" font-size="18" font-weight="630" text-anchor="middle">先完成临界区，再把锁字清为 0</text>
+</g></svg>

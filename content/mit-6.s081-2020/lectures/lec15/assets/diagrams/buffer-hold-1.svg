@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 360" width="480" height="360" role="img" aria-labelledby="name desc">
+<title id="name">1 / 5　先清零</title><desc id="desc">balloc 已登记位图 45，bzero 用 bread 取得新块并清零。此时只有调用者持有引用。</desc>
+<rect width="480" height="360" fill="#fff"/>
+<g font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',sans-serif" style="font-variant-numeric:tabular-nums">
+<text x="18" y="32.14" fill="#182f46" font-size="21" font-weight="690" text-anchor="start">块 595 的缓存寿命</text>
+<text x="462" y="30.44" fill="#4f657a" font-size="16" font-weight="580" text-anchor="end">刚分配</text>
+<path d="M18 48 L462 48" stroke="#bdccda" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<rect x="105" y="135" width="270" height="102" rx="7" fill="#def6eb" stroke="#046e61" stroke-width="1.6"/>
+<text x="240" y="168.8" fill="#046e61" font-size="20" font-weight="580" text-anchor="middle">buffer 595</text>
+<text x="240" y="211.12" fill="#182f46" font-size="18" font-weight="580" text-anchor="middle">全零   ·   refcnt = 1</text>
+<rect x="24" y="67" width="174" height="40" rx="7" fill="#e5f0ff" stroke="#205996" stroke-width="1.6"/>
+<text x="111" y="93.12" fill="#205996" font-size="18" font-weight="630" text-anchor="middle">bzero / bread</text>
+<path d="M107 108 L150 132" stroke="#205996" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M150 132 L141.002 131.828 L145.13 124.431 Z" stroke="#205996" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#205996"/>
+<text x="54" y="276.44" fill="#4f657a" font-size="16" font-weight="580" text-anchor="middle">登记表</text>
+<rect x="105" y="251" width="83" height="40" rx="7" fill="#e5f0ff" stroke="#205996" stroke-width="1.6"/>
+<text x="146.5" y="277.12" fill="#205996" font-size="18" font-weight="630" text-anchor="middle">45</text>
+<rect x="196" y="251" width="83" height="40" rx="7" fill="#f1f5f8" stroke="#4f657a" stroke-width="1.6" stroke-dasharray="6 4"/>
+<text x="237.5" y="277.12" fill="#4f657a" font-size="18" font-weight="630" text-anchor="middle">—</text>
+<rect x="287" y="251" width="83" height="40" rx="7" fill="#f1f5f8" stroke="#4f657a" stroke-width="1.6" stroke-dasharray="6 4"/>
+<text x="328.5" y="277.12" fill="#4f657a" font-size="18" font-weight="630" text-anchor="middle">—</text>
+<rect x="15" y="306" width="450" height="41" rx="7" fill="#eef3f8" stroke="#182f46" stroke-width="1.6"/>
+<text x="240" y="332.62" fill="#182f46" font-size="18" font-weight="630" text-anchor="middle">尚未登记 595</text>
+</g></svg>

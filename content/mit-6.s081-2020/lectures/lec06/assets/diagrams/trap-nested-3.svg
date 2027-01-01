@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 396" width="480" height="396" role="img" aria-labelledby="name desc">
+<title id="name">3 / 4　换人不等于拆栈</title><desc id="desc">yield 之后，Q 可以在自己的栈上继续，也可能改变 hart 的 CSR。P 的中断路径尚未返回。</desc>
+<rect width="480" height="396" fill="#fff"/>
+<g font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',sans-serif" style="font-variant-numeric:tabular-nums">
+<text x="18" y="32.14" fill="#182f46" font-size="21" font-weight="690" text-anchor="start">谁保存被打断的 PC？</text>
+<text x="462" y="30.44" fill="#4f657a" font-size="16" font-weight="580" text-anchor="end">§4.5 · 一次让出</text>
+<path d="M18 48 L462 48" stroke="#bdccda" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="115" y="79.12" fill="#205996" font-size="18" font-weight="580" text-anchor="middle">线程 P</text>
+<rect x="20" y="91" width="190" height="161" rx="7" fill="#ffffff" stroke="#205996" stroke-width="1.6"/>
+<rect x="28" y="100" width="174" height="38" rx="7" fill="#e5f0ff" stroke="#205996" stroke-width="1.6"/>
+<text x="115" y="124.78" fill="#205996" font-size="17" font-weight="630" text-anchor="middle">内核调用栈</text>
+<text x="365" y="79.12" fill="#60419b" font-size="18" font-weight="580" text-anchor="middle">线程 Q</text>
+<rect x="270" y="91" width="190" height="161" rx="7" fill="#ffffff" stroke="#60419b" stroke-width="1.6"/>
+<rect x="278" y="100" width="174" height="38" rx="7" fill="#f1eaff" stroke="#60419b" stroke-width="1.6"/>
+<text x="365" y="124.78" fill="#60419b" font-size="17" font-weight="630" text-anchor="middle">内核调用栈</text>
+<rect x="28" y="145" width="174" height="41" rx="7" fill="#def6eb" stroke="#046e61" stroke-width="1.6"/>
+<text x="115" y="170.94" fill="#046e61" font-size="16" font-weight="630" text-anchor="middle">kernelvec · 256 B</text>
+<rect x="28" y="193" width="174" height="50" rx="7" fill="#fff0d9" stroke="#974a0b" stroke-width="1.6"/>
+<text x="115" y="213.44" fill="#974a0b" font-size="16" font-weight="630" text-anchor="middle">kerneltrap</text>
+<text x="115" y="233.44" fill="#974a0b" font-size="16" font-weight="630" text-anchor="middle">保住 K 与状态</text>
+<rect x="278" y="145" width="174" height="47" rx="7" fill="#60419b" stroke="#60419b" stroke-width="1.6"/>
+<text x="365" y="174.62" fill="#ffffff" font-size="18" font-weight="630" text-anchor="middle">Q 在运行</text>
+<path d="M211 166 L268 166" stroke="#60419b" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M268 166 L260.059 170.236 L260.059 161.764 Z" stroke="#60419b" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#60419b"/>
+<rect x="253" y="282" width="186" height="41" rx="7" fill="#f1eaff" stroke="#60419b" stroke-width="1.6"/>
+<text x="346" y="308.62" fill="#60419b" font-size="18" font-weight="630" text-anchor="middle">sepc 可已改写</text>
+<path d="M346 252 L346 280" stroke="#60419b" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M346 280 L341.764 272.059 L350.236 272.059 Z" stroke="#60419b" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#60419b"/>
+<rect x="15" y="342" width="450" height="41" rx="7" fill="#fff0d9" stroke="#974a0b" stroke-width="1.6"/>
+<text x="240" y="368.62" fill="#974a0b" font-size="18" font-weight="630" text-anchor="middle">切到 Q 的栈，P 的帧仍在原处</text>
+</g></svg>

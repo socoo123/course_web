@@ -1,10 +1,74 @@
 ---
 source: Russ Cox、Frans Kaashoek、Robert Morris，xv6 book rev1（2020-08-31），第8章导言、§8.1–8.3、§8.7–8.16
 license: 教材 MIT 许可，版权声明与许可全文见页底
-status: 指定非日志部分全文中译，含图8.1–8.3与11道习题；原书与固定源码差异用编者注明示
+status: 第 8 章非日志部分，含图 8.1–8.3 与 11 道习题；配合 bio.c、fs.c、file.c、sysfile.c。日志见第 15 讲。
 ---
 
 # 第 14 讲 · 文件系统阅读材料
+
+**先做一个选择。** 你想查“哪个块能复用”，还是“哪个 inode 能复用”？两者都有 `ref`，但归零后的查找规则不同。读下面原书译文时，把 `valid`、`ref`、`nlink` 三栏分开做笔记；在 §8.3、§8.7 和 §8.14 的编者动画中分别做一次淘汰、一次分配和一次并发删名。
+
+[2020 课表](https://pdos.csail.mit.edu/6.S081/2020/schedule.html)指定第 8 章除日志专节外的部分，以及 `kernel/bio.c`、`kernel/fs.c`、`kernel/sysfile.c`、`kernel/file.c`。下文按 rev1 节号连续保留原文译文、三张原图、习题；“编者精读”均为另行推导，不是原书段落。代码链接固定在 `e23d53f`，避免把后来修改过的分配失败处理读回 2020 年。
+
+<style>
+.reading .katex-display {max-width:100%; overflow-x:auto; padding-block:.2em}
+.reading .katex-display > .katex {width:max-content; min-width:100%}
+.reading :not(pre) > code {overflow-wrap:anywhere}
+.rag-reel {margin:1.45em 0; padding:1.2em 0; border-block:1px solid rgb(var(--line)); scroll-margin-top:4.5rem; container-type:inline-size}
+.rag-toolbar {display:flex; align-items:center; flex-wrap:wrap; gap:.65rem; margin-bottom:1rem}
+.rag-toolbar strong {flex:1 1 12rem; text-wrap:balance}
+.rag-toolbar button[type=reset] {min-height:44px}
+.rag-controls,.rag-frames {display:grid; min-width:0}
+.rag-reel .figure-open:focus-visible {outline:2px solid rgb(var(--course)); outline-offset:4px}
+.rag-frames .study-figure > button > span {font-size:13px; line-height:1.5}
+.rag-frames .study-figure > button > span > span:first-child {overflow-wrap:anywhere}
+.rag-reel .rag-frames p {line-height:1.8; text-wrap:pretty}
+.rag-reel .rag-frames figure img {border-radius:10px}
+.rag-frames > div > p {align-self:center}
+.rag-controls > div,.rag-frames > div {grid-area:1/1; display:grid; align-items:center; min-width:0}
+.rag-controls > div {grid-template-columns:repeat(3,1fr); gap:.4rem}
+.rag-controls :is(label,button) {display:grid; place-items:center; position:relative; min-width:4.5rem; min-height:2.75rem; border:1px solid rgb(var(--line-strong)); border-radius:7px; font-size:14px; color:rgb(var(--ink)); font-weight:500}
+.rag-controls label:hover {background:rgb(var(--surface-2))}
+.rag-controls label.rag-action {background:rgb(var(--ink)); color:rgb(var(--bg)); border-color:transparent; font-weight:600}
+.rag-controls label.rag-action:hover {opacity:.88}
+.rag-controls button:disabled {opacity:.45}
+.rag-controls input {position:absolute; inset:0; width:100%; height:100%; margin:0; opacity:0; cursor:pointer}
+.rag-controls label:has(:focus-visible) {outline:2px solid rgb(var(--course)); outline-offset:2px}
+.rag-frames > div {grid-template-columns:54% minmax(0,1fr); gap:1.5rem}
+.reading .rag-frames .study-figure {margin:0}
+.reading .rag-frames .figure-open img {background:none; border:0}
+.rag-frames p strong {display:block; margin-bottom:.55em}
+@container (max-width:31rem) {
+.rag-controls {width:100%}
+.rag-frames > div {grid-template-columns:minmax(0,1fr); gap:.5rem; align-content:start}
+.reading .rag-frames p {margin:.5em 0}
+}
+/* 步进与暂停都定格在指定帧。继续时从这一帧开始，控件、图和解说共用时钟。 */
+.rag-reel :is(.rag-step,.rag-keys),.rag-reel:has(:checked) :is(.rag-overview,.rag-initial) {visibility:hidden}
+.rag-reel:not(:has(:checked)) button[type=reset] {visibility:hidden}
+.rag-reel:has([value^=hold]:checked) .rag-pause,.rag-reel:not(:has([value^=hold]:checked)) .rag-resume,
+.rag-reel:has([value=again]:checked) .rag-again,.rag-reel:not(:has([value=again]:checked)) .rag-repeat {display:none}
+@keyframes rag-run {from,to {visibility:visible}}
+@keyframes rag-again {from,to {visibility:visible}}
+@keyframes rag-still {from,to {visibility:visible}}
+.rag-reel:has([value=again]:checked) {--take:rag-again}
+.rag-reel:has([value^=hold]:checked) {--take:rag-still; --state:paused}
+.rag-reel:has([value$="-2"]:checked) {--from:5s}
+.rag-reel:has([value$="-3"]:checked) {--from:10s}
+.rag-reel:has([value$="-4"]:checked) {--from:15s}
+.rag-reel:has([value$="-5"]:checked) {--from:20s}
+.rag-reel:has([value$="-6"]:checked) {--from:25s}
+.rag-reel:has(:checked) :is(.rag-step,.rag-keys) {animation:var(--take,rag-run) 5s step-end calc(var(--at) - var(--from,0s)) var(--state,running)}
+.rag-reel:has(:checked) :is(.rag-step,.rag-keys):last-child {animation-fill-mode:forwards}
+.rag-reel:has(dialog[open]) :is(.rag-step,.rag-keys) {animation-play-state:paused}
+@media (prefers-reduced-motion:no-preference) {
+.rag-reel:has([value=start]:checked,[value^=run]:checked,[value=again]:checked,[value=repeat]:checked) .rag-frames .rag-step .figure-open img {animation:mit-read-frame 280ms cubic-bezier(.19,1,.22,1) calc(var(--at) - var(--from,0s)) both}
+@keyframes mit-read-frame {from {clip-path:inset(0 0 3% 0);opacity:.75} to {clip-path:inset(0);opacity:1}}
+}
+@media (prefers-reduced-motion:reduce) {.rag-reel .btn {transition:none}}
+.reading .rag-reel :is(.rag-frames,.rag-controls,.rag-toolbar) {overflow-wrap:anywhere}
+.rag-frames img {display:block;width:100%;height:auto}
+</style>
 
 ## 第 8 章导言：文件系统
 
@@ -38,6 +102,20 @@ inode 层提供单个文件：每个文件由一个带有唯一 inode 编号的 
 后文从缓冲区缓存开始逐层讨论。请留意：底层抽象选得好，能够简化上层设计。
 
 > 编者注：本课程的 QEMU 用 `-kernel` 直接加载内核，因此这里的引导块是保留布局，不表示 xv6 从 `fs.img` 的块 0 加载内核。日志专节 §8.4–8.6 见[第 15 讲课程资料](#/c/mit-6.s081-2020/lec/lec15?v=materials)；本页按原书节号在 §8.3 后接 §8.7。
+
+### 编者精读 · 将图 8.2 和镜像生成器放在一起
+
+原书第 82–83 页给的是区段顺序。要从图上走到具体块号，还要读 [`fs.h`](https://github.com/mit-pdos/xv6-riscv/blob/e23d53f27f6e187732a92a2b4705639d1c260f05/kernel/fs.h)、[`param.h`](https://github.com/mit-pdos/xv6-riscv/blob/e23d53f27f6e187732a92a2b4705639d1c260f05/kernel/param.h) 和 [同版 mkfs.c](https://github.com/mit-pdos/xv6-riscv/blob/e23d53f27f6e187732a92a2b4705639d1c260f05/mkfs/mkfs.c#L18-L27)。用这版常量复算，而不是把图画的长度当比例尺：
+
+| 字段或变量 | 计算 | 结果 |
+|---|---|---:|
+| `nlog` | `LOGSIZE = 3 × MAXOPBLOCKS` | 30 |
+| `ninodeblocks` | 200 个槽，每块 16 项；代码为整数除法后加一 | 13 |
+| `nbitmap` | 1000 个盘块，每张图覆盖 8192 位；代码为整数除法后加一 | 1 |
+| `inodestart`、`bmapstart` | `2 + 30`，再加 13 | 32、45 |
+| `nmeta`、`nblocks` | `2 + 30 + 13 + 1`，总数减去前项 | 46、954 |
+
+这里两个“整除后加一”在当前参数下与向上取整同值，**恰好整除**时并不等价。954 是数据区总量，不是装入初始程序后的空闲量。原书 §8.3 和 `mkfs` 的部分旧措辞会用 sector 泛指块；实际 [`virtio_disk_rw`](https://github.com/mit-pdos/xv6-riscv/blob/e23d53f27f6e187732a92a2b4705639d1c260f05/kernel/virtio_disk.c#L168-L176) 的起始扇区是 `blockno * (BSIZE / 512)`。课堂的镜像换算可对读 [27:00](#/c/mit-6.s081-2020/lec/lec14?v=draft&section=t1620)。
 
 ## §8.2 缓冲区缓存层
 
@@ -75,6 +153,54 @@ inode 层提供单个文件：每个文件由一个带有唯一 inode 编号的 
 
 > 编者注：固定快照的 `brelse` 只在引用计数降到 0 时把条目移到表头，而不是每次释放都移动。其他等待者也已经计入 `refcnt`。
 
+### 编者精读 · 把 bget 的两次扫描分开做
+
+原书第 83–84 页。沿 [`bio.c:59–103`](https://github.com/mit-pdos/xv6-riscv/blob/e23d53f27f6e187732a92a2b4705639d1c260f05/kernel/bio.c#L59-L103) 画两个循环：第一轮沿 `next`，匹配设备和块号，**没有要求 `refcnt > 0`，也没有要求 `valid == 1`**。只有全表没有该身份时才进入第二轮，沿 `prev` 找一个 `refcnt == 0` 的槽。下面只保留四个槽，块 4 与 6 有人用，块 8 与 9 空闲。
+
+<form class="rag-reel" id="lru-eligible" tabindex="-1" aria-labelledby="lru-eligible-title">
+<div class="rag-toolbar">
+<strong id="lru-eligible-title">表尾有引用，能否改派表头的空闲槽？</strong>
+<button type="reset" class="btn">全图</button>
+<div class="rag-controls">
+<div class="rag-initial"><button type="button" disabled>上一步</button><label class="rag-action rag-start"><input type="radio" name="seek" value="start" />播放</label><label><input type="radio" name="seek" value="hold-1" />下一步</label></div>
+<div class="rag-keys" style="--at:0s"><button type="button" disabled>上一步</button><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-1" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-1" />继续</label><label><input type="radio" name="seek" value="hold-2" />下一步</label></div>
+<div class="rag-keys" style="--at:5s"><label><input type="radio" name="seek" value="hold-1" />上一步</label><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-2" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-2" />继续</label><label><input type="radio" name="seek" value="hold-3" />下一步</label></div>
+<div class="rag-keys" style="--at:10s"><label><input type="radio" name="seek" value="hold-2" />上一步</label><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-3" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-3" />继续</label><label><input type="radio" name="seek" value="hold-4" />下一步</label></div>
+<div class="rag-keys" style="--at:15s"><label><input type="radio" name="seek" value="hold-3" />上一步</label><label class="rag-action rag-again"><input type="radio" name="seek" value="again" />重播</label><label class="rag-action rag-repeat"><input type="radio" name="seek" value="repeat" />重播</label><button type="button" disabled>下一步</button></div>
+</div>
+</div>
+<div class="rag-frames">
+<div class="rag-overview">
+<figure class="diagram" id="lru-eligible-full" title="全图 · 一次未命中的完整结果"><img src="assets/diagrams/lru-eligible.svg" width="480" height="365" alt="把真实的 30 个缓冲区缩成 4 个。每格写当前块号与引用数。最终 77 来到表头，正忙的 4 仍在表尾。" /></figure>
+<p><strong>一次未命中的完整结果</strong>把真实的 30 个缓冲区缩成 4 个。每格写当前块号与引用数。最终 77 来到表头，正忙的 4 仍在表尾。</p>
+</div>
+<div class="rag-step" style="--at:0s">
+<figure class="diagram" id="lru-eligible-1" title="1 / 4　先确认没有副本"><img src="assets/diagrams/lru-eligible-1.svg" width="480" height="365" alt="请求块 77。从头查到尾，即使块 9 的引用为零也不能停；后面可能已有 77。" /></figure>
+<p><strong>先确认没有副本</strong>请求块 77。从头查到尾，即使块 9 的引用为零也不能停；后面可能已有 77。</p>
+</div>
+<div class="rag-step" style="--at:5s">
+<figure class="diagram" id="lru-eligible-2" title="2 / 4　反向找最旧的空闲项"><img src="assets/diagrams/lru-eligible-2.svg" width="480" height="365" alt="从尾部出发，4 还在用，略过；8 的引用为零，成为第一名合格候选。9 虽然也闲，却比 8 新。" /></figure>
+<p><strong>反向找最旧的空闲项</strong>从尾部出发，4 还在用，略过；8 的引用为零，成为第一名合格候选。9 虽然也闲，却比 8 新。</p>
+</div>
+<div class="rag-step" style="--at:10s">
+<figure class="diagram" id="lru-eligible-3" title="3 / 4　改身份，废弃旧内容"><img src="assets/diagrams/lru-eligible-3.svg" width="480" height="365" alt="缓存锁下登记 77，把 valid 清零，建立一个引用，再放锁。即使物理字节没变也不能把旧数据交给读者。" /></figure>
+<p><strong>改身份，废弃旧内容</strong>缓存锁下登记 77，把 valid 清零，建立一个引用，再放锁。即使物理字节没变也不能把旧数据交给读者。</p>
+</div>
+<div class="rag-step" style="--at:15s">
+<figure class="diagram" id="lru-eligible-4" title="4 / 4　读入和最终释放"><img src="assets/diagrams/lru-eligible-4.svg" width="480" height="365" alt="此例只有当前使用者。bread 在内容锁内读盘后置 valid。最后 brelse 令引用归零，77 才移到表头。" /></figure>
+<p><strong>读入和最终释放</strong>此例只有当前使用者。bread 在内容锁内读盘后置 valid。最后 brelse 令引用归零，77 才移到表头。</p>
+</div>
+</div>
+</form>
+
+<details><summary>如果在第三步之后、首次读盘之前，另一个线程也请求 77，会重复分配或重复读吗？</summary>
+
+不会再分配一份。身份与非零引用已经在缓存锁下发布，后来者会命中。两人中先拿到内容锁的那位可能先执行磁盘读，而不一定是先宣布身份的那位。它在锁内把 `valid` 置为 1，另一位随后检查就不再重复读。这里假设读盘正常完成，没人改派这个仍有引用的槽。
+
+</details>
+
+对照 [`brelse/bpin/bunpin`](https://github.com/mit-pdos/xv6-riscv/blob/e23d53f27f6e187732a92a2b4705639d1c260f05/kernel/bio.c#L117-L153)：`brelse` 先交出内容锁，再于缓存锁内减引用；只有这一步减到零才把条目挪到表头。`bpin/bunpin` 也能改引用数，但该版 `bunpin` 本身不重新排列链表。因此最近性是实现维护的近似顺序，不是每次字节访问的时间戳。[课堂 78:00](#/c/mit-6.s081-2020/lec/lec14?v=draft&section=t4680)讨论的是为什么从尾部开始找，不是保证尾项一定空闲。
+
 ## §8.7 代码：块分配器
 
 文件和目录内容存放在磁盘块中，这些块必须从空闲池分配。xv6 的分配器在磁盘上维护空闲位图，每块对应一位：0 表示空闲，1 表示已用。`mkfs` 把引导块、超级块、日志块、inode 块和位图块对应的位设为 1。
@@ -86,6 +212,54 @@ inode 层提供单个文件：每个文件由一个带有唯一 inode 编号的 
 `bfree` 找到正确的位图块，清除正确的位。同样，`bread` 和 `brelse` 所提供的独占访问，使这里不必另写显式加锁代码。
 
 与本章后续的大部分代码一样，`balloc` 和 `bfree` 必须在事务中调用。
+
+### 编者精读 · 位图的哪一位保护新文件的第一块？
+
+对照原书 §8.7 与 [`fs.c:49–103`](https://github.com/mit-pdos/xv6-riscv/blob/e23d53f27f6e187732a92a2b4705639d1c260f05/kernel/fs.c#L49-L103)。在课堂布局中，`bmapstart=45`。给定数据块号 $b$，先找位图块 $45+\lfloor b/8192\rfloor$，再用 $j=b\bmod8192$ 算出字节下标 $\lfloor j/8\rfloor$ 和掩码 $1\ll(j\bmod8)$。**不是先减数据区起点 46**：位图覆盖全部盘块。
+
+<form class="rag-reel" id="bitmap-byte" tabindex="-1" aria-labelledby="bitmap-byte-title">
+<div class="rag-toolbar">
+<strong id="bitmap-byte-title">两个 balloc 同时寻找空位，为什么不会都拿到 595？</strong>
+<button type="reset" class="btn">全图</button>
+<div class="rag-controls">
+<div class="rag-initial"><button type="button" disabled>上一步</button><label class="rag-action rag-start"><input type="radio" name="seek" value="start" />播放</label><label><input type="radio" name="seek" value="hold-1" />下一步</label></div>
+<div class="rag-keys" style="--at:0s"><button type="button" disabled>上一步</button><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-1" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-1" />继续</label><label><input type="radio" name="seek" value="hold-2" />下一步</label></div>
+<div class="rag-keys" style="--at:5s"><label><input type="radio" name="seek" value="hold-1" />上一步</label><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-2" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-2" />继续</label><label><input type="radio" name="seek" value="hold-3" />下一步</label></div>
+<div class="rag-keys" style="--at:10s"><label><input type="radio" name="seek" value="hold-2" />上一步</label><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-3" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-3" />继续</label><label><input type="radio" name="seek" value="hold-4" />下一步</label></div>
+<div class="rag-keys" style="--at:15s"><label><input type="radio" name="seek" value="hold-3" />上一步</label><label class="rag-action rag-again"><input type="radio" name="seek" value="again" />重播</label><label class="rag-action rag-repeat"><input type="radio" name="seek" value="repeat" />重播</label><button type="button" disabled>下一步</button></div>
+</div>
+</div>
+<div class="rag-frames">
+<div class="rag-overview">
+<figure class="diagram" id="bitmap-byte-full" title="全图 · 把掩码落到一个字节上"><img src="assets/diagrams/bitmap-byte.svg" width="480" height="380" alt="图中索引从左到右增加，和常见的二进制高位在左写法相反。每位表示一整个盘块。" /></figure>
+<p><strong>把掩码落到一个字节上</strong>图中索引从左到右增加，和常见的二进制高位在左写法相反。每位表示一整个盘块。</p>
+</div>
+<div class="rag-step" style="--at:0s">
+<figure class="diagram" id="bitmap-byte-1" title="1 / 4　先定位字节"><img src="assets/diagrams/bitmap-byte-1.svg" width="480" height="380" alt="一个 1024 字节位图块覆盖 8192 个块号。595 属于第一张位图的字节 74。" /></figure>
+<p><strong>先定位字节</strong>一个 1024 字节位图块覆盖 8192 个块号。595 属于第一张位图的字节 74。</p>
+</div>
+<div class="rag-step" style="--at:5s">
+<figure class="diagram" id="bitmap-byte-2" title="2 / 4　A 读到空位"><img src="assets/diagrams/bitmap-byte-2.svg" width="480" height="380" alt="假定此前全部占用，字节 74 初值为 0x07，低三位已经为 1。下一个空位在该字节内的下标 3。" /></figure>
+<p><strong>A 读到空位</strong>假定此前全部占用，字节 74 初值为 0x07，低三位已经为 1。下一个空位在该字节内的下标 3。</p>
+</div>
+<div class="rag-step" style="--at:10s">
+<figure class="diagram" id="bitmap-byte-3" title="3 / 4　A 置位"><img src="assets/diagrams/bitmap-byte-3.svg" width="480" height="380" alt="掩码是 1 左移 3，结果 0x08。把它并入 0x07 得到 0x0f。A 在同一缓冲区锁内完成检查与修改。" /></figure>
+<p><strong>A 置位</strong>掩码是 1 左移 3，结果 0x08。把它并入 0x07 得到 0x0f。A 在同一缓冲区锁内完成检查与修改。</p>
+</div>
+<div class="rag-step" style="--at:15s">
+<figure class="diagram" id="bitmap-byte-4" title="4 / 4　B 再读"><img src="assets/diagrams/bitmap-byte-4.svg" width="480" height="380" alt="B 拿到同一个位图块时已能看见 0x0f。若无其他分配或释放，下一可用块为 596，掩码为 0x10。" /></figure>
+<p><strong>B 再读</strong>B 拿到同一个位图块时已能看见 0x0f。若无其他分配或释放，下一可用块为 596，掩码为 0x10。</p>
+</div>
+</div>
+</form>
+
+`balloc` 对同一个位图块的“测试零位、置位”发生在一对 `bread/brelse` 之间。释放位图缓冲区之后才调用 `bzero` 清零新块，因此后来的分配者不必等前一个分配者清完整块才能看见占用位。新块自身的清零用的是另一个 `buf`；“已经分到这个块”不能替代“这个块的字节已经能作为文件内容使用”。
+
+<details><summary>若字节中 595、596 都已置位，释放 595 会把 596 也清掉吗？</summary>
+
+若原值为 `0x1f`，用位 3 的反掩码清除后是 `0x17`，位 4 仍为 1。再释放一次 595，固定实现会在 `bfree` 检测到原位已经为零，触发 `freeing free block`。这与没有任何零位可分配时 `balloc` 的 panic 是两种相反的错误。
+
+</details>
 
 ## §8.8 inode 层
 
@@ -142,6 +316,18 @@ inode 缓存只保存内核代码或数据结构仍持有 C 指针的 inode。�
 
 xv6 两种方法都没有实现。因此，某些 inode 可能已不再使用，却仍在磁盘上标为已分配。久而久之，xv6 有耗尽磁盘空间的风险。
 
+### 编者精读 · 同样是引用数变零，两个缓存有什么不同？
+
+回看前面的 `bget`，与 [`iget/ilock`](https://github.com/mit-pdos/xv6-riscv/blob/e23d53f27f6e187732a92a2b4705639d1c260f05/kernel/fs.c#L241-L311)、[`iput`](https://github.com/mit-pdos/xv6-riscv/blob/e23d53f27f6e187732a92a2b4705639d1c260f05/kernel/fs.c#L329-L357) 逐项比较。设旧对象磁盘上还有名字，没有被删除，最后一个线程正常释放引用。
+
+| 下一次查同一身份 | 块缓存 `buf` | inode 缓存 `inode` |
+|---|---|---|
+| 计数已为零，旧身份仍留在槽中 | 若尚未改派，仍可直接命中该块 | `iget` 命中要求 `ref > 0`，旧槽只算可用候选 |
+| 再次使用时谁检查内容 | `bread` 持有睡眠锁后检查 `valid` | `iget` 新登记时令 `valid=0`，`ilock` 负责装载 |
+| 是否必然发起物理读 | 若内容仍有效则无需 | 重装 inode 也可能命中下层的块缓存 |
+
+若把假设换成“最后一个名字也被删掉了”，`iput` 才面对另一条路径：在 `icache.lock` 内同时确认 `ref==1`、`valid`、`nlink==0`，再取得 inode 睡眠锁。这一处虽然外层有自旋锁，但依赖**只有调用者仍握有引用**，因此没有其他合规持有者让它真正睡眠。之后先放缓存锁再做截断，不能把这个特例推广成允许一直持自旋锁等待 I/O。
+
 ## §8.10 代码：inode 内容
 
 ![教材图8.3：文件在磁盘上的表示](assets/book-fig-8-3.png)
@@ -165,6 +351,12 @@ xv6 两种方法都没有实现。因此，某些 inode 可能已不再使用，
 原书还说，`readi` 和 `writei` 开头检查 `ip->type == T_DEV`，处理数据不在普通文件系统里的特殊设备；文件描述符层会继续讨论这种情况。`stati` 将 inode 元数据复制到 `stat` 结构，通过文件状态接口提供给用户程序。
 
 > 编者注（按 `e23d53f` 校核）：本版本 `readi` 对 `off > size` 返回 0，原书的“错误”不是此处实际返回值。`writei` 拒绝 `off > size`，允许从 `off == size` 追加和从文件内部延伸，但尚不支持空洞。它也会为块地址变化调用 `iupdate`，不只是长度变化。设备分派实际已移到 `file.c` 的 `FD_DEVICE` 分支，类型名为 `T_DEVICE`；`readi/writei` 内没有原书所述旧版 `T_DEV` 检查。`stati` 经内核 `fstat` 暴露，用户态 `stat` 是封装。
+
+### 编者精读 · 同一张表，分配时和回收时如何遍历？
+
+从图 8.3 数第 13 个数据块，使用的是间接块中的第一项。若一个正好 12 KiB 的普通文件追加一个字节，且还没有间接表，最少要从分配器取得**两个**块：间接表和第 13 个数据块。文件长度增加 1 字节，额外占用却是 2048 字节。反向看 [`bmap/itrunc`](https://github.com/mit-pdos/xv6-riscv/blob/e23d53f27f6e187732a92a2b4705639d1c260f05/kernel/fs.c#L378-L437)：截断时要先读出仍需遍历的表、归还其中非零地址所指的数据块、再归还表本身。若只清 `addrs[12]`，已经失去了定位这些块的入口。
+
+还有一处值得对照：[`readi/writei`](https://github.com/mit-pdos/xv6-riscv/blob/e23d53f27f6e187732a92a2b4705639d1c260f05/kernel/fs.c#L456-L515) 都按 `min(n-tot, BSIZE-off%BSIZE)` 分段，但错误时返回值并不对称。**这个固定快照**的 `readi` 返回 `tot`；`writei` 若在 `either_copyin` 失败时 `break`，末尾仍写作 `return n`，并非实际成功拷入量。比如初始文件空、尝试写一个字节却在首段复制失败，`off` 尚未推进，`bmap` 却可能已经分到一块。不要将这个历史实现的行为当作理想接口，尤其不要由正返回值推断所有错误路径都复制了相同长度。这里是源代码分支推演，没有运行故障注入。
 
 ## §8.11 代码：目录层
 
@@ -192,6 +384,10 @@ xv6 避免了这种竞争。在 `namex` 内执行 `dirlookup` 时，查找线程
 
 另一种风险是死锁。查找 `.` 时，`next` 可能就是 `ip`。如果释放 `ip` 的锁之前先锁 `next`，就会死锁。所以 `namex` 先解锁当前目录，再锁下一个 inode。这再次说明，把 `iget` 与 `ilock` 分开十分重要。
 
+### 编者精读 · 名字太长会在第几步失败？
+
+很容易误以为 `DIRSIZ` 是输入校验条件。实际看 [`skipelem/namex`](https://github.com/mit-pdos/xv6-riscv/blob/e23d53f27f6e187732a92a2b4705639d1c260f05/kernel/fs.c#L594-L658)：跳过重复斜杠，定位完整分量，再只复制至多 14 字节。`namecmp` 只比较前 14 字节。所以同一目录下 `abcdefghijklmn-A` 与 `abcdefghijklmn-B` 会交给查找相同的 14 字节；不是仅因为这一分量过长就自动报错。整个路径还有单独的 `MAXPATH` 限制。`nameiparent("///a//bb", name)` 若 `a` 为目录，会返回它的引用并留下 `bb`；若 `a` 是普通文件，检查类型就会失败，不会把 `a` 的数据块当目录表。
+
 ## §8.13 文件描述符层
 
 Unix 接口很巧妙的一点，是大部分资源都表示成文件，包括控制台等设备、管道，当然也包括真正的磁盘文件。文件描述符层实现了这种统一。
@@ -209,6 +405,18 @@ Unix 接口很巧妙的一点，是大部分资源都表示成文件，包括控
 inode 函数要求调用者负责加锁。这个锁还有一个方便的副作用：数据访问与读写偏移的更新一起得到保护，所以同时写入者不会因为竞争更新同一个偏移而覆盖彼此的数据，不过写入片段可能交错。
 
 > 编者注：这里“不会覆盖”指经 `dup/fork` 共享同一个打开文件对象、因而共享偏移的写入者。独立 `open` 得到不同偏移，仍可能写到同一文件位置。较大的 write 在本版本会拆成多个事务，不能据此认为任意长度的 write 都不会交错。设备文件另外走 `FD_DEVICE` 和 `devsw` 分支。
+
+### 编者精读 · 大 write 的原子边界在哪里？
+
+原书第 93–94 页与 [`file.c:filewrite`](https://github.com/mit-pdos/xv6-riscv/blob/e23d53f27f6e187732a92a2b4705639d1c260f05/kernel/file.c#L132-L180) 对照。固定 `MAXOPBLOCKS=10`，代码给单次内部写入的上限是 $\lfloor(10-1-1-2)/2\rfloor\times1024=3072$ 字节。若 A 和 B 经 `dup` 共享打开对象，初始偏移为零，A 请求写 4096 字节，B 写 1 字节，一种成功交错是：
+
+| 取得 inode 锁的片段 | 写入的半开区间 | 共享 `off` |
+|---|---|---:|
+| A 的第一段 | `[0,3072)` | 3072 |
+| B | `[3072,3073)` | 3073 |
+| A 的第二段 | `[3073,4097)` | 4097 |
+
+没有覆盖，却不是一次不可分割的 4096 字节写入。若换成两次独立 `open`，B 可以有自己的零偏移，结论不同。再看同文件 `fileclose`：最后一份文件引用放下时，先在 `ftable.lock` 内保存一份局部结构 `ff` 并把槽标为空闲，再放锁处理 `ff` 指向的管道或 inode。这样即使 `f` 槽已被别人重用，清理的仍是之前的对象，也不需要拿着文件表自旋锁去做可能睡眠的清理。
 
 ## §8.14 代码：系统调用
 
@@ -236,6 +444,59 @@ inode 函数要求调用者负责加锁。这个锁还有一个方便的副作�
 
 第 7 章在尚未介绍文件系统前已经讲过管道实现。`sys_pipe` 用创建管道两端的方式把它接入文件描述符接口。参数是指向两个整数空间的指针，用来写回新分配的两个描述符；随后分配管道并安装描述符。
 
+### 编者精读 · 习题 4 的两个不同结局
+
+原书第 94 页与 [`sysfile.c:120–164`](https://github.com/mit-pdos/xv6-riscv/blob/e23d53f27f6e187732a92a2b4705639d1c260f05/kernel/sysfile.c#L120-L164)。把另一个进程的 `unlink` 正好插到第一个线程已经 `iunlock(ip)`、尚未 `dirlink` 的位置。为便于计算，设 old 是唯一名字，new 原先不存在，没有额外的打开者；下图第四、五步从同一个中间状态分叉。
+
+<form class="rag-reel" id="link-interleave" tabindex="-1" aria-labelledby="link-interleave-title">
+<div class="rag-toolbar">
+<strong id="link-interleave-title">刚刚解开 ip 的锁，另一进程就 unlink(old)，会怎样？</strong>
+<button type="reset" class="btn">全图</button>
+<div class="rag-controls">
+<div class="rag-initial"><button type="button" disabled>上一步</button><label class="rag-action rag-start"><input type="radio" name="seek" value="start" />播放</label><label><input type="radio" name="seek" value="hold-1" />下一步</label></div>
+<div class="rag-keys" style="--at:0s"><button type="button" disabled>上一步</button><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-1" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-1" />继续</label><label><input type="radio" name="seek" value="hold-2" />下一步</label></div>
+<div class="rag-keys" style="--at:5s"><label><input type="radio" name="seek" value="hold-1" />上一步</label><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-2" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-2" />继续</label><label><input type="radio" name="seek" value="hold-3" />下一步</label></div>
+<div class="rag-keys" style="--at:10s"><label><input type="radio" name="seek" value="hold-2" />上一步</label><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-3" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-3" />继续</label><label><input type="radio" name="seek" value="hold-4" />下一步</label></div>
+<div class="rag-keys" style="--at:15s"><label><input type="radio" name="seek" value="hold-3" />上一步</label><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-4" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-4" />继续</label><label><input type="radio" name="seek" value="hold-5" />下一步</label></div>
+<div class="rag-keys" style="--at:20s"><label><input type="radio" name="seek" value="hold-4" />上一步</label><label class="rag-action rag-again"><input type="radio" name="seek" value="again" />重播</label><label class="rag-action rag-repeat"><input type="radio" name="seek" value="repeat" />重播</label><button type="button" disabled>下一步</button></div>
+</div>
+</div>
+<div class="rag-frames">
+<div class="rag-overview">
+<figure class="diagram" id="link-interleave-full" title="全图 · 区分稳定状态和中间状态"><img src="assets/diagrams/link-interleave.svg" width="480" height="373" alt="假设 old 原本是唯一名字。new 成功发布时只剩这个新名字。最后两步是同一交错的两个结局，不是先成功后撤销。" /></figure>
+<p><strong>区分稳定状态和中间状态</strong>假设 old 原本是唯一名字。new 成功发布时只剩这个新名字。最后两步是同一交错的两个结局，不是先成功后撤销。</p>
+</div>
+<div class="rag-step" style="--at:0s">
+<figure class="diagram" id="link-interleave-1" title="1 / 5　先取得对象"><img src="assets/diagrams/link-interleave-1.svg" width="480" height="373" alt="sys_link 已沿 old 找到一个非目录 inode，持有它的指针。此时 old 贡献一份链接计数。" /></figure>
+<p><strong>先取得对象</strong>sys_link 已沿 old 找到一个非目录 inode，持有它的指针。此时 old 贡献一份链接计数。</p>
+</div>
+<div class="rag-step" style="--at:5s">
+<figure class="diagram" id="link-interleave-2" title="2 / 5　先增加，再解锁"><img src="assets/diagrams/link-interleave-2.svg" width="480" height="373" alt="原 inode 的 nlink 暂时为 2，新名字却还没发布。虚线表示这次操作预先记下的一份，不是已经创建目录项。" /></figure>
+<p><strong>先增加，再解锁</strong>原 inode 的 nlink 暂时为 2，新名字却还没发布。虚线表示这次操作预先记下的一份，不是已经创建目录项。</p>
+</div>
+<div class="rag-step" style="--at:10s">
+<figure class="diagram" id="link-interleave-3" title="3 / 5　另一人删掉 old"><img src="assets/diagrams/link-interleave-3.svg" width="480" height="373" alt="unlink 清掉原名字并减回 1。此时没有已发布的名字，但 sys_link 的指针和预记份额仍在。" /></figure>
+<p><strong>另一人删掉 old</strong>unlink 清掉原名字并减回 1。此时没有已发布的名字，但 sys_link 的指针和预记份额仍在。</p>
+</div>
+<div class="rag-step" style="--at:15s">
+<figure class="diagram" id="link-interleave-4" title="4 / 5　若成功"><img src="assets/diagrams/link-interleave-4.svg" width="480" height="373" alt="父目录在同一设备且 new 可用，dirlink 安装新目录项。已有预记份额，不应再加一次。" /></figure>
+<p><strong>若成功</strong>父目录在同一设备且 new 可用，dirlink 安装新目录项。已有预记份额，不应再加一次。</p>
+</div>
+<div class="rag-step" style="--at:20s">
+<figure class="diagram" id="link-interleave-5" title="5 / 5　若失败"><img src="assets/diagrams/link-interleave-5.svg" width="480" height="373" alt="从第三步另走一支：例如新父目录找不到。bad 路径减去预记的 1；无其他内存使用者时，最后的 iput 可以回收。" /></figure>
+<p><strong>若失败</strong>从第三步另走一支：例如新父目录找不到。bad 路径减去预记的 1；无其他内存使用者时，最后的 iput 可以回收。</p>
+</div>
+</div>
+</form>
+
+在第 2、3 步中，`nlink` 暂时比**已经发布的**目录项数多 1。这是 `sys_link` 已记账但尚未完成的修改；稳定状态下的计数等式不能拿来要求每个指令边界都成立。`ip` 的内存引用让代码还能找到这个对象，`nlink` 的预增和失败回退则负责最终的持久关系。即使旧名随后被另一人用来创建新文件，调用者手中持有的仍是最初查到的 inode。
+
+<details><summary>如果 new 的父目录找不到，谁负责把链接计数减回去？</summary>
+
+是 `sys_link` 自己的 `bad` 分支。重新锁住原 inode，减回本次预增、更新并交还它。普通错误返回不会自动撤销前面成功执行的 C 代码。也不能先放掉最后的临时指针，再想靠可能已不存在的 old 找回它。
+
+</details>
+
 ## §8.15 真实世界
 
 真实操作系统的块缓存远比 xv6 复杂，但仍有相同的两个目的：缓存与同步磁盘访问。xv6 与 Unix V6 一样，采用简单的最近最少使用（LRU）淘汰策略。还有许多更复杂的策略，各自在不同工作负载下各有优劣。原书提出，更高效的实现可以用散列表做查找、用堆管理 LRU 淘汰，代替简单链表扫描。现代块缓存通常与虚拟内存系统整合，以支持内存映射文件。
@@ -256,7 +517,7 @@ xv6 还缺少许多现代功能，例如快照和增量备份。
 
 现代 Unix 允许通过与磁盘文件相同的系统调用访问许多资源：命名管道、网络连接、远程网络文件系统，以及 `/proc` 等监控与控制接口。它们通常不会像 xv6 那样在 `fileread/filewrite` 里用一串 `if`，而是为每个打开文件关联一张函数指针表，每个操作对应一个指针，调用时转到相应实现。网络文件系统和用户态文件系统可以把这些调用转换成网络 RPC，并等待响应后返回。
 
-> 编者注：本节保留 rev1 的历史叙述，不把其中的“现代”“趋势”当作 2026 年存储技术现状报告。
+> 编者注：本节保留 rev1 的历史叙述；“现代”“趋势”以原书出版时为准。
 
 ## §8.16 习题
 
@@ -277,10 +538,10 @@ xv6 还缺少许多现代功能，例如快照和增量备份。
 ## 来源、范围与教材许可
 
 - Russ Cox、Frans Kaashoek、Robert Morris，*xv6: a simple, Unix-like teaching operating system*，2020-08-31 rev1，[PDF](https://pdos.csail.mit.edu/6.S081/2020/xv6/book-riscv-rev1.pdf)。本页全文翻译第 8 章导言、§8.1–8.3、§8.7–8.16，印刷页 81–84、87–97；98 页为空白。§8.4–8.6 独占归第 15 讲，本页只链接，不重复翻译。
-- 三张教材原图来自已查看的 PDF 第 82、83、90 页；习题另查看第 96、97 页。图中标签均在中文图注解释。原文函数定位保留，易漂移行号不作当前代码承诺。
-- 校核源码：[mit-pdos/xv6-riscv，提交 e23d53f27f6e187732a92a2b4705639d1c260f05](https://github.com/mit-pdos/xv6-riscv/tree/e23d53f27f6e187732a92a2b4705639d1c260f05)。它是固定的 2020 参考快照，不宣称是录课工作树或 fs 实验分支。
+- 三张教材原图来自 PDF 第 82、83、90 页；习题在第 96、97 页。图中标签均在中文图注解释。三个新增动画是编者针对缓存替换、位图与链接交错的演算，不是教材原图或课堂实拍。
+- 校核源码：[mit-pdos/xv6-riscv，提交 e23d53f27f](https://github.com/mit-pdos/xv6-riscv/tree/e23d53f27f6e187732a92a2b4705639d1c260f05)。它是固定的 2020 参考快照，不宣称是录课工作树或 fs 实验分支。
 - 官方课堂提纲及板书只用于核对，未在本页再译一次。来源时间、散列、实际阅读范围见 `sources/manifest.json`。
-- 修改说明：中文翻译、图注翻译；原书与源码不一致之处以编者注明示。
+- 修改说明：中文翻译、图注翻译，另加编者释读与演算；原书与源码不一致之处以编者注明示。未运行 xv6 或实验。
 
 <details><summary>教材 MIT 许可原文</summary>
 

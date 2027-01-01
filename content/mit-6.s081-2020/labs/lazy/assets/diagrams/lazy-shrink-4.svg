@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 360" width="480" height="360" role="img" aria-labelledby="name desc">
+<title id="name">4 / 4　死亡原因要能解释</title><desc id="desc">若子进程写入成功，先查旧 PTE 是否仍有效，再查缺页时是否错误地重新分配了 B。</desc>
+<rect width="480" height="360" fill="#fff"/>
+<g font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',sans-serif" style="font-variant-numeric:tabular-nums">
+<text x="18" y="32.14" fill="#182f46" font-size="21" font-weight="690" text-anchor="start">旧地址上的写入</text>
+<text x="462" y="30.44" fill="#4f657a" font-size="16" font-weight="580" text-anchor="end">三页缩例</text>
+<path d="M18 48 L462 48" stroke="#bdccda" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="144" y="76.1" fill="#4f657a" font-size="15" font-weight="580" text-anchor="middle">0x4000</text>
+<text x="236" y="76.1" fill="#4f657a" font-size="15" font-weight="580" text-anchor="middle">0x5000</text>
+<text x="328" y="76.1" fill="#4f657a" font-size="15" font-weight="580" text-anchor="middle">0x6000</text>
+<text x="420" y="76.1" fill="#4f657a" font-size="15" font-weight="580" text-anchor="middle">0x7000</text>
+<text x="25" y="128.8" fill="#182f46" font-size="20" font-weight="580" text-anchor="start">父</text>
+<rect x="60" y="98" width="79" height="50" rx="7" fill="#eef3f8" stroke="#182f46" stroke-width="1.6"/>
+<text x="99.5" y="128.44" fill="#182f46" font-size="16" font-weight="630" text-anchor="middle">原区</text>
+<rect x="145" y="98" width="88" height="50" rx="7" fill="#f1f5f8" stroke="#4f657a" stroke-width="1.6" stroke-dasharray="6 4"/>
+<text x="189" y="128.78" fill="#4f657a" font-size="17" font-weight="630" text-anchor="middle">空洞</text>
+<rect x="237" y="98" width="88" height="50" rx="7" fill="#046e61" stroke="#046e61" stroke-width="1.6"/>
+<text x="281" y="128.78" fill="#ffffff" font-size="17" font-weight="630" text-anchor="middle">页 A</text>
+<rect x="329" y="98" width="88" height="50" rx="7" fill="#f1f5f8" stroke="#4f657a" stroke-width="1.6" stroke-dasharray="6 4"/>
+<text x="373" y="128.78" fill="#4f657a" font-size="17" font-weight="630" text-anchor="middle">空洞</text>
+<path d="M420 89 L420 158" stroke="#a52e3e" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="429" y="127.44" fill="#a52e3e" font-size="16" font-weight="580" text-anchor="start">sz</text>
+<text x="25" y="239.8" fill="#182f46" font-size="20" font-weight="580" text-anchor="start">子</text>
+<rect x="60" y="209" width="79" height="50" rx="7" fill="#eef3f8" stroke="#182f46" stroke-width="1.6"/>
+<text x="99.5" y="239.44" fill="#182f46" font-size="16" font-weight="630" text-anchor="middle">原区</text>
+<path d="M145 257 L233 257" stroke="#bdccda" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="6 5"/>
+<path d="M237 257 L325 257" stroke="#bdccda" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="6 5"/>
+<path d="M329 257 L417 257" stroke="#bdccda" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="6 5"/>
+<path d="M144 200 L144 269" stroke="#a52e3e" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="153" y="238.44" fill="#a52e3e" font-size="16" font-weight="580" text-anchor="start">sz</text>
+<path d="M420 184 L145 184" stroke="#a52e3e" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M145 184 L152.941 179.764 L152.941 188.236 Z" stroke="#a52e3e" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#a52e3e"/>
+<text x="278" y="174.44" fill="#a52e3e" font-size="16" font-weight="580" text-anchor="middle">退回 3 × 4096 字节</text>
+<text x="281" y="227.78" fill="#a52e3e" font-size="17" font-weight="580" text-anchor="middle">再写 0x5008</text>
+<path d="M273 241 L289 257" stroke="#a52e3e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M273 257 L289 241" stroke="#a52e3e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<rect x="15" y="306" width="450" height="41" rx="7" fill="#fce8ea" stroke="#a52e3e" stroke-width="1.6"/>
+<text x="240" y="332.62" fill="#a52e3e" font-size="18" font-weight="630" text-anchor="middle">不能把退出逻辑范围的页补回来</text>
+</g></svg>

@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 348" width="480" height="348" role="img" aria-labelledby="name desc">
+<title id="name">1 / 4　写入 A</title><desc id="desc">生产者写入 A。两个写描述符指向同一个写端，内核并不知道其中一位拿着它却永远不打算写。</desc>
+<rect width="480" height="348" fill="#fff"/>
+<g font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',sans-serif" style="font-variant-numeric:tabular-nums">
+<text x="18" y="32.14" fill="#182f46" font-size="21" font-weight="690" text-anchor="start">读到一个字节后</text>
+<text x="462" y="30.44" fill="#4f657a" font-size="16" font-weight="580" text-anchor="end">阻塞式读取</text>
+<path d="M18 48 L462 48" stroke="#bdccda" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<rect x="24" y="70" width="153" height="48" rx="7" fill="#e5f0ff" stroke="#205996" stroke-width="1.6"/>
+<text x="100.5" y="100.12" fill="#205996" font-size="18" font-weight="630" text-anchor="middle">生产者</text>
+<rect x="299" y="70" width="155" height="48" rx="7" fill="#def6eb" stroke="#046e61" stroke-width="1.6"/>
+<text x="376.5" y="100.12" fill="#046e61" font-size="18" font-weight="630" text-anchor="middle">消费者</text>
+<rect x="28" y="153" width="98" height="42" rx="7" fill="#e5f0ff" stroke="#205996" stroke-width="1.6"/>
+<text x="77" y="180.12" fill="#205996" font-size="18" font-weight="630" text-anchor="middle">写端 W</text>
+<rect x="224" y="153" width="98" height="42" rx="7" fill="#def6eb" stroke="#046e61" stroke-width="1.6"/>
+<text x="273" y="180.12" fill="#046e61" font-size="18" font-weight="630" text-anchor="middle">读端 R</text>
+<rect x="345" y="153" width="107" height="42" rx="7" fill="#fff0d9" stroke="#974a0b" stroke-width="1.6"/>
+<text x="398.5" y="179.44" fill="#974a0b" font-size="16" font-weight="630" text-anchor="middle">写端副本</text>
+<path d="M363 121 L284 147" stroke="#046e61" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M284 147 L290.219 140.494 L292.867 148.541 Z" stroke="#046e61" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#046e61"/>
+<path d="M98 120 L78 147" stroke="#205996" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M78 147 L79.3231 138.098 L86.1303 143.14 Z" stroke="#205996" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#205996"/>
+<path d="M411 121 L403 147" stroke="#974a0b" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M403 147 L401.287 138.165 L409.384 140.656 Z" stroke="#974a0b" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#974a0b"/>
+<rect x="152" y="233" width="42" height="37" rx="3" fill="#ffffff" stroke="#bdccda" stroke-width="1.6"/>
+<rect x="196" y="233" width="42" height="37" rx="3" fill="#ffffff" stroke="#bdccda" stroke-width="1.6"/>
+<rect x="240" y="233" width="42" height="37" rx="3" fill="#ffffff" stroke="#bdccda" stroke-width="1.6"/>
+<rect x="284" y="233" width="42" height="37" rx="3" fill="#ffffff" stroke="#bdccda" stroke-width="1.6"/>
+<rect x="152" y="233" width="42" height="37" rx="7" fill="#205996" stroke="#205996" stroke-width="1.6"/>
+<text x="173" y="257.62" fill="#ffffff" font-size="18" font-weight="630" text-anchor="middle">A</text>
+<path d="M77 199 L77 251 L145 251" stroke="#205996" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M145 251 L137.059 255.236 L137.059 246.764 Z" stroke="#205996" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#205996"/>
+<path d="M398 200 L398 251 L333 251" stroke="#974a0b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="6 5"/>
+<path d="M333 251 L340.941 246.764 L340.941 255.236 Z" stroke="#974a0b" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#974a0b"/>
+<rect x="15" y="294" width="450" height="41" rx="7" fill="#eef3f8" stroke="#182f46" stroke-width="1.6"/>
+<text x="240" y="320.62" fill="#182f46" font-size="18" font-weight="630" text-anchor="middle">还有两份写端指向管道</text>
+</g></svg>

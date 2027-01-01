@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 360" width="480" height="360" role="img" aria-labelledby="name desc">
+<title id="name">2 / 4　跨越数组末尾</title><desc id="desc">接着写入三个字节，累计 nwrite 是 513。第三个字节落到槽 0，下次写的位置变成 1。</desc>
+<rect width="480" height="360" fill="#fff"/>
+<g font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',sans-serif" style="font-variant-numeric:tabular-nums">
+<text x="18" y="32.14" fill="#182f46" font-size="21" font-weight="690" text-anchor="start">同一个槽号，空还是满？</text>
+<text x="462" y="30.44" fill="#4f657a" font-size="16" font-weight="580" text-anchor="end">PIPESIZE = 512</text>
+<path d="M18 48 L462 48" stroke="#bdccda" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<circle cx="132" cy="177" r="86" fill="#ffffff" stroke="#bdccda" stroke-width="21"/>
+<path d="M 101 97 A 86 86 0 0 1 148 93" stroke="#046e61" stroke-width="21" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="132" y="165.78" fill="#4f657a" font-size="17" font-weight="580" text-anchor="middle">已用</text>
+<text x="132" y="201.84" fill="#046e61" font-size="26" font-weight="580" text-anchor="middle">3</text>
+<text x="135" y="294.1" fill="#4f657a" font-size="15" font-weight="580" text-anchor="middle">环形示意，不按比例</text>
+<text x="349" y="80.44" fill="#182f46" font-size="16" font-weight="580" text-anchor="middle">槽号 = 计数 % 512</text>
+<rect x="244" y="100" width="127" height="53" rx="7" fill="#e5f0ff" stroke="#205996" stroke-width="1.6"/>
+<text x="307.5" y="132.62" fill="#205996" font-size="18" font-weight="630" text-anchor="middle">读 510</text>
+<path d="M372 126 L395 126" stroke="#205996" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M395 126 L387.059 130.236 L387.059 121.764 Z" stroke="#205996" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#205996"/>
+<rect x="397" y="100" width="65" height="53" rx="7" fill="#e5f0ff" stroke="#205996" stroke-width="1.6"/>
+<text x="429.5" y="132.62" fill="#205996" font-size="18" font-weight="630" text-anchor="middle">510</text>
+<rect x="244" y="192" width="127" height="53" rx="7" fill="#fff0d9" stroke="#974a0b" stroke-width="1.6"/>
+<text x="307.5" y="224.62" fill="#974a0b" font-size="18" font-weight="630" text-anchor="middle">写 513</text>
+<path d="M372 218 L395 218" stroke="#974a0b" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M395 218 L387.059 222.236 L387.059 213.764 Z" stroke="#974a0b" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#974a0b"/>
+<rect x="397" y="192" width="65" height="53" rx="7" fill="#fff0d9" stroke="#974a0b" stroke-width="1.6"/>
+<text x="429.5" y="224.62" fill="#974a0b" font-size="18" font-weight="630" text-anchor="middle">1</text>
+<rect x="15" y="306" width="450" height="41" rx="7" fill="#eef3f8" stroke="#182f46" stroke-width="1.6"/>
+<text x="240" y="332.62" fill="#182f46" font-size="18" font-weight="630" text-anchor="middle">依次写槽 510、511、0；下次写 1</text>
+</g></svg>

@@ -1,10 +1,74 @@
 ---
 source: Russ Cox、Frans Kaashoek、Robert Morris，xv6: a simple, Unix-like teaching operating system，2020-08-31 rev1，§7.5–7.10，印刷页 71–80
 license: xv6 教材 MIT 许可；版权声明及许可全文见页底
-status: 六节正文、四版信号量代码、脚注与全部 8 道习题已译；已查看 PDF 71–80 页；本范围无编号图表
+status: rev1 调度章后半和八道习题；配合 2020 版 kernel/proc.c、kernel/sleeplock.c，编者精读与原书段落分开。
 ---
 
 # 第 13 讲 · 等待、唤醒与进程终止
+
+**课表范围。** 接续[第 11 讲](#/c/mit-6.s081-2020/lec/lec11?v=materials)的调度章前半，指定阅读是本章余下部分，以及 `kernel/proc.c`、`kernel/sleeplock.c` 的相关实现。下文保留 rev1 §7.5–7.10 译文、四版信号量、脚注与全部习题。标明“编者精读”的段落和动画是另加的读码推导，行号一律区分教材示例与 2020 固定源码。
+
+读时先用纸盖住每份 `P` 的后半段，选一个能让 `V` 插入的位置，再看下一版如何改变这个交错。课堂的起点是 UART，不是下面这四段信号量；可对读[故障演示 33:00](#/c/mit-6.s081-2020/lec/lec13?v=draft&section=t1980)与[最后的 P/V 提问](#/c/mit-6.s081-2020/lec/lec13?v=draft&section=t5040)。
+
+<style>
+.reading .katex-display {max-width:100%; overflow-x:auto; padding-block:.2em}
+.reading .katex-display > .katex {width:max-content; min-width:100%}
+.reading :not(pre) > code {overflow-wrap:anywhere}
+.rag-reel {margin:1.45em 0; padding:1.2em 0; border-block:1px solid rgb(var(--line)); scroll-margin-top:4.5rem; container-type:inline-size}
+.rag-toolbar {display:flex; align-items:center; flex-wrap:wrap; gap:.65rem; margin-bottom:1rem}
+.rag-toolbar strong {flex:1 1 12rem; text-wrap:balance}
+.rag-toolbar button[type=reset] {min-height:44px}
+.rag-controls,.rag-frames {display:grid; min-width:0}
+.rag-reel .figure-open:focus-visible {outline:2px solid rgb(var(--course)); outline-offset:4px}
+.rag-frames .study-figure > button > span {font-size:13px; line-height:1.5}
+.rag-frames .study-figure > button > span > span:first-child {overflow-wrap:anywhere}
+.rag-reel .rag-frames p {line-height:1.8; text-wrap:pretty}
+.rag-reel .rag-frames figure img {border-radius:10px}
+.rag-frames > div > p {align-self:center}
+.rag-controls > div,.rag-frames > div {grid-area:1/1; display:grid; align-items:center; min-width:0}
+.rag-controls > div {grid-template-columns:repeat(3,1fr); gap:.4rem}
+.rag-controls :is(label,button) {display:grid; place-items:center; position:relative; min-width:4.5rem; min-height:2.75rem; border:1px solid rgb(var(--line-strong)); border-radius:7px; font-size:14px; color:rgb(var(--ink)); font-weight:500}
+.rag-controls label:hover {background:rgb(var(--surface-2))}
+.rag-controls label.rag-action {background:rgb(var(--ink)); color:rgb(var(--bg)); border-color:transparent; font-weight:600}
+.rag-controls label.rag-action:hover {opacity:.88}
+.rag-controls button:disabled {opacity:.45}
+.rag-controls input {position:absolute; inset:0; width:100%; height:100%; margin:0; opacity:0; cursor:pointer}
+.rag-controls label:has(:focus-visible) {outline:2px solid rgb(var(--course)); outline-offset:2px}
+.rag-frames > div {grid-template-columns:54% minmax(0,1fr); gap:1.5rem}
+.reading .rag-frames .study-figure {margin:0}
+.reading .rag-frames .figure-open img {background:none; border:0}
+.rag-frames p strong {display:block; margin-bottom:.55em}
+@container (max-width:31rem) {
+.rag-controls {width:100%}
+.rag-frames > div {grid-template-columns:minmax(0,1fr); gap:.5rem; align-content:start}
+.reading .rag-frames p {margin:.5em 0}
+}
+/* 步进与暂停都定格在指定帧。继续时从这一帧开始，控件、图和解说共用时钟。 */
+.rag-reel :is(.rag-step,.rag-keys),.rag-reel:has(:checked) :is(.rag-overview,.rag-initial) {visibility:hidden}
+.rag-reel:not(:has(:checked)) button[type=reset] {visibility:hidden}
+.rag-reel:has([value^=hold]:checked) .rag-pause,.rag-reel:not(:has([value^=hold]:checked)) .rag-resume,
+.rag-reel:has([value=again]:checked) .rag-again,.rag-reel:not(:has([value=again]:checked)) .rag-repeat {display:none}
+@keyframes rag-run {from,to {visibility:visible}}
+@keyframes rag-again {from,to {visibility:visible}}
+@keyframes rag-still {from,to {visibility:visible}}
+.rag-reel:has([value=again]:checked) {--take:rag-again}
+.rag-reel:has([value^=hold]:checked) {--take:rag-still; --state:paused}
+.rag-reel:has([value$="-2"]:checked) {--from:5s}
+.rag-reel:has([value$="-3"]:checked) {--from:10s}
+.rag-reel:has([value$="-4"]:checked) {--from:15s}
+.rag-reel:has([value$="-5"]:checked) {--from:20s}
+.rag-reel:has([value$="-6"]:checked) {--from:25s}
+.rag-reel:has(:checked) :is(.rag-step,.rag-keys) {animation:var(--take,rag-run) 5s step-end calc(var(--at) - var(--from,0s)) var(--state,running)}
+.rag-reel:has(:checked) :is(.rag-step,.rag-keys):last-child {animation-fill-mode:forwards}
+.rag-reel:has(dialog[open]) :is(.rag-step,.rag-keys) {animation-play-state:paused}
+@media (prefers-reduced-motion:no-preference) {
+.rag-reel:has([value=start]:checked,[value^=run]:checked,[value=again]:checked,[value=repeat]:checked) .rag-frames .rag-step .figure-open img {animation:mit-read-frame 280ms cubic-bezier(.19,1,.22,1) calc(var(--at) - var(--from,0s)) both}
+@keyframes mit-read-frame {from {clip-path:inset(0 0 3% 0);opacity:.75} to {clip-path:inset(0);opacity:1}}
+}
+@media (prefers-reduced-motion:reduce) {.rag-reel .btn {transition:none}}
+.reading .rag-reel :is(.rag-frames,.rag-controls,.rag-toolbar) {overflow-wrap:anywhere}
+.rag-frames img {display:block;width:100%;height:auto}
+</style>
 
 ## §7.5 睡眠与唤醒
 
@@ -124,6 +188,54 @@ P 持有 `s->lock`，因此 V 不能在 P 检查计数与调用 sleep 之间尝�
 
 > 编者校订：原书此处有一处 `c->count`，上下文实际指 `s->count`。另外，“原子地释放并睡眠”是对唤醒者的可观察效果，不要求源码先写 `SLEEPING` 再释放条件锁；下一节的真实实现是在持有 `p->lock` 后先释放条件锁，再登记睡眠。
 
+### 编者精读 · 用一次 V 区分四个版本
+
+原书第 71–74 页，示例行号由 100、200、300、400 分段开始，**不是 `proc.c` 的行号**。在每个例子中先固定一个生产者、一个消费者，初值为零，且只准发生一次 V。假设公平调度，不借后续意外事件把睡眠者救回来。
+
+<form class="rag-reel" id="semaphore-four-tries" tabindex="-1" aria-labelledby="semaphore-four-tries-title">
+<div class="rag-toolbar">
+<strong id="semaphore-four-tries-title">同一个 V，放到四版 P 的哪一行最有区分力？</strong>
+<button type="reset" class="btn">全图</button>
+<div class="rag-controls">
+<div class="rag-initial"><button type="button" disabled>上一步</button><label class="rag-action rag-start"><input type="radio" name="seek" value="start" />播放</label><label><input type="radio" name="seek" value="hold-1" />下一步</label></div>
+<div class="rag-keys" style="--at:0s"><button type="button" disabled>上一步</button><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-1" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-1" />继续</label><label><input type="radio" name="seek" value="hold-2" />下一步</label></div>
+<div class="rag-keys" style="--at:5s"><label><input type="radio" name="seek" value="hold-1" />上一步</label><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-2" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-2" />继续</label><label><input type="radio" name="seek" value="hold-3" />下一步</label></div>
+<div class="rag-keys" style="--at:10s"><label><input type="radio" name="seek" value="hold-2" />上一步</label><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-3" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-3" />继续</label><label><input type="radio" name="seek" value="hold-4" />下一步</label></div>
+<div class="rag-keys" style="--at:15s"><label><input type="radio" name="seek" value="hold-3" />上一步</label><label class="rag-action rag-again"><input type="radio" name="seek" value="again" />重播</label><label class="rag-action rag-repeat"><input type="radio" name="seek" value="repeat" />重播</label><button type="button" disabled>下一步</button></div>
+</div>
+</div>
+<div class="rag-frames">
+<div class="rag-overview">
+<figure class="diagram" id="semaphore-four-tries-full" title="全图 · 圆圈是可消费的份数"><img src="assets/diagrams/semaphore-four-tries.svg" width="480" height="360" alt="从零开始，只允许一次 V。比较四份代码，不假设还会有“下一次通知”来救场。" /></figure>
+<p><strong>圆圈是可消费的份数</strong>从零开始，只允许一次 V。比较四份代码，不假设还会有“下一次通知”来救场。</p>
+</div>
+<div class="rag-step" style="--at:0s">
+<figure class="diagram" id="semaphore-four-tries-1" title="1 / 4　第一版：等时占 CPU"><img src="assets/diagrams/semaphore-four-tries-1.svg" width="480" height="360" alt="生产者若迟迟不动，P 就在第 116 行反复读共享变量。教材先限定了 CPU 数、参与者和编译器行为。" /></figure>
+<p><strong>第一版：等时占 CPU</strong>生产者若迟迟不动，P 就在第 116 行反复读共享变量。教材先限定了 CPU 数、参与者和编译器行为。</p>
+</div>
+<div class="rag-step" style="--at:5s">
+<figure class="diagram" id="semaphore-four-tries-2" title="2 / 4　第二版：计数已变，仍睡着"><img src="assets/diagrams/semaphore-four-tries-2.svg" width="480" height="360" alt="把 V 放在 212 和 213 行之间。计数留下来了，返回检查计数的机会却丢了。" /></figure>
+<p><strong>第二版：计数已变，仍睡着</strong>把 V 放在 212 和 213 行之间。计数留下来了，返回检查计数的机会却丢了。</p>
+</div>
+<div class="rag-step" style="--at:10s">
+<figure class="diagram" id="semaphore-four-tries-3" title="3 / 4　第三版：条件不会变"><img src="assets/diagrams/semaphore-four-tries-3.svg" width="480" height="360" alt="P 在第 312 行已持锁，睡下也不放。V 不能更新计数，形成相互等待；这是教材的假想单参数接口。" /></figure>
+<p><strong>第三版：条件不会变</strong>P 在第 312 行已持锁，睡下也不放。V 不能更新计数，形成相互等待；这是教材的假想单参数接口。</p>
+</div>
+<div class="rag-step" style="--at:15s">
+<figure class="diagram" id="semaphore-four-tries-4" title="4 / 4　第四版：先登记好等待责任"><img src="assets/diagrams/semaphore-four-tries-4.svg" width="480" height="360" alt="把锁交给 sleep，V 才能安全地加一并通知。P 醒后在锁下重查并减一，最后圆圈回到零。" /></figure>
+<p><strong>第四版：先登记好等待责任</strong>把锁交给 sleep，V 才能安全地加一并通知。P 醒后在锁下重查并减一，最后圆圈回到零。</p>
+</div>
+</div>
+</form>
+
+判断第二版与第三版的区别，盯着最后稳定的 `count` 即可：第二版可停在 1，生产者已经完成；第三版停在 0，生产者连临界区也进不去。第四版在一次成功消费后也停在 0，但 P 和 V 都返回了。所以除了数值，还得记录**哪个调用已经完成**。
+
+<details><summary>若一开始 count=1，两个消费者能否把第 100 版直接当成多核信号量？</summary>
+
+不能。两者可能都先在无锁循环看见 1，随后依次进入临界区，各减一次，得到 −1。这里只有“减”受锁保护，没有把“允许减”和“实际减”连在同一个临界区里；这与等待时是否忙等是另一层问题。
+
+</details>
+
 ## §7.6 代码：sleep 与 wakeup
 
 现在查看 `kernel/proc.c` 的 `sleep` 与 `wakeup`。基本办法是：sleep 把当前进程标记为 `SLEEPING`，调用 `sched` 释放 CPU；wakeup 寻找睡在指定 channel 上的进程，把它们标记为 `RUNNABLE`。双方可以选用任何共同方便的值作为 channel。xv6 经常使用与等待有关的某个内核数据结构的地址。
@@ -147,6 +259,57 @@ sleep 先取得 `p->lock`。此时将要睡眠的进程同时持有进程锁和�
 有时多个进程睡在同一 channel 上，例如多个进程读取同一管道。一次 wakeup 会唤醒所有这些进程。其中一个先运行并取得传给 sleep 的锁，然后读走管道中等待的数据。其他进程醒来后发现已经没有数据可读。对它们而言，这次唤醒是“虚假的”（spurious），必须再次睡眠。因此，sleep 总应放在重新检查条件的循环中。
 
 两个不相关的 sleep/wakeup 用途若偶然选中了同一个 channel，也不会因此破坏正确性：它们会遭遇额外唤醒，但上述循环能够容忍这种情况。sleep/wakeup 的吸引力在于它轻量，不必专门创建对象充当睡眠通道；同时提供间接层，让调用者不必知道自己正在与哪一个具体进程交互。
+
+### 编者精读 · 把指定的两个源文件叠起来看
+
+先读 [`proc.c:548–605`](https://github.com/mit-pdos/xv6-riscv/blob/e23d53f27f6e187732a92a2b4705639d1c260f05/kernel/proc.c#L548-L605)：`sleep` 在调用 `sched` 前写入 channel 与状态，**返回后**才清 channel。`wakeup` 匹配 `SLEEPING` 和 channel 两个条件，不能把“.chan 还等于这个地址”单独当作正在睡眠的证据。一名已变为 RUNNABLE、尚未被调度的进程，`chan` 就可能还没清零。
+
+再读 [`sleeplock.c`](https://github.com/mit-pdos/xv6-riscv/blob/e23d53f27f6e187732a92a2b4705639d1c260f05/kernel/sleeplock.c)。把教材的 `s->count` 换成“资源是否空闲”，会得到类似二值信号量的行为，但这里另有持有者身份，不能把接口当成可任意 V 的普通计数器。以下是**源码释读，不是原书另一个小节**。
+
+| 位置 | 真正读写的状态 | 离开函数时的保证 |
+|---|---|---|
+| `initsleeplock` | 初始化内部锁、名称，清 `locked` 和 `pid` | 初始空闲 |
+| `acquiresleep` | 在 `lk->lk` 内循环查 `locked`；忙时 `sleep(lk, &lk->lk)` | `locked=1`、记录当前 PID，但不再持内部自旋锁 |
+| `releasesleep` | 在内部锁下清两项，调用 `wakeup(lk)` | 没有指定下一任，其他线程可以竞争 |
+| `holdingsleep` | 在内部锁下同时检查 `locked` 与当前 PID | 回答调用者是否持有；不是替调用者取得锁 |
+
+<form class="rag-reel" id="two-kinds-of-lock" tabindex="-1" aria-labelledby="two-kinds-of-lock-title">
+<div class="rag-toolbar">
+<strong id="two-kinds-of-lock-title">既然 B 能取得自旋锁，为什么还说 A 拥有睡眠锁？</strong>
+<button type="reset" class="btn">全图</button>
+<div class="rag-controls">
+<div class="rag-initial"><button type="button" disabled>上一步</button><label class="rag-action rag-start"><input type="radio" name="seek" value="start" />播放</label><label><input type="radio" name="seek" value="hold-1" />下一步</label></div>
+<div class="rag-keys" style="--at:0s"><button type="button" disabled>上一步</button><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-1" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-1" />继续</label><label><input type="radio" name="seek" value="hold-2" />下一步</label></div>
+<div class="rag-keys" style="--at:5s"><label><input type="radio" name="seek" value="hold-1" />上一步</label><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-2" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-2" />继续</label><label><input type="radio" name="seek" value="hold-3" />下一步</label></div>
+<div class="rag-keys" style="--at:10s"><label><input type="radio" name="seek" value="hold-2" />上一步</label><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-3" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-3" />继续</label><label><input type="radio" name="seek" value="hold-4" />下一步</label></div>
+<div class="rag-keys" style="--at:15s"><label><input type="radio" name="seek" value="hold-3" />上一步</label><label class="rag-action rag-again"><input type="radio" name="seek" value="again" />重播</label><label class="rag-action rag-repeat"><input type="radio" name="seek" value="repeat" />重播</label><button type="button" disabled>下一步</button></div>
+</div>
+</div>
+<div class="rag-frames">
+<div class="rag-overview">
+<figure class="diagram" id="two-kinds-of-lock-full" title="全图 · 看箭头指向哪个字段"><img src="assets/diagrams/two-kinds-of-lock.svg" width="480" height="360" alt="上层箭头表示资源归属，橙色表示谁正在改或查标记。A 持有资源时，B 也可能暂时拿到内部锁。" /></figure>
+<p><strong>看箭头指向哪个字段</strong>上层箭头表示资源归属，橙色表示谁正在改或查标记。A 持有资源时，B 也可能暂时拿到内部锁。</p>
+</div>
+<div class="rag-step" style="--at:0s">
+<figure class="diagram" id="two-kinds-of-lock-1" title="1 / 4　取得资源"><img src="assets/diagrams/two-kinds-of-lock-1.svg" width="480" height="360" alt="A 先拿内部锁，发现空闲，令 locked 为 1 并记录 PID。此时两层都和 A 有关。" /></figure>
+<p><strong>取得资源</strong>A 先拿内部锁，发现空闲，令 locked 为 1 并记录 PID。此时两层都和 A 有关。</p>
+</div>
+<div class="rag-step" style="--at:5s">
+<figure class="diagram" id="two-kinds-of-lock-2" title="2 / 4　A 做长操作，B 等"><img src="assets/diagrams/two-kinds-of-lock-2.svg" width="480" height="360" alt="A 离开短临界区。B 拿内部锁发现忙，进入 sleep，交出内部锁；逻辑资源仍归 A。" /></figure>
+<p><strong>A 做长操作，B 等</strong>A 离开短临界区。B 拿内部锁发现忙，进入 sleep，交出内部锁；逻辑资源仍归 A。</p>
+</div>
+<div class="rag-step" style="--at:10s">
+<figure class="diagram" id="two-kinds-of-lock-3" title="3 / 4　释放不是直接过户"><img src="assets/diagrams/two-kinds-of-lock-3.svg" width="480" height="360" alt="A 再拿内部锁，清除 locked 与 PID，调用 wakeup。B 有了竞争机会，但还不是持有者。" /></figure>
+<p><strong>释放不是直接过户</strong>A 再拿内部锁，清除 locked 与 PID，调用 wakeup。B 有了竞争机会，但还不是持有者。</p>
+</div>
+<div class="rag-step" style="--at:15s">
+<figure class="diagram" id="two-kinds-of-lock-4" title="4 / 4　一个可能的赢家"><img src="assets/diagrams/two-kinds-of-lock-4.svg" width="480" height="360" alt="若 B 先重获内部锁且仍见空闲，它才能登记自己。acquiresleep 在返回前释放内部自旋锁。" /></figure>
+<p><strong>一个可能的赢家</strong>若 B 先重获内部锁且仍见空闲，它才能登记自己。acquiresleep 在返回前释放内部自旋锁。</p>
+</div>
+</div>
+</form>
+
+**一个可判别的交错。** A 释放时 B 和 C 都在等，`wakeup(lk)` 可以让二者都就绪。如果 B 先取回内部锁、登记所有者再放锁，C 恢复后必须重新看 `locked`。删掉循环会让两人都从取得函数返回，最后只有一个 PID 留在结构里。反过来，`releasesleep` 的这版源码并不自行验证 PID；“由所有者释放”还依赖上层调用约定，不能从字段存在就推断所有误用都会被拒绝。
 
 ## §7.7 代码：管道
 
@@ -172,6 +335,50 @@ wakeup 找到睡在 `&pi->nwrite` 的进程，也就是刚才因缓冲区满而�
 管道为读者和写者使用两个不同的等待通道，分别对应 `nread` 和 `nwrite` 的地址。若碰巧有很多读者、写者等待同一管道，这能减少无关唤醒。两侧都在检查等待条件的循环里调用 sleep；当多个读者或写者被唤醒时，后续获得锁的进程可能发现可继续条件又不成立，于是再次睡眠。
 
 > 编者校订：原书这一段括号简写成 `pi->nread`、`pi->nwrite`；实际传递的是地址 `&pi->nread`、`&pi->nwrite`，不是随数据流变化的计数值。
+
+### 编者精读 · 读写计数为何不能只留下数组下标
+
+[固定 `pipe.c`](https://github.com/mit-pdos/xv6-riscv/blob/e23d53f27f6e187732a92a2b4705639d1c260f05/kernel/pipe.c#L12-L24) 的 `PIPESIZE` 是 512，两个计数是 `uint`。没有整数溢出时，设 $d=\text{nwrite}-\text{nread}$，合法状态满足 $0\le d\le512$。若只观察两个计数除以 512 的余数，就无法区分 $d=0$ 与 $d=512$。
+
+<form class="rag-reel" id="pipe-modulo" tabindex="-1" aria-labelledby="pipe-modulo-title">
+<div class="rag-toolbar">
+<strong id="pipe-modulo-title">按 512 取模后读写位置相同，能直接报告 EOF 吗？</strong>
+<button type="reset" class="btn">全图</button>
+<div class="rag-controls">
+<div class="rag-initial"><button type="button" disabled>上一步</button><label class="rag-action rag-start"><input type="radio" name="seek" value="start" />播放</label><label><input type="radio" name="seek" value="hold-1" />下一步</label></div>
+<div class="rag-keys" style="--at:0s"><button type="button" disabled>上一步</button><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-1" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-1" />继续</label><label><input type="radio" name="seek" value="hold-2" />下一步</label></div>
+<div class="rag-keys" style="--at:5s"><label><input type="radio" name="seek" value="hold-1" />上一步</label><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-2" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-2" />继续</label><label><input type="radio" name="seek" value="hold-3" />下一步</label></div>
+<div class="rag-keys" style="--at:10s"><label><input type="radio" name="seek" value="hold-2" />上一步</label><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-3" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-3" />继续</label><label><input type="radio" name="seek" value="hold-4" />下一步</label></div>
+<div class="rag-keys" style="--at:15s"><label><input type="radio" name="seek" value="hold-3" />上一步</label><label class="rag-action rag-again"><input type="radio" name="seek" value="again" />重播</label><label class="rag-action rag-repeat"><input type="radio" name="seek" value="repeat" />重播</label><button type="button" disabled>下一步</button></div>
+</div>
+</div>
+<div class="rag-frames">
+<div class="rag-overview">
+<figure class="diagram" id="pipe-modulo-full" title="全图 · 看圆环，也看计数器"><img src="assets/diagrams/pipe-modulo.svg" width="480" height="360" alt="右侧保留累计值和槽号。满与空都可能让读写槽号重合，取模丢掉了差了几圈的信息。" /></figure>
+<p><strong>看圆环，也看计数器</strong>右侧保留累计值和槽号。满与空都可能让读写槽号重合，取模丢掉了差了几圈的信息。</p>
+</div>
+<div class="rag-step" style="--at:0s">
+<figure class="diagram" id="pipe-modulo-1" title="1 / 4　先放空"><img src="assets/diagrams/pipe-modulo-1.svg" width="480" height="360" alt="假设已经读写过 510 个字节，读写计数相等。仍有写端时，空只是要等，不是 EOF。" /></figure>
+<p><strong>先放空</strong>假设已经读写过 510 个字节，读写计数相等。仍有写端时，空只是要等，不是 EOF。</p>
+</div>
+<div class="rag-step" style="--at:5s">
+<figure class="diagram" id="pipe-modulo-2" title="2 / 4　跨越数组末尾"><img src="assets/diagrams/pipe-modulo-2.svg" width="480" height="360" alt="接着写入三个字节，累计 nwrite 是 513。第三个字节落到槽 0，下次写的位置变成 1。" /></figure>
+<p><strong>跨越数组末尾</strong>接着写入三个字节，累计 nwrite 是 513。第三个字节落到槽 0，下次写的位置变成 1。</p>
+</div>
+<div class="rag-step" style="--at:10s">
+<figure class="diagram" id="pipe-modulo-3" title="3 / 4　再补 509 个字节"><img src="assets/diagrams/pipe-modulo-3.svg" width="480" height="360" alt="nwrite 到 1022，指向的槽又是 510。但差值已到 512，写者现在要等待空间。" /></figure>
+<p><strong>再补 509 个字节</strong>nwrite 到 1022，指向的槽又是 510。但差值已到 512，写者现在要等待空间。</p>
+</div>
+<div class="rag-step" style="--at:15s">
+<figure class="diagram" id="pipe-modulo-4" title="4 / 4　读者腾出一个槽"><img src="assets/diagrams/pipe-modulo-4.svg" width="480" height="360" alt="nread 增至 511，剩余 511 字节。读者离开前通知等待 nwrite 的写者，后者仍需重查条件。" /></figure>
+<p><strong>读者腾出一个槽</strong>nread 增至 511，剩余 511 字节。读者离开前通知等待 nwrite 的写者，后者仍需重查条件。</p>
+</div>
+</div>
+</form>
+
+若把上例继续推到 32 位无符号回绕，取 `nread = 0xfffffffe`、`nwrite = 1`，按无符号差是 3，槽号分别是 510 和 1。这里模 $2^{32}$ 的差能描述占用量，是因为真实积压始终至多 512；而 512 整除 $2^{32}$，所以底层计数绕回时槽号也接得上。若换容量，不能不加证明地照搬。
+
+还要对照 [`pipeclose/pipewrite/piperead`](https://github.com/mit-pdos/xv6-riscv/blob/e23d53f27f6e187732a92a2b4705639d1c260f05/kernel/pipe.c#L58-L129) 的分支：写端关闭通知 `&pi->nread`，使空管道的读者得以发现 EOF；读端关闭通知 `&pi->nwrite`，使原本因满而阻塞的写者有机会报错。这一版的读端先推进 `nread` 再调用 `copyout`，复制失败会提前跳出；原书正常路径里“实际读出的字节数”不能无条件外推到这种错误路径。
 
 ## §7.8 代码：wait、exit 与 kill
 
@@ -211,6 +418,16 @@ exit 允许进程结束自己，kill 则允许一个进程请求另一个结束�
 
 有些睡眠循环不检查 killed，因为系统调用正在进行一个整体应当完成的多步骤操作。Virtio 驱动就是例子：一次磁盘操作可能属于一组写入，全部完成后才能让文件系统保持正确。等待磁盘 I/O 时被 kill 的进程，不会在中间直接退出；它会完成当前系统调用，随后由 usertrap 观察终止标志。
 
+### 编者精读 · 退出状态写回失败，孩子去了哪里？
+
+围绕原书 76–77 页，按 [`proc.c:333–445`](https://github.com/mit-pdos/xv6-riscv/blob/e23d53f27f6e187732a92a2b4705639d1c260f05/kernel/proc.c#L333-L445) 顺序重排同一次退出。设孩子 PID 为 21、退出状态为 7，父只有这一个孩子，先给 `wait` 一个需要写回但不可用的非零地址。
+
+1. 子已 `ZOMBIE`，`xstate=7`；父取得两锁后保存 PID。父此刻并未取得一个可重用的新槽。
+2. `copyout` 失败，代码释放子锁、父锁，返回 −1；`freeproc` 还没调用。此时没有必要再发一次“孩子退出”的通知。
+3. 若父随后以有效地址再次 `wait`，仍能在扫描中读出状态 7、收回同一孩子并返回 21。若改传零，则不要求复制状态。两条路径都不依赖新的 wakeup。
+
+这把教材的“僵尸保存事实”和“条件锁不丢唤醒”分成了两条可独立检查的性质。前者即使没有任何睡眠也有意义；后者解决的是已经决定要等的人能否再次参与检查。课堂顺序问题见 [69:00](#/c/mit-6.s081-2020/lec/lec13?v=draft&section=t4140)。
+
 ## §7.9 真实世界
 
 xv6 的调度器采用简单策略，让各进程轮流运行，称为**轮转调度**（round robin）。真实操作系统采用更复杂的策略，例如给进程设置优先级：可运行的高优先级进程会优先于可运行的低优先级进程被选中。
@@ -238,6 +455,10 @@ xv6 的 kill 支持也不完全令人满意。有些 sleep 循环可能应该检
 这可能很晚，例如 virtio 驱动返回目标所等磁盘块时；甚至永远不发生，例如进程等待控制台输入，但用户一直不打字。
 
 真实操作系统还会用显式空闲链表，在常数时间找到可用 proc 结构，而不是像 xv6 的 allocproc 那样做线性扫描。xv6 选择后者是为了简单。
+
+### 编者精读 · 习题 4 与 5 的分界
+
+[进程终止请求](https://github.com/mit-pdos/xv6-riscv/blob/e23d53f27f6e187732a92a2b4705639d1c260f05/kernel/proc.c#L611-L632)只持进程锁，并不和具体的控制台、管道共用条件锁。习题 4 的反例发生在“最后一次看见 killed 为假”与“开始保护睡眠登记”之间。习题 5 则要处理已经提交的资源：[`virtio_disk_rw`](https://github.com/mit-pdos/xv6-riscv/blob/e23d53f27f6e187732a92a2b4705639d1c260f05/kernel/virtio_disk.c#L226-L274) 把缓冲区交给设备后，在 `b->disk == 1` 上循环；中断路径才清零并唤醒。即便能确保请求不会漏掉，也要另问：请求描述符和缓冲区还能由谁使用、何时可归还？这两个问题不能只靠一个更频繁的 `if` 同时回答。
 
 ## §7.10 习题
 
@@ -291,13 +512,13 @@ acquire(&p->lock);
 
 ## 阅读衔接
 
-第 7 章导言与 §7.1–7.4 的调度、上下文切换和 CPU/进程定位在[第 11 讲课程资料](#/c/mit-6.s081-2020/lec/lec11?v=materials)，这里从 §7.5 接续。课堂 UART 故障演示及问答见[本讲中文译稿](#/c/mit-6.s081-2020/lec/lec13?v=draft)；`sleeplock.c` 的额外源码阅读与机制自测见[课程笔记](#/c/mit-6.s081-2020/lec/lec13?v=notes)。
+第 7 章导言与 §7.1–7.4 的调度、上下文切换和 CPU/进程定位在[第 11 讲课程资料](#/c/mit-6.s081-2020/lec/lec11?v=materials)，这里从 §7.5 接续。课堂 UART 见[18:00 教学驱动](#/c/mit-6.s081-2020/lec/lec13?v=draft&section=t1080)，锁序与调度器的关系见[课程笔记](#/c/mit-6.s081-2020/lec/lec13?v=notes)。
 
 ## 来源、版本、原页核验与许可
 
 - 作者：Russ Cox、Frans Kaashoek、Robert Morris（MIT）。[指定教材 PDF](https://pdos.csail.mit.edu/6.S081/2020/xv6/book-riscv-rev1.pdf)，2020-08-31 rev1，§7.5–7.10，印刷页与本地 PDF 页序 71–80。按六节顺序翻译；编者说明、纠错与版本提示已独立标注。
-- 本地共享原件 `sources/book-riscv-rev1.pdf`、`.txt` 只读复用。逐页渲染并实际查看 71–80 页，核对节界、代码、黄色高亮改动、脚注和全部习题。本范围没有编号图或表；代码示例全部保留，黄色高亮在代码注释中标明。第 71 页上方属于 §7.4 的文字不重复译入。
-- 固定 2020 源码提交：`e23d53f27f6e187732a92a2b4705639d1c260f05`。核对 `proc.c`、`pipe.c`、`trap.c` 与 `virtio_disk.c` 的相关路径，区分原书叙述、真实代码和新版本。没有运行教材习题或实验。
+- [课程表](https://pdos.csail.mit.edu/6.S081/2020/schedule.html) 10 月 21 日。原书页码、示例行号及脚注对照本地 `book-riscv-rev1`；本范围没有编号图表，代码示例保留，纸本高亮变化在注释中标明。第 71 页上方属于 §7.4。三组动画为编者据指定版本绘制。
+- 固定 2020 源码提交：`e23d53f27f6e187732a92a2b4705639d1c260f05`。核对指定的 `proc.c`、`sleeplock.c`，另对照 `pipe.c`、`trap.c` 与 `virtio_disk.c` 的相关路径，区分原书叙述、真实代码和新版本。没有运行教材习题或实验。
 - 教材书目中的信号量引用 [4] 指向 Dijkstra 的工作；这里保留原书引用编号，不声称另外读取了该论文。
 - 教材许可取自已存档的[官方教材仓库 LICENSE](https://github.com/mit-pdos/xv6-riscv-book/blob/xv6-riscv/LICENSE)。许可证版权年份为上游当前声明，不改写成教材发行年份；此许可不延伸到课程视频。
 

@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 360" width="480" height="360" role="img" aria-labelledby="name desc">
+<title id="name">全图 · 错误现场：拿着 5 查旧表</title><desc id="desc">第一轮孩子只继承管道 3、4。即使它的内核 fd 表完全正确，看到父亲的新整数也会让 read 在入口失败。</desc>
+<rect width="480" height="360" fill="#fff"/>
+<g font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',sans-serif" style="font-variant-numeric:tabular-nums">
+<text x="18" y="32.14" fill="#182f46" font-size="21" font-weight="690" text-anchor="start">子进程为什么拿到别人的 fd？</text>
+<text x="462" y="30.44" fill="#4f657a" font-size="16" font-weight="580" text-anchor="end">前两轮 · 自拟调度</text>
+<path d="M18 48 L462 48" stroke="#bdccda" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="85" y="75.44" fill="#4f657a" font-size="16" font-weight="580" text-anchor="middle">进程的 fd 表</text>
+<text x="372" y="75.44" fill="#4f657a" font-size="16" font-weight="580" text-anchor="middle">用户数组 fds</text>
+<text x="30" y="125.12" fill="#182f46" font-size="18" font-weight="580" text-anchor="middle">父</text>
+<rect x="53" y="100" width="31" height="38" rx="7" fill="#046e61" stroke="#046e61" stroke-width="1.6"/>
+<text x="68.5" y="124.78" fill="#ffffff" font-size="17" font-weight="630" text-anchor="middle">3</text>
+<rect x="88" y="100" width="31" height="38" rx="7" fill="#046e61" stroke="#046e61" stroke-width="1.6"/>
+<text x="103.5" y="124.78" fill="#ffffff" font-size="17" font-weight="630" text-anchor="middle">4</text>
+<rect x="123" y="100" width="31" height="38" rx="7" fill="#974a0b" stroke="#974a0b" stroke-width="1.6"/>
+<text x="138.5" y="124.78" fill="#ffffff" font-size="17" font-weight="630" text-anchor="middle">5</text>
+<rect x="158" y="100" width="31" height="38" rx="7" fill="#974a0b" stroke="#974a0b" stroke-width="1.6"/>
+<text x="173.5" y="124.78" fill="#ffffff" font-size="17" font-weight="630" text-anchor="middle">6</text>
+<text x="30" y="251.12" fill="#182f46" font-size="18" font-weight="580" text-anchor="middle">子</text>
+<rect x="53" y="226" width="31" height="38" rx="7" fill="#046e61" stroke="#046e61" stroke-width="1.6"/>
+<text x="68.5" y="250.78" fill="#ffffff" font-size="17" font-weight="630" text-anchor="middle">3</text>
+<rect x="88" y="226" width="31" height="38" rx="7" fill="#046e61" stroke="#046e61" stroke-width="1.6"/>
+<text x="103.5" y="250.78" fill="#ffffff" font-size="17" font-weight="630" text-anchor="middle">4</text>
+<rect x="300" y="151" width="149" height="62" rx="7" fill="#fce8ea" stroke="#a52e3e" stroke-width="1.6"/>
+<text x="374.5" y="177.12" fill="#a52e3e" font-size="18" font-weight="630" text-anchor="middle">同一页</text>
+<text x="374.5" y="199.12" fill="#a52e3e" font-size="18" font-weight="630" text-anchor="middle">[ 5, 6 ]</text>
+<path d="M195 119 L296 166" stroke="#974a0b" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M296 166 L287.013 166.49 L290.587 158.809 Z" stroke="#974a0b" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#974a0b"/>
+<path d="M296 198 L151 245" stroke="#a52e3e" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M151 245 L157.248 238.522 L159.86 246.581 Z" stroke="#a52e3e" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#a52e3e"/>
+<path d="M129 236 L147 254" stroke="#a52e3e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M129 254 L147 236" stroke="#a52e3e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="313" y="265.44" fill="#a52e3e" font-size="16" font-weight="580" text-anchor="middle">孩子没有 fd 5</text>
+<text x="333" y="115.44" fill="#974a0b" font-size="16" font-weight="580" text-anchor="middle">sys_pipe 写回</text>
+<rect x="15" y="306" width="450" height="41" rx="7" fill="#fce8ea" stroke="#a52e3e" stroke-width="1.6"/>
+<text x="240" y="332.62" fill="#a52e3e" font-size="18" font-weight="630" text-anchor="middle">fd 表没变，变的是孩子读到的整数</text>
+</g></svg>

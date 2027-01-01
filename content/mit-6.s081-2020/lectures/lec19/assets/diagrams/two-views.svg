@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 385" width="480" height="385" role="img" aria-labelledby="name desc">
+<title id="name">全图 · 同一对象可能有两个页号</title><desc id="desc">左边是重排后的应用视图，右边是宿主视图。应用要把结果放进 A；红叉指出直接照抄页号会选错对象。</desc>
+<rect width="480" height="385" fill="#fff"/>
+<g font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',sans-serif" style="font-variant-numeric:tabular-nums">
+<text x="18" y="32.14" fill="#182f46" font-size="21" font-weight="690" text-anchor="start">指针相同，对象相同吗？</text>
+<text x="462" y="30.44" fill="#4f657a" font-size="16" font-weight="580" text-anchor="end">示意页号</text>
+<path d="M18 48 L462 48" stroke="#bdccda" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="21" y="85.78" fill="#046e61" font-size="17" font-weight="580" text-anchor="start">进程内部 · GVA</text>
+<text x="459" y="85.78" fill="#205996" font-size="17" font-weight="580" text-anchor="end">Linux · HVA</text>
+<rect x="19" y="101" width="125" height="46" rx="7" fill="#046e61" stroke="#046e61" stroke-width="1.6"/>
+<text x="81.5" y="130.12" fill="#ffffff" font-size="18" font-weight="630" text-anchor="middle">页 4</text>
+<rect x="213" y="101" width="110" height="46" rx="7" fill="#e5f0ff" stroke="#205996" stroke-width="1.6"/>
+<text x="268" y="130.12" fill="#205996" font-size="18" font-weight="630" text-anchor="middle">页 4</text>
+<rect x="349" y="101" width="110" height="46" rx="7" fill="#e5f0ff" stroke="#205996" stroke-width="1.6"/>
+<text x="404" y="130.12" fill="#205996" font-size="18" font-weight="630" text-anchor="middle">页 8</text>
+<path d="M181 65 L181 211" stroke="#bdccda" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="6 5"/>
+<rect x="33" y="237" width="182" height="58" rx="7" fill="#046e61" stroke="#046e61" stroke-width="1.6"/>
+<text x="124" y="272.12" fill="#ffffff" font-size="18" font-weight="630" text-anchor="middle">缓冲区 A</text>
+<rect x="266" y="237" width="182" height="58" rx="7" fill="#fff0d9" stroke="#974a0b" stroke-width="1.6"/>
+<text x="357" y="272.12" fill="#974a0b" font-size="18" font-weight="630" text-anchor="middle">另一对象 B</text>
+<path d="M81 147 L81 178 L98 178 L98 237" stroke="#046e61" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M98 237 L93.7644 229.059 L102.236 229.059 Z" stroke="#046e61" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#046e61"/>
+<text x="41" y="202.44" fill="#046e61" font-size="16" font-weight="580" text-anchor="middle">EPT</text>
+<path d="M268 147 L335 237" stroke="#4f657a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="6 5"/>
+<path d="M335 237 L326.861 233.16 L333.656 228.101 Z" stroke="#4f657a" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#4f657a"/>
+<path d="M404 147 L404 190 L189 190 L189 237" stroke="#205996" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M189 237 L184.764 229.059 L193.236 229.059 Z" stroke="#205996" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#205996"/>
+<path d="M286 174 L308 196" stroke="#a52e3e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M286 196 L308 174" stroke="#a52e3e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<rect x="15" y="331" width="450" height="41" rx="7" fill="#eef3f8" stroke="#182f46" stroke-width="1.6"/>
+<text x="240" y="357.62" fill="#182f46" font-size="18" font-weight="630" text-anchor="middle">重排后 GVA 4 与 HVA 8 指同一对象 A</text>
+</g></svg>

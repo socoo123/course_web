@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 379" width="480" height="379" role="img" aria-labelledby="name desc">
+<title id="name">1 / 4　已有一个等待者</title><desc id="desc">父已在 wait 中睡下并切出。子完成可以自己做的清理，按父锁、子锁的顺序进入退出尾声。</desc>
+<rect width="480" height="379" fill="#fff"/>
+<g font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',sans-serif" style="font-variant-numeric:tabular-nums">
+<text x="18" y="32.14" fill="#182f46" font-size="21" font-weight="690" text-anchor="start">子进程先通知，再成为僵尸</text>
+<text x="462" y="30.44" fill="#4f657a" font-size="16" font-weight="580" text-anchor="end">2020 版</text>
+<path d="M18 48 L462 48" stroke="#bdccda" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="97" y="79.46" fill="#205996" font-size="19" font-weight="580" text-anchor="middle">父 · wait</text>
+<text x="361" y="79.46" fill="#046e61" font-size="19" font-weight="580" text-anchor="middle">子 · exit</text>
+<path d="M224 64 L224 298" stroke="#bdccda" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="6 5"/>
+<rect x="18" y="101" width="166" height="49" rx="7" fill="#e5f0ff" stroke="#205996" stroke-width="1.6"/>
+<text x="101" y="131.62" fill="#205996" font-size="18" font-weight="630" text-anchor="middle">SLEEPING</text>
+<rect x="275" y="101" width="179" height="49" rx="7" fill="#def6eb" stroke="#046e61" stroke-width="1.6"/>
+<text x="364.5" y="131.62" fill="#046e61" font-size="18" font-weight="630" text-anchor="middle">正在退出</text>
+<rect x="104" y="260" width="269" height="39" rx="7" fill="#eef3f8" stroke="#182f46" stroke-width="1.6"/>
+<text x="238.5" y="285.62" fill="#182f46" font-size="18" font-weight="630" text-anchor="middle">子持父锁、子锁</text>
+<path d="M361 153 L361 246" stroke="#046e61" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M361 246 L356.764 238.059 L365.236 238.059 Z" stroke="#046e61" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#046e61"/>
+<text x="277" y="209.44" fill="#046e61" font-size="16" font-weight="580" text-anchor="middle">准备通知</text>
+<rect x="15" y="325" width="450" height="41" rx="7" fill="#eef3f8" stroke="#182f46" stroke-width="1.6"/>
+<text x="240" y="351.62" fill="#182f46" font-size="18" font-weight="630" text-anchor="middle">父在自己的地址上等，当前不占父锁</text>
+</g></svg>

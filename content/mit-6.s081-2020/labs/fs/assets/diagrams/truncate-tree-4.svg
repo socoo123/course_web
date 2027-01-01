@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 365" width="500" height="365" role="img" aria-labelledby="name desc">
+<title id="name">4 / 4　最后处理根表</title><desc id="desc">子树共释放四块。还要清掉 inode 对它的入口，并与其余区域一起完成长度与 inode 的持久化更新。</desc>
+<rect width="500" height="365" fill="#fff"/>
+<g font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',sans-serif" style="font-variant-numeric:tabular-nums">
+<text x="18" y="32.14" fill="#182f46" font-size="21" font-weight="690" text-anchor="start">只画二级子树</text>
+<text x="482" y="30.44" fill="#4f657a" font-size="16" font-weight="580" text-anchor="end">文件共有 269 个内容块</text>
+<path d="M18 48 L482 48" stroke="#bdccda" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<rect x="187" y="70" width="126" height="36" rx="7" fill="#eef3f8" stroke="#182f46" stroke-width="1.6"/>
+<text x="250" y="93.78" fill="#182f46" font-size="17" font-weight="630" text-anchor="middle">槽 12 → 0</text>
+<rect x="187" y="125" width="126" height="36" rx="7" fill="#f1f5f8" stroke="#4f657a" stroke-width="1.6" stroke-dasharray="6 4"/>
+<text x="250" y="148.78" fill="#4f657a" font-size="17" font-weight="630" text-anchor="middle">根表 R</text>
+<path d="M313 136 L327 150" stroke="#a52e3e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M313 150 L327 136" stroke="#a52e3e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<rect x="187" y="183" width="126" height="36" rx="7" fill="#f1f5f8" stroke="#4f657a" stroke-width="1.6" stroke-dasharray="6 4"/>
+<text x="250" y="206.78" fill="#4f657a" font-size="17" font-weight="630" text-anchor="middle">子表 S</text>
+<path d="M313 194 L327 208" stroke="#a52e3e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M313 208 L327 194" stroke="#a52e3e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<rect x="76" y="249" width="126" height="36" rx="7" fill="#f1f5f8" stroke="#4f657a" stroke-width="1.6" stroke-dasharray="6 4"/>
+<text x="139" y="272.78" fill="#4f657a" font-size="17" font-weight="630" text-anchor="middle">数据 267</text>
+<path d="M202 260 L216 274" stroke="#a52e3e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M202 274 L216 260" stroke="#a52e3e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<rect x="298" y="249" width="126" height="36" rx="7" fill="#f1f5f8" stroke="#4f657a" stroke-width="1.6" stroke-dasharray="6 4"/>
+<text x="361" y="272.78" fill="#4f657a" font-size="17" font-weight="630" text-anchor="middle">数据 268</text>
+<path d="M424 260 L438 274" stroke="#a52e3e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M424 274 L438 260" stroke="#a52e3e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="100" y="130.44" fill="#4f657a" font-size="16" font-weight="580" text-anchor="middle">回收位图</text>
+<rect x="31" y="149" width="30" height="34" rx="3" fill="#ffffff" stroke="#bdccda" stroke-width="1.6"/>
+<text x="46" y="171.78" fill="#4f657a" font-size="17" font-weight="580" text-anchor="middle">0</text>
+<rect x="66" y="149" width="30" height="34" rx="3" fill="#ffffff" stroke="#bdccda" stroke-width="1.6"/>
+<text x="81" y="171.78" fill="#4f657a" font-size="17" font-weight="580" text-anchor="middle">0</text>
+<rect x="101" y="149" width="30" height="34" rx="3" fill="#ffffff" stroke="#bdccda" stroke-width="1.6"/>
+<text x="116" y="171.78" fill="#4f657a" font-size="17" font-weight="580" text-anchor="middle">0</text>
+<rect x="136" y="149" width="30" height="34" rx="3" fill="#ffffff" stroke="#bdccda" stroke-width="1.6"/>
+<text x="151" y="171.78" fill="#4f657a" font-size="17" font-weight="580" text-anchor="middle">0</text>
+<text x="99" y="207.1" fill="#4f657a" font-size="15" font-weight="580" text-anchor="middle">1 表示占用</text>
+<rect x="15" y="311" width="470" height="41" rx="7" fill="#eef3f8" stroke="#182f46" stroke-width="1.6"/>
+<text x="250" y="337.62" fill="#182f46" font-size="18" font-weight="630" text-anchor="middle">根表也归还，清掉 inode 的入口</text>
+</g></svg>

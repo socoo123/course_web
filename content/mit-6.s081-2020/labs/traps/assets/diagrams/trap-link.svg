@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 360" width="480" height="360" role="img" aria-labelledby="name desc">
+<title id="name">全图 · 先分清去程和回程</title><desc id="desc">这里故意不用原题地址。t0 给出入口，ra 保存调用点的下一条地址；回程不会重做跳转。</desc>
+<rect width="480" height="360" fill="#fff"/>
+<g font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',sans-serif" style="font-variant-numeric:tabular-nums">
+<text x="18" y="32.14" fill="#182f46" font-size="21" font-weight="690" text-anchor="start">一次调用，两条路径</text>
+<text x="462" y="30.44" fill="#4f657a" font-size="16" font-weight="580" text-anchor="end">自拟地址 · RV64</text>
+<path d="M18 48 L462 48" stroke="#bdccda" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="118" y="80.12" fill="#205996" font-size="18" font-weight="580" text-anchor="middle">调用方</text>
+<text x="363" y="80.12" fill="#046e61" font-size="18" font-weight="580" text-anchor="middle">目标函数</text>
+<rect x="23" y="99" width="181" height="49" rx="7" fill="#e5f0ff" stroke="#205996" stroke-width="1.6"/>
+<text x="113.5" y="128.77" fill="#205996" font-size="15.5" font-weight="630" text-anchor="middle">0x184   jalr ra, 0(t0)</text>
+<rect x="23" y="207" width="181" height="49" rx="7" fill="#e5f0ff" stroke="#205996" stroke-width="1.6"/>
+<text x="113.5" y="237.62" fill="#205996" font-size="18" font-weight="630" text-anchor="middle">0x188   下一条</text>
+<rect x="281" y="99" width="174" height="49" rx="7" fill="#def6eb" stroke="#046e61" stroke-width="1.6"/>
+<text x="368" y="129.62" fill="#046e61" font-size="18" font-weight="630" text-anchor="middle">0x420   函数入口</text>
+<rect x="281" y="207" width="174" height="49" rx="7" fill="#def6eb" stroke="#046e61" stroke-width="1.6"/>
+<text x="368" y="237.62" fill="#046e61" font-size="18" font-weight="630" text-anchor="middle">0x43a   ret</text>
+<path d="M207 123 L277 123" stroke="#046e61" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M277 123 L269.059 127.236 L269.059 118.764 Z" stroke="#046e61" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#046e61"/>
+<path d="M368 151 L368 203" stroke="#046e61" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M368 203 L363.764 195.059 L372.236 195.059 Z" stroke="#046e61" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#046e61"/>
+<path d="M277 231 L207 231" stroke="#60419b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M207 231 L214.941 226.764 L214.941 235.236 Z" stroke="#60419b" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#60419b"/>
+<text x="238" y="286.12" fill="#60419b" font-size="18" font-weight="580" text-anchor="middle">去程看 t0，回程看 ra</text>
+<rect x="15" y="306" width="450" height="41" rx="7" fill="#eef3f8" stroke="#182f46" stroke-width="1.6"/>
+<text x="240" y="332.62" fill="#182f46" font-size="18" font-weight="630" text-anchor="middle">目标地址与返回地址不是同一个值</text>
+</g></svg>

@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 379" width="480" height="379" role="img" aria-labelledby="name desc">
+<title id="name">4 / 4　由父进程收尾</title><desc id="desc">调度器放开子锁，父取得它并检查。此例先写回状态 7，再清理子进程资源与槽位。</desc>
+<rect width="480" height="379" fill="#fff"/>
+<g font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',sans-serif" style="font-variant-numeric:tabular-nums">
+<text x="18" y="32.14" fill="#182f46" font-size="21" font-weight="690" text-anchor="start">子进程先通知，再成为僵尸</text>
+<text x="462" y="30.44" fill="#4f657a" font-size="16" font-weight="580" text-anchor="end">2020 版</text>
+<path d="M18 48 L462 48" stroke="#bdccda" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="97" y="79.46" fill="#205996" font-size="19" font-weight="580" text-anchor="middle">父 · wait</text>
+<text x="361" y="79.46" fill="#046e61" font-size="19" font-weight="580" text-anchor="middle">子 · exit</text>
+<path d="M224 64 L224 298" stroke="#bdccda" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="6 5"/>
+<rect x="18" y="101" width="166" height="49" rx="7" fill="#e5f0ff" stroke="#205996" stroke-width="1.6"/>
+<text x="101" y="131.62" fill="#205996" font-size="18" font-weight="630" text-anchor="middle">回收成功</text>
+<rect x="275" y="101" width="179" height="49" rx="7" fill="#def6eb" stroke="#046e61" stroke-width="1.6"/>
+<text x="364.5" y="131.62" fill="#046e61" font-size="18" font-weight="630" text-anchor="middle">UNUSED</text>
+<rect x="104" y="260" width="269" height="39" rx="7" fill="#eef3f8" stroke="#182f46" stroke-width="1.6"/>
+<text x="238.5" y="285.62" fill="#182f46" font-size="18" font-weight="630" text-anchor="middle">归还进程槽</text>
+<rect x="286" y="182" width="150" height="46" rx="7" fill="#def6eb" stroke="#046e61" stroke-width="1.6"/>
+<text x="361" y="211.12" fill="#046e61" font-size="18" font-weight="630" text-anchor="middle">槽位可复用</text>
+<rect x="17" y="182" width="169" height="46" rx="7" fill="#e5f0ff" stroke="#205996" stroke-width="1.6"/>
+<text x="101.5" y="211.12" fill="#205996" font-size="18" font-weight="630" text-anchor="middle">状态 = 7</text>
+<path d="M366 180 L366 153" stroke="#046e61" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M366 153 L370.236 160.941 L361.764 160.941 Z" stroke="#046e61" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#046e61"/>
+<path d="M100 179 L100 154" stroke="#205996" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M100 154 L104.236 161.941 L95.7644 161.941 Z" stroke="#205996" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#205996"/>
+<rect x="15" y="325" width="450" height="41" rx="7" fill="#eef3f8" stroke="#182f46" stroke-width="1.6"/>
+<text x="240" y="351.62" fill="#182f46" font-size="18" font-weight="630" text-anchor="middle">复制状态成功后 freeproc，父得到 PID</text>
+</g></svg>

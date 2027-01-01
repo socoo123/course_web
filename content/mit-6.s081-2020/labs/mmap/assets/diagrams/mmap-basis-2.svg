@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 360" width="480" height="360" role="img" aria-labelledby="name desc">
+<title id="name">2 / 5　打乱访问顺序</title><desc id="desc">先访问 D。内核应直接定位文件偏移 12288，不需要先读前三页，也不能依赖普通读写游标。</desc>
+<rect width="480" height="360" fill="#fff"/>
+<g font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',sans-serif" style="font-variant-numeric:tabular-nums">
+<text x="18" y="32.14" fill="#182f46" font-size="21" font-weight="690" text-anchor="start">先读最后一页</text>
+<text x="462" y="30.44" fill="#4f657a" font-size="16" font-weight="580" text-anchor="end">四页练习</text>
+<path d="M18 48 L462 48" stroke="#bdccda" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="20" y="77.44" fill="#4f657a" font-size="16" font-weight="580" text-anchor="start">文件偏移</text>
+<rect x="30" y="89" width="99" height="42" rx="7" fill="#def6eb" stroke="#046e61" stroke-width="1.6"/>
+<text x="79.5" y="115.78" fill="#046e61" font-size="17" font-weight="630" text-anchor="middle">A · 0</text>
+<path d="M79 135 L79 196" stroke="#205996" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="6 5"/>
+<path d="M79 196 L74.7644 188.059 L83.2356 188.059 Z" stroke="#205996" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#205996"/>
+<rect x="30" y="201" width="99" height="45" rx="7" fill="#e5f0ff" stroke="#205996" stroke-width="1.6" stroke-dasharray="6 4"/>
+<text x="79.5" y="229.28" fill="#205996" font-size="17" font-weight="630" text-anchor="middle">未驻留</text>
+<text x="79" y="270.44" fill="#182f46" font-size="16" font-weight="580" text-anchor="middle">0x40000</text>
+<rect x="136" y="89" width="99" height="42" rx="7" fill="#def6eb" stroke="#046e61" stroke-width="1.6"/>
+<text x="185.5" y="115.78" fill="#046e61" font-size="17" font-weight="630" text-anchor="middle">B · 4096</text>
+<path d="M185 135 L185 196" stroke="#205996" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="6 5"/>
+<path d="M185 196 L180.764 188.059 L189.236 188.059 Z" stroke="#205996" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#205996"/>
+<rect x="136" y="201" width="99" height="45" rx="7" fill="#e5f0ff" stroke="#205996" stroke-width="1.6" stroke-dasharray="6 4"/>
+<text x="185.5" y="229.28" fill="#205996" font-size="17" font-weight="630" text-anchor="middle">未驻留</text>
+<text x="185" y="270.44" fill="#182f46" font-size="16" font-weight="580" text-anchor="middle">0x41000</text>
+<rect x="242" y="89" width="99" height="42" rx="7" fill="#def6eb" stroke="#046e61" stroke-width="1.6"/>
+<text x="291.5" y="115.78" fill="#046e61" font-size="17" font-weight="630" text-anchor="middle">C · 8192</text>
+<path d="M291 135 L291 196" stroke="#205996" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="6 5"/>
+<path d="M291 196 L286.764 188.059 L295.236 188.059 Z" stroke="#205996" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#205996"/>
+<rect x="242" y="201" width="99" height="45" rx="7" fill="#e5f0ff" stroke="#205996" stroke-width="1.6" stroke-dasharray="6 4"/>
+<text x="291.5" y="229.28" fill="#205996" font-size="17" font-weight="630" text-anchor="middle">未驻留</text>
+<text x="291" y="270.44" fill="#182f46" font-size="16" font-weight="580" text-anchor="middle">0x42000</text>
+<rect x="348" y="89" width="99" height="42" rx="7" fill="#def6eb" stroke="#046e61" stroke-width="1.6"/>
+<text x="397.5" y="115.78" fill="#046e61" font-size="17" font-weight="630" text-anchor="middle">D · 12288</text>
+<path d="M397 135 L397 196" stroke="#046e61" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M397 196 L392.764 188.059 L401.236 188.059 Z" stroke="#046e61" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#046e61"/>
+<rect x="348" y="201" width="99" height="45" rx="7" fill="#046e61" stroke="#046e61" stroke-width="1.6"/>
+<text x="397.5" y="229.28" fill="#ffffff" font-size="17" font-weight="630" text-anchor="middle">D</text>
+<text x="397" y="270.44" fill="#182f46" font-size="16" font-weight="580" text-anchor="middle">0x43000</text>
+<path d="M30 288 L447 288" stroke="#205996" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M30 281 L30 292" stroke="#205996" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M447 281 L447 292" stroke="#205996" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<rect x="15" y="306" width="450" height="41" rx="7" fill="#eef3f8" stroke="#182f46" stroke-width="1.6"/>
+<text x="240" y="332.62" fill="#182f46" font-size="18" font-weight="630" text-anchor="middle">D 从偏移 12288 装入，与游标无关</text>
+</g></svg>

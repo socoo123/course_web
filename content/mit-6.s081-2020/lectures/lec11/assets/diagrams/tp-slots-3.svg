@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 514 390" width="514" height="390" role="img" aria-labelledby="name desc">
+<title id="name">3 / 4　再恢复内核身份</title><desc id="desc">从偏移 32 取出 0 到 tp。此后内核能够经 mycpu 找到 cpus[0]。用户的 U 仍在另一格。</desc>
+<rect width="514" height="390" fill="#fff"/>
+<g font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',sans-serif" style="font-variant-numeric:tabular-nums">
+<text x="18" y="32.14" fill="#182f46" font-size="21" font-weight="690" text-anchor="start">同名寄存器，两种身份</text>
+<text x="496" y="30.44" fill="#4f657a" font-size="16" font-weight="580" text-anchor="end">trapframe 内的字节偏移</text>
+<path d="M18 48 L496 48" stroke="#bdccda" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="254" y="84.12" fill="#182f46" font-size="18" font-weight="580" text-anchor="middle">P 的 trapframe</text>
+<rect x="24" y="100" width="211" height="64" rx="7" fill="#e5f0ff" stroke="#205996" stroke-width="1.6"/>
+<text x="129.5" y="127.28" fill="#205996" font-size="17" font-weight="630" text-anchor="middle">+32 · kernel_hartid</text>
+<text x="129.5" y="148.28" fill="#205996" font-size="17" font-weight="630" text-anchor="middle">0</text>
+<rect x="279" y="100" width="211" height="64" rx="7" fill="#046e61" stroke="#046e61" stroke-width="1.6"/>
+<text x="384.5" y="127.28" fill="#ffffff" font-size="17" font-weight="630" text-anchor="middle">+64 · 用户 tp</text>
+<text x="384.5" y="148.28" fill="#ffffff" font-size="17" font-weight="630" text-anchor="middle">U</text>
+<rect x="153" y="233" width="208" height="53" rx="7" fill="#60419b" stroke="#60419b" stroke-width="1.6"/>
+<text x="257" y="265.62" fill="#ffffff" font-size="18" font-weight="630" text-anchor="middle">硬件 tp = 0</text>
+<path d="M330 231 L330 203 L385 203 L385 167" stroke="#046e61" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M385 167 L389.236 174.941 L380.764 174.941 Z" stroke="#046e61" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#046e61"/>
+<path d="M131 165 L131 203 L190 203 L190 230" stroke="#205996" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M190 230 L185.764 222.059 L194.236 222.059 Z" stroke="#205996" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#205996"/>
+<text x="258" y="316.44" fill="#4f657a" font-size="16" font-weight="580" text-anchor="middle">内核现在由 tp 找到 cpus[0]</text>
+<rect x="15" y="336" width="484" height="41" rx="7" fill="#e5f0ff" stroke="#205996" stroke-width="1.6"/>
+<text x="257" y="362.62" fill="#205996" font-size="18" font-weight="630" text-anchor="middle">uservec：ld tp, 32(a0)</text>
+</g></svg>

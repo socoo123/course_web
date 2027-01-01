@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 380" width="480" height="380" role="img" aria-labelledby="name desc">
+<title id="name">全图 · 箭头分成两类</title><desc id="desc">左格数已持引用，右格表示谁能动内容。这里只追踪 A、B 两个普通使用者，没有其他固定请求。</desc>
+<rect width="480" height="380" fill="#fff"/>
+<g font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',sans-serif" style="font-variant-numeric:tabular-nums">
+<text x="18" y="32.14" fill="#182f46" font-size="21" font-weight="690" text-anchor="start">同一 buf，三个时刻</text>
+<text x="462" y="30.44" fill="#4f657a" font-size="16" font-weight="580" text-anchor="end">不计额外 pin</text>
+<path d="M18 48 L462 48" stroke="#bdccda" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<rect x="13" y="69" width="145" height="43" rx="7" fill="#e5f0ff" stroke="#205996" stroke-width="1.6"/>
+<text x="85.5" y="96.62" fill="#205996" font-size="18" font-weight="630" text-anchor="middle">线程 A</text>
+<rect x="321" y="69" width="145" height="43" rx="7" fill="#def6eb" stroke="#046e61" stroke-width="1.6"/>
+<text x="393.5" y="96.62" fill="#046e61" font-size="18" font-weight="630" text-anchor="middle">线程 B</text>
+<rect x="111" y="160" width="256" height="127" rx="9" fill="#ffffff" stroke="#4f657a" stroke-width="1.6"/>
+<text x="239" y="187.12" fill="#182f46" font-size="18" font-weight="580" text-anchor="middle">设备 1 · 块 33</text>
+<rect x="122" y="207" width="104" height="62" rx="7" fill="#eef3f8" stroke="#182f46" stroke-width="1.6"/>
+<text x="174" y="233.28" fill="#182f46" font-size="17" font-weight="630" text-anchor="middle">refcnt</text>
+<text x="174" y="254.28" fill="#182f46" font-size="17" font-weight="630" text-anchor="middle">2</text>
+<rect x="244" y="207" width="111" height="62" rx="7" fill="#e5f0ff" stroke="#205996" stroke-width="1.6"/>
+<text x="299.5" y="233.28" fill="#205996" font-size="17" font-weight="630" text-anchor="middle">内容锁</text>
+<text x="299.5" y="254.28" fill="#205996" font-size="17" font-weight="630" text-anchor="middle">A</text>
+<path d="M54 113 L54 238 L121 238" stroke="#205996" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M121 238 L113.059 242.236 L113.059 233.764 Z" stroke="#205996" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#205996"/>
+<path d="M120 113 L120 134 L260 134 L260 157" stroke="#205996" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M260 157 L255.764 149.059 L264.236 149.059 Z" stroke="#205996" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#205996"/>
+<path d="M412 113 L412 300 L169 300 L169 271" stroke="#046e61" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M169 271 L173.236 278.941 L164.764 278.941 Z" stroke="#046e61" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#046e61"/>
+<path d="M387 116 L332 157" stroke="#a52e3e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="6 5"/>
+<path d="M332 157 L335.835 148.858 L340.898 155.65 Z" stroke="#a52e3e" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#a52e3e"/>
+<path d="M345 132 L361 148" stroke="#a52e3e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M345 148 L361 132" stroke="#a52e3e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<rect x="15" y="326" width="450" height="41" rx="7" fill="#eef3f8" stroke="#182f46" stroke-width="1.6"/>
+<text x="240" y="352.62" fill="#182f46" font-size="18" font-weight="630" text-anchor="middle">A 独占内容；B 已固定身份，尚未取得内容锁</text>
+</g></svg>

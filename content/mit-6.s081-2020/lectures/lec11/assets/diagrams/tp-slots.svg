@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 514 390" width="514" height="390" role="img" aria-labelledby="name desc">
+<title id="name">全图 · 按偏移读，不按名字猜</title><desc id="desc">用户程序的 tp 允许是任意 U，内核用 tp 快速找到本核。迁移以后要刷新的是偏移 32，不是把用户槽也改成新核号。</desc>
+<rect width="514" height="390" fill="#fff"/>
+<g font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',sans-serif" style="font-variant-numeric:tabular-nums">
+<text x="18" y="32.14" fill="#182f46" font-size="21" font-weight="690" text-anchor="start">同名寄存器，两种身份</text>
+<text x="496" y="30.44" fill="#4f657a" font-size="16" font-weight="580" text-anchor="end">trapframe 内的字节偏移</text>
+<path d="M18 48 L496 48" stroke="#bdccda" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="254" y="84.12" fill="#182f46" font-size="18" font-weight="580" text-anchor="middle">P 的 trapframe</text>
+<rect x="24" y="100" width="211" height="64" rx="7" fill="#205996" stroke="#205996" stroke-width="1.6"/>
+<text x="129.5" y="127.28" fill="#ffffff" font-size="17" font-weight="630" text-anchor="middle">+32 · kernel_hartid</text>
+<text x="129.5" y="148.28" fill="#ffffff" font-size="17" font-weight="630" text-anchor="middle">1</text>
+<rect x="279" y="100" width="211" height="64" rx="7" fill="#046e61" stroke="#046e61" stroke-width="1.6"/>
+<text x="384.5" y="127.28" fill="#ffffff" font-size="17" font-weight="630" text-anchor="middle">+64 · 用户 tp</text>
+<text x="384.5" y="148.28" fill="#ffffff" font-size="17" font-weight="630" text-anchor="middle">U</text>
+<rect x="153" y="233" width="208" height="53" rx="7" fill="#60419b" stroke="#60419b" stroke-width="1.6"/>
+<text x="257" y="265.62" fill="#ffffff" font-size="18" font-weight="630" text-anchor="middle">硬件 tp = 1</text>
+<path d="M190 231 L190 203 L131 203 L131 166" stroke="#205996" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M131 166 L135.236 173.941 L126.764 173.941 Z" stroke="#205996" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#205996"/>
+<path d="M385 165 L385 203 L330 203 L330 230" stroke="#046e61" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="6 5"/>
+<path d="M330 230 L325.764 222.059 L334.236 222.059 Z" stroke="#046e61" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#046e61"/>
+<text x="258" y="193.1" fill="#182f46" font-size="15" font-weight="580" text-anchor="middle">先写核号，再还用户值</text>
+<text x="258" y="316.44" fill="#4f657a" font-size="16" font-weight="580" text-anchor="middle">虚线表示接下来 userret 的恢复</text>
+<rect x="15" y="336" width="484" height="41" rx="7" fill="#e5f0ff" stroke="#205996" stroke-width="1.6"/>
+<text x="257" y="362.62" fill="#205996" font-size="18" font-weight="630" text-anchor="middle">数据在 trapframe，执行代码在 trampoline</text>
+</g></svg>

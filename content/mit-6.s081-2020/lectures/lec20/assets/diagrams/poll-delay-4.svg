@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 388" width="480" height="388" role="img" aria-labelledby="name desc">
+<title id="name">4 / 4　只扣确实包含的部分</title><desc id="desc">同一请求还有 582 减 574，即约 8 微秒的其他 GC 延迟。这不是该请求的全部非 GC 执行时间。</desc>
+<rect width="480" height="388" fill="#fff"/>
+<g font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',sans-serif" style="font-variant-numeric:tabular-nums">
+<text x="18" y="32.14" fill="#182f46" font-size="21" font-weight="690" text-anchor="start">最慢请求的 GC 延迟</text>
+<text x="462" y="30.44" fill="#4f657a" font-size="16" font-weight="580" text-anchor="end">论文 §8.5 · µs</text>
+<path d="M18 48 L462 48" stroke="#bdccda" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="19" y="82.78" fill="#182f46" font-size="17" font-weight="580" text-anchor="start">一次请求</text>
+<rect x="22" y="98" width="436" height="54" rx="4" fill="#e5f0ff" stroke="#205996" stroke-width="1.6"/>
+<rect x="23" y="99" width="430" height="52" rx="3" fill="#205996" stroke="#205996" stroke-width="1.6"/>
+<text x="236" y="131.12" fill="#ffffff" font-size="18" font-weight="580" text-anchor="middle">poll 内累计 574</text>
+<path d="M454 98 L454 72 L399 72" stroke="#974a0b" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M399 72 L406.941 67.7644 L406.941 76.2356 Z" stroke="#974a0b" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#974a0b"/>
+<text x="387" y="76.44" fill="#974a0b" font-size="16" font-weight="580" text-anchor="end">其余 8</text>
+<text x="38" y="186.78" fill="#60419b" font-size="17" font-weight="580" text-anchor="start">一次 poll 内，25 次分配参与收集</text>
+<rect x="25" y="205" width="13" height="34" rx="2" fill="#f1eaff" stroke="#60419b" stroke-width="1"/>
+<rect x="42.2" y="205" width="13" height="34" rx="2" fill="#f1eaff" stroke="#60419b" stroke-width="1"/>
+<rect x="59.4" y="205" width="13" height="34" rx="2" fill="#f1eaff" stroke="#60419b" stroke-width="1"/>
+<rect x="76.6" y="205" width="13" height="34" rx="2" fill="#f1eaff" stroke="#60419b" stroke-width="1"/>
+<rect x="93.8" y="205" width="13" height="34" rx="2" fill="#f1eaff" stroke="#60419b" stroke-width="1"/>
+<rect x="111" y="205" width="13" height="34" rx="2" fill="#f1eaff" stroke="#60419b" stroke-width="1"/>
+<rect x="128.2" y="205" width="13" height="34" rx="2" fill="#f1eaff" stroke="#60419b" stroke-width="1"/>
+<rect x="145.4" y="205" width="13" height="34" rx="2" fill="#f1eaff" stroke="#60419b" stroke-width="1"/>
+<rect x="162.6" y="205" width="13" height="34" rx="2" fill="#f1eaff" stroke="#60419b" stroke-width="1"/>
+<rect x="179.8" y="205" width="13" height="34" rx="2" fill="#f1eaff" stroke="#60419b" stroke-width="1"/>
+<rect x="197" y="205" width="13" height="34" rx="2" fill="#f1eaff" stroke="#60419b" stroke-width="1"/>
+<rect x="214.2" y="205" width="13" height="34" rx="2" fill="#f1eaff" stroke="#60419b" stroke-width="1"/>
+<rect x="231.4" y="205" width="13" height="34" rx="2" fill="#f1eaff" stroke="#60419b" stroke-width="1"/>
+<rect x="248.6" y="205" width="13" height="34" rx="2" fill="#f1eaff" stroke="#60419b" stroke-width="1"/>
+<rect x="265.8" y="205" width="13" height="34" rx="2" fill="#f1eaff" stroke="#60419b" stroke-width="1"/>
+<rect x="283" y="205" width="13" height="34" rx="2" fill="#f1eaff" stroke="#60419b" stroke-width="1"/>
+<rect x="300.2" y="205" width="13" height="34" rx="2" fill="#f1eaff" stroke="#60419b" stroke-width="1"/>
+<rect x="317.4" y="205" width="13" height="34" rx="2" fill="#f1eaff" stroke="#60419b" stroke-width="1"/>
+<rect x="334.6" y="205" width="13" height="34" rx="2" fill="#f1eaff" stroke="#60419b" stroke-width="1"/>
+<rect x="351.8" y="205" width="13" height="34" rx="2" fill="#f1eaff" stroke="#60419b" stroke-width="1"/>
+<rect x="369" y="205" width="13" height="34" rx="2" fill="#f1eaff" stroke="#60419b" stroke-width="1"/>
+<rect x="386.2" y="205" width="13" height="34" rx="2" fill="#f1eaff" stroke="#60419b" stroke-width="1"/>
+<rect x="403.4" y="205" width="13" height="34" rx="2" fill="#f1eaff" stroke="#60419b" stroke-width="1"/>
+<rect x="420.6" y="205" width="13" height="34" rx="2" fill="#f1eaff" stroke="#60419b" stroke-width="1"/>
+<rect x="437.8" y="205" width="13" height="34" rx="2" fill="#f1eaff" stroke="#60419b" stroke-width="1"/>
+<path d="M24 203 L24 152" stroke="#60419b" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="6 5"/>
+<path d="M450 203 L450 152" stroke="#60419b" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="6 5"/>
+<rect x="26" y="262" width="428" height="44" rx="7" fill="#def6eb" stroke="#046e61" stroke-width="1.6"/>
+<text x="240" y="290.12" fill="#046e61" font-size="18" font-weight="630" text-anchor="middle">请求累计 574 + 8 = 582</text>
+<rect x="15" y="334" width="450" height="41" rx="7" fill="#eef3f8" stroke="#182f46" stroke-width="1.6"/>
+<text x="240" y="360.62" fill="#182f46" font-size="18" font-weight="630" text-anchor="middle">582 减 574 得 8，不能再加一次 115</text>
+</g></svg>

@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 380" width="480" height="380" role="img" aria-labelledby="name desc">
+<title id="name">全图 · 沿仍然存在的边走</title><desc id="desc">只取普通文件 18，没有其他名字或临时引用。橙色是打开路径，蓝色是目录路径，它们有不同的寿命。</desc>
+<rect width="480" height="380" fill="#fff"/>
+<g font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',sans-serif" style="font-variant-numeric:tabular-nums">
+<text x="18" y="32.14" fill="#182f46" font-size="21" font-weight="690" text-anchor="start">名字和 fd 是两条路</text>
+<text x="462" y="30.44" fill="#4f657a" font-size="16" font-weight="580" text-anchor="end">普通文件 · 无其他持有者</text>
+<path d="M18 48 L462 48" stroke="#bdccda" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<rect x="276" y="134" width="177" height="95" rx="7" fill="#def6eb" stroke="#046e61" stroke-width="1.6"/>
+<text x="364.5" y="165.62" fill="#046e61" font-size="18" font-weight="630" text-anchor="middle">inode 18</text>
+<text x="364.5" y="187.62" fill="#046e61" font-size="18" font-weight="630" text-anchor="middle">nlink = 0</text>
+<text x="364.5" y="209.62" fill="#046e61" font-size="18" font-weight="630" text-anchor="middle">ref = 1</text>
+<rect x="19" y="74" width="94" height="42" rx="7" fill="#f1f5f8" stroke="#4f657a" stroke-width="1.6"/>
+<text x="66" y="100.78" fill="#4f657a" font-size="17" font-weight="630" text-anchor="middle">空目录项</text>
+<path d="M113 95 L252 95" stroke="#4f657a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="6 5"/>
+<path d="M181 87 L197 103" stroke="#a52e3e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M181 103 L197 87" stroke="#a52e3e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<rect x="114" y="176" width="129" height="69" rx="7" fill="#fff0d9" stroke="#974a0b" stroke-width="1.6"/>
+<text x="178.5" y="205.62" fill="#974a0b" font-size="18" font-weight="630" text-anchor="middle">打开对象</text>
+<text x="178.5" y="227.62" fill="#974a0b" font-size="18" font-weight="630" text-anchor="middle">ref = 2</text>
+<path d="M244 200 L275 200" stroke="#974a0b" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M275 200 L267.059 204.236 L267.059 195.764 Z" stroke="#974a0b" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#974a0b"/>
+<rect x="15" y="157" width="72" height="42" rx="7" fill="#fff0d9" stroke="#974a0b" stroke-width="1.6"/>
+<text x="51" y="184.12" fill="#974a0b" font-size="18" font-weight="630" text-anchor="middle">fd 3</text>
+<path d="M88 178 L112 197" stroke="#974a0b" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M112 197 L103.145 195.392 L108.403 188.75 Z" stroke="#974a0b" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#974a0b"/>
+<rect x="15" y="243" width="72" height="42" rx="7" fill="#fff0d9" stroke="#974a0b" stroke-width="1.6"/>
+<text x="51" y="270.12" fill="#974a0b" font-size="18" font-weight="630" text-anchor="middle">fd 4</text>
+<path d="M88 264 L112 227" stroke="#974a0b" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M112 227 L111.232 235.967 L104.125 231.357 Z" stroke="#974a0b" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#974a0b"/>
+<text x="354" y="273.78" fill="#046e61" font-size="17" font-weight="580" text-anchor="middle">同一份文件内容</text>
+<rect x="15" y="326" width="450" height="41" rx="7" fill="#eef3f8" stroke="#182f46" stroke-width="1.6"/>
+<text x="240" y="352.62" fill="#182f46" font-size="18" font-weight="630" text-anchor="middle">nlink 已经是 0，两个 fd 仍可用</text>
+</g></svg>

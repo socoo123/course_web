@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 363" width="500" height="363" role="img" aria-labelledby="name desc">
+<title id="name">1 / 4　起点不是零</title><desc id="desc">假设测试前 kmem 累计 800，bcache 累计 400。测量起点是 1200；默认只打印测试结束时那一份。</desc>
+<rect width="500" height="363" fill="#fff"/>
+<g font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',sans-serif" style="font-variant-numeric:tabular-nums">
+<text x="18" y="32.14" fill="#182f46" font-size="21" font-weight="690" text-anchor="start">读懂两次 ntas</text>
+<text x="482" y="30.44" fill="#4f657a" font-size="16" font-weight="580" text-anchor="end">自拟累计数</text>
+<path d="M18 48 L482 48" stroke="#bdccda" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="23" y="81.78" fill="#182f46" font-size="17" font-weight="580" text-anchor="start">测前 m</text>
+<text x="470" y="81.78" fill="#182f46" font-size="17" font-weight="580" text-anchor="end">测后 n</text>
+<path d="M55 105 L448 105" stroke="#bdccda" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<circle cx="55" cy="105" r="6" fill="#182f46" stroke="none" stroke-width="1.6"/>
+<circle cx="448" cy="105" r="6" fill="#182f46" stroke="none" stroke-width="1.6"/>
+<text x="55" y="159.46" fill="#205996" font-size="19" font-weight="580" text-anchor="middle">800</text>
+<text x="153" y="159.12" fill="#205996" font-size="18" font-weight="580" text-anchor="middle">kmem</text>
+<rect x="214" y="139" width="151" height="28" rx="3" fill="#f2f6fa" stroke="#bdccda" stroke-width="1.6"/>
+<text x="447" y="159.46" fill="#4f657a" font-size="19" font-weight="580" text-anchor="middle">—</text>
+<text x="55" y="221.46" fill="#046e61" font-size="19" font-weight="580" text-anchor="middle">400</text>
+<text x="153" y="221.12" fill="#046e61" font-size="18" font-weight="580" text-anchor="middle">bcache</text>
+<rect x="214" y="201" width="151" height="28" rx="3" fill="#f2f6fa" stroke="#bdccda" stroke-width="1.6"/>
+<text x="447" y="221.46" fill="#4f657a" font-size="19" font-weight="580" text-anchor="middle">—</text>
+<text x="55" y="280.46" fill="#182f46" font-size="19" font-weight="580" text-anchor="middle">1200</text>
+<text x="245" y="280.12" fill="#182f46" font-size="18" font-weight="580" text-anchor="middle">累计 tot</text>
+<text x="447" y="280.46" fill="#182f46" font-size="19" font-weight="580" text-anchor="middle">—</text>
+<rect x="15" y="309" width="470" height="41" rx="7" fill="#def6eb" stroke="#046e61" stroke-width="1.6"/>
+<text x="250" y="335.62" fill="#046e61" font-size="18" font-weight="630" text-anchor="middle">先记基线；不是从零开始</text>
+</g></svg>

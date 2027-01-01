@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 374" width="480" height="374" role="img" aria-labelledby="name desc">
+<title id="name">1 / 4　条件值来得慢</title><desc id="desc">地址已经在手里，但 valid 尚未返回。预测器可以先猜条件为真，这不代表它改写了程序的语义。</desc>
+<rect width="480" height="374" fill="#fff"/>
+<g font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',sans-serif" style="font-variant-numeric:tabular-nums">
+<text x="18" y="32.14" fill="#182f46" font-size="21" font-weight="690" text-anchor="start">条件还在路上</text>
+<text x="462" y="30.44" fill="#4f657a" font-size="16" font-weight="580" text-anchor="end">先后顺序从左到右</text>
+<path d="M18 48 L462 48" stroke="#bdccda" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<rect x="18" y="76" width="135" height="46" rx="7" fill="#205996" stroke="#205996" stroke-width="1.6"/>
+<text x="85.5" y="105.12" fill="#ffffff" font-size="18" font-weight="630" text-anchor="middle">取 valid</text>
+<path d="M155 99 L167 99" stroke="#4f657a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M167 99 L159.059 103.236 L159.059 94.7644 Z" stroke="#4f657a" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#4f657a"/>
+<rect x="172" y="76" width="135" height="46" rx="7" fill="#e5f0ff" stroke="#205996" stroke-width="1.6"/>
+<text x="239.5" y="105.12" fill="#205996" font-size="18" font-weight="630" text-anchor="middle">判断条件</text>
+<path d="M309 99 L321 99" stroke="#4f657a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M321 99 L313.059 103.236 L313.059 94.7644 Z" stroke="#4f657a" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#4f657a"/>
+<rect x="326" y="76" width="135" height="46" rx="7" fill="#f1eaff" stroke="#60419b" stroke-width="1.6"/>
+<text x="393.5" y="105.12" fill="#60419b" font-size="18" font-weight="630" text-anchor="middle">读对象</text>
+<rect x="18" y="159" width="135" height="44" rx="7" fill="#fff0d9" stroke="#974a0b" stroke-width="1.6"/>
+<text x="85.5" y="187.12" fill="#974a0b" font-size="18" font-weight="630" text-anchor="middle">还未返回</text>
+<rect x="172" y="159" width="135" height="44" rx="7" fill="#f1eaff" stroke="#60419b" stroke-width="1.6" stroke-dasharray="6 4"/>
+<text x="239.5" y="187.12" fill="#60419b" font-size="18" font-weight="630" text-anchor="middle">暂时猜真</text>
+<path d="M85 125 L85 154" stroke="#974a0b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="6 5"/>
+<path d="M239 154 L239 129" stroke="#60419b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="6 5"/>
+<path d="M239 129 L243.236 136.941 L234.764 136.941 Z" stroke="#60419b" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#60419b"/>
+<text x="236" y="282.78" fill="#182f46" font-size="17" font-weight="580" text-anchor="middle">还不能让这个异常改变程序控制流</text>
+<rect x="15" y="320" width="450" height="41" rx="7" fill="#eef3f8" stroke="#182f46" stroke-width="1.6"/>
+<text x="240" y="346.62" fill="#182f46" font-size="18" font-weight="630" text-anchor="middle">分支依赖条件，处理器未必停下来等</text>
+</g></svg>

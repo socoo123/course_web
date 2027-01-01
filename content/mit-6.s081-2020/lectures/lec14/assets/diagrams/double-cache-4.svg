@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 375" width="480" height="375" role="img" aria-labelledby="name desc">
+<title id="name">4 / 4　B 再写回</title><desc id="desc">B 的 19 虽然是新的，18 却还是旧的。观察块 33，A 的成果消失了。这说明唯一副本是同步前提。</desc>
+<rect width="480" height="375" fill="#fff"/>
+<g font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',sans-serif" style="font-variant-numeric:tabular-nums">
+<text x="18" y="32.14" fill="#182f46" font-size="21" font-weight="690" text-anchor="start">两把锁，两个旧副本</text>
+<text x="462" y="30.44" fill="#4f657a" font-size="16" font-weight="580" text-anchor="end">反例 · 整块写回</text>
+<path d="M18 48 L462 48" stroke="#bdccda" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="117" y="80.12" fill="#205996" font-size="18" font-weight="580" text-anchor="middle">副本 A</text>
+<rect x="14" y="97" width="101" height="41" rx="3" fill="#e5f0ff" stroke="#205996" stroke-width="1.6"/>
+<text x="64.5" y="123.28" fill="#205996" font-size="17" font-weight="580" text-anchor="middle">18 · 新</text>
+<rect x="117" y="97" width="101" height="41" rx="3" fill="#f1f5f8" stroke="#4f657a" stroke-width="1.6"/>
+<text x="167.5" y="123.28" fill="#4f657a" font-size="17" font-weight="580" text-anchor="middle">19 · 旧</text>
+<text x="363" y="80.12" fill="#046e61" font-size="18" font-weight="580" text-anchor="middle">副本 B</text>
+<rect x="260" y="97" width="101" height="41" rx="3" fill="#f1f5f8" stroke="#4f657a" stroke-width="1.6"/>
+<text x="310.5" y="123.28" fill="#4f657a" font-size="17" font-weight="580" text-anchor="middle">18 · 旧</text>
+<rect x="363" y="97" width="101" height="41" rx="3" fill="#def6eb" stroke="#046e61" stroke-width="1.6"/>
+<text x="413.5" y="123.28" fill="#046e61" font-size="17" font-weight="580" text-anchor="middle">19 · 新</text>
+<text x="240" y="228.12" fill="#182f46" font-size="18" font-weight="580" text-anchor="middle">块 33</text>
+<rect x="137" y="245" width="101" height="41" rx="3" fill="#f1f5f8" stroke="#4f657a" stroke-width="1.6"/>
+<text x="187.5" y="271.28" fill="#4f657a" font-size="17" font-weight="580" text-anchor="middle">18 · 旧</text>
+<rect x="240" y="245" width="101" height="41" rx="3" fill="#eef3f8" stroke="#182f46" stroke-width="1.6"/>
+<text x="290.5" y="271.28" fill="#182f46" font-size="17" font-weight="580" text-anchor="middle">19 · 新</text>
+<path d="M415 140 L415 266 L346 266" stroke="#046e61" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M346 266 L353.941 261.764 L353.941 270.236 Z" stroke="#046e61" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#046e61"/>
+<path d="M115 259 L129 273" stroke="#a52e3e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M115 273 L129 259" stroke="#a52e3e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<rect x="15" y="321" width="450" height="41" rx="7" fill="#eef3f8" stroke="#182f46" stroke-width="1.6"/>
+<text x="240" y="347.62" fill="#182f46" font-size="18" font-weight="630" text-anchor="middle">B 再写回整块，19 更新，18 却回退</text>
+</g></svg>

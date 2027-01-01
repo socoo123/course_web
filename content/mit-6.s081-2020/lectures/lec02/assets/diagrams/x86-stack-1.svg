@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 391" width="480" height="391" role="img" aria-labelledby="name desc">
+<title id="name">1 / 4　第一层调用</title><desc id="desc">从 0x7c00 往低地址挪四字节，0x7bfc 这一格才是第一个返回地址的位置。</desc>
+<rect width="480" height="391" fill="#fff"/>
+<g font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',sans-serif" style="font-variant-numeric:tabular-nums">
+<text x="18" y="32.14" fill="#182f46" font-size="21" font-weight="690" text-anchor="start">旧课件 · x86</text>
+<text x="462" y="30.44" fill="#4f657a" font-size="16" font-weight="580" text-anchor="end">每次压栈 4 B</text>
+<path d="M18 48 L462 48" stroke="#bdccda" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="30" y="86.44" fill="#4f657a" font-size="16" font-weight="580" text-anchor="start">0x7c00</text>
+<rect x="124" y="63" width="254" height="36" rx="7" fill="#f1f5f8" stroke="#4f657a" stroke-width="1.6"/>
+<text x="251" y="86.78" fill="#4f657a" font-size="17" font-weight="630" text-anchor="middle">起始位置，不是栈项</text>
+<text x="30" y="125.94" fill="#046e61" font-size="16" font-weight="580" text-anchor="start">0x7bfc</text>
+<rect x="124" y="103" width="254" height="35" rx="7" fill="#046e61" stroke="#046e61" stroke-width="1.6"/>
+<text x="251" y="126.28" fill="#ffffff" font-size="17" font-weight="630" text-anchor="middle">返回 bootasm.S</text>
+<text x="30" y="177.44" fill="#4f657a" font-size="16" font-weight="580" text-anchor="start">0x7bec</text>
+<rect x="124" y="142" width="254" height="60" rx="7" fill="#f1f5f8" stroke="#4f657a" stroke-width="1.6" stroke-dasharray="6 4"/>
+<text x="251" y="177.78" fill="#4f657a" font-size="17" font-weight="630" text-anchor="middle"> </text>
+<text x="30" y="246.44" fill="#4f657a" font-size="16" font-weight="580" text-anchor="start">0x7bd0</text>
+<rect x="124" y="206" width="254" height="70" rx="7" fill="#f1f5f8" stroke="#4f657a" stroke-width="1.6" stroke-dasharray="6 4"/>
+<text x="251" y="246.78" fill="#4f657a" font-size="17" font-weight="630" text-anchor="middle"> </text>
+<text x="30" y="302.94" fill="#4f657a" font-size="16" font-weight="580" text-anchor="start">0x7bcc</text>
+<rect x="124" y="280" width="254" height="35" rx="7" fill="#f1f5f8" stroke="#4f657a" stroke-width="1.6" stroke-dasharray="6 4"/>
+<text x="251" y="303.28" fill="#4f657a" font-size="17" font-weight="630" text-anchor="middle"> </text>
+<path d="M444 123 L384 123" stroke="#974a0b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M384 123 L391.941 118.764 L391.941 127.236 Z" stroke="#974a0b" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#974a0b"/>
+<text x="423" y="113.44" fill="#974a0b" font-size="16" font-weight="580" text-anchor="middle">esp</text>
+<rect x="15" y="337" width="450" height="41" rx="7" fill="#eef3f8" stroke="#182f46" stroke-width="1.6"/>
+<text x="240" y="363.62" fill="#182f46" font-size="18" font-weight="630" text-anchor="middle">call：0x7c00 − 4 = 0x7bfc</text>
+</g></svg>

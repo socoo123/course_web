@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 388" width="480" height="388" role="img" aria-labelledby="name desc">
+<title id="name">全图 · 上半图一直是真实用户态</title><desc id="desc">蓝色内核和绿色应用是 guest 的两个角色。两者之间没有直接的真实提权路径，底部 VMM 决定下一次返回地址。</desc>
+<rect width="480" height="388" fill="#fff"/>
+<g font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',sans-serif" style="font-variant-numeric:tabular-nums">
+<text x="18" y="32.14" fill="#182f46" font-size="21" font-weight="690" text-anchor="start">RISC-V 软件虚拟化</text>
+<text x="462" y="30.44" fill="#4f657a" font-size="16" font-weight="580" text-anchor="end">PC 为示例</text>
+<path d="M18 48 L462 48" stroke="#bdccda" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="19" y="77.78" fill="#4f657a" font-size="17" font-weight="580" text-anchor="start">真实 U 态</text>
+<text x="461" y="77.44" fill="#4f657a" font-size="16" font-weight="580" text-anchor="end">guest 的两个虚拟模式</text>
+<rect x="22" y="97" width="164" height="59" rx="7" fill="#e5f0ff" stroke="#205996" stroke-width="1.6"/>
+<text x="104" y="121.62" fill="#205996" font-size="18" font-weight="630" text-anchor="middle">虚拟 S 态</text>
+<text x="104" y="143.62" fill="#205996" font-size="18" font-weight="630" text-anchor="middle">入口 0x8000</text>
+<rect x="294" y="97" width="164" height="59" rx="7" fill="#def6eb" stroke="#046e61" stroke-width="1.6"/>
+<text x="376" y="121.62" fill="#046e61" font-size="18" font-weight="630" text-anchor="middle">虚拟 U 态</text>
+<text x="376" y="143.62" fill="#046e61" font-size="18" font-weight="630" text-anchor="middle">应用 0x4000</text>
+<path d="M16 210 L464 210" stroke="#bdccda" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="6 5"/>
+<text x="18" y="237.44" fill="#4f657a" font-size="16" font-weight="580" text-anchor="start">真实 S 态</text>
+<rect x="125" y="241" width="230" height="69" rx="7" fill="#f1eaff" stroke="#60419b" stroke-width="1.6"/>
+<text x="240" y="270.62" fill="#60419b" font-size="18" font-weight="630" text-anchor="middle">VMM</text>
+<text x="240" y="292.62" fill="#60419b" font-size="18" font-weight="630" text-anchor="middle">改变下一条真实 PC</text>
+<path d="M74 156 L74 192 L139 192 L139 241" stroke="#205996" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M139 241 L134.764 233.059 L143.236 233.059 Z" stroke="#205996" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#205996"/>
+<text x="44" y="183.44" fill="#205996" font-size="16" font-weight="580" text-anchor="middle">sret</text>
+<path d="M341 241 L341 156" stroke="#046e61" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M341 156 L345.236 163.941 L336.764 163.941 Z" stroke="#046e61" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#046e61"/>
+<text x="304" y="183.44" fill="#046e61" font-size="16" font-weight="580" text-anchor="middle">回应用</text>
+<path d="M416 156 L416 292 L355 292" stroke="#046e61" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M355 292 L362.941 287.764 L362.941 296.236 Z" stroke="#046e61" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#046e61"/>
+<text x="444" y="183.44" fill="#046e61" font-size="16" font-weight="580" text-anchor="middle">ecall</text>
+<path d="M184 241 L184 156" stroke="#205996" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M184 156 L188.236 163.941 L179.764 163.941 Z" stroke="#205996" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#205996"/>
+<text x="222" y="183.44" fill="#205996" font-size="16" font-weight="580" text-anchor="middle">进入口</text>
+<rect x="15" y="334" width="450" height="41" rx="7" fill="#eef3f8" stroke="#182f46" stroke-width="1.6"/>
+<text x="240" y="360.62" fill="#182f46" font-size="18" font-weight="630" text-anchor="middle">两次真实返回，都回到真实 U 态</text>
+</g></svg>

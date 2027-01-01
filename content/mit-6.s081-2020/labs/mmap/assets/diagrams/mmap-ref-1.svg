@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 360" width="480" height="360" role="img" aria-labelledby="name desc">
+<title id="name">1 / 5　先删文件名再映射</title><desc id="desc">父进程还持有 fd。虽然只有 p1 的第二页先被触碰，p1 和 p2 两条映射都要持有引用。</desc>
+<rect width="480" height="360" fill="#fff"/>
+<g font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',sans-serif" style="font-variant-numeric:tabular-nums">
+<text x="18" y="32.14" fill="#182f46" font-size="21" font-weight="690" text-anchor="start">父进程映射两次</text>
+<text x="462" y="30.44" fill="#4f657a" font-size="16" font-weight="580" text-anchor="end">fork_test</text>
+<path d="M18 48 L462 48" stroke="#bdccda" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<rect x="174" y="141" width="132" height="68" rx="7" fill="#046e61" stroke="#046e61" stroke-width="1.6"/>
+<text x="240" y="170.12" fill="#ffffff" font-size="18" font-weight="630" text-anchor="middle">同一 file</text>
+<text x="240" y="192.12" fill="#ffffff" font-size="18" font-weight="630" text-anchor="middle">ref = 3</text>
+<text x="73" y="77.78" fill="#182f46" font-size="17" font-weight="580" text-anchor="middle">父进程</text>
+<path d="M133 110 L170 158" stroke="#974a0b" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M170 158 L161.797 154.297 L168.507 149.125 Z" stroke="#974a0b" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#974a0b"/>
+<rect x="17" y="87" width="112" height="46" rx="7" fill="#fff0d9" stroke="#974a0b" stroke-width="1.6"/>
+<text x="73" y="116.12" fill="#974a0b" font-size="18" font-weight="580" text-anchor="middle">fd</text>
+<path d="M133 174 L170 176" stroke="#205996" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M170 176 L161.842 179.801 L162.299 171.342 Z" stroke="#205996" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#205996"/>
+<rect x="17" y="151" width="112" height="46" rx="7" fill="#e5f0ff" stroke="#205996" stroke-width="1.6"/>
+<text x="37" y="179.44" fill="#205996" font-size="16" font-weight="580" text-anchor="middle">p1</text>
+<rect x="58" y="161" width="25" height="26" rx="3" fill="#205996" stroke="#205996" stroke-width="1.6"/>
+<rect x="90" y="161" width="25" height="26" rx="3" fill="#205996" stroke="#205996" stroke-width="1.6"/>
+<path d="M133 238 L170 194" stroke="#205996" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M170 194 L168.131 202.804 L161.647 197.352 Z" stroke="#205996" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#205996"/>
+<rect x="17" y="215" width="112" height="46" rx="7" fill="#e5f0ff" stroke="#205996" stroke-width="1.6"/>
+<text x="37" y="243.44" fill="#205996" font-size="16" font-weight="580" text-anchor="middle">p2</text>
+<rect x="58" y="225" width="25" height="26" rx="3" fill="#205996" stroke="#205996" stroke-width="1.6"/>
+<rect x="90" y="225" width="25" height="26" rx="3" fill="#205996" stroke="#205996" stroke-width="1.6"/>
+<text x="407" y="77.78" fill="#182f46" font-size="17" font-weight="580" text-anchor="middle">子进程</text>
+<path d="M405 102 L405 180" stroke="#bdccda" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="6 5"/>
+<text x="405" y="224.78" fill="#4f657a" font-size="17" font-weight="580" text-anchor="middle">未创建</text>
+<text x="239" y="288.78" fill="#4f657a" font-size="17" font-weight="580" text-anchor="middle">目录名已删，仍有一个 fd、两条 VMA</text>
+<rect x="15" y="306" width="450" height="41" rx="7" fill="#eef3f8" stroke="#182f46" stroke-width="1.6"/>
+<text x="240" y="332.62" fill="#182f46" font-size="18" font-weight="630" text-anchor="middle">1 + 2 = 3，与已触碰的页数无关</text>
+</g></svg>

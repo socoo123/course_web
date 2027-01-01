@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 390" width="480" height="390" role="img" aria-labelledby="name desc">
+<title id="name">4 / 4　把等待点往前移</title><desc id="desc">进入临界区前先争取额度。若暂时不够，A 还没拿 L，B 就可能完成清理。这里只排除了所画的环。</desc>
+<rect width="480" height="390" fill="#fff"/>
+<g font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',sans-serif" style="font-variant-numeric:tabular-nums">
+<text x="18" y="32.14" fill="#182f46" font-size="21" font-weight="690" text-anchor="start">谁要等谁？</text>
+<text x="462" y="30.44" fill="#4f657a" font-size="16" font-weight="580" text-anchor="end">箭头表示依赖</text>
+<path d="M18 48 L462 48" stroke="#bdccda" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<rect x="25" y="75" width="151" height="58" rx="7" fill="#205996" stroke="#205996" stroke-width="1.6"/>
+<text x="100.5" y="110.12" fill="#ffffff" font-size="18" font-weight="630" text-anchor="middle">调用 A</text>
+<rect x="304" y="75" width="151" height="58" rx="7" fill="#fff0d9" stroke="#974a0b" stroke-width="1.6"/>
+<text x="379.5" y="110.12" fill="#974a0b" font-size="18" font-weight="630" text-anchor="middle">可用内存</text>
+<rect x="304" y="230" width="151" height="58" rx="7" fill="#046e61" stroke="#046e61" stroke-width="1.6"/>
+<text x="379.5" y="265.12" fill="#ffffff" font-size="18" font-weight="630" text-anchor="middle">清理者 B</text>
+<rect x="25" y="230" width="151" height="58" rx="7" fill="#f1eaff" stroke="#60419b" stroke-width="1.6"/>
+<text x="100.5" y="265.12" fill="#60419b" font-size="18" font-weight="630" text-anchor="middle">锁 L</text>
+<path d="M176 104 L304 104" stroke="#974a0b" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M304 104 L296.059 108.236 L296.059 99.7644 Z" stroke="#974a0b" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#974a0b"/>
+<text x="240" y="90.44" fill="#974a0b" font-size="16" font-weight="580" text-anchor="middle">等空间</text>
+<path d="M380 133 L380 230" stroke="#4f657a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M380 230 L375.764 222.059 L384.236 222.059 Z" stroke="#4f657a" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#4f657a"/>
+<text x="367" y="184.44" fill="#4f657a" font-size="16" font-weight="580" text-anchor="end">要靠 B 释放</text>
+<rect x="47" y="153" width="103" height="52" rx="7" fill="#f1f5f8" stroke="#4f657a" stroke-width="1.6" stroke-dasharray="6 4"/>
+<text x="98.5" y="184.44" fill="#4f657a" font-size="16" font-weight="630" text-anchor="middle">未持锁</text>
+<path d="M176 259 L304 259" stroke="#046e61" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M304 259 L296.059 263.236 L296.059 254.764 Z" stroke="#046e61" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#046e61"/>
+<text x="240" y="242.44" fill="#046e61" font-size="16" font-weight="580" text-anchor="middle">B 拿到锁</text>
+<rect x="15" y="336" width="450" height="41" rx="7" fill="#eef3f8" stroke="#182f46" stroke-width="1.6"/>
+<text x="240" y="362.62" fill="#182f46" font-size="18" font-weight="630" text-anchor="middle">改在入口等；锁能给 B，清理有机会完成</text>
+</g></svg>

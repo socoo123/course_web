@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 373" width="500" height="373" role="img" aria-labelledby="name desc">
+<title id="name">4 / 4　完成后才可再报</title><desc id="desc">核 0 运行 uartintr 后写回来源 10。以后若仍有新工作，设备可以再请求；这不保证每个事件都单独排队。</desc>
+<rect width="500" height="373" fill="#fff"/>
+<g font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',sans-serif" style="font-variant-numeric:tabular-nums">
+<text x="18" y="32.14" fill="#182f46" font-size="21" font-weight="690" text-anchor="start">外部中断的归属</text>
+<text x="482" y="30.44" fill="#4f657a" font-size="16" font-weight="580" text-anchor="end">假定只有 UART 请求</text>
+<path d="M18 48 L482 48" stroke="#bdccda" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<rect x="18" y="69" width="119" height="53" rx="7" fill="#e5f0ff" stroke="#205996" stroke-width="1.6"/>
+<text x="77.5" y="90.62" fill="#205996" font-size="18" font-weight="630" text-anchor="middle">UART</text>
+<text x="77.5" y="112.62" fill="#205996" font-size="18" font-weight="630" text-anchor="middle">源 10</text>
+<rect x="192" y="69" width="132" height="53" rx="7" fill="#f1eaff" stroke="#60419b" stroke-width="1.6"/>
+<text x="258" y="90.62" fill="#60419b" font-size="18" font-weight="630" text-anchor="middle">PLIC</text>
+<text x="258" y="112.62" fill="#60419b" font-size="18" font-weight="630" text-anchor="middle">可再请求</text>
+<path d="M138 96 L189 96" stroke="#205996" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M189 96 L181.059 100.236 L181.059 91.7644 Z" stroke="#205996" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#205996"/>
+<rect x="24" y="207" width="150" height="48" rx="7" fill="#def6eb" stroke="#046e61" stroke-width="1.6"/>
+<text x="99" y="237.12" fill="#046e61" font-size="18" font-weight="630" text-anchor="middle">核 0 · S 模式</text>
+<rect x="321" y="207" width="155" height="48" rx="7" fill="#fff0d9" stroke="#974a0b" stroke-width="1.6"/>
+<text x="398.5" y="237.12" fill="#974a0b" font-size="18" font-weight="630" text-anchor="middle">核 1 · S 模式</text>
+<path d="M239 124 L239 179 L137 179 L137 205" stroke="#046e61" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M137 205 L132.764 197.059 L141.236 197.059 Z" stroke="#046e61" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#046e61"/>
+<text x="102" y="285.12" fill="#046e61" font-size="18" font-weight="580" text-anchor="middle">claim → 10</text>
+<path d="M269 124 L269 179 L364 179 L364 205" stroke="#974a0b" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M364 205 L359.764 197.059 L368.236 197.059 Z" stroke="#974a0b" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#974a0b"/>
+<text x="396" y="285.12" fill="#974a0b" font-size="18" font-weight="580" text-anchor="middle">claim → 0</text>
+<path d="M175 234 L253 234 L253 125" stroke="#046e61" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M253 125 L257.236 132.941 L248.764 132.941 Z" stroke="#046e61" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#046e61"/>
+<text x="248" y="306.44" fill="#046e61" font-size="16" font-weight="580" text-anchor="middle">核 0 写回 10</text>
+<rect x="15" y="319" width="470" height="41" rx="7" fill="#f1eaff" stroke="#60419b" stroke-width="1.6"/>
+<text x="250" y="345.62" fill="#60419b" font-size="18" font-weight="630" text-anchor="middle">complete 不是“把字符交给 shell”</text>
+</g></svg>

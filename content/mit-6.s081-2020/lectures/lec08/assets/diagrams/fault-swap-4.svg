@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 392" width="480" height="392" role="img" aria-labelledby="name desc">
+<title id="name">4 / 4　发布 B 并恢复执行</title><desc id="desc">现在 B 指向 R，可重试触发缺页的那次访问。以后 A 若再缺页，要按保留的记录找回最新内容，而不是交一页零。</desc>
+<rect width="480" height="392" fill="#fff"/>
+<g font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',sans-serif" style="font-variant-numeric:tabular-nums">
+<text x="18" y="32.14" fill="#182f46" font-size="21" font-weight="690" text-anchor="start">页框复用的先后顺序</text>
+<text x="462" y="30.44" fill="#4f657a" font-size="16" font-weight="580" text-anchor="end">仅展示一个可用页框</text>
+<path d="M18 48 L462 48" stroke="#bdccda" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<rect x="19" y="66" width="164" height="45" rx="7" fill="#e5f0ff" stroke="#205996" stroke-width="1.6"/>
+<text x="101" y="94.62" fill="#205996" font-size="18" font-weight="630" text-anchor="middle">虚拟页 A</text>
+<rect x="297" y="66" width="164" height="45" rx="7" fill="#f1eaff" stroke="#60419b" stroke-width="1.6"/>
+<text x="379" y="94.62" fill="#60419b" font-size="18" font-weight="630" text-anchor="middle">虚拟页 B</text>
+<text x="240" y="141.12" fill="#4f657a" font-size="18" font-weight="580" text-anchor="middle">物理页框 R</text>
+<rect x="140" y="154" width="200" height="49" rx="7" fill="#60419b" stroke="#60419b" stroke-width="1.6"/>
+<text x="240" y="184.62" fill="#ffffff" font-size="18" font-weight="630" text-anchor="middle">B 的数据</text>
+<rect x="19" y="253" width="164" height="44" rx="7" fill="#e5f0ff" stroke="#205996" stroke-width="1.6"/>
+<text x="101" y="281.12" fill="#205996" font-size="18" font-weight="630" text-anchor="middle">槽 a：新 A</text>
+<rect x="297" y="253" width="164" height="44" rx="7" fill="#f1eaff" stroke="#60419b" stroke-width="1.6"/>
+<text x="379" y="281.12" fill="#60419b" font-size="18" font-weight="630" text-anchor="middle">槽 b：B</text>
+<path d="M379 113 L379 178 L344 178" stroke="#60419b" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M344 178 L351.941 173.764 L351.941 182.236 Z" stroke="#60419b" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#60419b"/>
+<path d="M380 251 L303 206" stroke="#60419b" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M303 206 L311.993 206.35 L307.719 213.664 Z" stroke="#60419b" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#60419b"/>
+<text x="240" y="324.44" fill="#4f657a" font-size="16" font-weight="580" text-anchor="middle">重新建立 B → R；A 在槽 a 中</text>
+<rect x="15" y="338" width="450" height="41" rx="7" fill="#def6eb" stroke="#046e61" stroke-width="1.6"/>
+<text x="240" y="364.62" fill="#046e61" font-size="18" font-weight="630" text-anchor="middle">以后访问 A，必须能找回新 A</text>
+</g></svg>

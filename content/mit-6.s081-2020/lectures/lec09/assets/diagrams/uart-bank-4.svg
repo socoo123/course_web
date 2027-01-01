@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 380" width="500" height="380" role="img" aria-labelledby="name desc">
+<title id="name">4 / 4　同一偏移写输出</title><desc id="desc">若发送接口仍可写，向偏移 0 写入 0x24 是提交美元符，不是把 0x24 放进接收队列等自己读回。</desc>
+<rect width="500" height="380" fill="#fff"/>
+<g font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',sans-serif" style="font-variant-numeric:tabular-nums">
+<text x="18" y="32.14" fill="#182f46" font-size="21" font-weight="690" text-anchor="start">一个偏移，三种含义</text>
+<text x="482" y="30.44" fill="#4f657a" font-size="16" font-weight="580" text-anchor="end">UART0 = 0x10000000</text>
+<path d="M18 48 L482 48" stroke="#bdccda" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="23" y="85.78" fill="#4f657a" font-size="17" font-weight="580" text-anchor="start">CPU 操作</text>
+<text x="318" y="85.78" fill="#4f657a" font-size="17" font-weight="580" text-anchor="start">设备内部</text>
+<rect x="20" y="108" width="144" height="43" rx="7" fill="#f1f5f8" stroke="#4f657a" stroke-width="1.6"/>
+<text x="92" y="135.28" fill="#4f657a" font-size="17" font-weight="630" text-anchor="middle">写 +0：0x03</text>
+<rect x="326" y="108" width="151" height="43" rx="7" fill="#f1f5f8" stroke="#4f657a" stroke-width="1.6"/>
+<text x="401.5" y="135.28" fill="#4f657a" font-size="17" font-weight="630" text-anchor="middle">除数低字节</text>
+<rect x="20" y="175" width="144" height="43" rx="7" fill="#f1f5f8" stroke="#4f657a" stroke-width="1.6"/>
+<text x="92" y="202.28" fill="#4f657a" font-size="17" font-weight="630" text-anchor="middle">读 +0</text>
+<rect x="326" y="175" width="151" height="43" rx="7" fill="#f1f5f8" stroke="#4f657a" stroke-width="1.6"/>
+<text x="401.5" y="202.28" fill="#4f657a" font-size="17" font-weight="630" text-anchor="middle">RHR · 接收</text>
+<rect x="20" y="242" width="144" height="43" rx="7" fill="#205996" stroke="#205996" stroke-width="1.6"/>
+<text x="92" y="269.28" fill="#ffffff" font-size="17" font-weight="630" text-anchor="middle">写 +0：0x24</text>
+<rect x="326" y="242" width="151" height="43" rx="7" fill="#e5f0ff" stroke="#205996" stroke-width="1.6"/>
+<text x="401.5" y="269.28" fill="#205996" font-size="17" font-weight="630" text-anchor="middle">THR · 发送</text>
+<path d="M166 264 L323 264" stroke="#205996" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M323 264 L315.059 268.236 L315.059 259.764 Z" stroke="#205996" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#205996"/>
+<text x="245" y="252.1" fill="#205996" font-size="15" font-weight="580" text-anchor="middle">DLAB = 0</text>
+<text x="250" y="310.44" fill="#4f657a" font-size="16" font-weight="580" text-anchor="middle">0x24 是美元符的 ASCII 编码</text>
+<rect x="15" y="326" width="470" height="41" rx="7" fill="#def6eb" stroke="#046e61" stroke-width="1.6"/>
+<text x="250" y="352.62" fill="#046e61" font-size="18" font-weight="630" text-anchor="middle">THR 是写端，写不改变 RHR 的地址</text>
+</g></svg>

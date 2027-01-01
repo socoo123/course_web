@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 368" width="480" height="368" role="img" aria-labelledby="name desc">
+<title id="name">4 / 4　把结果写回同一个槽</title><desc id="desc">syscall 将结果赋给 trapframe 的 a0 字段。若只恢复旧 fd，示范中 2 与 2 相同，换成这里就露馅了。</desc>
+<rect width="480" height="368" fill="#fff"/>
+<g font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',sans-serif" style="font-variant-numeric:tabular-nums">
+<text x="18" y="32.14" fill="#182f46" font-size="21" font-weight="690" text-anchor="start">两次写入，同一保存槽</text>
+<text x="462" y="30.44" fill="#4f657a" font-size="16" font-weight="580" text-anchor="end">例：fd 2，长度 5</text>
+<path d="M18 48 L462 48" stroke="#bdccda" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="85" y="81.12" fill="#4f657a" font-size="18" font-weight="580" text-anchor="middle">a7</text>
+<rect x="18" y="94" width="136" height="40" rx="7" fill="#205996" stroke="#205996" stroke-width="1.6"/>
+<text x="86" y="120.46" fill="#ffffff" font-size="19" font-weight="630" text-anchor="middle">16</text>
+<text x="239" y="81.12" fill="#4f657a" font-size="18" font-weight="580" text-anchor="middle">a0</text>
+<rect x="172" y="94" width="136" height="40" rx="7" fill="#046e61" stroke="#046e61" stroke-width="1.6"/>
+<text x="240" y="120.46" fill="#ffffff" font-size="19" font-weight="630" text-anchor="middle">5</text>
+<text x="393" y="81.12" fill="#4f657a" font-size="18" font-weight="580" text-anchor="middle">a2</text>
+<rect x="326" y="94" width="136" height="40" rx="7" fill="#205996" stroke="#205996" stroke-width="1.6"/>
+<text x="394" y="120.46" fill="#ffffff" font-size="19" font-weight="630" text-anchor="middle">5</text>
+<rect x="20" y="201" width="126" height="43" rx="7" fill="#f1eaff" stroke="#60419b" stroke-width="1.6"/>
+<text x="83" y="228.62" fill="#60419b" font-size="18" font-weight="630" text-anchor="middle">表项 16</text>
+<rect x="177" y="201" width="126" height="43" rx="7" fill="#f1eaff" stroke="#60419b" stroke-width="1.6"/>
+<text x="240" y="228.62" fill="#60419b" font-size="18" font-weight="630" text-anchor="middle">sys_write</text>
+<rect x="334" y="201" width="126" height="43" rx="7" fill="#def6eb" stroke="#046e61" stroke-width="1.6"/>
+<text x="397" y="228.62" fill="#046e61" font-size="18" font-weight="630" text-anchor="middle">返回 5</text>
+<path d="M86 137 L86 198" stroke="#60419b" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M86 198 L81.7644 190.059 L90.2356 190.059 Z" stroke="#60419b" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#60419b"/>
+<path d="M146 222 L174 222" stroke="#60419b" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M174 222 L166.059 226.236 L166.059 217.764 Z" stroke="#60419b" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#60419b"/>
+<path d="M304 222 L331 222" stroke="#046e61" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M331 222 L323.059 226.236 L323.059 217.764 Z" stroke="#046e61" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#046e61"/>
+<path d="M404 200 L404 162 L240 162 L240 137" stroke="#046e61" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M240 137 L244.236 144.941 L235.764 144.941 Z" stroke="#046e61" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#046e61"/>
+<text x="240" y="280.12" fill="#4f657a" font-size="18" font-weight="580" text-anchor="middle">返回路径将读到新的保存值</text>
+<rect x="15" y="314" width="450" height="41" rx="7" fill="#def6eb" stroke="#046e61" stroke-width="1.6"/>
+<text x="240" y="340.62" fill="#046e61" font-size="18" font-weight="630" text-anchor="middle">写回新 a0：syscall.c:140</text>
+</g></svg>

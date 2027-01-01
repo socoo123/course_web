@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 379" width="480" height="379" role="img" aria-labelledby="name desc">
+<title id="name">2 / 4　试试在中断里也取 L</title><desc id="desc">同一核上的旧执行流得等中断返回，才能继续并释放 L。中断若又等这把锁，就会堵住自己需要的那一步。</desc>
+<rect width="480" height="379" fill="#fff"/>
+<g font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',sans-serif" style="font-variant-numeric:tabular-nums">
+<text x="18" y="32.14" fill="#182f46" font-size="21" font-weight="690" text-anchor="start">设备到达时，谁拿着锁？</text>
+<text x="462" y="30.44" fill="#4f657a" font-size="16" font-weight="580" text-anchor="end">单核示意</text>
+<path d="M18 48 L462 48" stroke="#bdccda" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M118 74 L459 74" stroke="#4f657a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M459 74 L451.059 78.2356 L451.059 69.7644 Z" stroke="#4f657a" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#4f657a"/>
+<text x="213" y="66.1" fill="#974a0b" font-size="15" font-weight="580" text-anchor="middle">设备中断</text>
+<text x="100" y="127.78" fill="#182f46" font-size="17" font-weight="580" text-anchor="end">运行时</text>
+<path d="M111 122 L462 122" stroke="#bdccda" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="6 5"/>
+<text x="100" y="198.78" fill="#182f46" font-size="17" font-weight="580" text-anchor="end">中断入口</text>
+<path d="M111 193 L462 193" stroke="#bdccda" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="6 5"/>
+<text x="100" y="269.78" fill="#182f46" font-size="17" font-weight="580" text-anchor="end">驱动线程</text>
+<path d="M111 264 L462 264" stroke="#bdccda" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="6 5"/>
+<rect x="118" y="99" width="89" height="46" rx="7" fill="#205996" stroke="#205996" stroke-width="1.6"/>
+<text x="162.5" y="128.12" fill="#ffffff" font-size="18" font-weight="630" text-anchor="middle">持锁 L</text>
+<path d="M206 122 L211 122 L211 193 L222 193" stroke="#974a0b" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M222 193 L214.059 197.236 L214.059 188.764 Z" stroke="#974a0b" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#974a0b"/>
+<rect x="222" y="170" width="147" height="46" rx="7" fill="#a52e3e" stroke="#a52e3e" stroke-width="1.6"/>
+<text x="295.5" y="199.12" fill="#ffffff" font-size="18" font-weight="630" text-anchor="middle">也等 L</text>
+<path d="M367 193 L401 193 L401 122 L260 122" stroke="#a52e3e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="6 5"/>
+<path d="M260 122 L267.941 117.764 L267.941 126.236 Z" stroke="#a52e3e" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#a52e3e"/>
+<path d="M253 112 L273 132" stroke="#a52e3e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M253 132 L273 112" stroke="#a52e3e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="329" y="108.44" fill="#a52e3e" font-size="16" font-weight="580" text-anchor="middle">无法返回</text>
+<text x="276" y="272.12" fill="#a52e3e" font-size="18" font-weight="580" text-anchor="middle">锁的持有者无法继续</text>
+<rect x="15" y="325" width="450" height="41" rx="7" fill="#eef3f8" stroke="#182f46" stroke-width="1.6"/>
+<text x="240" y="351.62" fill="#182f46" font-size="18" font-weight="630" text-anchor="middle">反例：等锁的入口阻止了持锁者释放锁</text>
+</g></svg>

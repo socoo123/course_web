@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 395" width="480" height="395" role="img" aria-labelledby="name desc">
+<title id="name">全图 · 同一程序，两种历史</title><desc id="desc">中排与下排是两种方案中子进程的旧映像，不是同时存在的两个孩子。下排无撇号的格子仍指向父页。</desc>
+<rect width="480" height="395" fill="#fff"/>
+<g font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',sans-serif" style="font-variant-numeric:tabular-nums">
+<text x="18" y="32.14" fill="#182f46" font-size="21" font-weight="690" text-anchor="start">fork → 一次写 → exec</text>
+<text x="462" y="30.44" fill="#4f657a" font-size="16" font-weight="580" text-anchor="end">只数旧映像的数据页</text>
+<path d="M18 48 L462 48" stroke="#bdccda" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="57" y="103.44" fill="#182f46" font-size="16" font-weight="580" text-anchor="middle">父页</text>
+<text x="57" y="184.44" fill="#182f46" font-size="16" font-weight="580" text-anchor="middle">急复制</text>
+<text x="57" y="265.44" fill="#182f46" font-size="16" font-weight="580" text-anchor="middle">COW</text>
+<rect x="111" y="75" width="76" height="46" rx="7" fill="#205996" stroke="#205996" stroke-width="1.6"/>
+<text x="149" y="104.12" fill="#ffffff" font-size="18" font-weight="630" text-anchor="middle">A</text>
+<path d="M149 125 L149 152" stroke="#205996" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M149 152 L144.764 144.059 L153.236 144.059 Z" stroke="#205996" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#205996"/>
+<rect x="111" y="156" width="76" height="46" rx="7" fill="#fff0d9" stroke="#974a0b" stroke-width="1.6"/>
+<text x="149" y="185.12" fill="#974a0b" font-size="18" font-weight="630" text-anchor="middle">A′</text>
+<rect x="111" y="237" width="76" height="46" rx="7" fill="#e5f0ff" stroke="#205996" stroke-width="1.6"/>
+<text x="149" y="266.12" fill="#205996" font-size="18" font-weight="630" text-anchor="middle">A</text>
+<path d="M130 234 L130 221 L106 221 L106 133 L119 123" stroke="#205996" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="6 5"/>
+<path d="M119 123 L115.288 131.199 L110.123 124.484 Z" stroke="#205996" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#205996"/>
+<rect x="199" y="75" width="76" height="46" rx="7" fill="#205996" stroke="#205996" stroke-width="1.6"/>
+<text x="237" y="104.12" fill="#ffffff" font-size="18" font-weight="630" text-anchor="middle">B</text>
+<path d="M237 125 L237 152" stroke="#205996" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M237 152 L232.764 144.059 L241.236 144.059 Z" stroke="#205996" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#205996"/>
+<rect x="199" y="156" width="76" height="46" rx="7" fill="#fff0d9" stroke="#974a0b" stroke-width="1.6"/>
+<text x="237" y="185.12" fill="#974a0b" font-size="18" font-weight="630" text-anchor="middle">B′</text>
+<rect x="199" y="237" width="76" height="46" rx="7" fill="#e5f0ff" stroke="#205996" stroke-width="1.6"/>
+<text x="237" y="266.12" fill="#205996" font-size="18" font-weight="630" text-anchor="middle">B</text>
+<path d="M218 234 L218 221 L194 221 L194 133 L207 123" stroke="#205996" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="6 5"/>
+<path d="M207 123 L203.288 131.199 L198.123 124.484 Z" stroke="#205996" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#205996"/>
+<rect x="287" y="75" width="76" height="46" rx="7" fill="#205996" stroke="#205996" stroke-width="1.6"/>
+<text x="325" y="104.12" fill="#ffffff" font-size="18" font-weight="630" text-anchor="middle">C</text>
+<path d="M325 125 L325 152" stroke="#205996" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M325 152 L320.764 144.059 L329.236 144.059 Z" stroke="#205996" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#205996"/>
+<rect x="287" y="156" width="76" height="46" rx="7" fill="#fff0d9" stroke="#974a0b" stroke-width="1.6"/>
+<text x="325" y="185.12" fill="#974a0b" font-size="18" font-weight="630" text-anchor="middle">C′</text>
+<rect x="287" y="237" width="76" height="46" rx="7" fill="#046e61" stroke="#046e61" stroke-width="1.6"/>
+<text x="325" y="266.12" fill="#ffffff" font-size="18" font-weight="630" text-anchor="middle">C′</text>
+<path d="M296 123 L282 133 L282 221 L306 221 L306 234" stroke="#046e61" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M306 234 L301.764 226.059 L310.236 226.059 Z" stroke="#046e61" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#046e61"/>
+<rect x="375" y="75" width="76" height="46" rx="7" fill="#205996" stroke="#205996" stroke-width="1.6"/>
+<text x="413" y="104.12" fill="#ffffff" font-size="18" font-weight="630" text-anchor="middle">D</text>
+<path d="M413 125 L413 152" stroke="#205996" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M413 152 L408.764 144.059 L417.236 144.059 Z" stroke="#205996" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#205996"/>
+<rect x="375" y="156" width="76" height="46" rx="7" fill="#fff0d9" stroke="#974a0b" stroke-width="1.6"/>
+<text x="413" y="185.12" fill="#974a0b" font-size="18" font-weight="630" text-anchor="middle">D′</text>
+<rect x="375" y="237" width="76" height="46" rx="7" fill="#e5f0ff" stroke="#205996" stroke-width="1.6"/>
+<text x="413" y="266.12" fill="#205996" font-size="18" font-weight="630" text-anchor="middle">D</text>
+<path d="M394 234 L394 221 L370 221 L370 133 L383 123" stroke="#205996" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="6 5"/>
+<path d="M383 123 L379.288 131.199 L374.123 124.484 Z" stroke="#205996" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#205996"/>
+<text x="240" y="318.44" fill="#4f657a" font-size="16" font-weight="580" text-anchor="middle">旧数据复制量：16 KiB 对 4 KiB</text>
+<rect x="15" y="341" width="450" height="41" rx="7" fill="#def6eb" stroke="#046e61" stroke-width="1.6"/>
+<text x="240" y="367.62" fill="#046e61" font-size="18" font-weight="630" text-anchor="middle">撇号是副本；两行比较不同方案</text>
+</g></svg>

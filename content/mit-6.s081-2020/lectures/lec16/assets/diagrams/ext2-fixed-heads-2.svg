@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 360" width="480" height="360" role="img" aria-labelledby="name desc">
+<title id="name">2 / 4　新事务从 6 写到 1</title><desc id="desc">D 位于 6，后跟 7、0、1 三份映像。即使都已持久化，在更新固定头之前仍不属于已发布的区间。</desc>
+<rect width="480" height="360" fill="#fff"/>
+<g font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',sans-serif" style="font-variant-numeric:tabular-nums">
+<text x="18" y="32.14" fill="#182f46" font-size="21" font-weight="690" text-anchor="start">固定头块与环形内容</text>
+<text x="462" y="30.44" fill="#4f657a" font-size="16" font-weight="580" text-anchor="end">跨末端写</text>
+<path d="M18 48 L462 48" stroke="#bdccda" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<rect x="28" y="67" width="196" height="59" rx="7" fill="#046e61" stroke="#046e61" stroke-width="1.6"/>
+<text x="126" y="91.94" fill="#ffffff" font-size="16" font-weight="630" text-anchor="middle">头 A</text>
+<text x="126" y="111.94" fill="#ffffff" font-size="16" font-weight="630" text-anchor="middle">序 40 · 4 到 5</text>
+<rect x="256" y="67" width="196" height="59" rx="7" fill="#f1f5f8" stroke="#4f657a" stroke-width="1.6"/>
+<text x="354" y="91.94" fill="#4f657a" font-size="16" font-weight="630" text-anchor="middle">头 B</text>
+<text x="354" y="111.94" fill="#4f657a" font-size="16" font-weight="630" text-anchor="middle">序 39 · 更早</text>
+<text x="45" y="163.44" fill="#4f657a" font-size="16" font-weight="580" text-anchor="middle">0</text>
+<rect x="21" y="177" width="48" height="48" rx="7" fill="#f1f5f8" stroke="#4f657a" stroke-width="1.6" stroke-dasharray="6 4"/>
+<text x="45" y="207.12" fill="#4f657a" font-size="18" font-weight="630" text-anchor="middle">M</text>
+<text x="100" y="163.44" fill="#4f657a" font-size="16" font-weight="580" text-anchor="middle">1</text>
+<rect x="76" y="177" width="48" height="48" rx="7" fill="#f1f5f8" stroke="#4f657a" stroke-width="1.6" stroke-dasharray="6 4"/>
+<text x="100" y="207.12" fill="#4f657a" font-size="18" font-weight="630" text-anchor="middle">M</text>
+<text x="155" y="163.44" fill="#4f657a" font-size="16" font-weight="580" text-anchor="middle">2</text>
+<rect x="131" y="177" width="48" height="48" rx="7" fill="#f1f5f8" stroke="#4f657a" stroke-width="1.6" stroke-dasharray="6 4"/>
+<text x="155" y="207.12" fill="#4f657a" font-size="18" font-weight="630" text-anchor="middle">·</text>
+<text x="210" y="163.44" fill="#4f657a" font-size="16" font-weight="580" text-anchor="middle">3</text>
+<rect x="186" y="177" width="48" height="48" rx="7" fill="#f1f5f8" stroke="#4f657a" stroke-width="1.6" stroke-dasharray="6 4"/>
+<text x="210" y="207.12" fill="#4f657a" font-size="18" font-weight="630" text-anchor="middle">·</text>
+<text x="265" y="163.44" fill="#4f657a" font-size="16" font-weight="580" text-anchor="middle">4</text>
+<rect x="241" y="177" width="48" height="48" rx="7" fill="#205996" stroke="#205996" stroke-width="1.6"/>
+<text x="265" y="207.12" fill="#ffffff" font-size="18" font-weight="630" text-anchor="middle">D</text>
+<text x="320" y="163.44" fill="#4f657a" font-size="16" font-weight="580" text-anchor="middle">5</text>
+<rect x="296" y="177" width="48" height="48" rx="7" fill="#205996" stroke="#205996" stroke-width="1.6"/>
+<text x="320" y="207.12" fill="#ffffff" font-size="18" font-weight="630" text-anchor="middle">M</text>
+<text x="375" y="163.44" fill="#4f657a" font-size="16" font-weight="580" text-anchor="middle">6</text>
+<rect x="351" y="177" width="48" height="48" rx="7" fill="#f1f5f8" stroke="#4f657a" stroke-width="1.6" stroke-dasharray="6 4"/>
+<text x="375" y="207.12" fill="#4f657a" font-size="18" font-weight="630" text-anchor="middle">D</text>
+<text x="430" y="163.44" fill="#4f657a" font-size="16" font-weight="580" text-anchor="middle">7</text>
+<rect x="406" y="177" width="48" height="48" rx="7" fill="#f1f5f8" stroke="#4f657a" stroke-width="1.6" stroke-dasharray="6 4"/>
+<text x="430" y="207.12" fill="#4f657a" font-size="18" font-weight="630" text-anchor="middle">M</text>
+<path d="M429 229 L429 249 L45 249 L45 229" stroke="#4f657a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="6 5"/>
+<path d="M45 229 L49.2356 236.941 L40.7644 236.941 Z" stroke="#4f657a" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#4f657a"/>
+<text x="240" y="284.12" fill="#182f46" font-size="18" font-weight="580" text-anchor="middle">tail = 4      head = 5</text>
+<rect x="15" y="306" width="450" height="41" rx="7" fill="#eef3f8" stroke="#182f46" stroke-width="1.6"/>
+<text x="240" y="332.62" fill="#182f46" font-size="18" font-weight="630" text-anchor="middle">新字节不在旧头指定的区间</text>
+</g></svg>

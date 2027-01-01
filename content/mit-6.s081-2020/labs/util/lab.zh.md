@@ -1,14 +1,14 @@
 ---
 source: https://pdos.csail.mit.edu/6.S081/2020/labs/util.html
 license: MIT 课程团队；CC BY 3.0 US，署名与修改说明见正文
-status: 2020 util 实验要求中文翻译；未运行实验或评分脚本
+status: 2020 实验说明中译；按 util 分支 40db4f0 校注。样例来自原题，未运行评分脚本。
 ---
 
 # 实验：xv6 与 Unix 工具
 
 本实验帮助你熟悉 xv6 及其系统调用。
 
-来源：MIT 6.S081 Fall 2020 课程团队，[Lab: Xv6 and Unix utilities](https://pdos.csail.mit.edu/6.S081/2020/labs/util.html)。按课程网站 [CC BY 3.0 US](https://creativecommons.org/licenses/by/3.0/us/) 标识署名翻译。保留原网页九个章节及顺序、全部任务、提示、选做题和提交步骤；纯编译日志、目录大小与上传进度日志作了省略，不影响操作要求。编者注与官方要求分开。英文来源快照保存在课程 `sources/lab-util.html`。
+> **编者导读**　这五个程序都写在用户空间，运行于 xv6。下面保留原题顺序；命令中的 `$` 表示提示符，不要输入。编译、评分和提交在宿主机完成，进入 xv6 后再运行这些程序。要看分项测试、管道动画和排错例子，请转到[实验指导](#/c/mit-6.s081-2020/lab/util?v=guide)。
 
 ## 启动 xv6（简单）
 
@@ -26,6 +26,8 @@ git checkout util
 
 `xv6-labs-2020` 与教材使用的 `xv6-riscv` 略有不同，主要是增加了一些文件。感兴趣可以运行 `git log` 查看历史。
 
+> 编者注：若第一步无法和旧服务器协商协议，见[公共资料的克隆办法和分支对照](#/c/mit-6.s081-2020?v=resources&section=lab-map)。先确认 `util` 起点，再编译。
+
 本次及后续实验的文件通过 Git 分发。刚才切换的 util 分支包含为本实验定制的 xv6。可参考 [Git 用户手册](https://www.kernel.org/pub/software/scm/git/docs/user-manual.html)及[面向计算机科学背景读者的 Git 介绍](http://eagain.net/articles/git-for-computer-scientists/)。Git 记录你对代码的修改；完成一道题后，可以提交进度：
 
 ```sh
@@ -34,7 +36,7 @@ git commit -am 'my solution for util lab exercise 1'
 
 用 `git diff` 查看自上次提交以来的修改，用 `git diff origin/util` 查看相对于初始 util 分支的修改。
 
-> 编者注：原文在紧接这条命令的解释里写成 `origin/xv6-labs-2020`，与前面的实际分支名不一致；这里以命令中的 `origin/util` 为准。`git commit -am` 不会自动纳入新文件，新建文件需先 `git add`。
+> 编者注：原文在紧接这条命令的解释里写成 `origin/xv6-labs-2020`，与前面的实际分支名不一致；这里以命令中的 `origin/util` 为准。严格说，`git diff` 比较工作区与暂存区；有已暂存改动时，`git diff HEAD` 才能一起看到相对上次提交的已跟踪文件改动。`git commit -am` 不会自动纳入新文件，新建文件需先 `git add`。
 
 编译并启动：
 
@@ -52,11 +54,13 @@ init: starting sh
 $
 ```
 
-在 xv6 提示符输入 `ls`，会看到 `.`, `..`, `README`, `xargstest.sh`, `cat`, `echo`, `forktest`, `grep`, `init`, `kill`, `ln`, `ls`, `mkdir`, `rm`, `sh`, `stressfs`, `usertests`, `grind`, `wc`, `zombie`, `console` 等文件。它们由 mkfs 放入初始文件系统；多数是可以运行的程序，你刚才已经运行了其中的 ls。
+在 xv6 提示符输入 `ls`，会看到 `.`, `..`, `README`, `xargstest.sh`, `cat`, `echo`, `forktest`, `grep`, `init`, `kill`, `ln`, `ls`, `mkdir`, `rm`, `sh`, `stressfs`, `usertests`, `grind`, `wc`, `zombie`, `console` 等文件。多数是可以运行的程序，你刚才已经运行了其中的 `ls`。
+
+> 编者注：原题把列表归于 `mkfs` 创建的初始文件系统。严格说，`mkfs/mkfs.c` 建了根目录并装入文件，`console` 这个设备节点则是首次启动时由 `user/init.c` 在打开失败后创建的。
 
 xv6 没有 ps 命令，但按 `Ctrl-p` 可以让内核打印每个进程的信息。此时通常能看到 init 和 sh 两行。退出 QEMU：先按 `Ctrl-a`，再按 `x`。
 
-> 编者注：以上保留 2020 官网的环境与仓库命令；本页未实际测试当前 Athena 服务、仓库协议或本机工具链。
+> 编者注：以上是 2020 年官网的环境与仓库命令。这里不保证历史 Athena 服务、提交网站或任一工具链在今天仍然可用。
 
 ## 评分与提交方式
 
@@ -92,9 +96,11 @@ $
 
 ```sh
 ./grade-lab-util sleep
-# 等价写法
+# 选择同一组测试
 make GRADEFLAGS=sleep grade
 ```
+
+> 编者注：这两个入口按名称选择相同测试，但本分支的 `make grade` 会先执行 `make clean`，删除原来的 `fs.img`。直接运行脚本不含 Makefile 的这一步。
 
 ## pingpong（简单）
 
@@ -236,6 +242,8 @@ $ $
 
 实验至此结束。确认通过所有 `make grade` 测试。如果实验包含问答，把答案写入 `answers-<lab-name>.txt`。提交修改，记得纳入答案文件，然后在实验目录执行 `make handin`。
 
+> 编者注：这里是全课程共用的条件句。2020 `util` 没有单列书面题，也没有 `answers-util.txt` 评分项；下方的 `time.txt` 则有独立检查。
+
 ### 花费时间
 
 新建 `time.txt`，里面只写一个整数，表示完成实验花费的小时数。不要忘记 git add 和 git commit。
@@ -280,3 +288,10 @@ Untracked files will not be handed in. Continue? [y/N]
   - 支持 Tab 补全。（简单）
   - 保存过去执行过的命令历史。（中等）
   - 以及任何你想加入的功能。如果目标较大，可能还需要修改内核，因为 xv6 的现成功能有限。
+
+> 编者注：上面是原网页列出的扩展方向。这个起点的 `user/sh.c` 已有 `LIST`、`parseline` 和 `parseblock`，可先试 `echo a; echo b`、`(echo a; echo b) | wc`，再决定扩展哪些语义。上述选做不属于五个工具的评分项。
+
+## 来源与许可
+
+- MIT 6.S081 Fall 2020 课程团队，[Lab: Xv6 and Unix utilities](https://pdos.csail.mit.edu/6.S081/2020/labs/util.html)，[CC BY 3.0 US](https://creativecommons.org/licenses/by/3.0/us/)。据课程存档 `sources/lab-util.html` 翻译；保留九节、任务、提示、运行示例、选做与提交步骤，压缩例行编译、目录大小和上传进度日志。校注与导航为编者所加。
+- 校注依据：`git://g.csail.mit.edu/xv6-labs-2020`，`util`，`40db4f085bf3b28df45858ff8bbf084743b2c03c` 的 `Makefile`、`grade-lab-util`、`gradelib.py`、`mkfs/mkfs.c` 和 `user/`。xv6 源码版权归 Frans Kaashoek、Robert Morris、Russ Cox 与 MIT，按仓库 `LICENSE`（MIT）授权。未运行 QEMU、评分或提交命令。

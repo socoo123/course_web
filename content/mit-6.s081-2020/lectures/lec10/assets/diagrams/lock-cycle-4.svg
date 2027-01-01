@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 376" width="500" height="376" role="img" aria-labelledby="name desc">
+<title id="name">4 / 4　从头重放同一竞争</title><desc id="desc">要求二者都先 A 后 B。甲先得 A 时，乙只等 A，不能占住 B；甲可取 B，完成后再释放。</desc>
+<rect width="500" height="376" fill="#fff"/>
+<g font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',sans-serif" style="font-variant-numeric:tabular-nums">
+<text x="18" y="32.14" fill="#182f46" font-size="21" font-weight="690" text-anchor="start">资源等待图</text>
+<text x="482" y="30.44" fill="#4f657a" font-size="16" font-weight="580" text-anchor="end">锁 → 持有者，线程 → 所求锁</text>
+<path d="M18 48 L482 48" stroke="#bdccda" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<rect x="42" y="78" width="119" height="50" rx="7" fill="#e5f0ff" stroke="#205996" stroke-width="1.6"/>
+<text x="101.5" y="109.12" fill="#205996" font-size="18" font-weight="630" text-anchor="middle">锁 A</text>
+<rect x="42" y="241" width="119" height="50" rx="7" fill="#eef3f8" stroke="#182f46" stroke-width="1.6"/>
+<text x="101.5" y="272.12" fill="#182f46" font-size="18" font-weight="630" text-anchor="middle">线程 甲</text>
+<rect x="339" y="78" width="119" height="50" rx="7" fill="#def6eb" stroke="#046e61" stroke-width="1.6"/>
+<text x="398.5" y="109.12" fill="#046e61" font-size="18" font-weight="630" text-anchor="middle">锁 B</text>
+<rect x="339" y="241" width="119" height="50" rx="7" fill="#eef3f8" stroke="#182f46" stroke-width="1.6"/>
+<text x="398.5" y="272.12" fill="#182f46" font-size="18" font-weight="630" text-anchor="middle">线程 乙</text>
+<path d="M101 129 L101 238" stroke="#205996" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M101 238 L96.7644 230.059 L105.236 230.059 Z" stroke="#205996" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#205996"/>
+<path d="M398 241 L398 208 L209 208 L209 103 L164 103" stroke="#a52e3e" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M164 103 L171.941 98.7644 L171.941 107.236 Z" stroke="#a52e3e" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#a52e3e"/>
+<path d="M339 103 L278 103 L278 159 L144 159 L144 237" stroke="#046e61" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M144 237 L139.764 229.059 L148.236 229.059 Z" stroke="#046e61" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#046e61"/>
+<text x="318" y="185.78" fill="#a52e3e" font-size="17" font-weight="580" text-anchor="middle">乙等 A</text>
+<rect x="15" y="322" width="470" height="41" rx="7" fill="#def6eb" stroke="#046e61" stroke-width="1.6"/>
+<text x="250" y="348.62" fill="#046e61" font-size="18" font-weight="630" text-anchor="middle">统一先 A 后 B，乙不能先把 B 占住</text>
+</g></svg>

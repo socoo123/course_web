@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 360" width="480" height="360" role="img" aria-labelledby="name desc">
+<title id="name">1 / 4　读者从八开始</title><desc id="desc">先读到偶数 8，进入受保护区间。设读者已经复制一部分字段。退出前对象可安全访问，但不保证其他字段没变。</desc>
+<rect width="480" height="360" fill="#fff"/>
+<g font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',sans-serif" style="font-variant-numeric:tabular-nums">
+<text x="18" y="32.14" fill="#182f46" font-size="21" font-weight="690" text-anchor="start">两次读数跨过一次更新</text>
+<text x="462" y="30.44" fill="#4f657a" font-size="16" font-weight="580" text-anchor="end">论文 §5.3 · 简化序号</text>
+<path d="M18 48 L462 48" stroke="#bdccda" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="74" y="85.44" fill="#4f657a" font-size="16" font-weight="580" text-anchor="middle">读前</text>
+<circle cx="74" cy="124" r="24" fill="#205996" stroke="none" stroke-width="1.6"/>
+<text x="74" y="129.44" fill="#ffffff" font-size="16" font-weight="660" text-anchor="middle">8</text>
+<text x="183" y="85.44" fill="#4f657a" font-size="16" font-weight="580" text-anchor="middle">更新中</text>
+<text x="292" y="85.44" fill="#4f657a" font-size="16" font-weight="580" text-anchor="middle">更新后</text>
+<text x="403" y="85.44" fill="#4f657a" font-size="16" font-weight="580" text-anchor="middle">重读</text>
+<rect x="28" y="200" width="185" height="49" rx="7" fill="#e5f0ff" stroke="#205996" stroke-width="1.6"/>
+<text x="120.5" y="230.62" fill="#205996" font-size="18" font-weight="630" text-anchor="middle">记下 8，读旧字段</text>
+<rect x="15" y="306" width="450" height="41" rx="7" fill="#eef3f8" stroke="#182f46" stroke-width="1.6"/>
+<text x="240" y="332.62" fill="#182f46" font-size="18" font-weight="630" text-anchor="middle">偶数允许开始，不保证全程没有更新</text>
+</g></svg>

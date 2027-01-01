@@ -1,12 +1,74 @@
 ---
 source: Stephen C. Tweedie，Journaling the Linux ext2fs Filesystem，LinuxExpo 1998，8 页
+status: 原始八页设计稿精读，区分固定头、事务提交和空间回收；不把后来实现倒填为论文结论。
 license: 论文未发现明确开放再利用许可；本页为自主中文译述和分析，不是全文译文；课程网页 CC 不延伸到论文
-status: 已读实际阅读入口 HTML 及其链接论文全部 8 页，并查看全页缩览；论文无图表、数学公式或实测评测章节
 ---
 
 # 第 16 讲 · 为 ext2 增加事务日志
 
-文件系统崩溃后，恢复时间为何会随磁盘容量不断增长？如果系统可以准确指出“哪些更新尚未完成”，恢复是否还需要检查整块磁盘？这篇论文用给既有 ext2 增加事务日志的设计回答这两个问题。
+**p.6 说，缓冲区还没全部写回，就不能删日志里的副本；p.7 却说，事务一提交就可以删掉那个副本。两者冲突吗？** 先在页边标出三个对象：缓存字节、临时 I/O 描述、磁盘日志。下文专门跟踪它们各自在什么时候失去用途。
+
+[课程阅读入口](https://pdos.csail.mit.edu/6.S081/2020/readings/journal-ext2fs.html)另有一道自问自答题：用具体灾难说明 p.6 的规则，**无需提交**。文章是 Stephen C. Tweedie 在 LinuxExpo ’98 发表的进行中设计报告。下面 §1–11 是本页便于定位的**编者分节**，不是论文原编号；正文按原文顺序译述，另标精读、补算和反例。不要拿课堂简化的 ext3 格式去填论文没写的步骤。
+
+<style>
+.reading .katex-display {max-width:100%; overflow-x:auto; padding-block:.2em}
+.reading .katex-display > .katex {width:max-content; min-width:100%}
+.reading :not(pre) > code {overflow-wrap:anywhere}
+.rag-reel {margin:1.45em 0; padding:1.2em 0; border-block:1px solid rgb(var(--line)); scroll-margin-top:4.5rem; container-type:inline-size}
+.rag-toolbar {display:flex; align-items:center; flex-wrap:wrap; gap:.65rem; margin-bottom:1rem}
+.rag-toolbar strong {flex:1 1 12rem; text-wrap:balance}
+.rag-toolbar button[type=reset] {min-height:44px}
+.rag-controls,.rag-frames {display:grid; min-width:0}
+.rag-reel .figure-open:focus-visible {outline:2px solid rgb(var(--course)); outline-offset:4px}
+.rag-frames .study-figure > button > span {font-size:13px; line-height:1.5}
+.rag-frames .study-figure > button > span > span:first-child {overflow-wrap:anywhere}
+.rag-reel .rag-frames p {line-height:1.8; text-wrap:pretty}
+.rag-reel .rag-frames figure img {border-radius:10px}
+.rag-frames > div > p {align-self:center}
+.rag-controls > div,.rag-frames > div {grid-area:1/1; display:grid; align-items:center; min-width:0}
+.rag-controls > div {grid-template-columns:repeat(3,1fr); gap:.4rem}
+.rag-controls :is(label,button) {display:grid; place-items:center; position:relative; min-width:4.5rem; min-height:2.75rem; border:1px solid rgb(var(--line-strong)); border-radius:7px; font-size:14px; color:rgb(var(--ink)); font-weight:500}
+.rag-controls label:hover {background:rgb(var(--surface-2))}
+.rag-controls label.rag-action {background:rgb(var(--ink)); color:rgb(var(--bg)); border-color:transparent; font-weight:600}
+.rag-controls label.rag-action:hover {opacity:.88}
+.rag-controls button:disabled {opacity:.45}
+.rag-controls input {position:absolute; inset:0; width:100%; height:100%; margin:0; opacity:0; cursor:pointer}
+.rag-controls label:has(:focus-visible) {outline:2px solid rgb(var(--course)); outline-offset:2px}
+.rag-frames > div {grid-template-columns:54% minmax(0,1fr); gap:1.5rem}
+.reading .rag-frames .study-figure {margin:0}
+.reading .rag-frames .figure-open img {background:none; border:0}
+.rag-frames p strong {display:block; margin-bottom:.55em}
+@container (max-width:31rem) {
+.rag-controls {width:100%}
+.rag-frames > div {grid-template-columns:minmax(0,1fr); gap:.5rem; align-content:start}
+.reading .rag-frames p {margin:.5em 0}
+}
+/* 步进与暂停都定格在指定帧。继续时从这一帧开始，控件、图和解说共用时钟。 */
+.rag-reel :is(.rag-step,.rag-keys),.rag-reel:has(:checked) :is(.rag-overview,.rag-initial) {visibility:hidden}
+.rag-reel:not(:has(:checked)) button[type=reset] {visibility:hidden}
+.rag-reel:has([value^=hold]:checked) .rag-pause,.rag-reel:not(:has([value^=hold]:checked)) .rag-resume,
+.rag-reel:has([value=again]:checked) .rag-again,.rag-reel:not(:has([value=again]:checked)) .rag-repeat {display:none}
+@keyframes rag-run {from,to {visibility:visible}}
+@keyframes rag-again {from,to {visibility:visible}}
+@keyframes rag-still {from,to {visibility:visible}}
+.rag-reel:has([value=again]:checked) {--take:rag-again}
+.rag-reel:has([value^=hold]:checked) {--take:rag-still; --state:paused}
+.rag-reel:has([value$="-2"]:checked) {--from:5s}
+.rag-reel:has([value$="-3"]:checked) {--from:10s}
+.rag-reel:has([value$="-4"]:checked) {--from:15s}
+.rag-reel:has([value$="-5"]:checked) {--from:20s}
+.rag-reel:has([value$="-6"]:checked) {--from:25s}
+.rag-reel:has(:checked) :is(.rag-step,.rag-keys) {animation:var(--take,rag-run) 5s step-end calc(var(--at) - var(--from,0s)) var(--state,running)}
+.rag-reel:has(:checked) :is(.rag-step,.rag-keys):last-child {animation-fill-mode:forwards}
+.rag-reel:has(dialog[open]) :is(.rag-step,.rag-keys) {animation-play-state:paused}
+@media (prefers-reduced-motion:no-preference) {
+.rag-reel:has([value=start]:checked,[value^=run]:checked,[value=again]:checked,[value=repeat]:checked) .rag-frames .rag-step .figure-open img {animation:mit-read-frame 280ms cubic-bezier(.19,1,.22,1) calc(var(--at) - var(--from,0s)) both}
+@keyframes mit-read-frame {from {clip-path:inset(0 0 3% 0);opacity:.75} to {clip-path:inset(0);opacity:1}}
+}
+@media (prefers-reduced-motion:reduce) {.rag-reel .btn {transition:none}}
+.reading .rag-reel :is(.rag-frames,.rag-controls,.rag-toolbar) {overflow-wrap:anywhere}
+.rag-frames img {display:block;width:100%;height:auto}
+</style>
 
 ## §1 问题、目标与证据边界（第 1 页）
 
@@ -42,13 +104,60 @@ status: 已读实际阅读入口 HTML 及其链接论文全部 8 页，并查看
 
 这些方案即使使中间状态更可预测，传统恢复仍可能需要扫描整个文件系统，才能找出哪些操作尚未完成。因此“可恢复”与“恢复快”是两个不同目标。
 
+### 编者演算 · 把目录块依赖拆成条目依赖
+
+定位：[p.2 右栏 deferred ordered write 与 soft updates](https://pdos.csail.mit.edu/6.S081/2020/readings/journal-design.pdf#page=2)。下图只选取“新名字安全后才删旧名字”这一条约束。原文指出的是块依赖可能循环和选择性回退的原则；具体名字、箭头和中间次序由编者补出。
+
+<form class="rag-reel" id="rename-cycle" tabindex="-1" aria-labelledby="rename-cycle-title">
+<div class="rag-toolbar">
+<strong id="rename-cycle-title">p.2 两个改名怎么让两块互等？</strong>
+<button type="reset" class="btn">全图</button>
+<div class="rag-controls">
+<div class="rag-initial"><button type="button" disabled>上一步</button><label class="rag-action rag-start"><input type="radio" name="seek" value="start" />播放</label><label><input type="radio" name="seek" value="hold-1" />下一步</label></div>
+<div class="rag-keys" style="--at:0s"><button type="button" disabled>上一步</button><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-1" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-1" />继续</label><label><input type="radio" name="seek" value="hold-2" />下一步</label></div>
+<div class="rag-keys" style="--at:5s"><label><input type="radio" name="seek" value="hold-1" />上一步</label><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-2" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-2" />继续</label><label><input type="radio" name="seek" value="hold-3" />下一步</label></div>
+<div class="rag-keys" style="--at:10s"><label><input type="radio" name="seek" value="hold-2" />上一步</label><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-3" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-3" />继续</label><label><input type="radio" name="seek" value="hold-4" />下一步</label></div>
+<div class="rag-keys" style="--at:15s"><label><input type="radio" name="seek" value="hold-3" />上一步</label><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-4" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-4" />继续</label><label><input type="radio" name="seek" value="hold-5" />下一步</label></div>
+<div class="rag-keys" style="--at:20s"><label><input type="radio" name="seek" value="hold-4" />上一步</label><label class="rag-action rag-again"><input type="radio" name="seek" value="again" />重播</label><label class="rag-action rag-repeat"><input type="radio" name="seek" value="repeat" />重播</label><button type="button" disabled>下一步</button></div>
+</div>
+</div>
+<div class="rag-frames">
+<div class="rag-overview">
+<figure class="diagram" id="rename-cycle-full" title="全图 · 先区别条目与整块"><img src="assets/diagrams/rename-cycle.svg" width="480" height="360" alt="编者把箭头定义为“加新名必须先于删旧名”。两次改名对单个条目的要求合理，合到目录块上却成了环。" /></figure>
+<p><strong>先区别条目与整块</strong>编者把箭头定义为“加新名必须先于删旧名”。两次改名对单个条目的要求合理，合到目录块上却成了环。</p>
+</div>
+<div class="rag-step" style="--at:0s">
+<figure class="diagram" id="rename-cycle-1" title="1 / 5　初始磁盘"><img src="assets/diagrams/rename-cycle-1.svg" width="480" height="360" alt="A 里有 x，B 里有 y。把 x 移去 B，同时把 y 移去 A。图中省略 inode 计数等其他约束。" /></figure>
+<p><strong>初始磁盘</strong>A 里有 x，B 里有 y。把 x 移去 B，同时把 y 移去 A。图中省略 inode 计数等其他约束。</p>
+</div>
+<div class="rag-step" style="--at:5s">
+<figure class="diagram" id="rename-cycle-2" title="2 / 5　在内存中先组成最终版"><img src="assets/diagrams/rename-cycle-2.svg" width="480" height="360" alt="A 最终只剩 y，B 最终只剩 x。先写 A 会过早删 x；先写 B 会过早删 y。两块无法以最终版直接排先后。" /></figure>
+<p><strong>在内存中先组成最终版</strong>A 最终只剩 y，B 最终只剩 x。先写 A 会过早删 x；先写 B 会过早删 y。两块无法以最终版直接排先后。</p>
+</div>
+<div class="rag-step" style="--at:10s">
+<figure class="diagram" id="rename-cycle-3" title="3 / 5　临时回退一项删除"><img src="assets/diagrams/rename-cycle-3.svg" width="480" height="360" alt="按论文提到的 soft updates 思路，写出的 A 暂时保留 x，同时加 y。不需要把整个内存状态永久撤掉。" /></figure>
+<p><strong>临时回退一项删除</strong>按论文提到的 soft updates 思路，写出的 A 暂时保留 x，同时加 y。不需要把整个内存状态永久撤掉。</p>
+</div>
+<div class="rag-step" style="--at:15s">
+<figure class="diagram" id="rename-cycle-4" title="4 / 5　写 B"><img src="assets/diagrams/rename-cycle-4.svg" width="480" height="360" alt="现在 y 已在 A，B 删除旧 y 是安全的；它同时接收 x。这一步让 A 尚未执行的删除有了依据。" /></figure>
+<p><strong>写 B</strong>现在 y 已在 A，B 删除旧 y 是安全的；它同时接收 x。这一步让 A 尚未执行的删除有了依据。</p>
+</div>
+<div class="rag-step" style="--at:20s">
+<figure class="diagram" id="rename-cycle-5" title="5 / 5　写回 A 的最终版本"><img src="assets/diagrams/rename-cycle-5.svg" width="480" height="360" alt="B 已拥有 x，A 可以删掉 x。这个例子只展示如何避免名字暂时全丢，不证明每次改名均具日志原子性。" /></figure>
+<p><strong>写回 A 的最终版本</strong>B 已拥有 x，A 可以删掉 x。这个例子只展示如何避免名字暂时全丢，不证明每次改名均具日志原子性。</p>
+</div>
+</div>
+</form>
+
+中间一度可以看到两个指向同一对象的名字。这个推演的目标是避免丢掉最后一个名字，不能拿它证明正式 `rename` 的所有崩溃语义。论文下一步要换问题：能否给整组写设置**单一采用点**？
+
 ### §3.2 写时复制树、日志结构文件系统与 journaling
 
 实现原子更新的共同思路，是暂时保留旧、新版本，并通过一个明确的持久化动作决定采用哪一组。论文讨论三种组织方式：
 
-- **WAFL 式树更新：**把被修改节点写到新位置，通过根部更新切换到新结构。旧空间随后可回收。
-- **Log-Structured File System：**把文件数据和元数据持续写成日志流。写入可以很顺序，但要另外解决从逻辑对象找到其最新位置的问题。文中引用 Sprite LFS、Berkeley LFS 与 Linux LFS 项目作为背景。
-- **Journaling：**保留传统文件系统的固定原位置，先把新版本写进独立 journal；提交完成后，再把更新安装到原位置。
+- **WAFL 式树更新：** 把被修改节点写到新位置，通过根部更新切换到新结构。旧空间随后可回收。
+- **Log-Structured File System：** 把文件数据和元数据持续写成日志流。写入可以很顺序，但要另外解决从逻辑对象找到其最新位置的问题。文中引用 Sprite LFS、Berkeley LFS 与 Linux LFS 项目作为背景。
+- **Journaling：** 保留传统文件系统的固定原位置，先把新版本写进独立 journal；提交完成后，再把更新安装到原位置。
 
 第三种方式尤其适合给现有 ext2 增加恢复能力，因为不需要把所有永久数据重新组织成日志。不要把“文件系统有日志”与“整个文件系统是日志结构布局”画等号。
 
@@ -120,15 +229,95 @@ ext2 已有保留 inode 编号，论文计划使用其中一个存储日志文�
 
 整块写看起来浪费，但论文给出两项理由。日志写往往是顺序的，容易合为大批 I/O；直接把缓存块内容写出去，也比构造细粒度修改记录省 CPU 工作。
 
-Linux 的 `buffer_head` 描述缓存缓冲区及其磁盘位置。要把现有缓冲内容写到日志，可建立临时 `buffer_head`，复制描述信息并把目标设备块号改为 journal 中的位置，再提交给设备 I/O；完成后释放这个临时描述。**复制的是描述结构，不要求为每次日志写都复制整块内容。**这与跨事务冲突时的内容复制是不同机制。
+Linux 的 `buffer_head` 描述缓存缓冲区及其磁盘位置。要把现有缓冲内容写到日志，可建立临时 `buffer_head`，复制描述信息并把目标设备块号改为 journal 中的位置，再提交给设备 I/O；完成后释放这个临时描述。**复制的是描述结构，不要求为每次日志写都复制整块内容。** 这与跨事务冲突时的内容复制是不同机制。
 
 日志顺序写到末端后绕回。head 表示写入进度，tail 表示尚未释放的最老记录；二者追上时，新日志写需要等待清理旧事务来取得空间。
+
+### 编者精读 · 写进日志的是字节，不是内存里的描述结构
+
+[p.5 右栏的 buffer_head](https://pdos.csail.mit.edu/6.S081/2020/readings/journal-design.pdf#page=5)是请求写到哪个设备块的内存描述；紧随其后的 descriptor block 才是留在磁盘上、给恢复程序说明目的块的日志结构。两者都描述块，但只有后者在断电后还可读。
+
+<form class="rag-reel" id="buffer-head-io" tabindex="-1" aria-labelledby="buffer-head-io-title">
+<div class="rag-toolbar">
+<strong id="buffer-head-io-title">从 p.5 到 p.7：作者到底复制了什么？</strong>
+<button type="reset" class="btn">全图</button>
+<div class="rag-controls">
+<div class="rag-initial"><button type="button" disabled>上一步</button><label class="rag-action rag-start"><input type="radio" name="seek" value="start" />播放</label><label><input type="radio" name="seek" value="hold-1" />下一步</label></div>
+<div class="rag-keys" style="--at:0s"><button type="button" disabled>上一步</button><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-1" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-1" />继续</label><label><input type="radio" name="seek" value="hold-2" />下一步</label></div>
+<div class="rag-keys" style="--at:5s"><label><input type="radio" name="seek" value="hold-1" />上一步</label><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-2" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-2" />继续</label><label><input type="radio" name="seek" value="hold-3" />下一步</label></div>
+<div class="rag-keys" style="--at:10s"><label><input type="radio" name="seek" value="hold-2" />上一步</label><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-3" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-3" />继续</label><label><input type="radio" name="seek" value="hold-4" />下一步</label></div>
+<div class="rag-keys" style="--at:15s"><label><input type="radio" name="seek" value="hold-3" />上一步</label><label class="rag-action rag-again"><input type="radio" name="seek" value="again" />重播</label><label class="rag-action rag-repeat"><input type="radio" name="seek" value="repeat" />重播</label><button type="button" disabled>下一步</button></div>
+</div>
+</div>
+<div class="rag-frames">
+<div class="rag-overview">
+<figure class="diagram" id="buffer-head-io-full" title="全图 · 上排是描述，下排是字节"><img src="assets/diagrams/buffer-head-io.svg" width="480" height="360" alt="先看没有冲突的情形，再把时间倒回 I/O 完成之前，加入下一笔对同一缓存块的写。H 和 J 分别表示原位置和日志位置。" /></figure>
+<p><strong>上排是描述，下排是字节</strong>先看没有冲突的情形，再把时间倒回 I/O 完成之前，加入下一笔对同一缓存块的写。H 和 J 分别表示原位置和日志位置。</p>
+</div>
+<div class="rag-step" style="--at:0s">
+<figure class="diagram" id="buffer-head-io-1" title="1 / 4　只有一份缓存"><img src="assets/diagrams/buffer-head-io-1.svg" width="480" height="360" alt="常规描述记录着目标 H。新版本 v1 尚未提交，不能直接覆盖 H 中的 v0。" /></figure>
+<p><strong>只有一份缓存</strong>常规描述记录着目标 H。新版本 v1 尚未提交，不能直接覆盖 H 中的 v0。</p>
+</div>
+<div class="rag-step" style="--at:5s">
+<figure class="diagram" id="buffer-head-io-2" title="2 / 4　另建一个 I/O 描述"><img src="assets/diagrams/buffer-head-io-2.svg" width="480" height="360" alt="临时描述指向同一份字节，只把目标改为 J。这里省去的是无条件的整块内存复制。" /></figure>
+<p><strong>另建一个 I/O 描述</strong>临时描述指向同一份字节，只把目标改为 J。这里省去的是无条件的整块内存复制。</p>
+</div>
+<div class="rag-step" style="--at:10s">
+<figure class="diagram" id="buffer-head-io-3" title="3 / 4　控制器写 J"><img src="assets/diagrams/buffer-head-io-3.svg" width="480" height="360" alt="保持 v1 稳定直到 I/O 完成，之后可丢掉临时描述。此时还需等所在事务的头部提交才能写 H。" /></figure>
+<p><strong>控制器写 J</strong>保持 v1 稳定直到 I/O 完成，之后可丢掉临时描述。此时还需等所在事务的头部提交才能写 H。</p>
+</div>
+<div class="rag-step" style="--at:15s">
+<figure class="diagram" id="buffer-head-io-4" title="4 / 4　换个交错：写 J 时又要改块"><img src="assets/diagrams/buffer-head-io-4.svg" width="480" height="360" alt="T2 若要改成 v2，描述的分身不能保护字节。给 T1 留下稳定的 v1 供日志读取，才不会把半笔 T2 带入。" /></figure>
+<p><strong>换个交错：写 J 时又要改块</strong>T2 若要改成 v2，描述的分身不能保护字节。给 T1 留下稳定的 v1 供日志读取，才不会把半笔 T2 带入。</p>
+</div>
+</div>
+</form>
+
+### 编者精读 · 用两次头部更新读懂环的两个边界
+
+<form class="rag-reel" id="ext2-fixed-heads" tabindex="-1" aria-labelledby="ext2-fixed-heads-title">
+<div class="rag-toolbar">
+<strong id="ext2-fixed-heads-title">1998 方案：恢复为何不去寻找 C8？</strong>
+<button type="reset" class="btn">全图</button>
+<div class="rag-controls">
+<div class="rag-initial"><button type="button" disabled>上一步</button><label class="rag-action rag-start"><input type="radio" name="seek" value="start" />播放</label><label><input type="radio" name="seek" value="hold-1" />下一步</label></div>
+<div class="rag-keys" style="--at:0s"><button type="button" disabled>上一步</button><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-1" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-1" />继续</label><label><input type="radio" name="seek" value="hold-2" />下一步</label></div>
+<div class="rag-keys" style="--at:5s"><label><input type="radio" name="seek" value="hold-1" />上一步</label><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-2" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-2" />继续</label><label><input type="radio" name="seek" value="hold-3" />下一步</label></div>
+<div class="rag-keys" style="--at:10s"><label><input type="radio" name="seek" value="hold-2" />上一步</label><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-3" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-3" />继续</label><label><input type="radio" name="seek" value="hold-4" />下一步</label></div>
+<div class="rag-keys" style="--at:15s"><label><input type="radio" name="seek" value="hold-3" />上一步</label><label class="rag-action rag-again"><input type="radio" name="seek" value="again" />重播</label><label class="rag-action rag-repeat"><input type="radio" name="seek" value="repeat" />重播</label><button type="button" disabled>下一步</button></div>
+</div>
+</div>
+<div class="rag-frames">
+<div class="rag-overview">
+<figure class="diagram" id="ext2-fixed-heads-full" title="全图 · 先选固定头，再扫描区间"><img src="assets/diagrams/ext2-fixed-heads.svg" width="480" height="360" alt="示意选用两个固定头和八个环形内容槽。D 是描述，M 是元数据映像。序号属于头的更新，不是每个槽都有一个提交号。" /></figure>
+<p><strong>先选固定头，再扫描区间</strong>示意选用两个固定头和八个环形内容槽。D 是描述，M 是元数据映像。序号属于头的更新，不是每个槽都有一个提交号。</p>
+</div>
+<div class="rag-step" style="--at:0s">
+<figure class="diagram" id="ext2-fixed-heads-1" title="1 / 4　从最大序号读出区间"><img src="assets/diagrams/ext2-fixed-heads-1.svg" width="480" height="360" alt="假设头块按论文模型完整写入，当前最新是 40，最老有效块 4，最后写入块 5。" /></figure>
+<p><strong>从最大序号读出区间</strong>假设头块按论文模型完整写入，当前最新是 40，最老有效块 4，最后写入块 5。</p>
+</div>
+<div class="rag-step" style="--at:5s">
+<figure class="diagram" id="ext2-fixed-heads-2" title="2 / 4　新事务从 6 写到 1"><img src="assets/diagrams/ext2-fixed-heads-2.svg" width="480" height="360" alt="D 位于 6，后跟 7、0、1 三份映像。即使都已持久化，在更新固定头之前仍不属于已发布的区间。" /></figure>
+<p><strong>新事务从 6 写到 1</strong>D 位于 6，后跟 7、0、1 三份映像。即使都已持久化，在更新固定头之前仍不属于已发布的区间。</p>
+</div>
+<div class="rag-step" style="--at:10s">
+<figure class="diagram" id="ext2-fixed-heads-3" title="3 / 4　更新固定头完成提交"><img src="assets/diagrams/ext2-fixed-heads-3.svg" width="480" height="360" alt="选择序 41 的头，恢复从 4 到 1，共六槽。head 指最后一个写入块，不是下个可写槽。" /></figure>
+<p><strong>更新固定头完成提交</strong>选择序 41 的头，恢复从 4 到 1，共六槽。head 指最后一个写入块，不是下个可写槽。</p>
+</div>
+<div class="rag-step" style="--at:15s">
+<figure class="diagram" id="ext2-fixed-heads-4" title="4 / 4　旧事务的责任已解除"><img src="assets/diagrams/ext2-fixed-heads-4.svg" width="480" height="360" alt="4、5 对应的旧事务完成 checkpoint 后，写入序 42 的新头，tail 前进至 6。有效范围成为 6、7、0、1。" /></figure>
+<p><strong>旧事务的责任已解除</strong>4、5 对应的旧事务完成 checkpoint 后，写入序 42 的新头，tail 前进至 6。有效范围成为 6、7、0、1。</p>
+</div>
+</div>
+</form>
+
+本例按[p.5 末栏与 p.6 页首](https://pdos.csail.mit.edu/6.S081/2020/readings/journal-design.pdf#page=5)的 **last block written** 计入两端，所以非空区间长为 `1 + ((head − tail) mod 8)`；`4 → 1` 为六槽，`6 → 1` 为四槽。这里只算已知非空的示例，论文未在这几句里给出空环的完整编码，也未规定必须恰有两份头或采用图示交替次序。
 
 ### §7.3 不把 1998 方案改写成后续 ext3
 
 论文用固定位置的 header 记录 head/tail/序号，更新 header 完成提交；课堂则用日志 superblock 定位最老事务，描述块和独立 commit block 表示每个事务，扫描有效提交前缀。
 
-它们都解决“哪些更新已经完整提交、哪些日志可回收”，但物理格式不同。本页保留论文自己的设计，不用课堂术语把它静默替换。后续 ext3 的 magic 转义与残留提交块问答，见[中文译稿](#/c/mit-6.s081-2020/lec/lec16?v=draft)63:00–69:00、84:00–87:00。
+它们都解决“哪些更新已经完整提交、哪些日志可回收”，但物理格式不同。本页保留论文自己的设计，不用课堂术语把它静默替换。后续 ext3 的 magic 转义与残留提交块问答，见[课堂 63:00–69:00](#/c/mit-6.s081-2020/lec/lec16?v=draft&section=t3780)与[84:00–87:00](#/c/mit-6.s081-2020/lec/lec16?v=draft&section=t5040)。
 
 ## §8 提交、checkpoint 与不能过早删除的日志（第 6 页）
 
@@ -144,6 +333,12 @@ Linux 的 `buffer_head` 描述缓存缓冲区及其磁盘位置。要把现有�
 6. 等最后一个需要该事务日志的缓冲区也已安全写回，更新日志 tail，才能复用相应空间。
 
 原 PDF 的编号从 5 跳到 7；上面按语义整理为六个阶段，没有凭空补出一个“原文第 6 步”。论文的早期重叠安排也不同于课堂明确画出的“先等旧系统调用全部结束，再放行新事务调用”屏障，不能把两份材料当成同一份逐行实现规范。
+
+### 编者校读 · 第 2 步与第 3 步能重叠到哪里？
+
+对照[p.6 双栏的 1、2、3、4、5、7](https://pdos.csail.mit.edu/6.S081/2020/readings/journal-design.pdf#page=6)。第 1 步关闭旧事务并为未来操作建立新事务，第 2 步开始输出，第 3 步才等旧操作结束。若旧操作最后又改了已经提前输出的缓存块，**早先写过一次不证明记录齐全**；第 4 步要求日志覆盖全部更新，必须有办法让最终版本被涵盖。文章没有在这份阶段清单中规定逐块冲突的全部处理细节。也不能从第 1 步单独推出旧调用读到新事务的分配决定仍安全。
+
+与之对照，[课堂 45:00–51:00](#/c/mit-6.s081-2020/lec/lec16?v=draft&section=t2700)显式等待旧调用结束才放行新调用，此后旧事务的日志 I/O 可以与新调用并行；[75:00–81:00](#/c/mit-6.s081-2020/lec/lec16?v=draft&section=t4500)用重用 inode 解释原因。这不是把第 3 步从论文挪到第 1 步就能冒充的同一实现。
 
 ### 阅读入口的思考题：删除日志过早会怎样？
 
@@ -166,6 +361,16 @@ Linux 的 `buffer_head` 描述缓存缓冲区及其磁盘位置。要把现有�
 旧事务完成日志提交后，专供它提交的缓存副本可以删除；但这不等于可以立即回收它的日志空间。论文要求这份信息已在文件系统其他安全位置保存，并指出更新后的缓冲会进入下一事务的 journal，从而继续维护恢复责任。
 
 这是区分**内存副本寿命**与**磁盘恢复证据寿命**的好例子。不要因为某个临时内存对象可以释放，就推论同一事务的全部持久记录也已经无用。
+
+### 编者对读 · 回答开头的问题
+
+| 哪个副本 | 最后一个使用者 | 释放的依据 |
+|---|---|---|
+| p.5 临时 `buffer_head` | 日志设备 I/O | 该 I/O 已完成 |
+| pp.6–7 旧事务的专用缓存副本 | 旧事务提交过程 | 旧版本已经在日志中安全提交 |
+| p.6 事务占用的磁盘日志段 | 崩溃恢复 | 恢复责任已解除，且 tail 的新位置可靠记录 |
+
+[p.7 左栏开头](https://pdos.csail.mit.edu/6.S081/2020/readings/journal-design.pdf#page=7)的 elsewhere 还允许后续已安全记录的版本承接恢复责任；这是对碰撞情形的说明。**仅仅被后来事务改脏或列入计划，不等于已经另有可靠记录。** p.6 常规 checkpoint 路径说的是原位置同步完毕，p.7 说到下一事务的日志记录；论文未给出逐块责任转移的完整实现，不应自行补成“下一事务一开始即可释放”。
 
 ## §10 作者提出的后续研究方向（第 7–8 页）
 
@@ -206,10 +411,30 @@ Linux 的 `buffer_head` 描述缓存缓冲区及其磁盘位置。要把现有�
 
 因此本页没有补造吞吐数字、恢复秒数或实验结果。课堂关于磁盘延迟、ext4 checksum 的讨论也不属于这篇 1998 年论文的评测。
 
+## 合上原文，再辨三个说法
+
+<details><summary>只改了位图的一个 bit，为什么作者仍可能选择写整个块？</summary>
+
+顺序聚合 I/O 的固定代价容易摊薄，缓存中的完整内容可被设备直接读取；将少量字段打包成差量会引入 CPU 和内存搬运。p.7 只提出比较方向，没有实测输赢。
+
+</details>
+
+<details><summary>两项操作各自只写一个目录块，互不相交，为什么还不能任意提交？</summary>
+
+p.4 的第二项可能是看到第一项删除同名项才决定插入；若后者留下而前者消失，会同时有两个同名项。读出的决定也产生依赖。
+
+</details>
+
+<details><summary>提交间隔延长，对短命文件和同步应答分别有什么影响？</summary>
+
+周期内多次修改可能被吸收，尚未持久的时间也更长；若创建必须提交，相关的新数据仍可能被迫很快写出，削弱短命文件靠延迟写获益的机会。需要等待持久化再确认的请求则直接承受提交延迟。不能只比较后台总吞吐。
+
+</details>
+
 ## 来源、阅读范围与许可
 
-- **P16：**Stephen C. Tweedie，*Journaling the Linux ext2fs Filesystem*，LinuxExpo ’98。[课程托管 PDF](https://pdos.csail.mit.edu/6.S081/2020/readings/journal-design.pdf)，8 页，逐页全文已读；查看了全页缩览以核对是否存在图表。以上为按主题组织的自主中文译述与分析，不是授权全文译文。
+- **P16：** Stephen C. Tweedie，*Journaling the Linux ext2fs Filesystem*，LinuxExpo ’98。[课程托管 PDF](https://pdos.csail.mit.edu/6.S081/2020/readings/journal-design.pdf)，8 页，逐页全文已读；查看了全页缩览以核对是否存在图表。以上为按主题组织的自主中文译述与分析，不是授权全文译文。
 - **H16：**[2020 指定阅读入口](https://pdos.csail.mit.edu/6.S081/2020/readings/journal-ext2fs.html)，本地共享快照全部 29 行已读。该 HTML 是课程说明及一道思考题，不是论文正文；其相对链接解析后指向上面的 `journal-design.pdf`。该入口说 journal 与 xv6 log 同义，后来的文件系统称 ext3。
-- **许可核对：**PDF 全部 8 页与入口页面未发现给论文的开放再利用许可，不能因为 MIT 课程网站有 [CC BY 3.0 US](https://creativecommons.org/licenses/by/3.0/us/) 标记，就把同一许可套到外链作者论文。本页不复制原论文图文版面，不提供全文逐字中译。
+- **许可核对：** PDF 全部 8 页与入口页面未发现给论文的开放再利用许可，不能因为 MIT 课程网站有 [CC BY 3.0 US](https://creativecommons.org/licenses/by/3.0/us/) 标记，就把同一许可套到外链作者论文。本页不复制原论文图文版面，不提供全文逐字中译。
 - PDF 抓取于 2026-11-06T17:05:39Z（本地时区已为 11 月 7 日），Last-Modified 为 2025-09-05；这只是托管文件更新时间，论文内容版本仍是 1998 年。SHA-256、入口快照与阅读范围见 `sources/manifest.json`。
 - xv6 教材非日志部分由[第 14 讲](#/c/mit-6.s081-2020/lec/lec14?v=materials)负责，日志部分由[第 15 讲](#/c/mit-6.s081-2020/lec/lec15?v=materials)负责，本页不重复翻译这些章节。

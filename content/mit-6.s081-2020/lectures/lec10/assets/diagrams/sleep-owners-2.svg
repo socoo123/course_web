@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 505 378" width="505" height="378" role="img" aria-labelledby="name desc">
+<title id="name">2 / 4　B 检查失败</title><desc id="desc">B 能取得内部锁，却读到外层仍忙。sleep 接过内部锁作为参数，等待期间不再占着它。</desc>
+<rect width="505" height="378" fill="#fff"/>
+<g font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',sans-serif" style="font-variant-numeric:tabular-nums">
+<text x="18" y="32.14" fill="#182f46" font-size="21" font-weight="690" text-anchor="start">长操作与短互斥</text>
+<text x="487" y="30.44" fill="#4f657a" font-size="16" font-weight="580" text-anchor="end">示例：两个进程争一把睡眠锁</text>
+<path d="M18 48 L487 48" stroke="#bdccda" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="23" y="83.78" fill="#182f46" font-size="17" font-weight="580" text-anchor="start">外层：谁有权使用资源</text>
+<text x="23" y="188.78" fill="#182f46" font-size="17" font-weight="580" text-anchor="start">内层：谁正检查或改变持有记录</text>
+<path d="M25 102 L25 254" stroke="#bdccda" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="6 5"/>
+<rect x="27" y="99" width="108" height="41" rx="7" fill="#205996" stroke="#205996" stroke-width="1.6"/>
+<text x="81" y="125.62" fill="#ffffff" font-size="18" font-weight="630" text-anchor="middle">A</text>
+<rect x="27" y="207" width="41" height="35" rx="7" fill="#205996" stroke="#205996" stroke-width="1.6"/>
+<text x="47.5" y="230.62" fill="#ffffff" font-size="18" font-weight="630" text-anchor="middle">A</text>
+<path d="M71 225 L133 225" stroke="#bdccda" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M140 102 L140 254" stroke="#bdccda" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="6 5"/>
+<rect x="142" y="99" width="108" height="41" rx="7" fill="#205996" stroke="#205996" stroke-width="1.6"/>
+<text x="196" y="125.62" fill="#ffffff" font-size="18" font-weight="630" text-anchor="middle">A</text>
+<rect x="142" y="207" width="41" height="35" rx="7" fill="#046e61" stroke="#046e61" stroke-width="1.6"/>
+<text x="162.5" y="230.62" fill="#ffffff" font-size="18" font-weight="630" text-anchor="middle">B</text>
+<path d="M186 225 L248 225" stroke="#bdccda" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M255 102 L255 254" stroke="#bdccda" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="6 5"/>
+<path d="M370 102 L370 254" stroke="#bdccda" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="6 5"/>
+<path d="M174 243 L174 276 L245 276" stroke="#974a0b" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M245 276 L237.059 280.236 L237.059 271.764 Z" stroke="#974a0b" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#974a0b"/>
+<text x="169" y="305.44" fill="#974a0b" font-size="16" font-weight="580" text-anchor="middle">B 睡眠</text>
+<rect x="15" y="324" width="475" height="41" rx="7" fill="#e5f0ff" stroke="#205996" stroke-width="1.6"/>
+<text x="252.5" y="350.62" fill="#205996" font-size="18" font-weight="630" text-anchor="middle">B 睡眠时，内部自旋锁不留在手上</text>
+</g></svg>

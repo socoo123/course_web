@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 374" width="480" height="374" role="img" aria-labelledby="name desc">
+<title id="name">4 / 4　换成内核侧别名</title><desc id="desc">内核侧另一条映射可以清 U、保留 R，从而在 SUM=0 时读取同一物理页。用户表原项仍需服务用户。</desc>
+<rect width="480" height="374" fill="#fff"/>
+<g font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',sans-serif" style="font-variant-numeric:tabular-nums">
+<text x="18" y="32.14" fill="#182f46" font-size="21" font-weight="690" text-anchor="start">S 态访问的两道门</text>
+<text x="462" y="30.44" fill="#4f657a" font-size="16" font-weight="580" text-anchor="end">假定 PTE 有效，MXR=0</text>
+<path d="M18 48 L462 48" stroke="#bdccda" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<rect x="16" y="258" width="83" height="40" rx="7" fill="#def6eb" stroke="#046e61" stroke-width="1.6"/>
+<text x="57.5" y="283.44" fill="#046e61" font-size="16" font-weight="630" text-anchor="middle">读别名</text>
+<rect x="144" y="256" width="117" height="44" rx="7" fill="#e5f0ff" stroke="#205996" stroke-width="1.6"/>
+<text x="202.5" y="283.1" fill="#205996" font-size="15" font-weight="630" text-anchor="middle">U=0 · SUM=0</text>
+<rect x="306" y="258" width="73" height="40" rx="7" fill="#f1eaff" stroke="#60419b" stroke-width="1.6"/>
+<text x="342.5" y="283.44" fill="#60419b" font-size="16" font-weight="630" text-anchor="middle">R=1</text>
+<path d="M102 278 L140 278" stroke="#046e61" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M140 278 L132.059 282.236 L132.059 273.764 Z" stroke="#046e61" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#046e61"/>
+<path d="M264 278 L303 278" stroke="#046e61" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M303 278 L295.059 282.236 L295.059 273.764 Z" stroke="#046e61" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#046e61"/>
+<path d="M383 278 L419 278" stroke="#046e61" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M419 278 L411.059 282.236 L411.059 273.764 Z" stroke="#046e61" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#046e61"/>
+<circle cx="439" cy="278" r="18" fill="#046e61" stroke="none" stroke-width="1.6"/>
+<text x="439" y="283.78" fill="#ffffff" font-size="17" font-weight="700" text-anchor="middle">通</text>
+<text x="58" y="74.44" fill="#4f657a" font-size="16" font-weight="580" text-anchor="middle">访问</text>
+<text x="201" y="74.44" fill="#4f657a" font-size="16" font-weight="580" text-anchor="middle">模式与 U</text>
+<text x="343" y="74.44" fill="#4f657a" font-size="16" font-weight="580" text-anchor="middle">页权限</text>
+<text x="438" y="74.44" fill="#4f657a" font-size="16" font-weight="580" text-anchor="middle">结果</text>
+<rect x="37" y="97" width="406" height="46" rx="7" fill="#fff0d9" stroke="#974a0b" stroke-width="1.6"/>
+<text x="240" y="125.78" fill="#974a0b" font-size="17" font-weight="630" text-anchor="middle">另一条叶映射指向同页，可读</text>
+<rect x="15" y="320" width="450" height="41" rx="7" fill="#e5f0ff" stroke="#205996" stroke-width="1.6"/>
+<text x="240" y="346.62" fill="#205996" font-size="18" font-weight="630" text-anchor="middle">调整的是别名，不是用户表原项</text>
+</g></svg>

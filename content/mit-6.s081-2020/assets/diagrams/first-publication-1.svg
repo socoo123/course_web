@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 368" width="480" height="368" role="img" aria-labelledby="name desc">
+<title id="name">1 / 4　先由父进程独占准备</title><desc id="desc">fork 准备子进程时，父进程掌握新进程槽和相应的进程锁。子进程还不能在另一核开始执行用户代码。</desc>
+<rect width="480" height="368" fill="#fff"/>
+<g font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',sans-serif" style="font-variant-numeric:tabular-nums">
+<text x="18" y="32.14" fill="#182f46" font-size="21" font-weight="690" text-anchor="start">首次运行以前</text>
+<text x="462" y="30.44" fill="#4f657a" font-size="16" font-weight="580" text-anchor="end">父进程与调度器</text>
+<path d="M18 48 L462 48" stroke="#bdccda" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="119" y="80.78" fill="#205996" font-size="17" font-weight="580" text-anchor="middle">CPU 0 · 父进程</text>
+<text x="363" y="80.78" fill="#046e61" font-size="17" font-weight="580" text-anchor="middle">CPU 1 · 调度器</text>
+<path d="M236 66 L236 293" stroke="#bdccda" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="6 5"/>
+<rect x="23" y="98" width="191" height="47" rx="7" fill="#205996" stroke="#205996" stroke-width="1.6"/>
+<text x="118.5" y="127.62" fill="#ffffff" font-size="18" font-weight="630" text-anchor="middle">填充子进程的页</text>
+<rect x="267" y="255" width="191" height="42" rx="7" fill="#f1f5f8" stroke="#4f657a" stroke-width="1.6" stroke-dasharray="6 4"/>
+<text x="362.5" y="282.12" fill="#4f657a" font-size="18" font-weight="630" text-anchor="middle">尚不能取锁</text>
+<rect x="15" y="314" width="450" height="41" rx="7" fill="#eef3f8" stroke="#182f46" stroke-width="1.6"/>
+<text x="240" y="340.62" fill="#182f46" font-size="18" font-weight="630" text-anchor="middle">建页时子进程不能抢先使用</text>
+</g></svg>

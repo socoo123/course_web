@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 389" width="480" height="389" role="img" aria-labelledby="name desc">
+<title id="name">2 / 3　内核栈向下越界</title><desc id="desc">另一路在相邻栈之间留下没有有效映射的一页。S 态也无法在该地址完成栈访问。</desc>
+<rect width="480" height="389" fill="#fff"/>
+<g font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',sans-serif" style="font-variant-numeric:tabular-nums">
+<text x="18" y="32.14" fill="#182f46" font-size="21" font-weight="690" text-anchor="start">栈向低地址长</text>
+<text x="462" y="30.44" fill="#4f657a" font-size="16" font-weight="580" text-anchor="end">左右不是同一地址段</text>
+<path d="M18 48 L462 48" stroke="#bdccda" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="122" y="80.12" fill="#205996" font-size="18" font-weight="580" text-anchor="middle">用户栈</text>
+<rect x="30" y="94" width="184" height="59" rx="7" fill="#e5f0ff" stroke="#205996" stroke-width="1.6"/>
+<text x="122" y="129.62" fill="#205996" font-size="18" font-weight="630" text-anchor="middle">栈页</text>
+<rect x="30" y="164" width="184" height="57" rx="7" fill="#fff0d9" stroke="#974a0b" stroke-width="1.6"/>
+<text x="122" y="198.62" fill="#974a0b" font-size="18" font-weight="630" text-anchor="middle">V=1，U=0</text>
+<rect x="30" y="233" width="184" height="60" rx="7" fill="#f1f5f8" stroke="#4f657a" stroke-width="1.6"/>
+<text x="122" y="269.12" fill="#4f657a" font-size="18" font-weight="630" text-anchor="middle">别的映射？</text>
+<text x="354" y="80.12" fill="#60419b" font-size="18" font-weight="580" text-anchor="middle">内核栈</text>
+<rect x="262" y="94" width="184" height="59" rx="7" fill="#f1eaff" stroke="#60419b" stroke-width="1.6"/>
+<text x="354" y="129.62" fill="#60419b" font-size="18" font-weight="630" text-anchor="middle">栈页</text>
+<rect x="262" y="164" width="184" height="57" rx="7" fill="#ffffff" stroke="#a52e3e" stroke-width="1.6" stroke-dasharray="6 4"/>
+<text x="354" y="197.94" fill="#a52e3e" font-size="16" font-weight="630" text-anchor="middle">无有效映射</text>
+<rect x="262" y="233" width="184" height="60" rx="7" fill="#f1f5f8" stroke="#4f657a" stroke-width="1.6"/>
+<text x="354" y="269.12" fill="#4f657a" font-size="18" font-weight="630" text-anchor="middle">别的映射？</text>
+<path d="M284 119 L284 164" stroke="#a52e3e" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M284 164 L279.764 156.059 L288.236 156.059 Z" stroke="#a52e3e" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#a52e3e"/>
+<path d="M276 171 L292 187" stroke="#a52e3e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M276 187 L292 171" stroke="#a52e3e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="238" y="318.44" fill="#4f657a" font-size="16" font-weight="580" text-anchor="middle">更低的虚拟地址</text>
+<rect x="15" y="335" width="450" height="41" rx="7" fill="#fff0d9" stroke="#974a0b" stroke-width="1.6"/>
+<text x="240" y="361.62" fill="#974a0b" font-size="18" font-weight="630" text-anchor="middle">内核栈下是真空洞，不属于栈的数据页</text>
+</g></svg>

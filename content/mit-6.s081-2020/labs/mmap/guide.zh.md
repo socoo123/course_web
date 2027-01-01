@@ -4,11 +4,73 @@ license: 编者自主讲解；题面 CC BY 3.0 US，核对源码独立采用 MIT
 status: 机制、阶段目标、测试阅读与排错指导；已静态核对实验分支，未实现或运行实验
 ---
 
-# mmap 实验指导
+# mmap：文件只有 6144 字节，为什么能查两页？
 
-这个实验的核心不是“把文件一次性读进内存”，而是建立一个承诺：**某段虚拟地址对应文件的某个范围；用户真正访问某页时，内核才兑现这个承诺。**
+**文件有 6144 个 `A`，进程映射三页，关闭 fd，把前两页全改成 `Z`，只解除这两页。** 此时文件从哪里开始写？写 6144 还是 8192 字节？尚未碰过的第三页还有谁负责？`user/mmaptest.c` 检查了其中一些结果，却没有替你决定每一条边界策略。
+
+先分清两个范围：虚拟地址中已承诺的区域，以及文件中确实存在的字节。第一次合法访问才需要物理页；一条没有物理页的映射仍能让文件保持存活。
 
 先读[实验说明](#/c/mit-6.s081-2020/lab/mmap?v=zh)。下面是编者的设计推导，不是可直接粘贴的实验答案；官方范围以实验说明为准。
+
+<style>
+.reading .katex-display {max-width:100%; overflow-x:auto; padding-block:.2em}
+.reading .katex-display > .katex {width:max-content; min-width:100%}
+.reading :not(pre) > code {overflow-wrap:anywhere}
+.rag-reel {margin:1.45em 0; padding:1.2em 0; border-block:1px solid rgb(var(--line)); scroll-margin-top:4.5rem; container-type:inline-size}
+.rag-toolbar {display:flex; align-items:center; flex-wrap:wrap; gap:.65rem; margin-bottom:1rem}
+.rag-toolbar strong {flex:1 1 12rem; text-wrap:balance}
+.rag-toolbar button[type=reset] {min-height:44px}
+.rag-controls,.rag-frames {display:grid; min-width:0}
+.rag-reel .figure-open:focus-visible {outline:2px solid rgb(var(--course)); outline-offset:4px}
+.rag-frames .study-figure > button > span {font-size:13px; line-height:1.5}
+.rag-frames .study-figure > button > span > span:first-child {overflow-wrap:anywhere}
+.rag-reel .rag-frames p {line-height:1.8; text-wrap:pretty}
+.rag-reel .rag-frames figure img {border-radius:10px}
+.rag-frames > div > p {align-self:center}
+.rag-controls > div,.rag-frames > div {grid-area:1/1; display:grid; align-items:center; min-width:0}
+.rag-controls > div {grid-template-columns:repeat(3,1fr); gap:.4rem}
+.rag-controls :is(label,button) {display:grid; place-items:center; position:relative; min-width:4.5rem; min-height:2.75rem; border:1px solid rgb(var(--line-strong)); border-radius:7px; font-size:14px; color:rgb(var(--ink)); font-weight:500}
+.rag-controls label:hover {background:rgb(var(--surface-2))}
+.rag-controls label.rag-action {background:rgb(var(--ink)); color:rgb(var(--bg)); border-color:transparent; font-weight:600}
+.rag-controls label.rag-action:hover {opacity:.88}
+.rag-controls button:disabled {opacity:.45}
+.rag-controls input {position:absolute; inset:0; width:100%; height:100%; margin:0; opacity:0; cursor:pointer}
+.rag-controls label:has(:focus-visible) {outline:2px solid rgb(var(--course)); outline-offset:2px}
+.rag-frames > div {grid-template-columns:54% minmax(0,1fr); gap:1.5rem}
+.reading .rag-frames .study-figure {margin:0}
+.reading .rag-frames .figure-open img {background:none; border:0}
+.rag-frames p strong {display:block; margin-bottom:.55em}
+@container (max-width:31rem) {
+.rag-controls {width:100%}
+.rag-frames > div {grid-template-columns:minmax(0,1fr); gap:.5rem; align-content:start}
+.reading .rag-frames p {margin:.5em 0}
+}
+/* 步进与暂停都定格在指定帧。继续时从这一帧开始，控件、图和解说共用时钟。 */
+.rag-reel :is(.rag-step,.rag-keys),.rag-reel:has(:checked) :is(.rag-overview,.rag-initial) {visibility:hidden}
+.rag-reel:not(:has(:checked)) button[type=reset] {visibility:hidden}
+.rag-reel:has([value^=hold]:checked) .rag-pause,.rag-reel:not(:has([value^=hold]:checked)) .rag-resume,
+.rag-reel:has([value=again]:checked) .rag-again,.rag-reel:not(:has([value=again]:checked)) .rag-repeat {display:none}
+@keyframes rag-run {from,to {visibility:visible}}
+@keyframes rag-again {from,to {visibility:visible}}
+@keyframes rag-still {from,to {visibility:visible}}
+.rag-reel:has([value=again]:checked) {--take:rag-again}
+.rag-reel:has([value^=hold]:checked) {--take:rag-still; --state:paused}
+.rag-reel:has([value$="-2"]:checked) {--from:5s}
+.rag-reel:has([value$="-3"]:checked) {--from:10s}
+.rag-reel:has([value$="-4"]:checked) {--from:15s}
+.rag-reel:has([value$="-5"]:checked) {--from:20s}
+.rag-reel:has([value$="-6"]:checked) {--from:25s}
+.rag-reel:has(:checked) :is(.rag-step,.rag-keys) {animation:var(--take,rag-run) 5s step-end calc(var(--at) - var(--from,0s)) var(--state,running)}
+.rag-reel:has(:checked) :is(.rag-step,.rag-keys):last-child {animation-fill-mode:forwards}
+.rag-reel:has(dialog[open]) :is(.rag-step,.rag-keys) {animation-play-state:paused}
+@media (prefers-reduced-motion:no-preference) {
+.rag-reel:has([value=start]:checked,[value^=run]:checked,[value=again]:checked,[value=repeat]:checked) .rag-frames .rag-step .figure-open img {animation:mit-read-frame 280ms cubic-bezier(.19,1,.22,1) calc(var(--at) - var(--from,0s)) both}
+@keyframes mit-read-frame {from {clip-path:inset(0 0 3% 0);opacity:.75} to {clip-path:inset(0);opacity:1}}
+}
+@media (prefers-reduced-motion:reduce) {.rag-reel .btn {transition:none}}
+.reading .rag-reel :is(.rag-frames,.rag-controls,.rag-toolbar) {overflow-wrap:anywhere}
+.rag-frames img {display:block;width:100%;height:auto}
+</style>
 
 ## 1. 把三类状态分开
 
@@ -50,6 +112,8 @@ VMA 存在而 PTE 不存在，是惰性映射的正常状态。PTE 存在也不�
 
 起始分支没有 mmap/munmap 的用户声明、调用桩、调用号和内核分派项，也尚未把 `_mmaptest` 放入 `UPROGS`。应沿已有系统调用路径接通，而不是假设下载下来的测试已经能运行。
 
+接通后先不追缺页。宿主 `make qemu`，在 xv6 输入 `mmaptest`，看 `test mmap f` 后是系统调用未知、`mmap (1)` 返回失败，还是第一次 `_v1` 访问出错。若系统调用已经登记，在 `argraw` 对照第 0–5 个参数与 `a0–a5`；`argint` 取 32 位，`argaddr` 拿原始 64 位地址，后者并不验证用户指针。内核分派结果也是 `uint64`。若返回地址位于高处，先比较用户拿到的完整值与 VMA 起点，别用只能显示部分位数的整数输出下结论。`sysfile.c:22` 的 `argfd` 是该文件内的静态函数，只检查 fd 范围及槽位，不能证明对象就是允许这种映射的普通文件。
+
 ## 3. VMA 记录的是区域承诺
 
 先用自然语言写清一条 VMA 至少需要表达什么，再决定 C 字段名字：
@@ -71,6 +135,8 @@ VMA 存在而 PTE 不存在，是惰性映射的正常状态。PTE 存在也不�
 起始分支的 `uvmcopy` 假设 `[0, sz)` 中每页都存在，`uvmfree` 也用这个连续范围释放内存。若把一个远处的 mmap 终点直接写入 `p->sz`，会把中间空洞误报为已分配内存，导致 fork 或释放失败。
 
 一种清晰的思考方式是分别描述普通进程内存和映射区域，并明确各自负责哪些页的复制与清理。无论选择什么布局，都要检查“普通内存增长是否会撞上 VMA”和“最后回收页表前是否还有映射叶子”。这里不规定唯一的地址放置算法。[C1: `vm.c`、`proc.c`、`memlayout.h`]
+
+**登记反例。** 同一 fd 连续映射两次，两次都不触碰，直到两条 VMA 都登记完。若选址只查 PTE，这两个空区间就可能重叠。记录两条半开区间及文件引用变化，再只解除第一条，第二条仍须能首次缺页。再试把自己设计的表填满，观察失败路径有没有留下幽灵区间或额外文件引用；16 是题面建议，不是强制容量或隐藏评分断言。`filedup` 对存活对象是加一，不是再分配 fd；检查失败后是否需要抵消已经取得的那一份。
 
 ## 4. 最容易错的地方：三个 offset
 
@@ -94,6 +160,51 @@ $$
 
 这个错误在两个文件测试中尤其明显：程序刚向文件写了 5 字节，普通游标已经在 5；但 `mmap(..., offset=0)` 仍应读出开头的 `12345` 或 `67890`。
 
+### 让错误的偏移无法蒙混过关
+
+原测试的前一页半都是 `A`，读错页有时也会读出 `A`。编者练习用**四页不同首字节**的文件 `A/B/C/D`，在虚拟 `0x40000` 建立四页映射，先读 D，再解除首两页。此时 `s=0x42000`、`o=8192`。第一次读 `0x42011`，所在页从文件偏移 8192 开始，访问的具体字节是 `8192+17=8209`。若得到 A，检查前缀推进；若结果随普通 `read` 改变，追共享的 `file->off`。然后只解除末页，确认 C 还在。课堂背景：[LEC 24 · 75:00 流式游标](#/c/mit-6.s081-2020/lec/lec24?v=draft&section=t4500)。
+
+<form class="rag-reel" id="mmap-basis" tabindex="-1" aria-labelledby="mmap-basis-title">
+<div class="rag-toolbar">
+<strong id="mmap-basis-title">先读 D 再读 C：删去前缀后的偏移</strong>
+<button type="reset" class="btn">全图</button>
+<div class="rag-controls">
+<div class="rag-initial"><button type="button" disabled>上一步</button><label class="rag-action rag-start"><input type="radio" name="seek" value="start" />播放</label><label><input type="radio" name="seek" value="hold-1" />下一步</label></div>
+<div class="rag-keys" style="--at:0s"><button type="button" disabled>上一步</button><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-1" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-1" />继续</label><label><input type="radio" name="seek" value="hold-2" />下一步</label></div>
+<div class="rag-keys" style="--at:5s"><label><input type="radio" name="seek" value="hold-1" />上一步</label><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-2" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-2" />继续</label><label><input type="radio" name="seek" value="hold-3" />下一步</label></div>
+<div class="rag-keys" style="--at:10s"><label><input type="radio" name="seek" value="hold-2" />上一步</label><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-3" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-3" />继续</label><label><input type="radio" name="seek" value="hold-4" />下一步</label></div>
+<div class="rag-keys" style="--at:15s"><label><input type="radio" name="seek" value="hold-3" />上一步</label><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-4" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-4" />继续</label><label><input type="radio" name="seek" value="hold-5" />下一步</label></div>
+<div class="rag-keys" style="--at:20s"><label><input type="radio" name="seek" value="hold-4" />上一步</label><label class="rag-action rag-again"><input type="radio" name="seek" value="again" />重播</label><label class="rag-action rag-repeat"><input type="radio" name="seek" value="repeat" />重播</label><button type="button" disabled>下一步</button></div>
+</div>
+</div>
+<div class="rag-frames">
+<div class="rag-overview">
+<figure class="diagram" id="mmap-basis-full" title="全图 · 起点变了，对应关系不变"><img src="assets/diagrams/mmap-basis.svg" width="480" height="360" alt="图上方是页首文件偏移，下方是虚拟地址，蓝线为当前 VMA。删除 A 和 B 后，新的第一张页仍须读到 C。" /></figure>
+<p><strong>起点变了，对应关系不变</strong>图上方是页首文件偏移，下方是虚拟地址，蓝线为当前 VMA。删除 A 和 B 后，新的第一张页仍须读到 C。</p>
+</div>
+<div class="rag-step" style="--at:0s">
+<figure class="diagram" id="mmap-basis-1" title="1 / 5　登记四个页的范围"><img src="assets/diagrams/mmap-basis-1.svg" width="480" height="360" alt="页首相隔 4096 字节。虚线只表示文件对应关系，还没访问的虚拟页不需要物理页。" /></figure>
+<p><strong>登记四个页的范围</strong>页首相隔 4096 字节。虚线只表示文件对应关系，还没访问的虚拟页不需要物理页。</p>
+</div>
+<div class="rag-step" style="--at:5s">
+<figure class="diagram" id="mmap-basis-2" title="2 / 5　打乱访问顺序"><img src="assets/diagrams/mmap-basis-2.svg" width="480" height="360" alt="先访问 D。内核应直接定位文件偏移 12288，不需要先读前三页，也不能依赖普通读写游标。" /></figure>
+<p><strong>打乱访问顺序</strong>先访问 D。内核应直接定位文件偏移 12288，不需要先读前三页，也不能依赖普通读写游标。</p>
+</div>
+<div class="rag-step" style="--at:10s">
+<figure class="diagram" id="mmap-basis-3" title="3 / 5　删掉两个从未驻留的页"><img src="assets/diagrams/mmap-basis-3.svg" width="480" height="360" alt="前缀没有数据页可释放，VMA 仍要缩小。现在起点是 0x42000，其对应的文件偏移是 8192。" /></figure>
+<p><strong>删掉两个从未驻留的页</strong>前缀没有数据页可释放，VMA 仍要缩小。现在起点是 0x42000，其对应的文件偏移是 8192。</p>
+</div>
+<div class="rag-step" style="--at:15s">
+<figure class="diagram" id="mmap-basis-4" title="4 / 5　从新起点再算一次"><img src="assets/diagrams/mmap-basis-4.svg" width="480" height="360" alt="页首等于当前虚拟起点，相对位移为零。0x42011 在这页内的偏移为 17，文件位置就是 8209。" /></figure>
+<p><strong>从新起点再算一次</strong>页首等于当前虚拟起点，相对位移为零。0x42011 在这页内的偏移为 17，文件位置就是 8209。</p>
+</div>
+<div class="rag-step" style="--at:20s">
+<figure class="diagram" id="mmap-basis-5" title="5 / 5　只解除末页"><img src="assets/diagrams/mmap-basis-5.svg" width="480" height="360" alt="移除 D 时回收它的驻留页。左端并没有再移动，C 仍对应原文件的第三页。" /></figure>
+<p><strong>只解除末页</strong>移除 D 时回收它的驻留页。左端并没有再移动，C 仍对应原文件的第三页。</p>
+</div>
+</div>
+</form>
+
 ## 5. 缺页路径：先判定，再分配，再发布
 
 一个好检查点是：**缺页处理返回后，CPU 能否重试同一条指令，且只获得 VMA 允许的访问？**
@@ -112,6 +223,51 @@ $$
 `makefile` 实际只写出 **1.5 页的 `A`**，`_v1` 却检查两页：前 1.5 页为 `A`，最后半页必须为 0。测试源码上方注释说“文件含 1.5 页 A 和半页零”，但函数体没有写最后半页；这是映射时短读后零填充的效果，不能按注释误读文件长度。[C1: `mmaptest.c` 33–77]
 
 本题的这项尾页检查，不应扩展为“已经实现真实 Unix 对任意 EOF 之外访问的全部规则”。
+
+若文件只有这 6144 字节，第二页从偏移 4096 开始，向 `readi` 请求 4096 只应拿到 2048；`p[6143]` 应是 `A`，`p[6144]` 与 `p[8191]` 为零。`fs.c` 中 `readi` 对 `off > size` 或加法回绕返回 0，对跨尾部的正常读取截短长度，遇复制错误则返回 -1。先验证偏移计算和到 `uint` 的转换，再解释短读。设断点看 `readi` 的 `user_dst`、`off`、返回值和最终 PTE，能分开“从错误的文件位置读”和“读对了却未清尾”。
+
+**注意版本上限。** 惰性映射大于物理内存的文件是动机，不是这棵实验树能构造的常规文件样本。`fs.h` 的 `BSIZE=1024`、`NDIRECT=12`，一个间接块有 256 项，最大文件只有 `(12+256)×1024 = 268 KiB`；`memlayout.h` 标出的 RAM 是 128 MiB。不要把另一个实验的大文件扩展当作这里的前置条件。
+
+<form class="rag-reel" id="mmap-eof" tabindex="-1" aria-labelledby="mmap-eof-title">
+<div class="rag-toolbar">
+<strong id="mmap-eof-title">6144 字节的文件：尾页读入与共享写回</strong>
+<button type="reset" class="btn">全图</button>
+<div class="rag-controls">
+<div class="rag-initial"><button type="button" disabled>上一步</button><label class="rag-action rag-start"><input type="radio" name="seek" value="start" />播放</label><label><input type="radio" name="seek" value="hold-1" />下一步</label></div>
+<div class="rag-keys" style="--at:0s"><button type="button" disabled>上一步</button><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-1" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-1" />继续</label><label><input type="radio" name="seek" value="hold-2" />下一步</label></div>
+<div class="rag-keys" style="--at:5s"><label><input type="radio" name="seek" value="hold-1" />上一步</label><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-2" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-2" />继续</label><label><input type="radio" name="seek" value="hold-3" />下一步</label></div>
+<div class="rag-keys" style="--at:10s"><label><input type="radio" name="seek" value="hold-2" />上一步</label><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-3" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-3" />继续</label><label><input type="radio" name="seek" value="hold-4" />下一步</label></div>
+<div class="rag-keys" style="--at:15s"><label><input type="radio" name="seek" value="hold-3" />上一步</label><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-4" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-4" />继续</label><label><input type="radio" name="seek" value="hold-5" />下一步</label></div>
+<div class="rag-keys" style="--at:20s"><label><input type="radio" name="seek" value="hold-4" />上一步</label><label class="rag-action rag-again"><input type="radio" name="seek" value="again" />重播</label><label class="rag-action rag-repeat"><input type="radio" name="seek" value="repeat" />重播</label><button type="button" disabled>下一步</button></div>
+</div>
+</div>
+<div class="rag-frames">
+<div class="rag-overview">
+<figure class="diagram" id="mmap-eof-full" title="全图 · 小格看字节，大括线看页"><img src="assets/diagrams/mmap-eof.svg" width="480" height="360" alt="按 mmaptest 的 read/write 场景，文件里只有六个块。映射覆盖十二个块的位置，测试先读前八格。" /></figure>
+<p><strong>小格看字节，大括线看页</strong>按 mmaptest 的 read/write 场景，文件里只有六个块。映射覆盖十二个块的位置，测试先读前八格。</p>
+</div>
+<div class="rag-step" style="--at:0s">
+<figure class="diagram" id="mmap-eof-1" title="1 / 5　先看文件实际大小"><img src="assets/diagrams/mmap-eof-1.svg" width="480" height="360" alt="makefile 循环只写了六块 A。虚拟地址已经预订三页，没有要求在 mmap 里把它们全部读入。" /></figure>
+<p><strong>先看文件实际大小</strong>makefile 循环只写了六块 A。虚拟地址已经预订三页，没有要求在 mmap 里把它们全部读入。</p>
+</div>
+<div class="rag-step" style="--at:5s">
+<figure class="diagram" id="mmap-eof-2" title="2 / 5　从偏移零读入"><img src="assets/diagrams/mmap-eof-2.svg" width="480" height="360" alt="第一页 4096 字节完整存在。此时第二页仍可没有有效 PTE。" /></figure>
+<p><strong>从偏移零读入</strong>第一页 4096 字节完整存在。此时第二页仍可没有有效 PTE。</p>
+</div>
+<div class="rag-step" style="--at:10s">
+<figure class="diagram" id="mmap-eof-3" title="3 / 5　下一页不足四块"><img src="assets/diagrams/mmap-eof-3.svg" width="480" height="360" alt="从文件偏移 4096 只读到 2048 字节。新页预先清零，未被文件数据覆盖的半页保持为零。" /></figure>
+<p><strong>下一页不足四块</strong>从文件偏移 4096 只读到 2048 字节。新页预先清零，未被文件数据覆盖的半页保持为零。</p>
+</div>
+<div class="rag-step" style="--at:15s">
+<figure class="diagram" id="mmap-eof-4" title="4 / 5　把前两页都写成 Z"><img src="assets/diagrams/mmap-eof-4.svg" width="480" height="360" alt="程序按映射大小改写了前八格，包括原来为零的两格。只检查内存看不出文件是否已经更新。" /></figure>
+<p><strong>把前两页都写成 Z</strong>程序按映射大小改写了前八格，包括原来为零的两格。只检查内存看不出文件是否已经更新。</p>
+</div>
+<div class="rag-step" style="--at:20s">
+<figure class="diagram" id="mmap-eof-5" title="5 / 5　演示一种不扩文件的策略"><img src="assets/diagrams/mmap-eof-5.svg" width="480" height="360" alt="解除前两页前，按本版 filewrite 的保守预算分三段写原有六格。第三页没有 PTE，但 VMA 还没全部解除。" /></figure>
+<p><strong>演示一种不扩文件的策略</strong>解除前两页前，按本版 filewrite 的保守预算分三段写原有六格。第三页没有 PTE，但 VMA 还没全部解除。</p>
+</div>
+</div>
+</form>
 
 ### 权限有两道判断
 
@@ -156,6 +312,12 @@ $$
 
 原页允许省略 `D` 位优化，即对可写共享映射的驻留页做保守写回。`test mmap dirty` 检查修改是否回到文件，**没有检查你是否读取了硬件 `D` 位**。课程起始 `riscv.h` 也没有现成的 `PTE_D` 宏，不能把后续版本的宏当作已经存在。
 
+### 写一页要进几次日志事务？
+
+按 `file.c:filewrite` 的保守预算，`param.h` 中 `MAXOPBLOCKS=10`，单次片段上限是 `((10−1−1−2)/2)×1024 = 3072` 字节。若按页处理，并选择**仅写映射与原有文件字节的交集**，开头例子可拆为 `[0,3072)`、`[3072,4096)`、`[4096,6144)` 三个片段；文件末尾以外那半页不写。这是按该策略的推演，并非题面要求固定三次磁盘提交。`begin_op` / `end_op` 为每次操作留日志空间，并发时还可能组提交。对照 [LEC 15 · 72:00 大写入拆分](#/c/mit-6.s081-2020/lec/lec15?v=draft&section=t4320)。
+
+`fs.c:writei` 要求 inode 锁，`off > size` 会失败，结束位置越过当前大小又可能延长文件。若从内核直接映射取数，别让 `user_src` 把地址再送进用户 `copyin`；若用用户 VA，PTE 必须仍在。对每段比较请求长度与实际返回值。本分支的 `filewrite` 在短写时停止并返回错误，不能按其他版本的 `panic` 推理。用调试文件让第二段失败：第一段可能已提交，`munmap` 不应伪报整段成功；检查是否留下可重试的页和文件引用、是否释放 inode 锁并配平 `end_op`。题面没有规定多段写回的原子回滚。独立做一次 `fstat` 比较文件大小，再从偏移 4095 附近读回不同哨兵，比只检查一整片相同的 `Z` 更有辨别力。
+
 ## 7. close、fork、exit：谁还拥有文件和页？
 
 ### close 后映射继续有效
@@ -181,6 +343,50 @@ $$
 
 如果自己扩展到私有脏页继承，必须保留 fork 时的内容，直接复制页也可以；**COW 是优化手段，不是 `MAP_PRIVATE` 的定义**。若选择共享物理页方案，才需要进一步讨论页引用计数、最后一次释放和私有写隔离，那已经超出基础解法的要求。
 
+### 把 fork_test 的引用数算一遍
+
+`mmaptest.c:fork_test` 与前半组不同，重新创建文件，打开后立即 `unlink`，但没有在 `fork` 前关闭 fd。同一个打开对象被映射两次。父只先读 `p1` 第二页；`fork` 时普通 fd 复制和两条 VMA 的继承是**三份**新增引用。子运行 `_v1(p1)` 后只解除第一页，仍保留该 VMA 的后半，随后直接退出。子 `exit` 才放弃三份。用 `filedup`、`fileclose` 断点按文件对象地址过滤，忽略管道、控制台等其他对象；别把 `file.ref`、`inode.ref` 与目录 `nlink` 当成同一计数器。
+
+<form class="rag-reel" id="mmap-ref" tabindex="-1" aria-labelledby="mmap-ref-title">
+<div class="rag-toolbar">
+<strong id="mmap-ref-title">fork_test：删了一页，为什么仍有六份？</strong>
+<button type="reset" class="btn">全图</button>
+<div class="rag-controls">
+<div class="rag-initial"><button type="button" disabled>上一步</button><label class="rag-action rag-start"><input type="radio" name="seek" value="start" />播放</label><label><input type="radio" name="seek" value="hold-1" />下一步</label></div>
+<div class="rag-keys" style="--at:0s"><button type="button" disabled>上一步</button><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-1" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-1" />继续</label><label><input type="radio" name="seek" value="hold-2" />下一步</label></div>
+<div class="rag-keys" style="--at:5s"><label><input type="radio" name="seek" value="hold-1" />上一步</label><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-2" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-2" />继续</label><label><input type="radio" name="seek" value="hold-3" />下一步</label></div>
+<div class="rag-keys" style="--at:10s"><label><input type="radio" name="seek" value="hold-2" />上一步</label><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-3" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-3" />继续</label><label><input type="radio" name="seek" value="hold-4" />下一步</label></div>
+<div class="rag-keys" style="--at:15s"><label><input type="radio" name="seek" value="hold-3" />上一步</label><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-4" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-4" />继续</label><label><input type="radio" name="seek" value="hold-5" />下一步</label></div>
+<div class="rag-keys" style="--at:20s"><label><input type="radio" name="seek" value="hold-4" />上一步</label><label class="rag-action rag-again"><input type="radio" name="seek" value="again" />重播</label><label class="rag-action rag-repeat"><input type="radio" name="seek" value="repeat" />重播</label><button type="button" disabled>下一步</button></div>
+</div>
+</div>
+<div class="rag-frames">
+<div class="rag-overview">
+<figure class="diagram" id="mmap-ref-full" title="全图 · 数线，不数格"><img src="assets/diagrams/mmap-ref.svg" width="480" height="360" alt="左右各持有一个 fd、两条 VMA。这里按每条映射单独持有 file 的方案推演；蓝格表示区域，非驻留状态。" /></figure>
+<p><strong>数线，不数格</strong>左右各持有一个 fd、两条 VMA。这里按每条映射单独持有 file 的方案推演；蓝格表示区域，非驻留状态。</p>
+</div>
+<div class="rag-step" style="--at:0s">
+<figure class="diagram" id="mmap-ref-1" title="1 / 5　先删文件名再映射"><img src="assets/diagrams/mmap-ref-1.svg" width="480" height="360" alt="父进程还持有 fd。虽然只有 p1 的第二页先被触碰，p1 和 p2 两条映射都要持有引用。" /></figure>
+<p><strong>先删文件名再映射</strong>父进程还持有 fd。虽然只有 p1 的第二页先被触碰，p1 和 p2 两条映射都要持有引用。</p>
+</div>
+<div class="rag-step" style="--at:5s">
+<figure class="diagram" id="mmap-ref-2" title="2 / 5　别漏掉普通描述符"><img src="assets/diagrams/mmap-ref-2.svg" width="480" height="360" alt="fork 的既有逻辑会复制 fd；再给继承的每条映射计一份。两类持有加在一起从三变六。" /></figure>
+<p><strong>别漏掉普通描述符</strong>fork 的既有逻辑会复制 fd；再给继承的每条映射计一份。两类持有加在一起从三变六。</p>
+</div>
+<div class="rag-step" style="--at:10s">
+<figure class="diagram" id="mmap-ref-3" title="3 / 5　孩子只退了第一页"><img src="assets/diagrams/mmap-ref-3.svg" width="480" height="360" alt="子进程 p1 剩下第二页，依然要用这个文件。按整条 VMA 计数，此时没有可撤销的引用。" /></figure>
+<p><strong>孩子只退了第一页</strong>子进程 p1 剩下第二页，依然要用这个文件。按整条 VMA 计数，此时没有可撤销的引用。</p>
+</div>
+<div class="rag-step" style="--at:15s">
+<figure class="diagram" id="mmap-ref-4" title="4 / 5　子进程先退出"><img src="assets/diagrams/mmap-ref-4.svg" width="480" height="360" alt="孩子退出时清理仍存的两个区域和 fd。父进程的映射必须仍能读，包括它之前未碰过的 p2。" /></figure>
+<p><strong>子进程先退出</strong>孩子退出时清理仍存的两个区域和 fd。父进程的映射必须仍能读，包括它之前未碰过的 p2。</p>
+</div>
+<div class="rag-step" style="--at:20s">
+<figure class="diagram" id="mmap-ref-5" title="5 / 5　最后一份才有清理资格"><img src="assets/diagrams/mmap-ref-5.svg" width="480" height="360" alt="父进程退出后图中持有归零；文件对象可回收，inode 则还要按自己的引用和链接数决定存活。" /></figure>
+<p><strong>最后一份才有清理资格</strong>父进程退出后图中持有归零；文件对象可回收，inode 则还要按自己的引用和链接数决定存活。</p>
+</div>
+</div>
+</form>
 ### exit 应复用解除映射的规则
 
 退出时要清理所有 VMA：写回所需的共享页、解除驻留页、释放文件引用。不能只在进程结构最终回收时清零 VMA 数组，否则会丢失写回机会或泄漏引用。
@@ -188,6 +394,12 @@ $$
 尤其注意执行上下文：`exit` 后半段会持有进程锁；文件 I/O、inode 睡眠锁以及 `begin_op` 可能等待。把可能睡眠的映射清理放在合适的退出阶段，不要塞进持有自旋锁的 `freeproc` 路径。`freewalk` 开始递归回收页表之前，所有 mmap 叶映射必须已经解除。[C1: `proc.c` 140–203、336–400；`vm.c` 261–289]
 
 新进程初始化、失败回滚和进程槽复用也应与 VMA 的所有权配套：取得了什么引用，失败时就释放什么；不能把已经释放过的表项留给下一次清理。
+
+再检查三条不容易在正常 `munmap` 上暴露的路径：
+
+1. `fork` 的 `uvmcopy` 失败时，`freeproc(np)` 在持子进程锁时运行。如果已经复制了 VMA，逐项核对哪些 `filedup` 已完成；避免在可失败的准备工作以前就引入需要睡眠的回滚。未发布的孩子不能把父亲的共享脏页再写一遍。
+2. `exec.c` 成功替换地址空间时会直接释放旧表，不调用 `exit`；失败时 `bad` 只释放临时新表。若自己的布局在 `sz` 外建叶，成功替换前后须知道怎样清旧叶，失败不能误删原映射。原 `fork_test` 没有覆盖这一交互。
+3. 惰性文件页可能让 `readi` 睡眠。若自行扩展 `copyout` 使其也能调入文件页，`fileread` 在持 inode 锁时进入 `readi → either_copyout`，目标若又是同一文件的空页，重新获取同一 inode 锁可能自锁。`wait` 和管道中甚至可能正持自旋锁。不要把可睡眠的文件调入无条件塞入普通查表；这是扩展边界，不是附加必做题。
 
 ## 8. 用官方阶段目标定位进度
 
@@ -215,7 +427,7 @@ $$
 | `test mmap two files` | 两文件并存，close/unlink 后可读，解除一个不影响另一个 | 不是跨进程即时共享一致性测试 |
 | `fork_test` | 同一文件两次映射，部分页驻留后 fork，子解除前缀并退出，父映射继续可用 | 不检查物理页共享，也不检查私有脏页继承 |
 
-分支评分脚本运行 `mmaptest` 并匹配这些成功行，再运行 `usertests` 匹配 `ALL TESTS PASSED`，最后检查耗时文件。源代码阅读只说明它检查什么；成功输出仍需实际运行获得。[C1: `grade-lab-mmap`]
+分支 `grade-lab-mmap` 给 `mmaptest` 180 秒，分别匹配前七条 `: OK` 和 `fork_test OK`，未对两个汇总行另立断言；再给 `usertests` 300 秒，匹配 `ALL TESTS PASSED`，最后检查耗时文件。原 `fork_test` 没检查子进程那次部分 `munmap` 的返回值，两个文件测试也不是每次都检查 `munmap` 返回值；请在调试副本里另查实际区间和引用数。定向回归可先在 xv6 试 `usertests manywrites`、`usertests execout`、`usertests pgbug`，分别关注文件写入、资源不足与非法指针，再跑无参数的两套测试。宿主 `make grade` 会先清理重建，测试后再按[公共资料](#/c/mit-6.s081-2020)处理提交。
 
 ## 9. 常见故障与检查顺序
 
@@ -268,14 +480,22 @@ $$
 
 </details>
 
-五项官方选做见[实验说明](#/c/mit-6.s081-2020/lab/mmap?v=zh) §7。共享页需要物理页寿命管理；复用 buffer cache 还涉及块大小和 pin；统一 lazy/VMA、按需加载可执行文件、换入换出则进一步改变地址空间模型。先完成基础要求，再选择一个方向扩展。
+五项官方选做见[实验说明](#/c/mit-6.s081-2020/lab/mmap?v=zh) §7。挑选方向时，先给自己设计一个能推翻错误实现的观察点：
+
+| 选做 | 最小对照 |
+|---|---|
+| 共享物理页 | 同一文件同一偏移，父子分别首次访问后比较 PA，再让一方先退出。另一方的页不能被释放。 |
+| 复用 buffer cache | 一页一块后，在映射仍存时用其他文件制造缓存替换压力，检查映射的块是否仍固定；最后解除时再查是否可回收。 |
+| 统一 lazy 与文件 VMA | 两条相邻区域都无 PTE，但一条首读为零、一条首读为文件字节。删除时只有适用的文件区域涉及写回。 |
+| 按需装载可执行程序 | 分别记录 `exec` 读元数据和第一次取指读段的时点，再核对段尾需要清零的部分。 |
+| 换出／换入 | 写两个不同哨兵，逐出其中一页再访问。既要恢复旧内容，也要确认进程退出后不泄漏换出位置。 |
 
 基础题也没有要求增加 `msync`、中间挖洞、任意偏移、完整内核 copyin/copyout 缺页机制或所有 exec 与映射的交互。若扩展这些用途，应重新检查它们的语义，不要把“现有测试通过”推广为“完整 mmap 已实现”。
 
 ## 引用与验证边界
 
 - **[M1] MIT 6.S081 课程团队，[2020 Lab: mmap](https://pdos.csail.mit.edu/6.S081/2020/labs/mmap.html)**，课程网站 [CC BY 3.0 US](https://creativecommons.org/licenses/by/3.0/us/)。指导中的官方约束据该页；结构设计、推导、排错表与自测为编者整理。
-- **[C1] MIT PDOS，`git://g.csail.mit.edu/xv6-labs-2020`，`mmap` 分支，提交 `82bc3d5ee6564de79889bdd146c580399bdf04e6`。** 2026-11-07 定向获取并静态阅读测试、评分脚本及列明的关键实现；逐文件范围和 SHA-256 见 `sources/manifest.json`。源码采用 MIT 许可，原始 `LICENSE` 与所取文件一同保存在 `sources/code/`，未套用官网 CC 许可。不是录课解答工作树。
+- **[C1] MIT PDOS，`git://g.csail.mit.edu/xv6-labs-2020`，`mmap` 分支，提交 `82bc3d5ee6564de79889bdd146c580399bdf04e6`。** 本页按该实验起始树核对测试、评分脚本和列明的内核路径；原有选取文件与许可见本目录 `sources/code/`。代码采用仓库 `LICENSE`（MIT，© 2006–2019 Frans Kaashoek、Robert Morris、Russ Cox / MIT），不是录课解答工作树。图为编者自绘；四页字母文件、偏移和分段写回练习为自拟场景。
 - 背景阅读可按公共资料中的章节索引回到 [LEC 4 页表](#/c/mit-6.s081-2020/lec/lec04?v=materials)、[LEC 8 缺页](#/c/mit-6.s081-2020/lec/lec08?v=materials)、[LEC 14 文件系统](#/c/mit-6.s081-2020/lec/lec14?v=materials)与 [LEC 15 日志](#/c/mit-6.s081-2020/lec/lec15?v=materials)；这些是学习链接，本页未重新翻译教材。
-- [LEC 17](#/c/mit-6.s081-2020/lec/lec17?v=notes)提供虚拟内存应用背景；[LEC 24](#/c/mit-6.s081-2020/lec/lec24?v=notes) §5／中文译稿 72:00–81:00 讨论流式偏移与 mmap 的动机。课堂解释不替代本实验的接口约定。
+- [LEC 17](#/c/mit-6.s081-2020/lec/lec17?v=notes)提供虚拟内存应用背景；[LEC 24 · 72:00](#/c/mit-6.s081-2020/lec/lec24?v=draft&section=t4320)讨论流式偏移与 mmap 的动机，[LEC 24 材料](#/c/mit-6.s081-2020/lec/lec24?v=materials)延伸阅读测试源码。课堂解释不替代本实验的接口约定。
 - 未编写完整实验解答，未运行工具链、QEMU、`mmaptest`、`usertests`、`make grade`、历史提交服务或选做项目。这里的阶段现象、测试含义和失败分析都是题面及源码推导，不是实验通过证明。

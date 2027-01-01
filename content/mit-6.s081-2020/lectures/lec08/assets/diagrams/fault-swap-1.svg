@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 392" width="480" height="392" role="img" aria-labelledby="name desc">
+<title id="name">1 / 4　先看到冲突</title><desc id="desc">B 的数据在磁盘槽 b，访问 B 产生缺页。R 内的 A 已被修改，槽 a 的旧副本不能代表它。</desc>
+<rect width="480" height="392" fill="#fff"/>
+<g font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',sans-serif" style="font-variant-numeric:tabular-nums">
+<text x="18" y="32.14" fill="#182f46" font-size="21" font-weight="690" text-anchor="start">页框复用的先后顺序</text>
+<text x="462" y="30.44" fill="#4f657a" font-size="16" font-weight="580" text-anchor="end">仅展示一个可用页框</text>
+<path d="M18 48 L462 48" stroke="#bdccda" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<rect x="19" y="66" width="164" height="45" rx="7" fill="#e5f0ff" stroke="#205996" stroke-width="1.6"/>
+<text x="101" y="94.62" fill="#205996" font-size="18" font-weight="630" text-anchor="middle">虚拟页 A</text>
+<rect x="297" y="66" width="164" height="45" rx="7" fill="#f1eaff" stroke="#60419b" stroke-width="1.6"/>
+<text x="379" y="94.62" fill="#60419b" font-size="18" font-weight="630" text-anchor="middle">虚拟页 B</text>
+<text x="240" y="141.12" fill="#4f657a" font-size="18" font-weight="580" text-anchor="middle">物理页框 R</text>
+<rect x="140" y="154" width="200" height="49" rx="7" fill="#205996" stroke="#205996" stroke-width="1.6"/>
+<text x="240" y="184.62" fill="#ffffff" font-size="18" font-weight="630" text-anchor="middle">A 的新数据</text>
+<rect x="19" y="253" width="164" height="44" rx="7" fill="#e5f0ff" stroke="#205996" stroke-width="1.6"/>
+<text x="101" y="281.12" fill="#205996" font-size="18" font-weight="630" text-anchor="middle">槽 a：旧 A</text>
+<rect x="297" y="253" width="164" height="44" rx="7" fill="#f1eaff" stroke="#60419b" stroke-width="1.6"/>
+<text x="379" y="281.12" fill="#60419b" font-size="18" font-weight="630" text-anchor="middle">槽 b：B</text>
+<path d="M101 113 L101 178 L136 178" stroke="#205996" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M136 178 L128.059 182.236 L128.059 173.764 Z" stroke="#205996" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#205996"/>
+<path d="M379 113 L379 142" stroke="#a52e3e" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M379 142 L374.764 134.059 L383.236 134.059 Z" stroke="#a52e3e" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#a52e3e"/>
+<path d="M371 146 L387 162" stroke="#a52e3e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M371 162 L387 146" stroke="#a52e3e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="240" y="324.44" fill="#4f657a" font-size="16" font-weight="580" text-anchor="middle">B 需要 R，A 却还没保存</text>
+<rect x="15" y="338" width="450" height="41" rx="7" fill="#def6eb" stroke="#046e61" stroke-width="1.6"/>
+<text x="240" y="364.62" fill="#046e61" font-size="18" font-weight="630" text-anchor="middle">新 A 只在内存，磁盘里是旧版本</text>
+</g></svg>

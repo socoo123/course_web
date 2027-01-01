@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 375" width="480" height="375" role="img" aria-labelledby="name desc">
+<title id="name">1 / 4　C 表达式看起来像普通调用</title><desc id="desc">echo 把 fd、缓冲区地址和长度交给用户态的 write 桩。此时仍在用户态，程序不能直接操作磁盘。</desc>
+<rect width="480" height="375" fill="#fff"/>
+<g font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',sans-serif" style="font-variant-numeric:tabular-nums">
+<text x="18" y="32.14" fill="#182f46" font-size="21" font-weight="690" text-anchor="start">write(1, buf, 5)</text>
+<text x="462" y="30.44" fill="#4f657a" font-size="16" font-weight="580" text-anchor="end">普通文件</text>
+<path d="M18 48 L462 48" stroke="#bdccda" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<rect x="15" y="62" width="450" height="87" rx="7" fill="#eef4fc" stroke="none" stroke-width="1.6"/>
+<rect x="15" y="161" width="450" height="136" rx="7" fill="#eff8f4" stroke="none" stroke-width="1.6"/>
+<text x="31" y="87.44" fill="#4f657a" font-size="16" font-weight="580" text-anchor="start">用户</text>
+<text x="31" y="189.44" fill="#4f657a" font-size="16" font-weight="580" text-anchor="start">内核</text>
+<rect x="88" y="76" width="125" height="54" rx="7" fill="#205996" stroke="#205996" stroke-width="1.6"/>
+<text x="150.5" y="109.12" fill="#ffffff" font-size="18" font-weight="630" text-anchor="middle">echo</text>
+<rect x="297" y="76" width="142" height="54" rx="7" fill="#e5f0ff" stroke="#205996" stroke-width="1.6"/>
+<text x="368" y="109.12" fill="#205996" font-size="18" font-weight="630" text-anchor="middle">write 桩</text>
+<rect x="284" y="206" width="155" height="58" rx="7" fill="#def6eb" stroke="#046e61" stroke-width="1.6"/>
+<text x="361.5" y="241.12" fill="#046e61" font-size="18" font-weight="630" text-anchor="middle">sys_write</text>
+<rect x="41" y="206" width="178" height="58" rx="7" fill="#def6eb" stroke="#046e61" stroke-width="1.6"/>
+<text x="130" y="241.12" fill="#046e61" font-size="18" font-weight="630" text-anchor="middle">filewrite</text>
+<path d="M217 103 L291 103" stroke="#205996" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M291 103 L283.059 107.236 L283.059 98.7644 Z" stroke="#205996" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#205996"/>
+<text x="255" y="87.1" fill="#205996" font-size="15" font-weight="580" text-anchor="middle">调用</text>
+<rect x="15" y="321" width="450" height="41" rx="7" fill="#eef3f8" stroke="#182f46" stroke-width="1.6"/>
+<text x="240" y="347.62" fill="#182f46" font-size="18" font-weight="630" text-anchor="middle">普通调用先进入用户态的桩</text>
+</g></svg>

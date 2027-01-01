@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 386" width="480" height="386" role="img" aria-labelledby="name desc">
+<title id="name">4 / 4　再回到安全点</title><desc id="desc">磁盘中断报告完成并通知后，驱动方可收尾。走完不可中断的工作，回到 usertrap 才处理退出。</desc>
+<rect width="480" height="386" fill="#fff"/>
+<g font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',sans-serif" style="font-variant-numeric:tabular-nums">
+<text x="18" y="32.14" fill="#182f46" font-size="21" font-weight="690" text-anchor="start">同一个终止请求</text>
+<text x="462" y="30.44" fill="#4f657a" font-size="16" font-weight="580" text-anchor="end">两条可达路径</text>
+<path d="M18 48 L462 48" stroke="#bdccda" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="119" y="78.12" fill="#205996" font-size="18" font-weight="580" text-anchor="middle">空管道 · 可放弃</text>
+<text x="358" y="78.12" fill="#046e61" font-size="18" font-weight="580" text-anchor="middle">磁盘 · 等完成</text>
+<rect x="15" y="91" width="207" height="43" rx="7" fill="#e5f0ff" stroke="#205996" stroke-width="1.6"/>
+<text x="118.5" y="118.62" fill="#205996" font-size="18" font-weight="630" text-anchor="middle">SLEEPING</text>
+<path d="M118 134 L118 169" stroke="#205996" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M118 169 L113.764 161.059 L122.236 161.059 Z" stroke="#205996" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#205996"/>
+<rect x="15" y="171" width="207" height="43" rx="7" fill="#e5f0ff" stroke="#205996" stroke-width="1.6"/>
+<text x="118.5" y="198.62" fill="#205996" font-size="18" font-weight="630" text-anchor="middle">killed = 1 · 就绪</text>
+<path d="M118 214 L118 254" stroke="#205996" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M118 254 L113.764 246.059 L122.236 246.059 Z" stroke="#205996" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#205996"/>
+<rect x="15" y="256" width="207" height="46" rx="7" fill="#e5f0ff" stroke="#205996" stroke-width="1.6"/>
+<text x="118.5" y="285.12" fill="#205996" font-size="18" font-weight="630" text-anchor="middle">返回 −1</text>
+<rect x="255" y="91" width="207" height="43" rx="7" fill="#def6eb" stroke="#046e61" stroke-width="1.6"/>
+<text x="358.5" y="118.62" fill="#046e61" font-size="18" font-weight="630" text-anchor="middle">SLEEPING</text>
+<path d="M358 134 L358 169" stroke="#046e61" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M358 169 L353.764 161.059 L362.236 161.059 Z" stroke="#046e61" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#046e61"/>
+<rect x="255" y="171" width="207" height="43" rx="7" fill="#def6eb" stroke="#046e61" stroke-width="1.6"/>
+<text x="358.5" y="198.62" fill="#046e61" font-size="18" font-weight="630" text-anchor="middle">killed = 1 · 就绪</text>
+<path d="M358 214 L358 254" stroke="#046e61" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M358 254 L353.764 246.059 L362.236 246.059 Z" stroke="#046e61" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#046e61"/>
+<rect x="255" y="256" width="207" height="46" rx="7" fill="#def6eb" stroke="#046e61" stroke-width="1.6"/>
+<text x="358.5" y="285.12" fill="#046e61" font-size="18" font-weight="630" text-anchor="middle">完成，清理描述符</text>
+<path d="M451 236 L370 236" stroke="#974a0b" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M370 236 L377.941 231.764 L377.941 240.236 Z" stroke="#974a0b" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#974a0b"/>
+<text x="303" y="240.44" fill="#974a0b" font-size="16" font-weight="580" text-anchor="middle">中断</text>
+<rect x="15" y="332" width="450" height="41" rx="7" fill="#eef3f8" stroke="#182f46" stroke-width="1.6"/>
+<text x="240" y="358.62" fill="#182f46" font-size="18" font-weight="630" text-anchor="middle">各自回到 usertrap 的检查点后才退出</text>
+</g></svg>

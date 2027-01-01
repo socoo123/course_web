@@ -4,7 +4,78 @@ license: 已核对本地 14 页论文与封面，未发现明确允许全文翻�
 status: 已阅读摘要、§1–9、致谢及文献目录；已查看图 6-1–6-6、7-1 原页；未复现实验；页码均为包含封面的 PDF 页序
 ---
 
-# Receive Livelock：接收工作为何能饿死整个系统
+# 第 21 讲精读 · 把丢包点从 IP 队列移走，就赢了吗？
+
+图 6-3 的两个轮询配置都去掉了 IP 输入队列。为什么一个在约 5000 包／秒维持平台，另一个跌到接近零？读 Mogul 与 Ramakrishnan 时，给每次改动标三件事：**最终数什么、谁可以停止输入、谁负责重新启动**。第二次实验把最终处理者换成用户进程，第三次干脆让用户进程与包无关；答案也跟着变了。
+
+<style>
+.reading .katex-display {max-width:100%; overflow-x:auto; padding-block:.2em}
+.reading .katex-display > .katex {width:max-content; min-width:100%}
+.reading :not(pre) > code {overflow-wrap:anywhere}
+.rag-reel {margin:1.45em 0; padding:1.2em 0; border-block:1px solid rgb(var(--line)); scroll-margin-top:4.5rem; container-type:inline-size}
+.rag-toolbar {display:flex; align-items:center; flex-wrap:wrap; gap:.65rem; margin-bottom:1rem}
+.rag-toolbar strong {flex:1 1 12rem; text-wrap:balance}
+.rag-toolbar button[type=reset] {min-height:44px}
+.rag-controls,.rag-frames {display:grid; min-width:0}
+.rag-reel .figure-open:focus-visible {outline:2px solid rgb(var(--course)); outline-offset:4px}
+.rag-frames .study-figure > button > span {font-size:13px; line-height:1.5}
+.rag-frames .study-figure > button > span > span:first-child {overflow-wrap:anywhere}
+.rag-reel .rag-frames p {line-height:1.8; text-wrap:pretty}
+.rag-reel .rag-frames figure img {border-radius:10px}
+.rag-frames > div > p {align-self:center}
+.rag-controls > div,.rag-frames > div {grid-area:1/1; display:grid; align-items:center; min-width:0}
+.rag-controls > div {grid-template-columns:repeat(3,1fr); gap:.4rem}
+.rag-controls :is(label,button) {display:grid; place-items:center; position:relative; min-width:4.5rem; min-height:2.75rem; border:1px solid rgb(var(--line-strong)); border-radius:7px; font-size:14px; color:rgb(var(--ink)); font-weight:500}
+.rag-controls label:hover {background:rgb(var(--surface-2))}
+.rag-controls label.rag-action {background:rgb(var(--ink)); color:rgb(var(--bg)); border-color:transparent; font-weight:600}
+.rag-controls label.rag-action:hover {opacity:.88}
+.rag-controls button:disabled {opacity:.45}
+.rag-controls input {position:absolute; inset:0; width:100%; height:100%; margin:0; opacity:0; cursor:pointer}
+.rag-controls label:has(:focus-visible) {outline:2px solid rgb(var(--course)); outline-offset:2px}
+.rag-frames > div {grid-template-columns:54% minmax(0,1fr); gap:1.5rem}
+.reading .rag-frames .study-figure {margin:0}
+.reading .rag-frames .figure-open img {background:none; border:0}
+.rag-frames p strong {display:block; margin-bottom:.55em}
+@container (max-width:31rem) {
+.rag-controls {width:100%}
+.rag-frames > div {grid-template-columns:minmax(0,1fr); gap:.5rem; align-content:start}
+.reading .rag-frames p {margin:.5em 0}
+}
+/* 步进与暂停都定格在指定帧。继续时从这一帧开始，控件、图和解说共用时钟。 */
+.rag-reel :is(.rag-step,.rag-keys),.rag-reel:has(:checked) :is(.rag-overview,.rag-initial) {visibility:hidden}
+.rag-reel:not(:has(:checked)) button[type=reset] {visibility:hidden}
+.rag-reel:has([value^=hold]:checked) .rag-pause,.rag-reel:not(:has([value^=hold]:checked)) .rag-resume,
+.rag-reel:has([value=again]:checked) .rag-again,.rag-reel:not(:has([value=again]:checked)) .rag-repeat {display:none}
+@keyframes rag-run {from,to {visibility:visible}}
+@keyframes rag-again {from,to {visibility:visible}}
+@keyframes rag-still {from,to {visibility:visible}}
+.rag-reel:has([value=again]:checked) {--take:rag-again}
+.rag-reel:has([value^=hold]:checked) {--take:rag-still; --state:paused}
+.rag-reel:has([value$="-2"]:checked) {--from:5s}
+.rag-reel:has([value$="-3"]:checked) {--from:10s}
+.rag-reel:has([value$="-4"]:checked) {--from:15s}
+.rag-reel:has([value$="-5"]:checked) {--from:20s}
+.rag-reel:has([value$="-6"]:checked) {--from:25s}
+.rag-reel:has(:checked) :is(.rag-step,.rag-keys) {animation:var(--take,rag-run) 5s step-end calc(var(--at) - var(--from,0s)) var(--state,running)}
+.rag-reel:has(:checked) :is(.rag-step,.rag-keys):last-child {animation-fill-mode:forwards}
+.rag-reel:has(dialog[open]) :is(.rag-step,.rag-keys) {animation-play-state:paused}
+@media (prefers-reduced-motion:no-preference) {
+.rag-reel:has([value=start]:checked,[value^=run]:checked,[value=again]:checked,[value=repeat]:checked) .rag-frames .rag-step .figure-open img {animation:mit-read-frame 280ms cubic-bezier(.19,1,.22,1) calc(var(--at) - var(--from,0s)) both}
+@keyframes mit-read-frame {from {clip-path:inset(0 0 3% 0);opacity:.75} to {clip-path:inset(0);opacity:1}}
+}
+@media (prefers-reduced-motion:reduce) {.rag-reel .btn {transition:none}}
+.reading .rag-reel :is(.rag-frames,.rag-controls,.rag-toolbar) {overflow-wrap:anywhere}
+.rag-frames img {display:block;width:100%;height:auto}
+</style>
+
+| 读到这里先停 | 对照的原页（含封面） | 该问的问题 |
+|---|---|---|
+| §1–4 的要求与故障 | [PDF p.3–5](https://pdos.csail.mit.edu/6.S081/2020/readings/mogul96usenix.pdf#page=3) | 队列越短，总延迟就一定越低吗？ |
+| §5 与 §6.3–6.4 的实现 | [PDF p.6–9](https://pdos.csail.mit.edu/6.S081/2020/readings/mogul96usenix.pdf#page=6) | 由谁取得 CPU，哪次返回才使轮转成为可能？ |
+| §6.5–6.6 的三组对照 | [PDF p.9–12](https://pdos.csail.mit.edu/6.S081/2020/readings/mogul96usenix.pdf#page=9) | 回调配额和队列反馈能否互相替代？ |
+| §7–9 的进度与局限 | [PDF p.11–14](https://pdos.csail.mit.edu/6.S081/2020/readings/mogul96usenix.pdf#page=11) | 最后一张图为什么不再数包？ |
+
+下文按问题重组原文。标明图号的数值来自作者正文或图上近似读数；三组自绘图均为编者推演，不是原始采样。
 
 ## 1. 问题定义：吞吐量要数完成的包
 
@@ -49,7 +120,7 @@ status: 已阅读摘要、§1–9、致谢及文献目录；已查看图 6-1–6
 
 各阶段间的有界队列可吸收突发，但满了就只能丢包。原设计尽快把数据从小容量 NIC 缓冲搬到主存，避免设备溢出，这个局部目标合理；问题是它被赋予了压倒后续处理的优先权。队列并没有创造 CPU 时间，也没有保证消费者能运行。
 
-**图 6-2，PDF p.9：**原图纵向箭头表示中断优先级递增，不是时间轴。接收处理高于 IP 转发，发送处理也有自己的执行位置；图中的 `ipintrq` 与输出 `ifqueue` 是两条不同队列。看图时应问各队列的消费者是否真能获得运行机会，而不只是顺着箭头读数据流。
+**图 6-2，PDF p.9：** 原图纵向箭头表示中断优先级递增，不是时间轴。接收处理高于 IP 转发，发送处理也有自己的执行位置；图中的 `ipintrq` 与输出 `ifqueue` 是两条不同队列。看图时应问各队列的消费者是否真能获得运行机会，而不只是顺着箭头读数据流。
 
 ### 2.2 Receive livelock
 
@@ -62,6 +133,8 @@ status: 已阅读摘要、§1–9、致谢及文献目录；已查看图 6-1–6
 一个突发中的首包已经到达，系统却先对整个突发做高优先级链路处理，再处理首包的高层协议。首包的有效交付时间因此被后来的包推迟。以多条 NFS RPC 请求为例，本可开始磁盘工作的请求被挡在前面，磁盘却还闲着。
 
 论文用这个机制说明中断并非在所有负载下都保证低延迟；本篇没有给出覆盖所有修改方案的独立延迟分布曲线。
+
+**编者推演｜只追第一包。** 假设八包同时到达，链路处理每包 10 微秒、交到下游还要 20 微秒，不计切换。先做完八次前段再交第一包，要等 $8\times10+20=100$ 微秒；按包推进，第一包 30 微秒即可交付。总工作仍是 240 微秒。只报每秒包数，会把这 70 微秒的差别完全藏起来。这不是文中测得的 NFS 时间。
 
 ### 2.4 发送饥饿
 
@@ -153,6 +226,44 @@ status: 已阅读摘要、§1–9、致谢及文献目录；已查看图 6-1–6
 
 输出队列也不能简单删除，因为出口未必与入口一样快。解决方法是调度必要的发送服务，而不是假设所有包都能同步离开机器。
 
+<form class="rag-reel" id="tx-starves" tabindex="-1" aria-labelledby="tx-starves-title">
+<div class="rag-toolbar">
+<strong id="tx-starves-title">图 6-3 的菱形为什么会比原系统更差？</strong>
+<button type="reset" class="btn">全图</button>
+<div class="rag-controls">
+<div class="rag-initial"><button type="button" disabled>上一步</button><label class="rag-action rag-start"><input type="radio" name="seek" value="start" />播放</label><label><input type="radio" name="seek" value="hold-1" />下一步</label></div>
+<div class="rag-keys" style="--at:0s"><button type="button" disabled>上一步</button><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-1" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-1" />继续</label><label><input type="radio" name="seek" value="hold-2" />下一步</label></div>
+<div class="rag-keys" style="--at:5s"><label><input type="radio" name="seek" value="hold-1" />上一步</label><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-2" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-2" />继续</label><label><input type="radio" name="seek" value="hold-3" />下一步</label></div>
+<div class="rag-keys" style="--at:10s"><label><input type="radio" name="seek" value="hold-2" />上一步</label><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-3" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-3" />继续</label><label><input type="radio" name="seek" value="hold-4" />下一步</label></div>
+<div class="rag-keys" style="--at:15s"><label><input type="radio" name="seek" value="hold-3" />上一步</label><label class="rag-action rag-again"><input type="radio" name="seek" value="again" />重播</label><label class="rag-action rag-repeat"><input type="radio" name="seek" value="repeat" />重播</label><button type="button" disabled>下一步</button></div>
+</div>
+</div>
+<div class="rag-frames">
+<div class="rag-overview">
+<figure class="diagram" id="tx-starves-full" title="全图 · 改掉一条队列，留下另一条"><img src="assets/diagrams/tx-starves.svg" width="480" height="360" alt="从接收回调直接进 IP，原来的输入队列消失了。红色虚线表示接收回调若一直不返回，线程就调不到发送完成回调。" /></figure>
+<p><strong>改掉一条队列，留下另一条</strong>从接收回调直接进 IP，原来的输入队列消失了。红色虚线表示接收回调若一直不返回，线程就调不到发送完成回调。</p>
+</div>
+<div class="rag-step" style="--at:0s">
+<figure class="diagram" id="tx-starves-1" title="1 / 4　设出口只能在途一包"><img src="assets/diagrams/tx-starves-1.svg" width="480" height="360" alt="编者把资源缩成一个发送描述符、三个排队位置。A 占用描述符，B、C 已完成协议处理，在出口等。" /></figure>
+<p><strong>设出口只能在途一包</strong>编者把资源缩成一个发送描述符、三个排队位置。A 占用描述符，B、C 已完成协议处理，在出口等。</p>
+</div>
+<div class="rag-step" style="--at:5s">
+<figure class="diagram" id="tx-starves-2" title="2 / 4　新包抢在回收前"><img src="assets/diagrams/tx-starves-2.svg" width="480" height="360" alt="A 虽已发出，软件还没有处理完成事件。D 被放在 B、C 后。接收回调看到更多新包，仍没有返回。" /></figure>
+<p><strong>新包抢在回收前</strong>A 虽已发出，软件还没有处理完成事件。D 被放在 B、C 后。接收回调看到更多新包，仍没有返回。</p>
+</div>
+<div class="rag-step" style="--at:10s">
+<figure class="diagram" id="tx-starves-3" title="3 / 4　出口满后丢掉 E"><img src="assets/diagrams/tx-starves-3.svg" width="480" height="360" alt="E 已通过 IP 才发现排不进去。每个被丢的包比在入口丢花更多 CPU，而 B、C、D 根本没有获得可用的发送描述符。" /></figure>
+<p><strong>出口满后丢掉 E</strong>E 已通过 IP 才发现排不进去。每个被丢的包比在入口丢花更多 CPU，而 B、C、D 根本没有获得可用的发送描述符。</p>
+</div>
+<div class="rag-step" style="--at:15s">
+<figure class="diagram" id="tx-starves-4" title="4 / 4　反事实：强制返回"><img src="assets/diagrams/tx-starves-4.svg" width="480" height="360" alt="若接收配额让线程转到发送侧，软件可以回收 A 占用的资源，把 B 送出。配额不能使慢出口变快，却能阻止饿死它。" /></figure>
+<p><strong>反事实：强制返回</strong>若接收配额让线程转到发送侧，软件可以回收 A 占用的资源，把 B 送出。配额不能使慢出口变快，却能阻止饿死它。</p>
+</div>
+</div>
+</form>
+
+**对照的边界。** 图 6-3 中，先比同一修改版的空心方块和灰菱形，才能专门追问“返回轮询循环的频率有什么用”。若把原版实心圆与有配额方块的全部差额都算成“轮询红利”，就漏了直接调用 IP、少一次排队等同时发生的变化。更不能把“无配额时的出口队列”写成已被删除的 `ipintrq`。对照[课堂 84:00 的服务顺序问题](#/c/mit-6.s081-2020/lec/lec21?v=draft&section=t5040)。
+
 ### 6.3 图 6-4：本地应用需要队列反馈
 
 **定位：PDF p.10 下图。** 横轴 0–12000 包／秒，纵轴 0–3000 包／秒。三种配置均使用 `screend`。原系统与“轮询但无反馈”在高输入下仍会下降；“轮询加反馈”能维持约 2800–3000 包／秒的平台。
@@ -167,6 +278,44 @@ status: 已阅读摘要、§1–9、致谢及文献目录；已查看图 6-1–6
 - 另设约一个时钟 tick、即 1 ms 的超时，避免 `screend` 挂住后永远阻塞其他消费者的输入。
 
 水位是作者任意选择的实验参数，可能还能调优；不是普适最优值。作者指出，同样思想可以用于出口、抓包过滤器等队列，但复杂路径上更难判断某条队列满是否确实由于输入负载饿死其消费者。`screend` 通常是该机唯一应用，所以这里的反馈信号格外直接。
+
+<form class="rag-reel" id="screend-levels" tabindex="-1" aria-labelledby="screend-levels-title">
+<div class="rag-toolbar">
+<strong id="screend-levels-title">为什么已经腾出十六格，输入还要等？</strong>
+<button type="reset" class="btn">全图</button>
+<div class="rag-controls">
+<div class="rag-initial"><button type="button" disabled>上一步</button><label class="rag-action rag-start"><input type="radio" name="seek" value="start" />播放</label><label><input type="radio" name="seek" value="hold-1" />下一步</label></div>
+<div class="rag-keys" style="--at:0s"><button type="button" disabled>上一步</button><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-1" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-1" />继续</label><label><input type="radio" name="seek" value="hold-2" />下一步</label></div>
+<div class="rag-keys" style="--at:5s"><label><input type="radio" name="seek" value="hold-1" />上一步</label><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-2" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-2" />继续</label><label><input type="radio" name="seek" value="hold-3" />下一步</label></div>
+<div class="rag-keys" style="--at:10s"><label><input type="radio" name="seek" value="hold-2" />上一步</label><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-3" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-3" />继续</label><label><input type="radio" name="seek" value="hold-4" />下一步</label></div>
+<div class="rag-keys" style="--at:15s"><label><input type="radio" name="seek" value="hold-3" />上一步</label><label class="rag-action rag-again"><input type="radio" name="seek" value="again" />重播</label><label class="rag-action rag-repeat"><input type="radio" name="seek" value="repeat" />重播</label><button type="button" disabled>下一步</button></div>
+</div>
+</div>
+<div class="rag-frames">
+<div class="rag-overview">
+<figure class="diagram" id="screend-levels-full" title="全图 · 走一次高低水位回路"><img src="assets/diagrams/screend-levels.svg" width="480" height="360" alt="用论文的容量与阈值构造一段轨迹，假设没有提前超时。沿横向看先后，不表示各段时长相等。" /></figure>
+<p><strong>走一次高低水位回路</strong>用论文的容量与阈值构造一段轨迹，假设没有提前超时。沿横向看先后，不表示各段时长相等。</p>
+</div>
+<div class="rag-step" style="--at:0s">
+<figure class="diagram" id="screend-levels-1" title="1 / 4　从十四包开始"><img src="assets/diagrams/screend-levels-1.svg" width="480" height="360" alt="设当前允许输入，筛选队列已有十四包。图中每排八格，绿线在八格后，红线在二十四格后。" /></figure>
+<p><strong>从十四包开始</strong>设当前允许输入，筛选队列已有十四包。图中每排八格，绿线在八格后，红线在二十四格后。</p>
+</div>
+<div class="rag-step" style="--at:5s">
+<figure class="diagram" id="screend-levels-2" title="2 / 4　再放十包"><img src="assets/diagrams/screend-levels-2.svg" width="480" height="360" alt="一次接收配额恰好用完，十四加十等于二十四。高水位触发暂停；这时还有八个空位置。" /></figure>
+<p><strong>再放十包</strong>一次接收配额恰好用完，十四加十等于二十四。高水位触发暂停；这时还有八个空位置。</p>
+</div>
+<div class="rag-step" style="--at:10s">
+<figure class="diagram" id="screend-levels-3" title="3 / 4　消费八包"><img src="assets/diagrams/screend-levels-3.svg" width="480" height="360" alt="应用消化到十六包，已低于高水位，却尚未低至恢复阈值。滞回让系统不必每腾一格就来回切换。" /></figure>
+<p><strong>消费八包</strong>应用消化到十六包，已低于高水位，却尚未低至恢复阈值。滞回让系统不必每腾一格就来回切换。</p>
+</div>
+<div class="rag-step" style="--at:15s">
+<figure class="diagram" id="screend-levels-4" title="4 / 4　再消费八包"><img src="assets/diagrams/screend-levels-4.svg" width="480" height="360" alt="余八包，恢复输入。若应用卡住，论文另用约 1 ms 超时重开，避免其他消费者永久断流。" /></figure>
+<p><strong>再消费八包</strong>余八包，恢复输入。若应用卡住，论文另用约 1 ms 超时重开，避免其他消费者永久断流。</p>
+</div>
+</div>
+</form>
+
+**编者反问。** 当前深度都是 16，怎么知道收不收？从 14 升到 16、从 24 降到 16，状态不同；只看深度快照不能重建控制决策。还要看上次越过的是哪条水位、是否触发超时。若筛选队列和另一条畅通的本地业务共用输入开关，长期停收会连累后者；超时是给旁路保留机会，不是让挂住的 `screend` 恢复。连接[课堂末尾的应用饥饿问题](#/c/mit-6.s081-2020/lec/lec21?v=draft&section=t5400)。
 
 ## 7. 图 6-5–6-6：配额不是越大越高效
 
@@ -195,6 +344,42 @@ status: 已阅读摘要、§1–9、致谢及文献目录；已查看图 6-1–6
 Alpha 提供低开销周期计数器。实现每约 10 ms 开一个统计周期，累计轮询循环花在输入与输出处理上的 CPU 周期；每轮进入、退出时读计数器并求差。累计值超过给网络处理配置的预算，就抑制进一步输入处理；周期结束时由定时器恢复。空闲线程运行也可清空累计量并恢复输入中断。
 
 预算检查不是每条指令都发生，而是在一小批处理之后，所以包数配额仍有作用：它限制一次检查间隔里的工作量。实验直接修改内核全局变量控制网络预算百分比，未实现公开的配置接口。
+
+<form class="rag-reel" id="cycle-budget" tabindex="-1" aria-labelledby="cycle-budget-title">
+<div class="rag-toolbar">
+<strong id="cycle-budget-title">图 7-1：网络阈值 25%，为什么不保证用户拿到 75%？</strong>
+<button type="reset" class="btn">全图</button>
+<div class="rag-controls">
+<div class="rag-initial"><button type="button" disabled>上一步</button><label class="rag-action rag-start"><input type="radio" name="seek" value="start" />播放</label><label><input type="radio" name="seek" value="hold-1" />下一步</label></div>
+<div class="rag-keys" style="--at:0s"><button type="button" disabled>上一步</button><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-1" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-1" />继续</label><label><input type="radio" name="seek" value="hold-2" />下一步</label></div>
+<div class="rag-keys" style="--at:5s"><label><input type="radio" name="seek" value="hold-1" />上一步</label><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-2" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-2" />继续</label><label><input type="radio" name="seek" value="hold-3" />下一步</label></div>
+<div class="rag-keys" style="--at:10s"><label><input type="radio" name="seek" value="hold-2" />上一步</label><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-3" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-3" />继续</label><label><input type="radio" name="seek" value="hold-4" />下一步</label></div>
+<div class="rag-keys" style="--at:15s"><label><input type="radio" name="seek" value="hold-3" />上一步</label><label class="rag-action rag-again"><input type="radio" name="seek" value="again" />重播</label><label class="rag-action rag-repeat"><input type="radio" name="seek" value="repeat" />重播</label><button type="button" disabled>下一步</button></div>
+</div>
+</div>
+<div class="rag-frames">
+<div class="rag-overview">
+<figure class="diagram" id="cycle-budget-full" title="全图 · 把百分比换成刻度"><img src="assets/diagrams/cycle-budget.svg" width="480" height="360" alt="以 10 ms 为窗口，假设每轮正好花 1 ms 处理五包。蓝格是已记账时间，空格只表示不在这几批中，未必全归用户。" /></figure>
+<p><strong>把百分比换成刻度</strong>以 10 ms 为窗口，假设每轮正好花 1 ms 处理五包。蓝格是已记账时间，空格只表示不在这几批中，未必全归用户。</p>
+</div>
+<div class="rag-step" style="--at:0s">
+<figure class="diagram" id="cycle-budget-1" title="1 / 4　第一次结账"><img src="assets/diagrams/cycle-budget-1.svg" width="480" height="360" alt="按每秒约五千包换算，五包约需一毫秒。这个近似仅用来说明一次检查的粒度。" /></figure>
+<p><strong>第一次结账</strong>按每秒约五千包换算，五包约需一毫秒。这个近似仅用来说明一次检查的粒度。</p>
+</div>
+<div class="rag-step" style="--at:5s">
+<figure class="diagram" id="cycle-budget-2" title="2 / 4　尚未超过阈值"><img src="assets/diagrams/cycle-budget-2.svg" width="480" height="360" alt="两批后累计两毫秒。尽管余量放不下另一个完整的等长批次，系统是在每轮之后才检查。" /></figure>
+<p><strong>尚未超过阈值</strong>两批后累计两毫秒。尽管余量放不下另一个完整的等长批次，系统是在每轮之后才检查。</p>
+</div>
+<div class="rag-step" style="--at:10s">
+<figure class="diagram" id="cycle-budget-3" title="3 / 4　批末发现超额"><img src="assets/diagrams/cycle-budget-3.svg" width="480" height="360" alt="第三批结束才停输入，已经比 2.5 ms 多出 0.5 ms。即使不再收包，出口与其他内核工作仍然会占 CPU。" /></figure>
+<p><strong>批末发现超额</strong>第三批结束才停输入，已经比 2.5 ms 多出 0.5 ms。即使不再收包，出口与其他内核工作仍然会占 CPU。</p>
+</div>
+<div class="rag-step" style="--at:15s">
+<figure class="diagram" id="cycle-budget-4" title="4 / 4　开新窗口"><img src="assets/diagrams/cycle-budget-4.svg" width="480" height="360" alt="定时器清空计数，恢复输入。空闲线程也可以提前重置。不能用这段假想轨迹倒推出图 7-1 的每个点。" /></figure>
+<p><strong>开新窗口</strong>定时器清空计数，恢复输入。空闲线程也可以提前重置。不能用这段假想轨迹倒推出图 7-1 的每个点。</p>
+</div>
+</div>
+</form>
 
 ### 8.2 图的单位与结果
 
@@ -234,6 +419,26 @@ Alpha 提供低开销周期计数器。实现每约 10 ms 开一个统计周期�
 不要只让每个局部阶段看起来都很勤奋。必须明确整个请求完成需要哪些阶段、这些阶段争夺什么资源，以及过载时谁应当主动停下来。
 
 本篇的组合是：中断触发轮询、轮询配额分配机会、队列状态反馈保护下游、CPU 周期预算保护其他用户工作、过载时尽量早丢包。它们针对不同失衡，不能互相替代。优化常规路径可以提高饱和点，显式调度与反馈则决定越过饱和点后系统是否还能做成事情。
+
+## 10. 合上论文再判断三次
+
+<details><summary>输入一万包／秒，路由器的 Opkts 也增长一万。能声称对端应用每秒收一万吗？</summary>
+
+不能。§6.1 甚至没有真实目的主机；网络分析仪核实的是出口发送。还要保证比较的是同一时间间隔内的差分，不是读取一次累计计数。
+
+</details>
+
+<details><summary>图 6-5 的 20 包配额明显退化，图 6-6 却没有，哪组无效？</summary>
+
+都可成立。第二组要经过 `screend`，有一个能在高水位叫停输入的额外机制。单次回调的名义上限不再单独决定占用时间。两图纵轴也不同，不能按画在纸上的高度比较绝对吞吐。
+
+</details>
+
+<details><summary>网络预算能让本地命令及时执行，能否据此预测远程终端也流畅？</summary>
+
+远程输入还要先挤进网络，可能早已被丢。图 7-1 是计算型用户进程的可用 CPU，不是 Telnet 的响应时间分位数。
+
+</details>
 
 ## 阅读定位、来源与许可
 

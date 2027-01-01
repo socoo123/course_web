@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 360" width="480" height="360" role="img" aria-labelledby="name desc">
+<title id="name">2 / 4　第一跳交给 R</title><desc id="desc">H 写入 R 左接口的 MAC。帧交给 R 处理，内层仍写着 D 的 IP 和服务端端口 53。</desc>
+<rect width="480" height="360" fill="#fff"/>
+<g font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',sans-serif" style="font-variant-numeric:tabular-nums">
+<text x="18" y="32.14" fill="#182f46" font-size="21" font-weight="690" text-anchor="start">下一跳和终点</text>
+<text x="462" y="30.44" fill="#4f657a" font-size="16" font-weight="580" text-anchor="end">普通单播 · 不做 NAT</text>
+<path d="M18 48 L462 48" stroke="#bdccda" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="141" y="80.44" fill="#4f657a" font-size="16" font-weight="580" text-anchor="middle">链路一</text>
+<text x="339" y="80.44" fill="#4f657a" font-size="16" font-weight="580" text-anchor="middle">链路二</text>
+<rect x="15" y="100" width="86" height="54" rx="7" fill="#e5f0ff" stroke="#205996" stroke-width="1.6"/>
+<text x="58" y="133.12" fill="#205996" font-size="18" font-weight="630" text-anchor="middle">主机 H</text>
+<rect x="197" y="100" width="86" height="54" rx="7" fill="#f1eaff" stroke="#60419b" stroke-width="1.6"/>
+<text x="240" y="133.12" fill="#60419b" font-size="18" font-weight="630" text-anchor="middle">路由 R</text>
+<rect x="379" y="100" width="86" height="54" rx="7" fill="#def6eb" stroke="#046e61" stroke-width="1.6"/>
+<text x="422" y="133.12" fill="#046e61" font-size="18" font-weight="630" text-anchor="middle">主机 D</text>
+<path d="M101 127 L197 127" stroke="#bdccda" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M283 127 L379 127" stroke="#bdccda" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M101 127 L197 127" stroke="#205996" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M197 127 L189.059 131.236 L189.059 122.764 Z" stroke="#205996" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#205996"/>
+<circle cx="147" cy="127" r="15" fill="#205996" stroke="none" stroke-width="1.6"/>
+<text x="147" y="132.44" fill="#ffffff" font-size="16" font-weight="660" text-anchor="middle">1</text>
+<rect x="21" y="196" width="143" height="44" rx="7" fill="#e5f0ff" stroke="#205996" stroke-width="1.6"/>
+<text x="92.5" y="223.406" fill="#205996" font-size="15.9" font-weight="630" text-anchor="middle">目的 MAC：R 左口</text>
+<rect x="170" y="196" width="131" height="44" rx="7" fill="#f1eaff" stroke="#60419b" stroke-width="1.6"/>
+<text x="235.5" y="224.12" fill="#60419b" font-size="18" font-weight="630" text-anchor="middle">目的 IP：D</text>
+<rect x="307" y="196" width="152" height="44" rx="7" fill="#def6eb" stroke="#046e61" stroke-width="1.6"/>
+<text x="383" y="224.12" fill="#046e61" font-size="18" font-weight="630" text-anchor="middle">UDP 目的：53</text>
+<text x="240" y="275.78" fill="#4f657a" font-size="17" font-weight="580" text-anchor="middle">H 用 R 的链路地址封装</text>
+<rect x="15" y="306" width="450" height="41" rx="7" fill="#eef3f8" stroke="#182f46" stroke-width="1.6"/>
+<text x="240" y="332.62" fill="#182f46" font-size="18" font-weight="630" text-anchor="middle">目的 MAC 是路由器，目的 IP 不是</text>
+</g></svg>

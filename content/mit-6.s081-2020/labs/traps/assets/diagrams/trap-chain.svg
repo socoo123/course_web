@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 360" width="480" height="360" role="img" aria-labelledby="name desc">
+<title id="name">全图 · 两条线分开读</title><desc id="desc">自拟页内偏移，不按比例。右侧记录返回到哪个调用者；左侧旧 fp 决定下一轮读哪一帧。</desc>
+<rect width="480" height="360" fill="#fff"/>
+<g font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',sans-serif" style="font-variant-numeric:tabular-nums">
+<text x="18" y="32.14" fill="#182f46" font-size="21" font-weight="690" text-anchor="start">一页栈，三条返回地址</text>
+<text x="462" y="30.44" fill="#4f657a" font-size="16" font-weight="580" text-anchor="end">页内偏移 · 十六进制</text>
+<path d="M18 48 L462 48" stroke="#bdccda" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="22" y="77.78" fill="#a52e3e" font-size="17" font-weight="580" text-anchor="start">+1000</text>
+<path d="M99 72 L452 72" stroke="#a52e3e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="6 5"/>
+<text x="447" y="65.1" fill="#a52e3e" font-size="15" font-weight="580" text-anchor="end">页顶</text>
+<path d="M97 232 L291 232" stroke="#bdccda" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="6 5"/>
+<text x="22" y="250.78" fill="#182f46" font-size="17" font-weight="580" text-anchor="start">+e80</text>
+<rect x="99" y="236" width="177" height="52" rx="7" fill="#e5f0ff" stroke="#205996" stroke-width="1.6"/>
+<text x="187" y="255.44" fill="#205996" font-size="16" font-weight="580" text-anchor="middle">−8     返回地址</text>
+<text x="187" y="278.44" fill="#046e61" font-size="16" font-weight="580" text-anchor="middle">−16    旧 fp  +ef0</text>
+<path d="M280 250 L318 250" stroke="#205996" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M318 250 L310.059 254.236 L310.059 245.764 Z" stroke="#205996" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#205996"/>
+<rect x="322" y="230" width="136" height="40" rx="7" fill="#e5f0ff" stroke="#205996" stroke-width="1.6"/>
+<text x="390" y="255.78" fill="#205996" font-size="17" font-weight="630" text-anchor="middle">sys_sleep</text>
+<path d="M99 273 L80 273 L80 191 L97 191" stroke="#046e61" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M97 191 L89.059 195.236 L89.059 186.764 Z" stroke="#046e61" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#046e61"/>
+<path d="M97 162 L291 162" stroke="#bdccda" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="6 5"/>
+<text x="22" y="180.78" fill="#182f46" font-size="17" font-weight="580" text-anchor="start">+ef0</text>
+<rect x="99" y="166" width="177" height="52" rx="7" fill="#e5f0ff" stroke="#205996" stroke-width="1.6"/>
+<text x="187" y="185.44" fill="#205996" font-size="16" font-weight="580" text-anchor="middle">−8     返回地址</text>
+<text x="187" y="208.44" fill="#046e61" font-size="16" font-weight="580" text-anchor="middle">−16    旧 fp  +fa0</text>
+<path d="M280 180 L318 180" stroke="#205996" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M318 180 L310.059 184.236 L310.059 175.764 Z" stroke="#205996" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#205996"/>
+<rect x="322" y="160" width="136" height="40" rx="7" fill="#e5f0ff" stroke="#205996" stroke-width="1.6"/>
+<text x="390" y="185.78" fill="#205996" font-size="17" font-weight="630" text-anchor="middle">syscall</text>
+<path d="M99 203 L80 203 L80 121 L97 121" stroke="#046e61" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M97 121 L89.059 125.236 L89.059 116.764 Z" stroke="#046e61" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#046e61"/>
+<path d="M97 92 L291 92" stroke="#bdccda" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="6 5"/>
+<text x="22" y="110.78" fill="#182f46" font-size="17" font-weight="580" text-anchor="start">+fa0</text>
+<rect x="99" y="96" width="177" height="52" rx="7" fill="#e5f0ff" stroke="#205996" stroke-width="1.6"/>
+<text x="187" y="115.44" fill="#205996" font-size="16" font-weight="580" text-anchor="middle">−8     返回地址</text>
+<text x="187" y="138.44" fill="#046e61" font-size="16" font-weight="580" text-anchor="middle">−16    旧 fp  +1000</text>
+<path d="M280 110 L318 110" stroke="#205996" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M318 110 L310.059 114.236 L310.059 105.764 Z" stroke="#205996" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#205996"/>
+<rect x="322" y="90" width="136" height="40" rx="7" fill="#e5f0ff" stroke="#205996" stroke-width="1.6"/>
+<text x="390" y="115.78" fill="#205996" font-size="17" font-weight="630" text-anchor="middle">usertrap</text>
+<path d="M99 133 L80 133 L80 72 L97 72" stroke="#046e61" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M97 72 L89.059 76.2356 L89.059 67.7644 Z" stroke="#046e61" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#046e61"/>
+<rect x="15" y="306" width="450" height="41" rx="7" fill="#eef3f8" stroke="#182f46" stroke-width="1.6"/>
+<text x="240" y="332.62" fill="#182f46" font-size="18" font-weight="630" text-anchor="middle">蓝色读 ra，绿色链只跟随旧 fp</text>
+</g></svg>

@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 488 362" width="488" height="362" role="img" aria-labelledby="name desc">
+<title id="name">全图 · 同一个槽位的两种含义</title><desc id="desc">以官方 README 样例中的第二次读取为例。调用前传入文件描述符，正常返回时交回读取的字节数。</desc>
+<rect width="488" height="362" fill="#fff"/>
+<g font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',sans-serif" style="font-variant-numeric:tabular-nums">
+<text x="18" y="32.14" fill="#182f46" font-size="21" font-weight="690" text-anchor="start">第 2 次 read</text>
+<text x="470" y="30.44" fill="#4f657a" font-size="16" font-weight="580" text-anchor="end">示例 fd = 3</text>
+<path d="M18 48 L470 48" stroke="#bdccda" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="15" y="83.44" fill="#205996" font-size="16" font-weight="580" text-anchor="start">用户态</text>
+<text x="15" y="106.44" fill="#205996" font-size="16" font-weight="580" text-anchor="start">grep</text>
+<path d="M107 126 L468 126" stroke="#bdccda" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="15" y="163.44" fill="#60419b" font-size="16" font-weight="580" text-anchor="start">保存区</text>
+<text x="15" y="186.44" fill="#60419b" font-size="16" font-weight="580" text-anchor="start">trapframe</text>
+<path d="M107 206 L468 206" stroke="#bdccda" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="15" y="243.44" fill="#046e61" font-size="16" font-weight="580" text-anchor="start">内核态</text>
+<text x="15" y="266.44" fill="#046e61" font-size="16" font-weight="580" text-anchor="start">sys_read</text>
+<path d="M107 286 L468 286" stroke="#bdccda" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<rect x="124" y="69" width="123" height="38" rx="7" fill="#e5f0ff" stroke="#205996" stroke-width="1.6"/>
+<text x="185.5" y="94.12" fill="#205996" font-size="18" font-weight="630" text-anchor="middle">a7 = 5</text>
+<rect x="291" y="69" width="167" height="38" rx="7" fill="#e5f0ff" stroke="#205996" stroke-width="1.6"/>
+<text x="374.5" y="94.12" fill="#205996" font-size="18" font-weight="630" text-anchor="middle">a0 = 3</text>
+<path d="M185 108 L185 146" stroke="#60419b" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M185 146 L180.764 138.059 L189.236 138.059 Z" stroke="#60419b" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#60419b"/>
+<path d="M373 108 L373 146" stroke="#60419b" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M373 146 L368.764 138.059 L377.236 138.059 Z" stroke="#60419b" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#60419b"/>
+<rect x="124" y="149" width="123" height="38" rx="7" fill="#f1eaff" stroke="#60419b" stroke-width="1.6"/>
+<text x="185.5" y="174.12" fill="#60419b" font-size="18" font-weight="630" text-anchor="middle">编号 5</text>
+<rect x="291" y="149" width="167" height="38" rx="7" fill="#046e61" stroke="#046e61" stroke-width="1.6"/>
+<text x="374.5" y="174.12" fill="#ffffff" font-size="18" font-weight="630" text-anchor="middle">结果 966</text>
+<path d="M185 188 L185 226" stroke="#046e61" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M185 226 L180.764 218.059 L189.236 218.059 Z" stroke="#046e61" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#046e61"/>
+<rect x="124" y="229" width="123" height="38" rx="7" fill="#def6eb" stroke="#046e61" stroke-width="1.6"/>
+<text x="185.5" y="254.12" fill="#046e61" font-size="18" font-weight="630" text-anchor="middle">读文件</text>
+<path d="M249 248 L288 248" stroke="#046e61" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M288 248 L280.059 252.236 L280.059 243.764 Z" stroke="#046e61" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#046e61"/>
+<rect x="291" y="229" width="167" height="38" rx="7" fill="#046e61" stroke="#046e61" stroke-width="1.6"/>
+<text x="374.5" y="254.12" fill="#ffffff" font-size="18" font-weight="630" text-anchor="middle">返回 966</text>
+<path d="M373 228 L373 190" stroke="#046e61" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M373 190 L377.236 197.941 L368.764 197.941 Z" stroke="#046e61" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#046e61"/>
+<rect x="15" y="308" width="458" height="41" rx="7" fill="#def6eb" stroke="#046e61" stroke-width="1.6"/>
+<text x="244" y="334.62" fill="#046e61" font-size="18" font-weight="630" text-anchor="middle">追踪：syscall read → 966</text>
+</g></svg>

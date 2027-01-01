@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 360" width="480" height="360" role="img" aria-labelledby="name desc">
+<title id="name">4 / 4　第四版：先登记好等待责任</title><desc id="desc">把锁交给 sleep，V 才能安全地加一并通知。P 醒后在锁下重查并减一，最后圆圈回到零。</desc>
+<rect width="480" height="360" fill="#fff"/>
+<g font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',sans-serif" style="font-variant-numeric:tabular-nums">
+<text x="18" y="32.14" fill="#182f46" font-size="21" font-weight="690" text-anchor="start">同一个初值：count = 0</text>
+<text x="462" y="30.44" fill="#4f657a" font-size="16" font-weight="580" text-anchor="end">教材四版 P / V</text>
+<path d="M18 48 L462 48" stroke="#bdccda" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="100" y="83.12" fill="#205996" font-size="18" font-weight="580" text-anchor="middle">消费者 P</text>
+<text x="380" y="83.12" fill="#046e61" font-size="18" font-weight="580" text-anchor="middle">生产者 V</text>
+<rect x="15" y="100" width="163" height="48" rx="7" fill="#e5f0ff" stroke="#205996" stroke-width="1.6"/>
+<text x="96.5" y="130.12" fill="#205996" font-size="18" font-weight="630" text-anchor="middle">交出 L 睡下</text>
+<rect x="302" y="100" width="161" height="48" rx="7" fill="#def6eb" stroke="#046e61" stroke-width="1.6"/>
+<text x="382.5" y="130.12" fill="#046e61" font-size="18" font-weight="630" text-anchor="middle">可加 1</text>
+<circle cx="237" cy="210" r="35" fill="#eef3f8" stroke="#182f46" stroke-width="2"/>
+<text x="237" y="215.78" fill="#182f46" font-size="17" font-weight="670" text-anchor="middle">0</text>
+<path d="M374 149 L269 192" stroke="#046e61" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M269 192 L274.743 185.071 L277.954 192.91 Z" stroke="#046e61" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#046e61"/>
+<path d="M205 192 L107 149" stroke="#205996" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M107 149 L115.974 148.312 L112.57 156.069 Z" stroke="#205996" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#205996"/>
+<text x="328" y="208.12" fill="#046e61" font-size="18" font-weight="580" text-anchor="middle">+1</text>
+<text x="145" y="208.12" fill="#205996" font-size="18" font-weight="580" text-anchor="middle">−1</text>
+<text x="239" y="272.78" fill="#046e61" font-size="17" font-weight="580" text-anchor="middle">V 发出一份，P 重查并消费</text>
+<rect x="15" y="306" width="450" height="41" rx="7" fill="#eef3f8" stroke="#182f46" stroke-width="1.6"/>
+<text x="240" y="332.62" fill="#182f46" font-size="18" font-weight="630" text-anchor="middle">第 414 行：睡下时交锁，返回时重获</text>
+</g></svg>

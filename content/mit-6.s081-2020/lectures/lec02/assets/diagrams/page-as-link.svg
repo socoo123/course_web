@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 345" width="480" height="345" role="img" aria-labelledby="name desc">
+<title id="name">全图 · 先认出两个不同的地址</title><desc id="desc">图只画表头和新页 P，旧表头指向的 Q 可能还有后继。页首的小框被放大了，并不按字节比例绘制。</desc>
+<rect width="480" height="345" fill="#fff"/>
+<g font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',sans-serif" style="font-variant-numeric:tabular-nums">
+<text x="18" y="32.14" fill="#182f46" font-size="21" font-weight="690" text-anchor="start">物理页 P</text>
+<text x="462" y="30.44" fill="#4f657a" font-size="16" font-weight="580" text-anchor="end">页长 4096 字节</text>
+<path d="M18 48 L462 48" stroke="#bdccda" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<rect x="24" y="76" width="145" height="49" rx="7" fill="#e5f0ff" stroke="#205996" stroke-width="1.6"/>
+<text x="96.5" y="106.62" fill="#205996" font-size="18" font-weight="630" text-anchor="middle">freelist</text>
+<rect x="304" y="76" width="153" height="49" rx="7" fill="#f1f5f8" stroke="#4f657a" stroke-width="1.6"/>
+<text x="380.5" y="106.62" fill="#4f657a" font-size="18" font-weight="630" text-anchor="middle">旧表头 Q</text>
+<rect x="22" y="184" width="436" height="78" rx="7" fill="#def6eb" stroke="#046e61" stroke-width="1.6"/>
+<path d="M96 131 L96 178" stroke="#205996" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M96 178 L91.7644 170.059 L100.236 170.059 Z" stroke="#205996" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#205996"/>
+<rect x="31" y="194" width="129" height="57" rx="7" fill="#046e61" stroke="#046e61" stroke-width="1.6"/>
+<text x="95.5" y="228.62" fill="#ffffff" font-size="18" font-weight="630" text-anchor="middle">next = Q</text>
+<path d="M164 221 L209 221 L209 154 L383 154 L383 131" stroke="#046e61" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M383 131 L387.236 138.941 L378.764 138.941 Z" stroke="#046e61" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#046e61"/>
+<text x="326" y="235.12" fill="#4f657a" font-size="18" font-weight="580" text-anchor="middle">页内其余字节</text>
+<rect x="15" y="291" width="450" height="41" rx="7" fill="#eef3f8" stroke="#182f46" stroke-width="1.6"/>
+<text x="240" y="317.62" fill="#182f46" font-size="18" font-weight="630" text-anchor="middle">链表节点就放在空闲页自己里面</text>
+</g></svg>

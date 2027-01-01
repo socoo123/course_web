@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 488 362" width="488" height="362" role="img" aria-labelledby="name desc">
+<title id="name">2 / 4　右邻居取得 3</title><desc id="desc">这一关拿走 3，再过滤掉 9。如果下游仍收到 9，先查这一关读到的是哪个整数。</desc>
+<rect width="488" height="362" fill="#fff"/>
+<g font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',sans-serif" style="font-variant-numeric:tabular-nums">
+<text x="18" y="32.14" fill="#182f46" font-size="21" font-weight="690" text-anchor="start">只看 2 到 9</text>
+<text x="470" y="30.44" fill="#4f657a" font-size="16" font-weight="580" text-anchor="end">圆点是筛进程</text>
+<path d="M18 48 L470 48" stroke="#bdccda" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<circle cx="62" cy="148" r="24" fill="#205996" stroke="none" stroke-width="1.6"/>
+<text x="62" y="154.12" fill="#ffffff" font-size="18" font-weight="660" text-anchor="middle">2</text>
+<text x="62" y="195.1" fill="#4f657a" font-size="15" font-weight="580" text-anchor="middle">删偶数</text>
+<path d="M91 148 L156 148" stroke="#205996" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M156 148 L148.059 152.236 L148.059 143.764 Z" stroke="#205996" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#205996"/>
+<circle cx="185" cy="148" r="24" fill="#205996" stroke="none" stroke-width="1.6"/>
+<text x="185" y="154.12" fill="#ffffff" font-size="18" font-weight="660" text-anchor="middle">3</text>
+<text x="185" y="195.1" fill="#4f657a" font-size="15" font-weight="580" text-anchor="middle">删 9</text>
+<text x="18" y="82.44" fill="#4f657a" font-size="16" font-weight="580" text-anchor="start">进入本级</text>
+<rect x="118" y="60" width="32" height="34" rx="7" fill="#fff0d9" stroke="#974a0b" stroke-width="1.6"/>
+<text x="134" y="83.12" fill="#974a0b" font-size="18" font-weight="580" text-anchor="middle">3</text>
+<rect x="161" y="60" width="32" height="34" rx="7" fill="#e5f0ff" stroke="#205996" stroke-width="1.6"/>
+<text x="177" y="83.12" fill="#205996" font-size="18" font-weight="580" text-anchor="middle">5</text>
+<rect x="204" y="60" width="32" height="34" rx="7" fill="#e5f0ff" stroke="#205996" stroke-width="1.6"/>
+<text x="220" y="83.12" fill="#205996" font-size="18" font-weight="580" text-anchor="middle">7</text>
+<rect x="247" y="60" width="32" height="34" rx="7" fill="#e5f0ff" stroke="#205996" stroke-width="1.6"/>
+<text x="263" y="83.12" fill="#205996" font-size="18" font-weight="580" text-anchor="middle">9</text>
+<path d="M134 96 L134 110 L185 110 L185 121" stroke="#974a0b" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M185 121 L180.764 113.059 L189.236 113.059 Z" stroke="#974a0b" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#974a0b"/>
+<text x="18" y="253.44" fill="#4f657a" font-size="16" font-weight="580" text-anchor="start">交给下游</text>
+<circle cx="145" cy="248" r="17" fill="#046e61" stroke="none" stroke-width="1.6"/>
+<text x="145" y="254.12" fill="#ffffff" font-size="18" font-weight="660" text-anchor="middle">5</text>
+<circle cx="199" cy="248" r="17" fill="#046e61" stroke="none" stroke-width="1.6"/>
+<text x="199" y="254.12" fill="#ffffff" font-size="18" font-weight="660" text-anchor="middle">7</text>
+<path d="M348 248 L454 248" stroke="#046e61" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M454 248 L446.059 252.236 L446.059 243.764 Z" stroke="#046e61" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#046e61"/>
+<rect x="15" y="308" width="458" height="41" rx="7" fill="#e5f0ff" stroke="#205996" stroke-width="1.6"/>
+<text x="244" y="334.62" fill="#205996" font-size="18" font-weight="630" text-anchor="middle">候选 3 建立新一级；9 在此被挡住</text>
+</g></svg>

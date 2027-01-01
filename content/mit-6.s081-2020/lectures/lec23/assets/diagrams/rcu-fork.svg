@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 360" width="480" height="360" role="img" aria-labelledby="name desc">
+<title id="name">全图 · 画出两条可走的路</title><desc id="desc">沿用课堂 E1、E2、E3，用两个三字母串示意。虚线是切换前的入口，实线是切换后的入口；一次取指针只选一条。</desc>
+<rect width="480" height="360" fill="#fff"/>
+<g font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',sans-serif" style="font-variant-numeric:tabular-nums">
+<text x="18" y="32.14" fill="#182f46" font-size="21" font-weight="690" text-anchor="start">替换 E2，不拆旧的 next</text>
+<text x="462" y="30.44" fill="#4f657a" font-size="16" font-weight="580" text-anchor="end">一次入口提交</text>
+<path d="M18 48 L462 48" stroke="#bdccda" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<rect x="20" y="148" width="85" height="55" rx="7" fill="#e5f0ff" stroke="#205996" stroke-width="1.6"/>
+<text x="62.5" y="181.62" fill="#205996" font-size="18" font-weight="630" text-anchor="middle">E1</text>
+<rect x="377" y="148" width="85" height="55" rx="7" fill="#e5f0ff" stroke="#205996" stroke-width="1.6"/>
+<text x="419.5" y="181.62" fill="#205996" font-size="18" font-weight="630" text-anchor="middle">E3</text>
+<rect x="168" y="82" width="144" height="59" rx="7" fill="#f1eaff" stroke="#60419b" stroke-width="1.6"/>
+<text x="240" y="117.62" fill="#60419b" font-size="18" font-weight="630" text-anchor="middle">E2 · CAT</text>
+<path d="M312 111 L377 162" stroke="#60419b" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M377 162 L368.138 160.43 L373.367 153.766 Z" stroke="#60419b" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#60419b"/>
+<path d="M105 162 L168 111" stroke="#60419b" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="6 5"/>
+<path d="M168 111 L164.493 119.289 L159.163 112.704 Z" stroke="#60419b" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#60419b"/>
+<text x="64" y="83.44" fill="#60419b" font-size="16" font-weight="580" text-anchor="middle">旧读者 p</text>
+<path d="M64 93 L64 106 L168 106" stroke="#60419b" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M168 106 L160.059 110.236 L160.059 101.764 Z" stroke="#60419b" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#60419b"/>
+<rect x="168" y="211" width="144" height="59" rx="7" fill="#def6eb" stroke="#046e61" stroke-width="1.6"/>
+<text x="240" y="246.62" fill="#046e61" font-size="18" font-weight="630" text-anchor="middle">副本 · DOG</text>
+<path d="M312 240 L377 190" stroke="#046e61" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M377 190 L373.288 198.199 L368.123 191.484 Z" stroke="#046e61" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#046e61"/>
+<path d="M105 190 L168 240" stroke="#046e61" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M168 240 L159.147 238.381 L164.413 231.746 Z" stroke="#046e61" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#046e61"/>
+<text x="64" y="287.44" fill="#046e61" font-size="16" font-weight="580" text-anchor="middle">新查找</text>
+<path d="M64 264 L64 203" stroke="#046e61" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M64 203 L68.2356 210.941 L59.7644 210.941 Z" stroke="#046e61" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#046e61"/>
+<text x="242" y="180.44" fill="#4f657a" font-size="16" font-weight="580" text-anchor="middle">虚线：提交前</text>
+<rect x="15" y="306" width="450" height="41" rx="7" fill="#eef3f8" stroke="#182f46" stroke-width="1.6"/>
+<text x="240" y="332.62" fill="#182f46" font-size="18" font-weight="630" text-anchor="middle">两条路径都能到 E3；旧读者仍可走上路</text>
+</g></svg>

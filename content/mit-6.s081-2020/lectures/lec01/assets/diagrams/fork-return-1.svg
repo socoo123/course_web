@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 363" width="480" height="363" role="img" aria-labelledby="name desc">
+<title id="name">1 / 4　只有父进程在调用</title><desc id="desc">父 PID 为 7。此刻还没有子进程，操作系统还没有第二个要恢复的用户现场。</desc>
+<rect width="480" height="363" fill="#fff"/>
+<g font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',sans-serif" style="font-variant-numeric:tabular-nums">
+<text x="18" y="32.14" fill="#182f46" font-size="21" font-weight="690" text-anchor="start">同一条返回点</text>
+<text x="462" y="30.44" fill="#4f657a" font-size="16" font-weight="580" text-anchor="end">父 PID 7</text>
+<path d="M18 48 L462 48" stroke="#bdccda" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<rect x="137" y="62" width="206" height="48" rx="7" fill="#e5f0ff" stroke="#205996" stroke-width="1.6"/>
+<text x="240" y="92.12" fill="#205996" font-size="18" font-weight="630" text-anchor="middle">原进程 · x = 4</text>
+<path d="M240 114 L240 132 L116 132 L116 154" stroke="#205996" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M116 154 L111.764 146.059 L120.236 146.059 Z" stroke="#205996" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#205996"/>
+<rect x="18" y="160" width="197" height="54" rx="7" fill="#205996" stroke="#205996" stroke-width="1.6"/>
+<text x="116.5" y="193.12" fill="#ffffff" font-size="18" font-weight="630" text-anchor="middle">调用 fork</text>
+<rect x="15" y="309" width="450" height="41" rx="7" fill="#eef3f8" stroke="#182f46" stroke-width="1.6"/>
+<text x="240" y="335.62" fill="#182f46" font-size="18" font-weight="630" text-anchor="middle">调用前只有一条执行流</text>
+</g></svg>

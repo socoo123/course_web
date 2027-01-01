@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 360" width="480" height="360" role="img" aria-labelledby="name desc">
+<title id="name">1 / 4　谁在申请？</title><desc id="desc">shell 的孩子还在构造命令对象。先找它的 malloc，不要一开始就去翻 echo 的反汇编。</desc>
+<rect width="480" height="360" fill="#fff"/>
+<g font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',sans-serif" style="font-variant-numeric:tabular-nums">
+<text x="18" y="32.14" fill="#182f46" font-size="21" font-weight="690" text-anchor="start">解析命令先建对象</text>
+<text x="462" y="30.44" fill="#4f657a" font-size="16" font-weight="580" text-anchor="end">自拟堆顶 0x4000</text>
+<path d="M18 48 L462 48" stroke="#bdccda" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<rect x="24" y="73" width="111" height="44" rx="7" fill="#205996" stroke="#205996" stroke-width="1.6"/>
+<text x="79.5" y="100.78" fill="#ffffff" font-size="17" font-weight="630" text-anchor="middle">解析命令</text>
+<path d="M138 95 L164 95" stroke="#046e61" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M164 95 L156.059 99.2356 L156.059 90.7644 Z" stroke="#046e61" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#046e61"/>
+<rect x="166" y="73" width="111" height="44" rx="7" fill="#e5f0ff" stroke="#205996" stroke-width="1.6"/>
+<text x="221.5" y="100.78" fill="#205996" font-size="17" font-weight="630" text-anchor="middle">malloc</text>
+<rect x="308" y="73" width="111" height="44" rx="7" fill="#def6eb" stroke="#046e61" stroke-width="1.6" stroke-dasharray="6 4"/>
+<text x="363.5" y="100.78" fill="#046e61" font-size="17" font-weight="630" text-anchor="middle">morecore</text>
+<text x="29" y="151.44" fill="#182f46" font-size="16" font-weight="580" text-anchor="start">0x4000</text>
+<text x="450" y="151.44" fill="#182f46" font-size="16" font-weight="580" text-anchor="end">0x14000</text>
+<path d="M32 210 L58 210" stroke="#bdccda" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M58 210 L84 210" stroke="#bdccda" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M84 210 L110 210" stroke="#bdccda" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M110 210 L136 210" stroke="#bdccda" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M136 210 L162 210" stroke="#bdccda" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M162 210 L188 210" stroke="#bdccda" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M188 210 L214 210" stroke="#bdccda" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M214 210 L240 210" stroke="#bdccda" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M240 210 L266 210" stroke="#bdccda" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M266 210 L292 210" stroke="#bdccda" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M292 210 L318 210" stroke="#bdccda" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M318 210 L344 210" stroke="#bdccda" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M344 210 L370 210" stroke="#bdccda" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M370 210 L396 210" stroke="#bdccda" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M396 210 L422 210" stroke="#bdccda" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M422 210 L448 210" stroke="#bdccda" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M32 240 L32 214" stroke="#a52e3e" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M32 214 L36.2356 221.941 L27.7644 221.941 Z" stroke="#a52e3e" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#a52e3e"/>
+<text x="44" y="236.78" fill="#a52e3e" font-size="17" font-weight="580" text-anchor="start">sz</text>
+<text x="232" y="272.12" fill="#4f657a" font-size="18" font-weight="580" text-anchor="middle">exec 尚未发生</text>
+<rect x="15" y="306" width="450" height="41" rx="7" fill="#eef3f8" stroke="#182f46" stroke-width="1.6"/>
+<text x="240" y="332.62" fill="#182f46" font-size="18" font-weight="630" text-anchor="middle">子进程在 exec 之前也会写堆</text>
+</g></svg>

@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 360" width="480" height="360" role="img" aria-labelledby="name desc">
+<title id="name">4 / 4　先接着读，再接着跑用户代码</title><desc id="desc">唤醒后还要被调度，才从内核续点恢复并复查条件。系统调用完成后，最后才借 trapframe 恢复用户寄存器。</desc>
+<rect width="480" height="360" fill="#fff"/>
+<g font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',sans-serif" style="font-variant-numeric:tabular-nums">
+<text x="18" y="32.14" fill="#182f46" font-size="21" font-weight="690" text-anchor="start">读管道时睡着了</text>
+<text x="462" y="30.44" fill="#4f657a" font-size="16" font-weight="580" text-anchor="end">同一进程的两条续路</text>
+<path d="M18 48 L462 48" stroke="#bdccda" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<rect x="17" y="70" width="133" height="52" rx="7" fill="#e5f0ff" stroke="#205996" stroke-width="1.6"/>
+<text x="83.5" y="102.12" fill="#205996" font-size="18" font-weight="630" text-anchor="middle">用户栈</text>
+<rect x="17" y="198" width="133" height="54" rx="7" fill="#f1eaff" stroke="#60419b" stroke-width="1.6"/>
+<text x="83.5" y="231.12" fill="#60419b" font-size="18" font-weight="630" text-anchor="middle">内核栈</text>
+<path d="M15 159 L462 159" stroke="#bdccda" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="6 5"/>
+<rect x="241" y="65" width="219" height="62" rx="7" fill="#e5f0ff" stroke="#205996" stroke-width="1.6"/>
+<text x="350.5" y="91.12" fill="#205996" font-size="18" font-weight="630" text-anchor="middle">trapframe</text>
+<text x="350.5" y="113.12" fill="#205996" font-size="18" font-weight="630" text-anchor="middle">用户 sp、epc</text>
+<path d="M151 95 L240 95" stroke="#205996" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M240 95 L232.059 99.2356 L232.059 90.7644 Z" stroke="#205996" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#205996"/>
+<path d="M80 123 L80 197" stroke="#60419b" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M80 197 L75.7644 189.059 L84.2356 189.059 Z" stroke="#60419b" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#60419b"/>
+<text x="126" y="154.1" fill="#60419b" font-size="15" font-weight="580" text-anchor="middle">ecall</text>
+<rect x="241" y="194" width="219" height="63" rx="7" fill="#f1eaff" stroke="#60419b" stroke-width="1.6"/>
+<text x="350.5" y="220.62" fill="#60419b" font-size="18" font-weight="630" text-anchor="middle">context</text>
+<text x="350.5" y="242.62" fill="#60419b" font-size="18" font-weight="630" text-anchor="middle">内核 sp、ra</text>
+<path d="M151 213 L240 213" stroke="#60419b" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M240 213 L232.059 217.236 L232.059 208.764 Z" stroke="#60419b" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#60419b"/>
+<path d="M240 238 L151 238" stroke="#046e61" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M151 238 L158.941 233.764 L158.941 242.236 Z" stroke="#046e61" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#046e61"/>
+<text x="188" y="278.44" fill="#046e61" font-size="16" font-weight="580" text-anchor="middle">先恢复</text>
+<path d="M240 115 L151 115" stroke="#046e61" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M151 115 L158.941 110.764 L158.941 119.236 Z" stroke="#046e61" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#046e61"/>
+<text x="194" y="143.44" fill="#046e61" font-size="16" font-weight="580" text-anchor="middle">后恢复</text>
+<rect x="15" y="306" width="450" height="41" rx="7" fill="#f1eaff" stroke="#60419b" stroke-width="1.6"/>
+<text x="240" y="332.62" fill="#60419b" font-size="18" font-weight="630" text-anchor="middle">被唤醒不等于已经回到用户态</text>
+</g></svg>

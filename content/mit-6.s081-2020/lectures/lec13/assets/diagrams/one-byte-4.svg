@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 360" width="480" height="360" role="img" aria-labelledby="name desc">
+<title id="name">4 / 4　迟到者重查</title><desc id="desc">A 放锁后 B 才能检查。管道又空了，写端未关，所以 B 再睡；如果写端已全关，就要考虑 EOF。</desc>
+<rect width="480" height="360" fill="#fff"/>
+<g font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',sans-serif" style="font-variant-numeric:tabular-nums">
+<text x="18" y="32.14" fill="#182f46" font-size="21" font-weight="690" text-anchor="start">两个读者，共一个字节</text>
+<text x="462" y="30.44" fill="#4f657a" font-size="16" font-weight="580" text-anchor="end">管道写端未关</text>
+<path d="M18 48 L462 48" stroke="#bdccda" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="240" y="80.78" fill="#182f46" font-size="17" font-weight="580" text-anchor="middle">缓冲区</text>
+<rect x="126" y="96" width="43" height="38" rx="3" fill="#f1f5f8" stroke="#4f657a" stroke-width="1.6"/>
+<rect x="172" y="96" width="43" height="38" rx="3" fill="#f1f5f8" stroke="#4f657a" stroke-width="1.6"/>
+<rect x="218" y="96" width="43" height="38" rx="3" fill="#f1f5f8" stroke="#4f657a" stroke-width="1.6"/>
+<rect x="264" y="96" width="43" height="38" rx="3" fill="#f1f5f8" stroke="#4f657a" stroke-width="1.6"/>
+<rect x="310" y="96" width="43" height="38" rx="3" fill="#f1f5f8" stroke="#4f657a" stroke-width="1.6"/>
+<text x="86" y="189.78" fill="#182f46" font-size="17" font-weight="580" text-anchor="middle">睡眠</text>
+<path d="M24 201 L148 201" stroke="#bdccda" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="241" y="189.78" fill="#182f46" font-size="17" font-weight="580" text-anchor="middle">可运行</text>
+<path d="M179 201 L303 201" stroke="#bdccda" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="395" y="189.78" fill="#182f46" font-size="17" font-weight="580" text-anchor="middle">读完离开</text>
+<path d="M333 201 L457 201" stroke="#bdccda" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M302 246 L119 246" stroke="#974a0b" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M119 246 L126.941 241.764 L126.941 250.236 Z" stroke="#974a0b" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#974a0b"/>
+<text x="220" y="232.44" fill="#974a0b" font-size="16" font-weight="580" text-anchor="middle">B 重查后再睡</text>
+<circle cx="395" cy="247" r="27" fill="#e5f0ff" stroke="#205996" stroke-width="2"/>
+<text x="395" y="252.78" fill="#205996" font-size="17" font-weight="670" text-anchor="middle">A</text>
+<circle cx="86" cy="247" r="27" fill="#fff0d9" stroke="#974a0b" stroke-width="2"/>
+<text x="86" y="252.78" fill="#974a0b" font-size="17" font-weight="670" text-anchor="middle">B</text>
+<rect x="15" y="306" width="450" height="41" rx="7" fill="#eef3f8" stroke="#182f46" stroke-width="1.6"/>
+<text x="240" y="332.62" fill="#182f46" font-size="18" font-weight="630" text-anchor="middle">B 取得锁时，缓冲区已经空了</text>
+</g></svg>

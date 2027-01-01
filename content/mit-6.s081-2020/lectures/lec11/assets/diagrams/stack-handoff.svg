@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 514 383" width="514" height="383" role="img" aria-labelledby="name desc">
+<title id="name">全图 · 借栈必须有终点</title><desc id="desc">实线表示当前栈，虚线是锁交出后允许的去向。两颗核各有调度器栈；进程 P 只有一条内核栈。</desc>
+<rect width="514" height="383" fill="#fff"/>
+<g font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',sans-serif" style="font-variant-numeric:tabular-nums">
+<text x="18" y="32.14" fill="#182f46" font-size="21" font-weight="690" text-anchor="start">谁正在使用 P 的内核栈？</text>
+<text x="496" y="30.44" fill="#4f657a" font-size="16" font-weight="580" text-anchor="end">两核推演</text>
+<path d="M18 48 L496 48" stroke="#bdccda" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<rect x="26" y="72" width="132" height="43" rx="7" fill="#205996" stroke="#205996" stroke-width="1.6"/>
+<text x="92" y="99.62" fill="#ffffff" font-size="18" font-weight="630" text-anchor="middle">核 0</text>
+<rect x="352" y="72" width="132" height="43" rx="7" fill="#046e61" stroke="#046e61" stroke-width="1.6"/>
+<text x="418" y="99.62" fill="#ffffff" font-size="18" font-weight="630" text-anchor="middle">核 1</text>
+<rect x="183" y="70" width="148" height="47" rx="7" fill="#fff0d9" stroke="#974a0b" stroke-width="1.6"/>
+<text x="257" y="88.94" fill="#974a0b" font-size="16" font-weight="630" text-anchor="middle">P.lock</text>
+<text x="257" y="108.94" fill="#974a0b" font-size="16" font-weight="630" text-anchor="middle">核 0 持有</text>
+<rect x="19" y="210" width="144" height="80" rx="7" fill="#f1eaff" stroke="#60419b" stroke-width="1.6"/>
+<path d="M20 237 L162 237" stroke="#60419b" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M20 264 L162 264" stroke="#60419b" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="91" y="314.78" fill="#60419b" font-size="17" font-weight="580" text-anchor="middle">调度器 0</text>
+<rect x="185" y="210" width="144" height="80" rx="7" fill="#eef3f8" stroke="#182f46" stroke-width="1.6"/>
+<path d="M186 237 L328 237" stroke="#182f46" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M186 264 L328 264" stroke="#182f46" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="257" y="314.78" fill="#182f46" font-size="17" font-weight="580" text-anchor="middle">进程 P</text>
+<rect x="351" y="210" width="144" height="80" rx="7" fill="#f1eaff" stroke="#60419b" stroke-width="1.6"/>
+<path d="M352 237 L494 237" stroke="#60419b" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M352 264 L494 264" stroke="#60419b" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="423" y="314.78" fill="#60419b" font-size="17" font-weight="580" text-anchor="middle">调度器 1</text>
+<path d="M92 117 L92 160 L92 160 L92 207" stroke="#205996" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M92 207 L87.7644 199.059 L96.2356 199.059 Z" stroke="#205996" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#205996"/>
+<path d="M418 117 L418 179 L285 179 L285 207" stroke="#046e61" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="6 5"/>
+<path d="M285 207 L280.764 199.059 L289.236 199.059 Z" stroke="#046e61" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#046e61"/>
+<text x="251" y="163.44" fill="#046e61" font-size="16" font-weight="580" text-anchor="middle">解锁后才可接手</text>
+<rect x="15" y="329" width="484" height="41" rx="7" fill="#def6eb" stroke="#046e61" stroke-width="1.6"/>
+<text x="257" y="355.62" fill="#046e61" font-size="18" font-weight="630" text-anchor="middle">核 0 先离开 P 栈；虚线为下一次接手</text>
+</g></svg>

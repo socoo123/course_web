@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 360" width="480" height="360" role="img" aria-labelledby="name desc">
+<title id="name">1 / 4　先看空间</title><desc id="desc">旧式接口有内部缓冲。DMA 路径要求驱动预先给设备可用的内存地址；图中两端各示一个包。</desc>
+<rect width="480" height="360" fill="#fff"/>
+<g font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',sans-serif" style="font-variant-numeric:tabular-nums">
+<text x="18" y="32.14" fill="#182f46" font-size="21" font-weight="690" text-anchor="start">包先落在哪里？</text>
+<text x="462" y="30.44" fill="#4f657a" font-size="16" font-weight="580" text-anchor="end">通知与搬运分开</text>
+<path d="M18 48 L462 48" stroke="#bdccda" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="87" y="69.78" fill="#4f657a" font-size="17" font-weight="580" text-anchor="middle">网卡</text>
+<text x="236" y="69.78" fill="#4f657a" font-size="17" font-weight="580" text-anchor="middle">CPU</text>
+<text x="395" y="69.78" fill="#4f657a" font-size="17" font-weight="580" text-anchor="middle">主存</text>
+<rect x="20" y="102" width="132" height="52" rx="7" fill="#ffffff" stroke="#60419b" stroke-width="1.6"/>
+<rect x="325" y="102" width="135" height="52" rx="7" fill="#ffffff" stroke="#60419b" stroke-width="1.6"/>
+<text x="86" y="93.1" fill="#60419b" font-size="15" font-weight="580" text-anchor="middle">旧式复制</text>
+<rect x="20" y="212" width="132" height="52" rx="7" fill="#ffffff" stroke="#205996" stroke-width="1.6"/>
+<rect x="325" y="212" width="135" height="52" rx="7" fill="#ffffff" stroke="#205996" stroke-width="1.6"/>
+<text x="86" y="203.1" fill="#205996" font-size="15" font-weight="580" text-anchor="middle">E1000</text>
+<circle cx="84" cy="128" r="15" fill="#60419b" stroke="none" stroke-width="1.6"/>
+<text x="84" y="133.44" fill="#ffffff" font-size="16" font-weight="660" text-anchor="middle">A</text>
+<path d="M152 128 L189 128" stroke="#60419b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="6 5"/>
+<path d="M189 128 L181.059 132.236 L181.059 123.764 Z" stroke="#60419b" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#60419b"/>
+<text x="233" y="133.78" fill="#60419b" font-size="17" font-weight="580" text-anchor="middle">待处理</text>
+<circle cx="84" cy="238" r="15" fill="#205996" stroke="none" stroke-width="1.6"/>
+<text x="84" y="243.44" fill="#ffffff" font-size="16" font-weight="660" text-anchor="middle">B</text>
+<text x="395" y="243.44" fill="#4f657a" font-size="16" font-weight="580" text-anchor="middle">有空缓冲</text>
+<rect x="15" y="306" width="450" height="41" rx="7" fill="#eef3f8" stroke="#182f46" stroke-width="1.6"/>
+<text x="240" y="332.62" fill="#182f46" font-size="18" font-weight="630" text-anchor="middle">两种路径都需要有空间存数据</text>
+</g></svg>

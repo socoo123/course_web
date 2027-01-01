@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 360" width="480" height="360" role="img" aria-labelledby="name desc">
+<title id="name">4 / 5　把 B 的旧值抢救下来</title><desc id="desc">前台请求改变复制的优先级，但不改变快照对应的时刻。B 的旧值先进入快照。</desc>
+<rect width="480" height="360" fill="#fff"/>
+<g font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',sans-serif" style="font-variant-numeric:tabular-nums">
+<text x="18" y="32.14" fill="#182f46" font-size="21" font-weight="690" text-anchor="start">并发 checkpoint</text>
+<text x="462" y="30.44" fill="#4f657a" font-size="16" font-weight="580" text-anchor="end">先存旧值</text>
+<path d="M18 48 L462 48" stroke="#bdccda" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="85" y="85.78" fill="#205996" font-size="17" font-weight="580" text-anchor="middle">应用页</text>
+<text x="389" y="85.78" fill="#60419b" font-size="17" font-weight="580" text-anchor="middle">快照页</text>
+<rect x="18" y="109" width="134" height="55" rx="7" fill="#e5f0ff" stroke="#205996" stroke-width="1.6"/>
+<text x="85" y="131.94" fill="#205996" font-size="16" font-weight="630" text-anchor="middle">A = 7</text>
+<text x="85" y="151.94" fill="#205996" font-size="16" font-weight="630" text-anchor="middle">可写</text>
+<rect x="322" y="109" width="136" height="55" rx="7" fill="#60419b" stroke="#60419b" stroke-width="1.6"/>
+<text x="390" y="142.62" fill="#ffffff" font-size="18" font-weight="630" text-anchor="middle">A = 7</text>
+<path d="M155 136 L319 136" stroke="#60419b" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M319 136 L311.059 140.236 L311.059 131.764 Z" stroke="#60419b" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#60419b"/>
+<text x="237" y="123.1" fill="#60419b" font-size="15" font-weight="580" text-anchor="middle">复制旧值</text>
+<rect x="18" y="207" width="134" height="55" rx="7" fill="#e5f0ff" stroke="#205996" stroke-width="1.6"/>
+<text x="85" y="229.94" fill="#205996" font-size="16" font-weight="630" text-anchor="middle">B = 9</text>
+<text x="85" y="249.94" fill="#205996" font-size="16" font-weight="630" text-anchor="middle">只读</text>
+<rect x="322" y="207" width="136" height="55" rx="7" fill="#60419b" stroke="#60419b" stroke-width="1.6"/>
+<text x="390" y="240.62" fill="#ffffff" font-size="18" font-weight="630" text-anchor="middle">B = 9</text>
+<path d="M155 234 L319 234" stroke="#60419b" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M319 234 L311.059 238.236 L311.059 229.764 Z" stroke="#60419b" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#60419b"/>
+<text x="237" y="221.1" fill="#60419b" font-size="15" font-weight="580" text-anchor="middle">复制旧值</text>
+<rect x="15" y="306" width="450" height="41" rx="7" fill="#eef3f8" stroke="#182f46" stroke-width="1.6"/>
+<text x="240" y="332.62" fill="#182f46" font-size="18" font-weight="630" text-anchor="middle">在 B 改变前保存 9</text>
+</g></svg>

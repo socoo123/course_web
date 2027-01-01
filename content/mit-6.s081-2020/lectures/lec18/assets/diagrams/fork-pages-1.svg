@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 374" width="480" height="374" role="img" aria-labelledby="name desc">
+<title id="name">1 / 4　先收回直接写的权利</title><desc id="desc">父进程若还持有可写映射，它完全可以绕过 pager 修改共享页。两边都要受约束。</desc>
+<rect width="480" height="374" fill="#fff"/>
+<g font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',sans-serif" style="font-variant-numeric:tabular-nums">
+<text x="18" y="32.14" fill="#182f46" font-size="21" font-weight="690" text-anchor="start">子进程第一次写 x</text>
+<text x="462" y="30.44" fill="#4f657a" font-size="16" font-weight="580" text-anchor="end">策略推演</text>
+<path d="M18 48 L462 48" stroke="#bdccda" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<rect x="23" y="68" width="138" height="50" rx="7" fill="#e5f0ff" stroke="#205996" stroke-width="1.6"/>
+<text x="92" y="99.12" fill="#205996" font-size="18" font-weight="630" text-anchor="middle">父 · x 只读</text>
+<rect x="319" y="68" width="138" height="50" rx="7" fill="#def6eb" stroke="#046e61" stroke-width="1.6"/>
+<text x="388" y="99.12" fill="#046e61" font-size="18" font-weight="630" text-anchor="middle">子 · x 只读</text>
+<rect x="23" y="231" width="138" height="55" rx="7" fill="#205996" stroke="#205996" stroke-width="1.6"/>
+<text x="92" y="264.62" fill="#ffffff" font-size="18" font-weight="630" text-anchor="middle">页 P　值 7</text>
+<path d="M92 118 L92 231" stroke="#205996" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M92 231 L87.7644 223.059 L96.2356 223.059 Z" stroke="#205996" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#205996"/>
+<path d="M389 118 L389 148 L146 148 L146 231" stroke="#046e61" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="6 5"/>
+<path d="M146 231 L141.764 223.059 L150.236 223.059 Z" stroke="#046e61" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#046e61"/>
+<text x="294" y="202.12" fill="#046e61" font-size="18" font-weight="580" text-anchor="middle">同一物理页</text>
+<rect x="15" y="320" width="450" height="41" rx="7" fill="#eef3f8" stroke="#182f46" stroke-width="1.6"/>
+<text x="240" y="346.62" fill="#182f46" font-size="18" font-weight="630" text-anchor="middle">两条映射，一个页框，双方都不可写</text>
+</g></svg>

@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 360" width="480" height="360" role="img" aria-labelledby="name desc">
+<title id="name">2 / 4　第二次 pipe</title><desc id="desc">父下一对是 5、6。若内核错写仍共享的 fds 页，首个子也会读到 5、6，但它的内核表没有变。</desc>
+<rect width="480" height="360" fill="#fff"/>
+<g font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',sans-serif" style="font-variant-numeric:tabular-nums">
+<text x="18" y="32.14" fill="#182f46" font-size="21" font-weight="690" text-anchor="start">fd 值和文件表不是同一件事</text>
+<text x="462" y="30.44" fill="#4f657a" font-size="16" font-weight="580" text-anchor="end">一种错误交错</text>
+<path d="M18 48 L462 48" stroke="#bdccda" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="78" y="113.78" fill="#205996" font-size="17" font-weight="580" text-anchor="end">父</text>
+<rect x="89" y="89" width="42" height="38" rx="3" fill="#e5f0ff" stroke="#205996" stroke-width="1.6"/>
+<text x="110" y="113.78" fill="#205996" font-size="17" font-weight="580" text-anchor="middle">3</text>
+<rect x="135" y="89" width="42" height="38" rx="3" fill="#e5f0ff" stroke="#205996" stroke-width="1.6"/>
+<text x="156" y="113.78" fill="#205996" font-size="17" font-weight="580" text-anchor="middle">4</text>
+<rect x="181" y="89" width="42" height="38" rx="3" fill="#e5f0ff" stroke="#205996" stroke-width="1.6"/>
+<text x="202" y="113.78" fill="#205996" font-size="17" font-weight="580" text-anchor="middle">5</text>
+<rect x="227" y="89" width="42" height="38" rx="3" fill="#e5f0ff" stroke="#205996" stroke-width="1.6"/>
+<text x="248" y="113.78" fill="#205996" font-size="17" font-weight="580" text-anchor="middle">6</text>
+<rect x="273" y="89" width="42" height="38" rx="3" fill="#f1f5f8" stroke="#4f657a" stroke-width="1.6"/>
+<text x="294" y="113.78" fill="#4f657a" font-size="17" font-weight="580" text-anchor="middle">·</text>
+<rect x="319" y="89" width="42" height="38" rx="3" fill="#f1f5f8" stroke="#4f657a" stroke-width="1.6"/>
+<text x="340" y="113.78" fill="#4f657a" font-size="17" font-weight="580" text-anchor="middle">·</text>
+<rect x="365" y="89" width="42" height="38" rx="3" fill="#f1f5f8" stroke="#4f657a" stroke-width="1.6"/>
+<text x="386" y="113.78" fill="#4f657a" font-size="17" font-weight="580" text-anchor="middle">·</text>
+<rect x="411" y="89" width="42" height="38" rx="3" fill="#f1f5f8" stroke="#4f657a" stroke-width="1.6"/>
+<text x="432" y="113.78" fill="#4f657a" font-size="17" font-weight="580" text-anchor="middle">·</text>
+<text x="78" y="197.78" fill="#046e61" font-size="17" font-weight="580" text-anchor="end">首个子</text>
+<rect x="89" y="173" width="42" height="38" rx="3" fill="#def6eb" stroke="#046e61" stroke-width="1.6"/>
+<text x="110" y="197.78" fill="#046e61" font-size="17" font-weight="580" text-anchor="middle">3</text>
+<rect x="135" y="173" width="42" height="38" rx="3" fill="#def6eb" stroke="#046e61" stroke-width="1.6"/>
+<text x="156" y="197.78" fill="#046e61" font-size="17" font-weight="580" text-anchor="middle">4</text>
+<rect x="181" y="173" width="42" height="38" rx="3" fill="#f1f5f8" stroke="#4f657a" stroke-width="1.6"/>
+<text x="202" y="197.78" fill="#4f657a" font-size="17" font-weight="580" text-anchor="middle">·</text>
+<rect x="227" y="173" width="42" height="38" rx="3" fill="#f1f5f8" stroke="#4f657a" stroke-width="1.6"/>
+<text x="248" y="197.78" fill="#4f657a" font-size="17" font-weight="580" text-anchor="middle">·</text>
+<rect x="273" y="173" width="42" height="38" rx="3" fill="#f1f5f8" stroke="#4f657a" stroke-width="1.6"/>
+<text x="294" y="197.78" fill="#4f657a" font-size="17" font-weight="580" text-anchor="middle">·</text>
+<rect x="319" y="173" width="42" height="38" rx="3" fill="#f1f5f8" stroke="#4f657a" stroke-width="1.6"/>
+<text x="340" y="197.78" fill="#4f657a" font-size="17" font-weight="580" text-anchor="middle">·</text>
+<rect x="365" y="173" width="42" height="38" rx="3" fill="#f1f5f8" stroke="#4f657a" stroke-width="1.6"/>
+<text x="386" y="197.78" fill="#4f657a" font-size="17" font-weight="580" text-anchor="middle">·</text>
+<rect x="411" y="173" width="42" height="38" rx="3" fill="#f1f5f8" stroke="#4f657a" stroke-width="1.6"/>
+<text x="432" y="197.78" fill="#4f657a" font-size="17" font-weight="580" text-anchor="middle">·</text>
+<text x="90" y="72.44" fill="#4f657a" font-size="16" font-weight="580" text-anchor="start">ofile[] 只画槽 3 至 10，点表示空槽</text>
+<rect x="95" y="247" width="231" height="39" rx="7" fill="#fff0d9" stroke="#974a0b" stroke-width="1.6"/>
+<text x="210.5" y="272.62" fill="#974a0b" font-size="18" font-weight="630" text-anchor="middle">共享页中 fds = [5, 6]</text>
+<path d="M52 128 L52 149 L202 149 L202 129" stroke="#205996" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M202 129 L206.236 136.941 L197.764 136.941 Z" stroke="#205996" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#205996"/>
+<path d="M205 245 L205 213" stroke="#a52e3e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="6 5"/>
+<path d="M205 213 L209.236 220.941 L200.764 220.941 Z" stroke="#a52e3e" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#a52e3e"/>
+<path d="M199 224 L211 236" stroke="#a52e3e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M199 236 L211 224" stroke="#a52e3e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<rect x="15" y="306" width="450" height="41" rx="7" fill="#eef3f8" stroke="#182f46" stroke-width="1.6"/>
+<text x="240" y="332.62" fill="#182f46" font-size="18" font-weight="630" text-anchor="middle">下一轮 pipe 错把 5、6 写进共享页</text>
+</g></svg>

@@ -1,12 +1,72 @@
 ---
-source: 2020 Lab locks；xv6 rev1 §3.5、§6.3–6.7、§8.1–8.3；固定 2020 源码及第 10、13 讲笔记
+source: MIT 6.S081 Fall 2020 Lab locks；lock 分支 a4eaf20 及 grade-lab-lock
 license: 编者自主实验指导；官方任务依据课程网站 CC BY 3.0 US，教材及 xv6 源码按 MIT 许可使用
-status: 机制、不变量、设计骨架与调试检查已整理；不含完整实现，未取得专用测试和评分器，未运行实验
+status: 已静态核对实验分支、统计路径及评分脚本；未运行实验，不提供完整实现
 ---
 
 # 锁实验指导 · 先拆共享关系，再拆锁
 
-这两个任务看起来都是“把一把锁变成很多把锁”，真正的区别却在于：**空闲物理页可以分给不同 CPU 管理，而同一个磁盘块必须仍由全系统共享唯一缓存身份。** 因此，第一项按 CPU 分区，第二项按块的身份分区。
+**末行 `tot= 1209`，分配器还能过吗？换成 `tot= 10`，就一定不过吗？** 先别调桶数。两项测试看的都是一段时间里增加了多少次失败自旋，不是启动以来的总数；两项要保护的对象却不同。空闲页可以在 CPU 之间转移，同一个磁盘块必须仍由全系统共享唯一的缓存身份。
+
+<style>
+.reading .katex-display {max-width:100%; overflow-x:auto; padding-block:.2em}
+.reading .katex-display > .katex {width:max-content; min-width:100%}
+.reading :not(pre) > code {overflow-wrap:anywhere}
+.rag-reel {margin:1.45em 0; padding:1.2em 0; border-block:1px solid rgb(var(--line)); scroll-margin-top:4.5rem; container-type:inline-size}
+.rag-toolbar {display:flex; align-items:center; flex-wrap:wrap; gap:.65rem; margin-bottom:1rem}
+.rag-toolbar strong {flex:1 1 12rem; text-wrap:balance}
+.rag-toolbar button[type=reset] {min-height:44px}
+.rag-controls,.rag-frames {display:grid; min-width:0}
+.rag-reel .figure-open:focus-visible {outline:2px solid rgb(var(--course)); outline-offset:4px}
+.rag-frames .study-figure > button > span {font-size:13px; line-height:1.5}
+.rag-frames .study-figure > button > span > span:first-child {overflow-wrap:anywhere}
+.rag-reel .rag-frames p {line-height:1.8; text-wrap:pretty}
+.rag-reel .rag-frames figure img {border-radius:10px}
+.rag-frames > div > p {align-self:center}
+.rag-controls > div,.rag-frames > div {grid-area:1/1; display:grid; align-items:center; min-width:0}
+.rag-controls > div {grid-template-columns:repeat(3,1fr); gap:.4rem}
+.rag-controls :is(label,button) {display:grid; place-items:center; position:relative; min-width:4.5rem; min-height:2.75rem; border:1px solid rgb(var(--line-strong)); border-radius:7px; font-size:14px; color:rgb(var(--ink)); font-weight:500}
+.rag-controls label:hover {background:rgb(var(--surface-2))}
+.rag-controls label.rag-action {background:rgb(var(--ink)); color:rgb(var(--bg)); border-color:transparent; font-weight:600}
+.rag-controls label.rag-action:hover {opacity:.88}
+.rag-controls button:disabled {opacity:.45}
+.rag-controls input {position:absolute; inset:0; width:100%; height:100%; margin:0; opacity:0; cursor:pointer}
+.rag-controls label:has(:focus-visible) {outline:2px solid rgb(var(--course)); outline-offset:2px}
+.rag-frames > div {grid-template-columns:54% minmax(0,1fr); gap:1.5rem}
+.reading .rag-frames .study-figure {margin:0}
+.reading .rag-frames .figure-open img {background:none; border:0}
+.rag-frames p strong {display:block; margin-bottom:.55em}
+@container (max-width:31rem) {
+.rag-controls {width:100%}
+.rag-frames > div {grid-template-columns:minmax(0,1fr); gap:.5rem; align-content:start}
+.reading .rag-frames p {margin:.5em 0}
+}
+/* 步进与暂停都定格在指定帧。继续时从这一帧开始，控件、图和解说共用时钟。 */
+.rag-reel :is(.rag-step,.rag-keys),.rag-reel:has(:checked) :is(.rag-overview,.rag-initial) {visibility:hidden}
+.rag-reel:not(:has(:checked)) button[type=reset] {visibility:hidden}
+.rag-reel:has([value^=hold]:checked) .rag-pause,.rag-reel:not(:has([value^=hold]:checked)) .rag-resume,
+.rag-reel:has([value=again]:checked) .rag-again,.rag-reel:not(:has([value=again]:checked)) .rag-repeat {display:none}
+@keyframes rag-run {from,to {visibility:visible}}
+@keyframes rag-again {from,to {visibility:visible}}
+@keyframes rag-still {from,to {visibility:visible}}
+.rag-reel:has([value=again]:checked) {--take:rag-again}
+.rag-reel:has([value^=hold]:checked) {--take:rag-still; --state:paused}
+.rag-reel:has([value$="-2"]:checked) {--from:5s}
+.rag-reel:has([value$="-3"]:checked) {--from:10s}
+.rag-reel:has([value$="-4"]:checked) {--from:15s}
+.rag-reel:has([value$="-5"]:checked) {--from:20s}
+.rag-reel:has([value$="-6"]:checked) {--from:25s}
+.rag-reel:has(:checked) :is(.rag-step,.rag-keys) {animation:var(--take,rag-run) 5s step-end calc(var(--at) - var(--from,0s)) var(--state,running)}
+.rag-reel:has(:checked) :is(.rag-step,.rag-keys):last-child {animation-fill-mode:forwards}
+.rag-reel:has(dialog[open]) :is(.rag-step,.rag-keys) {animation-play-state:paused}
+@media (prefers-reduced-motion:no-preference) {
+.rag-reel:has([value=start]:checked,[value^=run]:checked,[value=again]:checked,[value=repeat]:checked) .rag-frames .rag-step .figure-open img {animation:mit-read-frame 280ms cubic-bezier(.19,1,.22,1) calc(var(--at) - var(--from,0s)) both}
+@keyframes mit-read-frame {from {clip-path:inset(0 0 3% 0);opacity:.75} to {clip-path:inset(0);opacity:1}}
+}
+@media (prefers-reduced-motion:reduce) {.rag-reel .btn {transition:none}}
+.reading .rag-reel :is(.rag-frames,.rag-controls,.rag-toolbar) {overflow-wrap:anywhere}
+.rag-frames img {display:block;width:100%;height:auto}
+</style>
 
 具体任务、官方提示、命令与输出见[实验说明](#/c/mit-6.s081-2020/lab/lock?v=zh)。本页是编者的设计与调试指导。
 
@@ -31,7 +91,7 @@ status: 机制、不变量、设计骨架与调试检查已整理；不含完整
 4. `bio.c:bpin/bunpin` 与 `log.c` 的相关调用：不要遗漏引用计数的其他写入者。
 5. `sleeplock.c:acquiresleep`：确认它可能睡眠，理解为什么不能带着桶自旋锁调用它。
 
-上述文件可帮助理解原机制；实现必须对照实际 `lock` 实验分支。本站固定参考提交不是实验起始分支，尤其没有实验计数器与专用测试。
+这里用的是 `lock` 分支。先在 `kernel/spinlock.c` 找 `LAB_LOCK` 下的 `n`、`nts`，再读 `user/kalloctest.c` 和 `user/bcachetest.c` 里的 `ntas`。不要从锁的名字猜统计口径。回看[第 10 讲 48:00，先测量再拆锁](#/c/mit-6.s081-2020/lec/lec10?v=draft&section=t2880)与[第 15 讲 03:00，并发调试](#/c/mit-6.s081-2020/lec/lec15?v=draft&section=t0180)。
 
 ## 2. 内存分配器：让普通路径只触及本核链表
 
@@ -59,6 +119,42 @@ status: 机制、不变量、设计骨架与调试检查已整理；不含完整
 
 ### 2.3 偷取是一次所有权转移
 
+<form class="rag-reel" id="allocator-transfer" tabindex="-1" aria-labelledby="allocator-transfer-title">
+<div class="rag-toolbar">
+<strong id="allocator-transfer-title">两页从远端摘下，谁还能分到它们？</strong>
+<button type="reset" class="btn">全图</button>
+<div class="rag-controls">
+<div class="rag-initial"><button type="button" disabled>上一步</button><label class="rag-action rag-start"><input type="radio" name="seek" value="start" />播放</label><label><input type="radio" name="seek" value="hold-1" />下一步</label></div>
+<div class="rag-keys" style="--at:0s"><button type="button" disabled>上一步</button><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-1" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-1" />继续</label><label><input type="radio" name="seek" value="hold-2" />下一步</label></div>
+<div class="rag-keys" style="--at:5s"><label><input type="radio" name="seek" value="hold-1" />上一步</label><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-2" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-2" />继续</label><label><input type="radio" name="seek" value="hold-3" />下一步</label></div>
+<div class="rag-keys" style="--at:10s"><label><input type="radio" name="seek" value="hold-2" />上一步</label><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-3" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-3" />继续</label><label><input type="radio" name="seek" value="hold-4" />下一步</label></div>
+<div class="rag-keys" style="--at:15s"><label><input type="radio" name="seek" value="hold-3" />上一步</label><label class="rag-action rag-again"><input type="radio" name="seek" value="again" />重播</label><label class="rag-action rag-repeat"><input type="radio" name="seek" value="repeat" />重播</label><button type="button" disabled>下一步</button></div>
+</div>
+</div>
+<div class="rag-frames">
+<div class="rag-overview">
+<figure class="diagram" id="allocator-transfer-full" title="全图 · 看最终归属"><img src="assets/diagrams/allocator-transfer.svg" width="500" height="374" alt="只看三个示例页：一次批量偷取后，R 留在捐赠链，Q 可在本核复用，P 归调用者。批量大小不是题目规定。" /></figure>
+<p><strong>看最终归属</strong>只看三个示例页：一次批量偷取后，R 留在捐赠链，Q 可在本核复用，P 归调用者。批量大小不是题目规定。</p>
+</div>
+<div class="rag-step" style="--at:0s">
+<figure class="diagram" id="allocator-transfer-1" title="1 / 4　空的是本地链"><img src="assets/diagrams/allocator-transfer-1.svg" width="500" height="374" alt="CPU 0 请求一页，自己的链表为空。CPU 1 仍有三页；此时直接返回失败会把可用内存藏起来。" /></figure>
+<p><strong>空的是本地链</strong>CPU 0 请求一页，自己的链表为空。CPU 1 仍有三页；此时直接返回失败会把可用内存藏起来。</p>
+</div>
+<div class="rag-step" style="--at:5s">
+<figure class="diagram" id="allocator-transfer-2" title="2 / 4　摘下 P、Q"><img src="assets/diagrams/allocator-transfer-2.svg" width="500" height="374" alt="在捐赠链的保护下把一段隔开。释放捐赠链锁后，别人仍可分到 R，但不能再沿旧链摸到 P 或 Q。" /></figure>
+<p><strong>摘下 P、Q</strong>在捐赠链的保护下把一段隔开。释放捐赠链锁后，别人仍可分到 R，但不能再沿旧链摸到 P 或 Q。</p>
+</div>
+<div class="rag-step" style="--at:10s">
+<figure class="diagram" id="allocator-transfer-3" title="3 / 4　取走 P"><img src="assets/diagrams/allocator-transfer-3.svg" width="500" height="374" alt="按用途把一页交给本次分配，剩余的 Q 仍由转移者掌握。填充 P 之前，不能还依赖 P 内的 next 寻找 Q。" /></figure>
+<p><strong>取走 P</strong>按用途把一页交给本次分配，剩余的 Q 仍由转移者掌握。填充 P 之前，不能还依赖 P 内的 next 寻找 Q。</p>
+</div>
+<div class="rag-step" style="--at:15s">
+<figure class="diagram" id="allocator-transfer-4" title="4 / 4　Q 到达本地链"><img src="assets/diagrams/allocator-transfer-4.svg" width="500" height="374" alt="把剩下的 Q 发布到本地链。下一个分配者可取走 Q；这之前不能让它同时出现在两条链中。" /></figure>
+<p><strong>Q 到达本地链</strong>把剩下的 Q 发布到本地链。下一个分配者可取走 Q；这之前不能让它同时出现在两条链中。</p>
+</div>
+</div>
+</form>
+
 先决定自己需要转移一页还是一批页：单页转移容易推理，但频繁耗尽时可能反复访问远端；批量转移可摊薄开销，却增加链表截断、接回和局部持有页的处理。官方没有规定固定批量。
 
 不论选择哪一种，都应能解释三个阶段：
@@ -78,6 +174,12 @@ status: 机制、不变量、设计骨架与调试检查已整理；不含完整
 注意填充与链表发布的关系：`next` 就存放在页内。若把页放进空闲链以后再对整页 `memset`，可能覆盖自己的链指针，或者覆盖另一核已经分配出去的内容。先明确这时谁独占该页，再安排填充。
 
 本核链表为空不等于全系统没页。`usertests sbrkmuch` 之所以重要，正是因为一个能在常见路径分配页的程序，也可能把其他核的空闲页“藏”起来，或在偷取时漏页。
+
+### 2.5 把失败缩成三页和一次迁移
+
+把测试缩成前图：假定除 P、Q、R 外没有可分配页。CPU 0 尚未把 Q 发布到本地链时，CPU 1 只能取 R；此时若能再取 P 或 Q，有重复分配。等转移完成、没有并发分配后，若只能找到 R 而 Q 没有交付给任何人，有漏页。**只比较数量也不够**：一页重现两次、另一页消失，数量可能相等。按物理页地址而不是链表长度记账，包含正在转移的集合。
+
+调试时在捐赠链摘下、接收链发布和 `kalloc` 返回这三个边界，记录少量页地址、CPU 号和当时的持锁状态。记录时不要在锁外遍历另一核的活动链，别让诊断自身引入竞态。`kfree` 的垃圾填充值为 1，`kalloc` 成功取走页后的填充值为 5；若 `next` 变成重复的 `01` 或 `05` 字节，优先排查填充时页是否已发布，别把它先归结为内存耗尽。对照[第 10 讲 12:00 的共享链头交错](#/c/mit-6.s081-2020/lec/lec10?v=draft&section=t0720)。
 
 ## 3. 块缓存：把身份保护与内容保护分开
 
@@ -105,6 +207,42 @@ status: 机制、不变量、设计骨架与调试检查已整理；不含完整
 
 ### 3.2 只有每桶锁，为什么还可能生成重复副本？
 
+<form class="rag-reel" id="cache-miss" tabindex="-1" aria-labelledby="cache-miss-title">
+<div class="rag-toolbar">
+<strong id="cache-miss-title">查了两次都没有 X，为什么只能建一份？</strong>
+<button type="reset" class="btn">全图</button>
+<div class="rag-controls">
+<div class="rag-initial"><button type="button" disabled>上一步</button><label class="rag-action rag-start"><input type="radio" name="seek" value="start" />播放</label><label><input type="radio" name="seek" value="hold-1" />下一步</label></div>
+<div class="rag-keys" style="--at:0s"><button type="button" disabled>上一步</button><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-1" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-1" />继续</label><label><input type="radio" name="seek" value="hold-2" />下一步</label></div>
+<div class="rag-keys" style="--at:5s"><label><input type="radio" name="seek" value="hold-1" />上一步</label><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-2" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-2" />继续</label><label><input type="radio" name="seek" value="hold-3" />下一步</label></div>
+<div class="rag-keys" style="--at:10s"><label><input type="radio" name="seek" value="hold-2" />上一步</label><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-3" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-3" />继续</label><label><input type="radio" name="seek" value="hold-4" />下一步</label></div>
+<div class="rag-keys" style="--at:15s"><label><input type="radio" name="seek" value="hold-3" />上一步</label><label class="rag-action rag-again"><input type="radio" name="seek" value="again" />重播</label><label class="rag-action rag-repeat"><input type="radio" name="seek" value="repeat" />重播</label><button type="button" disabled>下一步</button></div>
+</div>
+</div>
+<div class="rag-frames">
+<div class="rag-overview">
+<figure class="diagram" id="cache-miss-full" title="全图 · 一份身份，两份引用"><img src="assets/diagrams/cache-miss.svg" width="500" height="370" alt="两次查找都没命中，之后却只能有一名创建者。播放按时间向下读，图示采用允许串行化淘汰的方案。" /></figure>
+<p><strong>一份身份，两份引用</strong>两次查找都没命中，之后却只能有一名创建者。播放按时间向下读，图示采用允许串行化淘汰的方案。</p>
+</div>
+<div class="rag-step" style="--at:0s">
+<figure class="diagram" id="cache-miss-1" title="1 / 4　两次观察都是真的"><img src="assets/diagrams/cache-miss-1.svg" width="500" height="370" alt="A 和 B 先后查过同一桶，释放桶锁时 X 都不存在。这样的观察不能当作未来创建 X 的许可证。" /></figure>
+<p><strong>两次观察都是真的</strong>A 和 B 先后查过同一桶，释放桶锁时 X 都不存在。这样的观察不能当作未来创建 X 的许可证。</p>
+</div>
+<div class="rag-step" style="--at:5s">
+<figure class="diagram" id="cache-miss-2" title="2 / 4　目录先有，数据后到"><img src="assets/diagrams/cache-miss-2.svg" width="500" height="370" alt="A 先进入慢路径，建立槽 a 对 X 的映射。即便还没读完磁盘，X 的身份已经可见。" /></figure>
+<p><strong>目录先有，数据后到</strong>A 先进入慢路径，建立槽 a 对 X 的映射。即便还没读完磁盘，X 的身份已经可见。</p>
+</div>
+<div class="rag-step" style="--at:10s">
+<figure class="diagram" id="cache-miss-3" title="3 / 4　检查过期的结论"><img src="assets/diagrams/cache-miss-3.svg" width="500" height="370" alt="B 进入慢路径后重新查 X，发现槽 a。此刻若只看 valid 就判为未命中，仍会建出重复副本。" /></figure>
+<p><strong>检查过期的结论</strong>B 进入慢路径后重新查 X，发现槽 a。此刻若只看 valid 就判为未命中，仍会建出重复副本。</p>
+</div>
+<div class="rag-step" style="--at:15s">
+<figure class="diagram" id="cache-miss-4" title="4 / 4　等待也要算引用"><img src="assets/diagrams/cache-miss-4.svg" width="500" height="370" alt="B 在元数据保护下取得引用。谁能读写内容还要看睡眠锁；B 等锁时，槽 a 不能被换成其他块。" /></figure>
+<p><strong>等待也要算引用</strong>B 在元数据保护下取得引用。谁能读写内容还要看睡眠锁；B 等锁时，槽 a 不能被换成其他块。</p>
+</div>
+</div>
+</form>
+
 一个错误交错如下：
 
 | 时刻 | 请求者 A | 请求者 B |
@@ -128,13 +266,15 @@ status: 机制、不变量、设计骨架与调试检查已整理；不含完整
 
 静态 `buf` 数组中的所有槽位也要有明确的初始去向。若把默认零值当作有效身份发布，很容易制造重复 `(0, 0)` 条目。设计中要区分“从未赋予身份的空闲槽”与“已有身份但内容尚未读取的槽”，无须为了这个区别照搬某一种完整实现。
 
-### 3.4 去掉全局 LRU 链以后，检查所有引用写入点
+### 3.4 去掉全局 LRU 链后，谁还在改计数？
 
 原始 `brelse` 先释放睡眠锁，再减少引用；引用在这两步之间仍然保护身份。重新设计后也要保留这个承诺，并根据自己的时间戳规则记录最后使用时间。
 
 不要只修改 `bget/brelse`：`bpin` 与 `bunpin` 也改变 `refcnt`。参考源码中的 `log_write` 通过 `bpin` 把待提交块留在缓存，安装日志内容的路径通过 `bunpin` 解除这份保留。它们若继续使用与桶访问无关的旧全局锁，引用计数仍会竞争；若丢掉 pin 的效果，尚需保留的块可能过早被重用。
 
-官方建议用 `ticks` 替代全局 LRU 链。使用时写清楚：时间戳在哪个时刻更新，由哪把锁保护，选择候选时怎样读取。参考源码中 `ticks` 的写入受 `tickslock` 保护；若读取也取得该锁，就要把它加入锁顺序分析，并考虑它是否成为新的热点。相同 tick 的多个候选并不奇怪，可采用一致的平局规则，不应为了重排全局链又把每次释放串行化。
+官方建议用 `ticks` 替代全局 LRU 链。写清楚时间戳何时更新、由哪把锁保护、选择候选时怎样读取。此分支 `clockintr` 在 `tickslock` 下更新 `ticks`；读者若取同一把锁，就要把它加入锁顺序分析并考虑新热点。相同 tick 的多个候选可以制定一致的平局规则，不必每次释放都重排全局链。
+
+**最小冲突对照。** 若采用 `blockno % 13`，块 40 和 53 同落桶 1，40 和 41 分属桶 1、2。把原槽从 40 改为 53 会走“换身份、不换桶”的分支，最容易暴露对同一锁的二次获取；改为 41 才检验迁桶。再让另一核在选定 40 后、真正淘汰前命中它，记录 `(dev, blockno, buf 地址, refcnt, valid)`。观察目标是**引用已增加就不能换身份**，不要通过延时忙等强行在持锁区制造交错。对照[第 14 讲 69:00 的换锁窗口](#/c/mit-6.s081-2020/lec/lec14?v=draft&section=t4140)和[第 15 讲 45:00 的日志固定](#/c/mit-6.s081-2020/lec/lec15?v=draft&section=t2700)。
 
 ## 4. 按功能、并发、测量三个阶段推进
 
@@ -159,12 +299,60 @@ $ usertests
 
 ### 怎样读争用数字？
 
-- `#acquire()` 是获取调用次数，不是失败次数；多条分片锁仍有很多调用是正常的。
-- `#fetch-and-add` 是原实验输出标签；这里关注失败自旋次数，不应凭这个名字推断参考源码使用某种同名 RISC-V 指令。
-- `top 5` 里 `proc`、磁盘锁的数值仍很高，不等于本实验的 `kmem/bcache` 改造失败。先读相关锁的统计。
-- 仅把锁改名成统计范围之外的名称，不能称为减少争用；前缀是官方要求的一部分。
-- `bcachetest test0` 更强调低争用命中访问，`test1` 使用超过缓冲区数的不同块。只看 test0 会漏掉淘汰错误。
-- 官方块缓存阈值为总数 **小于 500**；内存任务要求显著降低争用并通过测试，原页没有给出一个可另行硬编码的评分阈值。
+`lock` 的 `Makefile` 默认给 QEMU **3 个** CPU，`kernel/param.h` 的 `NCPU = 8` 是数组容量上界。单核可排功能错误，正式测量要回到空闲多核宿主机、使用多核客户机，并撤掉高频打印。争用计数不是 CPU 时间，也不是吞吐率。
+
+<form class="rag-reel" id="spin-delta" tabindex="-1" aria-labelledby="spin-delta-title">
+<div class="rag-toolbar">
+<strong id="spin-delta-title">末尾 tot 达到 1209，kalloctest 还能过吗？</strong>
+<button type="reset" class="btn">全图</button>
+<div class="rag-controls">
+<div class="rag-initial"><button type="button" disabled>上一步</button><label class="rag-action rag-start"><input type="radio" name="seek" value="start" />播放</label><label><input type="radio" name="seek" value="hold-1" />下一步</label></div>
+<div class="rag-keys" style="--at:0s"><button type="button" disabled>上一步</button><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-1" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-1" />继续</label><label><input type="radio" name="seek" value="hold-2" />下一步</label></div>
+<div class="rag-keys" style="--at:5s"><label><input type="radio" name="seek" value="hold-1" />上一步</label><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-2" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-2" />继续</label><label><input type="radio" name="seek" value="hold-3" />下一步</label></div>
+<div class="rag-keys" style="--at:10s"><label><input type="radio" name="seek" value="hold-2" />上一步</label><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-3" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-3" />继续</label><label><input type="radio" name="seek" value="hold-4" />下一步</label></div>
+<div class="rag-keys" style="--at:15s"><label><input type="radio" name="seek" value="hold-3" />上一步</label><label class="rag-action rag-again"><input type="radio" name="seek" value="again" />重播</label><label class="rag-action rag-repeat"><input type="radio" name="seek" value="repeat" />重播</label><button type="button" disabled>下一步</button></div>
+</div>
+</div>
+<div class="rag-frames">
+<div class="rag-overview">
+<figure class="diagram" id="spin-delta-full" title="全图 · 测的是差值"><img src="assets/diagrams/spin-delta.svg" width="500" height="363" alt="蓝、绿条只画该窗口的增量，不是累计值。两类锁都算，top 5 是另一个展示，不要再加一次。" /></figure>
+<p><strong>测的是差值</strong>蓝、绿条只画该窗口的增量，不是累计值。两类锁都算，top 5 是另一个展示，不要再加一次。</p>
+</div>
+<div class="rag-step" style="--at:0s">
+<figure class="diagram" id="spin-delta-1" title="1 / 4　起点不是零"><img src="assets/diagrams/spin-delta-1.svg" width="500" height="363" alt="假设测试前 kmem 累计 800，bcache 累计 400。测量起点是 1200；默认只打印测试结束时那一份。" /></figure>
+<p><strong>起点不是零</strong>假设测试前 kmem 累计 800，bcache 累计 400。测量起点是 1200；默认只打印测试结束时那一份。</p>
+</div>
+<div class="rag-step" style="--at:5s">
+<figure class="diagram" id="spin-delta-2" title="2 / 4　看第一类"><img src="assets/diagrams/spin-delta-2.svg" width="500" height="363" alt="窗口内 kmem 总共多了 3 次失败自旋。不要把获取调用数当成失败数，也不能到这里就停止计算。" /></figure>
+<p><strong>看第一类</strong>窗口内 kmem 总共多了 3 次失败自旋。不要把获取调用数当成失败数，也不能到这里就停止计算。</p>
+</div>
+<div class="rag-step" style="--at:10s">
+<figure class="diagram" id="spin-delta-3" title="3 / 4　再看第二类"><img src="assets/diagrams/spin-delta-3.svg" width="500" height="363" alt="同一窗口 bcache 多 6 次，得到 1209。差值 9 满足分配器 test1 的条件。" /></figure>
+<p><strong>再看第二类</strong>同一窗口 bcache 多 6 次，得到 1209。差值 9 满足分配器 test1 的条件。</p>
+</div>
+<div class="rag-step" style="--at:15s">
+<figure class="diagram" id="spin-delta-4" title="4 / 4　只差一次"><img src="assets/diagrams/spin-delta-4.svg" width="500" height="363" alt="把 bcache 增量改成 7，差值就等于 10。严格小于与小于等于在这里会给出相反结论。" /></figure>
+<p><strong>只差一次</strong>把 bcache 增量改成 7，差值就等于 10。严格小于与小于等于在这里会给出相反结论。</p>
+</div>
+</div>
+</form>
+
+1. `kernel/spinlock.c:acquire` 每进入一次给 `n` 加一；每次 `__sync_lock_test_and_set` 失败给 `nts` 加一。一次获取可以失败很多次。输出的 `#acquire()` 是前者，`#fetch-and-add` 是后者，不是按名字猜硬件指令。
+2. `statslock` 统计名字以 `kmem` 或 `bcache` 开头的锁，`tot` 是它们的 `nts` 之和。`top 5` 中的 `proc`、`virtio_disk` 即使很高也不另加。别通过改名逃出统计；`initlock` 保存的是名称指针而非副本，动态拼名要保证存储长期有效。这里的 `kernel/sprintf.c:snprintf` 返回写入长度，**不自动补终止零**；别假定和宿主 libc 完全相同。
+3. `kernel/stats.c:statsread` 把文本交给读取 `statistics` 设备的程序；`user/statistics.c` 返回字节数。两份测试各自的 `ntas` 找 `=` 后的整数。`m = ntas(0)` 留下基线但不打印，`n = ntas(1)` 打印末次快照。若要解释边界失败，可临时在测量结束后同时观察局部量 `m`、`n`，而不是把第二次运行的末行当成第一次的起点。
+
+### 哪些错误会漏过测试？
+
+| 程序及阶段 | 2020 分支实际做的工作 | 判断和局限 |
+|---|---|---|
+| `kalloctest test1` | 父进程创建 2 个子进程，各做 100000 轮增一页、写入、减一页；父进程等待 | 比较 `n − m < 10`，不是末值小于 10。两类锁的增量都计入 |
+| `kalloctest test2` | `countfree` 每次扩 4096 字节并写页尾，直到失败后缩回；先取基线，再重复 50 次 | 128 MiB 对应 32768 页；基线比总页数少 **超过** 1000 才因容量失败，后续必须逐次等于基线。示例 32499 不是固定指标 |
+| `bcachetest test0` | 先在三个目录各建 10 块的 `F` 再采样；3 个子进程各按 1 字节读完整个文件 | 共 $3\times10\times1024=30720$ 次数据读，不是这么多次磁盘 I/O。要求 `n − m < 500`；即使缓存只增 498，分配器增 2 也会失败 |
+| `bcachetest test1` | 两子进程各读 100 遍：`B0` 每遍 100 块，`B1` 每遍 1 块，之后删除 | `NBUF = 30`，大文件迫使替换。`readfile(file, 1, BSIZE)` 的 1 是循环上界，一次仍读整块。这里没有第二条争用阈值 |
+
+特别注意 `bcachetest` 的父进程用 `wait(0)`，没有逐个核验退出状态，读取函数也未逐字节比对文件内容。出现 `read … failed` 不能因为后面还有 `test1 OK` 就认定正确。自查可令两个文件内容明显不同，交错读回并比较内容，而不是只看读了几次。`usertests sbrkmuch` 和全套 `usertests` 仍要单独检查。
+
+`grade-lab-lock` 给 `kalloctest` 的两个阶段、`usertests sbrkmuch`、`bcachetest` 的两个阶段各 10 分，全套 `usertests` 19 分，`time.txt` 1 分。它匹配的是相应的成功行；四批 QEMU 调用的超时参数依次是 200、90、90、300 秒。脚本没有用墙钟耗时代替失败自旋次数。
 
 ## 5. 常见故障按不变量排查
 
@@ -181,6 +369,18 @@ $ usertests
 先修复能解释症状的不变量，再调整桶数或偷取批量；否则一次较低的计数很可能只是没有触发错误的运行。
 
 ## 自测：用一个交错检验理解
+
+<details><summary>测前是 4，测后是 10；分配器 test1 要求小于 10，是否超标？</summary>
+
+没有。差值为 6；若测前是 0、测后仍为 10，才会正好落在失败边界。只知道末行无法判定。
+
+</details>
+
+<details><summary>一个缓冲 refcnt 从 1 经 bpin 变成 2，原调用者 brelse 后，还能换身份吗？</summary>
+
+不能。引用仍有 1，来源是日志 pin。只有正常安装日志等路径解除那份保留、其他使用者也放下引用后，才可能成为可淘汰候选。
+
+</details>
 
 <details><summary>本核链表只由本核释放页，为什么仍要加锁？</summary>
 
@@ -206,10 +406,8 @@ $ usertests
 
 </details>
 
-## 来源与实际阅读范围
+## 来源、版本与许可
 
-- **L-lock**：MIT 课程团队，[2020 Lab: locks](https://pdos.csail.mit.edu/6.S081/2020/labs/lock.html)，HTML 与提取文本全文，官方要求按 [CC BY 3.0 US](https://creativecommons.org/licenses/by/3.0/us/) 署名使用。本页的设计推理、交错、自测与排错表为编者补充。
-- **B-rev1**：Cox、Kaashoek、Morris，[*xv6* rev1（2020-08-31）](https://pdos.csail.mit.edu/6.S081/2020/xv6/book-riscv-rev1.pdf)。本次直接阅读提取文本 §3.5（印刷 pp.34–35）、§6.3–6.7（pp.60–63）、§8.1–8.3（pp.81–84）；另读到 §6.8 开头的缓存行代价讨论。未重新查看 PDF 图表，不复用教材原图、不重复整章翻译；完整教材及 MIT 许可见公共资料和对应讲次。
-- **C2020**：固定参考提交 [`e23d53f27f6e187732a92a2b4705639d1c260f05`](https://github.com/mit-pdos/xv6-riscv/tree/e23d53f27f6e187732a92a2b4705639d1c260f05)。全文读 `kalloc.c`、`bio.c`、`buf.h`、`spinlock.c`、`sleeplock.c`、`param.h`；定向读 `proc.c:cpuid/mycpu/myproc`、`trap.c:clockintr` 及前面的定时器让出 CPU 路径、`log.c:install_trans/log_write`。该快照不是 `lock` 实验分支。
-- **N10 / N13**：已读[第 10 讲笔记](#/c/mit-6.s081-2020/lec/lec10?v=notes)与[第 13 讲笔记](#/c/mit-6.s081-2020/lec/lec13?v=notes)，复用其知识定位，未重新阅读视频字幕、听音或核验截图。
-- 专用 `kalloctest`、`bcachetest`、评分器及 `kernel/sprintf.c` 未取得；没有推断测试内部循环、隐藏阈值或计分分配。未运行 xv6/QEMU/GDB、实验测试或全站构建。来源指纹和覆盖映射见本实验 `sources/manifest.json`、`sources/coverage.json`。
+- MIT 6.S081 课程团队，[2020 Lab: locks](https://pdos.csail.mit.edu/6.S081/2020/labs/lock.html)，[CC BY 3.0 US](https://creativecommons.org/licenses/by/3.0/us/)。本页三组动画、交错与计数算例为编者自拟，完整原题中译在[实验说明](#/c/mit-6.s081-2020/lab/lock?v=zh)。
+- MIT `git://g.csail.mit.edu/xv6-labs-2020`，`lock` 分支 `a4eaf20da42a8777be05502dc342633ec97c3029`（2020-10-23，MIT 许可）。统计与验收：`kernel/{spinlock,stats,sprintf}.c`、`user/{statistics,kalloctest,bcachetest}.c`、`grade-lab-lock`。机制：`kernel/{kalloc,bio}.c`、`proc.c:cpuid`、`log.c:log_write/install_trans`、`trap.c:clockintr`、`param.h`、`memlayout.h` 和 `Makefile`。不是共享教材快照或课堂解答树。
+- 机制另见 Cox、Kaashoek、Morris，[xv6 rev1](https://pdos.csail.mit.edu/6.S081/2020/xv6/book-riscv-rev1.pdf) §3.5、第 6 章与 §8.1–8.3。这里静态对照源码，未运行 xv6、QEMU、GDB、实验测试、性能测量或提交。

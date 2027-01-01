@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 369" width="480" height="369" role="img" aria-labelledby="name desc">
+<title id="name">4 / 4　检查残余边界</title><desc id="desc">过渡区域不能因为有特权标记就不审查。除必要入口外尽量少留内容，连指向其他位置的指针也值得单独分析。</desc>
+<rect width="480" height="369" fill="#fff"/>
+<g font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',sans-serif" style="font-variant-numeric:tabular-nums">
+<text x="18" y="32.14" fill="#182f46" font-size="21" font-weight="690" text-anchor="start">用户代码运行时</text>
+<text x="462" y="30.44" fill="#4f657a" font-size="16" font-weight="580" text-anchor="end">比较两种根页表</text>
+<path d="M18 48 L462 48" stroke="#bdccda" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="123" y="82.46" fill="#205996" font-size="19" font-weight="580" text-anchor="middle">共用根</text>
+<rect x="18" y="103" width="211" height="42" rx="7" fill="#e5f0ff" stroke="#205996" stroke-width="1.6"/>
+<text x="123.5" y="129.78" fill="#205996" font-size="17" font-weight="630" text-anchor="middle">用户页</text>
+<rect x="18" y="163" width="211" height="42" rx="7" fill="#974a0b" stroke="#974a0b" stroke-width="1.6"/>
+<text x="123.5" y="189.78" fill="#ffffff" font-size="17" font-weight="630" text-anchor="middle">过渡页 · 特权</text>
+<rect x="18" y="223" width="211" height="42" rx="7" fill="#e5f0ff" stroke="#205996" stroke-width="1.6"/>
+<text x="123.5" y="249.78" fill="#205996" font-size="17" font-weight="630" text-anchor="middle">内核数据 · 特权</text>
+<text x="354" y="82.46" fill="#046e61" font-size="19" font-weight="580" text-anchor="middle">精简根</text>
+<rect x="249" y="103" width="211" height="42" rx="7" fill="#def6eb" stroke="#046e61" stroke-width="1.6"/>
+<text x="354.5" y="129.78" fill="#046e61" font-size="17" font-weight="630" text-anchor="middle">用户页</text>
+<rect x="249" y="163" width="211" height="42" rx="7" fill="#974a0b" stroke="#974a0b" stroke-width="1.6"/>
+<text x="354.5" y="189.78" fill="#ffffff" font-size="17" font-weight="630" text-anchor="middle">过渡页 · 特权</text>
+<rect x="249" y="223" width="211" height="42" rx="7" fill="#f1f5f8" stroke="#4f657a" stroke-width="1.6" stroke-dasharray="6 4"/>
+<text x="354.5" y="249.78" fill="#4f657a" font-size="17" font-weight="630" text-anchor="middle">无此映射</text>
+<path d="M427 236 L441 250" stroke="#a52e3e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M427 250 L441 236" stroke="#a52e3e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<rect x="245" y="157" width="219" height="54" rx="7" fill="none" stroke="#974a0b" stroke-width="2"/>
+<rect x="15" y="315" width="450" height="41" rx="7" fill="#eef3f8" stroke="#182f46" stroke-width="1.6"/>
+<text x="240" y="341.62" fill="#182f46" font-size="18" font-weight="630" text-anchor="middle">过渡区域仍要逐页说明必要性</text>
+</g></svg>

@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 360" width="480" height="360" role="img" aria-labelledby="name desc">
+<title id="name">1 / 4　假设给接收入场加锁</title><desc id="desc">外层进入接收函数，持有 L，打算在返回前释放它。此时没有第二个接收实例。</desc>
+<rect width="480" height="360" fill="#fff"/>
+<g font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',sans-serif" style="font-variant-numeric:tabular-nums">
+<text x="18" y="32.14" fill="#182f46" font-size="21" font-weight="690" text-anchor="start">一次中断，一条调用栈</text>
+<text x="462" y="30.44" fill="#4f657a" font-size="16" font-weight="580" text-anchor="end">错误假设：共用锁 L</text>
+<path d="M18 48 L462 48" stroke="#bdccda" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<rect x="20" y="66" width="176" height="33" rx="7" fill="#e5f0ff" stroke="#205996" stroke-width="1.6"/>
+<text x="108" y="87.94" fill="#205996" font-size="16" font-weight="630" text-anchor="middle">e1000_recv</text>
+<rect x="325" y="132" width="128" height="69" rx="7" fill="#f1eaff" stroke="#60419b" stroke-width="1.6"/>
+<text x="389" y="161.62" fill="#60419b" font-size="18" font-weight="630" text-anchor="middle">L</text>
+<text x="389" y="183.62" fill="#60419b" font-size="18" font-weight="630" text-anchor="middle">外层持有</text>
+<path d="M196 82 L389 82 L389 132" stroke="#60419b" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M389 132 L384.764 124.059 L393.236 124.059 Z" stroke="#60419b" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#60419b"/>
+<text x="291" y="73.1" fill="#60419b" font-size="15" font-weight="580" text-anchor="middle">第一次取锁</text>
+<rect x="15" y="306" width="450" height="41" rx="7" fill="#eef3f8" stroke="#182f46" stroke-width="1.6"/>
+<text x="240" y="332.62" fill="#182f46" font-size="18" font-weight="630" text-anchor="middle">先假设接收一进来就取 L</text>
+</g></svg>

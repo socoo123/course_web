@@ -6,9 +6,71 @@ status: 第 6 章导言及 §6.1–6.9 全文中译，含三幅图表、代码�
 
 # 第 6 章 · 锁
 
+**读法。** [2020 课表](https://pdos.csail.mit.edu/6.S081/2020/schedule.html)把本章和 `kernel/spinlock.h`、`kernel/spinlock.c` 放在一起。先用图 6.2 练习给反例规定执行次序，再把每项防护落实到锁对象和指令顺序，最后看一种即使要睡眠也能成立的锁协议。下文保留原节序、原图和习题；“编者精读”中的图、假设与问答不属于原书。课堂两次归还物理页的案例另见[第 10 讲笔记](#/c/mit-6.s081-2020/lec/lec10?v=notes)。
+
+<style>
+.reading .katex-display {max-width:100%; overflow-x:auto; padding-block:.2em}
+.reading .katex-display > .katex {width:max-content; min-width:100%}
+.reading :not(pre) > code {overflow-wrap:anywhere}
+.rag-reel {margin:1.45em 0; padding:1.2em 0; border-block:1px solid rgb(var(--line)); scroll-margin-top:4.5rem; container-type:inline-size}
+.rag-toolbar {display:flex; align-items:center; flex-wrap:wrap; gap:.65rem; margin-bottom:1rem}
+.rag-toolbar strong {flex:1 1 12rem; text-wrap:balance}
+.rag-toolbar button[type=reset] {min-height:44px}
+.rag-controls,.rag-frames {display:grid; min-width:0}
+.rag-reel .figure-open:focus-visible {outline:2px solid rgb(var(--course)); outline-offset:4px}
+.rag-frames .study-figure > button > span {font-size:13px; line-height:1.5}
+.rag-frames .study-figure > button > span > span:first-child {overflow-wrap:anywhere}
+.rag-reel .rag-frames p {line-height:1.8; text-wrap:pretty}
+.rag-reel .rag-frames figure img {border-radius:10px}
+.rag-frames > div > p {align-self:center}
+.rag-controls > div,.rag-frames > div {grid-area:1/1; display:grid; align-items:center; min-width:0}
+.rag-controls > div {grid-template-columns:repeat(3,1fr); gap:.4rem}
+.rag-controls :is(label,button) {display:grid; place-items:center; position:relative; min-width:4.5rem; min-height:2.75rem; border:1px solid rgb(var(--line-strong)); border-radius:7px; font-size:14px; color:rgb(var(--ink)); font-weight:500}
+.rag-controls label:hover {background:rgb(var(--surface-2))}
+.rag-controls label.rag-action {background:rgb(var(--ink)); color:rgb(var(--bg)); border-color:transparent; font-weight:600}
+.rag-controls label.rag-action:hover {opacity:.88}
+.rag-controls button:disabled {opacity:.45}
+.rag-controls input {position:absolute; inset:0; width:100%; height:100%; margin:0; opacity:0; cursor:pointer}
+.rag-controls label:has(:focus-visible) {outline:2px solid rgb(var(--course)); outline-offset:2px}
+.rag-frames > div {grid-template-columns:54% minmax(0,1fr); gap:1.5rem}
+.reading .rag-frames .study-figure {margin:0}
+.reading .rag-frames .figure-open img {background:none; border:0}
+.rag-frames p strong {display:block; margin-bottom:.55em}
+@container (max-width:31rem) {
+.rag-controls {width:100%}
+.rag-frames > div {grid-template-columns:minmax(0,1fr); gap:.5rem; align-content:start}
+.reading .rag-frames p {margin:.5em 0}
+}
+/* 步进与暂停都定格在指定帧。继续时从这一帧开始，控件、图和解说共用时钟。 */
+.rag-reel :is(.rag-step,.rag-keys),.rag-reel:has(:checked) :is(.rag-overview,.rag-initial) {visibility:hidden}
+.rag-reel:not(:has(:checked)) button[type=reset] {visibility:hidden}
+.rag-reel:has([value^=hold]:checked) .rag-pause,.rag-reel:not(:has([value^=hold]:checked)) .rag-resume,
+.rag-reel:has([value=again]:checked) .rag-again,.rag-reel:not(:has([value=again]:checked)) .rag-repeat {display:none}
+@keyframes rag-run {from,to {visibility:visible}}
+@keyframes rag-again {from,to {visibility:visible}}
+@keyframes rag-still {from,to {visibility:visible}}
+.rag-reel:has([value=again]:checked) {--take:rag-again}
+.rag-reel:has([value^=hold]:checked) {--take:rag-still; --state:paused}
+.rag-reel:has([value$="-2"]:checked) {--from:5s}
+.rag-reel:has([value$="-3"]:checked) {--from:10s}
+.rag-reel:has([value$="-4"]:checked) {--from:15s}
+.rag-reel:has([value$="-5"]:checked) {--from:20s}
+.rag-reel:has([value$="-6"]:checked) {--from:25s}
+.rag-reel:has(:checked) :is(.rag-step,.rag-keys) {animation:var(--take,rag-run) 5s step-end calc(var(--at) - var(--from,0s)) var(--state,running)}
+.rag-reel:has(:checked) :is(.rag-step,.rag-keys):last-child {animation-fill-mode:forwards}
+.rag-reel:has(dialog[open]) :is(.rag-step,.rag-keys) {animation-play-state:paused}
+@media (prefers-reduced-motion:no-preference) {
+.rag-reel:has([value=start]:checked,[value^=run]:checked,[value=again]:checked,[value=repeat]:checked) .rag-frames .rag-step .figure-open img {animation:mit-read-frame 280ms cubic-bezier(.19,1,.22,1) calc(var(--at) - var(--from,0s)) both}
+@keyframes mit-read-frame {from {clip-path:inset(0 0 3% 0);opacity:.75} to {clip-path:inset(0);opacity:1}}
+}
+@media (prefers-reduced-motion:reduce) {.rag-reel .btn {transition:none}}
+.reading .rag-reel :is(.rag-frames,.rag-controls,.rag-toolbar) {overflow-wrap:anywhere}
+.rag-frames img {display:block;width:100%;height:auto}
+</style>
+
 ## 第 6 章导言：锁
 
-包括 xv6 在内，大多数内核会交错执行多项活动。交错的一种来源是多处理器硬件：一台计算机具有多个独立执行的 CPU，xv6 所用的 RISC-V 机器就是如此。这些 CPU 共享物理 RAM，xv6 利用这种共享，维护所有 CPU 都能读写的数据结构。但共享也意味着：一个 CPU 可能在另一个 CPU 更新数据结构的中途读取它，甚至多个 CPU 会同时更新同一份数据。如果不精心设计，这种并行访问很可能产生错误结果，或者破坏数据结构。即使只有一个处理器，内核也可能让 CPU 在多个线程之间切换，使它们的执行交错。最后，如果设备中断处理程序与某段可以被中断的代码修改同一份数据，而中断恰好发生在不合适的时刻，也可能损坏数据。**并发（concurrency）**一词指的就是多个指令流交错的情况，无论交错来自多处理器并行、线程切换，还是中断。
+包括 xv6 在内，大多数内核会交错执行多项活动。交错的一种来源是多处理器硬件：一台计算机具有多个独立执行的 CPU，xv6 所用的 RISC-V 机器就是如此。这些 CPU 共享物理 RAM，xv6 利用这种共享，维护所有 CPU 都能读写的数据结构。但共享也意味着：一个 CPU 可能在另一个 CPU 更新数据结构的中途读取它，甚至多个 CPU 会同时更新同一份数据。如果不精心设计，这种并行访问很可能产生错误结果，或者破坏数据结构。即使只有一个处理器，内核也可能让 CPU 在多个线程之间切换，使它们的执行交错。最后，如果设备中断处理程序与某段可以被中断的代码修改同一份数据，而中断恰好发生在不合适的时刻，也可能损坏数据。**并发（concurrency）** 一词指的就是多个指令流交错的情况，无论交错来自多处理器并行、线程切换，还是中断。
 
 内核里到处都是被并发访问的数据。例如，两个 CPU 可以同时调用 `kalloc`，并发地从空闲链表头部取出节点。内核设计者希望允许大量并发，因为并行能提高性能，并发也能改善响应性。然而，他们因此必须花费大量精力，确信代码在这些并发情形下仍然正确。写出正确代码有很多办法，其中一些比另一些更容易推理。以保证并发正确性为目标的策略，以及支持这些策略的抽象，统称为**并发控制技术**。
 
@@ -52,7 +114,7 @@ push(int data)
 
 **图 6.2：竞争示例。** `Time` 向右推进，`Memory` 表示共享内存；两条 CPU 时间线上的 15、16 是上面原书代码的行号。两边先写各自的 `l->next`，再先后覆盖同一个 `list`。
 
-第 16 行的更新丢失就是一个**竞争条件（race condition）**的例子。竞争条件指某个内存位置被并发访问，而且至少有一次访问是写入。竞争通常是 bug 的迹象：访问是写入时，可能丢失更新；访问是读取时，可能读到尚未更新完整的数据结构。竞争的结果取决于两个 CPU 的精确时序，以及内存系统如何安排它们的内存操作顺序，这使得竞争引起的错误难以复现和调试。例如，在调试 `push` 时加入打印语句，就可能充分改变执行时序，使竞争消失。
+第 16 行的更新丢失就是一个**竞争条件（race condition）** 的例子。竞争条件指某个内存位置被并发访问，而且至少有一次访问是写入。竞争通常是 bug 的迹象：访问是写入时，可能丢失更新；访问是读取时，可能读到尚未更新完整的数据结构。竞争的结果取决于两个 CPU 的精确时序，以及内存系统如何安排它们的内存操作顺序，这使得竞争引起的错误难以复现和调试。例如，在调试 `push` 时加入打印语句，就可能充分改变执行时序，使竞争消失。
 
 避免竞争的通常方法是使用锁。锁保证互斥，使同一时刻只有一个 CPU 能执行 `push` 中的敏感语句，上述情形因而不可能发生。正确加锁的版本只需要增加几行：
 
@@ -84,6 +146,51 @@ push(int data)
 
 锁放置的位置也会影响性能。例如，把 `push` 中的 `acquire` 提前到 `malloc` 之前，在正确性上没有问题，但可能降低性能，因为 `malloc` 调用也被串行化了。下面的“使用锁”一节会给出放置 `acquire` 和 `release` 的一些原则。
 
+### 编者精读 · 从图 6.2 问出一个比“会不会竞争”更窄的问题
+
+重看 pp.56–58 的两个 `push`。原图 6.2 的数字对应**未加锁版本**：15 给私有节点写后继，16 改共享头。加锁版同样的两句已经移到 17、18。先有意采用一个简化模型：每行只算一步、每核各做一次、初始头 H 非空、无第三个执行者、所有步骤按一个全序交错。
+
+<form class="rag-reel" id="six-orders" tabindex="-1" aria-labelledby="six-orders-title">
+<div class="rag-toolbar">
+<strong id="six-orders-title">重读图 6.2：交替执行才会丢更新吗？</strong>
+<button type="reset" class="btn">全图</button>
+<div class="rag-controls">
+<div class="rag-initial"><button type="button" disabled>上一步</button><label class="rag-action rag-start"><input type="radio" name="seek" value="start" />播放</label><label><input type="radio" name="seek" value="hold-1" />下一步</label></div>
+<div class="rag-keys" style="--at:0s"><button type="button" disabled>上一步</button><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-1" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-1" />继续</label><label><input type="radio" name="seek" value="hold-2" />下一步</label></div>
+<div class="rag-keys" style="--at:5s"><label><input type="radio" name="seek" value="hold-1" />上一步</label><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-2" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-2" />继续</label><label><input type="radio" name="seek" value="hold-3" />下一步</label></div>
+<div class="rag-keys" style="--at:10s"><label><input type="radio" name="seek" value="hold-2" />上一步</label><label class="rag-action rag-again"><input type="radio" name="seek" value="again" />重播</label><label class="rag-action rag-repeat"><input type="radio" name="seek" value="repeat" />重播</label><button type="button" disabled>下一步</button></div>
+</div>
+</div>
+<div class="rag-frames">
+<div class="rag-overview">
+<figure class="diagram" id="six-orders-full" title="全图 · 穷举简化模型"><img src="assets/diagrams/six-orders.svg" width="500" height="413" alt="把原例每一行暂当成一步，保留每核的 15 在 16 之前。为 A 选出四个时间槽中的两个，剩下留给 B，恰有六种。" /></figure>
+<p><strong>穷举简化模型</strong>把原例每一行暂当成一步，保留每核的 15 在 16 之前。为 A 选出四个时间槽中的两个，剩下留给 B，恰有六种。</p>
+</div>
+<div class="rag-step" style="--at:0s">
+<figure class="diagram" id="six-orders-1" title="1 / 3　两种安全的顺序"><img src="assets/diagrams/six-orders-1.svg" width="500" height="413" alt="A 做完两步再轮到 B，或者 B 做完再轮到 A。第二人设置后继时已经能读到第一人发布的新头。" /></figure>
+<p><strong>两种安全的顺序</strong>A 做完两步再轮到 B，或者 B 做完再轮到 A。第二人设置后继时已经能读到第一人发布的新头。</p>
+</div>
+<div class="rag-step" style="--at:5s">
+<figure class="diagram" id="six-orders-2" title="2 / 3　交替执行的两种失败"><img src="assets/diagrams/six-orders-2.svg" width="500" height="413" alt="ABAB、BABA 都会让两次写后继先发生，两个后继指向同一个旧头。比较最后的 16，就知道丢了谁。" /></figure>
+<p><strong>交替执行的两种失败</strong>ABAB、BABA 都会让两次写后继先发生，两个后继指向同一个旧头。比较最后的 16，就知道丢了谁。</p>
+</div>
+<div class="rag-step" style="--at:10s">
+<figure class="diagram" id="six-orders-3" title="3 / 3　另两种失败不是交替"><img src="assets/diagrams/six-orders-3.svg" width="500" height="413" alt="ABBA 中，B 的两步紧挨着，A 仍能用过期的后继覆盖共享头。BAAB 同理。这六种并不代表等概率抽样。" /></figure>
+<p><strong>另两种失败不是交替</strong>ABBA 中，B 的两步紧挨着，A 仍能用过期的后继覆盖共享头。BAAB 同理。这六种并不代表等概率抽样。</p>
+</div>
+</div>
+</form>
+
+**判据。** 设 A 的第 16 行先于 B 的第 16 行。最后的头必为 B。A 要留在链里，B 的第 15 行就必须读到 A，因此 A 的第 16 行还必须先于 B 的第 15 行。剩下的次序被迫是 `A15 → A16 → B15 → B16`。交换 A、B 可得唯一另一条成功次序。这样不必记六幅图，也能推导出为何**获取旧头**必须和**发布新头**处在同一个受保护操作里。
+
+这不是 C 语言数据竞争的完整执行模型。实际一行可能含多条访存指令，编译器和硬件也未承诺对无同步的数据竞争给出上述六种结果。这里只要存在一个简单反例，就足以说明检查指针是否撕裂远远不够。对应 [课堂 12:00 起的板书](#/c/mit-6.s081-2020/lec/lec10?v=draft&section=t0720)。
+
+<details><summary>若只让两个第 16 行互斥，六种简化次序中哪些会被排除？</summary>
+
+一条也没有。这个模型已经让两次第 16 行在全序中分先后，失败来自两次第 15 行先读到了相同的旧头。保护第 16 行本身不会迫使后来的写者重新取头。
+
+</details>
+
 ## §6.2 代码：锁
 
 xv6 有两种锁：**自旋锁（spinlock）**与**睡眠锁（sleep-lock）**。先看自旋锁。xv6 用 `struct spinlock`（`kernel/spinlock.h`）表示自旋锁。最重要的字段是 `locked`：锁空闲时这个字为 0，锁被持有时为非零。从逻辑上说，xv6 可以像下面这样获取锁：
@@ -114,6 +221,20 @@ xv6 的 `acquire`（`kernel/spinlock.c`）使用可移植的 C 接口 `__sync_lo
 `release`（`kernel/spinlock.c`）与 `acquire` 相反：先清空 `lk->cpu`，再释放锁。从概念上说，释放只需要向 `lk->locked` 赋值 0。不过，C 标准允许编译器用多条存储指令实现一次赋值，所以相对于并发代码，一次 C 赋值未必是原子的。因此，`release` 使用执行原子赋值的 `__sync_lock_release`；它同样最终转换为 RISC-V 的 `amoswap` 指令。
 
 > **编者注：** 原书把这些接口称作 C 库函数；在本版本工具链里，`__sync_*` 是编译器提供的原子内建接口，不是 ISO C 的普通库函数。这里讨论的是 xv6 的实现选择，不表示 RISC-V 上任何普通存储都不具备原子性。
+
+### 编者精读 · 调试字段不能代替锁字
+
+跟读 [spinlock.h](https://github.com/mit-pdos/xv6-riscv/blob/e23d53f27f6e187732a92a2b4705639d1c260f05/kernel/spinlock.h) 与 [spinlock.c](https://github.com/mit-pdos/xv6-riscv/blob/e23d53f27f6e187732a92a2b4705639d1c260f05/kernel/spinlock.c#L10-L110)。先把名字 `name` 遮住，再观察 `locked` 和 `cpu`：哪一个是其他核必须竞争的字，哪一个只是获胜后才填的记录？
+
+| 观察点 | `locked` | `cpu` | 可作出的判断 |
+|---|---:|---|---|
+| `initlock` 后 | 0 | 空 | 可以尝试交换 |
+| 交换读出 0，尚未登记持有者 | 1 | 空 | 已不能被另一核成功获取 |
+| `acquire` 正常返回 | 1 | 获胜 CPU | 本核可用 `holding` 检查归属 |
+| `release` 刚清 `cpu` | 1 | 空 | 对其他核仍然不开放 |
+| 原子释放，且无人抢入 | 0 | 空 | 下一次成功交换可取走 0 |
+
+两个不同的过渡点都可能出现 `locked = 1, cpu = 0`。因此只看一次 `cpu` 快照，既不能断言锁空闲，也不能判断这次是在进入还是离开。`holding()` 本身要求本核中断已关闭，它不是发放锁的接口。`name` 便于人定位，同名的两把锁仍是两个对象。[课堂 66:00 起](#/c/mit-6.s081-2020/lec/lec10?v=draft&section=t3960)展示的是所用工具链的汇编；本页不把源文件注释当作对所有编译器输出的保证。
 
 ## §6.3 代码：使用锁
 
@@ -153,13 +274,19 @@ xv6 的 `kalloc.c` 分配器是粗粒度加锁的例子：一把锁保护一条�
 
 ## §6.4 死锁与锁顺序
 
-如果内核中的一条执行路径必须同时持有多把锁，就必须保证所有执行路径都按同一顺序获取这些锁。否则会有**死锁（deadlock）**的风险。假设两条路径都需要锁 A、B，路径 1 先取 A 再取 B，另一条路径先取 B 再取 A。线程 T1 执行路径 1，已经取得 A；线程 T2 执行路径 2，已经取得 B。接着 T1 尝试取得 B，T2 尝试取得 A。两次获取都会无限等待，因为需要的锁都由另一个线程持有，而另一个线程又要等自己的 `acquire` 返回后才会释放已有锁。为避免这种死锁，所有代码路径必须按同一顺序取锁。需要全局取锁顺序，意味着锁实际上是每个函数规格的一部分：调用者必须以符合约定顺序的方式调用函数。
+如果内核中的一条执行路径必须同时持有多把锁，就必须保证所有执行路径都按同一顺序获取这些锁。否则会有**死锁（deadlock）** 的风险。假设两条路径都需要锁 A、B，路径 1 先取 A 再取 B，另一条路径先取 B 再取 A。线程 T1 执行路径 1，已经取得 A；线程 T2 执行路径 2，已经取得 B。接着 T1 尝试取得 B，T2 尝试取得 A。两次获取都会无限等待，因为需要的锁都由另一个线程持有，而另一个线程又要等自己的 `acquire` 返回后才会释放已有锁。为避免这种死锁，所有代码路径必须按同一顺序取锁。需要全局取锁顺序，意味着锁实际上是每个函数规格的一部分：调用者必须以符合约定顺序的方式调用函数。
 
 由于 `sleep` 的工作方式（见第 7 章），xv6 有许多涉及每进程锁，也就是各 `struct proc` 中那把锁的长度为二的锁顺序链。例如，`consoleintr`（`kernel/console.c`）是处理键盘输入字符的中断例程。收到换行符时，应当唤醒所有等待控制台输入的进程。为此，`consoleintr` 持有 `cons.lock` 调用 `wakeup`；后者为唤醒等待进程，又取得那个进程的锁。因此，全局防死锁顺序里必须包含规则：`cons.lock` 要先于任何进程锁取得。
 
 文件系统代码包含 xv6 最长的锁链。例如，创建文件时需要同时持有目录锁、新文件的 inode 锁、磁盘块缓冲区锁、磁盘驱动的 `vdisk_lock`，以及调用进程的 `p->lock`。为了避免死锁，文件系统代码始终按刚才列举的顺序取得这些锁。
 
 遵守全局防死锁顺序，可能比想象中困难。有时锁顺序与程序的逻辑结构冲突：模块 M1 调用模块 M2，但锁顺序要求先取得 M2 的锁，再取得 M1 的锁。有时事先不知道锁的身份，因为必须先持有一把锁，才能确定下一把应当取得的锁。文件系统逐一查找路径名组成部分时会遇到这种情况；`wait` 和 `exit` 扫描进程表、寻找子进程时也会遇到。最后，死锁风险常常限制加锁方案能细化到什么程度，因为锁越多，死锁机会通常也越多。避免死锁往往是内核实现中的重要设计因素。
+
+### 编者精读 · 追出原表里看不见的一条边
+
+图 6.3 只有“锁、说明”两列，不能直接回答调用者手上已经有什么锁。对照 [consoleintr](https://github.com/mit-pdos/xv6-riscv/blob/e23d53f27f6e187732a92a2b4705639d1c260f05/kernel/console.c#L138-L180) 和 [wakeup](https://github.com/mit-pdos/xv6-riscv/blob/e23d53f27f6e187732a92a2b4705639d1c260f05/kernel/proc.c#L577-L594)：前者收到换行，在 `cons.lock` 内推进提交边界，随后调用后者。后者要检查睡眠状态和通道，逐项取得、释放进程锁。于是即使 `console.c` 中没有显式写 `acquire(&p->lock)`，这条调用链也产生了 `cons.lock → p->lock` 的顺序约束。**逐项**表示取一把、检查、放一把，不是同时占住所有进程锁。
+
+反向审查时，若有一条新路径持进程锁去获取 `cons.lock`，不能因为它不在同一文件就略过。先画出可能的环，再核实两个调用是否能同时发生。原书 p.61 关于文件系统的长链是锁顺序例子，不能从表里所有锁都出现过反推它们属于同一条嵌套路径。
 
 ## §6.5 锁与中断处理程序
 
@@ -172,6 +299,10 @@ xv6 的某些自旋锁保护线程和中断处理程序都会使用的数据。�
 CPU 不再持有任何自旋锁时，xv6 才恢复中断。为了应付嵌套临界区，需要做一些记账。`acquire` 调用 `push_off`，`release` 调用 `pop_off`（都在 `kernel/spinlock.c`），跟踪当前 CPU 上锁的嵌套层数。计数降到 0 时，`pop_off` 恢复进入最外层临界区之前的中断使能状态。`intr_off` 和 `intr_on` 分别执行 RISC-V 指令来关闭和开启中断。
 
 特别重要的是，`acquire` 必须严格在设置 `lk->locked` **之前**调用 `push_off`。如果颠倒顺序，就会出现一个短暂窗口：锁已经持有，中断却仍开启。中断若不巧落在这个窗口，就会使系统死锁。同样，`release` 必须先释放锁，再调用 `pop_off`。
+
+### 编者精读 · 时钟中断一句话里省略了哪一级？
+
+在本课的 [2020 trap.c](https://github.com/mit-pdos/xv6-riscv/blob/e23d53f27f6e187732a92a2b4705639d1c260f05/kernel/trap.c#L162-L218) 中，只有 CPU 0 进入推进全局 `ticks` 的 `clockintr`。p.62 要构造**同核**反例，就把持 `tickslock` 的 `sys_sleep` 也放在 CPU 0。还要把 M 级 `timervec` 与 S 级处理分开：前者可以在 S 级屏蔽期间出现，但它本身不请求 `tickslock`。若只跟踪能造成重入的那段 C 代码，应盯住随后送达的 S 软件中断，而不是把关 `SIE` 说成停掉了 CLINT。见[第 9 讲 §5.4 及暂存区图](#/c/mit-6.s081-2020/lec/lec09?v=materials)。
 
 ## §6.6 指令与内存顺序
 
@@ -194,6 +325,48 @@ release(&listlock);     // 6
 
 为了告诉硬件和编译器不要做这种重排，xv6 在 `acquire` 和 `release` 中都使用 `__sync_synchronize()`。这是一个**内存屏障（memory barrier）**，告诉编译器与 CPU 不要把加载或存储跨越屏障重排。由于 xv6 在访问共享数据时都使用锁，这两个函数里的屏障几乎覆盖了所有重要的顺序要求。第 9 章会讨论少数例外。
 
+### 编者精读 · 什么是不允许另一个持锁者看见的结果？
+
+这里的行号要重新数：p.63 的短例中，第 4 行是 `l->next = list`，第 5 行才发布 `list = l`。令 L 表示新节点，H 表示旧头。读者 B 成功获取**同一把**锁后，若 `list == L`，且中间无其他写者，就必须能够通过 `L.next` 找到 H。
+
+<form class="rag-reel" id="publish-order" tabindex="-1" aria-labelledby="publish-order-title">
+<div class="rag-toolbar">
+<strong id="publish-order-title">第 5 行已可见，第 4 行却还没生效，谁受影响？</strong>
+<button type="reset" class="btn">全图</button>
+<div class="rag-controls">
+<div class="rag-initial"><button type="button" disabled>上一步</button><label class="rag-action rag-start"><input type="radio" name="seek" value="start" />播放</label><label><input type="radio" name="seek" value="hold-1" />下一步</label></div>
+<div class="rag-keys" style="--at:0s"><button type="button" disabled>上一步</button><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-1" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-1" />继续</label><label><input type="radio" name="seek" value="hold-2" />下一步</label></div>
+<div class="rag-keys" style="--at:5s"><label><input type="radio" name="seek" value="hold-1" />上一步</label><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-2" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-2" />继续</label><label><input type="radio" name="seek" value="hold-3" />下一步</label></div>
+<div class="rag-keys" style="--at:10s"><label><input type="radio" name="seek" value="hold-2" />上一步</label><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-3" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-3" />继续</label><label><input type="radio" name="seek" value="hold-4" />下一步</label></div>
+<div class="rag-keys" style="--at:15s"><label><input type="radio" name="seek" value="hold-3" />上一步</label><label class="rag-action rag-again"><input type="radio" name="seek" value="again" />重播</label><label class="rag-action rag-repeat"><input type="radio" name="seek" value="repeat" />重播</label><button type="button" disabled>下一步</button></div>
+</div>
+</div>
+<div class="rag-frames">
+<div class="rag-overview">
+<figure class="diagram" id="publish-order-full" title="全图 · 把因果关系画出来"><img src="assets/diagrams/publish-order.svg" width="500" height="374" alt="图按教材的假设比较不充分的锁实现与正确协议。横向看另一核能观察到的顺序，不是某款 CPU 的微操作记录。" /></figure>
+<p><strong>把因果关系画出来</strong>图按教材的假设比较不充分的锁实现与正确协议。横向看另一核能观察到的顺序，不是某款 CPU 的微操作记录。</p>
+</div>
+<div class="rag-step" style="--at:0s">
+<figure class="diagram" id="publish-order-1" title="1 / 4　假设后继写入被延迟"><img src="assets/diagrams/publish-order-1.svg" width="500" height="374" alt="先看没有足够排序保证的反事实。共享头已经指向 L，但 L.next 的初始化还没对另一核生效。" /></figure>
+<p><strong>假设后继写入被延迟</strong>先看没有足够排序保证的反事实。共享头已经指向 L，但 L.next 的初始化还没对另一核生效。</p>
+</div>
+<div class="rag-step" style="--at:5s">
+<figure class="diagram" id="publish-order-2" title="2 / 4　释放越过未完的数据"><img src="assets/diagrams/publish-order-2.svg" width="500" height="374" alt="若清零锁字也先被另一核看到，对方就能成功获取锁。两人并未在同一时刻取得同一把锁。" /></figure>
+<p><strong>释放越过未完的数据</strong>若清零锁字也先被另一核看到，对方就能成功获取锁。两人并未在同一时刻取得同一把锁。</p>
+</div>
+<div class="rag-step" style="--at:10s">
+<figure class="diagram" id="publish-order-3" title="3 / 4　读者仍会受害"><img src="assets/diagrams/publish-order-3.svg" width="500" height="374" alt="读者先看见 L，接着读到未初始化的后继。下图冻结在读取瞬间；右上角迟到的第 4 行无法修正这个结果。" /></figure>
+<p><strong>读者仍会受害</strong>读者先看见 L，接着读到未初始化的后继。下图冻结在读取瞬间；右上角迟到的第 4 行无法修正这个结果。</p>
+</div>
+<div class="rag-step" style="--at:15s">
+<figure class="diagram" id="publish-order-4" title="4 / 4　重排被同步边界挡住"><img src="assets/diagrams/publish-order-4.svg" width="500" height="374" alt="释放之前满足所需的写入顺序，获取之后才访问共享数据。B 在相同锁下能看到完整的 L → H。" /></figure>
+<p><strong>重排被同步边界挡住</strong>释放之前满足所需的写入顺序，获取之后才访问共享数据。B 在相同锁下能看到完整的 L → H。</p>
+</div>
+</div>
+</form>
+
+本例要求的是“写者的临界区写入 → 释放 → 读者成功获取 → 读者的受保护访问”。不是说要把所有核的指令完全排成一个时钟顺序，也不要求能在逻辑分析仪上看到图中的四个物理阶段。**模型特意移除了有效的同步约束**，以展示为什么只让锁字的更新不可分割还不够；这不是一个已在固定版本复现的硬件异常。[课堂 84:00 起对 aq/rl 的追问](#/c/mit-6.s081-2020/lec/lec10?v=draft&section=t5040)同样不能用来推断某个特定编译器版本里的屏障一定多余。
+
 ## §6.7 睡眠锁
 
 有时，xv6 需要长时间持有一把锁。例如，文件系统（第 8 章）读写磁盘上的文件内容时会锁住文件，而磁盘操作可能花费几十毫秒。若如此长时间持有自旋锁，而另一个进程又想取得它，就会造成浪费：后者将在很长时间里自旋，白白消耗 CPU。
@@ -205,6 +378,54 @@ xv6 用睡眠锁提供这种能力。`acquiresleep`（`kernel/sleeplock.c`）在
 因为睡眠锁保持中断开启，所以不能在中断处理程序中使用。又因为 `acquiresleep` 可能让出 CPU，所以不能在自旋锁临界区内使用睡眠锁；反过来，在睡眠锁临界区内可以使用自旋锁。
 
 自旋锁最适合短临界区，因为等待它会浪费 CPU 时间；睡眠锁适合耗时较长的操作。
+
+### 编者精读 · 把 `lk` 和 `&lk->lk` 分两行记
+
+p.63 中 *atomically* 说的是对其他遵守协议的参与者，不存在“已经放掉条件锁、唤醒者却找不到等待者”的可见空档。不是说 `sleep` 是一条机器指令。[sleeplock.c](https://github.com/mit-pdos/xv6-riscv/blob/e23d53f27f6e187732a92a2b4705639d1c260f05/kernel/sleeplock.c#L12-L49) 是本节的延伸核对，不替代课表要求的两份自旋锁源码。它的形参 `lk` 指向外层睡眠锁，同时作为通道；`&lk->lk` 才是保护 `locked`、`pid` 记录的内部自旋锁。
+
+<form class="rag-reel" id="sleep-owners" tabindex="-1" aria-labelledby="sleep-owners-title">
+<div class="rag-toolbar">
+<strong id="sleep-owners-title">睡眠锁里面为什么还要一把自旋锁？</strong>
+<button type="reset" class="btn">全图</button>
+<div class="rag-controls">
+<div class="rag-initial"><button type="button" disabled>上一步</button><label class="rag-action rag-start"><input type="radio" name="seek" value="start" />播放</label><label><input type="radio" name="seek" value="hold-1" />下一步</label></div>
+<div class="rag-keys" style="--at:0s"><button type="button" disabled>上一步</button><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-1" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-1" />继续</label><label><input type="radio" name="seek" value="hold-2" />下一步</label></div>
+<div class="rag-keys" style="--at:5s"><label><input type="radio" name="seek" value="hold-1" />上一步</label><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-2" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-2" />继续</label><label><input type="radio" name="seek" value="hold-3" />下一步</label></div>
+<div class="rag-keys" style="--at:10s"><label><input type="radio" name="seek" value="hold-2" />上一步</label><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-3" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-3" />继续</label><label><input type="radio" name="seek" value="hold-4" />下一步</label></div>
+<div class="rag-keys" style="--at:15s"><label><input type="radio" name="seek" value="hold-3" />上一步</label><label class="rag-action rag-again"><input type="radio" name="seek" value="again" />重播</label><label class="rag-action rag-repeat"><input type="radio" name="seek" value="repeat" />重播</label><button type="button" disabled>下一步</button></div>
+</div>
+</div>
+<div class="rag-frames">
+<div class="rag-overview">
+<figure class="diagram" id="sleep-owners-full" title="全图 · 分别追踪两种所有权"><img src="assets/diagrams/sleep-owners.svg" width="505" height="378" alt="上排表示睡眠锁本身的持有者，下排的短块表示持有内部自旋锁的片段，空线表示不持有。横向仅表先后，不按耗时比例。" /></figure>
+<p><strong>分别追踪两种所有权</strong>上排表示睡眠锁本身的持有者，下排的短块表示持有内部自旋锁的片段，空线表示不持有。横向仅表先后，不按耗时比例。</p>
+</div>
+<div class="rag-step" style="--at:0s">
+<figure class="diagram" id="sleep-owners-1" title="1 / 4　A 取得资源"><img src="assets/diagrams/sleep-owners-1.svg" width="505" height="378" alt="A 短暂持有内部锁，写 locked 和 pid，随后放下内部锁。长操作期间，外层资源仍归 A。" /></figure>
+<p><strong>A 取得资源</strong>A 短暂持有内部锁，写 locked 和 pid，随后放下内部锁。长操作期间，外层资源仍归 A。</p>
+</div>
+<div class="rag-step" style="--at:5s">
+<figure class="diagram" id="sleep-owners-2" title="2 / 4　B 检查失败"><img src="assets/diagrams/sleep-owners-2.svg" width="505" height="378" alt="B 能取得内部锁，却读到外层仍忙。sleep 接过内部锁作为参数，等待期间不再占着它。" /></figure>
+<p><strong>B 检查失败</strong>B 能取得内部锁，却读到外层仍忙。sleep 接过内部锁作为参数，等待期间不再占着它。</p>
+</div>
+<div class="rag-step" style="--at:10s">
+<figure class="diagram" id="sleep-owners-3" title="3 / 4　A 通知等待者"><img src="assets/diagrams/sleep-owners-3.svg" width="505" height="378" alt="A 又短暂取得内部锁，清掉持有记录，调用 wakeup，再释放内部锁。此刻 B 可能还没被调度。" /></figure>
+<p><strong>A 通知等待者</strong>A 又短暂取得内部锁，清掉持有记录，调用 wakeup，再释放内部锁。此刻 B 可能还没被调度。</p>
+</div>
+<div class="rag-step" style="--at:15s">
+<figure class="diagram" id="sleep-owners-4" title="4 / 4　B 重新判断"><img src="assets/diagrams/sleep-owners-4.svg" width="505" height="378" alt="本例没有第三人抢先。B 重新取得内部锁，重查 while 的条件后才写入自己的持有记录。" /></figure>
+<p><strong>B 重新判断</strong>本例没有第三人抢先。B 重新取得内部锁，重查 while 的条件后才写入自己的持有记录。</p>
+</div>
+</div>
+</form>
+
+<details><summary>若第三个进程 C 在 B 被唤醒之后、B 重新得到内部锁之前先到，会怎样？</summary>
+
+C 可以先拿到内部锁，看见外层空闲，成为新持有者。B 恢复时发现 `locked` 又是 1，就必须重新等待。若把 `while` 改成只判断一次的 `if`，B 会不经重查覆盖 C 的记录。`wakeup` 只让等待者有机会再试，不指定谁继承资源。
+
+</details>
+
+持有外层睡眠锁期间允许让出 CPU，并不意味着所有经过的代码都能开启中断。内部锁的短区间仍然执行 `push_off/pop_off`；若还握有别的普通自旋锁，就不能因为传了一把内部锁给 `sleep` 而宣称满足调度条件。详见[第 11 讲 §7.3](#/c/mit-6.s081-2020/lec/lec11?v=materials)与[第 13 讲 sleep/wakeup](#/c/mit-6.s081-2020/lec/lec13?v=materials)。
 
 ## §6.8 真实世界
 
@@ -231,6 +452,7 @@ xv6 用睡眠锁提供这种能力。`acquiresleep`（`kernel/sleeplock.c`）在
 - Russ Cox、Frans Kaashoek、Robert Morris，[*xv6: a simple, Unix-like teaching operating system*，rev1，2020-08-31](https://pdos.csail.mit.edu/6.S081/2020/xv6/book-riscv-rev1.pdf)，第 6 章，印刷页 55–65；第 66 页已查看，为空白页。本文按原节序全文翻译，编者校正均另行标出。原书源码行号改用文件与函数定位。
 - 图 6.1、6.2、6.3 分别裁自同一 PDF 的第 56、57、61 页，已实际查看；原图英文标签及表格内容均有中文对照。
 - 只读源码校对版本为 `mit-pdos/xv6-riscv` 的 `e23d53f27f6e187732a92a2b4705639d1c260f05`。该快照不是对录课工作树或实验分支的声明。
+- 图 6.1–6.3 之外的动画、六次序模型、字段跟踪与自测均为编者推演。没有运行习题，也未把假设次序当作实测分布。
 - 原书引文编号沿用教材编号，文献表可在原 PDF 的 Bibliography 定位；本次没有把那些被引论文标作已读材料。
 - [本讲中文译稿](#/c/mit-6.s081-2020/lec/lec10?v=draft) 保存课堂推导和问答；[课程笔记](#/c/mit-6.s081-2020/lec/lec10?v=notes) 提炼机制。官方 `l-lockv2.txt` 是课堂提纲，已用于核对，不在此重复翻译。
 - 教材许可来自[官方教材仓库 LICENSE](https://github.com/mit-pdos/xv6-riscv-book/blob/xv6-riscv/LICENSE)，只读存档为课程 `sources/xv6-book-license.txt`。许可年份按该存档原文保留，不改变教材的 2020 rev1 版本。

@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 360" width="480" height="360" role="img" aria-labelledby="name desc">
+<title id="name">1 / 5　从一个可写页出发</title><desc id="desc">只看一张普通数据页。计数忽略内核长期存在的直接映射，不把它当成第二个拥有者。</desc>
+<rect width="480" height="360" fill="#fff"/>
+<g font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',sans-serif" style="font-variant-numeric:tabular-nums">
+<text x="18" y="32.14" fill="#182f46" font-size="21" font-weight="690" text-anchor="start">父进程原有一个页</text>
+<text x="462" y="30.44" fill="#4f657a" font-size="16" font-weight="580" text-anchor="end">同一个 VA</text>
+<path d="M18 48 L462 48" stroke="#bdccda" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="96" y="73.44" fill="#4f657a" font-size="16" font-weight="580" text-anchor="middle">各自的 PTE</text>
+<text x="377" y="73.44" fill="#4f657a" font-size="16" font-weight="580" text-anchor="middle">物理页 · 计数</text>
+<rect x="17" y="84" width="141" height="52" rx="7" fill="#205996" stroke="#205996" stroke-width="1.6"/>
+<text x="87.5" y="116.12" fill="#ffffff" font-size="18" font-weight="630" text-anchor="middle">父  ·  可写</text>
+<path d="M161 110 L306 110" stroke="#205996" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M306 110 L298.059 114.236 L298.059 105.764 Z" stroke="#205996" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#205996"/>
+<rect x="310" y="84" width="150" height="52" rx="7" fill="#e5f0ff" stroke="#205996" stroke-width="1.6"/>
+<text x="385" y="116.46" fill="#205996" font-size="19" font-weight="630" text-anchor="middle">A  ·  1 份</text>
+<text x="240" y="272.78" fill="#4f657a" font-size="17" font-weight="580" text-anchor="middle">只有建立新的映射才增加计数</text>
+<rect x="15" y="306" width="450" height="41" rx="7" fill="#eef3f8" stroke="#182f46" stroke-width="1.6"/>
+<text x="240" y="332.62" fill="#182f46" font-size="18" font-weight="630" text-anchor="middle">写权限和页寿命是两件事</text>
+</g></svg>

@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 343" width="480" height="343" role="img" aria-labelledby="name desc">
+<title id="name">4 / 4　父进程成功回收</title><desc id="desc">wait 找到这个孩子，按需复制状态并调用 freeproc 回收页面和进程槽。若状态地址无效导致复制失败，这一轮并不把它当成已成功回收。</desc>
+<rect width="480" height="343" fill="#fff"/>
+<g font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',sans-serif" style="font-variant-numeric:tabular-nums">
+<text x="18" y="32.14" fill="#182f46" font-size="21" font-weight="690" text-anchor="start">子进程退出</text>
+<text x="462" y="30.44" fill="#4f657a" font-size="16" font-weight="580" text-anchor="end">不等于立即抹除</text>
+<path d="M18 48 L462 48" stroke="#bdccda" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="18" y="112.78" fill="#182f46" font-size="17" font-weight="580" text-anchor="start">文件与 cwd</text>
+<rect x="158" y="85" width="124" height="44" rx="7" fill="#f1f5f8" stroke="#4f657a" stroke-width="1.6" stroke-dasharray="6 4"/>
+<text x="220" y="112.78" fill="#4f657a" font-size="17" font-weight="630" text-anchor="middle">已放下</text>
+<path d="M288 107 L325 107" stroke="#046e61" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M325 107 L317.059 111.236 L317.059 102.764 Z" stroke="#046e61" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#046e61"/>
+<rect x="331" y="85" width="128" height="44" rx="7" fill="#def6eb" stroke="#046e61" stroke-width="1.6"/>
+<text x="395" y="113.12" fill="#046e61" font-size="18" font-weight="630" text-anchor="middle">exit</text>
+<text x="18" y="178.78" fill="#182f46" font-size="17" font-weight="580" text-anchor="start">用户内存</text>
+<rect x="158" y="151" width="124" height="44" rx="7" fill="#f1f5f8" stroke="#4f657a" stroke-width="1.6" stroke-dasharray="6 4"/>
+<text x="220" y="178.78" fill="#4f657a" font-size="17" font-weight="630" text-anchor="middle">已释放</text>
+<path d="M288 173 L325 173" stroke="#046e61" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M325 173 L317.059 177.236 L317.059 168.764 Z" stroke="#046e61" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#046e61"/>
+<rect x="331" y="151" width="128" height="44" rx="7" fill="#046e61" stroke="#046e61" stroke-width="1.6"/>
+<text x="395" y="179.12" fill="#ffffff" font-size="18" font-weight="630" text-anchor="middle">wait</text>
+<text x="18" y="244.78" fill="#182f46" font-size="17" font-weight="580" text-anchor="start">PID 与状态</text>
+<rect x="158" y="217" width="124" height="44" rx="7" fill="#f1f5f8" stroke="#4f657a" stroke-width="1.6" stroke-dasharray="6 4"/>
+<text x="220" y="244.78" fill="#4f657a" font-size="17" font-weight="630" text-anchor="middle">槽可重用</text>
+<path d="M288 239 L325 239" stroke="#046e61" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M325 239 L317.059 243.236 L317.059 234.764 Z" stroke="#046e61" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#046e61"/>
+<rect x="331" y="217" width="128" height="44" rx="7" fill="#046e61" stroke="#046e61" stroke-width="1.6"/>
+<text x="395" y="245.12" fill="#ffffff" font-size="18" font-weight="630" text-anchor="middle">wait</text>
+<rect x="15" y="289" width="450" height="41" rx="7" fill="#eef3f8" stroke="#182f46" stroke-width="1.6"/>
+<text x="240" y="315.62" fill="#182f46" font-size="18" font-weight="630" text-anchor="middle">wait 成功后才清空进程槽</text>
+</g></svg>

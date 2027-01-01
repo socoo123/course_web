@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 360" width="500" height="360" role="img" aria-labelledby="name desc">
+<title id="name">2 / 4　先取再判断</title><desc id="desc">consoleread 复制两个普通字节后，预取第三格并执行 r++。此时 n 已从 8 减到 6，控制符本身还没拷给用户。</desc>
+<rect width="500" height="360" fill="#fff"/>
+<g font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',sans-serif" style="font-variant-numeric:tabular-nums">
+<text x="18" y="32.14" fill="#182f46" font-size="21" font-weight="690" text-anchor="start">两次 read，各请求 8 字节</text>
+<text x="482" y="30.44" fill="#4f657a" font-size="16" font-weight="580" text-anchor="end">单读者 · 复制成功</text>
+<path d="M18 48 L482 48" stroke="#bdccda" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="20" y="110.78" fill="#4f657a" font-size="17" font-weight="580" text-anchor="start">cons.buf</text>
+<rect x="120" y="80" width="73" height="50" rx="7" fill="#e5f0ff" stroke="#205996" stroke-width="1.6"/>
+<text x="156.5" y="111.8" fill="#205996" font-size="20" font-weight="630" text-anchor="middle">a</text>
+<rect x="205" y="80" width="73" height="50" rx="7" fill="#e5f0ff" stroke="#205996" stroke-width="1.6"/>
+<text x="241.5" y="111.8" fill="#205996" font-size="20" font-weight="630" text-anchor="middle">b</text>
+<rect x="290" y="80" width="73" height="50" rx="7" fill="#fff0d9" stroke="#974a0b" stroke-width="1.6"/>
+<text x="326.5" y="111.8" fill="#974a0b" font-size="20" font-weight="630" text-anchor="middle">^D</text>
+<text x="404" y="67.44" fill="#046e61" font-size="16" font-weight="580" text-anchor="middle">w = 3</text>
+<path d="M375 77 L375 132" stroke="#046e61" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M375 159 L375 134" stroke="#182f46" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M375 134 L379.236 141.941 L370.764 141.941 Z" stroke="#182f46" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#182f46"/>
+<text x="375" y="180.44" fill="#182f46" font-size="16" font-weight="580" text-anchor="middle">r = 3</text>
+<path d="M158 133 L158 195 L125 195 L125 215" stroke="#205996" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M125 215 L120.764 207.059 L129.236 207.059 Z" stroke="#205996" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#205996"/>
+<path d="M243 133 L243 195 L207 195 L207 215" stroke="#205996" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M207 215 L202.764 207.059 L211.236 207.059 Z" stroke="#205996" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#205996"/>
+<rect x="84" y="217" width="78" height="43" rx="7" fill="#205996" stroke="#205996" stroke-width="1.6"/>
+<text x="123" y="244.62" fill="#ffffff" font-size="18" font-weight="630" text-anchor="middle">a</text>
+<rect x="169" y="217" width="78" height="43" rx="7" fill="#205996" stroke="#205996" stroke-width="1.6"/>
+<text x="208" y="244.62" fill="#ffffff" font-size="18" font-weight="630" text-anchor="middle">b</text>
+<text x="165" y="289.78" fill="#205996" font-size="17" font-weight="580" text-anchor="middle">第一次：复制中</text>
+<rect x="15" y="306" width="470" height="41" rx="7" fill="#fff0d9" stroke="#974a0b" stroke-width="1.6"/>
+<text x="250" y="332.62" fill="#974a0b" font-size="18" font-weight="630" text-anchor="middle">预取 ^D 时 r 先自增到 3</text>
+</g></svg>

@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 360" width="480" height="360" role="img" aria-labelledby="name desc">
+<title id="name">2 / 4　A 做长操作，B 等</title><desc id="desc">A 离开短临界区。B 拿内部锁发现忙，进入 sleep，交出内部锁；逻辑资源仍归 A。</desc>
+<rect width="480" height="360" fill="#fff"/>
+<g font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',sans-serif" style="font-variant-numeric:tabular-nums">
+<text x="18" y="32.14" fill="#182f46" font-size="21" font-weight="690" text-anchor="start">两种“拿着锁”</text>
+<text x="462" y="30.44" fill="#4f657a" font-size="16" font-weight="580" text-anchor="end">sleeplock.c</text>
+<path d="M18 48 L462 48" stroke="#bdccda" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<rect x="18" y="70" width="114" height="43" rx="7" fill="#e5f0ff" stroke="#205996" stroke-width="1.6"/>
+<text x="75" y="97.62" fill="#205996" font-size="18" font-weight="630" text-anchor="middle">线程 A</text>
+<rect x="348" y="70" width="114" height="43" rx="7" fill="#def6eb" stroke="#046e61" stroke-width="1.6"/>
+<text x="405" y="97.62" fill="#046e61" font-size="18" font-weight="630" text-anchor="middle">线程 B</text>
+<rect x="129" y="145" width="222" height="130" rx="7" fill="#f2f6fa" stroke="#bdccda" stroke-width="1.6"/>
+<text x="240" y="166.44" fill="#4f657a" font-size="16" font-weight="580" text-anchor="middle">睡眠锁对象 lk</text>
+<rect x="141" y="181" width="198" height="36" rx="7" fill="#e5f0ff" stroke="#205996" stroke-width="1.6"/>
+<text x="240" y="205.12" fill="#205996" font-size="18" font-weight="630" text-anchor="middle">locked = 1</text>
+<rect x="141" y="227" width="198" height="36" rx="7" fill="#fff0d9" stroke="#974a0b" stroke-width="1.6"/>
+<text x="240" y="250.44" fill="#974a0b" font-size="16" font-weight="630" text-anchor="middle">内部自旋锁 lk-&gt;lk</text>
+<path d="M75 113 L75 199 L140 199" stroke="#205996" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M140 199 L132.059 203.236 L132.059 194.764 Z" stroke="#205996" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#205996"/>
+<text x="409" y="155.44" fill="#046e61" font-size="16" font-weight="580" text-anchor="middle">睡眠</text>
+<rect x="15" y="306" width="450" height="41" rx="7" fill="#eef3f8" stroke="#182f46" stroke-width="1.6"/>
+<text x="240" y="332.62" fill="#182f46" font-size="18" font-weight="630" text-anchor="middle">A 已放内部锁；B 登记等待并睡眠</text>
+</g></svg>

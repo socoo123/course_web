@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 368" width="500" height="368" role="img" aria-labelledby="name desc">
+<title id="name">4 / 4　设备写回状态</title><desc id="desc">本轮 DD 允许未来回收 Q。它证明的不是宿主进程已经读到 Q，更不是回复已经送回 xv6。</desc>
+<rect width="500" height="368" fill="#fff"/>
+<g font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',sans-serif" style="font-variant-numeric:tabular-nums">
+<text x="18" y="32.14" fill="#182f46" font-size="21" font-weight="690" text-anchor="start">发送槽 15 的两次使用</text>
+<text x="482" y="30.44" fill="#4f657a" font-size="16" font-weight="580" text-anchor="end">16 槽，局部展开</text>
+<path d="M18 48 L482 48" stroke="#bdccda" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<rect x="25" y="126" width="90" height="46" rx="7" fill="#f1f5f8" stroke="#4f657a" stroke-width="1.6"/>
+<text x="70" y="155.12" fill="#4f657a" font-size="18" font-weight="630" text-anchor="middle">TX 14</text>
+<rect x="145" y="126" width="90" height="46" rx="7" fill="#205996" stroke="#205996" stroke-width="1.6"/>
+<text x="190" y="155.12" fill="#ffffff" font-size="18" font-weight="630" text-anchor="middle">TX 15</text>
+<rect x="265" y="126" width="90" height="46" rx="7" fill="#f1f5f8" stroke="#4f657a" stroke-width="1.6"/>
+<text x="310" y="155.12" fill="#4f657a" font-size="18" font-weight="630" text-anchor="middle">TX 0</text>
+<rect x="385" y="126" width="90" height="46" rx="7" fill="#f1f5f8" stroke="#4f657a" stroke-width="1.6"/>
+<text x="430" y="155.12" fill="#4f657a" font-size="18" font-weight="630" text-anchor="middle">TX 1</text>
+<text x="310" y="78.78" fill="#182f46" font-size="17" font-weight="580" text-anchor="middle">TDT</text>
+<path d="M310 91 L310 123" stroke="#182f46" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M310 123 L305.764 115.059 L314.236 115.059 Z" stroke="#182f46" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#182f46"/>
+<text x="190" y="205.12" fill="#205996" font-size="18" font-weight="580" text-anchor="middle">DD = 1</text>
+<path d="M190 215 L190 241" stroke="#046e61" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M190 241 L185.764 233.059 L194.236 233.059 Z" stroke="#046e61" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#046e61"/>
+<rect x="118" y="243" width="144" height="46" rx="7" fill="#def6eb" stroke="#046e61" stroke-width="1.6"/>
+<text x="190" y="272.12" fill="#046e61" font-size="18" font-weight="630" text-anchor="middle">新包 Q</text>
+<rect x="367" y="240" width="95" height="52" rx="7" fill="#fff0d9" stroke="#974a0b" stroke-width="1.6"/>
+<text x="414.5" y="272.12" fill="#974a0b" font-size="18" font-weight="630" text-anchor="middle">网卡</text>
+<path d="M415 238 L415 199 L232 199" stroke="#974a0b" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M232 199 L239.941 194.764 L239.941 203.236 Z" stroke="#974a0b" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#974a0b"/>
+<text x="318" y="231.44" fill="#974a0b" font-size="16" font-weight="580" text-anchor="middle">写回</text>
+<rect x="15" y="314" width="470" height="41" rx="7" fill="#def6eb" stroke="#046e61" stroke-width="1.6"/>
+<text x="250" y="340.62" fill="#046e61" font-size="18" font-weight="630" text-anchor="middle">看见本轮完成，才可在复用时回收 Q</text>
+</g></svg>

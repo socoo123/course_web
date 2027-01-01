@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 391" width="480" height="391" role="img" aria-labelledby="name desc">
+<title id="name">4 / 4　比较安全的先后关系</title><desc id="desc">在允许回收之前停止依赖 KP，做好地址翻译同步。回收之后调度器仍能通过 G 正常运行。</desc>
+<rect width="480" height="391" fill="#fff"/>
+<g font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',sans-serif" style="font-variant-numeric:tabular-nums">
+<text x="18" y="32.14" fill="#182f46" font-size="21" font-weight="690" text-anchor="start">谁还拿着旧根？</text>
+<text x="462" y="30.44" fill="#4f657a" font-size="16" font-weight="580" text-anchor="end">两条时间线 · 先后示意</text>
+<path d="M18 48 L462 48" stroke="#bdccda" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="72" y="85.12" fill="#205996" font-size="18" font-weight="580" text-anchor="middle">hart 0</text>
+<text x="405" y="85.12" fill="#60419b" font-size="18" font-weight="580" text-anchor="middle">另一 hart</text>
+<path d="M70 103 L70 302" stroke="#205996" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M408 103 L408 302" stroke="#60419b" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<circle cx="70" cy="112" r="18" fill="#205996" stroke="none" stroke-width="1.6"/>
+<text x="70" y="117.78" fill="#ffffff" font-size="17" font-weight="700" text-anchor="middle">P</text>
+<circle cx="70" cy="184" r="18" fill="#205996" stroke="none" stroke-width="1.6"/>
+<text x="70" y="189.78" fill="#ffffff" font-size="17" font-weight="700" text-anchor="middle">调</text>
+<circle cx="408" cy="250" r="18" fill="#60419b" stroke="none" stroke-width="1.6"/>
+<text x="408" y="255.78" fill="#ffffff" font-size="17" font-weight="700" text-anchor="middle">回</text>
+<text x="157" y="117.44" fill="#205996" font-size="16" font-weight="580" text-anchor="middle">退出让出</text>
+<text x="162" y="189.44" fill="#205996" font-size="16" font-weight="580" text-anchor="middle">调度器接手</text>
+<text x="311" y="255.44" fill="#60419b" font-size="16" font-weight="580" text-anchor="middle">wait 回收</text>
+<path d="M90 199 L113 220 L408 220 L408 228" stroke="#4f657a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="6 5"/>
+<path d="M408 228 L403.764 220.059 L412.236 220.059 Z" stroke="#4f657a" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#4f657a"/>
+<rect x="244" y="92" width="136" height="49" rx="7" fill="#f1f5f8" stroke="#4f657a" stroke-width="1.6"/>
+<text x="312" y="122.62" fill="#4f657a" font-size="18" font-weight="630" text-anchor="middle">根 KP</text>
+<rect x="134" y="274" width="135" height="42" rx="7" fill="#046e61" stroke="#046e61" stroke-width="1.6"/>
+<text x="201.5" y="301.12" fill="#ffffff" font-size="18" font-weight="630" text-anchor="middle">全局根 G</text>
+<path d="M70 207 L70 295 L130 295" stroke="#046e61" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M130 295 L122.059 299.236 L122.059 290.764 Z" stroke="#046e61" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#046e61"/>
+<path d="M353 105 L371 123" stroke="#a52e3e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M353 123 L371 105" stroke="#a52e3e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<rect x="15" y="337" width="450" height="41" rx="7" fill="#def6eb" stroke="#046e61" stroke-width="1.6"/>
+<text x="240" y="363.62" fill="#046e61" font-size="18" font-weight="630" text-anchor="middle">正确路径：KP 消失，调度器仍能用 G</text>
+</g></svg>

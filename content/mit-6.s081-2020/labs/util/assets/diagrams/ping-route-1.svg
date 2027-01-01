@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 488 362" width="488" height="362" role="img" aria-labelledby="name desc">
+<title id="name">1 / 4　盘点八个句柄</title><desc id="desc">建好两条管道再 fork。两张表各有四个管道描述符，指向相同的四个端点。</desc>
+<rect width="488" height="362" fill="#fff"/>
+<g font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',sans-serif" style="font-variant-numeric:tabular-nums">
+<text x="18" y="32.14" fill="#182f46" font-size="21" font-weight="690" text-anchor="start">两条单向管道</text>
+<text x="470" y="30.44" fill="#4f657a" font-size="16" font-weight="580" text-anchor="end">时间向下</text>
+<path d="M18 48 L470 48" stroke="#bdccda" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="85" y="79.46" fill="#205996" font-size="19" font-weight="580" text-anchor="middle">父进程 P</text>
+<text x="403" y="79.46" fill="#046e61" font-size="19" font-weight="580" text-anchor="middle">子进程 C</text>
+<path d="M85 111 L85 269" stroke="#bdccda" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M403 111 L403 192" stroke="#bdccda" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M403 220 L403 268" stroke="#bdccda" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<rect x="38" y="95" width="94" height="39" rx="7" fill="#e5f0ff" stroke="#205996" stroke-width="1.6"/>
+<text x="85" y="120.62" fill="#205996" font-size="18" font-weight="630" text-anchor="middle">A 读</text>
+<rect x="38" y="143" width="94" height="39" rx="7" fill="#e5f0ff" stroke="#205996" stroke-width="1.6"/>
+<text x="85" y="168.62" fill="#205996" font-size="18" font-weight="630" text-anchor="middle">A 写</text>
+<rect x="38" y="191" width="94" height="39" rx="7" fill="#e5f0ff" stroke="#205996" stroke-width="1.6"/>
+<text x="85" y="216.62" fill="#205996" font-size="18" font-weight="630" text-anchor="middle">B 读</text>
+<rect x="38" y="239" width="94" height="39" rx="7" fill="#e5f0ff" stroke="#205996" stroke-width="1.6"/>
+<text x="85" y="264.62" fill="#205996" font-size="18" font-weight="630" text-anchor="middle">B 写</text>
+<rect x="356" y="95" width="94" height="39" rx="7" fill="#def6eb" stroke="#046e61" stroke-width="1.6"/>
+<text x="403" y="120.62" fill="#046e61" font-size="18" font-weight="630" text-anchor="middle">A 读</text>
+<rect x="356" y="143" width="94" height="39" rx="7" fill="#def6eb" stroke="#046e61" stroke-width="1.6"/>
+<text x="403" y="168.62" fill="#046e61" font-size="18" font-weight="630" text-anchor="middle">A 写</text>
+<rect x="356" y="191" width="94" height="39" rx="7" fill="#def6eb" stroke="#046e61" stroke-width="1.6"/>
+<text x="403" y="216.62" fill="#046e61" font-size="18" font-weight="630" text-anchor="middle">B 读</text>
+<rect x="356" y="239" width="94" height="39" rx="7" fill="#def6eb" stroke="#046e61" stroke-width="1.6"/>
+<text x="403" y="264.62" fill="#046e61" font-size="18" font-weight="630" text-anchor="middle">B 写</text>
+<text x="244" y="150.78" fill="#182f46" font-size="17" font-weight="580" text-anchor="middle">fork 复制 fd</text>
+<text x="244" y="190.78" fill="#182f46" font-size="17" font-weight="580" text-anchor="middle">未复制管道</text>
+<text x="244" y="230.78" fill="#182f46" font-size="17" font-weight="580" text-anchor="middle">4 + 4 个句柄</text>
+<rect x="15" y="308" width="458" height="41" rx="7" fill="#eef3f8" stroke="#182f46" stroke-width="1.6"/>
+<text x="244" y="334.62" fill="#182f46" font-size="18" font-weight="630" text-anchor="middle">两进程各有四个管道 fd</text>
+</g></svg>

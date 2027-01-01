@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 364" width="500" height="364" role="img" aria-labelledby="name desc">
+<title id="name">4 / 4　同名不等于同一对象</title><desc id="desc">把 a 重新建成指向 b 的链接。新的普通查找会绕圈，必须以错误结束；旧 fd 不会自动改指向新 a。</desc>
+<rect width="500" height="364" fill="#fff"/>
+<g font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',sans-serif" style="font-variant-numeric:tabular-nums">
+<text x="18" y="32.14" fill="#182f46" font-size="21" font-weight="690" text-anchor="start">打开文件 ≠ 保留名字</text>
+<text x="482" y="30.44" fill="#4f657a" font-size="16" font-weight="580" text-anchor="end">以 /testsymlink 为例</text>
+<path d="M18 48 L482 48" stroke="#bdccda" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="85" y="82.78" fill="#4f657a" font-size="17" font-weight="580" text-anchor="middle">目录中的名字</text>
+<text x="270" y="82.78" fill="#4f657a" font-size="17" font-weight="580" text-anchor="middle">inode</text>
+<text x="427" y="82.78" fill="#4f657a" font-size="17" font-weight="580" text-anchor="middle">保存的值</text>
+<rect x="33" y="104" width="105" height="43" rx="7" fill="#f1eaff" stroke="#60419b" stroke-width="1.6"/>
+<text x="85.5" y="131.62" fill="#60419b" font-size="18" font-weight="630" text-anchor="middle">b</text>
+<path d="M140 125 L204 125" stroke="#60419b" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M204 125 L196.059 129.236 L196.059 120.764 Z" stroke="#60419b" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#60419b"/>
+<rect x="206" y="104" width="128" height="43" rx="7" fill="#f1eaff" stroke="#60419b" stroke-width="1.6"/>
+<text x="270" y="131.62" fill="#60419b" font-size="18" font-weight="630" text-anchor="middle">链接 B</text>
+<path d="M336 125 L377 125" stroke="#60419b" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M377 125 L369.059 129.236 L369.059 120.764 Z" stroke="#60419b" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#60419b"/>
+<rect x="380" y="104" width="93" height="43" rx="7" fill="#f1eaff" stroke="#60419b" stroke-width="1.6"/>
+<text x="426.5" y="131.62" fill="#60419b" font-size="18" font-weight="630" text-anchor="middle">路径 a</text>
+<rect x="33" y="192" width="105" height="43" rx="7" fill="#fce8ea" stroke="#a52e3e" stroke-width="1.6"/>
+<text x="85.5" y="219.62" fill="#a52e3e" font-size="18" font-weight="630" text-anchor="middle">新 a</text>
+<path d="M140 213 L204 213" stroke="#a52e3e" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M204 213 L196.059 217.236 L196.059 208.764 Z" stroke="#a52e3e" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#a52e3e"/>
+<rect x="206" y="192" width="128" height="43" rx="7" fill="#fce8ea" stroke="#a52e3e" stroke-width="1.6"/>
+<text x="270" y="219.62" fill="#a52e3e" font-size="18" font-weight="630" text-anchor="middle">链接 A</text>
+<path d="M336 213 L377 213" stroke="#a52e3e" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M377 213 L369.059 217.236 L369.059 208.764 Z" stroke="#a52e3e" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#a52e3e"/>
+<rect x="380" y="192" width="93" height="43" rx="7" fill="#fce8ea" stroke="#a52e3e" stroke-width="1.6"/>
+<text x="426.5" y="219.62" fill="#a52e3e" font-size="18" font-weight="630" text-anchor="middle">路径 b</text>
+<path d="M426 149 L426 168 L83 168 L83 190" stroke="#a52e3e" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="6 5"/>
+<path d="M83 190 L78.7644 182.059 L87.2356 182.059 Z" stroke="#a52e3e" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#a52e3e"/>
+<path d="M475 213 L487 213 L487 92 L15 92 L15 125 L31 125" stroke="#a52e3e" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="6 5"/>
+<path d="M31 125 L23.059 129.236 L23.059 120.764 Z" stroke="#a52e3e" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#a52e3e"/>
+<rect x="33" y="258" width="105" height="35" rx="7" fill="#e5f0ff" stroke="#205996" stroke-width="1.6"/>
+<text x="85.5" y="281.28" fill="#205996" font-size="17" font-weight="630" text-anchor="middle">旧 fd</text>
+<path d="M140 275 L204 275" stroke="#205996" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M204 275 L196.059 279.236 L196.059 270.764 Z" stroke="#205996" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#205996"/>
+<rect x="206" y="257" width="128" height="36" rx="7" fill="#def6eb" stroke="#046e61" stroke-width="1.6"/>
+<text x="270" y="281.12" fill="#046e61" font-size="18" font-weight="630" text-anchor="middle">普通 F</text>
+<path d="M336 275 L377 275" stroke="#046e61" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M377 275 L369.059 279.236 L369.059 270.764 Z" stroke="#046e61" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#046e61"/>
+<rect x="380" y="257" width="93" height="36" rx="7" fill="#def6eb" stroke="#046e61" stroke-width="1.6"/>
+<text x="426.5" y="281.12" fill="#046e61" font-size="18" font-weight="630" text-anchor="middle">abcd</text>
+<rect x="15" y="310" width="470" height="41" rx="7" fill="#fce8ea" stroke="#a52e3e" stroke-width="1.6"/>
+<text x="250" y="336.62" fill="#a52e3e" font-size="18" font-weight="630" text-anchor="middle">新 a 与 b 成环；旧 fd 没有改指向</text>
+</g></svg>

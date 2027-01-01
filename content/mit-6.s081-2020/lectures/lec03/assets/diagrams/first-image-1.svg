@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 360" width="480" height="360" role="img" aria-labelledby="name desc">
+<title id="name">1 / 5　先有可信的初始栈</title><desc id="desc">QEMU 把内核装到 0x80000000。_entry 按 hart 编号设置 sp，再调用 C 函数 start。此时还没有进程可供调度。</desc>
+<rect width="480" height="360" fill="#fff"/>
+<g font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',sans-serif" style="font-variant-numeric:tabular-nums">
+<text x="18" y="32.14" fill="#182f46" font-size="21" font-weight="690" text-anchor="start">从内核入口到 shell</text>
+<text x="462" y="30.44" fill="#4f657a" font-size="16" font-weight="580" text-anchor="end">成功路径</text>
+<path d="M18 48 L462 48" stroke="#bdccda" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="27" y="87.46" fill="#974a0b" font-size="19" font-weight="580" text-anchor="middle">M</text>
+<path d="M49 81 L463 81" stroke="#bdccda" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="6 5"/>
+<text x="27" y="162.46" fill="#60419b" font-size="19" font-weight="580" text-anchor="middle">S</text>
+<path d="M49 156 L463 156" stroke="#bdccda" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="6 5"/>
+<text x="27" y="247.46" fill="#205996" font-size="19" font-weight="580" text-anchor="middle">U</text>
+<path d="M49 241 L463 241" stroke="#bdccda" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="6 5"/>
+<rect x="50" y="59" width="138" height="44" rx="7" fill="#fff0d9" stroke="#974a0b" stroke-width="1.6"/>
+<text x="119" y="87.12" fill="#974a0b" font-size="18" font-weight="630" text-anchor="middle">_entry · start</text>
+<rect x="15" y="306" width="450" height="41" rx="7" fill="#eef3f8" stroke="#182f46" stroke-width="1.6"/>
+<text x="240" y="332.62" fill="#182f46" font-size="18" font-weight="630" text-anchor="middle">每颗 hart 先选自己的栈</text>
+</g></svg>

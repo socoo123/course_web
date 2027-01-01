@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 360" width="480" height="360" role="img" aria-labelledby="name desc">
+<title id="name">全图 · 起点变了，对应关系不变</title><desc id="desc">图上方是页首文件偏移，下方是虚拟地址，蓝线为当前 VMA。删除 A 和 B 后，新的第一张页仍须读到 C。</desc>
+<rect width="480" height="360" fill="#fff"/>
+<g font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',sans-serif" style="font-variant-numeric:tabular-nums">
+<text x="18" y="32.14" fill="#182f46" font-size="21" font-weight="690" text-anchor="start">只移动虚拟起点会怎样？</text>
+<text x="462" y="30.44" fill="#4f657a" font-size="16" font-weight="580" text-anchor="end">四页练习</text>
+<path d="M18 48 L462 48" stroke="#bdccda" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="20" y="77.44" fill="#4f657a" font-size="16" font-weight="580" text-anchor="start">文件偏移</text>
+<rect x="30" y="89" width="99" height="42" rx="7" fill="#def6eb" stroke="#046e61" stroke-width="1.6"/>
+<text x="79.5" y="115.78" fill="#046e61" font-size="17" font-weight="630" text-anchor="middle">A · 0</text>
+<path d="M36 223 L122 223" stroke="#bdccda" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="6 5"/>
+<path d="M72 216 L86 230" stroke="#4f657a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M72 230 L86 216" stroke="#4f657a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="79" y="270.44" fill="#182f46" font-size="16" font-weight="580" text-anchor="middle">0x40000</text>
+<rect x="136" y="89" width="99" height="42" rx="7" fill="#def6eb" stroke="#046e61" stroke-width="1.6"/>
+<text x="185.5" y="115.78" fill="#046e61" font-size="17" font-weight="630" text-anchor="middle">B · 4096</text>
+<path d="M142 223 L228 223" stroke="#bdccda" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="6 5"/>
+<path d="M178 216 L192 230" stroke="#4f657a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M178 230 L192 216" stroke="#4f657a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="185" y="270.44" fill="#182f46" font-size="16" font-weight="580" text-anchor="middle">0x41000</text>
+<rect x="242" y="89" width="99" height="42" rx="7" fill="#def6eb" stroke="#046e61" stroke-width="1.6"/>
+<text x="291.5" y="115.78" fill="#046e61" font-size="17" font-weight="630" text-anchor="middle">C · 8192</text>
+<path d="M291 135 L291 196" stroke="#046e61" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M291 196 L286.764 188.059 L295.236 188.059 Z" stroke="#046e61" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#046e61"/>
+<rect x="242" y="201" width="99" height="45" rx="7" fill="#046e61" stroke="#046e61" stroke-width="1.6"/>
+<text x="291.5" y="229.28" fill="#ffffff" font-size="17" font-weight="630" text-anchor="middle">C</text>
+<text x="291" y="270.44" fill="#182f46" font-size="16" font-weight="580" text-anchor="middle">0x42000</text>
+<rect x="348" y="89" width="99" height="42" rx="7" fill="#def6eb" stroke="#046e61" stroke-width="1.6"/>
+<text x="397.5" y="115.78" fill="#046e61" font-size="17" font-weight="630" text-anchor="middle">D · 12288</text>
+<path d="M397 135 L397 196" stroke="#046e61" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M397 196 L392.764 188.059 L401.236 188.059 Z" stroke="#046e61" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#046e61"/>
+<rect x="348" y="201" width="99" height="45" rx="7" fill="#046e61" stroke="#046e61" stroke-width="1.6"/>
+<text x="397.5" y="229.28" fill="#ffffff" font-size="17" font-weight="630" text-anchor="middle">D</text>
+<text x="397" y="270.44" fill="#182f46" font-size="16" font-weight="580" text-anchor="middle">0x43000</text>
+<path d="M78 136 L78 159 L257 159 L257 195" stroke="#a52e3e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="6 5"/>
+<path d="M257 195 L252.764 187.059 L261.236 187.059 Z" stroke="#a52e3e" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="#a52e3e"/>
+<path d="M249 152 L263 166" stroke="#a52e3e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M249 166 L263 152" stroke="#a52e3e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M242 288 L447 288" stroke="#205996" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M242 281 L242 292" stroke="#205996" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M447 281 L447 292" stroke="#205996" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<rect x="15" y="306" width="450" height="41" rx="7" fill="#eef3f8" stroke="#182f46" stroke-width="1.6"/>
+<text x="240" y="332.62" fill="#182f46" font-size="18" font-weight="630" text-anchor="middle">剩下的 C 不应重新指回文件开头</text>
+</g></svg>
