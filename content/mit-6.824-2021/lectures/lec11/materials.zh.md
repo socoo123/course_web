@@ -6,6 +6,10 @@ status: 完整阅读论文 PDF 1–14 页（摘要、§1–7、致谢、6 条尾
 
 # Chain Replication 精读：让可见历史沿链形成前缀
 
+读 Figure 3 时先遮住最后一条消息。前驱说“我手里还留着 b、c”，后继说“我已经做到 b”。你会发两条还是一条？再换一个问题：如果后继已经执行过 b，为什么前驱手里还有它？
+
+先把 §2 的两条不变量分开记，再用 §3.3 回答这两问。第二遍读 §5–6 时，把纸上的列名换成“每请求”“每客户端”“整个系统”：三个分母下的好消息并不等价。字母和色块是这里的演算，不是论文实测数据。
+
 ## 1. 论文接口：单对象存储服务，不是完整数据库
 
 **论文 §1–2，PDF 第 1–3 页，Figure 1。**
@@ -39,7 +43,7 @@ status: 完整阅读论文 PDF 1–14 页（摘要、§1–7、致谢、6 条尾
 
 **论文 §3–3.1，PDF 第 3–6 页，Figures 2、3。**
 
-课堂的基本链和三种故障过程见中文译稿 34:00–60:00。本节补齐论文的精确抽象。
+Figure 2 画消息，Figure 1 规定哪些内部动作要对客户端可见。把两张图对齐时，先找 tail：它尚未处理的请求仍算待定。
 
 令编号从 head 的 H 单调增加到 tail 的 T；`Hist[i]` 是节点 i 已应用的更新历史。用 $A\preceq B$ 表示 A 是 B 的前缀。
 
@@ -62,12 +66,101 @@ $$
 定义 $A\oplus B$ 为把两个序列中的请求按同一个全序合并，重叠请求只保留一次；它**不是简单拼接**。论文的不变量为：
 
 $$
-i\le j\quad\Longrightarrow\quad Hist[i]=Hist[j]\oplus Sent[i].
+i\le j\ \Rightarrow\ \mathrm{Hist}[i]=\mathrm{Hist}[j]\oplus\mathrm{Sent}[i].
 $$
 
 这说明后方副本尚缺的那部分，前方副本仍有重传责任。Sent 可以包含已在后方出现、只是 ACK 尚未返回的请求，所以不能把它简单理解成“恰好是 Hist 的差集”。合并运算允许这部分重叠。
 
 举一个编者例子：`Hist[1]=[a,b,c]`，`Hist[3]=[a,b]`，但确认只到 a，因此 `Sent[1]=[b,c]`。两者合并仍是 `[a,b,c]`，b 不应执行两遍。
+
+<style>
+.reading .katex-display {max-width:100%; overflow-x:auto; padding-block:.2em}
+.reading .katex-display > .katex {width:max-content; min-width:100%}
+.reading :not(pre) > code {overflow-wrap:anywhere}
+.rag-reel {margin:1.45em 0; padding:1.2em 0; border-block:1px solid rgb(var(--line)); scroll-margin-top:4.5rem; container-type:inline-size}
+.rag-toolbar {display:flex; align-items:center; flex-wrap:wrap; gap:.65rem; margin-bottom:1rem}
+.rag-toolbar strong {flex:1 1 12rem; text-wrap:balance}
+.rag-toolbar button[type=reset] {min-height:44px}
+.rag-controls,.rag-frames {display:grid; min-width:0}
+.rag-reel .figure-open:focus-visible {outline:2px solid rgb(var(--course)); outline-offset:4px}
+.rag-frames .study-figure > button > span {font-size:13px; line-height:1.5}
+.rag-frames .study-figure > button > span > span:first-child {overflow-wrap:anywhere}
+.rag-reel .rag-frames p {line-height:1.8; text-wrap:pretty}
+.rag-reel .rag-frames figure img {border-radius:10px}
+.rag-frames > div > p {align-self:center}
+.rag-controls > div,.rag-frames > div {grid-area:1/1; display:grid; align-items:center; min-width:0}
+.rag-controls > div {grid-template-columns:repeat(3,1fr); gap:.4rem}
+.rag-controls :is(label,button) {display:grid; place-items:center; position:relative; min-width:4.5rem; min-height:2.75rem; border:1px solid rgb(var(--line-strong)); border-radius:7px; font-size:14px; color:rgb(var(--ink)); font-weight:500}
+.rag-controls label:hover {background:rgb(var(--surface-2))}
+.rag-controls label.rag-action {background:rgb(var(--ink)); color:rgb(var(--bg)); border-color:transparent; font-weight:600}
+.rag-controls label.rag-action:hover {opacity:.88}
+.rag-controls button:disabled {opacity:.45}
+.rag-controls input {position:absolute; inset:0; width:100%; height:100%; margin:0; opacity:0; cursor:pointer}
+.rag-controls label:has(:focus-visible) {outline:2px solid rgb(var(--course)); outline-offset:2px}
+.rag-frames > div {grid-template-columns:54% minmax(0,1fr); gap:1.5rem}
+.reading .rag-frames .study-figure {margin:0}
+.reading .rag-frames .figure-open img {background:none; border:0}
+.rag-frames p strong {display:block; margin-bottom:.55em}
+@container (max-width:31rem) {
+.rag-controls {width:100%}
+.rag-frames > div {grid-template-columns:minmax(0,1fr); gap:.5rem; align-content:start}
+.reading .rag-frames p {margin:.5em 0}
+}
+/* 步进与暂停都定格在指定帧。继续时从这一帧开始，控件、图和解说共用时钟。 */
+.rag-reel :is(.rag-step,.rag-keys),.rag-reel:has(:checked) :is(.rag-overview,.rag-initial) {visibility:hidden}
+.rag-reel:not(:has(:checked)) button[type=reset] {visibility:hidden}
+.rag-reel:has([value^=hold]:checked) .rag-pause,.rag-reel:not(:has([value^=hold]:checked)) .rag-resume,
+.rag-reel:has([value=again]:checked) .rag-again,.rag-reel:not(:has([value=again]:checked)) .rag-repeat {display:none}
+@keyframes rag-run {from,to {visibility:visible}}
+@keyframes rag-again {from,to {visibility:visible}}
+@keyframes rag-still {from,to {visibility:visible}}
+.rag-reel:has([value=again]:checked) {--take:rag-again}
+.rag-reel:has([value^=hold]:checked) {--take:rag-still; --state:paused}
+.rag-reel:has([value$="-2"]:checked) {--from:5s}
+.rag-reel:has([value$="-3"]:checked) {--from:10s}
+.rag-reel:has([value$="-4"]:checked) {--from:15s}
+.rag-reel:has([value$="-5"]:checked) {--from:20s}
+.rag-reel:has([value$="-6"]:checked) {--from:25s}
+.rag-reel:has(:checked) :is(.rag-step,.rag-keys) {animation:var(--take,rag-run) 5s step-end calc(var(--at) - var(--from,0s)) var(--state,running)}
+.rag-reel:has(:checked) :is(.rag-step,.rag-keys):last-child {animation-fill-mode:forwards}
+.rag-reel:has(dialog[open]) :is(.rag-step,.rag-keys) {animation-play-state:paused}
+@media (prefers-reduced-motion:no-preference) {
+.rag-reel:has([value=start]:checked,[value^=run]:checked,[value=again]:checked,[value=repeat]:checked) .rag-frames .rag-step .figure-open img {animation:mit-read-frame 280ms cubic-bezier(.19,1,.22,1) calc(var(--at) - var(--from,0s)) both}
+@keyframes mit-read-frame {from {clip-path:inset(0 0 3% 0);opacity:.75} to {clip-path:inset(0);opacity:1}}
+}
+@media (prefers-reduced-motion:reduce) {.rag-reel .btn {transition:none}}
+</style>
+
+<form class="rag-reel" id="sent-union" tabindex="-1" aria-labelledby="sent-union-title">
+<div class="rag-toolbar">
+<strong id="sent-union-title">尾部已有 b，为什么 Sent 里也有 b？</strong>
+<button type="reset" class="btn">全图</button>
+<div class="rag-controls">
+<div class="rag-initial"><button type="button" disabled>上一步</button><label class="rag-action rag-start"><input type="radio" name="seek" value="start" />播放</label><label><input type="radio" name="seek" value="hold-1" />下一步</label></div>
+<div class="rag-keys" style="--at:0s"><button type="button" disabled>上一步</button><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-1" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-1" />继续</label><label><input type="radio" name="seek" value="hold-2" />下一步</label></div>
+<div class="rag-keys" style="--at:5s"><label><input type="radio" name="seek" value="hold-1" />上一步</label><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-2" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-2" />继续</label><label><input type="radio" name="seek" value="hold-3" />下一步</label></div>
+<div class="rag-keys" style="--at:10s"><label><input type="radio" name="seek" value="hold-2" />上一步</label><label class="rag-action rag-again"><input type="radio" name="seek" value="again" />重播</label><label class="rag-action rag-repeat"><input type="radio" name="seek" value="repeat" />重播</label><button type="button" disabled>下一步</button></div>
+</div>
+</div>
+<div class="rag-frames">
+<div class="rag-overview">
+<figure class="diagram" id="sent-union-full" title="全图 · 竖看请求，横看顺序"><img src="assets/diagrams/sent-union.svg" width="456" height="406" alt="Hist[3] 为 ab，Sent[1] 为 bc，两行在 b 列重叠，合并得到 abc。" /></figure>
+<p><strong>竖看请求，横看顺序</strong>合并后每个身份只出现一次。b 同时在两个集合中，说明处理和获知处理结果之间有时间差。</p>
+</div>
+<div class="rag-step" style="--at:0s">
+<figure class="diagram" id="sent-union-1" title="1 / 3　看尾部历史"><img src="assets/diagrams/sent-union-1.svg" width="456" height="406" alt="尾部有 a、b。" /></figure>
+<p><strong>看尾部历史</strong>尾部已经应用到 b，头部只收到 a 的确认。</p>
+</div>
+<div class="rag-step" style="--at:5s">
+<figure class="diagram" id="sent-union-2" title="2 / 3　看待确认表"><img src="assets/diagrams/sent-union-2.svg" width="456" height="406" alt="Sent[1] 在 b、c 两列着色，与上行共用 b 列。" /></figure>
+<p><strong>看待确认表</strong>头部已发 b、c，二者都还没收到反向确认；不能从这里断言尾部正在等两条。</p>
+</div>
+<div class="rag-step" style="--at:10s">
+<figure class="diagram" id="sent-union-3" title="3 / 3　合并，不是再执行"><img src="assets/diagrams/sent-union-3.svg" width="456" height="406" alt="两行逐列合并，结果为 a、b、c。" /></figure>
+<p><strong>合并，不是再执行</strong>按同一更新次序只取一次 b。若这两列是故障后的前驱和新后继，实际缺的只有 c。</p>
+</div>
+</div>
+</form>
 
 ACK 允许回收的是**待重传记录**，不是说对象当前状态及必要持久化可以一起删除。论文用抽象历史证明正确性，不等于提供了全盘故障后恢复的完整存储格式。
 
@@ -119,6 +212,42 @@ Figure 3 的四个消息阶段为：
 2. $S^+$ 回复其最后已接收更新的序号 `sn`。
 3. master 把新后继和 `sn` 告诉 $S^-$。
 4. $S^-$ 从 Sent 中找出 `sn` 之后的缺失后缀，先沿新的 FIFO 链路发送它，再发送此后到达的新更新。
+
+<form class="rag-reel" id="splice-suffix" tabindex="-1" aria-labelledby="splice-suffix-title">
+<div class="rag-toolbar">
+<strong id="splice-suffix-title">Figure 3：哪条消息决定重发从哪里开始？</strong>
+<button type="reset" class="btn">全图</button>
+<div class="rag-controls">
+<div class="rag-initial"><button type="button" disabled>上一步</button><label class="rag-action rag-start"><input type="radio" name="seek" value="start" />播放</label><label><input type="radio" name="seek" value="hold-1" />下一步</label></div>
+<div class="rag-keys" style="--at:0s"><button type="button" disabled>上一步</button><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-1" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-1" />继续</label><label><input type="radio" name="seek" value="hold-2" />下一步</label></div>
+<div class="rag-keys" style="--at:5s"><label><input type="radio" name="seek" value="hold-1" />上一步</label><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-2" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-2" />继续</label><label><input type="radio" name="seek" value="hold-3" />下一步</label></div>
+<div class="rag-keys" style="--at:10s"><label><input type="radio" name="seek" value="hold-2" />上一步</label><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-3" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-3" />继续</label><label><input type="radio" name="seek" value="hold-4" />下一步</label></div>
+<div class="rag-keys" style="--at:15s"><label><input type="radio" name="seek" value="hold-3" />上一步</label><label class="rag-action rag-again"><input type="radio" name="seek" value="again" />重播</label><label class="rag-action rag-repeat"><input type="radio" name="seek" value="repeat" />重播</label><button type="button" disabled>下一步</button></div>
+</div>
+</div>
+<div class="rag-frames">
+<div class="rag-overview">
+<figure class="diagram" id="splice-suffix-full" title="全图 · 数据只在最后一步走新链路"><img src="assets/diagrams/splice-suffix.svg" width="456" height="406" alt="四条箭头依次为主控通知后继、后继报 b、主控告知前驱、前驱补 c 和 d。" /></figure>
+<p><strong>数据只在最后一步走新链路</strong>设前驱留有 b、c、d。主控把后继已做到 b 的消息转过去，前驱只发 c、d。图中省略已停机者。</p>
+</div>
+<div class="rag-step" style="--at:0s">
+<figure class="diagram" id="splice-suffix-1" title="1 / 4　先通知后继"><img src="assets/diagrams/splice-suffix-1.svg" width="456" height="406" alt="消息 1 指向后继。" /></figure>
+<p><strong>先通知后继</strong>让接收方按新配置接入，不能由前驱自行决定对方已经换好链。</p>
+</div>
+<div class="rag-step" style="--at:5s">
+<figure class="diagram" id="splice-suffix-2" title="2 / 4　问清连续进度"><img src="assets/diagrams/splice-suffix-2.svg" width="456" height="406" alt="消息 2 向主控报告 b。" /></figure>
+<p><strong>问清连续进度</strong>后继返回最后已收到的序号，例中为 b，不是前驱最近一次看见的 tail ACK。</p>
+</div>
+<div class="rag-step" style="--at:10s">
+<figure class="diagram" id="splice-suffix-3" title="3 / 4　把边界带到前驱"><img src="assets/diagrams/splice-suffix-3.svg" width="456" height="406" alt="消息 3 向前驱传递 b。" /></figure>
+<p><strong>把边界带到前驱</strong>主控将后继身份和 b 一起给前驱。前驱据此跳过已有的 b。</p>
+</div>
+<div class="rag-step" style="--at:15s">
+<figure class="diagram" id="splice-suffix-4" title="4 / 4　沿新链发送"><img src="assets/diagrams/splice-suffix-4.svg" width="456" height="406" alt="消息 4 由前驱直达后继。" /></figure>
+<p><strong>沿新链发送</strong>先发 c、d，再接新写 e。控制消息提供顺序边界，数据不绕经主控。</p>
+</div>
+</div>
+</form>
 
 为什么 Sent 足够？若某个更新尚未到达 $S^+$，它更不可能已经到达 tail；所以 $S^-$ 不会收过允许删除它的 tail ACK。它仍应在 $S^-$ 的 Sent 中。
 
@@ -177,12 +306,46 @@ $$
 
 实验用模拟网络：**无限带宽、每消息 1 ms 延迟**。单次 query 在服务器处理 5 ms，head 执行 update 50 ms，其他副本存储 object-difference 20 ms。25 个客户端各自最多有一个未完成请求。
 
-三副本链的一次写延迟按论文设定为：
+把三副本链的一次写和一次读分开计时，单位都是毫秒：
 
 $$
-1+50+20+20+3\times1=94\text{ ms};
-\qquad L_{query}=1+5+1=7\text{ ms}.
+\begin{aligned}
+L_{\text{写}}&=1+50+20+20+3\times1\\
+&=94\ \mathrm{ms},\\
+L_{\text{读}}&=1+5+1=7\ \mathrm{ms}.
+\end{aligned}
 $$
+
+<form class="rag-reel" id="chain-latency" tabindex="-1" aria-labelledby="chain-latency-title">
+<div class="rag-toolbar">
+<strong id="chain-latency-title">Figure 4：94 ms 中有多少是传消息？</strong>
+<button type="reset" class="btn">全图</button>
+<div class="rag-controls">
+<div class="rag-initial"><button type="button" disabled>上一步</button><label class="rag-action rag-start"><input type="radio" name="seek" value="start" />播放</label><label><input type="radio" name="seek" value="hold-1" />下一步</label></div>
+<div class="rag-keys" style="--at:0s"><button type="button" disabled>上一步</button><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-1" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-1" />继续</label><label><input type="radio" name="seek" value="hold-2" />下一步</label></div>
+<div class="rag-keys" style="--at:5s"><label><input type="radio" name="seek" value="hold-1" />上一步</label><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-2" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-2" />继续</label><label><input type="radio" name="seek" value="hold-3" />下一步</label></div>
+<div class="rag-keys" style="--at:10s"><label><input type="radio" name="seek" value="hold-2" />上一步</label><label class="rag-action rag-again"><input type="radio" name="seek" value="again" />重播</label><label class="rag-action rag-repeat"><input type="radio" name="seek" value="repeat" />重播</label><button type="button" disabled>下一步</button></div>
+</div>
+</div>
+<div class="rag-frames">
+<div class="rag-overview">
+<figure class="diagram" id="chain-latency-full" title="全图 · 只算一条空载路径"><img src="assets/diagrams/chain-latency.svg" width="456" height="406" alt="头处理 50 毫秒，中、尾各 20，四条消息共 4；查询共 7。" /></figure>
+<p><strong>只算一条空载路径</strong>写有四次单向消息，读有两次。横条仅在写的处理行按时间成比例；下行列的是读的三个步骤。</p>
+</div>
+<div class="rag-step" style="--at:0s">
+<figure class="diagram" id="chain-latency-1" title="1 / 3　先加处理"><img src="assets/diagrams/chain-latency-1.svg" width="456" height="406" alt="处理条分成 50、20、20 三段。" /></figure>
+<p><strong>先加处理</strong>头计算更新，余下两台各存一次差分。沿链相加，不能取最大数。</p>
+</div>
+<div class="rag-step" style="--at:5s">
+<figure class="diagram" id="chain-latency-2" title="2 / 3　数清四条单向消息"><img src="assets/diagrams/chain-latency-2.svg" width="456" height="406" alt="90 毫秒处理加 4 毫秒消息，得到 94。" /></figure>
+<p><strong>数清四条单向消息</strong>客户端到头、头到中、中到尾、尾到客户端。反向清理 Sent 不在客户端这条等待路径上。</p>
+</div>
+<div class="rag-step" style="--at:10s">
+<figure class="diagram" id="chain-latency-3" title="3 / 3　读只有一个处理点"><img src="assets/diagrams/chain-latency-3.svg" width="456" height="406" alt="查询请求、处理、回复用时分别为 1、5、1。" /></figure>
+<p><strong>读只有一个处理点</strong>查询在尾部花 5 ms，两次单向各 1 ms。不能拿 1 除以 94 ms 当作整条流水线的吞吐。</p>
+</div>
+</div>
+</form>
 
 图中横轴是更新百分比，展示到 50%；纵轴是总请求吞吐。三个子图分别为 2、3、10 副本。`weak` 合并了 weak-chain 与 weak-p/b，因为二者观察结果接近；它们让任意副本回答读，**不再提供本文强一致性**。
 
@@ -225,6 +388,37 @@ Figure 6 的上下图分别是查询和更新吞吐，横轴是时间。图的�
 随机放置本身可能更糟：同样 t 台机器同时失败，因更多不同副本组合存在，较容易恰好覆盖某个 volume 的全部副本。Figure 7 中 rndseq 比 ring 差，正体现了这个风险。
 
 但随机放置还允许修复工作分散到许多源和目标。如果一台失败服务器承载 M 个较小分片，就不必把所有内容从同一源搬到同一个新服务器；多个分片可并行重建。这会缩短“只剩少数副本”的时间窗口。达到足够规模后，图中 rndpar 的 MTBU 可以优于 ring。
+
+<form class="rag-reel" id="repair-lanes" tabindex="-1" aria-labelledby="repair-lanes-title">
+<div class="rag-toolbar">
+<strong id="repair-lanes-title">随机摆放何时真的能缩短修复？</strong>
+<button type="reset" class="btn">全图</button>
+<div class="rag-controls">
+<div class="rag-initial"><button type="button" disabled>上一步</button><label class="rag-action rag-start"><input type="radio" name="seek" value="start" />播放</label><label><input type="radio" name="seek" value="hold-1" />下一步</label></div>
+<div class="rag-keys" style="--at:0s"><button type="button" disabled>上一步</button><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-1" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-1" />继续</label><label><input type="radio" name="seek" value="hold-2" />下一步</label></div>
+<div class="rag-keys" style="--at:5s"><label><input type="radio" name="seek" value="hold-1" />上一步</label><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-2" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-2" />继续</label><label><input type="radio" name="seek" value="hold-3" />下一步</label></div>
+<div class="rag-keys" style="--at:10s"><label><input type="radio" name="seek" value="hold-2" />上一步</label><label class="rag-action rag-again"><input type="radio" name="seek" value="again" />重播</label><label class="rag-action rag-repeat"><input type="radio" name="seek" value="repeat" />重播</label><button type="button" disabled>下一步</button></div>
+</div>
+</div>
+<div class="rag-frames">
+<div class="rag-overview">
+<figure class="diagram" id="repair-lanes-full" title="全图 · 把放置和可用带宽拆开"><img src="assets/diagrams/repair-lanes.svg" width="456" height="406" alt="三份串行用三格，独立并行只用一格。" /></figure>
+<p><strong>把放置和可用带宽拆开</strong>假设 A、B、C 等大，各占一条路径一个时间单位。随机放置只是让独立传输有机会发生。</p>
+</div>
+<div class="rag-step" style="--at:0s">
+<figure class="diagram" id="repair-lanes-1" title="1 / 3　先量一个分片"><img src="assets/diagrams/repair-lanes-1.svg" width="456" height="406" alt="上方路径仅排出 A。" /></figure>
+<p><strong>先量一个分片</strong>同一路径上一次只能搬一份；A 独占一个时间单位。</p>
+</div>
+<div class="rag-step" style="--at:5s">
+<figure class="diagram" id="repair-lanes-2" title="2 / 3　比较可排的任务"><img src="assets/diagrams/repair-lanes-2.svg" width="456" height="406" alt="上行 ABC 横排，下行三块上下并排。" /></figure>
+<p><strong>比较可排的任务</strong>上行三份排队，下行则有三个独立读源与目标。只改变放置、不开放并行，仍相当于上行。</p>
+</div>
+<div class="rag-step" style="--at:10s">
+<figure class="diagram" id="repair-lanes-3" title="3 / 3　从第一条开始量到最后一条结束"><img src="assets/diagrams/repair-lanes-3.svg" width="456" height="406" alt="上行跨度三格，下行跨度一格。" /></figure>
+<p><strong>从第一条开始量到最后一条结束</strong>理想用时由 3 降到 1。若共享同一出口，就要重算瓶颈；这不是从 Figure 7 读出的三倍测量。</p>
+</div>
+</div>
+</form>
 
 ### 6.1 Figure 7 的统计口径和建模限制
 
@@ -279,9 +473,9 @@ MTBU 是**任一对象出现不可用事件之间的平均时间**，不是单�
 
 2026 讲义还把采用者列表扩充到 EBS；本次只确认这项文字差异，没有验证这些系统现行内部实现。其三节点示意中残留“head 为 S1，却再发给 S1”等编号不连贯处，本文使用明确的 `head → successor → tail` 角色关系，不照抄混乱编号。
 
-### 7.4 没有新增一篇“2021 FAQ”
+### 7.4 读入口的边界
 
-2021 课表 L11 没有 FAQ 链接。本次也没有按 `cr-faq.txt` 猜取文件。历史 manifest 中 2026 FAQ 仅为 discovered，不代表已经获取、阅读，更不代表它属于 2021 指定阅读。
+2021 课表没有给这一讲列 FAQ；下面这处容易误读的说法来自讲义本身。
 
 2021 讲义还有一段“任意副本知道何时问 tail”的说明，但没有给出版本／提交状态跟踪等完整协议；普通链复制不允许任意副本无条件回答强一致读。本文不借此补造 CRAQ 课堂，也不把 weak-chain 当成强一致实现。
 
@@ -292,10 +486,18 @@ MTBU 是**任一对象出现不可用事件之间的平均时间**，不是单�
 - **P5 迁移：** 复制一个快照和转移服务权是两件事。旧服务冻结边界、接收方恢复历史、开放服务时机，与本讲扩链可相互启发，但链复制中的 head／tail 接口不是 `Freeze/Install/Delete` 的替代实现规范。
 - **事务：** 每对象线性一致的操作可以组合为线性一致对象集合；这不自动把多个操作捆成一个原子事务，也不自动提供跨对象一致快照。需要时再衔接 L13、L14，而不是在链的尾部凭空增加一个“全局提交”。
 
+### 合上论文试算：三台改四台，会拖慢所有读吗？
+
+<details><summary>沿 Figure 4 的消息路径复算</summary>
+
+同一空载模型、仍由尾部回答查询，单次读还是 7 ms。写多一次 20 ms 存储与一次 1 ms 转发，变为 115 ms。图里若看到混合吞吐变化，还要看各节点排队和最多 25 条在途请求的限制；这两个空载数字本身推不出吞吐曲线。
+
+</details>
+
 ## 引用与实际阅读范围
 
 - Robbert van Renesse、Fred B. Schneider，[*Chain Replication for Supporting High Throughput and Availability*](http://nil.csail.mit.edu/6.824/2021/papers/cr-osdi04.pdf)，OSDI 2004。完整 PDF 14 页、提取文本 891 行已读。论文译权未确认，本文为自主精读。
 - 实际页面核验：PDF 第 2 页 Figure 1；第 3 页 Figure 2；第 4 页前缀定义、不变量与尾故障公式；第 5 页 Figure 3、Sent 合并公式；第 6 页扩链公式；第 8 页 Figure 4 的三个子图；第 9 页 Figure 5、Table 1；第 10 页 Figure 6 的四个子图；第 11 页 Figure 7 的三组对数坐标与置信区间。其余页面全文经文本提取阅读，未声称逐页图片都另行查看。
 - MIT 6.824 Spring 2021 [L11 讲义](http://nil.csail.mit.edu/6.824/2021/notes/l-cr.txt)；2021 课程自有文本许可见课程首页 [CC BY 3.0 US](https://creativecommons.org/licenses/by/3.0/us/)。2021 课表未列 L11 FAQ。
 - MIT 6.5840 Spring 2026 [Chain Replication 讲义](https://pdos.csail.mit.edu/6.824/notes/l-cr.txt)及[论文入口](https://pdos.csail.mit.edu/6.824/papers/cr-osdi04.pdf)，使用既有 2026-11-08 快照，未冒充本次重新抓取。2026 讲义全文已对照；论文与本次 2021 下载逐字节相同。历史 manifest 的 Last-Modified 不同，并不意味着论文内容不同。
-- 原始文件、哈希、抓取时间、实际范围及全文差异文件见 `sources/p6-lec11/manifest-fragment.json`、`review.txt`。未下载音视频媒体，未运行论文原型或课程实验。
+- 原始文件、哈希、抓取时间、实际范围及全文差异文件见 `sources/p6-lec11/manifest-fragment.json`、`review.txt`。本页图解为自主推演，未运行论文原型或课程实验。

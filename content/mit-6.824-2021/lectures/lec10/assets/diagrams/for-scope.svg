@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 456 406" width="456" height="406" role="img" aria-labelledby="name detail">
+<title id="name">全图 · 先消除调度的偶然性</title><desc id="detail">旧规则下两个闭包的箭头都指向同一个变量。</desc>
+<rect width="456" height="406" fill="#ffffff"/>
+<g font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',sans-serif" style="font-variant-numeric:tabular-nums">
+<text x="18" y="33.48" font-size="22" font-weight="680" fill="#172f47" text-anchor="start">等循环跑完再读</text>
+<text x="438" y="31.78" font-size="17" font-weight="550" fill="#4c6379" text-anchor="end">两份闭包</text>
+<path d="M18 49L438 49" fill="none" stroke="#c8d6e3" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="26" y="76" width="150" height="43" rx="7" fill="#245794" stroke="#245794" stroke-width="1.5"/>
+<text x="101" y="103.62" font-size="18" font-weight="650" fill="#ffffff" text-anchor="middle">第 0 轮</text>
+<rect x="280" y="76" width="150" height="43" rx="7" fill="#067264" stroke="#067264" stroke-width="1.5"/>
+<text x="355" y="103.62" font-size="18" font-weight="650" fill="#ffffff" text-anchor="middle">第 1 轮</text>
+<path d="M101 128L191.578 194.229" fill="none" stroke="#245794" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M194 196L189.547 187.69L184.73 194.277Z" fill="#245794" stroke="#245794" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M355 128L264.422 194.229" fill="none" stroke="#067264" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M262 196L271.27 194.277L266.453 187.69Z" fill="#067264" stroke="#067264" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="129" y="205" width="198" height="49" rx="7" fill="#a34c0b" stroke="#a34c0b" stroke-width="1.5"/>
+<text x="228" y="236.3" font-size="20" font-weight="650" fill="#ffffff" text-anchor="middle">同一变量：2</text>
+<path d="M174 263L104.783 290.879" fill="none" stroke="#245794" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M102 292L111.409 292.609L108.36 285.04Z" fill="#245794" stroke="#245794" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M282 263L351.217 290.879" fill="none" stroke="#067264" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M354 292L347.64 285.04L344.591 292.609Z" fill="#067264" stroke="#067264" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="102" y="323.46" font-size="19" font-weight="600" fill="#245794" text-anchor="middle">读到 2</text>
+<text x="354" y="323.46" font-size="19" font-weight="600" fill="#067264" text-anchor="middle">读到 2</text>
+<rect x="16" y="348" width="424" height="45" rx="7" fill="#edf3fa" stroke="#172f47" stroke-width="1.5"/>
+<text x="228" y="377.3" font-size="20" font-weight="650" fill="#172f47" text-anchor="middle">闭包带走的是变量，还是当时的值？</text>
+</g>
+</svg>

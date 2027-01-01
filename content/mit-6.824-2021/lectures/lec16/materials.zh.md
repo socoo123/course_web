@@ -6,6 +6,8 @@ status: 全文阅读 PDF 1–14 页，含摘要、§1–9、致谢及 33 项参�
 
 # RDD 论文精读：用可重算的数据抽象换取高效共享
 
+先看 Figure 3：哪一份数据跨十轮不变？再翻 Figure 5：哪一段虽然画在图里，这次却一次都不执行？最后看 Figure 10：把分区对齐又能省多少？这三个问题分别要从程序、调度和测量里找证据。
+
 ## 1. 问题不是“磁盘太慢”，而是多次计算怎样共享数据
 
 **摘要、§1–2.1，PDF 第 1–2 页。**
@@ -24,7 +26,7 @@ RDD 是**只读、分区化的记录集合**，通过稳定输入或其他 RDD �
 
 ### 2.1 可复用，不等于把整个输入永久搬进内存
 
-日志例子的课堂过程见[中文译稿 05:00–26:00](#/c/mit-6.824-2021/lec/lec16?v=draft)。论文 Figure 1 更值得注意的是：真正选择保留的是过滤后的 `errors`，不是原始 `lines`。如果错误只占原始日志的小部分，就可以用少得多的内存支撑许多后续查询。
+论文 Figure 1 更值得注意的是：真正选择保留的是过滤后的 `errors`，不是原始 `lines`。如果错误只占原始日志的小部分，就可以用少得多的内存支撑许多后续查询。
 
 第一次 action 使相关分区计算出来，随后将标记持久化的分区保留。再查询这份数据时，调度器可以直接从已有分区出发。若其中一个 errors 分区丢失，只需重新过滤对应原始分区；它不是一个只能“整体读入或整体失效”的巨型数组。
 
@@ -69,11 +71,102 @@ Table 2 的重点不是背一张现代 API 表，而是识别结果类型：
 将样本写为 $(x,y)$，论文代码中的梯度贡献可重写为
 
 $$
-g(x,y;w)=x\,y\left(\frac{1}{1+e^{-y(w\cdot x)}}-1\right),
-\qquad w\leftarrow w-\sum g(x,y;w).
+\begin{aligned}
+z&=y(w\cdot x),\\
+g(x,y;w)&=x\,y\left(\frac{1}{1+e^{-z}}-1\right),\\
+w&\leftarrow w-\sum g(x,y;w).
+\end{aligned}
 $$
 
 这里保留论文示例的更新尺度，没有凭空补入学习率或正则项。它说明的是数据流结构，不是一份完整训练工具。每轮 reduce 是 action，所以**不是所有含循环的 Spark 程序都等到循环结束才计算**。PageRank 的惰性链与这个例子要分别看。
+
+<style>
+.reading .katex-display {max-width:100%; overflow-x:auto; padding-block:.2em}
+.reading .katex-display > .katex {width:max-content; min-width:100%}
+.rag-reel {margin:1.45em 0; padding:1.2em 0; border-block:1px solid rgb(var(--line)); scroll-margin-top:4.5rem; container-type:inline-size}
+.rag-toolbar {display:flex; align-items:center; flex-wrap:wrap; gap:.65rem; margin-bottom:1rem}
+.rag-toolbar strong {flex:1 1 12rem; text-wrap:balance}
+.rag-toolbar button[type=reset] {min-height:44px}
+.rag-controls,.rag-frames {display:grid; min-width:0}
+.rag-reel .figure-open:focus-visible {outline:2px solid rgb(var(--course)); outline-offset:4px}
+.rag-frames .study-figure > button > span {font-size:13px; line-height:1.5}
+.rag-frames .study-figure > button > span > span:first-child {overflow-wrap:anywhere}
+.rag-reel .rag-frames p {line-height:1.8; text-wrap:pretty}
+.rag-reel .rag-frames figure img {border-radius:10px}
+.rag-frames > div > p {align-self:center}
+.rag-controls > div,.rag-frames > div {grid-area:1/1; display:grid; align-items:center; min-width:0}
+.rag-controls > div {grid-template-columns:repeat(3,1fr); gap:.4rem}
+.rag-controls :is(label,button) {display:grid; place-items:center; position:relative; min-width:4.5rem; min-height:2.75rem; border:1px solid rgb(var(--line-strong)); border-radius:7px; font-size:14px; color:rgb(var(--ink)); font-weight:500}
+.rag-controls label:hover {background:rgb(var(--surface-2))}
+.rag-controls label.rag-action {background:rgb(var(--ink)); color:rgb(var(--bg)); border-color:transparent; font-weight:600}
+.rag-controls label.rag-action:hover {opacity:.88}
+.rag-controls button:disabled {opacity:.45}
+.rag-controls input {position:absolute; inset:0; width:100%; height:100%; margin:0; opacity:0; cursor:pointer}
+.rag-controls label:has(:focus-visible) {outline:2px solid rgb(var(--course)); outline-offset:2px}
+.rag-frames > div {grid-template-columns:54% minmax(0,1fr); gap:1.5rem}
+.reading .rag-frames .study-figure {margin:0}
+.reading .rag-frames .figure-open img {background:none; border:0}
+.rag-frames p strong {display:block; margin-bottom:.55em}
+@container (max-width:31rem) {
+.rag-controls {width:100%}
+.rag-frames > div {grid-template-columns:minmax(0,1fr); gap:.5rem; align-content:start}
+.reading .rag-frames p {margin:.5em 0}
+}
+/* 步进与暂停都定格在指定帧。继续时从这一帧开始，控件、图和解说共用时钟。 */
+.rag-reel :is(.rag-step,.rag-keys),.rag-reel:has(:checked) :is(.rag-overview,.rag-initial) {visibility:hidden}
+.rag-reel:not(:has(:checked)) button[type=reset] {visibility:hidden}
+.rag-reel:has([value^=hold]:checked) .rag-pause,.rag-reel:not(:has([value^=hold]:checked)) .rag-resume,
+.rag-reel:has([value=again]:checked) .rag-again,.rag-reel:not(:has([value=again]:checked)) .rag-repeat {display:none}
+@keyframes rag-run {from,to {visibility:visible}}
+@keyframes rag-again {from,to {visibility:visible}}
+@keyframes rag-still {from,to {visibility:visible}}
+.rag-reel:has([value=again]:checked) {--take:rag-again}
+.rag-reel:has([value^=hold]:checked) {--take:rag-still; --state:paused}
+.rag-reel:has([value$="-2"]:checked) {--from:5s}
+.rag-reel:has([value$="-3"]:checked) {--from:10s}
+.rag-reel:has([value$="-4"]:checked) {--from:15s}
+.rag-reel:has([value$="-5"]:checked) {--from:20s}
+.rag-reel:has([value$="-6"]:checked) {--from:25s}
+.rag-reel:has(:checked) :is(.rag-step,.rag-keys) {animation:var(--take,rag-run) 5s step-end calc(var(--at) - var(--from,0s)) var(--state,running)}
+.rag-reel:has(:checked) :is(.rag-step,.rag-keys):last-child {animation-fill-mode:forwards}
+.rag-reel:has(dialog[open]) :is(.rag-step,.rag-keys) {animation-play-state:paused}
+@media (prefers-reduced-motion:no-preference) {
+.rag-reel:has([value=start]:checked,[value^=run]:checked,[value=again]:checked,[value=repeat]:checked) .rag-frames .rag-step .figure-open img {animation:mit-read-frame 280ms cubic-bezier(.19,1,.22,1) calc(var(--at) - var(--from,0s)) both}
+@keyframes mit-read-frame {from {clip-path:inset(0 0 3% 0);opacity:.75} to {clip-path:inset(0);opacity:1}}
+}
+@media (prefers-reduced-motion:reduce) {.rag-reel .btn {transition:none}}
+</style>
+
+<form class="rag-reel" id="gradient-round" tabindex="-1" aria-labelledby="gradient-round-title">
+<div class="rag-toolbar">
+<strong id="gradient-round-title">只改了 driver 的 w，为什么要等所有分区？</strong>
+<button type="reset" class="btn">全图</button>
+<div class="rag-controls">
+<div class="rag-initial"><button type="button" disabled>上一步</button><label class="rag-action rag-start"><input type="radio" name="seek" value="start" />播放</label><label><input type="radio" name="seek" value="hold-1" />下一步</label></div>
+<div class="rag-keys" style="--at:0s"><button type="button" disabled>上一步</button><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-1" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-1" />继续</label><label><input type="radio" name="seek" value="hold-2" />下一步</label></div>
+<div class="rag-keys" style="--at:5s"><label><input type="radio" name="seek" value="hold-1" />上一步</label><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-2" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-2" />继续</label><label><input type="radio" name="seek" value="hold-3" />下一步</label></div>
+<div class="rag-keys" style="--at:10s"><label><input type="radio" name="seek" value="hold-2" />上一步</label><label class="rag-action rag-again"><input type="radio" name="seek" value="again" />重播</label><label class="rag-action rag-repeat"><input type="radio" name="seek" value="repeat" />重播</label><button type="button" disabled>下一步</button></div>
+</div>
+</div>
+<div class="rag-frames">
+<div class="rag-overview">
+<figure class="diagram" id="gradient-round-full" title="全图 · 先合梯度，才能开始下一轮"><img src="assets/diagrams/gradient-round.svg" width="456" height="406" alt="两份样本的梯度经 reduce 合为负零点五，权重更新为零点五。" /></figure>
+<p><strong>先合梯度，才能开始下一轮</strong>两个样本贡献合计 −0.5。更新后的 0.5 才是下一轮共同使用的参数。</p>
+</div>
+<div class="rag-step" style="--at:0s">
+<figure class="diagram" id="gradient-round-1" title="1 / 3　读同一版参数"><img src="assets/diagrams/gradient-round-1.svg" width="456" height="406" alt="driver 将同一权重提供给正负两个样本。" /></figure>
+<p><strong>读同一版参数</strong>取两个一维样本，w 初值为零。两边可以并行计算，不能各自决定全局新参数。</p>
+</div>
+<div class="rag-step" style="--at:5s">
+<figure class="diagram" id="gradient-round-2" title="2 / 3　在各自分区代入"><img src="assets/diagrams/gradient-round-2.svg" width="456" height="406" alt="两个分区算出负一和正零点五。" /></figure>
+<p><strong>在各自分区代入</strong>指数项等于 1，括号内为 −1/2。分别代入 x 和 y，得到 −1 与 +0.5。</p>
+</div>
+<div class="rag-step" style="--at:10s">
+<figure class="diagram" id="gradient-round-3" title="3 / 3　reduce 是 action"><img src="assets/diagrams/gradient-round-3.svg" width="456" height="406" alt="梯度和回到 driver，按论文的更新尺度得到零点五。" /></figure>
+<p><strong>reduce 是 action</strong>把和带回 driver。若误用第一份贡献就更新，权重会错成 1。</p>
+</div>
+</div>
+</form>
 
 ### 3.3 PageRank：图结构与每轮数值的生命周期不同
 
@@ -88,7 +181,7 @@ $$
 
 2021 讲义给出的 SparkPageRank 示例则以各节点 1.0 起步，并用 `0.15 + 0.85 * sum` 更新。对课堂三节点、均有出边的封闭小图，它是总和为 N 的缩放分数，不是总和为 1 的概率。讲义十轮输出约为 u1=1.739、u2=0.261、u3=1.000，合计 3。这与论文的 $\alpha/N$ 形式不能不加解释地拼成同一数值约定。
 
-讲义还有 distinct、groupByKey、cache、spark-shell 和本地运行命令，提供从每行一条边构造邻接表的具体路线。现有视频字幕只逐步讲解论文例子，没有记录执行这些命令后的屏幕结果；本包没有运行它们，也不把讲义输出说成视频演示。
+讲义还有 distinct、groupByKey、cache、spark-shell 和本地运行命令，提供从每行一条边构造邻接表的具体路线。十轮结果取自书面讲义，并非这里的实测。
 
 links 往往比 ranks 大，因为每页有许多出边但只有一个 rank；然而 links 能直接从稳定输入通过较短 lineage 重建。因此值得可靠 checkpoint 的，反而可能是较小但 lineage 很长的 ranks，而不是“把内存里最大的对象全备份”。
 
@@ -111,7 +204,10 @@ union 拼接两边的分区集合，**不去重**；sample 保存每个分区的
 设左侧 $A_0,A_1$、右侧 $B_0,B_1$ 使用相同 partitioner，连接得到 $C_0,C_1$：
 
 $$
-C_0=join(A_0,B_0),\qquad C_1=join(A_1,B_1).
+\begin{aligned}
+C_0&=\operatorname{join}(A_0,B_0),\\
+C_1&=\operatorname{join}(A_1,B_1).
+\end{aligned}
 $$
 
 每个 C 有两个输入，但 A0 只供 C0，B0 也只供 C0，没有要求 A0 分发给所有 C。于是两项依赖都可为窄依赖。这直接反驳“子分区输入数大于一，所以一定 wide”。
@@ -128,7 +224,7 @@ hash partitioning 让同一键归入相应分区；还要通过调度与放置�
 
 同分区 join 连接的是“某源网页的链接列表和该源网页 rank”。随后 flatMap 把键改成目标 URL，同一个源分区可以产生发往不同目标分区的贡献。reduceByKey 仍要把相同目标的贡献汇合。
 
-论文第 6 页“把贡献聚到保存链接的位置，再计算新 rank 并连接”的描述，省掉的是**聚合之后再次为 join 打乱布局**，不是取消沿图边传播贡献。课堂 51:00–53:00 的“只剩最终 collect 是 wide”需按此校正。
+论文第 6 页“把贡献聚到保存链接的位置，再计算新 rank 并连接”的描述，省掉的是**聚合之后再次为 join 打乱布局**，不是取消沿图边传播贡献。因此不能把最后 collect 的汇总当作迭代中唯一一次需要收集数据的地方。
 
 ## 5. 执行与存储：不是每条箭头一个任务，也不是所有内容只在 RAM
 
@@ -139,6 +235,37 @@ hash partitioning 让同一键归入相应分区；还要通过调度与放置�
 action 到来时，scheduler 回溯 lineage，尽量把窄依赖转换合在同一 stage 内。shuffle 是重要边界；已经计算并缓存的分区则可截断上游工作。每个阶段再产生处理缺失分区的 task。
 
 Figure 5 中 A 通过 groupBy 产生 B，B 已在内存；另一支 C 经 map 到 D，再与 E union 成 F，最后 B 与 F join 得到 G。要计算 G，不必再跑生成 B 的 Stage 1，而是计算所缺的 Stage 2 和 Stage 3。E 里也有已缓存的分区，图中的黑色小块是在标记可复用的数据，不是“任务正在运行”。
+
+<form class="rag-reel" id="scheduler-cut" tabindex="-1" aria-labelledby="scheduler-cut-title">
+<div class="rag-toolbar">
+<strong id="scheduler-cut-title">已经画在图里的阶段，为什么可以完全不跑？</strong>
+<button type="reset" class="btn">全图</button>
+<div class="rag-controls">
+<div class="rag-initial"><button type="button" disabled>上一步</button><label class="rag-action rag-start"><input type="radio" name="seek" value="start" />播放</label><label><input type="radio" name="seek" value="hold-1" />下一步</label></div>
+<div class="rag-keys" style="--at:0s"><button type="button" disabled>上一步</button><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-1" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-1" />继续</label><label><input type="radio" name="seek" value="hold-2" />下一步</label></div>
+<div class="rag-keys" style="--at:5s"><label><input type="radio" name="seek" value="hold-1" />上一步</label><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-2" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-2" />继续</label><label><input type="radio" name="seek" value="hold-3" />下一步</label></div>
+<div class="rag-keys" style="--at:10s"><label><input type="radio" name="seek" value="hold-2" />上一步</label><label class="rag-action rag-again"><input type="radio" name="seek" value="again" />重播</label><label class="rag-action rag-repeat"><input type="radio" name="seek" value="repeat" />重播</label><button type="button" disabled>下一步</button></div>
+</div>
+</div>
+<div class="rag-frames">
+<div class="rag-overview">
+<figure class="diagram" id="scheduler-cut-full" title="全图 · 逻辑依赖仍在，执行被截短"><img src="assets/diagrams/scheduler-cut.svg" width="456" height="406" alt="G 来自 B 与 F，B 已缓存，F 由 D 和 E 合并，D 来自 C。" /></figure>
+<p><strong>逻辑依赖仍在，执行被截短</strong>A 到 B 的依赖没有删除。现有 B 可用，所以本次只执行余下两阶段所需的任务。</p>
+</div>
+<div class="rag-step" style="--at:0s">
+<figure class="diagram" id="scheduler-cut-1" title="1 / 3　从 G 提要求"><img src="assets/diagrams/scheduler-cut-1.svg" width="456" height="406" alt="目标 G 等待两个输入。" /></figure>
+<p><strong>从 G 提要求</strong>为 action 准备 G 的缺失分区，先从 join 的输入往回找。</p>
+</div>
+<div class="rag-step" style="--at:5s">
+<figure class="diagram" id="scheduler-cut-2" title="2 / 3　碰到已缓存的 B"><img src="assets/diagrams/scheduler-cut-2.svg" width="456" height="406" alt="B 左支命中，上游用浅色虚线表示跳过。" /></figure>
+<p><strong>碰到已缓存的 B</strong>左支的 B 已经可用，生成它的 A 到 B 不再是本次必做工作。</p>
+</div>
+<div class="rag-step" style="--at:10s">
+<figure class="diagram" id="scheduler-cut-3" title="3 / 3　补另一支"><img src="assets/diagrams/scheduler-cut-3.svg" width="456" height="406" alt="右支经 union 形成 F 同已缓存 B 汇合。" /></figure>
+<p><strong>补另一支</strong>从 C 经 D，与 E 做 union 得 F，再完成 join。图按 RDD 折叠，E 中已有分区也可直接复用。</p>
+</div>
+</div>
+</form>
 
 实际任务选择考虑局部性：优先已有内存分区所在机器，其次 preferredLocations，并采用 delay scheduling。stage 内 iterator 可以把一个元素经过多个转换后再读下一个，避免每一步物化整份中间 RDD；不要求为每个转换创建独立线程。
 
@@ -176,7 +303,7 @@ lineage 保证有办法重算，不保证代价低。长迭代链中的宽依赖
 
 原论文存在**命名不一致**：第 6 页称 persist 的 `RELIABLE` flag，第 8 页称 `REPLICATE` flag。两处实际页面均核对；本文只使用“可靠 checkpoint”的机制概念，不拼造统一历史接口，更不宣称这些是当前 Spark 的调用方式。
 
-第 8 页把自动选择 checkpoint 写作正在研究：scheduler 已知数据大小与首次计算耗时，可据此优化恢复时间，但当前由用户选哪些数据保存。本包没有实现或验证自动策略，也没有将每十轮视为作者给出的通用最优周期。
+第 8 页把自动选择 checkpoint 写作正在研究：scheduler 已知数据大小与首次计算耗时，可据此优化恢复时间，但当前由用户选哪些数据保存。“每十轮”不是论文给出的通用最优周期。
 
 ## 7. 读性能图：究竟省的是哪一笔成本
 
@@ -203,6 +330,37 @@ Figure 9 是单机、256 MB 逻辑回归输入实验，不是前面的百节点�
 Figure 10 使用 54 GB Wikipedia 数据、约 400 万文章、十轮 PageRank。30 台机器时，Hadoop、基本 Spark、控制分区的 Spark 分别约 171、72、23 秒；60 台时约 80、28、14 秒。
 
 30 台的基本内存复用约带来 2.4 倍提升；再控制跨迭代 partitioning，约到 7.4 倍。图没有证明“无 shuffle”，它体现的是避免不必要的重新分区。Pregel-on-Spark 版本每轮多约 4 秒，用于额外结束投票操作。
+
+<form class="rag-reel" id="rank-benchmark" tabindex="-1" aria-labelledby="rank-benchmark-title">
+<div class="rag-toolbar">
+<strong id="rank-benchmark-title">Figure 10 的 7.4 倍，该拿哪两根柱子相除？</strong>
+<button type="reset" class="btn">全图</button>
+<div class="rag-controls">
+<div class="rag-initial"><button type="button" disabled>上一步</button><label class="rag-action rag-start"><input type="radio" name="seek" value="start" />播放</label><label><input type="radio" name="seek" value="hold-1" />下一步</label></div>
+<div class="rag-keys" style="--at:0s"><button type="button" disabled>上一步</button><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-1" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-1" />继续</label><label><input type="radio" name="seek" value="hold-2" />下一步</label></div>
+<div class="rag-keys" style="--at:5s"><label><input type="radio" name="seek" value="hold-1" />上一步</label><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-2" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-2" />继续</label><label><input type="radio" name="seek" value="hold-3" />下一步</label></div>
+<div class="rag-keys" style="--at:10s"><label><input type="radio" name="seek" value="hold-2" />上一步</label><label class="rag-action rag-again"><input type="radio" name="seek" value="again" />重播</label><label class="rag-action rag-repeat"><input type="radio" name="seek" value="repeat" />重播</label><button type="button" disabled>下一步</button></div>
+</div>
+</div>
+<div class="rag-frames">
+<div class="rag-overview">
+<figure class="diagram" id="rank-benchmark-full" title="全图 · 分母必须说清"><img src="assets/diagrams/rank-benchmark.svg" width="456" height="406" alt="同一 30 台实验中三种方案十轮耗时为 171、72、23 秒。" /></figure>
+<p><strong>分母必须说清</strong>相对 Hadoop 是 171 除以 23；若问在基础 Spark 上又快多少，应换成 72 除以 23，约 3.13 倍。</p>
+</div>
+<div class="rag-step" style="--at:0s">
+<figure class="diagram" id="rank-benchmark-1" title="1 / 3　先固定机器数"><img src="assets/diagrams/rank-benchmark-1.svg" width="456" height="406" alt="基线横条 171 秒。" /></figure>
+<p><strong>先固定机器数</strong>同一 54 GB 输入、十轮、30 台机器，Hadoop 的基线约 171 秒。</p>
+</div>
+<div class="rag-step" style="--at:5s">
+<figure class="diagram" id="rank-benchmark-2" title="2 / 3　换成基础 Spark"><img src="assets/diagrams/rank-benchmark-2.svg" width="456" height="406" alt="基础 Spark 横条为 72 秒。" /></figure>
+<p><strong>换成基础 Spark</strong>约 72 秒。相对基线节省了 99 秒，不是每一轮都节省 99 秒。</p>
+</div>
+<div class="rag-step" style="--at:10s">
+<figure class="diagram" id="rank-benchmark-3" title="3 / 3　在 Spark 中控制分区"><img src="assets/diagrams/rank-benchmark-3.svg" width="456" height="406" alt="控制分区的横条为 23 秒。" /></figure>
+<p><strong>在 Spark 中控制分区</strong>约 23 秒，再少 49 秒。图衡量整次运行，不是某个 join 单独的耗时。</p>
+</div>
+</div>
+</form>
 
 ## 8. 故障、内存不足与真实应用的测量边界
 
@@ -250,14 +408,24 @@ Figure 14 的硬件与默认实验不同：100 台 m2.4xlarge，每台 8 核、6
 
 讲义的分桶 shuffle 描述补充了课堂未逐步画完的执行细节：上游按下游分区组织桶，下游取回相应桶；这是一条概念数据路径，不给现代 shuffle 实现补上未经阅读的代码细节。其 spark-shell 操作与输出只作为书面教学例子，数值缩放差异见 §3.3。
 
-FAQ 说明 Spark 对多轮复用很有优势，但单次扫描再聚合若主要受 I/O 限制，RDD 缓存没有天然收益；“更通用”不等于任意作业都必然更快。FAQ 还强调位置元数据、闭包捕获、不可变与确定性重算，不需要为每份中间 RDD运行 Raft。
+FAQ 说明 Spark 对多轮复用很有优势，但单次扫描再聚合若主要受 I/O 限制，RDD 缓存没有天然收益；“更通用”不等于任意作业都必然更快。FAQ 还强调位置元数据、闭包捕获、不可变与确定性重算，不需要为每份中间 RDD 运行 Raft。
 
 FAQ 的能源问题主要讨论硬件、机房与冷却的影响，并给出 FAWN 链接；流式系统、DataFrame、Databricks 用户、Naiad、Piccolo 等外链没有在本任务展开。“RDD somewhat deprecated”是当时材料的描述，不作为当前 API 弃用状态。任务/对象、数据依赖和恢复边界的进一步比较见 [Ray 课程资料](#/c/mit-6.824-2021/lec/update-ray?v=materials)；该专题独立阅读 2021 Ownership 论文，本页不代替它。
+
+## 读图练习：换机器数还能照搬倍数吗？
+
+Figure 10 改为 60 台后，控制分区相对基础 Spark 快多少？能把差额全部记到网络账上吗？
+
+<details><summary>展开推演</summary>
+
+同一列读到 28 秒和 14 秒，倍率是 2。这个对照给出端到端变化，不能拆出网络字节、CPU、调度等待各占多少。把 30 台的 72 秒和 60 台的 14 秒相除，还会混入机器数量的变化。
+
+</details>
 
 ## 引用与来源
 
 - Matei Zaharia、Mosharaf Chowdhury、Tathagata Das 等，**Resilient Distributed Datasets: A Fault-Tolerant Abstraction for In-Memory Cluster Computing**，NSDI 2012；[2021 课表指定 PDF](http://nil.csail.mit.edu/6.824/2021/papers/zaharia-spark.pdf)。课表简称 Spark (2012)，实际 PDF 内部题名如上；不是后续的 Spark 产品综述。
-- PDF 1–14 页全文已读，布局提取文本 1244 行；实际页面核验：第 3 页 Figure 1/Table 1，第 4 页 Figure 2，第 5 页 Figure 3/Table 2/逻辑回归及 PageRank 公式，第 6 页 Table 3/窄依赖定义/RELIABLE，第 7 页 Figure 4–5/调度器失败边界，第 8 页 Figure 6/REPLICATE，第 9 页 Figure 7–8，第 10 页 Figure 9–11，第 11 页 Figure 12–14；第 1 页核对内部题名。原页只在本地来源目录保存，不嵌入公开正文。
+- PDF 1–14 页全文已读，布局提取文本 1244 行；实际页面核验：第 3 页 Figure 1/Table 1，第 4 页 Figure 2，第 5 页 Figure 3/Table 2/逻辑回归及 PageRank 公式，第 6 页 Table 3/窄依赖定义/RELIABLE，第 7 页 Figure 4–5/调度器失败边界，第 8 页 Figure 6/REPLICATE，第 9 页 Figure 7–8，第 10 页 Figure 9–11，第 11 页 Figure 12–14；第 1 页核对内部题名。本页采用中文图解，不复印论文页面。
 - [2021 讲义](http://nil.csail.mit.edu/6.824/2021/notes/l-spark.txt) 219 行，内部标题 6.824 2021 Lecture 16；Last-Modified 为 2021-05-04 20:38:49 GMT，晚于 4 月 29 日课堂。[FAQ](http://nil.csail.mit.edu/6.824/2021/papers/spark-faq.txt) 135 行，标题无年份，Last-Modified 为 2021-04-30 19:05:16 GMT，也晚于课堂。历史路径不保证课堂时点原样内容。
 - PDF Last-Modified 为 2021-01-22 09:21:43 GMT，表示服务器快照修改时间，不是论文发表年份。课程自有文字许可 [CC BY 3.0 US](https://creativecommons.org/licenses/by/3.0/us/)；论文全文译权未确认，因此采用自主精读。
-- 本地原件、逐源哈希、取得时间与实际阅读/定点复核范围见 `sources/p7-lec16/manifest-fragment.json`、`review.txt`。没有运行 Spark、没有核对现代源码，固定 2026 实验提交仍为 `513cac0aef010750fc74688da8a395974a83cf7a`，实验未运行。
+- 梯度小例为自拟；调度图与性能条按论文 Figures 5、10 重绘，数值取自论文，并非重新运行。

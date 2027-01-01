@@ -4,7 +4,11 @@ license: 未确认论文公开全文翻译许可；本页为自主组织的中�
 status: 完整阅读 PDF 1–10 页（印刷页 30–39），正文 §1–§7、致谢与 §8 参考目录；实际查看图 1–4 与表 1–2 所在页面。未运行 VMware、性能测试或课程实验。
 ---
 
-# VMware FT 论文精读：从可重放执行到可用的容错系统
+# VMware FT 论文精读：已经记下所有输入，为什么还不够？
+
+备机收到最后一份请求，此后主机只做确定性计算，发出结果并崩溃。如果日志里没有“主机走到了输出这一步”，备机能否一处理完请求的到达事件就直接切到真实时钟？
+
+翻到 PDF 第 3 页图 2。先遮住从 output operation 发出的那根箭头，想象备机怎样判断可以接触现实世界；再读 §2.2。这个小改动足以让一台完全做好了输入记录的 VM 给出不相容的结果。
 
 ## 1. 论文的贡献不止是“再运行一遍”
 
@@ -20,7 +24,7 @@ status: 完整阅读 PDF 1–10 页（印刷页 30–39），正文 §1–§7、
 
 图 1（PDF 第 2 页）把 OS 和 App 都放在 VM 中，主备间有日志通道，两边都能访问共享磁盘。这里“都能访问”不表示正常运行时两份 VM 都把同一写请求发到共享盘；正常外部输出只由主机发出。
 
-课堂中的主备架构和确定性重放基础已在[中文译稿 26:00–32:00、54:00–74:00](#/c/mit-6.824-2021/lec/lec04?v=draft)展开。下面重点看论文比课堂简图更严格、更具体的部分。
+读图 1 到图 4 时，依次圈出四个位置：外部设备在哪里、什么时刻允许输出、两台机器各自在哪里排队，以及换成各自磁盘后哪一种 I/O 跨越了不同的边界。
 
 ## 2. §2.2：为什么还要记录“输出发生在哪里”
 
@@ -40,7 +44,95 @@ status: 完整阅读 PDF 1–10 页（印刷页 30–39），正文 §1–§7、
 
 因此，论文在**每一个输出操作处建立专用日志项**。主机等待备机收到并确认该项，再发送外部输出。输出日志既是接收进度的证据，也是“必须重放到这里”的边界。
 
-这比课堂“前面的消息都确认再输出”的简写更精确；“前面”必须包含输出关联的记录，而非仅到前一条客户请求。
+即使主机从输入到输出之间没有收到任何事件，“没有事件一直到这里”本身也是备机需要的信息。
+
+假定客户持临时许可请求把 10 加一。输入抵达位置记为 100，程序在 140 检查许可，在 160 回复 11。若在 130 插进定时器中断，许可就会过期，程序会改走拒绝分支。100 到 160 只是自拟的逻辑位置。
+
+<style>
+.rag-reel {margin:1.45em 0; padding:1.2em 0; border-block:1px solid rgb(var(--line)); scroll-margin-top:4.5rem; container-type:inline-size}
+.rag-toolbar {display:flex; align-items:center; flex-wrap:wrap; gap:.65rem; margin-bottom:1rem}
+.rag-toolbar strong {flex:1 1 12rem; text-wrap:balance}
+.rag-toolbar button[type=reset] {min-height:44px}
+.rag-controls,.rag-frames {display:grid; min-width:0}
+.rag-reel .figure-open:focus-visible {outline:2px solid rgb(var(--course)); outline-offset:4px}
+.rag-frames .study-figure > button > span {font-size:13px; line-height:1.5}
+.rag-frames .study-figure > button > span > span:first-child {overflow-wrap:anywhere}
+.rag-reel .rag-frames p {line-height:1.8; text-wrap:pretty}
+.rag-reel .rag-frames figure img {border-radius:10px}
+.rag-frames > div > p {align-self:center}
+.rag-controls > div,.rag-frames > div {grid-area:1/1; display:grid; align-items:center; min-width:0}
+.rag-controls > div {grid-template-columns:repeat(3,1fr); gap:.4rem}
+.rag-controls :is(label,button) {display:grid; place-items:center; position:relative; min-width:4.5rem; min-height:2.75rem; border:1px solid rgb(var(--line-strong)); border-radius:7px; font-size:14px; color:rgb(var(--ink)); font-weight:500}
+.rag-controls label:hover {background:rgb(var(--surface-2))}
+.rag-controls label.rag-action {background:rgb(var(--ink)); color:rgb(var(--bg)); border-color:transparent; font-weight:600}
+.rag-controls label.rag-action:hover {opacity:.88}
+.rag-controls button:disabled {opacity:.45}
+.rag-controls input {position:absolute; inset:0; width:100%; height:100%; margin:0; opacity:0; cursor:pointer}
+.rag-controls label:has(:focus-visible) {outline:2px solid rgb(var(--course)); outline-offset:2px}
+.rag-frames > div {grid-template-columns:54% minmax(0,1fr); gap:1.5rem}
+.reading .rag-frames .study-figure {margin:0}
+.reading .rag-frames .figure-open img {background:none; border:0}
+.rag-frames p strong {display:block; margin-bottom:.55em}
+@container (max-width:31rem) {
+.rag-controls {width:100%}
+.rag-frames > div {grid-template-columns:minmax(0,1fr); gap:.5rem; align-content:start}
+.reading .rag-frames p {margin:.5em 0}
+}
+/* 步进与暂停都定格在指定帧。继续时从这一帧开始，控件、图和解说共用时钟。 */
+.rag-reel :is(.rag-step,.rag-keys),.rag-reel:has(:checked) :is(.rag-overview,.rag-initial) {visibility:hidden}
+.rag-reel:not(:has(:checked)) button[type=reset] {visibility:hidden}
+.rag-reel:has([value^=hold]:checked) .rag-pause,.rag-reel:not(:has([value^=hold]:checked)) .rag-resume,
+.rag-reel:has([value=again]:checked) .rag-again,.rag-reel:not(:has([value=again]:checked)) .rag-repeat {display:none}
+@keyframes rag-run {from,to {visibility:visible}}
+@keyframes rag-again {from,to {visibility:visible}}
+@keyframes rag-still {from,to {visibility:visible}}
+.rag-reel:has([value=again]:checked) {--take:rag-again}
+.rag-reel:has([value^=hold]:checked) {--take:rag-still; --state:paused}
+.rag-reel:has([value$="-2"]:checked) {--from:5s}
+.rag-reel:has([value$="-3"]:checked) {--from:10s}
+.rag-reel:has([value$="-4"]:checked) {--from:15s}
+.rag-reel:has([value$="-5"]:checked) {--from:20s}
+.rag-reel:has([value$="-6"]:checked) {--from:25s}
+.rag-reel:has(:checked) :is(.rag-step,.rag-keys) {animation:var(--take,rag-run) 5s step-end calc(var(--at) - var(--from,0s)) var(--state,running)}
+.rag-reel:has(:checked) :is(.rag-step,.rag-keys):last-child {animation-fill-mode:forwards}
+.rag-reel:has(dialog[open]) :is(.rag-step,.rag-keys) {animation-play-state:paused}
+@media (prefers-reduced-motion:no-preference) {
+.rag-reel:has([value=start]:checked,[value^=run]:checked,[value=again]:checked,[value=repeat]:checked) .rag-frames .rag-step .figure-open img {animation:mit-read-frame 280ms cubic-bezier(.19,1,.22,1) calc(var(--at) - var(--from,0s)) both}
+@keyframes mit-read-frame {from {clip-path:inset(0 0 3% 0);opacity:.75} to {clip-path:inset(0);opacity:1}}
+}
+@media (prefers-reduced-motion:reduce) {.rag-reel .btn {transition:none}}
+</style>
+
+<form class="rag-reel" id="missing-marker" tabindex="-1" aria-labelledby="missing-marker-title">
+<div class="rag-toolbar">
+<strong id="missing-marker-title">为什么一段空白也需要证据？</strong>
+<button type="reset" class="btn">全图</button>
+<div class="rag-controls">
+<div class="rag-initial"><button type="button" disabled>上一步</button><label class="rag-action rag-start"><input type="radio" name="seek" value="start" />播放</label><label><input type="radio" name="seek" value="hold-1" />下一步</label></div>
+<div class="rag-keys" style="--at:0s"><button type="button" disabled>上一步</button><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-1" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-1" />继续</label><label><input type="radio" name="seek" value="hold-2" />下一步</label></div>
+<div class="rag-keys" style="--at:5s"><label><input type="radio" name="seek" value="hold-1" />上一步</label><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-2" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-2" />继续</label><label><input type="radio" name="seek" value="hold-3" />下一步</label></div>
+<div class="rag-keys" style="--at:10s"><label><input type="radio" name="seek" value="hold-2" />上一步</label><label class="rag-action rag-again"><input type="radio" name="seek" value="again" />重播</label><label class="rag-action rag-repeat"><input type="radio" name="seek" value="repeat" />重播</label><button type="button" disabled>下一步</button></div>
+</div>
+</div>
+<div class="rag-frames">
+<div class="rag-overview">
+<figure class="diagram" id="missing-marker-full" title="全图 · 两种接管点。"><img src="assets/diagrams/missing-marker.svg" width="456" height="406" alt="主机执行到一百六十，错误重放在一百三十被新事件带走，正确重放走到边界。" /></figure>
+<p><strong>两种接管点。</strong>第 1 行是已发生的输出；第 2 行刻意删去输出项，第 3 行恢复论文规则。只有最后一行必须沿原执行走到 b。</p>
+</div>
+<div class="rag-step" style="--at:0s">
+<figure class="diagram" id="missing-marker-1" title="1 / 3　主机的历史。"><img src="assets/diagrams/missing-marker-1.svg" width="456" height="406" alt="从位置 a 到 b，P 完成输出。" /></figure>
+<p><strong>主机的历史。</strong>主机从输入到输出没有中断，客户端已看见 11。</p>
+</div>
+<div class="rag-step" style="--at:5s">
+<figure class="diagram" id="missing-marker-2" title="2 / 3　过早放开。"><img src="assets/diagrams/missing-marker-2.svg" width="456" height="406" alt="新中断使错误的备机偏离原路径。" /></figure>
+<p><strong>过早放开。</strong>B 若只知道位置 a，从此自由执行，本机在 130 的定时器可以改写分支。已发送的结果就无法再由这条新历史解释。</p>
+</div>
+<div class="rag-step" style="--at:10s">
+<figure class="diagram" id="missing-marker-3" title="3 / 3　规定重放下界。"><img src="assets/diagrams/missing-marker-3.svg" width="456" height="406" alt="正常备机按已有证据走到 b，保持输出相容。" /></figure>
+<p><strong>规定重放下界。</strong>B 已记录 b。没有经过主机记录的真实中断不能插入该区间；重现到 b 才满足这次输出所需的边界。</p>
+</div>
+</div>
+</form>
 
 ### 2.3 图 2 中，ACK 和执行不是一件事
 
@@ -86,6 +178,39 @@ PDF 第 5 页图 3 展示两侧 hypervisor 各自的 log buffer。主机生成�
 
 论文额外监测真实执行落后，典型小于 100 ms；当落后显著，例如超过一秒，逐步降低主机 CPU 配额。待备机追上，再逐步恢复主机配额。这比等到缓冲彻底撑满才突然卡住更平滑，也限制故障后的追赶时间。
 
+假设备机的日志缓冲只能装 6 条，每轮有 3 条抵达，仅消化 1 条。第一轮先收再消费；后面两轮先消费一条旧记录再收，保证不瞬间越界。不计其他队列，看三轮后还能否保证下一批畅通。
+
+<form class="rag-reel" id="replay-queue" tabindex="-1" aria-labelledby="replay-queue-title">
+<div class="rag-toolbar">
+<strong id="replay-queue-title">ACK 一直回来，为何主机仍会减速？</strong>
+<button type="reset" class="btn">全图</button>
+<div class="rag-controls">
+<div class="rag-initial"><button type="button" disabled>上一步</button><label class="rag-action rag-start"><input type="radio" name="seek" value="start" />播放</label><label><input type="radio" name="seek" value="hold-1" />下一步</label></div>
+<div class="rag-keys" style="--at:0s"><button type="button" disabled>上一步</button><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-1" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-1" />继续</label><label><input type="radio" name="seek" value="hold-2" />下一步</label></div>
+<div class="rag-keys" style="--at:5s"><label><input type="radio" name="seek" value="hold-1" />上一步</label><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-2" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-2" />继续</label><label><input type="radio" name="seek" value="hold-3" />下一步</label></div>
+<div class="rag-keys" style="--at:10s"><label><input type="radio" name="seek" value="hold-2" />上一步</label><label class="rag-action rag-again"><input type="radio" name="seek" value="again" />重播</label><label class="rag-action rag-repeat"><input type="radio" name="seek" value="repeat" />重播</label><button type="button" disabled>下一步</button></div>
+</div>
+</div>
+<div class="rag-frames">
+<div class="rag-overview">
+<figure class="diagram" id="replay-queue-full" title="全图 · 看未消费的序号。"><img src="assets/diagrams/replay-queue.svg" width="456" height="406" alt="三轮后依次积压二、四、六条，最后剩四至九。" /></figure>
+<p><strong>看未消费的序号。</strong>每轮净增 2，三轮后 6 个槽位占满。主机缓冲和网络还可能吸收一点积压，但不能无限吸收。</p>
+</div>
+<div class="rag-step" style="--at:0s">
+<figure class="diagram" id="replay-queue-1" title="1 / 3　收到不等于消化。"><img src="assets/diagrams/replay-queue-1.svg" width="456" height="406" alt="槽中依次存放二、三。" /></figure>
+<p><strong>收到不等于消化。</strong>1、2、3 都可以已确认，客户机只消费了 1；还欠 2、3。</p>
+</div>
+<div class="rag-step" style="--at:5s">
+<figure class="diagram" id="replay-queue-2" title="2 / 3　算一次净增量。"><img src="assets/diagrams/replay-queue-2.svg" width="456" height="406" alt="槽中存放三至六。" /></figure>
+<p><strong>算一次净增量。</strong>取掉 2，再加入 4、5、6，排队的最早一项变成 3。</p>
+</div>
+<div class="rag-step" style="--at:10s">
+<figure class="diagram" id="replay-queue-3" title="3 / 3　再来同样的一轮。"><img src="assets/diagrams/replay-queue-3.svg" width="456" height="406" alt="缓冲区满，最早待执行为四。" /></figure>
+<p><strong>再来同样的一轮。</strong>消费 3 加入三条，六个槽已满。若产生速度不变，向上游施加的背压将持续增长。</p>
+</div>
+</div>
+</form>
+
 ### 3.4 管理操作也会改变系统状态
 
 用户有意关闭主机 VM，不能被备机误认为故障然后立即复活服务；CPU 资源份额变化等操作也需要作用到备机。论文用日志控制项复制这些管理意图。
@@ -114,7 +239,38 @@ VMotion 可以分别迁移主机或备机，但不能把两者迁到同一物理
 
 读路径控制“何时看见新数据”，写路径固定“设备到底取走哪些字节”。即使客户机之后修改原内存，也不会无意改变已经交给设备的写内容。
 
-课程 FAQ 和讲义还用网络输入说明同一原则：先到 FT 私有缓冲，再在两份执行的相同位置使数据可见。课堂没有逐项讲这段，不能把它插入视频时间轴当成现场演示。
+<form class="rag-reel" id="dma-visible" tabindex="-1" aria-labelledby="dma-visible-title">
+<div class="rag-toolbar">
+<strong id="dma-visible-title">设备收到 B 时，客户机还能读到 A 吗？</strong>
+<button type="reset" class="btn">全图</button>
+<div class="rag-controls">
+<div class="rag-initial"><button type="button" disabled>上一步</button><label class="rag-action rag-start"><input type="radio" name="seek" value="start" />播放</label><label><input type="radio" name="seek" value="hold-1" />下一步</label></div>
+<div class="rag-keys" style="--at:0s"><button type="button" disabled>上一步</button><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-1" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-1" />继续</label><label><input type="radio" name="seek" value="hold-2" />下一步</label></div>
+<div class="rag-keys" style="--at:5s"><label><input type="radio" name="seek" value="hold-1" />上一步</label><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-2" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-2" />继续</label><label><input type="radio" name="seek" value="hold-3" />下一步</label></div>
+<div class="rag-keys" style="--at:10s"><label><input type="radio" name="seek" value="hold-2" />上一步</label><label class="rag-action rag-again"><input type="radio" name="seek" value="again" />重播</label><label class="rag-action rag-repeat"><input type="radio" name="seek" value="repeat" />重播</label><button type="button" disabled>下一步</button></div>
+</div>
+</div>
+<div class="rag-frames">
+<div class="rag-overview">
+<figure class="diagram" id="dma-visible-full" title="全图 · 设备时间与客户机时间。"><img src="assets/diagrams/dma-visible.svg" width="456" height="406" alt="新字节先停留在私有缓冲，到规定位置后两边才看见新字节。" /></figure>
+<p><strong>设备时间与客户机时间。</strong>图只画一次成功磁盘读。B 作为字节值，与通常用 B 表示备机无关。下方是客户程序真正能访问的地址。</p>
+</div>
+<div class="rag-step" style="--at:0s">
+<figure class="diagram" id="dma-visible-1" title="1 / 3　先到主机。"><img src="assets/diagrams/dma-visible-1.svg" width="456" height="406" alt="主机私有缓冲有 B，客户机内存保留 A。" /></figure>
+<p><strong>先到主机。</strong>设备把新字节写入临时空间，运行中的客户机仍只能读旧值。</p>
+</div>
+<div class="rag-step" style="--at:5s">
+<figure class="diagram" id="dma-visible-2" title="2 / 3　再送备机。"><img src="assets/diagrams/dma-visible-2.svg" width="456" height="406" alt="双方各自私有缓冲持有 B，用户可见仍为 A。" /></figure>
+<p><strong>再送备机。</strong>经日志提供数据和交付位置。此处画的是两边分别进入交付点前的状态，不要求它们互相等到同一时刻。</p>
+</div>
+<div class="rag-step" style="--at:10s">
+<figure class="diagram" id="dma-visible-3" title="3 / 3　受控复制。"><img src="assets/diagrams/dma-visible-3.svg" width="456" height="406" alt="同一指令位置以后，两台客户机均看到 B。" /></figure>
+<p><strong>受控复制。</strong>在对应的完成事件处暂停相关客户机、复制，再恢复执行。客户机不观察中间复制过程。</p>
+</div>
+</div>
+</form>
+
+课程 FAQ 和讲义还用网络输入说明同一原则：先到 FT 私有缓冲，再在两份执行的相同位置使数据可见。关键不是两个物理设备同时完成 DMA，而是两个客户机从相同的逻辑位置起看见相同的数据。
 
 ### 4.3 为什么接管时可以重发某些 I/O
 
@@ -137,7 +293,7 @@ FT 禁用或重构这类路径：使客户机陷入 hypervisor，在可记录的
 - **合并事件**：一次陷入处理多个发送包，一次中断通知一组接收包；某些场景可在接收路径顺便发送，减少额外陷入。
 - **缩短日志确认关键路径**：用 TCP 栈的延迟执行回调处理日志及 ACK，减少线程上下文切换；输出项入队后尽快触发日志 flush。
 
-这里也校正最后一段课堂问题的前提：§2.3 的 UDP 指心跳；日志通道的实现讨论明确涉及 TCP。不能因为两者都帮助检测故障，就认为它们是同一种通信机制。
+辨认传输协议时要分开看：§2.3 的 UDP 指心跳；日志通道的实现讨论明确涉及 TCP。不能因为两者都帮助检测故障，就认为它们是同一种通信机制。
 
 ## 6. §4：换一种存储布局，哪些规则也要跟着换
 
@@ -160,6 +316,37 @@ FT 禁用或重构这类路径：使客户机陷入 hypervisor，在可记录的
 1. 备机读得慢，到应交付完成事件的位置却没拿到数据，只能等。
 2. 主机读成功、备机读失败，备机必须设法得到相同数据；反过来，主机读失败后留下的内存结果也不能由备机一次成功读随意替代。
 3. 使用共享盘时，主机先读某块、很快又覆盖该块，若备机晚读，就会读到新版本。主机的覆盖必须等备机完成对应旧读。
+
+<form class="rag-reel" id="shared-disk" tabindex="-1" aria-labelledby="shared-disk-title">
+<div class="rag-toolbar">
+<strong id="shared-disk-title">共享同一块盘，为何两台还会读出不同内容？</strong>
+<button type="reset" class="btn">全图</button>
+<div class="rag-controls">
+<div class="rag-initial"><button type="button" disabled>上一步</button><label class="rag-action rag-start"><input type="radio" name="seek" value="start" />播放</label><label><input type="radio" name="seek" value="hold-1" />下一步</label></div>
+<div class="rag-keys" style="--at:0s"><button type="button" disabled>上一步</button><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-1" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-1" />继续</label><label><input type="radio" name="seek" value="hold-2" />下一步</label></div>
+<div class="rag-keys" style="--at:5s"><label><input type="radio" name="seek" value="hold-1" />上一步</label><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-2" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-2" />继续</label><label><input type="radio" name="seek" value="hold-3" />下一步</label></div>
+<div class="rag-keys" style="--at:10s"><label><input type="radio" name="seek" value="hold-2" />上一步</label><label class="rag-action rag-again"><input type="radio" name="seek" value="again" />重播</label><label class="rag-action rag-repeat"><input type="radio" name="seek" value="repeat" />重播</label><button type="button" disabled>下一步</button></div>
+</div>
+</div>
+<div class="rag-frames">
+<div class="rag-overview">
+<figure class="diagram" id="shared-disk-full" title="全图 · 故意删掉等待。"><img src="assets/diagrams/shared-disk.svg" width="456" height="406" alt="主机读取 A 后覆盖为 B，滞后备机读到 B。" /></figure>
+<p><strong>故意删掉等待。</strong>假定采用备机独立读盘的变体。紫色请求对应蓝色那笔旧读，不是来查最新值。</p>
+</div>
+<div class="rag-step" style="--at:0s">
+<figure class="diagram" id="shared-disk-1" title="1 / 3　主机先读。"><img src="assets/diagrams/shared-disk-1.svg" width="456" height="406" alt="同一磁盘位置最初返回 A。" /></figure>
+<p><strong>主机先读。</strong>当前块保存 A。客户机接下来的运算可以依赖这个旧值。</p>
+</div>
+<div class="rag-step" style="--at:5s">
+<figure class="diagram" id="shared-disk-2" title="2 / 3　主机写得更快。"><img src="assets/diagrams/shared-disk-2.svg" width="456" height="406" alt="磁盘块已经变为 B。" /></figure>
+<p><strong>主机写得更快。</strong>先不等备机，直接把同一块改成新值 B。设备本身完全没有出错。</p>
+</div>
+<div class="rag-step" style="--at:10s">
+<figure class="diagram" id="shared-disk-3" title="3 / 3　错误来自时刻。"><img src="assets/diagrams/shared-disk-3.svg" width="456" height="406" alt="两个读之间有一笔覆盖，使第二个读者得不到重放所需的旧字节。" /></figure>
+<p><strong>错误来自时刻。</strong>备机得到当前正确内容 B，却不是该重放的 A。默认方案传送 A；若让备机自己读，主机就得推迟冲突覆盖。</p>
+</div>
+</div>
+</form>
 
 于是“少传数据”换来额外 I/O、依赖追踪和等待。作者测量 Oracle Swingbench 的日志带宽从 12 降到 3 Mbit/s，吞吐约低 4%；MS-SQL DVD Store 从 18 降到 8 Mbit/s，吞吐约低 1%。这些是权衡，而不是一种优化同时在所有维度获胜。
 
@@ -193,7 +380,38 @@ SPECJbb2005 偏 CPU 与内存，外部 I/O 少；普通确定性计算不需要�
 | 接收，10 Gb | 940 | 860 | 990 |
 | 发送，10 Gb | 940 | 935 | 60 |
 
-单位均为 Mbit/s；已查看 PDF 第 8 页表 2，并对照第 9 页说明。1 Gb 接收吞吐下降约 35.7%，发送约 9.0%，因此课堂的“约三成”不能泛用于整张表。
+单位均为 Mbit/s；已查看 PDF 第 8 页表 2，并对照第 9 页说明。1 Gb 接收吞吐下降约 35.7%，发送约 9.0%，不能用一种方向的降幅概括整张表。
+
+<form class="rag-reel" id="ft-throughput" tabindex="-1" aria-labelledby="ft-throughput-title">
+<div class="rag-toolbar">
+<strong id="ft-throughput-title">日志链路和客户端链路在搬同样的字节吗？</strong>
+<button type="reset" class="btn">全图</button>
+<div class="rag-controls">
+<div class="rag-initial"><button type="button" disabled>上一步</button><label class="rag-action rag-start"><input type="radio" name="seek" value="start" />播放</label><label><input type="radio" name="seek" value="hold-1" />下一步</label></div>
+<div class="rag-keys" style="--at:0s"><button type="button" disabled>上一步</button><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-1" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-1" />继续</label><label><input type="radio" name="seek" value="hold-2" />下一步</label></div>
+<div class="rag-keys" style="--at:5s"><label><input type="radio" name="seek" value="hold-1" />上一步</label><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-2" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-2" />继续</label><label><input type="radio" name="seek" value="hold-3" />下一步</label></div>
+<div class="rag-keys" style="--at:10s"><label><input type="radio" name="seek" value="hold-2" />上一步</label><label class="rag-action rag-again"><input type="radio" name="seek" value="again" />重播</label><label class="rag-action rag-repeat"><input type="radio" name="seek" value="repeat" />重播</label><button type="button" disabled>下一步</button></div>
+</div>
+</div>
+<div class="rag-frames">
+<div class="rag-overview">
+<figure class="diagram" id="ft-throughput-full" title="全图 · 按方向配对。"><img src="assets/diagrams/ft-throughput.svg" width="456" height="406" alt="四项开启 FT 后吞吐为 604、855、860、935，日志流量为 730、42、990、60。" /></figure>
+<p><strong>按方向配对。</strong>按论文表 2 数据另绘。蓝色表示客户业务吞吐，紫色表示主备间日志流量；条长为同一量纲，各自使用不同链路。</p>
+</div>
+<div class="rag-step" style="--at:0s">
+<figure class="diagram" id="ft-throughput-1" title="1 / 3　日志链路 1 Gb，接收。"><img src="assets/diagrams/ft-throughput-1.svg" width="456" height="406" alt="接收的业务吞吐 604，日志 730。" /></figure>
+<p><strong>日志链路 1 Gb，接收。</strong>下降量为 940 减 604，即 336 Mbit/s，占 940 的 35.7%。</p>
+</div>
+<div class="rag-step" style="--at:5s">
+<figure class="diagram" id="ft-throughput-2" title="2 / 3　换成发送。"><img src="assets/diagrams/ft-throughput-2.svg" width="456" height="406" alt="发送业务吞吐 855，日志仅 42。" /></figure>
+<p><strong>换成发送。</strong>业务吞吐更高，日志反而少很多。备机自己也能生成发送内容，不用把全部结果抄过去。</p>
+</div>
+<div class="rag-step" style="--at:10s">
+<figure class="diagram" id="ft-throughput-3" title="3 / 3　升级主备链路后再比。"><img src="assets/diagrams/ft-throughput-3.svg" width="456" height="406" alt="主备链路为十 Gb 时，接收 860，发送 935。" /></figure>
+<p><strong>升级主备链路后再比。</strong>接收比原来多 256，发送多 80。接收时日志达到 990；外部客户机网络仍然是原来的速率。</p>
+</div>
+</div>
+</form>
 
 接收侧必须把外来的包内容送给备机，高输入率会直接推高日志流量。发送侧的数据大多可以由备机相同执行重建，不需要把全部输出 payload 再记一遍，但中断和输出边界仍要记录，输出还必须等确认。
 
@@ -221,18 +439,41 @@ SPECJbb2005 偏 CPU 与内存，外部 I/O 少；普通确定性计算不需要�
 
 ## 9. 读完后怎样检查自己真的理解了论文
 
-尝试只凭协议回答三道题，再回到对应章节核对：
+### 删掉输出项，能用每隔 100 条指令记录一次位置来补救吗？
 
-1. **删掉输出专用日志项，但所有输入都复制了，还缺什么？** 缺少必须重放到输出边界的承诺，见 §2.2。
-2. **让备机也直接读共享盘，为什么主机一次后续写可能要等它？** 备机需要的是主机先前读到的版本，不是读取时的最新版本，见 §6.2。
-3. **把 CPU 型工作负载换成高速网络接收，日志为什么突然变大？** 前者主要重算确定性步骤，后者必须复制外来字节，见 §7。
+<details><summary>展开推理</summary>
 
-这三题分别对应正确性、设备状态和性能，答案不能只用“主备同步”四个字代替。
+若仍在输出后立刻发送，不能。下一个定期标记到达前仍有空窗。若改为等到覆盖该输出、已经被确认的后续重放边界才放行，还需证明备机必会消费到该点，且等待不破坏推进；额外延迟也可能很大。论文选择直接记录输出操作，见 §2.2。
+
+</details>
+
+### 让备机直接读共享盘，主机为什么可能反而要等？
+
+<details><summary>展开推理</summary>
+
+主机的下一笔覆盖不能抹掉备机仍需读取的旧版本。省去给备机发送数据的流量，却增加了主机的依赖与等待，见 §6.2。
+
+</details>
+
+### 高速收包为什么比 CPU 计算更容易撑满日志链路？
+
+<details><summary>展开推理</summary>
+
+普通指令可在备机本地重算，外来的字节却要传输。表 2 中 1 Gb 接收测试仅 604 Mbit/s 业务吞吐，就伴随 730 Mbit/s 的日志带宽。应用吞吐和日志还含不同开销，不能直接相减认定某一项精确成本。
+
+</details>
+
+### 迁移：故障后发现一笔块写只有开始记录，另一笔已有完成记录，要把两笔都重发吗？
+
+<details><summary>展开推理</summary>
+
+不必。按 FAQ，缺少完成事件的前一笔才待处理。重新发它仍依赖同地址、同内容且没有改变语义的冲突交错。把对象换成银行转账，就不能拿块写的幂等性为它作担保。
+
+</details>
 
 ## 引用与来源
 
 - Daniel J. Scales、Mike Nelson、Ganesh Venkitachalam（VMware），[*The Design of a Practical System for Fault-Tolerant Virtual Machines*](http://nil.csail.mit.edu/6.824/2021/papers/vm-ft.pdf)。本页章节号前的 §2.2、§3.4 等为明确标出的论文定位；正文其他“见 §…”按本页编号解释。完整读取 PDF 第 1–10 页，印刷页 30–39；参考目录已读，但所列外部文献未逐篇读取。
-- 图像核对：图 1 在 PDF 第 2 页、图 2 在第 3 页、图 3 在第 5 页、图 4 在第 7 页；表 1–2 在第 8 页，并查看第 9 页解释。图像仅保存于本地 `sources/p3-lec04/paper-page-*.png` 供核对，页面不转载论文图。
+- 图像核对：图 1 在 PDF 第 2 页、图 2 在第 3 页、图 3 在第 5 页、图 4 在第 7 页；表 1–2 在第 8 页，并查看第 9 页解释。本页教学用位置、字节和缓冲容量不代表真实运行参数；表 2 的图解按原文数字另绘。
 - MIT 6.824 Spring 2021 [VMware FT FAQ](http://nil.csail.mit.edu/6.824/2021/papers/vm-ft-faq.txt)全文，以及 [讲义](http://nil.csail.mit.edu/6.824/2021/notes/l-vm-ft.txt)全文。FAQ 的随机性、bounce buffer、仲裁、待完成 I/O 和信任模型用于交叉核对；FAQ 对作者怎样确保捕获全部非确定性的回答本身是推测，不当作论文给出的验证证明。
-- PDF 初次 `pdftotext -layout` 提取出现重叠重复文字；改用 PyMuPDF 提取后完整阅读，并实际渲染上述页面核对。原始 PDF、两种提取文本与响应头均保留。来源时间、Last-Modified、SHA-256 见 `sources/p3-lec04/manifest-fragment.json`，审阅记录见 `review.txt`。
 - 未确认论文可公开全文中译的授权，因此本页采用自主精读与有限数据摘录；课程网站的 CC 许可不自动延伸到外链论文。所有性能数字来自论文，未执行 VMware 或课程实验。

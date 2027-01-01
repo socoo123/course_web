@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 456 406" width="456" height="406" role="img" aria-labelledby="name detail">
+<title id="name">全图 · 只算一条空载路径</title><desc id="detail">头处理 50 毫秒，中、尾各 20，四条消息共 4；查询共 7。</desc>
+<rect width="456" height="406" fill="#ffffff"/>
+<g font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',sans-serif" style="font-variant-numeric:tabular-nums">
+<text x="18" y="33.48" font-size="22" font-weight="680" fill="#172f47" text-anchor="start">三副本链的无排队开销</text>
+<text x="438" y="31.78" font-size="17" font-weight="550" fill="#4c6379" text-anchor="end">毫秒</text>
+<path d="M18 49L438 49" fill="none" stroke="#c8d6e3" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="22" y="89.8" font-size="20" font-weight="600" fill="#172f47" text-anchor="start">写：各节点处理时间</text>
+<rect x="22" y="106" width="220" height="48" rx="1" fill="#e2efff" stroke="#245794" stroke-width="1.6"/>
+<text x="132" y="136.46" font-size="19" font-weight="600" fill="#245794" text-anchor="middle">头 50</text>
+<rect x="242" y="106" width="88" height="48" rx="1" fill="#efeaff" stroke="#5943a3" stroke-width="1.6"/>
+<text x="286" y="136.46" font-size="19" font-weight="600" fill="#5943a3" text-anchor="middle">中 20</text>
+<rect x="330" y="106" width="88" height="48" rx="1" fill="#def5ec" stroke="#067264" stroke-width="1.6"/>
+<text x="374" y="136.46" font-size="19" font-weight="600" fill="#067264" text-anchor="middle">尾 20</text>
+<text x="226" y="189.46" font-size="19" font-weight="600" fill="#a34c0b" text-anchor="middle">加上请求、转发两次、回复：4 × 1</text>
+<text x="228" y="227.82" font-size="23" font-weight="600" fill="#172f47" text-anchor="middle">50 + 20 + 20 + 4 = 94</text>
+<path d="M22 249L434 249" fill="none" stroke="#c8d6e3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="22" y="285.46" font-size="19" font-weight="600" fill="#172f47" text-anchor="start">读：只经尾部</text>
+<rect x="176" y="261" width="69" height="39" rx="7" fill="#ffeed7" stroke="#a34c0b" stroke-width="1.5"/>
+<text x="210.5" y="286.62" font-size="18" font-weight="650" fill="#a34c0b" text-anchor="middle">去 1</text>
+<rect x="255" y="261" width="91" height="39" rx="7" fill="#def5ec" stroke="#067264" stroke-width="1.5"/>
+<text x="300.5" y="286.62" font-size="18" font-weight="650" fill="#067264" text-anchor="middle">处理 5</text>
+<rect x="356" y="261" width="77" height="39" rx="7" fill="#ffeed7" stroke="#a34c0b" stroke-width="1.5"/>
+<text x="394.5" y="286.62" font-size="18" font-weight="650" fill="#a34c0b" text-anchor="middle">回 1</text>
+<text x="228" y="331.46" font-size="19" font-weight="600" fill="#172f47" text-anchor="middle">1 + 5 + 1 = 7</text>
+<rect x="16" y="348" width="424" height="45" rx="7" fill="#e2efff" stroke="#245794" stroke-width="1.5"/>
+<text x="228" y="377.3" font-size="20" font-weight="650" fill="#245794" text-anchor="middle">写 94 ms，读 7 ms；不是吞吐量</text>
+</g>
+</svg>

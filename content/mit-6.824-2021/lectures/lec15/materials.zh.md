@@ -1,10 +1,14 @@
 ---
 source: Aleksandar Dragojević 等，No compromises: distributed transactions with consistency, availability, and performance，SOSP 2015；MIT 6.824 Spring 2021 指定论文、讲义及 FAQ
 license: 论文全文翻译授权未确认；本文为自主中文精读，不是逐段全译，不转载论文图像。课程自有讲义／FAQ 的 CC BY 3.0 US 不自动授予论文再利用权。
-status: 论文 PDF 1–17 页全文（印刷页 54–70），摘要、§1–8、致谢及 40 项文献表全部阅读；实际查看全部 Figures 1–16、Tables 1–2 及关键公式页面。讲义 331 行、FAQ 266 行全文已读。未读文献表外链全文，未运行 FaRM 或基准。
+status: 依据 SOSP 2015 论文 PDF 1–17 页（印刷页 54–70）、2021 讲义与 FAQ。覆盖 16 图与 2 表；未读文献表外链全文。下文协议图为自绘示例，测量只引用原论文。
 ---
 
-# FaRM 论文精读：把省下的前台工作补进恢复协议
+# FaRM 论文精读：网卡说写完了，服务器还没看见怎么办？
+
+备机 CPU 一直没机会运行，网卡却已经替它确认了写入。这条记录能不能支持事务成功？重配置一来，旧日志又能不能直接删掉？
+
+从 Table 1 拿一条 `COMMIT-BACKUP` 走完全程：§4 解释它为什么能只靠硬件应答，§5 解释为什么换主后不能当它没来过。最后看 §6，把客户端重新得到服务的时刻和备机真正补完数据的时刻分别圈出来。
 
 ## 1. 编程契约和系统组织
 
@@ -32,7 +36,7 @@ FAQ 把潜在危险解释得更宽，提到大对象撕裂；但它后面又说�
 
 ### 1.2 单对象优化与一般只读事务
 
-API 单列 lock-free reads，是经过优化的**单对象只读事务**。它与读取多个对象后统一验证的一般只读事务不同。这是第二录像 14:00–18:00 现场疑问的重要补充，不能由“单对象读有优化”推出任意多对象查询都省掉验证。
+API 单列 lock-free reads，是经过优化的**单对象只读事务**。它与读取多个对象后统一验证的一般只读事务不同。不能由“单对象读有优化”推出任意多对象查询都省掉验证。
 
 ### 1.3 region、配置与局部性
 
@@ -52,7 +56,7 @@ i 是单调递增的 64 位配置号，S 是成员集合，F 将机器映射到�
 
 ## 2. 硬件契约怎样改变瓶颈
 
-**§2，PDF 2–3 页／印刷页 55–56，Figures 1–2。课堂直觉见第一录像 10:00–43:00。**
+**§2，PDF 2–3 页／印刷页 55–56，Figures 1–2。**
 
 ### 2.1 非易失性是一套供电、保存与复制假设
 
@@ -70,9 +74,9 @@ FAQ 把这个数字写成一次操作约 `1/18 µs`，混淆了并发吞吐与�
 
 论文的演进脉络同样重要：早期 20 机 RoCE 实验受 NIC 消息率限制；90 机双 NIC 环境把这个限制推开后，CPU 成为主要瓶颈，one-sided 省 CPU 的收益更突出。不能把提升全部归结成链路带宽变大。
 
-## 3. 正常提交中课堂简图之外的细节
+## 3. 正常提交：哪些消息只需要硬件应答
 
-**§4，PDF 4–6 页／印刷页 57–59，Figure 4、Tables 1–2。五步课堂过程见第一录像 44:00–69:00。**
+**§4，PDF 4–6 页／印刷页 57–59，Figure 4、Tables 1–2。**
 
 ### 3.1 日志的内容是恢复协议的输入
 
@@ -104,13 +108,103 @@ LOCK 不只含一个对象的新值。Table 1 明确包括事务 ID、**事务�
 
 每条环形日志只有对应 coordinator 写入，所以预留是本地计算。写出某记录后释放相应预留；截断若附带发送也释放其预留。日志真的满了，就用保留给显式 TRUNCATE 的空间推进回收，避免“没有空间写截断，因此永远无法释放空间”的活锁式困境。
 
+<style>
+.reading .katex-display {max-width:100%; overflow-x:auto; padding-block:.2em}
+.reading .katex-display > .katex {width:max-content; min-width:100%}
+.rag-reel {margin:1.45em 0; padding:1.2em 0; border-block:1px solid rgb(var(--line)); scroll-margin-top:4.5rem; container-type:inline-size}
+.rag-toolbar {display:flex; align-items:center; flex-wrap:wrap; gap:.65rem; margin-bottom:1rem}
+.rag-toolbar strong {flex:1 1 12rem; text-wrap:balance}
+.rag-toolbar button[type=reset] {min-height:44px}
+.rag-controls,.rag-frames {display:grid; min-width:0}
+.rag-reel .figure-open:focus-visible {outline:2px solid rgb(var(--course)); outline-offset:4px}
+.rag-frames .study-figure > button > span {font-size:13px; line-height:1.5}
+.rag-frames .study-figure > button > span > span:first-child {overflow-wrap:anywhere}
+.rag-reel .rag-frames p {line-height:1.8; text-wrap:pretty}
+.rag-reel .rag-frames figure img {border-radius:10px}
+.rag-frames > div > p {align-self:center}
+.rag-controls > div,.rag-frames > div {grid-area:1/1; display:grid; align-items:center; min-width:0}
+.rag-controls > div {grid-template-columns:repeat(3,1fr); gap:.4rem}
+.rag-controls :is(label,button) {display:grid; place-items:center; position:relative; min-width:4.5rem; min-height:2.75rem; border:1px solid rgb(var(--line-strong)); border-radius:7px; font-size:14px; color:rgb(var(--ink)); font-weight:500}
+.rag-controls label:hover {background:rgb(var(--surface-2))}
+.rag-controls label.rag-action {background:rgb(var(--ink)); color:rgb(var(--bg)); border-color:transparent; font-weight:600}
+.rag-controls label.rag-action:hover {opacity:.88}
+.rag-controls button:disabled {opacity:.45}
+.rag-controls input {position:absolute; inset:0; width:100%; height:100%; margin:0; opacity:0; cursor:pointer}
+.rag-controls label:has(:focus-visible) {outline:2px solid rgb(var(--course)); outline-offset:2px}
+.rag-frames > div {grid-template-columns:54% minmax(0,1fr); gap:1.5rem}
+.reading .rag-frames .study-figure {margin:0}
+.reading .rag-frames .figure-open img {background:none; border:0}
+.rag-frames p strong {display:block; margin-bottom:.55em}
+@container (max-width:31rem) {
+.rag-controls {width:100%}
+.rag-frames > div {grid-template-columns:minmax(0,1fr); gap:.5rem; align-content:start}
+.reading .rag-frames p {margin:.5em 0}
+}
+/* 步进与暂停都定格在指定帧。继续时从这一帧开始，控件、图和解说共用时钟。 */
+.rag-reel :is(.rag-step,.rag-keys),.rag-reel:has(:checked) :is(.rag-overview,.rag-initial) {visibility:hidden}
+.rag-reel:not(:has(:checked)) button[type=reset] {visibility:hidden}
+.rag-reel:has([value^=hold]:checked) .rag-pause,.rag-reel:not(:has([value^=hold]:checked)) .rag-resume,
+.rag-reel:has([value=again]:checked) .rag-again,.rag-reel:not(:has([value=again]:checked)) .rag-repeat {display:none}
+@keyframes rag-run {from,to {visibility:visible}}
+@keyframes rag-again {from,to {visibility:visible}}
+@keyframes rag-still {from,to {visibility:visible}}
+.rag-reel:has([value=again]:checked) {--take:rag-again}
+.rag-reel:has([value^=hold]:checked) {--take:rag-still; --state:paused}
+.rag-reel:has([value$="-2"]:checked) {--from:5s}
+.rag-reel:has([value$="-3"]:checked) {--from:10s}
+.rag-reel:has([value$="-4"]:checked) {--from:15s}
+.rag-reel:has([value$="-5"]:checked) {--from:20s}
+.rag-reel:has([value$="-6"]:checked) {--from:25s}
+.rag-reel:has(:checked) :is(.rag-step,.rag-keys) {animation:var(--take,rag-run) 5s step-end calc(var(--at) - var(--from,0s)) var(--state,running)}
+.rag-reel:has(:checked) :is(.rag-step,.rag-keys):last-child {animation-fill-mode:forwards}
+.rag-reel:has(dialog[open]) :is(.rag-step,.rag-keys) {animation-play-state:paused}
+@media (prefers-reduced-motion:no-preference) {
+.rag-reel:has([value=start]:checked,[value^=run]:checked,[value=again]:checked,[value=repeat]:checked) .rag-frames .rag-step .figure-open img {animation:mit-read-frame 280ms cubic-bezier(.19,1,.22,1) calc(var(--at) - var(--from,0s)) both}
+@keyframes mit-read-frame {from {clip-path:inset(0 0 3% 0);opacity:.75} to {clip-path:inset(0);opacity:1}}
+}
+@media (prefers-reduced-motion:reduce) {.rag-reel .btn {transition:none}}
+</style>
+
+<form class="rag-reel" id="reserve-log" tabindex="-1" aria-labelledby="reserve-log-title">
+<div class="rag-toolbar">
+<strong id="reserve-log-title">最后一个空位，为什么不能全给更新用？</strong>
+<button type="reset" class="btn">全图</button>
+<div class="rag-controls">
+<div class="rag-initial"><button type="button" disabled>上一步</button><label class="rag-action rag-start"><input type="radio" name="seek" value="start" />播放</label><label><input type="radio" name="seek" value="hold-1" />下一步</label></div>
+<div class="rag-keys" style="--at:0s"><button type="button" disabled>上一步</button><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-1" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-1" />继续</label><label><input type="radio" name="seek" value="hold-2" />下一步</label></div>
+<div class="rag-keys" style="--at:5s"><label><input type="radio" name="seek" value="hold-1" />上一步</label><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-2" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-2" />继续</label><label><input type="radio" name="seek" value="hold-3" />下一步</label></div>
+<div class="rag-keys" style="--at:10s"><label><input type="radio" name="seek" value="hold-2" />上一步</label><label class="rag-action rag-again"><input type="radio" name="seek" value="again" />重播</label><label class="rag-action rag-repeat"><input type="radio" name="seek" value="repeat" />重播</label><button type="button" disabled>下一步</button></div>
+</div>
+</div>
+<div class="rag-frames">
+<div class="rag-overview">
+<figure class="diagram" id="reserve-log-full" title="全图 · 截断记录也得有地方写"><img src="assets/diagrams/reserve-log.svg" width="456" height="406" alt="第六格留给显式截断，普通空间满后仍能通知接收者释放头部。" /></figure>
+<p><strong>截断记录也得有地方写</strong>把环形日志展开，假定每格是一条等长记录的容量。图只示意预留动机，真实容量按所需记录计算，并非固定留一格。</p>
+</div>
+<div class="rag-step" style="--at:0s">
+<figure class="diagram" id="reserve-log-1" title="1 / 3　先在发送端算空间"><img src="assets/diagrams/reserve-log-1.svg" width="456" height="406" alt="六格中四格已占，一格普通空间，一格预留。" /></figure>
+<p><strong>先在发送端算空间</strong>这条队列只有一个追加者。协调者按整套协议要写的内容计账，包括未来的截断记录。</p>
+</div>
+<div class="rag-step" style="--at:5s">
+<figure class="diagram" id="reserve-log-2" title="2 / 3　普通空间满了"><img src="assets/diagrams/reserve-log-2.svg" width="456" height="406" alt="第五格也已经用掉，仍有橙色预留格。" /></figure>
+<p><strong>普通空间满了</strong>若迟迟没有可以捎带截断信息的新记录，不能一边等空间，一边又把释放空间的消息堵住。</p>
+</div>
+<div class="rag-step" style="--at:10s">
+<figure class="diagram" id="reserve-log-3" title="3 / 3　显式发送截断"><img src="assets/diagrams/reserve-log-3.svg" width="456" height="406" alt="第六格用于截断，虚线回到队列头。" /></figure>
+<p><strong>显式发送截断</strong>等正常截断条件满足，用预留容量写显式截断记录；接收方处理并通知后，旧空间才能复用。</p>
+</div>
+</div>
+</form>
+
 ### 3.5 论文的通信账怎样理解
 
 论文在简化比较模型中，把复制版传统 2PC 的消息数写成 $4P(2f+1)$；FaRM 提交阶段为
 
 $$
-P_w(f+3)\text{ 次 one-sided RDMA write},\qquad
-P_r\text{ 次 one-sided RDMA read}.
+\begin{aligned}
+\text{单边 RDMA 写次数}&=P_w(f+3),\\
+\text{单边 RDMA 读次数}&=P_r.
+\end{aligned}
 $$
 
 $P_w$ 是写对象 primary 所在机器数，$P_r$ 是远端只读对象数；这些量不是同一种“参与者数”。前者覆盖写侧锁请求／回复、备份及提交，后者是只读验证，且还要考虑本地访存和批量验证优化。不能把公式当作任意实现的逐包精确计数，更不能用它替代完整延迟测量。
@@ -121,9 +215,9 @@ $P_w$ 是写对象 primary 所在机器数，$P_r$ 是远端只读对象数；�
 
 ### 4.1 f+1 份数据没有取消共识和多数条件
 
-数据持久性要求每对象至多 f 份副本失去内容。可用性还要求某个互联分区包含足够多集群机器、能够联系 ZooKeeper 多数，并且**每个对象至少一份副本存活**。时钟漂移有界用于安全性，消息延迟最终有界用于进展。
+数据持久性要求每对象至多 f 份副本失去内容。可用性还要求某个互联分区包含集群机器的严格多数、能够联系 ZooKeeper 多数，并且**每个对象至少一份副本存活**。时钟漂移有界用于安全性，消息延迟最终有界用于进展。
 
-FaRM 将共识放在配置层，正常数据更新使用 primary-backup；它不是用两份副本重新证明了普通多数共识只需两节点。与 P3 的复制问题相同：谁有权服务、如何隔离旧权威、恢复采用哪些状态，都仍要回答。
+FaRM 将共识放在配置层，正常数据更新使用 primary-backup；它不是用两份副本重新证明了普通多数共识只需两节点。仍要问：谁有权服务、如何隔离旧权威、恢复采用哪些状态？
 
 ### 4.2 为什么租约线程反而使用中断
 
@@ -144,6 +238,37 @@ CM 与各机器双向持有租约，三次交互同时更新两个方向的承�
 
 precise membership 的办法是：允许新配置修改对象前，新配置**全部成员**先同意成员集合。发起者不再向被移除机器发请求，并忽略来自这些机器的旧读响应及写 ACK。
 
+<form class="rag-reel" id="reject-late-read" tabindex="-1" aria-labelledby="reject-late-read-title">
+<div class="rag-toolbar">
+<strong id="reject-late-read-title">服务器看不到这次读，谁来挡住旧结果？</strong>
+<button type="reset" class="btn">全图</button>
+<div class="rag-controls">
+<div class="rag-initial"><button type="button" disabled>上一步</button><label class="rag-action rag-start"><input type="radio" name="seek" value="start" />播放</label><label><input type="radio" name="seek" value="hold-1" />下一步</label></div>
+<div class="rag-keys" style="--at:0s"><button type="button" disabled>上一步</button><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-1" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-1" />继续</label><label><input type="radio" name="seek" value="hold-2" />下一步</label></div>
+<div class="rag-keys" style="--at:5s"><label><input type="radio" name="seek" value="hold-1" />上一步</label><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-2" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-2" />继续</label><label><input type="radio" name="seek" value="hold-3" />下一步</label></div>
+<div class="rag-keys" style="--at:10s"><label><input type="radio" name="seek" value="hold-2" />上一步</label><label class="rag-action rag-again"><input type="radio" name="seek" value="again" />重播</label><label class="rag-action rag-repeat"><input type="radio" name="seek" value="repeat" />重播</label><button type="button" disabled>下一步</button></div>
+</div>
+</div>
+<div class="rag-frames">
+<div class="rag-overview">
+<figure class="diagram" id="reject-late-read-full" title="全图 · 发起者也必须切换配置"><img src="assets/diagrams/reject-late-read.svg" width="456" height="406" alt="发起者按旧映射发读，新映射移除旧主，迟到的旧响应在发起端被拒绝。" /></figure>
+<p><strong>发起者也必须切换配置</strong>图把配置协议的关键屏障单独挑出。旧主 NIC 照样可能完成请求，安全性不能依赖它逐次执行检查。</p>
+</div>
+<div class="rag-step" style="--at:0s">
+<figure class="diagram" id="reject-late-read-1" title="1 / 3　先发出一个读"><img src="assets/diagrams/reject-late-read-1.svg" width="456" height="406" alt="蓝色单边读从 A 发往旧主。" /></figure>
+<p><strong>先发出一个读</strong>旧配置下发起者可向旧主 NIC 直接取数据，应用线程不参与回复。</p>
+</div>
+<div class="rag-step" style="--at:5s">
+<figure class="diagram" id="reject-late-read-2" title="2 / 3　让返回包晚一点"><img src="assets/diagrams/reject-late-read-2.svg" width="456" height="406" alt="新配置到来后，红色迟到响应在 A 处被划掉。" /></figure>
+<p><strong>让返回包晚一点</strong>当 A 已切到排除旧主的新映射，不能再接纳这个旧结果。对被移除机器的写 ACK 同理。</p>
+</div>
+<div class="rag-step" style="--at:10s">
+<figure class="diagram" id="reject-late-read-3" title="3 / 3　A 的确认只代表自己"><img src="assets/diagrams/reject-late-read-3.svg" width="456" height="406" alt="新增配置屏障要求全员确认及旧租约到期。" /></figure>
+<p><strong>A 的确认只代表自己</strong>必须收齐新配置成员的确认，并让被移除者的租约失效。接下来还要排空旧日志、保护未决事务，才谈得上服务。</p>
+</div>
+</div>
+</form>
+
 Figure 5 的七步可以按所建立的屏障阅读：
 
 1. **怀疑故障**：租约到期，开始阻塞相关外部客户请求；CM 疑似失效时优先让少量 backup CMs 发起变更，避免所有机器同时争抢。
@@ -158,7 +283,7 @@ Figure 5 的七步可以按所建立的屏障阅读：
 
 ## 5. 事务恢复：把所有残留证据重建成一个结果
 
-**§5.3，PDF 8–10 页／印刷页 61–63，Figure 6、Table 2。课堂只讲直觉，见第二录像 19:00–23:00。**
+**§5.3，PDF 8–10 页／印刷页 61–63，Figure 6、Table 2。**
 
 ### 5.1 锁恢复之前，不能先开放被提升的 primary
 
@@ -207,6 +332,37 @@ NIC 可能已经给旧配置的 COMMIT 记录返回硬件 ACK，coordinator 因�
 
 若任一 region 投 commit-primary，就必须提交。否则收齐所有 region 的票：至少一个 commit-backup，且其他全部为 lock、commit-backup 或 truncated，才提交；其余情况中止。
 
+<form class="rag-reel" id="vote-proof" tabindex="-1" aria-labelledby="vote-proof-title">
+<div class="rag-toolbar">
+<strong id="vote-proof-title">没有主提交票时，谁能补齐证据？</strong>
+<button type="reset" class="btn">全图</button>
+<div class="rag-controls">
+<div class="rag-initial"><button type="button" disabled>上一步</button><label class="rag-action rag-start"><input type="radio" name="seek" value="start" />播放</label><label><input type="radio" name="seek" value="hold-1" />下一步</label></div>
+<div class="rag-keys" style="--at:0s"><button type="button" disabled>上一步</button><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-1" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-1" />继续</label><label><input type="radio" name="seek" value="hold-2" />下一步</label></div>
+<div class="rag-keys" style="--at:5s"><label><input type="radio" name="seek" value="hold-1" />上一步</label><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-2" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-2" />继续</label><label><input type="radio" name="seek" value="hold-3" />下一步</label></div>
+<div class="rag-keys" style="--at:10s"><label><input type="radio" name="seek" value="hold-2" />上一步</label><label class="rag-action rag-again"><input type="radio" name="seek" value="again" />重播</label><label class="rag-action rag-repeat"><input type="radio" name="seek" value="repeat" />重播</label><button type="button" disabled>下一步</button></div>
+</div>
+</div>
+<div class="rag-frames">
+<div class="rag-overview">
+<figure class="diagram" id="vote-proof-full" title="全图 · 备提交、锁、已截断可以共同支持提交"><img src="assets/diagrams/vote-proof.svg" width="456" height="406" alt="R1 投备提交、R2 投锁、R3 投已截断，按论文规则提交。" /></figure>
+<p><strong>备提交、锁、已截断可以共同支持提交</strong>三片恢复投票的自拟例子。这里没有主提交票，必须收齐全部票；缺席不能直接视作已截断。</p>
+</div>
+<div class="rag-step" style="--at:0s">
+<figure class="diagram" id="vote-proof-1" title="1 / 3　先到一张备提交票"><img src="assets/diagrams/vote-proof-1.svg" width="456" height="406" alt="只有 R1 投出备提交，其余两张未到。" /></figure>
+<p><strong>先到一张备提交票</strong>说明提交路径已经越过读验证。但不能凭它推测剩余 region 各自有没有完整数据。</p>
+</div>
+<div class="rag-step" style="--at:5s">
+<figure class="diagram" id="vote-proof-2" title="2 / 3　R2 只投锁"><img src="assets/diagrams/vote-proof-2.svg" width="456" height="406" alt="R2 的 LOCK 与 R1 的备提交还不能代替 R3 的票。" /></figure>
+<p><strong>R2 只投锁</strong>这片存有新值，不能单独证明验证。R3 没主动发票，需要补发投票请求。</p>
+</div>
+<div class="rag-step" style="--at:10s">
+<figure class="diagram" id="vote-proof-3" title="3 / 3　R3 有截断证明"><img src="assets/diagrams/vote-proof-3.svg" width="456" height="406" alt="第三张已截断票补齐，三片共同通过。" /></figure>
+<p><strong>R3 有截断证明</strong>三票满足条件。如果它实际投的是 unknown 而非 truncated，就不满足这一分支，结论会相反。</p>
+</div>
+</div>
+</form>
+
 随后向所有参与副本传播 COMMIT-RECOVERY／ABORT-RECOVERY，收齐 ACK 后再截断。恢复也必须保留之前已提交或已中止的结果；尚未决定者可以按协议选结果，但不能在后续恢复中反悔。
 
 该规则背后有两条正常路径屏障：
@@ -239,6 +395,37 @@ NIC 可能已经给旧配置的 COMMIT 记录返回硬件 ACK，coordinator 因�
 应用与 FaRM 同进程、在同一组机器上运行，不是独立远程客户端群。论文说将来希望把 SQL 等安全语言编译成应用，减少应用错误损坏状态的风险；这不是当时已有完整 SQL 产品。
 
 TATP 的关键组成：70% 是单行查询，通常一次 RDMA、没有一般 commit 阶段；10% 读 2–4 行，需要验证；20% 更新，需要完整提交。更新中又有 70% 只改一个字段，作者把这类操作 function-ship 到 primary。不能把“1.4 亿事务”理解为 1.4 亿次完整跨片写提交。
+
+<form class="rag-reel" id="tatp-mix" tabindex="-1" aria-labelledby="tatp-mix-title">
+<div class="rag-toolbar">
+<strong id="tatp-mix-title">把一百笔 TATP 摊开，多少会走写提交？</strong>
+<button type="reset" class="btn">全图</button>
+<div class="rag-controls">
+<div class="rag-initial"><button type="button" disabled>上一步</button><label class="rag-action rag-start"><input type="radio" name="seek" value="start" />播放</label><label><input type="radio" name="seek" value="hold-1" />下一步</label></div>
+<div class="rag-keys" style="--at:0s"><button type="button" disabled>上一步</button><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-1" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-1" />继续</label><label><input type="radio" name="seek" value="hold-2" />下一步</label></div>
+<div class="rag-keys" style="--at:5s"><label><input type="radio" name="seek" value="hold-1" />上一步</label><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-2" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-2" />继续</label><label><input type="radio" name="seek" value="hold-3" />下一步</label></div>
+<div class="rag-keys" style="--at:10s"><label><input type="radio" name="seek" value="hold-2" />上一步</label><label class="rag-action rag-again"><input type="radio" name="seek" value="again" />重播</label><label class="rag-action rag-repeat"><input type="radio" name="seek" value="repeat" />重播</label><button type="button" disabled>下一步</button></div>
+</div>
+</div>
+<div class="rag-frames">
+<div class="rag-overview">
+<figure class="diagram" id="tatp-mix-full" title="全图 · 一格一笔，按论文比例折算"><img src="assets/diagrams/tatp-mix.svg" width="456" height="406" alt="七行蓝色单行查询，一行紫色多行读取，两行绿色更新。" /></figure>
+<p><strong>一格一笔，按论文比例折算</strong>10×10 方阵表示工作负载配比，不是另一次实验。不能用峰值吞吐直接推断完整分布式写事务的速率。</p>
+</div>
+<div class="rag-step" style="--at:0s">
+<figure class="diagram" id="tatp-mix-1" title="1 / 3　先拿走 70 笔"><img src="assets/diagrams/tatp-mix-1.svg" width="456" height="406" alt="前七行共七十个蓝格。" /></figure>
+<p><strong>先拿走 70 笔</strong>单行查询通常只需要一次单边读，并不运行完整的提交协议。</p>
+</div>
+<div class="rag-step" style="--at:5s">
+<figure class="diagram" id="tatp-mix-2" title="2 / 3　再拿走 10 笔"><img src="assets/diagrams/tatp-mix-2.svg" width="456" height="406" alt="第八行十个紫格。" /></figure>
+<p><strong>再拿走 10 笔</strong>这些查询读 2 至 4 行，要验证，但不走更新日志路径。</p>
+</div>
+<div class="rag-step" style="--at:10s">
+<figure class="diagram" id="tatp-mix-3" title="3 / 3　余下 20 笔才更新"><img src="assets/diagrams/tatp-mix-3.svg" width="456" height="406" alt="最后两行二十个绿格代表更新。" /></figure>
+<p><strong>余下 20 笔才更新</strong>其中约七成单字段更新，换算到这一百笔里约 14 笔，又能利用把操作送到主机执行的优化。</p>
+</div>
+</div>
+</form>
 
 TPC-C 有 21600 warehouses、16 个索引，点查用 hash table，范围查询用 B-tree；内部 B-tree 节点每机缓存预留 8 GB，用 fence keys 确保遍历正确。大多数表和客户端按 warehouse 共置，约 10% 事务访问远端；完整运行事务混合，但报告的是占 45% 的成功 new-order 数量。
 
@@ -301,9 +488,16 @@ Figure 15 中 TPC-C 对网络恢复干扰较不敏感，改成每 2 ms 取 32 KB
 
 FAQ 的“尚未投入生产”、公司为何发表论文、粗略小集群成本等属于历史课堂答疑和推测，不作为 2026 产品现状。其 Vertical Paxos 提法主要指外部配置协调配合 primary-backup，未阅读 FAQ 链接的原始 Vertical Paxos 全文。
 
+### 迁移题：故障刚过 50 ms，能否停掉另一份副本做维护？
+
+<details><summary>用 Figures 9–12 的两种时间回答</summary>
+
+不能仅凭这个数字。图 12 的中位数说的是吞吐恢复到给定比例，而且起点是 CM 怀疑故障；它没有承诺某次运行在 50 ms 内恢复全部机器的冗余。要逐个检查受影响 region 当前副本、故障域、补复制进度及配置状态。图 9 中前台只花几十毫秒，完整补数据却是秒级，图 10 还可能是分钟级。
+
+</details>
+
 ## 引用与阅读范围
 
 - Aleksandar Dragojević、Dushyanth Narayanan、Edmund B. Nightingale、Matthew Renzelmann、Alex Shamis、Anirudh Badam、Miguel Castro，[*No compromises: distributed transactions with consistency, availability, and performance*](http://nil.csail.mit.edu/6.824/2021/papers/farm-2015.pdf)，SOSP 2015，DOI `10.1145/2815400.2815425`。PDF 17 页，对应印刷页 54–70，全文含文献表 40 项已读，未读条目所指外部全文。第一页个人／课堂复制许可不等于公开全文翻译授权，因此本文自主精读。
-- 实际页面核验：PDF 2 页 Figure 1；3 页 Figures 2–3、配置元组；4 页 Figure 4；5 页 Tables 1–2、串行化点和持久屏障；6 页副本／通信公式、故障假设；7 页 Figure 5；8 页 Figure 6、事务 ID 与配置比较；11 页 Figures 7–8；12 页 Figure 11；13 页 Figures 9–10；14 页 Figures 12–15；15 页 Figure 16。全部 16 图、2 表实际查看，图像仅留 `sources/`，不放公开正文。
+- 实际页面核验：PDF 2 页 Figure 1；3 页 Figures 2–3、配置元组；4 页 Figure 4；5 页 Tables 1–2、串行化点和持久屏障；6 页副本／通信公式、故障假设；7 页 Figure 5；8 页 Figure 6、事务 ID 与配置比较；11 页 Figures 7–8；12 页 Figure 11；13 页 Figures 9–10；14 页 Figures 12–15；15 页 Figure 16。本文没有转载这些原图。
 - [2021 讲义](http://nil.csail.mit.edu/6.824/2021/notes/l-farm.txt)及 [FAQ](http://nil.csail.mit.edu/6.824/2021/papers/farm-faq.txt)全文已读。讲义 Last-Modified `2021-05-04`，FAQ `2021-04-30`，论文 `2021-01-22`；历史目录不证明讲义保持授课当天状态。课程自有文字 [CC BY 3.0 US](https://creativecommons.org/licenses/by/3.0/us/) 仅用于其自身。
-- 课堂完整实例和问答见[中文译稿](#/c/mit-6.824-2021/lec/lec15?v=draft)；[课程笔记](#/c/mit-6.824-2021/lec/lec15?v=notes)给不变量与自测。source IDs、SHA-256 和真实阅读范围见 `sources/p6-lec15/manifest-fragment.json`。

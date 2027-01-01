@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 456 406" width="456" height="406" role="img" aria-labelledby="name detail">
+<title id="name">全图 · 把等待移到读路径</title><desc id="detail">西部写先返回；东部发送查询并收到值 1 后才回复。</desc>
+<rect width="456" height="406" fill="#ffffff"/>
+<g font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',sans-serif" style="font-variant-numeric:tabular-nums">
+<text x="18" y="33.48" font-size="22" font-weight="680" fill="#172f47" text-anchor="start">写后读，哪边等消息？</text>
+<text x="438" y="31.78" font-size="17" font-weight="550" fill="#4c6379" text-anchor="end">两地初值均为 0</text>
+<path d="M18 49L438 49" fill="none" stroke="#c8d6e3" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="90" y="85.8" font-size="20" font-weight="600" fill="#172f47" text-anchor="middle">西部写端</text>
+<path d="M90 103L90 322" fill="none" stroke="#c8d6e3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="366" y="85.8" font-size="20" font-weight="600" fill="#172f47" text-anchor="middle">东部读端</text>
+<path d="M366 103L366 322" fill="none" stroke="#c8d6e3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="26" y="105" width="128" height="38" rx="7" fill="#e2efff" stroke="#245794" stroke-width="1.5"/>
+<text x="90" y="130.46" font-size="19" font-weight="650" fill="#245794" text-anchor="middle">写入 1</text>
+<rect x="26" y="154" width="128" height="38" rx="7" fill="#e2efff" stroke="#245794" stroke-width="1.5"/>
+<text x="90" y="179.46" font-size="19" font-weight="650" fill="#245794" text-anchor="middle">写先返回</text>
+<rect x="302" y="181" width="128" height="38" rx="7" fill="#ffeed7" stroke="#a34c0b" stroke-width="1.5"/>
+<text x="366" y="206.46" font-size="19" font-weight="650" fill="#a34c0b" text-anchor="middle">发起读</text>
+<path d="M361 221L98.981 250.663" fill="none" stroke="#a34c0b" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M96 251L104.905 254.098L103.987 245.99Z" fill="#a34c0b" stroke="#a34c0b" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="214" y="214.12" font-size="18" font-weight="600" fill="#a34c0b" text-anchor="middle">询问写端</text>
+<path d="M96 261L294.061 301.4" fill="none" stroke="#067264" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M297 302L289.487 296.303L287.856 304.299Z" fill="#067264" stroke="#067264" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="158" y="312.12" font-size="18" font-weight="600" fill="#067264" text-anchor="middle">答 1</text>
+<rect x="302" y="286" width="128" height="38" rx="7" fill="#def5ec" stroke="#067264" stroke-width="1.5"/>
+<text x="366" y="311.46" font-size="19" font-weight="650" fill="#067264" text-anchor="middle">读到 1</text>
+<rect x="16" y="348" width="424" height="45" rx="7" fill="#def5ec" stroke="#067264" stroke-width="1.5"/>
+<text x="228" y="377.3" font-size="20" font-weight="650" fill="#067264" text-anchor="middle">写端先返回，读端等权威结果</text>
+</g>
+</svg>

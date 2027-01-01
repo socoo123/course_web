@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 456 406" width="456" height="406" role="img" aria-labelledby="name detail">
+<title id="name">全图 · 把三条边一起看</title><desc id="detail">写 1 指向读 1，再指向读 0，读 0 又指回写 1。</desc>
+<rect width="456" height="406" fill="#ffffff"/>
+<g font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',sans-serif" style="font-variant-numeric:tabular-nums">
+<text x="18" y="33.48" font-size="22" font-weight="680" fill="#172f47" text-anchor="start">给顺序加边</text>
+<text x="438" y="31.78" font-size="17" font-weight="550" fill="#4c6379" text-anchor="end">箭尾必须在箭头前</text>
+<path d="M18 49L438 49" fill="none" stroke="#c8d6e3" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="157" y="74" width="142" height="49" rx="7" fill="#e2efff" stroke="#245794" stroke-width="1.5"/>
+<text x="228" y="105.98" font-size="22" font-weight="650" fill="#245794" text-anchor="middle">W 写 1</text>
+<rect x="23" y="245" width="138" height="49" rx="7" fill="#def5ec" stroke="#067264" stroke-width="1.5"/>
+<text x="92" y="276.98" font-size="22" font-weight="650" fill="#067264" text-anchor="middle">R₁ 读 1</text>
+<rect x="295" y="245" width="138" height="49" rx="7" fill="#ffeed7" stroke="#a34c0b" stroke-width="1.5"/>
+<text x="364" y="276.98" font-size="22" font-weight="650" fill="#a34c0b" text-anchor="middle">R₂ 读 0</text>
+<path d="M183 125L98.787 238.59" fill="none" stroke="#067264" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M97 241L105.83 236.343L98.89 231.197Z" fill="#067264" stroke="#067264" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="81" y="172.12" font-size="18" font-weight="600" fill="#067264" text-anchor="middle">唯一的 1</text>
+<path d="M165 269L288 269" fill="none" stroke="#172f47" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M291 269L282 264.68L282 273.32Z" fill="#172f47" stroke="#172f47" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="228" y="314.46" font-size="19" font-weight="600" fill="#172f47" text-anchor="middle">前一次读已返回</text>
+<path d="M357 241L273.773 127.42" fill="none" stroke="#ad3133" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M272 125L273.835 134.813L280.804 129.706Z" fill="#ad3133" stroke="#ad3133" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="372" y="172.12" font-size="18" font-weight="600" fill="#ad3133" text-anchor="middle">只能在写前</text>
+<path d="M213 190L243 220" fill="none" stroke="#ad3133" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M213 220L243 190" fill="none" stroke="#ad3133" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="16" y="348" width="424" height="45" rx="7" fill="#ffebeb" stroke="#ad3133" stroke-width="1.5"/>
+<text x="228" y="377.3" font-size="20" font-weight="650" fill="#ad3133" text-anchor="middle">R₂ 又要求排在 W 前，成环</text>
+</g>
+</svg>

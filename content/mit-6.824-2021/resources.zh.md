@@ -1,21 +1,36 @@
 ---
 source: MIT 6.824 Spring 2021 官方课表与课程信息；MIT 6.5840 Spring 2026 官方课表、实验页与固定代码
-status: 累计 69 份讲座正文按当前约定范围完成、10 份实验正文。Go CACM 按用户要求仅保留链接，额外官方博客为可跳过的简短导读；L6/L8 实验 Q&A 无需补视频。完成数不表示 CACM 全文已读；实验测试未运行。
-license: 本页为编者自主导航；外链论文、视频、讲义与实验要求分别核实许可。
+status: 主讲采用 2021 年课堂原片与英文自动字幕，画面按教学节点截取，未逐句核音。L6、L8 为无录像的实验答疑。2026 年书面课件和实验另行标注，Go 的 CACM 文章仅列原文链接。
+license: 本站为非商业自学整理。课堂画面和课件归各自权利人，原作者及原件链接见各讲页底。论文、教材与实验的许可分别标注。
 ---
 
 # 分布式系统：公共资料与学习路线
 
 ## 怎样学这门课
 
-先把一个请求沿系统走一遍：客户端如何发出请求，服务器如何执行，回复丢失后怎么办；再增加副本，追问哪个节点可以决定执行顺序；最后把数据分片，追问迁移时谁有权服务。
+**机器交回了三份报告，为什么三天的日志还没算完？** 先在 [第 1 讲的进站记录](#/c/mit-6.824-2021/lec/lec01?v=notes&section=arrival-book) 点一次「播放」。看到第三份报告时停住，按日期数一遍，再回到 [老师写下的那个问号](#/c/mit-6.824-2021/lec/lec01?v=draft&section=s4185)。
+
+接下来把“同一件事做了两次”换成一次 RPC、一条复制日志、一次分片交接。每换一层，都要重新判断：**谁知道它已经做完？拿什么证明？失败以后谁能再做？**
 
 这条路线贯穿五个实验：**MapReduce → 单机 KV 与锁 → Raft → 复制 KV → 分片 KV**。读论文时抓住问题、机制、不变量与故障情境；写实验时把不变量落实到状态、并发边界和测试。
 
 - **课程与视频**：2021 年 6.824，保留官方 L1–L21 编号。L6、L8 是实验答疑，课表未列视频；L15 有上下两段；L21 是项目展示。
 - **动手实验**：全部采用 2026 年 6.5840，同一个仓库与固定提交，逐步复用自己的实现。
 - **Updates**：两项实验桥接与六项专题选读。Chain Replication、SUNDR 已在 2021 主线中，相关 2026 阅读入口归入对应讲次，不另设重复章节。
-- **三种材料**：课程笔记提炼和推导；中文译稿整理真实课堂；课程资料承载课外阅读。共享材料集中在一处展开。
+- **三种材料**：笔记用小例子和可步进的图解推导；中文译稿按原片顺序穿插课堂画面，点图可放大，点时间回到原片；课程资料用来精读论文和指定章节。课段时间与画面取样点不一定相同。
+
+## 先挑一个问题试读
+
+| 如果你想弄清楚…… | 自己先推一遍 | 对照原课堂 |
+|---|---|---|
+| 谁在等谁，为什么两边都不动了？ | [两项工作，一个工人](#/c/mit-6.824-2021/lec/lec10?v=notes&section=work-deadlock) | [Russ Cox 的死锁栈 · 第 54 页](#/c/mit-6.824-2021/lec/lec10?v=draft&section=p54) |
+| 一条记录重试以后，还能按行计数吗？ | [GFS 追加](#/c/mit-6.824-2021/lec/lec03?v=notes&section=append-again) | [一个副本失败之后](#/c/mit-6.824-2021/lec/lec03?v=draft&section=t2907) |
+| 旧任期的条目已经在多数机器上，为什么还不能宣布提交？ | [只数本任期的票](#/c/mit-6.824-2021/lec/lec07?v=notes&section=count-current-term) | [Raft 图 8 的中间状态](#/c/mit-6.824-2021/lec/lec07?v=draft&section=s1305) |
+| 没有新写，为什么两次读还会倒退？ | [重排两次读与一次写](#/c/mit-6.824-2021/lec/update-linearizability?v=notes&section=history-window) | [ZooKeeper 的会话顺序](#/c/mit-6.824-2021/lec/lec09?v=draft&section=t2160) |
+| 参与者答应提交之后，等不到消息怎么办？ | [协调者沉默了](#/c/mit-6.824-2021/lec/lec13?v=notes&section=silent-vote) | [另一个事务也在等锁](#/c/mit-6.824-2021/lec/lec13?v=draft&section=s4065) |
+| 同一时钟读数下，快照还会漏掉数据吗？ | [时钟与副本进度](#/c/mit-6.824-2021/lec/lec14?v=notes&section=replica-lag) | [时间戳 10 还没到](#/c/mit-6.824-2021/lec/lec14?v=draft&section=s2415) |
+| 写锁都拿到了，为什么还要查读过的值？ | [FaRM 交叉写](#/c/mit-6.824-2021/lec/lec15?v=notes&section=skew-cycle) | [续讲里的验证失败](#/c/mit-6.824-2021/lec/lec15?v=draft&section=sb0750) |
+| 服务还能读，是否说明也能在线扩容？ | [项目展示的八个问题](#/c/mit-6.824-2021/lec/lec21?v=notes) | [9P 演示之后的追问](#/c/mit-6.824-2021/lec/lec21?v=draft&section=t3240) |
 
 ## 先走完五个实验
 
@@ -100,6 +115,8 @@ go version
 
 此表仅表示主题对应，不表示旧代码和测试兼容。2021 L6/L8 是当年 Lab 1 / Lab 2 A+B 的实验 Q&A，无需补看答疑视频；学习时直接使用本路线 [2026 Lab 1 实验指导](#/c/mit-6.824-2021/lab/mr?v=guide)与 [2026 Lab 3 实验指导](#/c/mit-6.824-2021/lab/raft?v=guide)。
 
+想先看一次跨实验的完整推演，可以从[读到相同版本的两个上锁者](#/c/mit-6.824-2021/lec/update-lab-bridge?v=notes&section=lab-lock-race)走到 [RSM 的等待者](#/c/mit-6.824-2021/lec/update-lab-bridge?v=notes&section=lab-waiter)，最后看[分片迁移中怎样移交服务权](#/c/mit-6.824-2021/lec/update-lab-bridge?v=notes&section=lab-transfer)。
+
 ### 跨实验接口速查
 
 - **MapReduce**：`MakeCoordinator(sockname, files, nReduce)`；`Worker(sockname, mapf, reducef)`。进程入口也接收 socket 参数。
@@ -122,7 +139,9 @@ go version
 | [Ray](#/c/mit-6.824-2021/lec/update-ray?v=notes) | L18 | 对照 L16 Spark：任务与对象的依赖、所有权、回收和恢复条件 |
 | [实用拜占庭容错](#/c/mit-6.824-2021/lec/update-bft?v=notes) | L21 Derek Leung | 固定成员的恶意行为容错；把认证、prepared、提交、换届与检查点分开 |
 
-2026 课表没有为这些条目列视频；按书面材料制作。2026 L13 Chain Replication 的讲义差异集中于 [L11 课程资料 §7](#/c/mit-6.824-2021/lec/lec11?v=materials)，两年论文快照字节相同，论文只精读一次；2026 L19 SUNDR 的讲义差异集中于 [L18 课程资料 §7](#/c/mit-6.824-2021/lec/lec18?v=materials)，同样复用同字节论文，分别保留两年指定范围。2026 L10 Raft 问答作为 Lab 3 的补充入口。
+**课件按学期分开看。** 2021 年原课中，[Russ Cox 的 Go 课件](#/c/mit-6.824-2021/lec/lec10?v=draft&section=p01)有 78 页；其余课堂看当年录下的板书、代码、论文批注或项目投屏。2026 年课表另有三份独立课件：[Go 模式 · 73 页](#/c/mit-6.824-2021/lec/update-go-patterns?v=materials&section=p01)、[Lambda · 57 页](#/c/mit-6.824-2021/lec/update-lambda?v=materials&section=p01)、[PBFT · 23 页](#/c/mit-6.824-2021/lec/update-bft?v=materials&section=p01)。这些增补没有对应录像，直接读「课程资料」里的原页与译注。
+
+2026 年链式复制与 SUNDR 使用的论文与 2021 年相同。两版讲义的差别见 [L11 课程资料 §7](#/c/mit-6.824-2021/lec/lec11?v=materials) 和 [L18 课程资料 §7](#/c/mit-6.824-2021/lec/lec18?v=materials)；指定阅读范围以对应年度为准。2026 L10 Raft 问答可在做 Lab 3 时补读。
 
 四个专题可以从三个问题串起来：**Paxos** 在换提案者时怎样保住已选值；**IronFleet** 怎样把协议层的论证一直连接到可执行代码；**PBFT** 在副本可能撒谎时，哪些证据仍可被下一届继承。**Go 模式** 则回到实现端，检查共享状态、通信与终止之间的责任。它们是理解上的拓展，不增加五个实验的提交要求。论文精读分别集中于各专题的课程资料，读完不代表已运行协议、证明器或实验。
 
@@ -139,13 +158,11 @@ Go 的共享工具入口为 A Tour of Go、The Go Memory Model、race detector �
 ### 课程与视频
 
 - MIT 6.824 Spring 2021：[官方课表](http://nil.csail.mit.edu/6.824/2021/schedule.html)、[课程信息](http://nil.csail.mit.edu/6.824/2021/general.html)。课程讲师 Frans Kaashoek；L10 嘉宾 Russ Cox。
-- L1：[2021 视频](https://www.youtube.com/watch?v=WtZ7pcRSkOA)。字幕与后续时间轴以该视频为准。
-- L15 FaRM：[上半场](https://www.youtube.com/watch?v=07xsfL5E8Ck)、[续集](https://www.youtube.com/watch?v=XwU4jKhBxws)。译稿须分别保留两段的时间轴。
-- 全部视频入口来自官方课表；登记见 `sources/schedule-inventory-2021.json`。下列视频分别查询元数据，频道均为 MIT 6.824: Distributed Systems，各自均标注 CC Attribution（具体版本未明确）：
+- 官方课表所列 20 条录像来自 MIT 6.824: Distributed Systems，原片元数据均标注 CC Attribution，未注明具体版本。L15 FaRM 的两段分别从零计时，页头打开第一条，续讲可从译稿中的图下时间进入。
 
 | 条目 | 实际视频标题 | 时长 / 上传日 | 已获取英文自动字幕 |
 |---|---|---|---|
-| L1 | Lecture 1: Introduction | 79:08 / 2021-02-16 | 1906 条 |
+| [L1](https://www.youtube.com/watch?v=WtZ7pcRSkOA) | Lecture 1: Introduction | 79:08 / 2021-02-16 | 1906 条 |
 | [L2](https://www.youtube.com/watch?v=oZR76REwSyA) | Lecture 2: RPC and Threads | 67:07 / 2021-02-18 | 1898 条 |
 | [L3](https://www.youtube.com/watch?v=6ETFk1-53qU) | Lecture 3: GFS | 66:17 / 2021-02-23 | 1860 条 |
 | [L4](https://www.youtube.com/watch?v=gXiDmq1zDq4) | Lecture 4: Primary-Backup Replication | 93:00 / 2021-02-25 | 2484 条，含课后问答 |
@@ -166,7 +183,7 @@ Go 的共享工具入口为 A Tour of Go、The Go Memory Model、race detector �
 | [L20](https://www.youtube.com/watch?v=DnyBPxo3B6I) | Lecture 20: Blockstack | 89:43 / 2021-05-18 | 2363 条，34 段译述 |
 | [L21](https://www.youtube.com/watch?v=bu41Qt9G5Qo) | Lecture 21: Project Presentations | 98:00 / 2021-05-20 | 2829 条，43 段译述 |
 
-以上 20 条视频均独立核对元数据，保存并完整阅读英文自动字幕，未逐段回听或核对视频画面。L2/L3 分组讨论不在上传录像中；L4 的 42:18–50:00、L5 的 64:07–72:10 与 L7 的 61:16–69:32 保留分组活动及零散会务区间，无法恢复分组技术讨论。L4 末句未完成；L7 开头六秒无字幕，不据此断定静音。L5/L7 的提交判断、任期字段、批处理与匹配索引争论，以及 L10 幻灯片代码笔误，均在译稿单列校注。L21 的演示结果按展示者叙述整理，项目名称识别与未答清的问题保留疑点。
+课堂按英文自动字幕和原片画面译述，不是逐句听写。板书和投屏按教学节点取帧，裁去无关边框与会议小窗，不补画被挡住的笔迹。分组讨论没有录下的内容、共享中断和未答清的问题在对应讲次说明；项目展示只记录现场可见结果和报告者的说法，不等于独立复现。
 
 ### 2021 指定阅读入口
 
@@ -201,73 +218,9 @@ Go 的共享工具入口为 A Tour of Go、The Go Memory Model、race detector �
 - 线性一致性共享阅读：[论文](https://pdos.csail.mit.edu/6.824/papers/p463-herlihy.pdf)至 §3.1、[FAQ](https://pdos.csail.mit.edu/6.824/papers/linearizability-faq.txt)，分别集中于 Updates 的课程资料与笔记。
 - 新版讲义：[Paxos](https://pdos.csail.mit.edu/6.824/notes/l-paxos.txt)、[Go patterns](https://pdos.csail.mit.edu/6.824/notes/Go-MIT6824-2026.pdf)、[线性一致性](https://pdos.csail.mit.edu/6.824/notes/l-linearizability.txt)、[Raft 问答](https://pdos.csail.mit.edu/6.824/notes/l-raft-QA.txt)、[Chain Replication](https://pdos.csail.mit.edu/6.824/notes/l-cr.txt)、[验证](https://pdos.csail.mit.edu/6.824/notes/l-ironfleet.txt)、[Lambda](https://pdos.csail.mit.edu/6.824/notes/mbrooker_cs_slides_2026.pdf)、[Ray](https://pdos.csail.mit.edu/6.824/notes/l-ray.txt)、[SUNDR](https://pdos.csail.mit.edu/6.824/notes/l-sundr.txt)、[BFT](https://pdos.csail.mit.edu/6.824/notes/l-bft.txt)。论文入口见各讲元数据与官方课表。
 
-### 归档与复用说明
+### 版本与署名
 
-归档位于 `content/mit-6.824-2021/sources/`。`schedule-inventory-2021.json` 与 `version-map-2021.json` 记录当前讲次、视频和映射；`manifest-2021.json` 及其 `source_fragments` 记录逐来源获取与审阅。无 `-2021` 后缀的原 manifest、inventory、version-map 保留为 P0/P1 的历史记录，不能用于当前编号。
-
-L1 中文译稿按 2021 英文自动字幕的真实时间顺序整理，课堂问答与书面材料的差异单列校注；笔记已对照 2021 讲义并保留实际使用过的 2020 讲义出处。论文精读使用 P1 阅读的 13 页 OSDI 2004 快照，课上展开的词频例子与基本流程转向译稿，不重复铺陈。当前校订记录见 `sources/L1-2021-REVIEW.txt`。
-
-P1 对 2020 视频的 HTTP 429、79:35 时长与 CC 标签仅为历史记录，不能用于 2021 视频。详细历史许可与来源见 `sources/P1-REVIEW.txt`；2026 Lab 1 中译保留课程网站 [CC BY 3.0 US](https://creativecommons.org/licenses/by/3.0/us/) 署名与修改说明。
-
-P2 记录见 `sources/P2-REVIEW.txt`：2021 L2/L10 原始字幕与独立元数据、2021 课堂代码／幻灯片快照、2026 线性一致性论文第 1–9 页，以及固定提交的 Lab 2 接口／测试静态阅读。Lab 2 要求中译沿用 2026 课程网站 CC BY 3.0 US 署名；论文与外链幻灯片不套用网站许可。内容完成不表示实验通过。
-
-P3 记录见 `sources/P3-REVIEW.txt` 和各 `sources/p3-*/review.txt`。GFS 论文完整 15 页、VM-FT 论文完整 10 页，Raft 扩展论文按指定范围跳过 §6；图表实际核对，引用文献的外链全文不算已读。2021 链接的 L3/L4/L5/L7 讲义内部仍写 2020；L4 讲义与 L5 FAQ 的快照修改时间晚于对应课堂，L7 讲义／FAQ 与视频上传同日，但无法判断课前课后，保留这些史料边界。Lab 3 采用固定提交的 `raftapi`、`Persister.Save` 与应用层先恢复快照的契约；说明与指导均基于静态核对，未运行实验。原始字幕、PDF、HTML 和源码归档按既有约定留在本地，提交包含正文、来源清单与审阅记录。
-
-P4 的实验及桥接记录见 `sources/P4-REVIEW.txt`、`sources/p4-lab4/review.txt`。Lab 4 沿用固定提交的 `StateMachine.DoOp/Snapshot/Restore`、`Submit` 与版本化 Get/Put，区分提交、应用、回复和客户端不确定性；快照恢复复用 P3 契约。P4 完成 RSM 桥接，迁移部分在 P5 接续；测试入口已核对，但实验测试未运行。
-
-L9 的 2239 条字幕全部文本阅读，32 段译稿覆盖 82:50，包含课后问答；字幕区间并集有 147 处间隙（含开头 0.719 秒），不推断为静音，末条超时 2.159 秒保留，无音画核验。ZooKeeper 论文完整 14 页及全部 8 图、3 表已读／查看；未获全译许可，采用自主精读。2021 链接讲义仍写 2020 L8；课堂明确推迟锁配方，配方只在课程资料展开，不补入时间轴。详情见 `sources/p4-lec09/review.txt`。
-
-P5 分片实验与迁移桥接见 `sources/P5-REVIEW.txt`、`sources/p5-lab5/review.txt`、`sources/p5-bridge/review.txt`。完整阅读 Lab 5 官方页 807 行与 20 个固定源码文件，静态核对接口和测试；A–C 全部要求与指导、D 六项官方开放扩展均已整理。网页快照修改于 2026-04-23，晚于固定提交；冻结后的 Get/Put 边界、测试名笔误、5D 旧启动提示及回归需额外覆盖 `rsm1` 均已校注。实验测试和 Go 编译未运行，来源中已有的示例通过输出不代表本次执行结果。
-
-L13 的全部 1893 条字幕整理为 29 段；开头 0.560 秒无字幕，末条超时 1.560 秒。136 处字幕并集间隙共 661.492 秒，其中 37:37.839–44:07.119 为分组期间无字幕。L14 的全部 2326 条字幕整理为 36 段；160 处间隙共 650.364 秒，末尾 1.160 秒无字幕，约 46:24–53:43 分组／会议切换不能恢复组内讨论。两讲均只做文本阅读，未听音轨或核验课堂画面；不将字幕空隙断定为静音。
-
-L13 指定 Chapter 9 五节与对应图表／公式页、2022 官方 Part II 勘误已读；没有通读全章 118 页。旧 OCW 入口出现重定向循环，实际使用[当前官方教材入口](https://ocw.mit.edu/courses/res-6-004-principles-of-computer-system-design-an-introduction-spring-2009/pages/online-textbook/)的 v5.0 PDF，不声称与 2021 字节一致；教材 PDF 自身为 CC BY-NC-SA 3.0 US，相关改写遵循该许可。2022 勘误属于后续核对。L14 Spanner 论文 14 页含附录 A、全部 6 图和 6 表已审阅，全文翻译许可未确认，采用自主精读。两讲讲义／FAQ 全文已读；L13 讲义／FAQ 修改于 2021-04-09，L14 讲义修改于 2021-04-30，均晚于对应视频上传日。详细边界见 `sources/p5-lec13/review.txt`、`sources/p5-lec14/review.txt`。
-
-P6 四讲见 `sources/P6-REVIEW.txt` 和各 `sources/p6-lecNN/review.txt`：五条录像的 10263 条英文字幕均按序文本阅读，整理为 152 段，包含可恢复的课后问答。L15 首条 00:00–94:37，续集另从 00:00–27:57；续集上传日不等于已核实拍摄日。没有音轨或课堂画面核验。
-
-| P6 录像 | 字幕并集间隙 | 原始末条超时 | 真实缺口 |
-|---|---|---|---|
-| L11 | 124 处，共 725.411 秒 | 0.840 秒 | 40:00–49:07 分组／返回期间讨论不能恢复 |
-| L12 | 147 处，共 653.148 秒 | 1.920 秒 | 约 66 分钟至 72:21.840 的分组讨论不能恢复 |
-| L15 第一条 | 156 处，共 301.245 秒 | 2.120 秒 | 课堂明确跳过分组；未虚构分组区间 |
-| L15 续集 | 48 处，共 93.038 秒 | 1.640 秒 | 开头 4.319 秒无字幕；只读验证／盲写追问未得到完整现场回答 |
-| L17 | 180 处，共 697.737 秒 | 1.800 秒 | 63:04–69:03 只有零星字幕，不能恢复组内讨论 |
-
-这些间隙不是静音检测；原始字幕时间保留，未裁掉超时来制造“全段无超时”。四篇论文完整阅读 14／14／17／14 页，全部图表由各讲 worker 实际查看；主审完整阅读中文成品并定点核对原始来源，具体范围分开记录。论文全文翻译许可均未确认，课程资料采用自主中文精读；外链文献正文、现代实现和实验没有因此记为已读或已运行。
-
-L11 的 2021 课表未列 FAQ，讲义内部保留 2020 标题；已有 2026 讲义全文及差异已读，两年论文 SHA-256 相同。L12 讲义与 L17 讲义／FAQ 的修改日与授课日相同，无法断定课前课后；L15 讲义修改于 2021-05-04、FAQ 修改于 2021-04-30，晚于首录像上传日。旧尾节点的服务权、Frangipani 迟到写、FaRM 恢复证据与 Memcache marker 的限制在各讲明确说明，不把后续阅读或编者分析补成课堂已说过的话。
-
-P7 四讲见 `sources/P7-REVIEW.txt` 与各 `sources/p7-lecNN/review.txt`。8701 条英文字幕全文阅读，整理为 132 段，包含可恢复的课堂和课后问答；主审全文阅读 12 份中文成品并定点核对原始字幕和 PDF 页面。
-
-| P7 录像 | 字幕并集间隙 | 原始末条超时 | 真实边界 |
-|---|---|---|---|
-| L16 | 127 处，共 216.290 秒 | 2 秒 | 约 2 分钟环境中断；无分组段，窄依赖和 PageRank shuffle 争论保留并校正 |
-| L18 | 153 处，共 686.690 秒 | 1.920 秒 | 两次 Zoom 故障；43:14–49:18 分组期间不能恢复组内讨论 |
-| L19 | 136 处，共 292.866 秒 | 1.520 秒 | 开头 3.520 秒无字幕；约 74 分钟程序崩溃；吞吐和哈希术语疑点单列 |
-| L20 | 160 处，共 413.118 秒 | 1.880 秒 | 48:48.880–49:00.960 回答开头缺失；课堂明确以公开讨论替代分组 |
-
-这些是字幕文本间隙，未作音画核验。四条视频独立取得许可标签但没有具体 CC 版本；论文及 Nielsen 文章均采用自主精读，未确认全文翻译授权。
-
-Spark 指定 RDD 论文完整 14 页、14 图、3 表和公式已读／查看；讲义及 FAQ 修改晚于课堂。SUNDR 的 2021 原文 `until Section 3.4` 按论文结构落实到 §3.4 之前，2026 原文 `through the end of Section 3.3.2` 独立保留；指定前缀与 Figures 1–5 完成，额外第 6–7 页并发内容仅为局部核对，第 8–16 页未读。两年讲义全文对照，PDF 字节相同。
-
-Bitcoin 白皮书完整 9 页及全部图式、公式已读／查看。Nielsen 原站重试仍 404，实际精读 [UBC 十页 PDF](https://www.cs.ubc.ca/~bestchai/teaching/cs538b_2014w2/how-bitcoin-actually-works.pdf) 中 2013 年文章的全部正文、作者问题、脚注及六幅图；这是 2015 年第三方合并快照，不含评论区，无法确认与原站最后修订逐字一致，少量变量在 PDF 自身留白。原 URL、替代 URL 和失败证据分别归档。
-
-Blockstack 完整 2016 ATC 论文 15 页、8 图及两条 SNV 公式已读／查看；2016 的 DHT 与 2021 讲义的 Atlas/Gaia/Browser 分别说明，FAQ 中白皮书和 2019 链接不替换指定版本。命名共识、链外数据的新鲜度／可用性、可信 SNV 起点及性能图口径分开解释。现代实现、外链文献全文与实验均未因此记为已验证。
-
-P8 四个书面专题见 `sources/P8-REVIEW.txt` 与各 `sources/p8-*/review.txt`。复用快照保留原获取时间与 SHA-256；新增抓取单独记录响应。2026 课表未列对应录像，因此正文采用笔记与课外精读。
-
-Paxos 完整读讲义 351 行、伪代码 40 行、FAQ 103 行及论文 14 页，实际查看 PDF 1、5–14 的公式、算法与多实例推演。IronFleet 完整读讲义 160 行与论文 17 页，并逐页核对全部 14 图、公式和代码；讲义修改时间晚于课表日期，原快照信息保留。后者的 reduction 充分性仍是纸面论证，论文未覆盖崩溃恢复、客户端库及成员重配置。两专题论文均为自主精读；静态审阅不代表运行协议、证明器或实验。
-
-Go 完整对照 2026 的 73 页与 2021 的 78 页幻灯片，分别定点查看 20／12 个代码页，新增共享 `done` 竞争与既有模式分开；FAQ 144 行全文已读。2026 PDF 创建和修改日期晚于课表日期。[课程资料](#/c/mit-6.824-2021/lec/update-go-patterns?v=materials)页首提供现代 Go 的简短选读导读，可以跳过；CACM 2022 指定文章仅保留原文链接，不再安排全文精读。
-
-PBFT 完整读讲义 342 行、FAQ 206 行、幻灯片 23 页与 1999 论文 14 页，两份 PDF 全页实际查看。讲义内部仍为 2024 L22；客户端模型、prepared／committed-local、FAQ 门槛错误及 MAC 证据边界已校注。原型当时未实现换主与重传，正常路径性能不代表故障恢复测试；论文和嘉宾幻灯片均采用自主精读。
-
-P9 记录见 `sources/P9-REVIEW.txt` 与各 `sources/p9-*/review.txt`。主审全文阅读七份中文成品并定点核对原始来源；各 worker 的全文阅读与 PDF 实际查看范围单独记录。复用快照保留原获取时间，L21 新抓取的课表／主页与旧快照哈希相同但保留新时间。Lambda、Ray 无课表视频，采用独立书面专题。
-
-Lambda 完整读 57 页幻灯片与 15 页论文，实际查看其中 41／10 页，覆盖图表、代码和公式。2023 论文的 4-of-5、AES-CTR 与 2026 幻灯片的 4-of-6、AES-GCM 分开；原文 `15000 × 10 GiB/s` 与 `150 Pb/s` 的算术不符明确校注。工作集、上传去重、缓存命中与各层延迟分别解释；不据此断言今日 AWS 产品行为或已复现实验。
-
-Ray 指定的是 **Ownership: A Distributed Futures System for Fine-Grained Tasks（NSDI 2021）**。讲义 223 行、FAQ 105 行及论文 16 页含附录完整已读，全部 15 图、3 表实际核对。保留 owner 失败、根 driver、actor 状态恢复与有限模型的边界；讲义故障编号和 FAQ 可变性冲突单列，不由 Spark 阅读替代。
-
-L21 全部 2829 条字幕文本整理为 43 段，覆盖八个项目、可恢复问答及收尾。96 处字幕并集间隙共 193.794 秒，开头 9.840 秒无字幕，最大内部间隙为 75:39.840–75:48.800，末条超时 1.280 秒保留。没有音画、项目代码或实际演示运行核验；项目名、CRDT 名称与 Pinguino 分区回答的疑点明确保留。
-
-AnalogicFS 的七页全文、五图、32 条文献条目与八行 FAQ 均已读，PDF 全页查看。FAQ 将其置于 SCIgen 相关幽默传统，课程资料采用独立批判性精读，不把荒诞图表与实验陈述当作可信系统证据，也不补成展示视频内容。论文及外链幻灯片全文翻译许可未确认；课程自有 FAQ 按实际署名与 CC BY 3.0 US 标注。未运行 AWS、Ray、证明器、项目或课程实验。
+- MIT [2021 课程首页](http://nil.csail.mit.edu/6.824/2021/)与 [2026 课程首页](https://pdos.csail.mit.edu/6.824/)对课程自有文字标注 [CC BY 3.0 US](https://creativecommons.org/licenses/by/3.0/us/)。本站中文整理、校注和示意图与原件分开；不把这一许可套给嘉宾幻灯片、外链论文、教材或录像。
+- L3、L4、L5、L7、L9、L11 的讲义是 2021 课表链接的版本，部分页首仍印着 2020 年，另有讲义在课后修订。课堂图像以 2021 年各讲原片为准，不用讲义日期推定上课画面。
+- L10 采用 [Russ Cox 2021 年课件](https://swtch.com/mit-6824-go-2021.pdf)。书面增补采用 2026 年课表中的 Russ Cox、Marc Brooker 和 [Derek Leung](https://pdos.csail.mit.edu/6.824/notes/65840-pbft.pdf)三份课件。部分文件在课后更新，按所链接的 PDF 物理页对读，不推定每页都在课堂展示。
+- L13 用 [MIT 教材 v5.0](https://ocw.mit.edu/courses/res-6-004-principles-of-computer-system-design-an-introduction-spring-2009/pages/online-textbook/) 指定的五节及后续勘误，按教材本身的 [CC BY-NC-SA 3.0 US](https://creativecommons.org/licenses/by-nc-sa/3.0/us/) 处理。L18 的 SUNDR 主读范围止于 §3.3.2。L19 的 Nielsen 文章原址不可用，改读 [UBC 保存的 2013 年文章快照](https://www.cs.ubc.ca/~bestchai/teaching/cs538b_2014w2/how-bitcoin-actually-works.pdf)，不含原网站评论。L21 的 AnalogicFS 是另读的趣味伪论文，不是学生项目。

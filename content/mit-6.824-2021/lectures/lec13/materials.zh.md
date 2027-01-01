@@ -1,10 +1,12 @@
 ---
 source: Jerome H. Saltzer、M. Frans Kaashoek，Principles of Computer System Design，Chapter 9，Version 5.0（2009-06-24）；2021 指定五节、2022-02-28 Part II 勘误与 2021 FAQ
 license: 已实际查看 PDF 版权页：教材为 CC BY-NC-SA 3.0 US；本页教材中文改写同许可，保留作者署名，不是官方译文。课程 FAQ 为 CC BY 3.0 US；不将 OCW 当前网页的 CC BY-NC-SA 4.0 页脚覆盖到 PDF 自身许可。
-status: 指定 §9.1.5、§9.1.6、§9.5.2、§9.5.3、§9.6.3 全部文字已读，含跨页尾段；实际查看 Figure 9.2–9.5、9.37 及相关锁规则、消息计数、版权页面。官方勘误 3 页全文已读，前两页实际查看。全章 118 页已获取但未全文阅读；FAQ 310 行完整读取。
+status: 精读指定五节及 FAQ，不覆盖整章。以下图解依据书中案例重绘；X、Y 取值为检验勘误而自拟，书页与 PDF 页分别标出。
 ---
 
-# Chapter 9 精读：从局部动作到分布式原子性
+# Chapter 9 精读：两条赋值，为什么会有六种历史？
+
+把余额 100 加 10、减 25，谁先算都应是 85。现在每人先在纸上抄下余额，再把自己的计算结果交回。先不要看书上的图：两人都交回了纸条，最后为什么可能是 75？到 §9.6.3 再把纸条换成跨站消息，问另一个问题：**一张纸条发出去之前，哪些事实必须已经可以恢复？**
 
 ## 1. 先把“原子”拆成两个问题
 
@@ -15,7 +17,7 @@ status: 指定 §9.1.5、§9.1.6、§9.5.2、§9.5.3、§9.6.3 全部文字已�
 
 一把锁可以限制别人何时观察，却不能独自恢复已经丢失的数据；一份日志可以帮助恢复，却不能独自阻止别人读到不完整状态。教材通过这两个角度解释事务为什么同时需要并发控制与恢复机制。
 
-课堂的转账、死锁与基本 2PC 已在[中文译稿](#/c/mit-6.824-2021/lec/lec13?v=draft)按顺序展开。本页着重补上教材的论证、实现边界和勘误。
+读 §9.1.5–6 时逐项记录外部看见的值，读 §9.5.2–3 时补上锁的生命周期，再在 §9.6.3 的消息线上找出每个站点失去反悔权的时刻。
 
 ## 2. §9.1.5：协调不是只有“谁先谁后”
 
@@ -37,6 +39,92 @@ status: 指定 §9.1.5、§9.1.6、§9.5.2、§9.5.3、§9.6.3 全部文字已�
 - T2：读 B，写回读到的值减 25。
 
 Figure 9.2 位于书页 **9–15 / PDF 17**，枚举保留各线程内部次序的六种交错。前两种把某一组读写完整排在另一组之前，得到 85。其余四种都允许双方在其中一方写回前读到旧值，最终只剩 75 或 110，相当于丢失了一次修改。
+
+<style>
+.rag-reel {margin:1.45em 0; padding:1.2em 0; border-block:1px solid rgb(var(--line)); scroll-margin-top:4.5rem; container-type:inline-size}
+.rag-toolbar {display:flex; align-items:center; flex-wrap:wrap; gap:.65rem; margin-bottom:1rem}
+.rag-toolbar strong {flex:1 1 12rem; text-wrap:balance}
+.rag-toolbar button[type=reset] {min-height:44px}
+.rag-controls,.rag-frames {display:grid; min-width:0}
+.rag-reel .figure-open:focus-visible {outline:2px solid rgb(var(--course)); outline-offset:4px}
+.rag-frames .study-figure > button > span {font-size:13px; line-height:1.5}
+.rag-frames .study-figure > button > span > span:first-child {overflow-wrap:anywhere}
+.rag-reel .rag-frames p {line-height:1.8; text-wrap:pretty}
+.rag-reel .rag-frames figure img {border-radius:10px}
+.rag-frames > div > p {align-self:center}
+.rag-controls > div,.rag-frames > div {grid-area:1/1; display:grid; align-items:center; min-width:0}
+.rag-controls > div {grid-template-columns:repeat(3,1fr); gap:.4rem}
+.rag-controls :is(label,button) {display:grid; place-items:center; position:relative; min-width:4.5rem; min-height:2.75rem; border:1px solid rgb(var(--line-strong)); border-radius:7px; font-size:14px; color:rgb(var(--ink)); font-weight:500}
+.rag-controls label:hover {background:rgb(var(--surface-2))}
+.rag-controls label.rag-action {background:rgb(var(--ink)); color:rgb(var(--bg)); border-color:transparent; font-weight:600}
+.rag-controls label.rag-action:hover {opacity:.88}
+.rag-controls button:disabled {opacity:.45}
+.rag-controls input {position:absolute; inset:0; width:100%; height:100%; margin:0; opacity:0; cursor:pointer}
+.rag-controls label:has(:focus-visible) {outline:2px solid rgb(var(--course)); outline-offset:2px}
+.rag-frames > div {grid-template-columns:54% minmax(0,1fr); gap:1.5rem}
+.reading .rag-frames .study-figure {margin:0}
+.reading .rag-frames .figure-open img {background:none; border:0}
+.rag-frames p strong {display:block; margin-bottom:.55em}
+@container (max-width:31rem) {
+.rag-controls {width:100%}
+.rag-frames > div {grid-template-columns:minmax(0,1fr); gap:.5rem; align-content:start}
+.reading .rag-frames p {margin:.5em 0}
+}
+/* 步进与暂停都定格在指定帧。继续时从这一帧开始，控件、图和解说共用时钟。 */
+.rag-reel :is(.rag-step,.rag-keys),.rag-reel:has(:checked) :is(.rag-overview,.rag-initial) {visibility:hidden}
+.rag-reel:not(:has(:checked)) button[type=reset] {visibility:hidden}
+.rag-reel:has([value^=hold]:checked) .rag-pause,.rag-reel:not(:has([value^=hold]:checked)) .rag-resume,
+.rag-reel:has([value=again]:checked) .rag-again,.rag-reel:not(:has([value=again]:checked)) .rag-repeat {display:none}
+@keyframes rag-run {from,to {visibility:visible}}
+@keyframes rag-again {from,to {visibility:visible}}
+@keyframes rag-still {from,to {visibility:visible}}
+.rag-reel:has([value=again]:checked) {--take:rag-again}
+.rag-reel:has([value^=hold]:checked) {--take:rag-still; --state:paused}
+.rag-reel:has([value$="-2"]:checked) {--from:5s}
+.rag-reel:has([value$="-3"]:checked) {--from:10s}
+.rag-reel:has([value$="-4"]:checked) {--from:15s}
+.rag-reel:has([value$="-5"]:checked) {--from:20s}
+.rag-reel:has([value$="-6"]:checked) {--from:25s}
+.rag-reel:has(:checked) :is(.rag-step,.rag-keys) {animation:var(--take,rag-run) 5s step-end calc(var(--at) - var(--from,0s)) var(--state,running)}
+.rag-reel:has(:checked) :is(.rag-step,.rag-keys):last-child {animation-fill-mode:forwards}
+.rag-reel:has(dialog[open]) :is(.rag-step,.rag-keys) {animation-play-state:paused}
+@media (prefers-reduced-motion:no-preference) {
+.rag-reel:has([value=start]:checked,[value^=run]:checked,[value=again]:checked,[value=repeat]:checked) .rag-frames .rag-step .figure-open img {animation:mit-read-frame 280ms cubic-bezier(.19,1,.22,1) calc(var(--at) - var(--from,0s)) both}
+@keyframes mit-read-frame {from {clip-path:inset(0 0 3% 0);opacity:.75} to {clip-path:inset(0);opacity:1}}
+}
+@media (prefers-reduced-motion:reduce) {.rag-reel .btn {transition:none}}
+</style>
+
+<form class="rag-reel" id="six-histories" tabindex="-1" aria-labelledby="six-histories-title">
+<div class="rag-toolbar">
+<strong id="six-histories-title">任选两格放线程 1，另两格放线程 2，会得到什么？</strong>
+<button type="reset" class="btn">全图</button>
+<div class="rag-controls">
+<div class="rag-initial"><button type="button" disabled>上一步</button><label class="rag-action rag-start"><input type="radio" name="seek" value="start" />播放</label><label><input type="radio" name="seek" value="hold-1" />下一步</label></div>
+<div class="rag-keys" style="--at:0s"><button type="button" disabled>上一步</button><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-1" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-1" />继续</label><label><input type="radio" name="seek" value="hold-2" />下一步</label></div>
+<div class="rag-keys" style="--at:5s"><label><input type="radio" name="seek" value="hold-1" />上一步</label><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-2" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-2" />继续</label><label><input type="radio" name="seek" value="hold-3" />下一步</label></div>
+<div class="rag-keys" style="--at:10s"><label><input type="radio" name="seek" value="hold-2" />上一步</label><label class="rag-action rag-again"><input type="radio" name="seek" value="again" />重播</label><label class="rag-action rag-repeat"><input type="radio" name="seek" value="repeat" />重播</label><button type="button" disabled>下一步</button></div>
+</div>
+</div>
+<div class="rag-frames">
+<div class="rag-overview">
+<figure class="diagram" id="six-histories-full" title="全图 · 按最后写回的数验算"><img src="assets/diagrams/six-histories.svg" width="456" height="406" alt="六行依次为 1122、2211、1212、1221、2112、2121，余额为 85、85、75、110、75、110。" /></figure>
+<p><strong>按最后写回的数验算</strong>蓝色为加 10，紫色为减 25。每行从左到右，数字是线程号，箭头后才是余额。</p>
+</div>
+<div class="rag-step" style="--at:0s">
+<figure class="diagram" id="six-histories-1" title="1 / 3　各自连续的两行"><img src="assets/diagrams/six-histories-1.svg" width="456" height="406" alt="前两行的两次读写各自连续，均得 85。" /></figure>
+<p><strong>各自连续的两行</strong>先加则第二人读到 110，先减则第二人读到 75。两个次序都把第一次更新带入了第二次。</p>
+</div>
+<div class="rag-step" style="--at:5s">
+<figure class="diagram" id="six-histories-2" title="2 / 3　先让 1 读，再让 2 读"><img src="assets/diagrams/six-histories-2.svg" width="456" height="406" alt="第三行最终写入 75，第四行最终写入 110。" /></figure>
+<p><strong>先让 1 读，再让 2 读</strong>两人手上都是 100。谁最后写，谁就抹去另一人的结果。</p>
+</div>
+<div class="rag-step" style="--at:10s">
+<figure class="diagram" id="six-histories-3" title="3 / 3　先让 2 读也一样"><img src="assets/diagrams/six-histories-3.svg" width="456" height="406" alt="后两行第一步为读 2，最终仍只有 75 或 110。" /></figure>
+<p><strong>先让 2 读也一样</strong>交换两个读的位置，再交换两个写的位置，就补齐余下两行。四个位置中选两个给线程 1，共六种。</p>
+</div>
+</div>
+</form>
 
 这里的重点不是银行，而是**源代码中的一条语句不一定就是原子操作**。只要“读取旧值—计算—写回”能被另一个动作穿插，两个赋值都执行完，也未必保留两个效果。
 
@@ -88,7 +176,7 @@ Simple locking 要求事务在任何读写之前获得全部所需共享对象�
 
 教材的证明把事务按到达锁点的次序排列。仍在执行的两个事务不能同时独占同一个对象，因而互不冲突的部分可以并行；冲突部分则被迫等待。可以把执行解释成沿锁点顺序逐个进行。
 
-其问题不只是“一开始锁得多”。某些访问对象要读了别的对象以后才能知道，例如根据索引、目录或条件分支选择记录。为了预先给出集合，只好锁住所有可能访问的对象，实际访问集合小于候选集合时就浪费并发机会。课堂分组返回后的条件分支例子见译稿 44:07–47:00。
+其问题不只是“一开始锁得多”。某些访问对象要读了别的对象以后才能知道，例如根据索引、目录或条件分支选择记录。为了预先给出集合，只好锁住所有可能访问的对象，实际访问集合小于候选集合时就浪费并发机会。例如目录指针只会指向十个候选记录中的一个，预先拿齐却可能挡住另外九个记录的访问者。
 
 ### 4.2 2PL 放宽取得时机，没有取消释放纪律
 
@@ -120,6 +208,37 @@ T1: WRITE Y
 ```
 
 勘误还补充：T1 至少要取得 Y 的锁以后，才能释放 X 的锁，因而可能延迟 T2 的盲写。
+
+<form class="rag-reel" id="erratum-x" tabindex="-1" aria-labelledby="erratum-x-title">
+<div class="rag-toolbar">
+<strong id="erratum-x-title">改完一个字母，还要改哪一句判断？</strong>
+<button type="reset" class="btn">全图</button>
+<div class="rag-controls">
+<div class="rag-initial"><button type="button" disabled>上一步</button><label class="rag-action rag-start"><input type="radio" name="seek" value="start" />播放</label><label><input type="radio" name="seek" value="hold-1" />下一步</label></div>
+<div class="rag-keys" style="--at:0s"><button type="button" disabled>上一步</button><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-1" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-1" />继续</label><label><input type="radio" name="seek" value="hold-2" />下一步</label></div>
+<div class="rag-keys" style="--at:5s"><label><input type="radio" name="seek" value="hold-1" />上一步</label><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-2" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-2" />继续</label><label><input type="radio" name="seek" value="hold-3" />下一步</label></div>
+<div class="rag-keys" style="--at:10s"><label><input type="radio" name="seek" value="hold-2" />上一步</label><label class="rag-action rag-again"><input type="radio" name="seek" value="again" />重播</label><label class="rag-action rag-repeat"><input type="radio" name="seek" value="repeat" />重播</label><button type="button" disabled>下一步</button></div>
+</div>
+</div>
+<div class="rag-frames">
+<div class="rag-overview">
+<figure class="diagram" id="erratum-x-full" title="全图 · 代入一组能区分顺序的数"><img src="assets/diagrams/erratum-x.svg" width="456" height="406" alt="并发结果 X 为 8、Y 为 4；若按 T2 在先则 Y 会变成 8。" /></figure>
+<p><strong>代入一组能区分顺序的数</strong>让 T1 做 Y←X，T2 盲写 X←8。按勘误后的三行执行，T1 用的是旧值 4，所以匹配 T1 在先。</p>
+</div>
+<div class="rag-step" style="--at:0s">
+<figure class="diagram" id="erratum-x-1" title="1 / 3　把读值保留下来"><img src="assets/diagrams/erratum-x-1.svg" width="456" height="406" alt="T1 读 X 为 4，T2 写 X 为 8，T1 再写 Y 为 4。" /></figure>
+<p><strong>把读值保留下来</strong>中间改了 X，不会改掉 T1 已经抄在局部变量中的 4。</p>
+</div>
+<div class="rag-step" style="--at:5s">
+<figure class="diagram" id="erratum-x-2" title="2 / 3　试 T1 在前"><img src="assets/diagrams/erratum-x-2.svg" width="456" height="406" alt="第一种串行顺序也得到 X 为 8、Y 为 4。" /></figure>
+<p><strong>试 T1 在前</strong>它先把 4 交给 Y，T2 再覆盖 X。两项结果都对。</p>
+</div>
+<div class="rag-step" style="--at:10s">
+<figure class="diagram" id="erratum-x-3" title="3 / 3　试书中原来的顺序"><img src="assets/diagrams/erratum-x-3.svg" width="456" height="406" alt="先 T2 后 T1 会得到两个 8，与示例不符。" /></figure>
+<p><strong>试书中原来的顺序</strong>如果 T2 先写，T1 开始时读到的就是 8。不能只改伪代码，继续沿用后面的原句。</p>
+</div>
+</div>
+</form>
 
 这里还需要两个限定，避免把修正后的三行再次讲错：
 
@@ -160,7 +279,7 @@ T1: WRITE Y
 
 同一 TID 的重复 PREPARE 应得到一致响应，不能每次随机重新判断。协调者决定以后，参与者收到决定，才完成后续动作。
 
-课堂的消息往返和故障例子见译稿 50:00–68:00。本节补充的核心是：网络重试与事务恢复不是两个互不相关的附加功能，它们必须共享同一份稳定的事务身份与状态。
+由重复请求可以反推一条约束：网络重试与事务恢复不是两个互不相关的附加功能，它们必须共享同一份稳定的事务身份与状态。
 
 ### 5.3 恢复有三件额外工作
 
@@ -178,11 +297,43 @@ T1: WRITE Y
 
 Figure 9.37 位于书页 **9–89 / PDF 91**。图中有一个协调者、三个 worker，时间向下。参与者在回复 prepared 之前写日志；协调者在发送最终 commit 之前写提交决定；接收方再记录并执行最终结果。
 
-正文给出的消息数为：
+正文按 $N$ 个参与者计算成功路径：协调者发 $N$ 条 `PREPARE`，收 $N$ 条 `PREPARED`，再发 $N$ 条 `COMMIT`。合计 $3N$ 条消息。
 
-$$
-N\text{ 个 PREPARE}+N\text{ 个 PREPARED}+N\text{ 个 COMMIT}=3N.
-$$
+<form class="rag-reel" id="three-n" tabindex="-1" aria-labelledby="three-n-title">
+<div class="rag-toolbar">
+<strong id="three-n-title">教材为什么只算九条？确认又去了哪里？</strong>
+<button type="reset" class="btn">全图</button>
+<div class="rag-controls">
+<div class="rag-initial"><button type="button" disabled>上一步</button><label class="rag-action rag-start"><input type="radio" name="seek" value="start" />播放</label><label><input type="radio" name="seek" value="hold-1" />下一步</label></div>
+<div class="rag-keys" style="--at:0s"><button type="button" disabled>上一步</button><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-1" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-1" />继续</label><label><input type="radio" name="seek" value="hold-2" />下一步</label></div>
+<div class="rag-keys" style="--at:5s"><label><input type="radio" name="seek" value="hold-1" />上一步</label><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-2" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-2" />继续</label><label><input type="radio" name="seek" value="hold-3" />下一步</label></div>
+<div class="rag-keys" style="--at:10s"><label><input type="radio" name="seek" value="hold-2" />上一步</label><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-3" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-3" />继续</label><label><input type="radio" name="seek" value="hold-4" />下一步</label></div>
+<div class="rag-keys" style="--at:15s"><label><input type="radio" name="seek" value="hold-3" />上一步</label><label class="rag-action rag-again"><input type="radio" name="seek" value="again" />重播</label><label class="rag-action rag-repeat"><input type="radio" name="seek" value="repeat" />重播</label><button type="button" disabled>下一步</button></div>
+</div>
+</div>
+<div class="rag-frames">
+<div class="rag-overview">
+<figure class="diagram" id="three-n-full" title="全图 · 先数前三批，再决定是否加橙色一批"><img src="assets/diagrams/three-n.svg" width="456" height="406" alt="准备、准备完毕、提交各三条，若再加确认则共十二条。" /></figure>
+<p><strong>先数前三批，再决定是否加橙色一批</strong>图只数控制消息，纵线从左到右是协调者和三个站点。同色箭头是同一批，不代表逐台串行发送。</p>
+</div>
+<div class="rag-step" style="--at:0s">
+<figure class="diagram" id="three-n-1" title="1 / 4　询问"><img src="assets/diagrams/three-n-1.svg" width="456" height="406" alt="三条蓝色箭头从 Alice 指向三个站点。" /></figure>
+<p><strong>询问</strong>业务 RPC 已结束。Alice 分别向三位执行者发 PREPARE。</p>
+</div>
+<div class="rag-step" style="--at:5s">
+<figure class="diagram" id="three-n-2" title="2 / 4　回答"><img src="assets/diagrams/three-n-2.svg" width="456" height="406" alt="三条紫色箭头返回 Alice，累计六条。" /></figure>
+<p><strong>回答</strong>各站点完成稳定准备后，分别发回 PREPARED。</p>
+</div>
+<div class="rag-step" style="--at:10s">
+<figure class="diagram" id="three-n-3" title="3 / 4　通知"><img src="assets/diagrams/three-n-3.svg" width="456" height="406" alt="三条绿色提交箭头使总数达到九条。" /></figure>
+<p><strong>通知</strong>Alice 记录共同决定后发出三条 COMMIT。书中的 3N 计数到此为止。</p>
+</div>
+<div class="rag-step" style="--at:15s">
+<figure class="diagram" id="three-n-4" title="4 / 4　要回收记录时"><img src="assets/diagrams/three-n-4.svg" width="456" height="406" alt="橙色确认箭头是额外的三条，总数达到十二。" /></figure>
+<p><strong>要回收记录时</strong>若协议要求这些站点再确认收到决定，则多三条。换来的是协调者知道谁已无需再查询该决定。</p>
+</div>
+</div>
+</form>
 
 这个计数**排除了初始业务 RPC 请求与响应**，也没有计入重传、恢复查询、复制协议通信或最终确认。因而它与课堂含 ACK 的流程并不矛盾。
 
@@ -228,17 +379,22 @@ FAQ 列出：记录选定顺序；以顺序追加改善存储访问；为恢复�
 
 这些替代方案分别改变性能、恢复扫描与并发支持，并不消除“必须知道何时已经承诺”的问题。FAQ 引用的 WAFL 论文及外部资料未纳入本次全文阅读，不把这些例子扩成已验证的实现教程。
 
-### 6.5 课程主题与新版实验要求分开
+### 6.5 把逻辑站点和物理副本分开数
 
-Raft 让同一份状态有多个副本；2PC 协调多个不同逻辑参与者。复制每个参与者可以提高可用性，但仍必须取得每个必要逻辑参与者的准备承诺。
+给 Bob 的状态机加两个冗余副本，解决的是 Bob 故障时谁能接替的问题。只要 Alice、Bob、Charles、Dawn 的角色不变，图 9.37 的 N 还是 3；组内新增的复制消息另算。
 
-这些内容帮助理解 Spanner 和分片系统，不构成新版实验规格。**2026 Lab 5 A–C 不要求通用 2PC**。实验迁移协议、控制器恢复与配置并发应按[实验接口桥接](#/c/mit-6.824-2021/lec/update-lab-bridge?v=notes)及新版实验说明学习。
+### 迁移题：把第一批和业务请求合并，一定更便宜吗？
+
+<details><summary>按消息数和占用时间分别回答</summary>
+
+若原来每站恰有一次业务请求和回复，三站共六条，再加九条控制消息是十五条。把准备询问、回复分别捎在业务请求和回复里，不计最终确认就是九条。但最快的站点可能在最慢的站点刚开始业务操作时就已承诺，必须把冲突保护一直留到共同决定。网络消息少了，热点上的等待反而可能更长。
+
+</details>
 
 ## 引用与来源
 
-- Jerome H. Saltzer、M. Frans Kaashoek，*Principles of Computer System Design: An Introduction*，Chapter 9，Version 5.0，2009-06-24。[OCW 当前教材入口](https://ocw.mit.edu/courses/res-6-004-principles-of-computer-system-design-an-introduction-spring-2009/pages/open-textbook/)；[本次 PDF 快照原址](https://ocw.mit.edu/courses/res-6-004-principles-of-computer-system-design-an-introduction-spring-2009/de2b7c59e413f58e51eac60acd52efef_atomicity_open_5_0.pdf)。2021 课表旧入口本次发生重定向循环，使用当前官方入口定位同一标题、版本的文件；不声称文件字节与 2021 抓取完全相同。
+- Jerome H. Saltzer、M. Frans Kaashoek，*Principles of Computer System Design: An Introduction*，Chapter 9，Version 5.0，2009-06-24。[OCW 当前教材入口](https://ocw.mit.edu/courses/res-6-004-principles-of-computer-system-design-an-introduction-spring-2009/pages/open-textbook/)；[教材 PDF](https://ocw.mit.edu/courses/res-6-004-principles-of-computer-system-design-an-introduction-spring-2009/de2b7c59e413f58e51eac60acd52efef_atomicity_open_5_0.pdf)。2021 课表旧入口本次发生重定向循环，使用当前官方入口定位同一标题、版本的文件；不声称文件字节与 2021 抓取完全相同。
 - 实际完整阅读边界：§9.1.5 从书页 9–13 标题至 9–16 的 §9.1.6 前（PDF 15–18）；§9.1.6 至 9–19 的 §9.1.7 前（PDF 18–21）；§9.5.2 从 9–72 至 9–73 的 §9.5.3 前（PDF 74–75）；§9.5.3 至 9–75 的 §9.5.4 前（PDF 75–77）；§9.6.3 从 9–85 至 9–89 节末（PDF 87–91）。五节之外只查看封面、版权、目录和相邻边界，不声称全章已读。
 - [官方 Part II 勘误，2022-02-28](https://ocw.mit.edu/courses/res-6-004-principles-of-computer-system-design-an-introduction-spring-2009/mitres-6-033s09_part_iierrata2022-02-28.pdf)，3 页全部文字已读；书页 9–18、9–73、9–74 的修正用于本页。勘误属于后续核对材料，不冒充 2021 课堂已经展示。
 - PDF 第 2 页直接给出 [CC BY-NC-SA 3.0 US](https://creativecommons.org/licenses/by-nc-sa/3.0/us/)。本页对教材的中文改写、图意分析和明确标记的校订依同许可提供；不是逐句翻译或官方勘误。教材图只用于本地核验，本页未嵌入原图。
 - [2021 Distributed Transactions FAQ](http://nil.csail.mit.edu/6.824/2021/papers/chapter9-faq.txt)，完整读取 310 行；[2021 讲义](http://nil.csail.mit.edu/6.824/2021/notes/l-2pc.txt)，完整读取 309 行。课程自有内容依据课程主页的 [CC BY 3.0 US](https://creativecommons.org/licenses/by/3.0/us/)署名。
-- 本次 HTTP Last-Modified：讲义与 FAQ 为 2021-04-09；教材 PDF 与勘误为 2026-10-14。HTTP 时间不是作品版本号；实际版本以文件内页和快照哈希记录。

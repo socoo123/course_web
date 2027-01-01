@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 456 406" width="456" height="406" role="img" aria-labelledby="name detail">
+<title id="name">全图 · 这一次根本没有读者</title><desc id="detail">C1 先提交 1 后暂停，C2 提交并缓存 2，C1 迟到覆盖为 1。</desc>
+<rect width="456" height="406" fill="#ffffff"/>
+<g font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',sans-serif" style="font-variant-numeric:tabular-nums">
+<text x="18" y="33.48" font-size="22" font-weight="680" fill="#172f47" text-anchor="start">两个写者，各自更新缓存</text>
+<text x="438" y="31.78" font-size="17" font-weight="550" fill="#4c6379" text-anchor="end">反例 · 不用失效</text>
+<path d="M18 49L438 49" fill="none" stroke="#c8d6e3" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="42" y="86.46" font-size="19" font-weight="650" fill="#172f47" text-anchor="start">数据库</text>
+<text x="266" y="86.46" font-size="19" font-weight="650" fill="#172f47" text-anchor="start">缓存</text>
+<rect x="25" y="106" width="146" height="45" rx="7" fill="#ffeed7" stroke="#a34c0b" stroke-width="1.5"/>
+<text x="98" y="135.3" font-size="20" font-weight="650" fill="#a34c0b" text-anchor="middle">C1 写 1</text>
+<rect x="25" y="185" width="146" height="45" rx="7" fill="#def5ec" stroke="#067264" stroke-width="1.5"/>
+<text x="98" y="214.3" font-size="20" font-weight="650" fill="#067264" text-anchor="middle">C2 写 2</text>
+<path d="M98 154L98 178" fill="none" stroke="#067264" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M98 181L102.08 172.5L93.92 172.5Z" fill="#067264" stroke="#067264" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="279" y="185" width="146" height="45" rx="7" fill="#def5ec" stroke="#067264" stroke-width="1.5"/>
+<text x="352" y="214.3" font-size="20" font-weight="650" fill="#067264" text-anchor="middle">先存 2</text>
+<path d="M175 207L272 207" fill="none" stroke="#067264" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M275 207L266.5 202.92L266.5 211.08Z" fill="#067264" stroke="#067264" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M175 128L217 128L217 296L275 296" fill="none" stroke="#a34c0b" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 4"/>
+<path d="M275 296L266.5 291.92L266.5 300.08Z" fill="#a34c0b" stroke="#a34c0b" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="279" y="272" width="146" height="48" rx="7" fill="#ffebeb" stroke="#ad3133" stroke-width="1.5"/>
+<text x="352" y="302.8" font-size="20" font-weight="650" fill="#ad3133" text-anchor="middle">后存 1</text>
+<path d="M352 234L352 266" fill="none" stroke="#ad3133" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M352 269L356.08 260.5L347.92 260.5Z" fill="#ad3133" stroke="#ad3133" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="25" y="272" width="146" height="48" rx="7" fill="#def5ec" stroke="#067264" stroke-width="1.5"/>
+<text x="98" y="302.8" font-size="20" font-weight="650" fill="#067264" text-anchor="middle">仍为 2</text>
+<rect x="16" y="348" width="424" height="45" rx="7" fill="#ffebeb" stroke="#ad3133" stroke-width="1.5"/>
+<text x="228" y="377.3" font-size="20" font-weight="650" fill="#ad3133" text-anchor="middle">写入顺序是 1、2，缓存顺序是 2、1</text>
+</g>
+</svg>

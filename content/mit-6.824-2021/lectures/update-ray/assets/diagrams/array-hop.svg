@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 456 406" width="456" height="406" role="img" aria-labelledby="name detail">
+<title id="name">全图 · 先定执行位置，再数搬运</title><desc id="detail">上排两份数组先回调用者，再发给左机；下排只把右侧数组搬到左侧。</desc>
+<rect width="456" height="406" fill="#ffffff"/>
+<g font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',sans-serif" style="font-variant-numeric:tabular-nums">
+<text x="18" y="33.48" font-size="22" font-weight="680" fill="#172f47" text-anchor="start">只算跨机的数组</text>
+<text x="438" y="31.78" font-size="17" font-weight="550" fill="#4c6379" text-anchor="end">每份 64 MiB</text>
+<path d="M18 49L438 49" fill="none" stroke="#c8d6e3" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="428" y="83.46" font-size="19" font-weight="640" fill="#245794" text-anchor="end">按值</text>
+<rect x="163" y="63" width="130" height="36" rx="7" fill="#e2efff" stroke="#245794" stroke-width="1.5"/>
+<text x="228" y="87.12" font-size="18" font-weight="650" fill="#245794" text-anchor="middle">调用者</text>
+<rect x="32" y="145" width="125" height="36" rx="7" fill="#e2efff" stroke="#245794" stroke-width="1.5"/>
+<text x="94.5" y="169.12" font-size="18" font-weight="650" fill="#245794" text-anchor="middle">左机 + 加法</text>
+<rect x="299" y="145" width="125" height="36" rx="7" fill="#e2efff" stroke="#245794" stroke-width="1.5"/>
+<text x="361.5" y="169.12" font-size="18" font-weight="650" fill="#245794" text-anchor="middle">右机</text>
+<text x="428" y="230.46" font-size="19" font-weight="640" fill="#067264" text-anchor="end">用引用</text>
+<rect x="163" y="210" width="130" height="36" rx="7" fill="#def5ec" stroke="#067264" stroke-width="1.5"/>
+<text x="228" y="234.12" font-size="18" font-weight="650" fill="#067264" text-anchor="middle">调用者</text>
+<rect x="32" y="292" width="125" height="36" rx="7" fill="#def5ec" stroke="#067264" stroke-width="1.5"/>
+<text x="94.5" y="316.12" font-size="18" font-weight="650" fill="#067264" text-anchor="middle">左机 + 加法</text>
+<rect x="299" y="292" width="125" height="36" rx="7" fill="#def5ec" stroke="#067264" stroke-width="1.5"/>
+<text x="361.5" y="316.12" font-size="18" font-weight="650" fill="#067264" text-anchor="middle">右机</text>
+<path d="M93 142L163.384 102.469" fill="none" stroke="#245794" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M166 101L156.591 101.605L160.587 108.72Z" fill="#245794" stroke="#245794" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M360 142L292.589 102.516" fill="none" stroke="#245794" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M290 101L295.272 108.816L299.397 101.775Z" fill="#245794" stroke="#245794" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M160 80L45 80L45 141" fill="none" stroke="#a34c0b" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M45 141L49.08 132.5L40.92 132.5Z" fill="#a34c0b" stroke="#a34c0b" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="93" y="107.12" font-size="18" font-weight="560" fill="#a34c0b" text-anchor="middle">再两份</text>
+<path d="M295 309L164 309" fill="none" stroke="#067264" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M161 309L169.5 313.08L169.5 304.92Z" fill="#067264" stroke="#067264" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="228" y="292.12" font-size="18" font-weight="560" fill="#067264" text-anchor="middle">只搬一份</text>
+<path d="M175 249L117 289" fill="none" stroke="#c8d6e3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 4"/>
+<path d="M279 249L340 289" fill="none" stroke="#c8d6e3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 4"/>
+<path d="M18 196L438 196" fill="none" stroke="#c8d6e3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="16" y="348" width="424" height="45" rx="7" fill="#def5ec" stroke="#067264" stroke-width="1.5"/>
+<text x="228" y="377.3" font-size="20" font-weight="650" fill="#067264" text-anchor="middle">右到左只搬 64 MiB，省 192 MiB</text>
+</g>
+</svg>

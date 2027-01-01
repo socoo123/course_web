@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 456 406" width="456" height="406" role="img" aria-labelledby="name detail">
+<title id="name">2 / 3　同步到东部再答写</title><desc id="detail">先传 1，确认后写才返回，后读可本地读到 1。</desc>
+<rect width="456" height="406" fill="#ffffff"/>
+<g font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',sans-serif" style="font-variant-numeric:tabular-nums">
+<text x="18" y="33.48" font-size="22" font-weight="680" fill="#172f47" text-anchor="start">写后读，哪边等消息？</text>
+<text x="438" y="31.78" font-size="17" font-weight="550" fill="#4c6379" text-anchor="end">两地初值均为 0</text>
+<path d="M18 49L438 49" fill="none" stroke="#c8d6e3" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="90" y="85.8" font-size="20" font-weight="600" fill="#172f47" text-anchor="middle">西部写端</text>
+<path d="M90 103L90 322" fill="none" stroke="#c8d6e3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="366" y="85.8" font-size="20" font-weight="600" fill="#172f47" text-anchor="middle">东部读端</text>
+<path d="M366 103L366 322" fill="none" stroke="#c8d6e3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="26" y="105" width="128" height="38" rx="7" fill="#e2efff" stroke="#245794" stroke-width="1.5"/>
+<text x="90" y="130.46" font-size="19" font-weight="650" fill="#245794" text-anchor="middle">写入 1</text>
+<path d="M94 145L357.048 192.467" fill="none" stroke="#067264" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M360 193L352.36 187.475L350.911 195.506Z" fill="#067264" stroke="#067264" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="222" y="144.12" font-size="18" font-weight="600" fill="#067264" text-anchor="middle">同步新值</text>
+<path d="M360 202L96.95 250.457" fill="none" stroke="#067264" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M94 251L103.098 253.473L101.62 245.448Z" fill="#067264" stroke="#067264" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="228" y="259.12" font-size="18" font-weight="600" fill="#067264" text-anchor="middle">确认</text>
+<rect x="26" y="255" width="128" height="38" rx="7" fill="#e2efff" stroke="#245794" stroke-width="1.5"/>
+<text x="90" y="280.46" font-size="19" font-weight="650" fill="#245794" text-anchor="middle">写才返回</text>
+<rect x="302" y="287" width="128" height="38" rx="7" fill="#def5ec" stroke="#067264" stroke-width="1.5"/>
+<text x="366" y="312.46" font-size="19" font-weight="650" fill="#067264" text-anchor="middle">本地读 1</text>
+<rect x="16" y="348" width="424" height="45" rx="7" fill="#def5ec" stroke="#067264" stroke-width="1.5"/>
+<text x="228" y="377.3" font-size="20" font-weight="650" fill="#067264" text-anchor="middle">写端先等同步确认，读端再本地读</text>
+</g>
+</svg>

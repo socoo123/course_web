@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 456 406" width="456" height="406" role="img" aria-labelledby="name detail">
+<title id="name">全图 · 别漏掉热集群自己的 miss</title><desc id="detail">原查库 100 次，分流后为 50 加 5000，放大 50.5 倍。</desc>
+<rect width="456" height="406" fill="#ffffff"/>
+<g font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',sans-serif" style="font-variant-numeric:tabular-nums">
+<text x="18" y="33.48" font-size="22" font-weight="680" fill="#172f47" text-anchor="start">10 000 次读 / 秒</text>
+<text x="438" y="31.78" font-size="17" font-weight="550" fill="#4c6379" text-anchor="end">一 miss 一次查询</text>
+<path d="M18 49L438 49" fill="none" stroke="#c8d6e3" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="22" y="85.46" font-size="19" font-weight="600" fill="#172f47" text-anchor="start">原来：全部走热集群</text>
+<rect x="23" y="103" width="410" height="31" rx="2" fill="#def5ec" stroke="#067264" stroke-width="1.6"/>
+<rect x="429" y="103" width="4" height="31" rx="1" fill="#ad3133" stroke="#ad3133" stroke-width="1.6"/>
+<text x="228" y="167.8" font-size="20" font-weight="600" fill="#067264" text-anchor="middle">命中 9 900，查库 100</text>
+<text x="22" y="208.46" font-size="19" font-weight="600" fill="#172f47" text-anchor="start">分流后一瞬间</text>
+<rect x="23" y="226" width="205" height="31" rx="2" fill="#def5ec" stroke="#067264" stroke-width="1.6"/>
+<rect x="226" y="226" width="2" height="31" rx="1" fill="#ad3133" stroke="#ad3133" stroke-width="1.6"/>
+<rect x="229" y="226" width="204" height="31" rx="1" fill="#ffebeb" stroke="#ad3133" stroke-width="1.6"/>
+<text x="123" y="291.46" font-size="19" font-weight="600" fill="#067264" text-anchor="middle">热：查库 50</text>
+<text x="334" y="291.46" font-size="19" font-weight="600" fill="#ad3133" text-anchor="middle">冷：查库 5 000</text>
+<text x="228" y="328.8" font-size="20" font-weight="600" fill="#172f47" text-anchor="middle">(50 + 5 000) ÷ 100 = 50.5</text>
+<rect x="16" y="348" width="424" height="45" rx="7" fill="#ffebeb" stroke="#ad3133" stroke-width="1.5"/>
+<text x="228" y="377.3" font-size="20" font-weight="650" fill="#ad3133" text-anchor="middle">总读量没变，数据库读量变成 50.5 倍</text>
+</g>
+</svg>

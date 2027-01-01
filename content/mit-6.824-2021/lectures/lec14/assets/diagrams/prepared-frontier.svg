@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 456 406" width="456" height="406" role="img" aria-labelledby="name detail">
+<title id="name">全图 · 短的那条进度决定能读到哪儿</title><desc id="detail">复制与事务管理进度取最小值，准备记录解决并应用到 95 后可读 80。</desc>
+<rect width="456" height="406" fill="#ffffff"/>
+<g font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',sans-serif" style="font-variant-numeric:tabular-nums">
+<text x="18" y="33.48" font-size="22" font-weight="680" fill="#172f47" text-anchor="start">读 80：两项进度取下界</text>
+<text x="438" y="31.78" font-size="17" font-weight="550" fill="#4c6379" text-anchor="end">离散时间戳</text>
+<path d="M18 49L438 49" fill="none" stroke="#c8d6e3" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M231 75L231 302" fill="none" stroke="#5943a3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 4"/>
+<text x="231" y="68.78" font-size="17" font-weight="600" fill="#5943a3" text-anchor="middle">80</text>
+<text x="60" y="111.12" font-size="18" font-weight="600" fill="#245794" text-anchor="middle">复制进度</text>
+<path d="M119 105L315 105" fill="none" stroke="#245794" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="315" cy="105" r="7" fill="#245794" stroke="none" stroke-width="1.5"/>
+<text x="345" y="111.46" font-size="19" font-weight="600" fill="#245794" text-anchor="middle">95</text>
+<text x="60" y="199.12" font-size="18" font-weight="600" fill="#a34c0b" text-anchor="middle">未决限制</text>
+<text x="326" y="199.12" font-size="18" font-weight="600" fill="#a34c0b" text-anchor="middle">无未决事务</text>
+<text x="60" y="287.12" font-size="18" font-weight="600" fill="#067264" text-anchor="middle">可读至</text>
+<path d="M119 281L315 281" fill="none" stroke="#067264" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="315" cy="281" r="7" fill="#067264" stroke="none" stroke-width="1.5"/>
+<text x="345" y="287.46" font-size="19" font-weight="600" fill="#067264" text-anchor="middle">95</text>
+<text x="228" y="324.46" font-size="19" font-weight="600" fill="#172f47" text-anchor="middle">提交在 95，不属于快照 80</text>
+<rect x="16" y="348" width="424" height="45" rx="7" fill="#def5ec" stroke="#067264" stroke-width="1.5"/>
+<text x="228" y="377.3" font-size="20" font-weight="650" fill="#067264" text-anchor="middle">min(95, ∞) = 95 ≥ 80</text>
+</g>
+</svg>

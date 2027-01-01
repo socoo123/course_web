@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 456 406" width="456" height="406" role="img" aria-labelledby="name detail">
+<title id="name">3 / 3　再查事务管理进度</title><desc id="detail">空闲组无需添加业务写即可把复制安全时间推到 120。</desc>
+<rect width="456" height="406" fill="#ffffff"/>
+<g font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',sans-serif" style="font-variant-numeric:tabular-nums">
+<text x="18" y="33.48" font-size="22" font-weight="680" fill="#172f47" text-anchor="start">分开日志序号和版本时间</text>
+<text x="438" y="31.78" font-size="17" font-weight="550" fill="#4c6379" text-anchor="end">空闲组</text>
+<path d="M18 49L438 49" fill="none" stroke="#c8d6e3" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="118" y="89.46" font-size="19" font-weight="600" fill="#172f47" text-anchor="middle">序号 n = 8</text>
+<text x="337" y="89.46" font-size="19" font-weight="600" fill="#172f47" text-anchor="middle">序号 n + 1 = 9</text>
+<rect x="29.5" y="109" width="177" height="38" rx="7" fill="#e2efff" stroke="#245794" stroke-width="1.5"/>
+<text x="118" y="134.46" font-size="19" font-weight="650" fill="#245794" text-anchor="middle">已应用 @100</text>
+<path d="M209 128L243 128" fill="none" stroke="#4c6379" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M246 128L237.5 123.92L237.5 132.08Z" fill="#4c6379" stroke="#4c6379" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="248.5" y="109" width="177" height="38" rx="7" fill="#def5ec" stroke="#067264" stroke-width="1.5"/>
+<text x="337" y="134.46" font-size="19" font-weight="650" fill="#067264" text-anchor="middle">下条 ≥ 121</text>
+<path d="M51 238L420 238" fill="none" stroke="#4c6379" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M423 238L414.5 233.92L414.5 242.08Z" fill="#4c6379" stroke="#4c6379" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="84" y="272.12" font-size="18" font-weight="600" fill="#172f47" text-anchor="middle">100</text>
+<circle cx="84" cy="238" r="5" fill="#172f47" stroke="none" stroke-width="1.5"/>
+<text x="287" y="272.12" font-size="18" font-weight="600" fill="#172f47" text-anchor="middle">120</text>
+<circle cx="287" cy="238" r="5" fill="#172f47" stroke="none" stroke-width="1.5"/>
+<text x="373" y="272.12" font-size="18" font-weight="600" fill="#172f47" text-anchor="middle">121</text>
+<circle cx="373" cy="238" r="5" fill="#172f47" stroke="none" stroke-width="1.5"/>
+<text x="226" y="187.46" font-size="19" font-weight="600" fill="#067264" text-anchor="middle">承诺排除中间的空档</text>
+<path d="M84 212L287 212" fill="none" stroke="#067264" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M287 290L87 290" fill="none" stroke="#245794" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M84 290L92.5 294.08L92.5 285.92Z" fill="#245794" stroke="#245794" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="228" y="327.12" font-size="18" font-weight="600" fill="#067264" text-anchor="middle">无未决事务，快照 120 取旧值</text>
+<rect x="16" y="348" width="424" height="45" rx="7" fill="#def5ec" stroke="#067264" stroke-width="1.5"/>
+<text x="228" y="377.3" font-size="20" font-weight="650" fill="#067264" text-anchor="middle">复制安全时间可到 121 − 1</text>
+</g>
+</svg>

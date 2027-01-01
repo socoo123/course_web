@@ -6,6 +6,10 @@ status: 完整阅读 PDF 1–14 页，包括摘要、§1–9、致谢与 37 项�
 
 # Memcache 论文精读：缓存数据路径与失效路径怎样配合
 
+先读 Figure 1 的箭头：谁知道 SQL，谁能构造缓存值？再读 Figure 6：谁保留了一份可重放的删除清单？把两张图叠起来，你会发现，值与“这个值作废了”的消息，根本不由同一个人沿同一条路送达。
+
+要找性能瓶颈，先写下单位。一张网页、一次多键请求、一个缓存条目和一个网络包都可以被叫作“一次访问”。§3 的窗口、复制和 §7 的测量，只有把它们分开才能对上。
+
 ## 1. 先画清系统边界
 
 **论文 §1–2，PDF 第 1–2 页；Figure 1、2。**
@@ -51,6 +55,95 @@ set、delete 要确认状态变化，因而经 TCP，通过与 Web 前端同机�
 
 Figure 4 呈现“过小与过大都差”的趋势：小窗口把请求分成许多串行轮，延迟增加；大窗口产生 incast、丢包与回源，同样拉长时间。纵轴是 Web 请求处于 runnable、等待调度状态的时间，不是单次缓存服务器执行时间。
 
+<style>
+.reading .katex-display {max-width:100%; overflow-x:auto; padding-block:.2em}
+.reading .katex-display > .katex {width:max-content; min-width:100%}
+.reading :not(pre) > code {overflow-wrap:anywhere}
+.rag-reel {margin:1.45em 0; padding:1.2em 0; border-block:1px solid rgb(var(--line)); scroll-margin-top:4.5rem; container-type:inline-size}
+.rag-toolbar {display:flex; align-items:center; flex-wrap:wrap; gap:.65rem; margin-bottom:1rem}
+.rag-toolbar strong {flex:1 1 12rem; text-wrap:balance}
+.rag-toolbar button[type=reset] {min-height:44px}
+.rag-controls,.rag-frames {display:grid; min-width:0}
+.rag-reel .figure-open:focus-visible {outline:2px solid rgb(var(--course)); outline-offset:4px}
+.rag-frames .study-figure > button > span {font-size:13px; line-height:1.5}
+.rag-frames .study-figure > button > span > span:first-child {overflow-wrap:anywhere}
+.rag-reel .rag-frames p {line-height:1.8; text-wrap:pretty}
+.rag-reel .rag-frames figure img {border-radius:10px}
+.rag-frames > div > p {align-self:center}
+.rag-controls > div,.rag-frames > div {grid-area:1/1; display:grid; align-items:center; min-width:0}
+.rag-controls > div {grid-template-columns:repeat(3,1fr); gap:.4rem}
+.rag-controls :is(label,button) {display:grid; place-items:center; position:relative; min-width:4.5rem; min-height:2.75rem; border:1px solid rgb(var(--line-strong)); border-radius:7px; font-size:14px; color:rgb(var(--ink)); font-weight:500}
+.rag-controls label:hover {background:rgb(var(--surface-2))}
+.rag-controls label.rag-action {background:rgb(var(--ink)); color:rgb(var(--bg)); border-color:transparent; font-weight:600}
+.rag-controls label.rag-action:hover {opacity:.88}
+.rag-controls button:disabled {opacity:.45}
+.rag-controls input {position:absolute; inset:0; width:100%; height:100%; margin:0; opacity:0; cursor:pointer}
+.rag-controls label:has(:focus-visible) {outline:2px solid rgb(var(--course)); outline-offset:2px}
+.rag-frames > div {grid-template-columns:54% minmax(0,1fr); gap:1.5rem}
+.reading .rag-frames .study-figure {margin:0}
+.reading .rag-frames .figure-open img {background:none; border:0}
+.rag-frames p strong {display:block; margin-bottom:.55em}
+@container (max-width:31rem) {
+.rag-controls {width:100%}
+.rag-frames > div {grid-template-columns:minmax(0,1fr); gap:.5rem; align-content:start}
+.reading .rag-frames p {margin:.5em 0}
+}
+/* 步进与暂停都定格在指定帧。继续时从这一帧开始，控件、图和解说共用时钟。 */
+.rag-reel :is(.rag-step,.rag-keys),.rag-reel:has(:checked) :is(.rag-overview,.rag-initial) {visibility:hidden}
+.rag-reel:not(:has(:checked)) button[type=reset] {visibility:hidden}
+.rag-reel:has([value^=hold]:checked) .rag-pause,.rag-reel:not(:has([value^=hold]:checked)) .rag-resume,
+.rag-reel:has([value=again]:checked) .rag-again,.rag-reel:not(:has([value=again]:checked)) .rag-repeat {display:none}
+@keyframes rag-run {from,to {visibility:visible}}
+@keyframes rag-again {from,to {visibility:visible}}
+@keyframes rag-still {from,to {visibility:visible}}
+.rag-reel:has([value=again]:checked) {--take:rag-again}
+.rag-reel:has([value^=hold]:checked) {--take:rag-still; --state:paused}
+.rag-reel:has([value$="-2"]:checked) {--from:5s}
+.rag-reel:has([value$="-3"]:checked) {--from:10s}
+.rag-reel:has([value$="-4"]:checked) {--from:15s}
+.rag-reel:has([value$="-5"]:checked) {--from:20s}
+.rag-reel:has([value$="-6"]:checked) {--from:25s}
+.rag-reel:has(:checked) :is(.rag-step,.rag-keys) {animation:var(--take,rag-run) 5s step-end calc(var(--at) - var(--from,0s)) var(--state,running)}
+.rag-reel:has(:checked) :is(.rag-step,.rag-keys):last-child {animation-fill-mode:forwards}
+.rag-reel:has(dialog[open]) :is(.rag-step,.rag-keys) {animation-play-state:paused}
+@media (prefers-reduced-motion:no-preference) {
+.rag-reel:has([value=start]:checked,[value^=run]:checked,[value=again]:checked,[value=repeat]:checked) .rag-frames .rag-step .figure-open img {animation:mit-read-frame 280ms cubic-bezier(.19,1,.22,1) calc(var(--at) - var(--from,0s)) both}
+@keyframes mit-read-frame {from {clip-path:inset(0 0 3% 0);opacity:.75} to {clip-path:inset(0);opacity:1}}
+}
+@media (prefers-reduced-motion:reduce) {.rag-reel .btn {transition:none}}
+</style>
+
+<form class="rag-reel" id="many-destinations" tabindex="-1" aria-labelledby="many-destinations-title">
+<div class="rag-toolbar">
+<strong id="many-destinations-title">一个窗口管六台机器，开到多大合适？</strong>
+<button type="reset" class="btn">全图</button>
+<div class="rag-controls">
+<div class="rag-initial"><button type="button" disabled>上一步</button><label class="rag-action rag-start"><input type="radio" name="seek" value="start" />播放</label><label><input type="radio" name="seek" value="hold-1" />下一步</label></div>
+<div class="rag-keys" style="--at:0s"><button type="button" disabled>上一步</button><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-1" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-1" />继续</label><label><input type="radio" name="seek" value="hold-2" />下一步</label></div>
+<div class="rag-keys" style="--at:5s"><label><input type="radio" name="seek" value="hold-1" />上一步</label><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-2" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-2" />继续</label><label><input type="radio" name="seek" value="hold-3" />下一步</label></div>
+<div class="rag-keys" style="--at:10s"><label><input type="radio" name="seek" value="hold-2" />上一步</label><label class="rag-action rag-again"><input type="radio" name="seek" value="again" />重播</label><label class="rag-action rag-repeat"><input type="radio" name="seek" value="repeat" />重播</label><button type="button" disabled>下一步</button></div>
+</div>
+</div>
+<div class="rag-frames">
+<div class="rag-overview">
+<figure class="diagram" id="many-destinations-full" title="全图 · 同样六个目的地，三种分批"><img src="assets/diagrams/many-destinations.svg" width="456" height="406" alt="六个目的地分别按一、三、六个为一组，需六、二、一轮。" /></figure>
+<p><strong>同样六个目的地，三种分批</strong>这里把每轮都设成等长且无丢包，画满轮后一起返回的特例。实际是滑动窗口，收到一个响应便可腾一个位置。</p>
+</div>
+<div class="rag-step" style="--at:0s">
+<figure class="diagram" id="many-destinations-1" title="1 / 3　窗口只有 1"><img src="assets/diagrams/many-destinations-1.svg" width="456" height="406" alt="六个单独的方框。" /></figure>
+<p><strong>窗口只有 1</strong>每个小框代表同一轮中的请求，A 到 F 是不同服务器。不同目的地也要等前一条回复。</p>
+</div>
+<div class="rag-step" style="--at:5s">
+<figure class="diagram" id="many-destinations-2" title="2 / 3　放大到 3"><img src="assets/diagrams/many-destinations-2.svg" width="456" height="406" alt="六个服务器分成两个三台的框。" /></figure>
+<p><strong>放大到 3</strong>前三台一起发，后三台下一轮。总在途上限是 3，而不是每服务器 3。</p>
+</div>
+<div class="rag-step" style="--at:10s">
+<figure class="diagram" id="many-destinations-3" title="3 / 3　一次全发"><img src="assets/diagrams/many-destinations-3.svg" width="456" height="406" alt="六个目的地同处一个并发框。" /></figure>
+<p><strong>一次全发</strong>理想只要一轮，但六个响应同时涌向前端，缓冲区不够时会丢包。图中的数字不是 Figure 4 的实测最优值。</p>
+</div>
+</div>
+</form>
+
 第 4 页给出 Little 定律：
 
 $$
@@ -63,7 +156,7 @@ $$
 
 **论文 §3.2.1，PDF 第 4–5 页；FAQ 的 stale set 与 thundering herd 两组问答。**
 
-课堂两条时间线见中文译稿 57:00–60:00、71:00–76:00；这里补精确语义。
+读 §3.2.1 时把 “verify” 与 “regulates the rate” 分开划线：前者是一次提交的有效性，后者是允许多少读者发起查询。
 
 ### 3.1 回填资格：与键绑定的 64 位 token
 
@@ -119,6 +212,37 @@ Figure 5 比较 low-churn 与 high-churn 键族的日、周工作集，纵轴 TB
 
 若两台都保存全部 100 个键，每个客户端只选一台，就可以让每台各处理约 50 万请求。论文按客户端 IP 选择副本，失效必须送到所有副本。这里的复制与 region 内多个 cluster 复制是不同层次的同一种资源取舍。
 
+<form class="rag-reel" id="batch-cost" tabindex="-1" aria-labelledby="batch-cost-title">
+<div class="rag-toolbar">
+<strong id="batch-cost-title">100 个键对半切，为什么每台收到的批数反而翻倍？</strong>
+<button type="reset" class="btn">全图</button>
+<div class="rag-controls">
+<div class="rag-initial"><button type="button" disabled>上一步</button><label class="rag-action rag-start"><input type="radio" name="seek" value="start" />播放</label><label><input type="radio" name="seek" value="hold-1" />下一步</label></div>
+<div class="rag-keys" style="--at:0s"><button type="button" disabled>上一步</button><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-1" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-1" />继续</label><label><input type="radio" name="seek" value="hold-2" />下一步</label></div>
+<div class="rag-keys" style="--at:5s"><label><input type="radio" name="seek" value="hold-1" />上一步</label><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-2" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-2" />继续</label><label><input type="radio" name="seek" value="hold-3" />下一步</label></div>
+<div class="rag-keys" style="--at:10s"><label><input type="radio" name="seek" value="hold-2" />上一步</label><label class="rag-action rag-again"><input type="radio" name="seek" value="again" />重播</label><label class="rag-action rag-repeat"><input type="radio" name="seek" value="repeat" />重播</label><button type="button" disabled>下一步</button></div>
+</div>
+</div>
+<div class="rag-frames">
+<div class="rag-overview">
+<figure class="diagram" id="batch-cost-full" title="全图 · 先问哪一项占 CPU"><img src="assets/diagrams/batch-cost.svg" width="456" height="406" alt="原来单机每秒 50 万批；分片后两台各 100 万；复制后各 50 万。" /></figure>
+<p><strong>先问哪一项占 CPU</strong>每次都要取全 100 键，目标从 50 万批升到 100 万批。假定主要成本按批而不是按键计算。</p>
+</div>
+<div class="rag-step" style="--at:0s">
+<figure class="diagram" id="batch-cost-1" title="1 / 3　建立原负载"><img src="assets/diagrams/batch-cost-1.svg" width="456" height="406" alt="单机保有 100 键、接收每秒 50 万批。" /></figure>
+<p><strong>建立原负载</strong>100 个键都能放进一台。论文假设它每秒能回答 50 万个这样的请求。</p>
+</div>
+<div class="rag-step" style="--at:5s">
+<figure class="diagram" id="batch-cost-2" title="2 / 3　目标翻倍，先分片"><img src="assets/diagrams/batch-cost-2.svg" width="456" height="406" alt="两台各有 50 键，每秒各 100 万批。" /></figure>
+<p><strong>目标翻倍，先分片</strong>每个页面两台都得找。每台只存 50 键，但每台每秒都得回答 100 万批，仍超出原批处理预算。</p>
+</div>
+<div class="rag-step" style="--at:10s">
+<figure class="diagram" id="batch-cost-3" title="3 / 3　再改成复制"><img src="assets/diagrams/batch-cost-3.svg" width="456" height="406" alt="两台各存 100 键，每秒各接 50 万批。" /></figure>
+<p><strong>再改成复制</strong>两台都放全量，每批只选一台，均分后每台 50 万。内存代价是两份，失效也要发到两边。</p>
+</div>
+</div>
+</form>
+
 ### 4.3 Gutter 是失败缓冲，不是同步热备
 
 少量服务器故障时，自动修复仍可能需要几分钟。约占 cluster 缓存机器 1% 的 Gutter 池承接失败请求：原服务器无响应，客户端先问 Gutter；仍 miss 才查询数据库并填入 Gutter。
@@ -141,6 +265,42 @@ Gutter lease 的完整并发协议未在本论文说明，课后问答也未得�
 
 Figure 6 的顺序是数据库提交日志 → mcsqueal → cluster 内 mcrouter → 负责具体键的 memcached。mcsqueal 批量打包失效，各 cluster 的代理解包并路由；“每包包含的 delete 数”的中位数提高 18 倍，不能说成系统总吞吐提高 18 倍。
 
+<form class="rag-reel" id="delete-list" tabindex="-1" aria-labelledby="delete-list-title">
+<div class="rag-toolbar">
+<strong id="delete-list-title">改一行用户资料，谁通知两类页面缓存？</strong>
+<button type="reset" class="btn">全图</button>
+<div class="rag-controls">
+<div class="rag-initial"><button type="button" disabled>上一步</button><label class="rag-action rag-start"><input type="radio" name="seek" value="start" />播放</label><label><input type="radio" name="seek" value="hold-1" />下一步</label></div>
+<div class="rag-keys" style="--at:0s"><button type="button" disabled>上一步</button><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-1" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-1" />继续</label><label><input type="radio" name="seek" value="hold-2" />下一步</label></div>
+<div class="rag-keys" style="--at:5s"><label><input type="radio" name="seek" value="hold-1" />上一步</label><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-2" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-2" />继续</label><label><input type="radio" name="seek" value="hold-3" />下一步</label></div>
+<div class="rag-keys" style="--at:10s"><label><input type="radio" name="seek" value="hold-2" />上一步</label><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-3" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-3" />继续</label><label><input type="radio" name="seek" value="hold-4" />下一步</label></div>
+<div class="rag-keys" style="--at:15s"><label><input type="radio" name="seek" value="hold-3" />上一步</label><label class="rag-action rag-again"><input type="radio" name="seek" value="again" />重播</label><label class="rag-action rag-repeat"><input type="radio" name="seek" value="repeat" />重播</label><button type="button" disabled>下一步</button></div>
+</div>
+</div>
+<div class="rag-frames">
+<div class="rag-overview">
+<figure class="diagram" id="delete-list-full" title="全图 · 重放的是失效，不是页面内容"><img src="assets/diagrams/delete-list.svg" width="456" height="406" alt="提交日志旁的 mcsqueal 将两键的失效发给 A、B，拆开后各删两键。" /></figure>
+<p><strong>重放的是失效，不是页面内容</strong>假设同一行影响“头像”和“名片”两个派生键。省略写者直接删本地的快路径，只画 Figure 6 这条通道。</p>
+</div>
+<div class="rag-step" style="--at:0s">
+<figure class="diagram" id="delete-list-1" title="1 / 4　应用列出依赖"><img src="assets/diagrams/delete-list-1.svg" width="456" height="406" alt="提交记录携带头像与名片两键。" /></figure>
+<p><strong>应用列出依赖</strong>知道页面逻辑的应用把两个键的删除信息附入 SQL。日志不需要能画头像。</p>
+</div>
+<div class="rag-step" style="--at:5s">
+<figure class="diagram" id="delete-list-2" title="2 / 4　读取已提交的信息"><img src="assets/diagrams/delete-list-2.svg" width="456" height="406" alt="日志向 mcsqueal 传递待删键。" /></figure>
+<p><strong>读取已提交的信息</strong>mcsqueal 从数据库提交内容提取这两项；不是由读取者枚举所有缓存位置。</p>
+</div>
+<div class="rag-step" style="--at:10s">
+<figure class="diagram" id="delete-list-3" title="3 / 4　合包跨集群"><img src="assets/diagrams/delete-list-3.svg" width="456" height="406" alt="失效清单分支到 A、B。" /></figure>
+<p><strong>合包跨集群</strong>向各集群的 mcrouter 送失效批次。合包节省的是网络消息开销，不减少需要处理的键。</p>
+</div>
+<div class="rag-step" style="--at:15s">
+<figure class="diagram" id="delete-list-4" title="4 / 4　在集群内各自路由"><img src="assets/diagrams/delete-list-4.svg" width="456" height="406" alt="两个集群都收到对头像和名片的删除。" /></figure>
+<p><strong>在集群内各自路由</strong>假定两个集群都可能缓存两个键，就有四个键位置需要处理；有些位置可能本来就没有值。</p>
+</div>
+</div>
+</form>
+
 为什么不由每个写前端向所有 cluster 广播？一是小前端不容易高效合批，跨 cluster 包数很大；二是若配置错误导致 delete 错路由，前端没有可靠、可重放的全局历史。嵌入数据库日志后，mcsqueal 可以重放丢失或误路由的失效。论文说只有约 4% 的 delete 真正命中被缓存的数据，这也说明“把新值广播给所有可能缓存处”会浪费很多工作。
 
 前端自己删本地 cluster 是额外的 read-after-write 优化，不替代这条全局失效管道。
@@ -155,7 +315,7 @@ Table 1 的两类对象说明这个判断：A 的 get 约 3.26M/s、值中位数
 
 ### 5.3 冷集群 warmup 的实际动作是 add，不是无条件 set
 
-完整课堂反例见中文译稿 76:00–81:00。论文的补救步骤是：
+先在 Figure 2 里圈定共享同一存储层的两个前端集群，再按 §4.3 追踪一把键：
 
 1. 冷 cluster 的 delete 使用默认两秒 hold-off。
 2. 冷 cluster miss 时，先从热 cluster 取值。
@@ -194,6 +354,42 @@ Table 1 的两类对象说明这个判断：A 的 get 约 3.26M/s、值中位数
 ### 6.3 marker 不是普通缓存值，丢失会改变决策
 
 论文明确承认两个限制：marker 可能被缓存淘汰；两个并发修改同一个键时，一次操作的失效可能清除另一次仍然需要的 marker。两者都可能让读误以为本地数据库已足够新。
+
+<form class="rag-reel" id="shared-marker" tabindex="-1" aria-labelledby="shared-marker-title">
+<div class="rag-toolbar">
+<strong id="shared-marker-title">为什么一次正常清理会删掉另一笔写的保护？</strong>
+<button type="reset" class="btn">全图</button>
+<div class="rag-controls">
+<div class="rag-initial"><button type="button" disabled>上一步</button><label class="rag-action rag-start"><input type="radio" name="seek" value="start" />播放</label><label><input type="radio" name="seek" value="hold-1" />下一步</label></div>
+<div class="rag-keys" style="--at:0s"><button type="button" disabled>上一步</button><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-1" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-1" />继续</label><label><input type="radio" name="seek" value="hold-2" />下一步</label></div>
+<div class="rag-keys" style="--at:5s"><label><input type="radio" name="seek" value="hold-1" />上一步</label><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-2" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-2" />继续</label><label><input type="radio" name="seek" value="hold-3" />下一步</label></div>
+<div class="rag-keys" style="--at:10s"><label><input type="radio" name="seek" value="hold-2" />上一步</label><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-3" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-3" />继续</label><label><input type="radio" name="seek" value="hold-4" />下一步</label></div>
+<div class="rag-keys" style="--at:15s"><label><input type="radio" name="seek" value="hold-3" />上一步</label><label class="rag-action rag-again"><input type="radio" name="seek" value="again" />重播</label><label class="rag-action rag-repeat"><input type="radio" name="seek" value="repeat" />重播</label><button type="button" disabled>下一步</button></div>
+</div>
+</div>
+<div class="rag-frames">
+<div class="rag-overview">
+<figure class="diagram" id="shared-marker-full" title="全图 · 标记只表达有无"><img src="assets/diagrams/shared-marker.svg" width="456" height="406" alt="主库先至 2 再至 3；本地只到 2，rk 已被第一笔的清理删去。" /></figure>
+<p><strong>标记只表达有无</strong>例中两位写者在同一副本地域，主库依次提交 2、3。两个操作都写同一 rk，清掉它时却没有剩余次数这一信息。</p>
+</div>
+<div class="rag-step" style="--at:0s">
+<figure class="diagram" id="shared-marker-1" title="1 / 4　第一笔用上标记"><img src="assets/diagrams/shared-marker-1.svg" width="456" height="406" alt="第一行主库 2，本地 1，有标记。" /></figure>
+<p><strong>第一笔用上标记</strong>从 1 开始，先置 rk 后写主库为 2。当地还没追上。</p>
+</div>
+<div class="rag-step" style="--at:5s">
+<figure class="diagram" id="shared-marker-2" title="2 / 4　第二笔也用同一个键"><img src="assets/diagrams/shared-marker-2.svg" width="456" height="406" alt="第二行主库 3，本地 1，有标记。" /></figure>
+<p><strong>第二笔也用同一个键</strong>第一笔复制未到，第二位再设 rk，主库写 3。此时标记仍然只是有。</p>
+</div>
+<div class="rag-step" style="--at:10s">
+<figure class="diagram" id="shared-marker-3" title="3 / 4　先到的是 2"><img src="assets/diagrams/shared-marker-3.svg" width="456" height="406" alt="第三行主库 3，本地 2，无标记。" /></figure>
+<p><strong>先到的是 2</strong>本地库应用 2，第一笔的清理删除 k 和 rk。第二笔尚在路上。</p>
+</div>
+<div class="rag-step" style="--at:15s">
+<figure class="diagram" id="shared-marker-4" title="4 / 4　在这个间隙读"><img src="assets/diagrams/shared-marker-4.svg" width="456" height="406" alt="第四行仍是主库 3、本地 2，读取误选 2。" /></figure>
+<p><strong>在这个间隙读</strong>若此时第二位写者读 k 未命中，就可能因为没有 rk 而去本地，取到 2。只需延迟，无需丢包。</p>
+</div>
+</div>
+</form>
 
 所以整个系统提供的是 **best-effort eventual consistency，偏重性能与可用性**，并尽量减少读不到自己写入结果的情况。它没有为所有故障与并发历史给出严格 read-your-writes，更没有提供线性一致性或跨键快照。
 
@@ -277,7 +473,15 @@ Figure 11 纵轴是仍未完成相应失效的比例，**对数尺度**；横轴
 
 这些选择不是对所有系统都成立的最优解。它们受在线业务、工程人力、已有软件与负载形态约束。尤其本文所有 `get/set/delete/add`、lease 和 marker 都是历史缓存系统描述，不是固定 2026 Lab 2 的版本化 Put、Lab 4 的 RSM 或 Lab 5 的迁移接口。
 
-讲义中未在课堂完整展开的池内批量复制、网络合批、单机内存和运维细节已在 §2、§4、§7 补齐；讲义关于“为何不按用户分 region”“为何不由数据库主动发新值”的提示分别指向社交访问局部性、应用派生结果、按需缓存与读己之写延迟等取舍，不需要再生成一份重复课堂提纲的译文。
+讲义留下两个反问。按用户分地域看似可以省掉一份复制，但好友的访问未必局限在同一地域；让数据库主动发新值看似可以统一顺序，但谁来运行应用的派生计算，又要给多少从没缓存过这个键的地方发送结果？两处节省都要用另一条路径的成本来算。
+
+### 迁移题：窗口调大，线程为什么反而积得更多？
+
+<details><summary>用 Little 定律作一次量纲检查</summary>
+
+自拟一个稳定区间，平均每秒 2 000 个页面请求。若平均停留从 40 ms 变为 60 ms，平均在系统中的请求就从 80 个变成 120 个。多的是 40 个在途页面请求，不能说成多了 40 台缓存服务器或 40 个丢包；要把原因归于 incast，还得另外看超时、丢包和回源数据。
+
+</details>
 
 ## 引用与来源
 

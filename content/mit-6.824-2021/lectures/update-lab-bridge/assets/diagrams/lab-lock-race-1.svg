@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 456 406" width="456" height="406" role="img" aria-labelledby="name detail">
+<title id="name">1 / 4　先拆开读和写</title><desc id="detail">两条读路径都从版本 7 出发。</desc>
+<rect width="456" height="406" fill="#ffffff"/>
+<g font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',sans-serif" style="font-variant-numeric:tabular-nums">
+<text x="18" y="33.48" font-size="22" font-weight="680" fill="#172f47" text-anchor="start">一把锁，两名竞争者</text>
+<text x="438" y="31.78" font-size="17" font-weight="550" fill="#4c6379" text-anchor="end">示例：空闲版本 7</text>
+<path d="M18 49L438 49" fill="none" stroke="#c8d6e3" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="120" y="66" width="216" height="44" rx="7" fill="#edf3fa" stroke="#172f47" stroke-width="1.5"/>
+<text x="228" y="94.8" font-size="20" font-weight="650" fill="#172f47" text-anchor="middle">空闲，版本 7</text>
+<path d="M172 112L117.747 135.795" fill="none" stroke="#245794" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M115 137L124.423 137.322L121.145 129.849Z" fill="#245794" stroke="#245794" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="35" y="140" width="160" height="40" rx="7" fill="#e2efff" stroke="#245794" stroke-width="1.5"/>
+<text x="115" y="166.46" font-size="19" font-weight="650" fill="#245794" text-anchor="middle">甲 读到 7</text>
+<path d="M284 112L338.253 135.795" fill="none" stroke="#5943a3" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M341 137L334.855 129.849L331.577 137.322Z" fill="#5943a3" stroke="#5943a3" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="261" y="140" width="160" height="40" rx="7" fill="#efeaff" stroke="#5943a3" stroke-width="1.5"/>
+<text x="341" y="166.46" font-size="19" font-weight="650" fill="#5943a3" text-anchor="middle">乙 读到 7</text>
+<rect x="16" y="348" width="424" height="45" rx="7" fill="#edf3fa" stroke="#172f47" stroke-width="1.5"/>
+<text x="228" y="377.3" font-size="20" font-weight="650" fill="#172f47" text-anchor="middle">两次读都合法，没人因此取得锁</text>
+</g>
+</svg>

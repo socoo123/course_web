@@ -1,8 +1,8 @@
 {
   "courseId": "mit-6.824-2021",
   "plannedAt": "2026-11-08",
-  "updatedAt": "2026-11-09",
-  "phase": "P9_complete_with_known_source_gaps",
+  "updatedAt": "2027-01-01",
+  "phase": "visual_rebuild_complete_with_known_source_gaps",
   "plan": "sources/PLAN.txt",
   "versions": {
     "lectures": "MIT 6.824 Spring 2021",
@@ -36,7 +36,7 @@
   "artifacts": {
     "courseRegistration": "complete",
     "catalogMigration": "mit-6.824-2020 -> mit-6.824-2021; active",
-    "publicResources": "updated_for_2021_P9",
+    "publicResources": "question_index_with_lecture_and_lab_links",
     "mainlineEntries": 21,
     "updateEntries": 8,
     "labEntries": 5,
@@ -44,7 +44,23 @@
     "lectureDocumentsPublished": 69,
     "lectureDocumentsPartial": 0,
     "labDocumentsCompleted": 10,
-    "lectureIllustrationsCompleted": 4
+    "lectureIllustrationsCompleted": 1120
+  },
+  "visualRebuild": {
+    "inventory": "sources/visual-inventory-2021.json",
+    "scope": "Noncommercial study. All 27 notes, 19 caption-based classroom accounts and 23 reading pages. Existing 2026 lab instructions and guides unchanged.",
+    "recordings": 20,
+    "classroomSections": 664,
+    "classroomStills": 711,
+    "slides2021": 78,
+    "slides2026": 153,
+    "interactiveDiagrams": 252,
+    "diagramSteps": 868,
+    "svgImages": 1120,
+    "classroom": "Spring 2021 recordings only. Screenshots identify the sampled second, not the first appearance. L15 has two clocks. No class video listed for L6 or L8; follow the corresponding 2026 lab guides.",
+    "slides": "L10: 78 physical pages from Russ Cox's 2021 PDF. Pages 2 and 3 have no independent recording sample; the introduction pauses screen sharing. Revisited pages and the URL discrepancy on page 77 are annotated. The three 2026 PDFs appear only with their respective written updates.",
+    "limits": "No audio verification or reconstruction of missing group discussions. Classroom images and slide reproductions carry their original attribution, not a new public license. No lab, student project, proof or benchmark run.",
+    "history": "The P1–P9 batch fields, caption review methods, gap measurements and earlier validation describe the original text pass. The image and page evidence above belongs to this later edition."
   },
   "sourceCoverage": {
     "reviewed2021Pages": ["schedule", "general", "lec01-notes", "lec02-notes", "lec02-crawler", "lec02-kv", "lec02-condvar-six-examples", "lec03-notes-and-faq", "lec04-notes-and-faq", "lec05-notes-and-faq", "lec07-notes-and-faq", "lec09-notes-and-faq", "lec10-slides-78-pages", "lec11-notes-no-faq-listed", "lec12-notes-and-faq", "lec13-notes-and-faq", "lec14-notes-and-faq", "lec15-notes-and-faq", "lec16-notes-and-faq", "lec17-notes-and-faq", "lec18-notes-and-faq", "lec19-notes-and-faq", "lec20-notes-and-faq", "home-license-link"],
@@ -53,7 +69,7 @@
     "mainlineWithoutVideo": ["lec06", "lec08"],
     "splitVideos": { "lec15": ["07xsfL5E8Ck", "XwU4jKhBxws"] },
     "videoMetadataFetched": ["lec01", "lec02", "lec03", "lec04", "lec05", "lec07", "lec09", "lec10", "lec11", "lec12", "lec13", "lec14", "lec15", "lec16", "lec17", "lec18", "lec19", "lec20", "lec21"],
-    "mainlineVideoMetadataPending": "none among20 scheduled videos;all independently queried including both lec15 recordings andlec21 report CC Attribution labels,exact versions unresolved. This is metadata/caption-text coverage,not audio/frame review;L6/L8 have no listed videos",
+    "mainlineVideoMetadataPending": "None among 20 scheduled videos. All report CC Attribution, exact versions unresolved. L6/L8 have no listed recordings.",
     "mainlineLectureInstructors": "Frans Kaashoek from 2021 general.html; Russ Cox guest at L10 from schedule and transcript introduction; no audio identity verification",
     "labRequirementsSnapshotted": ["mr", "kvsrv", "raft", "kvraft", "shardkv"],
     "labInterfaces": "P0-P4 reviews retained. P5 lab worker fully read20 pinned files/2804 lines including shardctrler/shardgrp/shardrpc, both Clerks, shardcfg, tests/models and Makefiles; main agent separately read8 complete bridge interface files and targeted migration/recovery test excerpts. Archive/member hashes verified; exact scopes in sources/p5-lab5/manifest-fragment.json and p5-bridge/manifest-fragment.json. No lab compilation or tests run",
@@ -81,7 +97,7 @@
     "updatesVideo": "No video links on 2026 schedule; editorial bridge has no lecture video",
     "rayReading": "Complete223-line outline,105-line FAQ/14 questions and16-page Ownership:NSDI2021 paper including appendicesA-B and56 references;all15 figures/3 tables/code/formulas visually checked. Compared with existing Spark notes/materials,not substituted for independent Ray reading. Task/actor,owner/executor,resource/task leases,value/lineage lifetimes,fate sharing anddriver/actor/model-checking limits separated;outline failure-role andFAQ mutation conflicts annotated. No Ray/TLA+/benchmark execution",
     "lambdaReading": "Complete57-page slides and15-page ATC2023 paper includingcover,sections1-7.1 and41 references;41/10 pages actually viewed,all11 paper figures/two listings/crypto andslide formulas checked. Reused originals retained. Paper4-of-5/CTR versus slides4-of-6/GCM,150Pb/s arithmetic,6.4percent Slacker attribution andmeasurement denominators separated. No FAQ/video listed;Question only discovered. No AWS/current-product/benchmark execution",
-    "projectDemosReading": "2021 L21:all2829 English original ASR cues read,43 chronological sections,eight projects plus voting follow-up andclosing. Metadata98:00/upload20210520 independently fetched. Text-only,no audio/frame/project-code review. Uncertain project names,unimplemented features,reported versus estimated measurements andPinguino partition inconsistency retained",
+    "projectDemosReading": "2021 L21: 2829 ASR cues, 43 sections, 118 selected views of eight projects, voting follow-up and closing. Metadata 98:00, uploaded 2021-05-20. Distinguishes visible results from presenter reports and estimates. No audio or project-code review.",
     "analogicfsReading": "Independent2021 L21 reading:complete7-page Experiences with a Distributed,Scalable,Methodological File System:AnalogicFS,all5 figures and32 bibliography entries;all7pages actually viewed. Full8-line FAQ links SCIgen andexplains humorous reading tradition. Critical commentary,not acredible implemented system orpart ofdemo video;external references andSCIgen page not read;full-translation permission unconfirmed",
     "legacySources": "manifest.json, schedule-inventory.json and version-map.json retain pre-migration 2020/2026 source states; do not count them as 2021 coverage",
     "mapreduceReading": "Reused P1 independent commentary on 13-page OSDI 2004 paper, sections 1-8 and Appendix A; original 2020-hosted snapshot retained",
@@ -100,7 +116,7 @@
     "notes": "complete_aligned_with_2021",
     "draft": "complete_caption_based_adaptation",
     "materials": "complete_independent_reading",
-    "videoCoverage": "00:00-79:08 caption-based chronological adaptation including classroom questions; all caption text reviewed, not audio/screens; uncertain phrases documented in review"
+    "videoCoverage": "00:00–79:08, full caption-based account including classroom questions; 33 selected views of the schedule, board and annotated paper. The c,2 vs c,1 discrepancy is explicit. No audio review."
   },
   "batches": {
     "P0": "complete_then_migrated_to_2021",
@@ -136,7 +152,7 @@
       "lec18": { "notes": "complete", "draft": "complete_caption_based_adaptation_with_Zoom_and_breakout_gaps", "materials": "complete_assigned_prefix_through_3.3.2_and_2026_comparison_extra_concurrency_partial" },
       "lec19": { "notes": "complete", "draft": "complete_caption_based_adaptation_with_explicit_gaps_and_technical_corrections", "materials": "complete_whitepaper_and_Nielsen_substitute_article_original_404_comments_unavailable" },
       "lec20": { "notes": "complete", "draft": "complete_caption_based_adaptation_with_public_discussion_and_explicit_gaps", "materials": "complete_independent_reading_2016_paper_15_pages_all_figures_formulas" },
-      "lec21": { "notes": "complete_eight_projects_with_explicit_ASR_and_demo_limits", "draft": "complete_caption_text_only_43_sections", "materials": "complete_critical_AnalogicFS_reading_7_pages_all_figures_and_FAQ" },
+      "lec21": { "notes": "complete_eight_projects_with_explicit_ASR_and_demo_limits", "draft": "complete_caption_and_screen_based_43_sections", "materials": "complete_critical_AnalogicFS_reading_7_pages_all_figures_and_FAQ" },
       "update-linearizability": { "notes": "complete", "draft": "no_video_listed", "materials": "complete_independent_reading_through_3.1" },
       "update-lab-bridge": { "notes": "complete_RSM_and_migration", "rsm": "complete_with_versioned_KV_and_snapshot_contract", "migration": "complete_P5", "draft": "not_applicable", "materials": "not_planned_shared_lab_sources" },
       "update-paxos": { "notes": "complete_written_source_analysis", "draft": "no_video_listed", "materials": "complete_independent_reading_14_pages" },
@@ -158,26 +174,26 @@
     { "id": "lab-command-widget-xv6", "status": "open_outside_content_scope", "location": "src/pages/Lab.tsx: Commands", "issue": "Generic widget uses xv6 commands; correct Go commands remain in resources and lab goals", "blocksNextBatch": false },
     { "id": "lec01-captions-2021", "status": "resolved", "issue": "English auto captions downloaded for WtZ7pcRSkOA; JSON3, normalized JSON, VTT and timestamped text saved locally; no user download needed", "blocks": [], "blocksNextBatch": false },
     { "id": "video-licenses-2021", "status": "partial", "issue": "All20 scheduled videos:L1/L2/L3/L4/L5/L7/L9/L10/L11/L12/L13/L14/L15(two videos)/L16/L17/L18/L19/L20/L21 independently report Creative Commons Attribution license (reuse allowed);exact versions unresolved. No audio/frame verification inferred", "blocksNextBatch": false },
-    { "id": "p2-audio-screen-review", "status": "text_review_only", "issue": "All L2/L10 captions read; no audio or video screen review. ASR ambiguities and slide errors marked in drafts; L2 breakout discussion absent from upload", "blocksNextBatch": false },
+    { "id": "p2-audio-screen-review", "status": "screen_samples_reviewed_audio_not_reviewed", "issue": "L2 code, output and edits checked against original frames; L10 PDF compared with sampled screens. ASR ambiguities and slide errors annotated; L2 breakout absent from upload.", "blocksNextBatch": false },
     { "id": "p3-written-heading-years", "status": "documented_source_difference", "issue": "L3/L4/L5/L7 notes fetched from actual 2021 schedule URLs retain 2020 internal headings. L4 notes and L5 FAQ have post-lecture Last-Modified dates. L7 notes/FAQ modified on upload day, before/after-class timing unknown. Raw files retained and separately compared with 2021 captions", "blocksNextBatch": false },
-    { "id": "p3-caption-gaps", "status": "documented", "issue": "L3 breakout omitted from upload; L4 42:18-50:00, L5 64:07-72:10 and L7 61:16-69:32 cannot recover breakout technical discussion; L4 final utterance incomplete; L7 first six seconds uncaptioned. Original cue overhangs retained; no audio/screen verification", "blocksNextBatch": false },
+    { "id": "p3-caption-gaps", "status": "documented", "issue": "L3 breakout omitted from upload; L4 42:18-50:00, L5 64:07-72:10 and L7 61:16-69:32 cannot recover breakout technical discussion; L4 final utterance incomplete; L7 first six seconds uncaptioned. Original cue overhangs retained; selected frames reviewed; audio not verified", "blocksNextBatch": false },
     { "id": "p3-paper-permissions", "status": "independent_commentary", "issue": "No verified permission for full public Chinese translation of GFS, VM-FT or extended Raft snapshots; delivered original close-reading commentary, with paper figures inspected locally", "blocksNextBatch": false },
     { "id": "p4-lab-page-code-differences", "status": "documented", "issue": "Lab4 HTML modified 2026-04-11, later than pinned commit. ErrMaybe wording, adjacent 4C RSM/KV example mismatch, obsolete SaveStateAndSnapshot and Kill comments annotated against actual interfaces/tests. Unknown checker result is not a proof", "blocksNextBatch": false },
-    { "id": "p4-lec09-source-boundaries", "status": "documented", "issue": "2021-linked outline retains 2020 L8 header; FAQ modified on video-upload date, ordering unknown. Caption interval union has147 uncovered gaps including initial719ms, total259331ms; these are not assumed silence. Final cue overhang2159ms retained. No audio/frame review; lock recipes postponed in class, covered only as paper reading; sync timing assumptions and Read Lock goto3 annotation preserved", "blocksNextBatch": false },
+    { "id": "p4-lec09-source-boundaries", "status": "documented", "issue": "2021-linked outline retains 2020 L8 header; FAQ modified on video-upload date, ordering unknown. Caption interval union has147 uncovered gaps including initial719ms, total259331ms; these are not assumed silence. Final cue overhang2159ms retained. Frame samples reviewed without audio; lock recipes postponed in class, covered only as paper reading; sync timing assumptions and Read Lock goto3 annotation preserved", "blocksNextBatch": false },
     { "id": "lab-bridge-migration", "status": "resolved_P5", "issue": "Bridge sections9-15 cover service authority, Freeze/Install/Delete, persistent per-shard fences, current/next recovery, same-Num target arbitration through versioned KV and cross-group uncertainty; independent static review found no substantive defect. No lab tests run", "blocksNextBatch": false },
     { "id": "p5-lab-page-code-differences", "status": "documented", "issue": "HTML postdates pinned code; Freeze comment rejects Get/Puts; Static test typo, D startup hint and previous-year2024 wording corrected; full Lab4 regression needs separate rsm1. TestJoinLeave5B initial window is2ns; Shutdown5A disables snapshots; concurrent hot path uses one selected key. Exact static test coverage recorded, no execution claimed", "blocksNextBatch": false },
-    { "id": "p5-source-boundaries", "status": "documented", "issue": "L13/L14 all caption text reviewed, no audio/frame verification; breakout gaps and uncertain utterances retained. L13 notes/FAQ and L14 notes modified after respective uploads. Chapter9 current official PDF and2022 errata are later verified sources, not claimed2021 byte-identical; Spanner full14-page independent reading does not imply permission to translate entire paper", "blocksNextBatch": false },
-    { "id": "p6-caption-boundaries", "status": "text_review_only", "issue": "All10263 cues across five recordings read;152 chronological sections,including separate L15 timelines. No audio/frame verification. L11/L12/L17 breakout discussion unavailable;L15 first recording explicitly skips breakout. Raw840/1920/2120/1640/1800ms end overruns retained;caption gaps not assumed silence", "blocksNextBatch": false },
+    { "id": "p5-source-boundaries", "status": "documented", "issue": "L13/L14 all caption text reviewed, screen samples reviewed without audio; breakout gaps and uncertain utterances retained. L13 notes/FAQ and L14 notes modified after respective uploads. Chapter9 current official PDF and2022 errata are later verified sources, not claimed2021 byte-identical; Spanner full14-page independent reading does not imply permission to translate entire paper", "blocksNextBatch": false },
+    { "id": "p6-caption-boundaries", "status": "text_review_only", "issue": "All10263 cues across five recordings read;152 chronological sections,including separate L15 timelines. Selected frames checked for all five recordings; no audio review. L11/L12/L17 breakout discussion unavailable;L15 first recording explicitly skips breakout. Raw840/1920/2120/1640/1800ms end overruns retained;caption gaps not assumed silence", "blocksNextBatch": false },
     { "id": "p6-written-versions-and-permissions", "status": "documented", "issue": "L11 outline retains2020 title;2021 schedule lists no FAQ. Existing2026 outline comparison complete,papers byte-identical;2026 FAQ not read. L15 notes/FAQ modified after first upload;L12 notes and L17 notes/FAQ same-day ordering unknown. Four papers fully read with all figures/tables inspected,public full-translation permission unconfirmed;independent analytical commentary delivered", "blocksNextBatch": false },
     { "id": "p6-technical-open-questions", "status": "explicit_in_content", "issue": "L11 old-tail authority needs external fencing assumptions;L12 prototype delayed writes not fenced at Petal;L15 second-video readonly/blind-write Q&A unfinished and Figure10 recovery-label ordering unclear;L17 Gutter lease/marcher unresolved,marker eviction/concurrent cleanup and measurement-caption discrepancies retained. No modern implementation investigation or experiments claimed", "blocksNextBatch": false },
-    { "id": "p7-caption-boundaries", "status": "text_review_only", "issue": "All8701 cues read across four recordings,132 chronological sections,no audio/frame review. L18 Zoom andbreakout gaps,L16 environment andL19 program interruptions,L20 zone-file answer gap retained. Raw2000/1920/1520/1880ms overruns preserved;gaps not assumed silence. L16 narrow-dependency/shuffle/collect/count andL19 throughput/hash/negation uncertainties explicitly annotated", "blocksNextBatch": false },
+    { "id": "p7-caption-boundaries", "status": "text_review_only", "issue": "All8701 cues read across four recordings,132 chronological sections,selected frames checked without audio. L18 Zoom andbreakout gaps,L16 environment andL19 program interruptions,L20 zone-file answer gap retained. Raw2000/1920/1520/1880ms overruns preserved;gaps not assumed silence. L16 narrow-dependency/shuffle/collect/count andL19 throughput/hash/negation uncertainties explicitly annotated", "blocksNextBatch": false },
     { "id": "p7-nielsen-original", "status": "original_blocked_substitute_reviewed", "issue": "Original page andHTTPS variants404;one user-requested retry still404. Complete Bitcoin essay in UBC2015 ten-page merged PDF read with all6 figures/visible formulas. Original latest revision andcomments unavailable;some isolated symbols blank inPDF. Original URL andsubstitute fetched/final URL separately recorded;no full-translation permission inferred", "blocksNextBatch": false },
     { "id": "p7-written-versions-and-scope", "status": "documented", "issue": "Spark notes/FAQ postdate class;upload next day. SUNDR assigned prefix complete,extra concurrency partial,PDF8-16 unread;2021/2026 ranges retained,PDF bytes identical. Blockstack2016 DHT distinguished from2021 Atlas/Gaia andFAQ whitepaper references;SNV anchor andFigure7 CPU mismatch retained. Papers independent commentary,not licensed full translations;external works/modern implementations/experiments not reviewed", "blocksNextBatch": false },
     { "id": "p8-go-cacm-article", "status": "closed_link_only_user_scope", "issue": "Historical HTTP403 andsource records retained;article text/figures/code andlicense remain unreviewed. User requests original link only, with optional newer official blog introductions above FAQ. Full-text reading removed from pending work, not marked reviewed", "blocksNextBatch": false },
     { "id": "p8-written-versions-and-proof-boundaries", "status": "documented", "issue": "No2026 video forfour topics. Go PDF generated afterscheduled class;IronFleet outline modified afterclass;BFT outline internally2024 L22. Independent paper/guest-slide commentary,not licensed full translations. IronFleet reduction sufficiency remains informal;PBFT prototype lacks view changes/retransmissions. Static source reasoning not Go/protocol/prover/lab execution", "blocksNextBatch": false },
     { "id": "p9-lambda-version-and-measurement-boundaries", "status": "documented", "issue": "2026 slides modified afterclass,cover2026 with inherited2020 footers. Paper2023 uses4-of-5/CTR while slides use4-of-6/GCM;150Pb/s arithmetic inconsistent with15000x10GiB/s. Workingset,upload dedup,cache-hit andlatency denominators separated. No FAQ/video,current AWS verification orAWS/benchmark execution;paper/guest slides independently paraphrased", "blocksNextBatch": false },
     { "id": "p9-ray-recovery-and-proof-boundaries", "status": "documented", "issue": "Assigned paper is2021 Ownership,not2018 Ray. Outline failure numbering andFAQ borrower mutation conflict annotated. Owner failure fate-sharing can propagate toancestors;root driver remains boundary;arbitrary actor state recovery excluded. Bounded model excludesfirst-class futures/actors. No Ray/TLA+/benchmark execution", "blocksNextBatch": false },
-    { "id": "p9-project-caption-and-reading-boundaries", "status": "text_review_only", "issue": "L21 eight projects,2829 ASR cues/43 sections;no audio/frame/project-code check.96 caption-union gaps,total193794ms,initial9840ms,tailoverrun1280ms preserved. Project-name/CRDT ASR doubts andPinguino partition answers unresolved. Demos are presenter reports,not reproduced tests. IndependentAnalogicFS7-page SCIgen-linked pseudo-paper critically read,not validated system orvideo segment", "blocksNextBatch": false }
+    { "id": "p9-project-caption-and-reading-boundaries", "status": "screen_samples_reviewed_audio_not_reviewed", "issue": "L21 retains the 96 ASR gaps (193794 ms), 9840 ms start and 1280 ms overrun. Visible names and LSEQ corrected from screens; PP2 expansion and Pinguino partition semantics remain uncertain. Demos were not reproduced. The independent AnalogicFS reading is not a project or lecture segment.", "blocksNextBatch": false }
   ],
   "historicalIssues": [
     { "videoId": "cQP8WApzIQQ", "year": 2020, "captions": "HTTP 429 after one P1 retry", "log": "sources/lec01-caption-p1.log", "license": "CC Attribution label; historical version unresolved", "status": "retired_as_primary_video" }
@@ -235,7 +251,6 @@
       { "videoId": "bu41Qt9G5Qo", "durationSeconds": 5880, "cues": 2829, "draftSections": 43, "firstStartMs": 9840, "lastEndMs": 5881280, "normalizedCaptions": "sources/p9-lec21/captions.normalized.json", "metadata": "sources/p9-lec21/metadata.json" }
     ] }
   },
-  "validation": { "checkedAt": "2026-11-09", "contentIntegrity": "passed: check-p9.py;P9 source/derived hashes,original provenance,unique source IDs,8 schedule links,registered routes/targets,images,SVG XML,fences,metadata andstate consistency. Totals:69 lecture documents(68 complete,1 partial),10 lab documents,4 SVGs;CACM403 andL6/L8 gaps retained", "captionTimeline": "passed:2829 L21 cues,43 continuous sections00:00-98:00,one section percue start,monotonic starts/nonnegative durations,metadata identity/duration;raw1280ms overrun retained. Text-only,no audio/frame review;FaRM two timelines unchanged", "siteBuild": "passed: npm run build (tsc --noEmit + vite build);seven P9 documents andshared metadata/navigation included", "labTests": "not_run", "goCompilation": "not_run", "protocolOrProofExecution": "not_run" },
-  "gitDiffCheck": "passed: git diff --check;changes confined to content/mit-6.824-2021/",
-  "next": "Current user scope delivered. Go CACM is link-only; optional official blog introductions published. No pending CACM full-text orL6/L8 lab Q&A video task. Maintain specific corrections ornew user requests only. Audio/frame andhistorical source boundaries retained. Entry:sources/NEXT-MAINTENANCE-PROMPT.txt."
+  "p9Validation": { "checkedAt": "2026-11-09", "contentIntegrity": "passed: check-p9.py;P9 source/derived hashes,original provenance,unique source IDs,8 schedule links,registered routes/targets,images,SVG XML,fences,metadata andstate consistency. Totals:69 lecture documents(68 complete,1 partial),10 lab documents,4 SVGs;CACM403 andL6/L8 gaps retained", "captionTimeline": "passed:2829 L21 cues,43 continuous sections00:00-98:00,one section percue start,monotonic starts/nonnegative durations,metadata identity/duration;raw1280ms overrun retained. Text-only,no audio/frame review;FaRM two timelines unchanged", "siteBuild": "passed: npm run build (tsc --noEmit + vite build);seven P9 documents andshared metadata/navigation included", "labTests": "not_run", "goCompilation": "not_run", "protocolOrProofExecution": "not_run" },
+  "next": "Use the linked Go CACM article, not a full translation. Keep L6/L8 as lab Q&A without invented recordings. See visualRebuild for classroom screen coverage and remaining limitations."
 }

@@ -1,10 +1,14 @@
 ---
 source: James C. Corbett 等，Spanner: Google’s Globally-Distributed Database，OSDI 2012；MIT 6.824 Spring 2021 指定论文及 Spanner FAQ
 license: 未确认论文全文翻译授权；本文为自主中文精读与分析，不是逐段全文译文，也不转载论文页面。课程自有讲义／FAQ 的课程首页许可为 CC BY 3.0 US。
-status: 完整阅读论文 PDF 1–14 页（摘要、§1–8、致谢、文献表、附录 A），核对全部 6 图和 6 表及公式实际页面；全文核对 2021 讲义 305 行、FAQ 99 行。未阅读参考文献的外链正文，未验证现代 Cloud Spanner 实现。
+status: 以 OSDI 2012 论文 1–14 页（含附录 A）、2021 讲义与 FAQ 为准，不推断当前云服务实现。数轴和协议图均为改绘；演算与原论文测量分列。
 ---
 
-# Spanner 论文精读：课堂模型之外的实现约束
+# Spanner 论文精读：一行数据没变，副本怎样证明它没变？
+
+一个冷门分片最后一次写在 100。现在要读 120，它再也没有收到业务写。一直等下去，还是直接交出旧值？先把这个问题留在页边：读到 §5.3 时，试着只加一条**关于下一次写的承诺**，不添加一笔假交易。
+
+阅读时分别圈出三种对象：§2 搬迁的是哪些数据，§4 提交戳约束的是哪些操作，附录 A 中谁有资格替整个组许诺未来。它们的边界并不相同。
 
 ## 1. 系统的边界：一个数据库，不只是多个复制 KV
 
@@ -28,10 +32,10 @@ Spanner 把两个传统上分别讨论的问题结合起来：数据库提供的
 Figure 2 中，每份 tablet 下方是 Colossus 分布式文件系统，上方有 Paxos。tablet 提供的基本映射是：
 
 $$
-(\text{key:string},\ \text{timestamp:int64})\longrightarrow\text{string}.
+(\mathrm{key},\mathrm{timestamp})\longrightarrow \mathrm{value}.
 $$
 
-这不是由应用随便填写的版本号：时间戳由 Spanner 管理。每个 tablet 上有一个 Paxos 状态机；同组副本分布在不同数据中心。leader 上额外有锁表与事务管理器。论文明确说该实现当时会把 Paxos 写分别记到 tablet 日志和 Paxos 日志，存在重复写日志的工程折衷。
+键和值是字符串，时间戳是 64 位整数，由 Spanner 管理，不能由应用随意指定。每个 tablet 上有一个 Paxos 状态机；同组副本分布在不同数据中心。leader 上额外有锁表与事务管理器。论文明确说该实现当时会把 Paxos 写分别记到 tablet 日志和 Paxos 日志，存在重复写日志的工程折衷。
 
 单组事务可以利用锁表和 Paxos 完成，不必跑跨组 2PC。跨组事务才由各组 leader 协调，并选其中一个参与组作为 coordinator。把“分片”当作一个参与实体是课堂简化，实际一台 spanserver、一个 tablet、一个 directory 并非同义词。
 
@@ -61,7 +65,7 @@ Figure 4 的 Users／Albums 示例进一步说明数据模型：主键决定行�
 
 **论文 §3，PDF 第 5–6 页；Table 1。**
 
-课堂的区间直觉见中文译稿 60:00–70:00。论文给出的接口语义更严格：对于一次调用事件 $e$，若返回区间 $[E,L]$，则
+Table 1 的三个接口都要回到同一条包含关系：对于一次调用事件 $e$，若返回区间 $[E,L]$，则
 
 $$
 E\le t_{abs}(e)\le L.
@@ -83,15 +87,103 @@ $$
 
 第 5–6 页描述当时生产设置：每 30 秒轮询一次，采用 200 微秒／秒的保守漂移率。两次校时间隔内会累计约 6 ms 的不确定性，再加约 1 ms 的通信部分，使 ε 呈约 1–7 ms 的锯齿变化，平均约 4 ms。
 
+<style>
+.reading .katex-display {max-width:100%; overflow-x:auto; padding-block:.2em}
+.reading .katex-display > .katex {width:max-content; min-width:100%}
+.rag-reel {margin:1.45em 0; padding:1.2em 0; border-block:1px solid rgb(var(--line)); scroll-margin-top:4.5rem; container-type:inline-size}
+.rag-toolbar {display:flex; align-items:center; flex-wrap:wrap; gap:.65rem; margin-bottom:1rem}
+.rag-toolbar strong {flex:1 1 12rem; text-wrap:balance}
+.rag-toolbar button[type=reset] {min-height:44px}
+.rag-controls,.rag-frames {display:grid; min-width:0}
+.rag-reel .figure-open:focus-visible {outline:2px solid rgb(var(--course)); outline-offset:4px}
+.rag-frames .study-figure > button > span {font-size:13px; line-height:1.5}
+.rag-frames .study-figure > button > span > span:first-child {overflow-wrap:anywhere}
+.rag-reel .rag-frames p {line-height:1.8; text-wrap:pretty}
+.rag-reel .rag-frames figure img {border-radius:10px}
+.rag-frames > div > p {align-self:center}
+.rag-controls > div,.rag-frames > div {grid-area:1/1; display:grid; align-items:center; min-width:0}
+.rag-controls > div {grid-template-columns:repeat(3,1fr); gap:.4rem}
+.rag-controls :is(label,button) {display:grid; place-items:center; position:relative; min-width:4.5rem; min-height:2.75rem; border:1px solid rgb(var(--line-strong)); border-radius:7px; font-size:14px; color:rgb(var(--ink)); font-weight:500}
+.rag-controls label:hover {background:rgb(var(--surface-2))}
+.rag-controls label.rag-action {background:rgb(var(--ink)); color:rgb(var(--bg)); border-color:transparent; font-weight:600}
+.rag-controls label.rag-action:hover {opacity:.88}
+.rag-controls button:disabled {opacity:.45}
+.rag-controls input {position:absolute; inset:0; width:100%; height:100%; margin:0; opacity:0; cursor:pointer}
+.rag-controls label:has(:focus-visible) {outline:2px solid rgb(var(--course)); outline-offset:2px}
+.rag-frames > div {grid-template-columns:54% minmax(0,1fr); gap:1.5rem}
+.reading .rag-frames .study-figure {margin:0}
+.reading .rag-frames .figure-open img {background:none; border:0}
+.rag-frames p strong {display:block; margin-bottom:.55em}
+@container (max-width:31rem) {
+.rag-controls {width:100%}
+.rag-frames > div {grid-template-columns:minmax(0,1fr); gap:.5rem; align-content:start}
+.reading .rag-frames p {margin:.5em 0}
+}
+/* 步进与暂停都定格在指定帧。继续时从这一帧开始，控件、图和解说共用时钟。 */
+.rag-reel :is(.rag-step,.rag-keys),.rag-reel:has(:checked) :is(.rag-overview,.rag-initial) {visibility:hidden}
+.rag-reel:not(:has(:checked)) button[type=reset] {visibility:hidden}
+.rag-reel:has([value^=hold]:checked) .rag-pause,.rag-reel:not(:has([value^=hold]:checked)) .rag-resume,
+.rag-reel:has([value=again]:checked) .rag-again,.rag-reel:not(:has([value=again]:checked)) .rag-repeat {display:none}
+@keyframes rag-run {from,to {visibility:visible}}
+@keyframes rag-again {from,to {visibility:visible}}
+@keyframes rag-still {from,to {visibility:visible}}
+.rag-reel:has([value=again]:checked) {--take:rag-again}
+.rag-reel:has([value^=hold]:checked) {--take:rag-still; --state:paused}
+.rag-reel:has([value$="-2"]:checked) {--from:5s}
+.rag-reel:has([value$="-3"]:checked) {--from:10s}
+.rag-reel:has([value$="-4"]:checked) {--from:15s}
+.rag-reel:has([value$="-5"]:checked) {--from:20s}
+.rag-reel:has([value$="-6"]:checked) {--from:25s}
+.rag-reel:has(:checked) :is(.rag-step,.rag-keys) {animation:var(--take,rag-run) 5s step-end calc(var(--at) - var(--from,0s)) var(--state,running)}
+.rag-reel:has(:checked) :is(.rag-step,.rag-keys):last-child {animation-fill-mode:forwards}
+.rag-reel:has(dialog[open]) :is(.rag-step,.rag-keys) {animation-play-state:paused}
+@media (prefers-reduced-motion:no-preference) {
+.rag-reel:has([value=start]:checked,[value^=run]:checked,[value=again]:checked,[value=repeat]:checked) .rag-frames .rag-step .figure-open img {animation:mit-read-frame 280ms cubic-bezier(.19,1,.22,1) calc(var(--at) - var(--from,0s)) both}
+@keyframes mit-read-frame {from {clip-path:inset(0 0 3% 0);opacity:.75} to {clip-path:inset(0);opacity:1}}
+}
+@media (prefers-reduced-motion:reduce) {.rag-reel .btn {transition:none}}
+</style>
+
+<form class="rag-reel" id="epsilon-drift" tabindex="-1" aria-labelledby="epsilon-drift-title">
+<div class="rag-toolbar">
+<strong id="epsilon-drift-title">Figure 6 为何看不见完整锯齿？</strong>
+<button type="reset" class="btn">全图</button>
+<div class="rag-controls">
+<div class="rag-initial"><button type="button" disabled>上一步</button><label class="rag-action rag-start"><input type="radio" name="seek" value="start" />播放</label><label><input type="radio" name="seek" value="hold-1" />下一步</label></div>
+<div class="rag-keys" style="--at:0s"><button type="button" disabled>上一步</button><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-1" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-1" />继续</label><label><input type="radio" name="seek" value="hold-2" />下一步</label></div>
+<div class="rag-keys" style="--at:5s"><label><input type="radio" name="seek" value="hold-1" />上一步</label><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-2" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-2" />继续</label><label><input type="radio" name="seek" value="hold-3" />下一步</label></div>
+<div class="rag-keys" style="--at:10s"><label><input type="radio" name="seek" value="hold-2" />上一步</label><label class="rag-action rag-again"><input type="radio" name="seek" value="again" />重播</label><label class="rag-action rag-repeat"><input type="radio" name="seek" value="repeat" />重播</label><button type="button" disabled>下一步</button></div>
+</div>
+</div>
+<div class="rag-frames">
+<div class="rag-overview">
+<figure class="diagram" id="epsilon-drift-full" title="全图 · 沿两个轮询周期推算误差界"><img src="assets/diagrams/epsilon-drift.svg" width="456" height="406" alt="单调增长的界在每次校准时回落，从约 1 毫秒升至 7 毫秒再降下。" /></figure>
+<p><strong>沿两个轮询周期推算误差界</strong>按论文数量级画理想轮询，不是 Figure 6 的实测曲线。横轴每格 15 秒，纵轴是半宽 ε，不是整个区间宽度。</p>
+</div>
+<div class="rag-step" style="--at:0s">
+<figure class="diagram" id="epsilon-drift-1" title="1 / 3　刚完成一次同步"><img src="assets/diagrams/epsilon-drift-1.svg" width="456" height="406" alt="零秒处的点在 1 毫秒。" /></figure>
+<p><strong>刚完成一次同步</strong>通信等因素仍留下约 1 毫秒的不确定性。哪怕立即采样，半宽也不是零。</p>
+</div>
+<div class="rag-step" style="--at:5s">
+<figure class="diagram" id="epsilon-drift-2" title="2 / 3　等待 30 秒"><img src="assets/diagrams/epsilon-drift-2.svg" width="456" height="406" alt="第一段斜线从 1 上升到 7 毫秒。" /></figure>
+<p><strong>等待 30 秒</strong>保守漂移率累加到 6000 微秒，即 6 毫秒；与原来 1 毫秒相加得到 7。</p>
+</div>
+<div class="rag-step" style="--at:10s">
+<figure class="diagram" id="epsilon-drift-3" title="3 / 3　每次只看校准之后"><img src="assets/diagrams/epsilon-drift-3.svg" width="456" height="406" alt="图中两次重置分别在 30 秒和 60 秒。" /></figure>
+<p><strong>每次只看校准之后</strong>如果每次轮询都把界重置到约 1 毫秒，采样只在新一轮刚开始时做，就看不见轮询间的上升。</p>
+</div>
+</div>
+</form>
+
 因此，课堂或讲义里提到 GPS 的微秒精度，不能换成“每台机器通常只有微秒级 TrueTime 误差”。Figure 6 还有特殊采样条件，见 §8.4。
 
 FAQ 区分了“时间”“时钟”“原子振荡源”：稳定振荡不等于自动知道 UTC，启动时仍须同步。FAQ 猜测具体硬件可能是铷钟，**这只是猜测，论文未给型号**；其价格和“某类钟不漂移”的口头化说明，不作为本文新的硬件结论。
 
-## 4. 读写事务：课堂简图省略了哪些约束
+## 4. 读写事务：谁传数据，谁定时间
 
 **论文 §4.1.2、§4.2.1，PDF 第 6–8 页。**
 
-转账、prepare 与 coordinator 复制的课堂过程见中文译稿 13:00–25:00；这里集中补齐原论文实现差异。
+沿一次跨组提交找两条不同的路径：写的数据从哪里走，决定的消息又从哪里走。
 
 ### 4.1 执行阶段
 
@@ -114,6 +206,37 @@ FAQ 区分了“时间”“时钟”“原子振荡源”：稳定振荡不等�
 - 不早于收到提交请求后获得的 `TT.now().latest`；§4.2.1 的具体流程用更严格的“大于”写法；
 - 高于协调组此前分配的时间戳，保持单调性。
 
+<form class="rag-reel" id="timestamp-constraints" tabindex="-1" aria-labelledby="timestamp-constraints-title">
+<div class="rag-toolbar">
+<strong id="timestamp-constraints-title">三个下界中，哪一个允许取等号？</strong>
+<button type="reset" class="btn">全图</button>
+<div class="rag-controls">
+<div class="rag-initial"><button type="button" disabled>上一步</button><label class="rag-action rag-start"><input type="radio" name="seek" value="start" />播放</label><label><input type="radio" name="seek" value="hold-1" />下一步</label></div>
+<div class="rag-keys" style="--at:0s"><button type="button" disabled>上一步</button><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-1" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-1" />继续</label><label><input type="radio" name="seek" value="hold-2" />下一步</label></div>
+<div class="rag-keys" style="--at:5s"><label><input type="radio" name="seek" value="hold-1" />上一步</label><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-2" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-2" />继续</label><label><input type="radio" name="seek" value="hold-3" />下一步</label></div>
+<div class="rag-keys" style="--at:10s"><label><input type="radio" name="seek" value="hold-2" />上一步</label><label class="rag-action rag-again"><input type="radio" name="seek" value="again" />重播</label><label class="rag-action rag-repeat"><input type="radio" name="seek" value="repeat" />重播</label><button type="button" disabled>下一步</button></div>
+</div>
+</div>
+<div class="rag-frames">
+<div class="rag-overview">
+<figure class="diagram" id="timestamp-constraints-full" title="全图 · 换成最小整数，再一起取最大值"><img src="assets/diagrams/timestamp-constraints.svg" width="456" height="406" alt="三行给出候选下界 116、116、118，最小共同可用值为 118。" /></figure>
+<p><strong>换成最小整数，再一起取最大值</strong>自拟离散例子。参与组下界可以取等号，另外两项按 §4.2.1 取严格大于。只抄本地时间会选得太小。</p>
+</div>
+<div class="rag-step" style="--at:0s">
+<figure class="diagram" id="timestamp-constraints-1" title="1 / 3　先收齐其他组的准备值"><img src="assets/diagrams/timestamp-constraints-1.svg" width="456" height="406" alt="不小于 116 的整数从 116 开始。" /></figure>
+<p><strong>先收齐其他组的准备值</strong>假设最大 prepare 为 116。它是最终提交戳的下界，不是各自独立的提交时刻。</p>
+</div>
+<div class="rag-step" style="--at:5s">
+<figure class="diagram" id="timestamp-constraints-2" title="2 / 3　再看协调者收件时的时间界"><img src="assets/diagrams/timestamp-constraints-2.svg" width="456" height="406" alt="下方第二条约束也从 116 开始。" /></figure>
+<p><strong>再看协调者收件时的时间界</strong>此处假定 latest 为 115。严格大于 115 仍允许 116。</p>
+</div>
+<div class="rag-step" style="--at:10s">
+<figure class="diagram" id="timestamp-constraints-3" title="3 / 3　还不能回到用过的戳"><img src="assets/diagrams/timestamp-constraints-3.svg" width="456" height="406" alt="三条约束中本例的协调组单调性最紧。" /></figure>
+<p><strong>还不能回到用过的戳</strong>协调组此前已分配到 117，故至少用 118。若再加一个 prepare 为 121 的参与组，则 121 就够，不必取 122。</p>
+</div>
+</div>
+</form>
+
 之后协调组通过 Paxos 记录 commit；若等待参与者超时，也可以记录 abort。只有 `TT.after(s)` 成立后，才允许协调组应用提交记录、向客户端和其他参与者发布完成结果。其他参与者记录同一最终结果，**在相同 s 应用修改，然后释放锁**。
 
 这解释了三个不同事件：达成提交决定、满足 commit wait、所有副本追上。第一件发生不代表第三件已经发生；外部可见性必须遵守第二件的约束。
@@ -124,11 +247,13 @@ FAQ 区分了“时间”“时钟”“原子振荡源”：稳定振荡不等�
 
 **论文 §4.1.3、§4.2.4，PDF 第 7、9 页。**
 
-快照版本选择与课堂反例见中文译稿 30:00–43:00。论文的关键实现量是
+当历史版本尚在时，先问这里的前缀完整到哪里，再做版本选择。论文的关键实现量是
 
 $$
-t_{safe}=\min(t_{safe}^{Paxos},t_{safe}^{TM}),\qquad
-\text{允许快照读 }s\iff s\le t_{safe}.
+\begin{aligned}
+t_{safe}&=\min(t_{safe}^{Paxos},t_{safe}^{TM}),\\
+\text{允许快照读 }s&\iff s\le t_{safe}.
+\end{aligned}
 $$
 
 这里两个上标分别代表复制进度与事务管理进度。
@@ -142,12 +267,12 @@ $$
 $$
 t_{safe}^{TM}=
 \begin{cases}
-\infty,&\text{没有 prepared 而未决定的事务};\\
+\infty,&\text{无待决事务};\\
 \min_i p_{i,g}-1,&\text{否则}.
 \end{cases}
 $$
 
-式中的减一是对论文离散时间戳表示而言，意思是“严格早于最小 prepare 下界”，不是固定减一秒。提交时间戳必须不低于每个 prepare 下界，正是这个计算能够成立的原因。
+这里的待决事务指**已经 prepared、尚无最终决定**的事务。式中的减一是对论文离散时间戳表示而言，意思是“严格早于最小 prepare 下界”，不是固定减一秒。提交时间戳必须不低于每个 prepare 下界，正是这个计算能够成立的原因。
 
 只要有尚可能影响快照的未决事务，就不能把快照当成完整。它最终 abort，也会解除相应限制，并非只能等它 commit。
 
@@ -163,13 +288,44 @@ $$
 
 论文用 `MinNextTS(n)`：leader 对已经应用到日志序号 n 的副本承诺，下一条序号 n+1 能使用的最小时间戳。副本应用完 n 后，可以把 Paxos 安全时间推进到 `MinNextTS(n)-1`。
 
+<form class="rag-reel" id="idle-prefix" tabindex="-1" aria-labelledby="idle-prefix-title">
+<div class="rag-toolbar">
+<strong id="idle-prefix-title">没有第九条日志，能说到 120 都没变吗？</strong>
+<button type="reset" class="btn">全图</button>
+<div class="rag-controls">
+<div class="rag-initial"><button type="button" disabled>上一步</button><label class="rag-action rag-start"><input type="radio" name="seek" value="start" />播放</label><label><input type="radio" name="seek" value="hold-1" />下一步</label></div>
+<div class="rag-keys" style="--at:0s"><button type="button" disabled>上一步</button><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-1" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-1" />继续</label><label><input type="radio" name="seek" value="hold-2" />下一步</label></div>
+<div class="rag-keys" style="--at:5s"><label><input type="radio" name="seek" value="hold-1" />上一步</label><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-2" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-2" />继续</label><label><input type="radio" name="seek" value="hold-3" />下一步</label></div>
+<div class="rag-keys" style="--at:10s"><label><input type="radio" name="seek" value="hold-2" />上一步</label><label class="rag-action rag-again"><input type="radio" name="seek" value="again" />重播</label><label class="rag-action rag-repeat"><input type="radio" name="seek" value="repeat" />重播</label><button type="button" disabled>下一步</button></div>
+</div>
+</div>
+<div class="rag-frames">
+<div class="rag-overview">
+<figure class="diagram" id="idle-prefix-full" title="全图 · 要知道第九条最早能写在哪里"><img src="assets/diagrams/idle-prefix.svg" width="456" height="406" alt="日志已应用到 8，9 的时间戳至少为 121，所以可证明复制前缀到 120。" /></figure>
+<p><strong>要知道第九条最早能写在哪里</strong>自拟序号与时间戳，横线只示意前后。应用进度加上下一项的下界，排除了尚未看到的中间写。</p>
+</div>
+<div class="rag-step" style="--at:0s">
+<figure class="diagram" id="idle-prefix-1" title="1 / 3　知道过去"><img src="assets/diagrams/idle-prefix-1.svg" width="456" height="406" alt="序号 8 已应用，序号 9 尚无内容。" /></figure>
+<p><strong>知道过去</strong>第八条写用 100。仅仅很久没见过新消息，不能区分没有写和消息延迟。</p>
+</div>
+<div class="rag-step" style="--at:5s">
+<figure class="diagram" id="idle-prefix-2" title="2 / 3　约束将来"><img src="assets/diagrams/idle-prefix-2.svg" width="456" height="406" alt="上方下一项出现下界 121，中间可排除的范围延伸到 120。" /></figure>
+<p><strong>约束将来</strong>leader 在有效租约约束内给出 MinNextTS(8)=121。此后不能在序号 9 安排一个时间戳 110 的写。</p>
+</div>
+<div class="rag-step" style="--at:10s">
+<figure class="diagram" id="idle-prefix-3" title="3 / 3　再查事务管理进度"><img src="assets/diagrams/idle-prefix-3.svg" width="456" height="406" alt="空闲组无需添加业务写即可把复制安全时间推到 120。" /></figure>
+<p><strong>再查事务管理进度</strong>若尚有 prepared 事务，仍要取两项最小值。本例没有，且版本未回收，所以按 120 可读到 100 的值。</p>
+</div>
+</div>
+</form>
+
 承诺要受租约保护，跨 leader 仍有效；若要许诺到租约之外，先延长租约，并推进 $s_{max}$。论文默认每 8 秒推进一次，也可应 follower 请求推进。因此空闲情况下“可提供多新的读”取决于该进度机制，不能只看本地墙钟。
 
 ## 6. 不重叠租约如何支持不经日志的 leader 读
 
 **论文 §4.1.1、§4.1.2、附录 A，PDF 第 6–7、14 页。**
 
-课堂最后提出旧 leader 的问题，见中文译稿 82:00–85:00。这里需要的不是“一个进程以为自己是 leader”，而是**这个组的两个有效领导租约不能重叠**。
+要排除孤立的旧主，所需的不是“一个进程以为自己是 leader”，而是**这个组的两个有效领导租约不能重叠**。
 
 租约默认长 10 秒。获得多数租约票后，leader 才能判断自己具备有效租约；成功写可以延长投票，临近到期也可主动续期。leader 只能分配落在自己租约区间里的时间戳。
 
@@ -188,14 +344,49 @@ $$
 leader 收齐一个多数后，采用保守的可用区间：
 
 $$
-lease_i=\left[TT.now().latest,\ \min_r(v_{i,r}^{leader})+10\text{ 秒}\right].
+\begin{aligned}
+a&=\mathtt{TT.now().latest},\\
+b&=\min_r(v_{i,r}^{leader})+10\text{ 秒},\\
+\mathrm{lease}_i&=[a,b].
+\end{aligned}
 $$
 
 当 `TT.before(lease_i.end)` 不再成立，leader 就不能继续认定自己的租约有效。leader 提早停止、副本稍晚才允许再投票，二者一起把时钟不确定性留在安全侧。
 
 证明依靠多数相交：前后两个 leader 的多数里至少有一个共同副本 r₀。旧 leader 的保守结束点，不晚于 r₀ 的旧票到期；r₀ 新票的发出严格晚于旧票到期；新 leader 收齐多数又晚于这张新票。因此旧租约结束严格早于新租约开始。
 
-这是已核对第 14 页公式链后提炼的证明，不是对所有租约算法的泛化。它同时依赖 TrueTime 界限正确、投票持久化和单票规则。
+<form class="rag-reel" id="lease-witness" tabindex="-1" aria-labelledby="lease-witness-title">
+<div class="rag-toolbar">
+<strong id="lease-witness-title">两届 leader 靠哪一张票隔开？</strong>
+<button type="reset" class="btn">全图</button>
+<div class="rag-controls">
+<div class="rag-initial"><button type="button" disabled>上一步</button><label class="rag-action rag-start"><input type="radio" name="seek" value="start" />播放</label><label><input type="radio" name="seek" value="hold-1" />下一步</label></div>
+<div class="rag-keys" style="--at:0s"><button type="button" disabled>上一步</button><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-1" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-1" />继续</label><label><input type="radio" name="seek" value="hold-2" />下一步</label></div>
+<div class="rag-keys" style="--at:5s"><label><input type="radio" name="seek" value="hold-1" />上一步</label><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-2" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-2" />继续</label><label><input type="radio" name="seek" value="hold-3" />下一步</label></div>
+<div class="rag-keys" style="--at:10s"><label><input type="radio" name="seek" value="hold-2" />上一步</label><label class="rag-action rag-again"><input type="radio" name="seek" value="again" />重播</label><label class="rag-action rag-repeat"><input type="radio" name="seek" value="repeat" />重播</label><button type="button" disabled>下一步</button></div>
+</div>
+</div>
+<div class="rag-frames">
+<div class="rag-overview">
+<figure class="diagram" id="lease-witness-full" title="全图 · 把证明缩到共同投票人 B"><img src="assets/diagrams/lease-witness.svg" width="456" height="406" alt="旧多数 AB 与新多数 BC 相交于 B，旧主先停，B 的旧票过期后才能投新票，新主再开始。" /></figure>
+<p><strong>把证明缩到共同投票人 B</strong>示意三台副本和两次不同多数。蓝、紫为 leader 各自可用的时间条；绿色是 B 不得重复投票的区间。</p>
+</div>
+<div class="rag-step" style="--at:0s">
+<figure class="diagram" id="lease-witness-1" title="1 / 3　先划旧主能用的区间"><img src="assets/diagrams/lease-witness-1.svg" width="456" height="406" alt="旧多数包含 A、B，旧主使用较短的蓝色时间条。" /></figure>
+<p><strong>先划旧主能用的区间</strong>按旧主发送前的 earliest 加租期，再对投票人取最小值。它在不能肯定租约有效时就停。</p>
+</div>
+<div class="rag-step" style="--at:5s">
+<figure class="diagram" id="lease-witness-2" title="2 / 3　找两个多数的交集"><img src="assets/diagrams/lease-witness-2.svg" width="456" height="406" alt="新多数 B、C 与旧多数 A、B 都含 B；绿色票的右端晚于蓝条。" /></figure>
+<p><strong>找两个多数的交集</strong>B 计算到期时用收到请求后的 latest 加租期，故旧票有效期不会先于旧主所用上界结束。</p>
+</div>
+<div class="rag-step" style="--at:10s">
+<figure class="diagram" id="lease-witness-3" title="3 / 3　禁止 B 过早再投"><img src="assets/diagrams/lease-witness-3.svg" width="456" height="406" alt="绿色旧票先结束，B 发新票后，紫色新主区间才开始。" /></figure>
+<p><strong>禁止 B 过早再投</strong>B 持久保留旧票，确认过期后才能投新票；新主还要收齐多数。前后两段有效区间因此分离。</p>
+</div>
+</div>
+</form>
+
+这个证明针对附录 A 的租约构造。它同时依赖 TrueTime 界限正确、投票持久化和单票规则。
 
 ## 7. 只读事务、历史快照与结构变更并非同一接口
 
@@ -216,7 +407,7 @@ $$
 
 时间戳确定后，只读／快照读可以跨服务器故障续读：保留时间戳和读取位置，不必因为换服务器就换快照。例外是所需版本已被垃圾回收，历史查询并非无限追溯。
 
-schema change 的课堂补充已经在中文译稿 93:00–97:09 展开。论文补充的背景是：普通事务可能面对数百万参与组，不适合全库 schema change。它登记未来生效时间，让更早的事务继续，越过边界的操作等待变更完成。论文没有给“选未来多远”的算法，也没有给现代在线 DDL 的完整实现，不能由这个例子补造。
+schema change 有特别的规模约束：普通事务可能面对数百万参与组，不适合全库 schema change。它登记未来生效时间，让更早的事务继续，越过边界的操作等待变更完成。论文没有给“选未来多远”的算法，也没有给现代在线 DDL 的完整实现，不能由这个例子补造。
 
 ## 8. 实验图表应该怎样读
 
@@ -308,9 +499,16 @@ F1 还使用统一时间戳做派生内存状态的初始化和追增量：先�
 6. FAQ 说这里可以用 Raft 承担 Paxos 的复制职责；这是架构层面的替换理解，不表示把实验 Raft 接口原封不动套进去就具备租约、时间戳与事务功能。
 7. FAQ 提及 Zanzibar、Cloud Spanner、CockroachDB 等使用或受影响的系统；这里只记录 FAQ 的陈述，未展开其现行实现。讲义末尾链接的 2017 年 SQL 后续论文也未读取。
 
+### 迁移题：有人只把应用序号从 8 改成了 7
+
+<details><summary>还能用 MinNextTS(8) = 121 证明 120 可读吗？</summary>
+
+不能。承诺只约束第 9 项及其后的时间戳，并未替你应用第 8 项。假如第 8 项正是一次写，你就可能返回第 7 项的旧值。补齐到 8 以后，还要检查未决事务的限制，并确认请求版本仍在。这就是公式里不可删去的序号 n。
+
+</details>
+
 ## 引用与阅读范围
 
 - James C. Corbett 等，[*Spanner: Google’s Globally-Distributed Database*](http://nil.csail.mit.edu/6.824/2021/papers/spanner.pdf)，OSDI 2012，14 页。本文页码为 PDF 页码，也与页面印刷页码一致。全文已读，包括附录 A 和 42 项文献表；未阅读这些条目对应的其他论文。
 - 实际页面核验：第 2 页 Figure 1 与存储映射；第 3 页 Figures 2–3；第 5 页 Figure 4、Table 1、ε 和区间公式；第 6 页 Table 2；第 7 页单调性、外部一致性证明与 safe time 公式；第 8 页提交规则和等待量；第 9 页 Table 3、MinNextTS；第 10 页 Table 4、Figure 5；第 11 页 Figure 6、Table 5；第 12 页 Table 6；第 14 页附录租约公式及证明。全部图表均已核对轴、单位或层次关系。
 - MIT 6.824 Spring 2021 [讲义](http://nil.csail.mit.edu/6.824/2021/notes/l-spanner.txt)、[FAQ](http://nil.csail.mit.edu/6.824/2021/papers/spanner-faq.txt)。课程自有文本依课程首页 [CC BY 3.0 US](https://creativecommons.org/licenses/by/3.0/us/) 署名、整理与校订；该许可不自动扩展到论文。
-- 课堂转账、时间区间示例及完整提问过程只在[中文译稿](#/c/mit-6.824-2021/lec/lec14?v=draft)展开；不把课外文献内容填入课堂时间轴。来源快照、SHA-256、Last-Modified 和实际阅读范围见 `sources/p5-lec14/manifest-fragment.json`。

@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 456 406" width="456" height="406" role="img" aria-labelledby="name detail">
+<title id="name">全图 · 沿实线走，沿虚线看期限</title><desc id="detail">状态机从未占用经预订、登记到撤销，三个非空状态都有到期路径。</desc>
+<rect width="456" height="406" fill="#ffffff"/>
+<g font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',sans-serif" style="font-variant-numeric:tabular-nums">
+<text x="18" y="33.48" font-size="22" font-weight="680" fill="#172f47" text-anchor="start">名称怎样回到可申请状态</text>
+<text x="438" y="31.78" font-size="17" font-weight="550" fill="#4c6379" text-anchor="end">按 Figure 5</text>
+<path d="M18 49L438 49" fill="none" stroke="#c8d6e3" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="31" y="74" width="150" height="40" rx="7" fill="#e2efff" stroke="#245794" stroke-width="1.5"/>
+<text x="106" y="100.46" font-size="19" font-weight="650" fill="#245794" text-anchor="middle">未占用</text>
+<rect x="275" y="74" width="150" height="40" rx="7" fill="#efeaff" stroke="#5943a3" stroke-width="1.5"/>
+<text x="350" y="100.46" font-size="19" font-weight="650" fill="#5943a3" text-anchor="middle">已预订</text>
+<path d="M185 95L268 95" fill="none" stroke="#5943a3" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M271 95L262.5 90.92L262.5 99.08Z" fill="#5943a3" stroke="#5943a3" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="228" y="79.12" font-size="18" font-weight="560" fill="#5943a3" text-anchor="middle">预订</text>
+<path d="M350 117L350 147L106 147L106 117" fill="none" stroke="#4c6379" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 5"/>
+<path d="M106 117L102.16 125L109.84 125Z" fill="#4c6379" stroke="#4c6379" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="226" y="138.12" font-size="18" font-weight="560" fill="#4c6379" text-anchor="middle">预订过期</text>
+<path d="M350 154L350 204" fill="none" stroke="#067264" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M350 207L354.08 198.5L345.92 198.5Z" fill="#067264" stroke="#067264" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="308" y="185.12" font-size="18" font-weight="560" fill="#067264" text-anchor="middle">登记</text>
+<rect x="275" y="211" width="150" height="40" rx="7" fill="#def5ec" stroke="#067264" stroke-width="1.5"/>
+<text x="350" y="237.46" font-size="19" font-weight="650" fill="#067264" text-anchor="middle">已登记</text>
+<path d="M272 222L211 222L211 164L83 164L83 117" fill="none" stroke="#245794" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 4"/>
+<path d="M83 117L79.16 125L86.84 125Z" fill="#245794" stroke="#245794" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="161" y="188.12" font-size="18" font-weight="560" fill="#245794" text-anchor="middle">到期</text>
+<path d="M373 253L373 282L320 282L320 254" fill="none" stroke="#067264" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M320 254L315.92 262.5L324.08 262.5Z" fill="#067264" stroke="#067264" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="345" y="317.12" font-size="18" font-weight="560" fill="#067264" text-anchor="middle">更新 / 转让 / 续期</text>
+<rect x="31" y="211" width="150" height="40" rx="7" fill="#ffeed7" stroke="#a34c0b" stroke-width="1.5"/>
+<text x="106" y="237.46" font-size="19" font-weight="650" fill="#a34c0b" text-anchor="middle">已撤销</text>
+<path d="M270 244L188 244" fill="none" stroke="#a34c0b" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M185 244L193.5 248.08L193.5 239.92Z" fill="#a34c0b" stroke="#a34c0b" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="228" y="274.12" font-size="18" font-weight="560" fill="#a34c0b" text-anchor="middle">撤销</text>
+<path d="M53 206L53 121" fill="none" stroke="#a34c0b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 4"/>
+<path d="M53 118L49.16 126L56.84 126Z" fill="#a34c0b" stroke="#a34c0b" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="109" y="286.12" font-size="18" font-weight="560" fill="#a34c0b" text-anchor="middle">到期才释放</text>
+<rect x="16" y="348" width="424" height="45" rx="7" fill="#def5ec" stroke="#067264" stroke-width="1.5"/>
+<text x="228" y="377.3" font-size="20" font-weight="650" fill="#067264" text-anchor="middle">已撤销与未占用是两种状态</text>
+</g>
+</svg>

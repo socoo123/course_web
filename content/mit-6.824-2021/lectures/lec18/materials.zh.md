@@ -6,6 +6,8 @@ status: 指定正文读至 §3.3.2 末，即 PDF 第 1–5 页及第 6 页 §3.4
 
 # SUNDR 精读：把“文件是真的”提升为“观察历史不能被无痕拼接”
 
+翻到 Figure 2 先找 `main.c`，顺着编号走到真正装内容的用户树；再翻到 Figure 3，找出哪一项可以在读完文件后原封不动，哪一项必须前进。最后用 Figure 4 检查：不同用户各自拿到合法的结构，为什么仍可能排不成一条历史？
+
 ## 1. 一个系统里，信任可以拆成不同权限
 
 **论文摘要、§1–2，PDF 第 1–2 页；Figure 1。**
@@ -84,7 +86,7 @@ SUNDR 面向托管在不可信机器上的网络文件系统。代码仓库是�
 
 第 3 页日志图中，正常历史依次包含 A 读 f2、B 改 f3、A 读 f3、A 改 f2、B 读 f2。攻击者在最后一步对 B 隐瞒 A 最新修改，于是两条日志从共同前缀分叉，一条接 A 的 modify，另一条接 B 的 fetch。两条历史互非前缀。
 
-从此诚实 A 只会签包含自己最新项的扩展，诚实 B 也一样。服务器不能把其中一项搬进另一条历史又让后续签名保持有效。课堂 Zoobar 版本的完整过程见中文译稿 49:18–73:00，不在这里再展开一次。
+从此诚实 A 只会签包含自己最新项的扩展，诚实 B 也一样。服务器不能把其中一项搬进另一条历史又让后续签名保持有效。把两条日志最先不同的记录圈出来，后面压缩成版本结构时仍须保住这个区别。
 
 ### 3.3 恶意用户没有被密码学变成诚实用户
 
@@ -129,6 +131,95 @@ SUNDR 面向托管在不可信机器上的网络文件系统。代码仓库是�
 
 组 i-table 多一层间接寻址：组 inode 编号映射到 `〈用户, 用户 inode 编号〉`。Figure 2 中 `main.c → 〈g,4〉 → 〈u1,2〉`，而 `locore.S → 〈u2,5〉` 直接走用户树。组文件当前由哪个用户版本承载，在组表中决定。
 
+<style>
+.reading .katex-display {max-width:100%; overflow-x:auto; padding-block:.2em}
+.reading .katex-display > .katex {width:max-content; min-width:100%}
+.reading :not(pre) > code {overflow-wrap:anywhere}
+.rag-reel {margin:1.45em 0; padding:1.2em 0; border-block:1px solid rgb(var(--line)); scroll-margin-top:4.5rem; container-type:inline-size}
+.rag-toolbar {display:flex; align-items:center; flex-wrap:wrap; gap:.65rem; margin-bottom:1rem}
+.rag-toolbar strong {flex:1 1 12rem; text-wrap:balance}
+.rag-toolbar button[type=reset] {min-height:44px}
+.rag-controls,.rag-frames {display:grid; min-width:0}
+.rag-reel .figure-open:focus-visible {outline:2px solid rgb(var(--course)); outline-offset:4px}
+.rag-frames .study-figure > button > span {font-size:13px; line-height:1.5}
+.rag-frames .study-figure > button > span > span:first-child {overflow-wrap:anywhere}
+.rag-reel .rag-frames p {line-height:1.8; text-wrap:pretty}
+.rag-reel .rag-frames figure img {border-radius:10px}
+.rag-frames > div > p {align-self:center}
+.rag-controls > div,.rag-frames > div {grid-area:1/1; display:grid; align-items:center; min-width:0}
+.rag-controls > div {grid-template-columns:repeat(3,1fr); gap:.4rem}
+.rag-controls :is(label,button) {display:grid; place-items:center; position:relative; min-width:4.5rem; min-height:2.75rem; border:1px solid rgb(var(--line-strong)); border-radius:7px; font-size:14px; color:rgb(var(--ink)); font-weight:500}
+.rag-controls label:hover {background:rgb(var(--surface-2))}
+.rag-controls label.rag-action {background:rgb(var(--ink)); color:rgb(var(--bg)); border-color:transparent; font-weight:600}
+.rag-controls label.rag-action:hover {opacity:.88}
+.rag-controls button:disabled {opacity:.45}
+.rag-controls input {position:absolute; inset:0; width:100%; height:100%; margin:0; opacity:0; cursor:pointer}
+.rag-controls label:has(:focus-visible) {outline:2px solid rgb(var(--course)); outline-offset:2px}
+.rag-frames > div {grid-template-columns:54% minmax(0,1fr); gap:1.5rem}
+.reading .rag-frames .study-figure {margin:0}
+.reading .rag-frames .figure-open img {background:none; border:0}
+.rag-frames p strong {display:block; margin-bottom:.55em}
+@container (max-width:31rem) {
+.rag-controls {width:100%}
+.rag-frames > div {grid-template-columns:minmax(0,1fr); gap:.5rem; align-content:start}
+.reading .rag-frames p {margin:.5em 0}
+}
+/* 步进与暂停都定格在指定帧。继续时从这一帧开始，控件、图和解说共用时钟。 */
+.rag-reel :is(.rag-step,.rag-keys),.rag-reel:has(:checked) :is(.rag-overview,.rag-initial) {visibility:hidden}
+.rag-reel:not(:has(:checked)) button[type=reset] {visibility:hidden}
+.rag-reel:has([value^=hold]:checked) .rag-pause,.rag-reel:not(:has([value^=hold]:checked)) .rag-resume,
+.rag-reel:has([value=again]:checked) .rag-again,.rag-reel:not(:has([value=again]:checked)) .rag-repeat {display:none}
+@keyframes rag-run {from,to {visibility:visible}}
+@keyframes rag-again {from,to {visibility:visible}}
+@keyframes rag-still {from,to {visibility:visible}}
+.rag-reel:has([value=again]:checked) {--take:rag-again}
+.rag-reel:has([value^=hold]:checked) {--take:rag-still; --state:paused}
+.rag-reel:has([value$="-2"]:checked) {--from:5s}
+.rag-reel:has([value$="-3"]:checked) {--from:10s}
+.rag-reel:has([value$="-4"]:checked) {--from:15s}
+.rag-reel:has([value$="-5"]:checked) {--from:20s}
+.rag-reel:has([value$="-6"]:checked) {--from:25s}
+.rag-reel:has(:checked) :is(.rag-step,.rag-keys) {animation:var(--take,rag-run) 5s step-end calc(var(--at) - var(--from,0s)) var(--state,running)}
+.rag-reel:has(:checked) :is(.rag-step,.rag-keys):last-child {animation-fill-mode:forwards}
+.rag-reel:has(dialog[open]) :is(.rag-step,.rag-keys) {animation-play-state:paused}
+@media (prefers-reduced-motion:no-preference) {
+.rag-reel:has([value=start]:checked,[value^=run]:checked,[value=again]:checked,[value=repeat]:checked) .rag-frames .rag-step .figure-open img {animation:mit-read-frame 280ms cubic-bezier(.19,1,.22,1) calc(var(--at) - var(--from,0s)) both}
+@keyframes mit-read-frame {from {clip-path:inset(0 0 3% 0);opacity:.75} to {clip-path:inset(0);opacity:1}}
+}
+@media (prefers-reduced-motion:reduce) {.rag-reel .btn {transition:none}}
+</style>
+
+<form class="rag-reel" id="inode-names" tabindex="-1" aria-labelledby="inode-names-title">
+<div class="rag-toolbar">
+<strong id="inode-names-title">目录里两个数字 4、5，能直接拿去同一张表里查吗？</strong>
+<button type="reset" class="btn">全图</button>
+<div class="rag-controls">
+<div class="rag-initial"><button type="button" disabled>上一步</button><label class="rag-action rag-start"><input type="radio" name="seek" value="start" />播放</label><label><input type="radio" name="seek" value="hold-1" />下一步</label></div>
+<div class="rag-keys" style="--at:0s"><button type="button" disabled>上一步</button><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-1" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-1" />继续</label><label><input type="radio" name="seek" value="hold-2" />下一步</label></div>
+<div class="rag-keys" style="--at:5s"><label><input type="radio" name="seek" value="hold-1" />上一步</label><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-2" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-2" />继续</label><label><input type="radio" name="seek" value="hold-3" />下一步</label></div>
+<div class="rag-keys" style="--at:10s"><label><input type="radio" name="seek" value="hold-2" />上一步</label><label class="rag-action rag-again"><input type="radio" name="seek" value="again" />重播</label><label class="rag-action rag-repeat"><input type="radio" name="seek" value="repeat" />重播</label><button type="button" disabled>下一步</button></div>
+</div>
+</div>
+<div class="rag-frames">
+<div class="rag-overview">
+<figure class="diagram" id="inode-names-full" title="全图 · 先读主体，再读编号"><img src="assets/diagrams/inode-names.svg" width="456" height="406" alt="组文件从 g 的四号转到 u1 的二号，另一文件直达 u2 的五号。" /></figure>
+<p><strong>先读主体，再读编号</strong>main.c 先走组表，再到 u1；locore.S 已指定 u2，直接走用户表。两条路最后都要查对应用户的 inode。</p>
+</div>
+<div class="rag-step" style="--at:0s">
+<figure class="diagram" id="inode-names-1" title="1 / 3　读目录项"><img src="assets/diagrams/inode-names-1.svg" width="456" height="406" alt="两个名字分别映射到组四号和用户五号。" /></figure>
+<p><strong>读目录项</strong>编号前的主体决定下一张表。不能删掉主体，只拿数字当全局标识。</p>
+</div>
+<div class="rag-step" style="--at:5s">
+<figure class="diagram" id="inode-names-2" title="2 / 3　展开组项"><img src="assets/diagrams/inode-names-2.svg" width="456" height="406" alt="组编号转成用户和新的编号。" /></figure>
+<p><strong>展开组项</strong>g 的 4 号条目保存另一对编号，指向 u1 的 2 号。注意这一步还没有读取文件数据。</p>
+</div>
+<div class="rag-step" style="--at:10s">
+<figure class="diagram" id="inode-names-3" title="3 / 3　进入各自的用户表"><img src="assets/diagrams/inode-names-3.svg" width="456" height="406" alt="两边分别到达 u1 和 u2 的用户表。" /></figure>
+<p><strong>进入各自的用户表</strong>从用户 i-table 才拿到相应的 inode 哈希。后面再按 inode 的引用验证块。</p>
+</div>
+</div>
+</form>
+
 这样，同一用户对一个已指向自己的组文件连续写入时，可以更新自己的树，而不必每次都改组的 i-handle。权限结构不是“所有人共同签一个谁都能随便改的根”。
 
 B+ 树与 Merkle 树并不冲突：前者描述有序索引的结构，后者描述父节点如何用哈希承诺孩子。SUNDR 的 i-table 正是带这种认证连接的 B+ 树。
@@ -170,6 +261,37 @@ $$
 
 如果 z 包含某个组 g 的 i-handle，也推进对应组版本。**纯 fetch 也会增加 u 的版本**，因为它虽不改变数据，却改变了 u 对已观察历史的承诺。
 
+<form class="rag-reel" id="vsl-diagonal" tabindex="-1" aria-labelledby="vsl-diagonal-title">
+<div class="rag-toolbar">
+<strong id="vsl-diagonal-title">C 读一次文件，三个数分别从哪一行来？</strong>
+<button type="reset" class="btn">全图</button>
+<div class="rag-controls">
+<div class="rag-initial"><button type="button" disabled>上一步</button><label class="rag-action rag-start"><input type="radio" name="seek" value="start" />播放</label><label><input type="radio" name="seek" value="hold-1" />下一步</label></div>
+<div class="rag-keys" style="--at:0s"><button type="button" disabled>上一步</button><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-1" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-1" />继续</label><label><input type="radio" name="seek" value="hold-2" />下一步</label></div>
+<div class="rag-keys" style="--at:5s"><label><input type="radio" name="seek" value="hold-1" />上一步</label><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-2" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-2" />继续</label><label><input type="radio" name="seek" value="hold-3" />下一步</label></div>
+<div class="rag-keys" style="--at:10s"><label><input type="radio" name="seek" value="hold-2" />上一步</label><label class="rag-action rag-again"><input type="radio" name="seek" value="again" />重播</label><label class="rag-action rag-repeat"><input type="radio" name="seek" value="repeat" />重播</label><button type="button" disabled>下一步</button></div>
+</div>
+</div>
+<div class="rag-frames">
+<div class="rag-overview">
+<figure class="diagram" id="vsl-diagonal-full" title="全图 · 取对角线，再推进 C"><img src="assets/diagrams/vsl-diagonal.svg" width="456" height="406" alt="三行三列的对角线为一、一、零，新向量为一、一、一。" /></figure>
+<p><strong>取对角线，再推进 C</strong>无组示例中，A1、B1、C0 给出 1、1、0。C 读文件后自己的句柄不变，操作号却变成 1。</p>
+</div>
+<div class="rag-step" style="--at:0s">
+<figure class="diagram" id="vsl-diagonal-1" title="1 / 3　先列已有结构"><img src="assets/diagrams/vsl-diagonal-1.svg" width="456" height="406" alt="A1 为一零零，B1 为一一零，C0 为全零。" /></figure>
+<p><strong>先列已有结构</strong>每一行是某个用户签署时的观察。初始 C0 在图中记为全零。</p>
+</div>
+<div class="rag-step" style="--at:5s">
+<figure class="diagram" id="vsl-diagonal-2" title="2 / 3　每列取到对应主体"><img src="assets/diagrams/vsl-diagonal-2.svg" width="456" height="406" alt="蓝色对角线得到一一零。" /></figure>
+<p><strong>每列取到对应主体</strong>A 的版本从 A1 的 A 列取，B 和 C 同理。不是在每一列搜最大的数。</p>
+</div>
+<div class="rag-step" style="--at:10s">
+<figure class="diagram" id="vsl-diagonal-3" title="3 / 3　推进观察者"><img src="assets/diagrams/vsl-diagonal-3.svg" width="456" height="406" alt="新的一行只有 C 从零变一。" /></figure>
+<p><strong>推进观察者</strong>这次是 C 的 fetch，只推进 C。新向量还须与返回列表一起接受检查。</p>
+</div>
+</div>
+</form>
+
 ### 5.2 偏序与全序检查是两件事
 
 论文定义逐分量偏序：
@@ -189,6 +311,37 @@ $$
 通过后才签 z，通过 COMMIT 交给服务器；服务器更新 VSL、退休被替代的句柄条目，最后释放锁。
 
 “加上 z”不能漏。假设 B 的签名结构声称看到 A1，而服务器只给出 A0：A0 与 B 的向量可能仍可比较，但按各 principal 自身最新项组成的新 z 会在 A 分量落后于 B，同时在本次用户分量更大，于是与 B 不可比较。只看返回列表有无一个表面上的“最大向量”，会错过这类隐藏。
+
+<form class="rag-reel" id="vsl-including-z" tabindex="-1" aria-labelledby="vsl-including-z-title">
+<div class="rag-toolbar">
+<strong id="vsl-including-z-title">只检验旧列表，会漏掉哪一处矛盾？</strong>
+<button type="reset" class="btn">全图</button>
+<div class="rag-controls">
+<div class="rag-initial"><button type="button" disabled>上一步</button><label class="rag-action rag-start"><input type="radio" name="seek" value="start" />播放</label><label><input type="radio" name="seek" value="hold-1" />下一步</label></div>
+<div class="rag-keys" style="--at:0s"><button type="button" disabled>上一步</button><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-1" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-1" />继续</label><label><input type="radio" name="seek" value="hold-2" />下一步</label></div>
+<div class="rag-keys" style="--at:5s"><label><input type="radio" name="seek" value="hold-1" />上一步</label><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-2" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-2" />继续</label><label><input type="radio" name="seek" value="hold-3" />下一步</label></div>
+<div class="rag-keys" style="--at:10s"><label><input type="radio" name="seek" value="hold-2" />上一步</label><label class="rag-action rag-again"><input type="radio" name="seek" value="again" />重播</label><label class="rag-action rag-repeat"><input type="radio" name="seek" value="repeat" />重播</label><button type="button" disabled>下一步</button></div>
+</div>
+</div>
+<div class="rag-frames">
+<div class="rag-overview">
+<figure class="diagram" id="vsl-including-z-full" title="全图 · 旧项之间可比，加入 z 就不可比"><img src="assets/diagrams/vsl-including-z.svg" width="456" height="406" alt="全零与一一零可以排序，增加零一一之后出现不可比的一对。" /></figure>
+<p><strong>旧项之间可比，加入 z 就不可比</strong>B1 声明见过 A1，C 拿到的 A 却还在 0。新 z 的 C 分量领先而 A 分量落后，串行检查不通过。</p>
+</div>
+<div class="rag-step" style="--at:0s">
+<figure class="diagram" id="vsl-including-z-1" title="1 / 3　旧项能排"><img src="assets/diagrams/vsl-including-z-1.svg" width="456" height="406" alt="两个初始项全零，可排在 B1 之前。" /></figure>
+<p><strong>旧项能排</strong>沿用上例，只把送给 C 的 A 项换成 A0。A0、C0 都是初态，与 B1 逐分量可比。</p>
+</div>
+<div class="rag-step" style="--at:5s">
+<figure class="diagram" id="vsl-including-z-2" title="2 / 3　依规则算 C 的新结构"><img src="assets/diagrams/vsl-including-z-2.svg" width="456" height="406" alt="C 准备的新向量为零一一。" /></figure>
+<p><strong>依规则算 C 的新结构</strong>来自对应主体的计数是 0、1、0；C 执行本次读后拟签 0、1、1。</p>
+</div>
+<div class="rag-step" style="--at:10s">
+<figure class="diagram" id="vsl-including-z-3" title="3 / 3　逐列同 B1 对读"><img src="assets/diagrams/vsl-including-z-3.svg" width="456" height="406" alt="红叉标出 B1 与 z 无法排序。" /></figure>
+<p><strong>逐列同 B1 对读</strong>B1 的 A 是 1，z 的 A 是 0；C 列恰好反过来。两者无论谁排在前面都不成立。</p>
+</div>
+</div>
+</form>
 
 ### 5.3 Figure 4 的实际数值
 
@@ -210,7 +363,7 @@ i-handle 的优化表示不只有纯树根，还可携带一小段对 i-table �
 
 如果直接撤销全局串行约束，两个诚实客户端同时基于旧视图操作，也可能产生不可比较向量。原本用来识别恶意分叉的形状，现在会由正常并发产生，因此需要另一套协议。
 
-为确认这一边界，本次另读 PDF 第 6 页 §3.4 开头、第 6–7 页 §3.4.1，以及第 7 页的 §3.4.2；这属于**超出指定范围的局部核对**，不记作完整 Concurrent SUNDR 精读。
+为确认这一边界，本次另读 PDF 第 6 页 §3.4 开头、第 6–7 页 §3.4.1，以及第 7 页的 §3.4.2；这属于**超出指定范围的局部核对**，不能代表完整的 Concurrent SUNDR 协议。
 
 这些页面说明：客户端先签 update certificate，预声明下次版本、前一版本结构的哈希以及可选修改，再获取 VSL 和尚未提交的 PVL；不冲突的工作可以重叠，读遇到尚未提交的相关写仍需等待。复杂的组写还必须保留待定操作的证据，避免把本来应该暴露分叉的修改“洗”进另一份已签组状态。
 
@@ -235,7 +388,7 @@ i-handle 的优化表示不只有纯树根，还可携带一小段对 i-table �
 
 `b72c3e0b251a0a632fc823138a924e5cde76ff7dcba9b6eaf47480a675e1644d`
 
-都是题名 *Secure Untrusted Data Repository (SUNDR)* 的同一份 16 页论文，并无“2026 新版 SUNDR 协议”。2026 不是再读一遍不同论文，也不需要重复 Update 页面。
+都是题名 *Secure Untrusted Data Repository (SUNDR)* 的同一份 16 页论文，并无“2026 新版 SUNDR 协议”。因此以下只比较讲义中问题和例子怎么变了。
 
 2021 讲义内部标题正确写 `6.824 2021 Lecture 18`；2026 写 `6.5840 2026 Lecture 19`。两年编号不同，不能拿后者重编号 2021 录像。2021 讲义和 FAQ 的 Last-Modified 均为 2021-05-06；2026 讲义为 2026-04-28。
 
@@ -259,10 +412,20 @@ i-handle 的优化表示不只有纯树根，还可携带一小段对 i-table �
 
 2021 讲义还残留 “last lecture on messaging” 文字，但实际前一讲是 Memcached；这只能算讲义复用痕迹，不能据此补造缺失的 2021 messaging 课堂。Canonical 链接仅核对了讲义中所列标题／URL，没有额外读取该报道正文。
 
+## 对照题：观察到的版本不同，是否就应拒收？
+
+把上例中的 A0 换回 A1，B1 和 C0 不变。C 的新 z 是多少？哪一行检查会由失败变为通过？
+
+<details><summary>展开推演</summary>
+
+z 变为 `(1,1,1)`。现在 `C0 ≤ A1 ≤ B1 ≤ z`，全序检查可以通过。这里仍假定身份、授权、签名和本地上一项等其他检查也通过。仅仅“各行不同”从来不是拒收条件。
+
+</details>
+
 ## 引用与实际阅读范围
 
 - Jinyuan Li、Maxwell Krohn、David Mazières、Dennis Shasha，[*Secure Untrusted Data Repository (SUNDR)*](http://nil.csail.mit.edu/6.824/2021/papers/li-sundr.pdf)，OSDI 2004。指定范围：摘要、§1、§2、§3 引言、§3.1、§3.2、§3.3、§3.3.1、§3.3.2，PDF 第 1–5 页及第 6 页 §3.4 之前。自主精读，不转载论文页面，不声称全文翻译。
 - 实际看图／公式：第 2 页 Figure 1 和 happens-before 脚注；第 3 页两组未编号日志图；第 4 页哈希／所有权映射；第 5 页 Figures 2、3 和构造 z 的公式；第 6 页 Figures 4、5、逐分量偏序、全序条件及 §3.4 边界。第 7 页也实际看了 PVL 公式，用于额外局部核对，没有覆盖后续全节。
 - [2021 讲义](http://nil.csail.mit.edu/6.824/2021/notes/l-sundr.txt) 239 行和 [FAQ](http://nil.csail.mit.edu/6.824/2021/papers/sundr-faq.txt) 54 行完整读。课程自有文本许可见 2021 首页的 [CC BY 3.0 US](https://creativecommons.org/licenses/by/3.0/us/)。FAQ 五题均已纳入：不保密、i-handle 成本、带外检测、历史采用情况、可信服务失守动机；现代采用情况未另验证。
-- [2026 讲义](https://pdos.csail.mit.edu/6.824/notes/l-sundr.txt)使用既有 2026-11-08 快照，306 行全文读，与 2021 的 543 行 diff 全读；[2026 论文入口](https://pdos.csail.mit.edu/6.824/papers/li-sundr.pdf)对应本地既有同字节快照。本次未重新抓取两者，没有把旧 retrieved_at 改成本次时间；未获取／阅读 2026 FAQ。
-- 获取记录、原始字幕、PDF、页面渲染、逐来源哈希、具体阅读及未读范围见 `sources/p7-lec18/manifest-fragment.json` 和 `review.txt`。没有读取论文引用的形式证明或其他外链文献，没有运行 SUNDR 原型及课程实验。
+- [2026 讲义](https://pdos.csail.mit.edu/6.824/notes/l-sundr.txt)使用既有 2026-11-08 快照，306 行全文读，与 2021 的 543 行 diff 全读；[2026 论文入口](https://pdos.csail.mit.edu/6.824/papers/li-sundr.pdf)对应本地既有同字节快照。比较沿用上述历史快照，未读 2026 FAQ。
+- 目录寻址按论文 Figure 2 重绘；含 C 的串行核对例由编者按 §3.3.2 构造。没有读取论文引用的形式证明或其他外链文献，没有运行 SUNDR 原型及课程实验。

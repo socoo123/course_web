@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 456 406" width="456" height="406" role="img" aria-labelledby="name detail">
+<title id="name">3 / 3　合并，不是再执行</title><desc id="detail">两行逐列合并，结果为 a、b、c。</desc>
+<rect width="456" height="406" fill="#ffffff"/>
+<g font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',sans-serif" style="font-variant-numeric:tabular-nums">
+<text x="18" y="33.48" font-size="22" font-weight="680" fill="#172f47" text-anchor="start">⊕ 是有序并集</text>
+<text x="438" y="31.78" font-size="17" font-weight="550" fill="#4c6379" text-anchor="end">同一请求只算一次</text>
+<path d="M18 49L438 49" fill="none" stroke="#c8d6e3" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="20" y="110.14" font-size="21" font-weight="650" fill="#245794" text-anchor="start">Hist[3]</text>
+<rect x="153" y="78" width="77" height="50" rx="7" fill="#e2efff" stroke="#245794" stroke-width="1.5"/>
+<text x="191.5" y="110.82" font-size="23" font-weight="650" fill="#245794" text-anchor="middle">a</text>
+<rect x="251" y="78" width="77" height="50" rx="7" fill="#245794" stroke="#245794" stroke-width="1.5"/>
+<text x="289.5" y="110.82" font-size="23" font-weight="650" fill="#ffffff" text-anchor="middle">b</text>
+<rect x="349" y="78" width="77" height="50" rx="7" fill="#f0f4f8" stroke="#c8d6e3" stroke-width="1.5"/>
+<text x="387.5" y="110.82" font-size="23" font-weight="650" fill="#4c6379" text-anchor="middle">·</text>
+<text x="20" y="188.14" font-size="21" font-weight="650" fill="#a34c0b" text-anchor="start">Sent[1]</text>
+<rect x="153" y="156" width="77" height="50" rx="7" fill="#f0f4f8" stroke="#c8d6e3" stroke-width="1.5"/>
+<text x="191.5" y="188.82" font-size="23" font-weight="650" fill="#4c6379" text-anchor="middle">·</text>
+<rect x="251" y="156" width="77" height="50" rx="7" fill="#a34c0b" stroke="#a34c0b" stroke-width="1.5"/>
+<text x="289.5" y="188.82" font-size="23" font-weight="650" fill="#ffffff" text-anchor="middle">b</text>
+<rect x="349" y="156" width="77" height="50" rx="7" fill="#ffeed7" stroke="#a34c0b" stroke-width="1.5"/>
+<text x="387.5" y="188.82" font-size="23" font-weight="650" fill="#a34c0b" text-anchor="middle">c</text>
+<text x="20" y="302.14" font-size="21" font-weight="650" fill="#067264" text-anchor="start">Hist[1]</text>
+<rect x="153" y="270" width="77" height="50" rx="7" fill="#def5ec" stroke="#067264" stroke-width="1.5"/>
+<text x="191.5" y="302.82" font-size="23" font-weight="650" fill="#067264" text-anchor="middle">a</text>
+<rect x="251" y="270" width="77" height="50" rx="7" fill="#067264" stroke="#067264" stroke-width="1.5"/>
+<text x="289.5" y="302.82" font-size="23" font-weight="650" fill="#ffffff" text-anchor="middle">b</text>
+<rect x="349" y="270" width="77" height="50" rx="7" fill="#def5ec" stroke="#067264" stroke-width="1.5"/>
+<text x="387.5" y="302.82" font-size="23" font-weight="650" fill="#067264" text-anchor="middle">c</text>
+<rect x="246" y="66" width="87" height="151" rx="10" fill="none" stroke="#5943a3" stroke-width="2" stroke-dasharray="5 5"/>
+<path d="M192 222L192 260" fill="none" stroke="#067264" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M192 263L196.08 254.5L187.92 254.5Z" fill="#067264" stroke="#067264" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M290 222L290 260" fill="none" stroke="#067264" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M290 263L294.08 254.5L285.92 254.5Z" fill="#067264" stroke="#067264" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M388 222L388 260" fill="none" stroke="#067264" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M388 263L392.08 254.5L383.92 254.5Z" fill="#067264" stroke="#067264" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="16" y="348" width="424" height="45" rx="7" fill="#def5ec" stroke="#067264" stroke-width="1.5"/>
+<text x="228" y="377.3" font-size="20" font-weight="650" fill="#067264" text-anchor="middle">合并得 abc；直接拼接会得 abbc</text>
+</g>
+</svg>

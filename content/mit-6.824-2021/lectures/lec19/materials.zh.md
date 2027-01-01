@@ -20,7 +20,7 @@ Nielsen 的文章先逐步构造教学货币 Infocoin，再分析一输入一输
 | Nielsen 前半篇，替代 PDF 1–7 页 | 从签名意图、序号、中心银行到开放网络，每一步修复哪个反例 |
 | Nielsen 后半篇，替代 PDF 7–10 页 | 交易字段、输出引用、找零、手续费和作者明确留下的疑问 |
 
-课堂的 X→Y→Z 拿铁例子与全部问答见[中文译稿](#/c/mit-6.824-2021/lec/lec19?v=draft)。下面按阅读中的逻辑与边界展开，不再重述那条课堂时间线。
+拿一笔收款去找三处证据：白皮书 §5 问“这个块能不能接”，§8 问“交易有没有被包含”，Nielsen 后半篇再问“下一笔究竟引用哪一项”。把三个问题都写成“已确认”会丢掉最重要的条件。
 
 ## 2. 白皮书 §1–5：有效性与历史选择是两道门
 
@@ -66,7 +66,7 @@ Nielsen 的文章先逐步构造教学货币 Infocoin，再分析一输入一输
 
 白皮书认为，具有很多算力的逐利者或许宁愿诚实获得奖励，而不是攻击系统、损害自己持有资产的价值。应把它读为动机论证，而不是已经证明的经济最优策略定理。攻击者可能有币价以外的利益，矿池也可能采用影响收益分配的策略。
 
-讲义在这里另列 selfish mining：矿池暂不发布已找到的块，等外界接近时再发布，以影响别人的工作与自己收益。讲义给出的约三分之一阈值是简略提示，没有展开网络优势、策略、参与者响应等条件。本讲没有读相应研究全文，不能据这行提示推导“低于一半即可任意伪造支付”，也不把三分之一写成普遍攻击阈值。
+讲义另列 selfish mining，提醒读者矿池的收益动机和全网及时传播的目标不一定相同。讲义给出的约三分之一阈值是简略提示，没有展开网络优势、策略、参与者响应等条件。本讲没有读相应研究全文，不能据这行提示推导“低于一半即可任意伪造支付”，也不把三分之一写成普遍攻击阈值。
 
 新币发行也解释了 FAQ 对“为什么不直接使用美元”的回答：系统可以按自己的规则发行激励；若账本记录的是外部美元，还需要银行转账、现金或可信兑付机构完成结算。**共同账本不自动控制账本外的资产。**
 
@@ -80,11 +80,102 @@ Nielsen 的文章先逐步构造教学货币 Infocoin，再分析一输入一输
 
 这并不是说“哈希能恢复已经删除的数据”。保留一个子树哈希，只保留了对原内容的承诺，不能从它反推出所有交易。需要完整历史的后来者仍依赖有人保存、提供原始区块数据。
 
-页底计算是：
+<style>
+.reading .katex-display {max-width:100%; overflow-x:auto; padding-block:.2em}
+.reading .katex-display > .katex {width:max-content; min-width:100%}
+.rag-reel {margin:1.45em 0; padding:1.2em 0; border-block:1px solid rgb(var(--line)); scroll-margin-top:4.5rem; container-type:inline-size}
+.rag-toolbar {display:flex; align-items:center; flex-wrap:wrap; gap:.65rem; margin-bottom:1rem}
+.rag-toolbar strong {flex:1 1 12rem; text-wrap:balance}
+.rag-toolbar button[type=reset] {min-height:44px}
+.rag-controls,.rag-frames {display:grid; min-width:0}
+.rag-reel .figure-open:focus-visible {outline:2px solid rgb(var(--course)); outline-offset:4px}
+.rag-frames .study-figure > button > span {font-size:13px; line-height:1.5}
+.rag-frames .study-figure > button > span > span:first-child {overflow-wrap:anywhere}
+.rag-reel .rag-frames p {line-height:1.8; text-wrap:pretty}
+.rag-reel .rag-frames figure img {border-radius:10px}
+.rag-frames > div > p {align-self:center}
+.rag-controls > div,.rag-frames > div {grid-area:1/1; display:grid; align-items:center; min-width:0}
+.rag-controls > div {grid-template-columns:repeat(3,1fr); gap:.4rem}
+.rag-controls :is(label,button) {display:grid; place-items:center; position:relative; min-width:4.5rem; min-height:2.75rem; border:1px solid rgb(var(--line-strong)); border-radius:7px; font-size:14px; color:rgb(var(--ink)); font-weight:500}
+.rag-controls label:hover {background:rgb(var(--surface-2))}
+.rag-controls label.rag-action {background:rgb(var(--ink)); color:rgb(var(--bg)); border-color:transparent; font-weight:600}
+.rag-controls label.rag-action:hover {opacity:.88}
+.rag-controls button:disabled {opacity:.45}
+.rag-controls input {position:absolute; inset:0; width:100%; height:100%; margin:0; opacity:0; cursor:pointer}
+.rag-controls label:has(:focus-visible) {outline:2px solid rgb(var(--course)); outline-offset:2px}
+.rag-frames > div {grid-template-columns:54% minmax(0,1fr); gap:1.5rem}
+.reading .rag-frames .study-figure {margin:0}
+.reading .rag-frames .figure-open img {background:none; border:0}
+.rag-frames p strong {display:block; margin-bottom:.55em}
+@container (max-width:31rem) {
+.rag-controls {width:100%}
+.rag-frames > div {grid-template-columns:minmax(0,1fr); gap:.5rem; align-content:start}
+.reading .rag-frames p {margin:.5em 0}
+}
+/* 步进与暂停都定格在指定帧。继续时从这一帧开始，控件、图和解说共用时钟。 */
+.rag-reel :is(.rag-step,.rag-keys),.rag-reel:has(:checked) :is(.rag-overview,.rag-initial) {visibility:hidden}
+.rag-reel:not(:has(:checked)) button[type=reset] {visibility:hidden}
+.rag-reel:has([value^=hold]:checked) .rag-pause,.rag-reel:not(:has([value^=hold]:checked)) .rag-resume,
+.rag-reel:has([value=again]:checked) .rag-again,.rag-reel:not(:has([value=again]:checked)) .rag-repeat {display:none}
+@keyframes rag-run {from,to {visibility:visible}}
+@keyframes rag-again {from,to {visibility:visible}}
+@keyframes rag-still {from,to {visibility:visible}}
+.rag-reel:has([value=again]:checked) {--take:rag-again}
+.rag-reel:has([value^=hold]:checked) {--take:rag-still; --state:paused}
+.rag-reel:has([value$="-2"]:checked) {--from:5s}
+.rag-reel:has([value$="-3"]:checked) {--from:10s}
+.rag-reel:has([value$="-4"]:checked) {--from:15s}
+.rag-reel:has([value$="-5"]:checked) {--from:20s}
+.rag-reel:has([value$="-6"]:checked) {--from:25s}
+.rag-reel:has(:checked) :is(.rag-step,.rag-keys) {animation:var(--take,rag-run) 5s step-end calc(var(--at) - var(--from,0s)) var(--state,running)}
+.rag-reel:has(:checked) :is(.rag-step,.rag-keys):last-child {animation-fill-mode:forwards}
+.rag-reel:has(dialog[open]) :is(.rag-step,.rag-keys) {animation-play-state:paused}
+@media (prefers-reduced-motion:no-preference) {
+.rag-reel:has([value=start]:checked,[value^=run]:checked,[value=again]:checked,[value=repeat]:checked) .rag-frames .rag-step .figure-open img {animation:mit-read-frame 280ms cubic-bezier(.19,1,.22,1) calc(var(--at) - var(--from,0s)) both}
+@keyframes mit-read-frame {from {clip-path:inset(0 0 3% 0);opacity:.75} to {clip-path:inset(0);opacity:1}}
+}
+@media (prefers-reduced-motion:reduce) {.rag-reel .btn {transition:none}}
+</style>
+
+<form class="rag-reel" id="path-to-root" tabindex="-1" aria-labelledby="path-to-root-title">
+<div class="rag-toolbar">
+<strong id="path-to-root-title">保留 Tx3 后，还要知道哪两项才能核对根？</strong>
+<button type="reset" class="btn">全图</button>
+<div class="rag-controls">
+<div class="rag-initial"><button type="button" disabled>上一步</button><label class="rag-action rag-start"><input type="radio" name="seek" value="start" />播放</label><label><input type="radio" name="seek" value="hold-1" />下一步</label></div>
+<div class="rag-keys" style="--at:0s"><button type="button" disabled>上一步</button><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-1" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-1" />继续</label><label><input type="radio" name="seek" value="hold-2" />下一步</label></div>
+<div class="rag-keys" style="--at:5s"><label><input type="radio" name="seek" value="hold-1" />上一步</label><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-2" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-2" />继续</label><label><input type="radio" name="seek" value="hold-3" />下一步</label></div>
+<div class="rag-keys" style="--at:10s"><label><input type="radio" name="seek" value="hold-2" />上一步</label><label class="rag-action rag-again"><input type="radio" name="seek" value="again" />重播</label><label class="rag-action rag-repeat"><input type="radio" name="seek" value="repeat" />重播</label><button type="button" disabled>下一步</button></div>
+</div>
+</div>
+<div class="rag-frames">
+<div class="rag-overview">
+<figure class="diagram" id="path-to-root-full" title="全图 · 两份兄弟信息足够核对这条路径"><img src="assets/diagrams/path-to-root.svg" width="456" height="406" alt="四叶树的右下路径，兄弟信息为 H2 和 H01。" /></figure>
+<p><strong>两份兄弟信息足够核对这条路径</strong>给定 Tx3 得到 H3，先和 H2 配对得到 H23，再与 H01 配对。可核对包含关系，不能还原已删的交易正文。</p>
+</div>
+<div class="rag-step" style="--at:0s">
+<figure class="diagram" id="path-to-root-1" title="1 / 3　先看完整的四个位置"><img src="assets/diagrams/path-to-root-1.svg" width="456" height="406" alt="四个叶子逐对合并，顶端是区块头中的根。" /></figure>
+<p><strong>先看完整的四个位置</strong>H0 至 H3 分别表示四笔交易的摘要。标号 01 和 23 表示相应的两个子树。</p>
+</div>
+<div class="rag-step" style="--at:5s">
+<figure class="diagram" id="path-to-root-2" title="2 / 3　缩起左半棵树"><img src="assets/diagrams/path-to-root-2.svg" width="456" height="406" alt="左子树缩为 H01，右边提供 H2。" /></figure>
+<p><strong>缩起左半棵树</strong>要核对右边的 Tx3，可只保留左边的 H01，不必再展开 Tx0、Tx1。右边还要有 H2。</p>
+</div>
+<div class="rag-step" style="--at:10s">
+<figure class="diagram" id="path-to-root-3" title="3 / 3　向上核对"><img src="assets/diagrams/path-to-root-3.svg" width="456" height="406" alt="绿色路径从 H3 经 H23 到 Merkle 根。" /></figure>
+<p><strong>向上核对</strong>先算出右支，再按左右顺序与左支合到根。前提是知道要拿哪个区块头作比较。</p>
+</div>
+</div>
+</form>
+
+页底按平均每小时 6 块、每个区块头 80 字节估算：
 
 $$
-80\ \text{字节/头}\times6\ \text{块/小时}\times24\times365
-=4{,}204{,}800\ \text{字节/年}.
+\begin{aligned}
+\text{每年块数}&=6\times24\times365=52{,}560,\\
+\text{每年字节数}&=80\times52{,}560\\
+&=4{,}204{,}800.
+\end{aligned}
 $$
 
 因此约 4.2 MB/年是**区块头**的增长，不是完整区块链。FAQ 也明确区分这两者；其中“完整链 60+ GB”属于旧快照数字，不作为今天的链大小。
@@ -183,6 +274,37 @@ $$
 
 原文正文把 $z$ 描述为付款块之后追加的块数；Nielsen 的“六次确认”则明确是付款块加五个后继。不要在介绍数值时悄悄把不同计数约定当成同一个变量。本页直接保留论文的 $z$，不替它推导通用商家等待规则。
 
+<form class="rag-reel" id="confirmation-index" tabindex="-1" aria-labelledby="confirmation-index-title">
+<div class="rag-toolbar">
+<strong id="confirmation-index-title">图上画六个块，为什么会数出五？</strong>
+<button type="reset" class="btn">全图</button>
+<div class="rag-controls">
+<div class="rag-initial"><button type="button" disabled>上一步</button><label class="rag-action rag-start"><input type="radio" name="seek" value="start" />播放</label><label><input type="radio" name="seek" value="hold-1" />下一步</label></div>
+<div class="rag-keys" style="--at:0s"><button type="button" disabled>上一步</button><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-1" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-1" />继续</label><label><input type="radio" name="seek" value="hold-2" />下一步</label></div>
+<div class="rag-keys" style="--at:5s"><label><input type="radio" name="seek" value="hold-1" />上一步</label><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-2" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-2" />继续</label><label><input type="radio" name="seek" value="hold-3" />下一步</label></div>
+<div class="rag-keys" style="--at:10s"><label><input type="radio" name="seek" value="hold-2" />上一步</label><label class="rag-action rag-again"><input type="radio" name="seek" value="again" />重播</label><label class="rag-action rag-repeat"><input type="radio" name="seek" value="repeat" />重播</label><button type="button" disabled>下一步</button></div>
+</div>
+</div>
+<div class="rag-frames">
+<div class="rag-overview">
+<figure class="diagram" id="confirmation-index-full" title="全图 · 一个从付款块起算，一个只数后继"><img src="assets/diagrams/confirmation-index.svg" width="456" height="406" alt="六个块中第一块标付款，后五个编序号一至五。" /></figure>
+<p><strong>一个从付款块起算，一个只数后继</strong>同一前缀里，付款块加五个后继，是 Nielsen 所说的六次确认。只数付款后的追加块则是五。</p>
+</div>
+<div class="rag-step" style="--at:0s">
+<figure class="diagram" id="confirmation-index-1" title="1 / 3　先定零点"><img src="assets/diagrams/confirmation-index-1.svg" width="456" height="406" alt="一块对应一次确认、零个后继。" /></figure>
+<p><strong>先定零点</strong>付款刚入块，按包含它的口径已有一次确认；按后继口径还没有。</p>
+</div>
+<div class="rag-step" style="--at:5s">
+<figure class="diagram" id="confirmation-index-2" title="2 / 3　两种口径同时前进"><img src="assets/diagrams/confirmation-index-2.svg" width="456" height="406" alt="三块对应三次确认、两个后继。" /></figure>
+<p><strong>两种口径同时前进</strong>再添两个块，两数各加二，差距仍是一。</p>
+</div>
+<div class="rag-step" style="--at:10s">
+<figure class="diagram" id="confirmation-index-3" title="3 / 3　把阅读中的说法放回图上"><img src="assets/diagrams/confirmation-index-3.svg" width="456" height="406" alt="六次确认对应五个后继。" /></figure>
+<p><strong>把阅读中的说法放回图上</strong>数到六次确认时，先指出付款块在哪里，再给其后区块编号。计数本身没有提供绝对终局。</p>
+</div>
+</div>
+</form>
+
 结论 §12 再次依赖诚实算力优势，强调节点通过扩展有效块表达接受。其“无需信任”应理解为不依赖单一可信结算机构；密码学、验证规则、算力分布与通信条件仍然是前提。
 
 ## 7. Nielsen：用 Infocoin 一步步找出缺失的条件
@@ -236,7 +358,7 @@ Nielsen 的方法是先允许设计有缺陷，再问每次修复究竟解决什
 
 这些疑问使阅读的边界更清楚：一篇可读性很好的解释文章，仍然不是完整安全分析。
 
-## 10. Nielsen：从“币的序号”到交易输出引用
+## 10. Nielsen：不靠“币的序号”，怎样指明上一笔的输出？
 
 ### 10.1 钱包图展示密钥管理，不是网络把余额寄存在程序里
 
@@ -282,6 +404,37 @@ Nielsen 的方法是先允许设计有缺陷，再问每次修复究竟解决什
 
 第二个示例展示三个输入、两个输出，大小 552 字节。输入分别引用 `3beabc…` 的输出 0、`fdae9b…` 的输出 0、`20c86b…` 的输出 1；两笔输出金额分别为 0.01068000 和 4.00000000 BTC。
 
+<form class="rag-reel" id="unknown-fee" tabindex="-1" aria-labelledby="unknown-fee-title">
+<div class="rag-toolbar">
+<strong id="unknown-fee-title">Nielsen 的 552 字节示例，手续费究竟是多少？</strong>
+<button type="reset" class="btn">全图</button>
+<div class="rag-controls">
+<div class="rag-initial"><button type="button" disabled>上一步</button><label class="rag-action rag-start"><input type="radio" name="seek" value="start" />播放</label><label><input type="radio" name="seek" value="hold-1" />下一步</label></div>
+<div class="rag-keys" style="--at:0s"><button type="button" disabled>上一步</button><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-1" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-1" />继续</label><label><input type="radio" name="seek" value="hold-2" />下一步</label></div>
+<div class="rag-keys" style="--at:5s"><label><input type="radio" name="seek" value="hold-1" />上一步</label><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-2" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-2" />继续</label><label><input type="radio" name="seek" value="hold-3" />下一步</label></div>
+<div class="rag-keys" style="--at:10s"><label><input type="radio" name="seek" value="hold-2" />上一步</label><label class="rag-action rag-again"><input type="radio" name="seek" value="again" />重播</label><label class="rag-action rag-repeat"><input type="radio" name="seek" value="repeat" />重播</label><button type="button" disabled>下一步</button></div>
+</div>
+</div>
+<div class="rag-frames">
+<div class="rag-overview">
+<figure class="diagram" id="unknown-fee-full" title="全图 · 差在看不见的输入金额"><img src="assets/diagrams/unknown-fee.svg" width="456" height="406" alt="三条截短旧引用汇到交易 T，两项输出合计 4.01068000 BTC。" /></figure>
+<p><strong>差在看不见的输入金额</strong>可见输出相加为 4.01068000 BTC。左边给的是旧引用而非金额，缺前序输出，就不能报出手续费。</p>
+</div>
+<div class="rag-step" style="--at:0s">
+<figure class="diagram" id="unknown-fee-1" title="1 / 3　先读冒号后面的数字"><img src="assets/diagrams/unknown-fee-1.svg" width="456" height="406" alt="三个输入引用的输出编号分别是零、零、一。" /></figure>
+<p><strong>先读冒号后面的数字</strong>0、0、1 是分别引用哪一项的编号。金额在被引用的旧输出里。</p>
+</div>
+<div class="rag-step" style="--at:5s">
+<figure class="diagram" id="unknown-fee-2" title="2 / 3　把明确写出的金额相加"><img src="assets/diagrams/unknown-fee-2.svg" width="456" height="406" alt="新建两输出金额为 0.01068000 和 4.00000000。" /></figure>
+<p><strong>把明确写出的金额相加</strong>只对右侧两列金额求和，单位 BTC；字节数没有参与这笔加法。</p>
+</div>
+<div class="rag-step" style="--at:10s">
+<figure class="diagram" id="unknown-fee-3" title="3 / 3　检查还缺什么"><img src="assets/diagrams/unknown-fee-3.svg" width="456" height="406" alt="未知输入总额减已知输出和，差额仍未知。" /></figure>
+<p><strong>检查还缺什么</strong>手续费是输入总额减去输出总额。原文截短的标识不能用来补出未知输入值。</p>
+</div>
+</div>
+</form>
+
 金额来自被引用的前序输出，所以仅凭这份截短展示，不能计算输入总额，也不能编造该交易的具体手续费。普通有效交易满足：
 
 $$
@@ -314,11 +467,21 @@ FAQ 补充了 ASIC 为什么比普通 CPU 擅长 SHA-256、手续费如何影响
 
 讲义中未在课堂充分展开的隐私、Merkle/SPV、金额组合和旧链重写，已在上文对应小节补足；peer 发现、隔离攻击和具体时间戳验证规则仅有问题提示，没有完整协议可供恢复。不能把课堂没回答的问题填成已核实实现。
 
+## 迁移题：一条收款路径能回答哪几问？
+
+一位读者拿到交易 T、它到区块头的包含路径，以及五个后继的头。假设头链和路径都按预期核对通过，能断言这笔钱现在仍可花吗？能否由这份材料重建所有交易？
+
+<details><summary>展开推演</summary>
+
+它能说明 T 与给定头中承诺的交易集合相符，且按 Nielsen 的计法有六次确认。后继里也许早就花掉 T 的输出了；为判断当前能否花费，需要该分支上经过验证的状态和具体授权条件。头与路径也不包含其他交易正文，不能代替从头重建所需的历史。
+
+</details>
+
 ## 引用与来源
 
 - Satoshi Nakamoto，**Bitcoin: A Peer-to-Peer Electronic Cash System**，2008；[2021 指定 PDF](http://nil.csail.mit.edu/6.824/2021/papers/bitcoin.pdf)。完整阅读 9 页，包括摘要、§1–12、八项文献条目；没有继续阅读文献所指全文。实际查看 PDF 2–8 页：共七组未编号图示，§7 存储公式、§11 全部概率式、C 代码与三组数值列表均核验。PDF 元数据创建时间 2009-03-24、服务器 Last-Modified 2021-01-22，二者都不是论文发表年份。
-- Michael Nielsen，**How the Bitcoin protocol actually works**，2013-12-06。[课表原链接](http://www.michaelnielsen.org/ddi/how-the-bitcoin-protocol-actually-works)及 HTTPS 的 www/裸域名变体本次均返回 404；网络中断后按用户要求对原链接另重试一次，跳转至 HTTPS 裸域名后仍为 404。使用 [UBC 教学 PDF 快照](https://www.cs.ubc.ca/~bestchai/teaching/cs538b_2014w2/how-bitcoin-actually-works.pdf)，Last-Modified 2015-03-27 23:48:21 GMT，PDF 创建时间为同日 23:44:01 UTC。
+- Michael Nielsen，**How the Bitcoin protocol actually works**，2013-12-06。[课表原链接](http://www.michaelnielsen.org/ddi/how-the-bitcoin-protocol-actually-works)及 HTTPS 的 www/裸域名变体本次均返回 404；重试后仍跳转至返回 404 的 HTTPS 裸域名。使用 [UBC 教学 PDF 快照](https://www.cs.ubc.ca/~bestchai/teaching/cs538b_2014w2/how-bitcoin-actually-works.pdf)，Last-Modified 2015-03-27 23:48:21 GMT，PDF 创建时间为同日 23:44:01 UTC。
 - UBC PDF 是 fivefilters 合并导出，不是仅含本文章的原站打印页：元数据标题 `PDF Newspaper`，首页第一标题是 **How the backpropagation algorithm works**，随后还有 **Reinventing Explanation**；Bitcoin 文章从第 1 页左栏下部起，到第 10 页左栏结尾及右栏脚注结束，之后是另一则神经网络公告。已按双栏顺序阅读全文与作者问题、脚注，并看全部十页；没有把旁边文章或不存在的评论区算入 Bitcoin 阅读。六幅图为第 5 页三幅链图、第 6 页攻击分叉图、第 7 页两幅钱包图；所有可见公式已看，少数变量在该替代 PDF 自身缺失。无法确认它与原站最后版本逐字一致。
 - 两份阅读分别检查所得 PDF 全文与页面，均未找到明确全文翻译许可；第三方教学托管不构成作者授权证据。本文自主改写和分析，不把课程站许可套用到外部作品，也不转载其页面或截图。
 - MIT 6.824 [2021 讲义](http://nil.csail.mit.edu/6.824/2021/notes/l-bitcoin.txt) 286 行、[FAQ](http://nil.csail.mit.edu/6.824/2021/papers/bitcoin-faq.txt) 340 行，全文已读。二者 Last-Modified 均为 2021-05-11 19:27:39 GMT；讲义标题明确 `6.824 2021 Lecture 19`，FAQ 无年份且保留 12.5 BTC 等旧内容。日期同课日不证明文件与开课时完全相同。课程自有文本 [CC BY 3.0 US](https://creativecommons.org/licenses/by/3.0/us/)。
-- 完整来源原件、哈希、失败尝试、实际阅读与定点复核范围见 `sources/p7-lec19/manifest-fragment.json`、`review.txt`。课堂顺序见[中文译稿](#/c/mit-6.824-2021/lec/lec19?v=draft)，机制提炼与自测见[课程笔记](#/c/mit-6.824-2021/lec/lec19?v=notes)。没有核验现代线上网络、完整客户端实现或运行实验。
+- 包含路径和确认计数按两份阅读的不同约定重绘；交易金额按 Nielsen 的展示精度保留。课堂顺序见[中文译稿](#/c/mit-6.824-2021/lec/lec19?v=draft)，机制提炼与自测见[课程笔记](#/c/mit-6.824-2021/lec/lec19?v=notes)。没有核验现代线上网络、完整客户端实现或运行实验。

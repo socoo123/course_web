@@ -1,10 +1,14 @@
 ---
 source: MIT 6.5840 Spring 2026 L17 · Marc Brooker；On-demand Container Loading in AWS Lambda（USENIX ATC 2023）
-license: 自主组织的中文学习笔记；AWS 幻灯片保留所有权利，论文未确认公开全文翻译许可
-status: 已完整阅读 57 页幻灯片与 15 页论文，并核对图表、公式和代码页；仅覆盖书面材料，未运行 AWS 或复现实验
+license: 中文笔记与推演图为本站整理，AWS 课件、论文与原图表归各自权利人。
+status: 以 2023 论文为基线，对照 2026 课表所链 57 页 PDF。算例为编者推演，不是 AWS 实测、当前配额或 SLA。
 ---
 
 # AWS Lambda：把大镜像变成低延迟的按需数据
+
+假设你的函数只回一句问候。昨天把一个从不打开的大文件也打进了镜像。今天流量涨到需要新开一千个环境：**这一个文件，必须在第一条问候发出前下载一千遍吗？**
+
+先看[处理函数 · 第 3 页](#/c/mit-6.824-2021/lec/update-lambda?v=materials&section=p03)和[运行它的机器 · 第 6 页](#/c/mit-6.824-2021/lec/update-lambda?v=materials&section=p06)。一个从来不打开的文件也可能和启动代码落在同一块；一个读取频繁的文件也可能早已在本机。要回答问题，先把「调用次数」「触及的块」「真正跨网取回的数据」分开计数。
 
 ## 1. 核心问题：代码很小，为什么启动要搬很多东西？
 
@@ -35,6 +39,8 @@ $$
 
 这还没有计算解包、重复写盘、协议和冗余的代价。假设启动实际只触及镜像的一部分，比例为 $f$，按需加载的理想搬运量才可能接近 $rfS$。
 
+把每秒 15,000 个环境、每个 10 GiB 代入，只算有效载荷得到约 **1.29 Pb/s**，不是[原图数字 · 第 12 页](#/c/mit-6.824-2021/lec/update-lambda?v=materials&section=p12)标的 150 Pb/s。完整换算在[资料 §1.2](#/c/mit-6.824-2021/lec/update-lambda?v=materials&section=lambda-units)。下一页的[启动占比 · 第 13 页](#/c/mit-6.824-2021/lec/update-lambda?v=materials&section=p13)也要先看样本。
+
 但 $f$ 不是一个固定产品参数。论文和幻灯片提到的 **6.4% 来自 Slacker 研究的启动平均值**，不是 Lambda 所有函数的测量结果，也不是所有函数都能只读 6.4%。比如一个启动时遍历全部模型权重的函数，启动工作集就可能接近整个模型。
 
 真正有用的是三个不同维度的机会：
@@ -53,6 +59,99 @@ $$
 
 还有**块粒度放大**：应用只需要一个块中的少数字节，后端却可能取回整个块。论文采用 512 KiB chunk，不应把应用读了 4 KiB 就解释成网络只传了 4 KiB。大块减少请求和元数据，小块减少无用搬运及不相关内容被绑在一起的程度。
 
+<style>
+.reading .katex-display {max-width:100%; overflow-x:auto; padding-block:.2em}
+.reading .katex-display > .katex {width:max-content; min-width:100%}
+.rag-reel {margin:1.45em 0; padding:1.2em 0; border-block:1px solid rgb(var(--line)); scroll-margin-top:4.5rem; container-type:inline-size}
+.rag-toolbar {display:flex; align-items:center; flex-wrap:wrap; gap:.65rem; margin-bottom:1rem}
+.rag-toolbar strong {flex:1 1 12rem; text-wrap:balance}
+.rag-toolbar button[type=reset] {min-height:44px}
+.rag-controls,.rag-frames {display:grid; min-width:0}
+.rag-reel .figure-open:focus-visible {outline:2px solid rgb(var(--course)); outline-offset:4px}
+.rag-frames .study-figure > button > span {font-size:13px; line-height:1.5}
+.rag-frames .study-figure > button > span > span:first-child {overflow-wrap:anywhere}
+.rag-reel .rag-frames p {line-height:1.8; text-wrap:pretty}
+.rag-reel .rag-frames figure img {border-radius:10px}
+.rag-frames > div > p {align-self:center}
+.rag-controls > div,.rag-frames > div {grid-area:1/1; display:grid; align-items:center; min-width:0}
+.rag-controls > div {grid-template-columns:repeat(3,1fr); gap:.4rem}
+.rag-controls :is(label,button) {display:grid; place-items:center; position:relative; min-width:4.5rem; min-height:2.75rem; border:1px solid rgb(var(--line-strong)); border-radius:7px; font-size:14px; color:rgb(var(--ink)); font-weight:500}
+.rag-controls label:hover {background:rgb(var(--surface-2))}
+.rag-controls label.rag-action {background:rgb(var(--ink)); color:rgb(var(--bg)); border-color:transparent; font-weight:600}
+.rag-controls label.rag-action:hover {opacity:.88}
+.rag-controls button:disabled {opacity:.45}
+.rag-controls input {position:absolute; inset:0; width:100%; height:100%; margin:0; opacity:0; cursor:pointer}
+.rag-controls label:has(:focus-visible) {outline:2px solid rgb(var(--course)); outline-offset:2px}
+.rag-frames > div {grid-template-columns:54% minmax(0,1fr); gap:1.5rem}
+.reading .rag-frames .study-figure {margin:0}
+.reading .rag-frames .figure-open img {background:none; border:0}
+.rag-frames p strong {display:block; margin-bottom:.55em}
+@container (max-width:31rem) {
+.rag-controls {width:100%}
+.rag-frames > div {grid-template-columns:minmax(0,1fr); gap:.5rem; align-content:start}
+.reading .rag-frames p {margin:.5em 0}
+}
+/* 步进与暂停都定格在指定帧。继续时从这一帧开始，控件、图和解说共用时钟。 */
+.rag-reel :is(.rag-step,.rag-keys),.rag-reel:has(:checked) :is(.rag-overview,.rag-initial) {visibility:hidden}
+.rag-reel:not(:has(:checked)) button[type=reset] {visibility:hidden}
+.rag-reel:has([value^=hold]:checked) .rag-pause,.rag-reel:not(:has([value^=hold]:checked)) .rag-resume,
+.rag-reel:has([value=again]:checked) .rag-again,.rag-reel:not(:has([value=again]:checked)) .rag-repeat {display:none}
+@keyframes rag-run {from,to {visibility:visible}}
+@keyframes rag-again {from,to {visibility:visible}}
+@keyframes rag-still {from,to {visibility:visible}}
+.rag-reel:has([value=again]:checked) {--take:rag-again}
+.rag-reel:has([value^=hold]:checked) {--take:rag-still; --state:paused}
+.rag-reel:has([value$="-2"]:checked) {--from:5s}
+.rag-reel:has([value$="-3"]:checked) {--from:10s}
+.rag-reel:has([value$="-4"]:checked) {--from:15s}
+.rag-reel:has([value$="-5"]:checked) {--from:20s}
+.rag-reel:has([value$="-6"]:checked) {--from:25s}
+.rag-reel:has(:checked) :is(.rag-step,.rag-keys) {animation:var(--take,rag-run) 5s step-end calc(var(--at) - var(--from,0s)) var(--state,running)}
+.rag-reel:has(:checked) :is(.rag-step,.rag-keys):last-child {animation-fill-mode:forwards}
+.rag-reel:has(dialog[open]) :is(.rag-step,.rag-keys) {animation-play-state:paused}
+@media (prefers-reduced-motion:no-preference) {
+.rag-reel:has([value=start]:checked,[value^=run]:checked,[value=again]:checked,[value=repeat]:checked) .rag-frames .rag-step .figure-open img {animation:mit-read-frame 280ms cubic-bezier(.19,1,.22,1) calc(var(--at) - var(--from,0s)) both}
+@keyframes mit-read-frame {from {clip-path:inset(0 0 3% 0);opacity:.75} to {clip-path:inset(0);opacity:1}}
+}
+@media (prefers-reduced-motion:reduce) {.rag-reel .btn {transition:none}}
+</style>
+
+<form class="rag-reel" id="lambda-offsets" tabindex="-1" aria-labelledby="lambda-offsets-title">
+<div class="rag-toolbar">
+<strong id="lambda-offsets-title">同样要读 8 KiB，为什么一条路径多拉了一倍？</strong>
+<button type="reset" class="btn">全图</button>
+<div class="rag-controls">
+<div class="rag-initial"><button type="button" disabled>上一步</button><label class="rag-action rag-start"><input type="radio" name="seek" value="start" />播放</label><label><input type="radio" name="seek" value="hold-1" />下一步</label></div>
+<div class="rag-keys" style="--at:0s"><button type="button" disabled>上一步</button><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-1" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-1" />继续</label><label><input type="radio" name="seek" value="hold-2" />下一步</label></div>
+<div class="rag-keys" style="--at:5s"><label><input type="radio" name="seek" value="hold-1" />上一步</label><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-2" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-2" />继续</label><label><input type="radio" name="seek" value="hold-3" />下一步</label></div>
+<div class="rag-keys" style="--at:10s"><label><input type="radio" name="seek" value="hold-2" />上一步</label><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-3" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-3" />继续</label><label><input type="radio" name="seek" value="hold-4" />下一步</label></div>
+<div class="rag-keys" style="--at:15s"><label><input type="radio" name="seek" value="hold-3" />上一步</label><label class="rag-action rag-again"><input type="radio" name="seek" value="again" />重播</label><label class="rag-action rag-repeat"><input type="radio" name="seek" value="repeat" />重播</label><button type="button" disabled>下一步</button></div>
+</div>
+</div>
+<div class="rag-frames">
+<div class="rag-overview">
+<figure class="diagram" id="lambda-offsets-full" title="全图 · 按块计费的思路"><img src="assets/diagrams/lambda-offsets.svg" width="456" height="406" alt="两行对比同块只填一格与跨块填两格" /></figure>
+<p><strong>按块计费的思路</strong>自拟两次冷读，忽略元数据、预读与额外冗余。彩色块要完整拉取，橙线为应用要的片段。落在同一块取 512 KiB，分散到两块取 1 MiB。</p>
+</div>
+<div class="rag-step" style="--at:0s">
+<figure class="diagram" id="lambda-offsets-1" title="1 / 4　从空缓存起步"><img src="assets/diagrams/lambda-offsets-1.svg" width="456" height="406" alt="两行各四个 512 KiB 块尚未加载" /></figure>
+<p><strong>从空缓存起步</strong>两种方案各自从冷状态开始。每块 512 KiB；后一次可复用刚拉回的块。</p>
+</div>
+<div class="rag-step" style="--at:5s">
+<figure class="diagram" id="lambda-offsets-2" title="2 / 4　都落在块 0"><img src="assets/diagrams/lambda-offsets-2.svg" width="456" height="406" alt="上行只填块零，两段橙线都在块零" /></figure>
+<p><strong>都落在块 0</strong>读偏移 0 和 4 KiB，各取 4 KiB。第二次不用再拉，远端有效载荷是需求量的 64 倍。</p>
+</div>
+<div class="rag-step" style="--at:10s">
+<figure class="diagram" id="lambda-offsets-3" title="3 / 4　第二次跳到块 2"><img src="assets/diagrams/lambda-offsets-3.svg" width="456" height="406" alt="下行块零和块二均已加载，实际共读八 KiB" /></figure>
+<p><strong>第二次跳到块 2</strong>把第二个起点换到 1 MiB。现在要取两个完整块，即需求量的 128 倍。</p>
+</div>
+<div class="rag-step" style="--at:15s">
+<figure class="diagram" id="lambda-offsets-4" title="4 / 4　比较而不是相加"><img src="assets/diagrams/lambda-offsets-4.svg" width="456" height="406" alt="相邻需求取 512 KiB，分散需求取一 MiB" /></figure>
+<p><strong>比较而不是相加</strong>需求量不变，触及的不同冷块却从一个变为两个。若本机已有其中某块，远端的账又会不同。</p>
+</div>
+</div>
+</form>
+
 ## 3. 把工作移出启动关键路径
 
 ### 3.1 调用路径与创建路径分开
@@ -61,6 +160,8 @@ $$
 
 - 有可用环境：frontend 被指引把请求发给相应 worker。
 - 没有可用环境：选择有 CPU、内存余量的 worker，先创建该函数的 sandbox，再执行请求。
+
+在[请求架构图 · 第 5 页](#/c/mit-6.824-2021/lec/update-lambda?v=materials&section=p05)中分别指出：哪条线只帮助选位置，哪条线真的把这条事件发给了 worker？
 
 因此，读镜像不应塞进每次调用的公共路径。更进一步，**解读容器各层的工作也不应在每次新建环境时重做**。
 
@@ -72,6 +173,8 @@ $$
 发布阶段：镜像各层 → 确定性展平 → ext4 镜像 → 分块、加密、manifest → S3
 运行阶段：guest 读块 → local agent → 本机缓存 / AZ 缓存 / S3
 ```
+
+看[虚拟盘插入点 · 第 17 页](#/c/mit-6.824-2021/lec/update-lambda?v=materials&section=p17)和[层到块的转换 · 第 19 页](#/c/mit-6.824-2021/lec/update-lambda?v=materials&section=p19)。前者定下运行时要答复的问题，后者说明为什么可以在发布时把答案准备好。
 
 为什么强调“确定性”？如果相同文件因为并行写入顺序、分配顺序或修改时间不同而产生不同磁盘字节，内容哈希就会把它们视为不同块。论文使用串行、确定性选择相关参数的文件系统实现，让相同内容更有机会形成相同块。
 
@@ -102,6 +205,8 @@ Lambda 的客户代码不可信。若在跨客户共享的宿主组件中处理�
 4. 本机缺失时尝试 AZ 级共享缓存；再缺失则由 worker 从 S3 origin 拉取，并填充缓存。
 5. 数据必须经过相应完整性检查和解密，才能作为预期镜像内容交回 guest。
 
+沿[取块分支 · 第 25 页](#/c/mit-6.824-2021/lec/update-lambda?v=materials&section=p25)从左读到右。如果有人说「L2 命中接近全部」，先问他看的是[全部取块的服务份额 · 第 26 页](#/c/mit-6.824-2021/lec/update-lambda?v=materials&section=p26)还是[只看抵达 L2 的请求 · 第 27 页](#/c/mit-6.824-2021/lec/update-lambda?v=materials&section=p27)。
+
 因此，论文的 L1/L2/L3 是 **chunk 加载体系**，不是所有缓存的总清单。guest page cache 还在其前面；AZ 缓存内部也有内存和 flash 两级。
 
 ### 4.2 写路径：共享基础层，私有覆盖层
@@ -115,14 +220,50 @@ Lambda 的客户代码不可信。若在跨客户共享的宿主组件中处理�
 $$
 \operatorname{Read}(p)=
 \begin{cases}
-\operatorname{Overlay}(p), & p\text{ 已被私有写入覆盖}\\
-\operatorname{Base}(p), & \text{否则}
+\operatorname{Overlay}(p), & \text{该页已私写},\\
+\operatorname{Base}(p), & \text{否则}.
 \end{cases}
 $$
 
 若只写一页的一部分，未修改字节也必须保留，因而需要读—改—写。页粒度写时复制与 512 KiB 的远端 chunk 粒度是两个不同层次。
 
 **反例**：只保存某次小写入的几个字节，却把整页标成 overlay 有效。下次读取同页的其他位置时，返回的就不再是原始内容。位图的含义必须和实际持有的数据范围一致。
+
+<form class="rag-reel" id="lambda-overlay" tabindex="-1" aria-labelledby="lambda-overlay-title">
+<div class="rag-toolbar">
+<strong id="lambda-overlay-title">甲只写一个字节，为什么要先保住旁边三个？</strong>
+<button type="reset" class="btn">全图</button>
+<div class="rag-controls">
+<div class="rag-initial"><button type="button" disabled>上一步</button><label class="rag-action rag-start"><input type="radio" name="seek" value="start" />播放</label><label><input type="radio" name="seek" value="hold-1" />下一步</label></div>
+<div class="rag-keys" style="--at:0s"><button type="button" disabled>上一步</button><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-1" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-1" />继续</label><label><input type="radio" name="seek" value="hold-2" />下一步</label></div>
+<div class="rag-keys" style="--at:5s"><label><input type="radio" name="seek" value="hold-1" />上一步</label><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-2" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-2" />继续</label><label><input type="radio" name="seek" value="hold-3" />下一步</label></div>
+<div class="rag-keys" style="--at:10s"><label><input type="radio" name="seek" value="hold-2" />上一步</label><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-3" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-3" />继续</label><label><input type="radio" name="seek" value="hold-4" />下一步</label></div>
+<div class="rag-keys" style="--at:15s"><label><input type="radio" name="seek" value="hold-3" />上一步</label><label class="rag-action rag-again"><input type="radio" name="seek" value="again" />重播</label><label class="rag-action rag-repeat"><input type="radio" name="seek" value="repeat" />重播</label><button type="button" disabled>下一步</button></div>
+</div>
+</div>
+<div class="rag-frames">
+<div class="rag-overview">
+<figure class="diagram" id="lambda-overlay-full" title="全图 · 一页一位"><img src="assets/diagrams/lambda-overlay.svg" width="456" height="406" alt="原页 abcd，甲的私有页 aXcd，乙从原页读 abcd" /></figure>
+<p><strong>一页一位</strong>把一个页缩为四个字节。位图决定整页读哪一份，甲的私有页必须同时含旧字节和新字节，乙仍用只读基础页。</p>
+</div>
+<div class="rag-step" style="--at:0s">
+<figure class="diagram" id="lambda-overlay-1" title="1 / 4　先共享"><img src="assets/diagrams/lambda-overlay-1.svg" width="456" height="406" alt="共享行有四字节，其他两行尚空" /></figure>
+<p><strong>先共享</strong>基础页是 abcd。此时两个环境都未写这一页，不用各持一份私有副本。</p>
+</div>
+<div class="rag-step" style="--at:5s">
+<figure class="diagram" id="lambda-overlay-2" title="2 / 4　准备一份完整页"><img src="assets/diagrams/lambda-overlay-2.svg" width="456" height="406" alt="甲取得原页内容，四字节仍相同" /></figure>
+<p><strong>准备一份完整页</strong>甲要改偏移 1，先从当前有效内容保留下其余字节。此处展示逻辑数据依赖，不限定物理复制指令。</p>
+</div>
+<div class="rag-step" style="--at:10s">
+<figure class="diagram" id="lambda-overlay-3" title="3 / 4　改值再切换"><img src="assets/diagrams/lambda-overlay-3.svg" width="456" height="406" alt="甲私有行第二格变橙，其余格保留" /></figure>
+<p><strong>改值再切换</strong>甲把 b 换成 X，完整页可用后才让甲的位图选择覆盖层。若其余字节为空，读偏移 2 就会错。</p>
+</div>
+<div class="rag-step" style="--at:15s">
+<figure class="diagram" id="lambda-overlay-4" title="4 / 4　乙另查位图"><img src="assets/diagrams/lambda-overlay-4.svg" width="456" height="406" alt="乙仍从共享页读取完整 abcd" /></figure>
+<p><strong>乙另查位图</strong>乙的位图没有变化。右侧箭头绕开甲的私有页，直接取原页。</p>
+</div>
+</div>
+</form>
 
 这是论文解释存储虚拟化的机制，不是“今日所有 Lambda 应用目录都可写”或“本地写入跨环境持久”的产品承诺。
 
@@ -137,7 +278,7 @@ $$
 - **数据层**：由块内容及去重域相关元数据确定性派生 chunk 密钥，使同一域内的相同块产生相同密文。
 - **授权层**：客户的 manifest 记录需要哪些 chunk 和相应密钥；密钥表由客户专属的 KMS 管理密钥保护，manifest 整体受认证。
 
-读者应把 manifest 理解成“经过认证的镜像地址空间与取数能力的组合”，而不只是文件名列表。缓存中的密文可以共享，授权读取和解密的范围仍应受函数放置及密钥分发控制。具体密码模式、命名顺序和 GC 可见字段见[课程资料 §3](#/c/mit-6.824-2021/lec/update-lambda?v=materials)。
+读者应把 manifest 理解成“经过认证的镜像地址空间与取数能力的组合”，而不只是文件名列表。缓存中的密文可以共享，授权读取和解密的范围仍应受函数放置及密钥分发控制。将[角色权限 · 第 49 页](#/c/mit-6.824-2021/lec/update-lambda?v=materials&section=p49)和[清单随放置分发 · 第 56 页](#/c/mit-6.824-2021/lec/update-lambda?v=materials&section=p56)对照：缓存有对象，不等于拥有任意客户的授权。清单如何帮助回收，见[跨代图](#/c/mit-6.824-2021/lec/update-lambda?v=materials&section=lambda-roots)。
 
 ### 5.1 三个不能互相代替的保证
 
@@ -151,7 +292,7 @@ $$
 
 论文用可变化的 salt 控制去重域：相同明文跨不同 salt 不再共用密文。salt 可随时间、热门程度和基础设施位置变化，主动牺牲部分去重率，缩小故障影响范围。它不是替代 KMS 的权限机制；论文把轮换主要作为运维控制，而非安全成立的必要条件。
 
-也不要把“由内容导出密钥”当成通用保密方案：已知相同内容的一方可能本来就能推导其内容密钥。完整安全论证还依赖系统暴露哪些接口、谁拿得到受保护元数据等。这里学习的是该系统的组合边界，不自行承诺它消除了所有内容确认或侧信道风险。
+这里讨论的只是存储系统如何分配读取能力与限制故障范围，不把论文简图当通用加密方案，也不据此声称已经验证了完整的产品安全边界。
 
 ## 6. 为什么缓存也需要冗余？
 
@@ -177,11 +318,49 @@ $$
 - 请求数也从四次变成五次，增加 25%；不是“相对单对象一次 GET 只增加 25%”。
 - 在分片分散且其余四份可读的前提下，可以绕开一份缺失或迟缓的分片。
 
+<form class="rag-reel" id="lambda-stripes" tabindex="-1" aria-labelledby="lambda-stripes-title">
+<div class="rag-toolbar">
+<strong id="lambda-stripes-title">四取四要等 8 ms，多发一次能提前多少？</strong>
+<button type="reset" class="btn">全图</button>
+<div class="rag-controls">
+<div class="rag-initial"><button type="button" disabled>上一步</button><label class="rag-action rag-start"><input type="radio" name="seek" value="start" />播放</label><label><input type="radio" name="seek" value="hold-1" />下一步</label></div>
+<div class="rag-keys" style="--at:0s"><button type="button" disabled>上一步</button><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-1" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-1" />继续</label><label><input type="radio" name="seek" value="hold-2" />下一步</label></div>
+<div class="rag-keys" style="--at:5s"><label><input type="radio" name="seek" value="hold-1" />上一步</label><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-2" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-2" />继续</label><label><input type="radio" name="seek" value="hold-3" />下一步</label></div>
+<div class="rag-keys" style="--at:10s"><label><input type="radio" name="seek" value="hold-2" />上一步</label><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-3" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-3" />继续</label><label><input type="radio" name="seek" value="hold-4" />下一步</label></div>
+<div class="rag-keys" style="--at:15s"><label><input type="radio" name="seek" value="hold-3" />上一步</label><label class="rag-action rag-again"><input type="radio" name="seek" value="again" />重播</label><label class="rag-action rag-repeat"><input type="radio" name="seek" value="repeat" />重播</label><button type="button" disabled>下一步</button></div>
+</div>
+</div>
+<div class="rag-frames">
+<div class="rag-overview">
+<figure class="diagram" id="lambda-stripes-full" title="全图 · 看第四个到达者"><img src="assets/diagrams/lambda-stripes.svg" width="456" height="406" alt="蓝色 A、B、C 在一二三毫秒到，绿色 E 在四到，红色 D 到八才回" /></figure>
+<p><strong>看第四个到达者</strong>设重构时间忽略不计、每份都正确。论文的五取四让 E 取代慢 D，本例从 8 ms 缩到 4 ms；不是生产延迟预测。</p>
+</div>
+<div class="rag-step" style="--at:0s">
+<figure class="diagram" id="lambda-stripes-1" title="1 / 4　没有冗余"><img src="assets/diagrams/lambda-stripes-1.svg" width="456" height="406" alt="四条横线中 D 延伸到八毫秒" /></figure>
+<p><strong>没有冗余</strong>假设原始内容切四份，四份缺一不可。D 最慢，即使前三份陆续到达也得等到第八毫秒。</p>
+</div>
+<div class="rag-step" style="--at:5s">
+<figure class="diagram" id="lambda-stripes-2" title="2 / 4　加一份编码分片"><img src="assets/diagrams/lambda-stripes-2.svg" width="456" height="406" alt="下方多出一条耗时四毫秒的 E" /></figure>
+<p><strong>加一份编码分片</strong>从一开始就并行读五份，任四份可恢复。E 用 4 ms，原本慢的 D 不会因此消失。</p>
+</div>
+<div class="rag-step" style="--at:10s">
+<figure class="diagram" id="lambda-stripes-3" title="3 / 4　在门槛处停表"><img src="assets/diagrams/lambda-stripes-3.svg" width="456" height="406" alt="绿色竖线穿过 E 终点，D 还在传输" /></figure>
+<p><strong>在门槛处停表</strong>第四份有效结果由 E 给出。此时不用为了凑齐 A 到 D 这组固定成员再等四毫秒。</p>
+</div>
+<div class="rag-step" style="--at:15s">
+<figure class="diagram" id="lambda-stripes-4" title="4 / 4　换算成本"><img src="assets/diagrams/lambda-stripes-4.svg" width="456" height="406" alt="四毫秒处已可恢复，图上仍有五条请求" /></figure>
+<p><strong>换算成本</strong>等长分片从四份变五份，容量多四分之一，请求数也相对四次增加四分之一。少等不等于少发。</p>
+</div>
+</div>
+</form>
+
 这不是共识 quorum：没有多个副本争论“哪个版本最新”。这里处理的是不可变内容，阈值来自编码能否重构。它也不意味着任意多个节点故障、整个 AZ 故障都能被这层解决。
 
 论文强调 **constant work**：正常情况就发送固定的冗余读取，在可容忍的故障下沿用这一路径，减少失败后追加大量重试所造成的负载跳变。它不是“全系统永远执行同样的 CPU 指令”，也不消除回源或超出编码容忍范围的故障处理。
 
-2026 幻灯片写的是 “Any 4 of 6”。学习原理时两者都是阈值重构，但容量代价和容错数量不同；不得把幻灯片参数套进论文 25% 的计算。
+[2026 环图 · 第 37 页](#/c/mit-6.824-2021/lec/update-lambda?v=materials&section=p37)写的是 “Any 4 of 6”，等长分片需要 6/4 即 1.5 倍空间。学习原理时两者都是阈值重构，但容量代价和容错数量不同；不得把幻灯片参数套进论文 25% 的计算。
+
+再看[尾部放大 · 第 39 页](#/c/mit-6.824-2021/lec/update-lambda?v=materials&section=p39)，横着读 p99 的等待差距。图例的 replicated 与论文图 9 的假想四取四不是同一个标签；[下一图 · 第 40 页](#/c/mit-6.824-2021/lec/update-lambda?v=materials&section=p40)还换了单位。
 
 ## 7. 高命中率为什么可能导致恢复更困难？
 
@@ -204,6 +383,42 @@ Little 定律 $L=\lambda W$ 在稳定平均意义下提示：请求率 $\lambda$
 
 论文的对策是在上层限制并发；启动变慢、并发达到上限时拒绝新启动，让在途工作先完成，并测试最大允许并发下从空缓存恢复的能力。这是在保护系统重新进入正常状态的机会，代价是部分新工作被拒绝。
 
+<form class="rag-reel" id="lambda-recovery" tabindex="-1" aria-labelledby="lambda-recovery-title">
+<div class="rag-toolbar">
+<strong id="lambda-recovery-title">源站扛得住，缓存为什么还可能暖不回来？</strong>
+<button type="reset" class="btn">全图</button>
+<div class="rag-controls">
+<div class="rag-initial"><button type="button" disabled>上一步</button><label class="rag-action rag-start"><input type="radio" name="seek" value="start" />播放</label><label><input type="radio" name="seek" value="hold-1" />下一步</label></div>
+<div class="rag-keys" style="--at:0s"><button type="button" disabled>上一步</button><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-1" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-1" />继续</label><label><input type="radio" name="seek" value="hold-2" />下一步</label></div>
+<div class="rag-keys" style="--at:5s"><label><input type="radio" name="seek" value="hold-1" />上一步</label><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-2" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-2" />继续</label><label><input type="radio" name="seek" value="hold-3" />下一步</label></div>
+<div class="rag-keys" style="--at:10s"><label><input type="radio" name="seek" value="hold-2" />上一步</label><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-3" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-3" />继续</label><label><input type="radio" name="seek" value="hold-4" />下一步</label></div>
+<div class="rag-keys" style="--at:15s"><label><input type="radio" name="seek" value="hold-3" />上一步</label><label class="rag-action rag-again"><input type="radio" name="seek" value="again" />重播</label><label class="rag-action rag-repeat"><input type="radio" name="seek" value="repeat" />重播</label><button type="button" disabled>下一步</button></div>
+</div>
+</div>
+<div class="rag-frames">
+<div class="rag-overview">
+<figure class="diagram" id="lambda-recovery-full" title="全图 · 反馈的入口"><img src="assets/diagrams/lambda-recovery.svg" width="456" height="406" alt="沿环从更多缺失到更慢、更多在途和更多新环境，再以并发限制减压" /></figure>
+<p><strong>反馈的入口</strong>示意两种稳态所需的平均在途数。慢五倍可能需要更多环境，进而增加加载压力。绿色标明限制新并发的干预点，不是在预测瞬态轨迹。</p>
+</div>
+<div class="rag-step" style="--at:0s">
+<figure class="diagram" id="lambda-recovery-1" title="1 / 4　失去命中"><img src="assets/diagrams/lambda-recovery-1.svg" width="456" height="406" alt="左上角从缺失增多开始" /></figure>
+<p><strong>失去命中</strong>缓存突然变冷，原本近端完成的读改走源站。即使源站仍能应付，往返也更长。</p>
+</div>
+<div class="rag-step" style="--at:5s">
+<figure class="diagram" id="lambda-recovery-2" title="2 / 4　每次占用更久"><img src="assets/diagrams/lambda-recovery-2.svg" width="456" height="406" alt="一个箭头把缺失增多与耗时五倍相连" /></figure>
+<p><strong>每次占用更久</strong>假设平均停留时间由 0.1 秒升到 0.5 秒，外部到达率仍是每秒 100 次。</p>
+</div>
+<div class="rag-step" style="--at:10s">
+<figure class="diagram" id="lambda-recovery-3" title="3 / 4　并发需求随之放大"><img src="assets/diagrams/lambda-recovery-3.svg" width="456" height="406" alt="右侧箭头指向五十个在途请求" /></figure>
+<p><strong>并发需求随之放大</strong>若仍能稳定处理这股流量，平均在途数从 10 变成 50，这是需求，不是已经获得的容量。</p>
+</div>
+<div class="rag-step" style="--at:15s">
+<figure class="diagram" id="lambda-recovery-4" title="4 / 4　给旧工作留余地"><img src="assets/diagrams/lambda-recovery-4.svg" width="456" height="406" alt="下方箭头经新环境回到缺失，绿色限流标记位于环上" /></figure>
+<p><strong>给旧工作留余地</strong>更多在途可能诱发扩容和新块加载。上层限制并发，宁可暂停接纳一部分新启动，也让已有请求能结束并回填。</p>
+</div>
+</div>
+</form>
+
 **反例**：为保持表面成功率而无限排队、无限重试。队列占用资源，重试继续制造工作，反而可能让最初的短暂事件变成持续故障。
 
 ### 7.1 不只是容量，还要防止缓存被一次性工作冲掉
@@ -221,6 +436,39 @@ Little 定律 $L=\lambda W$ 在稳定平均意义下提示：请求率 $\lambda$
 - **warm reuse**：继续使用一个已有执行环境。
 - **按需镜像加载**：让一个新环境只拉取实际读到的磁盘内容。
 - **snapshot restore**：从此前保存的机器状态恢复，避免再次做相同初始化；内存内容也可按需加载。
+
+对比[逐次初始化 · 第 42 页](#/c/mit-6.824-2021/lec/update-lambda?v=materials&section=p42)和[先保存再派生 · 第 43 页](#/c/mit-6.824-2021/lec/update-lambda?v=materials&section=p43)。自己沿第一条分支描一遍：哪段成本只是从本次等待里移走，而不是从平台账单里消失？
+
+<form class="rag-reel" id="lambda-snapshot" tabindex="-1" aria-labelledby="lambda-snapshot-title">
+<div class="rag-toolbar">
+<strong id="lambda-snapshot-title">共享初始化的成果，就要共享后续的执行状态吗？</strong>
+<button type="reset" class="btn">全图</button>
+<div class="rag-controls">
+<div class="rag-initial"><button type="button" disabled>上一步</button><label class="rag-action rag-start"><input type="radio" name="seek" value="start" />播放</label><label><input type="radio" name="seek" value="hold-1" />下一步</label></div>
+<div class="rag-keys" style="--at:0s"><button type="button" disabled>上一步</button><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-1" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-1" />继续</label><label><input type="radio" name="seek" value="hold-2" />下一步</label></div>
+<div class="rag-keys" style="--at:5s"><label><input type="radio" name="seek" value="hold-1" />上一步</label><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-2" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-2" />继续</label><label><input type="radio" name="seek" value="hold-3" />下一步</label></div>
+<div class="rag-keys" style="--at:10s"><label><input type="radio" name="seek" value="hold-2" />上一步</label><label class="rag-action rag-again"><input type="radio" name="seek" value="again" />重播</label><label class="rag-action rag-repeat"><input type="radio" name="seek" value="repeat" />重播</label><button type="button" disabled>下一步</button></div>
+</div>
+</div>
+<div class="rag-frames">
+<div class="rag-overview">
+<figure class="diagram" id="lambda-snapshot-full" title="全图 · 两次独立恢复"><img src="assets/diagrams/lambda-snapshot.svg" width="456" height="406" alt="已初始化快照分叉，甲取页零，乙取页二" /></figure>
+<p><strong>两次独立恢复</strong>同一快照可给不同环境提供初始状态。绿色标注两次恢复各自首次用到的页；不表示两次调用共用一份可变内存。</p>
+</div>
+<div class="rag-step" style="--at:0s">
+<figure class="diagram" id="lambda-snapshot-1" title="1 / 3　在启动前做好准备"><img src="assets/diagrams/lambda-snapshot-1.svg" width="456" height="406" alt="完成初始化后向右保存快照" /></figure>
+<p><strong>在启动前做好准备</strong>把初始化移到快照之前，后面多个环境才有机会省掉这段计算。</p>
+</div>
+<div class="rag-step" style="--at:5s">
+<figure class="diagram" id="lambda-snapshot-2" title="2 / 3　恢复两份"><img src="assets/diagrams/lambda-snapshot-2.svg" width="456" height="406" alt="快照向下分成两个各有三页的环境" /></figure>
+<p><strong>恢复两份</strong>甲、乙从同一快照恢复为两个实例。图中只画三页，先不假定都已驻留。</p>
+</div>
+<div class="rag-step" style="--at:10s">
+<figure class="diagram" id="lambda-snapshot-3" title="3 / 3　访问驱动装页"><img src="assets/diagrams/lambda-snapshot-3.svg" width="456" height="406" alt="两个实例变绿的页来自不同位置" /></figure>
+<p><strong>访问驱动装页</strong>假定甲先碰页 0，乙先碰页 2。缺页分别处理；隔离和按需搬运是两个不同要求。</p>
+</div>
+</div>
+</form>
 
 幻灯片提到 `userfaultfd`，即让用户态程序处理缺页事件：触及尚未驻留的内存页时，装入对应内容再继续。它提供接入点，不代表网络 I/O 或校验成本消失。
 
@@ -294,10 +542,18 @@ L2 条件命中率为 $3297/3300\approx99.909\%$；总体回源比例为 $3/1000
 
 </details>
 
+### 迁移题：附带的文件没有人打开，为什么仍可能更慢？
+
+<details><summary>展开推演</summary>
+
+若新文件占据独立且从未触及的块，不必为每个环境搬整份文件。但发布时仍要展平和建清单；元数据可能增加，布局变化也可能让原本很热的启动块失去复用。若启动逻辑改成扫描所有文件，工作集假设又变了。先数新增冷块，再谈一千个环境会产生多少次源站读取。
+
+</details>
+
 ## 引用与来源
 
-- `p9-lambda-paper`：Marc Brooker、Mike Danilov、Chris Greenwood、Phil Piwonka，**On-demand Container Loading in AWS Lambda**，USENIX ATC 2023，印刷页 315–328；本地 PDF 共 15 页（含封面）。[指定论文](https://pdos.csail.mit.edu/6.824/papers/atc23-brooker.pdf)。启动和块加载见 §1–§2，去重与安全见 §3，缓存和稳定性见 §4，实现和测量见 §5，拓展见 §7。
-- `p9-lambda-slides`：Marc Brooker，**AWS Lambda (specifically container loading and snapstart)**，2026 课表所链的 57 页幻灯片。[指定幻灯片](https://pdos.csail.mit.edu/6.824/notes/mbrooker_cs_slides_2026.pdf)。p10–19 为动机与块化，p20–40 为缓存及冗余，p41–45 为快照，p47–57 为附加主题。p23–24 明示为示意假数据，未当作生产测量。
-- `p9-lambda-schedule`：[MIT 6.5840 Spring 2026 课表](https://pdos.csail.mit.edu/6.824/schedule.html)，4 月 21 日 L17，Marc Brooker（on zoom）。条目只有幻灯片、论文和 Question 入口，未指定视频或 FAQ；本页自测由编者设计，不是课堂问答。
+- Marc Brooker、Mike Danilov、Chris Greenwood、Phil Piwonka，**On-demand Container Loading in AWS Lambda**，USENIX ATC 2023，印刷页 315–328；本地 PDF 共 15 页（含封面）。[指定论文](https://pdos.csail.mit.edu/6.824/papers/atc23-brooker.pdf)。启动和块加载见 §1–§2，去重与安全见 §3，缓存和稳定性见 §4，实现和测量见 §5，拓展见 §7。
+- Marc Brooker，**AWS Lambda (specifically container loading and snapstart)**，2026 课表所链的 57 页幻灯片。[指定幻灯片](https://pdos.csail.mit.edu/6.824/notes/mbrooker_cs_slides_2026.pdf)。p10–19 为动机与块化，p20–40 为缓存及冗余，p41–45 为快照，p47–57 为附加主题。p23–24 明示为示意假数据，未当作生产测量。
+- [MIT 6.5840 Spring 2026 课表](https://pdos.csail.mit.edu/6.824/schedule.html)，4 月 21 日 L17，Marc Brooker（on zoom）。条目只有幻灯片、论文和 Question 入口，未指定视频或 FAQ；本页自测由编者设计，不是课堂问答。
 - 两份 PDF 均复用 2026-11-08 已抓取快照；幻灯片 Last-Modified 为 2026-05-08，晚于排课日期，不将其称为未经变化的当日讲稿。论文内部年份为 2023。
-- 本页为自主讲解，未复制原图或全文翻译；原始图表、公式、代码页已实际查看。参考文献中的其他论文未逐篇精读。未运行 AWS、编译论文代码或复现性能；未核验 2026-11-09 的 AWS 产品行为。
+- 本页图解为编者推演；课件原图和译注独立列在书面资料中。参考文献中的其他论文未逐篇精读。未运行 AWS、编译论文代码或复现性能；未核验 2026-11-09 的 AWS 产品行为。

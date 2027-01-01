@@ -8,6 +8,10 @@ status: L5/L7 共用正文；已读摘要、§1–§5.6、§7–§12及文献表
 
 ## 1. 先确定要保护的东西
 
+**库存表、日志和客户回执，丢掉哪一份还能重新算？** 读论文时在纸上留三栏：落盘了什么、谁据此做了决定、重启以后还缺什么。每看到一个 “success”，先把主语和对象填进去。
+
+L5 读到 §5.6；L7 从 §7 接着读到文末。若正卡在实现上，先看下文 §3 的 [Figure 2 原页](http://nil.csail.mit.edu/6.824/2021/papers/raft-extended.pdf#page=4) 与 §4 的反例；若要恢复一台机器，从 §6 的快照接点往下走。两讲都跳过原论文 §6 的成员变更，以下多数一律按固定成员集算。图中标明 Figure 的按论文条件推演，其他故障序列和业务数值为自拟例子。
+
 一组服务器共同维护库存，初始库存为 10。客户依次提交“增加 5 件”“售出 3 件”。如果每个副本都执行这两个操作，库存都是 12；如果某个副本漏掉第二个操作，它会错误地接受后续订单。
 
 复制状态机的关键不是“所有机器都收到过消息”，而是：**确定性状态机按相同顺序执行同一组已决定的命令。** Raft 负责决定命令序列，业务状态机负责解释命令。网络重试、日志持久化、请求去重分别解决不同层的问题，不能互相替代。
@@ -51,6 +55,18 @@ Raft 采用两个主要方法：
 
 Figure 2 位于 PDF 第 4 页，概括固定成员集、尚未加入快照的基本算法。它的各组规则可以反复触发，不是从左上到右下执行一次的程序。以下按规则的作用重组，字段名保留原名，便于对照论文。
 
+先找触发条件，再读表。把一次 RPC 当成记录卡：
+
+| 触发 | 先处理什么 | 只有满足哪些条件才继续 |
+|---|---|---|
+| 收到请求或回复 | 先比较 RPC 任期；见到更高任期更新、清旧票并退回 follower | 过期请求拒绝；过期选举或复制的回复不能给本轮加票或加进度 |
+| follower 等不到主且没有授票 | 超时后转 candidate，增任期、投自己、重置时钟、并行拉票 | 按不同成员计票，过半才当选；再超时开新任期，不复用旧票 |
+| candidate 遇到合法同任期主 | 退回 follower | 仍按普通 AppendEntries 验前驱；接受身份不等于日志检查成功 |
+| 当选或空闲 | 初始化各从机进度；当选即发空 AppendEntries，空闲也周期发送 | 有欠项则从各自的 `nextIndex` 发，成功更新进度，前缀失败才作日志回退 |
+| 本机 `commitIndex > lastApplied` | 取下一个尚未执行的索引 | 逐条应用，不跳号；服务只能用对应命令的执行结果作答 |
+
+所有改变持久字段的路径都受下文 §3.2 的约束，**包括拒绝路径**。例如我在任期 8 接到任期 9 的候选者，日志比较没通过，仍得记住见过 9。若只在投赞成票时落盘，重启后就可能误接任期 8 的旧请求。
+
 ### 3.1 三种进度必须分开
 
 | 概念 | 含义 | 可以推导的事实 |
@@ -75,6 +91,95 @@ Figure 2 将三个字段列为持久状态：
 
 **原创反例：** 五台机器 A–E，A 获得 A、B、C 三票而当选。若 C 回复投票成功后没有保存 `votedFor` 就崩溃，它恢复后又可能投给 D。D 获得 C、D、E 三票，于是同一任期出现两个当选 leader。错误不是多数算法失效，而是交点 C 忘记了自己已经承诺过什么。
 
+<style>
+.reading .katex-display {max-width:100%; overflow-x:auto; padding-block:.2em}
+.reading .katex-display > .katex {width:max-content; min-width:100%}
+.reading :not(pre) > code {overflow-wrap:anywhere}
+.rag-reel {margin:1.45em 0; padding:1.2em 0; border-block:1px solid rgb(var(--line)); scroll-margin-top:4.5rem; container-type:inline-size}
+.rag-toolbar {display:flex; align-items:center; flex-wrap:wrap; gap:.65rem; margin-bottom:1rem}
+.rag-toolbar strong {flex:1 1 12rem; text-wrap:balance}
+.rag-toolbar button[type=reset] {min-height:44px}
+.rag-controls,.rag-frames {display:grid; min-width:0}
+.rag-reel .figure-open:focus-visible {outline:2px solid rgb(var(--course)); outline-offset:4px}
+.rag-frames .study-figure > button > span {font-size:13px; line-height:1.5}
+.rag-frames .study-figure > button > span > span:first-child {overflow-wrap:anywhere}
+.rag-reel .rag-frames p {line-height:1.8; text-wrap:pretty}
+.rag-reel .rag-frames figure img {border-radius:10px}
+.rag-frames > div > p {align-self:center}
+.rag-controls > div,.rag-frames > div {grid-area:1/1; display:grid; align-items:center; min-width:0}
+.rag-controls > div {grid-template-columns:repeat(3,1fr); gap:.4rem}
+.rag-controls :is(label,button) {display:grid; place-items:center; position:relative; min-width:4.5rem; min-height:2.75rem; border:1px solid rgb(var(--line-strong)); border-radius:7px; font-size:14px; color:rgb(var(--ink)); font-weight:500}
+.rag-controls label:hover {background:rgb(var(--surface-2))}
+.rag-controls label.rag-action {background:rgb(var(--ink)); color:rgb(var(--bg)); border-color:transparent; font-weight:600}
+.rag-controls label.rag-action:hover {opacity:.88}
+.rag-controls button:disabled {opacity:.45}
+.rag-controls input {position:absolute; inset:0; width:100%; height:100%; margin:0; opacity:0; cursor:pointer}
+.rag-controls label:has(:focus-visible) {outline:2px solid rgb(var(--course)); outline-offset:2px}
+.rag-frames > div {grid-template-columns:54% minmax(0,1fr); gap:1.5rem}
+.reading .rag-frames .study-figure {margin:0}
+.reading .rag-frames .figure-open img {background:none; border:0}
+.rag-frames p strong {display:block; margin-bottom:.55em}
+@container (max-width:31rem) {
+.rag-controls {width:100%}
+.rag-frames > div {grid-template-columns:minmax(0,1fr); gap:.5rem; align-content:start}
+.reading .rag-frames p {margin:.5em 0}
+}
+/* 步进与暂停都定格在指定帧。继续时从这一帧开始，控件、图和解说共用时钟。 */
+.rag-reel :is(.rag-step,.rag-keys),.rag-reel:has(:checked) :is(.rag-overview,.rag-initial) {visibility:hidden}
+.rag-reel:not(:has(:checked)) button[type=reset] {visibility:hidden}
+.rag-reel:has([value^=hold]:checked) .rag-pause,.rag-reel:not(:has([value^=hold]:checked)) .rag-resume,
+.rag-reel:has([value=again]:checked) .rag-again,.rag-reel:not(:has([value=again]:checked)) .rag-repeat {display:none}
+@keyframes rag-run {from,to {visibility:visible}}
+@keyframes rag-again {from,to {visibility:visible}}
+@keyframes rag-still {from,to {visibility:visible}}
+.rag-reel:has([value=again]:checked) {--take:rag-again}
+.rag-reel:has([value^=hold]:checked) {--take:rag-still; --state:paused}
+.rag-reel:has([value$="-2"]:checked) {--from:5s}
+.rag-reel:has([value$="-3"]:checked) {--from:10s}
+.rag-reel:has([value$="-4"]:checked) {--from:15s}
+.rag-reel:has([value$="-5"]:checked) {--from:20s}
+.rag-reel:has([value$="-6"]:checked) {--from:25s}
+.rag-reel:has(:checked) :is(.rag-step,.rag-keys) {animation:var(--take,rag-run) 5s step-end calc(var(--at) - var(--from,0s)) var(--state,running)}
+.rag-reel:has(:checked) :is(.rag-step,.rag-keys):last-child {animation-fill-mode:forwards}
+.rag-reel:has(dialog[open]) :is(.rag-step,.rag-keys) {animation-play-state:paused}
+@media (prefers-reduced-motion:no-preference) {
+.rag-reel:has([value=start]:checked,[value^=run]:checked,[value=again]:checked,[value=repeat]:checked) .rag-frames .rag-step .figure-open img {animation:mit-read-frame 280ms cubic-bezier(.19,1,.22,1) calc(var(--at) - var(--from,0s)) both}
+@keyframes mit-read-frame {from {clip-path:inset(0 0 3% 0);opacity:.75} to {clip-path:inset(0);opacity:1}}
+}
+@media (prefers-reduced-motion:reduce) {.rag-reel .btn {transition:none}}
+</style>
+
+<form class="rag-reel" id="vote-before-reply" tabindex="-1" aria-labelledby="vote-before-reply-title">
+<div class="rag-toolbar">
+<strong id="vote-before-reply-title">把落盘挪到回复之后，会出现什么历史？</strong>
+<button type="reset" class="btn">全图</button>
+<div class="rag-controls">
+<div class="rag-initial"><button type="button" disabled>上一步</button><label class="rag-action rag-start"><input type="radio" name="seek" value="start" />播放</label><label><input type="radio" name="seek" value="hold-1" />下一步</label></div>
+<div class="rag-keys" style="--at:0s"><button type="button" disabled>上一步</button><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-1" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-1" />继续</label><label><input type="radio" name="seek" value="hold-2" />下一步</label></div>
+<div class="rag-keys" style="--at:5s"><label><input type="radio" name="seek" value="hold-1" />上一步</label><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-2" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-2" />继续</label><label><input type="radio" name="seek" value="hold-3" />下一步</label></div>
+<div class="rag-keys" style="--at:10s"><label><input type="radio" name="seek" value="hold-2" />上一步</label><label class="rag-action rag-again"><input type="radio" name="seek" value="again" />重播</label><label class="rag-action rag-repeat"><input type="radio" name="seek" value="repeat" />重播</label><button type="button" disabled>下一步</button></div>
+</div>
+</div>
+<div class="rag-frames">
+<div class="rag-overview">
+<figure class="diagram" id="vote-before-reply-full" title="全图 · 同一台 C，两种程序顺序。"><img src="assets/diagrams/vote-before-reply.svg" width="456" height="406" alt="C 的两种应答顺序导致不同重启结果" /></figure>
+<p><strong>同一台 C，两种程序顺序。</strong>左路先答应，右路先把本任期和投票对象写稳。两路都在回信后立即崩溃。</p>
+</div>
+<div class="rag-step" style="--at:0s">
+<figure class="diagram" id="vote-before-reply-1" title="1 / 3　A 先来拉票。"><img src="assets/diagrams/vote-before-reply-1.svg" width="456" height="406" alt="先答应与先保存两条分支" /></figure>
+<p><strong>A 先来拉票。</strong>两段程序在内存里做的决定都对，A 也都能收到成功。只看网络包抓不到错误。</p>
+</div>
+<div class="rag-step" style="--at:5s">
+<figure class="diagram" id="vote-before-reply-2" title="2 / 3　在落盘空档断电。"><img src="assets/diagrams/vote-before-reply-2.svg" width="456" height="406" alt="一侧空票，另一侧保留 A" /></figure>
+<p><strong>在落盘空档断电。</strong>令左路在尚未落盘时停机。重启看磁盘，它读出空票；右路记得已投给 A。</p>
+</div>
+<div class="rag-step" style="--at:10s">
+<figure class="diagram" id="vote-before-reply-3" title="3 / 3　D 带同一任期来拉票。"><img src="assets/diagrams/vote-before-reply-3.svg" width="456" height="406" alt="错误分支重复投票，正确分支拒绝" /></figure>
+<p><strong>D 带同一任期来拉票。</strong>若日志一样新，左路能让 A、D 各自拿到多数；右路会拒绝 D。持久化正是同一票跨重启仍有效的条件。</p>
+</div>
+</div>
+</form>
+
 同理，follower 在日志没有可靠保存前回复复制成功，可能让 leader 把随后会丢失的内存副本计入多数。
 
 `commitIndex`、`lastApplied` 在 Figure 2 的基本模型中是易失状态；`nextIndex[]`、`matchIndex[]` 在每次当选后重新建立。**这不等于有持久业务状态的系统可以随意忘掉执行进度。** 若业务状态保留下来，却从日志开头重新执行非幂等命令，就会重复扣款。日志、状态机、执行边界与快照需要一套一致的恢复约定，见第 6、7 节。
@@ -90,10 +195,10 @@ Figure 2 将三个字段列为持久状态：
 1. 本任期尚未投票，或已经投给同一个 candidate；后者使重复投票 RPC 可以得到一致响应。
 2. candidate 的日志至少与自己的日志一样新。
 
-“新”按最后一条日志的二元组比较，**先比任期，再比索引**：
+“新”按最后一条日志的二元组比较，**先比任期，再比索引**。把最后一项的 `lastLogTerm` 和 `lastLogIndex` 简记为 $t$、$i$，候选者用下标 $c$，投票者用 $v$：
 
 $$
-(lastLogTerm_c,lastLogIndex_c)\geq_{\mathrm{lex}}(lastLogTerm_v,lastLogIndex_v).
+(t_c,i_c)\geq_{\mathrm{lex}}(t_v,i_v).
 $$
 
 例如 `(8,12)` 比 `(7,100)` 新；同为任期 8 时，`(8,13)` 才比 `(8,12)` 新。比较的是最后一个**日志条目**的任期，不是 candidate 正在竞选的 `currentTerm`。这也不是“长日志永远优先”。
@@ -116,6 +221,37 @@ Figure 2 对 follower 的超时条件明确区分：收到当前 leader 的 Appe
 
 接收方的提交上界也必须限制在此次 RPC 已确认匹配的终点：对应 `prevLogIndex + len(entries)`；空消息时就是 `prevLogIndex`。不能仅取本地日志末尾，因为那一截可能还是旧 leader 留下的不同历史。提交位置只向前推进。
 
+<form class="rag-reel" id="empty-prefix" tabindex="-1" aria-labelledby="empty-prefix-title">
+<div class="rag-toolbar">
+<strong id="empty-prefix-title">主通告已提交到 5，从机也有五项，何时仍只能到 3？</strong>
+<button type="reset" class="btn">全图</button>
+<div class="rag-controls">
+<div class="rag-initial"><button type="button" disabled>上一步</button><label class="rag-action rag-start"><input type="radio" name="seek" value="start" />播放</label><label><input type="radio" name="seek" value="hold-1" />下一步</label></div>
+<div class="rag-keys" style="--at:0s"><button type="button" disabled>上一步</button><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-1" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-1" />继续</label><label><input type="radio" name="seek" value="hold-2" />下一步</label></div>
+<div class="rag-keys" style="--at:5s"><label><input type="radio" name="seek" value="hold-1" />上一步</label><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-2" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-2" />继续</label><label><input type="radio" name="seek" value="hold-3" />下一步</label></div>
+<div class="rag-keys" style="--at:10s"><label><input type="radio" name="seek" value="hold-2" />上一步</label><label class="rag-action rag-again"><input type="radio" name="seek" value="again" />重播</label><label class="rag-action rag-repeat"><input type="radio" name="seek" value="repeat" />重播</label><button type="button" disabled>下一步</button></div>
+</div>
+</div>
+<div class="rag-frames">
+<div class="rag-overview">
+<figure class="diagram" id="empty-prefix-full" title="全图 · 限制的是这次消息能证明的范围。"><img src="assets/diagrams/empty-prefix.svg" width="456" height="406" alt="两行前 3 格相同，末两格分别为 5、5 和 4、4" /></figure>
+<p><strong>限制的是这次消息能证明的范围。</strong>假设从机此前已知提交到 2。两边的 4、5 不同，消息只验证到 3，不能把从机旧尾部当成已提交前缀。</p>
+</div>
+<div class="rag-step" style="--at:0s">
+<figure class="diagram" id="empty-prefix-1" title="1 / 3　先标前驱。"><img src="assets/diagrams/empty-prefix-1.svg" width="456" height="406" alt="空心跳止于索引 3" /></figure>
+<p><strong>先标前驱。</strong>主发送的空消息给出索引 3、任期 3，并通告其提交到 5。格内数字是条目创建任期。</p>
+</div>
+<div class="rag-step" style="--at:5s">
+<figure class="diagram" id="empty-prefix-2" title="2 / 3　验证第三格。"><img src="assets/diagrams/empty-prefix-2.svg" width="456" height="406" alt="索引 3 上下对齐" /></figure>
+<p><strong>验证第三格。</strong>从机第 3 格匹配，故前缀相同。没收到第 4 格的替换条目，就没有在此处执行删除的依据。</p>
+</div>
+<div class="rag-step" style="--at:10s">
+<figure class="diagram" id="empty-prefix-3" title="3 / 3　分别算删除与提交。"><img src="assets/diagrams/empty-prefix-3.svg" width="456" height="406" alt="提交上界是 5 与 3 中较小的 3" /></figure>
+<p><strong>分别算删除与提交。</strong>本地旧尾部暂留；已知提交位置从 2 推到 3。后来若收到更短的迟到消息，也不得把已知提交位置调低。</p>
+</div>
+</div>
+</form>
+
 ### 3.5 `nextIndex` 是尝试位置，`matchIndex` 是证据
 
 leader 初始把每个 follower 的 `nextIndex` 设为自己末尾的下一格，先试探它是否已经追上；失败后向前回退。`matchIndex` 则表示已确认复制到该 follower 的位置，在本次领导任期内单调增加。
@@ -131,9 +267,11 @@ leader 初始把每个 follower 的 `nextIndex` 设为自己末尾的下一格�
 Figure 2 中 leader 推进提交位置到 $N$，需要同时满足：
 
 $$
-N>commitIndex,\qquad
-\#\{i:matchIndex[i]\geq N\}\geq q,\qquad
-log[N].term=currentTerm.
+\begin{gathered}
+N>\mathtt{commitIndex},\\
+\#\{i:\mathtt{matchIndex}[i]\geq N\}\geq q,\\
+\mathtt{log}[N].\mathtt{term}=\mathtt{currentTerm}.
+\end{gathered}
 $$
 
 多数计数包含 leader 自己可靠保存的那份。三个条件少一个都不是原算法：特别是最后一项不是性能优化，而是 §5.4.2 的安全限制。
@@ -153,6 +291,37 @@ Figure 8 位于 PDF 第 8 页。图中格子里的数字是**条目任期**，�
 | S5，曾是任期 3 的 leader | 任期 3 的 Y | — |
 
 X 已在 S1、S2、S3 三台上。然而一旦 S1 崩溃，S5 可以在更高任期竞选：S2、S3 的日志最后任期是 2，S5 的最后任期是 3，因此它们可以投票给 S5。S5 当选后用 Y 替换 X，对应分支 (d)。
+
+<form class="rag-reel" id="figure-eight-fork" tabindex="-1" aria-labelledby="figure-eight-fork-title">
+<div class="rag-toolbar">
+<strong id="figure-eight-fork-title">遮住 Figure 8 的右半边，X 会怎样？</strong>
+<button type="reset" class="btn">全图</button>
+<div class="rag-controls">
+<div class="rag-initial"><button type="button" disabled>上一步</button><label class="rag-action rag-start"><input type="radio" name="seek" value="start" />播放</label><label><input type="radio" name="seek" value="hold-1" />下一步</label></div>
+<div class="rag-keys" style="--at:0s"><button type="button" disabled>上一步</button><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-1" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-1" />继续</label><label><input type="radio" name="seek" value="hold-2" />下一步</label></div>
+<div class="rag-keys" style="--at:5s"><label><input type="radio" name="seek" value="hold-1" />上一步</label><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-2" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-2" />继续</label><label><input type="radio" name="seek" value="hold-3" />下一步</label></div>
+<div class="rag-keys" style="--at:10s"><label><input type="radio" name="seek" value="hold-2" />上一步</label><label class="rag-action rag-again"><input type="radio" name="seek" value="again" />重播</label><label class="rag-action rag-repeat"><input type="radio" name="seek" value="repeat" />重播</label><button type="button" disabled>下一步</button></div>
+</div>
+</div>
+<div class="rag-frames">
+<div class="rag-overview">
+<figure class="diagram" id="figure-eight-fork-full" title="全图 · 把同一时刻分成两种未来。"><img src="assets/diagrams/figure-eight-fork.svg" width="456" height="406" alt="X 有三份，左路被 Y 覆盖，右路随 Z 提交" /></figure>
+<p><strong>把同一时刻分成两种未来。</strong>顶栏只列索引 2、3，空表示仅有共同的第 1 项。两条路在同一个阶段分开，不是先覆盖再恢复。</p>
+</div>
+<div class="rag-step" style="--at:0s">
+<figure class="diagram" id="figure-eight-fork-1" title="1 / 3　阶段 (c)。"><img src="assets/diagrams/figure-eight-fork-1.svg" width="456" height="406" alt="S1 有 X、Z，S2 和 S3 有 X，S5 有 Y" /></figure>
+<p><strong>阶段 (c)。</strong>S1 是任期 4 的主，X 仍标记为任期 2。S5 虽然暂时不可达，却有末任期更大的 Y。</p>
+</div>
+<div class="rag-step" style="--at:5s">
+<figure class="diagram" id="figure-eight-fork-2" title="2 / 3　让 S1 现在崩溃。"><img src="assets/diagrams/figure-eight-fork-2.svg" width="456" height="406" alt="分支 d 中 S5 能胜出，覆盖 X" /></figure>
+<p><strong>让 S1 现在崩溃。</strong>S5 恢复后可在新一轮拿到自己与 S2、S3 的票。两位持有 X 的投票者也会认可任期 3 的尾巴。</p>
+</div>
+<div class="rag-step" style="--at:10s">
+<figure class="diagram" id="figure-eight-fork-3" title="3 / 3　回到 (c)，换一个先后顺序。"><img src="assets/diagrams/figure-eight-fork-3.svg" width="456" height="406" alt="分支 e 中三台保存本届 Z，S5 不再有资格赢" /></figure>
+<p><strong>回到 (c)，换一个先后顺序。</strong>S1 把任期 4 的 Z 也复制给 S2、S3。带 Y 的 S5 至多拉到自己和 S4；Z 过半，连带 X 一起安全。</p>
+</div>
+</div>
+</form>
 
 这里所有机器都遵守规则；多数确实相交；X 仍可能被覆盖。原因是：**某条旧记录的副本数，不能约束其他候选人的最后日志任期。** 所以 X 此时不能仅凭计数认定提交。
 
@@ -188,6 +357,37 @@ PDF 第 9 页 Figure 9 把证明中的交点画成 S3：它先接受任期 $T$ �
 3. V 投票时仍有 $e$。因为 $T$ 到 $U$ 之间的所有 leader 都有它——这是“选择最早坏 leader”的作用；这些 leader 不会让 follower 删除该共同条目。
 4. V 愿意投票，说明新 leader 的日志至少与 V 一样新。
 
+<form class="rag-reel" id="intersection-proof" tabindex="-1" aria-labelledby="intersection-proof-title">
+<div class="rag-toolbar">
+<strong id="intersection-proof-title">“最早一个缺 e 的主”这个限定用在哪里？</strong>
+<button type="reset" class="btn">全图</button>
+<div class="rag-controls">
+<div class="rag-initial"><button type="button" disabled>上一步</button><label class="rag-action rag-start"><input type="radio" name="seek" value="start" />播放</label><label><input type="radio" name="seek" value="hold-1" />下一步</label></div>
+<div class="rag-keys" style="--at:0s"><button type="button" disabled>上一步</button><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-1" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-1" />继续</label><label><input type="radio" name="seek" value="hold-2" />下一步</label></div>
+<div class="rag-keys" style="--at:5s"><label><input type="radio" name="seek" value="hold-1" />上一步</label><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-2" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-2" />继续</label><label><input type="radio" name="seek" value="hold-3" />下一步</label></div>
+<div class="rag-keys" style="--at:10s"><label><input type="radio" name="seek" value="hold-2" />上一步</label><label class="rag-action rag-again"><input type="radio" name="seek" value="again" />重播</label><label class="rag-action rag-repeat"><input type="radio" name="seek" value="repeat" />重播</label><button type="button" disabled>下一步</button></div>
+</div>
+</div>
+<div class="rag-frames">
+<div class="rag-overview">
+<figure class="diagram" id="intersection-proof-full" title="全图 · 先保交点，再看候选人的日志。"><img src="assets/diagrams/intersection-proof.svg" width="456" height="406" alt="V 在 T 保存 e，在 U 投票，候选者两类可能都不能漏掉 e" /></figure>
+<p><strong>先保交点，再看候选人的日志。</strong>设 e 在自己的任期 T 过半；U 是后来第一次缺 e 的领导任期。V 是两个多数的交点，不是指定的一台特殊机器。</p>
+</div>
+<div class="rag-step" style="--at:0s">
+<figure class="diagram" id="intersection-proof-1" title="1 / 3　先后次序不能倒。"><img src="assets/diagrams/intersection-proof-1.svg" width="456" height="406" alt="时间从复制 T 经 V 到竞选 U" /></figure>
+<p><strong>先后次序不能倒。</strong>如果 V 已投 U，再来的 T 会被拒绝。所以 V 先存 e。中间各届都含 e，投票前它仍在。</p>
+</div>
+<div class="rag-step" style="--at:5s">
+<figure class="diagram" id="intersection-proof-2" title="2 / 3　若两边末任期相同。"><img src="assets/diagrams/intersection-proof-2.svg" width="456" height="406" alt="相同任期、长度不短，继承前缀" /></figure>
+<p><strong>若两边末任期相同。</strong>候选者至少同样长。同一任期只由一位主追加，V 的末条所在位置也在获选者的日志里。</p>
+</div>
+<div class="rag-step" style="--at:10s">
+<figure class="diagram" id="intersection-proof-3" title="3 / 3　若候选者末任期更大。"><img src="assets/diagrams/intersection-proof-3.svg" width="456" height="406" alt="较新尾部来自仍有 e 的中间主" /></figure>
+<p><strong>若候选者末任期更大。</strong>它来自 T 与 U 之间的一届。最早性再次起作用：那一届也有 e，继承其条目便继承 e。</p>
+</div>
+</div>
+</form>
+
 接下来分两种情况：
 
 - **末尾任期相同。** 新 leader 的日志至少同样长。该任期的条目都由同一 leader 产生，结合 Log Matching，新 leader 必然包含 V 到 $e$ 的前缀。
@@ -206,7 +406,7 @@ PDF 第 9 页 Figure 9 把证明中的交点画成 S3：它先接受任期 $T$ �
 §5.6 给出的可用性条件是：
 
 $$
-broadcastTime\ll electionTimeout\ll MTBF.
+\text{广播耗时}\ll\text{选举超时}\ll\text{平均故障间隔}.
 $$
 
 - `broadcastTime` 包括并行发送 RPC 并收到响应的时间，实践中也受稳定存储写入影响。
@@ -306,7 +506,38 @@ Figure 13 的 InstallSnapshot 包含当前任期、leader 身份、快照边界�
 
 此外，实际读取的状态机必须已经应用到相应的安全读取边界；“已知日志提交到这里”和“内存已经执行到这里”不是一回事。这是把前面的执行进度模型接到只读路径上的必要条件。
 
-一个方向的证明直觉是：如果更高任期 leader 已经在读开始前完成了写入，其选举多数会与此次确认的多数相交；相交节点的任期信息应阻止旧 leader把这一轮当成仍有权威的确认。若新的领导权在确认之后才出现，读操作可以在线性化顺序中放在那次后续变化之前。
+<form class="rag-reel" id="read-barriers" tabindex="-1" aria-labelledby="read-barriers-title">
+<div class="rag-toolbar">
+<strong id="read-barriers-title">主在任，读出来的库存就一定够新吗？</strong>
+<button type="reset" class="btn">全图</button>
+<div class="rag-controls">
+<div class="rag-initial"><button type="button" disabled>上一步</button><label class="rag-action rag-start"><input type="radio" name="seek" value="start" />播放</label><label><input type="radio" name="seek" value="hold-1" />下一步</label></div>
+<div class="rag-keys" style="--at:0s"><button type="button" disabled>上一步</button><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-1" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-1" />继续</label><label><input type="radio" name="seek" value="hold-2" />下一步</label></div>
+<div class="rag-keys" style="--at:5s"><label><input type="radio" name="seek" value="hold-1" />上一步</label><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-2" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-2" />继续</label><label><input type="radio" name="seek" value="hold-3" />下一步</label></div>
+<div class="rag-keys" style="--at:10s"><label><input type="radio" name="seek" value="hold-2" />上一步</label><label class="rag-action rag-again"><input type="radio" name="seek" value="again" />重播</label><label class="rag-action rag-repeat"><input type="radio" name="seek" value="repeat" />重播</label><button type="button" disabled>下一步</button></div>
+</div>
+</div>
+<div class="rag-frames">
+<div class="rag-overview">
+<figure class="diagram" id="read-barriers-full" title="全图 · 三件事分别取证。"><img src="assets/diagrams/read-barriers.svg" width="456" height="406" alt="确认历史、读时权威及应用进度三道条件" /></figure>
+<p><strong>三件事分别取证。</strong>自拟一条读路径：本任期条目提交到 41，读开始时记下这个安全下界，再向多数确认、等待应用。</p>
+</div>
+<div class="rag-step" style="--at:0s">
+<figure class="diagram" id="read-barriers-1" title="1 / 3　确认此前的历史。"><img src="assets/diagrams/read-barriers-1.svg" width="456" height="406" alt="本届已提交到 41" /></figure>
+<p><strong>确认此前的历史。</strong>选举保证带着已提交条目，不等于已知道哪些可以执行。先用本任期提交把前缀带上。</p>
+</div>
+<div class="rag-step" style="--at:5s">
+<figure class="diagram" id="read-barriers-2" title="2 / 3　确认这次请求开始后的领导权。"><img src="assets/diagrams/read-barriers-2.svg" width="456" height="406" alt="读开始后发起心跳并获多数确认" /></figure>
+<p><strong>确认这次请求开始后的领导权。</strong>旧心跳不能排除两次读取之间已经换主。需要能对应此次读取的多数确认，遇更高任期退下。</p>
+</div>
+<div class="rag-step" style="--at:10s">
+<figure class="diagram" id="read-barriers-3" title="3 / 3　等待状态机追上。"><img src="assets/diagrams/read-barriers-3.svg" width="456" height="406" alt="状态机追到 41 后读取" /></figure>
+<p><strong>等待状态机追上。</strong>假如库存表只执行到 39，还要执行 40、41。否则协议已经决定的补货可能仍看不见。</p>
+</div>
+</div>
+</form>
+
+一个方向的证明直觉是：如果更高任期 leader 已经在读开始前完成了写入，其选举多数会与此次确认的多数相交；相交节点的任期信息应阻止旧 leader 把这一轮当成仍有权威的确认。若新的领导权在确认之后才出现，读操作可以在线性化顺序中放在那次后续变化之前。
 
 论文还提到可以用租约减少交互，但租约要依赖有界时钟偏差等时间假设。不能同时采用依赖时钟的读优化，又不加区别地宣称整条读路径仍完全不依赖时间来保证安全。
 
@@ -449,9 +680,19 @@ leader 当选后已经提交过本任期条目。过了很久，它未经多数�
 
 </details>
 
+### 迁移题：恢复出库存 12，为什么还可能重卖三件？
+
+执行到索引 70，库存已从 15 减为 12，客户 K 的第 7 号请求完成，但回信丢失。快照保存了库存和 `(70,9)`，没保存每客户结果表。换主后第 74 项又交付了 K 的第 7 号请求。日志匹配性质有没有被破坏？
+
+<details><summary>区分恢复坐标和客户身份</summary>
+
+没有证据说明两份日志在同一位置执行了不同命令。问题在服务把去重表漏在快照外：恢复后所有副本都可能一致地再扣三件，库存误降到 9。索引和任期回答从哪里继续，客户与序号回答这笔业务做过没有；两者都得恢复。该题采用论文 §8 的请求协议，不是 2026 的版本化 Put。
+
+</details>
+
 ## 引用与来源
 
-- **共享主来源，ID `raft-paper-2021-p3`：** Diego Ongaro、John Ousterhout，*In Search of an Understandable Consensus Algorithm (Extended Version)*，PDF 首页标注 Published May 20, 2014。使用 [MIT 6.824 Spring 2021 指定快照](http://nil.csail.mit.edu/6.824/2021/papers/raft-extended.pdf)，共 18 页；不是把 2021 年课程镜像时间当成论文发表年份。
+- **L5、L7 共读：** Diego Ongaro、John Ousterhout，*In Search of an Understandable Consensus Algorithm (Extended Version)*，PDF 首页标注 Published May 20, 2014。使用 [MIT 6.824 Spring 2021 指定快照](http://nil.csail.mit.edu/6.824/2021/papers/raft-extended.pdf)，共 18 页；不是把 2021 年课程镜像时间当成论文发表年份。
 - **阅读定位：** 摘要、§1–§5.6 对应 PDF 1–9 及第 10 页 §6 之前的内容；§7 从第 11 页右栏底部开始，读到 §12 致谢及第 18 页文献表末。§6 成员变更明确跳过。论文页码与 PDF 页序相同。
 - **图表核对：** Figure 2（PDF 4）、Figure 3–7（PDF 5–7）、Figure 8（PDF 8）、Figure 9（PDF 9）、Figure 12/13（PDF 12）、Figure 14/15 与 Table 1（PDF 14）、Figure 16（PDF 15）均对照实际页面图像；正文采用自主分析，未嵌入论文页面截图。
 - **版本校注：** PDF 9 的安全性论证末尾将间接提交例子指向 Figure 8(d)，但图中提交当前任期条目、保护旧前缀的是分支 (e)；本页按图意说明。该页及 §9.2 也出现 `Log Completeness` 表述，本页将性质与 Figure 3 的 `Leader Completeness` 对照理解。

@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 456 406" width="456" height="406" role="img" aria-labelledby="name detail">
+<title id="name">3 / 4　试走错误分支</title><desc id="detail">尚未到 S3 的更新与向客户端提前确认导致读旧值。</desc>
+<rect width="456" height="406" fill="#ffffff"/>
+<g font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',sans-serif" style="font-variant-numeric:tabular-nums">
+<text x="18" y="33.48" font-size="22" font-weight="680" fill="#172f47" text-anchor="start">写 x = 1</text>
+<text x="438" y="31.78" font-size="17" font-weight="550" fill="#4c6379" text-anchor="end">初值 0 · 稳定配置</text>
+<path d="M18 49L438 49" fill="none" stroke="#c8d6e3" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="78" y="91.8" font-size="20" font-weight="600" fill="#172f47" text-anchor="middle">S1 头</text>
+<rect x="22" y="110" width="112" height="65" rx="7" fill="#067264" stroke="#067264" stroke-width="1.5"/>
+<text x="78" y="150.66" font-size="24" font-weight="650" fill="#ffffff" text-anchor="middle">x = 1</text>
+<path d="M138 142L165 142" fill="none" stroke="#067264" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M168 142L159.5 137.92L159.5 146.08Z" fill="#067264" stroke="#067264" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="228" y="91.8" font-size="20" font-weight="600" fill="#172f47" text-anchor="middle">S2 中</text>
+<rect x="172" y="110" width="112" height="65" rx="7" fill="#067264" stroke="#067264" stroke-width="1.5"/>
+<text x="228" y="150.66" font-size="24" font-weight="650" fill="#ffffff" text-anchor="middle">x = 1</text>
+<path d="M288 142L315 142" fill="none" stroke="#4c6379" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 4"/>
+<path d="M318 142L309.5 137.92L309.5 146.08Z" fill="#4c6379" stroke="#4c6379" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="378" y="91.8" font-size="20" font-weight="600" fill="#172f47" text-anchor="middle">S3 尾</text>
+<rect x="322" y="110" width="112" height="65" rx="7" fill="#f0f4f8" stroke="#c8d6e3" stroke-width="1.5"/>
+<text x="378" y="150.66" font-size="24" font-weight="650" fill="#4c6379" text-anchor="middle">x = 0</text>
+<path d="M200 179L200 205L78 205L78 179" fill="none" stroke="#a34c0b" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M78 179L73.92 187.5L82.08 187.5Z" fill="#a34c0b" stroke="#a34c0b" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="139" y="231.12" font-size="18" font-weight="600" fill="#a34c0b" text-anchor="middle">邻居已收</text>
+<path d="M378 180L378 253L228 253L228 269" fill="none" stroke="#245794" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M228 269L232.08 260.5L223.92 260.5Z" fill="#245794" stroke="#245794" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="352" y="234.46" font-size="19" font-weight="600" fill="#245794" text-anchor="middle">读</text>
+<rect x="28" y="272" width="400" height="52" rx="7" fill="#ffebeb" stroke="#ad3133" stroke-width="1.5"/>
+<text x="228" y="304.8" font-size="20" font-weight="650" fill="#ad3133" text-anchor="middle">错误路径：报成功后再读，得 0</text>
+<rect x="16" y="348" width="424" height="45" rx="7" fill="#edf3fa" stroke="#172f47" stroke-width="1.5"/>
+<text x="228" y="377.3" font-size="20" font-weight="650" fill="#172f47" text-anchor="middle">没有故障也能违反线性一致性</text>
+</g>
+</svg>

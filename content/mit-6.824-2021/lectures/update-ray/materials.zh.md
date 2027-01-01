@@ -6,6 +6,10 @@ status: PDF 1–16 页全文、摘要、§1–7、致谢、56 条文献条目、
 
 # Ownership 论文精读：元数据、内存与恢复怎样一起去中心化
 
+把 [PDF 第 5 页图 6](https://pdos.csail.mit.edu/6.824/papers/ray.pdf#page=5) 和 [第 9 页图 10、11](https://pdos.csail.mit.edu/6.824/papers/ray.pdf#page=9) 并排看。前一页每个方案都让 A 调 B 和 C；后一页画两个红叉，却一次落在 W2，一次落在 W1。**如果把图 6 中的 owner 列遮住，光凭对象位置能推出哪个任务要重跑吗？**
+
+先读 Table 1 分清“给值”与“借引用”，再到 Table 2 给每个对象填一行。图 8、9 分别解释位置和数据怎样变化，附录 A 决定这行记录何时才可以擦掉。下面的自绘步骤用这些规则推演，性能数字另据论文报告。
+
 ## 1. 接口的表达能力：异步、远端存储、一级值是不同维度
 
 **摘要、§1–2，PDF 第 1–4 页；Figure 1–3、Table 1。**
@@ -94,6 +98,96 @@ Figure 8(e) 的 critical path 用本地、远端 RTT 分开计量，不是所有
 
 表对应图里的 master/节点放置和是否可复用资源；半个 RTT 表示单向派发这一段。最坏路径因为绕回 owner 可能更长，常见复用路径则更短。这也是不能仅凭架构图宣称所有任务延迟都下降的原因。
 
+<style>
+.reading .katex-display {max-width:100%; overflow-x:auto; padding-block:.2em}
+.reading .katex-display > .katex {width:max-content; min-width:100%}
+.rag-reel {margin:1.45em 0; padding:1.2em 0; border-block:1px solid rgb(var(--line)); scroll-margin-top:4.5rem; container-type:inline-size}
+.rag-toolbar {display:flex; align-items:center; flex-wrap:wrap; gap:.65rem; margin-bottom:1rem}
+.rag-toolbar strong {flex:1 1 12rem; text-wrap:balance}
+.rag-toolbar button[type=reset] {min-height:44px}
+.rag-controls,.rag-frames {display:grid; min-width:0}
+.rag-reel .figure-open:focus-visible {outline:2px solid rgb(var(--course)); outline-offset:4px}
+.rag-frames .study-figure > button > span {font-size:13px; line-height:1.5}
+.rag-frames .study-figure > button > span > span:first-child {overflow-wrap:anywhere}
+.rag-reel .rag-frames p {line-height:1.8; text-wrap:pretty}
+.rag-reel .rag-frames figure img {border-radius:10px}
+.rag-frames > div > p {align-self:center}
+.rag-controls > div,.rag-frames > div {grid-area:1/1; display:grid; align-items:center; min-width:0}
+.rag-controls > div {grid-template-columns:repeat(3,1fr); gap:.4rem}
+.rag-controls :is(label,button) {display:grid; place-items:center; position:relative; min-width:4.5rem; min-height:2.75rem; border:1px solid rgb(var(--line-strong)); border-radius:7px; font-size:14px; color:rgb(var(--ink)); font-weight:500}
+.rag-controls label:hover {background:rgb(var(--surface-2))}
+.rag-controls label.rag-action {background:rgb(var(--ink)); color:rgb(var(--bg)); border-color:transparent; font-weight:600}
+.rag-controls label.rag-action:hover {opacity:.88}
+.rag-controls button:disabled {opacity:.45}
+.rag-controls input {position:absolute; inset:0; width:100%; height:100%; margin:0; opacity:0; cursor:pointer}
+.rag-controls label:has(:focus-visible) {outline:2px solid rgb(var(--course)); outline-offset:2px}
+.rag-frames > div {grid-template-columns:54% minmax(0,1fr); gap:1.5rem}
+.reading .rag-frames .study-figure {margin:0}
+.reading .rag-frames .figure-open img {background:none; border:0}
+.rag-frames p strong {display:block; margin-bottom:.55em}
+@container (max-width:31rem) {
+.rag-controls {width:100%}
+.rag-frames > div {grid-template-columns:minmax(0,1fr); gap:.5rem; align-content:start}
+.reading .rag-frames p {margin:.5em 0}
+}
+/* 步进与暂停都定格在指定帧。继续时从这一帧开始，控件、图和解说共用时钟。 */
+.rag-reel :is(.rag-step,.rag-keys),.rag-reel:has(:checked) :is(.rag-overview,.rag-initial) {visibility:hidden}
+.rag-reel:not(:has(:checked)) button[type=reset] {visibility:hidden}
+.rag-reel:has([value^=hold]:checked) .rag-pause,.rag-reel:not(:has([value^=hold]:checked)) .rag-resume,
+.rag-reel:has([value=again]:checked) .rag-again,.rag-reel:not(:has([value=again]:checked)) .rag-repeat {display:none}
+@keyframes rag-run {from,to {visibility:visible}}
+@keyframes rag-again {from,to {visibility:visible}}
+@keyframes rag-still {from,to {visibility:visible}}
+.rag-reel:has([value=again]:checked) {--take:rag-again}
+.rag-reel:has([value^=hold]:checked) {--take:rag-still; --state:paused}
+.rag-reel:has([value$="-2"]:checked) {--from:5s}
+.rag-reel:has([value$="-3"]:checked) {--from:10s}
+.rag-reel:has([value$="-4"]:checked) {--from:15s}
+.rag-reel:has([value$="-5"]:checked) {--from:20s}
+.rag-reel:has([value$="-6"]:checked) {--from:25s}
+.rag-reel:has(:checked) :is(.rag-step,.rag-keys) {animation:var(--take,rag-run) 5s step-end calc(var(--at) - var(--from,0s)) var(--state,running)}
+.rag-reel:has(:checked) :is(.rag-step,.rag-keys):last-child {animation-fill-mode:forwards}
+.rag-reel:has(dialog[open]) :is(.rag-step,.rag-keys) {animation-play-state:paused}
+@media (prefers-reduced-motion:no-preference) {
+.rag-reel:has([value=start]:checked,[value^=run]:checked,[value=again]:checked,[value=repeat]:checked) .rag-frames .rag-step .figure-open img {animation:mit-read-frame 280ms cubic-bezier(.19,1,.22,1) calc(var(--at) - var(--from,0s)) both}
+@keyframes mit-read-frame {from {clip-path:inset(0 0 3% 0);opacity:.75} to {clip-path:inset(0);opacity:1}}
+}
+@media (prefers-reduced-motion:reduce) {.rag-reel .btn {transition:none}}
+</style>
+
+<form class="rag-reel" id="rtt-path" tabindex="-1" aria-labelledby="rtt-path-title">
+<div class="rag-toolbar">
+<strong id="rtt-path-title">图 8 的 1.5 个远端 RTT 是怎样数出的？</strong>
+<button type="reset" class="btn">全图</button>
+<div class="rag-controls">
+<div class="rag-initial"><button type="button" disabled>上一步</button><label class="rag-action rag-start"><input type="radio" name="seek" value="start" />播放</label><label><input type="radio" name="seek" value="hold-1" />下一步</label></div>
+<div class="rag-keys" style="--at:0s"><button type="button" disabled>上一步</button><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-1" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-1" />继续</label><label><input type="radio" name="seek" value="hold-2" />下一步</label></div>
+<div class="rag-keys" style="--at:5s"><label><input type="radio" name="seek" value="hold-1" />上一步</label><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-2" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-2" />继续</label><label><input type="radio" name="seek" value="hold-3" />下一步</label></div>
+<div class="rag-keys" style="--at:10s"><label><input type="radio" name="seek" value="hold-2" />上一步</label><label class="rag-action rag-again"><input type="radio" name="seek" value="again" />重播</label><label class="rag-action rag-repeat"><input type="radio" name="seek" value="repeat" />重播</label><button type="button" disabled>下一步</button></div>
+</div>
+</div>
+<div class="rag-frames">
+<div class="rag-overview">
+<figure class="diagram" id="rtt-path-full" title="全图 · 两次调用分开算"><img src="assets/diagrams/rtt-path.svg" width="456" height="406" alt="本地问答一整轮，远端问答一整轮再单向派发，下一次复用只需单向派发。" /></figure>
+<p><strong>两次调用分开算</strong>前两行是第一次的累计路径，第三行另算一次复用。每格代表该类 RTT 的一半；本地格与远端格的真实毫秒数不必相等。</p>
+</div>
+<div class="rag-step" style="--at:0s">
+<figure class="diagram" id="rtt-path-1" title="1 / 3　本地调度器重定向"><img src="assets/diagrams/rtt-path-1.svg" width="456" height="406" alt="第一行是两个蓝色本地半程。" /></figure>
+<p><strong>本地调度器重定向</strong>owner 请求资源再收到建议，算一轮本地往返。</p>
+</div>
+<div class="rag-step" style="--at:5s">
+<figure class="diagram" id="rtt-path-2" title="2 / 3　远端调度器授租"><img src="assets/diagrams/rtt-path-2.svg" width="456" height="406" alt="第二行前两格本地，后三格远端，一共 L 加 1.5R。" /></figure>
+<p><strong>远端调度器授租</strong>远端申请和回复是两个半程；再向租到的 worker 派发一次，算第三个远端半程。到开始执行为止，不算结果回程。</p>
+</div>
+<div class="rag-step" style="--at:10s">
+<figure class="diagram" id="rtt-path-3" title="3 / 3　下一任务能复用"><img src="assets/diagrams/rtt-path-3.svg" width="456" height="406" alt="第三行只剩一个绿色远端半程。" /></figure>
+<p><strong>下一任务能复用</strong>资源和依赖都允许复用时，本地同步记账后可直接发给 W。省了一轮本地、一轮远端；不能把这个短路径套给每个任务。</p>
+</div>
+</div>
+</form>
+
+例如假定本地 RTT 为 0.2 ms，远端 RTT 为 2 ms，只计图中的网络往返。经本地重定向首次派发需 $0.2+1.5\times2=3.2$ ms，下一次直接复用需 $0.5\times2=1$ ms。两次平均 2.1 ms，不是 1 ms。这是读表练习，不是 Figure 13 的测量。
+
 ### 3.3 actor 的资源寿命不同
 
 actor 构造任务像普通任务一样放置，完成后却不归还 worker lease；只要 actor 仍有引用，该 worker 专门执行通过 ARef 提交给它的任务。调用者先向 actor owner 查询地址，可缓存后直接派发；actor 重启后再查询。
@@ -119,6 +213,42 @@ Figure 9 的完整路径是：B 创建并 pin 大对象 X；把引用交给 A；
 对象存储提供 Create、Pin、Release、Get。Pin 指定位置并在该节点失败时返回 false；Release 表示“可淘汰”，不是立即物理删除；Get 找不到任何副本时等待某个 worker 重建后 Create。**object store 本身不负责沿 lineage 重新执行任务**，责任在 ownership 层。
 
 懒惰淘汰有恢复价值：已经允许回收但尚未被内存压力挤掉的 secondary，可能免去一长串重算。但它没有变成可靠持久存储，不能拿缓存残留作为一定存在的恢复边界。
+
+<form class="rag-reel" id="pin-release" tabindex="-1" aria-labelledby="pin-release-title">
+<div class="rag-toolbar">
+<strong id="pin-release-title">Release 之后，为什么还能读到老副本？</strong>
+<button type="reset" class="btn">全图</button>
+<div class="rag-controls">
+<div class="rag-initial"><button type="button" disabled>上一步</button><label class="rag-action rag-start"><input type="radio" name="seek" value="start" />播放</label><label><input type="radio" name="seek" value="hold-1" />下一步</label></div>
+<div class="rag-keys" style="--at:0s"><button type="button" disabled>上一步</button><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-1" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-1" />继续</label><label><input type="radio" name="seek" value="hold-2" />下一步</label></div>
+<div class="rag-keys" style="--at:5s"><label><input type="radio" name="seek" value="hold-1" />上一步</label><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-2" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-2" />继续</label><label><input type="radio" name="seek" value="hold-3" />下一步</label></div>
+<div class="rag-keys" style="--at:10s"><label><input type="radio" name="seek" value="hold-2" />上一步</label><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-3" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-3" />继续</label><label><input type="radio" name="seek" value="hold-4" />下一步</label></div>
+<div class="rag-keys" style="--at:15s"><label><input type="radio" name="seek" value="hold-3" />上一步</label><label class="rag-action rag-again"><input type="radio" name="seek" value="again" />重播</label><label class="rag-action rag-repeat"><input type="radio" name="seek" value="repeat" />重播</label><button type="button" disabled>下一步</button></div>
+</div>
+</div>
+<div class="rag-frames">
+<div class="rag-overview">
+<figure class="diagram" id="pin-release-full" title="全图 · 固定与留存不同"><img src="assets/diagrams/pin-release.svg" width="456" height="406" alt="节点2和3都曾保存 X，Release 后各自可淘汰，节点3先逐出。" /></figure>
+<p><strong>固定与留存不同</strong>重放一次创建、远端读取、释放、缓存逐出。最后选择淘汰右侧；左侧可能仍在，也可能随后被淘汰。</p>
+</div>
+<div class="rag-step" style="--at:0s">
+<figure class="diagram" id="pin-release-1" title="1 / 4　生产"><img src="assets/diagrams/pin-release-1.svg" width="456" height="406" alt="左侧保存固定的 X，右侧为空。" /></figure>
+<p><strong>生产</strong>大型 X 在节点 2 的 object store 创建并固定。只有这份时不能因为内存紧张就任意丢掉。</p>
+</div>
+<div class="rag-step" style="--at:5s">
+<figure class="diagram" id="pin-release-2" title="2 / 4　消费"><img src="assets/diagrams/pin-release-2.svg" width="456" height="406" alt="第二台节点也出现同样的 X，状态是可淘汰。" /></figure>
+<p><strong>消费</strong>节点 3 获取 X 的副本供读取。该 secondary 可以作为 LRU 缓存，不承担 primary 的固定责任。</p>
+</div>
+<div class="rag-step" style="--at:10s">
+<figure class="diagram" id="pin-release-3" title="3 / 4　解除固定"><img src="assets/diagrams/pin-release-3.svg" width="456" height="406" alt="左右两侧都标可淘汰，字节仍在。" /></figure>
+<p><strong>解除固定</strong>最后的值使用路径结束，owner 发出 Release。对象存储不必立刻抹掉全部字节。</p>
+</div>
+<div class="rag-step" style="--at:15s">
+<figure class="diagram" id="pin-release-4" title="4 / 4　需要空间"><img src="assets/diagrams/pin-release-4.svg" width="456" height="406" alt="右侧被清空，左侧仍有可淘汰的 X。" /></figure>
+<p><strong>需要空间</strong>本例右边恰好先淘汰了 X。若以后沿其他结果的 lineage 重建时还需要它，现存缓存可能省掉一次重算。</p>
+</div>
+</div>
+</form>
 
 ## 5. 附录 A：分层计数不能只写成“加一、减一”
 
@@ -153,6 +283,37 @@ Figure 9 的完整路径是：B 创建并 pin 大对象 X；把引用交给 A；
 lineage 则是另一种寿命。传 x 给新任务时增加 x 的 lineage count；依赖任务的 Task 字段被回收时才减少。任务已经完成仍可能重跑，所以“任务完成”和“任务配方可删”不是同一事件。
 
 所有返回值都按值内联、任务完成后，不必再为这些结果保留重建描述；对按引用返回的对象，必须等它们及依赖关系不再需要重建。只有 Task 与 Value 都能收集，才删除对应记录。系统级对象 checkpoint 以提前收集 lineage，是论文列出的计划；不要与 §7 的应用级 Redis checkpoint 混成一个已实现通用接口。
+
+<form class="rag-reel" id="nested-path" tabindex="-1" aria-labelledby="nested-path-title">
+<div class="rag-toolbar">
+<strong id="nested-path-title">删除本地 x，为什么外层 u 还影响回收？</strong>
+<button type="reset" class="btn">全图</button>
+<div class="rag-controls">
+<div class="rag-initial"><button type="button" disabled>上一步</button><label class="rag-action rag-start"><input type="radio" name="seek" value="start" />播放</label><label><input type="radio" name="seek" value="hold-1" />下一步</label></div>
+<div class="rag-keys" style="--at:0s"><button type="button" disabled>上一步</button><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-1" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-1" />继续</label><label><input type="radio" name="seek" value="hold-2" />下一步</label></div>
+<div class="rag-keys" style="--at:5s"><label><input type="radio" name="seek" value="hold-1" />上一步</label><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-2" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-2" />继续</label><label><input type="radio" name="seek" value="hold-3" />下一步</label></div>
+<div class="rag-keys" style="--at:10s"><label><input type="radio" name="seek" value="hold-2" />上一步</label><label class="rag-action rag-again"><input type="radio" name="seek" value="again" />重播</label><label class="rag-action rag-repeat"><input type="radio" name="seek" value="repeat" />重播</label><button type="button" disabled>下一步</button></div>
+</div>
+</div>
+<div class="rag-frames">
+<div class="rag-overview">
+<figure class="diagram" id="nested-path-full" title="全图 · 按可达性记账"><img src="assets/diagrams/nested-path.svg" width="456" height="406" alt="x 可由直接变量与 u 内部句柄抵达，先删直接引用仍有 u，最后路径才清空。" /></figure>
+<p><strong>按可达性记账</strong>假设没有其他引用或依赖任务。先删除直接引用，再等包含 x 的外层 future u 也退出，才没有值使用路径。</p>
+</div>
+<div class="rag-step" style="--at:0s">
+<figure class="diagram" id="nested-path-1" title="1 / 3　画出两个入口"><img src="assets/diagrams/nested-path-1.svg" width="456" height="406" alt="两支不同颜色的箭头指到同一份 X。" /></figure>
+<p><strong>画出两个入口</strong>本地变量指向 x，u 的值里也有一个 x 的句柄。不是把大对象复制进 u。</p>
+</div>
+<div class="rag-step" style="--at:5s">
+<figure class="diagram" id="nested-path-2" title="2 / 3　删直接变量"><img src="assets/diagrams/nested-path-2.svg" width="456" height="406" alt="仅剩外层 u 指向 X 的箭头。" /></figure>
+<p><strong>删直接变量</strong>蓝色箭头消失。只要紫色包含关系仍在，未来的消费者仍能从 u 抵达它。</p>
+</div>
+<div class="rag-step" style="--at:10s">
+<figure class="diagram" id="nested-path-3" title="3 / 3　再删外层"><img src="assets/diagrams/nested-path-3.svg" width="456" height="406" alt="外层 u 消失，X 没有直接和嵌套路径。" /></figure>
+<p><strong>再删外层</strong>u 也出作用域。只有在题设没有其他路径时才能解除固定；配方另由 lineage 计数处理。</p>
+</div>
+</div>
+</form>
 
 ## 6. 恢复协议：检测、对象重建、owner 重建各管一层
 
@@ -222,7 +383,7 @@ driver 提交 3000 个任务，共享一个 1 MB 参数，每个立即返回短�
 
 消融 `Ownership -borrow` 让 Router 接收图像值而不是 first-class future，再复制给 Model：p50 升至 80 ms，p100 到 3.2 秒。Figure 15(a) 右半专门放大 p95–p100，不能只看左图拥挤在一起的中位区域。此处说明的是数据路径与路由瓶颈，不是宣称 actor 本身让模型计算加快九倍。
 
-### 7.6 Figure 15(b–c)：worker failure 与 owner failure不能合并
+### 7.6 Figure 15(b–c)：worker failure 与 owner failure 不能合并
 
 视频实验为 60 条并发流，每流一台 m5.xlarge worker；另有 owner 节点，每台容纳四个 driver。输入 29 frames/s，移动平均半径 1 秒。Decode actor 有跨帧状态，但允许付出延迟重读早先帧，使任务可以重执行。
 
@@ -234,6 +395,37 @@ driver 提交 3000 个任务，共享一个 1 MB 参数，每个立即返回短�
 
 不同方案故障时点并不全部相同，图中不是严格同一故障事件下所有路径的单变量对比。checkpoint 是应用在 Ownership 之上实现的实验方案，没有填补任意 actor 状态自动恢复的缺口。
 
+<form class="rag-reel" id="owner-checkpoint" tabindex="-1" aria-labelledby="owner-checkpoint-title">
+<div class="rag-toolbar">
+<strong id="owner-checkpoint-title">“恢复快八倍”该拿哪两个数来除？</strong>
+<button type="reset" class="btn">全图</button>
+<div class="rag-controls">
+<div class="rag-initial"><button type="button" disabled>上一步</button><label class="rag-action rag-start"><input type="radio" name="seek" value="start" />播放</label><label><input type="radio" name="seek" value="hold-1" />下一步</label></div>
+<div class="rag-keys" style="--at:0s"><button type="button" disabled>上一步</button><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-1" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-1" />继续</label><label><input type="radio" name="seek" value="hold-2" />下一步</label></div>
+<div class="rag-keys" style="--at:5s"><label><input type="radio" name="seek" value="hold-1" />上一步</label><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-2" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-2" />继续</label><label><input type="radio" name="seek" value="hold-3" />下一步</label></div>
+<div class="rag-keys" style="--at:10s"><label><input type="radio" name="seek" value="hold-2" />上一步</label><label class="rag-action rag-again"><input type="radio" name="seek" value="again" />重播</label><label class="rag-action rag-repeat"><input type="radio" name="seek" value="repeat" />重播</label><button type="button" disabled>下一步</button></div>
+</div>
+</div>
+<div class="rag-frames">
+<div class="rag-overview">
+<figure class="diagram" id="owner-checkpoint-full" title="全图 · 只比同一种失败"><img src="assets/diagrams/owner-checkpoint.svg" width="456" height="406" alt="执行端失效约1.9秒，owner 失效约8.8秒，owner 失效加检查点约1.1秒。" /></figure>
+<p><strong>只比同一种失败</strong>图 15(c) 配套文字中的三项约数。第二、三行都是 owner 失败，区别在于应用是否持有已提交的检查点。</p>
+</div>
+<div class="rag-step" style="--at:0s">
+<figure class="diagram" id="owner-checkpoint-1" title="1 / 3　只丢执行端"><img src="assets/diagrams/owner-checkpoint-1.svg" width="456" height="406" alt="第一条蓝条表示1.9秒。" /></figure>
+<p><strong>只丢执行端</strong>视频工作负载里，保有控制状态的 owner 可以协调恢复，论文报告约 1.9 秒。</p>
+</div>
+<div class="rag-step" style="--at:5s">
+<figure class="diagram" id="owner-checkpoint-2" title="2 / 3　改丢 owner"><img src="assets/diagrams/owner-checkpoint-2.svg" width="456" height="406" alt="第二条橙条伸到8.8秒。" /></figure>
+<p><strong>改丢 owner</strong>不加应用检查点，恢复约 8.8 秒。需要重新建立更多工作，不能把它与第一行差额都算成检查点收益。</p>
+</div>
+<div class="rag-step" style="--at:10s">
+<figure class="diagram" id="owner-checkpoint-3" title="3 / 3　同样丢 owner，加应用检查点"><img src="assets/diagrams/owner-checkpoint-3.svg" width="456" height="406" alt="第三条绿条到1.1秒，后两行的约数之比为八。" /></figure>
+<p><strong>同样丢 owner，加应用检查点</strong>恢复约 1.1 秒，用 8.8 除以 1.1 约为八。依赖具体视频状态、提交时机和故障条件，不是通用加速比。</p>
+</div>
+</div>
+</form>
+
 ## 8. 附录 B：形式化检查到底覆盖了什么
 
 **PDF 第 16 页。**
@@ -244,17 +436,18 @@ driver 提交 3000 个任务，共享一个 1 MB 参数，每个立即返回短�
 - **Liveness：** 在模型的条件下任务最终执行、future 得到解析，Get 最终返回。
 - **No resource leakage：** 所有引用出作用域后，任务状态与值最终清理。
 
-页面中的递归定义可整理为：
+把 `LineageInScope(x)` 简记为 $L(x)$，`INLINE_VALUE` 表示内联值。页面中的递归定义可整理为：
 
 $$
-\operatorname{LineageInScope}(x)\ \triangleq\
-(x=\text{INLINE\_VALUE})\ \lor\
-\left(\forall a\in x.\mathrm{args}:\operatorname{LineageInScope}(a)\right).
+\begin{aligned}
+L(x)\ \triangleq\ & (x=\text{INLINE\_VALUE})\\
+&\lor\ (\forall a\in x.\mathrm{args}:\ L(a)).
+\end{aligned}
 $$
 
 其直觉是：内联值已经随持有者保存；否则依赖输入也必须递归具备安全的重建条件。这个抽象表达式不是把完整实现的所有判断都列完的可执行恢复算法，更不是证明外部副作用可重放。
 
-TLA+ Model Checker 检查至多 3 层递归远程调用、每函数至多创建 3 个 futures，共超过 4400 万个不同状态，并报告 safety/liveness 成立。**模型当时不包含 first-class futures 或 actors。** 因而不能用它替前面的复杂 borrowing/actor 情况背书，更不能称为现代 Ray 源码已获完整机器证明。本任务只阅读模型说明，没有下载或运行规格。
+TLA+ Model Checker 检查至多 3 层递归远程调用、每函数至多创建 3 个 futures，共超过 4400 万个不同状态，并报告 safety/liveness 成立。**模型当时不包含 first-class futures 或 actors。** 因而不能用它替前面的复杂 borrowing/actor 情况背书，更不能称为现代 Ray 源码已获完整机器证明。这里依据附录的模型说明，没有下载或运行规格。
 
 ## 9. 相关模型与论文自己的实现边界
 
@@ -284,7 +477,17 @@ TLA+ Model Checker 检查至多 3 层递归远程调用、每函数至多创建 
 
 其余 FAQ 说明了应用类别、actor 保温与批处理价值、lineage/持久日志的成本区别、非幂等副作用需应用协议、fate sharing 防止无限等待，以及分布式 tracing GC 面临失败与暂停成本。名字 Ray 没有特殊技术含义，是作者觉得合适的候选之一。
 
-FAQ 的部署安全模型描述为一个 Ray deployment 服务一个应用，通过专用机器、VM 或容器与其他部署隔离，并非内部多租户隔离机制。它是该课程回答的范围，不据此外推现代托管服务的完整安全设计。FAQ 关于 OpenAI、Anyscale 与外部 GC 综述的链接也未在本任务独立核验。
+FAQ 的部署安全模型描述为一个 Ray deployment 服务一个应用，通过专用机器、VM 或容器与其他部署隔离，并非内部多租户隔离机制。它是该课程回答的范围，不据此外推现代托管服务的完整安全设计。FAQ 关于 OpenAI、Anyscale 与外部 GC 综述的链接也未经独立核验。
+
+## 11. 读完能否自己还原图 10 和图 11？
+
+假设 A 把 x 的句柄借给 C，B 产生 x，W2 上存 primary，W3 上还有一份可用的 secondary。分别让 W2、W1 整机失效，能否每次都靠提升 W3 的副本恢复？
+
+<details><summary>用表中的 Locations 与 Owner 两列作答</summary>
+
+只丢 W2，若 W1 仍在，可以先尝试在 W3 固定现有副本，成功就不重跑 B。只丢 W1 则失去 owner，不是单纯少了一份值；即使 W2 和 W3 都保有 X，也不能靠数据副本接管旧表。论文选择回收失去 owner 的状态、使持有者共同失效，由存活上层重提 A。若这个上层恰是失败的根 driver，论文不再保证有更高一层替它恢复。
+
+</details>
 
 ## 引用与来源
 
@@ -292,4 +495,4 @@ FAQ 的部署安全模型描述为一个 Ray deployment 服务一个应用，通
 - 全文读取 1–16 页，包括摘要、§1–7、致谢、56 条文献、附录 A–B。实际看页：1（Figure 1–2 与代码）、3（Table 1/Figure 3）、4（Figure 4–5）、5（Figure 6）、6（Table 2/Figure 7）、7（Figure 8 及 RTT 表）、8（Figure 9/API）、9（Figure 10–11）、10（Figure 12）、11（Figure 13–14）、12（Figure 15）、16（Table 3/附录公式）。其余页全文文字已读，不冒称另做图像核验。
 - PDF、讲义复用 2026-11-08 抓取快照，分别保留原取得时间；服务器 Last-Modified 为 2026-01-27、2026-04-23，不代表论文发表年份或课堂录像日期。[讲义](https://pdos.csail.mit.edu/6.824/notes/l-ray.txt)内部题名 “6.5840 2026 Lecture 18: Ray”，223 行全文；[FAQ](https://pdos.csail.mit.edu/6.824/papers/ray-faq.txt) 105 行全文，2026-11-09 新抓取，Last-Modified 为 2026-04-22。无年份 URL 是动态入口，不能假定以后字节不变。
 - MIT 6.5840 Spring 2026 [课表 L18，2026-04-23，fk](https://pdos.csail.mit.edu/6.824/schedule.html)，指定三项书面材料，无视频链接；课程自有文字按[首页](https://pdos.csail.mit.edu/6.824/index.html)声明的 [CC BY 3.0 US](https://creativecommons.org/licenses/by/3.0/us/) 改写并校注。该许可不覆盖外部论文的全文翻译。
-- 本地获取 metadata、哈希和阅读/校注边界见 `sources/p9-ray/`；论文 artifact、现代 Ray 代码、FAQ 外链未读，未执行论文实验或课程实验。与 Spark 的比较依据已完成的 [L16 RDD 精读](#/c/mit-6.824-2021/lec/lec16?v=materials)，不是复用 Spark 阅读状态代替本论文阅读。
+- 分帧图为本站对图 8、图 9、附录 A 与应用实验的重绘和推演；论文 artifact、现代 Ray 代码、FAQ 外链未读，未执行论文实验或课程实验。另可对照 [L16 RDD 精读](#/c/mit-6.824-2021/lec/lec16?v=materials)中的分区重算。

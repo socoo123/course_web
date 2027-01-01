@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 456 406" width="456" height="406" role="img" aria-labelledby="name detail">
+<title id="name">全图 · 用上界选，用下界验</title><desc id="detail">依次出现区间 100 到 110、110 到 113、111 到 115；最后一次才严格超过 110。</desc>
+<rect width="456" height="406" fill="#ffffff"/>
+<g font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',sans-serif" style="font-variant-numeric:tabular-nums">
+<text x="18" y="33.48" font-size="22" font-weight="680" fill="#172f47" text-anchor="start">同一把尺，三次查询</text>
+<text x="438" y="31.78" font-size="17" font-weight="550" fill="#4c6379" text-anchor="end">课堂简化规则</text>
+<path d="M18 49L438 49" fill="none" stroke="#c8d6e3" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M290 73L290 118" fill="none" stroke="#5943a3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 4"/>
+<path d="M290 147L290 212" fill="none" stroke="#5943a3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 4"/>
+<path d="M290 241L290 316" fill="none" stroke="#5943a3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 4"/>
+<path d="M40 108L290 108" fill="none" stroke="#245794" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="40" cy="108" r="6" fill="#245794" stroke="none" stroke-width="1.5"/>
+<circle cx="290" cy="108" r="6" fill="#245794" stroke="none" stroke-width="1.5"/>
+<text x="40" y="138.12" font-size="18" font-weight="600" fill="#245794" text-anchor="middle">100</text>
+<text x="290" y="138.12" font-size="18" font-weight="600" fill="#245794" text-anchor="middle">110</text>
+<text x="32" y="84.12" font-size="18" font-weight="630" fill="#245794" text-anchor="start">选上界，s = 110</text>
+<path d="M290 202L365 202" fill="none" stroke="#ad3133" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="290" cy="202" r="6" fill="#ad3133" stroke="none" stroke-width="1.5"/>
+<circle cx="365" cy="202" r="6" fill="#ad3133" stroke="none" stroke-width="1.5"/>
+<text x="290" y="232.12" font-size="18" font-weight="600" fill="#ad3133" text-anchor="middle">110</text>
+<text x="365" y="232.12" font-size="18" font-weight="600" fill="#ad3133" text-anchor="middle">113</text>
+<text x="32" y="178.12" font-size="18" font-weight="630" fill="#ad3133" text-anchor="start">下界碰到 s，仍要等</text>
+<path d="M315 296L415 296" fill="none" stroke="#067264" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="315" cy="296" r="6" fill="#067264" stroke="none" stroke-width="1.5"/>
+<circle cx="415" cy="296" r="6" fill="#067264" stroke="none" stroke-width="1.5"/>
+<text x="315" y="326.12" font-size="18" font-weight="600" fill="#067264" text-anchor="middle">111</text>
+<text x="415" y="326.12" font-size="18" font-weight="600" fill="#067264" text-anchor="middle">115</text>
+<text x="32" y="272.12" font-size="18" font-weight="630" fill="#067264" text-anchor="start">下界越过 s，可以放行</text>
+<rect x="16" y="348" width="424" height="45" rx="7" fill="#def5ec" stroke="#067264" stroke-width="1.5"/>
+<text x="228" y="377.3" font-size="20" font-weight="650" fill="#067264" text-anchor="middle">earliest = 111 &gt; 110</text>
+</g>
+</svg>

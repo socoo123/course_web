@@ -1,10 +1,37 @@
 ---
 source: On-demand Container Loading in AWS Lambda · USENIX ATC 2023；Marc Brooker 2026 L17 幻灯片
-license: 论文未确认公开全文翻译许可；幻灯片标注 AWS All rights reserved；本文为自主精读与评析
-status: 论文 15 页、幻灯片 57 页均全文顺序阅读，图表公式代码实际查看；参数与测量差异显式保留，不代表当前产品审计
+license: 2026 课件原页归 AWS，保留所有权利。论文归原作者。中文译注、精读、算例与演示图为本站整理。
+status: 先读 ATC 2023 论文，再逐页对照课表所列 57 页课件，含提问页之后的附页。数值按来源分列，非 AWS 实测。
 ---
 
 # Lambda 书面资料精读：实现边界、生命周期与性能证据
+
+<style>
+.reading .katex-display {max-width:100%; overflow-x:auto; padding-block:.2em}
+.reading .katex-display > .katex {width:max-content; min-width:100%}
+main > .max-w-prose:has(.rag-ppt) {max-width:54rem}
+.reading .rag-ppt {border:0; border-radius:0; background:none; color:rgb(var(--ink-2))}
+.rag-ppt .slide-copy {padding:0; font-size:.9em; line-height:1.75}
+.rag-pair header {line-height:1.45; color:rgb(var(--ink)); overflow-wrap:anywhere}
+.rag-pair header > div {display:flex; align-items:center; flex-wrap:wrap; gap:0 .9rem; min-height:2.5rem; font-size:14px; color:rgb(var(--ink-2))}
+.reading .rag-pair .study-figure {margin:0}
+.reading .rag-pair .figure-open img {width:100%; height:auto; max-height:none; border:1px solid rgb(var(--line)); border-radius:6px}
+.rag-pair .figure-open:focus-visible {outline:2px solid rgb(var(--course)); outline-offset:3px}
+.rag-pair .figure-canvas {min-height:min(92dvh, 42rem)}
+.rag-pair .figure-canvas [aria-live="polite"] {max-height:min(18dvh, 10rem); overflow-y:auto; overscroll-behavior:contain}
+.rag-pair .figure-open > span, .rag-pair header:has(.figure-open) > span {display:none}
+.rag-pair header:has(.figure-open) > div::after {content:"点图放大"; margin-left:auto; color:rgb(var(--course))}
+.reading .rag-pair > div,
+.reading .rag-ppt .slide-copy > :not(.rag-pair) {margin-block:0; padding:.45em 1em; border-inline-start:3px solid rgb(var(--course) / .6); background:rgb(var(--course) / .05)}
+.reading .rag-pair > div {padding-top:.75em}
+.reading .rag-pair h4 {color:rgb(var(--ink)); font-size:1.04em; text-wrap:pretty}
+.reading .rag-pair :is(p,ul):last-child {margin-bottom:0}
+.reading .rag-ppt .text-sm {line-height:1.7}
+.reading .rag-ppt, .reading .lecture-point {scroll-margin-top:4.5rem}
+.reading .lecture-point {display:block; height:0}
+</style>
+
+**同一块，论文要五份，课件却画六份。** 真要算所需空间，你会信哪一个？先分版本、再看比较基线。§1–8 的主线是 [ATC 2023 论文](https://pdos.csail.mit.edu/6.824/papers/atc23-brooker.pdf)；下半部独立收录 Marc Brooker 的 2026 课件。可直接翻到[封面 · 第 1 页](#/c/mit-6.824-2021/lec/update-lambda?v=materials&section=p01)、[带宽疑点 · 第 12 页](#/c/mit-6.824-2021/lec/update-lambda?v=materials&section=p12)、[缓存层次 · 第 25 页](#/c/mit-6.824-2021/lec/update-lambda?v=materials&section=p25)、[纠删码 · 第 37 页](#/c/mit-6.824-2021/lec/update-lambda?v=materials&section=p37)、[快照分叉 · 第 43 页](#/c/mit-6.824-2021/lec/update-lambda?v=materials&section=p43)或[访问权限 · 第 49 页](#/c/mit-6.824-2021/lec/update-lambda?v=materials&section=p49)。
 
 ## 1. 先把版本和计量单位放对位置
 
@@ -29,11 +56,101 @@ status: 论文 15 页、幻灯片 57 页均全文顺序阅读，图表公式代�
 论文引言把每秒 15,000 个新容器、每个 10 GiB 的完整搬运写成 150 Pb/s；幻灯片 p12 也给出 150 Pb/s。按文中这两个输入直接计算：
 
 $$
-15000\times10\ \mathrm{GiB/s}=150000\ \mathrm{GiB/s}
-\approx161\ \mathrm{TB/s}\approx1.29\ \mathrm{Pb/s}
+\begin{aligned}
+15{,}000\times10\ \mathrm{GiB/s}
+&=150{,}000\ \mathrm{GiB/s}\\
+&\approx161\ \mathrm{TB/s}\\
+&\approx1.29\ \mathrm{Pb/s}.
+\end{aligned}
 $$
 
 因此原文的 150 Pb/s 与这两个输入的普通单位换算不一致。材料未交代能产生该倍数的额外系数，本讲把它记为数值／单位疑点，不补造解释。**即使改正为约 1.29 Pb/s，逐环境完整搬运仍是很大的资源需求**，论证的方向成立，但不能照抄错误量级。
+
+<style>
+.rag-reel {margin:1.45em 0; padding:1.2em 0; border-block:1px solid rgb(var(--line)); scroll-margin-top:4.5rem; container-type:inline-size}
+.rag-toolbar {display:flex; align-items:center; flex-wrap:wrap; gap:.65rem; margin-bottom:1rem}
+.rag-toolbar strong {flex:1 1 12rem; text-wrap:balance}
+.rag-toolbar button[type=reset] {min-height:44px}
+.rag-controls,.rag-frames {display:grid; min-width:0}
+.rag-reel .figure-open:focus-visible {outline:2px solid rgb(var(--course)); outline-offset:4px}
+.rag-frames .study-figure > button > span {font-size:13px; line-height:1.5}
+.rag-frames .study-figure > button > span > span:first-child {overflow-wrap:anywhere}
+.rag-reel .rag-frames p {line-height:1.8; text-wrap:pretty}
+.rag-reel .rag-frames figure img {border-radius:10px}
+.rag-frames > div > p {align-self:center}
+.rag-controls > div,.rag-frames > div {grid-area:1/1; display:grid; align-items:center; min-width:0}
+.rag-controls > div {grid-template-columns:repeat(3,1fr); gap:.4rem}
+.rag-controls :is(label,button) {display:grid; place-items:center; position:relative; min-width:4.5rem; min-height:2.75rem; border:1px solid rgb(var(--line-strong)); border-radius:7px; font-size:14px; color:rgb(var(--ink)); font-weight:500}
+.rag-controls label:hover {background:rgb(var(--surface-2))}
+.rag-controls label.rag-action {background:rgb(var(--ink)); color:rgb(var(--bg)); border-color:transparent; font-weight:600}
+.rag-controls label.rag-action:hover {opacity:.88}
+.rag-controls button:disabled {opacity:.45}
+.rag-controls input {position:absolute; inset:0; width:100%; height:100%; margin:0; opacity:0; cursor:pointer}
+.rag-controls label:has(:focus-visible) {outline:2px solid rgb(var(--course)); outline-offset:2px}
+.rag-frames > div {grid-template-columns:54% minmax(0,1fr); gap:1.5rem}
+.reading .rag-frames .study-figure {margin:0}
+.reading .rag-frames .figure-open img {background:none; border:0}
+.rag-frames p strong {display:block; margin-bottom:.55em}
+@container (max-width:31rem) {
+.rag-controls {width:100%}
+.rag-frames > div {grid-template-columns:minmax(0,1fr); gap:.5rem; align-content:start}
+.reading .rag-frames p {margin:.5em 0}
+}
+/* 步进与暂停都定格在指定帧。继续时从这一帧开始，控件、图和解说共用时钟。 */
+.rag-reel :is(.rag-step,.rag-keys),.rag-reel:has(:checked) :is(.rag-overview,.rag-initial) {visibility:hidden}
+.rag-reel:not(:has(:checked)) button[type=reset] {visibility:hidden}
+.rag-reel:has([value^=hold]:checked) .rag-pause,.rag-reel:not(:has([value^=hold]:checked)) .rag-resume,
+.rag-reel:has([value=again]:checked) .rag-again,.rag-reel:not(:has([value=again]:checked)) .rag-repeat {display:none}
+@keyframes rag-run {from,to {visibility:visible}}
+@keyframes rag-again {from,to {visibility:visible}}
+@keyframes rag-still {from,to {visibility:visible}}
+.rag-reel:has([value=again]:checked) {--take:rag-again}
+.rag-reel:has([value^=hold]:checked) {--take:rag-still; --state:paused}
+.rag-reel:has([value$="-2"]:checked) {--from:5s}
+.rag-reel:has([value$="-3"]:checked) {--from:10s}
+.rag-reel:has([value$="-4"]:checked) {--from:15s}
+.rag-reel:has([value$="-5"]:checked) {--from:20s}
+.rag-reel:has([value$="-6"]:checked) {--from:25s}
+.rag-reel:has(:checked) :is(.rag-step,.rag-keys) {animation:var(--take,rag-run) 5s step-end calc(var(--at) - var(--from,0s)) var(--state,running)}
+.rag-reel:has(:checked) :is(.rag-step,.rag-keys):last-child {animation-fill-mode:forwards}
+.rag-reel:has(dialog[open]) :is(.rag-step,.rag-keys) {animation-play-state:paused}
+@media (prefers-reduced-motion:no-preference) {
+.rag-reel:has([value=start]:checked,[value^=run]:checked,[value=again]:checked,[value=repeat]:checked) .rag-frames .rag-step .figure-open img {animation:mit-read-frame 280ms cubic-bezier(.19,1,.22,1) calc(var(--at) - var(--from,0s)) both}
+@keyframes mit-read-frame {from {clip-path:inset(0 0 3% 0);opacity:.75} to {clip-path:inset(0);opacity:1}}
+}
+@media (prefers-reduced-motion:reduce) {.rag-reel .btn {transition:none}}
+</style>
+
+<form class="rag-reel" id="lambda-units" tabindex="-1" aria-labelledby="lambda-units-title">
+<div class="rag-toolbar">
+<strong id="lambda-units-title">第 12 页把什么量写成了 150 Pb/s？</strong>
+<button type="reset" class="btn">全图</button>
+<div class="rag-controls">
+<div class="rag-initial"><button type="button" disabled>上一步</button><label class="rag-action rag-start"><input type="radio" name="seek" value="start" />播放</label><label><input type="radio" name="seek" value="hold-1" />下一步</label></div>
+<div class="rag-keys" style="--at:0s"><button type="button" disabled>上一步</button><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-1" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-1" />继续</label><label><input type="radio" name="seek" value="hold-2" />下一步</label></div>
+<div class="rag-keys" style="--at:5s"><label><input type="radio" name="seek" value="hold-1" />上一步</label><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-2" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-2" />继续</label><label><input type="radio" name="seek" value="hold-3" />下一步</label></div>
+<div class="rag-keys" style="--at:10s"><label><input type="radio" name="seek" value="hold-2" />上一步</label><label class="rag-action rag-again"><input type="radio" name="seek" value="again" />重播</label><label class="rag-action rag-repeat"><input type="radio" name="seek" value="repeat" />重播</label><button type="button" disabled>下一步</button></div>
+</div>
+</div>
+<div class="rag-frames">
+<div class="rag-overview">
+<figure class="diagram" id="lambda-units-full" title="全图 · 逐级换单位"><img src="assets/diagrams/lambda-units.svg" width="456" height="406" alt="每秒十五万 GiB 依次换成字节和比特，约一点二九 Pb/s" /></figure>
+<p><strong>逐级换单位</strong>上游给出单个镜像大小和创建速率。按正文的 GiB，不加其他开销，只计算完整搬运的有效载荷。</p>
+</div>
+<div class="rag-step" style="--at:0s">
+<figure class="diagram" id="lambda-units-1" title="1 / 3　先消去个数"><img src="assets/diagrams/lambda-units-1.svg" width="456" height="406" alt="创建速率乘镜像大小，单位剩 GiB 每秒" /></figure>
+<p><strong>先消去个数</strong>每秒 15,000 个环境，各 10 GiB，得到每秒 150,000 GiB。这一步没有出现比特。</p>
+</div>
+<div class="rag-step" style="--at:5s">
+<figure class="diagram" id="lambda-units-2" title="2 / 3　还原字节"><img src="assets/diagrams/lambda-units-2.svg" width="456" height="406" alt="中间结果为每秒一百六十一万亿字节左右" /></figure>
+<p><strong>还原字节</strong>每 GiB 是 2 的 30 次方个字节。算出的约 161 万亿字节每秒按十进制写成 161 TB/s。</p>
+</div>
+<div class="rag-step" style="--at:10s">
+<figure class="diagram" id="lambda-units-3" title="3 / 3　再换比特"><img src="assets/diagrams/lambda-units-3.svg" width="456" height="406" alt="结果约为每秒一点二九千万亿比特，标注与原值不合" /></figure>
+<p><strong>再换比特</strong>每字节 8 比特，而 Pb 的 P 表示十的十五次方。改成 10 GB 只会变为 1.20 Pb/s，也不是 150。</p>
+</div>
+</div>
+</form>
 
 “低至 50 ms”“每秒最多 15,000 个新容器”等同样是论文背景描述，不是本次测量或今日账户的可获得配额。论文给 manifest 大小举的 16 GiB 镜像例子，也不能被当作“把前文 10 GiB 的产品上限更新为 16 GiB”。
 
@@ -69,26 +186,13 @@ $$
 
 ## 3. 安全去重：命名、加密与清单各负什么责任
 
-### 3.1 为什么密文还要稳定
+### 3.1 两个发布者怎样认出同一块
 
-去重依赖稳定名称：两次独立展平若产生同一个块，应当无需中央协调就能复用它。论文 §3.1 的处理顺序可以自主概括为：
+两个展平器彼此不交谈，若要把重复内容存为同一对象，它们仍须在相同去重域内生成相同的存储表示和名称。论文 §3.1 先形成块的确定性存储表示，再用密文内容标识命名；清单记录偏移、对应密钥和校验信息。上传时仅在该名称尚不存在时写入。于是两个发布者可以各自算出名字，不必为每个块向一个中央目录申请编号。
 
-1. 对明文 chunk 计算 SHA-256，并在密钥派生中混入 §3.3 所述元数据 / salt。
-2. 使用由内容确定性派生的密钥，以 AES-CTR 加密 chunk，采用全零 IV。
-3. 以密文哈希的函数构造存储名称。
-4. 把块偏移、对应密钥、哈希等写入 manifest。
-5. 对 manifest 的密钥表加密，并认证整个 manifest。
-6. 使用“该名称尚不存在才上传”的操作写到 S3。
+### 3.2 课件简图和实现描述要分开
 
-这样不同展平进程不需要先向中央“去重目录”请求分配身份。内容命名与条件上传就能使相同表示汇合。
-
-这里不提供可以直接照搬的密码实现伪代码：论文没有穷尽 salt 编码、域分离、元数据格式、密钥撤销等实现细节；它给出的体系需要按其安全假设整体理解。
-
-### 3.2 全零 IV 为什么不是一般建议
-
-CTR 模式下，同一密钥与 IV 被用于不同明文通常会产生严重问题。论文的理由是：密钥由明文内容派生，在 SHA-256 抗碰撞假设下，一个密钥—IV 对只对应一个明文块；相同内容重新出现则得到相同密文，这正是去重需要的性质。
-
-这里的推导是“**内容派生密钥的特殊约束 → 固定 IV 不导致同一流用于不同块**”，不是“固定 IV 通常安全”。若把每客户固定密钥与全零 IV 配在一起加密不同块，就不再满足这个前提。
+论文的数据块写的是 AES-CTR，客户清单的密钥表则写 AES-GCM。[课件的块表示 · 第 52 页](#/c/mit-6.824-2021/lec/update-lambda?v=materials&section=p52)用的是 GCM 标记。原文把固定 IV 的描述限定在其特定的内容相关密钥约束里；这不是一般用法建议。分布式机制只依赖一个明确的接口：在同一去重域内可重复得到一致表示，跨域则可以故意分开。本页不推测生产变更，也不把简式扩写成密码实现。
 
 ### 3.3 manifest 并非全部加密成黑盒
 
@@ -100,13 +204,9 @@ CTR 模式下，同一密钥与 IV 被用于不同明文通常会产生严重问
 
 这个选择同时满足两个目标：回收过程能判断可达对象；回收进程不因此拥有所有客户明文的访问能力。论文说一个 16 GiB 镜像的二进制 manifest 小于 3 MiB，约 0.02% 开销，是元数据规模示例而非支持上限声明。
 
-### 3.4 内容身份需要抵抗知道密钥的上传者
+### 3.4 缓存按什么认出一块，worker 又凭什么接收它？
 
-论文脚注指出，不能简单把一般 AEAD 标签当成需要抗碰撞的块身份：系统中的对手可能知道所处理数据的密钥，而“未知密钥时难以伪造认证标签”与“已知密钥时仍难构造身份碰撞”不是同一安全性质。
-
-因此 chunk 的内容身份仍使用 SHA-256 体系；worker 根据受认证 manifest 中的信息检查下载的块，拒绝修改过的数据。缓存本身无须因持有密文就被授予客户解密能力。
-
-2026 幻灯片 p50–54 先讨论明文名称，再讨论密文名称，最后提出“为何不用 GCM tag”的书面问题。上面的解释来自论文 §3.1 脚注，不是虚构教师在现场给出的答复。p52 的 AES-GCM chunk 公式与论文 AES-CTR 描述的差异仍保留，不能据此宣布论文过时或已经实现了某项迁移。
+[标签问题 · 第 54 页](#/c/mit-6.824-2021/lec/update-lambda?v=materials&section=p54)只提出问题。按论文 §3.1 的脚注，跨写入者辨认对象的内容身份与验证一条认证记录是不同的接口要求，不能直接互换。缓存可按名称返回密文，worker 还要按已认证清单核对内容；拒绝损坏块是维护完整性，并没有生成可用的替代块。
 
 ### 3.5 最小权限与可检测损坏
 
@@ -160,6 +260,42 @@ $$
 **反例**：只复制 manifest，认为底层内容哈希相同、可以继续引用 R1 的块。删除 R1 后，R2 的元数据仍完整，却无法读取内容；这正是闭包不变量要排除的情况。
 
 论文没有公开完整并发迁移协议，所以这个不变量是理解正确性的骨架，不是本讲已经验证过实现的证明。
+
+<form class="rag-reel" id="lambda-roots" tabindex="-1" aria-labelledby="lambda-roots-title">
+<div class="rag-toolbar">
+<strong id="lambda-roots-title">新一代有清单就可以删掉旧一代吗？</strong>
+<button type="reset" class="btn">全图</button>
+<div class="rag-controls">
+<div class="rag-initial"><button type="button" disabled>上一步</button><label class="rag-action rag-start"><input type="radio" name="seek" value="start" />播放</label><label><input type="radio" name="seek" value="hold-1" />下一步</label></div>
+<div class="rag-keys" style="--at:0s"><button type="button" disabled>上一步</button><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-1" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-1" />继续</label><label><input type="radio" name="seek" value="hold-2" />下一步</label></div>
+<div class="rag-keys" style="--at:5s"><label><input type="radio" name="seek" value="hold-1" />上一步</label><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-2" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-2" />继续</label><label><input type="radio" name="seek" value="hold-3" />下一步</label></div>
+<div class="rag-keys" style="--at:10s"><label><input type="radio" name="seek" value="hold-2" />上一步</label><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-3" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-3" />继续</label><label><input type="radio" name="seek" value="hold-4" />下一步</label></div>
+<div class="rag-keys" style="--at:15s"><label><input type="radio" name="seek" value="hold-3" />上一步</label><label class="rag-action rag-again"><input type="radio" name="seek" value="again" />重播</label><label class="rag-action rag-repeat"><input type="radio" name="seek" value="repeat" />重播</label><button type="button" disabled>下一步</button></div>
+</div>
+</div>
+<div class="rag-frames">
+<div class="rag-overview">
+<figure class="diagram" id="lambda-roots-full" title="全图 · 先保闭包，再考虑删除"><img src="assets/diagrams/lambda-roots.svg" width="456" height="406" alt="R1 和 R2 内的 M 都各自指向 A、B，旧代处于访问报警期" /></figure>
+<p><strong>先保闭包，再考虑删除</strong>M 指向 A 和 B。新代也有一组完整依赖后，旧代先进入可读且会报警的观察期，不是复制清单就结束。</p>
+</div>
+<div class="rag-step" style="--at:0s">
+<figure class="diagram" id="lambda-roots-1" title="1 / 4　原来只有一代"><img src="assets/diagrams/lambda-roots-1.svg" width="456" height="406" alt="旧代含清单和两个依赖，新代尚未启用" /></figure>
+<p><strong>原来只有一代</strong>在 R1，顺着 M 的两个引用都能在本代取到内容。</p>
+</div>
+<div class="rag-step" style="--at:5s">
+<figure class="diagram" id="lambda-roots-2" title="2 / 4　新代接收写入"><img src="assets/diagrams/lambda-roots-2.svg" width="456" height="406" alt="新代已经读写，但尚未接手 M" /></figure>
+<p><strong>新代接收写入</strong>R1 只读，新发布转向 R2。仍在用的旧清单必须迁出，仅复制地址会留下跨代依赖。</p>
+</div>
+<div class="rag-step" style="--at:10s">
+<figure class="diagram" id="lambda-roots-3" title="3 / 4　成组迁移"><img src="assets/diagrams/lambda-roots-3.svg" width="456" height="406" alt="新代获得自己的完整三节点依赖图" /></figure>
+<p><strong>成组迁移</strong>逻辑上 M 与依赖一起迁移，R2 的块表示属于新域。这里不规定并发复制和发布的具体实现步骤。</p>
+</div>
+<div class="rag-step" style="--at:15s">
+<figure class="diagram" id="lambda-roots-4" title="4 / 4　观察旧访问"><img src="assets/diagrams/lambda-roots-4.svg" width="456" height="406" alt="旧代上出现访问报警，右侧独立保有依赖" /></figure>
+<p><strong>观察旧访问</strong>进入 expired 后，读 R1 会触发报警并暂停删除；若依赖从未被访问，安静并不能证明它已经消失。</p>
+</div>
+</div>
+</form>
 
 ### 4.4 expired 是观察窗口，不是证明器
 
@@ -235,12 +371,45 @@ p30 照片说明中的 1977 是照片／人物文字的一部分，不应当作 
 用统一窗口、统一请求集合时可以写：
 
 $$
-P(L1)=h_1,\qquad
-P(L2)=(1-h_1)h_2,\qquad
-P(S3)=(1-h_1)(1-h_2)
+\begin{aligned}
+P(L1)&=h_1,\\
+P(L2)&=(1-h_1)h_2,\\
+P(S3)&=(1-h_1)(1-h_2).
+\end{aligned}
 $$
 
 但这里不能强行把来自不同分布的中位数代入后要求等于图 7 的中位数；中位数不具备这种乘法交换性质，观察范围也未必相同。guest page-cache 命中不在这三层 chunk 请求分母内。
+
+<form class="rag-reel" id="lambda-hits" tabindex="-1" aria-labelledby="lambda-hits-title">
+<div class="rag-toolbar">
+<strong id="lambda-hits-title">99.909% 与 32.97% 可以同时描述 L2 吗？</strong>
+<button type="reset" class="btn">全图</button>
+<div class="rag-controls">
+<div class="rag-initial"><button type="button" disabled>上一步</button><label class="rag-action rag-start"><input type="radio" name="seek" value="start" />播放</label><label><input type="radio" name="seek" value="hold-1" />下一步</label></div>
+<div class="rag-keys" style="--at:0s"><button type="button" disabled>上一步</button><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-1" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-1" />继续</label><label><input type="radio" name="seek" value="hold-2" />下一步</label></div>
+<div class="rag-keys" style="--at:5s"><label><input type="radio" name="seek" value="hold-1" />上一步</label><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-2" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-2" />继续</label><label><input type="radio" name="seek" value="hold-3" />下一步</label></div>
+<div class="rag-keys" style="--at:10s"><label><input type="radio" name="seek" value="hold-2" />上一步</label><label class="rag-action rag-again"><input type="radio" name="seek" value="again" />重播</label><label class="rag-action rag-repeat"><input type="radio" name="seek" value="repeat" />重播</label><button type="button" disabled>下一步</button></div>
+</div>
+</div>
+<div class="rag-frames">
+<div class="rag-overview">
+<figure class="diagram" id="lambda-hits-full" title="全图 · 一个分子，两种分母"><img src="assets/diagrams/lambda-hits.svg" width="456" height="406" alt="一万次中本机六千七百，区内三千二百九十七，回源三次" /></figure>
+<p><strong>一个分子，两种分母</strong>都是 3,297 次；分母取到站数或全体请求数，答案自然不同。方框用于分组，面积不表示精确占比。</p>
+</div>
+<div class="rag-step" style="--at:0s">
+<figure class="diagram" id="lambda-hits-1" title="1 / 3　先扣本机命中"><img src="assets/diagrams/lambda-hits-1.svg" width="456" height="406" alt="一万被分成本机命中六千七百和余下三千三百" /></figure>
+<p><strong>先扣本机命中</strong>本机处理 6,700 次，只有剩余 3,300 次进入区内缓存。起点不含客体页缓存已经接住的读。</p>
+</div>
+<div class="rag-step" style="--at:5s">
+<figure class="diagram" id="lambda-hits-2" title="2 / 3　再拆抵达 L2 的请求"><img src="assets/diagrams/lambda-hits-2.svg" width="456" height="406" alt="三千三百中命中三千二百九十七，另三次回源" /></figure>
+<p><strong>再拆抵达 L2 的请求</strong>假设其中 3,297 次由 L2 处理，3 次到 S3。整个窗口的三组服务次数加起来仍为一万。</p>
+</div>
+<div class="rag-step" style="--at:10s">
+<figure class="diagram" id="lambda-hits-3" title="3 / 3　换分母"><img src="assets/diagrams/lambda-hits-3.svg" width="456" height="406" alt="用相同的命中数分别除以三千三百和一万" /></figure>
+<p><strong>换分母</strong>L2 条件命中率约 99.909%，对所有请求的贡献却为 32.97%。不同窗口的中位数不能照这个例子硬乘。</p>
+</div>
+</div>
+</form>
 
 ### 6.3 延迟表必须带测量位置
 
@@ -324,11 +493,833 @@ FUSE 则出现了具体瓶颈。一次新 chunk 读取在应用、guest kernel�
 
 论文最后把容器视为“大尺度静态链接”：客户想原子地携带完整依赖闭包，而不是特别需要所有容器层细节。这引出轻量依赖封装、缓存动态稳定性、MicroVM 与操作系统协作三个研究方向。理解这个定位有助于看出：系统复杂度并非为“下载文件”凭空增加，而是为了兼顾通用封装、低延迟、多租户与高规模故障。
 
+## 课件对读 · 2026 L17 从容器到 SnapStart
+
+下列是 [MIT 课表所链的 PDF](https://pdos.csail.mit.edu/6.824/notes/mbrooker_cs_slides_2026.pdf)，不是论文第 1–57 页，也不是录像。图下页码可打开官网对应物理页，点图可放大看坐标和页脚。第 46 页是提问分隔，之后仍有 11 页书面附图。旁注将图上文字与论文对照、编者例算分开。
+
+### 1–9 · 一个极短的处理函数，把哪些事交给了平台？
+
+<section class="lecture-slide rag-ppt" id="p01" aria-labelledby="p01-title" tabindex="-1">
+<div class="slide-copy">
+<div class="rag-pair">
+<header>
+<figure class="diagram" id="p01-original" title="2026 课件 · 第 1 页 · 只追两条启动路径"><img src="assets/slides/mit-update-lambda-p01.webp" width="1920" height="1484" alt="2026 课件 · 第 1 页：AWS Lambda 封面，副标题并列容器加载和 SnapStart" /></figure>
+<div><a href="https://pdos.csail.mit.edu/6.824/notes/mbrooker_cs_slides_2026.pdf#page=1" title="查看英文课件第 1 页（PDF，新标签页）">2026 课件 · 第 1 页</a></div></header>
+<div>
+<h4 id="p01-title">只追两条启动路径</h4>
+<p>Marc Brooker 把 AWS Lambda 的范围限定在容器加载和 SnapStart。先记下两个不同问题：新环境要从哪里取得第一个磁盘块？恢复时能否省去反复运行的初始化？</p>
+</div>
+</div>
+</div>
+</section>
+
+<section class="lecture-slide rag-ppt" id="p02" aria-labelledby="p02-title" tabindex="-1">
+<div class="slide-copy">
+<div class="rag-pair">
+<header>
+<figure class="diagram" id="p02-original" title="2026 课件 · 第 2 页 · 有事件才执行，资源由服务管理"><img src="assets/slides/mit-update-lambda-p02.webp" width="1920" height="1484" alt="2026 课件 · 第 2 页：一句定义将事件驱动执行和资源管理并列" /></figure>
+<div><a href="https://pdos.csail.mit.edu/6.824/notes/mbrooker_cs_slides_2026.pdf#page=2" title="查看英文课件第 2 页（PDF，新标签页）">2026 课件 · 第 2 页</a></div></header>
+<div>
+<h4 id="p02-title">有事件才执行，资源由服务管理</h4>
+<p>定义有两个动词：运行用户代码、自动管理计算资源。用户提供处理逻辑，平台得决定容量、放置和复用。接口里没出现主机名，主机的成本并没有消失。</p>
+</div>
+</div>
+</div>
+</section>
+
+<section class="lecture-slide rag-ppt" id="p03" aria-labelledby="p03-title" tabindex="-1">
+<div class="slide-copy">
+<div class="rag-pair">
+<header>
+<figure class="diagram" id="p03-original" title="2026 课件 · 第 3 页 · 读一遍最短的请求路径"><img src="assets/slides/mit-update-lambda-p03.webp" width="1920" height="1484" alt="2026 课件 · 第 3 页：Python 处理函数返回 statusCode 和带课程号的 body" /></figure>
+<div><a href="https://pdos.csail.mit.edu/6.824/notes/mbrooker_cs_slides_2026.pdf#page=3" title="查看英文课件第 3 页（PDF，新标签页）">2026 课件 · 第 3 页</a></div></header>
+<div>
+<h4 id="p03-title">读一遍最短的请求路径</h4>
+<p>示例导入 json，入口接收 event 和 context，返回状态码 200 与序列化的 Hello 6.5840。即使不使用两个参数，解释器、库和执行环境也得先可用。</p>
+</div>
+</div>
+</div>
+</section>
+
+<section class="lecture-slide rag-ppt" id="p04" aria-labelledby="p04-title" tabindex="-1">
+<div class="slide-copy">
+<div class="rag-pair">
+<header>
+<figure class="diagram" id="p04-original" title="2026 课件 · 第 4 页 · 为什么要把资源管理集中起来？"><img src="assets/slides/mit-update-lambda-p04.webp" width="1920" height="1484" alt="2026 课件 · 第 4 页：规模容错、利用率、多租户、云端连接与数据位置四项动机" /></figure>
+<div><a href="https://pdos.csail.mit.edu/6.824/notes/mbrooker_cs_slides_2026.pdf#page=4" title="查看英文课件第 4 页（PDF，新标签页）">2026 课件 · 第 4 页</a></div></header>
+<div>
+<h4 id="p04-title">为什么要把资源管理集中起来？</h4>
+<p>大规模且容错的系统不好建，硬件利用率也难提高。多租户可共享容量，事件代码还可串接云服务。末行「让代码靠近数据会更高效吗」是提问，得连同移动代码和创建环境的代价一起算。</p>
+</div>
+</div>
+</div>
+</section>
+
+<section class="lecture-slide rag-ppt" id="p05" aria-labelledby="p05-title" tabindex="-1">
+<div class="slide-copy">
+<div class="rag-pair">
+<header>
+<figure class="diagram" id="p05-original" title="2026 课件 · 第 5 页 · 请求进入前端，容量归谁管？"><img src="assets/slides/mit-update-lambda-p05.webp" width="1920" height="1484" alt="2026 课件 · 第 5 页：前端、容量管理者、函数元数据和底部多台 worker 的连线" /></figure>
+<div><a href="https://pdos.csail.mit.edu/6.824/notes/mbrooker_cs_slides_2026.pdf#page=5" title="查看英文课件第 5 页（PDF，新标签页）">2026 课件 · 第 5 页</a></div></header>
+<div>
+<h4 id="p05-title">请求进入前端，容量归谁管？</h4>
+<p>顶端 Frontend 一侧联系 Worker Manager，一侧取函数元数据，粗线通往 Workers。按论文图 1 读，管理者帮助找到可用位置，实际调用可以由前端交给被选中的 worker，并非数据都经管理者转发。</p>
+</div>
+</div>
+</div>
+</section>
+
+<section class="lecture-slide rag-ppt" id="p06" aria-labelledby="p06-title" tabindex="-1">
+<div class="slide-copy">
+<div class="rag-pair">
+<header>
+<figure class="diagram" id="p06-original" title="2026 课件 · 第 6 页 · 放大一台 worker"><img src="assets/slides/mit-update-lambda-p06.webp" width="1920" height="1484" alt="2026 课件 · 第 6 页：管理与监控在左，MicroVM、内核及 Firecracker 在右" /></figure>
+<div><a href="https://pdos.csail.mit.edu/6.824/notes/mbrooker_cs_slides_2026.pdf#page=6" title="查看英文课件第 6 页（PDF，新标签页）">2026 课件 · 第 6 页</a></div></header>
+<div>
+<h4 id="p06-title">放大一台 worker</h4>
+<p>左侧有管理和监控，右侧虚线叠出多个 slot。一个 MicroVM 中，客户代码、Lambda 适配层和 Linux 内核一起运行；内核通过 virtio 与 Firecracker 交互。下一步要找的是可在不改应用时介入的边界。</p>
+</div>
+</div>
+</div>
+</section>
+
+<section class="lecture-slide rag-ppt" id="p07" aria-labelledby="p07-title" tabindex="-1">
+<div class="slide-copy">
+<div class="rag-pair">
+<header>
+<figure class="diagram" id="p07-original" title="2026 课件 · 第 7 页 · 同一段代码，再看一次"><img src="assets/slides/mit-update-lambda-p07.webp" width="1920" height="1484" alt="2026 课件 · 第 7 页：原样重现返回 Hello 6.5840 的处理函数" /></figure>
+<div><a href="https://pdos.csail.mit.edu/6.824/notes/mbrooker_cs_slides_2026.pdf#page=7" title="查看英文课件第 7 页（PDF，新标签页）">2026 课件 · 第 7 页</a></div></header>
+<div>
+<h4 id="p07-title">同一段代码，再看一次</h4>
+<p>与第 3 页的处理函数相同。现在反过来问：哪一行负责选机器、准备 Linux、安排隔离、加载依赖？一行也没有。它们都被移到了这个接口之下。</p>
+</div>
+</div>
+</div>
+</section>
+
+<section class="lecture-slide rag-ppt" id="p08" aria-labelledby="p08-title" tabindex="-1">
+<div class="slide-copy">
+<div class="rag-pair">
+<header>
+<figure class="diagram" id="p08-original" title="2026 课件 · 第 8 页 · 调用者希望简单、容易、快速"><img src="assets/slides/mit-update-lambda-p08.webp" width="1920" height="1484" alt="2026 课件 · 第 8 页：深色背景中央排列 simple、easy、fast" /></figure>
+<div><a href="https://pdos.csail.mit.edu/6.824/notes/mbrooker_cs_slides_2026.pdf#page=8" title="查看英文课件第 8 页（PDF，新标签页）">2026 课件 · 第 8 页</a></div></header>
+<div>
+<h4 id="p08-title">调用者希望简单、容易、快速</h4>
+<p>这三个词描述不同诉求：入口简短、部署不费事、事件抵达后少等待。前两项可以从处理函数想象出来，最后一项还需要定义计时范围和分布。</p>
+</div>
+</div>
+</div>
+</section>
+
+<section class="lecture-slide rag-ppt" id="p09" aria-labelledby="p09-title" tabindex="-1">
+<div class="slide-copy">
+<div class="rag-pair">
+<header>
+<figure class="diagram" id="p09-original" title="2026 课件 · 第 9 页 · 系统内部却复杂、繁琐、难做"><img src="assets/slides/mit-update-lambda-p09.webp" width="1920" height="1484" alt="2026 课件 · 第 9 页：中央三行改为 complex、complicated、difficult" /></figure>
+<div><a href="https://pdos.csail.mit.edu/6.824/notes/mbrooker_cs_slides_2026.pdf#page=9" title="查看英文课件第 9 页（PDF，新标签页）">2026 课件 · 第 9 页</a></div></header>
+<div>
+<h4 id="p09-title">系统内部却复杂、繁琐、难做</h4>
+<p>与上页的三个词对照。把主机、依赖和初始化细节藏起来，平台必须负责它们，尤其要在很多环境同时创建时做到。下面的包大小变化把矛盾具体化。</p>
+</div>
+</div>
+</div>
+</section>
+
+### 10–19 · 用户带来完整容器，平台只搬当前所需的块
+
+<section class="lecture-slide rag-ppt" id="p10" aria-labelledby="p10-title" tabindex="-1">
+<div class="slide-copy">
+<div class="rag-pair">
+<header>
+<figure class="diagram" id="p10-original" title="2026 课件 · 第 10 页 · 打包方式变化，先看三行表"><img src="assets/slides/mit-update-lambda-p10.webp" width="1920" height="1484" alt="2026 课件 · 第 10 页：Before 和 After 两栏对比大小、包格式及工具" /></figure>
+<div><a href="https://pdos.csail.mit.edu/6.824/notes/mbrooker_cs_slides_2026.pdf#page=10" title="查看英文课件第 10 页（PDF，新标签页）">2026 课件 · 第 10 页</a></div></header>
+<div>
+<h4 id="p10-title">打包方式变化，先看三行表</h4>
+<p>课件的前后对比是 250 MB 到 10 GB、代码或 zip 到容器镜像、专用工具到标准工具。它描述设计背景，不是今天各部署路径的配额表；这里原图用十进制单位写法。</p>
+</div>
+</div>
+</div>
+</section>
+
+<section class="lecture-slide rag-ppt" id="p11" aria-labelledby="p11-title" tabindex="-1">
+<div class="slide-copy">
+<div class="rag-pair">
+<header>
+<figure class="diagram" id="p11-original" title="2026 课件 · 第 11 页 · 再加一条约束：冷启动不能更慢"><img src="assets/slides/mit-update-lambda-p11.webp" width="1920" height="1484" alt="2026 课件 · 第 11 页：表格下新增 without slower cold starts 的黄色文字" /></figure>
+<div><a href="https://pdos.csail.mit.edu/6.824/notes/mbrooker_cs_slides_2026.pdf#page=11" title="查看英文课件第 11 页（PDF，新标签页）">2026 课件 · 第 11 页</a></div></header>
+<div>
+<h4 id="p11-title">再加一条约束：冷启动不能更慢</h4>
+<p>同一张表下多了黄色要求。若只是把下载上限改大，完整下载和解包会把代价转给第一次调用。设计目标是允许带上更多东西，却不必每次先搬完它们。</p>
+</div>
+</div>
+</div>
+</section>
+
+<section class="lecture-slide rag-ppt" id="p12" aria-labelledby="p12-title" tabindex="-1">
+<div class="slide-copy">
+<div class="rag-pair">
+<header>
+<figure class="diagram" id="p12-original" title="2026 课件 · 第 12 页 · 150 Pb/s 这笔账要重算"><img src="assets/slides/mit-update-lambda-p12.webp" width="1920" height="1484" alt="2026 课件 · 第 12 页：整页仅给出 150 Pb/s，未显示输入条件" /></figure>
+<div><a href="https://pdos.csail.mit.edu/6.824/notes/mbrooker_cs_slides_2026.pdf#page=12" title="查看英文课件第 12 页（PDF，新标签页）">2026 课件 · 第 12 页</a></div></header>
+<div>
+<h4 id="p12-title">150 Pb/s 这笔账要重算</h4>
+<p>原图只有一个数。按论文引言的每秒 15,000 个环境和每个 10 GiB，乘 2 的 30 次方再乘 8，约 1.29 Pb/s；若按表中 10 GB 则约 1.20 Pb/s。两者都得不出 150。保留疑点，不猜额外系数。</p>
+</div>
+</div>
+</div>
+</section>
+
+<section class="lecture-slide rag-ppt" id="p13" aria-labelledby="p13-title" tabindex="-1">
+<div class="slide-copy">
+<div class="rag-pair">
+<header>
+<figure class="diagram" id="p13-original" title="2026 课件 · 第 13 页 · 启动时只读 6.4%？先认清样本"><img src="assets/slides/mit-update-lambda-p13.webp" width="1920" height="1484" alt="2026 课件 · 第 13 页：上方写启动只需 6.4%，页底标明 Slacker 来源" /></figure>
+<div><a href="https://pdos.csail.mit.edu/6.824/notes/mbrooker_cs_slides_2026.pdf#page=13" title="查看英文课件第 13 页（PDF，新标签页）">2026 课件 · 第 13 页</a></div></header>
+<div>
+<h4 id="p13-title">启动时只读 6.4%？先认清样本</h4>
+<p>数字引自 Harter 等在 FAST 2016 的 Slacker 研究，指其观察到的启动所需比例。它提示「先用后取」有机会，不是 Lambda 生产函数的固定读量，更不是冷启动加速比。</p>
+</div>
+</div>
+</div>
+</section>
+
+<section class="lecture-slide rag-ppt" id="p14" aria-labelledby="p14-title" tabindex="-1">
+<div class="slide-copy">
+<div class="rag-pair">
+<header>
+<figure class="diagram" id="p14-original" title="2026 课件 · 第 14 页 · 独有块少，不等于缓存必命中"><img src="assets/slides/mit-update-lambda-p14.webp" width="1920" height="1484" alt="2026 课件 · 第 14 页：两条独有块占比累计曲线，以镜像大小分组" /></figure>
+<div><a href="https://pdos.csail.mit.edu/6.824/notes/mbrooker_cs_slides_2026.pdf#page=14" title="查看英文课件第 14 页（PDF，新标签页）">2026 课件 · 第 14 页</a></div></header>
+<div>
+<h4 id="p14-title">独有块少，不等于缓存必命中</h4>
+<p>横轴是独有 chunk 的百分比，纵向累计到给定比例的容器份额；蓝色为按大小分组的最高四分位，红色为其余。沿横轴某点向上读的是有多少容器的比例不超过它，不是访问概率。样本筛选见论文图 5。</p>
+</div>
+</div>
+</div>
+</section>
+
+<section class="lecture-slide rag-ppt" id="p15" aria-labelledby="p15-title" tabindex="-1">
+<div class="slide-copy">
+<div class="rag-pair">
+<header>
+<figure class="diagram" id="p15-original" title="2026 课件 · 第 15 页 · 组合两种不同的节省"><img src="assets/slides/mit-update-lambda-p15.webp" width="1920" height="1484" alt="2026 课件 · 第 15 页：单句目标并列按需加载与共同数据去重" /></figure>
+<div><a href="https://pdos.csail.mit.edu/6.824/notes/mbrooker_cs_slides_2026.pdf#page=15" title="查看英文课件第 15 页（PDF，新标签页）">2026 课件 · 第 15 页</a></div></header>
+<div>
+<h4 id="p15-title">组合两种不同的节省</h4>
+<p>目标是对应用透明地按需加载，并去掉共同数据的重复。前者利用「这次没读」，后者利用「别人也有」。一个从未被读的公共块与一个反复被读的私有块，对两者的贡献完全不同。</p>
+</div>
+</div>
+</div>
+</section>
+
+<section class="lecture-slide rag-ppt" id="p16" aria-labelledby="p16-title" tabindex="-1">
+<div class="slide-copy">
+<div class="rag-pair">
+<header>
+<figure class="diagram" id="p16-original" title="2026 课件 · 第 16 页 · 选一个不必改应用的接口"><img src="assets/slides/mit-update-lambda-p16.webp" width="1920" height="1484" alt="2026 课件 · 第 16 页：MicroVM 与 Firecracker 之间只有一条 virtio block 连线" /></figure>
+<div><a href="https://pdos.csail.mit.edu/6.824/notes/mbrooker_cs_slides_2026.pdf#page=16" title="查看英文课件第 16 页（PDF，新标签页）">2026 课件 · 第 16 页</a></div></header>
+<div>
+<h4 id="p16-title">选一个不必改应用的接口</h4>
+<p>从上到下是客户函数、MicroVM、virtio 块接口和 Firecracker。应用仍发出普通文件访问，下面看到的是对某个磁盘位置的读写。这里还没解释磁盘数据实际是否在本机。</p>
+</div>
+</div>
+</div>
+</section>
+
+<section class="lecture-slide rag-ppt" id="p17" aria-labelledby="p17-title" tabindex="-1">
+<div class="slide-copy">
+<div class="rag-pair">
+<header>
+<figure class="diagram" id="p17-original" title="2026 课件 · 第 17 页 · 在设备背后做按需加载"><img src="assets/slides/mit-update-lambda-p17.webp" width="1920" height="1484" alt="2026 课件 · 第 17 页：黄箭头指向虚拟块接口与 Firecracker 交界处" /></figure>
+<div><a href="https://pdos.csail.mit.edu/6.824/notes/mbrooker_cs_slides_2026.pdf#page=17" title="查看英文课件第 17 页（PDF，新标签页）">2026 课件 · 第 17 页</a></div></header>
+<div>
+<h4 id="p17-title">在设备背后做按需加载</h4>
+<p>新增黄箭头指向 Firecracker 这一端。把虚拟盘表现得像已就绪的本地盘，缺块时再补齐。这里能隐藏数据位置，不能改变读出来的字节或让网络延迟自动消失。</p>
+</div>
+</div>
+</div>
+</section>
+
+<section class="lecture-slide rag-ppt" id="p18" aria-labelledby="p18-title" tabindex="-1">
+<div class="slide-copy">
+<div class="rag-pair">
+<header>
+<figure class="diagram" id="p18-original" title="2026 课件 · 第 18 页 · 容器镜像本身不是一块磁盘"><img src="assets/slides/mit-update-lambda-p18.webp" width="1920" height="1484" alt="2026 课件 · 第 18 页：转折页指出容器镜像并非文件系统" /></figure>
+<div><a href="https://pdos.csail.mit.edu/6.824/notes/mbrooker_cs_slides_2026.pdf#page=18" title="查看英文课件第 18 页（PDF，新标签页）">2026 课件 · 第 18 页</a></div></header>
+<div>
+<h4 id="p18-title">容器镜像本身不是一块磁盘</h4>
+<p>镜像通常是按序叠加的归档层。设备问的是「这个偏移处的字节是什么」，不是「从哪一层解压哪个文件」。若每个环境现场解释所有层，关键路径又被拉长。</p>
+</div>
+</div>
+</div>
+</section>
+
+<section class="lecture-slide rag-ppt" id="p19" aria-labelledby="p19-title" tabindex="-1">
+<div class="slide-copy">
+<div class="rag-pair">
+<header>
+<figure class="diagram" id="p19-original" title="2026 课件 · 第 19 页 · 把层在发布时展平成 ext4"><img src="assets/slides/mit-update-lambda-p19.webp" width="1920" height="1484" alt="2026 课件 · 第 19 页：叠饼经确定性展平到 ext4 镜像，再向下切块" /></figure>
+<div><a href="https://pdos.csail.mit.edu/6.824/notes/mbrooker_cs_slides_2026.pdf#page=19" title="查看英文课件第 19 页（PDF，新标签页）">2026 课件 · 第 19 页</a></div></header>
+<div>
+<h4 id="p19-title">把层在发布时展平成 ext4</h4>
+<p>左侧叠饼表示镜像层。按确定顺序展平，再切成可独立获取的块。即使文件内容相同，若写入顺序和元数据让字节错位，也会损失块级复用。图写 512kB，以下块数运算按论文 §2 的 512 KiB。</p>
+</div>
+</div>
+</div>
+</section>
+
+### 20–31 · 读分层缓存的图，先问分母
+
+<section class="lecture-slide rag-ppt" id="p20" aria-labelledby="p20-title" tabindex="-1">
+<div class="slide-copy">
+<div class="rag-pair">
+<header>
+<figure class="diagram" id="p20-original" title="2026 课件 · 第 20 页 · 如果本地存储只要不到 100 微秒呢？"><img src="assets/slides/mit-update-lambda-p20.webp" width="1920" height="1484" alt="2026 课件 · 第 20 页：转折句把真实存储的低延迟与按需加载目标相连" /></figure>
+<div><a href="https://pdos.csail.mit.edu/6.824/notes/mbrooker_cs_slides_2026.pdf#page=20" title="查看英文课件第 20 页（PDF，新标签页）">2026 课件 · 第 20 页</a></div></header>
+<div>
+<h4 id="p20-title">如果本地存储只要不到 100 微秒呢？</h4>
+<p>课件用小于 100 μs 作快存储的量级参照。远端按需加载节省总传输，却可能让首次缺块停在某条同步读上；要算启动得等几轮，不能只算少搬多少字节。</p>
+</div>
+</div>
+</div>
+</section>
+
+<section class="lecture-slide rag-ppt" id="p21" aria-labelledby="p21-title" tabindex="-1">
+<div class="slide-copy">
+<div class="rag-pair">
+<header>
+<figure class="diagram" id="p21-original" title="2026 课件 · 第 21 页 · 先画一个不计成本的理想系统"><img src="assets/slides/mit-update-lambda-p21.webp" width="1920" height="1484" alt="2026 课件 · 第 21 页：worker 直连全量快速存储，连线写小于一毫秒" /></figure>
+<div><a href="https://pdos.csail.mit.edu/6.824/notes/mbrooker_cs_slides_2026.pdf#page=21" title="查看英文课件第 21 页（PDF，新标签页）">2026 课件 · 第 21 页</a></div></header>
+<div>
+<h4 id="p21-title">先画一个不计成本的理想系统</h4>
+<p>左边只有 worker，右边把全部数据都放在极快的存储里，中间标着小于 1 ms。设想所有块都能这样取，接着问：那些几乎不读的块也值得占用这种存储吗？</p>
+</div>
+</div>
+</div>
+</section>
+
+<section class="lecture-slide rag-ppt" id="p22" aria-labelledby="p22-title" tabindex="-1">
+<div class="slide-copy">
+<div class="rag-pair">
+<header>
+<figure class="diagram" id="p22-original" title="2026 课件 · 第 22 页 · 把一个具体产品放进理想框"><img src="assets/slides/mit-update-lambda-p22.webp" width="1920" height="1484" alt="2026 课件 · 第 22 页：worker 旁出现 S3 Express One Zone 产品卡" /></figure>
+<div><a href="https://pdos.csail.mit.edu/6.824/notes/mbrooker_cs_slides_2026.pdf#page=22" title="查看英文课件第 22 页（PDF，新标签页）">2026 课件 · 第 22 页</a></div></header>
+<div>
+<h4 id="p22-title">把一个具体产品放进理想框</h4>
+<p>右侧替换成 S3 Express One Zone 的产品图，强调低延迟和高请求率。它让上一页的设想有了参照物，不能据此认定 2023 论文中的 AZ 缓存已经被该产品替换。</p>
+</div>
+</div>
+</div>
+</section>
+
+<section class="lecture-slide rag-ppt" id="p23" aria-labelledby="p23-title" tabindex="-1">
+<div class="slide-copy">
+<div class="rag-pair">
+<header>
+<figure class="diagram" id="p23-original" title="2026 课件 · 第 23 页 · 热门块与长尾：这是示意数据"><img src="assets/slides/mit-update-lambda-p23.webp" width="1920" height="1484" alt="2026 课件 · 第 23 页：黄色热度曲线从左侧陡降后变平，横轴到一千附近" /></figure>
+<div><a href="https://pdos.csail.mit.edu/6.824/notes/mbrooker_cs_slides_2026.pdf#page=23" title="查看英文课件第 23 页（PDF，新标签页）">2026 课件 · 第 23 页</a></div></header>
+<div>
+<h4 id="p23-title">热门块与长尾：这是示意数据</h4>
+<p>横轴是块的数量，纵轴是热度，往右越冷；曲线下降而非累计上升。页脚注明假数据。能读出少数热块与一串较冷块，不能据此给生产缓存定一个精确容量。</p>
+</div>
+</div>
+</div>
+</section>
+
+<section class="lecture-slide rag-ppt" id="p24" aria-labelledby="p24-title" tabindex="-1">
+<div class="slide-copy">
+<div class="rag-pair">
+<header>
+<figure class="diagram" id="p24-original" title="2026 课件 · 第 24 页 · 把热度图横向拉开，画两条分界"><img src="assets/slides/mit-update-lambda-p24.webp" width="1920" height="1484" alt="2026 课件 · 第 24 页：两条红色竖线将假数据分为本机 L1、区内 L2 和 S3" /></figure>
+<div><a href="https://pdos.csail.mit.edu/6.824/notes/mbrooker_cs_slides_2026.pdf#page=24" title="查看英文课件第 24 页（PDF，新标签页）">2026 课件 · 第 24 页</a></div></header>
+<div>
+<h4 id="p24-title">把热度图横向拉开，画两条分界</h4>
+<p>横轴范围扩大到约十万，左边最热一小段放在 worker 本机，接下来由可用区共享，长尾留给 S3。红线示意不同成本层的覆盖，不是某个实测命中率的百分位线。</p>
+</div>
+</div>
+</div>
+</section>
+
+<section class="lecture-slide rag-ppt" id="p25" aria-labelledby="p25-title" tabindex="-1">
+<div class="slide-copy">
+<div class="rag-pair">
+<header>
+<figure class="diagram" id="p25-original" title="2026 课件 · 第 25 页 · 权威副本与普通缓存分开"><img src="assets/slides/mit-update-lambda-p25.webp" width="1920" height="1484" alt="2026 课件 · 第 25 页：本机缓存出线分别接到 AZ 共享缓存与 S3 权威源" /></figure>
+<div><a href="https://pdos.csail.mit.edu/6.824/notes/mbrooker_cs_slides_2026.pdf#page=25" title="查看英文课件第 25 页（PDF，新标签页）">2026 课件 · 第 25 页</a></div></header>
+<div>
+<h4 id="p25-title">权威副本与普通缓存分开</h4>
+<p>从左向右认出本机 L1、同一可用区共享的 L2 和权威源 L3。按论文实现，两层都失手后由 worker 访问 S3 并回填。图里的分支不要求每个字节都经 L2 代理。</p>
+</div>
+</div>
+</div>
+</section>
+
+<section class="lecture-slide rag-ppt" id="p26" aria-labelledby="p26-title" tabindex="-1">
+<div class="slide-copy">
+<div class="rag-pair">
+<header>
+<figure class="diagram" id="p26-original" title="2026 课件 · 第 26 页 · 箱线图算的是各层服务份额"><img src="assets/slides/mit-update-lambda-p26.webp" width="1920" height="1484" alt="2026 课件 · 第 26 页：L1、L2、L3 三组箱线，中位线高度显著不同" /></figure>
+<div><a href="https://pdos.csail.mit.edu/6.824/notes/mbrooker_cs_slides_2026.pdf#page=26" title="查看英文课件第 26 页（PDF，新标签页）">2026 课件 · 第 26 页</a></div></header>
+<div>
+<h4 id="p26-title">箱线图算的是各层服务份额</h4>
+<p>纵轴是块请求份额。L1 的箱体在约三分之二，L2 在约三分之一，L3 靠近零。它回答「全部请求有多少由这层服务」，还没回答「抵达这层的请求能命中多少」。</p>
+</div>
+</div>
+</div>
+</section>
+
+<section class="lecture-slide rag-ppt" id="p27" aria-labelledby="p27-title" tabindex="-1">
+<div class="slide-copy">
+<div class="rag-pair">
+<header>
+<figure class="diagram" id="p27-original" title="2026 课件 · 第 27 页 · 接近 100% 的命中率并不矛盾"><img src="assets/slides/mit-update-lambda-p27.webp" width="1920" height="1484" alt="2026 课件 · 第 27 页：高命中率区间的一条黄色累计曲线" /></figure>
+<div><a href="https://pdos.csail.mit.edu/6.824/notes/mbrooker_cs_slides_2026.pdf#page=27" title="查看英文课件第 27 页（PDF，新标签页）">2026 课件 · 第 27 页</a></div></header>
+<div>
+<h4 id="p27-title">接近 100% 的命中率并不矛盾</h4>
+<p>横轴放大到 99% 附近，纵向累计不同观测值。对照论文图 8，一个区内把每分钟的 L2 命中率排成分布。分母只包括抵达 L2 的请求，不含那些已由 L1 拦下的请求。</p>
+</div>
+</div>
+</div>
+</section>
+
+<section class="lecture-slide rag-ppt" id="p28" aria-labelledby="p28-title" tabindex="-1">
+<div class="slide-copy">
+<div class="rag-pair">
+<header>
+<figure class="diagram" id="p28-original" title="2026 课件 · 第 28 页 · 两个陡坡，对应两类常见等待"><img src="assets/slides/mit-update-lambda-p28.webp" width="1920" height="1484" alt="2026 课件 · 第 28 页：累计曲线先跃至约七成，在两至四毫秒间再次上升" /></figure>
+<div><a href="https://pdos.csail.mit.edu/6.824/notes/mbrooker_cs_slides_2026.pdf#page=28" title="查看英文课件第 28 页（PDF，新标签页）">2026 课件 · 第 28 页</a></div></header>
+<div>
+<h4 id="p28-title">两个陡坡，对应两类常见等待</h4>
+<p>横轴换成毫秒，纵轴是累计请求百分比。很多读在靠近零处完成，第二次明显上升出现在几毫秒附近。按论文图 11 理解为本机和区内路径；罕见回源尾部没有在这张窄图中展开。</p>
+</div>
+</div>
+</div>
+</section>
+
+<section class="lecture-slide rag-ppt" id="p29" aria-labelledby="p29-title" tabindex="-1">
+<div class="slide-copy">
+<div class="rag-pair">
+<header>
+<figure class="diagram" id="p29-original" title="2026 课件 · 第 29 页 · 缓存到底做多大？"><img src="assets/slides/mit-update-lambda-p29.webp" width="1920" height="1484" alt="2026 课件 · 第 29 页：How Big 单问句引出定容" /></figure>
+<div><a href="https://pdos.csail.mit.edu/6.824/notes/mbrooker_cs_slides_2026.pdf#page=29" title="查看英文课件第 29 页（PDF，新标签页）">2026 课件 · 第 29 页</a></div></header>
+<div>
+<h4 id="p29-title">缓存到底做多大？</h4>
+<p>换个问法：再多留一个块，下次能省几次远程读取？若这个块只读一次，留它几乎没有收益；若它恰好在每次启动的必经路径上，就不能只算存储费。</p>
+</div>
+</div>
+</div>
+</section>
+
+<section class="lecture-slide rag-ppt" id="p30" aria-labelledby="p30-title" tabindex="-1">
+<div class="slide-copy">
+<div class="rag-pair">
+<header>
+<figure class="diagram" id="p30-original" title="2026 课件 · 第 30 页 · 算清保留与重取的平衡点"><img src="assets/slides/mit-update-lambda-p30.webp" width="1920" height="1484" alt="2026 课件 · 第 30 页：Gray 与 Putzolu 照片下方是成本等式" /></figure>
+<div><a href="https://pdos.csail.mit.edu/6.824/notes/mbrooker_cs_slides_2026.pdf#page=30" title="查看英文课件第 30 页（PDF，新标签页）">2026 课件 · 第 30 页</a></div></header>
+<div>
+<h4 id="p30-title">算清保留与重取的平衡点</h4>
+<p>照片下写着缓存成本等于重新加载成本。固定观察窗口后，比较保留一个块的成本和未来所有重取的总成本。照片说明中的 1977 不是 Five Minute Rule 的发表年，论文参考文献列 1987。</p>
+</div>
+</div>
+</div>
+</section>
+
+<section class="lecture-slide rag-ppt" id="p31" aria-labelledby="p31-title" tabindex="-1">
+<div class="slide-copy">
+<div class="rag-pair">
+<header>
+<figure class="diagram" id="p31-original" title="2026 课件 · 第 31 页 · 成本和延迟各给一个容量要求"><img src="assets/slides/mit-update-lambda-p31.webp" width="1920" height="1484" alt="2026 课件 · 第 31 页：Max 表达式并列成本所需容量和延迟所需容量" /></figure>
+<div><a href="https://pdos.csail.mit.edu/6.824/notes/mbrooker_cs_slides_2026.pdf#page=31" title="查看英文课件第 31 页（PDF，新标签页）">2026 课件 · 第 31 页</a></div></header>
+<div>
+<h4 id="p31-title">成本和延迟各给一个容量要求</h4>
+<p>两项都要满足，选较大的容量。自拟例：成本估计需 4 台，延迟目标需 7 台，就按 7 台考虑，不是取平均或把两套机器相加。实际估计还需要访问分布。</p>
+</div>
+</div>
+</div>
+</section>
+
+### 32–40 · 同时发起多份读取，哪一份决定尾延迟？
+
+<section class="lecture-slide rag-ppt" id="p32" aria-labelledby="p32-title" tabindex="-1">
+<div class="slide-copy">
+<div class="rag-pair">
+<header>
+<figure class="diagram" id="p32-original" title="2026 课件 · 第 32 页 · 如果缓存节点出故障呢？"><img src="assets/slides/mit-update-lambda-p32.webp" width="1920" height="1484" alt="2026 课件 · 第 32 页：单句从容量问题转到故障问题" /></figure>
+<div><a href="https://pdos.csail.mit.edu/6.824/notes/mbrooker_cs_slides_2026.pdf#page=32" title="查看英文课件第 32 页（PDF，新标签页）">2026 课件 · 第 32 页</a></div></header>
+<div>
+<h4 id="p32-title">如果缓存节点出故障呢？</h4>
+<p>持久源还在，不代表性能不变。把一个热门节点拿走，问三件事：谁接它的流量，多少读会回源，启动延长后还有没有空间接新工作？</p>
+</div>
+</div>
+</div>
+</section>
+
+<section class="lecture-slide rag-ppt" id="p33" aria-labelledby="p33-title" tabindex="-1">
+<div class="slide-copy">
+<div class="rag-pair">
+<header>
+<figure class="diagram" id="p33-original" title="2026 课件 · 第 33 页 · 借 Dynamo 的环给块找位置"><img src="assets/slides/mit-update-lambda-p33.webp" width="1920" height="1484" alt="2026 课件 · 第 33 页：环上七个字母节点与指向 A、B 之间的键 K" /></figure>
+<div><a href="https://pdos.csail.mit.edu/6.824/notes/mbrooker_cs_slides_2026.pdf#page=33" title="查看英文课件第 33 页（PDF，新标签页）">2026 课件 · 第 33 页</a></div></header>
+<div>
+<h4 id="p33-title">借 Dynamo 的环给块找位置</h4>
+<p>顺着环看 A 到 G，键 K 落在 A、B 之间。这里借的是分布和放置的示意，不是说 Lambda 还引入了 Dynamo 的冲突解决、版本合并或读写仲裁。</p>
+</div>
+</div>
+</div>
+</section>
+
+<section class="lecture-slide rag-ppt" id="p34" aria-labelledby="p34-title" tabindex="-1">
+<div class="slide-copy">
+<div class="rag-pair">
+<header>
+<figure class="diagram" id="p34-original" title="2026 课件 · 第 34 页 · 两处失效，把问题落到具体位置"><img src="assets/slides/mit-update-lambda-p34.webp" width="1920" height="1484" alt="2026 课件 · 第 34 页：同一环的右下与左上节点被两道闪电遮住" /></figure>
+<div><a href="https://pdos.csail.mit.edu/6.824/notes/mbrooker_cs_slides_2026.pdf#page=34" title="查看英文课件第 34 页（PDF，新标签页）">2026 课件 · 第 34 页</a></div></header>
+<div>
+<h4 id="p34-title">两处失效，把问题落到具体位置</h4>
+<p>图里 D、G 被闪电覆盖。若某个块只在失效位置有一份缓存，下一次获取必须另寻路径。两处失效并不意味着环上所有键都不可取，先看该键实际放在哪些节点。</p>
+</div>
+</div>
+</div>
+</section>
+
+<section class="lecture-slide rag-ppt" id="p35" aria-labelledby="p35-title" tabindex="-1">
+<div class="slide-copy">
+<div class="rag-pair">
+<header>
+<figure class="diagram" id="p35-original" title="2026 课件 · 第 35 页 · 沿环为同一区间保留多份"><img src="assets/slides/mit-update-lambda-p35.webp" width="1920" height="1484" alt="2026 课件 · 第 35 页：K 位于 A 和 B 之间，括弧标出存放 K 的 B、C、D" /></figure>
+<div><a href="https://pdos.csail.mit.edu/6.824/notes/mbrooker_cs_slides_2026.pdf#page=35" title="查看英文课件第 35 页（PDF，新标签页）">2026 课件 · 第 35 页</a></div></header>
+<div>
+<h4 id="p35-title">沿环为同一区间保留多份</h4>
+<p>右侧注释说 B、C、D 都存区间 (A,B] 的键，包括 K。同一个键于是有几个候选位置。这张借来的三节点示例用于解释复制，并非下一页成本比较的副本数。</p>
+</div>
+</div>
+</div>
+</section>
+
+<section class="lecture-slide rag-ppt" id="p36" aria-labelledby="p36-title" tabindex="-1">
+<div class="slide-copy">
+<div class="rag-pair">
+<header>
+<figure class="diagram" id="p36-original" title="2026 课件 · 第 36 页 · 完整复制的容量账"><img src="assets/slides/mit-update-lambda-p36.webp" width="1920" height="1484" alt="2026 课件 · 第 36 页：一份不够可靠与两份成本加倍的对照" /></figure>
+<div><a href="https://pdos.csail.mit.edu/6.824/notes/mbrooker_cs_slides_2026.pdf#page=36" title="查看英文课件第 36 页（PDF，新标签页）">2026 课件 · 第 36 页</a></div></header>
+<div>
+<h4 id="p36-title">完整复制的容量账</h4>
+<p>一份容易受单节点影响；两份要用两倍空间。若预算只能容纳 100 个等大块，全部两副本后就只能保留 50 个不同块。这里的脆弱性指缓存驻留，不表示权威源丢失。</p>
+</div>
+</div>
+</div>
+</section>
+
+<section class="lecture-slide rag-ppt" id="p37" aria-labelledby="p37-title" tabindex="-1">
+<div class="slide-copy">
+<div class="rag-pair">
+<header>
+<figure class="diagram" id="p37-original" title="2026 课件 · 第 37 页 · 课件是六取四，论文是五取四"><img src="assets/slides/mit-update-lambda-p37.webp" width="1920" height="1484" alt="2026 课件 · 第 37 页：环图旁标 Erasure Code 与 Any 4 of 6" /></figure>
+<div><a href="https://pdos.csail.mit.edu/6.824/notes/mbrooker_cs_slides_2026.pdf#page=37" title="查看英文课件第 37 页（PDF，新标签页）">2026 课件 · 第 37 页</a></div></header>
+<div>
+<h4 id="p37-title">课件是六取四，论文是五取四</h4>
+<p>页上写任意 6 份中的 4 份。等长分片、忽略元数据时，6÷4 是 1.5 倍空间，可少等两份；论文 §4.1 的 5÷4 是 1.25 倍，可少等一份。箭头只是示意，不能靠数图中的节点替代阈值。</p>
+</div>
+</div>
+</div>
+</section>
+
+<section class="lecture-slide rag-ppt" id="p38" aria-labelledby="p38-title" tabindex="-1">
+<div class="slide-copy">
+<div class="rag-pair">
+<header>
+<figure class="diagram" id="p38-original" title="2026 课件 · 第 38 页 · 在同一个完成比例上比较横坐标"><img src="assets/slides/mit-update-lambda-p38.webp" width="1920" height="1484" alt="2026 课件 · 第 38 页：微秒延迟累计分布，红色纠删码曲线在蓝色复制曲线左侧" /></figure>
+<div><a href="https://pdos.csail.mit.edu/6.824/notes/mbrooker_cs_slides_2026.pdf#page=38" title="查看英文课件第 38 页（PDF，新标签页）">2026 课件 · 第 38 页</a></div></header>
+<div>
+<h4 id="p38-title">在同一个完成比例上比较横坐标</h4>
+<p>红线 erasure 上升更快，蓝线 replicated 拉出较长的尾巴。横轴是微秒。在同一累计比例画水平线，较靠左的交点意味着达到该比例所需的等待较短。不要替换成论文图 9 的四取四基线。</p>
+</div>
+</div>
+</div>
+</section>
+
+<section class="lecture-slide rag-ppt" id="p39" aria-labelledby="p39-title" tabindex="-1">
+<div class="slide-copy">
+<div class="rag-pair">
+<header>
+<figure class="diagram" id="p39-original" title="2026 课件 · 第 39 页 · 尾部放大：读 p99 的水平差距"><img src="assets/slides/mit-update-lambda-p39.webp" width="1920" height="1484" alt="2026 课件 · 第 39 页：放大累计分布上端，用括线标注 p99" /></figure>
+<div><a href="https://pdos.csail.mit.edu/6.824/notes/mbrooker_cs_slides_2026.pdf#page=39" title="查看英文课件第 39 页（PDF，新标签页）">2026 课件 · 第 39 页</a></div></header>
+<div>
+<h4 id="p39-title">尾部放大：读 p99 的水平差距</h4>
+<p>纵轴只显示约 0.95 到 1.00。沿 0.99 高度找两条线，再往下读各自的时间，黄色括线强调横向差。图中视觉差距很大，不能把放大后的纵向距离误当作全部请求比例。</p>
+</div>
+</div>
+</div>
+</section>
+
+<section class="lecture-slide rag-ppt" id="p40" aria-labelledby="p40-title" tabindex="-1">
+<div class="slide-copy">
+<div class="rag-pair">
+<header>
+<figure class="diagram" id="p40-original" title="2026 课件 · 第 40 页 · 单位变成毫秒，测量范围却未交代"><img src="assets/slides/mit-update-lambda-p40.webp" width="1920" height="1484" alt="2026 课件 · 第 40 页：同一对图例改用毫秒横轴，红蓝两条陡升曲线分开" /></figure>
+<div><a href="https://pdos.csail.mit.edu/6.824/notes/mbrooker_cs_slides_2026.pdf#page=40" title="查看英文课件第 40 页（PDF，新标签页）">2026 课件 · 第 40 页</a></div></header>
+<div>
+<h4 id="p40-title">单位变成毫秒，测量范围却未交代</h4>
+<p>横轴约 100 到 250 ms，红线仍在左侧。它可说明这个比较中完成时间分布不同，但没有足够的计时起止、负载和样本说明；不能宣布这是所有 Lambda 冷启动的生产分布。</p>
+</div>
+</div>
+</div>
+</section>
+
+### 41–46 · 从补磁盘块到恢复内存状态
+
+<section class="lecture-slide rag-ppt" id="p41" aria-labelledby="p41-title" tabindex="-1">
+<div class="slide-copy">
+<div class="rag-pair">
+<header>
+<figure class="diagram" id="p41-original" title="2026 课件 · 第 41 页 · 如果分块的对象是内存呢？"><img src="assets/slides/mit-update-lambda-p41.webp" width="1920" height="1484" alt="2026 课件 · 第 41 页：两行提问把 chunk 的对象从磁盘扩展到内存" /></figure>
+<div><a href="https://pdos.csail.mit.edu/6.824/notes/mbrooker_cs_slides_2026.pdf#page=41" title="查看英文课件第 41 页（PDF，新标签页）">2026 课件 · 第 41 页</a></div></header>
+<div>
+<h4 id="p41-title">如果分块的对象是内存呢？</h4>
+<p>文件可按需补，初始化完成后的内存也可以问同一个问题：恢复后，哪些页马上会被触碰？这里从节约搬运转到复用初始化计算，二者可以叠加。</p>
+</div>
+</div>
+</div>
+</section>
+
+<section class="lecture-slide rag-ppt" id="p42" aria-labelledby="p42-title" tabindex="-1">
+<div class="slide-copy">
+<div class="rag-pair">
+<header>
+<figure class="diagram" id="p42-original" title="2026 课件 · 第 42 页 · 先把一次生命周期拆开"><img src="assets/slides/mit-update-lambda-p42.webp" width="1920" height="1484" alt="2026 课件 · 第 42 页：竖排的启动、下载、初始化、调用和销毁，右侧附分段时长" /></figure>
+<div><a href="https://pdos.csail.mit.edu/6.824/notes/mbrooker_cs_slides_2026.pdf#page=42" title="查看英文课件第 42 页（PDF，新标签页）">2026 课件 · 第 42 页</a></div></header>
+<div>
+<h4 id="p42-title">先把一次生命周期拆开</h4>
+<p>图中顺序为启动 MicroVM、下载、初始化、多次调用、结束。图上约 200 ms、20 ms 至 60 s、热启动小于 10 ms 分属不同阶段，不能把某一个数当作每次用户请求的保证。</p>
+</div>
+</div>
+</div>
+</section>
+
+<section class="lecture-slide rag-ppt" id="p43" aria-labelledby="p43-title" tabindex="-1">
+<div class="slide-copy">
+<div class="rag-pair">
+<header>
+<figure class="diagram" id="p43-original" title="2026 课件 · 第 43 页 · 把初始化放到分叉以前"><img src="assets/slides/mit-update-lambda-p43.webp" width="1920" height="1484" alt="2026 课件 · 第 43 页：一个 Snapshot 节点向下分成三组 Restore 和 Invoke" /></figure>
+<div><a href="https://pdos.csail.mit.edu/6.824/notes/mbrooker_cs_slides_2026.pdf#page=43" title="查看英文课件第 43 页（PDF，新标签页）">2026 课件 · 第 43 页</a></div></header>
+<div>
+<h4 id="p43-title">把初始化放到分叉以前</h4>
+<p>上半段先启动、加载并初始化，再保存快照；下方三条分支各自恢复并调用。Hidden 表示从随后那次启动的等待中移开，不是初始化从此不耗资源，也不等于三次调用共用一个可写环境。</p>
+</div>
+</div>
+</div>
+</section>
+
+<section class="lecture-slide rag-ppt" id="p44" aria-labelledby="p44-title" tabindex="-1">
+<div class="slide-copy">
+<div class="rag-pair">
+<header>
+<figure class="diagram" id="p44-original" title="2026 课件 · 第 44 页 · 缺页处理可以交给用户态"><img src="assets/slides/mit-update-lambda-p44.webp" width="1920" height="1484" alt="2026 课件 · 第 44 页：黄色 userfaultfd 与用户空间处理缺页的定义" /></figure>
+<div><a href="https://pdos.csail.mit.edu/6.824/notes/mbrooker_cs_slides_2026.pdf#page=44" title="查看英文课件第 44 页（PDF，新标签页）">2026 课件 · 第 44 页</a></div></header>
+<div>
+<h4 id="p44-title">缺页处理可以交给用户态</h4>
+<p>userfaultfd 提供一个接收缺页事件的文件描述符。恢复后的代码第一次访问尚未装入的页时，可由用户态装入相应内容，再继续执行。接口提供处理位置，未承诺远程页一定快。</p>
+</div>
+</div>
+</div>
+</section>
+
+<section class="lecture-slide rag-ppt" id="p45" aria-labelledby="p45-title" tabindex="-1">
+<div class="slide-copy">
+<div class="rag-pair">
+<header>
+<figure class="diagram" id="p45-original" title="2026 课件 · 第 45 页 · 不只为了冷启动"><img src="assets/slides/mit-update-lambda-p45.webp" width="1920" height="1484" alt="2026 课件 · 第 45 页：租户隔离和会话隔离两种拓展示例" /></figure>
+<div><a href="https://pdos.csail.mit.edu/6.824/notes/mbrooker_cs_slides_2026.pdf#page=45" title="查看英文课件第 45 页（PDF，新标签页）">2026 课件 · 第 45 页</a></div></header>
+<div>
+<h4 id="p45-title">不只为了冷启动</h4>
+<p>页上另举多租户不可信代码的隔离，以及 AI agent 的会话隔离。可复用一个干净起点，再分别保留各自写入。需要隔离的具体状态由应用决定；此页没有给出一套完整平台协议。</p>
+</div>
+</div>
+</div>
+</section>
+
+<section class="lecture-slide rag-ppt" id="p46" aria-labelledby="p46-title" tabindex="-1">
+<div class="slide-copy">
+<div class="rag-pair">
+<header>
+<figure class="diagram" id="p46-original" title="2026 课件 · 第 46 页 · 提问分隔页"><img src="assets/slides/mit-update-lambda-p46.webp" width="1920" height="1484" alt="2026 课件 · 第 46 页：三个齿轮形图案下只有 Questions 字样" /></figure>
+<div><a href="https://pdos.csail.mit.edu/6.824/notes/mbrooker_cs_slides_2026.pdf#page=46" title="查看英文课件第 46 页（PDF，新标签页）">2026 课件 · 第 46 页</a></div></header>
+<div>
+<h4 id="p46-title">提问分隔页</h4>
+<p>这里只写 Questions，没有现场问答文本。可以自问：一个依赖库若启动时必定扫完整份数据，按需磁盘加载和初始化快照分别还能省下什么？这是读图练习，不是课堂提问记录。</p>
+</div>
+</div>
+</div>
+</section>
+
+### 47–57 · 附页：存一份数据，授权给几个使用者？
+
+<section class="lecture-slide rag-ppt" id="p47" aria-labelledby="p47-title" tabindex="-1">
+<div class="slide-copy">
+<div class="rag-pair">
+<header>
+<figure class="diagram" id="p47-original" title="2026 课件 · 第 47 页 · 纠删编码值得增加复杂性吗？"><img src="assets/slides/mit-update-lambda-p47.webp" width="1920" height="1484" alt="2026 课件 · 第 47 页：附页标题对比 Erasure Coding 与 Complexity" /></figure>
+<div><a href="https://pdos.csail.mit.edu/6.824/notes/mbrooker_cs_slides_2026.pdf#page=47" title="查看英文课件第 47 页（PDF，新标签页）">2026 课件 · 第 47 页</a></div></header>
+<div>
+<h4 id="p47-title">纠删编码值得增加复杂性吗？</h4>
+<p>附页先给出一个权衡，没有附答案。可把论文 §4.1 的好处与 §5 的实现成本并看：少等慢分片要换来分片调度、重构和额外的计算工作。不能推断附页当场都讲过。</p>
+</div>
+</div>
+</div>
+</section>
+
+<section class="lecture-slide rag-ppt" id="p48" aria-labelledby="p48-title" tabindex="-1">
+<div class="slide-copy">
+<div class="rag-pair">
+<header>
+<figure class="diagram" id="p48-original" title="2026 课件 · 第 48 页 · 重看独有块分布"><img src="assets/slides/mit-update-lambda-p48.webp" width="1920" height="1484" alt="2026 课件 · 第 48 页：重新出现最高大小四分位与其余镜像的独有比例累计曲线" /></figure>
+<div><a href="https://pdos.csail.mit.edu/6.824/notes/mbrooker_cs_slides_2026.pdf#page=48" title="查看英文课件第 48 页（PDF，新标签页）">2026 课件 · 第 48 页</a></div></header>
+<div>
+<h4 id="p48-title">重看独有块分布</h4>
+<p>这是第 14 页的分组曲线，仍是上传对象的独有块比例，不是访问热度。若许多镜像都能指向同一块，下一步就必须把「共享表示」和「谁能取到」分开。</p>
+</div>
+</div>
+</div>
+</section>
+
+<section class="lecture-slide rag-ppt" id="p49" aria-labelledby="p49-title" tabindex="-1">
+<div class="slide-copy">
+<div class="rag-pair">
+<header>
+<figure class="diagram" id="p49-original" title="2026 课件 · 第 49 页 · 先列允许的动作"><img src="assets/slides/mit-update-lambda-p49.webp" width="1920" height="1484" alt="2026 课件 · 第 49 页：三组角色依次列出展平器、worker 与其他主体的权限" /></figure>
+<div><a href="https://pdos.csail.mit.edu/6.824/notes/mbrooker_cs_slides_2026.pdf#page=49" title="查看英文课件第 49 页（PDF，新标签页）">2026 课件 · 第 49 页</a></div></header>
+<div>
+<h4 id="p49-title">先列允许的动作</h4>
+<p>确定性展平器能提交块，不应获得读取后端任意已有块的能力；worker 只取当前所运行函数需要的块；其余主体没有这些一般能力。这里限定的是访问范围，展平器当然仍能处理自己的输入。</p>
+</div>
+</div>
+</div>
+</section>
+
+<section class="lecture-slide rag-ppt" id="p50" aria-labelledby="p50-title" tabindex="-1">
+<div class="slide-copy">
+<div class="rag-pair">
+<header>
+<figure class="diagram" id="p50-original" title="2026 课件 · 第 50 页 · 先试用块内容作身份"><img src="assets/slides/mit-update-lambda-p50.webp" width="1920" height="1484" alt="2026 课件 · 第 50 页：Chunk data 方框处于 SHA2 括号内" /></figure>
+<div><a href="https://pdos.csail.mit.edu/6.824/notes/mbrooker_cs_slides_2026.pdf#page=50" title="查看英文课件第 50 页（PDF，新标签页）">2026 课件 · 第 50 页</a></div></header>
+<div>
+<h4 id="p50-title">先试用块内容作身份</h4>
+<p>图把原始块放进摘要函数，结果当名称。相同表示能独立算出同名，便于不同发布者汇合。仅知道名称不应成为读取内容的授权，下一页再问存储表示是什么。</p>
+</div>
+</div>
+</div>
+</section>
+
+<section class="lecture-slide rag-ppt" id="p51" aria-labelledby="p51-title" tabindex="-1">
+<div class="slide-copy">
+<div class="rag-pair">
+<header>
+<figure class="diagram" id="p51-original" title="2026 课件 · 第 51 页 · 改在实际存储的表示上命名"><img src="assets/slides/mit-update-lambda-p51.webp" width="1920" height="1484" alt="2026 课件 · 第 51 页：图将数据、密钥和 IV 放在内部操作，外面再取摘要" /></figure>
+<div><a href="https://pdos.csail.mit.edu/6.824/notes/mbrooker_cs_slides_2026.pdf#page=51" title="查看英文课件第 51 页（PDF，新标签页）">2026 课件 · 第 51 页</a></div></header>
+<div>
+<h4 id="p51-title">改在实际存储的表示上命名</h4>
+<p>现在先有密文，再给它取内容名称。若两次产生的存储字节不同，名称也不会自然合并。要想复用，生成相同表示的范围必须有明确边界。</p>
+</div>
+</div>
+</div>
+</section>
+
+<section class="lecture-slide rag-ppt" id="p52" aria-labelledby="p52-title" tabindex="-1">
+<div class="slide-copy">
+<div class="rag-pair">
+<header>
+<figure class="diagram" id="p52-original" title="2026 课件 · 第 52 页 · 读作去重域的表示选择，不是实现配方"><img src="assets/slides/mit-update-lambda-p52.webp" width="1920" height="1484" alt="2026 课件 · 第 52 页：块密文示意式标注 GCM、内容相关的密钥及 IV" /></figure>
+<div><a href="https://pdos.csail.mit.edu/6.824/notes/mbrooker_cs_slides_2026.pdf#page=52" title="查看英文课件第 52 页（PDF，新标签页）">2026 课件 · 第 52 页</a></div></header>
+<div>
+<h4 id="p52-title">读作去重域的表示选择，不是实现配方</h4>
+<p>示意图强调由内容决定块表示，使域内重复块有机会合并。此页标 AES-GCM，论文 §3.1 的数据块写 AES-CTR，另有清单密钥表的 AES-GCM。保留两种来源，不推断部署迁移，不把图中参数当通用建议。</p>
+</div>
+</div>
+</div>
+</section>
+
+<section class="lecture-slide rag-ppt" id="p53" aria-labelledby="p53-title" tabindex="-1">
+<div class="slide-copy">
+<div class="rag-pair">
+<header>
+<figure class="diagram" id="p53-original" title="2026 课件 · 第 53 页 · 名称落在密文上"><img src="assets/slides/mit-update-lambda-p53.webp" width="1920" height="1484" alt="2026 课件 · 第 53 页：SHA2 的输入从原始数据改成单个密文框" /></figure>
+<div><a href="https://pdos.csail.mit.edu/6.824/notes/mbrooker_cs_slides_2026.pdf#page=53" title="查看英文课件第 53 页（PDF，新标签页）">2026 课件 · 第 53 页</a></div></header>
+<div>
+<h4 id="p53-title">名称落在密文上</h4>
+<p>内层过程收进 chunk ciphertext 这个方框。存储和缓存只需按稳定名称查对象；哪些名称构成一个镜像、各自在哪个偏移，仍须由清单给出。</p>
+</div>
+</div>
+</div>
+</section>
+
+<section class="lecture-slide rag-ppt" id="p54" aria-labelledby="p54-title" tabindex="-1">
+<div class="slide-copy">
+<div class="rag-pair">
+<header>
+<figure class="diagram" id="p54-original" title="2026 课件 · 第 54 页 · 为什么还单独规定对象身份？"><img src="assets/slides/mit-update-lambda-p54.webp" width="1920" height="1484" alt="2026 课件 · 第 54 页：密文命名式下方增加一行关于 GCM 标签的问题" /></figure>
+<div><a href="https://pdos.csail.mit.edu/6.824/notes/mbrooker_cs_slides_2026.pdf#page=54" title="查看英文课件第 54 页（PDF，新标签页）">2026 课件 · 第 54 页</a></div></header>
+<div>
+<h4 id="p54-title">为什么还单独规定对象身份？</h4>
+<p>底部问能否直接用 GCM 标签。按论文的分工读：跨写入者的稳定块身份、一次认证检查、读取授权是不同的职责，不能仅凭其中一种就假定另两种成立。课件没有随页给出现场答案。</p>
+</div>
+</div>
+</div>
+</section>
+
+<section class="lecture-slide rag-ppt" id="p55" aria-labelledby="p55-title" tabindex="-1">
+<div class="slide-copy">
+<div class="rag-pair">
+<header>
+<figure class="diagram" id="p55-original" title="2026 课件 · 第 55 页 · 清单连接逻辑块和物理对象"><img src="assets/slides/mit-update-lambda-p55.webp" width="1920" height="1484" alt="2026 课件 · 第 55 页：客户 KMS 外框包住从第一个到第 N 个块的名称、密钥清单" /></figure>
+<div><a href="https://pdos.csail.mit.edu/6.824/notes/mbrooker_cs_slides_2026.pdf#page=55" title="查看英文课件第 55 页（PDF，新标签页）">2026 课件 · 第 55 页</a></div></header>
+<div>
+<h4 id="p55-title">清单连接逻辑块和物理对象</h4>
+<p>纸张中按块列出名称和相应密钥，外框是客户的 KMS 密钥。对照论文更细的说法：密钥表受保护，整份清单须认证，但回收器仍能识别引用，不需取得每个块的明文。</p>
+</div>
+</div>
+</div>
+</section>
+
+<section class="lecture-slide rag-ppt" id="p56" aria-labelledby="p56-title" tabindex="-1">
+<div class="slide-copy">
+<div class="rag-pair">
+<header>
+<figure class="diagram" id="p56-original" title="2026 课件 · 第 56 页 · 把清单放回第 5 页的调度图"><img src="assets/slides/mit-update-lambda-p56.webp" width="1920" height="1484" alt="2026 课件 · 第 56 页：左侧清单用黄线连接右侧容量管理者及 worker" /></figure>
+<div><a href="https://pdos.csail.mit.edu/6.824/notes/mbrooker_cs_slides_2026.pdf#page=56" title="查看英文课件第 56 页（PDF，新标签页）">2026 课件 · 第 56 页</a></div></header>
+<div>
+<h4 id="p56-title">把清单放回第 5 页的调度图</h4>
+<p>黄线把清单接到 Worker Manager 与 Workers。分配一个函数的执行位置时，也要让相应 worker 能访问该函数的数据。连接示意职责关系，不足以还原完整的授权协议或消息次序。</p>
+</div>
+</div>
+</div>
+</section>
+
+<section class="lecture-slide rag-ppt" id="p57" aria-labelledby="p57-title" tabindex="-1">
+<div class="slide-copy">
+<div class="rag-pair">
+<header>
+<figure class="diagram" id="p57-original" title="2026 课件 · 第 57 页 · 再按角色检查一次"><img src="assets/slides/mit-update-lambda-p57.webp" width="1920" height="1484" alt="2026 课件 · 第 57 页：附页末尾重列展平器、worker 和其他主体的能力边界" /></figure>
+<div><a href="https://pdos.csail.mit.edu/6.824/notes/mbrooker_cs_slides_2026.pdf#page=57" title="查看英文课件第 57 页（PDF，新标签页）">2026 课件 · 第 57 页</a></div></header>
+<div>
+<h4 id="p57-title">再按角色检查一次</h4>
+<p>回到第 49 页的三条权限。现在可逐项指出依赖：展平器提交内容，调度决定函数落点，受保护的清单约束 worker 取数。相同块只存一份，不要求各个客户共享同一份完整清单。</p>
+</div>
+</div>
+</div>
+</section>
+
+### 迁移题：六取四最多能容忍两台机器离线吗？
+
+<details><summary>展开推演</summary>
+
+先问六个分片是否落在六个独立的节点上。若两台各只存一份，失去它们还剩四份；若一台承载其中三份，只失去这一台就不足四份。编码给出的是正确可用分片数的门槛，不自动等价于节点或可用区的故障预算。
+
+</details>
+
 ## 引用与来源
 
-- `p9-lambda-paper`：Marc Brooker、Mike Danilov、Chris Greenwood、Phil Piwonka，**On-demand Container Loading in AWS Lambda**，USENIX ATC 2023，印刷页 315–328。[MIT 指定 PDF](https://pdos.csail.mit.edu/6.824/papers/atc23-brooker.pdf)。完整阅读本地 PDF p1–15：p1 为会议封面，p2–12 为摘要、§1–§7.1、致谢与文献开头，p13–15 为其余参考文献；共 41 条参考文献，未据此声称读过 41 篇外部文献。图 1–11、Listing 1–2 及密码说明均已实际查看页面。
-- `p9-lambda-slides`：Marc Brooker，**AWS Lambda (specifically container loading and snapstart)**，[2026 L17 幻灯片](https://pdos.csail.mit.edu/6.824/notes/mbrooker_cs_slides_2026.pdf)，共 57 页，包含 p46 Questions 分隔页之后的 p47–57 补充内容。完整阅读不代表这些附页实际在课堂讲过；p46 没有任何可恢复的现场问答。
-- `p9-lambda-schedule`：[2026 官方课表](https://pdos.csail.mit.edu/6.824/schedule.html)，L17 的实际链接为 `notes/mbrooker_cs_slides_2026.pdf`、`papers/atc23-brooker.pdf`、`questions.html?q=q-lambda&lec=17`。Question 入口只做链接发现，未获取内容，不能当 FAQ。
-- 来源复用：两份 PDF 原抓取日期均为 2026-11-08；slides Last-Modified 为 2026-05-08，paper 为 2026-01-27；保留原哈希及原抓取时刻，没有重新抓取。文件修改时间不改变论文 2023 年的出版身份。
-- 幻灯片明确标注 AWS 保留所有权利；论文可公开访问，但本次未确认公开全文翻译许可。本文为自主组织的精读和评析，未发布原页截图、完整代码或全篇翻译，课程网站的许可未套用到 AWS 幻灯片与外部论文。
-- 未决边界：150 Pb/s 的量级疑点、两份材料的编码／加密模式差异、部分幻灯片图表未给完整测量定义；不据此猜测今日部署。无视频、字幕或指定 FAQ，未生成中文译稿，未运行 AWS、性能测试或用户实验。
+- Marc Brooker、Mike Danilov、Chris Greenwood、Phil Piwonka，**On-demand Container Loading in AWS Lambda**，USENIX ATC 2023，印刷页 315–328。[MIT 指定 PDF](https://pdos.csail.mit.edu/6.824/papers/atc23-brooker.pdf)。完整阅读本地 PDF p1–15：p1 为会议封面，p2–12 为摘要、§1–§7.1、致谢与文献开头，p13–15 为其余参考文献；共 41 条参考文献，未据此声称读过 41 篇外部文献。图 1–11、Listing 1–2 及密码说明均已实际查看页面。
+- Marc Brooker，**AWS Lambda (specifically container loading and snapstart)**，[2026 L17 幻灯片](https://pdos.csail.mit.edu/6.824/notes/mbrooker_cs_slides_2026.pdf)，共 57 页，包含 p46 Questions 分隔页之后的 p47–57 补充内容。完整阅读不代表这些附页实际在课堂讲过；p46 没有任何可恢复的现场问答。
+- [2026 官方课表](https://pdos.csail.mit.edu/6.824/schedule.html)，L17 的实际链接为 `notes/mbrooker_cs_slides_2026.pdf`、`papers/atc23-brooker.pdf`、`questions.html?q=q-lambda&lec=17`。Question 入口只做链接发现，未获取内容，不能当 FAQ。
+- 两份 PDF 均为 2026 年 11 月 8 日的本地快照。课件服务器修改日期为 5 月 8 日，晚于课表的 4 月 21 日，不能认作当天投影的逐字记录；论文仍按 2023 年出版物引用。
+- 幻灯片明确标注 AWS 保留所有权利；论文可公开访问，但本次未确认公开全文翻译许可。课程网站的许可不延伸到 AWS 课件与外部论文。
+- 阅读边界：150 Pb/s 的量级疑点、两份材料的编码／加密模式差异、部分幻灯片图表未给完整测量定义；不据此猜测今日部署。课表无指定录像或 FAQ；性能数值为论文作者报告，并非本地复现。

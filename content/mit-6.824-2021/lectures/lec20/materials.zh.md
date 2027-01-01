@@ -6,6 +6,10 @@ status: 完整阅读 PDF 15 页（含封面，正文及文献为印刷页 181–
 
 # Blockstack 2016 论文精读：只把必须全局一致的状态放到链上
 
+**先在图 4 上找一个没画出来的数字：每天给待办打 100 个勾，究竟要占多少笔 Bitcoin 交易？** 表面看这是吞吐题，实际要先决定名字绑定的是什么。若地址和验证信息都不改，可变文件的这 100 次写不需要为它们另发名称更新；若每一次都要独立承诺具体内容，不合并，则要更新 100 次。这里的 100 是设问，不是论文流量。
+
+读原文时可以走两条线。先看 [PDF 第 8 页图 4](http://nil.csail.mit.edu/6.824/2021/papers/blockstack-atc16.pdf#page=8) 和第 10 页图 5，找出“写文件”何时变成“写名字”；再倒回第 5–7 页，看作者为什么不愿让普通写入等待一条繁忙的链。最后用第 12 页的两张图分别给这两种写计时、计量。
+
 ## 1. 论文的问题不是“用区块链替代所有存储”
 
 **摘要、§1–2；PDF 第 2–4 页，印刷页 181–183。**
@@ -55,6 +59,95 @@ Figure 2(b) 按区块高度画相邻出块时间，在约 192000 高度出现显
 另一次事故更容易被误诊：Figure 3 上半图的出块确认时间相对正常，下半图中被接受的交易数却常接近零，远低于发送目标，偶尔集中进入一个块。作者尝试升级和重广播，问题仍持续一周以上。
 
 所以监控“平均十分钟出一个块”不足以保证命名服务有可用吞吐。需要另外观察自己的交易是否持续被纳入链。
+
+<style>
+.reading .katex-display {max-width:100%; overflow-x:auto; padding-block:.2em}
+.reading .katex-display > .katex {width:max-content; min-width:100%}
+.reading :not(pre) > code {overflow-wrap:anywhere}
+.rag-reel {margin:1.45em 0; padding:1.2em 0; border-block:1px solid rgb(var(--line)); scroll-margin-top:4.5rem; container-type:inline-size}
+.rag-toolbar {display:flex; align-items:center; flex-wrap:wrap; gap:.65rem; margin-bottom:1rem}
+.rag-toolbar strong {flex:1 1 12rem; text-wrap:balance}
+.rag-toolbar button[type=reset] {min-height:44px}
+.rag-controls,.rag-frames {display:grid; min-width:0}
+.rag-reel .figure-open:focus-visible {outline:2px solid rgb(var(--course)); outline-offset:4px}
+.rag-frames .study-figure > button > span {font-size:13px; line-height:1.5}
+.rag-frames .study-figure > button > span > span:first-child {overflow-wrap:anywhere}
+.rag-reel .rag-frames p {line-height:1.8; text-wrap:pretty}
+.rag-reel .rag-frames figure img {border-radius:10px}
+.rag-frames > div > p {align-self:center}
+.rag-controls > div,.rag-frames > div {grid-area:1/1; display:grid; align-items:center; min-width:0}
+.rag-controls > div {grid-template-columns:repeat(3,1fr); gap:.4rem}
+.rag-controls :is(label,button) {display:grid; place-items:center; position:relative; min-width:4.5rem; min-height:2.75rem; border:1px solid rgb(var(--line-strong)); border-radius:7px; font-size:14px; color:rgb(var(--ink)); font-weight:500}
+.rag-controls label:hover {background:rgb(var(--surface-2))}
+.rag-controls label.rag-action {background:rgb(var(--ink)); color:rgb(var(--bg)); border-color:transparent; font-weight:600}
+.rag-controls label.rag-action:hover {opacity:.88}
+.rag-controls button:disabled {opacity:.45}
+.rag-controls input {position:absolute; inset:0; width:100%; height:100%; margin:0; opacity:0; cursor:pointer}
+.rag-controls label:has(:focus-visible) {outline:2px solid rgb(var(--course)); outline-offset:2px}
+.rag-frames > div {grid-template-columns:54% minmax(0,1fr); gap:1.5rem}
+.reading .rag-frames .study-figure {margin:0}
+.reading .rag-frames .figure-open img {background:none; border:0}
+.rag-frames p strong {display:block; margin-bottom:.55em}
+@container (max-width:31rem) {
+.rag-controls {width:100%}
+.rag-frames > div {grid-template-columns:minmax(0,1fr); gap:.5rem; align-content:start}
+.reading .rag-frames p {margin:.5em 0}
+}
+/* 步进与暂停都定格在指定帧。继续时从这一帧开始，控件、图和解说共用时钟。 */
+.rag-reel :is(.rag-step,.rag-keys),.rag-reel:has(:checked) :is(.rag-overview,.rag-initial) {visibility:hidden}
+.rag-reel:not(:has(:checked)) button[type=reset] {visibility:hidden}
+.rag-reel:has([value^=hold]:checked) .rag-pause,.rag-reel:not(:has([value^=hold]:checked)) .rag-resume,
+.rag-reel:has([value=again]:checked) .rag-again,.rag-reel:not(:has([value=again]:checked)) .rag-repeat {display:none}
+@keyframes rag-run {from,to {visibility:visible}}
+@keyframes rag-again {from,to {visibility:visible}}
+@keyframes rag-still {from,to {visibility:visible}}
+.rag-reel:has([value=again]:checked) {--take:rag-again}
+.rag-reel:has([value^=hold]:checked) {--take:rag-still; --state:paused}
+.rag-reel:has([value$="-2"]:checked) {--from:5s}
+.rag-reel:has([value$="-3"]:checked) {--from:10s}
+.rag-reel:has([value$="-4"]:checked) {--from:15s}
+.rag-reel:has([value$="-5"]:checked) {--from:20s}
+.rag-reel:has([value$="-6"]:checked) {--from:25s}
+.rag-reel:has(:checked) :is(.rag-step,.rag-keys) {animation:var(--take,rag-run) 5s step-end calc(var(--at) - var(--from,0s)) var(--state,running)}
+.rag-reel:has(:checked) :is(.rag-step,.rag-keys):last-child {animation-fill-mode:forwards}
+.rag-reel:has(dialog[open]) :is(.rag-step,.rag-keys) {animation-play-state:paused}
+@media (prefers-reduced-motion:no-preference) {
+.rag-reel:has([value=start]:checked,[value^=run]:checked,[value=again]:checked,[value=repeat]:checked) .rag-frames .rag-step .figure-open img {animation:mit-read-frame 280ms cubic-bezier(.19,1,.22,1) calc(var(--at) - var(--from,0s)) both}
+@keyframes mit-read-frame {from {clip-path:inset(0 0 3% 0);opacity:.75} to {clip-path:inset(0);opacity:1}}
+}
+@media (prefers-reduced-motion:reduce) {.rag-reel .btn {transition:none}}
+</style>
+
+<form class="rag-reel" id="admission" tabindex="-1" aria-labelledby="admission-title">
+<div class="rag-toolbar">
+<strong id="admission-title">六个块都按时出现，登记也按时吗？</strong>
+<button type="reset" class="btn">全图</button>
+<div class="rag-controls">
+<div class="rag-initial"><button type="button" disabled>上一步</button><label class="rag-action rag-start"><input type="radio" name="seek" value="start" />播放</label><label><input type="radio" name="seek" value="hold-1" />下一步</label></div>
+<div class="rag-keys" style="--at:0s"><button type="button" disabled>上一步</button><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-1" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-1" />继续</label><label><input type="radio" name="seek" value="hold-2" />下一步</label></div>
+<div class="rag-keys" style="--at:5s"><label><input type="radio" name="seek" value="hold-1" />上一步</label><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-2" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-2" />继续</label><label><input type="radio" name="seek" value="hold-3" />下一步</label></div>
+<div class="rag-keys" style="--at:10s"><label><input type="radio" name="seek" value="hold-2" />上一步</label><label class="rag-action rag-again"><input type="radio" name="seek" value="again" />重播</label><label class="rag-action rag-repeat"><input type="radio" name="seek" value="repeat" />重播</label><button type="button" disabled>下一步</button></div>
+</div>
+</div>
+<div class="rag-frames">
+<div class="rag-overview">
+<figure class="diagram" id="admission-full" title="全图 · 对齐两条时间线"><img src="assets/diagrams/admission.svg" width="456" height="406" alt="每十分钟一个块，前五块都没有该服务的交易，第六块一次收录六笔。" /></figure>
+<p><strong>对齐两条时间线</strong>仿照 Figure 3 的读法，用整数构造一个例子。上排均匀不代表下排均匀，总量更会抹掉等待。</p>
+</div>
+<div class="rag-step" style="--at:0s">
+<figure class="diagram" id="admission-1" title="1 / 3　只盯出块"><img src="assets/diagrams/admission-1.svg" width="456" height="406" alt="上排六块间隔十分钟。" /></figure>
+<p><strong>只盯出块</strong>假设开始时就有六笔待登记交易；一小时内每十分钟出一个块。按出块间隔看不出问题。</p>
+</div>
+<div class="rag-step" style="--at:5s">
+<figure class="diagram" id="admission-2" title="2 / 3　再看自己的交易"><img src="assets/diagrams/admission-2.svg" width="456" height="406" alt="下排从左至右是零、零、零、零、零、六。" /></figure>
+<p><strong>再看自己的交易</strong>把每个块里面属于这个服务的交易数对到同一横轴。前五块为零，第六块才有六笔。</p>
+</div>
+<div class="rag-step" style="--at:10s">
+<figure class="diagram" id="admission-3" title="3 / 3　拒绝只报均值"><img src="assets/diagrams/admission-3.svg" width="456" height="406" alt="前五块被横线标出，平均值掩盖前五十分钟的空窗。" /></figure>
+<p><strong>拒绝只报均值</strong>六除以六是每块一笔。如果每块恰有一笔，均值也一样，但第一笔的等待从六十分钟降为十分钟。</p>
+</div>
+</div>
+</form>
 
 ### 2.3 selfish-mining-like，不应改写成已证实恶意动机
 
@@ -134,6 +227,42 @@ Figure 2(b) 按区块高度画相邻出块时间，在约 192000 高度出现显
 
 论文说“最先成功写入 preorder 和 register 两步的用户”获得名字。具体时限、承诺编码和授权检查必须由实现规则决定，不能由课堂的 `hash(name)` 简图猜造。
 
+<form class="rag-reel" id="register" tabindex="-1" aria-labelledby="register-title">
+<div class="rag-toolbar">
+<strong id="register-title">撤销后，名字立刻空出来了吗？</strong>
+<button type="reset" class="btn">全图</button>
+<div class="rag-controls">
+<div class="rag-initial"><button type="button" disabled>上一步</button><label class="rag-action rag-start"><input type="radio" name="seek" value="start" />播放</label><label><input type="radio" name="seek" value="hold-1" />下一步</label></div>
+<div class="rag-keys" style="--at:0s"><button type="button" disabled>上一步</button><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-1" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-1" />继续</label><label><input type="radio" name="seek" value="hold-2" />下一步</label></div>
+<div class="rag-keys" style="--at:5s"><label><input type="radio" name="seek" value="hold-1" />上一步</label><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-2" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-2" />继续</label><label><input type="radio" name="seek" value="hold-3" />下一步</label></div>
+<div class="rag-keys" style="--at:10s"><label><input type="radio" name="seek" value="hold-2" />上一步</label><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-3" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-3" />继续</label><label><input type="radio" name="seek" value="hold-4" />下一步</label></div>
+<div class="rag-keys" style="--at:15s"><label><input type="radio" name="seek" value="hold-3" />上一步</label><label class="rag-action rag-again"><input type="radio" name="seek" value="again" />重播</label><label class="rag-action rag-repeat"><input type="radio" name="seek" value="repeat" />重播</label><button type="button" disabled>下一步</button></div>
+</div>
+</div>
+<div class="rag-frames">
+<div class="rag-overview">
+<figure class="diagram" id="register-full" title="全图 · 沿实线走，沿虚线看期限"><img src="assets/diagrams/register.svg" width="456" height="406" alt="状态机从未占用经预订、登记到撤销，三个非空状态都有到期路径。" /></figure>
+<p><strong>沿实线走，沿虚线看期限</strong>预订、登记、变更和撤销是不同操作；定时失效另画虚线。登记者撤销后，并不会直接回到未占用。</p>
+</div>
+<div class="rag-step" style="--at:0s">
+<figure class="diagram" id="register-1" title="1 / 4　先预订"><img src="assets/diagrams/register-1.svg" width="456" height="406" alt="上排两状态之间，向右是预订，向左的虚线是过期。" /></figure>
+<p><strong>先预订</strong>暂时取得继续申请的资格。若不在窗口内完成登记，就会回到未占用。</p>
+</div>
+<div class="rag-step" style="--at:5s">
+<figure class="diagram" id="register-2" title="2 / 4　完成登记"><img src="assets/diagrams/register-2.svg" width="456" height="406" alt="右侧新增登记箭头，已登记有自己的到期路径。" /></figure>
+<p><strong>完成登记</strong>通过登记检查后进入已登记；如果以后到期也可回到未占用。</p>
+</div>
+<div class="rag-step" style="--at:10s">
+<figure class="diagram" id="register-3" title="3 / 4　保持已登记"><img src="assets/diagrams/register-3.svg" width="456" height="406" alt="已登记下方出现回环。" /></figure>
+<p><strong>保持已登记</strong>更新、转让、续期都会变更记录，但操作后仍属于已登记状态。</p>
+</div>
+<div class="rag-step" style="--at:15s">
+<figure class="diagram" id="register-4" title="4 / 4　再看撤销"><img src="assets/diagrams/register-4.svg" width="456" height="406" alt="左下加入撤销状态，到期才经左侧虚线释放。" /></figure>
+<p><strong>再看撤销</strong>撤销后的名字在到期前不能重新操作。不要把从右向左的撤销箭头直接连回左上。</p>
+</div>
+</div>
+</form>
+
 ### 4.3 命名空间定价与矿工交易费不可混淆
 
 命名空间类似顶级域的分组，用来定义名称价格与续期政策。Blockstack 允许不同命名空间采用不同函数，例如 `.id` 中短的纯字母名更贵，增加长度或非字母字符后价格下降：`john.id` 比 `johnadam.id` 贵，后者又比 `john0001.id` 贵。
@@ -168,6 +297,39 @@ FAQ 使用 **Consistency Hashes** 的称呼，并描述分叉后节点只接受�
 
 第二，一个**已经可信**的较新 $CH(h)$ 可以认证较旧操作。Figure 6 从较新块向较旧块跳跃：先验证某个历史哈希，再把它作为下一步的可信起点，逐步接近标作 T 的目标块。几何引用使验证历史目标所需查询为对数量级，而不必逐块走完所有 Bitcoin 交易。
 
+给图 6 换一套便于心算的高度。设起始高度不大于 8，已通过独立依据取得可信的 $CH(32)$，要查高度 8 的一条名称操作。沿途只用间距 16 和 8 的引用；这些数字是演算例，不是论文中的特定区块。
+
+<form class="rag-reel" id="history-read" tabindex="-1" aria-labelledby="history-read-title">
+<div class="rag-toolbar">
+<strong id="history-read-title">高度相差 24，为什么不必逐块取回？</strong>
+<button type="reset" class="btn">全图</button>
+<div class="rag-controls">
+<div class="rag-initial"><button type="button" disabled>上一步</button><label class="rag-action rag-start"><input type="radio" name="seek" value="start" />播放</label><label><input type="radio" name="seek" value="hold-1" />下一步</label></div>
+<div class="rag-keys" style="--at:0s"><button type="button" disabled>上一步</button><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-1" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-1" />继续</label><label><input type="radio" name="seek" value="hold-2" />下一步</label></div>
+<div class="rag-keys" style="--at:5s"><label><input type="radio" name="seek" value="hold-1" />上一步</label><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-2" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-2" />继续</label><label><input type="radio" name="seek" value="hold-3" />下一步</label></div>
+<div class="rag-keys" style="--at:10s"><label><input type="radio" name="seek" value="hold-2" />上一步</label><label class="rag-action rag-again"><input type="radio" name="seek" value="again" />重播</label><label class="rag-action rag-repeat"><input type="radio" name="seek" value="repeat" />重播</label><button type="button" disabled>下一步</button></div>
+</div>
+</div>
+<div class="rag-frames">
+<div class="rag-overview">
+<figure class="diagram" id="history-read-full" title="全图 · 从 32 到 8"><img src="assets/diagrams/history-read.svg" width="456" height="406" alt="从已有可信高度32沿相距16、8的历史引用到达高度8。" /></figure>
+<p><strong>从 32 到 8</strong>按论文图的方向，越往右越旧。先核对高度 32 的整组输入以接受其中的 16，再核对 16 的输入以接受 8，最后还要核对目标操作所在的记录。</p>
+</div>
+<div class="rag-step" style="--at:0s">
+<figure class="diagram" id="history-read-1" title="1 / 3　别从空白开始"><img src="assets/diagrams/history-read-1.svg" width="456" height="406" alt="左端蓝色32是已有依据，右端8是目标。" /></figure>
+<p><strong>别从空白开始</strong>已知可信的 32，不是只知道整数 32。圆点用高度代指该高度的记录摘要，图中省略了多数高度。</p>
+</div>
+<div class="rag-step" style="--at:5s">
+<figure class="diagram" id="history-read-2" title="2 / 3　走第一跳"><img src="assets/diagrams/history-read-2.svg" width="456" height="406" alt="上方绿色箭头从32连到16。" /></figure>
+<p><strong>走第一跳</strong>32 的历史引用含 32−16。核对后，16 可以作为下一次查询的依据，并非要求服务方只交来一个孤立数字。</p>
+</div>
+<div class="rag-step" style="--at:10s">
+<figure class="diagram" id="history-read-3" title="3 / 3　沿第二条引用"><img src="assets/diagrams/history-read-3.svg" width="456" height="406" alt="下方紫色箭头从16连到8，目标仍要核对操作。" /></figure>
+<p><strong>沿第二条引用</strong>16 的历史引用含 16−8。得到可信的 8 以后，再查验该高度的操作。图中两跳既不代表完整启动过程，也不等于协议总共只收两个包。</p>
+</div>
+</div>
+</form>
+
 ### 5.2 薄客户端证明与完整节点启动不是同一复杂度命题
 
 新节点可以取得不可信数据库快照与某高度的可信 consensus hash，重建相关 virtualchain 历史、重算哈希，确认与可信值一致后，再处理后续块。
@@ -191,6 +353,37 @@ Figure 7 的单位是**毫秒**。读图上半部区分总开销（含/不含加
 **原文口径边界：** 正文同时说大文件 CPU-bound overhead 在约两秒量级，但图中 100 MB 的加密与读取总 CPU 分量明显不都只有两秒。本材料不把这句话概括成“100 MB 加解密总是只需两秒”，也不自行猜测作者想排除哪些分量。
 
 这些测量支持“把普通文件更新移到链下后，性能主要跟随存储后端及密码学开销”的论点；不证明链上名称创建也有毫秒延迟，更不等于多个提供者之间具备线性一致或事务语义。
+
+<form class="rag-reel" id="read-cost" tabindex="-1" aria-labelledby="read-cost-title">
+<div class="rag-toolbar">
+<strong id="read-cost-title">同一张性能图，读和写的秒数能相减吗？</strong>
+<button type="reset" class="btn">全图</button>
+<div class="rag-controls">
+<div class="rag-initial"><button type="button" disabled>上一步</button><label class="rag-action rag-start"><input type="radio" name="seek" value="start" />播放</label><label><input type="radio" name="seek" value="hold-1" />下一步</label></div>
+<div class="rag-keys" style="--at:0s"><button type="button" disabled>上一步</button><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-1" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-1" />继续</label><label><input type="radio" name="seek" value="hold-2" />下一步</label></div>
+<div class="rag-keys" style="--at:5s"><label><input type="radio" name="seek" value="hold-1" />上一步</label><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-2" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-2" />继续</label><label><input type="radio" name="seek" value="hold-3" />下一步</label></div>
+<div class="rag-keys" style="--at:10s"><label><input type="radio" name="seek" value="hold-2" />上一步</label><label class="rag-action rag-again"><input type="radio" name="seek" value="again" />重播</label><label class="rag-action rag-repeat"><input type="radio" name="seek" value="repeat" />重播</label><button type="button" disabled>下一步</button></div>
+</div>
+</div>
+<div class="rag-frames">
+<div class="rag-overview">
+<figure class="diagram" id="read-cost-full" title="全图 · 先辨认计时器"><img src="assets/diagrams/read-cost.svg" width="456" height="406" alt="写含加密 16852 毫秒，不含加密 9033 毫秒，读含加密 12886 毫秒且不含下载。" /></figure>
+<p><strong>先辨认计时器</strong>相同比例重画三项总量，蓝绿是两种写入路径，紫色是省略下载的读开销。不是三组同口径的端到端延迟。</p>
+</div>
+<div class="rag-step" style="--at:0s">
+<figure class="diagram" id="read-cost-1" title="1 / 3　换一次单位"><img src="assets/diagrams/read-cost-1.svg" width="456" height="406" alt="第一条表示写含加密总量 16852 毫秒。" /></figure>
+<p><strong>换一次单位</strong>图里 16 852 的单位是毫秒。换成秒为 16.852，不是每秒能做这么多次登记。</p>
+</div>
+<div class="rag-step" style="--at:5s">
+<figure class="diagram" id="read-cost-2" title="2 / 3　只在写图内作差"><img src="assets/diagrams/read-cost-2.svg" width="456" height="406" alt="新增不含加密写入 9033 毫秒，差为 7819 毫秒。" /></figure>
+<p><strong>只在写图内作差</strong>16 852 减去 9 033 得 7 819。原图另列加密分量约 7 782，不能把两次总量的差覆盖上去。</p>
+</div>
+<div class="rag-step" style="--at:10s">
+<figure class="diagram" id="read-cost-3" title="3 / 3　加上读图"><img src="assets/diagrams/read-cost-3.svg" width="456" height="406" alt="新增读含加密的紫色条，标明未计下载。" /></figure>
+<p><strong>加上读图</strong>图上的读总量较短，却缺少下载时间。不能由 12 886 小于 16 852 得出下载加读取一定更快。</p>
+</div>
+</div>
+</form>
 
 ## 7. 迁移经验、带宽竞争与论文结尾
 
@@ -224,7 +417,7 @@ FAQ 问能否用便宜的 CT 日志替代 Bitcoin。课程回答是：多个日�
 
 FAQ 对邮件 PKI 的困难措辞很强，应该理解为全局身份绑定与恢复的难题，而非断言任何邮箱控制权检查都不可能。它把 Kerberos 称为 PKI 也采用了宽泛用法；通常 Kerberos 的核心是 KDC/对称密钥认证。
 
-2021 讲义描述主私钥只给 Blockstack Browser，每应用拿独立私钥，口令保护静态密钥、活跃使用时存在明文副本。这说明隔离意图，但本批没有读对应实现，不能声称已审计这些机制。每应用隔离也会使同一用户的跨应用共享更难。
+2021 讲义描述主私钥只给 Blockstack Browser，每应用拿独立私钥，口令保护静态密钥、活跃使用时存在明文副本。这说明隔离意图，但指定阅读未核对相应实现，不能声称已审计这些机制。每应用隔离也会使同一用户的跨应用共享更难。
 
 ### 8.3 用户拥有文件，不等于应用生态自动互通
 
@@ -240,7 +433,17 @@ FAQ 和讲义还提出几个重要问题：公共索引、点赞计数、首页�
 
 讲义内部标题明确写 2021 Lecture 20 / Blockstack (2016)，Last-Modified 为 **2021-05-18 19:06:55 GMT**，与课堂同日，但不能保证是课前原样。FAQ 标题只写 Blockstack FAQ，开头却问“whitepaper”，又链接 2016 USENIX 论文及 2019 年 5 月白皮书，显示它保留了较早阅读背景；Last-Modified 为 **2021-01-22 09:21:42 GMT**。
 
-PDF 的 Last-Modified 也是 **2021-01-22 09:21:42 GMT**，这是服务器文件时间，不是论文发表时间。没有沿 FAQ 的链接替换指定阅读，也没有把 2019 资料算作本批已读。
+PDF 的 Last-Modified 也是 **2021-01-22 09:21:42 GMT**，这是服务器文件时间，不是论文发表时间。没有沿 FAQ 的链接替换指定阅读，也没有把 2019 资料列入本次指定阅读。
+
+## 9. 把迁移计划写成两笔预算
+
+某应用已登记，今天换一次存储商，随后在新站依次改了 100 次文件。假定换站时先单独发布新路由，每次内容发布都不合并，忽略续费。可变、不可变模式分别改多少次名称绑定？拿图 7 的哪根柱子能预算迁移总时长？
+
+<details><summary>核对计数和时间</summary>
+
+可变模式只计换站的 **1 次**，不可变模式还要逐版改内容摘要，共 **101 次**。这是更新次数，不是协议全部交易的精确计费。图 7 量的是给定尺寸的文件读写；它既没有计量链上收录与确认，也不能说明此次换站实际搬运的数据量。还要单独预算内容复制、服务切换与旧副本保留时间。
+
+</details>
 
 ## 引用与来源
 

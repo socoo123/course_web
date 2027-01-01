@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 456 406" width="456" height="406" role="img" aria-labelledby="name detail">
+<title id="name">4 / 4　再把分片迁回 A</title><desc id="detail">第 9 轮 A 持有 c 版本 6，第 8 轮的删除失效。</desc>
+<rect width="456" height="406" fill="#ffffff"/>
+<g font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',sans-serif" style="font-variant-numeric:tabular-nums">
+<text x="18" y="33.48" font-size="22" font-weight="680" fill="#172f47" text-anchor="start">两封迟到的迁移消息</text>
+<text x="438" y="31.78" font-size="17" font-weight="550" fill="#4c6379" text-anchor="end">跟踪同一分片 s</text>
+<path d="M18 49L438 49" fill="none" stroke="#c8d6e3" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="25" y="73" width="182" height="40" rx="7" fill="#e2efff" stroke="#245794" stroke-width="1.5"/>
+<text x="116" y="99.12" font-size="18" font-weight="650" fill="#245794" text-anchor="middle">B 安装第 8 轮</text>
+<path d="M211 93L256 93" fill="none" stroke="#245794" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M259 93L250.5 88.92L250.5 97.08Z" fill="#245794" stroke="#245794" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="263" y="73" width="112" height="40" rx="7" fill="#e2efff" stroke="#245794" stroke-width="1.5"/>
+<text x="319" y="99.46" font-size="19" font-weight="650" fill="#245794" text-anchor="middle">(b,5)</text>
+<rect x="25" y="134" width="182" height="40" rx="7" fill="#def5ec" stroke="#067264" stroke-width="1.5"/>
+<text x="116" y="160.12" font-size="18" font-weight="650" fill="#067264" text-anchor="middle">B 接受新写</text>
+<path d="M211 154L256 154" fill="none" stroke="#067264" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M259 154L250.5 149.92L250.5 158.08Z" fill="#067264" stroke="#067264" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="263" y="134" width="112" height="40" rx="7" fill="#def5ec" stroke="#067264" stroke-width="1.5"/>
+<text x="319" y="160.46" font-size="19" font-weight="650" fill="#067264" text-anchor="middle">(c,6)</text>
+<rect x="25" y="195" width="182" height="40" rx="7" fill="#ffebeb" stroke="#ad3133" stroke-width="1.5"/>
+<text x="116" y="221.12" font-size="18" font-weight="650" fill="#ad3133" text-anchor="middle">重发安装 8</text>
+<path d="M211 215L256 215" fill="none" stroke="#ad3133" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M259 215L250.5 210.92L250.5 219.08Z" fill="#ad3133" stroke="#ad3133" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M228 207L244 223" fill="none" stroke="#ad3133" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M228 223L244 207" fill="none" stroke="#ad3133" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="263" y="195" width="112" height="40" rx="7" fill="#ffebeb" stroke="#ad3133" stroke-width="1.5"/>
+<text x="319" y="221.46" font-size="19" font-weight="650" fill="#ad3133" text-anchor="middle">(b,5)</text>
+<rect x="25" y="256" width="182" height="40" rx="7" fill="#efeaff" stroke="#5943a3" stroke-width="1.5"/>
+<text x="116" y="282.12" font-size="18" font-weight="650" fill="#5943a3" text-anchor="middle">第 9 轮回到 A</text>
+<path d="M211 276L256 276" fill="none" stroke="#5943a3" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M259 276L250.5 271.92L250.5 280.08Z" fill="#5943a3" stroke="#5943a3" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="263" y="256" width="112" height="40" rx="7" fill="#efeaff" stroke="#5943a3" stroke-width="1.5"/>
+<text x="319" y="282.46" font-size="19" font-weight="650" fill="#5943a3" text-anchor="middle">(c,6)</text>
+<path d="M393 267L411 285" fill="none" stroke="#ad3133" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M393 285L411 267" fill="none" stroke="#ad3133" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="228" y="328.12" font-size="18" font-weight="600" fill="#ad3133" text-anchor="middle">旧 Delete(8) 也不能删掉第 9 轮</text>
+<rect x="16" y="348" width="424" height="45" rx="7" fill="#edf3fa" stroke="#172f47" stroke-width="1.5"/>
+<text x="228" y="377.3" font-size="20" font-weight="650" fill="#172f47" text-anchor="middle">逐片保留轮次，还要识别同轮阶段</text>
+</g>
+</svg>

@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 456 406" width="456" height="406" role="img" aria-labelledby="name detail">
+<title id="name">全图 · 比较两列。</title><desc id="detail">并排的两种持锁区间，左边两次抓取，右边一次。</desc>
+<rect width="456" height="406" fill="#ffffff"/>
+<g font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',sans-serif" style="font-variant-numeric:tabular-nums">
+<text x="18" y="33.48" font-size="22" font-weight="680" fill="#172f47" text-anchor="start">同一个 /cmd/</text>
+<text x="438" y="31.78" font-size="17" font-weight="550" fill="#4c6379" text-anchor="end">时间向下</text>
+<path d="M18 49L438 49" fill="none" stroke="#c8d6e3" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="114" y="83.46" font-size="19" font-weight="600" fill="#ad3133" text-anchor="middle">拆成两次加锁</text>
+<text x="342" y="83.46" font-size="19" font-weight="600" fill="#067264" text-anchor="middle">一次检查并领取</text>
+<path d="M228 65L228 333" fill="none" stroke="#c8d6e3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="42" y="96" width="153" height="38" rx="7" fill="#e2efff" stroke="#245794" stroke-width="1.5"/>
+<text x="118.5" y="121.12" font-size="18" font-weight="650" fill="#245794" text-anchor="middle">甲读：无</text>
+<path d="M31 100L31 130" fill="none" stroke="#245794" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="42" y="145" width="153" height="38" rx="7" fill="#efeaff" stroke="#5943a3" stroke-width="1.5"/>
+<text x="118.5" y="170.12" font-size="18" font-weight="650" fill="#5943a3" text-anchor="middle">乙读：无</text>
+<path d="M31 149L31 179" fill="none" stroke="#5943a3" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="42" y="194" width="153" height="38" rx="7" fill="#e2efff" stroke="#245794" stroke-width="1.5"/>
+<text x="118.5" y="219.12" font-size="18" font-weight="650" fill="#245794" text-anchor="middle">甲登记，抓取</text>
+<path d="M31 198L31 228" fill="none" stroke="#245794" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="42" y="243" width="153" height="38" rx="7" fill="#efeaff" stroke="#5943a3" stroke-width="1.5"/>
+<text x="118.5" y="268.12" font-size="18" font-weight="650" fill="#5943a3" text-anchor="middle">乙登记，抓取</text>
+<path d="M31 247L31 277" fill="none" stroke="#5943a3" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="22" y="298" width="189" height="36" rx="7" fill="#ffebeb" stroke="#ad3133" stroke-width="1.5"/>
+<text x="116.5" y="322.46" font-size="19" font-weight="650" fill="#ad3133" text-anchor="middle">两次 Fetch</text>
+<rect x="268" y="96" width="153" height="38" rx="7" fill="#e2efff" stroke="#245794" stroke-width="1.5"/>
+<text x="344.5" y="121.12" font-size="18" font-weight="650" fill="#245794" text-anchor="middle">甲读：无</text>
+<path d="M257 100L257 130" fill="none" stroke="#245794" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="268" y="145" width="153" height="38" rx="7" fill="#e2efff" stroke="#245794" stroke-width="1.5"/>
+<text x="344.5" y="170.12" font-size="18" font-weight="650" fill="#245794" text-anchor="middle">甲登记</text>
+<path d="M257 149L257 179" fill="none" stroke="#245794" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M257 130L257 151" fill="none" stroke="#245794" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="268" y="194" width="153" height="38" rx="7" fill="#efeaff" stroke="#5943a3" stroke-width="1.5"/>
+<text x="344.5" y="219.12" font-size="18" font-weight="650" fill="#5943a3" text-anchor="middle">乙读：已领</text>
+<path d="M257 198L257 228" fill="none" stroke="#5943a3" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="268" y="243" width="153" height="38" rx="7" fill="#efeaff" stroke="#5943a3" stroke-width="1.5"/>
+<text x="344.5" y="268.12" font-size="18" font-weight="650" fill="#5943a3" text-anchor="middle">乙返回</text>
+<path d="M257 247L257 277" fill="none" stroke="#5943a3" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="248" y="298" width="189" height="36" rx="7" fill="#def5ec" stroke="#067264" stroke-width="1.5"/>
+<text x="342.5" y="322.46" font-size="19" font-weight="650" fill="#067264" text-anchor="middle">一次 Fetch</text>
+<rect x="16" y="348" width="424" height="45" rx="7" fill="#edf3fa" stroke="#172f47" stroke-width="1.5"/>
+<text x="228" y="377.3" font-size="20" font-weight="650" fill="#172f47" text-anchor="middle">竖线标出持锁区间</text>
+</g>
+</svg>

@@ -1,10 +1,14 @@
 ---
 source: MIT 6.824 Spring 2021 L19；完整英文字幕、讲义/FAQ、Bitcoin 2008 白皮书与 Nielsen 2013 文章的 UBC 替代快照
 license: 自主中文学习笔记；课程自有文字 CC BY 3.0 US。视频独立 CC Attribution 标签版本未明，两份阅读全文翻译许可未确认。
-status: 提炼已读全部可用课堂文本与两份指定阅读；没有音轨、课堂画面或现代实现核验。Nielsen 原站 404，替代 PDF 正文全文已读，未读原站评论。概率性共识的信任与版本边界显式保留，实验未运行。
+status: 聚焦状态转换、传播与有效历史选择。微例为编者构造，不是网络实测。按 2008 白皮书、2013 Nielsen 文章的 UBC 快照和 2021 课堂区分历史口径；未核音或检查现代客户端。
 ---
 
-# L19 课程笔记：谁有权花费，谁决定历史
+# Bitcoin：签名都对，哪一笔付款算数？
+
+你的钱包里只有一个能用的输出，值 12 聪。给甲付 7 聪，手续费 1 聪。**要把剩下的 4 聪留给下次用，应该继续引用刚才那笔 12，还是换一个编号？**
+
+先把钱包的余额显示遮住，画一张只有两列的表：输出编号、还能不能花。再给同一段历史接上两个不同后继，看看哪几行会变。这里用小整数说明账本规则，忽略转发策略和最小经济金额，不是实际付款建议。
 
 ## 1. 先把三个判断拆开
 
@@ -18,7 +22,7 @@ Bitcoin 中最容易混淆的三个问题是：
 
 一个人可以用自己的真实密钥给两笔冲突支付都签名；这不是伪造。攻击者也可以做出工作量很高但内部交易无效的链；这不要求正常全节点接受它。
 
-课堂例子、对 SUNDR 与 Raft 的比较见[中文译稿 06:00–26:00](#/c/mit-6.824-2021/lec/lec19?v=draft)。真实输入输出结构见[课程资料 §10–11](#/c/mit-6.824-2021/lec/lec19?v=materials)。
+先看 [拿铁店如何查授权 · 10:00](#/c/mit-6.824-2021/lec/lec19?v=draft&section=t0600)，再看 [两杯拿铁 · 13:00](#/c/mit-6.824-2021/lec/lec19?v=draft&section=t0780)，最后问 [SUNDR 能否选出一个收款人 · 20:00](#/c/mit-6.824-2021/lec/lec19?v=draft&section=t1200)。真实输入输出结构见[课程资料 §10–11](#/c/mit-6.824-2021/lec/lec19?v=materials)。
 
 ## 2. 核心状态不是“每个人有多少余额”，而是哪些输出尚可花费
 
@@ -43,6 +47,102 @@ $$
 
 这是编者用集合表达的学习模型，不是完整验证器规格；coinbase、脚本限制和历史实现细节还有额外规则。
 
+<style>
+.reading .katex-display {max-width:100%; overflow-x:auto; padding-block:.2em}
+.reading .katex-display > .katex {width:max-content; min-width:100%}
+.reading :not(pre) > code {overflow-wrap:anywhere}
+.rag-reel {margin:1.45em 0; padding:1.2em 0; border-block:1px solid rgb(var(--line)); scroll-margin-top:4.5rem; container-type:inline-size}
+.rag-toolbar {display:flex; align-items:center; flex-wrap:wrap; gap:.65rem; margin-bottom:1rem}
+.rag-toolbar strong {flex:1 1 12rem; text-wrap:balance}
+.rag-toolbar button[type=reset] {min-height:44px}
+.rag-controls,.rag-frames {display:grid; min-width:0}
+.rag-reel .figure-open:focus-visible {outline:2px solid rgb(var(--course)); outline-offset:4px}
+.rag-frames .study-figure > button > span {font-size:13px; line-height:1.5}
+.rag-frames .study-figure > button > span > span:first-child {overflow-wrap:anywhere}
+.rag-reel .rag-frames p {line-height:1.8; text-wrap:pretty}
+.rag-reel .rag-frames figure img {border-radius:10px}
+.rag-frames > div > p {align-self:center}
+.rag-controls > div,.rag-frames > div {grid-area:1/1; display:grid; align-items:center; min-width:0}
+.rag-controls > div {grid-template-columns:repeat(3,1fr); gap:.4rem}
+.rag-controls :is(label,button) {display:grid; place-items:center; position:relative; min-width:4.5rem; min-height:2.75rem; border:1px solid rgb(var(--line-strong)); border-radius:7px; font-size:14px; color:rgb(var(--ink)); font-weight:500}
+.rag-controls label:hover {background:rgb(var(--surface-2))}
+.rag-controls label.rag-action {background:rgb(var(--ink)); color:rgb(var(--bg)); border-color:transparent; font-weight:600}
+.rag-controls label.rag-action:hover {opacity:.88}
+.rag-controls button:disabled {opacity:.45}
+.rag-controls input {position:absolute; inset:0; width:100%; height:100%; margin:0; opacity:0; cursor:pointer}
+.rag-controls label:has(:focus-visible) {outline:2px solid rgb(var(--course)); outline-offset:2px}
+.rag-frames > div {grid-template-columns:54% minmax(0,1fr); gap:1.5rem}
+.reading .rag-frames .study-figure {margin:0}
+.reading .rag-frames .figure-open img {background:none; border:0}
+.rag-frames p strong {display:block; margin-bottom:.55em}
+@container (max-width:31rem) {
+.rag-controls {width:100%}
+.rag-frames > div {grid-template-columns:minmax(0,1fr); gap:.5rem; align-content:start}
+.reading .rag-frames p {margin:.5em 0}
+}
+/* 步进与暂停都定格在指定帧。继续时从这一帧开始，控件、图和解说共用时钟。 */
+.rag-reel :is(.rag-step,.rag-keys),.rag-reel:has(:checked) :is(.rag-overview,.rag-initial) {visibility:hidden}
+.rag-reel:not(:has(:checked)) button[type=reset] {visibility:hidden}
+.rag-reel:has([value^=hold]:checked) .rag-pause,.rag-reel:not(:has([value^=hold]:checked)) .rag-resume,
+.rag-reel:has([value=again]:checked) .rag-again,.rag-reel:not(:has([value=again]:checked)) .rag-repeat {display:none}
+@keyframes rag-run {from,to {visibility:visible}}
+@keyframes rag-again {from,to {visibility:visible}}
+@keyframes rag-still {from,to {visibility:visible}}
+.rag-reel:has([value=again]:checked) {--take:rag-again}
+.rag-reel:has([value^=hold]:checked) {--take:rag-still; --state:paused}
+.rag-reel:has([value$="-2"]:checked) {--from:5s}
+.rag-reel:has([value$="-3"]:checked) {--from:10s}
+.rag-reel:has([value$="-4"]:checked) {--from:15s}
+.rag-reel:has([value$="-5"]:checked) {--from:20s}
+.rag-reel:has([value$="-6"]:checked) {--from:25s}
+.rag-reel:has(:checked) :is(.rag-step,.rag-keys) {animation:var(--take,rag-run) 5s step-end calc(var(--at) - var(--from,0s)) var(--state,running)}
+.rag-reel:has(:checked) :is(.rag-step,.rag-keys):last-child {animation-fill-mode:forwards}
+.rag-reel:has(dialog[open]) :is(.rag-step,.rag-keys) {animation-play-state:paused}
+@media (prefers-reduced-motion:no-preference) {
+.rag-reel:has([value=start]:checked,[value^=run]:checked,[value=again]:checked,[value=repeat]:checked) .rag-frames .rag-step .figure-open img {animation:mit-read-frame 280ms cubic-bezier(.19,1,.22,1) calc(var(--at) - var(--from,0s)) both}
+@keyframes mit-read-frame {from {clip-path:inset(0 0 3% 0);opacity:.75} to {clip-path:inset(0);opacity:1}}
+}
+@media (prefers-reduced-motion:reduce) {.rag-reel .btn {transition:none}}
+</style>
+
+<form class="rag-reel" id="numbered-change" tabindex="-1" aria-labelledby="numbered-change-title">
+<div class="rag-toolbar">
+<strong id="numbered-change-title">余额还有 4，为什么旧编号已经不能花？</strong>
+<button type="reset" class="btn">全图</button>
+<div class="rag-controls">
+<div class="rag-initial"><button type="button" disabled>上一步</button><label class="rag-action rag-start"><input type="radio" name="seek" value="start" />播放</label><label><input type="radio" name="seek" value="hold-1" />下一步</label></div>
+<div class="rag-keys" style="--at:0s"><button type="button" disabled>上一步</button><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-1" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-1" />继续</label><label><input type="radio" name="seek" value="hold-2" />下一步</label></div>
+<div class="rag-keys" style="--at:5s"><label><input type="radio" name="seek" value="hold-1" />上一步</label><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-2" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-2" />继续</label><label><input type="radio" name="seek" value="hold-3" />下一步</label></div>
+<div class="rag-keys" style="--at:10s"><label><input type="radio" name="seek" value="hold-2" />上一步</label><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-3" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-3" />继续</label><label><input type="radio" name="seek" value="hold-4" />下一步</label></div>
+<div class="rag-keys" style="--at:15s"><label><input type="radio" name="seek" value="hold-3" />上一步</label><label class="rag-action rag-again"><input type="radio" name="seek" value="again" />重播</label><label class="rag-action rag-repeat"><input type="radio" name="seek" value="repeat" />重播</label><button type="button" disabled>下一步</button></div>
+</div>
+</div>
+<div class="rag-frames">
+<div class="rag-overview">
+<figure class="diagram" id="numbered-change-full" title="全图 · 换成新的输出编号"><img src="assets/diagrams/numbered-change.svg" width="456" height="406" alt="旧输出十二移除，两个新输出为七和四，差额一为手续费。" /></figure>
+<p><strong>换成新的输出编号</strong>旧引用 P:0 被整项删除。新交易 T 产生 T:0 和 T:1；付款人此后能用的是 T:1。</p>
+</div>
+<div class="rag-step" style="--at:0s">
+<figure class="diagram" id="numbered-change-1" title="1 / 4　核对旧状态"><img src="assets/diagrams/numbered-change-1.svg" width="456" height="406" alt="原集合有一个 P 的第零项，金额十二。" /></figure>
+<p><strong>核对旧状态</strong>这里的 P:0 是交易 P 的第 0 个输出，冒号后不是金额。先核对它存在并满足花费条件。</p>
+</div>
+<div class="rag-step" style="--at:5s">
+<figure class="diagram" id="numbered-change-2" title="2 / 4　把找零写进交易"><img src="assets/diagrams/numbered-change-2.svg" width="456" height="406" alt="T 产生第零项七和第一项四。" /></figure>
+<p><strong>把找零写进交易</strong>T 把 7 分给收款人，另列 4 归还付款人。两个收款条件、两个输出编号。</p>
+</div>
+<div class="rag-step" style="--at:10s">
+<figure class="diagram" id="numbered-change-3" title="3 / 4　划掉旧引用"><img src="assets/diagrams/numbered-change-3.svg" width="456" height="406" alt="十二被移除，差额一以虚线标出。" /></figure>
+<p><strong>划掉旧引用</strong>剩余差额 1 是普通交易手续费，并不是第三笔可花的新输出。</p>
+</div>
+<div class="rag-step" style="--at:15s">
+<figure class="diagram" id="numbered-change-4" title="4 / 4　再付一笔时"><img src="assets/diagrams/numbered-change-4.svg" width="456" height="406" alt="虚框圈起交易的两个新输出。" /></figure>
+<p><strong>再付一笔时</strong>如果付款人要继续花自己那 4，下一笔要引用 T:1。全网状态还包括甲控制的 T:0。</p>
+</div>
+</div>
+</form>
+
+把找零一行删掉试试：`12 − 7 = 5` 全是差额，旧编号不会自动“缩成 4”。课堂 [简化交易 · 06:00](#/c/mit-6.824-2021/lec/lec19?v=draft&section=t0360) 暂时只画一条所有权关系，真实输入输出见阅读页 §10–11。
+
 ### 两条不变量
 
 **单次消费：** 在一条有效历史中，一个输出至多被消费一次。
@@ -53,15 +153,50 @@ $$
 
 ## 3. 选择有效历史，不是投票决定无效状态也算有效
 
-正确的推理顺序是：
+收到两条候选历史后，分两步判断：
 
-$$
-\text{接收候选历史}
-\longrightarrow\text{验证规则}
-\longrightarrow\text{在有效分支中比较累计工作量}.
-$$
+1. 先按本节点接受的规则验证交易和区块，排除无效分支。
+2. 只在剩下的有效分支中比较累计工作量。
 
 “工作量最多”之前隐含着“我按接受的规则验证过”。若把两步交换，最强算力者就成了能修改任意余额的绝对管理员，那不是白皮书讨论的保障。
+
+<form class="rag-reel" id="select-and-apply" tabindex="-1" aria-labelledby="select-and-apply-title">
+<div class="rag-toolbar">
+<strong id="select-and-apply-title">同样能从 P:0 出发，两个后继能一起保留吗？</strong>
+<button type="reset" class="btn">全图</button>
+<div class="rag-controls">
+<div class="rag-initial"><button type="button" disabled>上一步</button><label class="rag-action rag-start"><input type="radio" name="seek" value="start" />播放</label><label><input type="radio" name="seek" value="hold-1" />下一步</label></div>
+<div class="rag-keys" style="--at:0s"><button type="button" disabled>上一步</button><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-1" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-1" />继续</label><label><input type="radio" name="seek" value="hold-2" />下一步</label></div>
+<div class="rag-keys" style="--at:5s"><label><input type="radio" name="seek" value="hold-1" />上一步</label><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-2" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-2" />继续</label><label><input type="radio" name="seek" value="hold-3" />下一步</label></div>
+<div class="rag-keys" style="--at:10s"><label><input type="radio" name="seek" value="hold-2" />上一步</label><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-3" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-3" />继续</label><label><input type="radio" name="seek" value="hold-4" />下一步</label></div>
+<div class="rag-keys" style="--at:15s"><label><input type="radio" name="seek" value="hold-3" />上一步</label><label class="rag-action rag-again"><input type="radio" name="seek" value="again" />重播</label><label class="rag-action rag-repeat"><input type="radio" name="seek" value="repeat" />重播</label><button type="button" disabled>下一步</button></div>
+</div>
+</div>
+<div class="rag-frames">
+<div class="rag-overview">
+<figure class="diagram" id="select-and-apply-full" title="全图 · 在有效分支间改选"><img src="assets/diagrams/select-and-apply.svg" width="456" height="406" alt="给甲的一块与给乙的两块竞争，下支成为选中历史。" /></figure>
+<p><strong>在有效分支间改选</strong>两条支路都从尚未花费的 P:0 出发。下支后来多一个等难度后继，节点切换到它，重新得到这一支的状态。</p>
+</div>
+<div class="rag-step" style="--at:0s">
+<figure class="diagram" id="select-and-apply-1" title="1 / 4　先看到给甲的一块"><img src="assets/diagrams/select-and-apply-1.svg" width="456" height="406" alt="单支从 P 的零号输出延到给甲的交易。" /></figure>
+<p><strong>先看到给甲的一块</strong>甲这笔按共同父状态有效。当前视图移除 P:0，承认甲的新输出。</p>
+</div>
+<div class="rag-step" style="--at:5s">
+<figure class="diagram" id="select-and-apply-2" title="2 / 4　再看到另一个后继"><img src="assets/diagrams/select-and-apply-2.svg" width="456" height="406" alt="甲与乙两支同为一个单位增量。" /></figure>
+<p><strong>再看到另一个后继</strong>给乙也要从共同父状态开始验证，不能拿已经执行甲的状态去判它作为兄弟块是否有效。</p>
+</div>
+<div class="rag-step" style="--at:10s">
+<figure class="diagram" id="select-and-apply-3" title="3 / 4　比较有效后缀"><img src="assets/diagrams/select-and-apply-3.svg" width="456" height="406" alt="给乙的一支又有一个后继。" /></figure>
+<p><strong>比较有效后缀</strong>公共前缀贡献相同，这里只算分歧之后的增量。下支是 2，上支是 1。</p>
+</div>
+<div class="rag-step" style="--at:15s">
+<figure class="diagram" id="select-and-apply-4" title="4 / 4　按新历史更新状态"><img src="assets/diagrams/select-and-apply-4.svg" width="456" height="406" alt="上支被撤回，下支占用原引用。" /></figure>
+<p><strong>按新历史更新状态</strong>从共同父状态改走下支。此时给甲的付款已经冲突，不能再把它附在后面。</p>
+</div>
+</div>
+</form>
+
+这也解释了为什么 [同父的两个有效后继 · 50:00](#/c/mit-6.824-2021/lec/lec19?v=draft&section=t3000) 要先退回共同父状态比较。**验证一个兄弟块**和**在当前链头再追加一块**，用的输入集合不同。
 
 | 行为 | 大量算力能否直接赋予这种能力 |
 |---|---|
@@ -72,6 +207,39 @@ $$
 | 只用更多注册身份获得更多出块权重 | 不行，身份本身不增加哈希尝试能力 |
 
 因此“51% 攻击”不能缩成“超过一半就能随便花任何人的钱”。反过来，“攻击者不到一半”也不是一张零风险保险：它仍可能幸运地重组浅层历史，或利用收款者被隔离等额外条件。
+
+<form class="rag-reel" id="pool-not-log" tabindex="-1" aria-labelledby="pool-not-log-title">
+<div class="rag-toolbar">
+<strong id="pool-not-log-title">节点手里的交易池不同，还能接上同一个区块吗？</strong>
+<button type="reset" class="btn">全图</button>
+<div class="rag-controls">
+<div class="rag-initial"><button type="button" disabled>上一步</button><label class="rag-action rag-start"><input type="radio" name="seek" value="start" />播放</label><label><input type="radio" name="seek" value="hold-1" />下一步</label></div>
+<div class="rag-keys" style="--at:0s"><button type="button" disabled>上一步</button><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-1" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-1" />继续</label><label><input type="radio" name="seek" value="hold-2" />下一步</label></div>
+<div class="rag-keys" style="--at:5s"><label><input type="radio" name="seek" value="hold-1" />上一步</label><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-2" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-2" />继续</label><label><input type="radio" name="seek" value="hold-3" />下一步</label></div>
+<div class="rag-keys" style="--at:10s"><label><input type="radio" name="seek" value="hold-2" />上一步</label><label class="rag-action rag-again"><input type="radio" name="seek" value="again" />重播</label><label class="rag-action rag-repeat"><input type="radio" name="seek" value="repeat" />重播</label><button type="button" disabled>下一步</button></div>
+</div>
+</div>
+<div class="rag-frames">
+<div class="rag-overview">
+<figure class="diagram" id="pool-not-log-full" title="全图 · 验证不要求事先见过每笔交易"><img src="assets/diagrams/pool-not-log.svg" width="456" height="406" alt="甲池变空，乙只余 c，甲乙都接受 a、b。" /></figure>
+<p><strong>验证不要求事先见过每笔交易</strong>甲把 a、b 放入块。乙即使只等着 b、c，也能按共同父状态验证整个块，随后还可保留 c。</p>
+</div>
+<div class="rag-step" style="--at:0s">
+<figure class="diagram" id="pool-not-log-1" title="1 / 3　各自听到不同消息"><img src="assets/diagrams/pool-not-log-1.svg" width="456" height="406" alt="甲池有 a b，乙池有 b c。" /></figure>
+<p><strong>各自听到不同消息</strong>假定 a、b、c 互不冲突，甲乙有同一链头，尚未打包的交易却只重合一项。</p>
+</div>
+<div class="rag-step" style="--at:5s">
+<figure class="diagram" id="pool-not-log-2" title="2 / 3　甲提出一个块"><img src="assets/diagrams/pool-not-log-2.svg" width="456" height="406" alt="甲从池里取出 a 和 b 形成候选。" /></figure>
+<p><strong>甲提出一个块</strong>收到候选块时，乙应按规则查交易、前驱和工作量；不能以自己的池里没有 a 为由拒收。</p>
+</div>
+<div class="rag-step" style="--at:10s">
+<figure class="diagram" id="pool-not-log-3" title="3 / 3　双方更新本地池"><img src="assets/diagrams/pool-not-log-3.svg" width="456" height="406" alt="乙接受新块并保留 c，甲池为空。" /></figure>
+<p><strong>双方更新本地池</strong>若块验证通过且进入所选分支，两边移走已处理的交易。c 仍可等下一块。</p>
+</div>
+</div>
+</form>
+
+对照 [矿工的本地交易池 · 43:00](#/c/mit-6.824-2021/lec/lec19?v=draft&section=t2580) 与 [需要先同意候选集合吗 · 58:00](#/c/mit-6.824-2021/lec/lec19?v=draft&section=t3480)。共同的有效性规则并不要求先建立一个全网同步的待办队列。
 
 ## 4. 工作量证明是一场随机竞赛
 
@@ -105,11 +273,46 @@ $$
 
 它是说明趋势的编者推导，不是对真实网络拓扑的安全证明：$d/\tau$ 越大，竞争分支越容易出现。只强调“更快确认”，却不处理传播和分叉，就漏掉了主要代价。课堂十倍余量是直觉，不是协议给网络延迟的硬上界。
 
+<form class="rag-reel" id="transit-ratio" tabindex="-1" aria-labelledby="transit-ratio-title">
+<div class="rag-toolbar">
+<strong id="transit-ratio-title">传播都用六秒，平均间隔缩短十倍会怎样？</strong>
+<button type="reset" class="btn">全图</button>
+<div class="rag-controls">
+<div class="rag-initial"><button type="button" disabled>上一步</button><label class="rag-action rag-start"><input type="radio" name="seek" value="start" />播放</label><label><input type="radio" name="seek" value="hold-1" />下一步</label></div>
+<div class="rag-keys" style="--at:0s"><button type="button" disabled>上一步</button><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-1" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-1" />继续</label><label><input type="radio" name="seek" value="hold-2" />下一步</label></div>
+<div class="rag-keys" style="--at:5s"><label><input type="radio" name="seek" value="hold-1" />上一步</label><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-2" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-2" />继续</label><label><input type="radio" name="seek" value="hold-3" />下一步</label></div>
+<div class="rag-keys" style="--at:10s"><label><input type="radio" name="seek" value="hold-2" />上一步</label><label class="rag-action rag-again"><input type="radio" name="seek" value="again" />重播</label><label class="rag-action rag-repeat"><input type="radio" name="seek" value="repeat" />重播</label><button type="button" disabled>下一步</button></div>
+</div>
+</div>
+<div class="rag-frames">
+<div class="rag-overview">
+<figure class="diagram" id="transit-ratio-full" title="全图 · 看两个时长的比值"><img src="assets/diagrams/transit-ratio.svg" width="456" height="406" alt="三根按同尺度绘制的条形对应约百分之一、四点八八和九点五二。" /></figure>
+<p><strong>看两个时长的比值</strong>平均间隔从 600 秒降到 60 秒，在这段 6 秒内再出块的模型概率从约 1.00% 上升到 9.52%。</p>
+</div>
+<div class="rag-step" style="--at:0s">
+<figure class="diagram" id="transit-ratio-1" title="1 / 3　先统一秒数"><img src="assets/diagrams/transit-ratio-1.svg" width="456" height="406" alt="六秒占六百秒的百分之一。" /></figure>
+<p><strong>先统一秒数</strong>把十分钟换成 600 秒。比例是 0.01，代入指数式得到约 1.00%。</p>
+</div>
+<div class="rag-step" style="--at:5s">
+<figure class="diagram" id="transit-ratio-2" title="2 / 3　改成两分钟"><img src="assets/diagrams/transit-ratio-2.svg" width="456" height="406" alt="平均间隔一百二十秒时约百分之四点八八。" /></figure>
+<p><strong>改成两分钟</strong>比例升到 0.05，模型概率约 4.88%。网络传播并未自动快五倍。</p>
+</div>
+<div class="rag-step" style="--at:10s">
+<figure class="diagram" id="transit-ratio-3" title="3 / 3　改成一分钟"><img src="assets/diagrams/transit-ratio-3.svg" width="456" height="406" alt="平均间隔六十秒时约百分之九点五二。" /></figure>
+<p><strong>改成一分钟</strong>比例是 0.1，得到约 9.52%。这不是实际分叉率：还要知道新块由谁产生、它看见了什么。</p>
+</div>
+</div>
+</form>
+
+放大 [板书上的 txn/s · 69:45](#/c/mit-6.824-2021/lec/lec19?v=draft&section=s4185)，用 [吞吐量讨论 · 68:00](#/c/mit-6.824-2021/lec/lec19?v=draft&section=t4080) 的单位算一遍：假设每块可装 4,000 笔，一块平均 600 秒，得到的是约 6.7 笔/秒。不要把“每块能装几笔”和“处理器每秒验几笔”当成同一个数。
+
 ## 5. 深度增加的是置信度，不是产生一个永不撤销的提交点
 
 在同一规则下，短暂分叉可以出现。节点根据看到的有效工作量切换链头，相应的 UTXO 状态也要跟着新历史改变；不是把两边交易简单求并集。
 
 若两边花费同一输出，合并它们恰好违反单次消费。获胜分支之外的交易要重新判断：没有冲突的可以继续等待，有冲突的必须放弃。
+
+留意 [只有两个 B7 的图 · 50:45](#/c/mit-6.824-2021/lec/lec19?v=draft&section=s3045) 和 [出现 B8 之后 · 52:15](#/c/mit-6.824-2021/lec/lec19?v=draft&section=s3135)：原图的箭头是“引用谁”，从新块指向旧块；前面的自绘图则按历史生长方向从左往右读。两种画法要找到同一个分歧点 B6。
 
 白皮书的简单模型表明，已知落后 $z$ 块、攻击者比例 $q<p$ 时，最终追平概率为 $(q/p)^z$。但收款者通常不知道私链进度，所以论文另有 Poisson 加权计算，见[课程资料 §6](#/c/mit-6.824-2021/lec/lec19?v=materials)。不要混用这两个公式，也不要把“六次确认”从假设里单独拿出来。
 
@@ -118,6 +321,39 @@ $$
 假设网络被长期分区，两个区域各自接到同一输出的不同花费，并在自己的分支上继续挖矿。两家店都等到本地可见的多个后继，然后交付商品。
 
 网络恢复后，两条链未必都能保留，某家店依赖的付款可能消失。等待深度无法替代“能看到竞争历史、诚实算力整体有机会协作”的通信前提。这正是课堂网络分区问题的核心。
+
+<form class="rag-reel" id="local-depth" tabindex="-1" aria-labelledby="local-depth-title">
+<div class="rag-toolbar">
+<strong id="local-depth-title">两区都等到三次确认，为什么仍然不能把两条账本相加？</strong>
+<button type="reset" class="btn">全图</button>
+<div class="rag-controls">
+<div class="rag-initial"><button type="button" disabled>上一步</button><label class="rag-action rag-start"><input type="radio" name="seek" value="start" />播放</label><label><input type="radio" name="seek" value="hold-1" />下一步</label></div>
+<div class="rag-keys" style="--at:0s"><button type="button" disabled>上一步</button><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-1" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-1" />继续</label><label><input type="radio" name="seek" value="hold-2" />下一步</label></div>
+<div class="rag-keys" style="--at:5s"><label><input type="radio" name="seek" value="hold-1" />上一步</label><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-2" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-2" />继续</label><label><input type="radio" name="seek" value="hold-3" />下一步</label></div>
+<div class="rag-keys" style="--at:10s"><label><input type="radio" name="seek" value="hold-2" />上一步</label><label class="rag-action rag-again"><input type="radio" name="seek" value="again" />重播</label><label class="rag-action rag-repeat"><input type="radio" name="seek" value="repeat" />重播</label><button type="button" disabled>下一步</button></div>
+</div>
+</div>
+<div class="rag-frames">
+<div class="rag-overview">
+<figure class="diagram" id="local-depth-full" title="全图 · 本地深度不能替代通信"><img src="assets/diagrams/local-depth.svg" width="456" height="406" alt="上方三个块，下方四个块，各自的付款互相冲突。" /></figure>
+<p><strong>本地深度不能替代通信</strong>甲乙两区各自看到一笔花费同一输出的交易，且都曾达到三次确认。连通后若乙支有效工作量领先，甲支付款仍可能消失。</p>
+</div>
+<div class="rag-step" style="--at:0s">
+<figure class="diagram" id="local-depth-1" title="1 / 3　只看甲区"><img src="assets/diagrams/local-depth-1.svg" width="456" height="406" alt="甲区付款及两个后继。" /></figure>
+<p><strong>只看甲区</strong>本例按包含付款块的方式计数。付款块加两个后继，在当地是三次确认。</p>
+</div>
+<div class="rag-step" style="--at:5s">
+<figure class="diagram" id="local-depth-2" title="2 / 3　乙区同样数到三"><img src="assets/diagrams/local-depth-2.svg" width="456" height="406" alt="上下各有三个块，中间标出通信中断。" /></figure>
+<p><strong>乙区同样数到三</strong>通信未恢复，两边无法比较。观察到自己的三块，并不能排除另一支也在增长。</p>
+</div>
+<div class="rag-step" style="--at:10s">
+<figure class="diagram" id="local-depth-3" title="3 / 3　通信恢复"><img src="assets/diagrams/local-depth-3.svg" width="456" height="406" alt="乙支达到四次，甲的付款离开选中分支。" /></figure>
+<p><strong>通信恢复</strong>如果乙支又多一个同难度有效块，两边可据累计工作量改选。现实中已经交付的东西并不会自动退回。</p>
+</div>
+</div>
+</form>
+
+回到 [长期分区的问题 · 32:00](#/c/mit-6.824-2021/lec/lec19?v=draft&section=t1920) 与 [拿铁和车的等待策略 · 55:00](#/c/mit-6.824-2021/lec/lec19?v=draft&section=t3300)。深度是在某些通信和算力前提下的风险信号，不是一张独立的提交证书。
 
 ## 6. 信任并没有消失，而是换了位置
 
@@ -231,9 +467,30 @@ $$
 
 </details>
 
+## 迁移题：找零也会跟着消失吗？
+
+甲支包含开头那笔 T；你又签了下一笔 S，引用找零 T:1。乙支没有 T，而是花掉 P:0 付给另一人。节点切到乙支后，能把 S 单独放回候选集合等待吗？
+
+<details><summary>展开推演</summary>
+
+不能把 S 当成可直接打包的普通交易。新历史里没有 T:1，重验 S 时连输入都找不到。T 本身也与乙支冲突，不能靠先补 T 来解决。若上支另有一笔交易使用完全独立、仍可用的输入，则应分开重验，不必连它一起判定无效。
+
+</details>
+
+## 按问题回到课堂
+
+| 讲述时间 | 对照课堂推演 |
+|---|---|
+| 00:00–16:00 | [两杯拿铁为什么不能共用同一笔钱？](#/c/mit-6.824-2021/lec/lec19?v=draft&section=t0000) |
+| 16:00–34:00 | [谁来决定冲突交易的先后？](#/c/mit-6.824-2021/lec/lec19?v=draft&section=t0960) |
+| 34:00–50:00 | [一个候选区块怎样进入共同历史？](#/c/mit-6.824-2021/lec/lec19?v=draft&section=t2040) |
+| 50:00–60:00 | [两个后继都有效时怎样等确认？](#/c/mit-6.824-2021/lec/lec19?v=draft&section=t3000) |
+| 60:00–76:00 | [矿工激励、出块间隔与传输成本](#/c/mit-6.824-2021/lec/lec19?v=draft&section=t3600) |
+| 76:00–82:44 | [课后追问：成员资格和验证边界](#/c/mit-6.824-2021/lec/lec19?v=draft&section=t4560) |
+
 ## 引用与来源
 
 - 全部课堂例子、软件崩溃停顿、课后 PoS/实验/压缩问答及 ASR 疑点见[中文译稿](#/c/mit-6.824-2021/lec/lec19?v=draft)。本页状态集合、概率量纲推导、反例与自测为自主提炼，不冒充额外课堂发言。
 - Satoshi Nakamoto，[Bitcoin: A Peer-to-Peer Electronic Cash System](http://nil.csail.mit.edu/6.824/2021/papers/bitcoin.pdf)，2008，§1–12；Michael Nielsen，How the Bitcoin protocol actually works，2013，原站不可访问，已读 [UBC 十页 PDF 快照](https://www.cs.ubc.ca/~bestchai/teaching/cs538b_2014w2/how-bitcoin-actually-works.pdf)中的完整文章。两者授权、替代快照页码、图式与旧数字差异见[课程资料](#/c/mit-6.824-2021/lec/lec19?v=materials)。
 - MIT 6.824 [2021 讲义](http://nil.csail.mit.edu/6.824/2021/notes/l-bitcoin.txt)、[FAQ](http://nil.csail.mit.edu/6.824/2021/papers/bitcoin-faq.txt)全文已读，课程自有文本 [CC BY 3.0 US](https://creativecommons.org/licenses/by/3.0/us/)。不把网站许可套给论文，不把 2013/2021 价格、奖励、链大小或矿池份额写成今日状态。
-- 全部证据与真实边界见 `sources/p7-lec19/manifest-fragment.json`、`review.txt`；没有实验运行、音画核验或现代客户端源码审计。
+- 小额交易、候选池和传播窗口为教学例；等难度图只比较共同前缀之后的增量。未核音、未运行实验或检查现代实现。

@@ -6,6 +6,10 @@ status: 完整阅读 PDF 1–14，含摘要、§1–7、致谢及参考文献表
 
 # ZooKeeper 论文精读：用小内核组合协调协议
 
+**拿到第 12 号的等待者，刚刚收到“第 11 号消失”的通知。它能进临界区了吗？** 先在纸上写下队列 `10、11、12`，把 11 划掉。如果你的答案是“不一定”，下一步要解释：普通读既然会旧，重新读队列又为什么管用？
+
+带着这两个问题，先读原文 §2.3 的顺序条件和 [第 6 页的锁配方](http://nil.csail.mit.edu/6.824/2021/papers/zookeeper.pdf#page=6)。再反过来读 Figure 4：服务器如何让客户端有条件地修改节点，却又不必等每一条先前的写都实际改完内存？下文 §3、§5 分别给出推演，最后用 Table 1 检验这种分工付出了多少写吞吐。队列与版本序列为自拟例子，数表与模糊快照例子按原论文。
+
 ## 1. 论文要提供的是协调内核
 
 ### 1.1 为什么没有把所有协调需求做成服务器 API
@@ -26,7 +30,7 @@ status: 完整阅读 PDF 1–14，含摘要、§1–7、致谢及参考文献表
 
 普通读由本地副本处理，可以陈旧；会话读取的写前缀不能倒退。watch 再补上“先通知失效，再向该客户端展示失效事件之后的新状态”的约束。
 
-这些条件如何支持 `ready` 发布协议，课堂已完整推演，见[中文译稿 50:00–63:00](#/c/mit-6.824-2021/lec/lec09?v=draft)。本页不再按论文原段落重译这个例子，而把重点放在课堂没展开的配方、实现与评估。
+这些条件如何支持 `ready` 发布协议，课堂已完整推演，见[中文译稿 50:00–63:00](#/c/mit-6.824-2021/lec/lec09?v=draft&section=t3000)。本页不再按论文原段落重译这个例子，而把重点放在课堂没展开的配方、实现与评估。
 
 ## 2. 数据模型与 API：容易混淆的细节
 
@@ -98,7 +102,93 @@ PDF 第 6 页的配方把一次竞争表示成一个 `EPHEMERAL|SEQUENTIAL` 子�
 
 **watch 触发不等于取得锁。** 例如 10 持锁，11 排队，12 观察 11；若 11 的会话先过期，12 会醒来，但 10 仍在。它必须重新列目录，转而观察仍挡在自己前面的节点。
 
-图式排队不需要大量新图：`10（持有） ← 11（观察10） ← 12（观察11）` 即可表达。它减少的是无谓唤醒，不是承诺失联不会发生或业务临界区自动回滚。
+<style>
+.rag-reel {margin:1.45em 0; padding:1.2em 0; border-block:1px solid rgb(var(--line)); scroll-margin-top:4.5rem; container-type:inline-size}
+.rag-toolbar {display:flex; align-items:center; flex-wrap:wrap; gap:.65rem; margin-bottom:1rem}
+.rag-toolbar strong {flex:1 1 12rem; text-wrap:balance}
+.rag-toolbar button[type=reset] {min-height:44px}
+.rag-controls,.rag-frames {display:grid; min-width:0}
+.rag-reel .figure-open:focus-visible {outline:2px solid rgb(var(--course)); outline-offset:4px}
+.rag-frames .study-figure > button > span {font-size:13px; line-height:1.5}
+.rag-frames .study-figure > button > span > span:first-child {overflow-wrap:anywhere}
+.rag-reel .rag-frames p {line-height:1.8; text-wrap:pretty}
+.rag-reel .rag-frames figure img {border-radius:10px}
+.rag-frames > div > p {align-self:center}
+.rag-controls > div,.rag-frames > div {grid-area:1/1; display:grid; align-items:center; min-width:0}
+.rag-controls > div {grid-template-columns:repeat(3,1fr); gap:.4rem}
+.rag-controls :is(label,button) {display:grid; place-items:center; position:relative; min-width:4.5rem; min-height:2.75rem; border:1px solid rgb(var(--line-strong)); border-radius:7px; font-size:14px; color:rgb(var(--ink)); font-weight:500}
+.rag-controls label:hover {background:rgb(var(--surface-2))}
+.rag-controls label.rag-action {background:rgb(var(--ink)); color:rgb(var(--bg)); border-color:transparent; font-weight:600}
+.rag-controls label.rag-action:hover {opacity:.88}
+.rag-controls button:disabled {opacity:.45}
+.rag-controls input {position:absolute; inset:0; width:100%; height:100%; margin:0; opacity:0; cursor:pointer}
+.rag-controls label:has(:focus-visible) {outline:2px solid rgb(var(--course)); outline-offset:2px}
+.rag-frames > div {grid-template-columns:54% minmax(0,1fr); gap:1.5rem}
+.reading .rag-frames .study-figure {margin:0}
+.reading .rag-frames .figure-open img {background:none; border:0}
+.rag-frames p strong {display:block; margin-bottom:.55em}
+@container (max-width:31rem) {
+.rag-controls {width:100%}
+.rag-frames > div {grid-template-columns:minmax(0,1fr); gap:.5rem; align-content:start}
+.reading .rag-frames p {margin:.5em 0}
+}
+/* 步进与暂停都定格在指定帧。继续时从这一帧开始，控件、图和解说共用时钟。 */
+.rag-reel :is(.rag-step,.rag-keys),.rag-reel:has(:checked) :is(.rag-overview,.rag-initial) {visibility:hidden}
+.rag-reel:not(:has(:checked)) button[type=reset] {visibility:hidden}
+.rag-reel:has([value^=hold]:checked) .rag-pause,.rag-reel:not(:has([value^=hold]:checked)) .rag-resume,
+.rag-reel:has([value=again]:checked) .rag-again,.rag-reel:not(:has([value=again]:checked)) .rag-repeat {display:none}
+@keyframes rag-run {from,to {visibility:visible}}
+@keyframes rag-again {from,to {visibility:visible}}
+@keyframes rag-still {from,to {visibility:visible}}
+.rag-reel:has([value=again]:checked) {--take:rag-again}
+.rag-reel:has([value^=hold]:checked) {--take:rag-still; --state:paused}
+.rag-reel:has([value$="-2"]:checked) {--from:5s}
+.rag-reel:has([value$="-3"]:checked) {--from:10s}
+.rag-reel:has([value$="-4"]:checked) {--from:15s}
+.rag-reel:has([value$="-5"]:checked) {--from:20s}
+.rag-reel:has([value$="-6"]:checked) {--from:25s}
+.rag-reel:has(:checked) :is(.rag-step,.rag-keys) {animation:var(--take,rag-run) 5s step-end calc(var(--at) - var(--from,0s)) var(--state,running)}
+.rag-reel:has(:checked) :is(.rag-step,.rag-keys):last-child {animation-fill-mode:forwards}
+.rag-reel:has(dialog[open]) :is(.rag-step,.rag-keys) {animation-play-state:paused}
+@media (prefers-reduced-motion:no-preference) {
+.rag-reel:has([value=start]:checked,[value^=run]:checked,[value=again]:checked,[value=repeat]:checked) .rag-frames .rag-step .figure-open img {animation:mit-read-frame 280ms cubic-bezier(.19,1,.22,1) calc(var(--at) - var(--from,0s)) both}
+@keyframes mit-read-frame {from {clip-path:inset(0 0 3% 0);opacity:.75} to {clip-path:inset(0);opacity:1}}
+}
+@media (prefers-reduced-motion:reduce) {.rag-reel .btn {transition:none}}
+</style>
+
+<form class="rag-reel" id="predecessor-lock" tabindex="-1" aria-labelledby="predecessor-lock-title">
+<div class="rag-toolbar">
+<strong id="predecessor-lock-title">11 退出队伍，为什么 12 还要再等？</strong>
+<button type="reset" class="btn">全图</button>
+<div class="rag-controls">
+<div class="rag-initial"><button type="button" disabled>上一步</button><label class="rag-action rag-start"><input type="radio" name="seek" value="start" />播放</label><label><input type="radio" name="seek" value="hold-1" />下一步</label></div>
+<div class="rag-keys" style="--at:0s"><button type="button" disabled>上一步</button><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-1" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-1" />继续</label><label><input type="radio" name="seek" value="hold-2" />下一步</label></div>
+<div class="rag-keys" style="--at:5s"><label><input type="radio" name="seek" value="hold-1" />上一步</label><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-2" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-2" />继续</label><label><input type="radio" name="seek" value="hold-3" />下一步</label></div>
+<div class="rag-keys" style="--at:10s"><label><input type="radio" name="seek" value="hold-2" />上一步</label><label class="rag-action rag-again"><input type="radio" name="seek" value="again" />重播</label><label class="rag-action rag-repeat"><input type="radio" name="seek" value="repeat" />重播</label><button type="button" disabled>下一步</button></div>
+</div>
+</div>
+<div class="rag-frames">
+<div class="rag-overview">
+<figure class="diagram" id="predecessor-lock-full" title="全图 · 删的是中间人，不是队首。"><img src="assets/diagrams/predecessor-lock.svg" width="456" height="406" alt="11 消失后，12 通过重读改为观察 10" /></figure>
+<p><strong>删的是中间人，不是队首。</strong>创建自己的请求后读目录。箭头从等待者指向它观察的前驱。12 醒来后改看 10，不能直接进入。</p>
+</div>
+<div class="rag-step" style="--at:0s">
+<figure class="diagram" id="predecessor-lock-1" title="1 / 3　让每人只盯紧前一位。"><img src="assets/diagrams/predecessor-lock-1.svg" width="456" height="406" alt="初始目录 10、11、12 组成观察链" /></figure>
+<p><strong>让每人只盯紧前一位。</strong>10 持有，11 看 10，12 看 11。若 10 正常释放，直接等它的只有 11。</p>
+</div>
+<div class="rag-step" style="--at:5s">
+<figure class="diagram" id="predecessor-lock-2" title="2 / 3　现在让 11 的会话先过期。"><img src="assets/diagrams/predecessor-lock-2.svg" width="456" height="406" alt="11 已过期，12 被唤醒，10 仍持有" /></figure>
+<p><strong>现在让 11 的会话先过期。</strong>12 收到通知；服务并没说 10 已经释放。旧的目录清单已不足以作决定。</p>
+</div>
+<div class="rag-step" style="--at:10s">
+<figure class="diagram" id="predecessor-lock-3" title="3 / 3　回到列目录那一步。"><img src="assets/diagrams/predecessor-lock-3.svg" width="456" height="406" alt="目录只剩 10、12，12 转向 10" /></figure>
+<p><strong>回到列目录那一步。</strong>若 10 仍在，12 检查并观察 10；若登记前又消失，检查返回不存在，就再读一次，不能睡死。</p>
+</div>
+</div>
+</form>
+
+这里省掉的是无谓唤醒。若十个等待者都盯 10，删除一次就会引来十次重新竞争；若每人只盯前驱，正常释放只唤醒紧邻者。代价是多维护请求节点，并在被唤醒后重新列目录。
 
 ### 3.4 读写锁与论文伪代码疑点
 
@@ -142,6 +232,37 @@ PDF 第 8 页 Figure 4 显示两条路径：写请求经过 Request Processor，
 
 为什么要看未来状态？如果两个请求都要求版本 4，而前一个已经被受理但还没应用，只检查当前数据库可能错误地让后一个也通过。请求预处理必须考虑前面已安排的更新。
 
+<form class="rag-reel" id="prepared-versions" tabindex="-1" aria-labelledby="prepared-versions-title">
+<div class="rag-toolbar">
+<strong id="prepared-versions-title">数据库还停在 v4，为什么处理器已经按 v5 检查？</strong>
+<button type="reset" class="btn">全图</button>
+<div class="rag-controls">
+<div class="rag-initial"><button type="button" disabled>上一步</button><label class="rag-action rag-start"><input type="radio" name="seek" value="start" />播放</label><label><input type="radio" name="seek" value="hold-1" />下一步</label></div>
+<div class="rag-keys" style="--at:0s"><button type="button" disabled>上一步</button><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-1" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-1" />继续</label><label><input type="radio" name="seek" value="hold-2" />下一步</label></div>
+<div class="rag-keys" style="--at:5s"><label><input type="radio" name="seek" value="hold-1" />上一步</label><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-2" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-2" />继续</label><label><input type="radio" name="seek" value="hold-3" />下一步</label></div>
+<div class="rag-keys" style="--at:10s"><label><input type="radio" name="seek" value="hold-2" />上一步</label><label class="rag-action rag-again"><input type="radio" name="seek" value="again" />重播</label><label class="rag-action rag-repeat"><input type="radio" name="seek" value="repeat" />重播</label><button type="button" disabled>下一步</button></div>
+</div>
+</div>
+<div class="rag-frames">
+<div class="rag-overview">
+<figure class="diagram" id="prepared-versions-full" title="全图 · 把已经排定的赋值也算进去。"><img src="assets/diagrams/prepared-versions.svg" width="456" height="406" alt="已应用版本 4，处理器使用未来版本 5，B 进入错误事务" /></figure>
+<p><strong>把已经排定的赋值也算进去。</strong>假设 A 的更新先进入处理器，B 紧随其后。处理器按前一项将产生的版本 5 来检查 B，不能再答应一次。</p>
+</div>
+<div class="rag-step" style="--at:0s">
+<figure class="diagram" id="prepared-versions-1" title="1 / 3　相同前提。"><img src="assets/diagrams/prepared-versions-1.svg" width="456" height="406" alt="两封待处理请求要求相同版本" /></figure>
+<p><strong>相同前提。</strong>内存数据库中该节点的版本是 4，A 和 B 各要求 4。当前没有比它们更早的在途更新。</p>
+</div>
+<div class="rag-step" style="--at:5s">
+<figure class="diagram" id="prepared-versions-2" title="2 / 3　先排入 A。"><img src="assets/diagrams/prepared-versions-2.svg" width="456" height="406" alt="A 受理后，未来版本前进到 5" /></figure>
+<p><strong>先排入 A。</strong>A 条件满足，编译成设置明确新值和版本 5 的事务。数据库的应用线程可能还没走到它。</p>
+</div>
+<div class="rag-step" style="--at:10s">
+<figure class="diagram" id="prepared-versions-3" title="3 / 3　再排 B 的结果。"><img src="assets/diagrams/prepared-versions-3.svg" width="456" height="406" alt="处理器判定 B 失败，内存仍停在 4" /></figure>
+<p><strong>再排 B 的结果。</strong>若按当前内存 v4 判断，B 会被错误接受。用预计状态得到版本冲突，把失败也放回有序处理路径。</p>
+</div>
+</div>
+</form>
+
 条件不满足或节点不存在时，可以产生 `errorTXN`。因此“写线性一致”不仅是给成功结果排序，还要使条件判断和失败结果也与所选顺序一致。
 
 ### 5.2 Zab 的交付顺序与稳定存储
@@ -169,6 +290,42 @@ PDF 第 9 页的例子是：扫描开始时 `/foo=f1,version=1`，`/goo=g1,versi
 扫描结果可能是 `/foo=f3`、`/goo=g1`。这个组合从未出现在真实有序执行中。它之所以仍可用，是恢复时保留并重放**从扫描开始起**的事务，而不是把混合快照直接作为完整服务状态开放。
 
 事务记录的是“设置为确定的新值和新版本”，不是“再把当前数值加一”。按顺序重放上述事务，最终修复为 `/foo=f3`、`/goo=g2`。同一事务可能已体现在快照的一部分里，再执行仍能得到规定结果。
+
+<form class="rag-reel" id="mixed-tree-replay" tabindex="-1" aria-labelledby="mixed-tree-replay-title">
+<div class="rag-toolbar">
+<strong id="mixed-tree-replay-title">为什么恢复时反而先把 f3 改回 f2？</strong>
+<button type="reset" class="btn">全图</button>
+<div class="rag-controls">
+<div class="rag-initial"><button type="button" disabled>上一步</button><label class="rag-action rag-start"><input type="radio" name="seek" value="start" />播放</label><label><input type="radio" name="seek" value="hold-1" />下一步</label></div>
+<div class="rag-keys" style="--at:0s"><button type="button" disabled>上一步</button><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-1" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-1" />继续</label><label><input type="radio" name="seek" value="hold-2" />下一步</label></div>
+<div class="rag-keys" style="--at:5s"><label><input type="radio" name="seek" value="hold-1" />上一步</label><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-2" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-2" />继续</label><label><input type="radio" name="seek" value="hold-3" />下一步</label></div>
+<div class="rag-keys" style="--at:10s"><label><input type="radio" name="seek" value="hold-2" />上一步</label><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-3" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-3" />继续</label><label><input type="radio" name="seek" value="hold-4" />下一步</label></div>
+<div class="rag-keys" style="--at:15s"><label><input type="radio" name="seek" value="hold-3" />上一步</label><label class="rag-action rag-again"><input type="radio" name="seek" value="again" />重播</label><label class="rag-action rag-repeat"><input type="radio" name="seek" value="repeat" />重播</label><button type="button" disabled>下一步</button></div>
+</div>
+</div>
+<div class="rag-frames">
+<div class="rag-overview">
+<figure class="diagram" id="mixed-tree-replay-full" title="全图 · 先按列取快照，再按行重放。"><img src="assets/diagrams/mixed-tree-replay.svg" width="456" height="406" alt="真实状态中没有 f3、g1，顺序重放恢复 f3、g2" /></figure>
+<p><strong>先按列取快照，再按行重放。</strong>上方是实际出现过的状态，紫色两格被扫描采入。下方从混合结果恢复。后缀数字一并表示这个例子里的新版本。</p>
+</div>
+<div class="rag-step" style="--at:0s">
+<figure class="diagram" id="mixed-tree-replay-1" title="1 / 4　早扫 goo，晚扫 foo。"><img src="assets/diagrams/mixed-tree-replay-1.svg" width="456" height="406" alt="混合快照采入末行 f3 和首行 g1" /></figure>
+<p><strong>早扫 goo，晚扫 foo。</strong>起点先读到 g1，三个写都过后才读到 f3。把两格拼起来，对照上方，没有任何一行相同。</p>
+</div>
+<div class="rag-step" style="--at:5s">
+<figure class="diagram" id="mixed-tree-replay-2" title="2 / 4　重放第一笔。"><img src="assets/diagrams/mixed-tree-replay-2.svg" width="456" height="406" alt="恢复暂为 f2、g1" /></figure>
+<p><strong>重放第一笔。</strong>从扫描开始保留的事务要求赋 f2、版本 2，不是把现值再加一。暂时覆盖已扫到的 f3 是允许的。</p>
+</div>
+<div class="rag-step" style="--at:10s">
+<figure class="diagram" id="mixed-tree-replay-3" title="3 / 4　重放第二笔。"><img src="assets/diagrams/mixed-tree-replay-3.svg" width="456" height="406" alt="中间状态 f2、g2" /></figure>
+<p><strong>重放第二笔。</strong>把另一列也赋到 g2、版本 2。现在虽然是历史上出现过的一行，却还不能停。</p>
+</div>
+<div class="rag-step" style="--at:15s">
+<figure class="diagram" id="mixed-tree-replay-4" title="4 / 4　最后一笔补回 f3。"><img src="assets/diagrams/mixed-tree-replay-4.svg" width="456" height="406" alt="重放完成，两列为 f3、g2" /></figure>
+<p><strong>最后一笔补回 f3。</strong>按原顺序再赋 f3、版本 3。两列都到达确定的恢复终点，才有正确的可见状态。</p>
+</div>
+</div>
+</form>
 
 需要同时满足三个条件：事务是这种可重复应用的状态变化；重放保持原顺序；日志保留范围覆盖快照期间的变化。单说“我的操作幂等”，不足以证明任意混合快照都能恢复。恢复中间值也不应暴露给客户端。
 
@@ -209,6 +366,37 @@ PDF 第 10 页 Table 1 的两个极端如下，单位为操作／秒：
 | 7 | 257,000 | 14,000 |
 | 9 | 296,000 | 12,000 |
 | 13 | 460,000 | 8,000 |
+
+<form class="rag-reel" id="read-write-table" tabindex="-1" aria-labelledby="read-write-table-title">
+<div class="rag-toolbar">
+<strong id="read-write-table-title">三台加到十三台，为什么容量没有同一个倍率？</strong>
+<button type="reset" class="btn">全图</button>
+<div class="rag-controls">
+<div class="rag-initial"><button type="button" disabled>上一步</button><label class="rag-action rag-start"><input type="radio" name="seek" value="start" />播放</label><label><input type="radio" name="seek" value="hold-1" />下一步</label></div>
+<div class="rag-keys" style="--at:0s"><button type="button" disabled>上一步</button><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-1" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-1" />继续</label><label><input type="radio" name="seek" value="hold-2" />下一步</label></div>
+<div class="rag-keys" style="--at:5s"><label><input type="radio" name="seek" value="hold-1" />上一步</label><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-2" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-2" />继续</label><label><input type="radio" name="seek" value="hold-3" />下一步</label></div>
+<div class="rag-keys" style="--at:10s"><label><input type="radio" name="seek" value="hold-2" />上一步</label><label class="rag-action rag-again"><input type="radio" name="seek" value="again" />重播</label><label class="rag-action rag-repeat"><input type="radio" name="seek" value="repeat" />重播</label><button type="button" disabled>下一步</button></div>
+</div>
+</div>
+<div class="rag-frames">
+<div class="rag-overview">
+<figure class="diagram" id="read-write-table-full" title="全图 · 同一张表，两种极端负载。"><img src="assets/diagrams/read-write-table.svg" width="456" height="406" alt="纯读 87 到 460，纯写 21 到 8，单位千次每秒" /></figure>
+<p><strong>同一张表，两种极端负载。</strong>按 Table 1 重画，数值单位为千次每秒。两组都从零起，但比例不同；只在同组内比长度。</p>
+</div>
+<div class="rag-step" style="--at:0s">
+<figure class="diagram" id="read-write-table-1" title="1 / 3　全是本地读。"><img src="assets/diagrams/read-write-table-1.svg" width="456" height="406" alt="五种规模的纯读分别为 87、165、257、296、460" /></figure>
+<p><strong>全是本地读。</strong>三台到十三台，460 除以 87 约为 5.29。并行读增加，不能据此把任意混合负载也乘 5.29。</p>
+</div>
+<div class="rag-step" style="--at:5s">
+<figure class="diagram" id="read-write-table-2" title="2 / 3　全是有序写。"><img src="assets/diagrams/read-write-table-2.svg" width="456" height="406" alt="纯写分别为 21、18、14、12、8" /></figure>
+<p><strong>全是有序写。</strong>十三台纯写只有三台的约 38%。队伍更大，广播和协调开销也更大。</p>
+</div>
+<div class="rag-step" style="--at:10s">
+<figure class="diagram" id="read-write-table-3" title="3 / 3　回来选指标。"><img src="assets/diagrams/read-write-table-3.svg" width="456" height="406" alt="纯读上升而纯写下降" /></figure>
+<p><strong>回来选指标。</strong>读多的配置分发服务与写密集的计数器不能照抄同一个扩容决策。混合吞吐要看 Figure 5 的实测曲线。</p>
+</div>
+</div>
+</form>
 
 Figure 5 画出中间读写比例，纵轴为便于阅读被限制到 90,000；不能拿超出图框的曲线端点估算纯读性能。大约 60% 读占比附近，三副本曲线开始被更大配置超过，说明要根据负载结构选择副本数。
 
@@ -256,10 +444,36 @@ Figure 5 画出中间读写比例，纵轴为便于阅读被限制到 90,000；�
 
 成功的关键也构成适用边界：应用必须理解这些保证，不能把“协调服务可靠”直接推成“所有业务操作已经有原子性”；高吞吐建立在目标负载与并发方式上，不能脱离读写比例和客户端等待结构。
 
+## 8. 合上论文，再让队列变一次
+
+### 12 读到旧列表，会把活着的 10 漏掉吗？
+
+<details><summary>列出必须出现过的三个创建事件</summary>
+
+同一锁目录里，先创建 10，再创建 11，最后创建 12。12 在本会话创建成功后才列目录，FIFO 至少覆盖自己的创建，不能跳过较早的 10。若 10 仍有效，旧列表至多多留一个已经删除的 11；检查它时若发现不存在，就再列一次。前提是 12 的会话也仍有效，且不把已删除再创建的另一个请求混作旧身份。
+
+</details>
+
+### 等待者换成读者 11、12，10 是写者，为什么同时唤醒两人反而合理？
+
+<details><summary>分清写锁前驱和读锁前驱</summary>
+
+两个读者都只受更早写请求阻挡。10 释放后，若前面没有其他写者，二者都能读。只唤醒 11 再让 12 等它释放，会把本来可以并发的读者强行串行化。醒来后仍要刷新集合，这也是上文 `goto 3` 校注的缘由。
+
+</details>
+
+### 把模糊快照中的赋值事务换成“加一”能否原样重放？
+
+<details><summary>用一格就能构造反例</summary>
+
+不能。若扫描已读到加一后的 9，再重放一次原始自增会得到 10。记录目标值 9 与目标版本的赋值，按保留范围顺序重放，才能覆盖扫描中已经看见的变化。这个结论不替客户重试解决去重问题。
+
+</details>
+
 ## 引用与来源
 
 - Patrick Hunt、Mahadev Konar、Flavio P. Junqueira、Benjamin Reed，*ZooKeeper: Wait-free coordination for Internet-scale systems*，USENIX ATC 2010，[2021 课程指定 PDF](http://nil.csail.mit.edu/6.824/2021/papers/zookeeper.pdf)。实际阅读 PDF 1–14 的全部文字，含致谢与参考文献表；阅读文献表不意味着已读其中 31 项外部作品。
 - 图表实际查看范围：第 3 页 Figure 1；第 7 页 Figure 2、3；第 8 页 Figure 4；第 10 页 Figure 5、Table 1；第 11 页 Figure 6–8；第 12 页 Table 2、3；另查看第 6 页锁／读写锁伪代码、第 9 页快照事务与 sync 说明。没有在站点转载论文页面。
 - [2021 ZooKeeper FAQ](http://nil.csail.mit.edu/6.824/2021/papers/zookeeper-faq.txt)，245 行完整读取；[2021 路径讲义](http://nil.csail.mit.edu/6.824/2021/notes/l-zookeeper.txt)，269 行完整读取。讲义仍保留 2020 L8 标题；FAQ 的 Last-Modified 为 2021-03-18，不能仅据同日日期判定其在上课前还是课后形成。
-- 课堂已展开的计数器、ready 与本地读反例见[中文译稿](#/c/mit-6.824-2021/lec/lec09?v=draft)；Raft 共享阅读仍在 [L5](#/c/mit-6.824-2021/lec/lec05?v=materials)，本次仅查阅该中文资料的第 6 节「快照」与第 8 节「客户请求」，没有重新通读 Raft PDF，也未新增对论文 §6 成员变更的阅读。
-- 论文的公开下载、开源项目身份与课程网站许可都不自动构成 PDF 全译授权。本页采用自主精读；获取时刻、Last-Modified、SHA-256 和实际范围见 `sources/p4-lec09/manifest-fragment.json`、`review.txt`。没有读取外链 Zab／Chubby／Herlihy 论文、配方页面及 ZooKeeper 源码，没有运行性能或故障实验。
+- 课堂已展开的计数器、ready 与本地读反例见[中文译稿](#/c/mit-6.824-2021/lec/lec09?v=draft)；Raft 共享阅读仍在 [L5](#/c/mit-6.824-2021/lec/lec05?v=materials)，可对读其中第 6 节「快照」与第 8 节「客户请求」；Raft 论文 §6 成员变更不在指定阅读内。
+- 论文的公开下载、开源项目身份与课程网站许可都不自动构成 PDF 全译授权。本页采用自主精读。没有读取外链 Zab／Chubby／Herlihy 论文、配方页面及 ZooKeeper 源码，没有运行性能或故障实验。

@@ -6,6 +6,10 @@ status: PDF 全文及 32 条文末书目已读，实际查看第 1–7 页、全
 
 # AnalogicFS：识别有论文外形、却没有可检验论证的文本
 
+翻开 [PDF 第 4 页](http://nil.csail.mit.edu/6.824/2021/papers/katabi-analogicfs.pdf#page=4)，先遮住两张图里的曲线。只读轴：如果横轴叫时钟速度，标的却是 bytes；纵轴叫命中率，标的却是 Joules，**把曲线画得再平滑，能不能回答“缓存有没有变好”？**
+
+这次只做纸面核对：从量纲查起，再用一行算术检查统计说法，最后翻到书目逐项对号。三组图都是检查方法，不是对原文声称数据的复现，也不替原文设计一个能运行的文件系统。
+
 ## 1. 首先确认这是什么
 
 **AnalogicFS 不是本课推荐照着实现的可信文件系统。** 官方 FAQ 说，这篇材料是多年前一位 6.824 助教“写”的，并在这个带引号的词旁指向 SCIgen；布置它已成为课程传统，既为了有趣，也提醒读者谨慎判断自己阅读和相信的东西。
@@ -80,11 +84,100 @@ PDF 内部题名为 *Experiences with a Distributed, Scalable, Methodological Fi
 
 需要谨慎区分“单位不常见”与“完全不可能”：如果作者明确定义了参考值，某些量的比值确实可用对数尺度表示。但这里没有这样的定义，也没有说明这些轴如何测得。读者不能自行为它补上合理解释后，再当作论文已经交代。
 
+<style>
+.reading .katex-display {max-width:100%; overflow-x:auto; padding-block:.2em}
+.reading .katex-display > .katex {width:max-content; min-width:100%}
+.reading :not(pre) > code {overflow-wrap:anywhere}
+.rag-reel {margin:1.45em 0; padding:1.2em 0; border-block:1px solid rgb(var(--line)); scroll-margin-top:4.5rem; container-type:inline-size}
+.rag-toolbar {display:flex; align-items:center; flex-wrap:wrap; gap:.65rem; margin-bottom:1rem}
+.rag-toolbar strong {flex:1 1 12rem; text-wrap:balance}
+.rag-toolbar button[type=reset] {min-height:44px}
+.rag-controls,.rag-frames {display:grid; min-width:0}
+.rag-reel .figure-open:focus-visible {outline:2px solid rgb(var(--course)); outline-offset:4px}
+.rag-frames .study-figure > button > span {font-size:13px; line-height:1.5}
+.rag-frames .study-figure > button > span > span:first-child {overflow-wrap:anywhere}
+.rag-reel .rag-frames p {line-height:1.8; text-wrap:pretty}
+.rag-reel .rag-frames figure img {border-radius:10px}
+.rag-frames > div > p {align-self:center}
+.rag-controls > div,.rag-frames > div {grid-area:1/1; display:grid; align-items:center; min-width:0}
+.rag-controls > div {grid-template-columns:repeat(3,1fr); gap:.4rem}
+.rag-controls :is(label,button) {display:grid; place-items:center; position:relative; min-width:4.5rem; min-height:2.75rem; border:1px solid rgb(var(--line-strong)); border-radius:7px; font-size:14px; color:rgb(var(--ink)); font-weight:500}
+.rag-controls label:hover {background:rgb(var(--surface-2))}
+.rag-controls label.rag-action {background:rgb(var(--ink)); color:rgb(var(--bg)); border-color:transparent; font-weight:600}
+.rag-controls label.rag-action:hover {opacity:.88}
+.rag-controls button:disabled {opacity:.45}
+.rag-controls input {position:absolute; inset:0; width:100%; height:100%; margin:0; opacity:0; cursor:pointer}
+.rag-controls label:has(:focus-visible) {outline:2px solid rgb(var(--course)); outline-offset:2px}
+.rag-frames > div {grid-template-columns:54% minmax(0,1fr); gap:1.5rem}
+.reading .rag-frames .study-figure {margin:0}
+.reading .rag-frames .figure-open img {background:none; border:0}
+.rag-frames p strong {display:block; margin-bottom:.55em}
+@container (max-width:31rem) {
+.rag-controls {width:100%}
+.rag-frames > div {grid-template-columns:minmax(0,1fr); gap:.5rem; align-content:start}
+.reading .rag-frames p {margin:.5em 0}
+}
+/* 步进与暂停都定格在指定帧。继续时从这一帧开始，控件、图和解说共用时钟。 */
+.rag-reel :is(.rag-step,.rag-keys),.rag-reel:has(:checked) :is(.rag-overview,.rag-initial) {visibility:hidden}
+.rag-reel:not(:has(:checked)) button[type=reset] {visibility:hidden}
+.rag-reel:has([value^=hold]:checked) .rag-pause,.rag-reel:not(:has([value^=hold]:checked)) .rag-resume,
+.rag-reel:has([value=again]:checked) .rag-again,.rag-reel:not(:has([value=again]:checked)) .rag-repeat {display:none}
+@keyframes rag-run {from,to {visibility:visible}}
+@keyframes rag-again {from,to {visibility:visible}}
+@keyframes rag-still {from,to {visibility:visible}}
+.rag-reel:has([value=again]:checked) {--take:rag-again}
+.rag-reel:has([value^=hold]:checked) {--take:rag-still; --state:paused}
+.rag-reel:has([value$="-2"]:checked) {--from:5s}
+.rag-reel:has([value$="-3"]:checked) {--from:10s}
+.rag-reel:has([value$="-4"]:checked) {--from:15s}
+.rag-reel:has([value$="-5"]:checked) {--from:20s}
+.rag-reel:has([value$="-6"]:checked) {--from:25s}
+.rag-reel:has(:checked) :is(.rag-step,.rag-keys) {animation:var(--take,rag-run) 5s step-end calc(var(--at) - var(--from,0s)) var(--state,running)}
+.rag-reel:has(:checked) :is(.rag-step,.rag-keys):last-child {animation-fill-mode:forwards}
+.rag-reel:has(dialog[open]) :is(.rag-step,.rag-keys) {animation-play-state:paused}
+@media (prefers-reduced-motion:no-preference) {
+.rag-reel:has([value=start]:checked,[value^=run]:checked,[value=again]:checked,[value=repeat]:checked) .rag-frames .rag-step .figure-open img {animation:mit-read-frame 280ms cubic-bezier(.19,1,.22,1) calc(var(--at) - var(--from,0s)) both}
+@keyframes mit-read-frame {from {clip-path:inset(0 0 3% 0);opacity:.75} to {clip-path:inset(0);opacity:1}}
+}
+@media (prefers-reduced-motion:reduce) {.rag-reel .btn {transition:none}}
+</style>
+
+<form class="rag-reel" id="axis-audit" tabindex="-1" aria-labelledby="axis-audit-title">
+<div class="rag-toolbar">
+<strong id="axis-audit-title">如果只留坐标轴，知道取样时该记录什么吗？</strong>
+<button type="reset" class="btn">全图</button>
+<div class="rag-controls">
+<div class="rag-initial"><button type="button" disabled>上一步</button><label class="rag-action rag-start"><input type="radio" name="seek" value="start" />播放</label><label><input type="radio" name="seek" value="hold-1" />下一步</label></div>
+<div class="rag-keys" style="--at:0s"><button type="button" disabled>上一步</button><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-1" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-1" />继续</label><label><input type="radio" name="seek" value="hold-2" />下一步</label></div>
+<div class="rag-keys" style="--at:5s"><label><input type="radio" name="seek" value="hold-1" />上一步</label><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-2" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-2" />继续</label><label><input type="radio" name="seek" value="hold-3" />下一步</label></div>
+<div class="rag-keys" style="--at:10s"><label><input type="radio" name="seek" value="hold-2" />上一步</label><label class="rag-action rag-again"><input type="radio" name="seek" value="again" />重播</label><label class="rag-action rag-repeat"><input type="radio" name="seek" value="repeat" />重播</label><button type="button" disabled>下一步</button></div>
+</div>
+</div>
+<div class="rag-frames">
+<div class="rag-overview">
+<figure class="diagram" id="axis-audit-full" title="全图 · 看名词能否落到观测"><img src="assets/diagrams/axis-audit.svg" width="456" height="406" alt="时钟频率配 bytes，命中率配 Joules，均与常见测量定义不对应。" /></figure>
+<p><strong>看名词能否落到观测</strong>图 4 的两组搭配无法表达通常定义的量。下面给出常见测法作对照，不是说原文实际上这样测过。</p>
+</div>
+<div class="rag-step" style="--at:0s">
+<figure class="diagram" id="axis-audit-1" title="1 / 3　照抄图上的配对"><img src="assets/diagrams/axis-audit-1.svg" width="456" height="406" alt="时钟频率指向 bytes，命中率指向 Joules。" /></figure>
+<p><strong>照抄图上的配对</strong>把曲线暂时拿开。上排是横轴，下排是纵轴，名称与单位先一一抄出。</p>
+</div>
+<div class="rag-step" style="--at:5s">
+<figure class="diagram" id="axis-audit-2" title="2 / 3　只问量纲"><img src="assets/diagrams/axis-audit-2.svg" width="456" height="406" alt="两行配对都标不符。" /></figure>
+<p><strong>只问量纲</strong>字节度量数据量，焦耳度量能量。缺少映射时，二者不能分别直接充当频率与命中比例。</p>
+</div>
+<div class="rag-step" style="--at:10s">
+<figure class="diagram" id="axis-audit-3" title="3 / 3　反过来列仪器读数"><img src="assets/diagrams/axis-audit-3.svg" width="456" height="406" alt="补入周期数除时间、命中数除请求数的对照式。" /></figure>
+<p><strong>反过来列仪器读数</strong>测频率通常数一定时间里的周期；测命中比例要有命中数和总请求数。原图没有据此给出可追踪的测量过程。</p>
+</div>
+</div>
+</form>
+
 ### 统计解释也有直接问题
 
 第 4 页说图 3 显示的是第 10 百分位、而不是第 10 百分位——两边是同一个词组，所谓区分没有内容。紧接着又称，大多数数据点在均值 60 个标准差以外，因此省略误差条。
 
-如果说的是同一批有限方差数据、同一个均值和标准差，这与方差的基本约束不相容。用总体形式的切比雪夫不等式作编者说明：
+如果说的是同一批数据、同一个均值和同一个有限且非零的标准差，这与方差的基本约束不相容。用总体形式的切比雪夫不等式作编者说明：
 
 $$
 \Pr\{|X-\mu|\geq60\sigma\}\leq\frac{1}{60^2}=\frac{1}{3600}.
@@ -93,6 +186,39 @@ $$
 论文没有定义另类的统计口径；不能把这句话当作省略不确定性信息的合理理由。第 3、5 页的图形还可见误差条状的标记，进一步说明需要具体交代“哪些误差条被省略”，而不是泛泛用统计术语装饰结果。
 
 这条不等式是本页解释错误的补充，不是原文公式，也不是对真实 AnalogicFS 测量所作的统计检验——本页没有可信原始样本可检验。
+
+若不熟悉不等式，可直接算账。取 3 600 个观测，用同一批的总体式标准差标准化，$z_i=(x_i-\mu)/\sigma$。按定义，$\sum_i z_i^2=3600$。这是设定的样本规模，不是原文数据。若标准差为零，所有观测都相同，也不会有偏差严格超过零的观测。
+
+<form class="rag-reel" id="variance-budget" tabindex="-1" aria-labelledby="variance-budget-title">
+<div class="rag-toolbar">
+<strong id="variance-budget-title">三千六百次观测中，能有两次偏离至少 60σ 吗？</strong>
+<button type="reset" class="btn">全图</button>
+<div class="rag-controls">
+<div class="rag-initial"><button type="button" disabled>上一步</button><label class="rag-action rag-start"><input type="radio" name="seek" value="start" />播放</label><label><input type="radio" name="seek" value="hold-1" />下一步</label></div>
+<div class="rag-keys" style="--at:0s"><button type="button" disabled>上一步</button><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-1" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-1" />继续</label><label><input type="radio" name="seek" value="hold-2" />下一步</label></div>
+<div class="rag-keys" style="--at:5s"><label><input type="radio" name="seek" value="hold-1" />上一步</label><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-2" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-2" />继续</label><label><input type="radio" name="seek" value="hold-3" />下一步</label></div>
+<div class="rag-keys" style="--at:10s"><label><input type="radio" name="seek" value="hold-2" />上一步</label><label class="rag-action rag-again"><input type="radio" name="seek" value="again" />重播</label><label class="rag-action rag-repeat"><input type="radio" name="seek" value="repeat" />重播</label><button type="button" disabled>下一步</button></div>
+</div>
+</div>
+<div class="rag-frames">
+<div class="rag-overview">
+<figure class="diagram" id="variance-budget-full" title="全图 · 只求一个上界"><img src="assets/diagrams/variance-budget.svg" width="456" height="406" alt="六格各600合计3600；两个偏离60个标准差的点至少要7200。" /></figure>
+<p><strong>只求一个上界</strong>总预算 3 600，每个这种点至少花 3 600，故至多一个。这个粗上界已足够否定“大多数”，无需声称一个必能达到。</p>
+</div>
+<div class="rag-step" style="--at:0s">
+<figure class="diagram" id="variance-budget-1" title="1 / 3　从定义出发"><img src="assets/diagrams/variance-budget-1.svg" width="456" height="406" alt="蓝色六格显示预算3600。" /></figure>
+<p><strong>从定义出发</strong>按总体式方差，标准化后的平方平均为 1。3 600 次观测的平方总和就是 3 600。</p>
+</div>
+<div class="rag-step" style="--at:5s">
+<figure class="diagram" id="variance-budget-2" title="2 / 3　只放一个极端点"><img src="assets/diagrams/variance-budget-2.svg" width="456" height="406" alt="六格全部变为橙色，表示至少占用全部平方预算。" /></figure>
+<p><strong>只放一个极端点</strong>偏差绝对值达到 60 个标准差，平方就至少是 3 600；其他点的平方都非负。</p>
+</div>
+<div class="rag-step" style="--at:10s">
+<figure class="diagram" id="variance-budget-3" title="3 / 3　再放一个试试"><img src="assets/diagrams/variance-budget-3.svg" width="456" height="406" alt="新增红色比较7200大于3600。" /></figure>
+<p><strong>再放一个试试</strong>两个合计至少 7 200，超过总额。若说的是严格超过 60 个标准差，一个点已超过这个例子的预算。</p>
+</div>
+</div>
+</form>
 
 ## 7. 相关工作与结论：列出名字不等于建立证据链（第 5–7 页）
 
@@ -107,6 +233,37 @@ $$
 - 图 4 称来自 Williams 的 [8]，而 [8] 列的是 J. Kubiatowicz 与 J. Raman。
 
 这些是对**同一 PDF 内部**的核对，不依赖猜测文献是否存在。书目看起来像正式引文，仍不能支持正文想借它们建立的结论。真实名人姓名、会议缩写或完整页码也不能替代来源对应关系。
+
+<form class="rag-reel" id="citation-check" tabindex="-1" aria-labelledby="citation-check-title">
+<div class="rag-toolbar">
+<strong id="citation-check-title">不联网，能不能检查图的出处？</strong>
+<button type="reset" class="btn">全图</button>
+<div class="rag-controls">
+<div class="rag-initial"><button type="button" disabled>上一步</button><label class="rag-action rag-start"><input type="radio" name="seek" value="start" />播放</label><label><input type="radio" name="seek" value="hold-1" />下一步</label></div>
+<div class="rag-keys" style="--at:0s"><button type="button" disabled>上一步</button><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-1" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-1" />继续</label><label><input type="radio" name="seek" value="hold-2" />下一步</label></div>
+<div class="rag-keys" style="--at:5s"><label><input type="radio" name="seek" value="hold-1" />上一步</label><label class="rag-action rag-pause"><input type="radio" name="seek" value="hold-2" />暂停</label><label class="rag-action rag-resume"><input type="radio" name="seek" value="run-2" />继续</label><label><input type="radio" name="seek" value="hold-3" />下一步</label></div>
+<div class="rag-keys" style="--at:10s"><label><input type="radio" name="seek" value="hold-2" />上一步</label><label class="rag-action rag-again"><input type="radio" name="seek" value="again" />重播</label><label class="rag-action rag-repeat"><input type="radio" name="seek" value="repeat" />重播</label><button type="button" disabled>下一步</button></div>
+</div>
+</div>
+<div class="rag-frames">
+<div class="rag-overview">
+<figure class="diagram" id="citation-check-full" title="全图 · 同一编号，两组署名"><img src="assets/diagrams/citation-check.svg" width="456" height="406" alt="图2至4分别引6至8号，图注署名和书目署名三处不符。" /></figure>
+<p><strong>同一编号，两组署名</strong>逐项查 PDF 内部即可确认三处不对应。这并不是外部文献不存在的证明，也不能靠把同姓作者串起来代替核查。</p>
+</div>
+<div class="rag-step" style="--at:0s">
+<figure class="diagram" id="citation-check-1" title="1 / 3　图 2 到第 6 条"><img src="assets/diagrams/citation-check-1.svg" width="456" height="406" alt="第6条连接 Martin 和 Williams。" /></figure>
+<p><strong>图 2 到第 6 条</strong>图注写 Martin 等，文末第 6 条列 Williams。先记下不一致，不猜哪一边正确。</p>
+</div>
+<div class="rag-step" style="--at:5s">
+<figure class="diagram" id="citation-check-2" title="2 / 3　图 3 到第 7 条"><img src="assets/diagrams/citation-check-2.svg" width="456" height="406" alt="第7条连接 Bhabha 和 Wilkinson。" /></figure>
+<p><strong>图 3 到第 7 条</strong>同样检查下一项，图注的 Bhabha 等并不对应书目 Wilkinson。</p>
+</div>
+<div class="rag-step" style="--at:10s">
+<figure class="diagram" id="citation-check-3" title="3 / 3　图 4 到第 8 条"><img src="assets/diagrams/citation-check-3.svg" width="456" height="406" alt="第三行的第8条把不同署名连在一起。" /></figure>
+<p><strong>图 4 到第 8 条</strong>图注的 Williams 出现在了别处也没有用：此处第 8 条列的是 Kubiatowicz 与 Raman。</p>
+</div>
+</div>
+</form>
 
 ## 8. 官方 FAQ 的中文译述
 
@@ -143,10 +300,18 @@ FAQ 给出了身份与目的；全文练习则揭示具体哪里缺少推理：�
 不能。二者来源与文体不同。学生项目明确展示了范围、原型和很多未完成项；本页分析的是 FAQ 已提示为趣味生成文本的独立阅读。批判应针对具体主张和实际证据，不能因同日安排或个别术语相似而移植结论。
 </details>
 
+### 自测四：把图 4 的纵轴改成百分数，论证就成立了吗？
+
+<details><summary>先问还缺什么</summary>
+
+不成立。必须知道分子、分母、观测窗口和基线各是什么，以及横轴怎样得到、负载是否一致。改标签不能创造一组已经进行过的测量。若进一步拿图去论证文件系统正确性，还缺能把测量和正确性主张联系起来的机制与证据。
+
+</details>
+
 ## 引用与许可
 
 - PDF：[Experiences with a Distributed, Scalable, Methodological File System: AnalogicFS](http://nil.csail.mit.edu/6.824/2021/papers/katabi-analogicfs.pdf)，文件署名 Leopold Katabi、Rudy Rhea、Callib Nagaos。全 7 页、正文全部章节、32 条书目均已读，实际查看全部 7 页以及图 1–5。没有确认公开全文翻译许可，本文采用自主批判改写和必要的短术语引述，不发布原页图。
 - MIT 6.824 课程团队：[AnalogicFS FAQ](http://nil.csail.mit.edu/6.824/2021/papers/analogicfs-faq.txt)，全 8 行；未单列个人作者。§8 为中文译述并作排版整理；课程自有文本依据 [2021 课程首页](http://nil.csail.mit.edu/6.824/2021/) 明示的 [CC BY 3.0 US](https://creativecommons.org/licenses/by/3.0/us/) 署名使用。该许可不自动覆盖论文、视频或被引书目。
 - FAQ 指向的 SCIgen 地址为 `https://pdos.csail.mit.edu/archive/scigen/`；这里只记录 FAQ 的指向，未把该链接页面计入已阅读来源。
 - [2021 官方课表](http://nil.csail.mit.edu/6.824/2021/schedule.html) 将 PDF 和 FAQ 列为 5 月 20 日 L21 的准备阅读；视频则标为 Project demos。本页没有把书面内容写成录像讲授。
-- 本次独立抓取时间、Last-Modified、SHA-256 与视觉页码见 `sources/p9-lec21/manifest-fragment.json`；没有运行系统、复现图表或查证文末外部文献全文。
+- 量纲对照、方差预算与书目核对图由本站绘制；没有运行系统、复现图表或查证文末外部文献全文。
